@@ -33,10 +33,14 @@ Run: `CIVGRAPH_MAPS_DIR=<main checkout>/data/maps python scripts/ingest/census/t
 (data/maps is not tracked, so a worktree names the mirror). Needs Tesseract 5, PyMuPDF,
 OpenCV, geopandas (all already on this machine). No new npm dependency.
 
-## Not done / follow-ups
+## Status and follow-ups
 
-- Accuracy is not yet publication grade (see REPORT-test.txt): a corrections pass read from the
-  page images is still needed for the rows and totals the checks list.
+- Antrim and Fermanagh are extracted (all four volumes); the other 30 counties were started as a
+  detached, resumable run on 24 Nov (PROGRESS.txt). Accuracy is NOT publication grade
+  (REPORT-test.txt: own-year persons mostly right; 1851-1881 columns of the 1891 volume and the
+  printed-total checks weak; noise values inflate sums). Nothing here should be landed as data.
+- Next pass before trusting any county: cell-box reading with a per-volume digit classifier,
+  cross-volume consensus as a reader, then corrections files read from the page images.
 - 1861, 1871 and 1881 low-resolution Southampton scans (Ulster) are not read: the 1891 volume
   reprints 1851-1881 for every townland, so they would only be a further cross-check.
 - Limerick 1901 is not held; its 1901 figures come from the 1911 volume's 1901 column.
