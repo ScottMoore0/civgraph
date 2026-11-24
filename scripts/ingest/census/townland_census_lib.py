@@ -102,7 +102,11 @@ def cell_candidates(readings, max_edits=1, nglyph=None, weights=None):
         return {0: 1.5}   # blank or a printed dot: none
     cands = {}
     for v, n in votes.items():
-        cands[v] = n + (0.5 if nglyph is not None and len(str(v)) == max(nglyph, 1) and (v or nglyph) else 0)
+        if nglyph is not None and len(str(v)) == max(nglyph, 1) and (v or nglyph):
+            n += 0.5
+        elif nglyph and len(str(v)) != nglyph:
+            n -= 0.75   # a digit dropped or doubled: the cell shows another number of glyphs
+        cands[v] = n
     for v in list(votes):
         for alt, e in digit_variants(v, max_edits):
             if e and alt not in cands:

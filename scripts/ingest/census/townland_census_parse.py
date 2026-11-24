@@ -239,6 +239,11 @@ def load_corrections(path):
     return out
 
 
+# Largest plausible (persons, houses) of one printed row: a townland, or a town (Belfast and
+# Dublin are printed in their own volumes, not as county rows).
+CAPS = {'townland': (20000, 4000), 'town': (120000, 20000)}
+
+
 def townland_pages(pages):
     """Pages of a 1891-1911 volume that hold Table VII: at least three labels on the page say
     'Townland' or carry the ditto marks that stand for it (the tables before it list unions,
@@ -316,6 +321,11 @@ def parse_volume(pages, layout, corrections=()):
         rawlab = (cells.get('0') or {}).get('f') or (cells.get('0') or {}).get('h') or ''
         e['label_raw'] = rawlab
         e['kind'] = fixes['kind']['value'] if 'kind' in fixes else row_kind(label, has_numbers, grouping, rawlab)
+        if e['kind'] in ('townland', 'town'):
+            cap = CAPS[e['kind']]   # no townland or town prints more: larger readings are noise
+            for k in list(cands):
+                lim = cap[0] if k[0] in 'pmf' else cap[1]
+                cands[k] = {v: s for v, s in cands[k].items() if v <= lim}
         if e['kind'] in ('townland', 'town', 'sum', 'total'):
             sols = L.solve_row({k: cands.get(k, {}) for k in cfields}, cons)
             sols = sorted(((sc + L.plausibility(v), v, d) for sc, v, d in sols), key=lambda t: -t[0])
@@ -533,25 +543,31 @@ def structure(entries, layout, county):
                     continue
                 close_parish_segment(e)
         else:
-            if k == 'union':
-                close_ded()
-                ctx['union'] = tidy(re.sub(r'(?i)union.*', '', lab))
-                continue
             cont = bool(re.search(r'con\b|con\.|contin', e.get('label_raw') or lab, re.I))
+            if k == 'union':
+                name = tidy(re.sub(r'(?i)union.*', '', lab))
+                if ctx['union'] and (cont or L.name_similarity(name, ctx['union']) >= 0.7):
+                    continue   # the union carried over a page
+                close_ded()
+                ctx['union'] = name
+                continue
             if k == 'district':
-                if cont and ctx['district']:
+                name = tidy(re.sub(r'\bD\s*\.?.*$', '', lab))
+                if ctx['district'] and (cont or L.name_similarity(name, ctx['district']) >= 0.9):
                     continue
                 close_ded()
-                ctx['district'] = tidy(re.sub(r'\bD\s*\.?.*$', '', lab))
+                ctx['district'] = name
                 pending_total = None
                 seg_name = 'district'
                 expect_total = True
                 continue
             if k == 'ded':
-                if cont and ctx['ded']:
-                    continue   # the same DED carried over a page
+                name = tidy(re.sub(r'^\W*\d+\s*\.?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$', '', lab)))
+                serial = re.match(r'\W*\d', e.get('label_raw') or lab)   # a new DED is numbered
+                if ctx['ded'] and (cont or (not serial and L.name_similarity(name, ctx['ded']) >= 0.6)):
+                    continue   # the same DED carried over a page ('—Continued' on its own line)
                 close_ded()
-                ctx['ded'] = tidy(re.sub(r'^\W*\d+\s*\.?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$', '', lab)))
+                ctx['ded'] = name
                 seg_name = 'ded'
                 expect_total = True
                 if e.get('values') and any(e['values'].values()):
