@@ -223,6 +223,16 @@ def flatten(pages, layout, greedy):
                               'label': lab, 'label_raw': r['label'], 'label_x': r.get('label_x', -1),
                               'ruled': r['ruled'], 'n': r['n'], 'cells': cells, 'greedy': gr, 'nfig': nfig,
                               'unit': unit, 'xs0': blk['xs'][0]})
+            # a full-width rule just above a row of figures marks a printed sum (the lighter rules
+            # the grid's own test misses)
+            fr = blk.get('full_rules') or []
+            prev = None
+            for r in brows:
+                if r['n'] >= 3 or r['nfig'] >= 2:
+                    lo = (prev if prev is not None else blk['top']) + 0.2 * unit
+                    if any(lo < y < r['base'] - 0.75 * unit for y in fr) and prev is not None:
+                        r['ruled'] = max(r['ruled'], 10)
+                    prev = r['base']
             # column headings the frame did not cut off: the rule at their foot, when one of the
             # block's full-width rules near its top has heading words and no townland names
             # above it; else the last heading words among the first rows
@@ -814,6 +824,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
     ctx = {'barony': None, 'parish': None, 'union': None, 'district': None, 'ded': None}
     kept = []
     count_groups = [g for g in gs if not any(c.startswith('out') for c in g)]
+    runs = []
 
     def do_check(level, name, members, total):
         if not members or total is None or 'sol' not in total:
@@ -900,6 +911,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                         resid_all[c] = d
         checks.append({'level': level, 'name': name, 'page': total['page'], 'y': total['base'], 'rows': len(members),
                        'ok': not resid_all, 'off': resid_all, 'swaps': nchg, 'not_printed': not_printed})
+        runs.append((checks[-1], list(members), total))
         for m in members:
             if m['kind'] in ('townland', 'town'):
                 if m.get('seg') != 'off':
@@ -951,7 +963,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 just_headed = True
                 continue
             just_headed = False
-            if k == 'total' and re.search(r'baron|BARON|county|COUNTY', lab):
+            if k == 'total' and re.search(r'baron|county', lab, re.I):
                 close()
                 continue
             if k == 'sum' and not looks_like_sum(r, members, towns):
@@ -1089,6 +1101,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             r['ctx'] = dict(ctx)
             kept.append(r)
         close_union()
+    rebalance(runs, count_groups, kept)
     recs = []
     for r in kept:
         vals = values_of(r)
@@ -1123,6 +1136,78 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
     return recs
 
 
+def run_residual(members, total, cols, skip=()):
+    tv = values_of(total)
+    out = {}
+    for c in cols:
+        if c in skip:
+            continue
+        d = (tv.get(c) or 0) - sum(values_of(m).get(c) or 0 for m in members)
+        if d:
+            out[c] = d
+    return out
+
+
+def rebalance(runs, count_groups, kept):
+    """Runs of rows cut at the wrong place: where two runs of the same level that follow each
+    other both miss their printed totals, and moving one to three rows across the boundary
+    makes both meet exactly (every column), the rows move (and take the other run's context).
+    A member whose figures are exactly what its run has too much, and which is itself a printed
+    sum (a rule over it, or no name), is dropped as a sum read as a townland."""
+    cols = [c for g in count_groups for c in g]
+    by_level = {}
+    for i, (chk, mem, tot) in enumerate(runs):
+        by_level.setdefault(chk['level'], []).append(i)
+    for level, idx in by_level.items():
+        for a, b in zip(idx, idx[1:]):
+            ca, ma, ta = runs[a]
+            cb, mb, tb = runs[b]
+            if ca['ok'] and cb['ok']:
+                continue
+            sa, sb = ca.get('not_printed') or [], cb.get('not_printed') or []
+            done = False
+            for k in (1, 2, 3):
+                for na, nb, moved in ((ma[:-k], ma[-k:] + mb, ma[-k:]), (ma + mb[:k], mb[k:], mb[:k])):
+                    if not na or not nb or any(m['kind'] not in ('townland', 'town') for m in moved):
+                        continue
+                    if not run_residual(na, ta, cols, sa) and not run_residual(nb, tb, cols, sb):
+                        dest = nb if moved[0] in nb else na
+                        ctx_from = next((m for m in dest if m not in moved and m.get('ctx')), None)
+                        for m in moved:
+                            if ctx_from is not None:
+                                m['ctx'] = dict(ctx_from['ctx'])
+                            m.setdefault('flags', []).append('run-boundary-moved')
+                        ma[:], mb[:] = na, nb
+                        for chk, mem in ((ca, na), (cb, nb)):
+                            chk.update({'ok': True, 'off': {}, 'rows': len(mem), 'fix': 'run boundary moved'})
+                            for m in mem:
+                                if m['kind'] in ('townland', 'town'):
+                                    m['seg'] = 'ok'
+                        done = True
+                        break
+                if done:
+                    break
+    for chk, mem, tot in runs:
+        if chk['ok']:
+            continue
+        res = run_residual(mem, tot, cols, chk.get('not_printed') or [])
+        if len([c for c in res if res[c]]) < 3:
+            continue
+        for m in mem:
+            v = values_of(m)
+            if all((v.get(c) or 0) == -d for c, d in res.items()) and (
+                    m.get('ruled', 0) >= 3 or not re.search(r'[A-Za-z]{3}', m.get('label') or '')
+                    or 'name-not-read' in m.get('flags', []) or RE_TOTAL.search(m.get('label') or '')):
+                mem.remove(m)
+                if m in kept:
+                    kept.remove(m)
+                chk.update({'ok': True, 'off': {}, 'rows': len(mem), 'fix': 'a printed sum read as a townland left out'})
+                for x in mem:
+                    if x['kind'] in ('townland', 'town'):
+                        x['seg'] = 'ok'
+                break
+
+
 def looks_like_sum(r, members, towns):
     """An unlabelled figures row is a printed sum when it has a rule over it (the volumes rule
     every sum), or, the rule not seen, when two or more of its persons and houses columns equal
@@ -1133,9 +1218,10 @@ def looks_like_sum(r, members, towns):
     if not rows:
         return False
     v = values_of(r)
-    hit = 0
+    hit = near = 0
     for k, x in v.items():
         if k[:1] in 'ph' and k[1:].isdigit() and x:
             s = sum(values_of(m).get(k) or 0 for m in rows)
             hit += s == x
-    return hit >= 2
+            near += abs(s - x) <= max(2, 0.02 * x)
+    return hit >= 2 or near >= 3
