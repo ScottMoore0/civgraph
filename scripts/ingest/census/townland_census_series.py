@@ -62,15 +62,25 @@ def row_status(rec, year):
     return 'weak' if hit else 'clean'
 
 
-def build(county, volumes, gdir, crosswalk=None):
+def build(county, volumes, gdir, crosswalk=None, careful=False):
     gaz = M.load_gazetteer(county, gdir)
-    matcher = M.Matcher(county, gaz, M.load_crosswalk(crosswalk))
+    matcher = M.Matcher(county, gaz, M.load_crosswalk(crosswalk), careful=careful)
     by_vol = {}
     for lay, vol in volumes.items():
         recs = vol['records']
+        group, pts = None, []
         for r in recs:
+            g = (r.get('ded') or '', r.get('parish') or '')
+            if g != group:
+                group, pts = g, []
+            near = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if careful and pts else None
             if r['kind'] == 'townland':
-                row, kind, score = matcher.match(r['label'], r.get('parish'), r.get('barony'))
+                row, kind, score = matcher.match(r['label'], r.get('parish'), r.get('barony'), near=near) if careful                     else matcher.match(r['label'], r.get('parish'), r.get('barony'))
+                if row is not None and careful:
+                    try:
+                        pts.append((float(row['lon']), float(row['lat'])))
+                    except (KeyError, TypeError, ValueError):
+                        pass
                 if row is None and r.get('label_alt'):
                     row2, kind2, score2 = matcher.match(r['label_alt'], r.get('parish'), r.get('barony'))
                     if row2 is not None:

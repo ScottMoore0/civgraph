@@ -1,0 +1,1124 @@
+#!/usr/bin/env python3
+"""Second, more careful reading of one county volume of the townland census (stream
+w23-townland-census, "Stage 4", pass 2).
+
+  1. grid: every page cut into its printed rows and cells (townland_census_grid.py);
+  2. digits: the volume's own digit reader (townland_census_digits.py), trained on the cells
+     the first pass read surely, then again on the cells this pass confirms;
+  3. structure: each row is a heading (barony, parish, union, district, DED, italic barony/
+     parish line), a townland, a town, a printed sum or a total, from its label, the short
+     rule printed over sums and the row's place;
+  4. values: every row's figures chosen jointly so that its own arithmetic holds
+     (males + females = persons; inhabited + uninhabited + building = houses), each value
+     scored by the digit reader;
+  5. totals: every run of rows checked against the total the volume prints for it; where it
+     is off, the cheapest set of re-readings (at most three cells per column group, each a
+     value the digit reader finds plausible) that meets it exactly is taken, and only when it
+     is clearly cheaper than any other; every change goes to the corrections file;
+  6. hand corrections (corrections/<County>-<year>-<part>.csv) override any cell.
+
+The output has the first pass's record format (townland_census_series.py reads it).
+"""
+from __future__ import annotations
+
+import csv
+import glob
+import json
+import os
+import re
+import sys
+from collections import defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import townland_census_lib as L  # noqa: E402
+import townland_census_parse as P  # noqa: E402
+
+MAX_CELL_LOSS = 16.0      # nats: a re-reading less likely than this against the best is not taken
+MAX_FIX_LOSS = 30.0
+MARGIN = 2.5              # the chosen fix must beat the next by this much
+CROSS_BONUS = 1.0         # nats: a value another volume prints for the same townland and year
+
+
+# ---------------------------------------------------------------------------------------------
+# Training labels from the first pass
+
+def v1_rows(v1cache):
+    """{page: [(block, y0, y1, cells)]} of the first pass's cached rows."""
+    out = {}
+    for js in glob.glob(os.path.join(v1cache, 'p[0-9][0-9][0-9][0-9].json')):
+        with open(js, encoding='utf-8') as f:
+            meta = json.load(f)
+        lst = []
+        for bi, blk in enumerate(meta.get('blocks', [])):
+            for row in blk['rows']:
+                lst.append((bi, row['y0'], row['y1'], row['cells']))
+        out[meta['page']] = lst
+    return out
+
+
+def v1_records(v1vol):
+    """{(page, y0): record} of the first pass's volume (parsed rows)."""
+    if not v1vol or not os.path.exists(v1vol):
+        return {}
+    with open(v1vol, encoding='utf-8') as f:
+        d = json.load(f)
+    return {(r['page'], r['y']): r for r in d.get('records', [])}
+
+
+def bootstrap_labels(grid, v1cache, v1vol, layout):
+    """{cell index: digit string} for cells the first pass read surely: both Tesseract passes
+    alike (and not contradicted by the first pass's chosen value), or the chosen value of a row
+    whose arithmetic held in a run that met its printed total."""
+    import townland_census_digits as D
+    cols = layout['cols']
+    rows1 = v1_rows(v1cache)
+    recs = v1_records(v1vol)
+    labels = {}
+    for meta, _, _ in grid:
+        page = meta['page']
+        unit = meta['unit']
+        for bi, blk in enumerate(meta['blocks']):
+            for r in blk['rows']:
+                if not r['cells']:
+                    continue
+                y = r['base'] - 0.45 * unit
+                hit = [x for x in rows1.get(page, []) if x[0] == blk.get('bi', bi) and x[1] - 3 <= y <= x[2] + 3]
+                if not hit:
+                    continue
+                _, y0, y1, cells1 = hit[0]
+                rec = recs.get((page, y0))
+                good = rec is not None and rec.get('row_ok') and rec.get('seg') == 'ok' and not any(
+                    'fixed' in f for f in rec.get('flags', []))
+                for c, cell in r['cells'].items():
+                    c1 = cells1.get(c) or {}
+                    h, f = D.label_text(c1.get('h')), D.label_text(c1.get('f'))
+                    name = cols[int(c)] if int(c) < len(cols) else None
+                    if name in (None, 'area', 'val'):
+                        continue
+                    val = (rec or {}).get('values', {}).get(name) if name else None
+                    lab = None
+                    if h is not None and h == f:
+                        if val is None or D.value_str(val) == h or not good:
+                            lab = h
+                    elif good and val is not None and name in (rec.get('values') or {}):
+                        lab = D.value_str(val)
+                    if lab is not None and len(lab) <= 6:
+                        labels[cell['i'] + meta['_off']] = lab
+    return labels
+
+
+# ---------------------------------------------------------------------------------------------
+# Rows and their kinds
+
+RE_HEADER = re.compile(r'PARISHES|TOWNLANDS|Townlands,|\bAREA\b|Males|Females|Inhabited|POPULATION|'
+                       r'NUMBER OF|Valuation|VALUATION|Poor Law Unions|Baronies,|Electoral|Out-?offices|'
+                       r'Persons|Towys|Registrars|\bA\.\s*R\.\s*P\b|Statute|^\W*(?:and\s+)?Town[s5]\W*$|'
+                       r'Divisions,|Parishes,', re.I)
+RE_YEARISH = re.compile(r'^(?:18[4-9]1|19[01]1)$')
+
+
+def load_grid_volume(cache):
+    """[(meta, imgs, keys)] with a running cell offset in meta['_off'], and all cell images."""
+    import numpy as np
+    import townland_census_grid as G
+    pages = G.load_grid(cache)
+    off = 0
+    imgs = []
+    for meta, img, key in pages:
+        meta['_off'] = off
+        off += len(img)
+        imgs.append(img)
+    allimg = np.concatenate(imgs) if imgs else np.zeros((0, 32, 128), np.uint8)
+    return pages, allimg
+
+
+def relabel(blk, unit):
+    """The block's rows with their labels assigned word by word: a word belongs to the row of
+    figures whose baseline its middle stands just above (dot leaders, ditto marks and
+    footnote letters move a whole OCR line's box off its row); words beside no figures make
+    text rows of their own (headings, the first line of a two-line name)."""
+    import statistics
+    slope, xm = blk.get('slope', 0.0), blk.get('xm', 0.0)
+    fig = [r for r in blk['rows'] if r.get('cells')]
+    words = [w for r in blk['rows'] for w in r.get('words', [])]
+    if not words or not fig:
+        return blk['rows']
+    for r in fig:
+        r['_w'] = []
+    loose = []
+    for w in words:
+        x0, x1, top, bot, text = w[:5]
+        yc = (top + bot) / 2 - slope * ((x0 + x1) / 2 - xm)
+        best = min(fig, key=lambda r: abs(r['base'] - 0.45 * unit - yc))
+        if abs(best['base'] - 0.45 * unit - yc) <= 0.6 * unit:
+            best['_w'].append(w)
+        else:
+            loose.append((yc, w))
+    out = []
+    for r in fig:
+        r2 = dict(r)
+        ws = sorted(r2.pop('_w'), key=lambda w: w[0])
+        r2['label'] = ' '.join(w[4] for w in ws)
+        r2['label_x'] = ws[0][0] if ws else -1
+        out.append(r2)
+        del r['_w']
+    loose.sort(key=lambda t: t[0])
+    groups = []
+    for yc, w in loose:
+        if groups and yc - groups[-1][-1][0] <= 0.4 * unit:
+            groups[-1].append((yc, w))
+        else:
+            groups.append([(yc, w)])
+    for g in groups:
+        ws = sorted((w for _, w in g), key=lambda w: w[0])
+        base = int(statistics.median(yc for yc, _ in g) + 0.45 * unit)
+        out.append({'base': base, 'y0': int(base - 1.2 * unit), 'y1': int(base + 0.3 * unit), 'n': 0, 'ruled': 0,
+                    'cells': {}, 'label': ' '.join(w[4] for w in ws), 'label_x': ws[0][0], 'words': ws})
+    # rows with neither words nor figures (rules) are kept as they were
+    out += [r for r in blk['rows'] if not r.get('cells') and not r.get('words')]
+    return sorted(out, key=lambda r: r['base'])
+
+
+def label_clean(t):
+    return L.clean_label(re.sub(r'[|_~�©®@]', ' ', t or ''))
+
+
+def flatten(pages, layout, greedy):
+    """Every printed row in reading order: {page, block, base, label, ruled, n, cells{field:
+    cell index}, greedy{field: reading}}, header rows of each block left out."""
+    cols = layout['cols']
+    rows = []
+    stopped = False
+    for meta, _, _ in pages:
+        unit = meta['unit']
+        for bi, blk in enumerate(meta['blocks']):
+            # the 1851 volumes end with summaries by baronies and a table of unions and
+            # electoral divisions: not townlands
+            head = blk.get('heading', '')
+            if 'h1841' not in cols and re.search(r'ELECTORAL\s+DIVISIONS', head, re.I) and not re.search(r'TOWN\s*LA', head, re.I):
+                continue          # the table of unions and divisions before Table VII
+            if 'h1841' in cols and re.search(
+                    r'SUMMARY|UNION OF|POOR LAW UNIONS|ELECTORAL DIVISIONS|BARONIES\.', blk.get('heading', ''), re.I):
+                stopped = True
+            if stopped:
+                continue
+            ncols = len(blk['xs']) - 1
+            if ncols not in (len(cols), len(cols) - 1):
+                continue
+            brows = []
+            for r in relabel(blk, unit):
+                cells = {}
+                gr = {}
+                for c, cell in r['cells'].items():
+                    ci = int(c)
+                    if ci >= len(cols):
+                        continue
+                    name = cols[ci]
+                    cells[name] = cell['i'] + meta['_off']
+                    gr[name] = greedy[cells[name]]
+                lab = label_clean(r['label'])
+                nfig = sum(1 for n, v in gr.items() if v and n not in ('area', 'val'))
+                brows.append({'page': meta['page'], 'block': bi, 'base': r['base'], 'y0': r['y0'], 'y1': r['y1'],
+                              'label': lab, 'label_raw': r['label'], 'label_x': r.get('label_x', -1),
+                              'ruled': r['ruled'], 'n': r['n'], 'cells': cells, 'greedy': gr, 'nfig': nfig,
+                              'unit': unit, 'xs0': blk['xs'][0]})
+            # column headings the frame did not cut off: the rule at their foot, when one of the
+            # block's full-width rules near its top has heading words and no townland names
+            # above it; else the last heading words among the first rows
+            skip = 0
+            top = blk['top']
+            for y in sorted(blk.get('full_rules') or [], reverse=True):
+                if not (top + 1.5 * unit < y < top + 22 * unit):
+                    continue
+                above = [r for r in brows if r['base'] < y]
+                heads = sum(1 for r in above if RE_HEADER.search(r['label_raw'] or ''))
+                names = sum(1 for r in above if re.search(r'[A-Za-z]{4}', r['label'])
+                            and not RE_HEADER.search(r['label_raw'] or '') and r['nfig'] > 0)
+                if heads >= 1 and names <= 1:
+                    skip = len(above)
+                    break
+            if skip:
+                rows.extend(brows[skip:])
+                continue
+            for i, r in enumerate(brows[:16]):
+                yearish = sum(1 for v in r['greedy'].values() if RE_YEARISH.match(v or ''))
+                if RE_HEADER.search(r['label_raw'] or '') or yearish >= 2:
+                    skip = i + 1
+            if skip:
+                while skip < len(brows) and not re.search(r'[A-Za-z]{3}', brows[skip]['label']):
+                    skip += 1
+            rows.extend(brows[skip:])
+    return rows
+
+
+def join_labels(rows):
+    """A label printed over two lines (the figures stand beside the second): a text row followed
+    closely by a figures row whose own label is empty, a ditto or starts in lower case."""
+    # a heading printed over two lines: 'TEMPLEPATRICK P., part' / 'of—con.'; '(Toome, Lower, B.;' /
+    # 'Ahoghill P.)'
+    merged = []
+    for r in rows:
+        p = merged[-1] if merged else None
+        if (p is not None and p['nfig'] <= 1 and p['n'] <= 2 and r['nfig'] <= 1 and r['n'] <= 2
+                and p['page'] == r['page'] and p['block'] == r['block'] and r['base'] - p['base'] < 1.7 * r['unit']
+                and (re.search(r'(?:\bpart|\bpt\.?|,|-|\bof)\s*$', p['label']) or p['label'].count('(') > p['label'].count(')')
+                     or re.match(r'\W*(?:of\b|[—–-]\s*con|con\b|[Cc]ontin|CONTIN|[a-z]|BARON|Barony)', r['label']))):
+            p['label'] = (p['label'] + ' ' + r['label']).strip()
+            p['label_raw'] = (p['label_raw'] + ' ' + r['label_raw']).strip()
+            continue
+        merged.append(r)
+    rows = merged
+    out = []
+    i = 0
+    while i < len(rows):
+        r = rows[i]
+        nx = rows[i + 1] if i + 1 < len(rows) else None
+        nl = nx['label'] if nx is not None else ''
+        bare = bool(nx is not None and (not re.search(r'[A-Za-z]{3}', nl)
+                    or re.fullmatch(r'\W*(?:Town\s*land|T.?land|T\W*l\w*d|,,|„|")?\W*(?:\(\w{1,2}\))?\W*', nl)))
+        cont = bool(nx is not None and (re.match(r'\W*[a-z(]', nl)) and not re.match(r'\W*\(\s*[A-Z][a-z]+.*\bB\s*\.', nl))
+        ends = r['label'].rstrip().endswith(('-', 'of', 'or'))
+        if (nx is not None and r['nfig'] == 0 and r['n'] <= 2 and nx['nfig'] > 0 and nx['page'] == r['page']
+                and nx['block'] == r['block'] and nx['base'] - r['base'] < 1.75 * r['unit']
+                and re.search(r'[A-Za-z]{3}', r['label'])
+                and not P.RE_BARONY.search(r['label']) and not re.search(r'D\.\s*E\.\s*D|Union\b|\bB\s*\.\s*;|\bD\s*\.\s*$|:\s*$', r['label']) and not RE_PARISH_MARK.search(r['label'])
+                and not re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', r['label'])
+                and (bare or cont or ends)):
+            nx['label'] = (r['label'].rstrip('-') + ('' if r['label'].rstrip().endswith('-') else ' ') + nx['label']).strip()
+            nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
+            nx['joined'] = True
+            i += 1
+            continue
+        out.append(r)
+        i += 1
+    return out
+
+
+RE_TOTAL = re.compile(r'(?:^|\W)(?:T\s*o\s*t\s*a\s*[l1I]|T\s*O\s*T\s*A\s*[L1I]|Tota|TOTA)|otal\s*of|otal\b|OTAL\b|\bof\s+Parish\b|\bof\s+Barony\b'
+                      r"|\b[TR]\s*[oO0]\s*[rtTnR]\s*[aA]\s*[lLIt1nN]\b")   # 'TOTAL' in small capitals: ToraL, Torat, Toran
+RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|GRANGE|Grange')
+RE_TOWN = re.compile(r'\sT\s*$|\bT\s*\.\s*[,(;:.]|\bT\s*\.\s*$|\bT\.,|\bTown\b|\bTOWN\b|\bTowns?\b(?!land)')
+RE_DED_H = re.compile(r'D\s*\.?\s*E\s*\.?\s*D\b|\bE\s*\.\s*D\s*\.|\bD\.E\.|\bD\s*E\s*D\b')
+RE_DIST_H = re.compile(r"^\W*[A-Z][A-Za-z'’ .-]{2,}\s+D\s*\.\s*(?:[—–-]\s*Con.*)?$")
+RE_UNION_H = re.compile(r'\bUnion\b|\bUNION\b')
+RE_BP = re.compile(r'\bB\s*\.\s*;|\bP\s*\.\s*\)|\(\s*[A-Z][a-z]+.*\bB\s*\.')
+
+
+def kind_of(r, grouping):
+    lab = r['label']
+    raw = r['label_raw'] or ''
+    figs = r['nfig'] >= 2 or r['n'] >= 3     # figures (or an area only: a townland with no people)
+    letters = re.sub(r'[^A-Za-z]', '', lab)
+    if figs and r['nfig'] == 0 and letters:
+        # glyphs but no counts read: a heading beside stray marks ('A. R. P.', '£ s. d.'), or a
+        # townland with an area and no people
+        if grouping == 'ded' and (RE_UNION_H.search(lab) or RE_DED_H.search(lab) or RE_BP.search(raw)
+                                  or RE_DIST_H.match(lab) or re.search(r'\bD\s*\.\s*$', lab)):
+            figs = False
+        if grouping == 'parish' and (P.RE_BARONY.search(lab) or RE_PARISH_MARK.search(lab)):
+            figs = False
+    if not figs:
+        if not letters:
+            return 'blank'
+        if grouping == 'ded':
+            if RE_UNION_H.search(lab):
+                return 'union'
+            if RE_DED_H.search(lab):
+                return 'ded'
+            if RE_BP.search(raw) or re.search(r'\bB\s*\.\s*;', raw):
+                return 'bp'
+            if RE_DIST_H.match(lab) or re.search(r'\bD\s*\.\s*$|\bD\.\s*[—–-]\s*Con', lab):
+                return 'district'
+            if any(P.barony_parish(raw)):
+                return 'bp'
+            return 'text'
+        if P.RE_BARONY.search(lab):
+            return 'barony'
+        if re.search(r'\bTotal\b', lab):
+            return 'text'
+        return 'parish'
+    if RE_TOTAL.search(lab):
+        return 'total'
+    if not re.search(r'[A-Za-z]{2}', lab):
+        if r['nfig'] == 0:
+            return 'blank'      # a rule or stray marks, no counts
+        return 'sum'
+    if RE_TOWN.search(lab) and not re.search(r'Town\s*land|T.land', lab):
+        return 'town'
+    return 'townland'
+
+
+# ---------------------------------------------------------------------------------------------
+# A row's values
+
+def groups_of(layout):
+    """Column groups solved and checked together: each constraint (parts + total), then every
+    other count column on its own. Area and valuation are not read."""
+    cons = [(tuple(p), t) for p, t in layout['constraints']]
+    used = {c for p, t in cons for c in list(p) + [t]}
+    gs = [list(p) + [t] for p, t in cons]
+    for c in layout['cols'][1:]:
+        if c in ('area', 'val') or c in used:
+            continue
+        gs.append([c])
+    return gs, cons
+
+
+def solve_group(cands, cols, cons_total, need_score, keep=8):
+    """Solutions of one column group: [(logp, {col: value})] best first. cands: {col:
+    [(value, logp)]}. A constrained group (parts..., total) holds sum(parts) == total; each
+    member takes one of its candidates, or (one member) the value the others force, scored
+    later (need_score collects (col, value) pairs not yet scored; scored as -inf meanwhile)."""
+    import itertools
+    if cons_total is None:
+        c = cols[0]
+        return [(lp, {c: v}) for v, lp in (cands.get(c) or [(0, 0.0)])[:keep]]
+    parts, total = cols[:-1], cols[-1]
+    found = []
+    lists = {c: (cands.get(c) or [(0, -6.0)])[:5] for c in cols}
+    for target in cols:
+        others = [c for c in cols if c != target]
+        for combo in itertools.product(*(lists[c] for c in others)):
+            vals = {c: v for c, (v, _) in zip(others, combo)}
+            sc = sum(lp for _, lp in combo)
+            if target == total:
+                dv = sum(vals[p] for p in parts)
+            else:
+                dv = vals[total] - sum(vals[p] for p in parts if p != target)
+            if dv < 0 or dv > 999999:
+                continue
+            own = dict(cands.get(target) or [])
+            if dv in own:
+                tsc = own[dv]
+            else:
+                need_score.add((target, dv))
+                tsc = None
+            vals[target] = dv
+            found.append((sc, tsc, target, dict(vals)))
+    return found
+
+
+def finish_group(found, cols, scored, keep=8):
+    out = {}
+    for sc, tsc, target, vals in found:
+        t = tsc if tsc is not None else scored.get((target, vals[target]), -1e4)
+        s = sc + t
+        key = tuple(vals[c] for c in cols)
+        if key not in out or out[key][0] < s:
+            out[key] = (s, vals)
+    return sorted(out.values(), key=lambda x: -x[0])[:keep]
+
+
+# ---------------------------------------------------------------------------------------------
+# Checks against printed totals
+
+def fix_group(members, total_row, gcols, max_changes=3):
+    """Make the members' sums equal the total row's figures for one column group, changing as
+    few rows (or the total) as possible to other solutions of theirs. Returns (changes, loss,
+    residual) where changes [(row, solution index)]; residual {} when met."""
+    def vec(vals):
+        return tuple(vals.get(c) or 0 for c in gcols)
+    cur = [vec(m['sol'][g_key(gcols)][0][1]) for m in members]
+    tot = vec(total_row['sol'][g_key(gcols)][0][1])
+    r0 = tuple(t - sum(v[k] for v in cur) for k, t in enumerate(tot))
+    if not any(r0):
+        return [], 0.0, {}
+    moves = defaultdict(list)     # delta -> [(loss, row ref, sol index)]
+    for i, m in enumerate(members):
+        sols = m['sol'][g_key(gcols)]
+        for j, (lp, vals) in enumerate(sols[1:], 1):
+            loss = sols[0][0] - lp
+            if loss > MAX_CELL_LOSS * len(gcols) / 2 + 4:
+                continue
+            d = tuple(a - b for a, b in zip(vec(vals), cur[i]))
+            if any(d):
+                moves[d].append((loss, i, j))
+    tsols = total_row['sol'][g_key(gcols)]
+    for j, (lp, vals) in enumerate(tsols[1:], 1):
+        loss = tsols[0][0] - lp
+        if loss > MAX_CELL_LOSS * len(gcols) / 2 + 4:
+            continue
+        d = tuple(b - a for a, b in zip(vec(vals), tot))     # lowering the total = raising the members
+        if any(d):
+            moves[d].append((loss, -1, j))
+    for v in moves.values():
+        v.sort()
+    found = []
+    if r0 in moves:
+        for m in moves[r0][:2]:
+            found.append((m[0], [m]))
+    if max_changes >= 2:
+        keys = list(moves)
+        for d1 in keys:
+            need = tuple(a - b for a, b in zip(r0, d1))
+            for m2 in moves.get(need, [])[:3]:
+                for m1 in moves[d1][:3]:
+                    if m1[1] != m2[1] and (d1 <= need or d1 == need):
+                        found.append((m1[0] + m2[0], [m1, m2]))
+    if max_changes >= 3 and not found and len(moves) <= 400:
+        keys = list(moves)
+        for a in range(len(keys)):
+            for b in range(a, len(keys)):
+                need = tuple(r - x - y for r, x, y in zip(r0, keys[a], keys[b]))
+                if need not in moves:
+                    continue
+                for m1 in moves[keys[a]][:2]:
+                    for m2 in moves[keys[b]][:2]:
+                        for m3 in moves[need][:2]:
+                            if len({m1[1], m2[1], m3[1]}) == 3:
+                                found.append((m1[0] + m2[0] + m3[0], [m1, m2, m3]))
+    # one solution per set of rows changed
+    uniq = {}
+    for loss, ms in found:
+        k = tuple(sorted((m[1], m[2]) for m in ms))
+        if k not in uniq or uniq[k] > loss:
+            uniq[k] = loss
+    ranked = sorted((l, k) for k, l in uniq.items())
+    if not ranked:
+        return None, None, {c: d for c, d in zip(gcols, r0) if d}
+    best = ranked[0]
+    if best[0] > MAX_FIX_LOSS or (len(ranked) > 1 and ranked[1][0] - best[0] < MARGIN):
+        return None, best[0], {c: d for c, d in zip(gcols, r0) if d}
+    return list(best[1]), best[0], {}
+
+
+def targeted_fix(members, total, gcols, resid, scorer):
+    """When no set of candidate readings meets a printed total, the one row (or the total)
+    whose cells, changed by exactly what the total requires, the digit reader finds plausible:
+    every member's cells scored again with value + residual (the total's with value - residual)
+    against the cell images. Returns (row, new values, loss) when one row is clearly the
+    cheapest and within the limits, else None. The row's own arithmetic is kept: the residual
+    of a constrained group already satisfies it when the total row does."""
+    gk = g_key(gcols)
+    rv = [resid.get(c, 0) for c in gcols]
+    tries = []
+    for row, sign in [(m, 1) for m in members] + [(total, -1)]:
+        sols = row.get('sol', {}).get(gk)
+        if not sols:
+            continue
+        cur = sols[0][1]
+        new = {c: (cur.get(c) or 0) + sign * d for c, d in zip(gcols, rv)}
+        if any(v < 0 for v in new.values()) or any(c not in row['cells'] for c, d in zip(gcols, rv) if d):
+            continue
+        tries.append((row, cur, new))
+    pairs = []
+    for row, cur, new in tries:
+        for c in gcols:
+            if new[c] != (cur.get(c) or 0):
+                pairs += [(row['cells'][c], cur.get(c) or 0), (row['cells'][c], new[c])]
+    if not pairs:
+        return None
+    sc = dict(zip(pairs, scorer(pairs)))
+    ranked = []
+    for row, cur, new in tries:
+        loss, worst = 0.0, 0.0
+        for c in gcols:
+            if new[c] != (cur.get(c) or 0):
+                d = sc[(row['cells'][c], cur.get(c) or 0)] - sc[(row['cells'][c], new[c])]
+                loss += d
+                worst = max(worst, d)
+        ranked.append((loss, worst, id(row), row, new))
+    ranked.sort(key=lambda t: t[0])
+    best = ranked[0]
+    if best[1] > MAX_CELL_LOSS or best[0] > MAX_FIX_LOSS:
+        return None
+    if len(ranked) > 1 and ranked[1][0] - best[0] < MARGIN:
+        return None
+    return best[3], best[4], max(0.0, best[0])
+
+
+def targeted_fix2(members, total, gcols, resid, scorer, n_uncertain=25):
+    """Two misread rows in one run: one row takes another of its own readings (its solution
+    list), and one of the run's least certain rows takes exactly what is then still missing,
+    scored against its cell images. Returns [(row, new values)], loss, or None; the same
+    limits and margin as targeted_fix apply."""
+    gk = g_key(gcols)
+    rv = tuple(resid.get(c, 0) for c in gcols)
+
+    def vec(v):
+        return tuple(v.get(c) or 0 for c in gcols)
+    rows = [m for m in members if m.get('sol', {}).get(gk)]
+    unc = sorted(rows, key=lambda m: (m['sol'][gk][0][0] - m['sol'][gk][1][0]) if len(m['sol'][gk]) > 1 else 99)
+    unc = unc[:n_uncertain]
+    trials = []
+    for m in rows:
+        sols = m['sol'][gk]
+        cur = vec(sols[0][1])
+        for lp, alt in sols[1:6]:
+            li = sols[0][0] - lp
+            if li > MAX_CELL_LOSS:
+                continue
+            d = tuple(a - b for a, b in zip(vec(alt), cur))
+            rem = tuple(a - b for a, b in zip(rv, d))
+            if not any(rem) or not any(d):
+                continue
+            for k in unc:
+                if k is m:
+                    continue
+                ck = vec(k['sol'][gk][0][1])
+                new = tuple(a + b for a, b in zip(ck, rem))
+                if any(v < 0 for v in new) or any(c not in k['cells'] for c, x in zip(gcols, rem) if x):
+                    continue
+                trials.append((li, m, alt, k, ck, new))
+    if not trials:
+        return None
+    pairs = set()
+    for li, m, alt, k, ck, new in trials:
+        for c, a, b in zip(gcols, ck, new):
+            if a != b:
+                pairs.add((k['cells'][c], a))
+                pairs.add((k['cells'][c], b))
+    pairs = sorted(pairs)
+    sc = dict(zip(pairs, scorer(pairs)))
+    ranked = []
+    for li, m, alt, k, ck, new in trials:
+        lk = 0.0
+        worst = 0.0
+        for c, a, b in zip(gcols, ck, new):
+            if a != b:
+                d = sc[(k['cells'][c], a)] - sc[(k['cells'][c], b)]
+                lk += d
+                worst = max(worst, d)
+        if worst > MAX_CELL_LOSS:
+            continue
+        ranked.append((li + lk, id(m), id(k), m, alt, k, dict(zip(gcols, new))))
+    if not ranked:
+        return None
+    ranked.sort(key=lambda t: t[0])
+    best = ranked[0]
+    rival = [t for t in ranked[1:] if {t[1], t[2]} != {best[1], best[2]}]
+    if best[0] > MAX_FIX_LOSS or (rival and rival[0][0] - best[0] < MARGIN):
+        return None
+    return [(best[3], dict(best[4])), (best[5], best[6])], max(0.0, best[0])
+
+
+def g_key(gcols):
+    return '|'.join(gcols)
+
+
+# ---------------------------------------------------------------------------------------------
+# The volume
+
+def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=None, log=print,
+                retrain=True, model_dir=None, cross=None, gazetteer=None, base_model=None):
+    """Read one volume part with pass 2. Returns (records, checks, corrections made, stats)."""
+    import numpy as np
+    import townland_census_digits as D
+    lay = P.layouts()[layout_name]
+    pages, imgs = load_grid_volume(grid_cache)
+    parishes, _ = gazetteer_names(gazetteer)
+    model_path = os.path.join(model_dir or grid_cache, 'digits.pt')
+    lp_path = os.path.join(model_dir or grid_cache, 'logits.npy')
+    if os.path.exists(lp_path) and os.path.exists(model_path):
+        lp = np.load(lp_path)
+        stats = json.load(open(os.path.join(model_dir or grid_cache, 'digits.json')))
+    else:
+        labels = bootstrap_labels(pages, v1cache, v1vol, lay) if v1cache and os.path.isdir(v1cache) else {}
+        base = D.load(base_model) if base_model and os.path.exists(base_model) else None
+        if base is not None:
+            # the layout's base reader (trained on the test counties) reads the volume first;
+            # the cells its readings confirm (row arithmetic and a printed total) teach it this
+            # volume's scan
+            lp0 = D.logits(base, imgs)
+            _, _, _, ex0 = _structure_and_solve(pages, lp0, lay, county, corrections, cross, parishes)
+            labels = {i: lab for i, lab in labels.items() if D.greedy(lp0[i]) == lab}
+            labels.update(ex0['confirmed'])
+        idx = np.array(sorted(labels))
+        log(f'  {county} {layout_name}: digit reader trained on {len(idx)} cells')
+        if len(idx) < 500 and base is not None:
+            model, acc = base, float('nan')
+        else:
+            model, acc = D.train(imgs[idx], [labels[i] for i in idx], init=base, epochs=6 if base is not None else 14)
+        lp = D.logits(model, imgs)
+        stats = {'train_cells': int(len(idx)), 'heldout_acc': acc}
+        if retrain:
+            # second round: the first round's confident readings that the first pass agrees with
+            # or that row arithmetic will confirm are added (self-training on this volume)
+            recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes)
+            conf = extra['confirmed']
+            # a first-pass label the new reader contradicts and no printed total confirms is
+            # dropped (Tesseract agreeing with itself on a misread)
+            labels = {i: lab for i, lab in labels.items() if D.greedy(lp[i]) == lab}
+            labels.update(conf)
+            idx = np.array(sorted(labels))
+            model, acc2 = D.train(imgs[idx], [labels[i] for i in idx], init=model, epochs=6)
+            lp = D.logits(model, imgs)
+            stats.update({'train_cells_round2': int(len(idx)), 'heldout_acc_round2': acc2})
+            log(f'  {county} {layout_name}: retrained on {len(idx)} cells (held-out {acc:.4f} -> {acc2:.4f})')
+        D.save(model, model_path)
+        np.save(lp_path, lp)
+        with open(os.path.join(model_dir or grid_cache, 'labels.json'), 'w') as f:
+            json.dump({str(i): lab for i, lab in labels.items()}, f)
+        with open(os.path.join(model_dir or grid_cache, 'digits.json'), 'w') as f:
+            json.dump(stats, f)
+    recs, checks, corr_made, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes)
+    stats.update(extra.get('stats', {}))
+    return recs, checks, corr_made, stats, extra
+
+
+def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=None):
+    import townland_census_digits as D
+    grouping = lay['grouping']
+    greedy = [D.greedy(x) for x in lp]
+    rows = join_labels(flatten(pages, lay, greedy))
+    for r in rows:
+        r['kind'] = kind_of(r, grouping)
+    gs, cons = groups_of(lay)
+    cons_by_total = {t: (p, t) for p, t in cons}
+    # candidates of every figure cell
+    fig_rows = [r for r in rows if r['kind'] in ('townland', 'town', 'sum', 'total')]
+    want = [i for r in fig_rows for c, i in r['cells'].items() if c not in ('area', 'val')]
+    cands = D.candidates(lp, want)
+    # cross-volume and hand corrections as candidates
+    corr = load_corr(corrections)
+    for r in fig_rows:
+        r['cand'] = {c: list(cands.get(i, [(0, 0.0)])) for c, i in r['cells'].items() if c not in ('area', 'val')}
+        for fx in corr.get(r['page'], []):
+            if r['y0'] - 4 <= fx['y'] <= r['y1'] + 4 and fx['field'] in r['cand']:
+                r['cand'][fx['field']] = [(fx['value'], 50.0)]
+                r.setdefault('hand', {})[fx['field']] = fx
+            elif r['y0'] - 4 <= fx['y'] <= r['y1'] + 4 and fx['field'] == 'kind':
+                r['kind'] = fx['value']
+        if cross:
+            for c, vals in (cross.get((r['page'], r['base'])) or {}).items():
+                if c in r['cand']:
+                    have = {v for v, _ in r['cand'][c]}
+                    for v in vals:
+                        if v not in have:
+                            r.setdefault('xneed', []).append((c, v))
+    # score cross-volume proposals
+    pairs = [(r['cells'][c], v) for r in fig_rows for c, v in r.get('xneed', [])]
+    if pairs:
+        sc = D.score(lp, pairs)
+        k = 0
+        for r in fig_rows:
+            for c, v in r.get('xneed', []):
+                if sc[k] > -40:
+                    r['cand'][c].append((v, float(sc[k]) + CROSS_BONUS))
+                    r['cand'][c].sort(key=lambda t: -t[1])
+                k += 1
+    # each group's solutions; forced values scored in one batch
+    need = []
+    pend = []
+    for r in fig_rows:
+        for g in gs:
+            if not all(c in r['cand'] for c in g):
+                if len(g) == 1:
+                    continue
+            ns = set()
+            if len(g) == 1:
+                found = None
+            else:
+                found = solve_group(r['cand'], g, g[-1], ns)
+            ns = {(c, v) for c, v in ns if c in r['cells']}
+            pend.append((r, g, found, ns))
+            for c, v in ns:
+                need.append((r['cells'][c], v))
+    need = sorted(set(need))
+    scored_raw = D.score(lp, need) if need else []
+    scored = dict(zip(need, (float(x) for x in scored_raw)))
+    for r, g, found, ns in pend:
+        r.setdefault('sol', {})
+        if found is None:
+            c = g[0]
+            r['sol'][g_key(g)] = [(lp_, {c: v}) for v, lp_ in (r['cand'].get(c) or [(0, 0.0)])[:8]]
+        else:
+            loc = {(c, v): scored[(r['cells'][c], v)] for c, v in ns}
+            sols = finish_group(found, g, loc)
+            r['sol'][g_key(g)] = sols or [(-1e4, {c: (r['cand'].get(c) or [(0, 0)])[0][0] for c in g})]
+    # structure and checks
+    checks, corr_made = [], []
+    recs = structure(rows, lay, county, gs, checks, corr_made, parishes,
+                     scorer=lambda pairs: [float(x) for x in D.score(lp, pairs)])
+    # rows confirmed (for retraining): arithmetic holds with every cell within 1 nat of its best,
+    # in a run that met its total
+    confirmed = {}
+    for r in fig_rows:
+        # a constraint group whose best readings already add up, with some figure in it
+        for p_, t_ in cons:
+            cs = list(p_) + [t_]
+            cc = r.get('cand') or {}
+            if all(cc.get(c) for c in cs) and sum(cc[c][0][0] for c in p_) == cc[t_][0][0] and cc[t_][0][0] > 0:
+                for c in cs:
+                    if c in r['cells']:
+                        confirmed[r['cells'][c]] = D.value_str(cc[c][0][0])
+        if r.get('seg') != 'ok':
+            continue
+        for g in gs:
+            sols = r['sol'].get(g_key(g))
+            if not sols:
+                continue
+            for c, v in sols[0][1].items():
+                if c in r['cells']:
+                    confirmed[r['cells'][c]] = D.value_str(v)
+    trace = [{'page': r['page'], 'y': r['base'], 'kind': r['kind'], 'label': r['label'], 'ruled': r['ruled'],
+              'v': values_of(r) if 'sol' in r else None, 'seg': r.get('seg')} for r in rows]
+    return recs, checks, corr_made, {'confirmed': confirmed, 'rows': trace}
+
+
+def load_corr(path):
+    out = defaultdict(list)
+    for c in P.load_corrections(path):
+        out[c['page']].append(c)
+    return out
+
+
+def gazetteer_names(gaz_csv):
+    """(parishes, baronies) named in the county's gazetteer (gazetteer/<County>.csv)."""
+    ps, bs = set(), set()
+    if gaz_csv and os.path.exists(gaz_csv):
+        with open(gaz_csv, encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                if r.get('parish'):
+                    ps.add(r['parish'])
+                if r.get('barony'):
+                    bs.add(r['barony'])
+    return sorted(ps), sorted(bs)
+
+
+def snap(name, names, floor=0.0):
+    """(closest known name, similarity) or (name, 0)."""
+    if not name or not names:
+        return name, 0.0
+    best = max(names, key=lambda n: L.name_similarity(name, n))
+    sim = L.name_similarity(name, best)
+    return (best, sim) if sim >= floor else (name, sim)
+
+
+def parish_core(lab):
+    t = re.sub(r'(?i)[—–-]\s*con\w*\.?|\bcon\.?$|\bcon\b|\bpt\.?\s*of\b|\bpart\s+of\b|\bPARISH\b|\bPAR\.|\bP\s*[.,:;]+|\bP$|[:;]', ' ', lab)
+    return P.tidy(t)
+
+
+def values_of(r):
+    v = {}
+    for sols in (r.get('sol') or {}).values():
+        if sols:
+            v.update(sols[0][1])
+    return v
+
+
+def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=None):
+    """Context (barony/parish or union/district/DED) for every row, and every printed total
+    checked (and met where a clear re-reading allows). Returns the records."""
+    grouping = lay['grouping']
+    ctx = {'barony': None, 'parish': None, 'union': None, 'district': None, 'ded': None}
+    kept = []
+    count_groups = [g for g in gs if not any(c.startswith('out') for c in g)]
+
+    def do_check(level, name, members, total):
+        if not members or total is None or 'sol' not in total:
+            return
+        resid_all = {}
+        nchg = 0
+        # re-readings are kept only when the whole printed total is then met: a run that stays
+        # off in any column (a row missing or extra) would only be bent towards the wrong total
+        saved = [(r, {k: list(v) for k, v in r.get('sol', {}).items()}, list(r.get('flags', [])))
+                 for r in members + [total]]
+        n_corr0 = len(corr_made)
+        for g in count_groups:
+            gk = g_key(g)
+            if any(gk not in m.get('sol', {}) for m in members) or gk not in total['sol']:
+                continue
+            changes, loss, resid = fix_group(members, total, g)
+            if changes:
+                for i, j in changes:
+                    row = total if i == -1 else members[i]
+                    old = row['sol'][gk][0][1]
+                    new = row['sol'][gk][j][1]
+                    row['sol'][gk] = [row['sol'][gk][j]] + [s for k, s in enumerate(row['sol'][gk]) if k != j]
+                    row.setdefault('flags', []).append('fixed-by-total:' + gk)
+                    for c in g:
+                        if old.get(c) != new.get(c):
+                            corr_made.append({'page': row['page'], 'y': row['base'], 'field': c, 'old': old.get(c),
+                                              'new': new.get(c), 'reason': f'{level} total {name or ""}: '
+                                              f'the re-reading meets the printed total (cost {loss:.1f} nats)',
+                                              'label': row['label']})
+                    nchg += 1
+            if resid and scorer is not None:
+                got = targeted_fix(members, total, g, resid, scorer)
+                if got:
+                    row, new, loss = got
+                    old = row['sol'][gk][0][1]
+                    row['sol'][gk] = [(row['sol'][gk][0][0] - loss, new)] + row['sol'][gk]
+                    row.setdefault('flags', []).append('fixed-by-total:' + gk)
+                    for c in g:
+                        if old.get(c) != new.get(c):
+                            corr_made.append({'page': row['page'], 'y': row['base'], 'field': c, 'old': old.get(c),
+                                              'new': new.get(c), 'reason': f'{level} total {name or ""}: '
+                                              f'the value the total requires, read again in the cell image (cost {loss:.1f} nats)',
+                                              'label': row['label']})
+                    nchg += 1
+                    resid = {}
+                else:
+                    got2 = targeted_fix2(members, total, g, resid, scorer)
+                    if got2:
+                        changes2, loss = got2
+                        for row, new in changes2:
+                            old = row['sol'][gk][0][1]
+                            row['sol'][gk] = [(row['sol'][gk][0][0] - loss, new)] + row['sol'][gk]
+                            row.setdefault('flags', []).append('fixed-by-total:' + gk)
+                            for c in g:
+                                if old.get(c) != new.get(c):
+                                    corr_made.append({'page': row['page'], 'y': row['base'], 'field': c, 'old': old.get(c),
+                                                      'new': new.get(c), 'reason': f'{level} total {name or ""}: two '
+                                                      f're-readings together meet the printed total (cost {loss:.1f} nats)',
+                                                      'label': row['label']})
+                        nchg += 2
+                        resid = {}
+            resid_all.update(resid)
+        if resid_all and nchg:
+            for r, sol, flags in saved:
+                r['sol'], r['flags'] = sol, flags
+            del corr_made[n_corr0:]
+            nchg = 0
+            # the residual as read, before any re-reading
+            resid_all = {}
+            for g in count_groups:
+                gk = g_key(g)
+                if any(gk not in m.get('sol', {}) for m in members) or gk not in total['sol']:
+                    continue
+                cur = [sum(values_of(m).get(c) or 0 for m in members) for c in g]
+                for c, s in zip(g, cur):
+                    d = (values_of(total).get(c) or 0) - s
+                    if d:
+                        resid_all[c] = d
+        checks.append({'level': level, 'name': name, 'page': total['page'], 'y': total['base'], 'rows': len(members),
+                       'ok': not resid_all, 'off': resid_all, 'swaps': nchg})
+        for m in members:
+            if m['kind'] in ('townland', 'town'):
+                if m.get('seg') != 'off':
+                    m['seg'] = 'ok' if not resid_all else 'off'
+
+    if grouping == 'parish':
+        members, towns, subtotal = [], [], None
+        just_headed = False
+
+        def close(total=None):
+            nonlocal members, towns, subtotal
+            if total is not None:
+                if subtotal is not None:
+                    do_check('parish-total', ctx['parish'], [subtotal] + towns, total)
+                elif members or towns:
+                    do_check('parish-total', ctx['parish'], members + towns, total)
+            members, towns, subtotal = [], [], None
+
+        for r in rows:
+            k = r['kind']
+            lab = r['label']
+            if k in ('blank', 'text'):
+                continue
+            if k == 'barony':
+                if re.search(r'con\b|con\.|contin|[—–-]\s*c', lab, re.I):
+                    continue          # the barony carried over a page: its parish's rows go on
+                close()
+                ctx['barony'] = P.barony_from(lab) or P.tidy(lab)
+                continue
+            if k == 'parish':
+                core = parish_core(lab)
+                name, sim = snap(core, parishes or [])
+                marked = RE_PARISH_MARK.search(lab)
+                cont = re.search(r'con\b|con\.|contin|[—–-]\s*c', lab, re.I)
+                if parishes and sim < 0.6 and not marked:
+                    continue          # not a parish heading: a note or a stray label line
+                if sim < 0.6:
+                    name = core
+                if cont:
+                    ctx['parish'] = name     # the parish carried over a page: its rows go on
+                    continue
+                if just_headed:
+                    continue
+                lower = sum(ch.islower() for ch in lab) / max(1, sum(ch.isalpha() for ch in lab))
+                if name == ctx['parish'] and (members or towns) and sim >= 0.6 and lower > 0.6:
+                    continue          # a townland named after its parish ('Grange of X Mountain')
+                close()
+                ctx['parish'] = name
+                just_headed = True
+                continue
+            just_headed = False
+            if k == 'total' and re.search(r'baron|BARON|county|COUNTY', lab):
+                close()
+                continue
+            if k == 'sum' and not looks_like_sum(r, members, towns):
+                k = r['kind'] = 'townland'
+                r['label'] = r['label'] or '[name not read]'
+                r.setdefault('flags', []).append('name-not-read')
+            if k == 'townland':
+                if subtotal is not None and r['ruled'] < 3:
+                    # figures after a subtotal with a townland label: a town whose 'T.' was not read
+                    r['kind'] = k = 'town'
+                    r.setdefault('flags', []).append('town-by-place')
+            if (k == 'town' and subtotal is None and members and r['ruled'] < 3
+                    and not re.search(r'\bT\s*[.,]|\sT\s*$', r['label'])):
+                # 'Fort Town', 'Townparks': a townland among townlands, before the subtotal
+                r['kind'] = k = 'townland'
+            if k == 'townland':
+                members.append(r)
+            elif k == 'town':
+                towns.append(r)
+            elif k == 'sum':
+                if members and subtotal is None:
+                    do_check('parish-townlands', ctx['parish'], members, r)
+                    subtotal, members = r, []
+                elif towns or subtotal is not None:
+                    close(r)
+            elif k == 'total':
+                close(r)
+            if k in ('townland', 'town'):
+                r['ctx'] = dict(ctx)
+                kept.append(r)
+        close()
+    else:
+        members = []
+        pending = None            # the DED total, printed before its members
+        dist_total, dist_deds = None, []
+        union_total, union_dists = None, []
+        expect = None             # the level whose heading was just read: its total comes next
+        heading_name = {}
+
+        def close_ded():
+            nonlocal members, pending
+            if pending is not None and members:
+                do_check('ded', ctx['ded'], members, pending)
+            if pending is not None:
+                dist_deds.append(pending)
+            members, pending = [], None
+
+        def close_dist():
+            nonlocal dist_total, dist_deds
+            close_ded()
+            if dist_total is not None and dist_deds:
+                do_check('district', ctx['district'], dist_deds, dist_total)
+            if dist_total is not None:
+                union_dists.append(dist_total)
+            dist_total, dist_deds = None, []
+
+        def close_union():
+            nonlocal union_total, union_dists
+            close_dist()
+            if union_total is not None and union_dists:
+                do_check('union', ctx['union'], union_dists, union_total)
+            union_total, union_dists = None, []
+
+        def ded_name(lab):
+            return P.tidy(re.sub(r'^\W*\d+\s*[.,]?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$|\bTOTAL.*$', '', lab)))
+
+        for r in rows:
+            k = r['kind']
+            lab = r['label']
+            raw = r['label_raw'] or lab
+            cont = bool(re.search(r'con\b|con\.|contin|Contin|CONTIN', raw, re.I))
+            if k in ('blank', 'text') and re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', lab):
+                k = 'ded'
+            if k in ('blank', 'text'):
+                continue
+            if k in ('union', 'district', 'ded'):
+                if cont:
+                    expect = None
+                    continue
+                if k == 'union':
+                    heading_name['union'] = P.tidy(re.sub(r'(?i)union.*', '', lab))
+                elif k == 'district':
+                    heading_name['district'] = P.tidy(re.sub(r'\bD\s*\.?\s*(?:[—–-].*)?$', '', lab))
+                else:
+                    heading_name['ded'] = ded_name(lab)
+                expect = k
+                continue
+            if k == 'bp':
+                b, pa = P.barony_parish(re.sub(r'(\w)-\s+(\w)', r'\1\2', raw))
+                if b:
+                    ctx['barony'] = b
+                if pa:
+                    sn, sim = snap(pa, parishes or [])
+                    ctx['parish'] = sn if sim >= 0.6 else pa
+                continue
+            # a figures row: a total (of the level whose heading came just before, or named
+            # in its own label) or a member
+            lvl = None
+            if RE_UNION_H.search(lab):
+                lvl = 'union'
+            elif RE_DED_H.search(lab):
+                lvl = 'ded'
+            elif expect is not None:
+                lvl = expect
+            elif k == 'total' or re.search(r'TOTAL|OTAL', lab):
+                lvl = 'ded' if not re.search(r'\bD\s*\.\s*(?:TOTAL|Total)', lab) else 'district'
+            if lvl is not None:
+                if lvl == 'union':
+                    close_union()
+                    ctx.update({'union': heading_name.pop('union', None) or P.tidy(re.sub(r'(?i)union.*', '', lab)),
+                                'district': None, 'ded': None})
+                    union_total = r
+                elif lvl == 'district':
+                    close_dist()
+                    ctx.update({'district': heading_name.pop('district', None) or P.tidy(re.sub(r'\bD\s*\..*$', '', lab)),
+                                'ded': None})
+                    dist_total = r
+                else:
+                    close_ded()
+                    nm = heading_name.pop('ded', None)
+                    own = ded_name(lab)
+                    ctx['ded'] = (nm + ' ' + own).strip() if nm and own and not nm.endswith(own) and len(own) > 2 and not re.fullmatch(r'(?i)d\s*e\s*d|total', own) else (nm or own or None)
+                    pending = r
+                r['kind'] = lvl + '-total'
+                expect = None
+                continue
+            if k == 'sum':
+                k = r['kind'] = 'townland'
+                r['label'] = r['label'] or '[name not read]'
+                r.setdefault('flags', []).append('name-not-read')
+            members.append(r)
+            r['ctx'] = dict(ctx)
+            kept.append(r)
+        close_union()
+    recs = []
+    for r in kept:
+        vals = values_of(r)
+        weak = []
+        for gk, sols in r.get('sol', {}).items():
+            if len(sols) > 1 and sols[0][0] - sols[1][0] < 1.0:
+                weak.append(gk)
+        flags = list(r.get('flags', []))
+        if weak:
+            flags.append('weak:' + ','.join(weak))
+        if r.get('hand'):
+            flags.append('corrected:' + ','.join(r['hand']))
+        # row arithmetic: 'read' when the reader's own best readings already add up, 'resolved'
+        # when they add up with plausible second readings, 'failed' otherwise
+        arith = 'read'
+        for parts, total in lay['constraints']:
+            cc = r.get('cand') or {}
+            if not all(cc.get(c) for c in list(parts) + [total]):
+                continue
+            if sum(cc[p][0][0] for p in parts) != cc[total][0][0]:
+                sols = r['sol'].get(g_key(list(parts) + [total])) or []
+                tops = sum(cc[c][0][1] for c in list(parts) + [total])
+                arith = 'resolved' if sols and tops - sols[0][0] <= MAX_CELL_LOSS and arith != 'failed' else 'failed'
+        if r.get('hand'):
+            arith = 'hand' if arith != 'read' else arith
+        rec = {'county': county, 'page': r['page'], 'y': r['base'], 'kind': r['kind'], 'label': r['label'],
+               'label_alt': '', 'values': vals, 'flags': flags,
+               'row_ok': arith != 'failed', 'arith': arith,
+               'seg': r.get('seg', 'none'), 'area_raw': None}
+        rec.update(r['ctx'])
+        recs.append(rec)
+    return recs
+
+
+def looks_like_sum(r, members, towns):
+    """An unlabelled figures row is a printed sum when it has a rule over it (the volumes rule
+    every sum), or, the rule not seen, when two or more of its persons and houses columns equal
+    the sums of the rows above it; otherwise a townland whose name was not read."""
+    if r['ruled'] >= 3:
+        return True
+    rows = members or towns
+    if not rows:
+        return False
+    v = values_of(r)
+    hit = 0
+    for k, x in v.items():
+        if k[:1] in 'ph' and k[1:].isdigit() and x:
+            s = sum(values_of(m).get(k) or 0 for m in rows)
+            hit += s == x
+    return hit >= 2

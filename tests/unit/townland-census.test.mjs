@@ -100,3 +100,77 @@ print(json.dumps([norm_name('Ballygill, Middle'), norm_name('BALLYGILL MIDDLE'),
   assert.equal(out[4], 'Harryville T');
   assert.equal(out[5], 'Tullaghgarley');
 });
+
+// Pass 2 (townland_census_grid.py, townland_census_pass2.py, townland_census_digits.py,
+// townland_census_cross.py): the pure steps.
+
+test('pass 2 rows: baselines cluster across a slope; a broken glyph or two joins its row', (t) => {
+  const out = py(t, `
+from townland_census_grid import baselines, residual_slope
+# two printed rows 40 px apart, drifting 10 px over 2,000 px; a broken glyph near the first
+comps = [(x, 1000 + x // 200 - 29, 15, 29) for x in range(0, 2000, 100)]
+comps += [(x, 1040 + x // 200 - 29, 15, 29) for x in range(0, 2000, 100)]
+comps += [(905, 1010 - 24, 12, 24)]
+s = residual_slope(comps, 1000, 29.0)
+print(json.dumps([round(s, 4), [n for _, n in baselines(comps, 29.0, s, 1000)]]))`);
+  if (!out) return;
+  assert.ok(Math.abs(out[0] - 0.005) <= 0.001);
+  assert.deepEqual(out[1], [21, 20]);
+});
+
+test('pass 2 kinds: headings, sums, totals, towns and townlands from label and figures', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import kind_of
+def k(label, nfig, n, grouping='parish'):
+    return kind_of({'label': label, 'label_raw': label, 'nfig': nfig, 'n': n}, grouping)
+print(json.dumps([k('BALLYCOR P.:', 0, 0), k('Ballyeaston T.,', 12, 30), k('Total,', 13, 40), k('', 13, 40),
+                  k('Ballyalbanagh,', 13, 40), k('Upper Glenariff Mountain, East', 0, 6),
+                  k('36. AHOGHILL D.E.D.', 0, 0, 'ded'), k('(Toome, Lower, B.;', 0, 0, 'ded'),
+                  k('Ballymena Union.', 0, 0, 'ded'), k('AHOGHILL D.', 0, 0, 'ded')]))`);
+  if (!out) return;
+  assert.deepEqual(out, ['parish', 'town', 'total', 'sum', 'townland', 'townland', 'ded', 'bp', 'union', 'district']);
+});
+
+test('pass 2 totals: the cheapest re-reading that meets a printed total, only when clearly cheapest', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import fix_group
+g = ['m1851', 'f1851', 'p1851']
+def row(*sols):
+    return {'sol': {'|'.join(g): [(lp, dict(zip(g, v))) for lp, v in sols]}}
+members = [row((-0.1, (10, 12, 22)), (-6.0, (16, 12, 28))), row((-0.2, (30, 31, 61)), (-9.0, (30, 37, 67)))]
+total = row((-0.1, (46, 43, 89)))
+ch, loss, res = fix_group(members, total, g)
+met = fix_group([row((-0.1, (10, 12, 22)))], row((0, (10, 12, 22))), g)
+# two equally cheap ways: left unmet
+amb = fix_group([row((0, (10, 12, 22)), (-5, (16, 12, 28))), row((0, (10, 12, 22)), (-5, (16, 12, 28)))],
+                row((0, (26, 24, 50))), g)
+print(json.dumps([ch, round(loss, 1), res, met, amb[0], amb[2]]))`);
+  if (!out) return;
+  assert.deepEqual(out[0], [[0, 1]]);
+  assert.equal(out[1], 5.9);
+  assert.deepEqual(out[2], {});
+  assert.deepEqual(out[3], [[], 0, {}]);
+  assert.equal(out[4], null);
+  assert.deepEqual(out[5], { m1851: 6, p1851: 6 });
+});
+
+test('pass 2 digits: training labels from first-pass readings; values as digit strings', (t) => {
+  const out = py(t, `
+from townland_census_digits import label_text, value_str
+print(json.dumps([label_text('1,234'), label_text('.'), label_text('12 3'), label_text('77a'), value_str(0), value_str(406)]))`);
+  if (!out) return;
+  assert.deepEqual(out, ['1234', '', null, null, '', '406']);
+});
+
+test('pass 2 cross-reading: values another volume prints for the same townland and year', (t) => {
+  const out = py(t, `
+from townland_census_cross import compare
+v1851 = [{'kind': 'townland', 'townland_id': '7', 'page': 3, 'y': 100, 'values': {'p1851': 120, 'h1851': 20}}]
+v1891 = [{'kind': 'townland', 'townland_id': '7', 'page': 9, 'y': 500, 'values': {'p1851': 126, 'h1851': 20}}]
+props, agree = compare({'1851': v1851, '1891': v1891})
+print(json.dumps([{k: {f: sorted(v) for f, v in d.items()} for k, d in [(str(k), d) for k, d in props['1851'].items()]},
+                  agree[1851]]))`);
+  if (!out) return;
+  assert.deepEqual(out[0], { '(1, 3, 100)': { p1851: [126] } });
+  assert.deepEqual(out[1], { persons: [0, 1], houses: [1, 1] });
+});
