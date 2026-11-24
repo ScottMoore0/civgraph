@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hand-check sheets for the townland census readings (stream w23-townland-census, pass 2):
 for a random sample of townland rows of one volume, the printed row cut from the page image
-with the values read printed under each column, ten rows to a sheet, so that a person (or the
+with the values read printed under each column, fifteen rows to a sheet, so that a person (or the
 agent, viewing the PNG) can compare them figure by figure. The verdicts go to
 validation/handcheck-<County>-<year>.csv (row, field, read, printed, verdict).
 
@@ -96,8 +96,8 @@ def main():
     lay = P.layouts()[d['layout']]
     os.makedirs(a.out, exist_ok=True)
     base = os.path.splitext(os.path.basename(a.volume))[0]
-    for s in range(0, len(recs), 10):
-        sheet(recs[s:s + 10], a.grid, lay, os.path.join(a.out, f'handcheck-{base}-{s // 10 + 1}.png'), s)
+    for s in range(0, len(recs), 15):
+        sheet(recs[s:s + 15], a.grid, lay, os.path.join(a.out, f'handcheck-{base}-{s // 15 + 1}.png'), s)
     with open(os.path.join(a.out, f'handcheck-{base}-sample.json'), 'w', encoding='utf-8') as f:
         json.dump([{'n': i + 1, 'page': r['page'], 'y': r['y'], 'label': r['label'], 'values': r['values']}
                    for i, r in enumerate(recs)], f, indent=0)

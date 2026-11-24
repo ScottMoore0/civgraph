@@ -239,7 +239,7 @@ def flatten(pages, layout, greedy):
                     skip = len(above)
                     break
             if skip:
-                rows.extend(brows[skip:])
+                rows.extend(r for r in brows[skip:] if not yearish_row(r))
                 continue
             for i, r in enumerate(brows[:16]):
                 yearish = sum(1 for v in r['greedy'].values() if RE_YEARISH.match(v or ''))
@@ -248,8 +248,13 @@ def flatten(pages, layout, greedy):
             if skip:
                 while skip < len(brows) and not re.search(r'[A-Za-z]{3}', brows[skip]['label']):
                     skip += 1
-            rows.extend(brows[skip:])
+            rows.extend(r for r in brows[skip:] if not yearish_row(r))
     return rows
+
+
+def yearish_row(r):
+    """A column-heading line inside a block ('1891.  1901.'): two or more census years read."""
+    return sum(1 for v in r['greedy'].values() if RE_YEARISH.match(v or '')) >= 2
 
 
 def join_labels(rows):
@@ -261,7 +266,8 @@ def join_labels(rows):
     for r in rows:
         p = merged[-1] if merged else None
         if (p is not None and p['nfig'] <= 1 and p['n'] <= 2 and r['nfig'] <= 1 and r['n'] <= 2
-                and p['page'] == r['page'] and p['block'] == r['block'] and r['base'] - p['base'] < 1.7 * r['unit']
+                and p['page'] == r['page'] and p['block'] == r['block']
+                and r['base'] - p['base'] < (2.1 if re.match(r'\W*(?:[—–-]\s*)?[Cc]ontin|\W*CONTIN', r['label']) else 1.7) * r['unit']
                 and (re.search(r'(?:\bpart|\bpt\.?|,|-|\bof)\s*$', p['label']) or p['label'].count('(') > p['label'].count(')')
                      or re.match(r'\W*(?:of\b|[—–-]\s*con|con\b|[Cc]ontin|CONTIN|[a-z]|BARON|Barony)', r['label']))):
             p['label'] = (p['label'] + ' ' + r['label']).strip()
@@ -301,7 +307,7 @@ RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[
 RE_TOWN = re.compile(r'\sT\s*$|\bT\s*\.\s*[,(;:.]|\bT\s*\.\s*$|\bT\.,|\bTown\b|\bTOWN\b|\bTowns?\b(?!land)')
 RE_DED_H = re.compile(r'D\s*\.?\s*E\s*\.?\s*D\b|\bE\s*\.\s*D\s*\.|\bD\.E\.|\bD\s*E\s*D\b')
 RE_DIST_H = re.compile(r"^\W*[A-Z][A-Za-z'’ .-]{2,}\s+D\s*\.\s*(?:[—–-]\s*Con.*)?$")
-RE_UNION_H = re.compile(r'\bUnion\b|\bUNION\b')
+RE_UNION_H = re.compile(r'\bUni[o0]n?\b|\bUNI[O0]N?\b')
 RE_BP = re.compile(r'\bB\s*\.\s*;|\bP\s*\.\s*\)|\(\s*[A-Z][a-z]+.*\bB\s*\.')
 
 
@@ -310,6 +316,8 @@ def kind_of(r, grouping):
     raw = r['label_raw'] or ''
     figs = r['nfig'] >= 2 or r['n'] >= 3     # figures (or an area only: a townland with no people)
     letters = re.sub(r'[^A-Za-z]', '', lab)
+    if figs and r['nfig'] == 0 and re.search(r'[Cc]ontin|CONTIN|[Cc]on\.', lab):
+        figs = False      # a '—Continued' line beside stray marks
     if figs and r['nfig'] == 0 and letters:
         # glyphs but no counts read: a heading beside stray marks ('A. R. P.', '£ s. d.'), or a
         # townland with an area and no people
@@ -817,9 +825,15 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
         saved = [(r, {k: list(v) for k, v in r.get('sol', {}).items()}, list(r.get('flags', [])))
                  for r in members + [total]]
         n_corr0 = len(corr_made)
+        not_printed = []
         for g in count_groups:
             gk = g_key(g)
             if any(gk not in m.get('sol', {}) for m in members) or gk not in total['sol']:
+                continue
+            if not any(total['sol'][gk][0][1].get(c) for c in g) and any(values_of(m).get(c) for m in members for c in g):
+                # the total prints no figure for this year ('*': the division did not exist
+                # then, or its figure is not comparable): nothing to check it against
+                not_printed.extend(g)
                 continue
             changes, loss, resid = fix_group(members, total, g)
             if changes:
@@ -885,7 +899,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                     if d:
                         resid_all[c] = d
         checks.append({'level': level, 'name': name, 'page': total['page'], 'y': total['base'], 'rows': len(members),
-                       'ok': not resid_all, 'off': resid_all, 'swaps': nchg})
+                       'ok': not resid_all, 'off': resid_all, 'swaps': nchg, 'not_printed': not_printed})
         for m in members:
             if m['kind'] in ('townland', 'town'):
                 if m.get('seg') != 'off':
@@ -1022,7 +1036,10 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 elif k == 'district':
                     heading_name['district'] = P.tidy(re.sub(r'\bD\s*\.?\s*(?:[—–-].*)?$', '', lab))
                 else:
-                    heading_name['ded'] = ded_name(lab)
+                    nm = ded_name(lab)
+                    if len(re.sub(r'[^A-Za-z]', '', nm or '')) < 3 and expect is None and 'ded' not in heading_name:
+                        continue      # 'D.E.D.' left over from the total's own label line
+                    heading_name['ded'] = nm or heading_name.get('ded')
                 expect = k
                 continue
             if k == 'bp':
