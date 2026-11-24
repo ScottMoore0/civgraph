@@ -174,3 +174,36 @@ print(json.dumps([{k: {f: sorted(v) for f, v in d.items()} for k, d in [(str(k),
   assert.deepEqual(out[0], { '(1, 3, 100)': { p1851: [126] } });
   assert.deepEqual(out[1], { persons: [0, 1], houses: [1, 1] });
 });
+
+test('pass 2 review: column boundaries snap to printed rules beside them; frames from rule fragments', (t) => {
+  const out = py(t, `
+from townland_census_grid import snap_to_rules, loose_blocks
+xs = [400, 860, 1120, 2614, 2768, 3197]
+vr = [(x, 600, 4600) for x in (400, 860, 1120, 2635, 2800, 3215)] + [(1500, 600, 700)]
+tpl = [0, 460, 720, 900, 1100, 1300, 1500, 2214, 2368, 2797]
+frag = [(x + 300, 600 + k * 500, 900 + k * 500) for x in tpl for k in range(8)]
+lb = loose_blocks([{'top': 2500, 'bottom': 2900, 'rules': [300, 1020]}], frag, tpl, 5000)
+print(json.dumps([snap_to_rules(xs, vr, 600, 4600), snap_to_rules(xs, vr[:3], 600, 4600), [lb[0]['top'], lb[0]['bottom'], len(lb[0]['rules'])]]))`);
+  if (!out) return;
+  assert.deepEqual(out, [[400, 860, 1120, 2635, 2800, 3215], [400, 860, 1120, 2614, 2768, 3197], [600, 4400, 10]]);
+});
+
+test('pass 2 review: phantom sums, small-figure sums, names drifting off their figures', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import phantom, looks_like_sum, label_drift
+lay = {'constraints': [[['hi1891', 'hu1891', 'hb1891'], 'h1891'], [['m1891', 'f1891'], 'p1891']]}
+def row(**v):
+    return {'nfig': 3, 'n': 9, 'ruled': 0, 'sol': {'g': [(0.0, v)]}}
+stray = row(h1851=4, h1871=4)
+house = row(hu1891=1, h1891=1)
+tot = {'kind': 'total'}; tl = {'kind': 'townland'}
+a, b = row(p1891=27, h1891=5, h1851=7, h1861=6), row(p1891=9, h1891=4, h1851=4, h1861=4)
+fig = [{'base': 1000 + 50 * i} for i in range(20)]
+words = [(350, 500, 1000 + 50 * i - 13 + 20 - 1, 1000 + 50 * i - 13 + 20 + 1, 'Name') for i in range(20)]
+d = label_drift(fig, words, 29.0, 0.0, 1800.0)
+flat = label_drift(fig, [(350, 500, 1000 + 50 * i - 14, 1000 + 50 * i - 12, 'Name') for i in range(20)], 29.0, 0.0, 1800.0)
+print(json.dumps([phantom(stray, lay, (tot, None)), phantom(stray, lay, (tl, tl)), phantom(house, lay, (tot, None)),
+                  looks_like_sum(b, [a], []), round(d(1500)), flat(1500)]))`);
+  if (!out) return;
+  assert.deepEqual(out, [true, false, false, false, 20, 0]);
+});

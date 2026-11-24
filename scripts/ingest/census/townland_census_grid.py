@@ -258,6 +258,34 @@ def cell_image(grey, x0, x1, y0, y1, keep0=None, keep1=None):
     return out
 
 
+def snap_to_rules(xs, vr, top, bottom, reach=45):
+    """A column boundary the template placed where no rule was found, moved to the printed rule
+    beside it (a page printed or scanned a little wider on one side puts the last columns'
+    rules 20-40 px from where the template's single scale sets them, and cells cut there lose
+    their right-hand digits): the nearest long rule (fragments over 40% of the block's height,
+    clustered) within reach that is nearer this boundary than any other."""
+    span = max(1, bottom - top)
+    tot = {}
+    for x, y0, y1 in vr:
+        ov = min(y1, bottom) - max(y0, top)
+        if ov > 0:
+            k = next((c for c in tot if abs(c - x) <= 8), int(x))
+            tot[k] = tot.get(k, 0) + ov
+    rules = sorted(x for x, l in tot.items() if l >= 0.4 * span)
+    out = list(xs)
+    for i, x in enumerate(xs):
+        if not rules or min(abs(r - x) for r in rules) <= 6:
+            continue
+        r = min(rules, key=lambda r: abs(r - x))
+        if abs(r - x) > reach or min(abs(r - y) for j, y in enumerate(xs) if j != i) < abs(r - x):
+            continue
+        lo = out[i - 1] if i > 0 else -1e9
+        hi = xs[i + 1] if i + 1 < len(xs) else 1e9
+        if lo + 20 < r < hi - 20:
+            out[i] = int(r)
+    return out
+
+
 def loose_blocks(blocks, vr, template, H, min_matched=8):
     """Pages whose faint column rules print (or scan) broken: the frame finder sees too few long
     rules, so the template fits a wrong offset or covers a slice of the table. Every rule
@@ -315,7 +343,7 @@ def page_grid(pdf, page_no, template, name_cols=1):
     prev_bottom = 0
     for bi, blk in enumerate(blocks):
         xs, matched = O.fit_columns(blk['rules'], template) if template else (blk['rules'], 0)
-        xs = [int(x) for x in xs]
+        xs = snap_to_rules([int(x) for x in xs], vr, blk['top'], blk['bottom'])
         if xs[0] < 0 or xs[-1] > W or any(b <= a for a, b in zip(xs, xs[1:])):
             continue          # the template does not fit this block: not the townland table
         top, bottom = blk['top'], blk['bottom']

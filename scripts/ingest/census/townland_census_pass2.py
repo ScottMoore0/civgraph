@@ -257,6 +257,8 @@ def flatten(pages, layout, greedy):
             if 'h1841' in cols and re.search(
                     r'SUMMARY|UNION OF|POOR LAW UNIONS|ELECTORAL DIVISIONS|BARONIES\.', blk.get('heading', ''), re.I):
                 stopped = True
+            if re.search(r'(?i)TABLE\s+VIII\b|showing,?\s+by\s+classes|class\s+of\s+accommodation', head):
+                stopped = True    # Table VIII (houses by class) follows the townlands in 1891-1911
             if stopped:
                 continue
             ncols = len(blk['xs']) - 1
@@ -359,12 +361,24 @@ def join_labels(rows):
                     or re.fullmatch(r'\W*(?:Town\s*land|T.?land|T\W*l\w*d|,,|„|")?\W*(?:\(\w{1,2}\))?\W*', nl)))
         cont = bool(nx is not None and (re.match(r'\W*[a-z(]', nl)) and not re.match(r'\W*\(\s*[A-Z][a-z]+.*\bB\s*\.', nl))
         ends = r['label'].rstrip().endswith(('-', 'of', 'or'))
+        letters = [ch for ch in r['label'] if ch.isalpha()]
+        lower = sum(ch.islower() for ch in letters) / max(1, len(letters))
+        if (nx is not None and r['nfig'] == 0 and r['n'] <= 2 and nx['nfig'] > 0 and nx['page'] == r['page']
+                and nx['block'] == r['block'] and nx['base'] - r['base'] < 1.2 * r['unit'] and bare
+                and len(letters) >= 4 and lower > 0.5 and not re.search(r'\bPARISH\b|\bP\s*\.|Parish\b|\bB\s*\.|Barony|BARONY|Total', r['label'])):
+            # a townland's name a little above its figures ('Ballyrobert, Grange of'), the row of
+            # figures beneath it nameless: one row
+            nx['label'] = (r['label'] + ' ' + nx['label']).strip()
+            nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
+            nx['joined'] = True
+            i += 1
+            continue
         if (nx is not None and r['nfig'] == 0 and r['n'] <= 2 and nx['nfig'] > 0 and nx['page'] == r['page']
                 and nx['block'] == r['block'] and nx['base'] - r['base'] < 1.75 * r['unit']
                 and re.search(r'[A-Za-z]{3}', r['label'])
                 and not P.RE_BARONY.search(r['label']) and not re.search(r'D\.\s*E\.\s*D|Union\b|\bB\s*\.\s*;|\bD\s*\.\s*$|:\s*$', r['label']) and not RE_PARISH_MARK.search(r['label'])
                 and not re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', r['label'])
-                and (bare or cont or ends)):
+                and (bare or cont or ends or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
             nx['label'] = (r['label'].rstrip('-') + ('' if r['label'].rstrip().endswith('-') else ' ') + nx['label']).strip()
             nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
             nx['joined'] = True
@@ -377,7 +391,7 @@ def join_labels(rows):
 
 RE_TOTAL = re.compile(r'(?:^|\W)(?:T\s*o\s*t\s*a\s*[l1I]|T\s*O\s*T\s*A\s*[L1I]|Tota|TOTA)|otal\s*of|otal\b|OTAL\b|\bof\s+Parish\b|\bof\s+Barony\b'
                       r"|\b[TR]\s*[oO0]\s*[rtTnR]\s*[aA]\s*[lLIt1nN]\b")   # 'TOTAL' in small capitals: ToraL, Torat, Toran
-RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|\bPAR\b|GRANGE|Grange|\bPa[rx]\.|\bpt\.\s*of\b')
+RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|\bPAR\b|GRANGE|Grange|\bPa[rkx]\s*[.,]|\bpt\.?\s*of\b')
 RE_TOWN = re.compile(r'\sT\s*$|\bT\s*\.\s*[,(;:.]|\bT\s*\.\s*$|\bT\.,|\bTown\b|\bTOWN\b|\bTowns?\b(?!land)')
 RE_DED_H = re.compile(r'D\s*\.?\s*E\s*\.?\s*D\b|\bE\s*\.\s*D\s*\.|\bD\.E\.|\bD\s*E\s*D\b')
 RE_DIST_H = re.compile(r"^\W*[A-Z][A-Za-z'’ .-]{2,}\s+D\s*\.\s*(?:[—–-]\s*Con.*)?$")
@@ -752,10 +766,20 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
     rows = join_labels(flatten(pages, lay, greedy))
     corr = load_corr(corrections)
     rows = hand_rows(rows, corr, lay)
+    # each hand correction applies to one row: the nearest whose band holds its y
+    by_page = defaultdict(list)
+    for r in rows:
+        by_page[r['page']].append(r)
+    for pg, fxs in corr.items():
+        for fx in fxs:
+            near = [r for r in by_page.get(pg, []) if r['y0'] - 4 <= fx['y'] <= r['y1'] + 4]
+            if near:
+                tgt = min(near, key=lambda r: abs(r['base'] - fx['y']))
+                tgt.setdefault('_fx', []).append(fx)
     for r in rows:
         r['kind'] = kind_of(r, grouping) if 'fixed' not in r else 'townland'
-        for fx in corr.get(r['page'], []):
-            if fx['field'] == 'kind' and r['y0'] - 4 <= fx['y'] <= r['y1'] + 4:
+        for fx in r.get('_fx', []):
+            if fx['field'] == 'kind':
                 r['kind'] = fx['value']
                 r.setdefault('flags', []).append('kind-by-hand')
     gs, cons = groups_of(lay)
@@ -770,8 +794,8 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
             r['cand'] = {c: [(v, 50.0)] for c, v in r['fixed'].items()}
             continue
         r['cand'] = {c: list(cands.get(i, [(0, 0.0)])) for c, i in r['cells'].items() if c not in ('area', 'val')}
-        for fx in corr.get(r['page'], []):
-            if r['y0'] - 4 <= fx['y'] <= r['y1'] + 4 and fx['field'] in r['cand']:
+        for fx in r.get('_fx', []):
+            if fx['field'] in r['cand']:
                 r['cand'][fx['field']] = [(fx['value'], 50.0)]
                 r.setdefault('hand', {})[fx['field']] = fx
         if cross:
@@ -1032,6 +1056,13 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 if m.get('seg') != 'off':
                     m['seg'] = 'ok' if not resid_all else 'off'
 
+    # each row's neighbours on its page (rows with figures or a name)
+    nbr = {}
+    solid = [r for r in rows if r['kind'] not in ('blank',)]
+    for i, r in enumerate(solid):
+        a = solid[i - 1] if i > 0 and solid[i - 1]['page'] == r['page'] else None
+        b = solid[i + 1] if i + 1 < len(solid) and solid[i + 1]['page'] == r['page'] else None
+        nbr[id(r)] = (a, b)
     if grouping == 'parish':
         members, towns, subtotal = [], [], None
         just_headed = False
@@ -1075,8 +1106,12 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 name, sim = snap(core, parishes or [])
                 marked = RE_PARISH_MARK.search(lab)
                 cont = RE_CONT.search(lab)
-                if parishes and sim < 0.6 and not marked:
-                    continue          # not a parish heading: a note or a stray label line
+                if parishes and sim < 0.6 and not marked and not (subtotal is not None and not towns and not members
+                                                                  and not re.search(r'Town|TOWN', lab)):
+                    continue          # not a parish heading: a note or a stray label line (but a
+                    #                   line just after a sum is the next parish's heading misread)
+                if not marked and re.search(r'(?:,\s*or|\bor|-)\s*$', lab):
+                    continue          # the first line of a townland's two names ('Magheraboy, or')
                 if sim < 0.6:
                     name = core
                 last = (members or towns or [None])[-1]
@@ -1103,7 +1138,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             if k == 'total' and re.search(r'baron|county', lab, re.I):
                 close()
                 continue
-            if k == 'sum' and not r.get('fixed') and phantom(r, lay):
+            if k == 'sum' and not r.get('fixed') and phantom(r, lay, nbr.get(id(r))):
                 continue          # stray marks under a total's rule or at the page foot, no printed sum
             if k == 'sum' and not looks_like_sum(r, members, towns):
                 k = r['kind'] = 'townland'
@@ -1111,7 +1146,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 r.setdefault('flags', []).append('name-not-read')
             if k == 'townland':
                 if subtotal is not None and r['ruled'] < 3:
-                    if len(towns) < 6 and not re.search(r'Town\s*-?\s*land', r['label_raw'] or ''):
+                    if len(towns) < 10 and not re.search(r'Town\s*-?\s*land', r['label_raw'] or ''):
                         # figures after a subtotal with a name: a town whose 'T.' was not read
                         r['kind'] = k = 'town'
                         r.setdefault('flags', []).append('town-by-place')
@@ -1172,6 +1207,16 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
 
         def ded_name(lab):
             return P.tidy(re.sub(r'^\W*\d+\s*[.,]?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$|\bTOTAL.*$', '', lab)))
+
+        # 'Lisnaskea Union' / '—Continued' read as two lines: the heading takes the 'Continued'
+        for a, b in zip(rows, rows[1:]):
+            if (a['kind'] in ('union', 'district', 'ded', 'text') and a['page'] == b['page']
+                    and b['base'] - a['base'] < 3.2 * a['unit'] and b['nfig'] == 0
+                    and re.fullmatch(r'\W*(?:[—–-]\s*)?(?:[Cc][oa]n\w*|CONTIN\w*|\w{0,2}ontinu\w*)\W*',
+                                     re.sub(r'(?i)\(?\s*part\s+of\s*\)?', '', b['label'] or ''))):
+                a['label'] += ' Continued'
+                a['label_raw'] = (a['label_raw'] or '') + ' Continued'
+                b['kind'] = 'blank'
 
         for r in rows:
             k = r['kind']
@@ -1351,12 +1396,18 @@ def rebalance(runs, count_groups, kept):
                 break
 
 
-def phantom(r, lay):
+def phantom(r, lay, around=None):
     """An unlabelled figures row that is no printed row at all (stray marks under a total's
-    rule, at the page foot): two figures or fewer, and none of them a total its own parts
-    make up (an uninhabited house of a nameless townland: 1 = 0 + 1 + 0, is kept)."""
+    rule, at the page foot or head): two figures or fewer, none of them a total its own parts
+    make up (an uninhabited house of a nameless townland: 1 = 0 + 1 + 0, is kept), and it
+    stands under a sum or total or at the page's edge (a townland's row split in two by the
+    grid, 'White Park  1 . . .', is kept). around: (row before, row after) on the page."""
     if r['nfig'] <= 2 and r['n'] <= 4:
         return True
+    prev, nxt = around or (None, None)
+    edge = prev is None or nxt is None or prev['kind'] in ('sum', 'total') or prev['kind'].endswith('-total')
+    if not edge:
+        return False
     v = values_of(r)
     if sum(1 for c, x in v.items() if x and not c.startswith('out')) > 2:
         return False
@@ -1382,4 +1433,4 @@ def looks_like_sum(r, members, towns):
             near += abs(s - x) <= max(2, 0.02 * x) and max(s, x) >= 20
     if len(rows) == 1:
         return hit >= 4      # a sum of one row repeats it exactly
-    return hit >= 2 or near >= 3
+    return hit >= 2 or (near >= 5 and len(rows) >= 3)
