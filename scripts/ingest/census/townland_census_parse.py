@@ -36,10 +36,10 @@ def layouts():
 
 RE_BARONY = re.compile(r'\bBARONY\b|\bBARONY\s*[—-]', re.I)
 RE_PARISH = re.compile(r'(?:\bP\s*\.\s*[,:;—-]|\bP\.?\s*(?:pt|part)\b|\bPARISH\b|\bP\.\s*$|\bPar\.,?\s*(?:pt|:))', re.I)
-RE_TOTAL = re.compile(r'(?:^|\W)(?:Total|TOTAL|Totals)\b')
+RE_TOTAL = re.compile(r'(?:^|\W)(?:Tota[l1]|TOTA[L1])')
 RE_TOWN = re.compile(r'T\s*\.\s*[,(]|\bT\.\s*$|[a-z]T\s*$|\bTown\b|\bTOWN\b')
 RE_UNION = re.compile(r'\bUnion\b', re.I)
-RE_DED = re.compile(r'D\s*\.\s*E\s*\.\s*D|\bD\.E\.D\b|\bE\.\s*D\.\s*$', re.I)
+RE_DED = re.compile(r'\bD\s*\.?\s*E\s*\.?\s*D\b|\bE\.\s*D\.\s*$')
 RE_DISP = re.compile(r'^[A-Z][A-Z\s\'.,-]+\bD\s*\.?\s*(?:[—-]\s*Con.*)?$')
 RE_ITALIC_BP = re.compile(r'\(([^()]*\bB\s*\.[^()]*)\)|\(([^()]*\bP\s*\.)\s*\)')
 
@@ -69,7 +69,7 @@ def row_kind(label, has_numbers, grouping, raw=''):
             return 'ded'
         if RE_UNION.search(t) and not has_numbers:
             return 'union'
-        if RE_ITALIC_BP.search(t) or (t.startswith('(') and re.search(r'\b[BP]\s*\.', t)):
+        if not has_numbers and any(barony_parish(raw or t)):
             return 'bp'
         if not has_numbers and RE_DISP.match(t.upper() if t.isupper() else t):
             return 'district'
@@ -97,6 +97,20 @@ def barony_from(text):
     if m:
         return tidy(m.group(1))
     return None
+
+
+def barony_parish(text):
+    """Barony and parish from an italic line of the 1901 and 1911 tables, '(Toome, Lower, B.;
+    Ahoghill P.)', which may be split over two lines. Either may be None."""
+    t = re.sub(r'[()]', ' ', text or '')
+    b = p = None
+    m = re.search(r"([A-Za-z][A-Za-z ,'.-]*?)\s*,?\s*\bB\s*\.", t)
+    if m:
+        b = tidy(m.group(1))
+    m = re.search(r"(?:;|^|\bB\s*\.\s*;?)\s*([A-Za-z][A-Za-z '.-]*?)\s*\bP\s*\.", t)
+    if m:
+        p = tidy(m.group(1))
+    return b, p
 
 
 def parish_from(label):
@@ -161,8 +175,36 @@ def iter_rows(pages):
     for meta, _ in pages:
         for bi, blk in enumerate(meta.get('blocks', [])):
             yield meta['page'], bi, blk, None
-            for row in blk['rows'][header_rows(blk):]:
+            for row in merge_fragments(blk['rows'][header_rows(blk):], meta.get('unit') or 30.0):
                 yield meta['page'], bi, blk, row
+
+
+def merge_fragments(rows, unit):
+    """A printed row read as two (its words a little above and below each other) is one row:
+    rows closer than 0.8 glyph heights are merged, cell by cell; where both have a reading of
+    a cell, the row holding more of the cell's digits keeps it."""
+    out = []
+    for row in rows:
+        if out:
+            p = out[-1]
+            if ((row['y0'] + row['y1']) - (p['y0'] + p['y1'])) / 2 < unit * 0.8:
+                cells = {k: dict(v) for k, v in p['cells'].items()}
+                for c, cell in row['cells'].items():
+                    have = cells.get(c)
+                    if not have:
+                        cells[c] = dict(cell)
+                        continue
+                    nd = lambda x: sum(ch.isdigit() for ch in ' '.join(str(x.get(k, '')) for k in ('h', 'f', 'gr')))
+                    if nd(cell) > nd(have):
+                        cells[c] = dict(cell)
+                    elif c == '0':
+                        for k in ('h', 'f'):
+                            if cell.get(k):
+                                have[k] = (have.get(k, '') + ' ' + cell[k]).strip()
+                out[-1] = {'y0': p['y0'], 'y1': row['y1'], 'cells': cells}
+                continue
+        out.append(row)
+    return out
 
 
 def cell_readings(cell):
@@ -197,6 +239,23 @@ def load_corrections(path):
     return out
 
 
+def townland_pages(pages):
+    """Pages of a 1891-1911 volume that hold Table VII: at least three labels on the page say
+    'Townland' or carry the ditto marks that stand for it (the tables before it list unions,
+    districts and divisions, ruled alike)."""
+    out = set()
+    for meta, _ in pages:
+        n = u = 0
+        for blk in meta.get('blocks', []):
+            for row in blk['rows']:
+                t = ' '.join((row['cells'].get('0') or {}).get(k, '') for k in ('f', 'h'))
+                n += bool(re.search(r'Town\s*l|Towntu|Townd', t))
+                u += bool(re.search(r'District|Union|UNION|D\.\s*E\.\s*D|Division', t))
+        if n >= 3 or (n >= 1 and u < 3):
+            out.add(meta['page'])
+    return out
+
+
 def parse_volume(pages, layout, corrections=()):
     cols = layout['cols']
     cons = [(tuple(p), t) for p, t in layout['constraints']]
@@ -207,10 +266,24 @@ def parse_volume(pages, layout, corrections=()):
     for c in corrections:
         corr.setdefault(c['page'], []).append(c)
     entries = []
+    stopped = False
+    # 1891-1911: only Table VII (the tables before it share its ruling); 1851: all but the last
+    started = 'h1841' in cols
+    tl_pages = townland_pages(pages) if not started else set()
     for page, bi, blk, row in iter_rows(pages):
         if row is None:
+            head = blk.get('heading', '')
+            if not started and page in tl_pages:
+                started = True
+            if started and 'h1841' not in cols and page not in tl_pages and page > max(tl_pages or [0]):
+                stopped = True
+            # the 1851 volumes end with a table of unions and electoral divisions: not townlands
+            if grouping == 'parish' and 'h1841' in cols and re.search(r'UNION OF|POOR LAW UNIONS|ELECTORAL DIVISIONS', head, re.I):
+                stopped = True
             entries.append({'kind': 'block', 'page': page, 'block': bi, 'heading': blk.get('heading', ''),
                             'header': blk.get('header', ''), 'ncols': len(blk['xs']) - 1})
+            continue
+        if stopped or not started:
             continue
         if len(blk['xs']) - 1 not in (len(cols), len(cols) - 1):
             entries.append({'kind': 'badblock', 'page': page, 'y': row['y0'], 'ncols': len(blk['xs']) - 1})
@@ -241,6 +314,7 @@ def parse_volume(pages, layout, corrections=()):
             if fld in cands:
                 cands[fld] = {} if c['value'] is None else {c['value']: 50}
         rawlab = (cells.get('0') or {}).get('f') or (cells.get('0') or {}).get('h') or ''
+        e['label_raw'] = rawlab
         e['kind'] = fixes['kind']['value'] if 'kind' in fixes else row_kind(label, has_numbers, grouping, rawlab)
         if e['kind'] in ('townland', 'town', 'sum', 'total'):
             sols = L.solve_row({k: cands.get(k, {}) for k in cfields}, cons)
@@ -277,6 +351,8 @@ def parse_volume(pages, layout, corrections=()):
                     flags.append('readings-differ:' + k)
                     e.setdefault('weak', []).append(k)
                     e.setdefault('alts_free', {})[k] = sorted(x for x in cc if cc[x] > 0)
+                else:   # an agreed reading may still be wrong: its confusable variants
+                    e.setdefault('alts_free', {})[k] = sorted(x for x in cc if cc[x] >= -0.5)
             for fld, c in fixes.items():
                 if fld in nfields:
                     vals[fld] = c['value']
@@ -284,7 +360,34 @@ def parse_volume(pages, layout, corrections=()):
             e['values'] = vals
             e['flags'] = flags
         entries.append(e)
-    return entries
+    return join_split_labels(entries, grouping)
+
+
+def join_split_labels(entries, grouping):
+    """A label read on a line of its own beside a row of counts with no label (the words and
+    the numbers fell into neighbouring rows) is joined to that row. Headings are left alone:
+    a parish (with 'P.' or 'PARISH'), barony, union, district, DED or italic line."""
+    def is_heading(e):
+        raw = e.get('label_raw') or e.get('label') or ''
+        return bool(RE_PARISH.search(raw) or re.search(r'\bP\s*[.,]\s*[,:;)]|\bP\.?\s*$|BARONY|Union|D\.\s*E|\bB\s*\.', raw))
+    out = []
+    i = 0
+    while i < len(entries):
+        e = entries[i]
+        nxt = entries[i + 1] if i + 1 < len(entries) else None
+        bare = nxt is not None and (nxt.get('kind') == 'sum' or (
+            nxt.get('kind') in ('townland', 'town') and re.fullmatch(r'\W*(?:Town\s*land|Townland|,,|„)?\W*', nxt.get('label', '') or '')))
+        if (e.get('kind') in ('parish', 'text') and not is_heading(e) and nxt is not None
+                and bare and nxt.get('page') == e.get('page')
+                and 0 < nxt.get('y', 0) - e.get('y', 0) < 90 and re.search(r'[A-Za-z]{3}', e.get('label', ''))):
+            nxt['label'], nxt['label_alt'], nxt['label_raw'] = e['label'], e.get('label_alt', ''), e.get('label_raw', '')
+            nxt['kind'] = row_kind(e['label'], True, grouping, e.get('label_raw', ''))
+            nxt.setdefault('flags', []).append('label-joined')
+            i += 1
+            continue
+        out.append(e)
+        i += 1
+    return out
 
 
 # ---------------------------------------------------------------------------------------------
@@ -308,11 +411,13 @@ def structure(entries, layout, county):
     """Assign barony/parish (or union/district/DED) context to every row and check runs of
     townlands against printed totals. Returns (records, checks)."""
     grouping = layout['grouping']
-    cols = [c for c in layout['cols'][1:] if c not in ('area', 'val')]
+    # the series' counts only: area, valuation and out-offices are not extracted
+    cols = [c for c in layout['cols'][1:] if c not in ('area', 'val') and not c.startswith('out')]
     cfields = sorted({c for p, t in layout['constraints'] for c in list(p) + [t]})
     ctx = {'barony': None, 'parish': None, 'union': None, 'district': None, 'ded': None}
     records, checks, kept = [], [], []
     just_headed = False
+    expect_total = False
     members, towns, subtotal = [], [], None
     pending_total = None          # ded grouping: (level, entry) printed before its members
     district_total, district_deds = None, []
@@ -347,15 +452,14 @@ def structure(entries, layout, county):
             for c, diff in list(resid.items()):
                 if c in cfields:
                     continue
-                for r in rows:
-                    for alt in (r.get('alts_free') or {}).get(c, []):
-                        if alt - (r['values'].get(c) or 0) == diff:
-                            r['values'][c] = alt
-                            r['flags'] = r.get('flags', []) + ['fixed-by-total:' + c]
-                            resid.pop(c)
-                            break
-                    if c not in resid:
-                        break
+                vals_c = [r['values'].get(c) for r in rows]
+                alts_c = [(r.get('alts_free') or {}).get(c, []) for r in rows]
+                fix = L.fix_column(vals_c, alts_c, diff)
+                if fix:
+                    for i, v in fix.items():
+                        rows[i]['values'][c] = v
+                        rows[i]['flags'] = rows[i].get('flags', []) + ['fixed-by-total:' + c]
+                    resid.pop(c)
         checks.append({'level': level, 'name': name, 'page': where['page'], 'y': where['y'],
                        'rows': len(rows), 'ok': not resid, 'off': resid,
                        'swaps': len(swaps)})
@@ -433,28 +537,40 @@ def structure(entries, layout, county):
                 close_ded()
                 ctx['union'] = tidy(re.sub(r'(?i)union.*', '', lab))
                 continue
+            cont = bool(re.search(r'con\b|con\.|contin', e.get('label_raw') or lab, re.I))
             if k == 'district':
+                if cont and ctx['district']:
+                    continue
                 close_ded()
                 ctx['district'] = tidy(re.sub(r'\bD\s*\.?.*$', '', lab))
                 pending_total = None
                 seg_name = 'district'
+                expect_total = True
                 continue
             if k == 'ded':
+                if cont and ctx['ded']:
+                    continue   # the same DED carried over a page
                 close_ded()
-                ctx['ded'] = tidy(re.sub(r'^\W*\d+\s*\.?', '', re.sub(r'D\s*\.\s*E\s*\.\s*D.*$', '', lab)))
+                ctx['ded'] = tidy(re.sub(r'^\W*\d+\s*\.?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$', '', lab)))
                 seg_name = 'ded'
+                expect_total = True
                 if e.get('values') and any(e['values'].values()):
+                    pending_total = e
+                    expect_total = False
+                continue
+            if expect_total and k in ('townland', 'town', 'sum', 'total'):
+                # the row printed under a district or DED heading is its total ('TOTAL' in
+                # small capitals reads badly)
+                expect_total = False
+                if seg_name == 'ded':
                     pending_total = e
                 continue
             if k == 'bp':
-                m = re.search(r'\(?\s*([^;()]*?)\s*,?\s*B\s*\.\s*;?\s*([^()]*?)\s*P\s*\.\s*\)?', lab)
-                if m:
-                    ctx['barony'] = tidy(m.group(1))
-                    ctx['parish'] = tidy(m.group(2))
-                else:
-                    m = re.search(r'\(?\s*([^()]*?)\s*P\s*\.\s*\)?', lab)
-                    if m:
-                        ctx['parish'] = tidy(m.group(1))
+                b, pa = barony_parish(e.get('label_raw') or lab)
+                if b:
+                    ctx['barony'] = b
+                if pa:
+                    ctx['parish'] = pa
                 continue
             if k == 'total':
                 if seg_name == 'ded':

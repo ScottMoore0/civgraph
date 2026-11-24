@@ -55,7 +55,10 @@ def find_pages(pdf, year, out, county, part, jobs):
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
             return json.load(f)['pages']
-    res, hits = TP.table_pages(pdf, NCOLS[year], jobs)
+    if year == '1851':
+        res, hits = TP.table_pages(pdf, NCOLS[year], jobs)
+    else:   # Table VII prints 'Townland' on most pages; the tables before it are ruled alike
+        res, hits = [], TP.word_pages(pdf, r'Town\s*l|Townd|Towul', 2)
     # the townland table is the longest run of table pages; keep runs within 3 pages of it
     runs = TP.runs(hits)
     pages = []
@@ -63,7 +66,7 @@ def find_pages(pdf, year, out, county, part, jobs):
         best = max(runs, key=lambda r: r[1] - r[0])
         lo, hi = best
         for a, b in runs:
-            if b >= lo - 3 and a <= hi + 3:
+            if b >= lo - 5 and a <= hi + 5:
                 lo, hi = min(lo, a), max(hi, b)
         pages = list(range(lo, hi + 1))
     os.makedirs(os.path.dirname(path), exist_ok=True)

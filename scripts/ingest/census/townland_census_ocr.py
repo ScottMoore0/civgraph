@@ -410,8 +410,6 @@ def read_rows(ink, grey, frame, unit, name_cols, passes, glyphs):
         cfg = '--psm 6' if c < name_cols else '--psm 6 ' + DIGITS
         for p in passes:
             ws = ocr_strip(strip, cfg, y0, x0, 0.5 if p == 'h' else 1.0)
-            if c < name_cols:   # a label's middle from its top: descenders push the box down
-                ws = [(w[0], w[1], round(w[5] + unit * 0.5), w[3], w[4], w[5]) for w in ws]
             words.setdefault(c, {})[p] = ws
     bands = word_bands(words, bands, unit, name_cols)
     rows = []
@@ -474,10 +472,10 @@ def word_bands(words, ink_bands, unit, name_cols=1):
                     num.append(w[2])
                 elif c < name_cols and sum(ch.isalpha() for ch in w[3]) >= 2:
                     lab.append(w[2])
-    cl = [c for c in _clusters(num, unit * 0.35, unit * 0.8) if len(c) >= 2]
+    cl = [c for c in _clusters(num, unit * 0.35, unit * 1.1) if len(c) >= 2]
     cents = [sorted(c)[len(c) // 2] for c in cl]
-    lone = [y for y in lab if not any(abs(y - c) <= unit * 0.6 for c in cents)]
-    cents += [sorted(c)[len(c) // 2] for c in _clusters(lone, unit * 0.35, unit * 0.8)]
+    lone = [y for y in lab if not any(abs(y - c) <= unit * 0.8 for c in cents)]
+    cents += [sorted(c)[len(c) // 2] for c in _clusters(lone, unit * 0.35, unit * 0.8) if len(c) >= 2]
     cents.sort()
     bands = []
     for i, c in enumerate(cents):

@@ -37,8 +37,8 @@ def parse_count(text):
     digits = re.sub(r'[^0-9]', '', s)
     if not digits:
         return None
-    if len(digits) > 7:
-        return None
+    if len(digits) > 6:
+        return None   # no townland, town or parish prints a seven-figure count
     if len(digits) >= 5 and len(set(digits)) == 1:
         return None   # a rule or a brace read as a run of one digit
     return int(digits)
@@ -215,6 +215,35 @@ def best_value(cands):
 
 # ---------------------------------------------------------------------------------------------
 # Runs of townlands against printed totals
+
+def fix_column(values, alts, diff, max_rows=3):
+    """Make one column of a run add up: values, the chosen value per row; alts, per row, the
+    other values its readings allow; diff, printed total minus the sum. Returns
+    {row index: new value} changing as few rows as possible (at most max_rows), or None when
+    no combination fits or more than one smallest combination does."""
+    moves = []
+    for i, al in enumerate(alts):
+        for a in al:
+            d = a - (values[i] or 0)
+            if d:
+                moves.append((i, a, d))
+    for k in range(1, max_rows + 1):
+        found = []
+        for combo in itertools.combinations(moves, k):
+            if len({m[0] for m in combo}) < k:
+                continue
+            if sum(m[2] for m in combo) == diff:
+                found.append(combo)
+                if len(found) > 1:
+                    break
+        if len(found) == 1:
+            return {i: a for i, a, _ in found[0]}
+        if len(found) > 1:
+            return None
+        if len(moves) > 60 and k >= 2:
+            break
+    return None
+
 
 def sum_segment(rows, cols):
     """Column sums of rows (dicts col -> value), missing as 0."""

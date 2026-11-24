@@ -69,6 +69,23 @@ print(json.dumps([new, swaps, resid, bad[2]]))`);
   assert.deepEqual(out, [[{ p: 100 }, { p: 232 }], [[1, 0]], {}, { p: -532 }]);
 });
 
+test('one column of a run: the single smallest set of other readings that meets the total', (t) => {
+  const out = py(t, `
+from townland_census_lib import fix_column
+print(json.dumps([fix_column([10, 932, 5], [[], [232, 982], [6, 8]], -700), fix_column([10, 20], [[11], [21]], 1)]))`);
+  if (!out) return;
+  assert.deepEqual(out, [{ 1: 232 }, null]);
+});
+
+test('1901 and 1911 italic lines: barony and parish, whole or split over two lines', (t) => {
+  const out = py(t, `
+from townland_census_parse import barony_parish
+print(json.dumps([barony_parish('(Antrim, Lower, B.; Ahoghill P.)'), barony_parish('(Toome, Lower, B.;'),
+                  barony_parish('Ahoghill P.)'), barony_parish('Ballymarlagh')]))`);
+  if (!out) return;
+  assert.deepEqual(out, [['Antrim Lower', 'Ahoghill'], ['Toome Lower', null], [null, 'Ahoghill'], [null, null]]);
+});
+
 test('names: qualifiers, abbreviations and OCR noise', (t) => {
   const out = py(t, `
 from townland_census_lib import norm_name, name_similarity, clean_label

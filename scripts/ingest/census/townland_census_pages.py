@@ -44,6 +44,15 @@ def table_pages(pdf, ncols, jobs=28):
     return res, hits
 
 
+def word_pages(pdf, pattern, at_least=2):
+    """Pages whose own text layer has the pattern at least `at_least` times."""
+    import re
+    import pymupdf
+    doc = pymupdf.open(pdf)
+    rx = re.compile(pattern)
+    return [i + 1 for i in range(doc.page_count) if len(rx.findall(doc[i].get_text())) >= at_least]
+
+
 def runs(pages):
     out = []
     for p in pages:
