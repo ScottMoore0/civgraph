@@ -972,9 +972,13 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 r.setdefault('flags', []).append('name-not-read')
             if k == 'townland':
                 if subtotal is not None and r['ruled'] < 3:
-                    # figures after a subtotal with a townland label: a town whose 'T.' was not read
-                    r['kind'] = k = 'town'
-                    r.setdefault('flags', []).append('town-by-place')
+                    if len(towns) < 6 and not re.search(r'Town\s*-?\s*land', r['label_raw'] or ''):
+                        # figures after a subtotal with a name: a town whose 'T.' was not read
+                        r['kind'] = k = 'town'
+                        r.setdefault('flags', []).append('town-by-place')
+                    else:
+                        # townlands again: the run's total was not read; a new run starts
+                        close()
             if (k == 'town' and subtotal is None and members and r['ruled'] < 3
                     and not re.search(r'\bT\s*[.,]|\sT\s*$', r['label'])):
                 # 'Fort Town', 'Townparks': a townland among townlands, before the subtotal
