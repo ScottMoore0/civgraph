@@ -1,0 +1,32 @@
+{
+  "_doc": "Column layouts of the townland tables in the Census of Ireland county volumes (stream w23-townland-census). cols: the table's columns left to right as ruled; constraints: [parts, total] that every printed row satisfies; grouping: 'parish' (barony > parish > townland, totals after their members) or 'ded' (union > dispensary district > DED, totals before their members); years: the census years whose persons/houses the table prints.",
+  "1851": {
+    "cols": ["name", "area", "m1841", "f1841", "p1841", "m1851", "f1851", "p1851",
+             "hi1841", "hu1841", "hb1841", "h1841", "hi1851", "hu1851", "hb1851", "h1851", "val"],
+    "constraints": [[["m1841", "f1841"], "p1841"], [["m1851", "f1851"], "p1851"],
+                    [["hi1841", "hu1841", "hb1841"], "h1841"], [["hi1851", "hu1851", "hb1851"], "h1851"]],
+    "grouping": "parish",
+    "years": [1841, 1851]
+  },
+  "1891": {
+    "cols": ["name", "area", "h1851", "h1861", "h1871", "h1881", "h1891", "hi1891", "hu1891", "hb1891", "out1891",
+             "p1851", "p1861", "p1871", "p1881", "p1891", "m1891", "f1891", "val"],
+    "constraints": [[["hi1891", "hu1891", "hb1891"], "h1891"], [["m1891", "f1891"], "p1891"]],
+    "grouping": "parish",
+    "years": [1851, 1861, 1871, 1881, 1891]
+  },
+  "1901": {
+    "cols": ["name", "area", "h1881", "h1891", "h1901", "hi1901", "hu1901", "hb1901", "out1901",
+             "p1881", "p1891", "p1901", "m1901", "f1901", "val"],
+    "constraints": [[["hi1901", "hu1901", "hb1901"], "h1901"], [["m1901", "f1901"], "p1901"]],
+    "grouping": "ded",
+    "years": [1881, 1891, 1901]
+  },
+  "1911": {
+    "cols": ["name", "area", "h1891", "h1901", "h1911", "hi1911", "hu1911", "hb1911", "out1911",
+             "p1891", "p1901", "p1911", "m1911", "f1911", "val"],
+    "constraints": [[["hi1911", "hu1911", "hb1911"], "h1911"], [["m1911", "f1911"], "p1911"]],
+    "grouping": "ded",
+    "years": [1891, 1901, 1911]
+  }
+}
