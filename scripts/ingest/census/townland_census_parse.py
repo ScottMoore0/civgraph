@@ -234,7 +234,7 @@ def load_corrections(path):
                 continue
             v = r.get('value', '').strip()
             out.append({'page': int(r['page']), 'y': int(r['y']), 'field': r['field'].strip(),
-                        'value': None if v in ('', 'None') else (v if r['field'].strip() in ('label', 'kind') else int(v)),
+                        'value': None if v in ('', 'None') else (v if r['field'].strip() in ('label', 'kind', 'heading', 'row') else int(v)),
                         'note': r.get('note', '')})
     return out
 

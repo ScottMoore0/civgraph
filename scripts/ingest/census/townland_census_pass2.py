@@ -133,7 +133,60 @@ def load_grid_volume(cache):
     return pages, allimg
 
 
-def relabel(blk, unit):
+def label_drift(fig, words, unit, slope, xm):
+    """The name column's vertical drift against the figures (a page warped at the binding sets
+    the names up to half a row lower than their figures at the top and level at the foot): the
+    offset of each name word from the nearest row of figures, unwrapped by whole rows along the
+    page from the steadiest stretch, smoothed (running median). Returns y -> offset; 0 where the
+    names sit on their figures, as on most pages."""
+    import statistics
+    bases = sorted(r['base'] for r in fig)
+    pts = []
+    for w in words:
+        if not re.search(r'[A-Za-z]{3}', w[4]):
+            continue
+        yc = (w[2] + w[3]) / 2 - slope * ((w[0] + w[1]) / 2 - xm)
+        b = min(bases, key=lambda b: abs(b - 0.45 * unit - yc))
+        pts.append((yc, yc - (b - 0.45 * unit)))
+    if len(pts) < 12 or len(bases) < 6:
+        return lambda y: 0.0
+    pitch = statistics.median(b - a for a, b in zip(bases, bases[1:]) if b - a < 3 * unit)
+    pts.sort()
+    k = 7
+    # the steadiest window: the smallest spread of offsets
+    spreads = [(statistics.pstdev([d for _, d in pts[i:i + k]]), i) for i in range(0, len(pts) - k + 1)]
+    _, i0 = min(spreads)
+    est = statistics.median(d for _, d in pts[i0:i0 + k])
+    un = {}
+    for order in (range(i0, len(pts)), range(i0 - 1, -1, -1)):
+        e = est
+        recent = []
+        for i in order:
+            y, d = pts[i]
+            d2 = min((d + m * pitch for m in (-1, 0, 1)), key=lambda v: abs(v - e))
+            un[i] = d2
+            recent = (recent + [d2])[-k:]
+            e = statistics.median(recent)
+    sm = []
+    for i in range(len(pts)):
+        win = [un[j] for j in range(max(0, i - k // 2), min(len(pts), i + k // 2 + 1))]
+        sm.append((pts[i][0], statistics.median(win)))
+    if max(abs(d) for _, d in sm) < 0.3 * unit:
+        return lambda y: 0.0
+
+    def at(y):
+        if y <= sm[0][0]:
+            return sm[0][1]
+        if y >= sm[-1][0]:
+            return sm[-1][1]
+        for (ya, da), (yb, db) in zip(sm, sm[1:]):
+            if ya <= y <= yb:
+                return da + (db - da) * (y - ya) / max(1e-6, yb - ya)
+        return 0.0
+    return at
+
+
+def relabel(blk, unit, drift_ok=True):
     """The block's rows with their labels assigned word by word: a word belongs to the row of
     figures whose baseline its middle stands just above (dot leaders, ditto marks and
     footnote letters move a whole OCR line's box off its row); words beside no figures make
@@ -147,9 +200,12 @@ def relabel(blk, unit):
     for r in fig:
         r['_w'] = []
     loose = []
+    # (the 1901 and 1911 tables, with heading lines between most runs, are left as read)
+    drift = label_drift(fig, words, unit, slope, xm) if drift_ok else (lambda y: 0.0)
     for w in words:
         x0, x1, top, bot, text = w[:5]
         yc = (top + bot) / 2 - slope * ((x0 + x1) / 2 - xm)
+        yc -= drift(yc)
         best = min(fig, key=lambda r: abs(r['base'] - 0.45 * unit - yc))
         if abs(best['base'] - 0.45 * unit - yc) <= 0.6 * unit:
             best['_w'].append(w)
@@ -207,7 +263,7 @@ def flatten(pages, layout, greedy):
             if ncols not in (len(cols), len(cols) - 1):
                 continue
             brows = []
-            for r in relabel(blk, unit):
+            for r in relabel(blk, unit, layout.get('grouping') == 'parish'):
                 cells = {}
                 gr = {}
                 for c, cell in r['cells'].items():
@@ -226,6 +282,12 @@ def flatten(pages, layout, greedy):
             # a full-width rule just above a row of figures marks a printed sum (the lighter rules
             # the grid's own test misses)
             fr = blk.get('full_rules') or []
+            # the short rules over a sum read as a row of their own (a few marks, no figures, no
+            # name) just above it: the sum takes them
+            for a, b in zip(brows, brows[1:]):
+                if (a['ruled'] >= 3 and a['nfig'] == 0 and not re.search(r'[A-Za-z]{2}', a['label'])
+                        and b['nfig'] >= 2 and b['base'] - a['base'] < 1.5 * unit):
+                    b['ruled'] = max(b['ruled'], a['ruled'])
             prev = None
             for r in brows:
                 if r['n'] >= 3 or r['nfig'] >= 2:
@@ -233,6 +295,8 @@ def flatten(pages, layout, greedy):
                     if any(lo < y < r['base'] - 0.75 * unit for y in fr) and prev is not None:
                         r['ruled'] = max(r['ruled'], 10)
                     prev = r['base']
+                elif layout.get('grouping') == 'parish' and re.search(r'[A-Za-z]{4}', r['label']):
+                    prev = r['base']      # a heading between: the rule under a total above it is not this row's
             # column headings the frame did not cut off: the rule at their foot, when one of the
             # block's full-width rules near its top has heading words and no townland names
             # above it; else the last heading words among the first rows
@@ -313,11 +377,13 @@ def join_labels(rows):
 
 RE_TOTAL = re.compile(r'(?:^|\W)(?:T\s*o\s*t\s*a\s*[l1I]|T\s*O\s*T\s*A\s*[L1I]|Tota|TOTA)|otal\s*of|otal\b|OTAL\b|\bof\s+Parish\b|\bof\s+Barony\b'
                       r"|\b[TR]\s*[oO0]\s*[rtTnR]\s*[aA]\s*[lLIt1nN]\b")   # 'TOTAL' in small capitals: ToraL, Torat, Toran
-RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|GRANGE|Grange')
+RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|\bPAR\b|GRANGE|Grange|\bPa[rx]\.|\bpt\.\s*of\b')
 RE_TOWN = re.compile(r'\sT\s*$|\bT\s*\.\s*[,(;:.]|\bT\s*\.\s*$|\bT\.,|\bTown\b|\bTOWN\b|\bTowns?\b(?!land)')
 RE_DED_H = re.compile(r'D\s*\.?\s*E\s*\.?\s*D\b|\bE\s*\.\s*D\s*\.|\bD\.E\.|\bD\s*E\s*D\b')
 RE_DIST_H = re.compile(r"^\W*[A-Z][A-Za-z'’ .-]{2,}\s+D\s*\.\s*(?:[—–-]\s*Con.*)?$")
 RE_UNION_H = re.compile(r'\bUni[o0]n?\b|\bUNI[O0]N?\b')
+# '—continued' as printed and as misread ('eantinuct', 'coutinued', '—con.')
+RE_CONT = re.compile(r'con\b|con\.|contin|[—–-]\s*c|ntinu|tinue[dc]|ontinu', re.I)
 RE_BP = re.compile(r'\bB\s*\.\s*;|\bP\s*\.\s*\)|\(\s*[A-Z][a-z]+.*\bB\s*\.')
 
 
@@ -630,6 +696,10 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
     lp_path = os.path.join(model_dir or grid_cache, 'logits.npy')
     if os.path.exists(lp_path) and os.path.exists(model_path):
         lp = np.load(lp_path)
+        if len(lp) != len(imgs):
+            # pages gridded again since: the volume's own reader reads every cell afresh
+            lp = D.logits(D.load(model_path), imgs)
+            np.save(lp_path, lp)
         stats = json.load(open(os.path.join(model_dir or grid_cache, 'digits.json')))
     else:
         labels = bootstrap_labels(pages, v1cache, v1vol, lay) if v1cache and os.path.isdir(v1cache) else {}
@@ -680,8 +750,14 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
     grouping = lay['grouping']
     greedy = [D.greedy(x) for x in lp]
     rows = join_labels(flatten(pages, lay, greedy))
+    corr = load_corr(corrections)
+    rows = hand_rows(rows, corr, lay)
     for r in rows:
-        r['kind'] = kind_of(r, grouping)
+        r['kind'] = kind_of(r, grouping) if 'fixed' not in r else 'townland'
+        for fx in corr.get(r['page'], []):
+            if fx['field'] == 'kind' and r['y0'] - 4 <= fx['y'] <= r['y1'] + 4:
+                r['kind'] = fx['value']
+                r.setdefault('flags', []).append('kind-by-hand')
     gs, cons = groups_of(lay)
     cons_by_total = {t: (p, t) for p, t in cons}
     # candidates of every figure cell
@@ -689,15 +765,15 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
     want = [i for r in fig_rows for c, i in r['cells'].items() if c not in ('area', 'val')]
     cands = D.candidates(lp, want)
     # cross-volume and hand corrections as candidates
-    corr = load_corr(corrections)
     for r in fig_rows:
+        if 'fixed' in r:
+            r['cand'] = {c: [(v, 50.0)] for c, v in r['fixed'].items()}
+            continue
         r['cand'] = {c: list(cands.get(i, [(0, 0.0)])) for c, i in r['cells'].items() if c not in ('area', 'val')}
         for fx in corr.get(r['page'], []):
             if r['y0'] - 4 <= fx['y'] <= r['y1'] + 4 and fx['field'] in r['cand']:
                 r['cand'][fx['field']] = [(fx['value'], 50.0)]
                 r.setdefault('hand', {})[fx['field']] = fx
-            elif r['y0'] - 4 <= fx['y'] <= r['y1'] + 4 and fx['field'] == 'kind':
-                r['kind'] = fx['value']
         if cross:
             for c, vals in (cross.get((r['page'], r['base'])) or {}).items():
                 if c in r['cand']:
@@ -773,6 +849,43 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
     trace = [{'page': r['page'], 'y': r['base'], 'kind': r['kind'], 'label': r['label'], 'ruled': r['ruled'],
               'v': values_of(r) if 'sol' in r else None, 'seg': r.get('seg')} for r in rows]
     return recs, checks, corr_made, {'confirmed': confirmed, 'rows': trace}
+
+
+def hand_rows(rows, corr, lay):
+    """Hand corrections of the page structure, checked against the page image: 'label' gives a
+    row its printed label; 'heading' inserts a heading line the label reader lost (value = its
+    text); 'row' inserts a printed row the grid lost entirely (value = 'label|col=v;col=v', the
+    columns not named are 0). Inserted rows stand at (page, y) in reading order."""
+    out = list(rows)
+    count_cols = [c for c in lay['cols'] if c not in ('name', 'area', 'val')]
+    for page in sorted(corr):
+        for fx in corr[page]:
+            if fx['field'] == 'label':
+                for r in out:
+                    if r['page'] == page and r['y0'] - 4 <= fx['y'] <= r['y1'] + 4:
+                        r['label'] = r['label_raw'] = fx['value'] or ''
+                        r.setdefault('flags', []).append('label-by-hand')
+                continue
+            if fx['field'] not in ('heading', 'row'):
+                continue
+            at = next((i for i, r in enumerate(out) if (r['page'], r['base']) > (page, fx['y'])), len(out))
+            nb = out[at] if at < len(out) else out[-1]
+            lab, fixed = fx['value'] or '', None
+            if fx['field'] == 'row':
+                lab, _, spec = lab.partition('|')
+                fixed = {c: 0 for c in count_cols}
+                for kv in filter(None, spec.split(';')):
+                    k, _, v = kv.partition('=')
+                    fixed[k.strip()] = int(v)
+            new = {'page': page, 'block': nb['block'] if nb['page'] == page else -1, 'base': fx['y'],
+                   'y0': fx['y'] - 10, 'y1': fx['y'] + 10, 'label': lab.strip(), 'label_raw': lab.strip(),
+                   'label_x': -1, 'ruled': 0, 'n': 0 if fixed is None else len(fixed), 'cells': {}, 'greedy': {},
+                   'nfig': 0 if fixed is None else sum(1 for v in fixed.values() if v), 'unit': nb['unit'],
+                   'xs0': nb.get('xs0'), 'flags': ['inserted-by-hand']}
+            if fixed is not None:
+                new['fixed'] = fixed
+            out.insert(at, new)
+    return out
 
 
 def load_corr(path):
@@ -909,6 +1022,8 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                     d = (values_of(total).get(c) or 0) - s
                     if d:
                         resid_all[c] = d
+        if not [c for g in count_groups for c in g if c not in not_printed and g_key(g) in total['sol']]:
+            return            # the 'total' prints none of the figures: nothing was checked
         checks.append({'level': level, 'name': name, 'page': total['page'], 'y': total['base'], 'rows': len(members),
                        'ok': not resid_all, 'off': resid_all, 'swaps': nchg, 'not_printed': not_printed})
         runs.append((checks[-1], list(members), total))
@@ -920,6 +1035,12 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
     if grouping == 'parish':
         members, towns, subtotal = [], [], None
         just_headed = False
+        # 'LURG BARONY—continued' read as two lines ('BARONY—' / 'LURG continued'): the
+        # barony line takes the 'continued' of the line under it
+        for a, b in zip(rows, rows[1:]):
+            if (a['kind'] == 'barony' and a['page'] == b['page'] and b['base'] - a['base'] < 2.2 * a['unit']
+                    and RE_CONT.search(b['label']) and not RE_CONT.search(a['label'])):
+                a['label'] += ' continued'
 
         def close(total=None):
             nonlocal members, towns, subtotal
@@ -936,20 +1057,36 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             if k in ('blank', 'text'):
                 continue
             if k == 'barony':
-                if re.search(r'con\b|con\.|contin|[—–-]\s*c', lab, re.I):
+                if RE_CONT.search(lab):
                     continue          # the barony carried over a page: its parish's rows go on
+                bn = P.barony_from(lab) or P.tidy(lab)
+                last = (members or towns or [None])[-1]
+                if last is not None and last['page'] != r['page'] and (
+                        (ctx['barony'] and L.name_similarity(bn or '', ctx['barony']) >= 0.6)
+                        or (len(members) + len(towns) >= 3 and subtotal is None)):
+                    # the same barony at the head of the next page, 'continued' misread: a
+                    # barony ends with its parish's total, so an open run goes on
+                    continue
                 close()
-                ctx['barony'] = P.barony_from(lab) or P.tidy(lab)
+                ctx['barony'] = bn
                 continue
             if k == 'parish':
                 core = parish_core(lab)
                 name, sim = snap(core, parishes or [])
                 marked = RE_PARISH_MARK.search(lab)
-                cont = re.search(r'con\b|con\.|contin|[—–-]\s*c', lab, re.I)
+                cont = RE_CONT.search(lab)
                 if parishes and sim < 0.6 and not marked:
                     continue          # not a parish heading: a note or a stray label line
                 if sim < 0.6:
                     name = core
+                last = (members or towns or [None])[-1]
+                if not cont and last is not None and last['page'] != r['page'] and (
+                        (sim >= 0.6 and name == ctx['parish']) or (len(members) + len(towns) >= 3 and subtotal is None)):
+                    # a parish heading at the head of the next page while the run of the page
+                    # before is still open (no total yet): the same parish carried over, its
+                    # 'continued' (or its name above) not read; its rows go on. (Parts printed
+                    # without a total have one or two townlands.)
+                    cont = True
                 if cont:
                     ctx['parish'] = name     # the parish carried over a page: its rows go on
                     continue
@@ -966,6 +1103,8 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             if k == 'total' and re.search(r'baron|county', lab, re.I):
                 close()
                 continue
+            if k == 'sum' and not r.get('fixed') and phantom(r, lay):
+                continue          # stray marks under a total's rule or at the page foot, no printed sum
             if k == 'sum' and not looks_like_sum(r, members, towns):
                 k = r['kind'] = 'townland'
                 r['label'] = r['label'] or '[name not read]'
@@ -1038,7 +1177,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             k = r['kind']
             lab = r['label']
             raw = r['label_raw'] or lab
-            cont = bool(re.search(r'con\b|con\.|contin|Contin|CONTIN', raw, re.I))
+            cont = bool(re.search(r'con\b|con\.|contin|ntinu|tinue[dc]', raw, re.I))
             if k in ('blank', 'text') and re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', lab):
                 k = 'ded'
             if k in ('blank', 'text'):
@@ -1212,6 +1351,18 @@ def rebalance(runs, count_groups, kept):
                 break
 
 
+def phantom(r, lay):
+    """An unlabelled figures row that is no printed row at all (stray marks under a total's
+    rule, at the page foot): two figures or fewer, and none of them a total its own parts
+    make up (an uninhabited house of a nameless townland: 1 = 0 + 1 + 0, is kept)."""
+    if r['nfig'] <= 2 and r['n'] <= 4:
+        return True
+    v = values_of(r)
+    if sum(1 for c, x in v.items() if x and not c.startswith('out')) > 2:
+        return False
+    return not any(v.get(t) and v.get(t) == sum(v.get(c) or 0 for c in parts) for parts, t in lay['constraints'])
+
+
 def looks_like_sum(r, members, towns):
     """An unlabelled figures row is a printed sum when it has a rule over it (the volumes rule
     every sum), or, the rule not seen, when two or more of its persons and houses columns equal
@@ -1226,6 +1377,9 @@ def looks_like_sum(r, members, towns):
     for k, x in v.items():
         if k[:1] in 'ph' and k[1:].isdigit() and x:
             s = sum(values_of(m).get(k) or 0 for m in rows)
-            hit += s == x
-            near += abs(s - x) <= max(2, 0.02 * x)
+            # small figures (a townland of four houses beside one of five) prove nothing
+            hit += s == x and x >= 5
+            near += abs(s - x) <= max(2, 0.02 * x) and max(s, x) >= 20
+    if len(rows) == 1:
+        return hit >= 4      # a sum of one row repeats it exactly
     return hit >= 2 or near >= 3

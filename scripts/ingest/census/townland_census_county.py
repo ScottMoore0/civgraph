@@ -156,7 +156,7 @@ def write_checks(vols, path):
         for y, v in sorted(vols.items()):
             for c in v['checks']:
                 w.writerow([y, c.get('part', 1), c['level'], c['name'], c['page'], c['y'], c['rows'],
-                            'yes' if c['ok'] else 'no', json.dumps(c['off']) if c['off'] else '', c['swaps']])
+                            'yes' if c['ok'] else ('printing-error' if c.get('printing_error') else 'no'), json.dumps(c['off']) if c['off'] else '', c['swaps']])
 
 
 def main():

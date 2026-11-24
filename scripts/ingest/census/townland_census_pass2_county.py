@@ -99,11 +99,29 @@ def read_part(county, year, part, pdf, args, cross=None):
         r['part'] = part
         r['volume'] = year
         r['pdf'] = os.path.basename(pdf)
+    perr = printing_errors(args.out).get(key, [])
     for c in checks:
         c['part'] = part
+        if not c['ok'] and any(e['page'] == c['page'] and abs(e['y'] - c['y']) <= 6 and e['off'] == c['off'] for e in perr):
+            c['printing_error'] = True
     for m in made:
         m['part'] = part
     return recs, checks, made, stats
+
+
+def printing_errors(out):
+    """{volume key: [{page, y, off}]}: printed totals that disagree with the volume's own
+    printed rows, checked against the page image (printing-errors.csv: volume, page, y, run,
+    columns_off as JSON, evidence). A check whose residual is exactly the documented one counts
+    as met for the gate (validation writes 'printing-error')."""
+    path = os.path.join(out, 'printing-errors.csv')
+    got = {}
+    if os.path.exists(path):
+        with open(path, encoding='utf-8', newline='') as f:
+            for r in csv.DictReader(f):
+                got.setdefault(r['volume'], []).append({'page': int(r['page']), 'y': int(r['y']),
+                                                         'off': json.loads(r['columns_off'])})
+    return got
 
 
 def write_auto_corrections(out, county, year, part, made):
@@ -252,6 +270,7 @@ def summarise(county, vols, rows, agree):
         tl = [r for r in v['records'] if r['kind'] == 'townland']
         out['volumes'][y] = {
             'rows': len(fig), 'totals_checked': len(checks), 'totals_met': sum(1 for c in checks if c['ok']),
+            'totals_printing_error': sum(1 for c in checks if c.get('printing_error')),
             'by_level': lv, 'arith': ar,
             'corrections_auto': len(v.get('made', [])),
             'corrections_hand': sum(1 for r in fig for f in r.get('flags', []) if f.startswith('corrected:')),

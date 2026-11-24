@@ -75,8 +75,10 @@ def render(v1, v2, counties):
             n = sum(ar.values())
             hc = handcheck(v2, county, y)
             hct = f'{hc[0]}/{hc[1]} rows exact, {hc[2]}/{hc[3]} figures wrong' if hc else 'not done'
+            pe = v.get('totals_printing_error', 0)
             L.append(f'  {y}    {a:>3}/{b:<3} {pct(a, b):>6}    {v["totals_met"]:>3}/{v["totals_checked"]:<3} {pct(v["totals_met"], v["totals_checked"]):>6}'
-                     f'      read {pct(ar.get("read", 0), n):>6}, resolved {pct(ar.get("resolved", 0) + ar.get("hand", 0), n):>6}, failed {pct(ar.get("failed", 0), n):>6}'
+                     + (f' (+{pe} printing error{"s" if pe > 1 else ""}: {pct(v["totals_met"] + pe, v["totals_checked"])})' if pe else '')
+                     + f'      read {pct(ar.get("read", 0), n):>6}, resolved {pct(ar.get("resolved", 0) + ar.get("hand", 0), n):>6}, failed {pct(ar.get("failed", 0), n):>6}'
                      f'     {v["corrections_auto"]:>4} + {v["corrections_hand"]:<3}  {hct}')
             lv = ', '.join(f'{k} {m}/{c}' for k, (m, c) in sorted(v['by_level'].items()))
             L.append(f'          by level: {lv}')

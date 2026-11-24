@@ -258,6 +258,43 @@ def cell_image(grey, x0, x1, y0, y1, keep0=None, keep1=None):
     return out
 
 
+def loose_blocks(blocks, vr, template, H, min_matched=8):
+    """Pages whose faint column rules print (or scan) broken: the frame finder sees too few long
+    rules, so the template fits a wrong offset or covers a slice of the table. Every rule
+    fragment counts here: fragments clustered by x, the template fitted to the clusters, and
+    the table taken as the height of the fragments that fit. Used only when the blocks found
+    cover less than half of that height, or fit the template at another offset."""
+    import townland_census_ocr as O
+    if not template or not vr:
+        return blocks
+    frags = sorted((int(x), int(y0), int(y1)) for x, y0, y1 in vr if y1 - y0 >= 0.03 * H)
+    clusters = []
+    for x, y0, y1 in frags:
+        if clusters and x - clusters[-1]['x'] <= 8:
+            c = clusters[-1]
+            c['len'] += y1 - y0
+            c['y0'], c['y1'] = min(c['y0'], y0), max(c['y1'], y1)
+        else:
+            clusters.append({'x': x, 'len': y1 - y0, 'y0': y0, 'y1': y1})
+    clusters = [c for c in clusters if c['len'] >= 0.06 * H]
+    if len(clusters) < min_matched:
+        return blocks
+    xs, matched = O.fit_columns([c['x'] for c in clusters], template)
+    if matched < min_matched:
+        return blocks
+    used = [c for c in clusters if any(abs(c['x'] - x) <= 14 for x in xs)]
+    top, bottom = min(c['y0'] for c in used), max(c['y1'] for c in used)
+    if bottom - top < 0.3 * H:
+        return blocks
+    cover = sum(b['bottom'] - b['top'] for b in blocks)
+    # one block (several are a summary or another table above the townlands) fitted elsewhere
+    shifted = len(blocks) == 1 and abs(O.fit_columns(blocks[0]['rules'], template)[0][0] - xs[0]) > 40
+    if cover >= 0.5 * (bottom - top) and not shifted:
+        return blocks
+    return [{'top': int(top), 'bottom': int(bottom), 'rules': [c['x'] for c in used], 'data_top': int(top),
+             'hrules': [], 'loose': True}]
+
+
 def page_grid(pdf, page_no, template, name_cols=1):
     """The page's blocks, rows (with labels and short rules) and number cell images."""
     import numpy as np
@@ -272,7 +309,7 @@ def page_grid(pdf, page_no, template, name_cols=1):
     ink[hor > 0] = 0
     grey = a.copy()
     grey[(vert > 0) | (hor > 0)] = 255
-    blocks = O.table_blocks(vr, hr, H)
+    blocks = loose_blocks(O.table_blocks(vr, hr, H), vr, template, H)
     out_blocks, cells, keys = [], [], []
     unit = None
     prev_bottom = 0
