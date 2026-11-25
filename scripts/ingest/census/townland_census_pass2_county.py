@@ -56,9 +56,10 @@ def slug(s):
 
 
 def volume_pages(pdf, year, county, part, out, v1out, jobs):
-    """The table pages of a volume: the first pass's list, else found afresh."""
+    """The table pages of a volume: a list checked by hand against the page images (pages/ of
+    --out: pages the first pass's finder missed), else the first pass's list, else found afresh."""
     import townland_census_county as C
-    for base in (v1out, out):
+    for base in (out, v1out):
         path = os.path.join(base, 'pages', f'{slug(county)}-{year}-{part}.json')
         if os.path.exists(path):
             with open(path, encoding='utf-8') as f:
@@ -76,10 +77,22 @@ def read_part(county, year, part, pdf, args, cross=None):
     pages = volume_pages(pdf, year, county, part, args.out, args.v1_out, args.jobs)
     if not pages:
         return None
+    note = lambda m: progress(args.out, f'  {county} {year} part {part}: {m}')
+    missing = [p for p in pages if not os.path.exists(os.path.join(v2cache, f'g{p:04d}.json'))]
+    if missing and os.path.exists(os.path.join(v2cache, 'grid.done')):
+        # pages added to the volume's list since it was cut: those pages are cut now and every
+        # cell is read afresh by the volume's own reader
+        os.remove(os.path.join(v2cache, 'grid.done'))
+        note(f'pages added to the list, cut now: {missing}')
+    if without_template(v2cache) and G.layout_templates(v2cache, pdf, NCOLS[year]):
+        # gridded without a column template (no page showed every column ruled) while the
+        # layout's other volumes now give one to borrow: cut again, the old grid kept aside
+        set_aside_grid(v2cache)
+        note('cut again with a column template borrowed from the layout (old grid in old-grid/)')
     if not os.path.exists(os.path.join(v2cache, 'grid.done')):
         if os.path.exists(os.path.join(v1cache, 'template.json')) and not os.path.exists(os.path.join(v2cache, 'template.json')):
             shutil.copy(os.path.join(v1cache, 'template.json'), os.path.join(v2cache, 'template.json'))
-        res = G.grid_pages(pdf, pages, v2cache, NCOLS[year], args.jobs)
+        res = G.grid_pages(pdf, pages, v2cache, NCOLS[year], args.jobs, note=note)
         bad = {k: v for k, v in res.items() if isinstance(v, str) and v.startswith('error')}
         if bad:   # one more try, fewer at a time (memory)
             res = G.grid_pages(pdf, sorted(bad), v2cache, NCOLS[year], max(2, args.jobs // 3))
@@ -107,6 +120,27 @@ def read_part(county, year, part, pdf, args, cross=None):
     for m in made:
         m['part'] = part
     return recs, checks, made, stats
+
+
+def without_template(cache):
+    """True when the volume was gridded and its saved column template is empty."""
+    tp = os.path.join(cache, 'template.json')
+    if not (os.path.exists(os.path.join(cache, 'grid.done')) and os.path.exists(tp)):
+        return False
+    with open(tp, encoding='utf-8') as f:
+        return not json.load(f).get('template')
+
+
+def set_aside_grid(cache):
+    """Move a volume's grid, template and reader into <cache>/old-grid/ so it is cut and read
+    afresh."""
+    import glob
+    bk = os.path.join(cache, 'old-grid')
+    os.makedirs(bk, exist_ok=True)
+    names = ['grid.done', 'template.json', 'logits.npy', 'digits.pt', 'digits.json', 'labels.json']
+    for f in glob.glob(os.path.join(cache, 'g[0-9][0-9][0-9][0-9].*')) + [os.path.join(cache, n) for n in names]:
+        if os.path.exists(f):
+            shutil.move(f, os.path.join(bk, os.path.basename(f)))
 
 
 def printing_errors(out):
@@ -239,7 +273,7 @@ def train_base(year, keys, cache, out_path, epochs=10, log=print):
         # the cells this volume's own reading confirms: row arithmetic, printed totals
         _, _, _, ex = P2._structure_and_solve(pages, lp, P.layouts()[year], county, None, None)
         lab = ex['confirmed']
-        idx = np.array(sorted(i for i in lab if i < len(imgs)))
+        idx = np.array(sorted(i for i in lab if i < len(imgs)), dtype=np.int64)
         X.append(imgs[idx])
         y += [lab[i] for i in idx]
     if not X:

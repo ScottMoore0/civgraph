@@ -36,16 +36,23 @@ def tesseract_cmd():
     raise SystemExit('tesseract not found (set TESSERACT)')
 
 
+def page_scale(page):
+    """Pixels per PDF point at which a page is rendered: the scan's own resolution (x2 below
+    2,000 px wide)."""
+    widths = [im[2] for im in page.get_images()] or [int(page.rect.width * 400 / 72)]
+    scale = max(widths) / page.rect.width
+    if max(widths) < 2000:
+        scale *= 2
+    return scale
+
+
 def render(pdf, page_no):
     """Grey page image at the scan's own resolution (x2 below 2,000 px wide), and the scale."""
     import numpy as np
     import pymupdf
     doc = pymupdf.open(pdf)
     page = doc[page_no - 1]
-    widths = [im[2] for im in page.get_images()] or [int(page.rect.width * 400 / 72)]
-    scale = max(widths) / page.rect.width
-    if max(widths) < 2000:
-        scale *= 2
+    scale = page_scale(page)
     pix = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), colorspace=pymupdf.csGRAY)
     a = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.stride)[:, :pix.width].copy()
     return a, scale
@@ -179,16 +186,29 @@ def fit_columns(rules, template, tol=14):
             if not 0.97 < a_ < 1.03:
                 a_ = 1.0
             b_ = (sr - a_ * st) / n
-            pred = [a_ * t + b_ for t in template]
-            match = [min(rules, key=lambda r: abs(r - p)) for p in pred]
-            ok = [abs(r - p) <= tol for r, p in zip(match, pred)]
-            err = sum(abs(r - p) for r, p, o in zip(match, pred, ok) if o)
-            key = (sum(ok), -err)
-            if best is None or key > best[0]:
-                best = (key, [int(r) if o else int(round(p)) for r, p, o in zip(match, pred, ok)])
+            got = _fit_score(rules, template, a_, b_, tol)
+            if best is None or got[0] > best[0]:
+                best = got
+    if len(rules) >= 2 and template[-1] > template[0]:
+        # the block's outer rules on the template's: where only the borders and a few faint
+        # column rules were found, the shift-first search can lock onto a wrong offset
+        a_ = (rules[-1] - rules[0]) / (template[-1] - template[0])
+        if 0.97 < a_ < 1.03:
+            got = _fit_score(rules, template, a_, rules[0] - a_ * template[0], tol)
+            if best is None or got[0] > best[0]:
+                best = got
     if best is None:
         return list(rules), 0
     return best[1], best[0][0]
+
+
+def _fit_score(rules, template, a_, b_, tol):
+    """((matched, -error), boundaries) of the template at scale a_ and shift b_."""
+    pred = [a_ * t + b_ for t in template]
+    match = [min(rules, key=lambda r: abs(r - p)) for p in pred]
+    ok = [abs(r - p) <= tol for r, p in zip(match, pred)]
+    err = sum(abs(r - p) for r, p, o in zip(match, pred, ok) if o)
+    return (sum(ok), -err), [int(r) if o else int(round(p)) for r, p, o in zip(match, pred, ok)]
 
 
 def column_template(blocks_by_page, ncols):

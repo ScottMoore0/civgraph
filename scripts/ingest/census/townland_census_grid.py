@@ -61,6 +61,37 @@ def rule_masks(a):
     return bw, vert, hor
 
 
+DITHERED = 8000      # specks (ink components of at most 4 px) per megapixel of a dithered scan
+
+
+def speck_density(bw):
+    """Specks per megapixel in the middle of a page's binary ink: some hundreds on a clean
+    scan, over 9,000 on one whose paper tone was dithered into dots (Armagh 1891)."""
+    import cv2
+    import numpy as np
+    H, W = bw.shape
+    c = np.ascontiguousarray(bw[H // 5:4 * H // 5, W // 5:4 * W // 5])
+    if not c.size:
+        return 0.0
+    _, _, st, _ = cv2.connectedComponentsWithStats(c, connectivity=8)
+    return float((st[1:, 4] <= 4).sum()) / (c.size / 1e6)
+
+
+def despeckle(a):
+    """A dithered page with its specks cleared: a 3x3 median keeps strokes of three pixels
+    and more (figures, letters, rules) and drops the isolated dots of the paper tone."""
+    import cv2
+    return cv2.medianBlur(a, 3)
+
+
+def smooth_names(a):
+    """A dithered page for reading its names: blurred and thresholded, so the faint letters
+    stand out of the dotted tone as whole strokes (Tesseract reads them; a median leaves them
+    broken)."""
+    import cv2
+    return cv2.threshold(cv2.GaussianBlur(a, (7, 7), 0), 110, 255, cv2.THRESH_BINARY)[1]
+
+
 def short_rules(bw, xs, first_num, y0, y1):
     """{column: [y, ...]} of horizontal rules drawn inside a number column (a rule over a sum),
     at least 55% of the column's width."""
@@ -317,7 +348,10 @@ def loose_blocks(blocks, vr, template, H, min_matched=8):
     cover = sum(b['bottom'] - b['top'] for b in blocks)
     # one block (several are a summary or another table above the townlands) fitted elsewhere
     shifted = len(blocks) == 1 and abs(O.fit_columns(blocks[0]['rules'], template)[0][0] - xs[0]) > 40
-    if cover >= 0.5 * (bottom - top) and not shifted:
+    # the blocks found start well below the column rules that fit the template: the head of
+    # the table lost (Londonderry 1891 p.19: Bovevagh's end and all of Carrick parish)
+    head_lost = bool(blocks) and min(b['top'] for b in blocks) - top > 0.15 * (bottom - top)
+    if cover >= 0.5 * (bottom - top) and not shifted and not head_lost:
         return blocks
     return [{'top': int(top), 'bottom': int(bottom), 'rules': [c['x'] for c in used], 'data_top': int(top),
              'hrules': [], 'loose': True}]
@@ -332,11 +366,19 @@ def page_grid(pdf, page_no, template, name_cols=1):
     vr, hr = O.find_rules(a)
     H, W = a.shape
     bw, vert, hor = rule_masks(a)
-    ink = bw.copy()
+    if speck_density(bw) > DITHERED:
+        # a scan dithered grey all over (Armagh 1891): the specks cleared from the figures and
+        # names (the rules are found on the page as scanned)
+        grey = despeckle(a)
+        ink = (grey < 160).astype(np.uint8)
+        lab_grey = smooth_names(a)
+    else:
+        grey, ink = a.copy(), bw.copy()
+        lab_grey = grey
     ink[vert > 0] = 0
     ink[hor > 0] = 0
-    grey = a.copy()
     grey[(vert > 0) | (hor > 0)] = 255
+    lab_grey[(vert > 0) | (hor > 0)] = 255
     blocks = loose_blocks(O.table_blocks(vr, hr, H), vr, template, H)
     out_blocks, cells, keys = [], [], []
     unit = None
@@ -361,11 +403,11 @@ def page_grid(pdf, page_no, template, name_cols=1):
         srules = short_rules(bw, xs, first_num, data_top, bottom)
         heading = ''
         if top - prev_bottom > unit * 0.8:
-            heading = ' '.join(l[3] for l in ocr_lines(grey[prev_bottom:top, :], 0, prev_bottom, 6))
+            heading = ' '.join(l[3] for l in ocr_lines(lab_grey[prev_bottom:top, :], 0, prev_bottom, 6))
         prev_bottom = bottom
         # labels: the name column(s) as text lines
         lx0, lx1 = xs[0] + 3, xs[first_num] - 2
-        lines = ocr_lines(grey[data_top:bottom, lx0:lx1], lx0, data_top, 6) if lx1 - lx0 > unit else []
+        lines = ocr_lines(lab_grey[data_top:bottom, lx0:lx1], lx0, data_top, 6) if lx1 - lx0 > unit else []
         rows = []
         for b, n in bl:
             rows.append({'base': b, 'n': n, 'label': '', 'lines': [], 'kind_hint': 'figures'})
@@ -435,9 +477,57 @@ def _work(args):
     return page_no, sum(len(b['rows']) for b in meta['blocks'])
 
 
-def grid_pages(pdf, pages, cache, ncols, jobs=10, log=None):
+def borrowed_template(others, scale, ncols):
+    """A column template for a volume whose own pages show no block with all ncols columns
+    ruled (faint column rules on the scan, e.g. Wicklow 1911): the median boundary offsets, in
+    PDF points, of other volumes of the same layout ([(template px, render scale)]), at this
+    volume's render scale. None when there is none to borrow."""
+    pts = [[x / s for x in t] for t, s in others if t and s and len(t) == ncols + 1]
+    if not pts:
+        return None
+    out = []
+    for i in range(ncols + 1):
+        col = sorted(p[i] for p in pts)
+        n = len(col)
+        med = col[n // 2] if n % 2 else (col[n // 2 - 1] + col[n // 2]) / 2
+        out.append(int(round(med * scale)))
+    return out
+
+
+def book_of(pdf):
+    """The printed book a county volume was cut from: the leading catalogue number of the file
+    name ('455' for the 1911 Leinster book), '' when there is none."""
+    m = re.match(r'(\d+)[_-]', os.path.basename(pdf or ''))
+    return m.group(1) if m else ''
+
+
+def layout_templates(cache, pdf, ncols):
+    """[(template px, render scale)] of the other volumes of this volume's layout year in the
+    cache's parent folder (keys <County>-<year>-<part>), those cut from the same printed book
+    when there are any."""
+    import glob
+    year = os.path.basename(cache.rstrip('/\\')).rsplit('-', 2)[-2]
+    same, other = [], []
+    for tp in glob.glob(os.path.join(os.path.dirname(cache.rstrip('/\\')), f'*-{year}-*', 'template.json')):
+        d = os.path.dirname(tp)
+        if os.path.normcase(os.path.abspath(d)) == os.path.normcase(os.path.abspath(cache)):
+            continue
+        with open(tp, encoding='utf-8') as f:
+            t = json.load(f)
+        g = sorted(glob.glob(os.path.join(d, 'g[0-9][0-9][0-9][0-9].json')))
+        if not t.get('template') or t.get('ncols') != ncols or t.get('borrowed_from') or not g:
+            continue
+        with open(g[0], encoding='utf-8') as f:
+            s = json.load(f).get('scale')
+        (same if book_of(t.get('pdf')) == book_of(pdf) and book_of(pdf) else other).append((t['template'], s))
+    return same or other
+
+
+def grid_pages(pdf, pages, cache, ncols, jobs=10, log=None, note=None):
     """Cut every page into its grid (cached per page as g<NNNN>.json/.npz). The column template
-    is the first pass's (template.json), fitted afresh when missing."""
+    is the first pass's (template.json), fitted afresh when missing, and borrowed from the same
+    layout's other volumes (borrowed_template) when the volume's own pages give none."""
+    import pymupdf
     import townland_census_ocr as O
     os.makedirs(cache, exist_ok=True)
     tpath = os.path.join(cache, 'template.json')
@@ -448,9 +538,17 @@ def grid_pages(pdf, pages, cache, ncols, jobs=10, log=None):
         got = O.pool_run(O._frame_work, [(pdf, p) for p in pages], jobs)
         frames = [v for k, v in sorted(got.items()) if isinstance(v, dict)]
         template = O.column_template([fr['blocks'] for fr in frames], ncols)
+        meta = {'pdf': pdf, 'ncols': ncols, 'template': template,
+                'frames': {fr['page']: [len(b['rules']) - 1 for b in fr['blocks']] for fr in frames}}
+        if template is None and pages:
+            others = layout_templates(cache, pdf, ncols)
+            template = borrowed_template(others, O.page_scale(pymupdf.open(pdf)[pages[0] - 1]), ncols)
+            meta.update({'template': template, 'borrowed_from': len(others)})
+            if note:
+                note(f'no block shows all {ncols} columns ruled: column template borrowed from {len(others)} volumes of the layout'
+                    if template else f'no block shows all {ncols} columns ruled and no template to borrow')
         with open(tpath, 'w', encoding='utf-8') as f:
-            json.dump({'pdf': pdf, 'ncols': ncols, 'template': template,
-                       'frames': {fr['page']: [len(b['rules']) - 1 for b in fr['blocks']] for fr in frames}}, f)
+            json.dump(meta, f)
     return O.pool_run(_work, [(pdf, p, template, 1, cache) for p in pages], jobs, log)
 
 

@@ -257,8 +257,11 @@ def flatten(pages, layout, greedy):
             if 'h1841' in cols and re.search(
                     r'SUMMARY|UNION OF|POOR LAW UNIONS|ELECTORAL DIVISIONS|BARONIES\.', blk.get('heading', ''), re.I):
                 stopped = True
-            if re.search(r'(?i)TABLE\s+VIII\b|showing,?\s+by\s+classes|class\s+of\s+accommodation', head):
+            if (re.search(r'(?:TABLE|T[a-zA-Z]{3,4})\s*VIII\b(?!\W{0,3}(?:AREA|Area|AnEA))', head)
+                    or re.search(r'(?i)showing,?\s+by\s+c[a-z]{4,7}\b|of\s+accommodation', head)):
                 stopped = True    # Table VIII (houses by class) follows the townlands in 1891-1911
+                #                   (its heading misread: 'Taste VIII', 'by Ciasszs', 'CxLass of';
+                #                   not Table VII's own heading misread 'Taste ViII.—Area')
             if stopped:
                 continue
             ncols = len(blk['xs']) - 1
@@ -698,6 +701,18 @@ def g_key(gcols):
 # ---------------------------------------------------------------------------------------------
 # The volume
 
+MIN_TRAIN_CELLS = 500
+
+
+def training_plan(n_labels, has_base):
+    """How a volume's digit reader is made from n_labels confirmed cells: 'train' (fine-tune or
+    train from scratch), 'base' (too few cells: the layout's base reader reads the volume as it
+    is) or 'none' (no cells and no base reader: the volume cannot be read)."""
+    if n_labels >= MIN_TRAIN_CELLS or (n_labels > 0 and not has_base):
+        return 'train'
+    return 'base' if has_base else 'none'
+
+
 def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=None, log=print,
                 retrain=True, model_dir=None, cross=None, gazetteer=None, base_model=None):
     """Read one volume part with pass 2. Returns (records, checks, corrections made, stats)."""
@@ -726,14 +741,26 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
             _, _, _, ex0 = _structure_and_solve(pages, lp0, lay, county, corrections, cross, parishes)
             labels = {i: lab for i, lab in labels.items() if D.greedy(lp0[i]) == lab}
             labels.update(ex0['confirmed'])
-        idx = np.array(sorted(labels))
+        idx = np.array(sorted(labels), dtype=np.int64)
         log(f'  {county} {layout_name}: digit reader trained on {len(idx)} cells')
-        if len(idx) < 500 and base is not None:
+        plan = training_plan(len(idx), base is not None)
+        if plan == 'none':
+            raise ValueError(f'{county} {layout_name}: no confirmed cells to train a digit reader on and no base '
+                             f'reader ({len(imgs)} cells cut; is the column template right?)')
+        if plan == 'base':
             model, acc = base, float('nan')
+            log(f'  {county} {layout_name}: too few confirmed cells ({len(idx)}): the layout\'s base reader reads the volume')
         else:
             model, acc = D.train(imgs[idx], [labels[i] for i in idx], init=base, epochs=6 if base is not None else 14)
         lp = D.logits(model, imgs)
         stats = {'train_cells': int(len(idx)), 'heldout_acc': acc}
+        if retrain and plan == 'base':
+            # the base reader confirmed too little of this volume to learn its scan from
+            recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes)
+            conf = extra['confirmed']
+            if training_plan(len(conf), True) == 'base':
+                log(f'  {county} {layout_name}: not retrained ({len(conf)} confirmed cells)')
+                retrain = False
         if retrain:
             # second round: the first round's confident readings that the first pass agrees with
             # or that row arithmetic will confirm are added (self-training on this volume)
@@ -743,7 +770,7 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
             # dropped (Tesseract agreeing with itself on a misread)
             labels = {i: lab for i, lab in labels.items() if D.greedy(lp[i]) == lab}
             labels.update(conf)
-            idx = np.array(sorted(labels))
+            idx = np.array(sorted(labels), dtype=np.int64)
             model, acc2 = D.train(imgs[idx], [labels[i] for i in idx], init=model, epochs=6)
             lp = D.logits(model, imgs)
             stats.update({'train_cells_round2': int(len(idx)), 'heldout_acc_round2': acc2})
@@ -910,6 +937,30 @@ def hand_rows(rows, corr, lay):
                 new['fixed'] = fixed
             out.insert(at, new)
     return out
+
+
+RE_D_LINE = re.compile(r"^\W*[A-Z][A-Za-z'’ .,-]{2,}\s+D\s*[.,]?\s*$")
+
+
+def district_totals(rows):
+    """A registrar's district total of the 1901/1911 tables ('BELLARENA D.' over 'TOTAL'),
+    its 'D.' or its 'Total' misread so neither line is taken for what it is: the heading line
+    'BELLARENA D' read as text over a figures row labelled 'Tomr', or the figures row labelled
+    'COLERAINE D' over a text line 'Torat'. The figures row becomes a total (rows in place)."""
+    for a, b in zip(rows, rows[1:]):
+        if a['page'] != b['page'] or b['base'] - a['base'] > 3.2 * a['unit']:
+            continue
+        la, lb = (a['label'] or '').strip(), (b['label'] or '').strip()
+        figs = ('townland', 'town', 'sum')
+        if (a['kind'] == 'text' and RE_D_LINE.match(la) and b['nfig'] >= 3 and b['kind'] in figs
+                and len(lb) <= 10 and (not lb or lb[0] in 'Tt')):
+            b['label'], b['kind'] = 'TOTAL', 'total'
+            b.setdefault('flags', []).append('district-total')
+        elif (a['nfig'] >= 3 and a['kind'] in figs and RE_D_LINE.match(la) and b['nfig'] == 0
+              and len(lb) <= 12 and re.match(r'^\W*T[o0][A-Za-z]{2,4}\b', lb)):
+            a['label'], a['kind'] = la + ' TOTAL', 'total'
+            a.setdefault('flags', []).append('district-total')
+            b['kind'] = 'blank'
 
 
 def load_corr(path):
@@ -1138,9 +1189,10 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             if k == 'total' and re.search(r'baron|county', lab, re.I):
                 close()
                 continue
-            if k == 'sum' and not r.get('fixed') and phantom(r, lay, nbr.get(id(r))):
+            by_hand = 'kind-by-hand' in r.get('flags', [])
+            if k == 'sum' and not r.get('fixed') and not by_hand and phantom(r, lay, nbr.get(id(r))):
                 continue          # stray marks under a total's rule or at the page foot, no printed sum
-            if k == 'sum' and not looks_like_sum(r, members, towns):
+            if k == 'sum' and not by_hand and not looks_like_sum(r, members, towns):
                 k = r['kind'] = 'townland'
                 r['label'] = r['label'] or '[name not read]'
                 r.setdefault('flags', []).append('name-not-read')
@@ -1209,20 +1261,24 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             return P.tidy(re.sub(r'^\W*\d+\s*[.,]?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$|\bTOTAL.*$', '', lab)))
 
         # 'Lisnaskea Union' / '—Continued' read as two lines: the heading takes the 'Continued'
+        # (also read with a space inside, 'C ontinued')
         for a, b in zip(rows, rows[1:]):
             if (a['kind'] in ('union', 'district', 'ded', 'text') and a['page'] == b['page']
                     and b['base'] - a['base'] < 3.2 * a['unit'] and b['nfig'] == 0
                     and re.fullmatch(r'\W*(?:[—–-]\s*)?(?:[Cc][oa]n\w*|CONTIN\w*|\w{0,2}ontinu\w*)\W*',
-                                     re.sub(r'(?i)\(?\s*part\s+of\s*\)?', '', b['label'] or ''))):
+                                     re.sub(r'\s+', '', re.sub(r'(?i)\(?\s*part\s+of\s*\)?', '', b['label'] or '')))):
                 a['label'] += ' Continued'
                 a['label_raw'] = (a['label_raw'] or '') + ' Continued'
                 b['kind'] = 'blank'
+        district_totals(rows)
 
         for r in rows:
             k = r['kind']
             lab = r['label']
             raw = r['label_raw'] or lab
-            cont = bool(re.search(r'con\b|con\.|contin|ntinu|tinue[dc]', raw, re.I))
+            # '—Con.' also misread at the end of a heading ('D.E.D.—Cow', 'D.E.D.—Cor')
+            cont = bool(re.search(r'con\b|con\.|contin|ntinu|tinue[dc]', raw, re.I)
+                        or (k in ('union', 'district', 'ded') and re.search(r'[—–�-]\s*C[o0]\w{0,2}\.?\s*$', raw)))
             if k in ('blank', 'text') and re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', lab):
                 k = 'ded'
             if k in ('blank', 'text'):

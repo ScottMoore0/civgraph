@@ -207,3 +207,33 @@ print(json.dumps([phantom(stray, lay, (tot, None)), phantom(stray, lay, (tl, tl)
   if (!out) return;
   assert.deepEqual(out, [true, false, false, false, 20, 0]);
 });
+
+test('pass 2: a volume with no column template borrows the layout\'s; too few training cells fall back', (t) => {
+  const out = py(t, `
+from townland_census_grid import borrowed_template, book_of
+from townland_census_pass2 import training_plan
+# two volumes of the layout at different render scales (pixels per point), one of a wrong width
+others = [([0, 400, 1000], 4.0), ([0, 556, 1389], 5.556), ([0, 300], 4.0)]
+print(json.dumps([borrowed_template(others, 4.2, 2), borrowed_template([], 4.2, 2),
+                  book_of('D:/x/455_Area_Houses_and_population_Leinster_Ireland_1911_Wicklow-3e69.pdf'),
+                  book_of('THE_CENSUS_OF_IRELAND_1851_-_Wicklow.pdf'),
+                  [training_plan(0, True), training_plan(0, False), training_plan(120, True), training_plan(120, False),
+                   training_plan(500, True)]]))`);
+  if (!out) return;
+  assert.deepEqual(out, [[0, 420, 1050], null, '455', '', ['base', 'none', 'base', 'train', 'train']]);
+});
+
+test('pass 2 NI review: a registrar\'s district total whose \'D.\' or \'Total\' was misread', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import district_totals
+def row(base, label, kind, nfig):
+    return {'page': 26, 'base': base, 'unit': 30.0, 'label': label, 'kind': kind, 'nfig': nfig}
+a = [row(2605, 'BELLARENA D', 'text', 0), row(2654, 'Tomr', 'townland', 11)]
+b = [row(1359, 'COLERAINE D', 'townland', 11), row(1381, 'Torat on', 'text', 0)]
+c = [row(1000, 'Ballykelly', 'text', 0), row(1050, 'Tamlaght', 'townland', 11)]
+for rows in (a, b, c):
+    district_totals(rows)
+print(json.dumps([[r['kind'] for r in rows] for rows in (a, b, c)] + [b[0]['label']]))`);
+  if (!out) return;
+  assert.deepEqual(out, [['text', 'total'], ['total', 'blank'], ['text', 'townland'], 'COLERAINE D TOTAL']);
+});
