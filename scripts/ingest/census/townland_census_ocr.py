@@ -197,6 +197,15 @@ def fit_columns(rules, template, tol=14):
             got = _fit_score(rules, template, a_, rules[0] - a_ * template[0], tol)
             if best is None or got[0] > best[0]:
                 best = got
+    if len(rules) == len(template) and all(b > a for a, b in zip(template, template[1:])):
+        # every column ruled, the page printed or scanned a few per cent smaller or larger than
+        # the template allows (Antrim 1911 p.44, 0.96): the rules themselves, when each column's
+        # width keeps the template's proportion
+        ratios = [(rules[i + 1] - rules[i]) / (template[i + 1] - template[i]) for i in range(len(template) - 1)]
+        if min(ratios) > 0 and max(ratios) / min(ratios) < 1.15 and 0.9 < sum(ratios) / len(ratios) < 1.1:
+            got = ((len(template), 0), [int(r) for r in rules])
+            if best is None or got[0] > best[0]:
+                best = got
     if best is None:
         return list(rules), 0
     return best[1], best[0][0]

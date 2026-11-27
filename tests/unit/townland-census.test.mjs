@@ -237,3 +237,23 @@ print(json.dumps([[r['kind'] for r in rows] for rows in (a, b, c)] + [b[0]['labe
   if (!out) return;
   assert.deepEqual(out, [['text', 'total'], ['total', 'blank'], ['text', 'townland'], 'COLERAINE D TOTAL']);
 });
+
+test('pass 2 review 27 Nov: a name\'s qualifier on the next line joins it; a stray row takes no label; a fully ruled page off scale', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import join_labels
+from townland_census_ocr import fit_columns
+def row(base, label, nfig, n, raw=None):
+    return {'page': 31, 'block': 0, 'base': base, 'unit': 29.0, 'label': label, 'label_raw': raw or label,
+            'nfig': nfig, 'n': n}
+q = join_labels([row(1943, 'Bally windelland', 0, 0, 'Bally windelland,'), row(1978, 'Lower, -', 9, 12)])
+c = join_labels([row(2362, 'Ballyclogh, North', 0, 0, 'Ballyclogh, North,'), row(2403, 'Centre', 9, 12)])
+n = join_labels([row(2000, 'Ballyagan', 0, 0, 'Ballyagan,'), row(2040, 'Barnish', 9, 12)])
+s = join_labels([row(1268, 'ENNISKILLEN Rurat D.E.D.', 0, 0), row(1285, '', 0, 2), row(1317, '—Continued.', 0, 0)])
+template = [0, 630, 912, 1055, 1200, 1345, 1492, 1640, 1787, 1934, 2081, 2230, 2378, 2524, 2670, 2952]
+rules = [375, 990, 1259, 1400, 1536, 1672, 1809, 1947, 2085, 2224, 2366, 2508, 2650, 2791, 2935, 3211]
+xs, m = fit_columns(rules, template)
+print(json.dumps([[r['label'] for r in q], [r['label'] for r in c], len(n), [r['label'] for r in s], xs == rules, m]))`);
+  if (!out) return;
+  assert.deepEqual(out, [['Bally windelland Lower, -'], ['Ballyclogh, North Centre'], 2,
+    ['ENNISKILLEN Rurat D.E.D.', '', '—Continued.'], true, 16]);
+});

@@ -118,6 +118,12 @@ RE_HEADER = re.compile(r'PARISHES|TOWNLANDS|Townlands,|\bAREA\b|Males|Females|In
 RE_YEARISH = re.compile(r'^(?:18[4-9]1|19[01]1)$')
 
 
+def grid_newer(cache, path):
+    """True when a page of the volume was gridded again after `path` (its logits) was saved."""
+    t = os.path.getmtime(path)
+    return any(os.path.getmtime(f) > t for f in glob.glob(os.path.join(cache, 'g[0-9][0-9][0-9][0-9].npz')))
+
+
 def load_grid_volume(cache):
     """[(meta, imgs, keys)] with a running cell offset in meta['_off'], and all cell images."""
     import numpy as np
@@ -344,7 +350,8 @@ def join_labels(rows):
     merged = []
     for r in rows:
         p = merged[-1] if merged else None
-        if (p is not None and p['nfig'] <= 1 and p['n'] <= 2 and r['nfig'] <= 1 and r['n'] <= 2
+        # (a row with no label of its own, stray marks, takes no second line: Fermanagh 1911 p.29)
+        if (p is not None and (p['label'] or '').strip() and p['nfig'] <= 1 and p['n'] <= 2 and r['nfig'] <= 1 and r['n'] <= 2
                 and p['page'] == r['page'] and p['block'] == r['block']
                 and r['base'] - p['base'] < (2.1 if re.match(r'\W*(?:[—–-]\s*)?[Cc]ontin|\W*CONTIN', r['label']) else 1.7) * r['unit']
                 and (re.search(r'(?:\bpart|\bpt\.?|,|-|\bof)\s*$', p['label']) or p['label'].count('(') > p['label'].count(')')
@@ -364,6 +371,10 @@ def join_labels(rows):
                     or re.fullmatch(r'\W*(?:Town\s*land|T.?land|T\W*l\w*d|,,|„|")?\W*(?:\(\w{1,2}\))?\W*', nl)))
         cont = bool(nx is not None and (re.match(r'\W*[a-z(]', nl)) and not re.match(r'\W*\(\s*[A-Z][a-z]+.*\bB\s*\.', nl))
         ends = r['label'].rstrip().endswith(('-', 'of', 'or'))
+        # 'Ballywindelland,' / 'Lower,': a name whose qualifier stands on the next line, beside
+        # the figures (Antrim 1891 p.31; 'Ballyclogh, North,' / 'Centre,' Antrim 1851 p.17)
+        qual = bool(nx is not None and re.search(r',[\s.,]*$', r.get('label_raw') or r['label']) and re.match(
+            r'\W*(?:Lower|Upper|North|South|East|West|Middle|Mid|Centre|Central|Nth|Sth|Big|Little|More|Beg|Great)\b', nl))
         letters = [ch for ch in r['label'] if ch.isalpha()]
         lower = sum(ch.islower() for ch in letters) / max(1, len(letters))
         if (nx is not None and r['nfig'] == 0 and r['n'] <= 2 and nx['nfig'] > 0 and nx['page'] == r['page']
@@ -381,7 +392,7 @@ def join_labels(rows):
                 and re.search(r'[A-Za-z]{3}', r['label'])
                 and not P.RE_BARONY.search(r['label']) and not re.search(r'D\.\s*E\.\s*D|Union\b|\bB\s*\.\s*;|\bD\s*\.\s*$|:\s*$', r['label']) and not RE_PARISH_MARK.search(r['label'])
                 and not re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', r['label'])
-                and (bare or cont or ends or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
+                and (bare or cont or ends or qual or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
             nx['label'] = (r['label'].rstrip('-') + ('' if r['label'].rstrip().endswith('-') else ' ') + nx['label']).strip()
             nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
             nx['joined'] = True
@@ -725,8 +736,9 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
     lp_path = os.path.join(model_dir or grid_cache, 'logits.npy')
     if os.path.exists(lp_path) and os.path.exists(model_path):
         lp = np.load(lp_path)
-        if len(lp) != len(imgs):
-            # pages gridded again since: the volume's own reader reads every cell afresh
+        if len(lp) != len(imgs) or grid_newer(grid_cache, lp_path):
+            # pages gridded again since (with or without a change in the number of cells): the
+            # volume's own reader reads every cell afresh
             lp = D.logits(D.load(model_path), imgs)
             np.save(lp_path, lp)
         stats = json.load(open(os.path.join(model_dir or grid_cache, 'digits.json')))
@@ -1261,15 +1273,26 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             return P.tidy(re.sub(r'^\W*\d+\s*[.,]?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$|\bTOTAL.*$', '', lab)))
 
         # 'Lisnaskea Union' / '—Continued' read as two lines: the heading takes the 'Continued'
-        # (also read with a space inside, 'C ontinued')
-        for a, b in zip(rows, rows[1:]):
-            if (a['kind'] in ('union', 'district', 'ded', 'text') and a['page'] == b['page']
-                    and b['base'] - a['base'] < 3.2 * a['unit'] and b['nfig'] == 0
-                    and re.fullmatch(r'\W*(?:[—–-]\s*)?(?:[Cc][oa]n\w*|CONTIN\w*|\w{0,2}ontinu\w*)\W*',
-                                     re.sub(r'\s+', '', re.sub(r'(?i)\(?\s*part\s+of\s*\)?', '', b['label'] or '')))):
-                a['label'] += ' Continued'
-                a['label_raw'] = (a['label_raw'] or '') + ' Continued'
-                b['kind'] = 'blank'
+        # (also read with a space inside, 'C ontinued'), stray unlabelled marks between the two
+        # lines passed over (Fermanagh 1911 p.29: 'ENNISKILLEN RURAL D.E.D.' / specks / '—Continued.')
+        # The heading's first word(s) may be read with the 'Continued' line ('RURAL D.E.D.' over
+        # 'ENNISKILLEN —Continued', 'Union' over 'Ballycastle —Continued'): they go back to it.
+        solid = [r for r in rows if (r['label'] or '').strip() or (r['kind'] != 'blank' and r['n'] >= 3)]
+        for a, b in zip(solid, solid[1:]):
+            if not (a['kind'] in ('union', 'district', 'ded', 'text') and a['page'] == b['page']
+                    and b['base'] - a['base'] < 3.2 * a['unit'] and b['nfig'] == 0):
+                continue
+            bl = re.sub(r'(?i)\(?\s*part\s+of\s*\)?', '', b['label'] or '')
+            is_cont = lambda t: re.fullmatch(r'\W*(?:[—–-]\s*)?(?:[Cc][oa]n\w*|CONTIN\w*|\w{0,2}ontinu\w*)\W*', re.sub(r'\s+', '', t))
+            pre = ''
+            if not is_cont(bl):
+                m = re.match(r"\W*((?:[A-Z0-9][A-Za-z'’.]{2,}\s+){1,2})(.*)$", bl)
+                if not (m and b['kind'] == 'text' and a['kind'] != 'text' and is_cont(m.group(2))):
+                    continue
+                pre = m.group(1).strip()
+            a['label'] = ((pre + ' ') if pre else '') + a['label'] + ' Continued'
+            a['label_raw'] = ((pre + ' ') if pre else '') + (a['label_raw'] or '') + ' Continued'
+            b['kind'] = 'blank'
         district_totals(rows)
 
         for r in rows:
