@@ -350,8 +350,9 @@ def join_labels(rows):
     merged = []
     for r in rows:
         p = merged[-1] if merged else None
-        # (a row with no label of its own, stray marks, takes no second line: Fermanagh 1911 p.29)
-        if (p is not None and (p['label'] or '').strip() and p['nfig'] <= 1 and p['n'] <= 2 and r['nfig'] <= 1 and r['n'] <= 2
+        # (a row with no label of its own, stray marks, takes no 'Continued' line: Fermanagh 1911 p.29)
+        if (p is not None and ((p['label'] or '').strip() or not re.search(r'[Cc]ontin|CONTIN', r['label']))
+                and p['nfig'] <= 1 and p['n'] <= 2 and r['nfig'] <= 1 and r['n'] <= 2
                 and p['page'] == r['page'] and p['block'] == r['block']
                 and r['base'] - p['base'] < (2.1 if re.match(r'\W*(?:[—–-]\s*)?[Cc]ontin|\W*CONTIN', r['label']) else 1.7) * r['unit']
                 and (re.search(r'(?:\bpart|\bpt\.?|,|-|\bof)\s*$', p['label']) or p['label'].count('(') > p['label'].count(')')
