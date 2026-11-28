@@ -78,7 +78,7 @@ def facet_hash(value):
             return out
 
 
-# Fixed vectors, also in tests/functions/speeches-api.test.mjs, so the two twins cannot drift.
+# Fixed vectors, also in the functions test speeches-api.test.mjs, so the two twins cannot drift.
 assert facet_hash("p101847") == "173nbrm" and facet_hash("Fianna Fáil") == "frt12h", "facet_hash drifted from the API's"
 
 

@@ -1,6 +1,6 @@
 /**
  * The Lawmakers app's state machines (architecture rule R7), tables over the shared helper
- * (assets/ui/state/machine.js). app.js runs them; tests/unit/lawmakers-app.test.mjs walks every
+ * (assets/ui/state/machine.js). app.js runs them; the unit test lawmakers-app.test.mjs walks every
  * forbidden move.
  */
 import { defineMachine } from '../../assets/ui/state/machine.js';

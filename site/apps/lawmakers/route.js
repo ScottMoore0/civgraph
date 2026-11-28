@@ -1,6 +1,6 @@
 /**
  * The Lawmakers app's addresses (architecture rule R8: one pure, tested parse and serialise pair).
- * Unit test: tests/unit/lawmakers-app.test.mjs.
+ * Unit test: lawmakers-app.test.mjs.
  *
  *   /lawmakers/                                     the legislatures
  *   /lawmakers/<chamber>/                           a chamber's page (?year= narrows its divisions)

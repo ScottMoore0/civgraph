@@ -1,6 +1,6 @@
 /**
  * The Lawmakers app's speech search: the request logic its endpoints share (search, speech, meta),
- * pure, so tests/functions/speeches-api.test.mjs runs it without a database.
+ * pure, so the functions test speeches-api.test.mjs runs it without a database.
  *
  *   body   the chamber (one database each: SPEECH_DATABASES); the pilot holds the Seanad
  *   q      free text: words (all must occur), "a phrase", -exclude, OR between two words; a word

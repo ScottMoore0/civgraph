@@ -1,6 +1,6 @@
 /**
  * The Lawmakers app's derivations (architecture rule R12: pure and tested; the views only render).
- * Unit test: tests/unit/lawmakers-app.test.mjs.
+ * Unit test: lawmakers-app.test.mjs.
  */
 
 /**
