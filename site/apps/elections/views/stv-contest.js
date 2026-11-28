@@ -8,7 +8,7 @@
  * after the quota bars. Every word is keyed in data/i18n/strings/elections.txt (R10).
  */
 import {
-  contestMatrix, countEvents, countLabel, countSentences, fill, inQuotas, lastSeatMargin, marginSentence, orderLabels, wordText,
+  NT_NOTE_TEXT, contestMatrix, countEvents, countLabel, countSentences, fill, inQuotas, lastSeatMargin, marginSentence, orderLabels, wordText,
   quotaExplained, standingAt, stepFromQuery, stepSearch, stepTo, STV_TEXT,
 } from '../lib/stv.js';
 import { countSankey } from '../lib/sankey.js';
@@ -62,6 +62,24 @@ export const STV_VIEW_TEXT = Object.freeze({
   to: 'To',
 });
 
+/**
+ * The non-transferable row's label, with what the system counts as non-transferable on hover and
+ * focus (owner, 28 Nov 2026): the note comes from the registry by system (sheet.ntNote, the text
+ * lib/stv.js NT_NOTE_TEXT) and is read out through the page's one description, #el-nt-note.
+ * @param {{ ntNote?: string | null }} sheet
+ */
+export function ntLabelHtml(sheet) {
+  const note = sheet.ntNote ? NT_NOTE_TEXT[/** @type {keyof typeof NT_NOTE_TEXT} */ (sheet.ntNote)] : '';
+  if (!note) return esc(STV_VIEW_TEXT.nonTransferable);
+  return `<span class="el-nt-tip" tabindex="0" data-tip="${esc(note)}" aria-describedby="el-nt-note">${esc(STV_VIEW_TEXT.nonTransferable)}</span>`;
+}
+
+/** The note the labels point at, once a page. @param {{ ntNote?: string | null }} sheet */
+export function ntNoteHtml(sheet) {
+  const note = sheet.ntNote ? NT_NOTE_TEXT[/** @type {keyof typeof NT_NOTE_TEXT} */ (sheet.ntNote)] : '';
+  return note ? `<span id="el-nt-note" class="el-sr">${esc(note)}</span>` : '';
+}
+
 /** @param {number} total @param {number | null} quota */
 const quotaNote = (total, quota) => (quota ? `<span class="el-muted el-step__q">${esc(inQuotas(total, quota))}</span>` : '');
 
@@ -97,7 +115,7 @@ export function afterSheetHtml(sheet, events) {
     return `<section class="el-stack-count"><h3>${esc(countLabel(ev, sheet))}</h3><table class="cg-table cg-table--compact"><caption class="el-sr">${esc(STV_VIEW_TEXT.stackedCaption)}</caption>
       <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.candidate)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.change)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.votes)}</th></tr></thead>
       <tbody>${rows.map((s) => `<tr${s.state === 'elected' ? ' class="cg-elected"' : ''}><th scope="row">${esc(s.row.name)}${s.here ? ` ${stateBadge(s.state, true)}` : ''}</th><td class="num">${esc(signed(s.change))}</td><td class="num">${fmtInt(s.total)}</td></tr>`).join('')}
-      ${ev.nonTransferable > 0 || (nt && nt.total) ? `<tr class="el-nt"><th scope="row">${esc(STV_VIEW_TEXT.nonTransferable)}</th><td class="num">${esc(signed(ev.index ? ev.nonTransferable : null))}${ev.ntRecorded || !ev.nonTransferable ? '' : esc(STV_VIEW_TEXT.workedOut)}</td><td class="num">${nt && nt.total !== null ? fmtInt(nt.total) : ''}</td></tr>` : ''}
+      ${ev.nonTransferable > 0 || (nt && nt.total) ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td class="num">${esc(signed(ev.index ? ev.nonTransferable : null))}${ev.ntRecorded || !ev.nonTransferable ? '' : esc(STV_VIEW_TEXT.workedOut)}</td><td class="num">${nt && nt.total !== null ? fmtInt(nt.total) : ''}</td></tr>` : ''}
       </tbody></table></section>`;
   }).join('');
   return `${list}<div class="el-stacked el-narrow-only">${stacked}</div>`;
@@ -202,7 +220,7 @@ export function matrixHtml(sheet, events) {
   const ntCell = (/** @type {typeof rows[number]} */ m) => (m.nonTransferable > 0 ? `${fmtInt(m.nonTransferable)}${m.ntRecorded ? '' : esc(STV_VIEW_TEXT.workedOut)}` : '');
   const table = `<div class="cg-table-wrap el-wide-only" tabindex="0" role="region" aria-label="${esc(STV_VIEW_TEXT.matrixRegion)}"><table class="cg-table cg-table--compact cg-table--sticky-first el-matrix">
     <caption class="el-sr">${esc(STV_VIEW_TEXT.matrixCaption)}</caption>
-    <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.count)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.passedOn)}</th>${gainers.map((g) => `<th scope="col" class="num">${esc(g.name)}</th>`).join('')}${anyNt ? `<th scope="col" class="num">${esc(STV_VIEW_TEXT.nonTransferable)}</th>` : ''}</tr></thead>
+    <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.count)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.passedOn)}</th>${gainers.map((g) => `<th scope="col" class="num">${esc(g.name)}</th>`).join('')}${anyNt ? `<th scope="col" class="num">${ntLabelHtml(sheet)}</th>` : ''}</tr></thead>
     <tbody>${rows.map((m) => `<tr><th scope="row">${esc(m.label)}${m.pooled && m.from.length > 1 ? ` <span class="el-muted">(${esc(STV_VIEW_TEXT.together)})</span>` : ''}</th><td class="num">${fmtInt(m.distributed)}</td>${gainers.map((g) => {
       const v = m.cells.get(g.id);
       return `<td class="num">${v === undefined ? '' : `${fmtInt(v)}<span class="el-muted el-share">${esc(share(v, m.distributed))}</span>`}</td>`;
@@ -213,7 +231,7 @@ export function matrixHtml(sheet, events) {
     return `<section class="el-stack-count"><h3>${esc(m.label)}${m.pooled && m.from.length > 1 ? ` <span class="el-muted">(${esc(STV_VIEW_TEXT.together)})</span>` : ''}</h3><table class="cg-table cg-table--compact"><caption class="el-sr">${esc(STV_VIEW_TEXT.matrixCaption)}</caption>
       <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.candidate)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.votes)}</th><th scope="col" class="num">%</th></tr></thead>
       <tbody>${to.map((t) => `<tr><th scope="row">${esc(t.name)}</th><td class="num">${fmtInt(t.v)}</td><td class="num">${esc(share(t.v, m.distributed))}</td></tr>`).join('')}
-      ${m.nonTransferable > 0 ? `<tr class="el-nt"><th scope="row">${esc(STV_VIEW_TEXT.nonTransferable)}</th><td class="num">${ntCell(m)}</td><td class="num">${esc(share(m.nonTransferable, m.distributed))}</td></tr>` : ''}</tbody></table></section>`;
+      ${m.nonTransferable > 0 ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td class="num">${ntCell(m)}</td><td class="num">${esc(share(m.nonTransferable, m.distributed))}</td></tr>` : ''}</tbody></table></section>`;
   }).join('')}</div>`;
   return `<section aria-labelledby="el-matrix-h" id="el-matrix"><h2 id="el-matrix-h">${esc(STV_VIEW_TEXT.matrix)}</h2>
     <p class="el-muted">${esc(STV_VIEW_TEXT.matrixLead)}</p>

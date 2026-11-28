@@ -338,15 +338,54 @@ test('the count sheet by the owner\'s conventions: bulk exclusion, elected at th
   assert.equal(countLabel(ev[2], ni), 'Stage 3 Exclusion of D, E', 'one header names everyone excluded together');
   assert.equal(countLabel(ev[3], ni), "Stage 4 Transfer of A's surplus");
   assert.equal(outcome(at('D'), true, ni), '<span data-outcome="excluded">Excluded Stage 2/4</span>');
-  assert.equal(outcome(at('A'), true, ni), '<span class="cg-badge cg-badge--success">Elected Stage 1</span>');
+  assert.equal(outcome(at('A'), true, ni), '<span class="cg-badge cg-badge--success">Elected Stage 1</span> <span class="el-muted" data-elected-order>1st elected</span>');
   assert.equal(outcome(at('C'), true, ni), 'Not elected');
   // An Irish body says "Count".
   const ie = countSheet(BULK, { quota: 1001, validPoll: 2800, seatsTotal: 2, bodySlug: 'dail-eireann' });
   assert.equal(countLabel(countEvents(ie)[2], ie), 'Count 3 Exclusion of D, E');
   assert.equal(outcome(/** @type {any} */ (ie.rows.find((r) => r.id === 'E')), true, ie), '<span data-outcome="excluded">Excluded Count 2/4</span>');
-  assert.equal(outcome(/** @type {any} */ (ie.rows.find((r) => r.id === 'B')), true, ie), '<span class="cg-badge cg-badge--success">Elected Count 3</span>');
+  assert.equal(outcome(/** @type {any} */ (ie.rows.find((r) => r.id === 'B')), true, ie), '<span class="cg-badge cg-badge--success">Elected Count 3</span> <span class="el-muted" data-elected-order>2nd elected</span>');
   // A single exclusion of the Dáil style (the column stops): excluded at its last count with votes.
   const dail = dailSheet();
   assert.equal(dail.rows.find((r) => r.id === 'C')?.excludedAt, 3);
   assert.equal(countLabel(countEvents(dail)[3], dail), 'Stage 4 Exclusion of C');
+});
+
+test('one operation a header: a column the source merged says so; the non-transferable note by system; the order of election; Seanad panel values', async () => {
+  const { ntLabelHtml, ntNoteHtml } = await import('../../site/apps/elections/views/stv-contest.js');
+  const { valuesSwitchHtml } = await import('../../site/apps/elections/views/contest.js');
+  const { COUNT_WORD_TEXT, fill: fillIn, orderText } = await import('../../site/apps/elections/lib/stv.js');
+  // Two surpluses, and a surplus with an exclusion, in one column of the source.
+  const merged = countSheet([
+    cand('A', 'Red', [1200, 1001, 1001], { elected: true, electedAt: 1 }),
+    cand('B', 'Blue', [1100, 1001, 1001], { elected: true, electedAt: 1 }),
+    cand('C', 'Red', [500, 700, 720]),
+    cand('D', 'Green', [200, 290, 0], { excludedAt: 2 }),
+    cand('E', 'Green', [10, 0, 0], { excludedAt: 1 }),
+  ], { quota: 1001, validPoll: 3010, seatsTotal: 2, bodySlug: 'dail-eireann' });
+  const ev = countEvents(merged);
+  assert.equal(countLabel(ev[1], merged), "Count 2 Transfer of the surpluses of A, B and exclusion of E (combined in the source)");
+  assert.equal(fillIn(COUNT_WORD_TEXT.stage.surpluses, { count: 5, names: 'A, B' }), 'Stage 5 Transfer of the surpluses of A, B (combined in the source)');
+  assert.equal(fillIn(COUNT_WORD_TEXT.count.mixed, { count: 5, name: 'A', others: 'C' }), "Count 5 Transfer of A's surplus and exclusion of C (combined in the source)");
+  assert.equal(countLabel(ev[2], merged), 'Count 3 Exclusion of D', 'one operation: one header');
+  // The non-transferable note: by system, from the registry.
+  assert.equal(merged.ntNote, 'irish');
+  assert.equal(countSheet([], { bodySlug: 'northern-ireland-assembly', votingSystem: 'stv-gregory' }).ntNote, 'ni');
+  assert.equal(countSheet([], { bodySlug: 'seanad-eireann', votingSystem: 'stv-gregory' }).ntNote, 'seanad-panels');
+  assert.match(ntLabelHtml(merged), /^<span class="el-nt-tip" tabindex="0" data-tip="Non-transferable papers not effective[^"]*" aria-describedby="el-nt-note">Non-transferable<\/span>$/);
+  assert.match(ntNoteHtml(merged), /^<span id="el-nt-note" class="el-sr">Non-transferable papers not effective/);
+  // The order of election: derived, then said so; ties never guessed.
+  assert.deepEqual(['A', 'B'].map((id) => merged.rows.find((r) => r.id === id)?.electedOrder), [1, 2]);
+  assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101].map(orderText), ['1st elected', '2nd elected', '3rd elected', '4th elected', '11th elected', '12th elected', '13th elected', '21st elected', '22nd elected', '23rd elected', '101st elected']);
+  const level = countSheet([cand('A', 'R', [1100, 1001], { elected: true, electedAt: 1 }), cand('B', 'B', [1100, 1001], { elected: true, electedAt: 1 }), cand('C', 'R', [800, 997])], { quota: 1001, validPoll: 3000, seatsTotal: 2 });
+  assert.deepEqual(level.rows.filter((r) => r.elected).map((r) => r.electedOrder), [null, null]);
+  // The Seanad panels: votes by default (value / 1,000), the printed values on the switch.
+  const panel = [cand('A', 'R', [167000, 167000], { elected: true, electedAt: 1 }), cand('B', 'B', [120000, 120153])];
+  const votes = countSheet(panel, { quota: 141751, validPoll: 1134000, seatsTotal: 1, bodySlug: 'seanad-eireann', votingSystem: 'stv-gregory' });
+  assert.deepEqual([votes.paper, votes.showsValues, votes.quota, votes.validPoll, votes.rows[1]?.cells[1]?.total], [1000, false, 141.751, 1134, 120.153]);
+  const values = countSheet(panel, { quota: 141751, validPoll: 1134000, seatsTotal: 1, bodySlug: 'seanad-eireann', votingSystem: 'stv-gregory', showValues: true });
+  assert.deepEqual([values.showsValues, values.quota, values.rows[1]?.cells[1]?.total], [true, 141751, 120153]);
+  assert.match(valuesSwitchHtml(votes), /<input type="checkbox" data-values-switch> Show values \(1,000 per vote\)/);
+  assert.match(valuesSwitchHtml(values), /data-values-switch checked/);
+  assert.equal(valuesSwitchHtml(countSheet(panel, { bodySlug: 'seanad-eireann', votingSystem: 'stv-hare' })), '', 'the university constituencies count whole papers');
 });

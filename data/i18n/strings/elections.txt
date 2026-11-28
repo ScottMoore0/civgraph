@@ -490,9 +490,10 @@ parliamentary constituencies ¦ ¦
 @elections.stv.count_word.column Count {count} ¦ ¦
 @elections.stv.count_word.first Count {count} First preferences ¦ ¦
 @elections.stv.count_word.surplus Count {count} Transfer of {name}'s surplus ¦ ¦
-@elections.stv.count_word.surpluses Count {count} Transfer of the surpluses of {names} ¦ ¦
+@elections.stv.count_word.surpluses Count {count} Transfer of the surpluses of {names} (combined in the source) ¦ ¦
 @elections.stv.count_word.exclusion Count {count} Exclusion of {names} ¦ ¦
-@elections.stv.count_word.mixed Count {count} Transfer of the surplus of {names} and exclusion of {others} ¦ ¦
+@elections.stv.count_word.mixed Count {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source) ¦ ¦
+@elections.stv.count_word.mixed_many Count {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source) ¦ ¦
 @elections.stv.count_word.unrecorded Count {count} What was passed on is not recorded ¦ ¦
 @elections.stv.count_word.quiet Count {count} No votes moved ¦ ¦
 @elections.stv.count_word.order_elected Count {count} {names} elected ¦ ¦
@@ -506,9 +507,10 @@ parliamentary constituencies ¦ ¦
 @elections.stv.stage_word.column Stage {count} ¦ ¦
 @elections.stv.stage_word.first Stage {count} First preferences ¦ ¦
 @elections.stv.stage_word.surplus Stage {count} Transfer of {name}'s surplus ¦ ¦
-@elections.stv.stage_word.surpluses Stage {count} Transfer of the surpluses of {names} ¦ ¦
+@elections.stv.stage_word.surpluses Stage {count} Transfer of the surpluses of {names} (combined in the source) ¦ ¦
 @elections.stv.stage_word.exclusion Stage {count} Exclusion of {names} ¦ ¦
-@elections.stv.stage_word.mixed Stage {count} Transfer of the surplus of {names} and exclusion of {others} ¦ ¦
+@elections.stv.stage_word.mixed Stage {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source) ¦ ¦
+@elections.stv.stage_word.mixed_many Stage {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source) ¦ ¦
 @elections.stv.stage_word.unrecorded Stage {count} What was passed on is not recorded ¦ ¦
 @elections.stv.stage_word.quiet Stage {count} No votes moved ¦ ¦
 @elections.stv.stage_word.order_elected Stage {count} {names} elected ¦ ¦
@@ -667,3 +669,17 @@ parliamentary constituencies ¦ ¦
 @elections.referendum.option_votes {option} votes ¦ ¦
 @elections.referendum.option_share {option} % ¦ ¦
 @elections.referendum.sources_note Each area's page lists the sources of its own figures. For the referendum as a whole: ¦ ¦
+
+# The non-transferable row's note by system, the order of election and the Seanad panels' values (owner, 28 Nov 2026).
+@elections.stv.nt_note.ni Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places. ¦ ¦
+@elections.stv.nt_note.irish Non-transferable papers not effective: papers with no further preference for a candidate still in the count. ¦ ¦
+@elections.stv.nt_note.seanad_panels Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet. ¦ ¦
+@elections.stv.order.st {n}st elected ¦ ¦
+@elections.stv.order.nd {n}nd elected ¦ ¦
+@elections.stv.order.rd {n}rd elected ¦ ¦
+@elections.stv.order.th {n}th elected ¦ ¦
+@elections.stv.order.derived The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none. ¦ ¦
+@elections.stv.order.derived_short order derived from the count ¦ ¦
+@elections.stv.values.show Show values ({n} per vote) ¦ ¦
+@elections.stv.values.votes Figures are votes: the printed values divided by {n}. ¦ ¦
+@elections.stv.values.values Figures are the printed values: {n} for each vote. ¦ ¦

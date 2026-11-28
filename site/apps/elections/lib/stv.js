@@ -21,7 +21,7 @@
 import { cellAt } from './count.js';
 import { fmtInt } from './format.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
-import { electedStage } from '../../../pkg/core/src/stv-stages.mjs';
+import { electedStage, ordinalKey } from '../../../pkg/core/src/stv-stages.mjs';
 
 /**
  * @typedef {import('./count.js').SheetRow} SheetRow
@@ -43,16 +43,19 @@ import { electedStage } from '../../../pkg/core/src/stv-stages.mjs';
  * headed by whose votes they are: "Stage 3 Exclusion of A, B" (everyone excluded together in one
  * header) or "Stage 2 Transfer of A's surplus". A candidate's badge gives the stage they were
  * excluded at (the stage at whose end they were lowest) out of the stages, or the stage they were
- * elected at. Each pattern is a line of data/i18n/strings/elections.txt.
+ * elected at. One operation a header: where the source gives two surpluses, or a surplus and an
+ * exclusion, in one column that cannot be split, the header says they are combined in the source
+ * (owner, 28 Nov 2026). Each pattern is a line of data/i18n/strings/elections.txt.
  */
 export const COUNT_WORD_TEXT = Object.freeze({
   count: Object.freeze({
     column: 'Count {count}',
     first: 'Count {count} First preferences',
     surplus: "Count {count} Transfer of {name}'s surplus",
-    surpluses: 'Count {count} Transfer of the surpluses of {names}',
+    surpluses: 'Count {count} Transfer of the surpluses of {names} (combined in the source)',
     exclusion: 'Count {count} Exclusion of {names}',
-    mixed: 'Count {count} Transfer of the surplus of {names} and exclusion of {others}',
+    mixed: "Count {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)",
+    mixedMany: 'Count {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)',
     unrecorded: 'Count {count} What was passed on is not recorded',
     quiet: 'Count {count} No votes moved',
     orderElected: 'Count {count} {names} elected',
@@ -68,9 +71,10 @@ export const COUNT_WORD_TEXT = Object.freeze({
     column: 'Stage {count}',
     first: 'Stage {count} First preferences',
     surplus: "Stage {count} Transfer of {name}'s surplus",
-    surpluses: 'Stage {count} Transfer of the surpluses of {names}',
+    surpluses: 'Stage {count} Transfer of the surpluses of {names} (combined in the source)',
     exclusion: 'Stage {count} Exclusion of {names}',
-    mixed: 'Stage {count} Transfer of the surplus of {names} and exclusion of {others}',
+    mixed: "Stage {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)",
+    mixedMany: 'Stage {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)',
     unrecorded: 'Stage {count} What was passed on is not recorded',
     quiet: 'Stage {count} No votes moved',
     orderElected: 'Stage {count} {names} elected',
@@ -85,6 +89,31 @@ export const COUNT_WORD_TEXT = Object.freeze({
 });
 
 /** @typedef {'count' | 'stage'} CountWord */
+
+/**
+ * What the non-transferable row counts, by system (the election-types registry's
+ * nonTransferableNotes picks one; owner, 28 Nov 2026): the row's tooltip.
+ */
+export const NT_NOTE_TEXT = Object.freeze({
+  ni: 'Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.',
+  irish: 'Non-transferable papers not effective: papers with no further preference for a candidate still in the count.',
+  'seanad-panels': 'Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.',
+});
+
+/** The order of election, as "1st elected" (owner, 28 Nov 2026); each pattern keyed for translation. */
+export const ORDER_TEXT = Object.freeze({
+  st: '{n}st elected', nd: '{n}nd elected', rd: '{n}rd elected', th: '{n}th elected',
+  derived: 'The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none.',
+  derivedShort: 'order derived from the count',
+});
+
+/**
+ * "1st elected", "2nd elected" ...; '' for no order.
+ * @param {number | null} order
+ */
+export function orderText(order) {
+  return order ? fill(ORDER_TEXT[ordinalKey(order)], { n: order }) : '';
+}
 
 /** The headers and badges in a sheet's word ('count' when it gives none). @param {{ word?: CountWord } | null | undefined} sheet */
 export const wordText = (sheet) => COUNT_WORD_TEXT[sheet?.word === 'stage' ? 'stage' : 'count'];
@@ -291,7 +320,9 @@ export function countLabel(ev, sheet = null) {
       ? fill(text.surplus, { count, name: /** @type {Mover} */ (ev.surpluses[0]).name })
       : fill(text.surpluses, { count, names: nameList(ev.surpluses) });
     case 'exclusion': return fill(text.exclusion, { count, names: nameList(ev.exclusions) });
-    case 'mixed': return fill(text.mixed, { count, names: nameList(ev.surpluses), others: nameList(ev.exclusions) });
+    case 'mixed': return ev.surpluses.length === 1
+      ? fill(text.mixed, { count, name: /** @type {Mover} */ (ev.surpluses[0]).name, others: nameList(ev.exclusions) })
+      : fill(text.mixedMany, { count, names: nameList(ev.surpluses), others: nameList(ev.exclusions) });
     case 'unrecorded': return fill(text.unrecorded, { count });
     default: return fill(text.quiet, { count });
   }
