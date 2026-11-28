@@ -52,6 +52,22 @@ test('search: topic tags must all be present; year range filters', async () => {
   assert.deepEqual(years.results.map((/** @type {{ year: number }} */ r) => r.year), [1850, 1851, 1852, 1853, 1854, 1855, 1856, 1857, 1858, 1859]);
 });
 
+test('search: format groups, any of them; Other is every format no group names', async () => {
+  const total = async (/** @type {string} */ q) => (await (await get(search.onRequestGet, `/_api/qub/search?scope=all&from=1800&limit=60${q}`)).json()).total;
+  assert.equal(await total('&format=map'), 6);
+  assert.equal(await total('&format=journal'), 6);
+  assert.equal(await total('&format=other'), 6, 'the images');
+  assert.equal(await total('&format=book'), 42, 'print and online books');
+  assert.equal(await total('&format=book,map'), 48);
+  assert.equal(await total('&format=map,other'), 12);
+  assert.equal(await total('&format=book,journal,map,manuscript,video,other'), 60, 'every group is no filter');
+  assert.equal(await total('&format=nonsense'), 60, 'an unknown group is ignored');
+  const maps = await (await get(search.onRequestGet, '/_api/qub/search?scope=all&format=map&sort=year')).json();
+  assert.ok(maps.results.every((/** @type {{ format: string }} */ r) => r.format === 'Map'));
+  const csv = await (await get(exportCsv.onRequestGet, '/_api/qub/export?scope=all&format=map')).text();
+  assert.equal(csv.trim().split('\n').filter((l) => /^99/.test(l)).length, 6, 'the export takes the filter too');
+});
+
 test('search: pages carry one extra row, and the total only on the first page', async () => {
   const first = await (await get(search.onRequestGet, '/_api/qub/search?limit=5')).json();
   assert.equal(first.results.length, 6);
@@ -113,10 +129,13 @@ test('/qub pages: 404 with no binding (local only), the record head on a record 
   const e = { ...env(), ASSETS };
   const home = await serveQub(/** @type {any} */ (context('/qub', e)));
   assert.equal(home.status, 200);
-  assert.equal(home.headers.get('X-Robots-Tag'), 'noindex');
+  assert.equal(home.headers.get('X-Robots-Tag'), null, 'indexed since 28 Nov 2026');
   const page = await serveQub(/** @type {any} */ (context(`/qub/${FIRST_ID}`, e)));
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /<title>Belfast elections 0 – QUB catalogue record – Civgraph<\/title>/);
+  const html = await page.text();
+  assert.match(html, /<title>Belfast elections 0 – QUB catalogue record – Civgraph<\/title>/);
+  assert.ok(html.includes(`<link rel="canonical" href="https://civgraph.net/qub/${FIRST_ID}">`), 'the record is its own canonical page');
+  assert.match(html, /<meta property="og:title" content="Belfast elections 0 – QUB catalogue record – Civgraph">/);
   assert.equal((await serveQub(/** @type {any} */ (context('/qub/99123123123', e)))).status, 404);
   assert.equal((await serveQub(/** @type {any} */ (context('/qub/not-an-id', e)))).status, 404);
 });

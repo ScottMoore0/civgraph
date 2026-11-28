@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildFilters, buildMatch, isMmsId, qubRecordUrl, readParams, tagList } from '@civgraph/api/handlers/qub/_query.js';
+import { isOnlineFormat, qubFormatGroup, QUB_FORMAT_IDS, QUB_NAMED_FORMATS } from '@civgraph/core/qub-formats.mjs';
 import { mmsIdFromPath, recordHead } from '@civgraph/api/handlers/qub/page.js';
 import { readDetail, sharedSource } from '@civgraph/api/handlers/qub/record.js';
 import { parseRoute, searchQuery, recordPath } from '../../site/apps/qub-catalogue/url-state.js';
@@ -20,6 +21,8 @@ test('readParams: scope defaults to in; tags, sort and limits are clamped', () =
   assert.equal(p.from, null);
   assert.equal(p.to, 1922);
   assert.equal(readParams(new URLSearchParams('scope=all')).scope, 'all');
+  assert.deepEqual(readParams(new URLSearchParams('format=Map,book,zzz,map')).formats, ['book', 'map']);
+  assert.deepEqual(p.formats, []);
 });
 
 test('buildMatch: phrases, fields, negatives, prefix, scope and tag facets', () => {
@@ -39,6 +42,19 @@ test('buildMatch: phrases, fields, negatives, prefix, scope and tag facets', () 
 
 test('buildFilters and helpers', () => {
   assert.deepEqual(buildFilters({ from: 1800, to: null }), { where: ['q.year >= ?'], binds: [1800] });
+  const maps = buildFilters({ from: null, to: 1900, formats: ['map'] });
+  assert.deepEqual(maps.where, ['q.year <= ?', 'q.format IN (?, ?, ?)']);
+  assert.deepEqual(maps.binds, [1900, 'Map', 'Map (online)', 'Manuscript map']);
+  const other = buildFilters({ from: null, to: null, formats: ['map', 'other'] });
+  assert.match(String(other.where[0]), /^\(q\.format IN \(\?, \?, \?\) OR coalesce\(q\.format, ''\) NOT IN \((\?, )+\?\)\)$/);
+  assert.equal(other.binds.length, 3 + QUB_NAMED_FORMATS.length);
+  assert.deepEqual(buildFilters({ from: null, to: null, formats: [...QUB_FORMAT_IDS] }).where, [], 'every group is no filter');
+  assert.equal(qubFormatGroup('Book (online)'), 'book');
+  assert.equal(qubFormatGroup('Manuscript map'), 'map');
+  assert.equal(qubFormatGroup('Kit'), 'other');
+  assert.equal(qubFormatGroup(null), 'other');
+  assert.equal(isOnlineFormat('Journal or series (online)'), true);
+  assert.equal(isOnlineFormat('Map'), false);
   assert.equal(isMmsId('991003809249708046'), true);
   assert.equal(isMmsId('12345'), false);
   assert.deepEqual(tagList('AGZ'), ['A', 'G']);
