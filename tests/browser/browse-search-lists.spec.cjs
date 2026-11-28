@@ -7,7 +7,7 @@ const { test, expect } = require('@playwright/test');
  * records API is the real Functions over the records build; without a records build these
  * routes answer 404 and the tests are skipped.
  *
- *   npx playwright test --config config/playwright.config.cjs tests/browser/browse-search-lists.spec.cjs
+ *   npx playwright test --config config/playwright.config.cjs <this file>
  */
 const { BASE } = require('./helpers/base-url.cjs');
 

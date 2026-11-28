@@ -55,7 +55,7 @@ export function snippetRuns(text, marks) {
  * @param {string} q
  * @returns {string[]}
  */
-export function searchTerms(q) {
+export function highlightTerms(q) {
   /** @type {string[]} */
   const out = [];
   const re = /(-)?"([^"]+)"|(-)?(\S+)/g;

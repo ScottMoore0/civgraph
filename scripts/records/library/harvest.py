@@ -1,6 +1,6 @@
 """Alma SRU catalogue harvest for one institution (PRIVATE research intake; nothing published).
 
-Generalised 28 Nov 2026 from the QUB harvester of 20 Nov 2026 (E:\\civgraph-qub-catalogue\\scripts\\harvest.py): the same
+Generalised 28 Nov 2026 from the QUB harvester of 20 Nov 2026 (the QUB harvest folder on the E: drive, scripts\\harvest.py): the same
 phases, partitions, storage and resume logic, parameterised by institution (institutions.py).
 
 Usage:  python -I harvest.py <inst> run          plan (if needed) + harvest every phase, resumable
@@ -377,8 +377,8 @@ class H:
             md += ["", "## Stop and resume", "",
                    f"- Stop safely: create an empty file `{self.stopfile}` (exits after the current request).",
                    f"- Resume: delete `STOP` (and `BLOCKED` only after a human has checked why), then run "
-                   f"`E:\\library-harvests\\_code\\start.ps1 {self.inst}`.",
-                   f"- Progress without network: `python -I E:\\library-harvests\\_code\\library\\harvest.py {self.inst} status`.",
+                   f"`{os.path.join(institutions.HARVEST_ROOT, '_code', 'start.ps1')} {self.inst}`.",
+                   f"- Progress without network: `python -I {os.path.join(institutions.HARVEST_ROOT, '_code', 'library', 'harvest.py')} {self.inst} status`.",
                    f"- Log: `{self.logf}`; every request: `{self.client.reqlog}`."]
             open(os.path.join(self.root, "STATUS.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
         except Exception as e:  # status is a convenience; never let it stop the harvest

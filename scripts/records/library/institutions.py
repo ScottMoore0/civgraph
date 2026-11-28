@@ -1,7 +1,7 @@
 """The library catalogues the harvest pipeline knows, one profile each (Ex Libris Alma, public SRU).
 
-Generalised 28 Nov 2026 from the QUB pipeline (the QUB harvester of 20 Nov 2026 at E:\\civgraph-qub-catalogue\\scripts and the
-QUB scope labelling of 27 Nov 2026 at D:\\civgraph-intake\\qub-app\\scripts). Every harvest is PRIVATE research intake:
+Generalised 28 Nov 2026 from the QUB pipeline (the QUB harvester of 20 Nov 2026 in the QUB harvest folder on the E: drive and the
+QUB scope labelling of 27 Nov 2026 in the qub-app intake folder on the D: drive). Every harvest is PRIVATE research intake:
 raw responses and parsed records stay on E:, nothing is published without the owner's approval.
 
 A profile says:
@@ -22,14 +22,32 @@ import os
 
 GAP = 10.0  # seconds between the end of one request and the start of the next, per host (robots Crawl-delay 10)
 
-HARVEST_ROOT = os.environ.get("LIBRARY_HARVEST_ROOT", r"E:\library-harvests")
+# Where the harvests live is machine-specific, so it is not written here: each path comes from an
+# environment variable, else from ~/.civgraph/library-paths.json ({"harvest_root", "qub_root",
+# "qub_state_dir"}), which stays outside the repo.
+_LOCAL = os.path.join(os.path.expanduser("~"), ".civgraph", "library-paths.json")
+_PATHS = {}
+if os.path.exists(_LOCAL):
+    import json as _json
+    with open(_LOCAL, encoding="utf-8") as _f:
+        _PATHS = _json.load(_f)
+
+
+def _path(env, key):
+    v = os.environ.get(env) or _PATHS.get(key)
+    if not v:
+        raise SystemExit(f"Set {env} or {key} in {_LOCAL}")
+    return v
+
+
+HARVEST_ROOT = os.environ.get("LIBRARY_HARVEST_ROOT") or _PATHS.get("harvest_root") or ""
 
 INSTITUTIONS = {
     "qub": {
         "name": "Queen's University Belfast",
         "sru": "https://qub.alma.exlibrisgroup.com/view/sru/44QSUB_INST",
-        "root": r"E:\civgraph-qub-catalogue",
-        "state_dir": r"D:\civgraph-intake\qub-app\state",  # progress.sqlite was moved here after the harvest (27 Nov 2026)
+        "root": os.environ.get("QUB_HARVEST_ROOT") or _PATHS.get("qub_root") or "",
+        "state_dir": os.environ.get("QUB_STATE_DIR") or _PATHS.get("qub_state_dir") or "",  # progress.sqlite was moved here after the harvest (27 Nov 2026)
         "id_lo": 991000000000000000, "id_hi": 991010000000000000,
         "primo": "https://qub.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma{mms}&vid=44QSUB_INST:QUB",
         "primo_checked": True,
