@@ -15,6 +15,7 @@ import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { rowCreditLine } from '../../../core/src/credits.mjs';
 import { rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours } from './row-model.mjs';
+import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { setHidden } from '../state-helpers.mjs';
 
@@ -675,12 +676,22 @@ function personsHtml(c, results) {
   </section>`;
 }
 
-/** @param {CatalogueNext} c @param {CatalogueSearchRecord} record */
+/** A place's picture in its thumbnail box: its shape, or a pin in its map's colour for a point,
+ * whose drawn dot read as a very small area (owner, 28 Nov 2026); a map icon when its box is not known.
+ * @param {CatalogueNext} c @param {CatalogueSearchRecord} record */
 function placeThumb(c, record) {
   const t = record.featureThumbnail;
-  if (t?.url) return `<img src="${esc(t.url)}" alt="" loading="lazy" decoding="async">`;
-  if (t?.bbox && c.ui._buildFeatureLocatorSvg) return c.ui._buildFeatureLocatorSvg(t.bbox, t.colour);
-  return icon('map-pin');
+  const kind = placeThumbKind(record);
+  if (kind === 'pin') {
+    const colour = safePinColour(t?.colour);
+    return `<span class="cn-place__thumb cn-place__thumb--pin"${colour ? ` style="--pin:${esc(colour)}"` : ''}>${icon('map-pin')}</span>`;
+  }
+  /** @param {string} inner */
+  const box = (inner) => `<span class="cn-place__thumb">${inner}</span>`;
+  if (kind === 'unknown') return box(icon('map'));
+  if (t?.url) return box(`<img src="${esc(t.url)}" alt="" loading="lazy" decoding="async">`);
+  if (t?.bbox && c.ui._buildFeatureLocatorSvg) return box(c.ui._buildFeatureLocatorSvg(t.bbox, t.colour));
+  return box(icon('map'));
 }
 
 /** What kind of geography a place's map is: "2012 Ward", "1993 District Electoral Area". The year
@@ -698,6 +709,21 @@ function placeKind(c, record) {
   return [year, what ? unitWord(what, 1) : ''].filter(Boolean).join(' ') || name;
 }
 
+/**
+ * A place the search found, with its kind from the catalogue row its map belongs to and its map's
+ * date, for grouping by name and kind (place-model.mjs groupPlaces).
+ * @param {CatalogueNext} c @param {CatalogueSearchRecord} record
+ * @returns {import('./place-model.mjs').PlaceEntry}
+ */
+export function placeEntry(c, record) {
+  const mapId = String(record.mapId || '');
+  const r = c.rec(mapId);
+  const s = c.seriesById?.get(/** @type {string} */ (c.seriesOfMap?.get(mapId)));
+  const kind = placeKindName({ seriesUnit: s?.unit, seriesName: s?.name, mapUnit: r.unit, mapName: r.name || record.subtitle });
+  const date = r.date ? String(r.date) : String(yearOf(r.name || record.subtitle) || '');
+  return { record, kind, date };
+}
+
 /** @param {CatalogueNext} c @param {PlaceGroup[]} groups */
 function placesHtml(c, groups) {
   const all = Boolean(c.limits['places']);
@@ -708,12 +734,12 @@ function placesHtml(c, groups) {
   return `<section class="cn-block cn-block--places" aria-labelledby="cn-places-h">
     <h3 class="cn-block__head cn-block__head--sticky" id="cn-places-h">${icon('map-pin')}<span>Places</span><span class="cn-count">${groups.length}</span>${toggle}</h3>
     <ul class="cn-places">${groups.slice(0, limit).map((g) => {
-      const kinds = [...new Set(g.items.map(({ record }) => placeKind(c, record)))];
-      const kind = kinds.length > 2 ? `${kinds.slice(0, 2).join(', ')} +${kinds.length - 2}` : kinds.join(', ');
-      return `<li class="cn-place"><details${groups.length === 1 ? ' open' : ''}>
-      <summary><span class="cn-place__thumb">${placeThumb(c, /** @type {(typeof g.items)[number]} */ (g.items[0]).record)}</span><span class="cn-place__name">${esc(g.name)}</span><span class="cn-place__kind">${esc(kind)}</span>${icon('chevron-down', 'cn-icon cn-place__chev')}</summary>
+      // A row is a place of one name and kind ("LISBURN", Local Government District · 3 editions),
+      // its editions by year inside (place-model.mjs groupPlaces).
+      return `<li class="cn-place" data-cn-place-kind="${esc(g.kind)}"><details${groups.length === 1 ? ' open' : ''}>
+      <summary>${placeThumb(c, /** @type {CatalogueSearchRecord} */ (g.thumb))}<span class="cn-place__name">${esc(g.name)}</span><span class="cn-place__kind">${esc(placeGroupLine(g, yearOf))}</span>${icon('chevron-down', 'cn-icon cn-place__chev')}</summary>
       <ul class="cn-place__list">${g.items.map(({ record }) => `<li class="cn-place__item">
-        <span class="cn-place__thumb">${placeThumb(c, record)}</span>
+        ${placeThumb(c, record)}
         <button type="button" class="cn-link cn-place__map" data-catalogue-search-action="open-feature-detail" data-map-id="${esc(record.mapId)}" data-feature-id="${esc(record.featureId || record.id)}" data-feature-name="${esc(record.title)}" data-feature-bbox="${esc((record.bbox || []).join(','))}">${esc(record.subtitle || record.mapId)}</button>
         <span class="cn-place__kind">${esc(placeKind(c, record))}</span>
         ${c.ui.renderCatalogueSearchActionStrip ? c.ui.renderCatalogueSearchActionStrip(record) : ''}

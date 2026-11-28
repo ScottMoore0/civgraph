@@ -358,6 +358,79 @@ test('C17 search finds places, each with its own buttons', async ({ page }) => {
   await expect(pane(page).locator('.cn-place__thumb img, .cn-place__thumb svg').first()).toBeAttached();
 });
 
+test('N69 places group by name and kind: a point shows a pin, a district lists its editions by year', async ({ page }) => {
+  // The owner's choices of 28 Nov 2026: the gazetteer's LISBURN (a point) is a row of its own, apart
+  // from the Local Government District of that name, whose row lists its editions by year.
+  await open(page);
+  await search(page, 'lisburn');
+  const named = pane(page).locator('.cn-place', { has: page.locator('.cn-place__name', { hasText: /^LISBURN$/ }) });
+  const town = named.filter({ has: page.locator('[data-map-id="place-names-gazetteer"]') });
+  const lgd = named.filter({ has: page.locator('[data-map-id="lgd-1993"]') });
+  await expect(town).toHaveCount(1, { timeout: 20000 });
+  await expect(lgd).toHaveCount(1);
+  // Named as searched, they lead the list: the district (more editions) first.
+  await expect(pane(page).locator('.cn-place').first()).toHaveAttribute('data-cn-place-kind', 'Local Government District');
+  await expect(lgd.locator('summary .cn-place__kind')).toHaveText('Local Government District · 3 editions');
+  await expect(town.locator('summary .cn-place__kind')).toHaveText('Urban Place Name');
+  // The district's closed row shows a shape; the town's its pin, an icon's size in the gazetteer's colour.
+  await expect(lgd.locator('summary .cn-place__thumb--pin')).toHaveCount(0);
+  const pin = town.locator('summary .cn-place__thumb--pin svg');
+  await expect(pin).toBeVisible();
+  const look = await pin.evaluate((svg) => ({ width: svg.getBoundingClientRect().width, fill: getComputedStyle(svg).fill }));
+  expect(look.width).toBeLessThan(30);
+  expect(look.fill).toBe('rgb(255, 102, 0)');
+  // Opened, the district lists its editions oldest first, each with its shape and its own buttons.
+  await lgd.locator('summary').click();
+  await expect(lgd.locator('.cn-place__map')).toHaveText(['Local Government Districts 1972', 'Local Government Districts 1984', 'Local Government Districts 1993']);
+  await expect(lgd.locator('.cn-place__item .cn-place__thumb--pin')).toHaveCount(0);
+  await expect(lgd.locator('.cn-place__item .catalogue-search__action-strip')).toHaveCount(3);
+});
+
+test('N70 the section tabs and the filter button share one line at every desktop pane width, both themes', async ({ page }) => {
+  // A live bug (owner, 28 Nov 2026): at a 760px pane the filter button dropped to a line of its own.
+  test.setTimeout(240000);
+  const VW = 1600;
+  await page.setViewportSize({ width: VW, height: 900 });
+  await open(page);
+  for (const theme of ['light', 'dark']) {
+    for (const width of [340, 380, 480, 564, 640, 707, 760, 1000]) {
+      // The split keeps a dragged width as a share of the page (split.js); the theme is the reader's.
+      await page.evaluate(([pct, t]) => {
+        localStorage.setItem('civgraph.catalogueNext.split.v1', JSON.stringify({ manual: pct }));
+        localStorage.setItem('theme', t);
+      }, [(width / VW) * 100, theme]);
+      await page.reload();
+      await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
+      const tabs = pane(page).locator('.cn-tabs');
+      const at = await tabs.evaluate((row) => {
+        const box = (/** @type {Element | null} */ el) => /** @type {Element} */ (el).getBoundingClientRect();
+        const elections = box(row.querySelector('[data-cn-tab="elections"]'));
+        const filter = box(row.querySelector('[data-cn-act="filters"]'));
+        const pane = box(document.querySelector('.pane--info'));
+        return {
+          pane: Math.round(pane.width),
+          tops: [...row.querySelectorAll('.cn-tab, [data-cn-act="filters"]')].map((el) => Math.round(box(el).top)),
+          electionsTop: Math.round(elections.top),
+          filterTop: Math.round(filter.top),
+          between: Math.round(filter.left - elections.right),
+          inView: filter.right <= box(row).right + 1,
+          clipped: [...row.querySelectorAll('.cn-tab')].filter((t) => t.scrollWidth > t.clientWidth + 1).length,
+          overflow: row.scrollWidth - row.clientWidth,
+        };
+      });
+      const label = `${theme} ${width}px pane (${at.pane}px)`;
+      expect(Math.abs(at.pane - width), label).toBeLessThanOrEqual(2);
+      expect(at.filterTop, label).toBe(at.electionsTop);
+      expect(new Set(at.tops).size, label).toBe(1);
+      expect(at.between, label).toBeGreaterThanOrEqual(0);
+      expect(at.between, label).toBeLessThanOrEqual(8);
+      expect(at.inView, label).toBe(true);
+      expect(at.clipped, label).toBe(0);
+      expect(at.overflow, label).toBeLessThanOrEqual(0);
+    }
+  }
+});
+
 test('C18 search finds maps (despite typos, by year) and elections (by constituency)', async ({ page }) => {
   await open(page);
   await search(page, 'townlnds');
