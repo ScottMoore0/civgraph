@@ -56,7 +56,7 @@ body.app-shell .app-main {
   --timeline-row-height: 58px;
   /* 30% of the window by default (38% until 2026-10-18): at 1280x800 the results took the map
      from 736px tall to 374px, and elections looked small. The reader can drag it taller. */
-  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - 6px)));
+  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - 6px)));
 }
 
 .pane--map {
@@ -4636,4 +4636,171 @@ body.test2-election-collapsed .election-pane__peek {
   text-decoration: underline;
   text-decoration-color: var(--table-rule, currentColor);
   text-underline-offset: 2px;
+}
+
+/* The party strip: an election's parties as chips just above the timeline slider, seats won,
+   largest first (packages/map/src/views/party-strip-view.mjs; owner-approved 28 Nov 2026). A row of
+   its own in the map column, like the slider, so it covers none of the map. One line: on a phone
+   it scrolls sideways. */
+.app-shell {
+  --party-strip-height: 0px;
+}
+
+body.test2-party-strip-open {
+  --party-strip-height: 36px;
+}
+
+.pane--map > .test2-party-strip {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--party-strip-height);
+  padding: 4px var(--space-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.test2-party-strip__heading {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.test2-party-strip__dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.test2-party-strip__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.test2-party-strip__list {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+.test2-party-strip__list:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.test2-party-strip__chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  white-space: nowrap;
+}
+
+.test2-party-strip__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  /* A pale party colour (Independent grey) still has an edge on a dark surface. */
+  box-shadow: inset 0 0 0 1px var(--border-input);
+}
+
+.test2-party-strip__label {
+  font-weight: 600;
+}
+
+.test2-party-strip__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.test2-party-strip__group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.test2-party-strip__group:not(:first-child) {
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+
+.test2-party-strip__group-label {
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.test2-party-strip__export {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.test2-party-strip__export:hover,
+.test2-party-strip__export:focus-visible {
+  border-color: var(--focus-ring);
+}
+
+@media (max-width: 768px) {
+  body.test2-party-strip-open {
+    --party-strip-height: 34px;
+  }
+
+  .pane--map > .test2-party-strip {
+    gap: 6px;
+    padding: 3px 8px;
+  }
+
+  /* The heading's words are in the list's label; the chips need the width. */
+  .test2-party-strip__heading > span:not(.test2-party-strip__dots):not(.visually-hidden) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .test2-party-strip__export-text {
+    display: none;
+  }
 }

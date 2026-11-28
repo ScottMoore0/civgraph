@@ -130,6 +130,7 @@ import { ELECTION_LOAD } from '../src/election/load-state.mjs';
 import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
+import { partyStripGroup } from '../src/views/party-strip-view.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
 
 /** @typedef {import('../src/election/election-manager').ElectionManager} ElectionManager */
@@ -4481,6 +4482,57 @@ export class Test2ElectionManager {
     return model;
   }
 
+  /**
+   * The party strip above the timeline (party-strip-view.mjs): seats won by party, largest first,
+   * as the results pane's party table counts them, in the map's colours. An election whose results
+   * count no seats (a presidential election's areas) keeps what its legend counted. A grouped entry
+   * has a group a member, a council election in the NI council view its own seats.
+   * @param {string | null} [electionMapId] the map an SVG of this view can be downloaded of
+   * @returns {import('../src/views/party-strip-view.mjs').PartyStripModel | null}
+   */
+  partyStripModel(electionMapId = null) {
+    const legend = this.legendModel();
+    if (!legend) return null;
+    /** @type {import('../src/views/party-strip-view.mjs').PartyStripGroup[]} */
+    let groups;
+    if (this.niLocal?.active) {
+      const group = partyStripGroup({ seatRows: this.niLocal.partySummary().rows, legend, describe: (party) => this.partyStripDescribe(party, this.niLocal?.partyColour(party)) });
+      groups = group ? [group] : [];
+    } else if (this.activeGroup) {
+      groups = withMethods(this).groupPartyStripGroups();
+    } else {
+      const group = this.singlePartyStripGroup(legend);
+      groups = group ? [group] : [];
+    }
+    if (!groups.length) return null;
+    return { groups, seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
+  }
+
+  /**
+   * The open election's chips (a grouped entry's member's too).
+   * @param {import('../src/views/legend-view.mjs').LegendModel | null} [legend]
+   * @param {string | null} [label]
+   */
+  singlePartyStripGroup(legend = this.singleLegendModel(), label = null) {
+    if (!this.activeEntry || !this.activeBundle) return null;
+    // An election coloured by candidate (a presidential election's areas) has no seats to count.
+    const seatRows = this.isAreaResultsGeographyMode() ? [] : buildPartySummary(this.currentResults());
+    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party) });
+  }
+
+  /**
+   * A party's short label, full name and map colour, for its chip.
+   * @param {string} party
+   * @param {string} [colour]
+   */
+  partyStripDescribe(party, colour) {
+    return {
+      abbreviation: party === NO_LABEL ? NO_LABEL : (partyAbbreviation(party) || party),
+      name: party === NO_LABEL ? NO_LABEL : (partyFullName(party) || party),
+      colour: colour || this.mainPanePartyColour(party)
+    };
+  }
+
   renderLegend() {
     this.app.updateMapLegend?.();
     if (this.niLocal?.active) return;
@@ -4619,6 +4671,8 @@ export class Test2ElectionManager {
     pane?.classList.remove('election-results-pane--open');
     if (pane) pane.innerHTML = '';
     document.body.classList.remove('test2-election-open', 'test2-election-collapsed');
+    // The party strip keys the election, so it goes with it (legend.js updatePartyStrip).
+    this.app.updatePartyStrip?.(null);
   }
 
   async renderElectionOverlay() {

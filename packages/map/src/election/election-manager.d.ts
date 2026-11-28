@@ -55,6 +55,8 @@ export interface ElectionHost extends Pick<MapApp,
   pushURLState(label?: string): void;
   /** legend.js */
   updateMapLegend(): void;
+  /** legend.js: draw or remove the party strip above the timeline. */
+  updatePartyStrip(model: import('../views/party-strip-view.mjs').PartyStripModel | null): void;
   /** entity-bridge.js */
   openElectionEntityDetailInCatalogue(kind: string | undefined, key: string | undefined, options?: { label?: string | undefined }): Promise<boolean>;
   /** catalogue-list.js */

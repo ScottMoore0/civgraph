@@ -84,7 +84,7 @@ test('views/ is the map-views unit: map and ui may import it; it imports neither
 });
 
 test('the views modules are pure: no DOM, no window, no document at all', () => {
-  for (const file of [...Object.values(MOVED), 'packages/map/src/views/election-trend-chart.mjs']) {
+  for (const file of [...Object.values(MOVED), 'packages/map/src/views/election-trend-chart.mjs', 'packages/map/src/views/party-strip-view.mjs']) {
     const code = readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
     assert.doesNotMatch(code, /\b(document|window|globalThis|localStorage|getComputedStyle|querySelector|addEventListener)\b/, file);
   }
@@ -97,9 +97,10 @@ test('the gallery draws the map components with the views renderers, from views/
   assert.ok(mapImports.length > 0);
   for (const spec of mapImports) assert.match(spec, /^@civgraph\/map\/views\//, `the gallery imports ${spec}: only views/ is open to ui`);
   const map = route.APP_SPECIMENS.filter((s) => s.app === 'map');
-  assert.deepEqual(map.map((s) => s.id), ['map-legend', 'map-results', 'map-trends', 'map-timeline', 'map-timeline-changes']);
+  assert.deepEqual(map.map((s) => s.id), ['map-legend', 'map-party-strip', 'map-results', 'map-trends', 'map-timeline', 'map-timeline-changes']);
   const expect = {
     'map-legend': /<section class="test2-map-legend"[^>]*><details open><summary class="test2-map-legend__summary"><span>Legend: Winner<\/span>/,
+    'map-party-strip': /<section id="electionPartyStrip" class="test2-party-strip"[^>]*><p class="test2-party-strip__heading"[\s\S]*<span>Seats won<\/span>[\s\S]*title="Fianna Fáil: 48 seats"/,
     'map-results': /data-election-renderer="shared"[\s\S]*data-election-view="party"/,
     'map-trends': /<svg class="test2-election-trends__svg"[\s\S]*class="test2-election-trends__legend-item"|class="test2-election-trends__legend-item"[\s\S]*<svg class="test2-election-trends__svg"/,
     'map-timeline': /<div class="timeline-track"><input type="range" class="timeline-range"[^>]*><div class="timeline-ticks" aria-hidden="true"><span class="timeline-tick/,

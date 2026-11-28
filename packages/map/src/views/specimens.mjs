@@ -52,6 +52,35 @@ export const LEGEND_SAMPLE = {
 };
 
 /**
+ * The party strip (packages/map/src/views/party-strip-view.mjs partyStripHtml): seats won by party at
+ * a Dáil election, eleven chips, so it scrolls sideways at phone width, with the seat-dot note and
+ * the SVG download.
+ * @type {import('./party-strip-view.mjs').PartyStripModel}
+ */
+export const PARTY_STRIP_SAMPLE = {
+  groups: [{
+    label: null,
+    count: 'seats',
+    items: [
+      { party: 'fianna fail', abbreviation: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail'), count: 48 },
+      { party: 'sinn fein', abbreviation: 'SF', name: 'Sinn Féin', colour: roi('sinn fein'), count: 39 },
+      { party: 'fine gael', abbreviation: 'FG', name: 'Fine Gael', colour: roi('fine gael'), count: 38 },
+      { party: 'independent', abbreviation: 'Ind', name: 'Independent', colour: MAP_COLOURS.partyGrey, count: 16 },
+      { party: 'labour', abbreviation: 'Lab', name: 'Labour Party', colour: roi('labour'), count: 11 },
+      { party: 'social democrats', abbreviation: 'SD', name: 'Social Democrats', colour: roi('social democrats'), count: 11 },
+      { party: 'independent ireland', abbreviation: 'II', name: 'Independent Ireland', colour: roi('independent ireland'), count: 4 },
+      { party: 'aontu', abbreviation: 'Aon', name: 'Aontú', colour: roi('aontu'), count: 2 },
+      { party: 'people before profit', abbreviation: 'PBP', name: 'People Before Profit–Solidarity', colour: roi('people before profit'), count: 3 },
+      { party: 'green party', abbreviation: 'GP', name: 'Green Party', colour: roi('green party'), count: 1 },
+      { party: 'ceann comhairle', abbreviation: 'CC', name: 'Ceann Comhairle', colour: MAP_COLOURS.partyGrey, count: 1 },
+    ],
+  }],
+  seatDots: true,
+  bars: false,
+  electionMapId: 'election-dil-ireann-2024-11-29',
+};
+
+/**
  * The election results tables (packages/map/src/views/election-renderer.mjs renderElectionSummaryFromViewModel):
  * a two-constituency STV election. `RESULTS_SAMPLE` draws the party table; with `selectedResult`
  * set to one of its results and `view` 'counts', the count table of that constituency.

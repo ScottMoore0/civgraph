@@ -1,0 +1,88 @@
+const { test, expect } = require('./helpers/no-tile-network.cjs');
+
+/**
+ * The election view's interface changes the owner approved on 28 Nov 2026 (map UI review, items
+ * 2 to 6): the party strip above the timeline, the results pane's maximise and minimise, the
+ * transfers animation fitted to its space, the selection drawn as an outline, and the hover cards.
+ */
+
+test.use({ serviceWorkers: 'block' });
+test.setTimeout(120000);
+
+const DAIL_2024 = '#layers=election-dil-ireann-2024-11-29&lng=-7.9&lat=53.4&zoom=6.6&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29';
+
+async function boot(page, hash = DAIL_2024) {
+  await page.goto(`/maps/${hash}`);
+  await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
+  await page.evaluate(() => window.__civgraphTest2.restorePromise);
+  await page.waitForFunction(() => window.__civgraphTest2.app.elections?.activeBundle && document.querySelector('#electionPaneContent table'), null, { timeout: 60000 });
+}
+
+test.describe('the party strip above the timeline', () => {
+  test('desktop: seats won by party, largest first, as the results table counts them; no legend box over the map', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const strip = page.locator('#electionPartyStrip');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('.test2-party-strip__heading')).toContainText('Seats won');
+    // Just above the slider, in the map column: it covers none of the map.
+    const boxes = await page.evaluate(() => {
+      const box = (/** @type {string} */ id) => document.getElementById(id)?.getBoundingClientRect();
+      return { strip: box('electionPartyStrip'), timeline: box('timelineSlider'), map: box('map') };
+    });
+    expect(Math.abs(boxes.strip.bottom - boxes.timeline.top)).toBeLessThanOrEqual(1);
+    expect(boxes.map.bottom).toBeLessThanOrEqual(boxes.strip.top + 1);
+    const chips = await strip.locator('[data-party]').evaluateAll((items) => items.map((item) => ({ party: item.dataset.party, title: item.getAttribute('title'), count: Number(item.querySelector('.test2-party-strip__count').textContent.replace(/\D/g, '')) })));
+    expect(chips.length).toBeGreaterThan(5);
+    for (let i = 1; i < chips.length; i += 1) expect(chips[i - 1].count).toBeGreaterThanOrEqual(chips[i].count);
+    // The same seats as the party table of the results pane.
+    const firstRow = await page.evaluate(() => {
+      const row = document.querySelector('#electionPaneContent table tbody tr');
+      const cells = [...row.querySelectorAll('td')].map((td) => td.textContent.trim());
+      return cells;
+    });
+    expect(firstRow.some((cell) => cell.startsWith(String(chips[0].count)))).toBe(true);
+    expect(chips[0].title).toMatch(/^Fianna Fáil: \d+ seats$/);
+    await expect(page.locator('#test2MapLegend')).toHaveCount(0);
+    // The SVG download moved with the parties.
+    await expect(strip.locator('[data-map-image-export]')).toHaveAttribute('aria-label', 'Download map (SVG)');
+  });
+
+  test('a colour ramp stays in the legend box; the strip still counts seats', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, `${DAIL_2024}&electionMode=turnout`);
+    await expect(page.locator('#electionPartyStrip [data-party]').first()).toBeVisible();
+    await expect(page.locator('#test2MapLegend .test2-map-legend__ramp')).toHaveCount(1);
+    await expect(page.locator('#test2MapLegend .test2-map-legend__list li')).toHaveCount(0);
+  });
+
+  test('phone: one row that scrolls sideways by keyboard, never the page; the map keeps its minimum height', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page);
+    const list = page.locator('#electionPartyStrip .test2-party-strip__list');
+    await expect(list).toBeVisible();
+    const sizes = await list.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, rows: new Set([...el.children].map((c) => Math.round(c.getBoundingClientRect().top))).size }));
+    expect(sizes.scroll).toBeGreaterThan(sizes.client);
+    expect(sizes.rows).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await list.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    // Chips are words too, for a screen reader: the party in full and its seats.
+    await expect(list.locator('[data-party] .visually-hidden').first()).toHaveText(/^.+: \d+ seats?$/);
+  });
+
+  test('the results pane cannot be dragged so tall that the strip eats the map', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const resizer = page.locator('[data-election-pane-resize]');
+    await resizer.focus();
+    await page.keyboard.press('Home');
+    const heights = await page.evaluate(() => ({
+      map: document.getElementById('map').getBoundingClientRect().height,
+      min: parseFloat(getComputedStyle(document.body).getPropertyValue('--map-min-height')) || 220
+    }));
+    expect(heights.map).toBeGreaterThanOrEqual(heights.min - 2);
+  });
+});

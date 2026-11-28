@@ -235,6 +235,22 @@ export class ElectionGroupMethods {
   }
 
   /**
+   * The party strip of an open entry: a group of chips a member, labelled, each counted as that
+   * member's results count it (ElectionManager.partyStripModel).
+   * @this {ElectionManager}
+   * @returns {import('../views/party-strip-view.mjs').PartyStripGroup[]}
+   */
+  groupPartyStripGroups() {
+    const group = this.activeGroup;
+    if (!group) return [];
+    return group.members.flatMap((member) => {
+      if (member.entry.resultsOnly) return [];
+      const chips = this.withGroupMember(member, () => this.singlePartyStripGroup(this.singleLegendModel(), member.label));
+      return chips ? [chips] : [];
+    });
+  }
+
+  /**
    * The tabs above the results: one a member, the shown one pressed.
    * @this {ElectionManager}
    */

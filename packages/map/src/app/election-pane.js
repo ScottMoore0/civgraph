@@ -18,6 +18,7 @@ import { unionFlatBbox } from '../renderer/utils.js';
  *   _electionPaneResizeReady?: boolean | undefined,
  *   _electionPaneHeight?: number | undefined,
  *   syncElectionPaneResizerAria?: (() => void) | undefined,
+ *   reclampElectionPaneHeight?: (() => void) | undefined,
  *   electionCatalogueWarmScheduled: boolean
  * }} ElectionPaneState
  */
@@ -112,7 +113,10 @@ export class ElectionPaneMethods {
       const timelineHeight = timeline && !timeline.classList.contains('hidden')
         ? timeline.getBoundingClientRect().height
         : 0;
-      return Math.max(minPaneHeight, window.innerHeight - header - mapMin - timelineHeight - 6);
+      // The party strip above the timeline (legend.js updatePartyStrip) comes out of the map too.
+      const strip = document.getElementById('electionPartyStrip');
+      const stripHeight = strip ? strip.getBoundingClientRect().height : 0;
+      return Math.max(minPaneHeight, window.innerHeight - header - mapMin - timelineHeight - stripHeight - 6);
     };
     const isPhoneLayout = () => Boolean(window.matchMedia?.('(max-width: 768px)')?.matches);
     /** @param {number} height */
@@ -177,6 +181,12 @@ export class ElectionPaneMethods {
       if (Number.isFinite(current)) setPaneHeight(current, { invalidate: true, persist: false });
     };
     window.addEventListener('resize', () => requestAnimationFrame(resizeSavedHeight), { passive: true, signal: this.lifecycle.signal });
+    // Something above the pane changed height (the party strip came or went): the limits move.
+    /** @type {() => void} */
+    this.reclampElectionPaneHeight = () => {
+      resizeSavedHeight();
+      /** @type {() => void} */ (this.syncElectionPaneResizerAria)();
+    };
     /** @param {Element} target what the event was on */
     const getResizeTarget = (target) => {
       const explicit = target.closest?.('[data-election-pane-resize]');

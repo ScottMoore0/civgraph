@@ -842,8 +842,8 @@ for (const group of GROUPED) {
     const tabs = page.locator('#electionPaneContent [data-election-group-member]');
     await expect(tabs).toHaveText(group.members.map((m) => m.label));
     await expect(tabs.first()).toHaveAttribute('aria-pressed', 'true');
-    // The legend has a section a member.
-    await expect(page.locator('#test2MapLegend .test2-map-legend__heading--member')).toHaveText(group.members.map((m) => m.label));
+    // The party strip above the timeline has a group a member.
+    await expect(page.locator('#electionPartyStrip .test2-party-strip__group-label')).toHaveText(group.members.map((m) => m.label));
     // Another tab shows that member's results; the address says which.
     await tabs.nth(1).click();
     await expect.poll(async () => (await groupState(page))?.shown).toBe(group.members[1].election);
