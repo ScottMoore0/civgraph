@@ -1,14 +1,14 @@
 /**
- * The search apps' shared state machines (architecture rule R7): the tables the Independent PRONI
- * Search (site/apps/proni-search/) and the Independent QUB Library Search (site/apps/qub-catalogue/)
- * both run, as factories that take each app's machine name, so each app's machines keep their own
- * name in an error and in the tests, and the table is written once. Served to the browser at
+ * The search apps' shared state-machine tables (architecture rule R7): the tables the Independent
+ * PRONI Search (site/apps/proni-search/) and the Independent QUB Library Search
+ * (site/apps/qub-catalogue/) both run, written once. Each app makes its machines from them with
+ * the shared helper (assets/ui/state/machine.js) in its own state-machines.js, under its own
+ * machine name, so an error and the tests still name the app. Pure data: served to the browser at
  * /pkg/ui/src/search-app/state-machines.js (packages/served.json).
  *
  * tests/unit/search-app.test.mjs walks every forbidden move of each table; each app's own test walks
  * its machines (tests/unit/ui-state-machines.test.mjs for PRONI, tests/unit/qub-app.test.mjs).
  */
-import { defineMachine, defineToggle } from '../../../core/src/state-machine.mjs';
 
 /** @typedef {'idle' | 'loading' | 'done' | 'failed'} ResultsState */
 
@@ -23,9 +23,10 @@ import { defineMachine, defineToggle } from '../../../core/src/state-machine.mjs
  *                         then stale (its run token is behind) and moves nothing
  * @param {string} name
  */
-export const resultsMachine = (name) => defineMachine({
+export const resultsSpec = (name) => ({
   name,
   initial: /** @type {ResultsState} */ ('idle'),
+  /** @type {Record<ResultsState, ResultsState[]>} */
   transitions: {
     idle: ['idle', 'loading', 'done'],
     loading: ['idle', 'done', 'failed'],
@@ -40,22 +41,22 @@ export const resultsMachine = (name) => defineMachine({
  * @param {string} name
  * @param {[V, ...V[]]} views  the first is the initial view
  */
-export function viewMachine(name, views) {
+export function viewSpec(name, views) {
   /** @type {Record<V, V[]>} */
   const transitions = /** @type {Record<V, V[]>} */ ({});
   for (const v of views) transitions[v] = [...views];
-  return defineMachine({ name, initial: views[0], transitions });
+  return { name, initial: views[0], transitions };
 }
 
-/** The record dialog: closed or open. @param {string} name */
-export const modalMachine = (name) => defineToggle(name, ['closed', 'open']);
+/** The record dialog's two states, for defineToggle: closed (initial) or open. @type {['closed', 'open']} */
+export const MODAL_STATES = ['closed', 'open'];
 
 /**
- * The "Copied" confirmation of a copy button: idle, or copied until its timer ends. A copy while
- * one shows restarts the timer and leaves the state alone.
- * @param {string} name
+ * The "Copied" confirmation of a copy button, for defineToggle: idle, or copied until its timer
+ * ends. A copy while one shows restarts the timer and leaves the state alone.
+ * @type {['idle', 'copied']}
  */
-export const copyFlashMachine = (name) => defineToggle(name, ['idle', 'copied']);
+export const COPY_FLASH_STATES = ['idle', 'copied'];
 
-/** A disclosure (advanced search, the filter panel on a phone): closed or open. @param {string} name */
-export const disclosureMachine = (name) => defineToggle(name, ['closed', 'open']);
+/** A disclosure (advanced search, the filter panel on a phone), for defineToggle. @type {['closed', 'open']} */
+export const DISCLOSURE_STATES = ['closed', 'open'];

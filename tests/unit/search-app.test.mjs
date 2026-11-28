@@ -8,7 +8,8 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFlashMachine, disclosureMachine, modalMachine, resultsMachine, viewMachine } from '../../site/pkg/ui/src/search-app/state-machines.js';
+import { defineMachine, defineToggle } from '../../site/assets/ui/state/machine.js';
+import { COPY_FLASH_STATES, DISCLOSURE_STATES, MODAL_STATES, resultsSpec, viewSpec } from '../../site/pkg/ui/src/search-app/state-machines.js';
 import { copyButton, exportBar, fieldTable, pager, resultCount } from '../../site/pkg/ui/src/search-app/templates.js';
 import { defaultState, differsFromDefault, parseState, serializeState } from '../../site/pkg/ui/src/search-app/url-state.js';
 import { pager as proniPager, refWidget } from '../../site/pkg/ui/src/templates/proni/record-view.js';
@@ -24,11 +25,11 @@ function walkAll(m) {
 }
 
 test('state machines: the shared tables, every forbidden move throws', () => {
-  const results = resultsMachine('test results');
-  const view = viewMachine('test view', ['search', 'record']);
-  const modal = modalMachine('test dialog');
-  const flash = copyFlashMachine('test copy');
-  const disclosure = disclosureMachine('test disclosure');
+  const results = defineMachine(resultsSpec('test results'));
+  const view = defineMachine(viewSpec('test view', ['search', 'record']));
+  const modal = defineToggle('test dialog', MODAL_STATES);
+  const flash = defineToggle('test copy', COPY_FLASH_STATES);
+  const disclosure = defineToggle('test disclosure', DISCLOSURE_STATES);
   for (const m of [results, view, modal, flash, disclosure]) walkAll(m);
   assert.equal(results.name, 'test results');
   assert.deepEqual([...results.states], ['idle', 'loading', 'done', 'failed']);

@@ -6,10 +6,10 @@
  * app.js runs them; tests/unit/ui-state-machines.test.mjs walks the tables, including every
  * forbidden move, and tests/browser/ui-state-machines.spec.js drives the page.
  */
-import { defineMachine } from '../../assets/ui/state/machine.js';
+import { defineMachine, defineToggle } from '../../assets/ui/state/machine.js';
 // The tables the search apps share (results, view, dialog, copy confirmation): written once in
 // packages/ui/src/search-app/state-machines.js, named here as PRONI's machines.
-import { copyFlashMachine, modalMachine, resultsMachine, viewMachine } from '../../pkg/ui/src/search-app/state-machines.js';
+import { COPY_FLASH_STATES, MODAL_STATES, resultsSpec, viewSpec } from '../../pkg/ui/src/search-app/state-machines.js';
 
 /**
  * UI-03. The current query's results, page by page (search() and renderAllRoots()).
@@ -21,10 +21,10 @@ import { copyFlashMachine, modalMachine, resultsMachine, viewMachine } from '../
  *   any -> idle           a new query (reset), even while a page is loading: that request is
  *                         then stale (state.reqId moved on) and moves nothing
  */
-export const RESULTS = resultsMachine('proni results');
+export const RESULTS = defineMachine(resultsSpec('proni results'));
 
 /** UI-04. Which of the three views is shown. route() can reach any view from any other. */
-export const VIEW = viewMachine('proni view', ['search', 'record', 'ecat']);
+export const VIEW = defineMachine(viewSpec('proni view', ['search', 'record', 'ecat']));
 
 /**
  * The A-Z bar's scope: no reference letter, one letter, or 'All' (every top-level record,
@@ -86,10 +86,10 @@ export const ROOTS = defineMachine({
   },
 });
 
-export const MODAL = modalMachine('proni record dialog');
+export const MODAL = defineToggle('proni record dialog', MODAL_STATES);
 
 /**
  * UI-L. The "Copied" confirmation of a copy button or a guide reference line: idle, or copied
  * until its timer ends. A copy while one shows restarts the timer and leaves the state alone.
  */
-export const COPY_FLASH = copyFlashMachine('proni copy confirmation');
+export const COPY_FLASH = defineToggle('proni copy confirmation', COPY_FLASH_STATES);
