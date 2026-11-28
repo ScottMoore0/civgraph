@@ -550,6 +550,39 @@
      "note": "Colours for candidates whose party gives none of their own, in the order they are handed out (CANDIDATE_PALETTE)."
     }
    }
+  },
+  "transfers": {
+   "about": "The map app's SVG transfers view (packages/map/src/views/stv-transfers-svg.mjs): the fills it writes into the SVG, and the colours of the standalone SVG and PNG it exports, which cannot read the page's tokens.",
+   "colours": {
+    "nonTransferable": {
+     "value": "#707070",
+     "note": "The non-transferable pile and the bands that reach it."
+    },
+    "pooled": {
+     "value": "#6b7280",
+     "note": "Votes several candidates pass on at once (a bulk exclusion): one parcel, no candidate's colour."
+    },
+    "exportBackground": {
+     "value": "#ffffff",
+     "note": "The exported image's background."
+    },
+    "exportText": {
+     "value": "#1a202c",
+     "note": "The exported image's names, figures and headings."
+    },
+    "exportMuted": {
+     "value": "#5f6b7c",
+     "note": "The exported image's secondary text (status words, stage numbers, notes)."
+    },
+    "exportGrid": {
+     "value": "#e2e8f0",
+     "note": "The exported image's bar tracks."
+    },
+    "exportQuota": {
+     "value": "#084a96",
+     "note": "The exported image's quota (or highest-average) line and its label."
+    }
+   }
   }
  }
 }

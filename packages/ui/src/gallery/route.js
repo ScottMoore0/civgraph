@@ -28,8 +28,11 @@ import { constituencyCardHtml } from '@civgraph/map/views/election-hover-card.mj
 import { renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
 import { buildTrendChartModel, layoutTrendChart, renderTrendChartSvg, trendLegendHtml } from '@civgraph/map/views/election-trend-chart.mjs';
 import { timelineChangesPanelHtml, timelineTicksHtml } from '@civgraph/map/views/timeline-view.mjs';
+import { buildTransfersModel } from '@civgraph/map/views/stv-transfers-model.mjs';
+import { layoutTransfersBars, layoutTransfersFlow, transfersFrame } from '@civgraph/map/views/stv-transfers-layout.mjs';
+import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersShellHtml } from '@civgraph/map/views/stv-transfers-svg.mjs';
 import {
-  HOVER_CARD_SAMPLE, LEGEND_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
+  HOVER_CARD_SAMPLE, LEGEND_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
 } from '@civgraph/map/views/specimens.mjs';
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
@@ -247,6 +250,23 @@ function mapTimelineChangesMarkup() {
 }
 
 /**
+ * The SVG transfers view as the browser half (packages/map/src/stv-transfers.mjs) mounts it, at rest:
+ * stage 2 of the sample count in the wide shape, its last stage in the compact (phone) shape, and the
+ * flow of the whole count.
+ */
+function mapTransfersMarkup() {
+  const model = buildTransfersModel(TRANSFERS_SAMPLE);
+  const name = TRANSFERS_SAMPLE.constituency;
+  const wide = layoutTransfersBars(model, { width: 560, height: 260 });
+  const compact = layoutTransfersBars(model, { width: 340, height: 300 });
+  const last = model.stages.length - 1;
+  const flow = layoutTransfersFlow(model, { width: 560, height: 260 });
+  return `<section class="stv-transfers" aria-label="Sample transfers">${transfersShellHtml(model, { name, index: 1, stageHtml: renderTransfersBarsSvg(model, wide, transfersFrame(model, wide, 1)) })}</section>`
+    + `<section class="stv-transfers" aria-label="Sample transfers, phone">${transfersShellHtml(model, { name, index: last, stageHtml: renderTransfersBarsSvg(model, compact, transfersFrame(model, compact, last)) })}</section>`
+    + `<div class="stv-transfers__stage" tabindex="0" role="group" aria-label="Sample transfer flow">${renderTransfersFlowSvg(model, flow)}</div>`;
+}
+
+/**
  * The apps' own components (REFACTOR-PLAN.md G-4), each drawn in a frame of its own that loads the
  * shell's token, base and component sheets and its app's stylesheet, so the app's rules apply as on
  * its pages (dark rules on :root included), while its element rules (the Elections app styles every
@@ -271,9 +291,9 @@ function mapTimelineChangesMarkup() {
  * count too wide for the pane, and the fix, a tab stop on the wrap, changes the app: requested in
  * LANDING rf10-gallery).
  *
- * Still to come: the STV count viewer (the map app's classic scripts under
- * site/app/election-viewer-package/, which build their SVG with DOM calls from page globals, the
- * map app's colours and its election data; a specimen needs its drawing as a module that takes them).
+ * The STV count viewer: the SVG transfers view (map-transfers, w29-transfers-svg) is drawn from
+ * views/stv-transfers-*.mjs; the classic scripts under site/app/election-viewer-package/, which it
+ * replaces behind a switch, build their drawing with DOM calls from page globals and have no specimen.
  */
 export const APP_SPECIMENS = [
   {
@@ -347,6 +367,11 @@ export const APP_SPECIMENS = [
     id: 'map-trends', title: 'Map: party shares over time', app: 'map', source: 'packages/map/src/views/election-trend-chart.mjs', functions: ['buildTrendChartModel', 'layoutTrendChart', 'renderTrendChartSvg', 'trendLegendHtml'],
     stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
     render: mapTrendMarkup,
+  },
+  {
+    id: 'map-transfers', title: 'Map: an STV count, stage by stage (transfers)', app: 'map', source: 'packages/map/src/views/stv-transfers-svg.mjs', functions: ['transfersShellHtml', 'renderTransfersBarsSvg', 'renderTransfersFlowSvg', 'layoutTransfersBars', 'layoutTransfersFlow'],
+    stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
+    render: mapTransfersMarkup,
   },
   {
     id: 'map-timeline', title: 'Map: the timeline\'s ticks and years', app: 'map', source: 'packages/map/src/views/timeline-view.mjs', functions: ['timelineTicksHtml'],
