@@ -22,7 +22,11 @@ module.exports = defineConfig({
   webServer: {
     command: 'node tools/dev-site/server.mjs --port 4177 --catalogue next',
     url: 'http://127.0.0.1:4177/maps/',
-    reuseExistingServer: true,
+    // Never silently reuse a server already on the port: one started from another checkout or
+    // worktree serves that checkout's bundle, and the specs pass or fail against its code (28 Nov
+    // 2026: ten W19 tests failed on main against a worktree's party-strip build left on 4177). A
+    // busy port now fails the run; set PW_REUSE_SERVER=1 to reuse a server you started here.
+    reuseExistingServer: process.env.PW_REUSE_SERVER === '1',
     timeout: 30000,
     cwd: require('node:path').join(__dirname, '..', '..'),
   },
