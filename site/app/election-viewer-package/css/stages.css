@@ -244,3 +244,54 @@
     top: 193px;
     width: 803px;
 }
+/* The fitted layout (map UI review, 28 Nov 2026): the map app lays the animation out at the size of
+   its pane (animateStages scale/fit/compact) and sets --ev-k, the layout's scale, on the container.
+   Every font and row height follows it, so nothing is shrunk by a transform and no text falls
+   below about 11px (the map app never sets --ev-k below 0.55). The container never clips: what is
+   taller than the pane scrolls with it. */
+#electionAnimationContainer {
+    --ev-k: 1;
+    overflow: visible;
+}
+
+#electionAnimationContainer .candidateLabel {
+    height: calc(25px * var(--ev-k));
+    font-size: calc(24.98px * var(--ev-k));
+    line-height: calc(25px * var(--ev-k));
+}
+
+#electionAnimationContainer .votes {
+    height: calc(25px * var(--ev-k));
+    padding-top: calc(3px * var(--ev-k));
+    font-size: calc(20px * var(--ev-k));
+    line-height: calc(19px * var(--ev-k));
+}
+
+#electionAnimationContainer .pctLabel {
+    height: calc(25px * var(--ev-k));
+    font-size: calc(22px * var(--ev-k));
+    line-height: calc(25px * var(--ev-k));
+}
+
+#electionAnimationContainer .stageNumber,
+#electionAnimationContainer #stageNumbers:before,
+#electionAnimationContainer .inline-quota {
+    font-size: calc(28px * var(--ev-k));
+}
+
+/* Fitted: the stage numbers wrap rather than widen the row, and a name too long for its column ends
+   in an ellipsis (By Count lists it in full). */
+#electionAnimationContainer.ev-fit #stageNumbers,
+#electionAnimationContainer.ev-fit .ev-animation-top-row {
+    flex-wrap: wrap;
+}
+
+#electionAnimationContainer.ev-fit .candidateLabel:not(.static-info-label) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Compact (a phone): no percentage column; By Count has the percentages. */
+#electionAnimationContainer.ev-compact .pctLabel {
+    display: none;
+}

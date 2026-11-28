@@ -1,0 +1,169 @@
+/**
+ * The party strip: an election's key as a row of party chips just above the timeline slider
+ * (owner-approved 28 Nov 2026, map UI review item 2). It replaced the party list of the legend box
+ * over the map, which covered a fifth of it; the box keeps the keys that are not a party list
+ * (a colour ramp, census classes, approximate stretches, hatching).
+ *
+ * Each chip is the party's colour, its short label (the full name is its tooltip and its spoken
+ * text) and the seats it won, largest first: seats, not constituencies won, as the results pane
+ * counts them and as a multi-seat STV contest needs. An election with no seat counts (a
+ * presidential election's areas, a referendum) keeps what the legend counted, labelled so.
+ *
+ * Pure, so a test or a gallery specimen can render it with sample data
+ * (packages/map/src/views/specimens.mjs); the app's updateMapLegend (packages/map/src/app/legend.js)
+ * gathers the model from the election manager (partyStripModel) and writes the markup.
+ */
+import { escapeHtml } from '../../../core/src/html.js';
+import { siteNumber } from '../../../core/src/format.js';
+import { legendInk } from './legend-view.mjs';
+
+/** @typedef {import('./legend-view.mjs').LegendModel} LegendModel */
+
+/**
+ * One chip: a party (or, for an election coloured by candidate, a candidate).
+ * @typedef {{ party: string, abbreviation: string, name: string, colour: string, count: number }} PartyChip
+ */
+/**
+ * What the chips count: seats won, or the areas the legend counted.
+ * @typedef {'seats' | 'constituencies-won' | 'constituencies-led' | 'areas-won' | 'areas-led' | 'councils-won' | 'councils-led'} PartyStripCount
+ */
+/**
+ * One election's chips. A grouped entry (election-groups.mjs) has one a member, each labelled.
+ * @typedef {{ label: string | null, count: PartyStripCount, items: PartyChip[] }} PartyStripGroup
+ */
+/**
+ * The strip as the app draws it.
+ * @typedef {object} PartyStripModel
+ * @property {PartyStripGroup[]} groups
+ * @property {boolean} seatDots one dot per seat is drawn on the map
+ * @property {boolean} bars vote-share bars are drawn on the map
+ * @property {string | null} electionMapId the map an SVG of this view can be downloaded of
+ */
+/** A party's seats from a seats-and-votes summary (buildPartySummary, the NI council party summary). @typedef {{ party: string, seats: number, colour?: string }} SeatRow */
+
+/** The label of each count, singular and plural. @type {Record<PartyStripCount, [string, string, string]>} */
+const COUNT_WORDS = {
+  seats: ['Seats won', 'seat', 'seats'],
+  'constituencies-won': ['Constituencies won', 'constituency won', 'constituencies won'],
+  'constituencies-led': ['Constituencies led', 'constituency led', 'constituencies led'],
+  'areas-won': ['Areas won', 'area won', 'areas won'],
+  'areas-led': ['Areas led', 'area led', 'areas led'],
+  'councils-won': ['Councils won', 'council won', 'councils won'],
+  'councils-led': ['Councils led', 'council led', 'councils led']
+};
+
+/** @param {unknown} value */
+const esc = (value) => escapeHtml(String(value ?? ''));
+
+/**
+ * What the legend counted, as a strip count: its unit (constituency, area, council) and whether a
+ * winner or a leader colours it.
+ * @param {LegendModel} legend
+ * @returns {PartyStripCount}
+ */
+export function legendCount(legend) {
+  const unit = legend.unit === 'council' ? 'councils' : legend.unit === 'area' ? 'areas' : 'constituencies';
+  const led = /lead|votes/i.test(String(legend.title || ''));
+  return /** @type {PartyStripCount} */ (`${unit}-${led ? 'led' : 'won'}`);
+}
+
+/**
+ * One election's chips: its seats by party when its results count any, else the legend's own
+ * rows (areas coloured), else null (a colour ramp with no seats has no party key).
+ * @param {{
+ *   seatRows?: SeatRow[] | null,
+ *   legend?: LegendModel | null,
+ *   describe: (party: string) => { abbreviation: string, name: string, colour: string },
+ *   label?: string | null
+ * }} parts  `describe` gives a party's short label, full name and map colour
+ * @returns {PartyStripGroup | null}
+ */
+export function partyStripGroup({ seatRows, legend, describe, label = null }) {
+  const won = (seatRows || []).filter((row) => Number(row.seats) > 0);
+  if (won.length) {
+    /** @type {Map<string, PartyChip>} */
+    const byParty = new Map();
+    for (const row of won) {
+      const known = byParty.get(row.party);
+      if (known) {
+        known.count += Number(row.seats);
+        continue;
+      }
+      const party = describe(row.party);
+      byParty.set(row.party, { party: row.party, abbreviation: party.abbreviation || row.party, name: party.name || row.party, colour: party.colour, count: Number(row.seats) });
+    }
+    return { label, count: 'seats', items: [...byParty.values()].sort(byCount) };
+  }
+  if (legend?.items?.length) {
+    return { label, count: legendCount(legend), items: legend.items.map((item) => ({ ...item, party: item.party || item.name })).sort(byCount) };
+  }
+  return null;
+}
+
+/** @param {PartyChip} a @param {PartyChip} b */
+function byCount(a, b) {
+  return b.count - a.count || a.name.localeCompare(b.name);
+}
+
+/**
+ * The strip's heading for a count ("Seats won").
+ * @param {PartyStripCount} count
+ */
+export function partyStripCountLabel(count) {
+  return (COUNT_WORDS[count] || COUNT_WORDS.seats)[0];
+}
+
+/**
+ * A chip's words in full: "Fianna Fáil: 48 seats".
+ * @param {PartyChip} item
+ * @param {PartyStripCount} count
+ */
+export function partyChipText(item, count) {
+  const [, one, many] = COUNT_WORDS[count] || COUNT_WORDS.seats;
+  return `${item.name}: ${siteNumber(item.count)} ${item.count === 1 ? one : many}`;
+}
+
+/**
+ * A chip's short label: the abbreviation when it is short, else the name cut to the first word.
+ * @param {PartyChip} item
+ */
+function chipLabel(item) {
+  const abbreviation = String(item.abbreviation || '').trim();
+  if (abbreviation && abbreviation.length <= 8) return abbreviation;
+  const name = String(item.name || item.party || '').trim();
+  return name.length <= 12 ? name : `${name.slice(0, 11)}…`;
+}
+
+/**
+ * The strip's markup: a labelled list of chips per group, the seat-dot note and the SVG download.
+ * The list scrolls sideways when it is wider than the map (a phone); it is focusable so the keys
+ * scroll it, and each chip says its party and count in words, not only by colour and position.
+ * @param {PartyStripModel | null} model
+ * @returns {string}
+ */
+export function partyStripHtml(model) {
+  const groups = (model?.groups || []).filter((group) => group.items.length);
+  if (!model || !groups.length) return '';
+  const counts = new Set(groups.map((group) => group.count));
+  const sameCount = counts.size === 1;
+  const heading = sameCount ? partyStripCountLabel(/** @type {PartyStripCount} */ (groups[0]?.count)) : 'Parties';
+  const note = model.seatDots
+    ? 'One dot per seat on the map, in the colour of the party that won it'
+    : model.bars ? 'Bars on the map: each party\'s share of the vote' : '';
+  const groupHtml = groups.map((group) => {
+    const groupLabel = group.label ? `<li class="test2-party-strip__group" role="presentation"><span class="test2-party-strip__group-label">${esc(group.label)}</span>${sameCount ? '' : `<span class="visually-hidden">: ${esc(partyStripCountLabel(group.count))}</span>`}</li>` : '';
+    return groupLabel + group.items.map((item) => {
+      const text = partyChipText(item, group.count);
+      return `<li class="test2-party-strip__chip" title="${esc(text)}" data-party="${esc(item.party)}">`
+        + `<span class="test2-party-strip__swatch" style="background:${esc(item.colour)};color:${legendInk(item.colour)}" aria-hidden="true"></span>`
+        + `<span class="test2-party-strip__label" aria-hidden="true">${esc(chipLabel(item))}</span>`
+        + `<span class="test2-party-strip__count" aria-hidden="true">${esc(siteNumber(item.count))}</span>`
+        + `<span class="visually-hidden">${esc(text)}</span></li>`;
+    }).join('');
+  }).join('');
+  return `<p class="test2-party-strip__heading" id="electionPartyStripHeading">`
+    + (model.seatDots ? '<span class="test2-party-strip__dots" aria-hidden="true"><i></i><i></i><i></i></span>' : '')
+    + `<span>${esc(heading)}</span>${note ? `<span class="visually-hidden">. ${esc(note)}</span>` : ''}</p>`
+    + `<ul class="test2-party-strip__list" tabindex="0" aria-labelledby="electionPartyStripHeading"${note ? ` title="${esc(note)}"` : ''}>${groupHtml}</ul>`
+    + (model.electionMapId ? `<button type="button" class="test2-party-strip__export" data-map-image-export="${esc(model.electionMapId)}" title="Download map (SVG)" aria-label="Download map (SVG)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span class="test2-party-strip__export-text" data-export-label>SVG</span></button>` : '');
+}

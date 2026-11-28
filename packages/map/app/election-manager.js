@@ -110,10 +110,17 @@ import {
   LOCAL_MODE,
   normalizePanelView as modelNormalizePanelView,
   OVERLAY_MODE,
+  HOVER_CARD,
+  PANE_SIZE,
+  paneSizeAfter,
   restoredPanelView,
   selectedResultKey,
+  storedPaneSize,
   stylingModeFor
 } from '../src/election/panel-model.mjs';
+
+/** Where the results pane's size is kept for the session (setPaneSize). */
+const PANE_SIZE_STORAGE_KEY = 'civgraph:test2:electionPaneSize';
 import {
   addGroupedYears,
   findGroupedYear,
@@ -127,9 +134,12 @@ import { GroupedYearMethods } from '../src/election/grouped-year-methods.js';
 import { ElectionGroupMethods } from '../src/election/election-group-methods.js';
 import { addElectionGroups, groupsByMember, inGroupTimelineSeries, withoutGroupMembers } from '../src/election-groups.mjs';
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
-import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
+import { createFlag, createState, defineFlagFields, setHidden } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
+import { partyStripGroup } from '../src/views/party-strip-view.mjs';
+import { planAnimationFit } from '../src/election/animation-fit.mjs';
+import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../src/views/election-hover-card.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
 
 /** @typedef {import('../src/election/election-manager').ElectionManager} ElectionManager */
@@ -308,6 +318,19 @@ export class Test2ElectionManager {
     /** @type {string} */
     this.activeMode = 'winner';
     this.overlayMode = OVERLAY_MODE.check('circles');
+    /** The results pane's size (setPaneSize). @type {import('../src/election/panel-model.mjs').PaneSize} */
+    this.paneSizeState = PANE_SIZE.check('normal');
+    /** The contest the transfers animation shows, and the layout it is drawn at (fitAnimationToPane). @type {BundleResult | null} */
+    this.animationResult = null;
+    /** @type {import('../src/election/animation-fit.mjs').AnimationLayout} */
+    this.animationLayout = { scale: 1, compact: false, fitted: false };
+    /** The hover card's listeners are on (bindHoverCards). */
+    this.hoverCardsBound = false;
+    /** The card shown (panel-model.mjs HOVER_CARD), and what it shows, so a pointer moving over one area does not redraw it. @type {import('../src/election/panel-model.mjs').HoverCard} */
+    this.hoverCardKind = HOVER_CARD.check('none');
+    this.hoverCardKey = '';
+    /** The pointer over the map, in the container's coordinates. @type {{ x: number, y: number } | null} */
+    this.hoverPoint = null;
     /** @type {string} */
     this.activePanelView = 'party';
     /** @type {string | null} */
@@ -3832,28 +3855,30 @@ export class Test2ElectionManager {
   }
 
   /**
+   * A contest's counts as the count table numbers them: the source's count numbers, the counts
+   * that moved votes (a count that moved none is not a stage of its own), and the stage a source
+   * count is shown as ("Elected, Stage 3/7"). The count table and the seat-dot hover card
+   * (seatHoverCard) both read it, so "elected at count N" follows the table.
    * @param {BundleResult} result
-   * @param {StvCandidate[]} candidates
+   * @param {StvCandidate[]} [candidates]
    */
-  renderCountTable(result, candidates) {
+  countStages(result, candidates = /** @type {StvCandidate[]} */ (result.candidates || [])) {
     const sourceCountNumbers = result.countNumbers?.length
       ? result.countNumbers
       // The count numbers the candidates' rows carry.
       : /** @type {number[]} */ ([...new Set(candidates.flatMap((candidate) => (candidate.counts || []).map((count) => count['count'])))]).sort((a, b) => a - b);
     const rawCountNumbers = sourceCountNumbers;
-    if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
     const stvResult = isStvResult(result);
-    const countEvents = stvResult
+    const countEvents = !rawCountNumbers.length ? [] : stvResult
       ? inferCountTransferOutEvents(result, candidates, rawCountNumbers)
       : inferCountEvents(candidates, rawCountNumbers);
-    const transferContext = stvResult
+    const transferContext = stvResult && rawCountNumbers.length
       ? buildStvTransferContext(result, candidates, rawCountNumbers)
       : {
         nonTransferable: new Map((result.nonTransferable || []).map((row) => [Number(row['count']), row])),
         transferDenominators: new Map()
       };
     const nonTransferable = transferContext.nonTransferable;
-    const transferDenominators = transferContext.transferDenominators;
     const visibleCounts = rawCountNumbers.filter((count) => {
       const n = Number(count);
       if (n <= 1) return false;
@@ -3865,13 +3890,24 @@ export class Test2ElectionManager {
       if (hasCandidateTransfer) return true;
       return Math.abs(Number(nonTransferable.get(n)?.transfers) || 0) > 0.0001;
     });
-    const totalCountCount = visibleCounts.length + 1;
     /** @param {unknown} rawCount */
     const displayCountForRaw = (rawCount) => {
       const raw = Number(rawCount) || 1;
       if (raw <= 1) return 1;
       return 1 + visibleCounts.filter((count) => Number(count) <= raw).length;
     };
+    return { rawCountNumbers, stvResult, countEvents, transferContext, visibleCounts, totalCountCount: visibleCounts.length + 1, displayCountForRaw };
+  }
+
+  /**
+   * @param {BundleResult} result
+   * @param {StvCandidate[]} candidates
+   */
+  renderCountTable(result, candidates) {
+    const { rawCountNumbers, stvResult, countEvents, transferContext, visibleCounts, totalCountCount, displayCountForRaw } = this.countStages(result, candidates);
+    if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
+    const nonTransferable = transferContext.nonTransferable;
+    const transferDenominators = transferContext.transferDenominators;
     const orderedCandidates = [...candidates].sort((a, b) => {
       if (!result['syntheticCountGroup']) {
         const elected = Number(Boolean(b['elected'])) - Number(Boolean(a['elected']));
@@ -4142,74 +4178,177 @@ export class Test2ElectionManager {
   }
 
   /**
-   * Scale the transfer animation, as one block, to the width of the pane.
+   * Fit the transfers animation to its pane, in width AND height (map UI review 28 Nov 2026, item 4;
+   * the decision is animation-fit.mjs planAnimationFit, tested).
    *
-   * stages2.js fits its vote bars into the maxWidth it is given, then adds a fixed
-   * allowance for the status text ("Made Quota", transfer amounts), 40px of right padding,
-   * and draws every label at a fixed 24.98px. The stage therefore always came out wider
-   * than the pane, and the quota figure and the status column were cut off at the right
-   * edge. It records the size it used as `boundingBox` "so the controller can scale the
-   * animation to fit within the results pane", and nothing did.
+   * stages2.js draws fixed-size rows. It was scaled, as one block, to the pane's width only, never
+   * below 0.45 and never to its height, so a phone cut the right-hand columns off, a laptop's pane
+   * showed five candidates of thirteen, and the names came out 11px and the figures 9px. Now a fit
+   * of 0.6 or more is still a transform of the whole container (from the top-left, its unscaled space
+   * taken back with negative margins), which costs nothing and does not restart the count. Below
+   * that the engine lays the animation out again at the size it has, its rows, columns and fonts
+   * scaled (--ev-k), compact on a phone, never below the readable minimum, and what is still taller
+   * than the pane scrolls with it. The container no longer clips.
    *
-   * The whole container is scaled, not the stage alone. Scaling only the stage left the
-   * "Stages 1 2 3" row above it at full size, towering over rows drawn at half that, and
-   * would have done the same to the count and transfer tables stages2.js writes beneath
-   * it. The container is given its natural width, scaled from the top-left, and the
-   * layout space the unscaled box still occupies is taken back with negative margins so
-   * nothing below it is pushed down or sideways.
-   *
-   * Scaled down only, never up. Below MIN_SCALE the text stops being readable, so it stops
-   * shrinking there and the pane scrolls sideways instead. Refitted whenever the pane is
-   * resized, without restarting the animation.
+   * Refitted when the pane changes size (debounced): a transform again, or a new layout that picks
+   * the count up at the stage it had reached.
    */
   fitAnimationToPane() {
-    const MIN_SCALE = 0.45;
     const container = document.getElementById('electionAnimationContainer');
     const stage = document.getElementById('animation');
     const content = document.getElementById('electionPaneContent');
     if (!container || !stage || !content) return;
-    const topRow = container.querySelector('.ev-animation-top-row');
-    const apply = () => {
-      // Measure at natural size: undo any previous fit first.
-      container.style.transform = '';
-      container.style.transformOrigin = '';
-      container.style.width = '';
-      container.style.marginRight = '';
-      container.style.marginBottom = '';
-      stage.style.transform = '';
-      stage.style.marginRight = '';
-      stage.style.marginBottom = '';
-      const box = /** @type {{ width?: unknown } | null | undefined} */ (window.$?.(stage)?.data?.('boundingBox'));
-      const cs = getComputedStyle(container);
-      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      const borderX = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-      const stageWidth = Math.max((Number(box?.width) || 0) + 40, stage.offsetWidth || 0, stage.scrollWidth || 0);
-      const naturalWidth = Math.ceil(Math.max(stageWidth, topRow?.scrollWidth || 0) + padX + borderX);
-      if (!naturalWidth) return;
-      const contentRect = content.getBoundingClientRect();
-      const paddingRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
-      const available = Math.max(0, contentRect.right - paddingRight - container.getBoundingClientRect().left - 4);
-      const fitted = Math.min(1, available / naturalWidth);
-      if (fitted >= 1) return;
-      const scale = Math.max(MIN_SCALE, fitted);
-      container.style.width = `${naturalWidth}px`;
-      container.style.maxWidth = 'none';
-      const naturalHeight = container.offsetHeight;
-      container.style.transformOrigin = '0 0';
-      container.style.transform = `scale(${scale})`;
-      container.style.marginRight = `${-naturalWidth * (1 - scale)}px`;
-      container.style.marginBottom = `${-naturalHeight * (1 - scale)}px`;
-    };
-    apply();
+    // A layout is drawn, measured and drawn again at most a few times: each step is closer.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const plan = planAnimationFit({ available: this.animationRoom(), natural: this.animationNaturalSize(), current: this.animationLayout });
+      if (plan.mode === 'css') {
+        this.scaleAnimation(plan.scale);
+        break;
+      }
+      if (plan.mode !== 'layout' || !this.layoutAnimation(plan.layout)) break;
+    }
     this.animationResizeObserver?.disconnect();
     if (typeof ResizeObserver === 'function') {
-      let frame = 0;
+      let timer = 0;
+      let last = `${content.clientWidth}x${content.clientHeight}`;
       this.animationResizeObserver = new ResizeObserver(() => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(apply);
+        const size = `${content.clientWidth}x${content.clientHeight}`;
+        if (size === last) return;
+        last = size;
+        // A drag of the splitter or a turn of the phone: once it settles.
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (!document.getElementById('animation')) return;
+          this.fitAnimationToPane();
+        }, 180);
       });
       this.animationResizeObserver.observe(content);
     }
+  }
+
+  /** The room the animation has: the pane's content width, and its height below the animation's top. */
+  animationRoom() {
+    const container = document.getElementById('electionAnimationContainer');
+    const content = document.getElementById('electionPaneContent');
+    if (!container || !content || !content.clientWidth) return { width: 0, height: 0 };
+    const contentRect = content.getBoundingClientRect();
+    const style = getComputedStyle(content);
+    const box = container.getBoundingClientRect();
+    const cs = getComputedStyle(container);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const width = Math.floor(contentRect.right - (parseFloat(style.paddingRight) || 0) - box.left - chrome - 4);
+    const top = box.top - contentRect.top + content.scrollTop;
+    const height = Math.floor(content.clientHeight - top - (parseFloat(style.paddingBottom) || 0) - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 4);
+    return { width: Math.max(0, width), height: Math.max(0, height) };
+  }
+
+  /** The animation's size as drawn, before any transform: the stage row and the bars, not the tables under them. */
+  animationNaturalSize() {
+    const container = document.getElementById('electionAnimationContainer');
+    const stage = document.getElementById('animation');
+    if (!container || !stage) return { width: 0, height: 0 };
+    this.scaleAnimation(1);
+    const topRow = /** @type {HTMLElement | null} */ (container.querySelector('.ev-animation-top-row'));
+    const box = /** @type {{ width?: unknown } | null | undefined} */ (window.$?.(stage)?.data?.('boundingBox'));
+    // The stage row counts only when it runs past its own box (a row of stage numbers too long to wrap).
+    const topRowWidth = topRow && topRow.scrollWidth > topRow.clientWidth + 1 ? topRow.scrollWidth : 0;
+    let right = Math.max(Number(box?.width) || 0, stage.offsetWidth || 0, topRowWidth);
+    // Text runs past its bar (overflow visible): the drawn right-hand edge of every row, the names,
+    // the bars with their figures and the quota's label (placed by a transform, so by its box).
+    // Transfer slices in flight are left out: they last a moment.
+    const left = stage.getBoundingClientRect().left;
+    for (const child of /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(':scope > .candidateLabel, :scope > .pctLabel, :scope > [id^="candidate"], :scope > .static-text-label, :scope > .static-info-bar, :scope > #quota-header-label'))) {
+      const textRight = child.getBoundingClientRect().left - left + Math.max(child.scrollWidth, child.offsetWidth);
+      right = Math.max(right, textRight);
+    }
+    const top = topRow ? topRow.offsetTop : stage.offsetTop;
+    const height = stage.offsetTop + stage.offsetHeight - top;
+    return { width: Math.ceil(right), height: Math.ceil(height) };
+  }
+
+  /**
+   * A transform of the drawn animation (1: none).
+   * @param {number} scale
+   */
+  scaleAnimation(scale) {
+    const container = document.getElementById('electionAnimationContainer');
+    if (!container) return;
+    container.style.transform = '';
+    container.style.transformOrigin = '';
+    container.style.width = '';
+    container.style.maxWidth = '';
+    container.style.marginRight = '';
+    container.style.marginBottom = '';
+    if (!(scale < 0.999)) return;
+    const naturalWidth = this.animationNaturalWidthWithChrome(container);
+    container.style.width = `${naturalWidth}px`;
+    container.style.maxWidth = 'none';
+    const naturalHeight = container.offsetHeight;
+    container.style.transformOrigin = '0 0';
+    container.style.transform = `scale(${scale})`;
+    container.style.marginRight = `${-naturalWidth * (1 - scale)}px`;
+    container.style.marginBottom = `${-naturalHeight * (1 - scale)}px`;
+  }
+
+  /** @param {HTMLElement} container the natural width with the container's own padding and border */
+  animationNaturalWidthWithChrome(container) {
+    const cs = getComputedStyle(container);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const stage = document.getElementById('animation');
+    const topRow = /** @type {HTMLElement | null} */ (container.querySelector('.ev-animation-top-row'));
+    const natural = this.animationNaturalSize();
+    return Math.ceil(Math.max(natural.width, stage?.offsetWidth || 0, topRow?.scrollWidth || 0) + chrome);
+  }
+
+  /**
+   * Draw the animation again at a layout (animation-fit.mjs), at the stage the count had reached.
+   * @param {import('../src/election/animation-fit.mjs').AnimationLayout} layout
+   * @returns {boolean} whether it was drawn
+   */
+  layoutAnimation(layout) {
+    const result = this.animationResult;
+    const container = document.getElementById('electionAnimationContainer');
+    if (!result?.animationPayload || !container || typeof window.animateStages !== 'function' || typeof window.$?.preloadElectionData !== 'function') return false;
+    const marked = [...document.querySelectorAll('#stageNumbers .stageNumber.active, #stageNumbers .stageNumber.completed')];
+    const stageReached = Math.max(1, ...marked.map((el) => Number(el.id.replace('stageNumber-', '')) || 1));
+    this.scaleAnimation(1);
+    this.resetAnimationStage();
+    const width = this.animationRoom().width;
+    this.animationLayout = { ...layout, width };
+    container.style.setProperty('--ev-k', String(layout.scale));
+    container.classList.toggle('ev-fit', layout.fitted);
+    container.classList.toggle('ev-compact', layout.compact);
+    try {
+      window.$.preloadElectionData(result.animationPayload);
+      window.animateStages({
+        date: this.activeBundle?.date,
+        electedBody: this.activeBundle?.body,
+        constituency: result.constituency,
+        maxWidth: width,
+        scale: layout.scale,
+        fit: layout.fitted,
+        compact: layout.compact
+      });
+    } catch (error) {
+      console.error('[test2 elections] Animation layout failed', error);
+      return false;
+    } finally {
+      window.$?.clearPreloadedData?.();
+    }
+    if (stageReached > 1) /** @type {HTMLElement | null} */ (document.getElementById(`stageNumber-${stageReached}`))?.click();
+    return true;
+  }
+
+  /**
+   * Clear the size the engine wrote on its stage last time: it measures its own scroll width to
+   * size the stage, so an old width would be measured as the new one.
+   */
+  resetAnimationStage() {
+    const stage = document.getElementById('animation');
+    if (!stage) return;
+    stage.style.width = '';
+    stage.style.height = '';
+    stage.style.paddingRight = '';
   }
 
   /** @param {BundleResult} result */
@@ -4236,21 +4375,29 @@ export class Test2ElectionManager {
     }
     container.style.display = 'block';
     if (status) status.textContent = '';
+    this.animationResult = result;
+    // The engine's own layout first, at the pane's width (no floor: a phone is narrower than 320px
+    // of room); fitAnimationToPane then transforms it or lays it out again.
+    this.animationLayout = { scale: 1, compact: false, fitted: false };
+    this.resetAnimationStage();
+    container.style.removeProperty('--ev-k');
+    container.classList.remove('ev-fit', 'ev-compact');
     try {
       window.$.preloadElectionData(result.animationPayload);
       window.animateStages({
         date: this.activeBundle?.date,
         electedBody: this.activeBundle?.body,
         constituency: result.constituency,
-        maxWidth: Math.max(320, (document.getElementById('electionPaneContent')?.clientWidth || 0) - 16)
+        maxWidth: Math.max(160, this.animationRoom().width)
       });
-      this.fitAnimationToPane();
     } catch (error) {
       console.error('[test2 elections] Animation failed', error);
       if (status) status.textContent = `Animation failed: ${/** @type {Error} */ (error).message}`;
+      return;
     } finally {
       window.$?.clearPreloadedData?.();
     }
+    this.fitAnimationToPane();
   }
 
   /**
@@ -4481,6 +4628,59 @@ export class Test2ElectionManager {
     return model;
   }
 
+  /**
+   * The party strip above the timeline (party-strip-view.mjs): seats won by party, largest first,
+   * as the results pane's party table counts them, in the map's colours. An election whose results
+   * count no seats (a presidential election's areas) keeps what its legend counted. A grouped entry
+   * has a group a member, a council election in the NI council view its own seats.
+   * @param {string | null} [electionMapId] the map an SVG of this view can be downloaded of
+   * @returns {import('../src/views/party-strip-view.mjs').PartyStripModel | null}
+   */
+  partyStripModel(electionMapId = null) {
+    const legend = this.legendModel();
+    if (!legend) return null;
+    /** @type {import('../src/views/party-strip-view.mjs').PartyStripGroup[]} */
+    let groups;
+    if (this.niLocal?.active) {
+      const group = partyStripGroup({ seatRows: this.niLocal.partySummary().rows, legend, describe: (party) => this.partyStripDescribe(party, this.niLocal?.partyColour(party)) });
+      groups = group ? [group] : [];
+    } else if (this.activeGroup) {
+      groups = withMethods(this).groupPartyStripGroups();
+    } else {
+      const group = this.singlePartyStripGroup(legend);
+      groups = group ? [group] : [];
+    }
+    if (!groups.length) return null;
+    return { groups, seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
+  }
+
+  /**
+   * The open election's chips (a grouped entry's member's too).
+   * @param {import('../src/views/legend-view.mjs').LegendModel | null} [legend]
+   * @param {string | null} [label]
+   */
+  singlePartyStripGroup(legend = this.singleLegendModel(), label = null) {
+    if (!this.activeEntry || !this.activeBundle) return null;
+    // An election coloured by candidate (a presidential election's areas) has no seats to count.
+    const seatRows = this.isAreaResultsGeographyMode() ? [] : buildPartySummary(this.currentResults());
+    // A party's chip takes the colour its areas are drawn in, where the legend counted it.
+    const drawn = new Map((legend?.items || []).map((item) => [normalizeName(item.party || ''), item.colour]));
+    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party, drawn.get(normalizeName(party))) });
+  }
+
+  /**
+   * A party's short label, full name and map colour, for its chip.
+   * @param {string} party
+   * @param {string} [colour]
+   */
+  partyStripDescribe(party, colour) {
+    return {
+      abbreviation: party === NO_LABEL ? NO_LABEL : (partyAbbreviation(party) || party),
+      name: party === NO_LABEL ? NO_LABEL : (partyFullName(party) || party),
+      colour: colour || this.mainPanePartyColour(party)
+    };
+  }
+
   renderLegend() {
     this.app.updateMapLegend?.();
     if (this.niLocal?.active) return;
@@ -4518,7 +4718,7 @@ export class Test2ElectionManager {
   ensurePanel() {
     const pane = document.getElementById('electionResultsPane');
     if (!pane) return null;
-    if (!pane.querySelector('#electionPaneTitle') || !pane.querySelector('#electionPaneContent') || !pane.querySelector('#electionPaneHeaderRight') || !pane.querySelector('#electionPaneCollapse') || !pane.querySelector('#electionPanePeek')) {
+    if (!pane.querySelector('#electionPaneTitle') || !pane.querySelector('#electionPaneContent') || !pane.querySelector('#electionPaneHeaderRight') || !pane.querySelector('#electionPaneCollapse') || !pane.querySelector('#electionPaneMaximise') || !pane.querySelector('#electionPanePeek')) {
       pane.innerHTML = `
         <div class="test2-election-pane-resizer" data-election-pane-resize role="separator" aria-label="Resize election results pane" aria-orientation="horizontal" tabindex="0" title="Drag to resize election results"></div>
         <div class="election-pane__header">
@@ -4526,39 +4726,71 @@ export class Test2ElectionManager {
           <h3 id="electionPaneTitle" class="election-pane__title">Election results</h3>
           <div class="election-pane__header-right" id="electionPaneHeaderRight"></div>
           <div id="electionPanePeek" class="election-pane__peek" title="Show the election results"></div>
+          <button type="button" id="electionPaneMaximise" class="election-pane__collapse election-pane__maximise" aria-controls="electionPaneContent" aria-pressed="false"><svg class="election-pane__icon-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg><svg class="election-pane__icon-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg></button>
           <button type="button" id="electionPaneCollapse" class="election-pane__collapse" aria-controls="electionPaneContent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div id="electionPaneContent" class="election-pane__content"></div>
       `;
-      // The markup above holds both.
-      /** @type {Element} */ (pane.querySelector('#electionPaneCollapse')).addEventListener('click', () => this.setPaneCollapsed(!document.body.classList.contains('test2-election-collapsed')));
+      // The markup above holds them.
+      /** @type {Element} */ (pane.querySelector('#electionPaneCollapse')).addEventListener('click', () => this.setPaneSize(paneSizeAfter(this.paneSize(), 'minimise')));
+      /** @type {Element} */ (pane.querySelector('#electionPaneMaximise')).addEventListener('click', () => this.setPaneSize(paneSizeAfter(this.paneSize(), 'maximise')));
       // Not a button, so a drag that starts on it still moves the pane (setupElectionPaneResize).
       /** @type {Element} */ (pane.querySelector('#electionPanePeek')).addEventListener('click', () => {
-        if (document.body.classList.contains('test2-election-collapsed')) this.setPaneCollapsed(false);
+        if (this.paneSize() === 'minimised') this.setPaneSize('normal');
       });
-      this.setPaneCollapsed(this.readPaneCollapsed(), { refit: false });
+      this.setPaneSize(this.readPaneSize(), { refit: false, persist: false });
     }
     return pane;
   }
 
-  /** Fold the results down to their header so the election map takes the column, or open them
-   * again. Remembered for the next election and the next visit.
-   * @param {boolean} collapsed
-   * @param {{ refit?: boolean }} [options]
+  /**
+   * The results pane's size (panel-model.mjs PANE_SIZE): its own height, folded to its header bar,
+   * or the whole map column. @returns {import('../src/election/panel-model.mjs').PaneSize}
    */
-  setPaneCollapsed(collapsed, { refit = true } = {}) {
-    document.body.classList.toggle('test2-election-collapsed', Boolean(collapsed));
-    if (collapsed) this.renderPanePeek();
-    const button = document.getElementById('electionPaneCollapse');
-    if (button) {
-      const label = collapsed ? 'Show the election results' : 'Hide the election results to see more of the map';
-      button.setAttribute('aria-expanded', String(!collapsed));
-      button.setAttribute('aria-label', label);
-      button.title = label;
+  paneSize() {
+    return this.paneSizeState || 'normal';
+  }
+
+  /**
+   * Fold the results down to their header so the election map takes the column, give them the
+   * whole column (the map hidden, the timeline kept), or put them back at their own height.
+   * Remembered for the rest of the browser tab's session (sessionStorage).
+   * @param {import('../src/election/panel-model.mjs').PaneSize} size
+   * @param {{ refit?: boolean, persist?: boolean }} [options]
+   */
+  setPaneSize(size, { refit = true, persist = true } = {}) {
+    const next = PANE_SIZE.check(size);
+    const previous = this.paneSize();
+    this.paneSizeState = next;
+    document.body.classList.toggle('test2-election-collapsed', next === 'minimised');
+    document.body.classList.toggle('test2-election-maximised', next === 'maximised');
+    if (next === 'minimised') this.renderPanePeek();
+    const collapse = document.getElementById('electionPaneCollapse');
+    if (collapse) {
+      const label = next === 'minimised' ? 'Show the election results' : 'Hide the election results to see more of the map';
+      collapse.setAttribute('aria-expanded', String(next !== 'minimised'));
+      collapse.setAttribute('aria-label', label);
+      collapse.title = label;
     }
-    try { localStorage.setItem('civgraph:test2:electionPaneCollapsed', collapsed ? '1' : '0'); } catch { /* private mode */ }
-    if (refit && this.activeEntry?.sourceMapId) this.app.refitAfterElectionPane?.(this.electionFitLayerIds());
+    const maximise = document.getElementById('electionPaneMaximise');
+    if (maximise) {
+      const label = next === 'maximised' ? 'Restore the map and the results to their sizes' : 'Maximise the election results';
+      maximise.setAttribute('aria-pressed', String(next === 'maximised'));
+      maximise.setAttribute('aria-label', label);
+      maximise.title = label;
+    }
+    if (persist) {
+      try { sessionStorage.setItem(PANE_SIZE_STORAGE_KEY, next); } catch { /* private mode */ }
+    }
+    this.app.syncElectionPaneResizerAria?.();
+    // The map comes back from hiding at its own size, so it is measured again before any fit.
+    if (refit && next !== 'maximised' && previous !== next && this.activeEntry?.sourceMapId) this.app.refitAfterElectionPane?.(this.electionFitLayerIds());
     else requestAnimationFrame(() => this.app.mapController?.invalidateSize?.());
+  }
+
+  /** Fold the results to their header, or open them again (setPaneSize). @param {boolean} collapsed @param {{ refit?: boolean }} [options] */
+  setPaneCollapsed(collapsed, { refit = true } = {}) {
+    this.setPaneSize(collapsed ? 'minimised' : 'normal', { refit });
   }
 
   /** The folded bar's one line: seats by party, largest first. An election with no seats
@@ -4587,8 +4819,9 @@ export class Test2ElectionManager {
     peek.innerHTML = items.join('') || `<span>${escapeHtml(this.activeEntry?.displayTitle || 'Election results')}</span>`;
   }
 
-  readPaneCollapsed() {
-    try { return localStorage.getItem('civgraph:test2:electionPaneCollapsed') === '1'; } catch { return false; }
+  /** The size this session left the pane at (setPaneSize). @returns {import('../src/election/panel-model.mjs').PaneSize} */
+  readPaneSize() {
+    try { return storedPaneSize(sessionStorage.getItem(PANE_SIZE_STORAGE_KEY)); } catch { return 'normal'; }
   }
 
   /** @param {ElectionEntry} entry */
@@ -4618,10 +4851,173 @@ export class Test2ElectionManager {
     const pane = document.getElementById('electionResultsPane');
     pane?.classList.remove('election-results-pane--open');
     if (pane) pane.innerHTML = '';
-    document.body.classList.remove('test2-election-open', 'test2-election-collapsed');
+    document.body.classList.remove('test2-election-open', 'test2-election-collapsed', 'test2-election-maximised');
+    // The party strip keys the election, so it goes with it (legend.js updatePartyStrip).
+    this.app.updatePartyStrip?.(null);
+    this.hideHoverCard();
+  }
+
+  // ------------------------------------------------------------------ hover cards
+  // A pointer over a constituency, or over one seat dot, gets a summary card (views/election-hover-card.mjs;
+  // map UI review 28 Nov 2026, item 6). Touch screens have no hover: a tap opens the results, as before.
+
+  /** Whether this device hovers: a mouse or a trackpad, not a finger. */
+  canHoverCards() {
+    return typeof window.matchMedia !== 'function' || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }
+
+  /**
+   * Listen once for the feature under the pointer (the adapter's onFeatureHover) and for the pointer
+   * itself, which the area card follows. The map lives as long as the page, as does this manager.
+   */
+  bindHoverCards() {
+    if (this.hoverCardsBound) return;
+    const adapter = /** @type {{ onFeatureHover?: ((hover: { mapId: string, feature: ElectionFeature | null } | null) => void) | null }} */ (/** @type {unknown} */ (this.mapController));
+    const map = this.mapController?.map;
+    if (!adapter || !map) return;
+    this.hoverCardsBound = true;
+    adapter.onFeatureHover = (hover) => this.onAreaHover(hover);
+    map.on('mousemove', (/** @type {{ point: { x: number, y: number } }} */ event) => {
+      this.hoverPoint = { x: event.point.x, y: event.point.y };
+      if (this.hoverCardKind === 'area') this.positionHoverCard(this.hoverPoint);
+    });
+    map.on('movestart', () => this.hideHoverCard());
+    map.getContainer().addEventListener('mouseleave', () => this.hideHoverCard());
+  }
+
+  /**
+   * The feature under the pointer changed: the card of its contest, or none.
+   * @param {{ mapId: string, feature: ElectionFeature | null } | null} hover
+   */
+  onAreaHover(hover) {
+    // A seat dot's card wins while the pointer is on the dot (the area under it is hovered too).
+    if (this.hoverCardKind === 'seat') return;
+    if (!hover?.feature || !this.activeBundle || this.niLocal?.active || !this.canHoverCards()) {
+      if (this.hoverCardKind === 'area') this.hideHoverCard();
+      return;
+    }
+    const feature = /** @type {ElectionFeature} */ ({ ...hover.feature, mapId: hover.mapId });
+    const find = () => this.findResultForFeature(this.resultsByLayer.get(hover.mapId)
+      || this.resultsByLayer.get(this.activeBundle?.layerId || '')
+      || this.resultsByLayer.get(this.activeBundle?.sourceMapId || ''), feature);
+    // A grouped entry: the area is its own member's, read without switching the pane to it.
+    const member = this.activeGroup ? withMethods(this).groupMemberForFeature(feature) : null;
+    const result = member ? withMethods(this).withGroupMember(member, find) : find();
+    if (!result) {
+      if (this.hoverCardKind === 'area') this.hideHoverCard();
+      return;
+    }
+    this.showAreaHoverCard(result, { point: this.hoverPoint || null });
+  }
+
+  /** A party as a card shows it. @param {string} party */
+  hoverCardParty(party) {
+    return {
+      label: party ? (partyAbbreviation(party) || party) : '',
+      name: party ? (partyFullName(party) || party) : 'No party label',
+      colour: this.mainPanePartyColour(party)
+    };
+  }
+
+  /**
+   * Show a contest's card at the pointer, or beside an element (a focused seat group).
+   * @param {BundleResult} result
+   * @param {{ point?: { x: number, y: number } | null, anchor?: HTMLElement | null }} [where]
+   */
+  showAreaHoverCard(result, { point = null, anchor = null } = {}) {
+    if (!anchor && !this.canHoverCards()) return;
+    const key = `area:${normalizeName(result.matchName || result.constituency || '')}`;
+    const card = this.ensureHoverCard();
+    if (!card) return;
+    if (this.hoverCardKey !== key) {
+      const model = constituencyCardModel(result, { describe: (party) => this.hoverCardParty(party), stv: isStvResult(result), winners: this.seatCandidatesForResult(result) });
+      card.innerHTML = constituencyCardHtml(model);
+      this.hoverCardKey = key;
+    }
+    this.hoverCardKind = HOVER_CARD.check('area');
+    card.dataset['card'] = this.hoverCardKind;
+    setHidden(card, false);
+    this.positionHoverCard(anchor ? this.anchorPoint(anchor) : point);
+  }
+
+  /**
+   * Show one seat's card beside its dot.
+   * @param {ResultCandidate} seat
+   * @param {BundleResult} result
+   * @param {HTMLElement} dot
+   */
+  showSeatHoverCard(seat, result, dot) {
+    if (!this.canHoverCards()) return;
+    const card = this.ensureHoverCard();
+    if (!card) return;
+    const stv = isStvResult(result);
+    const stages = stv ? this.countStages(result) : null;
+    const model = seatCardModel(seat, result, {
+      describe: (party) => this.hoverCardParty(party),
+      stv,
+      stageOf: stages?.displayCountForRaw,
+      totalCounts: stages && stages.rawCountNumbers.length ? stages.totalCountCount : null
+    });
+    card.innerHTML = seatCardHtml(model);
+    this.hoverCardKey = `seat:${seat.name || ''}:${result.constituency || ''}`;
+    this.hoverCardKind = HOVER_CARD.check('seat');
+    card.dataset['card'] = this.hoverCardKind;
+    setHidden(card, false);
+    this.positionHoverCard(this.anchorPoint(dot));
+  }
+
+  /**
+   * Hide the card (only the given one, when one is named).
+   * @param {import('../src/election/panel-model.mjs').HoverCard} [kind]
+   */
+  hideHoverCard(kind) {
+    if (kind && this.hoverCardKind !== kind) return;
+    const card = document.getElementById('electionHoverCard');
+    if (card) setHidden(card, true);
+    this.hoverCardKind = HOVER_CARD.check('none');
+    this.hoverCardKey = '';
+  }
+
+  /** The card's element, in the map's container (it is drawn over the map, never takes the pointer). */
+  ensureHoverCard() {
+    const container = this.mapController?.map?.getContainer?.();
+    if (!container) return null;
+    let card = /** @type {HTMLElement | null} */ (container.querySelector('#electionHoverCard'));
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'electionHoverCard';
+      card.className = 'test2-hover-card';
+      card.setAttribute('role', 'tooltip');
+      setHidden(card, true);
+      container.appendChild(card);
+    }
+    return card;
+  }
+
+  /**
+   * An element's right-hand middle in the map container's coordinates, where its card goes.
+   * @param {HTMLElement} element
+   */
+  anchorPoint(element) {
+    const box = element.getBoundingClientRect();
+    const host = /** @type {HTMLElement} */ (this.mapController.map.getContainer()).getBoundingClientRect();
+    return { x: box.right - host.left - 6, y: box.top + box.height / 2 - host.top - 6 };
+  }
+
+  /**
+   * Keep the card beside the point and inside the map.
+   * @param {{ x: number, y: number } | null} point
+   */
+  positionHoverCard(point) {
+    const card = document.getElementById('electionHoverCard');
+    const container = this.mapController?.map?.getContainer?.();
+    if (!card || card.hidden || !container || !point) return;
+    const { left, top } = hoverCardPosition(point, { width: card.offsetWidth, height: card.offsetHeight }, { width: container.clientWidth, height: container.clientHeight });
+    card.style.transform = `translate(${left}px, ${top}px)`;
   }
 
   async renderElectionOverlay() {
+    this.bindHoverCards();
     this.removeElectionOverlays();
     if (!this.activeBundle || this.niLocal?.active) return;
     // Seat circles and vote bars are anchored to boundaries; a results-only election has none.
@@ -4685,7 +5081,9 @@ export class Test2ElectionManager {
       seatGroup.dataset['lng'] = String(center[0]);
       seatGroup.dataset['lat'] = String(center[1]);
       seatGroup.dataset['nonGeographic'] = result.syntheticNonGeographic ? 'true' : 'false';
-      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}`);
+      // The seats in words too, for a screen reader: what the dots show by colour.
+      const seatWords = seats.filter((seat) => seat.name || seat.party).map((seat) => [seat.name, seat.party ? `(${partyFullName(seat.party) || seat.party})` : ''].filter(Boolean).join(' ')).join(', ');
+      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}${seatWords ? `: ${seatWords}` : ''}`);
       seatGroup.style.width = `${groupWidth}px`;
       seatGroup.style.height = `${groupHeight}px`;
 
@@ -4718,11 +5116,16 @@ export class Test2ElectionManager {
         dot.style.width = `${SEAT_CIRCLE_SIZE}px`;
         dot.style.height = `${SEAT_CIRCLE_SIZE}px`;
         dot.style.background = seat.colour || this.mainPanePartyColour(seat.party || result.winnerParty || result.leadingParty);
-        dot.title = `${seat.name || 'Elected candidate'} (${seat.party || result.winnerParty || result.leadingParty || 'Unknown party'})`;
+        // A styled card on hover (seatHoverCard), not the browser's slow title.
+        dot.addEventListener('mouseenter', () => this.showSeatHoverCard(seat, result, dot));
+        dot.addEventListener('mouseleave', () => this.hideHoverCard('seat'));
         inner.appendChild(dot);
       });
 
       seatGroup.appendChild(inner);
+      // Keyboard focus shows the constituency's card, as hovering its area does.
+      seatGroup.addEventListener('focus', () => this.showAreaHoverCard(result, { anchor: seatGroup }));
+      seatGroup.addEventListener('blur', () => this.hideHoverCard());
       const activate = () => this.handleSeatCircleActivation(resultKey, aggregateType);
       seatGroup.addEventListener('click', activate);
       seatGroup.addEventListener('keydown', (event) => {

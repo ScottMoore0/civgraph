@@ -141,6 +141,14 @@
      "value": "#FF7A1A",
      "note": "The hover and selection stroke."
     },
+    "interactionHalo": {
+     "value": "#1f2937",
+     "note": "The casing under the hover and selection stroke on a light base map: it keeps the orange outline clear of party fills of the same family (Labour red, SDLP, Alliance)."
+    },
+    "interactionHaloOnDark": {
+     "value": "#ffffff",
+     "note": "The casing under the hover and selection stroke on a dark base map (OpenFreeMap Dark, the inverted tiles)."
+    },
     "hitLine": {
      "value": "#000000",
      "note": "The invisible hit line."

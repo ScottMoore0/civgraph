@@ -23,11 +23,13 @@ import { recordHtml, refWidget } from '../templates/proni/record-view.js';
 // The map app's own renderers and their sample data: its pure drawing code (unit map-views), which ui
 // may import (config/boundaries.json); never the map app itself.
 import { legendBodyHtml, legendShellHtml, legendSummaryText } from '@civgraph/map/views/legend-view.mjs';
+import { partyStripHtml } from '@civgraph/map/views/party-strip-view.mjs';
+import { constituencyCardHtml } from '@civgraph/map/views/election-hover-card.mjs';
 import { renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
 import { buildTrendChartModel, layoutTrendChart, renderTrendChartSvg, trendLegendHtml } from '@civgraph/map/views/election-trend-chart.mjs';
 import { timelineChangesPanelHtml, timelineTicksHtml } from '@civgraph/map/views/timeline-view.mjs';
 import {
-  LEGEND_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
+  HOVER_CARD_SAMPLE, LEGEND_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
 } from '@civgraph/map/views/specimens.mjs';
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
@@ -210,6 +212,7 @@ const MAP_FRAME = {
   /** @param {number} height px */
   overMap: (height) => `#specimen { position: relative; height: ${height}px; }`,
   phoneScreen: '@media (max-width: 640px) { #specimen { min-height: 812px; } }',
+  mapColumn: '#specimen { display: flex; flex-direction: column; }',
   timelineBar: '#specimen .timeline-track { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: 440px; padding-bottom: 17px; } #specimen .timeline-range { width: 100%; max-width: none; }',
 };
 
@@ -324,6 +327,16 @@ export const APP_SPECIMENS = [
     id: 'map-legend', title: 'Map: the legend', app: 'map', source: 'packages/map/src/views/legend-view.mjs', functions: ['legendShellHtml', 'legendBodyHtml', 'legendSummaryText'],
     stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.overMap(600),
     render: mapLegendMarkup,
+  },
+  {
+    id: 'map-party-strip', title: 'Map: the party strip above the timeline', app: 'map', source: 'packages/map/src/views/party-strip-view.mjs', functions: ['partyStripHtml'],
+    stylesheets: MAP_SHEETS, frameClass: 'pane--map', frameStyle: MAP_FRAME.mapColumn,
+    render: () => `<section id="electionPartyStrip" class="test2-party-strip" aria-label="Election key: parties">${partyStripHtml(PARTY_STRIP_SAMPLE)}</section>`,
+  },
+  {
+    id: 'map-hover-card', title: 'Map: the hover card of a constituency', app: 'map', source: 'packages/map/src/views/election-hover-card.mjs', functions: ['constituencyCardModel', 'constituencyCardHtml', 'seatCardModel', 'seatCardHtml'],
+    stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.overMap(320),
+    render: () => `<div class="test2-hover-card" role="tooltip" style="position:relative">${constituencyCardHtml(HOVER_CARD_SAMPLE)}</div>`,
   },
   {
     id: 'map-results', title: 'Map: election results by party', app: 'map', source: 'packages/map/src/views/election-renderer.mjs', functions: ['renderElectionSummaryFromViewModel'],
