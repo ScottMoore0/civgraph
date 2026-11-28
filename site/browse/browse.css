@@ -3058,3 +3058,13 @@ p.browse-panel-note.browse-detail__body { margin: 0; padding-bottom: var(--space
     overflow: visible;
   }
 }
+
+/* A date, a year span and the map link stay on one line in the table (the title column wraps). */
+@media (min-width: 601px) {
+  .browse-list-table td[data-label="Date"],
+  .browse-list-table td[data-label="Years"],
+  .browse-list-table td[data-label="Map"],
+  .browse-list-table td[data-label="Where"] {
+    white-space: nowrap;
+  }
+}

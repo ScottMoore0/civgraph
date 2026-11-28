@@ -4011,7 +4011,7 @@ function renderRelatedPanel(type, item) {
     // Where the dates of birth and death come from, whether or not the person has an official
     // record: a reference work's date (Boylan, Elliott & Flackes) is cited with its second sources.
     + (item['bornSource'] || item['diedSource']
-      ? `<p class="browse-note">${escapeHtml(item['bornSource'] && item['diedSource'] && item['bornSource'] !== item['diedSource']
+      ? `<p class="browse-supporting-note">${escapeHtml(item['bornSource'] && item['diedSource'] && item['bornSource'] !== item['diedSource']
         ? `Born: ${item['bornSource']}. Died: ${item['diedSource']}`
         : `${item['bornSource'] && item['diedSource'] ? 'Born and died' : item['bornSource'] ? 'Born' : 'Died'}: ${item['bornSource'] || item['diedSource']}`)}.</p>`
       : '');
