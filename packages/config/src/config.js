@@ -59,6 +59,21 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
     kind: 'd1', name: 'qub-catalogue', environments: ['production'], optional: true,
     purpose: 'the Independent QUB Catalogue (records within Civgraph scope) with its FTS5 index; bound in production (owner, 27 Nov 2026)',
   }),
+  // The Lawmakers app's speech search: one database per chamber (FTS5, so kept apart from the records,
+  // as PRONI's and QUB's), built by scripts/records/speeches/build-speeches-db.py. Not bound anywhere yet:
+  // the owner approves each database before it is created (LANDING.md of w27-lawmakers).
+  SPEECHES_SEANAD_DB: /* @__PURE__ */ Object.freeze({
+    kind: 'd1', name: 'civgraph-speeches-seanad', environments: [], optional: true,
+    purpose: 'the Seanad debates 1922-2026 with their FTS5 index (Lawmakers speech search); not bound yet',
+  }),
+  SPEECHES_DAIL_DB: /* @__PURE__ */ Object.freeze({
+    kind: 'd1', name: 'civgraph-speeches-dail', environments: [], optional: true,
+    purpose: 'the Dáil debates 1919-2026 with their FTS5 index (Lawmakers speech search); not built or bound yet',
+  }),
+  SPEECHES_COMMONS_DB: /* @__PURE__ */ Object.freeze({
+    kind: 'd1', name: 'civgraph-speeches-commons', environments: [], optional: true,
+    purpose: 'the Commons speeches of Irish and NI members, 1803-2026 with their FTS5 index (Lawmakers speech search); not built or bound yet',
+  }),
   PRONI_KV: /* @__PURE__ */ Object.freeze({ kind: 'kv', environments: ['production', 'preview'], purpose: 'PRONI app cache' }),
   SPATIAL_INDEX: /* @__PURE__ */ Object.freeze({ kind: 'kv', environments: ['production'], purpose: 'names and spatial chunks for /_api/search and /_api/spatial' }),
   CIVGRAPH_CONTRIBUTION_QUEUE: /* @__PURE__ */ Object.freeze({ kind: 'kv', environments: ['production'], purpose: 'the contribution review queue' }),

@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:speeches:meta",
+  "title": "/api/v1/speeches/meta",
+  "description": "What a chamber’s speech search holds: figures, speakers, parties, years. The answer of /_api/speeches/meta, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/speeches/meta",
+    "parameters": [
+      "body"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "meta",
+      "when": {
+        "body": "*"
+      },
+      "summary": "A chamber’s speech figures, speakers, party labels and years, with the credit"
+    },
+    {
+      "name": "bodies",
+      "when": {},
+      "summary": "Which chambers have a speech database here"
+    }
+  ],
+  "anyOf": [
+    {
+      "$ref": "#/$defs/meta"
+    },
+    {
+      "$ref": "#/$defs/bodies"
+    }
+  ],
+  "$defs": {
+    "meta": {
+      "description": "A chamber’s speech figures, speakers, party labels and years, with the credit",
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "first": {
+          "type": "string"
+        },
+        "last": {
+          "type": "string"
+        },
+        "speeches": {
+          "type": "integer"
+        },
+        "words": {
+          "type": "integer"
+        },
+        "built": {
+          "type": "string"
+        },
+        "speakers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "personId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "personUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "party": {
+                "type": "string"
+              },
+              "speeches": {
+                "type": "integer"
+              },
+              "words": {
+                "type": "integer"
+              },
+              "first": {
+                "type": "string"
+              },
+              "last": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "name",
+              "personId",
+              "personUrl",
+              "party",
+              "speeches",
+              "words",
+              "first",
+              "last"
+            ]
+          }
+        },
+        "parties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "party": {
+                "type": "string"
+              },
+              "speeches": {
+                "type": "integer"
+              },
+              "words": {
+                "type": "integer"
+              },
+              "first": {
+                "type": "string"
+              },
+              "last": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "party",
+              "speeches",
+              "words",
+              "first",
+              "last"
+            ]
+          }
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer"
+              },
+              "speeches": {
+                "type": "integer"
+              },
+              "words": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "year",
+              "speeches",
+              "words"
+            ]
+          }
+        },
+        "credit": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "licenceUrl": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "first",
+        "last",
+        "speeches",
+        "words",
+        "built",
+        "speakers",
+        "parties",
+        "years",
+        "credit",
+        "licence",
+        "licenceUrl"
+      ]
+    },
+    "bodies": {
+      "description": "Which chambers have a speech database here",
+      "type": "object",
+      "properties": {
+        "bodies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "string"
+              },
+              "loaded": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "body",
+              "loaded"
+            ]
+          }
+        }
+      },
+      "required": [
+        "bodies"
+      ]
+    },
+    "error": {
+      "description": "The JSON error answer (4xx, 5xx)",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}

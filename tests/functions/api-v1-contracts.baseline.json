@@ -3047,6 +3047,103 @@
       ]
     },
     "variants": {
+      "list": {
+        "when": {
+          "view": "list"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "year": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "limit": {
+              "type": "integer"
+            },
+            "total": {
+              "type": "integer"
+            },
+            "divisions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "number": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "question": {
+                    "type": "string"
+                  },
+                  "result": {
+                    "type": "string"
+                  },
+                  "ayes": {
+                    "type": "integer"
+                  },
+                  "noes": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "date",
+                  "number",
+                  "title",
+                  "question",
+                  "result",
+                  "ayes",
+                  "noes"
+                ]
+              }
+            },
+            "years": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer"
+                  },
+                  "divisions": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "year",
+                  "divisions"
+                ]
+              }
+            }
+          },
+          "required": [
+            "body",
+            "year",
+            "offset",
+            "limit",
+            "total",
+            "divisions",
+            "years"
+          ]
+        }
+      },
       "index": {
         "when": {
           "view": "index"
@@ -4993,6 +5090,544 @@
             "outOfScope",
             "tags",
             "credit"
+          ]
+        }
+      }
+    }
+  },
+  "speeches/search": {
+    "errors": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "variants": {
+      "results": {
+        "when": {},
+        "schema": {
+          "type": "object",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "query": {
+              "type": "string"
+            },
+            "results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "speaker": {
+                    "type": "string"
+                  },
+                  "speakerKey": {
+                    "type": "string"
+                  },
+                  "personId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "personUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "party": {
+                    "type": "string"
+                  },
+                  "constituency": {
+                    "type": "string"
+                  },
+                  "lang": {
+                    "type": "string"
+                  },
+                  "words": {
+                    "type": "integer"
+                  },
+                  "snippet": {
+                    "type": "string"
+                  },
+                  "marks": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "sourceUrl": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "date",
+                  "title",
+                  "speaker",
+                  "speakerKey",
+                  "personId",
+                  "personUrl",
+                  "party",
+                  "constituency",
+                  "lang",
+                  "words",
+                  "snippet",
+                  "marks",
+                  "url",
+                  "sourceUrl"
+                ]
+              }
+            },
+            "count": {
+              "type": "integer"
+            },
+            "total": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "totalCapped": {
+              "type": "boolean"
+            },
+            "limit": {
+              "type": "integer"
+            },
+            "offset": {
+              "type": "integer"
+            },
+            "credit": {
+              "type": "string"
+            },
+            "licence": {
+              "type": "string"
+            },
+            "licenceUrl": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "body",
+            "query",
+            "results",
+            "count",
+            "limit",
+            "offset",
+            "credit",
+            "licence",
+            "licenceUrl"
+          ]
+        }
+      }
+    }
+  },
+  "speeches/speech": {
+    "errors": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "variants": {
+      "speech": {
+        "when": {
+          "id": "*"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "sourceUrl": {
+              "type": "string"
+            },
+            "speech": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "speaker": {
+                  "type": "string"
+                },
+                "speakerKey": {
+                  "type": "string"
+                },
+                "personId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "personUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "party": {
+                  "type": "string"
+                },
+                "constituency": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "lang": {
+                  "type": "string"
+                },
+                "words": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "speaker",
+                "speakerKey",
+                "personId",
+                "personUrl",
+                "party",
+                "constituency",
+                "role",
+                "lang",
+                "words",
+                "text",
+                "url"
+              ]
+            },
+            "section": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "speaker": {
+                    "type": "string"
+                  },
+                  "speakerKey": {
+                    "type": "string"
+                  },
+                  "personId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "personUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "party": {
+                    "type": "string"
+                  },
+                  "constituency": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "lang": {
+                    "type": "string"
+                  },
+                  "words": {
+                    "type": "integer"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "speaker",
+                  "speakerKey",
+                  "personId",
+                  "personUrl",
+                  "party",
+                  "constituency",
+                  "role",
+                  "lang",
+                  "words",
+                  "text",
+                  "url"
+                ]
+              }
+            },
+            "truncated": {
+              "type": "boolean"
+            },
+            "credit": {
+              "type": "string"
+            },
+            "licence": {
+              "type": "string"
+            },
+            "licenceUrl": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "body",
+            "date",
+            "title",
+            "sourceUrl",
+            "speech",
+            "section",
+            "truncated",
+            "credit",
+            "licence",
+            "licenceUrl"
+          ]
+        }
+      }
+    }
+  },
+  "speeches/meta": {
+    "errors": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "variants": {
+      "meta": {
+        "when": {
+          "body": "*"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "body": {
+              "type": "string"
+            },
+            "first": {
+              "type": "string"
+            },
+            "last": {
+              "type": "string"
+            },
+            "speeches": {
+              "type": "integer"
+            },
+            "words": {
+              "type": "integer"
+            },
+            "built": {
+              "type": "string"
+            },
+            "speakers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "personId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "personUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "party": {
+                    "type": "string"
+                  },
+                  "speeches": {
+                    "type": "integer"
+                  },
+                  "words": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "last": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "name",
+                  "personId",
+                  "personUrl",
+                  "party",
+                  "speeches",
+                  "words",
+                  "first",
+                  "last"
+                ]
+              }
+            },
+            "parties": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "party": {
+                    "type": "string"
+                  },
+                  "speeches": {
+                    "type": "integer"
+                  },
+                  "words": {
+                    "type": "integer"
+                  },
+                  "first": {
+                    "type": "string"
+                  },
+                  "last": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "party",
+                  "speeches",
+                  "words",
+                  "first",
+                  "last"
+                ]
+              }
+            },
+            "years": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer"
+                  },
+                  "speeches": {
+                    "type": "integer"
+                  },
+                  "words": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "year",
+                  "speeches",
+                  "words"
+                ]
+              }
+            },
+            "credit": {
+              "type": "string"
+            },
+            "licence": {
+              "type": "string"
+            },
+            "licenceUrl": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "body",
+            "first",
+            "last",
+            "speeches",
+            "words",
+            "built",
+            "speakers",
+            "parties",
+            "years",
+            "credit",
+            "licence",
+            "licenceUrl"
+          ]
+        }
+      },
+      "bodies": {
+        "when": {},
+        "schema": {
+          "type": "object",
+          "properties": {
+            "bodies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "loaded": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "body",
+                  "loaded"
+                ]
+              }
+            }
+          },
+          "required": [
+            "bodies"
           ]
         }
       }

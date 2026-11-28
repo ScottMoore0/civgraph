@@ -1,0 +1,149 @@
+// The Lawmakers app (site/apps/lawmakers/, 28 Nov 2026): its addresses (route.js), derivations
+// (lib.js), markup (views.js, rendered as strings), config and state machines, without a DOM.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawmakers/config.js';
+import {
+  chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, searchAsks, searchPath, searchQuery, speechIdOf,
+} from '../../site/apps/lawmakers/route.js';
+import { divisionOutcome, findTerms, memberSummary, paging, searchTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
+import {
+  chamberPage, divisionsHtml, homePage, membersHtml, resultHtml, searchPage, speechPage, statusText, termsHtml,
+} from '../../site/apps/lawmakers/views.js';
+import { RESULTS, ROUTE } from '../../site/apps/lawmakers/state-machines.js';
+import { searchUrl } from '../../site/apps/lawmakers/api.js';
+
+const SEANAD = /** @type {import('../../site/apps/lawmakers/config.js').Legislature} */ (legislature('seanad'));
+
+test('config: six legislatures with unique ids, each fully described', () => {
+  assert.deepEqual(LEGISLATURES.map((l) => l.id), ['dail', 'seanad', 'ni-assembly', 'stormont', 'commons', 'lords']);
+  for (const l of LEGISLATURES) {
+    assert.ok(l.name && l.theName && l.lede && l.years && l.holdings.length, l.id);
+    for (const h of l.holdings) assert.ok(['oireachtas', 'opl', 'ogl', 'expired'].includes(h.rights), `${l.id}: ${h.what}`);
+  }
+  assert.equal(legislature('nope'), null);
+  // Rights: no speech search where the text may not be published.
+  assert.equal(/** @type {any} */ (legislature('ni-assembly')).speeches, null);
+  assert.equal(/** @type {any} */ (legislature('stormont')).speeches, null);
+  assert.equal(SEANAD.speeches, 'seanad');
+  assert.ok(SECTIONS.length === 6 && PAGE.speeches > 0);
+});
+
+test('routes: home, chamber, search and speech, from either base; anything else is missing', () => {
+  assert.deepEqual(parseRoute('/lawmakers/'), { view: 'home' });
+  assert.deepEqual(parseRoute('/apps/lawmakers/index.html'), { view: 'home' });
+  assert.deepEqual(parseRoute('/lawmakers/seanad/', '?year=1990'), { view: 'chamber', chamber: 'seanad', year: '1990' });
+  assert.deepEqual(parseRoute('/lawmakers/dail', '?year=19x'), { view: 'chamber', chamber: 'dail', year: '' });
+  const s = parseRoute('/lawmakers/seanad/speeches', '?q=home+rule&speaker=p1&lang=ga&from=1922&sort=relevance');
+  assert.equal(s.view, 'search');
+  assert.deepEqual(/** @type {any} */ (s).search, { q: 'home rule', speaker: 'p1', party: '', lang: 'ga', from: '1922', to: '', sort: 'relevance' });
+  assert.deepEqual(parseRoute('/lawmakers/seanad/speeches/2020-01-21/spk_4-ga'), { view: 'speech', chamber: 'seanad', id: 'seanad/2020-01-21/spk_4#ga' });
+  assert.equal(parseRoute('/lawmakers/seanad/speeches/2020-01-21/x').view, 'missing');
+  assert.equal(parseRoute('/lawmakers/westminster/').view, 'missing');
+  assert.equal(speechIdOf('seanad', '2020-1-1', 'spk_1'), null);
+});
+
+test('search state: parse and serialise round-trip, defaults left out', () => {
+  const s = { ...emptySearch(), q: 'neutrality', party: 'Fianna Fáil', to: '2000', sort: /** @type {const} */ ('oldest') };
+  assert.deepEqual(parseSearch(searchQuery(s)), s);
+  assert.equal(searchQuery(emptySearch()), '');
+  assert.equal(parseSearch('?sort=bogus&lang=fr&from=abc').sort, 'newest');
+  assert.equal(searchPath('seanad', s), '/lawmakers/seanad/speeches?q=neutrality&party=Fianna+F%C3%A1il&to=2000&sort=oldest');
+  assert.equal(chamberPath('dail', '1990'), '/lawmakers/dail/?year=1990');
+  assert.equal(searchAsks(emptySearch()), false);
+  assert.equal(searchAsks({ ...emptySearch(), speaker: 'p1' }), true);
+  assert.ok(isAppHref('/lawmakers/dail/', 'https://civgraph.net'));
+  assert.ok(!isAppHref('/apps/words/?b=dail', 'https://civgraph.net'));
+  assert.ok(!isAppHref('https://example.org/lawmakers/', 'https://civgraph.net'));
+  assert.equal(searchUrl('seanad', s, 40), '/_api/speeches/search?body=seanad&q=neutrality&party=Fianna+F%C3%A1il&to=2000&sort=oldest&limit=20&offset=40');
+});
+
+test('terms: one per general election day, newest first, the last one sitting', () => {
+  const terms = termsFrom([
+    { key: 'x__2016-02-26', date: '2016-02-26', kind: 'general', displayTitle: '2016' },
+    { key: 'x__2018-01-01', date: '2018-01-01', kind: 'by-election' },
+    { key: 'x__2020-02-08', date: '2020-02-08', kind: 'general', displayTitle: '2020' },
+    { key: 'x__2020-02-08b', date: '2020-02-08', kind: 'general', displayTitle: '2020 again' },
+    { key: 'x__2011-02-25', date: '2011-02-25', kind: 'general', displayTitle: '2011' },
+  ]);
+  assert.deepEqual(terms.map((t) => [t.from, t.to]), [['2020-02-08', ''], ['2016-02-26', '2020-02-08'], ['2011-02-25', '2016-02-26']]);
+});
+
+test('snippets and marked words', () => {
+  assert.deepEqual(snippetRuns('a b c', [[2, 3]]), [{ text: 'a ', mark: false }, { text: 'b', mark: true }, { text: ' c', mark: false }]);
+  assert.deepEqual(snippetRuns('abc', [[5, 9], [1, 1]]), [{ text: 'abc', mark: false }]);
+  assert.deepEqual(searchTerms('"home rule" OR partition -nato x hous*'), ['home rule', 'partition', 'hous']);
+  assert.deepEqual(findTerms('Dáil and dail, dailies', ['dail']), [[0, 4], [9, 13]]);
+  assert.deepEqual(findTerms('Home Rule now', ['home rule']), [[0, 9]]);
+  assert.deepEqual(findTerms('', ['x']), []);
+});
+
+test('members, divisions and paging', () => {
+  const m = memberSummary({ elections: [
+    { key: 'seanad-eireann__2016-04-25', date: '2016-04-25', party: 'Fine Gael', elected: true, constituency: 'Labour Panel' },
+    { key: 'dail-eireann__2020-02-08', date: '2020-02-08', party: 'Fine Gael', elected: true, constituency: 'Mayo' },
+    { key: 'seanad-eireann__2020-03-30', date: '2020-03-30', party: 'Fine Gael', elected: false },
+  ] }, 'seanad-eireann');
+  assert.deepEqual(m, { years: [2016], party: 'Fine Gael', constituency: 'Labour Panel' });
+  assert.equal(divisionOutcome({ result: 'Lost (derived)', ayes: 1, noes: 2 }), 'Lost');
+  assert.equal(divisionOutcome({ result: '', ayes: 3, noes: 2 }), 'Carried');
+  assert.equal(divisionOutcome({ result: '', ayes: 2, noes: 2 }), '');
+  assert.deepEqual(paging(0, 50, 120), { page: 1, pages: 3, prev: null, next: 50 });
+  assert.deepEqual(paging(100, 50, 120), { page: 3, pages: 3, prev: 50, next: null });
+});
+
+test('views: pages render escaped, with the rights and the credit', () => {
+  const home = String(homePage());
+  for (const l of LEGISLATURES) assert.ok(home.includes(`href="/lawmakers/${l.id}/"`), l.id);
+  const page = String(chamberPage(/** @type {any} */ (legislature('ni-assembly'))));
+  assert.match(page, /Parliamentary copyright/);
+  assert.match(page, /Open Government Licence v3\.0/);
+  assert.match(page, /\/apps\/words\/\?b=nia/);
+  assert.doesNotMatch(page, /data-lm-search/, 'no speech search for the NI Assembly');
+  assert.doesNotMatch(String(chamberPage(/** @type {any} */ (legislature('lords')))), /data-lm-slot="divisions"/);
+  assert.match(String(termsHtml([{ from: '2020-03-30', to: '', election: 'seanad-eireann__2020-03-30', title: '2020 Seanad election' }], SEANAD)),
+    /href="\/browse\/elections\/seanad-eireann-2020-03-30"/);
+  const members = String(membersHtml(/** @type {any} */ ({ persons: [
+    { name: 'A <b>', title: 'A', browseUrl: '/browse/persons/a-1', elections: [{ key: 'seanad-eireann__2020-03-30', date: '2020-03-30', elected: true, party: 'X' }] },
+    { name: 'B', title: 'B', browseUrl: '/browse/persons/b-2', elections: [{ key: 'dail-eireann__2020-02-08', date: '2020-02-08', elected: true }] },
+  ], total: 2, count: 2, limit: 50, offset: 0 }), SEANAD));
+  assert.match(members, /A &lt;b&gt;/);
+  assert.match(members, /1 candidate on this page who stood here but were elected only elsewhere is left out/);
+  const divisions = String(divisionsHtml(/** @type {any} */ ({ body: 'seanad', year: null, offset: 0, limit: 50, total: 1,
+    divisions: [{ id: 'oireachtas:seanad/1/x', date: '1990-01-01', number: '1', title: 'Bill', question: 'Question put.', result: 'Carried', ayes: 20, noes: 10 }],
+    years: [{ year: 1990, divisions: 1 }] }), SEANAD));
+  assert.match(divisions, /href="\/browse\/#\/divisions\/oireachtas%3Aseanad%2F1%2Fx"/);
+  assert.match(divisions, />Tá</);
+  const result = String(resultHtml(/** @type {any} */ ({ id: 'seanad/2020-01-21/spk_4', url: '/lawmakers/seanad/speeches/2020-01-21/spk_4', title: 'T', date: '2020-01-21',
+    speaker: 'S', personUrl: '/browse/#/persons/1', party: 'P', lang: 'en', snippet: 'a <x> b', marks: [[2, 5]] }), '?q=x'));
+  assert.match(result, /<mark>&lt;x&gt;<\/mark>/);
+  assert.match(result, /href="\/lawmakers\/seanad\/speeches\/2020-01-21\/spk_4\?q=x"/);
+  assert.equal(statusText(/** @type {any} */ ({ total: 10000, totalCapped: true })), 'More than 10,000 speeches match.');
+  assert.equal(statusText(/** @type {any} */ ({ total: 1, totalCapped: false })), '1 speech match.');
+  const search = String(searchPage(SEANAD, { ...emptySearch(), speaker: 'p1' }, /** @type {any} */ ({ speeches: 18, speakers: [{ key: 'p1', name: 'N', party: 'P' }],
+    parties: [], years: [{ year: 1922 }, { year: 2026 }], credit: 'Contains Oireachtas information', licence: 'L', licenceUrl: 'https://www.oireachtas.ie/x' })));
+  assert.match(search, /<option value="p1" selected>N \(P\)<\/option>/);
+  assert.match(search, /Contains Oireachtas information/);
+  const speech = String(speechPage(SEANAD, /** @type {any} */ ({ id: 'seanad/2020-01-21/spk_4', date: '2020-01-21', title: 'Debate', sourceUrl: 'https://www.oireachtas.ie/d',
+    truncated: false, credit: 'C', licence: 'L', licenceUrl: 'https://x.example/l',
+    section: [{ id: 'seanad/2020-01-21/spk_3', speaker: 'A', text: 'housing\nmore', lang: 'en', personUrl: null },
+      { id: 'seanad/2020-01-21/spk_4', speaker: 'B', text: 'Housing is key', lang: 'en', personUrl: '/browse/#/persons/2' }] }), ['housing'], '/lawmakers/seanad/speeches?q=housing'));
+  assert.match(speech, /class="lm-speech lm-speech--this" id="s-spk_4"/);
+  assert.match(speech, /<mark>Housing<\/mark> is key/);
+  assert.doesNotMatch(speech, /<mark>housing<\/mark>/, 'only the speech found is marked');
+});
+
+test('state machines: every forbidden move throws', () => {
+  for (const machine of [ROUTE, RESULTS]) {
+    for (const from of machine.states) {
+      for (const to of machine.states) {
+        if (machine.can(from, to)) machine.assertTransition(from, to);
+        else assert.throws(() => machine.assertTransition(from, to), /is not a transition/);
+      }
+    }
+  }
+  assert.equal(ROUTE.name, 'lawmakers route');
+  assert.ok(ROUTE.can('loading', 'loading'), 'a newer navigation supersedes one still loading');
+  assert.equal(ROUTE.can('idle', 'rendered'), false);
+  assert.equal(RESULTS.can('done', 'loading'), false);
+});

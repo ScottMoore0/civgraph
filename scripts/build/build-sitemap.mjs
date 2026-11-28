@@ -67,6 +67,7 @@ export const TOP_LEVEL_PAGES = [
   '/catalogue/',
   '/apps/',
   '/apps/words/',
+  '/lawmakers/',
   '/proni',
   '/qub',
   '/pages/about',

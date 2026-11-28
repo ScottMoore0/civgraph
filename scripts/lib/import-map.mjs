@@ -28,6 +28,7 @@ export const IMPORT_MAP_PAGES = Object.freeze([
   'apps/qub-catalogue/index.html',
   'apps/words/index.html',
   'apps/elections/index.html',
+  'apps/lawmakers/index.html',
 ]);
 
 /**
