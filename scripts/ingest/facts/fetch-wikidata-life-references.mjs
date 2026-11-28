@@ -22,14 +22,15 @@
  * is listed under `unmatched`. The English labels of the items and properties referred to are in
  * `labels`. packages/core/src/life-dates.mjs makes the citation the pages show.
  *
- * Output: data/elections/persons/wikidata-life-references.json, a committed input of the Browse
- * build (scripts/build/build-browse-indexes.mjs), which never calls Wikidata.
+ * Output: data/facts/wikidata-life-references.json, a committed input of the Browse build
+ * (scripts/build/build-browse-indexes.mjs), which never calls Wikidata. It is kept out of
+ * data/elections/ so that refreshing it does not make npm run rebuild re-stamp person ids.
  *
  * Politeness: one request at a time, a pause between requests, wbgetentities in batches of 50 and
  * maxlag=5. Requests take their headers from crawlHeaders() (the site's Wikimedia User-Agent) and
  * carry no personal identifiers.
  *
- * Usage: node scripts/ingest/persons/fetch-wikidata-life-references.mjs [--limit N]
+ * Usage: node scripts/ingest/facts/fetch-wikidata-life-references.mjs [--limit N]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,7 +40,9 @@ const ROOT = process.cwd();
 const PERSONS = 'data/elections/persons';
 const CROSSWALK = `${PERSONS}/official-person-crosswalk.json`;
 const NON_CANDIDATES = `${PERSONS}/non-candidate-persons.json`;
-const OUT = `${PERSONS}/wikidata-life-references.json`;
+// Not under data/elections/: a change here is no input of the person-id re-stamp
+// (scripts/build/rebuild-changed.mjs ELECTION_DATA), only of the Browse build.
+const OUT = 'data/facts/wikidata-life-references.json';
 const API = 'https://www.wikidata.org/w/api.php';
 const PAUSE_MS = 400;
 const BATCH = 50;
@@ -239,7 +242,7 @@ async function main() {
 
   const doc = {
     schemaVersion: 1,
-    description: 'The references Wikidata gives for the dates of birth (P569) and death (P570) Civgraph takes from it (official-person-crosswalk.json people, and the registered non-candidates whose dates are Wikidata\'s), so a person page can cite the work a date was stated in. Per item and date: `statement` the Wikidata statement, `references` each reference as statedIn (P248 item), importedFrom (P143 item), property (an identifier property, when the reference has no stated-in item) and url (P854, an identifier made into a link with its formatter URL, or the import URL P4656). `labels` gives the English labels of those items and properties. `unmatched` lists dates no Wikidata statement gives (Civgraph holds a more exact one). Written by scripts/ingest/persons/fetch-wikidata-life-references.mjs; read by scripts/build/build-browse-indexes.mjs through packages/core/src/life-dates.mjs.',
+    description: 'The references Wikidata gives for the dates of birth (P569) and death (P570) Civgraph takes from it (official-person-crosswalk.json people, and the registered non-candidates whose dates are Wikidata\'s), so a person page can cite the work a date was stated in. Per item and date: `statement` the Wikidata statement, `references` each reference as statedIn (P248 item), importedFrom (P143 item), property (an identifier property, when the reference has no stated-in item) and url (P854, an identifier made into a link with its formatter URL, or the import URL P4656). `labels` gives the English labels of those items and properties. `unmatched` lists dates no Wikidata statement gives (Civgraph holds a more exact one). Written by scripts/ingest/facts/fetch-wikidata-life-references.mjs; read by scripts/build/build-browse-indexes.mjs through packages/core/src/life-dates.mjs.',
     source: { title: 'Wikidata', url: 'https://www.wikidata.org/', licence: 'CC0 1.0', accessed: new Date().toISOString().slice(0, 10) },
     counts,
     labels: sortedLabels,

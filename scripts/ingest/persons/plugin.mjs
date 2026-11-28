@@ -12,7 +12,6 @@ export default definePlugin({
   sources: [
     { id: 'civgraph-elections', title: "Civgraph's election data (data/elections-source)", rights: 'facts-with-citation' },
     { id: 'electionsireland-ids', title: 'ElectionsIreland.org candidate ids and relatives pages', publisher: 'ElectionsIreland.org', url: 'https://electionsireland.org/', rights: 'facts-with-citation' },
-    { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
   ],
   steps: {
     rebuild: {
@@ -28,8 +27,6 @@ export default definePlugin({
     merge: { title: 'Merge the safe classes of split person ids', argv: ['python', 'scripts/ingest/persons/merge_person_ids.py'], outputs: [`${DEFAULT_BUILD_DIR}/elections/`] },
     'name-registry': { title: 'Build the name layer and stamp name_id', argv: ['python', 'scripts/ingest/persons/build_name_registry.py'], outputs: [`${DEFAULT_BUILD_DIR}/elections/`] },
     audit: { title: 'List person ids that are probably wrong', argv: ['python', 'scripts/ingest/persons/audit_person_ids.py'] },
-    // The references Wikidata gives for the dates of birth and death taken from it (owner, 28 Nov 2026).
-    'life-references': { title: 'Fetch the references of the Wikidata birth and death dates (data/elections/persons/wikidata-life-references.json)', argv: ['node', 'scripts/ingest/persons/fetch-wikidata-life-references.mjs'], network: true },
     'find-split': { title: 'Find people split across two ids, from Wikipedia biographies', argv: ['python', 'scripts/ingest/persons/find_split_persons.py'], network: true },
   },
   helpers: ['build_ie_ei_crosswalk.py', 'display_names.py', 'ei_relatives.py', 'generated_json.py', 'kept_apart.py', 'person_id_issued.py', 'person_lifespans.py', 'rebuild-person-ids.sh', 'rekey-wikidata-persons.mjs'],

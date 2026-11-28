@@ -2688,10 +2688,10 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   let withOffices = 0;
   let withRelatives = 0;
   let withNotes = 0;
-  // The references Wikidata gives for those dates (scripts/ingest/persons/fetch-wikidata-life-references.mjs):
+  // The references Wikidata gives for those dates (scripts/ingest/facts/fetch-wikidata-life-references.mjs, data/facts/: not a person-registry input):
   // a date is cited to the work Wikidata names ("Dictionary of Irish Biography (via Wikidata)"), or
   // said to be imported from Wikipedia, or to have no reference (owner, 28 Nov 2026).
-  const lifeReferencesDoc = readJson('data/elections/persons/wikidata-life-references.json', { labels: {}, people: {} });
+  const lifeReferencesDoc = readJson('data/facts/wikidata-life-references.json', { labels: {}, people: {} });
   const lifeCitationCounts = { works: 0, imported: 0, unreferenced: 0, plain: 0 };
   const wikidataLifeSource = (/** @type {string | null | undefined} */ qid, /** @type {string} */ field, /** @type {string | null | undefined} */ enwiki) => {
     const statement = qid ? lifeReferencesDoc.people?.[qid]?.[field] : null;

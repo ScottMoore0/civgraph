@@ -4,8 +4,8 @@
  * "Born and died: Wikidata" for someone who is alive.
  *
  * A date taken from Wikidata carries the reference Wikidata gives for that statement (a work it
- * was stated in, a reference URL), read by scripts/ingest/persons/fetch-wikidata-life-references.mjs
- * into data/elections/persons/wikidata-life-references.json. A statement whose only reference is
+ * was stated in, a reference URL), read by scripts/ingest/facts/fetch-wikidata-life-references.mjs
+ * into data/facts/wikidata-life-references.json. A statement whose only reference is
  * "imported from Wikimedia project" says so ("Wikidata, imported from English Wikipedia"), and one
  * with none says that too. A date from anywhere else (History of Parliament, a reference book, a
  * register) keeps its own source text.
