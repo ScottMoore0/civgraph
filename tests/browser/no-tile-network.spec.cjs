@@ -7,7 +7,7 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 test('every base map host is answered with a stand-in, not by its server', async ({ page }) => {
-  const { basemapHosts } = await import('../../packages/map/src/renderer/basemap.mjs');
+  const { basemapHosts } = await import('@civgraph/map/renderer/basemap.mjs');
   await page.goto('/pages/privacy.html');
   for (const host of basemapHosts()) {
     const answer = await page.evaluate((h) => fetch(`https://${h}/1/0/0.png`).then((r) => `${r.status} ${r.headers.get('content-type')}`, (e) => String(e)), host);

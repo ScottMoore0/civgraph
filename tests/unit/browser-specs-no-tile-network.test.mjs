@@ -9,7 +9,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { basemapHosts } from '../../packages/map/src/renderer/basemap.mjs';
+import { basemapHosts } from '@civgraph/map/renderer/basemap.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SPEC_DIRS = ['tests/browser', 'tests/catalogue'];

@@ -232,8 +232,8 @@ export const CHOOSABLE_BASE_MAPS = Object.freeze({
 /**
  * Every host the base map code can contact, sorted: the default chain, the dark chain and the Map
  * Settings choices (a vector style's tiles, sprites and glyphs come from its style's own host).
- * The privacy page lists exactly these (tests/unit/privacy-basemap-hosts.test.mjs), and the browser
- * suite answers each with a blank tile (tests/browser/helpers/no-tile-network.cjs).
+ * The privacy page lists exactly these (its unit test, privacy-basemap-hosts), and the browser
+ * suites answer each with a blank tile (their shared no-tile-network helper).
  * @returns {string[]}
  */
 export function basemapHosts() {

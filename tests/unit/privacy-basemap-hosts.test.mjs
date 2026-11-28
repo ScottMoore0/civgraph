@@ -8,8 +8,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { basemapHosts } from '../../packages/map/src/renderer/basemap.mjs';
-import { RASTER_OVERLAYS } from '../../packages/map/src/renderer/overlays.mjs';
+import { basemapHosts } from '@civgraph/map/renderer/basemap.mjs';
+import { RASTER_OVERLAYS } from '@civgraph/map/renderer/overlays.mjs';
 
 const page = readFileSync(new URL('../../site/pages/privacy.html', import.meta.url), 'utf8');
 const section = page.match(/<section id="third-parties">([\s\S]*?)<\/section>/)?.[1] || '';
