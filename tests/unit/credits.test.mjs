@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { combinedDerivedFromLines, creditLine, derivedFromLines, mergedDerivedFromLines, rowCreditGroups, rowCreditLine } from '@civgraph/core/credits.mjs';
+import { combinedDerivedFromLines, compactRowCreditLine, creditLine, derivedFromLines, mergedDerivedFromLines, peopleNamed, rowCreditGroups, rowCreditLine } from '@civgraph/core/credits.mjs';
 
 // A layer built for Civgraph from other people's maps credits its builder as provider and says what it
 // was derived from in sourceCredits; every place that shows the credit shows both (owner, 17 Nov 2026).
@@ -99,4 +99,64 @@ test('the catalogue rows whose maps have different makers carry their groups', (
   const nuts = row('census-nuts-2-regions');
   assert.ok(nuts.credits.length >= 3, 'the NUTS row: Tailte Éireann and OSNI, Tailte Éireann, the CSO and OSNI');
   assert.ok(nuts.credits.some((/** @type {{ provider: string[], derivedFrom: string[] }} */ g) => g.provider.join() === 'Tailte Éireann' && !g.derivedFrom.length));
+});
+
+// A collapsed catalogue row keeps the people its maps were derived from and drops the derived-from
+// sentences that name only bodies; the opened row, the citation and Details keep rowCreditLine
+// (owner's report, 28 Nov 2026, on the NUTS Regions row).
+const PEOPLE = ['Phelim Birch', 'Paddy Matthews', 'Scott Moore', 'XrysD'];
+const SHORT = /** @type {Record<string, string>} */ ({ 'Tailte Éireann': 'TÉ', 'Scott Moore': 'Moore', 'Paddy Matthews': 'Matthews', 'Phelim Birch': 'Birch' });
+const short = (/** @type {string} */ p) => SHORT[p] || p;
+
+test('the people a derived-from line names, each once, in its order, as whole names', () => {
+  assert.deepEqual(peopleNamed([PLU], PEOPLE), ['Phelim Birch', 'Paddy Matthews']);
+  assert.deepEqual(peopleNamed(["Derived from Paddy Matthews' maps; assembled by Scott Moore, with Scott Moore's research"], PEOPLE), ['Paddy Matthews', 'Scott Moore']);
+  assert.deepEqual(peopleNamed(['Derived from the maps of Paddy Matthewson'], PEOPLE), []);
+  assert.deepEqual(peopleNamed(['Derived from the council boundaries of Tailte Éireann and OSNI'], PEOPLE), []);
+  assert.deepEqual(peopleNamed([PLU], []), []);
+});
+
+test('a collapsed row: its providers, and the people its maps were derived from, not the sentences', () => {
+  // a derived line that names only bodies: the providers, each once, in the row's order
+  const nuts = rowCreditGroups([
+    { provider: ['Tailte Éireann', 'OSNI'], derivedFrom: ["Derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names"] },
+    { provider: ['Tailte Éireann'] },
+    { provider: ['CSO', 'OSNI'], derivedFrom: ['Derived from the council boundaries of the CSO and the district boundaries of OSNI'] },
+  ]);
+  assert.equal(nuts.length, 3);
+  assert.equal(compactRowCreditLine({ credits: nuts }, { name: short, people: PEOPLE }), 'TÉ, OSNI, CSO');
+  assert.equal(compactRowCreditLine({ provider: ['Tailte Éireann', 'OSNI'], derivedFrom: ['Assembled from Counties of Ireland by Tailte Éireann and OSNI'] }, { name: short, people: PEOPLE }), 'TÉ, OSNI');
+  // a person's maps: the people named, the group's own provider not said again, a one-map group's label kept
+  const pm = "Derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore from DEDs, with boundary changes from Scott Moore's research";
+  const admin = rowCreditGroups([{ provider: ['Scott Moore'], derivedFrom: [pm], label: '1969 edition' }, { provider: ['XrysD'], label: '1966 edition' }, { provider: ['Scott Moore'], derivedFrom: [pm], label: '1965 edition' }]);
+  assert.equal(compactRowCreditLine({ credits: admin }, { name: short, people: PEOPLE }), 'Moore; derived from Paddy Matthews · XrysD (1966 edition)');
+  assert.equal(compactRowCreditLine({ provider: ['Scott Moore'], derivedFrom: [PLU, 'Derived from the townland boundaries of Tailte Éireann (CC BY 4.0) and OSNI (OGL)'] }, { name: short, people: PEOPLE }),
+    'Moore; derived from Phelim Birch and Paddy Matthews');
+  assert.equal(compactRowCreditLine({ provider: ['Scott Moore'], derivedFrom: ['Assembled from the DED maps of Paddy Matthews'] }, { people: PEOPLE }), 'Scott Moore; assembled from Paddy Matthews');
+  // three people are listed with commas
+  assert.equal(compactRowCreditLine({ provider: ['OSNI'], derivedFrom: ['Derived from maps of Phelim Birch, Paddy Matthews and Scott Moore'] }, { people: PEOPLE }), 'OSNI; derived from Phelim Birch, Paddy Matthews and Scott Moore');
+  // no people known, or none named: the providers alone; a row with no derived line is unchanged
+  assert.equal(compactRowCreditLine({ provider: ['Scott Moore'], derivedFrom: [PLU] }, { name: short }), 'Moore');
+  assert.equal(compactRowCreditLine({ provider: ['OSNI', 'Tailte Éireann', 'Paddy Matthews'] }, { name: short, people: PEOPLE }), rowCreditLine({ provider: ['OSNI', 'Tailte Éireann', 'Paddy Matthews'] }, { name: short }));
+  assert.equal(compactRowCreditLine({}), '');
+});
+
+test('every catalogue row and map keeps, collapsed, each person its full credit names as a source', () => {
+  const catalogue = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  const registry = JSON.parse(readFileSync('data/registries/providers.json', 'utf8')).providers;
+  const people = registry.filter((/** @type {{ person?: boolean }} */ p) => p.person).flatMap((/** @type {{ name: string, aliases?: string[] }} */ p) => [p.name, ...(p.aliases || [])]);
+  assert.ok(people.includes('Paddy Matthews') && people.includes('Phelim Birch'));
+  /** @param {{ provider?: string[], derivedFrom?: string[], credits?: import('@civgraph/core/credits.mjs').RowCreditGroup[] }} row @param {string} what */
+  const check = (row, what) => {
+    const compact = compactRowCreditLine(row, { people });
+    const groups = row.credits?.length ? row.credits : [{ provider: row.provider || [], derivedFrom: row.derivedFrom || [] }];
+    for (const g of groups) for (const p of peopleNamed(g.derivedFrom, people)) assert.ok(compact.includes(p), `${what}: ${p} is kept in "${compact}"`);
+    for (const p of groups.flatMap((g) => g.provider)) assert.ok(compact.includes(p), `${what}: provider ${p}`);
+    return compact;
+  };
+  for (const s of catalogue.series) check(s, s.id);
+  for (const [id, m] of Object.entries(catalogue.maps)) check(/** @type {{ provider?: string[], derivedFrom?: string[] }} */ (m), id);
+  const row = (/** @type {string} */ id) => catalogue.series.find((/** @type {{ id: string }} */ s) => s.id === id);
+  assert.equal(compactRowCreditLine(row('census-nuts-2-regions'), { name: short, people }), 'TÉ, OSNI, CSO');
+  assert.equal(compactRowCreditLine(row('local-government-administrative-areas'), { name: short, people }), 'Moore; derived from Paddy Matthews · XrysD (1966 edition)');
 });

@@ -132,8 +132,9 @@ codebase keeps re-asking.
 | data | `data/database/maps.json`, the election and person stores, the derived relations in `docs/civgraph-semantic-graph-implementation-plan.md` |
 | application | the MapLibre app in `app/`, the election pane, `/proni`, the catalogue pane |
 
-The distinction has a practical consequence for the catalogue taxonomy work in
-`scripts/build/catalogue-taxonomy/`:
+The distinction had a practical consequence for the catalogue taxonomy work (once
+`scripts/build/catalogue-taxonomy/` and its `?catalogue=v2` preview, retired on 28 Nov 2026 now
+the rebuilt catalogue, `data/catalogue/catalogue.source.json`, carries shelves, subjects and series):
 
 - **`subject` and `kind` are data-layer.** They are properties of a map, derivable and
   citable, and belong in the data store rather than in a UI file.

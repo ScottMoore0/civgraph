@@ -6,7 +6,7 @@
  * axe-core is loaded from CDN at test runtime so this spec adds no npm deps.
  * Re-run with: npx playwright test --config config/playwright.config.cjs contrast-audit
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 const fs = require('fs');
 const path = require('path');
 

@@ -375,10 +375,6 @@ export interface FlatCard {
   mapIds?: string[];
   classIds?: string[];
   thumbMapId?: string | null;
-  /** maps-v2's projection: the entry's subject, scope and year. */
-  subjectId?: string;
-  scope?: string | null;
-  sortYear?: number | null;
   electionEntries?: ElectionCatalogueCard[];
 }
 
@@ -392,34 +388,12 @@ export interface FlatTocMerge {
   thumbMapId?: string;
 }
 
-/** A heading of the flat catalogue's contents: its cards by name (the hand-written list) or by id (maps-v2). */
+/** A heading of the flat catalogue's contents: its cards by name or by id. */
 export interface FlatTocGroup {
   heading: string;
   members?: string[];
   memberIds?: string[];
-  shelf?: string;
-  kind?: string | undefined;
 }
-
-/** An entry of data/database/maps-v2.json (the reorganised catalogue). */
-export interface MapsV2Entry {
-  id: string;
-  name: string;
-  subject: string;
-  kind?: string;
-  axis?: string | null;
-  scope?: string | null;
-  year?: number | null;
-  mapIds: string[];
-  variantOf?: unknown;
-}
-
-/** maps-v2.json as the flat catalogue reads it: the catalogue with its shelves, subjects and entries. */
-export type MapsV2Document = Omit<import('./data-service.js').CatalogueDocument, 'entries'> & {
-  entries: MapsV2Entry[];
-  shelves?: Array<{ id: string; name: string; blurb?: string; order?: number; subjects?: string[] }>;
-  subjects?: Array<{ id: string; name: string; kind?: string; shelf?: string; c1Ids?: string[] }>;
-};
 
 /** A download menu: while open it is carried to the page's body, and where it came from and its closing listener ride on it. */
 export type DownloadDropdown = HtmlElementRoot & {
@@ -453,6 +427,8 @@ export interface EntityRow {
   statusSource?: string;
   name?: string;
   party?: string;
+  /** The party's colour at that contest (entity-bridge.js mapPersonAppearanceRow). */
+  partyColour?: string;
   personId?: string | number;
   localGovernmentDistrict?: string;
   winnerParty?: string;
@@ -480,19 +456,16 @@ export interface EntityColumn {
   getValue?(row: EntityRow): unknown;
   render?(row: EntityRow): string;
   filterValue?(row: EntityRow): unknown;
+  /** The header's full name where its label is short ("Share (%)" for "%"): read to a screen reader. */
+  fullLabel?: string;
+  /** A class for the column's cells (the Party column's election-party-cell). */
+  cellClass?: string;
+  /** A cell's inline style (the party's colour as --party-colour). */
+  cellStyle?(row: EntityRow): string;
 }
 
-/** A cell of a grouped header row. */
-export interface EntityHeaderCell {
-  label?: string;
-  align?: string;
-  colspan?: number;
-  rowspan?: number;
-  leafIndex?: number | null;
-}
-
-/** An entity table's columns, with grouped header rows where the table has them. */
-export type EntityColumns = EntityColumn[] & { headerRows?: EntityHeaderCell[][] };
+/** An entity table's columns. */
+export type EntityColumns = EntityColumn[];
 
 /** A table's state that the page keeps for Back: its sort, filters, body chip, depth and changes switch. */
 export interface EntityTablePersist {
@@ -548,7 +521,11 @@ export interface EntityDetail {
   observedNames?: string[];
   born?: string | null;
   died?: string | null;
-  lifeSource?: string;
+  bornSource?: string | null;
+  diedSource?: string | null;
+  /** Where Wikidata says a date comes from (packages/core/src/life-dates.mjs). */
+  bornCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
+  diedCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
   gender?: string | null;
   genderSource?: string;
   firstYear?: string | number | null | undefined;

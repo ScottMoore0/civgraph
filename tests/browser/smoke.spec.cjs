@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 test('homepage shell loads', async ({ page }) => {
   await page.goto('/maps/');

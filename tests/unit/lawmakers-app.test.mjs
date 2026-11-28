@@ -6,7 +6,7 @@ import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawma
 import {
   chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, searchAsks, searchPath, searchQuery, speechIdOf,
 } from '../../site/apps/lawmakers/route.js';
-import { divisionOutcome, findTerms, memberSummary, paging, searchTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
+import { divisionOutcome, findTerms, memberSummary, paging, highlightTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, resultHtml, searchPage, speechPage, statusText, termsHtml,
 } from '../../site/apps/lawmakers/views.js';
@@ -72,7 +72,7 @@ test('terms: one per general election day, newest first, the last one sitting', 
 test('snippets and marked words', () => {
   assert.deepEqual(snippetRuns('a b c', [[2, 3]]), [{ text: 'a ', mark: false }, { text: 'b', mark: true }, { text: ' c', mark: false }]);
   assert.deepEqual(snippetRuns('abc', [[5, 9], [1, 1]]), [{ text: 'abc', mark: false }]);
-  assert.deepEqual(searchTerms('"home rule" OR partition -nato x hous*'), ['home rule', 'partition', 'hous']);
+  assert.deepEqual(highlightTerms('"home rule" OR partition -nato x hous*'), ['home rule', 'partition', 'hous']);
   assert.deepEqual(findTerms('Dáil and dail, dailies', ['dail']), [[0, 4], [9, 13]]);
   assert.deepEqual(findTerms('Home Rule now', ['home rule']), [[0, 9]]);
   assert.deepEqual(findTerms('', ['x']), []);

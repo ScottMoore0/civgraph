@@ -75,6 +75,15 @@ test('the person gender and DIB facts and their fetchers are a records input, ne
   }
 });
 
+test('the Wikidata life-date references and their fetcher are a records input, never a person-id re-stamp (28 Nov 2026)', () => {
+  for (const paths of [['data/facts/wikidata-life-references.json'], ['scripts/ingest/facts/fetch-wikidata-life-references.mjs', 'scripts/ingest/facts/plugin.mjs']]) {
+    const { mode, persons, plan } = planFor(paths);
+    assert.equal(mode, 'data', paths.join());
+    assert.equal(persons, false, paths.join());
+    assert.equal(plan.filter((s) => s.args.some((a) => /rebuild-person-ids|persons:rebuild/.test(a))).length, 0, paths.join());
+  }
+});
+
 test('the plan follows the class of what changed', () => {
   assert.equal(planFor(['packages/map/app/app.js']).mode, 'app');
   assert.equal(planFor(['site/pages/contact.html']).mode, 'code');

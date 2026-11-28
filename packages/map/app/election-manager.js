@@ -20,7 +20,8 @@ import {
   seatPositions
 } from '../../core/src/election-domain.mjs';
 import { candidateReturnWithoutPoll, contestPollStatus, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../core/src/unopposed.mjs';
-import { chronologicalColumnKind, columnSortActions, columnValueLabel, columnValueMatches, compareColumnValues } from '../src/table-column-menu.mjs';
+import { chronologicalColumnKind, columnMenuHtml, columnValueLabel, columnValueMatches, compareColumnValues } from '../src/table-column-menu.mjs';
+import { bindHeaderMenuTrigger, headerMenuContents, paintHeaderMenuState } from '../src/table-header-menu.mjs';
 
 /** What a votes cell says for a seat returned without a poll (QA H4: never "0"). */
 const NO_POLL_LABELS = { unopposed: 'Unopposed', 'auto-returned': 'Returned automatically' };
@@ -2741,33 +2742,12 @@ export class Test2ElectionManager {
       requestAnimationFrame(() => this.syncResultsTableStickyWidths(table.closest('#electionResultsPane') || table.parentElement));
 
       headers.forEach((header, idx) => {
-        const indicator = header.querySelector('[data-table-filter-sort-indicator]');
-        if (!indicator) return;
+        if (!header.querySelector('[data-table-filter-sort-indicator]')) return;
         const column = headerColumnIndex(header, idx);
         const filtered = filterState.has(column) && (filterState.get(column)?.size ?? 0) > 0;
         const sorted = sortState.col === column && sortState.dir !== 'default';
-        header.classList.toggle('election-th-btn--active', filtered || sorted);
-        // Only a column that has been changed shows anything. An idle column carries no
-        // glyph at all, which is the width the button used to cost on every header.
-        if (sorted && sortState.dir === 'asc') indicator.innerHTML = '&#8593;';
-        else if (sorted && sortState.dir === 'desc') indicator.innerHTML = '&#8595;';
-        else if (filtered) indicator.innerHTML = '&#8226;';
-        else indicator.innerHTML = '';
-        const state = sorted ? (sortState.dir === 'asc' ? 'sorted ascending' : 'sorted descending') : (filtered ? 'filtered' : '');
-        // The first pass keeps the header's own accessible name: renderMainParityLeafTh gives
-        // each leaf a group-qualified one ("Seats +/-"), because four columns read "+/-".
-        // Rebuilt from the visible text on every update, the label announced "+/-" four
-        // times again (ux-t3-fixes T3-08).
-        if (!header.dataset['accessibleName']) {
-          header.dataset['accessibleName'] = header.getAttribute('aria-label')
-            || header.querySelector('.election-th-label')?.textContent?.trim()
-            || 'column';
-        }
-        const name = header.dataset['accessibleName'];
-        header.setAttribute('aria-label', `${name}${state ? `, ${state}` : ''}. Sort and filter`);
-        // Every sortable header is a column header. "#" and "Party" come from a path that
-        // never set scope, and once they carried a name they announced as unscoped cells.
-        if (header.tagName === 'TH' && !header.hasAttribute('scope')) header.setAttribute('scope', 'col');
+        // Only a column that has been changed shows anything (table-header-menu.mjs).
+        paintHeaderMenuState(header, { sortDir: sorted ? sortState.dir : null, filtered });
       });
     };
 
@@ -2783,26 +2763,9 @@ export class Test2ElectionManager {
       const options = getUniqueValues(colIdx, kind);
       const current = filterState.get(colIdx);
       const selected = new Set(current instanceof Set ? current : options);
-      const sortItems = columnSortActions(kind)
-        .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
-
       const menu = document.createElement('div');
       menu.className = 'election-filter-menu';
-      menu.innerHTML = `
-        ${sortItems}
-        <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
-        <div class="election-filter-menu__divider"></div>
-        <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
-        <div class="election-filter-menu__row">
-          <button type="button" class="election-filter-menu__mini" data-action="select-all">Select All</button>
-          <button type="button" class="election-filter-menu__mini" data-action="deselect-all">Deselect All</button>
-        </div>
-        <div class="election-filter-menu__values" data-role="values"></div>
-        <div class="election-filter-menu__row election-filter-menu__row--footer">
-          <button type="button" class="election-filter-menu__mini" data-action="clear-filter">Clear Filter</button>
-          <button type="button" class="election-filter-menu__mini election-filter-menu__mini--primary" data-action="apply">Apply</button>
-        </div>
-      `;
+      menu.innerHTML = columnMenuHtml(kind);
       document.body.appendChild(menu);
       activeMenu = menu;
       activeMenuBtn = anchorBtn;
@@ -2896,62 +2859,22 @@ export class Test2ElectionManager {
     headers.forEach((header, idx) => {
       const label = header.innerHTML;
       header.innerHTML = '';
-      const wrap = document.createElement('div');
-      wrap.className = 'election-th-controls';
-      if (header.classList.contains('election-col-compact')
-        || header.classList.contains('election-col-int')
-        || header.classList.contains('election-col-delta')
-        || header.classList.contains('election-col-delta-small')
-        || header.classList.contains('election-col-delta-votes')
-        || header.classList.contains('election-col-pct')
-        || header.classList.contains('election-col-pct-main')
-        || header.classList.contains('election-col-pct-small')
-        || header.classList.contains('election-col-pct-delta-main')
-        || header.classList.contains('election-col-pct-delta-small')
-        || header.classList.contains('election-col-count')
-        || header.classList.contains('election-col-status-count')
-        || header.classList.contains('election-col-votes')) {
-        wrap.classList.add('election-th-controls--compact');
-      }
-
-      const labelSpan = document.createElement('span');
-      labelSpan.className = 'election-th-label';
-      labelSpan.innerHTML = label;
-      wrap.appendChild(labelSpan);
-
-      if (!header.classList.contains('election-colour-col')) {
-        // The header cell itself opens the sort and filter menu. It used to hold a
-        // separate button, which put a fixed-width control in every header and made the
-        // narrow numeric columns wider than their numbers. The cell is the larger, more
-        // obvious target, and it keeps a button's keyboard behaviour: it is focusable
-        // and opens on Enter or Space.
-        const indicator = document.createElement('span');
-        indicator.className = 'election-th-indicator';
-        indicator.setAttribute('data-table-filter-sort-indicator', '1');
-        indicator.setAttribute('aria-hidden', 'true');
-        wrap.appendChild(indicator);
-        header.classList.add('election-th--menu');
-        header.setAttribute('tabindex', '0');
-        header.setAttribute('aria-haspopup', 'dialog');
-        header.setAttribute('title', 'Sort and filter');
-        const toggleMenu = () => {
+      const compact = ['election-col-compact', 'election-col-int', 'election-col-delta', 'election-col-delta-small', 'election-col-delta-votes',
+        'election-col-pct', 'election-col-pct-main', 'election-col-pct-small', 'election-col-pct-delta-main', 'election-col-pct-delta-small',
+        'election-col-count', 'election-col-status-count', 'election-col-votes'].some((name) => header.classList.contains(name));
+      const wrap = headerMenuContents(label, { compact });
+      if (header.classList.contains('election-colour-col')) {
+        // The colour column sorts nothing: its label only.
+        wrap.querySelector('[data-table-filter-sort-indicator]')?.remove();
+      } else {
+        // The header cell itself opens the sort and filter menu (table-header-menu.mjs). It used
+        // to hold a separate button, which put a fixed-width control in every header and made
+        // the narrow numeric columns wider than their numbers.
+        bindHeaderMenuTrigger(header, () => {
           if (activeMenu && activeMenuBtn === header) closeMenu();
           else openMenuForColumn(idx, header);
-        };
-        header.addEventListener('click', (event) => {
-          // A link or control inside a heading keeps its own behaviour.
-          if (/** @type {Element} */ (event.target).closest('a, button, input, select, label')) return;
-          event.preventDefault();
-          event.stopPropagation();
-          toggleMenu();
-        });
-        header.addEventListener('keydown', (event) => {
-          if (event.key !== 'Enter' && event.key !== ' ') return;
-          event.preventDefault();
-          toggleMenu();
         });
       }
-
       header.appendChild(wrap);
     });
 

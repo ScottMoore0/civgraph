@@ -1,6 +1,7 @@
 // Facts about people, parties and offices: the Elliott & Flackes (1999) directory extraction, the
-// Wikidata links for non-candidate persons, and the persons' gender and Dictionary of Irish
-// Biography ids (owner, 28 Nov 2026), written to data/facts/, which no person-id re-stamp reads.
+// Wikidata links for non-candidate persons, the references of Wikidata's life dates, and the
+// persons' gender and Dictionary of Irish Biography ids (owner, 28 Nov 2026), written to
+// data/facts/, which no person-id re-stamp reads.
 import { definePlugin } from '@civgraph/intake/plugins.mjs';
 
 export default definePlugin({
@@ -23,6 +24,13 @@ export default definePlugin({
     'elliott-flackes': {
       title: 'Load the offices, tenures, party events and affiliations (data/offices, data/elections/persons, data/elections/parties)',
       argv: ['python', 'scripts/ingest/facts/import_elliott_flackes_facts.py', '--facts', '{input:facts}', '--unmapped', '{input:unmapped}', '--write'],
+    },
+    // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
+    // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
+    'life-references': {
+      title: 'Fetch the references of the Wikidata birth and death dates (data/facts/wikidata-life-references.json)',
+      argv: ['node', 'scripts/ingest/facts/fetch-wikidata-life-references.mjs'],
+      network: true,
     },
     // Sex or gender (P21), the DIB id (P6829) and official ids of every item the persons hold,
     // and the item check (redirects, deletions, items that are not people).

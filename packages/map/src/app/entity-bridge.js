@@ -69,7 +69,7 @@ import { recordPagePath } from '../../../ui/src/page-types.mjs';
 /**
  * A person as /_api/persons gives them (ApiV1 PersonsRecordAnswer's person, PersonsListAnswer's
  * persons), or a party's members row (party-members.mjs DecodedMember), the fields read here.
- * @typedef {{ id?: string, slug?: string, name?: string, title?: string, subtitle?: string, names?: Array<{ name?: string }>, elections?: PersonElectionRow[], parties?: Array<{ name?: string } | string>, totals?: { stood?: unknown, elected?: unknown, firstPrefs?: unknown }, firstYear?: string | number, lastYear?: string | number, born?: string, died?: string, bornSource?: string, diedSource?: string, gender?: string, genderSource?: string, officialProfiles?: Array<{ url: string, source?: string, label?: string }>, ord?: number | null }} PersonCard
+ * @typedef {{ id?: string, slug?: string, name?: string, title?: string, subtitle?: string, names?: Array<{ name?: string }>, elections?: PersonElectionRow[], parties?: Array<{ name?: string } | string>, totals?: { stood?: unknown, elected?: unknown, firstPrefs?: unknown }, firstYear?: string | number, lastYear?: string | number, born?: string, died?: string, bornSource?: string, diedSource?: string, bornCitation?: import('../../../core/src/life-dates.mjs').LifeDateCitation, diedCitation?: import('../../../core/src/life-dates.mjs').LifeDateCitation, gender?: string, genderSource?: string, officialProfiles?: Array<{ url: string, source?: string, label?: string }>, ord?: number | null }} PersonCard
  */
 /** The people who stood for a party, and whether the list stopped short (loadPartyPersons). @typedef {{ persons: PersonCard[], capped: boolean }} PartyPersons */
 /**
@@ -591,7 +591,7 @@ export class EntityBridgeMethods {
     const elections = Array.isArray(item.elections) ? item.elections : [];
     // Oldest first, numbered as they go (the 3rd time standing, the 2nd win), as Browse lists them.
     // addStandings gives back the rows it was given, numbered.
-    const appearances = /** @type {AppearanceRow[]} */ (addStandings(elections.map((row) => this.mapPersonAppearanceRow(row))));
+    const appearances = /** @type {AppearanceRow[]} */ (addStandings(elections.map((row) => this.mapPersonAppearanceRow(row, partyIndex))));
     const latest = appearances[appearances.length - 1] || null;
     // A party is listed as an object with its name (a bare name has no .name, and stands for itself).
     const latestParty = latest?.party || /** @type {{ name?: string } | undefined} */ (item.parties?.[0])?.name || '';
@@ -620,7 +620,11 @@ export class EntityBridgeMethods {
       lastYear: item.lastYear || null,
       born: item.born || null,
       died: item.died || null,
-      lifeSource: [...new Set([item.bornSource, item.diedSource].filter(Boolean))].join(', '),
+      // Where each date comes from, said by the page (packages/core/src/life-dates.mjs).
+      bornSource: item.bornSource || null,
+      diedSource: item.diedSource || null,
+      bornCitation: item.bornCitation || null,
+      diedCitation: item.diedCitation || null,
       // Only from a source, which the footer names (scripts/lib/person-gender.mjs).
       gender: item.gender || null,
       genderSource: item.genderSource || '',
@@ -668,8 +672,11 @@ export class EntityBridgeMethods {
     };
   }
 
-  /** @this {EntityBridgeApp} @param {PersonElectionRow} [row] */
-  mapPersonAppearanceRow(row = {}) {
+  /**
+   * @this {EntityBridgeApp} @param {PersonElectionRow} [row]
+   * @param {PartyIndex | null} [partyIndex] the party index, for the party's colour in the Party column
+   */
+  mapPersonAppearanceRow(row = {}, partyIndex = null) {
     const body = electionBodyFromEntityKey(row.key);
     const electionType = electionTypeFromEntityKey(row.key, row.title);
     // A candidate with no votes at all does not happen; a 0 here is a vote the source did not
@@ -686,6 +693,8 @@ export class EntityBridgeMethods {
       date: row.date || '',
       constituency: row.constituency || '',
       party: row.party || '',
+      // The party's colour at that contest, as the results pane shows it (owner, 28 Nov 2026).
+      partyColour: this.partyColourFrom(partyIndex, row.party || ''),
       status: status.label,
       statusSource: status.raw,
       rank: knownCount(row.rank, true),
