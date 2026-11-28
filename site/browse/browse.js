@@ -17,7 +17,7 @@ import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddre
 import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
 import { renderMapLicenceBlock } from './map-licence.js';
 import {
-  contestOutcome, groupElectionSources, headerRows, isCompiledInReference, mergeInterestCategories,
+  contestOutcome, groupElectionSources, headerRows, stageOutcomes, isCompiledInReference, mergeInterestCategories,
   orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText,
 } from './record-model.js';
 
@@ -5215,11 +5215,13 @@ async function renderContestResultPanel(item) {
   // would read as nobody voting for them (QA H4, Falls 1946).
   const uncontested = contestWasUncontested(constituency, sorted);
   const valid = uncontested ? 0 : Number(constituency.validPoll || constituency.totalVotes) || sorted.reduce((sum, candidate) => sum + firstPrefs(candidate), 0);
+  // The stage of each STV outcome by the shared rules, in the body's word (record-model.js stageOutcomes).
+  const staged = stv ? stageOutcomes(sorted, { quota: constituency.quota, bodySlug: item['bodySlug'] || String(item['parentElectionKey'] || '').split('__')[0], countNumbers: constituency.countNumbers }) : [];
   const outcome = (/** @type {BrowseItem} */ candidate) => {
     if (candidate['elected'] && candidateReturnWithoutPoll(candidate) === 'unopposed') return 'Elected unopposed';
-    if (candidate['elected']) return stv && candidate['electedAt'] ? `Elected (count ${candidate['electedAt']})` : 'Elected';
-    if (stv && candidate['excluded'] && candidate['excludedAt']) return `Excluded (count ${candidate['excludedAt']})`;
-    return 'Not elected';
+    const withStage = staged[sorted.indexOf(candidate)];
+    if (withStage) return withStage;
+    return candidate['elected'] ? 'Elected' : 'Not elected';
   };
   const rows = sorted.map((candidate) => {
     const noPoll = candidateReturnWithoutPoll(candidate);
