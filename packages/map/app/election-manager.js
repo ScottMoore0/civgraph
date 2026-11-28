@@ -110,6 +110,7 @@ import {
   LOCAL_MODE,
   normalizePanelView as modelNormalizePanelView,
   OVERLAY_MODE,
+  HOVER_CARD,
   PANE_SIZE,
   paneSizeAfter,
   restoredPanelView,
@@ -137,6 +138,7 @@ import { createFlag, createState, defineFlagFields } from '../src/state-helpers.
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { partyStripGroup } from '../src/views/party-strip-view.mjs';
+import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../src/views/election-hover-card.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
 
 /** @typedef {import('../src/election/election-manager').ElectionManager} ElectionManager */
@@ -317,6 +319,13 @@ export class Test2ElectionManager {
     this.overlayMode = OVERLAY_MODE.check('circles');
     /** The results pane's size (setPaneSize). @type {import('../src/election/panel-model.mjs').PaneSize} */
     this.paneSizeState = PANE_SIZE.check('normal');
+    /** The hover card's listeners are on (bindHoverCards). */
+    this.hoverCardsBound = false;
+    /** The card shown (panel-model.mjs HOVER_CARD), and what it shows, so a pointer moving over one area does not redraw it. @type {import('../src/election/panel-model.mjs').HoverCard} */
+    this.hoverCardKind = HOVER_CARD.check('none');
+    this.hoverCardKey = '';
+    /** The pointer over the map, in the container's coordinates. @type {{ x: number, y: number } | null} */
+    this.hoverPoint = null;
     /** @type {string} */
     this.activePanelView = 'party';
     /** @type {string | null} */
@@ -3841,28 +3850,29 @@ export class Test2ElectionManager {
   }
 
   /**
+   * A contest's counts as the count table numbers them: the source's count numbers, the counts
+   * that moved votes (a count that moved none is not a stage of its own), and the stage a source
+   * count is shown as ("Elected, Stage 3/7"). The count table and the seat-dot hover card
+   * (seatHoverCard) both read it, so "elected at count N" follows the table.
    * @param {BundleResult} result
-   * @param {StvCandidate[]} candidates
+   * @param {StvCandidate[]} [candidates]
    */
-  renderCountTable(result, candidates) {
-    const sourceCountNumbers = result.countNumbers?.length
+  countStages(result, candidates = /** @type {StvCandidate[]} */ (result.candidates || [])) {
+    const rawCountNumbers = result.countNumbers?.length
       ? result.countNumbers
       // The count numbers the candidates' rows carry.
       : /** @type {number[]} */ ([...new Set(candidates.flatMap((candidate) => (candidate.counts || []).map((count) => count['count'])))]).sort((a, b) => a - b);
-    const rawCountNumbers = sourceCountNumbers;
-    if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
     const stvResult = isStvResult(result);
-    const countEvents = stvResult
+    const countEvents = !rawCountNumbers.length ? [] : stvResult
       ? inferCountTransferOutEvents(result, candidates, rawCountNumbers)
       : inferCountEvents(candidates, rawCountNumbers);
-    const transferContext = stvResult
+    const transferContext = stvResult && rawCountNumbers.length
       ? buildStvTransferContext(result, candidates, rawCountNumbers)
       : {
         nonTransferable: new Map((result.nonTransferable || []).map((row) => [Number(row['count']), row])),
         transferDenominators: new Map()
       };
     const nonTransferable = transferContext.nonTransferable;
-    const transferDenominators = transferContext.transferDenominators;
     const visibleCounts = rawCountNumbers.filter((count) => {
       const n = Number(count);
       if (n <= 1) return false;
@@ -3874,13 +3884,24 @@ export class Test2ElectionManager {
       if (hasCandidateTransfer) return true;
       return Math.abs(Number(nonTransferable.get(n)?.transfers) || 0) > 0.0001;
     });
-    const totalCountCount = visibleCounts.length + 1;
     /** @param {unknown} rawCount */
     const displayCountForRaw = (rawCount) => {
       const raw = Number(rawCount) || 1;
       if (raw <= 1) return 1;
       return 1 + visibleCounts.filter((count) => Number(count) <= raw).length;
     };
+    return { rawCountNumbers, stvResult, countEvents, transferContext, visibleCounts, totalCountCount: visibleCounts.length + 1, displayCountForRaw };
+  }
+
+  /**
+   * @param {BundleResult} result
+   * @param {StvCandidate[]} candidates
+   */
+  renderCountTable(result, candidates) {
+    const { rawCountNumbers, stvResult, countEvents, transferContext, visibleCounts, totalCountCount, displayCountForRaw } = this.countStages(result, candidates);
+    if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
+    const nonTransferable = transferContext.nonTransferable;
+    const transferDenominators = transferContext.transferDenominators;
     const orderedCandidates = [...candidates].sort((a, b) => {
       if (!result['syntheticCountGroup']) {
         const elected = Number(Boolean(b['elected'])) - Number(Boolean(a['elected']));
@@ -4525,7 +4546,9 @@ export class Test2ElectionManager {
     if (!this.activeEntry || !this.activeBundle) return null;
     // An election coloured by candidate (a presidential election's areas) has no seats to count.
     const seatRows = this.isAreaResultsGeographyMode() ? [] : buildPartySummary(this.currentResults());
-    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party) });
+    // A party's chip takes the colour its areas are drawn in, where the legend counted it.
+    const drawn = new Map((legend?.items || []).map((item) => [normalizeName(item.party || ''), item.colour]));
+    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party, drawn.get(normalizeName(party))) });
   }
 
   /**
@@ -4714,9 +4737,170 @@ export class Test2ElectionManager {
     document.body.classList.remove('test2-election-open', 'test2-election-collapsed', 'test2-election-maximised');
     // The party strip keys the election, so it goes with it (legend.js updatePartyStrip).
     this.app.updatePartyStrip?.(null);
+    this.hideHoverCard();
+  }
+
+  // ------------------------------------------------------------------ hover cards
+  // A pointer over a constituency, or over one seat dot, gets a summary card (views/election-hover-card.mjs;
+  // map UI review 28 Nov 2026, item 6). Touch screens have no hover: a tap opens the results, as before.
+
+  /** Whether this device hovers: a mouse or a trackpad, not a finger. */
+  canHoverCards() {
+    return typeof window.matchMedia !== 'function' || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }
+
+  /**
+   * Listen once for the feature under the pointer (the adapter's onFeatureHover) and for the pointer
+   * itself, which the area card follows. The map lives as long as the page, as does this manager.
+   */
+  bindHoverCards() {
+    if (this.hoverCardsBound) return;
+    const adapter = /** @type {{ onFeatureHover?: ((hover: { mapId: string, feature: ElectionFeature | null } | null) => void) | null }} */ (/** @type {unknown} */ (this.mapController));
+    const map = this.mapController?.map;
+    if (!adapter || !map) return;
+    this.hoverCardsBound = true;
+    adapter.onFeatureHover = (hover) => this.onAreaHover(hover);
+    map.on('mousemove', (/** @type {{ point: { x: number, y: number } }} */ event) => {
+      this.hoverPoint = { x: event.point.x, y: event.point.y };
+      if (this.hoverCardKind === 'area') this.positionHoverCard(this.hoverPoint);
+    });
+    map.on('movestart', () => this.hideHoverCard());
+    map.getContainer().addEventListener('mouseleave', () => this.hideHoverCard());
+  }
+
+  /**
+   * The feature under the pointer changed: the card of its contest, or none.
+   * @param {{ mapId: string, feature: ElectionFeature | null } | null} hover
+   */
+  onAreaHover(hover) {
+    // A seat dot's card wins while the pointer is on the dot (the area under it is hovered too).
+    if (this.hoverCardKind === 'seat') return;
+    if (!hover?.feature || !this.activeBundle || this.niLocal?.active || !this.canHoverCards()) {
+      if (this.hoverCardKind === 'area') this.hideHoverCard();
+      return;
+    }
+    const feature = /** @type {ElectionFeature} */ ({ ...hover.feature, mapId: hover.mapId });
+    const find = () => this.findResultForFeature(this.resultsByLayer.get(hover.mapId)
+      || this.resultsByLayer.get(this.activeBundle?.layerId || '')
+      || this.resultsByLayer.get(this.activeBundle?.sourceMapId || ''), feature);
+    // A grouped entry: the area is its own member's, read without switching the pane to it.
+    const member = this.activeGroup ? withMethods(this).groupMemberForFeature(feature) : null;
+    const result = member ? withMethods(this).withGroupMember(member, find) : find();
+    if (!result) {
+      if (this.hoverCardKind === 'area') this.hideHoverCard();
+      return;
+    }
+    this.showAreaHoverCard(result, { point: this.hoverPoint || null });
+  }
+
+  /** A party as a card shows it. @param {string} party */
+  hoverCardParty(party) {
+    return {
+      label: party ? (partyAbbreviation(party) || party) : '',
+      name: party ? (partyFullName(party) || party) : 'No party label',
+      colour: this.mainPanePartyColour(party)
+    };
+  }
+
+  /**
+   * Show a contest's card at the pointer, or beside an element (a focused seat group).
+   * @param {BundleResult} result
+   * @param {{ point?: { x: number, y: number } | null, anchor?: HTMLElement | null }} [where]
+   */
+  showAreaHoverCard(result, { point = null, anchor = null } = {}) {
+    if (!anchor && !this.canHoverCards()) return;
+    const key = `area:${normalizeName(result.matchName || result.constituency || '')}`;
+    const card = this.ensureHoverCard();
+    if (!card) return;
+    if (this.hoverCardKey !== key) {
+      const model = constituencyCardModel(result, { describe: (party) => this.hoverCardParty(party), stv: isStvResult(result), winners: this.seatCandidatesForResult(result) });
+      card.innerHTML = constituencyCardHtml(model);
+      this.hoverCardKey = key;
+    }
+    this.hoverCardKind = HOVER_CARD.check('area');
+    card.dataset['card'] = this.hoverCardKind;
+    card.hidden = false;
+    this.positionHoverCard(anchor ? this.anchorPoint(anchor) : point);
+  }
+
+  /**
+   * Show one seat's card beside its dot.
+   * @param {ResultCandidate} seat
+   * @param {BundleResult} result
+   * @param {HTMLElement} dot
+   */
+  showSeatHoverCard(seat, result, dot) {
+    if (!this.canHoverCards()) return;
+    const card = this.ensureHoverCard();
+    if (!card) return;
+    const stv = isStvResult(result);
+    const stages = stv ? this.countStages(result) : null;
+    const model = seatCardModel(seat, result, {
+      describe: (party) => this.hoverCardParty(party),
+      stv,
+      stageOf: stages?.displayCountForRaw,
+      totalCounts: stages && stages.rawCountNumbers.length ? stages.totalCountCount : null
+    });
+    card.innerHTML = seatCardHtml(model);
+    this.hoverCardKey = `seat:${seat.name || ''}:${result.constituency || ''}`;
+    this.hoverCardKind = HOVER_CARD.check('seat');
+    card.dataset['card'] = this.hoverCardKind;
+    card.hidden = false;
+    this.positionHoverCard(this.anchorPoint(dot));
+  }
+
+  /**
+   * Hide the card (only the given one, when one is named).
+   * @param {import('../src/election/panel-model.mjs').HoverCard} [kind]
+   */
+  hideHoverCard(kind) {
+    if (kind && this.hoverCardKind !== kind) return;
+    const card = document.getElementById('electionHoverCard');
+    if (card) card.hidden = true;
+    this.hoverCardKind = HOVER_CARD.check('none');
+    this.hoverCardKey = '';
+  }
+
+  /** The card's element, in the map's container (it is drawn over the map, never takes the pointer). */
+  ensureHoverCard() {
+    const container = this.mapController?.map?.getContainer?.();
+    if (!container) return null;
+    let card = /** @type {HTMLElement | null} */ (container.querySelector('#electionHoverCard'));
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'electionHoverCard';
+      card.className = 'test2-hover-card';
+      card.setAttribute('role', 'tooltip');
+      card.hidden = true;
+      container.appendChild(card);
+    }
+    return card;
+  }
+
+  /**
+   * An element's right-hand middle in the map container's coordinates, where its card goes.
+   * @param {HTMLElement} element
+   */
+  anchorPoint(element) {
+    const box = element.getBoundingClientRect();
+    const host = /** @type {HTMLElement} */ (this.mapController.map.getContainer()).getBoundingClientRect();
+    return { x: box.right - host.left - 6, y: box.top + box.height / 2 - host.top - 6 };
+  }
+
+  /**
+   * Keep the card beside the point and inside the map.
+   * @param {{ x: number, y: number } | null} point
+   */
+  positionHoverCard(point) {
+    const card = document.getElementById('electionHoverCard');
+    const container = this.mapController?.map?.getContainer?.();
+    if (!card || card.hidden || !container || !point) return;
+    const { left, top } = hoverCardPosition(point, { width: card.offsetWidth, height: card.offsetHeight }, { width: container.clientWidth, height: container.clientHeight });
+    card.style.transform = `translate(${left}px, ${top}px)`;
   }
 
   async renderElectionOverlay() {
+    this.bindHoverCards();
     this.removeElectionOverlays();
     if (!this.activeBundle || this.niLocal?.active) return;
     // Seat circles and vote bars are anchored to boundaries; a results-only election has none.
@@ -4780,7 +4964,9 @@ export class Test2ElectionManager {
       seatGroup.dataset['lng'] = String(center[0]);
       seatGroup.dataset['lat'] = String(center[1]);
       seatGroup.dataset['nonGeographic'] = result.syntheticNonGeographic ? 'true' : 'false';
-      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}`);
+      // The seats in words too, for a screen reader: what the dots show by colour.
+      const seatWords = seats.filter((seat) => seat.name || seat.party).map((seat) => [seat.name, seat.party ? `(${partyFullName(seat.party) || seat.party})` : ''].filter(Boolean).join(' ')).join(', ');
+      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}${seatWords ? `: ${seatWords}` : ''}`);
       seatGroup.style.width = `${groupWidth}px`;
       seatGroup.style.height = `${groupHeight}px`;
 
@@ -4813,11 +4999,16 @@ export class Test2ElectionManager {
         dot.style.width = `${SEAT_CIRCLE_SIZE}px`;
         dot.style.height = `${SEAT_CIRCLE_SIZE}px`;
         dot.style.background = seat.colour || this.mainPanePartyColour(seat.party || result.winnerParty || result.leadingParty);
-        dot.title = `${seat.name || 'Elected candidate'} (${seat.party || result.winnerParty || result.leadingParty || 'Unknown party'})`;
+        // A styled card on hover (seatHoverCard), not the browser's slow title.
+        dot.addEventListener('mouseenter', () => this.showSeatHoverCard(seat, result, dot));
+        dot.addEventListener('mouseleave', () => this.hideHoverCard('seat'));
         inner.appendChild(dot);
       });
 
       seatGroup.appendChild(inner);
+      // Keyboard focus shows the constituency's card, as hovering its area does.
+      seatGroup.addEventListener('focus', () => this.showAreaHoverCard(result, { anchor: seatGroup }));
+      seatGroup.addEventListener('blur', () => this.hideHoverCard());
       const activate = () => this.handleSeatCircleActivation(resultKey, aggregateType);
       seatGroup.addEventListener('click', activate);
       seatGroup.addEventListener('keydown', (event) => {

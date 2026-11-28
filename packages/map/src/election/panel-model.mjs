@@ -60,6 +60,15 @@ export function storedPaneSize(stored) {
 }
 
 /**
+ * The election hover card over the map (views/election-hover-card.mjs; map UI review 28 Nov 2026,
+ * item 6): none, a constituency's (the area under the pointer, or a focused seat group) or one
+ * seat's (a seat dot under the pointer). Any may follow any: the pointer goes where it likes.
+ */
+export const HOVER_CARD = defineChoice('election hover card', ['none', 'area', 'seat']);
+
+/** @typedef {'none' | 'area' | 'seat'} HoverCard */
+
+/**
  * The views the pane draws (MA-04). `results` is the one-seat first-past-the-post result's own
  * view; `counts` and `animation` need a constituency. Kept as a list, not a checked choice: a
  * view named in the address for a selected multi-seat result is kept as it is (normalizePanelView)

@@ -11,6 +11,7 @@ import {
   ELECTION_VIEWS,
   electionURLState,
   freshPanelState,
+  HOVER_CARD,
   normalizePanelView,
   PANE_SIZE,
   paneSizeAfter,
@@ -19,6 +20,13 @@ import {
   storedPaneSize,
   stylingModeFor
 } from '@civgraph/map/election/panel-model.mjs';
+
+test('the hover card: none, a constituency’s or a seat’s, any after any', () => {
+  assert.deepEqual(HOVER_CARD.values, ['none', 'area', 'seat']);
+  assert.equal(HOVER_CARD.initial, 'none');
+  for (const from of HOVER_CARD.values) for (const to of HOVER_CARD.values) assert.ok(HOVER_CARD.machine.can(from, to));
+  assert.throws(() => HOVER_CARD.check(null), /election hover card/);
+});
 
 test('the results pane size: the header buttons toggle their own size and switch from the other', () => {
   assert.deepEqual(PANE_SIZE.values, ['normal', 'minimised', 'maximised']);

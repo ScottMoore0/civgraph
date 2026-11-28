@@ -277,6 +277,8 @@ export class Test2MapLibreMainAdapter {
     this.addressMarker = null;
     /** @type {((features: AdapterFeature[]) => void) | null} */
     this.onFeatureClick = null;
+    /** Told the feature under the pointer as it changes, null when none (set by the election manager). @type {((hover: { mapId: string, feature: import('../src/renderer/map-controller.js').FeatureLike | null } | null) => void) | null} */
+    this.onFeatureHover = null;
     this.resizeFrame = 0;
     /** @type {{ width: number, height: number } | null} */
     this.lastResizeSize = null;
@@ -286,6 +288,8 @@ export class Test2MapLibreMainAdapter {
   init(container = this.container) {
     this.renderer = new TestMapLibreController(container, {
       onSelection: (selection) => this.handleSelection(selection),
+      // The feature under the pointer, by its map's id: the election hover card's cue (ElectionManager.onAreaHover).
+      onHover: (hover) => this.onFeatureHover?.(hover ? { mapId: this.testToMain.get(hover.layer.id) || hover.layer.id, feature: hover.feature || null } : null),
       shouldSuppressLayerInteraction: (event) => this.isTimelineChangeEventAtPoint(event),
       onChange: () => this.options.onChange?.(this),
       onMetric: (metric) => this.options.onMetric?.(metric),

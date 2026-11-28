@@ -81,6 +81,32 @@ export const PARTY_STRIP_SAMPLE = {
 };
 
 /**
+ * The constituency hover card (packages/map/src/views/election-hover-card.mjs constituencyCardHtml): a
+ * five-seat STV contest, its winners, turnout, quota and largest first-preference shares.
+ * @type {import('./election-hover-card.mjs').ConstituencyCard}
+ */
+export const HOVER_CARD_SAMPLE = {
+  title: 'Longford Westmeath',
+  subtitle: '5 seats',
+  winners: [
+    { name: 'Joe Flaherty', party: { label: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail') } },
+    { name: 'Peter Burke', party: { label: 'FG', name: 'Fine Gael', colour: roi('fine gael') } },
+    { name: 'Micheál Carrigy', party: { label: 'FG', name: 'Fine Gael', colour: roi('fine gael') } },
+    { name: 'Sorca Clarke', party: { label: 'SF', name: 'Sinn Féin', colour: roi('sinn fein') } },
+    { name: 'Kevin Boxer Moran', party: { label: 'Ind', name: 'Independent', colour: MAP_COLOURS.partyGrey } },
+  ],
+  turnout: 61.2,
+  majority: null,
+  quota: 12345,
+  shares: [
+    { party: { label: 'FG', name: 'Fine Gael', colour: roi('fine gael') }, pct: 29.8 },
+    { party: { label: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail') }, pct: 22.4 },
+    { party: { label: 'Ind', name: 'Independent', colour: MAP_COLOURS.partyGrey }, pct: 18.5 },
+    { party: { label: 'SF', name: 'Sinn Féin', colour: roi('sinn fein') }, pct: 14.1 },
+  ],
+};
+
+/**
  * The election results tables (packages/map/src/views/election-renderer.mjs renderElectionSummaryFromViewModel):
  * a two-constituency STV election. `RESULTS_SAMPLE` draws the party table; with `selectedResult`
  * set to one of its results and `view` 'counts', the count table of that constituency.

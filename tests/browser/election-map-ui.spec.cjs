@@ -205,3 +205,123 @@ test.describe('a selected or hovered area is outlined, not filled', () => {
     await expect.poll(() => page.evaluate((id) => window.__civgraphTest2.app.mapController.map.getPaintProperty(`${id}-fallback-selected-casing`, 'line-color'), testId), { timeout: 15000 }).toBe('#ffffff');
   });
 });
+
+test.describe('hover cards', () => {
+  const card = (page) => page.locator('#electionHoverCard');
+  /** The election's areas drawn and the map still: hover queries need both. */
+  const settled = (page) => page.waitForFunction(() => {
+    const app = window.__civgraphTest2.app;
+    const id = app.mapController.mainToTest?.get(app.elections.getActiveElectionStyleSourceMapId());
+    return id && app.mapController.map.isSourceLoaded(`${id}-source`) && !app.mapController.map.isMoving();
+  }, null, { timeout: 30000 });
+
+  test('desktop: a constituency card follows the pointer and stays on the map; leaving hides it', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.6&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    await settled(page);
+    const box = await page.locator('#map').boundingBox();
+    await expect.poll(async () => {
+      await page.mouse.move(box.x + box.width * 0.45 + Math.random() * 4, box.y + box.height * 0.5, { steps: 3 });
+      return card(page).isVisible();
+    }, { timeout: 15000 }).toBe(true);
+    await expect(card(page)).toHaveAttribute('data-card', 'area');
+    await expect(card(page)).toHaveAttribute('role', 'tooltip');
+    // The card is the contest the pane would open for that point.
+    const expected = await page.evaluate(() => {
+      const e = window.__civgraphTest2.app.elections;
+      const text = document.querySelector('#electionHoverCard .test2-hover-card__title').textContent;
+      const result = e.currentResults().find((r) => text.startsWith(r.constituency));
+      return { text, winners: result ? result.candidates.filter((c) => c.elected).length : -1, quota: result?.quota };
+    });
+    expect(expected.winners).toBeGreaterThan(0);
+    await expect(card(page).locator('.test2-hover-card__winners li')).toHaveCount(expected.winners);
+    await expect(card(page)).toContainText('Turnout');
+    await expect(card(page)).toContainText('Quota');
+    await expect(card(page)).not.toContainText('Majority');
+    await expect(card(page).locator('.test2-hover-card__shares li').first()).toBeVisible();
+    // Inside the map at the right-hand edge too.
+    await page.mouse.move(box.x + box.width - 8, box.y + box.height - 8, { steps: 4 });
+    await page.waitForTimeout(300);
+    const inside = await page.evaluate(() => {
+      const c = document.getElementById('electionHoverCard');
+      if (c.hidden) return true;
+      const a = c.getBoundingClientRect();
+      const m = document.getElementById('map').getBoundingClientRect();
+      return a.left >= m.left && a.right <= m.right + 1 && a.top >= m.top && a.bottom <= m.bottom + 1;
+    });
+    expect(inside).toBe(true);
+    await page.mouse.move(box.x + box.width / 2, box.y - 30);
+    await expect(card(page)).toBeHidden();
+  });
+
+  test('desktop: a seat dot’s card names the candidate, their votes and the count they were elected at; keyboard focus on a seat group shows its constituency', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.6&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    // The seat group nearest the middle of the map, clear of the map's controls.
+    const index = await page.evaluate(() => {
+      const map = document.getElementById('map').getBoundingClientRect();
+      const groups = [...document.querySelectorAll('.test2-election-seat-circle')];
+      const distance = (el) => { const r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - (map.left + map.width / 2), r.top + r.height / 2 - (map.top + map.height / 2)); };
+      return groups.indexOf(groups.filter((g) => g.querySelector('.test2-election-seat-dot')).sort((a, b) => distance(a) - distance(b))[0]);
+    });
+    const group = page.locator('.test2-election-seat-circle').nth(index);
+    await expect(group).toBeVisible();
+    const dot = group.locator('.test2-election-seat-dot').first();
+    expect(await dot.getAttribute('title')).toBeNull();
+    await dot.hover();
+    await expect(card(page)).toHaveAttribute('data-card', 'seat');
+    await expect(card(page)).toContainText('First preferences');
+    await expect(card(page)).toContainText(/Elected at count \d+ of \d+/);
+    // The count is the count table's stage for that candidate.
+    const name = (await card(page).locator('.test2-hover-card__title').textContent()).trim();
+    const stage = await page.evaluate((who) => {
+      const e = window.__civgraphTest2.app.elections;
+      const result = e.currentResults().find((r) => (r.candidates || []).some((c) => c.name === who && c.elected));
+      const candidate = result.candidates.find((c) => c.name === who);
+      const stages = e.countStages(result);
+      return `Elected at count ${stages.displayCountForRaw(candidate.electedAt)} of ${stages.totalCountCount}`;
+    }, name);
+    await expect(card(page)).toContainText(stage);
+    // The group says its seats in words too.
+    await expect(group).toHaveAttribute('aria-label', /^Show election result for .+: .+\(.+\)/);
+    await page.mouse.move(5, 5);
+    await expect(card(page)).toBeHidden();
+    await group.focus();
+    await expect(card(page)).toBeVisible();
+    await expect(card(page)).toHaveAttribute('data-card', 'area');
+    await group.evaluate((el) => el.blur());
+    await expect(card(page)).toBeHidden();
+  });
+
+  test('a first-past-the-post constituency shows its majority, not a quota', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    await page.evaluate(async () => {
+      const app = window.__civgraphTest2.app;
+      const entry = app.elections.catalogue.elections.find((x) => /2019 UK general election/.test(x.displayTitle || ''));
+      await app.openElection(entry.body, entry.date);
+    });
+    await page.waitForFunction(() => /2019 UK general/.test(window.__civgraphTest2.app.elections.activeEntry?.displayTitle || '') && window.__civgraphTest2.app.elections.currentResults().length > 10, null, { timeout: 60000 });
+    const html = await page.evaluate(() => {
+      const e = window.__civgraphTest2.app.elections;
+      const result = e.currentResults().find((r) => Number(r.majority) > 0);
+      e.showAreaHoverCard(result, { point: { x: 40, y: 40 } });
+      return document.getElementById('electionHoverCard').innerText;
+    });
+    expect(html).toContain('Majority');
+    expect(html).not.toContain('Quota');
+  });
+
+  test('touch: a tap still opens the results, and no card shows', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:5050', localStorage: [{ name: 'civgraph.electionsApi', value: '0' }, { name: 'civgraph.basemap', value: 'osm-tiles' }] }] } });
+    const page = await context.newPage();
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.4&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    await settled(page);
+    await page.waitForTimeout(1000);
+    const box = await page.locator('#map').boundingBox();
+    await page.touchscreen.tap(box.x + box.width * 0.4, box.y + box.height * 0.6);
+    await expect(page.locator('#electionPaneBack')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#electionHoverCard')).toBeHidden();
+    await context.close();
+  });
+});

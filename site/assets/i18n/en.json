@@ -4,7 +4,7 @@
   "language": "English",
   "bcp47": "en-GB",
   "role": "source and fallback for every key",
-  "keys": 3227
+  "keys": 3233
  },
  "strings": {
   "app.seats": "% seats",
@@ -650,6 +650,8 @@
   "app.bars_on_the_map_each_party_s_share_of_the_vote": "Bars on the map: each party's share of the vote",
   "app.maximise_the_election_results": "Maximise the election results",
   "app.restore_the_map_and_the_results_to_their_sizes": "Restore the map and the results to their sizes",
+  "app.click_for_full_results": "Click for full results",
+  "app.no_party_label": "No party label",
   "browse.required": "(required)",
   "browse.unnamed": "(unnamed)",
   "browse.1st_pref": "1st pref",
@@ -3037,6 +3039,10 @@
   "patterns.name_n_council_won": "{name}: {n} council won",
   "patterns.name_n_councils_led": "{name}: {n} councils led",
   "patterns.name_n_council_led": "{name}: {n} council led",
+  "patterns.elected_n": "Elected ({n})",
+  "patterns.elected_at_count_n": "Elected at count {n}",
+  "patterns.elected_at_count_n_of_k": "Elected at count {n} of {k}",
+  "patterns.show_election_result_for_name_names": "Show election result for {name}: {names}",
   "search.previous": "‹ Previous",
   "search.next": "Next ›",
   "search.first": "« First",
