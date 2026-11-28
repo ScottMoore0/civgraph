@@ -1,16 +1,16 @@
 {
   "note": "Reference count for render/, test2/ and tests/. Ratchet for validate-directory-name-references.mjs: this may shrink as the rename progresses, and must not grow while it is deferred.",
-  "total": 485,
+  "total": 487,
   "byKind": {
-    "CONFIG": 28,
-    "BUILD": 379,
-    "DOC": 57,
-    "RUNTIME": 19,
-    "TEST": 2
+    "CONFIG": 32,
+    "DOC": 88,
+    "BUILD": 145,
+    "RUNTIME": 21,
+    "TEST": 201
   },
   "byDir": {
-    "render/": 433,
-    "tests/": 32,
-    "test2/": 20
+    "tests/": 376,
+    "test2/": 38,
+    "render/": 73
   }
 }

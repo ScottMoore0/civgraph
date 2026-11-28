@@ -80,6 +80,8 @@ export const COMPACT_LAYER_FIELDS = [
   'labelStyle',
   'promoteId',
   'idProperty',
+  // the spatial index's id property, where it is not promoteId (config/spatial-index-sources.json)
+  'spatialIdProperty',
   'sourceFile',
   'sourceDatasetLayer',
   'featureIndexUrl',
