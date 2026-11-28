@@ -17,11 +17,11 @@ import {
   seatShortfall,
   shareOf,
   turnoutFigures
-} from '../../packages/map/src/election/pane-figures.mjs';
-import { groupElectionSources, sourceItemHtml, sourceListHtml } from '../../packages/map/src/election/source-list.mjs';
-import { menuViewport, placeColumnMenu } from '../../packages/map/src/column-menu-placement.mjs';
-import { citationsUrl, fetchCitations } from '../../packages/map/src/election/transport.mjs';
-import { catalogueListMayTakeOver } from '../../packages/map/src/app/helpers.mjs';
+} from '@civgraph/map/election/pane-figures.mjs';
+import { groupElectionSources, sourceItemHtml, sourceListHtml } from '@civgraph/map/election/source-list.mjs';
+import { menuViewport, placeColumnMenu } from '@civgraph/map/column-menu-placement.mjs';
+import { citationsUrl, fetchCitations } from '@civgraph/map/election/transport.mjs';
+import { catalogueListMayTakeOver } from '@civgraph/map/src/app/helpers.mjs';
 
 test('a total no source gives is unknown, not 0, and its shares are unknown, not 0% or 100%', () => {
   assert.equal(knownTotal(0), null);

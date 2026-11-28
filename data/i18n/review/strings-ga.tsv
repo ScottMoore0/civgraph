@@ -638,6 +638,17 @@ app.sources_n	app	Sources ({n})		UNTRANSLATED - English shown
 app.sources_for_this_election_n	app	Sources for this election ({n})		UNTRANSLATED - English shown
 app.not_checked_against_these_figures	app	not checked against these figures		UNTRANSLATED - English shown
 app.cited_for_n_contests	app	cited for {n} contests		UNTRANSLATED - English shown
+app.stage_count	app	Stage {count}		UNTRANSLATED - English shown
+app.count_count	app	Count {count}		UNTRANSLATED - English shown
+app.elected_stage_count	app	Elected Stage {count}		UNTRANSLATED - English shown
+app.elected_count_count	app	Elected Count {count}		UNTRANSLATED - English shown
+app.excluded_stage_count_total	app	Excluded Stage {count}/{total}		UNTRANSLATED - English shown
+app.excluded_count_count_total	app	Excluded Count {count}/{total}		UNTRANSLATED - English shown
+app.exclusion_of_names	app	Exclusion of {names}		UNTRANSLATED - English shown
+app.transfer_of_name_s_surplus	app	Transfer of {name}'s surplus		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names	app	Transfer of the surpluses of {names}		UNTRANSLATED - English shown
+app.transfer_of_name_s_surplus_exclusion_of_others	app	Transfer of {name}'s surplus; exclusion of {others}		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names_exclusion_of_others	app	Transfer of the surpluses of {names}; exclusion of {others}		UNTRANSLATED - English shown
 browse.required	browse	(required)	(riachtanach)	draft - needs review
 browse.unnamed	browse	(unnamed)	(gan ainm)	draft - needs review
 browse.1st_pref	browse	1st pref	1ú rogha	draft - needs review
@@ -2226,18 +2237,38 @@ elections.places.col_outcome	elections	Outcome		UNTRANSLATED - English shown
 elections.places.elected	elections	Elected		UNTRANSLATED - English shown
 elections.places.not_elected	elections	Not elected		UNTRANSLATED - English shown
 elections.places.returned_unopposed	elections	Returned unopposed		UNTRANSLATED - English shown
-elections.stv.count.label_first	elections	Count {count}: first preferences		UNTRANSLATED - English shown
-elections.stv.count.label_surplus	elections	Count {count}: distribution of {name}'s surplus ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_surpluses	elections	Count {count}: distribution of the surpluses of {names} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_exclusion	elections	Count {count}: exclusion of {name} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_exclusions	elections	Count {count}: exclusion of {names} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_mixed	elections	Count {count}: distribution of the surplus of {names} and exclusion of {others} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_unrecorded	elections	Count {count}: what was distributed is not recorded		UNTRANSLATED - English shown
-elections.stv.count.label_quiet	elections	Count {count}: no votes moved		UNTRANSLATED - English shown
-elections.stv.count.label_order_elected	elections	Count {count}: {names} elected		UNTRANSLATED - English shown
-elections.stv.count.label_order_excluded	elections	Count {count}: exclusion of {names}		UNTRANSLATED - English shown
-elections.stv.count.label_order_both	elections	Count {count}: exclusion of {others}; {names} elected		UNTRANSLATED - English shown
-elections.stv.count.label_order_none	elections	Count {count}: not recorded		UNTRANSLATED - English shown
+elections.stv.count_word.column	elections	Count {count}		UNTRANSLATED - English shown
+elections.stv.count_word.first	elections	Count {count} First preferences		UNTRANSLATED - English shown
+elections.stv.count_word.surplus	elections	Count {count} Transfer of {name}'s surplus		UNTRANSLATED - English shown
+elections.stv.count_word.surpluses	elections	Count {count} Transfer of the surpluses of {names}		UNTRANSLATED - English shown
+elections.stv.count_word.exclusion	elections	Count {count} Exclusion of {names}		UNTRANSLATED - English shown
+elections.stv.count_word.mixed	elections	Count {count} Transfer of the surplus of {names} and exclusion of {others}		UNTRANSLATED - English shown
+elections.stv.count_word.unrecorded	elections	Count {count} What was passed on is not recorded		UNTRANSLATED - English shown
+elections.stv.count_word.quiet	elections	Count {count} No votes moved		UNTRANSLATED - English shown
+elections.stv.count_word.order_elected	elections	Count {count} {names} elected		UNTRANSLATED - English shown
+elections.stv.count_word.order_excluded	elections	Count {count} {names} excluded		UNTRANSLATED - English shown
+elections.stv.count_word.order_both	elections	Count {count} {others} excluded; {names} elected		UNTRANSLATED - English shown
+elections.stv.count_word.order_none	elections	Count {count} Not recorded		UNTRANSLATED - English shown
+elections.stv.count_word.elected	elections	Elected Count {count}		UNTRANSLATED - English shown
+elections.stv.count_word.excluded	elections	Excluded Count {count}/{total}		UNTRANSLATED - English shown
+elections.stv.count_word.position	elections	Count {count} of {total}		UNTRANSLATED - English shown
+elections.stv.count_word.last	elections	This was the last count.		UNTRANSLATED - English shown
+elections.stv.stage_word.column	elections	Stage {count}		UNTRANSLATED - English shown
+elections.stv.stage_word.first	elections	Stage {count} First preferences		UNTRANSLATED - English shown
+elections.stv.stage_word.surplus	elections	Stage {count} Transfer of {name}'s surplus		UNTRANSLATED - English shown
+elections.stv.stage_word.surpluses	elections	Stage {count} Transfer of the surpluses of {names}		UNTRANSLATED - English shown
+elections.stv.stage_word.exclusion	elections	Stage {count} Exclusion of {names}		UNTRANSLATED - English shown
+elections.stv.stage_word.mixed	elections	Stage {count} Transfer of the surplus of {names} and exclusion of {others}		UNTRANSLATED - English shown
+elections.stv.stage_word.unrecorded	elections	Stage {count} What was passed on is not recorded		UNTRANSLATED - English shown
+elections.stv.stage_word.quiet	elections	Stage {count} No votes moved		UNTRANSLATED - English shown
+elections.stv.stage_word.order_elected	elections	Stage {count} {names} elected		UNTRANSLATED - English shown
+elections.stv.stage_word.order_excluded	elections	Stage {count} {names} excluded		UNTRANSLATED - English shown
+elections.stv.stage_word.order_both	elections	Stage {count} {others} excluded; {names} elected		UNTRANSLATED - English shown
+elections.stv.stage_word.order_none	elections	Stage {count} Not recorded		UNTRANSLATED - English shown
+elections.stv.stage_word.elected	elections	Elected Stage {count}		UNTRANSLATED - English shown
+elections.stv.stage_word.excluded	elections	Excluded Stage {count}/{total}		UNTRANSLATED - English shown
+elections.stv.stage_word.position	elections	Stage {count} of {total}		UNTRANSLATED - English shown
+elections.stv.stage_word.last	elections	This was the last stage.		UNTRANSLATED - English shown
 elections.stv.count.first_counted	elections	The first preferences were counted.		UNTRANSLATED - English shown
 elections.stv.count.quota_is	elections	The quota is {n} votes.		UNTRANSLATED - English shown
 elections.stv.count.reached	elections	{name} reached the quota and was elected.		UNTRANSLATED - English shown
@@ -2247,8 +2278,8 @@ elections.stv.count.declared_elected	elections	{name} was declared elected.		UNT
 elections.stv.count.elected_plain	elections	{name} was elected.		UNTRANSLATED - English shown
 elections.stv.count.surplus_one	elections	{name} had {n} votes more than the quota, and these were passed on to the next preferences marked.		UNTRANSLATED - English shown
 elections.stv.count.surplus_many	elections	The surpluses of {names}, {n} votes in all, were passed on to the next preferences marked.		UNTRANSLATED - English shown
-elections.stv.count.exclusion_one	elections	{name} was excluded, and their {n} votes were passed on to the next preferences marked.		UNTRANSLATED - English shown
-elections.stv.count.exclusion_many	elections	{names} were excluded together, and their {n} votes were passed on to the next preferences marked.		UNTRANSLATED - English shown
+elections.stv.count.exclusion_one	elections	{name}'s {n} votes were passed on to the next preferences marked.		UNTRANSLATED - English shown
+elections.stv.count.exclusion_many	elections	The {n} votes of {names}, excluded together, were passed on to the next preferences marked.		UNTRANSLATED - English shown
 elections.stv.count.pooled	elections	The source gives each candidate's gain, not whose votes it came from, so the votes passed on at this count are shown as one pool.		UNTRANSLATED - English shown
 elections.stv.count.unrecorded	elections	The source does not say whose votes were passed on at this count.		UNTRANSLATED - English shown
 elections.stv.count.unknown_mover	elections	The source does not say why {name}'s total fell by {n} at this count.		UNTRANSLATED - English shown
@@ -2257,7 +2288,6 @@ elections.stv.count.nt_recorded	elections	{n} votes could not be passed on, beca
 elections.stv.count.nt_derived	elections	{n} votes did not pass to any candidate (worked out from the totals).		UNTRANSLATED - English shown
 elections.stv.count.excluded_only	elections	{name} was excluded.		UNTRANSLATED - English shown
 elections.stv.count.quiet	elections	No votes moved at this count.		UNTRANSLATED - English shown
-elections.stv.count.last_count	elections	This was the last count.		UNTRANSLATED - English shown
 elections.stv.count.order_only	elections	The source gives the count at which each candidate was elected or excluded, but not the votes moved, so no transfers are shown.		UNTRANSLATED - English shown
 elections.stv.count.droop	elections	The quota is {n} votes: the valid poll of {total} divided by {k} (the {m} seats plus one), rounded down, plus one. This is the Droop quota.		UNTRANSLATED - English shown
 elections.stv.count.droop_differs	elections	The source gives a quota of {n} votes. The Droop formula on the valid poll here gives {k}, so the count may have used another rule or another valid poll.		UNTRANSLATED - English shown
@@ -2292,7 +2322,6 @@ elections.stv.contest.first	elections	First count		UNTRANSLATED - English shown
 elections.stv.contest.prev	elections	Previous count		UNTRANSLATED - English shown
 elections.stv.contest.next	elections	Next count		UNTRANSLATED - English shown
 elections.stv.contest.last	elections	Last count		UNTRANSLATED - English shown
-elections.stv.contest.position	elections	Count {count} of {total}		UNTRANSLATED - English shown
 elections.stv.contest.link_here	elections	Link to this count		UNTRANSLATED - English shown
 elections.stv.contest.stepper_caption	elections	Each candidate at the count shown, whether elected, excluded or still in the count: the change since the count before, the votes held, and how far they are towards the quota.		UNTRANSLATED - English shown
 elections.stv.contest.matrix	elections	Transfers between candidates		UNTRANSLATED - English shown
@@ -2913,8 +2942,10 @@ patterns.copy_the_name	patterns	Copy the {name}:		UNTRANSLATED - English shown
 patterns.council_maps_n	patterns	Council maps · {n}		UNTRANSLATED - English shown
 patterns.county_name	patterns	County {name}		UNTRANSLATED - English shown
 patterns.discard_and_edit_name	patterns	Discard and edit {name}		UNTRANSLATED - English shown
-patterns.elected_count_n	patterns	Elected (count {n})		UNTRANSLATED - English shown
-patterns.excluded_count_n	patterns	Excluded (count {n})		UNTRANSLATED - English shown
+patterns.elected_stage_n	patterns	Elected Stage {n}		UNTRANSLATED - English shown
+patterns.elected_count_n	patterns	Elected Count {n}		UNTRANSLATED - English shown
+patterns.excluded_stage_n_total	patterns	Excluded Stage {n}/{total}		UNTRANSLATED - English shown
+patterns.excluded_count_n_total	patterns	Excluded Count {n}/{total}		UNTRANSLATED - English shown
 patterns.fade_from_name_to_name2	patterns	Fade from {name} to {name2}		UNTRANSLATED - English shown
 patterns.hide_the_extra_maps_of_name	patterns	Hide the extra maps of {name}		UNTRANSLATED - English shown
 patterns.legend_name	patterns	Legend: {name}		UNTRANSLATED - English shown
