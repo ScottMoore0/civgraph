@@ -38,8 +38,9 @@ const SPEECHES_DIR = opt('--speeches', process.env['LAWMAKERS_SPEECHES_DIR'] || 
 const RECORDS = opt('--records', process.env['LAWMAKERS_RECORDS_DB'] || '');
 const ROOT = process.cwd();
 
+const records = RECORDS && existsSync(RECORDS) ? toD1(openSqlite(RECORDS, { readOnly: true })) : null;
 /** @type {Record<string, unknown>} */
-const env = { CIVGRAPH_VERBOSE_ERRORS: 'true' };
+const env = { CIVGRAPH_VERBOSE_ERRORS: 'true', ...(records ? { ELECTIONS_DB: records } : {}) };
 /** @type {string[]} */
 const loaded = [];
 if (SPEECHES_DIR && existsSync(SPEECHES_DIR)) {
@@ -48,7 +49,6 @@ if (SPEECHES_DIR && existsSync(SPEECHES_DIR)) {
     if (existsSync(file)) { env[name] = toD1(openSqlite(file, { readOnly: true })); loaded.push(body); }
   }
 }
-if (RECORDS && existsSync(RECORDS)) env['ELECTIONS_DB'] = toD1(openSqlite(RECORDS, { readOnly: true }));
 
 /** @type {Record<string, string>} */
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -106,5 +106,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`ready ${PORT}  (Lawmakers on http://localhost:${PORT}/lawmakers/; speeches: ${loaded.join(', ') || 'none'}; records: ${env['ELECTIONS_DB'] ? RECORDS : 'none'})`);
+  console.log(`ready ${PORT}  (Lawmakers on http://localhost:${PORT}/lawmakers/; speeches: ${loaded.join(', ') || 'none'}; records: ${records ? RECORDS : 'none'})`);
 });
