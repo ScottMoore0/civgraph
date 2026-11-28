@@ -375,10 +375,6 @@ export interface FlatCard {
   mapIds?: string[];
   classIds?: string[];
   thumbMapId?: string | null;
-  /** maps-v2's projection: the entry's subject, scope and year. */
-  subjectId?: string;
-  scope?: string | null;
-  sortYear?: number | null;
   electionEntries?: ElectionCatalogueCard[];
 }
 
@@ -392,34 +388,12 @@ export interface FlatTocMerge {
   thumbMapId?: string;
 }
 
-/** A heading of the flat catalogue's contents: its cards by name (the hand-written list) or by id (maps-v2). */
+/** A heading of the flat catalogue's contents: its cards by name or by id. */
 export interface FlatTocGroup {
   heading: string;
   members?: string[];
   memberIds?: string[];
-  shelf?: string;
-  kind?: string | undefined;
 }
-
-/** An entry of data/database/maps-v2.json (the reorganised catalogue). */
-export interface MapsV2Entry {
-  id: string;
-  name: string;
-  subject: string;
-  kind?: string;
-  axis?: string | null;
-  scope?: string | null;
-  year?: number | null;
-  mapIds: string[];
-  variantOf?: unknown;
-}
-
-/** maps-v2.json as the flat catalogue reads it: the catalogue with its shelves, subjects and entries. */
-export type MapsV2Document = Omit<import('./data-service.js').CatalogueDocument, 'entries'> & {
-  entries: MapsV2Entry[];
-  shelves?: Array<{ id: string; name: string; blurb?: string; order?: number; subjects?: string[] }>;
-  subjects?: Array<{ id: string; name: string; kind?: string; shelf?: string; c1Ids?: string[] }>;
-};
 
 /** A download menu: while open it is carried to the page's body, and where it came from and its closing listener ride on it. */
 export type DownloadDropdown = HtmlElementRoot & {

@@ -164,7 +164,9 @@ test('every scripts/build and scripts/check/rules file is in a strict pipeline c
   walk('scripts/check/rules');
   const listed = new Set([...config.include, ...playwright.include]);
   assert.deepEqual(files.filter((f) => !listed.has(f)), [], 'a new scripts/build or scripts/check/rules file joins tsconfig.pipeline.json (or tsconfig.pipeline-playwright.json if its page callbacks need the DOM)');
-  assert.ok(TYPED_BUILD_AND_RULES.length >= 109, `${TYPED_BUILD_AND_RULES.length} build and check-rule files listed in tsconfig.pipeline.json; fewer than the 109 typed on 13 Nov 2026`);
+  // 109 typed on 13 Nov 2026, less the 14 catalogue taxonomy scripts deleted with the
+  // catalogue preview on 28 Nov 2026 (deleted, not untyped).
+  assert.ok(TYPED_BUILD_AND_RULES.length >= 109 - 14, `${TYPED_BUILD_AND_RULES.length} build and check-rule files listed in tsconfig.pipeline.json; fewer than the 109 typed on 13 Nov 2026 less the 14 deleted on 28 Nov 2026`);
 });
 
 test('tsconfig.pipeline-playwright.json keeps the pipeline options under full strict, with the DOM library', () => {
