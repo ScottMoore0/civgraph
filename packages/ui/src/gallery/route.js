@@ -16,7 +16,10 @@
  */
 import { escapeHtml, html, raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../templates/shell.js';
-import { badges, citations, dataTable, facts, link, notice, partyChip } from '../templates/components/index.js';
+import {
+  backlinks, badges, breadcrumbJsonLd, citations, createRefs, dataTable, facts, infobox, link, notice, partyChip, prevNext,
+  recordHeader, recordLayout, recordSection, refList, refMarks, statements, timeline,
+} from '../templates/components/index.js';
 import colours from '@civgraph/registries/browser/colours.mjs';
 import { siteNumber } from '@civgraph/core/format.js';
 import { recordHtml, refWidget } from '../templates/proni/record-view.js';
@@ -84,6 +87,15 @@ export const SPECIMENS = [
       className: 'cg-table--compact cg-table--sticky-first',
       columns: [{ label: 'Year', rowHeader: true }, { label: 'Seats', num: true }, { label: 'Contests', num: true }],
       rows: [['1923', '12', '40'], ['1926', '12', '38']],
+    })}`,
+  },
+  {
+    id: 'table-cards', title: 'Data table as cards on a phone', stylesheet: 'table.css', templates: ['dataTable'],
+    render: () => html`${dataTable({
+      caption: 'Cards below 600 px (cards: true): each row a card, each cell labelled by its column',
+      cards: true,
+      columns: [{ label: 'Date', rowHeader: true }, { label: 'Election' }, { label: 'Party' }, { label: 'Votes', num: true }],
+      rows: [['1 May 1999', link('#table-cards', 'Sample council election'), partyChip('Party one', SAMPLE.partyOne), '1,204'], ['3 May 2003', link('#table-cards', 'Sample assembly election'), partyChip('Party two', SAMPLE.partyTwo), '987']],
     })}`,
   },
   {
@@ -159,7 +171,91 @@ export const SPECIMENS = [
     id: 'columns', title: 'Long list in columns', stylesheet: 'columns.css', templates: [],
     render: () => raw(`<ol class="cg-columns-list" style="--cg-columns-width: 10rem" aria-label="Sample wards">${Array.from({ length: 30 }, (_, i) => `<li>Ward ${i + 1}</li>`).join('')}</ol>`),
   },
+  ...recordSpecimens(),
 ];
+
+/**
+ * The record-page components (templates/components/record.js), one specimen a stylesheet, all
+ * on one made-up record whose references one createRefs() numbers.
+ */
+function recordSpecimens() {
+  const refs = createRefs();
+  const printed = refs.cite({ label: 'A printed source, p. 12', note: 'table 3' });
+  const register = refs.cite({ label: 'An online register', url: 'https://example.org/register', licence: 'OGL v3.0' });
+  refs.cite({ label: 'Compiled in Civgraph\u2019s election records' }); // its own index: never numbered
+  const box = () => infobox({
+    title: 'Sample person',
+    rows: [
+      { label: 'Born', value: '1921', refs: [printed] },
+      { label: 'Party', value: partyChip('Party one', SAMPLE.partyOne), refs: [register] },
+      { label: 'Constituency', value: link('#infobox', 'Sample constituency') },
+      { label: 'Left out because empty', value: '' },
+    ],
+  });
+  return [
+    {
+      id: 'record', title: 'Record page: header, folded section, layout', stylesheet: 'record.css',
+      templates: ['recordHeader', 'recordSection', 'recordLayout', 'breadcrumbJsonLd'],
+      render: () => html`${recordLayout({
+        header: recordHeader({
+          kicker: 'Person', title: 'Sample person', aliases: ['S. Person', 'Sample P. Person'],
+          ids: [{ label: 'Wikidata', value: 'Q0', href: 'https://example.org/Q0' }, { label: 'Civgraph', value: 'sample-person' }],
+          actions: [{ href: '#record', label: 'Open on map', primary: true }, { href: '#record', label: 'Download JSON' }],
+          badges: badges(['3 contests', { label: 'elected 2 times', tone: 'success' }]),
+        }),
+        infobox: box(),
+        main: html`${recordSection({ id: 'sample-candidacies', title: 'Candidacies', count: 3, body: html`<p>The body of a section: a table, a list.</p>` })}${recordSection({ id: 'sample-folded', title: 'Folded section', count: 12, open: false, note: 'A note on the section.', body: html`<p>Shown when opened.</p>` })}`,
+      })}<details class="cg-gallery__markup"><summary>Its breadcrumb as JSON-LD (breadcrumbJsonLd)</summary><pre><code>${JSON.stringify(breadcrumbJsonLd([{ href: '/browse/', label: 'Browse' }, { href: '/browse/persons/', label: 'People' }, { label: 'Sample person' }], 'https://example.org'), null, 2)}</code></pre></details>`,
+    },
+    {
+      id: 'infobox', title: 'Infobox', stylesheet: 'infobox.css', templates: ['infobox'],
+      render: box,
+    },
+    {
+      id: 'record-statements', title: 'Statements', stylesheet: 'statements.css', templates: ['statements'],
+      render: () => statements({
+        limit: 2,
+        groups: [
+          { property: 'Member of', values: [{ value: partyChip('Party one', SAMPLE.partyOne), qualifiers: [{ label: 'From', value: '1998' }, { label: 'To', value: '2016' }], refs: [register], rank: 'preferred' }, { value: partyChip('Party two', SAMPLE.partyTwo), qualifiers: [{ label: 'From', value: '1982' }] }] },
+          { property: 'Date of birth', values: [{ value: '1921', refs: [printed] }, { value: '1920', rank: 'deprecated', qualifiers: [{ label: 'Source', value: 'Sample source' }] }] },
+          { property: 'Stood in', values: [{ value: link('#statements', 'Sample constituency') }] },
+        ],
+      }),
+    },
+    {
+      id: 'reflist', title: 'References and reference marks', stylesheet: 'reflist.css', templates: ['createRefs', 'refMarks', 'refList'],
+      render: () => html`<p>A sample fact${refMarks([printed, register])}</p>${refList(refs)}`,
+    },
+    {
+      id: 'timeline', title: 'Timeline strip', stylesheet: 'timeline.css', templates: ['timeline'],
+      render: () => timeline({
+        label: 'Sample career',
+        points: [
+          { year: 1982, label: 'Lost', state: 'lost', href: '#timeline' },
+          { year: 1987, label: 'Won', state: 'won', href: '#timeline' },
+          { year: 1992, label: 'Held', state: 'held', href: '#timeline' },
+          { year: 1997, label: 'Boundary change', state: 'event' },
+          { year: 2001, label: 'Held', state: 'held', href: '#timeline' },
+          { year: 2005, label: 'Lost', state: 'lost', href: '#timeline' },
+        ],
+      }),
+    },
+    {
+      id: 'backlinks', title: 'What links here', stylesheet: 'backlinks.css', templates: ['backlinks'],
+      render: () => backlinks({
+        limit: 3,
+        groups: [
+          { label: 'Elections', total: 40, items: Array.from({ length: 5 }, (_, i) => ({ href: '#backlinks', label: `Sample election ${i + 1}`, detail: String(1973 + i * 4) })) },
+          { label: 'People', items: [{ href: '#backlinks', label: 'Sample person' }] },
+        ],
+      }),
+    },
+    {
+      id: 'prev-next', title: 'Previous and next', stylesheet: 'prev-next.css', templates: ['prevNext'],
+      render: () => prevNext({ label: 'Sample elections', previous: { href: '#prev-next', label: 'Sample election 1973' }, next: { href: '#prev-next', label: 'Sample election 1977' } }),
+    },
+  ];
+}
 
 /**
  * A PRONI record, made up: the shape /_api/proni/node answers.

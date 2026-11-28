@@ -1,0 +1,109 @@
+/* Record page: the header's aliases, identifiers and actions; a folded section; the layout of
+   the infobox and the main column (two columns from 900 px; below, the infobox comes first). */
+.cg-aliases,
+.cg-ids {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.cg-aliases__label,
+.cg-ids__label {
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+}
+
+.cg-ids__item {
+  font-variant-numeric: tabular-nums;
+}
+
+.cg-record-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+}
+
+.cg-record-section {
+  margin: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.cg-record-section > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cg-record-section > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron: right when folded, down when open. */
+.cg-record-section > summary::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--transition-fast);
+}
+
+.cg-record-section[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.cg-record-section > summary h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+
+.cg-record-section__body {
+  min-width: 0;
+  padding-bottom: var(--space-4);
+}
+
+.cg-record-section__note {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.cg-record {
+  display: block;
+  min-width: 0;
+}
+
+.cg-record__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-8);
+  align-items: start;
+}
+
+.cg-record__main {
+  min-width: 0;
+}
+
+@media (min-width: 56.25rem) {
+  .cg-record__grid:not(.cg-record__grid--single) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .cg-record__grid > .cg-infobox {
+    position: sticky;
+    top: var(--space-4);
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cg-record__grid > .cg-record__main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
