@@ -1,6 +1,6 @@
 // The party strip above the map's timeline (packages/map/src/views/party-strip-view.mjs) and the
 // legend box it took the parties from (legend-view.mjs, partyStrip): owner-approved 28 Nov 2026.
-//   node --test tests/unit/map-party-strip.test.mjs
+//   node --test map-party-strip.test.mjs (from the unit tests' folder)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

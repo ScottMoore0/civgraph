@@ -260,7 +260,7 @@ declare global {
     /** The jQuery shim (site/app/js/jquery-shim.js), loaded with the animation runtime. */
     $?: ViewerJQuery;
     /** The classic viewer's count animation (election-viewer-package/js/stages2.js). */
-    animateStages?: (options: { date?: string | undefined; electedBody?: string | undefined; constituency?: string | undefined; maxWidth?: number }) => void;
+    animateStages?: (options: { date?: string | undefined; electedBody?: string | undefined; constituency?: string | undefined; maxWidth?: number; scale?: number; fit?: boolean; compact?: boolean }) => void;
   }
 }
 

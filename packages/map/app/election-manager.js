@@ -138,6 +138,7 @@ import { createFlag, createState, defineFlagFields } from '../src/state-helpers.
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { partyStripGroup } from '../src/views/party-strip-view.mjs';
+import { planAnimationFit } from '../src/election/animation-fit.mjs';
 import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../src/views/election-hover-card.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
 
@@ -319,6 +320,10 @@ export class Test2ElectionManager {
     this.overlayMode = OVERLAY_MODE.check('circles');
     /** The results pane's size (setPaneSize). @type {import('../src/election/panel-model.mjs').PaneSize} */
     this.paneSizeState = PANE_SIZE.check('normal');
+    /** The contest the transfers animation shows, and the layout it is drawn at (fitAnimationToPane). @type {BundleResult | null} */
+    this.animationResult = null;
+    /** @type {import('../src/election/animation-fit.mjs').AnimationLayout} */
+    this.animationLayout = { scale: 1, compact: false, fitted: false };
     /** The hover card's listeners are on (bindHoverCards). */
     this.hoverCardsBound = false;
     /** The card shown (panel-model.mjs HOVER_CARD), and what it shows, so a pointer moving over one area does not redraw it. @type {import('../src/election/panel-model.mjs').HoverCard} */
@@ -4172,74 +4177,177 @@ export class Test2ElectionManager {
   }
 
   /**
-   * Scale the transfer animation, as one block, to the width of the pane.
+   * Fit the transfers animation to its pane, in width AND height (map UI review 28 Nov 2026, item 4;
+   * the decision is animation-fit.mjs planAnimationFit, tested).
    *
-   * stages2.js fits its vote bars into the maxWidth it is given, then adds a fixed
-   * allowance for the status text ("Made Quota", transfer amounts), 40px of right padding,
-   * and draws every label at a fixed 24.98px. The stage therefore always came out wider
-   * than the pane, and the quota figure and the status column were cut off at the right
-   * edge. It records the size it used as `boundingBox` "so the controller can scale the
-   * animation to fit within the results pane", and nothing did.
+   * stages2.js draws fixed-size rows. It was scaled, as one block, to the pane's width only, never
+   * below 0.45 and never to its height, so a phone cut the right-hand columns off, a laptop's pane
+   * showed five candidates of thirteen, and the names came out 11px and the figures 9px. Now a fit
+   * of 0.6 or more is still a transform of the whole container (from the top-left, its unscaled space
+   * taken back with negative margins), which costs nothing and does not restart the count. Below
+   * that the engine lays the animation out again at the size it has, its rows, columns and fonts
+   * scaled (--ev-k), compact on a phone, never below the readable minimum, and what is still taller
+   * than the pane scrolls with it. The container no longer clips.
    *
-   * The whole container is scaled, not the stage alone. Scaling only the stage left the
-   * "Stages 1 2 3" row above it at full size, towering over rows drawn at half that, and
-   * would have done the same to the count and transfer tables stages2.js writes beneath
-   * it. The container is given its natural width, scaled from the top-left, and the
-   * layout space the unscaled box still occupies is taken back with negative margins so
-   * nothing below it is pushed down or sideways.
-   *
-   * Scaled down only, never up. Below MIN_SCALE the text stops being readable, so it stops
-   * shrinking there and the pane scrolls sideways instead. Refitted whenever the pane is
-   * resized, without restarting the animation.
+   * Refitted when the pane changes size (debounced): a transform again, or a new layout that picks
+   * the count up at the stage it had reached.
    */
   fitAnimationToPane() {
-    const MIN_SCALE = 0.45;
     const container = document.getElementById('electionAnimationContainer');
     const stage = document.getElementById('animation');
     const content = document.getElementById('electionPaneContent');
     if (!container || !stage || !content) return;
-    const topRow = container.querySelector('.ev-animation-top-row');
-    const apply = () => {
-      // Measure at natural size: undo any previous fit first.
-      container.style.transform = '';
-      container.style.transformOrigin = '';
-      container.style.width = '';
-      container.style.marginRight = '';
-      container.style.marginBottom = '';
-      stage.style.transform = '';
-      stage.style.marginRight = '';
-      stage.style.marginBottom = '';
-      const box = /** @type {{ width?: unknown } | null | undefined} */ (window.$?.(stage)?.data?.('boundingBox'));
-      const cs = getComputedStyle(container);
-      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      const borderX = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-      const stageWidth = Math.max((Number(box?.width) || 0) + 40, stage.offsetWidth || 0, stage.scrollWidth || 0);
-      const naturalWidth = Math.ceil(Math.max(stageWidth, topRow?.scrollWidth || 0) + padX + borderX);
-      if (!naturalWidth) return;
-      const contentRect = content.getBoundingClientRect();
-      const paddingRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
-      const available = Math.max(0, contentRect.right - paddingRight - container.getBoundingClientRect().left - 4);
-      const fitted = Math.min(1, available / naturalWidth);
-      if (fitted >= 1) return;
-      const scale = Math.max(MIN_SCALE, fitted);
-      container.style.width = `${naturalWidth}px`;
-      container.style.maxWidth = 'none';
-      const naturalHeight = container.offsetHeight;
-      container.style.transformOrigin = '0 0';
-      container.style.transform = `scale(${scale})`;
-      container.style.marginRight = `${-naturalWidth * (1 - scale)}px`;
-      container.style.marginBottom = `${-naturalHeight * (1 - scale)}px`;
-    };
-    apply();
+    // A layout is drawn, measured and drawn again at most a few times: each step is closer.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const plan = planAnimationFit({ available: this.animationRoom(), natural: this.animationNaturalSize(), current: this.animationLayout });
+      if (plan.mode === 'css') {
+        this.scaleAnimation(plan.scale);
+        break;
+      }
+      if (plan.mode !== 'layout' || !this.layoutAnimation(plan.layout)) break;
+    }
     this.animationResizeObserver?.disconnect();
     if (typeof ResizeObserver === 'function') {
-      let frame = 0;
+      let timer = 0;
+      let last = `${content.clientWidth}x${content.clientHeight}`;
       this.animationResizeObserver = new ResizeObserver(() => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(apply);
+        const size = `${content.clientWidth}x${content.clientHeight}`;
+        if (size === last) return;
+        last = size;
+        // A drag of the splitter or a turn of the phone: once it settles.
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (!document.getElementById('animation')) return;
+          this.fitAnimationToPane();
+        }, 180);
       });
       this.animationResizeObserver.observe(content);
     }
+  }
+
+  /** The room the animation has: the pane's content width, and its height below the animation's top. */
+  animationRoom() {
+    const container = document.getElementById('electionAnimationContainer');
+    const content = document.getElementById('electionPaneContent');
+    if (!container || !content || !content.clientWidth) return { width: 0, height: 0 };
+    const contentRect = content.getBoundingClientRect();
+    const style = getComputedStyle(content);
+    const box = container.getBoundingClientRect();
+    const cs = getComputedStyle(container);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const width = Math.floor(contentRect.right - (parseFloat(style.paddingRight) || 0) - box.left - chrome - 4);
+    const top = box.top - contentRect.top + content.scrollTop;
+    const height = Math.floor(content.clientHeight - top - (parseFloat(style.paddingBottom) || 0) - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 4);
+    return { width: Math.max(0, width), height: Math.max(0, height) };
+  }
+
+  /** The animation's size as drawn, before any transform: the stage row and the bars, not the tables under them. */
+  animationNaturalSize() {
+    const container = document.getElementById('electionAnimationContainer');
+    const stage = document.getElementById('animation');
+    if (!container || !stage) return { width: 0, height: 0 };
+    this.scaleAnimation(1);
+    const topRow = /** @type {HTMLElement | null} */ (container.querySelector('.ev-animation-top-row'));
+    const box = /** @type {{ width?: unknown } | null | undefined} */ (window.$?.(stage)?.data?.('boundingBox'));
+    // The stage row counts only when it runs past its own box (a row of stage numbers too long to wrap).
+    const topRowWidth = topRow && topRow.scrollWidth > topRow.clientWidth + 1 ? topRow.scrollWidth : 0;
+    let right = Math.max(Number(box?.width) || 0, stage.offsetWidth || 0, topRowWidth);
+    // Text runs past its bar (overflow visible): the drawn right-hand edge of every row, the names,
+    // the bars with their figures and the quota's label (placed by a transform, so by its box).
+    // Transfer slices in flight are left out: they last a moment.
+    const left = stage.getBoundingClientRect().left;
+    for (const child of /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(':scope > .candidateLabel, :scope > .pctLabel, :scope > [id^="candidate"], :scope > .static-text-label, :scope > .static-info-bar, :scope > #quota-header-label'))) {
+      const textRight = child.getBoundingClientRect().left - left + Math.max(child.scrollWidth, child.offsetWidth);
+      right = Math.max(right, textRight);
+    }
+    const top = topRow ? topRow.offsetTop : stage.offsetTop;
+    const height = stage.offsetTop + stage.offsetHeight - top;
+    return { width: Math.ceil(right), height: Math.ceil(height) };
+  }
+
+  /**
+   * A transform of the drawn animation (1: none).
+   * @param {number} scale
+   */
+  scaleAnimation(scale) {
+    const container = document.getElementById('electionAnimationContainer');
+    if (!container) return;
+    container.style.transform = '';
+    container.style.transformOrigin = '';
+    container.style.width = '';
+    container.style.maxWidth = '';
+    container.style.marginRight = '';
+    container.style.marginBottom = '';
+    if (!(scale < 0.999)) return;
+    const naturalWidth = this.animationNaturalWidthWithChrome(container);
+    container.style.width = `${naturalWidth}px`;
+    container.style.maxWidth = 'none';
+    const naturalHeight = container.offsetHeight;
+    container.style.transformOrigin = '0 0';
+    container.style.transform = `scale(${scale})`;
+    container.style.marginRight = `${-naturalWidth * (1 - scale)}px`;
+    container.style.marginBottom = `${-naturalHeight * (1 - scale)}px`;
+  }
+
+  /** @param {HTMLElement} container the natural width with the container's own padding and border */
+  animationNaturalWidthWithChrome(container) {
+    const cs = getComputedStyle(container);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const stage = document.getElementById('animation');
+    const topRow = /** @type {HTMLElement | null} */ (container.querySelector('.ev-animation-top-row'));
+    const natural = this.animationNaturalSize();
+    return Math.ceil(Math.max(natural.width, stage?.offsetWidth || 0, topRow?.scrollWidth || 0) + chrome);
+  }
+
+  /**
+   * Draw the animation again at a layout (animation-fit.mjs), at the stage the count had reached.
+   * @param {import('../src/election/animation-fit.mjs').AnimationLayout} layout
+   * @returns {boolean} whether it was drawn
+   */
+  layoutAnimation(layout) {
+    const result = this.animationResult;
+    const container = document.getElementById('electionAnimationContainer');
+    if (!result?.animationPayload || !container || typeof window.animateStages !== 'function' || typeof window.$?.preloadElectionData !== 'function') return false;
+    const marked = [...document.querySelectorAll('#stageNumbers .stageNumber.active, #stageNumbers .stageNumber.completed')];
+    const stageReached = Math.max(1, ...marked.map((el) => Number(el.id.replace('stageNumber-', '')) || 1));
+    this.scaleAnimation(1);
+    this.resetAnimationStage();
+    const width = this.animationRoom().width;
+    this.animationLayout = { ...layout, width };
+    container.style.setProperty('--ev-k', String(layout.scale));
+    container.classList.toggle('ev-fit', layout.fitted);
+    container.classList.toggle('ev-compact', layout.compact);
+    try {
+      window.$.preloadElectionData(result.animationPayload);
+      window.animateStages({
+        date: this.activeBundle?.date,
+        electedBody: this.activeBundle?.body,
+        constituency: result.constituency,
+        maxWidth: width,
+        scale: layout.scale,
+        fit: layout.fitted,
+        compact: layout.compact
+      });
+    } catch (error) {
+      console.error('[test2 elections] Animation layout failed', error);
+      return false;
+    } finally {
+      window.$?.clearPreloadedData?.();
+    }
+    if (stageReached > 1) /** @type {HTMLElement | null} */ (document.getElementById(`stageNumber-${stageReached}`))?.click();
+    return true;
+  }
+
+  /**
+   * Clear the size the engine wrote on its stage last time: it measures its own scroll width to
+   * size the stage, so an old width would be measured as the new one.
+   */
+  resetAnimationStage() {
+    const stage = document.getElementById('animation');
+    if (!stage) return;
+    stage.style.width = '';
+    stage.style.height = '';
+    stage.style.paddingRight = '';
   }
 
   /** @param {BundleResult} result */
@@ -4266,21 +4374,29 @@ export class Test2ElectionManager {
     }
     container.style.display = 'block';
     if (status) status.textContent = '';
+    this.animationResult = result;
+    // The engine's own layout first, at the pane's width (no floor: a phone is narrower than 320px
+    // of room); fitAnimationToPane then transforms it or lays it out again.
+    this.animationLayout = { scale: 1, compact: false, fitted: false };
+    this.resetAnimationStage();
+    container.style.removeProperty('--ev-k');
+    container.classList.remove('ev-fit', 'ev-compact');
     try {
       window.$.preloadElectionData(result.animationPayload);
       window.animateStages({
         date: this.activeBundle?.date,
         electedBody: this.activeBundle?.body,
         constituency: result.constituency,
-        maxWidth: Math.max(320, (document.getElementById('electionPaneContent')?.clientWidth || 0) - 16)
+        maxWidth: Math.max(160, this.animationRoom().width)
       });
-      this.fitAnimationToPane();
     } catch (error) {
       console.error('[test2 elections] Animation failed', error);
       if (status) status.textContent = `Animation failed: ${/** @type {Error} */ (error).message}`;
+      return;
     } finally {
       window.$?.clearPreloadedData?.();
     }
+    this.fitAnimationToPane();
   }
 
   /**

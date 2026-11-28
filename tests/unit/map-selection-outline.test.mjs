@@ -1,6 +1,6 @@
 // A selected polygon's outline from its vector-tile fragments, the tile seams cut away
 // (packages/map/src/renderer/selection-outline.mjs; map UI review 28 Nov 2026, item 5).
-//   node --test tests/unit/map-selection-outline.test.mjs
+//   node --test map-selection-outline.test.mjs (from the unit tests' folder)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

@@ -1,5 +1,5 @@
 // The election hover cards (packages/map/src/views/election-hover-card.mjs; map UI review 28 Nov 2026, item 6).
-//   node --test tests/unit/map-hover-card.test.mjs
+//   node --test map-hover-card.test.mjs (from the unit tests' folder)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 

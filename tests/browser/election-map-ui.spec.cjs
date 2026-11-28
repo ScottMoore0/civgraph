@@ -15,7 +15,7 @@ async function boot(page, hash = DAIL_2024) {
   await page.goto(`/maps/${hash}`);
   await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
   await page.evaluate(() => window.__civgraphTest2.restorePromise);
-  await page.waitForFunction(() => window.__civgraphTest2.app.elections?.activeBundle && document.querySelector('#electionPaneContent table'), null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__civgraphTest2.app.elections?.activeBundle && document.querySelector('#electionPaneContent table, #electionPaneContent #animation'), null, { timeout: 60000 });
 }
 
 test.describe('the party strip above the timeline', () => {
@@ -313,7 +313,7 @@ test.describe('hover cards', () => {
   });
 
   test('touch: a tap still opens the results, and no card shows', async ({ browser }) => {
-    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:5050', localStorage: [{ name: 'civgraph.electionsApi', value: '0' }, { name: 'civgraph.basemap', value: 'osm-tiles' }] }] } });
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', storageState: { cookies: [], origins: [{ origin: new URL(test.info().project.use.baseURL || 'http://127.0.0.1:5050').origin, localStorage: [{ name: 'civgraph.electionsApi', value: '0' }, { name: 'civgraph.basemap', value: 'osm-tiles' }] }] } });
     const page = await context.newPage();
     await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.4&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
     await settled(page);
@@ -323,5 +323,71 @@ test.describe('hover cards', () => {
     await expect(page.locator('#electionPaneBack')).toBeVisible({ timeout: 15000 });
     await expect(page.locator('#electionHoverCard')).toBeHidden();
     await context.close();
+  });
+});
+
+test.describe('the transfers animation fits its pane', () => {
+  const CARLOW_KILKENNY = '#layers=election-dil-ireann-2024-11-29&lng=-7.2&lat=52.6&zoom=8&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29&electionView=animation&electionSelected=carlow+kilkenny';
+  /** Rows drawn, sizes, and whether anything runs past the pane. */
+  const state = (page) => page.evaluate(() => {
+    const content = document.getElementById('electionPaneContent').getBoundingClientRect();
+    const container = document.getElementById('electionAnimationContainer');
+    const stage = document.getElementById('animation');
+    const labels = [...stage.querySelectorAll(':scope > .candidateLabel:not(.static-info-label)')];
+    const bars = [...stage.querySelectorAll(':scope > [id^="candidate"]')];
+    const fonts = [...stage.querySelectorAll(':scope > .candidateLabel, :scope > [id^="candidate"], :scope > .pctLabel')]
+      .filter((el) => getComputedStyle(el).display !== 'none').map((el) => parseFloat(getComputedStyle(el).fontSize) * (container.getBoundingClientRect().width / (container.offsetWidth || 1)));
+    const right = Math.max(...[...stage.querySelectorAll(':scope > .candidateLabel, :scope > [id^="candidate"]')].map((el) => el.getBoundingClientRect().right));
+    // Each label sits on its own bar.
+    const aligned = labels.every((label) => {
+      const bar = document.getElementById(label.id.replace('cname', 'candidate'));
+      return !bar || Math.abs(label.getBoundingClientRect().top - bar.getBoundingClientRect().top) <= 2;
+    });
+    return { labels: labels.length, bars: bars.length, minFont: Math.min(...fonts), overflowRight: right - content.right, aligned, clip: getComputedStyle(container).overflowY, compact: container.classList.contains('ev-compact'), k: Number(getComputedStyle(container).getPropertyValue('--ev-k')) || 1, pageOverflow: document.documentElement.scrollWidth - window.innerWidth };
+  });
+  const ready = (page) => page.waitForFunction(() => document.querySelectorAll('#animation > .candidateLabel').length > 10, null, { timeout: 60000 }).then(() => page.waitForTimeout(800));
+
+  for (const [name, size] of [['desktop', { width: 1280, height: 800 }], ['tablet', { width: 820, height: 1180 }], ['phone', { width: 375, height: 812 }]]) {
+    test(`${name}: every candidate drawn, nothing past the pane, no text under 11px, nothing clipped`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await boot(page, CARLOW_KILKENNY);
+      await ready(page);
+      const s = await state(page);
+      expect(s.labels).toBeGreaterThanOrEqual(13);
+      expect(s.aligned).toBe(true);
+      expect(s.overflowRight).toBeLessThanOrEqual(2);
+      expect(s.minFont).toBeGreaterThanOrEqual(10.9);
+      expect(s.clip).not.toBe('hidden');
+      expect(s.pageOverflow).toBeLessThanOrEqual(0);
+      // Compact where the pane is narrower than 480px (a phone; a portrait tablet's pane beside the catalogue).
+      if (size.width < 480) expect(s.compact).toBe(true);
+      if (size.width >= 1280) expect(s.compact).toBe(false);
+      // The last candidate can be scrolled to and read.
+      const last = page.locator('#animation > .candidateLabel:not(.static-info-label)').last();
+      await last.scrollIntoViewIfNeeded();
+      await expect(last).toBeInViewport();
+      // Maximised, the animation is laid out again for the room: every candidate on screen at once
+      // where it fits (a desktop and a tablet do here).
+      await page.locator('#electionPaneMaximise').click();
+      await expect.poll(async () => (await state(page)).k, { timeout: 10000 }).toBeGreaterThanOrEqual(s.k);
+      if (size.width >= 768) {
+        await page.locator('#electionPaneContent').evaluate((el) => { el.scrollTop = 0; });
+        await expect.poll(() => page.evaluate(() => {
+          const pane = document.getElementById('electionPaneContent').getBoundingClientRect();
+          return [...document.querySelectorAll('#animation > .candidateLabel:not(.static-info-label)')].every((l) => l.getBoundingClientRect().bottom <= pane.bottom + 1);
+        }), { timeout: 10000 }).toBe(true);
+      }
+      expect((await state(page)).overflowRight).toBeLessThanOrEqual(2);
+    });
+  }
+
+  test('turning a phone lays it out again for the new width', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page, CARLOW_KILKENNY);
+    await ready(page);
+    const before = await page.locator('#animation').evaluate((el) => el.offsetWidth);
+    await page.setViewportSize({ width: 812, height: 375 });
+    await expect.poll(() => page.locator('#animation').evaluate((el) => el.offsetWidth), { timeout: 10000 }).toBeGreaterThan(before + 30);
+    expect((await state(page)).overflowRight).toBeLessThanOrEqual(2);
   });
 });
