@@ -157,6 +157,10 @@ export const CATALOGUE_CSS = `
 .cn-row__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
 .cn-row__name { font-weight: 700; font-size: 14px; line-height: 1.3; }
 .cn-row__credit { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
+/* The facts are laid out as the name's siblings; a closed row's credit line stops at two lines,
+   its full text in its tooltip and in the opened row (owner's report, 28 Nov 2026). */
+.cn-row__facts { display: contents; }
+.cn-row:not(.cn-row--open) .cn-row__credit { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .cn-row__meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--cn-muted); font-size: 12.5px; line-height: 1.3; }
 .cn-row__dot { color: var(--cn-muted); }
 /* The facts ("TÉ, OSNI, Matthews · 61,334 Townlands · 4 council maps") wrap word by word, as a
@@ -476,6 +480,9 @@ a.cn-iconbtn { text-decoration: none; }
   .cn-row__meta > .cn-row__dot { margin: 0 4px; }
   .cn-row__credit::before { content: " · "; }
   .cn-row__meta:empty + .cn-row__credit::before { content: none; }
+  /* Here the facts run on after the scope and years, so the two lines are theirs together. */
+  .cn-row:not(.cn-row--open) .cn-row__facts { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .cn-row:not(.cn-row--open) .cn-row__credit { display: inline; }
 }
 /* Larger targets for fingers, whatever the width. */
 @media (pointer: coarse) {

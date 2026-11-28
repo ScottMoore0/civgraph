@@ -105,6 +105,13 @@ export const shortProvider = (name) => {
   const id = PROVIDERS.idOf.get(String(name || '').trim());
   return (id && PROVIDERS.byId.get(id)?.short) || name;
 };
+/** The people among the providers (the registry's `person` entries), by every name the registry
+ * knows them by: whom a collapsed row's credit line keeps when its maps were derived from their
+ * maps (credits.mjs compactRowCreditLine). @type {string[]} */
+export const PEOPLE = (() => {
+  const ids = new Set(/** @type {{ people?: string[] }} */ (providerRegistry).people || []);
+  return /** @type {import('./row-model.mjs').ProviderEntry[]} */ (providerRegistry.providers).filter((e) => ids.has(e[0])).flatMap((e) => e[3]);
+})();
 
 /** Short names for the jurisdictions, as the filters and rows show them. @type {Record<string, string>} */
 export const SCOPE_SHORT = { 'Northern Ireland': 'NI', 'Republic of Ireland': 'ROI', Ireland: 'All-island' };
