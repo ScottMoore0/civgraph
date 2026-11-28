@@ -1633,6 +1633,168 @@ export interface QubRecordErrorAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/libraries/search (): A page of matching works (one more than limit), each with its Held by list, and on the first page the capped total and the count for each library */
+export interface LibrariesSearchResultsAnswer {
+  query: string;
+  tags: string[];
+  libraries: string[];
+  results: Array<{
+    workKey: string;
+    library: string;
+    mmsId: string;
+    title: string;
+    author: string;
+    imprint: string;
+    year: number | null;
+    format: string;
+    tags: string[];
+    url: string;
+    holdingUrl: string;
+    heldBy: {
+      library: string;
+      mmsId: string;
+      url: string;
+      holdingUrl: string;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  }>;
+  count: number;
+  total?: number | null;
+  totalCapped?: boolean;
+  libraryCounts: {
+    library: string;
+    n: number;
+    capped: boolean;
+    [key: string]: unknown;
+  }[];
+  [key: string]: unknown;
+}
+
+/** /api/v1/libraries/search: its JSON error answers (4xx and 5xx). */
+export interface LibrariesSearchErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/libraries/record (id=<given>): One library record as that library catalogued it, its Civgraph scope label, its link to the library’s own record, the credit, and every library holding the same work */
+export interface LibrariesRecordRecordAnswer {
+  item: {
+    mmsId: string;
+    title: string;
+    author: string;
+    imprint: string;
+    year: number | null;
+    dateText: string;
+    format: string;
+    language: string;
+    shelfMark: string;
+    subjects: string[];
+    inScope: boolean;
+    tags: string[];
+    scopeReason: string;
+    scopeMethod: string;
+    responsibility: string;
+    uniformTitle: string;
+    variantTitles: string[];
+    edition: string;
+    extent: string;
+    series: string[];
+    notes: string[];
+    contents: string;
+    summary: string;
+    contributors: {
+      name: string;
+      role: string;
+      [key: string]: unknown;
+    }[];
+    isbn: string[];
+    issn: string[];
+    oclc: string[];
+    catalogingSource: string;
+    lcClass: string;
+    dewey: string;
+    govDocNumber: string;
+    places: string[];
+    holdings: {
+      library: string;
+      location: string;
+      callNumber: string;
+      availability: string;
+      [key: string]: unknown;
+    }[];
+    online: {
+      label: string;
+      url: string;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  };
+  library: {
+    id: string;
+    name: string;
+    short: string;
+    library: string;
+    catalogueUrl: string;
+    snapshot: string;
+    [key: string]: unknown;
+  };
+  holdingUrl: string;
+  credit: string;
+  sharedSource: boolean;
+  heldBy: {
+    library: string;
+    short: string;
+    name: string;
+    mmsId: string;
+    title: string;
+    imprint: string;
+    url: string;
+    holdingUrl: string;
+    [key: string]: unknown;
+  }[];
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/libraries/record (): The figures, the libraries with their credits and counts, and the scope topics */
+export interface LibrariesRecordStatsAnswer {
+  records: number;
+  works: number;
+  multiHeld: number;
+  libraries: Array<{
+    id: string;
+    name: string;
+    short: string;
+    library: string;
+    catalogueUrl: string;
+    snapshot: string;
+    credit: string;
+    records: number;
+    catalogueTotal: number | null;
+    works: number;
+    [key: string]: unknown;
+  }>;
+  tags: {
+    tag: string;
+    name: string;
+    count: number;
+    [key: string]: unknown;
+  }[];
+  [key: string]: unknown;
+}
+
+/** /api/v1/libraries/record: its JSON error answers (4xx and 5xx). */
+export interface LibrariesRecordErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/libraries/export (): The matching works’ records as CSV (at most 50,000 rows), streamed */
+export type LibrariesExportCsvAnswer = unknown;
+
+/** /api/v1/libraries/export: its JSON error answers (4xx and 5xx). */
+export type LibrariesExportErrorAnswer = unknown;
+
 /** GET /api/v1/speeches/search (): A page of matching speeches (one more than limit) with snippets, the capped total on the first page, and the credit */
 export interface SpeechesSearchResultsAnswer {
   body: string;
@@ -1972,6 +2134,25 @@ export interface V1Routes {
       stats: QubRecordStatsAnswer;
     };
     error: QubRecordErrorAnswer;
+  };
+  "libraries/search": {
+    variants: {
+      results: LibrariesSearchResultsAnswer;
+    };
+    error: LibrariesSearchErrorAnswer;
+  };
+  "libraries/record": {
+    variants: {
+      record: LibrariesRecordRecordAnswer;
+      stats: LibrariesRecordStatsAnswer;
+    };
+    error: LibrariesRecordErrorAnswer;
+  };
+  "libraries/export": {
+    variants: {
+      csv: LibrariesExportCsvAnswer;
+    };
+    error: LibrariesExportErrorAnswer;
   };
   "speeches/search": {
     variants: {

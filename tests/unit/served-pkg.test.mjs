@@ -57,6 +57,7 @@ const SERVED = [
   'pkg/registries/src/browser/source-kinds.mjs',
   'pkg/registries/src/browser/statuses.data.mjs',
   'pkg/registries/src/browser/statuses.mjs',
+  'pkg/ui/search-app/catalogue-views.js',
   'pkg/ui/search-app/controller.js',
   'pkg/ui/search-app/state-machines.js',
   'pkg/ui/search-app/templates.js',

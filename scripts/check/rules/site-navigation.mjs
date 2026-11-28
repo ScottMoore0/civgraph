@@ -71,6 +71,7 @@ const STANDALONE_APP = 'a standalone search app (owner, 28 Nov 2026): no site he
 const EXEMPT = new Map([
   ['site/apps/proni-search/index.html', STANDALONE_APP],
   ['site/apps/qub-catalogue/index.html', STANDALONE_APP],
+  ['site/apps/library-search/index.html', STANDALONE_APP],
 ]);
 
 /** An exempt page still has a way back: one link to the home page marked data-civgraph-return. */

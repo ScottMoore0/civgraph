@@ -323,11 +323,19 @@ export const APP_SPECIMENS = [
   },
   {
     id: 'qub-results', title: 'QUB Library Search: filters and result cards', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['tagFilters', 'formatFilters', 'exportBarHtml', 'resultCard'],
-    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+    stylesheets: ['assets/ui/search-app.css', 'apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
   },
   {
     id: 'qub-record', title: 'QUB Library Search: a record page (sections, jump menu, pager)', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['recordPage', 'recordSections'],
-    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+    stylesheets: ['assets/ui/search-app.css', 'apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+  },
+  {
+    id: 'libraries-results', title: 'Irish University Libraries Search: filters (Held by) and result cards', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['libraryFilters', 'exportBarHtml', 'resultCard', 'heldByList'],
+    stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
+  },
+  {
+    id: 'libraries-record', title: 'Irish University Libraries Search: a record page (Held by, sections, pager)', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['recordPage', 'heldBySection'],
+    stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
   },
   {
     id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/browse.js', functions: ['renderPortalStat', 'renderListFilterControls'],
