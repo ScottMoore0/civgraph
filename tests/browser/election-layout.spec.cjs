@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // UX plan T3-08, the two sub-items that outlasted the rest. MEASURED 2026-08-23 and both
 // are already correct, so these are guards rather than fixes. Recorded because the plan

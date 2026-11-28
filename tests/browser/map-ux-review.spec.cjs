@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * The map-app fixes from the UI/UX review of 2026-10-30 (docs/review/UX-REVIEW-2026-10-30.md),

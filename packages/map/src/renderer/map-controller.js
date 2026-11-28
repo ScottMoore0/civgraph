@@ -105,6 +105,7 @@ import { MAP_COLOURS } from '../views/colours.mjs';
  *   tiles?: string,
  *   tilesFallback?: string | null,
  *   promoteId?: string,
+ *   spatialIdProperty?: string,
  *   demEncoding?: 'terrarium' | 'mapbox' | 'custom',
  *   imageUrl?: string,
  *   url?: string,

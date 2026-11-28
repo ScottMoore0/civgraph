@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * T1-05 (visible heading, lede, per-view title) and T1-03 (search live region).

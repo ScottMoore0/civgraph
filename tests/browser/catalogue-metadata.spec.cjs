@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The 1955 counties and provinces in the catalogue: each in its own row (series), named by its
 // year, and credited to the right provider.

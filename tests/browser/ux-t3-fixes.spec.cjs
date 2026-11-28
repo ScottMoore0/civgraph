@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // Guards for the UX-plan T3 items fixed on 2026-08-23. Each asserts the BEHAVIOUR the
 // item described, not the presence of the code that implements it.

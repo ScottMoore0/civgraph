@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // UX plan T3-09 (#168). #catalogueHistory is a VISIBLE button titled "History" whose
 // entire body was a console.log, so it had never done anything a user could see. The

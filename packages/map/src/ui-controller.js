@@ -1,5 +1,4 @@
 import { compositeChildIds } from './map-relations.mjs';
-import { catalogueV2Requested } from './data-service.js';
 import { readStored, writeStored } from './storage-keys.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
 import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
@@ -59,8 +58,6 @@ import { BODY_COLOURS, MAP_COLOURS } from './views/colours.mjs';
 /** @typedef {import('./ui-controller-types.d.ts').FlatCard} FlatCard */
 /** @typedef {import('./ui-controller-types.d.ts').FlatTocMerge} FlatTocMerge */
 /** @typedef {import('./ui-controller-types.d.ts').FlatTocGroup} FlatTocGroup */
-/** @typedef {import('./ui-controller-types.d.ts').MapsV2Document} MapsV2Document */
-/** @typedef {import('./ui-controller-types.d.ts').MapsV2Entry} MapsV2Entry */
 /** @typedef {import('./ui-controller-types.d.ts').DownloadDropdown} DownloadDropdown */
 /** @typedef {import('./ui-controller-types.d.ts').MapVariantView} MapVariantView */
 /** @typedef {import('./ui-controller-types.d.ts').InfoFeature} InfoFeature */
@@ -4779,7 +4776,8 @@ class UIController {
             // ── Roads, Transport & Public Safety ──
             { id: 'flat-railways', name: 'Railways', years: '', extent: 'Northern Ireland', mapIds: ['railways-network'] },
             { id: 'flat-transport-lines', name: 'Transport Lines (Roads and Railways)', years: '', extent: 'Northern Ireland', mapIds: ['transport-lines-road-rail'] },
-            { id: 'flat-dfi-pothole', name: 'NI DfI Pothole Enquiries (2014-2021)', years: '2014-2021', extent: 'Northern Ireland',
+            // DfI's years run April to March: each file is a financial year (read from the data, 28 Nov 2026).
+            { id: 'flat-dfi-pothole', name: 'NI DfI Pothole Enquiries (2014/15-2021/22)', years: '2014/15-2021/22', extent: 'Northern Ireland',
               mapIds: [
                   'dfi-pothole-enquiries-2014', 'dfi-pothole-enquiries-2015',
                   'dfi-pothole-enquiries-2016', 'dfi-pothole-enquiries-2017',
@@ -4787,7 +4785,7 @@ class UIController {
                   'dfi-pothole-enquiries-2020', 'dfi-pothole-enquiries-2021',
                   'roads-pothole-enquiries'
               ] },
-            { id: 'flat-dfi-surface', name: 'NI DfI Road Surface Defects (2008-2021)', years: '2008-2021', extent: 'Northern Ireland',
+            { id: 'flat-dfi-surface', name: 'NI DfI Road Surface Defects (2008/09-2021/22)', years: '2008/09-2021/22', extent: 'Northern Ireland',
               mapIds: [
                   'dfi-surface-defects-2008', 'dfi-surface-defects-2010', 'dfi-surface-defects-2011',
                   'dfi-surface-defects-2012', 'dfi-surface-defects-2013', 'dfi-surface-defects-2014',
@@ -5248,16 +5246,6 @@ class UIController {
         const activeSectionTab = this._activeSectionTab || 'flat-section-elections';
         /** @param {string} key */
         const current = (key) => (activeSectionTab === key ? ' aria-current="true"' : '');
-        // Is the reorganised catalogue being previewed? The document has to carry entries as
-        // well, so a stale or missing maps-v2.json falls back to the hand-authored arrays.
-        //
-        // Declared HERE, above `tocHtml`, and not beside `tocMerges` where it used to sit:
-        // the opening table tag interpolates it, so a declaration further down put the whole
-        // of renderFlatView in its temporal dead zone. Live for a day as
-        // "Cannot access 'm' before initialization" -- the catalogue pane rendered blank
-        // while the map itself was fine.
-        const catalogueV2 = catalogueV2Requested() && Array.isArray(dataService.maps?.entries)
-            && dataService.maps.entries.length > 0;
         let tocHtml = `
             <nav class="catalogue-flat__sections" aria-label="Catalogue sections">
                 <a href="#flat-section-elections" class="catalogue-flat__toc-toplink catalogue-flat__section-tab" data-catalogue-target="flat-section-elections" data-catalogue-section="elections"${current('flat-section-elections')}>${SECTION_ICONS.elections}<span>Elections</span></a>
@@ -5266,7 +5254,7 @@ class UIController {
                 <button type="button" class="catalogue-flat__toc-toplink catalogue-flat__toc-toplink--tab catalogue-flat__section-tab" data-tab-target="tables"${current('tables')}>${SECTION_ICONS.tables}<span>Tables</span></button>
             </nav>
             <div class="catalogue-flat__toc">
-                <table class="catalogue-flat__toc-table${catalogueV2 ? ' catalogue-flat__toc-table--v2' : ''}">
+                <table class="catalogue-flat__toc-table">
                     <tbody>`;
 
         // Elections heading + horizontal row of decade buttons in place of the
@@ -5341,9 +5329,6 @@ class UIController {
                 thumbMapId: 'dobih-v18-4'
             }
         ];
-        // Entry derivation has already merged what these rules merge by hand, so applying
-        // them again would collapse entries that are deliberately distinct.
-        if (catalogueV2) tocMerges.length = 0;
         const mergedIdSet = new Set(tocMerges.flatMap(m => m.mergedIds));
         // Top-level merges (no inHeading) get rendered during the main
         // c1Cards iteration; heading-scoped merges defer to the heading loop.
@@ -5496,98 +5481,7 @@ class UIController {
                 ]
             }
         ];
-        // ---- reorganised catalogue (?catalogue=v2) ----------------------------------
-        // The document carries shelves, subjects and entries; the pane stops authoring them.
-        // c1Cards becomes a projection of `entries` and the shelf list is derived from
-        // `shelves`, both keyed on id rather than on a display string.
-        let tocGroupsActive = tocGroups;
-        if (catalogueV2) {
-            // catalogueV2 held that the document is maps-v2.json's, with its entries.
-            const doc = /** @type {MapsV2Document} */ (dataService.maps);
-            const subjectById = new Map((doc.subjects || []).map(s => [s.id, s]));
-            /** @type {Map<string, MapsV2Entry[]>} */
-            const entriesBySubject = new Map();
-            for (const entry of doc.entries) {
-                if (!entriesBySubject.has(entry.subject)) entriesBySubject.set(entry.subject, []);
-                /** @type {MapsV2Entry[]} */ (entriesBySubject.get(entry.subject)).push(entry);
-            }
-            // One card per entry. The years and extent shown on a card are derived from its
-            // maps rather than restated, so they cannot drift from what the entry holds.
-            /** @param {MapsV2Entry} entry @returns {FlatCard} */
-            const cardForEntry = (entry) => {
-                const maps = entry.mapIds.map(id => mapById.get(id)).filter(Boolean);
-                const years = maps.map(m => this.getYear(m?.date)).filter(Boolean).sort();
-                return {
-                    id: entry.id,
-                    name: entry.name,
-                    years: years.length ? (years[0] === years[years.length - 1] ? String(years[0]) : years[0] + '-' + years[years.length - 1]) : '',
-                    // The contents already has a scope column; v2 fills it with the derived
-                    // jurisdiction code rather than leaving it blank.
-                    extent: entry.scope || '',
-                    mapIds: entry.mapIds,
-                    thumbMapId: entry.mapIds[0] || null,
-                    subjectId: entry.subject,
-                    scope: entry.scope || null,
-                    sortYear: entry.year || null
-                };
-            };
-            /** @type {FlatCard[]} */
-            const projected = [];
-            for (const shelf of doc.shelves || []) {
-                for (const subjectId of shelf.subjects || []) {
-                    /** @type {Record<string, number>} */
-                    const SCOPE_RANK = { IRE: 0, ROI: 1, NI: 2 };
-                    /** @param {MapsV2Entry} e */
-                    const rank = e => (e.scope && SCOPE_RANK[e.scope] !== undefined ? /** @type {number} */ (SCOPE_RANK[e.scope]) : 3);
-                    const ordered = [...(entriesBySubject.get(subjectId) || [])].sort((a, b) =>
-                        rank(a) - rank(b)
-                        || (b.year || 0) - (a.year || 0)
-                        || String(a.name).localeCompare(String(b.name)));
-                    for (const entry of ordered) projected.push(cardForEntry(entry));
-                }
-            }
-            // A shelf is a heading whose members are subjects; a subject's entries sit under
-            // it. The pane renders one level of heading, so the subject name is the heading
-            // and the shelf is announced above its first subject.
-            tocGroupsActive = [];
-            for (const shelf of doc.shelves || []) {
-                for (const subjectId of shelf.subjects || []) {
-                    const subject = subjectById.get(subjectId);
-                    if (!subject) continue;
-                    /** @type {Record<string, number>} */
-                    const SCOPE_RANK = { IRE: 0, ROI: 1, NI: 2 };
-                    /** @param {MapsV2Entry} e */
-                    const rank = e => (e.scope && SCOPE_RANK[e.scope] !== undefined ? /** @type {number} */ (SCOPE_RANK[e.scope]) : 3);
-                    const ordered = [...(entriesBySubject.get(subjectId) || [])].sort((a, b) =>
-                        rank(a) - rank(b)
-                        || (b.year || 0) - (a.year || 0)
-                        || String(a.name).localeCompare(String(b.name)));
-                    const memberIds = ordered.map(e => e.id);
-                    if (!memberIds.length) continue;
-                    tocGroupsActive.push({
-                        heading: subject.name,
-                        shelf: shelf.name,
-                        kind: subject.kind,
-                        memberIds
-                    });
-                }
-            }
-            // 4. Assert rather than hope. Both bugs this structure has already produced --
-            // a card belonging to no section, and a section naming a card that does not
-            // exist -- are silent in the renderer and loud here.
-            const cardIds = new Set(projected.map(c => c.id));
-            // Every v2 group (pushed just above) carries its member ids.
-            const placed = new Set(tocGroupsActive.flatMap(g => /** @type {string[]} */ (g.memberIds)));
-            const homeless = projected.filter(c => !placed.has(c.id));
-            const dangling = [...placed].filter(id => !cardIds.has(id));
-            if (homeless.length || dangling.length) {
-                console.error('[catalogue v2] ' + homeless.length + ' entr(ies) on no shelf, '
-                    + dangling.length + ' shelf member(s) naming no entry',
-                    { homeless: homeless.slice(0, 5).map(c => c.id), dangling: dangling.slice(0, 5) });
-            }
-            c1Cards.length = 0;
-            c1Cards.push(...projected);
-        }
+        const tocGroupsActive = tocGroups;
 
         const mapSectionButtonsHtml = tocGroupsActive.map(group => {
             const sectionKey = mapSectionKeyForHeading(group.heading);
@@ -5660,8 +5554,8 @@ class UIController {
                             </span>
                         </a>
                     </td>
-                    <td class="catalogue-flat__toc-when">${this.escapeHtml(card.years || '')}${card.scope ? `<span class="catalogue-flat__toc-scope">${this.escapeHtml(card.scope)}</span>` : ''}</td>
-                    <td>${this.escapeHtml(card.scope ? '' : (card.extent || ''))}</td>
+                    <td class="catalogue-flat__toc-when">${this.escapeHtml(card.years || '')}</td>
+                    <td>${this.escapeHtml(card.extent || '')}</td>
                 </tr>`;
             renderedCards.add(card.id);
         };

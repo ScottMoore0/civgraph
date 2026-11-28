@@ -1,0 +1,156 @@
+#!columns en ¦ ga ¦ sco
+# The two search apps: Independent PRONI Search (/proni: site/apps/proni-search/, functions/_proni-shell.js)
+# and Independent QUB Library Search (/qub: site/apps/qub-catalogue/, packages/api/src/handlers/qub/page.js),
+# and the code they share (packages/ui/search-app/). Added 28 Nov 2026.
+# Format: English ¦ Irish ¦ Ulster-Scots. ALL DRAFTS (data/i18n/README.md): every Irish line here
+# was written without a fluent speaker and needs review (data/i18n/review/strings-ga.tsv lists them);
+# no Ulster-Scots is drafted yet, so those lines stay English.
+# PRONI's and QUB's own terms (record levels, access values, "MMS ID", the eCatalogue's field
+# "Input a PRONI reference" and its Search button) are left as the source writes them; the long
+# About paragraphs are left in English for now (data/i18n/review/untranslated-ui-triage.tsv, prose).
+
+# Paging and navigation
+‹ Previous ¦ ‹ Roimhe ¦
+Next › ¦ Ar aghaidh › ¦
+« First ¦ « An chéad cheann ¦
+Last » ¦ An ceann deireanach » ¦
+← Back ¦ ← Siar ¦
+← Back to results ¦ ← Ar ais chuig na torthaí ¦
+Skip to search ¦ Léim go dtí an cuardach ¦
+Return to the main Civgraph site ¦ Fill ar phríomhshuíomh Civgraph ¦
+About this app ¦ Maidir leis an aip seo ¦
+About Independent PRONI Search ¦ Maidir le Cuardach Neamhspleách PRONI ¦
+An app made by Civgraph ¦ Aip a rinne Civgraph ¦
+Provided by Civgraph, using PRONI data ¦ Curtha ar fáil ag Civgraph, ag úsáid sonraí PRONI ¦
+Independent QUB Library Search ¦ Cuardach Neamhspleách Leabharlann QUB ¦
+
+# Searching
+Search the QUB catalogue records ¦ Cuardaigh taifid chatalóg QUB ¦
+Search titles, authors, subjects, notes… ¦ Cuardaigh teidil, údair, ábhair, nótaí… ¦
+Search titles, descriptions, references… ¦ Cuardaigh teidil, cur síos, tagairtí… ¦
+Clear the search ¦ Glan an cuardach ¦
+Advanced search ▾ ¦ Ardchuardach ▾ ¦
+Advanced search ▴ ¦ Ardchuardach ▴ ¦
+Field-specific search ¦ Cuardach de réir réimse ¦
+Search one field (every field filled must match) ¦ Cuardaigh réimse amháin (caithfidh gach réimse líonta meaitseáil) ¦
+Refine results ¦ Beachtaigh na torthaí ¦
+Filter by starting letter ¦ Scag de réir na chéad litreach ¦
+Any level ¦ Leibhéal ar bith ¦
+Any access ¦ Rochtain ar bith ¦
+Dates (text) ¦ Dátaí (téacs) ¦
+Description / text ¦ Cur síos / téacs ¦
+Publication year ¦ Bliain foilsithe ¦
+Relevance ¦ Ábharthacht ¦
+Sort ascending - click for descending ¦ In ord ardaitheach - cliceáil le haghaidh oird íslithigh ¦
+Sort descending - click for ascending ¦ In ord íslitheach - cliceáil le haghaidh oird ardaithigh ¦
+Sort direction: ascending ¦ Treo sórtála: ardaitheach ¦
+Sort direction: descending ¦ Treo sórtála: íslitheach ¦
+Civgraph’s scope topics: a record must have every topic ticked. ¦ Ábhair raon Civgraph: caithfidh gach ábhar a bheith ticeáilte ar thaifead. ¦
+Loading the topics… ¦ Na hábhair á lódáil… ¦
+The topics are not available. ¦ Níl na hábhair ar fáil. ¦
+Press ‘Search’. ¦ Brúigh ‘Search’. ¦
+Check the date range. ¦ Seiceáil an raon dátaí. ¦
+Check the year range. ¦ Seiceáil an raon blianta. ¦
+From ({from}) is later than To ({to}). ¦ Tá Ó ({from}) níos déanaí ná Go ({to}). ¦
+
+# Results and their states
+No matching records. ¦ Níl aon taifead a mheaitseálann. ¦
+No records match your search. Try fewer or broader terms. ¦ Níl aon taifead a mheaitseálann do chuardach. Bain triail as níos lú téarmaí nó téarmaí níos leithne. ¦
+No records match. Try fewer words or filters. ¦ Níl aon taifead a mheaitseálann. Bain triail as níos lú focal nó scagairí. ¦
+No sub-records found. ¦ Níor aimsíodh aon fhothaifead. ¦
+Search error. ¦ Earráid chuardaigh. ¦
+Search failed: {name} ¦ Theip ar an gcuardach: {name} ¦
+Search is temporarily unavailable. ¦ Níl an cuardach ar fáil faoi láthair. ¦
+The catalogue’s figures are not available. ¦ Níl figiúirí na catalóige ar fáil. ¦
+{n} records within Civgraph scope, of the {total} in QUB Library’s catalogue ({date}). ¦ {n} taifead laistigh de raon Civgraph, as an {total} i gcatalóg Leabharlann QUB ({date}). ¦
+{n} top-level references, A–Z ¦ {n} tagairt barrleibhéil, A–Z ¦
+Reference {name} - counting… ¦ Tagairt {name} - á gcomhaireamh… ¦
+Loading the full reference list… ¦ An liosta iomlán tagairtí á lódáil… ¦
+Could not load the full reference list. ¦ Níorbh fhéidir an liosta iomlán tagairtí a lódáil. ¦
+⭳ Export results (CSV) ¦ ⭳ Easpórtáil na torthaí (CSV) ¦
+⭳ Export all (CSV) ¦ ⭳ Easpórtáil gach taifead (CSV) ¦
+⭳ Export all (CSV, Internet Archive) ↗ ¦ ⭳ Easpórtáil gach taifead (CSV, Internet Archive) ↗ ¦
+Full QUB catalogue records (all 1.67 million) on the Internet Archive ↗ ¦ Taifid iomlána chatalóg QUB (1.67 milliún ar fad) ar an Internet Archive ↗ ¦
+Within Civgraph scope ¦ Laistigh de raon Civgraph ¦
+Outside of Civgraph scope ¦ Lasmuigh de raon Civgraph ¦
+Civgraph scope ¦ Raon Civgraph ¦
+Not in this app ¦ Ní san aip seo ¦
+Nov 2026 snapshot ¦ Cóip Shamhain 2026 ¦
+
+# A record
+Loading record… ¦ Taifead á lódáil… ¦
+Could not load this record. ¦ Níorbh fhéidir an taifead seo a lódáil. ¦
+Could not load this record. Please try again. ¦ Níorbh fhéidir an taifead seo a lódáil. Bain triail eile as. ¦
+Record not found. ¦ Níor aimsíodh an taifead. ¦
+Not found ¦ Níor aimsíodh é ¦
+Untitled ¦ Gan teideal ¦
+Show full record ¦ Taispeáin an taifead iomlán ¦
+Open full record ↗ ¦ Oscail an taifead iomlán ↗ ¦
+Expand ¦ Leathnaigh ¦
+Collapse ¦ Laghdaigh ¦
+Access: ¦ Rochtain: ¦
+Dates: ¦ Dátaí: ¦
+Level: ¦ Leibhéal: ¦
+PRONI reference ¦ Tagairt PRONI ¦
+Digital record ¦ Taifead digiteach ¦
+Digitised - held by PRONI ¦ Digitithe - i seilbh PRONI ¦
+Click to copy ¦ Cliceáil le cóipeáil ¦
+✓ Copied ¦ ✓ Cóipeáilte ¦
+Copied to clipboard ✓ ¦ Cóipeáilte chuig an ngearrthaisce ✓ ¦
+Copy the MMS ID ¦ Cóipeáil an MMS ID ¦
+Copy the record’s MMS ID to the clipboard ¦ Cóipeáil MMS ID an taifid chuig an ngearrthaisce ¦
+Title and names ¦ Teideal agus ainmneacha ¦
+Content and subjects ¦ Inneachar agus ábhair ¦
+Identifiers and classification ¦ Aitheantóirí agus aicmiú ¦
+Source and reuse ¦ Foinse agus athúsáid ¦
+Uniform title ¦ Teideal aonfhoirmeach ¦
+Other titles ¦ Teidil eile ¦
+Physical description ¦ Cur síos fisiceach ¦
+Publication ¦ Foilseachán ¦
+Shelf mark ¦ Marc seilfe ¦
+Dewey class ¦ Aicme Dewey ¦
+Library of Congress class ¦ Aicme Library of Congress ¦
+OCLC number ¦ Uimhir OCLC ¦
+Government document number ¦ Uimhir doiciméid rialtais ¦
+Held at QUB ({name}) ¦ I seilbh QUB ({name}) ¦
+QUB catalogue record ↗ ¦ Taifead catalóige QUB ↗ ¦
+QUB Library’s own catalogue ↗ ¦ Catalóg Leabharlann QUB féin ↗ ¦
+The record in QUB Library’s catalogue ↗ ¦ An taifead i gcatalóg Leabharlann QUB ↗ ¦
+View this record in QUB Library’s catalogue ↗ ¦ Féach ar an taifead seo i gcatalóg Leabharlann QUB ↗ ¦
+This record derives at least in part from a shared cataloguing source (such as OCLC WorldCat). ¦ Tagann an taifead seo, go páirteach ar a laghad, ó fhoinse chatalóigithe roinnte (mar OCLC WorldCat). ¦
+
+# Viewing a record on PRONI's own eCatalogue
+How to view this record on the official PRONI eCatalogue ¦ Conas an taifead seo a fheiceáil ar r-Chatalóg oifigiúil PRONI ¦
+Click the reference below to copy it to your clipboard: ¦ Cliceáil ar an tagairt thíos chun í a chóipeáil chuig do ghearrthaisce: ¦
+Paste it into the “Input a PRONI reference” field on the next page: ¦ Greamaigh isteach sa réimse “Input a PRONI reference” í ar an gcéad leathanach eile: ¦
+View record on PRONI eCatalogue now ↗ ¦ Féach ar an taifead ar r-Chatalóg PRONI anois ↗ ¦
+📷 Example screenshot of the official PRONI eCatalogue - not part of this page ¦ 📷 Gabháil scáileáin samplach de r-Chatalóg oifigiúil PRONI - ní cuid den leathanach seo í ¦
+The official PRONI eCatalogue browse page, showing the 'Input a PRONI reference' field and a Search button ¦ Leathanach brabhsála r-Chatalóg oifigiúil PRONI, ar a bhfuil an réimse 'Input a PRONI reference' agus cnaipe Search ¦
+
+# Page titles and descriptions
+{name} - Independent PRONI Search ¦ {name} - Cuardach Neamhspleách PRONI ¦
+View on PRONI eCatalogue - Independent PRONI Search ¦ Féach ar r-Chatalóg PRONI - Cuardach Neamhspleách PRONI ¦
+{name} – PRONI record – Civgraph ¦ {name} – taifead PRONI – Civgraph ¦
+{name} ({ref}) – PRONI record – Civgraph ¦ {name} ({ref}) – taifead PRONI – Civgraph ¦
+{name} – QUB catalogue record – Civgraph ¦ {name} – taifead catalóige QUB – Civgraph ¦
+A record in the Public Record Office of Northern Ireland catalogue, on Civgraph. ¦ Taifead i gcatalóg Oifig Taifead Poiblí Thuaisceart Éireann, ar Civgraph. ¦
+
+# Field names and short labels
+Title ¦ Teideal ¦
+Author ¦ Údar ¦
+Subject ¦ Ábhar ¦
+Format ¦ Formáid ¦
+Edition ¦ Eagrán ¦
+Results ¦ Torthaí ¦
+Clear ¦ Glan ¦
+Copy ¦ Cóipeáil ¦
+Online ¦ Ar líne ¦
+Sort ¦ Sórtáil ¦
+
+# Counts (PRONI's status line)
+{n} result ¦ {n} toradh ¦
+{n} result in reference {name} ¦ {n} toradh sa tagairt {name} ¦
+{n} results in reference {name} ¦ {n} toradh sa tagairt {name} ¦
+{n} record ¦ {n} taifead ¦
+{n} records ¦ {n} taifead ¦
+Type to search 1,538,177 PRONI catalogue records - or pick a starting letter. ¦ Clóscríobh chun 1,538,177 taifead de chatalóg PRONI a chuardach - nó roghnaigh litir tosaigh. ¦

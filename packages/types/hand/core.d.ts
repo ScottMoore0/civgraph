@@ -307,6 +307,12 @@ export interface LayerEntry extends LayersLayerAnswer {
   sourceLayer?: string;
   promoteId?: string;
   idProperty?: string;
+  /**
+   * The property whose value is a feature's id in the spatial index (config/spatial-index-sources.json
+   * idField), where that is not promoteId: a ward's WARD93_ID, shared by its parts, each with its own
+   * OBJECTID. A search result or link names the feature by it (28 Nov 2026).
+   */
+  spatialIdProperty?: string;
   labelProperty?: string | null;
   labelPropertyFallbacks?: string[];
   labelMinZoom?: number;

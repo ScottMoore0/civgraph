@@ -52,13 +52,54 @@ test('eleven more live layers are dated as at their snapshot (owner, 13 Nov 2026
   }
   assert.match(byId.get('roads-pothole-enquiries').dateNote, /1 Apr 2017 to 31 Mar 2018/);
   assert.match(byId.get('ni-mineral-prospecting-licences').dateNote, /published 30 Sep 2025/);
-  // Only these thirteen are dated this way.
+  // Only these thirteen, and the DfI financial-year files below, are dated this way.
   assert.deepEqual(maps.filter((m) => m.dateKind).map((m) => m.id).sort(), [
     'oda-map-00115-planning-application-boundaries-roscommon', 'roi-national-planning-applications', ...Object.keys(expected),
+    ...Object.keys(DFI_YEARS),
   ].sort());
   // The render record and the app's layer index carry the same date.
   for (const path of ['render/metadata/maps-test.json', 'render/metadata/maps-test-index.json']) {
     const layers = new Map(JSON.parse(readFileSync(path, 'utf8')).layers.map((l) => [l.id, l]));
     for (const [id, date] of Object.entries(expected)) assert.equal(layers.get(`${id}-vector`).date, date, `${path} ${id}`);
+  }
+});
+
+// DfI Roads' years run April to March (owner, 28 Nov 2026). Each pothole and surface-defect file is a
+// financial year, read from the data itself: every enquiry in the 2014 pothole file is dated
+// 1 Apr 2014 to 31 Mar 2015 (the full FlatGeobuf), every mapped defect in the 2008 surface-defect
+// file 1 Apr 2008 to 31 Mar 2009 (its chunks). Each is named and dated by its year, as at its end.
+const fy = (y) => `${y}/${String((y + 1) % 100).padStart(2, '0')}`;
+const DFI_YEARS = Object.fromEntries([
+  ...[2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021].map((y) => [`dfi-pothole-enquiries-${y}`, y]),
+  ...[2008, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021].map((y) => [`dfi-surface-defects-${y}`, y]),
+]);
+
+test('the DfI pothole and surface-defect maps are named and dated by their April-March year', () => {
+  const maps = JSON.parse(readFileSync('data/database/maps.json', 'utf8')).maps;
+  const byId = new Map(maps.map((m) => [m.id, m]));
+  const layers = new Map(JSON.parse(readFileSync('render/metadata/maps-test.json', 'utf8')).layers.map((l) => [l.id, l]));
+  const source = JSON.parse(readFileSync('data/catalogue/catalogue.source.json', 'utf8')).series;
+  const labels = Object.assign({}, ...source.filter((s) => s.labels).map((s) => s.labels));
+  for (const [id, y] of Object.entries(DFI_YEARS)) {
+    const m = byId.get(id);
+    assert.ok(m.name.endsWith(` ${fy(y)}`), `${id}: ${m.name}`);
+    assert.deepEqual([m.date, m.dateKind], [`${y + 1}-03-31`, 'as-at'], id);
+    assert.ok(m.dateNote.startsWith(`DfI Roads' ${fy(y)} file: `), `${id}: ${m.dateNote}`);
+    assert.match(m.dateNote, / recorded \d+ Apr (\d{4}) to \d+ Mar (\d{4})$/, id);
+    assert.deepEqual(m.dateNote.match(/(\d{4}) to \d+ Mar (\d{4})$/).slice(1).map(Number), [y, y + 1], id);
+    assert.ok(!(m.description || '').split(fy(y)).some((part) => part.includes(String(y))), `${id}: description names the calendar year`);
+    const layer = layers.get(`${id}-vector`);
+    assert.equal(layer.name, m.name, `${id}-vector name`);
+    assert.equal(layer.date, m.date, `${id}-vector date`);
+    assert.equal(labels[id], fy(y), `${id}: its edition chip`);
+  }
+  assert.match(byId.get('dfi-surface-defects-2012').dateNote, /recorded 2 Apr 2012 to 30 Mar 2013$/);
+  // The built catalogue: chips read the year, and a row spans its first April to its last March.
+  const built = JSON.parse(readFileSync('data/catalogue/catalogue.json', 'utf8'));
+  for (const [series, from, to] of [['roads-and-traffic-pothole-enquiries', 2014, 2022], ['roads-and-traffic-ni-road-surface-defects', 2008, 2022]]) {
+    const row = built.series.find((x) => x.id === series);
+    assert.deepEqual(row.years, [from, to], series);
+    for (const m of row.members) assert.equal(m.label, fy(DFI_YEARS[m.id]), m.id);
+    for (const m of row.members) assert.deepEqual(built.maps[m.id].years, [DFI_YEARS[m.id], DFI_YEARS[m.id] + 1], m.id);
   }
 });

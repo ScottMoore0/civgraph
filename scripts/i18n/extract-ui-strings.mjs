@@ -31,7 +31,9 @@ export const SURFACES = {
   pages: ['site/index.html', 'site/pages/about.html', 'site/pages/census-explorer.html', 'site/pages/status.html', 'site/pages/api.html', 'site/apps/index.html', 'site/maps/index.html', 'site/404.html', 'site/offline.html', 'site/assets/pages/js/06-fallback-shell.js', 'site/assets/pages/js/07-fallback-stats.js'],
   catalogue: ['packages/map/src/catalogue/index.js', 'packages/map/src/catalogue/view-maps.js', 'packages/map/src/catalogue/view-elections.js', 'packages/map/src/catalogue/view-books.js', 'packages/map/src/catalogue/search.js', 'packages/map/src/catalogue/menu.js', 'packages/map/src/catalogue/split.js', 'packages/map/src/catalogue/slider.js', 'packages/map/src/catalogue/edit.js', 'packages/map/src/catalogue/geocoder.js', 'packages/map/src/catalogue/util.js'],
   app: [...mapAppSourceFiles(), 'packages/map/app/boot.js', ...electionManagerSourceFiles(), 'packages/map/app/maplibre-main-adapter.js', 'packages/map/src/ui-controller.js', 'packages/map/src/entity-detail-data.mjs', 'packages/map/src/views/election-renderer.mjs', 'packages/core/src/election-view-model.mjs', 'packages/map/src/views/election-trend-chart.mjs', 'packages/map/src/election-trend-chart.mjs', 'packages/map/src/feature-loader.js'],
-  browse: ['site/browse/browse.js']
+  browse: ['site/browse/browse.js'],
+  // The two search apps, /proni and /qub, and the code they share (28 Nov 2026).
+  search: ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/index.html', 'site/apps/proni-search/app.js', 'functions/_proni-shell.js', 'site/apps/qub-catalogue/index.html', 'site/apps/qub-catalogue/app.js', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/config.js', 'packages/api/src/handlers/qub/page.js']
 };
 
 /**

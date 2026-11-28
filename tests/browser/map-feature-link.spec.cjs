@@ -10,7 +10,7 @@
  * Needs the app bundle (node scripts/build/app-bundle.mjs). See timeline-and-url-state.spec.cjs
  * for why the boot is awaited as it is (a hidden tab never boots).
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 const BOOT_TIMEOUT = 45000;
 const LINK = '/maps/#layers=pc-2023&featureMap=pc-2023&featureId=BELFAST+WEST&featureName=BELFAST+WEST&page=feature%3Apc-2023%3ABELFAST+WEST';

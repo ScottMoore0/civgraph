@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The catalogue in #catalogueFlatView is the rebuilt one (src/catalogue/, in production at /maps
 // since 2026-10-12): it marks the container rendered="next" once drawn. These specs waited for
