@@ -526,6 +526,8 @@ export interface EntityDetail {
   /** Where Wikidata says a date comes from (packages/core/src/life-dates.mjs). */
   bornCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
   diedCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
+  gender?: string | null;
+  genderSource?: string;
   firstYear?: string | number | null | undefined;
   lastYear?: string | number | null | undefined;
   stoodCount?: unknown;

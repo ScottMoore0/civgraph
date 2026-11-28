@@ -294,3 +294,16 @@ export function safeUrl(value) {
   if (/^https?:\/\//i.test(url) || (url.startsWith('/') && !url.startsWith('//'))) return url;
   return '';
 }
+
+/**
+ * The words a person page shows for a stored gender (person records hold M or F, as the official
+ * results code them, or a source's own value such as "non-binary"): "Female", "Male", or the value.
+ * @param {unknown} gender
+ * @returns {string}
+ */
+export function genderLabel(gender) {
+  const g = String(gender || '');
+  if (g === 'F') return 'Female';
+  if (g === 'M') return 'Male';
+  return g ? g.charAt(0).toUpperCase() + g.slice(1) : '';
+}

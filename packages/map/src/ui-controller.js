@@ -1,6 +1,7 @@
 import { compositeChildIds } from './map-relations.mjs';
 import { readStored, writeStored } from './storage-keys.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
+import { genderLabel } from '../../core/src/format.js';
 import { lifeDateNotes, lifeNoteHtml } from '../../core/src/life-dates.mjs';
 import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
 /**
@@ -9838,10 +9839,12 @@ class UIController {
             cardFactsHtml = `<dl class="catalogue-detail__facts catalogue-detail__facts--card">
                 ${(entry.parties?.length ?? 0) > 1 || !entry.latestParty ? fact((entry.parties?.length ?? 0) > 1 ? 'Parties' : 'Party', parties) : ''}
                 ${fact('Constituencies', constituencies ? `<ul class="catalogue-detail__inline-items" aria-label="Constituencies, those won in bold">${constituencies}</ul>` : '')}
+                ${fact('Gender', esc(genderLabel(entry.gender)))}
                 ${fact('Official records', profiles ? `<ul class="catalogue-detail__inline-items catalogue-detail__inline-items--links">${profiles}</ul>` : '')}
             </dl>`;
             footerHtml = `<footer class="catalogue-detail__footer">
                 ${lifeDateNotes(entry).map((note) => `<p class="catalogue-detail__note" data-life-source>${lifeNoteHtml(note)}</p>`).join('')}
+                ${entry.gender && entry.genderSource ? `<p class="catalogue-detail__note">Gender: ${esc(entry.genderSource)}.</p>` : ''}
                 <details class="catalogue-detail__technical">
                     <summary>Technical details</summary>
                     <dl class="catalogue-detail__facts catalogue-detail__facts--small">

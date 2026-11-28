@@ -4,7 +4,7 @@ import {
 // The packages' own escaping, slug and no-poll rules (packages/core, served at /pkg/ through
 // packages/served.json; the imports resolve to site/pkg/ in Node and tsc): Browse keeps no copy.
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { foldSearchText, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
+import { foldSearchText, genderLabel, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
@@ -2781,6 +2781,8 @@ function readerSummaryRows(type, item) {
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
       ['Born', formatDate(item['born'])],
       ['Died', formatDate(item['died'])],
+      // Only from a source, each cited below the record's tables (scripts/lib/person-gender.mjs).
+      ['Gender', genderLabel(item['gender']) || null],
       ['Years', yearSpan(item['firstYear'], item['lastYear'])],
       ['Parties', joinList(item['parties']?.slice(0, 5).map((/** @type {BrowseItem} */ party) => party['name']))],
       ['Elected to', joinList(personElectedBodies(item, slugify))],
@@ -4012,7 +4014,13 @@ function renderRelatedPanel(type, item) {
     // Where the dates of birth and death come from, whether or not the person has an official
     // record: a reference work's date (Boylan, Elliott & Flackes) is cited with its second sources.
     // "Date of birth: Dictionary of Irish Biography (via Wikidata)." (core's life-dates module).
-    + lifeDateNotes(item).map((note) => `<p class="browse-supporting-note">${lifeNoteHtml(note)}</p>`).join('');
+    + lifeDateNotes(item).map((note) => `<p class="browse-supporting-note">${lifeNoteHtml(note)}</p>`).join('')
+    // Where the gender comes from: each source, linked where it has a page.
+    + (normalizeArray(item['genderCitations']).length
+      ? `<p class="browse-supporting-note">Gender: ${normalizeArray(item['genderCitations']).map((/** @type {BrowseItem} */ c) => (c['url']
+        ? `<a href="${escapeAttr(c['url'])}" rel="noopener">${escapeHtml(c['label'] || c['url'])}</a>`
+        : escapeHtml(c['label'] || ''))).join('; ')}.</p>`
+      : '');
   }
   if (type === 'register-interests') return renderRegisterInterestRelated(item);
   if (type === 'maps') return renderMapVariants(item);

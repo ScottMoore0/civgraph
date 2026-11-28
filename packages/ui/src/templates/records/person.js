@@ -5,7 +5,7 @@
  * and the client show the same facts. Everything is in the HTML; nothing needs JavaScript.
  */
 import { html } from '@civgraph/core/html.js';
-import { dateText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
+import { dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { badges, citations, dataTable, facts, link, notice } from '../components/index.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { lifeDateNotes } from '@civgraph/core/life-dates.mjs';
@@ -45,6 +45,8 @@ import { citationItem } from './election.js';
  * @property {string} [died]
  * @property {string} [bornSource]
  * @property {string} [diedSource]
+ * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
+ * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
  * @property {import('@civgraph/core/life-dates.mjs').LifeDateCitation} [bornCitation]  the reference Wikidata gives for a Wikidata date
  * @property {import('@civgraph/core/life-dates.mjs').LifeDateCitation} [diedCitation]
  * @property {NamedCount[]} [parties]
@@ -137,6 +139,7 @@ function sourceItems(record) {
     if (works.length) for (const work of works) items.push({ label: `${work.title} (via Wikidata)`, url: work.url, note: what });
     else items.push({ label: note.text, url: note.citation?.importUrl || note.citation?.wikidata, note: what });
   }
+  for (const g of record.genderCitations || []) items.push({ label: g.label, url: g.url, licence: g.licence, note: 'gender' });
   return items;
 }
 
@@ -185,6 +188,7 @@ ${record.spanImplausible || record.reviewNote ? notice({ title: 'This record may
 ${facts([
     { label: 'Born', value: record.born ? dateText(record.born) : '' },
     { label: 'Died', value: record.died ? dateText(record.died) : '' },
+    { label: 'Gender', value: genderLabel(record.gender) },
     { label: 'Parties', value: counted(record.parties) },
     { label: 'Constituencies', value: counted(record.constituencies) },
     { label: 'Bodies', value: (record.bodies || []).join(', ') },
