@@ -22,7 +22,9 @@
           "full": { "type": "string", "minLength": 1, "description": "Its full name: the filter's list." },
           "short": { "type": "string", "minLength": 1, "description": "Its short name: a row's credit line and the filter's summary." },
           "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Its id in data/database/providers.json, the attribution registry." },
-          "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Other provider strings for the same body." }
+          "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "description": "Other provider strings for the same body." },
+          "jurisdiction": { "enum": ["NI", "IE"], "description": "A body of Northern Ireland (NI) or of the Republic of Ireland (IE), as the attribution registry has it: the filter's list shows a chip for it. None for bodies of the island, the United Kingdom or further afield, community projects and people." },
+          "filterName": { "type": "string", "minLength": 1, "description": "The name the filter's list shows beside the jurisdiction chip, where the full name states the jurisdiction again." }
         }
       }
     }

@@ -32,10 +32,17 @@ export function checkProviders(registry) {
 
 /**
  * The browser's slice: [id, full name, short name, the provider strings it stands for] for every
- * entry, in the registry's order.
+ * entry, in the registry's order, followed by its jurisdiction and the name the filter lists beside
+ * it ('' for none) when it has either.
  * @param {ProvidersRegistry} registry
- * @returns {{ providers: Array<[string, string, string, string[]]> }}
+ * @returns {{ providers: Array<[string, string, string, string[]] | [string, string, string, string[], string, string]> }}
  */
 export function browserProviders(registry) {
-  return { providers: registry.providers.map((p) => [p.id, p.full, p.short, [p.name, ...(p.aliases || [])]]) };
+  return {
+    providers: registry.providers.map((p) => {
+      /** @type {[string, string, string, string[]]} */
+      const entry = [p.id, p.full, p.short, [p.name, ...(p.aliases || [])]];
+      return p.jurisdiction || p.filterName ? [...entry, p.jurisdiction || '', p.filterName || ''] : entry;
+    }),
+  };
 }
