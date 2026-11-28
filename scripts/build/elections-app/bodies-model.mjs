@@ -130,6 +130,34 @@ export function isByElectionContest(el, c) {
   return c.notes.some((x) => x.label === 'Note' && BY_NOTE.test(String(x.text || '').trim()));
 }
 
+/**
+ * Each body's by-elections by the one classifier (isByElectionContest), for every page that counts
+ * them (review D3, 28 Nov 2026: the home page counted elections of the by-election kind, the
+ * tracker contests, so they disagreed): `byElections` the by-election contests (the tracker's
+ * by-election rows), `filedAsGeneral` the elections of another kind every contest of which is a
+ * by-election (a council's casual vacancies filed under the ordinary kind), which are not general
+ * elections either. Bodies in slug order.
+ * @param {readonly El[]} elections
+ * @returns {Record<string, { byElections: number, filedAsGeneral: number }>}
+ */
+export function byElectionCounts(elections) {
+  /** @type {Map<string, { byElections: number, keys: Map<string, boolean> }>} */
+  const by = new Map();
+  for (const el of elections) {
+    const b = by.get(el.body) || { byElections: 0, keys: new Map() };
+    let all = el.contests.length > 0;
+    for (const c of el.contests) {
+      if (isByElectionContest(el, c)) b.byElections += 1;
+      else all = false;
+    }
+    // An election split into several councils (units) is filed so only if every part is.
+    if (el.kind !== 'by-election') b.keys.set(el.key, (b.keys.get(el.key) ?? true) && all);
+    by.set(el.body, b);
+  }
+  return Object.fromEntries([...by.entries()].sort((x, y) => x[0].localeCompare(y[0]))
+    .map(([body, b]) => [body, { byElections: b.byElections, filedAsGeneral: [...b.keys.values()].filter(Boolean).length }]));
+}
+
 /** A contest's seat identities (Contest `keys`), its slug at least. @param {Contest} c */
 export const seatKeys = (c) => (c.keys && c.keys.length ? c.keys : [c.slug]);
 

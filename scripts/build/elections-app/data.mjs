@@ -36,7 +36,7 @@ import { recordPaths } from '@civgraph/config/node';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { bodiesTables } from './bodies.mjs';
 import {
-  EXTRACT_COLUMNS, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
+  EXTRACT_COLUMNS, bodyToolStats, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
   tallyContest, tallyElection, toCsv,
 } from './model.mjs';
 
@@ -58,10 +58,10 @@ const DB_FILE = path.resolve(REPO, opt('--db', recordPaths().RECORDS_DB) || '');
  */
 function walk(db, visit, filter = {}) {
   const elections = /** @type {any[]} */ (db.prepare(
-    'SELECT key, slug, body_slug, body, display_title, contest_type, kind, voting_system, contest_status, date, year, previous_key, placeholder FROM r_elections ORDER BY body_slug, date, key',
+    'SELECT key, slug, body_slug, body, display_title, contest_type, kind, voting_system, contest_status, date, year, previous_key, placeholder, layer_id FROM r_elections ORDER BY body_slug, date, key',
   ).all());
   const contestsOf = db.prepare('SELECT seq, name, slug, seats_total, electorate, quota, turnout_pct, meta FROM contests WHERE election_key = ? ORDER BY seq');
-  const candsOf = db.prepare('SELECT contest_seq, ord, person_id, name, party_label, first_prefs, final_votes, elected, excluded, status, gender, meta FROM candidacies WHERE election_key = ? ORDER BY contest_seq, ord');
+  const candsOf = db.prepare('SELECT contest_seq, ord, person_id, name, party_label, party_id, first_prefs, final_votes, elected, excluded, status, gender, meta FROM candidacies WHERE election_key = ? ORDER BY contest_seq, ord');
   const provOf = db.prepare('SELECT contest_seq, status FROM contest_provenance WHERE election_key = ?');
   for (const el of elections) {
     if (filter.bodies?.length && !filter.bodies.includes(el.body_slug)) continue;
@@ -173,6 +173,9 @@ export const PUBLISHABLE_COLUMNS = Object.freeze([
   'contest_seq', 'area', 'area_slug', 'candidate', 'person_id', 'party', 'party_slug', 'gender', 'incumbent',
   'outcome', 'unopposed',
   'votes', 'share', 'final_votes', 'transfers_received', 'seats', 'stages', 'electorate', 'turnout_pct', 'quota', 'valid_poll',
+  // 28 Nov 2026 (owner O3): the merged party's name from the records' party resolver, a field the
+  // records API serves for the same candidacy (candidacies.meta partyName); the label stays in party.
+  'party_name',
 ]);
 
 /** Values that must never be in an extract: a postcode (UK or Eircode), an email address, a phone number, a street address. */
@@ -186,7 +189,7 @@ export const PRIVATE_VALUE_PATTERNS = Object.freeze(/** @type {Array<[string, Re
 ]));
 
 /** The string columns scanned for private values (names, labels, titles; not slugs or numbers). */
-const SCANNED = ['election', 'body', 'area', 'candidate', 'party', 'kind', 'voting_system', 'outcome'];
+const SCANNED = ['election', 'body', 'area', 'candidate', 'party', 'party_name', 'kind', 'voting_system', 'outcome'];
 
 const sha256 = (/** @type {string | Buffer} */ b) => createHash('sha256').update(b).digest('hex');
 
@@ -196,19 +199,20 @@ const posix = (p) => p.replace(/\\/g, '/');
 /**
  * Every body's extract rows, in memory, from the records build (bodies in slug order).
  * @param {import('@civgraph/storage/node').SqliteHandle} db @param {string[]} [bodies]
- * @returns {Map<string, { name: string, rows: any[], elections: number }>}
+ * @returns {Map<string, { name: string, rows: any[], elections: number, layered: Set<string> }>}
  */
 function extractRows(db, bodies = []) {
   const lm = labelMap(db);
-  /** @type {Map<string, { name: string, rows: any[], elections: number }>} */
+  /** @type {Map<string, { name: string, rows: any[], elections: number, layered: Set<string> }>} */
   const byBody = new Map();
   /** @type {Map<string, Set<string>>} sitting members per body, for incumbency */
   const sitting = new Map();
   walk(db, (el, contests) => {
     if (el.contest_type && el.contest_type !== 'election') return; // referendums: no candidates to pivot
-    if (!byBody.has(el.body_slug)) byBody.set(el.body_slug, { name: el.body || el.body_slug, rows: [], elections: 0 });
+    if (!byBody.has(el.body_slug)) byBody.set(el.body_slug, { name: el.body || el.body_slug, rows: [], elections: 0, layered: new Set() });
     const b = /** @type {any} */ (byBody.get(el.body_slug));
     b.elections += 1;
+    if (el.layer_id && !el.placeholder) b.layered.add(el.key);
     const before = sitting.get(el.body_slug) || null;
     const all = [];
     for (const c of contests) {
@@ -265,12 +269,12 @@ function extracts(db, outDir, o) {
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  /** @type {Array<{ body: string, slug: string, elections: number, rows: number, file: string, sourceSha256: string }>} */
+  /** @type {Array<{ body: string, slug: string, elections: number, rows: number, tools: ReturnType<typeof bodyToolStats>, file: string, sourceSha256: string }>} */
   const index = [];
   for (const [slug, b] of byBody) {
     const { csv, sha } = csvOf(b.rows);
     writeFileSync(path.join(outDir, `${slug}.csv`), csv);
-    index.push({ body: b.name, slug, elections: b.elections, rows: b.rows.length, file: `${slug}.csv`, sourceSha256: sha });
+    index.push({ body: b.name, slug, elections: b.elections, rows: b.rows.length, tools: bodyToolStats(b.rows, b.layered), file: `${slug}.csv`, sourceSha256: sha });
   }
   const ext = o.parquet ? 'parquet' : 'csv';
   let writer = 'csv';
@@ -288,13 +292,19 @@ function extracts(db, outDir, o) {
   // The by-election tracker's and council control's tables (bodies.mjs), named by content too.
   const tables = tableFiles(db);
   for (const t of tables) writeFileSync(path.join(outDir, t.file), t.text);
+  const byElections = /** @type {{ bodies?: unknown } | undefined} */ (tables.find((t) => t.table === 'byelections')?.obj)?.bodies || {};
   const indexJson = `${JSON.stringify({
     schemaVersion: 1,
     note: 'Civgraph Elections pivot extracts: one file per body, one row per candidacy, built from the records build by scripts/build/elections-app/data.mjs --extracts.',
     columns: EXTRACT_COLUMNS,
     format: ext,
-    bodies: index.map(({ body, slug, elections, rows, file }) => ({ body, slug, elections, rows, file })),
+    // tools (28 Nov 2026, D1): what the swingometer, compare and map pickers read to list only the
+    // bodies they can show (model.mjs bodyToolStats; site/apps/elections/lib/body-list.js).
+    bodies: index.map(({ body, slug, elections, rows, tools, file }) => ({ body, slug, elections, rows, tools, file })),
     tables: Object.fromEntries(tables.map((t) => [t.table, t.file])),
+    // Each body's by-election counts (bodies-model.mjs byElectionCounts, review D3): the home page's
+    // by-elections column, from the tracker's own classifier.
+    byElections,
   }, null, 1)}\n`;
   writeFileSync(path.join(outDir, 'index.json'), indexJson);
   // No dates or paths: the same records build makes the same manifest, byte for byte.
@@ -326,7 +336,7 @@ function extracts(db, outDir, o) {
  * The tables of the by-election tracker and council control (bodies.mjs) as the files to write:
  * compact JSON, named by content. Throws when a table would publish a private-looking value.
  * @param {import('@civgraph/storage/node').SqliteHandle} db
- * @returns {Array<{ table: string, file: string, text: string, sha: string }>}
+ * @returns {Array<{ table: string, file: string, text: string, sha: string, obj: unknown }>}
  */
 function tableFiles(db) {
   const tables = bodiesTables(db);
@@ -335,7 +345,7 @@ function tableFiles(db) {
   return Object.entries(tables).map(([table, obj]) => {
     const text = `${JSON.stringify(obj)}\n`;
     const sha = sha256(text);
-    return { table, file: `${table}-${sha.slice(0, 12)}.json`, text, sha };
+    return { table, file: `${table}-${sha.slice(0, 12)}.json`, text, sha, obj };
   });
 }
 
