@@ -134,7 +134,7 @@ import { GroupedYearMethods } from '../src/election/grouped-year-methods.js';
 import { ElectionGroupMethods } from '../src/election/election-group-methods.js';
 import { addElectionGroups, groupsByMember, inGroupTimelineSeries, withoutGroupMembers } from '../src/election-groups.mjs';
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
-import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
+import { createFlag, createState, defineFlagFields, setHidden } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { partyStripGroup } from '../src/views/party-strip-view.mjs';
@@ -3863,10 +3863,11 @@ export class Test2ElectionManager {
    * @param {StvCandidate[]} [candidates]
    */
   countStages(result, candidates = /** @type {StvCandidate[]} */ (result.candidates || [])) {
-    const rawCountNumbers = result.countNumbers?.length
+    const sourceCountNumbers = result.countNumbers?.length
       ? result.countNumbers
       // The count numbers the candidates' rows carry.
       : /** @type {number[]} */ ([...new Set(candidates.flatMap((candidate) => (candidate.counts || []).map((count) => count['count'])))]).sort((a, b) => a - b);
+    const rawCountNumbers = sourceCountNumbers;
     const stvResult = isStvResult(result);
     const countEvents = !rawCountNumbers.length ? [] : stvResult
       ? inferCountTransferOutEvents(result, candidates, rawCountNumbers)
@@ -4935,7 +4936,7 @@ export class Test2ElectionManager {
     }
     this.hoverCardKind = HOVER_CARD.check('area');
     card.dataset['card'] = this.hoverCardKind;
-    card.hidden = false;
+    setHidden(card, false);
     this.positionHoverCard(anchor ? this.anchorPoint(anchor) : point);
   }
 
@@ -4961,7 +4962,7 @@ export class Test2ElectionManager {
     this.hoverCardKey = `seat:${seat.name || ''}:${result.constituency || ''}`;
     this.hoverCardKind = HOVER_CARD.check('seat');
     card.dataset['card'] = this.hoverCardKind;
-    card.hidden = false;
+    setHidden(card, false);
     this.positionHoverCard(this.anchorPoint(dot));
   }
 
@@ -4972,7 +4973,7 @@ export class Test2ElectionManager {
   hideHoverCard(kind) {
     if (kind && this.hoverCardKind !== kind) return;
     const card = document.getElementById('electionHoverCard');
-    if (card) card.hidden = true;
+    if (card) setHidden(card, true);
     this.hoverCardKind = HOVER_CARD.check('none');
     this.hoverCardKey = '';
   }
@@ -4987,7 +4988,7 @@ export class Test2ElectionManager {
       card.id = 'electionHoverCard';
       card.className = 'test2-hover-card';
       card.setAttribute('role', 'tooltip');
-      card.hidden = true;
+      setHidden(card, true);
       container.appendChild(card);
     }
     return card;

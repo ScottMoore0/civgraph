@@ -1268,19 +1268,6 @@ body.test2-election-pane-resizing * {
   text-underline-offset: 2px;
 }
 
-.test2-source-btn span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  font-style: italic;
-}
-
 .test2-election-panel {
   position: static;
   width: 100%;
@@ -1298,34 +1285,6 @@ body.test2-election-pane-resizing * {
   display: none;
 }
 
-.test2-election-panel__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--color-border, var(--raw-d8e0ea));
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-}
-
-.test2-election-panel__header h3 {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.2;
-}
-
-.test2-election-panel__header p,
-.test2-election-panel__eyebrow {
-  margin: 0;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
-  font-size: 12px;
-}
-
-.test2-election-panel__header button {
-  min-height: 32px;
-  padding: 4px 10px;
-}
-
 .test2-election-panel__mode {
   display: grid;
   gap: 4px;
@@ -1339,18 +1298,6 @@ body.test2-election-pane-resizing * {
   font-size: 12px;
   line-height: 1.45;
   color: var(--test2-muted, var(--raw-55606b));
-}
-
-.test2-election-panel__mode--inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.test2-election-panel__mode--inline select {
-  max-width: 150px;
 }
 
 .flat-election-entry--loading {
@@ -2266,16 +2213,6 @@ body.test2-election-pane-resizing * {
     background: var(--raw-92400e-a280);
     color: var(--raw-fed7aa);
   }
-}
-
-.test2-party-swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-  border: 1px solid var(--raw-0f172a-a250);
-  border-radius: 999px;
-  vertical-align: -1px;
 }
 
 .test2-election-panel__mode select {
@@ -4831,16 +4768,9 @@ body.test2-party-strip-open {
     padding: 3px 8px;
   }
 
-  /* The heading's words are in the list's label; the chips need the width. */
-  .test2-party-strip__heading > span:not(.test2-party-strip__dots):not(.visually-hidden) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
+  /* The chips need the width: the heading's words stay as the list's name (aria-labelledby reads
+     hidden text), the download keeps its icon. */
+  .test2-party-strip__heading > span:not(.test2-party-strip__dots):not(.visually-hidden),
   .test2-party-strip__export-text {
     display: none;
   }
@@ -4848,7 +4778,7 @@ body.test2-party-strip-open {
 
 /* The election hover cards: a constituency's summary under the pointer, a seat's beside its dot
    (packages/map/src/views/election-hover-card.mjs; owner-approved 28 Nov 2026). Over the map, never
-   taking the pointer; placed by translate so moving it does not lay out the page. */
+   taking the pointer; placed by translate so moving it does not lay out the page. None on touch. */
 .test2-hover-card {
   position: absolute;
   top: 0;
@@ -4868,51 +4798,48 @@ body.test2-party-strip-open {
   pointer-events: none;
 }
 
-.test2-hover-card[hidden] {
-  display: none;
-}
-
-.test2-hover-card p {
+.test2-hover-card p,
+.test2-hover-card ul,
+.test2-hover-card dl,
+.test2-hover-card dd {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.test2-hover-card__title {
+.test2-hover-card__title,
+.test2-hover-card__winners li {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
+}
+
+.test2-hover-card__title {
   font-size: 13.5px;
+  font-weight: 700;
 }
 
 .test2-hover-card__sub,
 .test2-hover-card__label,
-.test2-hover-card__hint {
+.test2-hover-card__hint,
+.test2-hover-card__party,
+.test2-hover-card dt {
   color: var(--text-muted);
   font-size: var(--text-xs);
   font-weight: 400;
 }
 
-.test2-hover-card__label {
-  margin-top: 6px !important;
+.test2-hover-card .test2-hover-card__label,
+.test2-hover-card .test2-hover-card__hint,
+.test2-hover-card .test2-hover-card__elected,
+.test2-hover-card .test2-hover-card__facts {
+  margin-top: 6px;
+}
+
+.test2-hover-card__label,
+.test2-hover-card__elected,
+.test2-hover-card dd {
   font-weight: 600;
-}
-
-.test2-hover-card__hint {
-  margin-top: 6px !important;
-}
-
-.test2-hover-card__winners,
-.test2-hover-card__shares {
-  margin: 2px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.test2-hover-card__winners li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 0;
 }
 
 .test2-hover-card__swatch {
@@ -4923,34 +4850,19 @@ body.test2-party-strip-open {
   box-shadow: inset 0 0 0 1px var(--border-input);
 }
 
-.test2-hover-card__party {
-  color: var(--text-muted);
-}
-
 .test2-hover-card abbr {
   text-decoration: none;
 }
 
-.test2-hover-card__facts {
+.test2-hover-card__facts,
+.test2-hover-card__facts div {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 12px;
-  margin: 6px 0 0;
 }
 
 .test2-hover-card__facts div {
-  display: flex;
   gap: 4px;
-}
-
-.test2-hover-card__facts dt {
-  color: var(--text-muted);
-}
-
-.test2-hover-card__facts dd {
-  margin: 0;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 .test2-hover-card__shares li {
@@ -4972,14 +4884,10 @@ body.test2-party-strip-open {
   height: 100%;
 }
 
-.test2-hover-card__share {
+.test2-hover-card__share,
+.test2-hover-card dd {
   text-align: right;
   font-variant-numeric: tabular-nums;
-}
-
-.test2-hover-card__elected {
-  margin-top: 6px !important;
-  font-weight: 600;
 }
 
 @media (hover: none), (pointer: coarse) {
