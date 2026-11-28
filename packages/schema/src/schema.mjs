@@ -511,6 +511,46 @@ export const TABLES = [
     name: 'document_parts', group: 'maps', hashed: true, pk: ['name', 'part'], order: 'name, part', since: 3,
     columns: [c('name', T, true), c('part', I, true), c('body', T, true), ...HASH],
   },
+
+  // ---------------------------------------------------------------- browse search and lists
+  // Browse phase 1 (owner-approved 28 Nov 2026; packages/loader/src/ingest-browse-lists.mjs). Built
+  // from the cards the ingests above wrote, so they say what the record pages say.
+  {
+    // One row a Browse record of any type: what /_api/find answers. `search` is the folded label
+    // and aliases, `detail` a short line of facts (years, body, party), `boost` how prominent the
+    // record is (contests won and stood, candidacies, holders), used after the label's own match.
+    name: 'browse_search', group: 'browse-lists', hashed: true, pk: ['doc_id'], order: 'ord', since: 7,
+    stableOrder: { sort: ['ord'], identity: 'key' },
+    columns: [
+      c('doc_id', T, true), c('type', T, true), c('slug', T, true), c('label', T, true), c('label_norm', T, true),
+      c('detail'), c('year_from', I), c('year_to', I), c('boost', I, true), c('ord', I, true), ...HASH,
+    ],
+    indexes: [['browse_search_ord', ['ord']]],
+  },
+  {
+    // The words of each browse_search row (its label and aliases, folded, without the commonest
+    // short words), one row a word: /_api/find looks a word up by prefix here (term >= ? AND
+    // term < ?) and reads only the records that have it, never the whole table. An index table
+    // rather than FTS5: the delta, verify and D1 export handle ordinary tables only.
+    name: 'browse_search_terms', group: 'browse-lists', hashed: true, pk: ['term', 'doc_id'], order: 'term, doc_id', since: 7,
+    parents: ['browse_search'],
+    columns: [c('term', T, true), c('doc_id', T, true), ...HASH],
+  },
+  {
+    // The Elections and Maps lists, a row an entry, with the columns their filters, facets and
+    // sorts read: /_api/lists pages them (the Elections list was a 6 MB download). `card` is the
+    // row as the list shows it. `grouping` is the election's group of bodies or the map's shelf,
+    // `scope` where it applies (Northern Ireland, Republic of Ireland, Ireland), `entry` an
+    // election or one of its results, a map or a statistic.
+    name: 'browse_list_rows', group: 'browse-lists', hashed: true, pk: ['row_id'], order: 'type, ord', since: 7,
+    stableOrder: { sort: ['ord'], group: ['type'], identity: 'key' },
+    columns: [
+      c('row_id', T, true), c('type', T, true), c('slug', T, true), c('title', T, true), c('search_norm', T, true),
+      c('entry', T, true), c('kind'), c('body'), c('body_slug'), c('grouping'), c('scope'), c('provider'),
+      c('date'), c('year_from', I), c('year_to', I), c('ord', I, true), c('card', T, true), ...HASH,
+    ],
+    indexes: [['browse_list_rows_type_ord', ['type', 'ord']], ['browse_list_rows_type_date', ['type', 'date']], ['browse_list_rows_type_title', ['type', 'title']]],
+  },
 ];
 
 /** @type {Record<string, TableSpec>} */

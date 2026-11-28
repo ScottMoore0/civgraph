@@ -19,8 +19,10 @@
 import * as catalogue from '../handlers/catalogue/index.js';
 import * as dataIndex from '../handlers/data-index/index.js';
 import * as elections from '../handlers/elections/index.js';
+import * as find from '../handlers/find/index.js';
 import * as graph from '../handlers/graph/index.js';
 import * as layers from '../handlers/layers/[[path]].js';
+import * as lists from '../handlers/lists/index.js';
 import * as parties from '../handlers/parties/index.js';
 import * as persons from '../handlers/persons/index.js';
 import * as proniCount from '../handlers/proni/count.js';
@@ -75,18 +77,22 @@ export const ROUTES = Object.freeze({
   elections: route(elections, '/_api/elections', 'Elections, contests, candidates and counts',
     ['body', 'key', 'slug', 'constituency', 'constituencyName', 'contest', 'format', 'lite', 'view', 'decade', 'q', 'limit', 'offset', 'person']),
   persons: route(persons, '/_api/persons', 'People: search, list and one record with candidacies and votes',
-    ['slug', 'q', 'limit', 'offset', 'facets', 'view', 'body', 'decade', 'elected', 'party', 'sort']),
+    ['slug', 'q', 'limit', 'offset', 'facets', 'view', 'body', 'decade', 'elected', 'party', 'sort', 'format']),
   parties: route(parties, '/_api/parties', 'Parties: the list, one party, its profile, its members, ballot-label folds',
     ['slug', 'view', 'limit', 'offset']),
   sources: route(sources, '/_api/sources', 'Catalogued sources and their citations',
-    ['slug', 'q', 'limit', 'offset', 'provider', 'category', 'publicationStatus', 'view', 'sort']),
+    ['slug', 'q', 'limit', 'offset', 'provider', 'category', 'publicationStatus', 'view', 'sort', 'format']),
   'register-interests': route(registerInterests, '/_api/register-interests', 'Registers of members\' interests',
-    ['slug', 'q', 'limit', 'offset', 'memberName', 'electedBody', 'category', 'view', 'sort']),
+    ['slug', 'q', 'limit', 'offset', 'memberName', 'electedBody', 'category', 'view', 'sort', 'format']),
   votes: route(votes, '/_api/votes', 'Parliamentary divisions and how members voted',
     ['view', 'division', 'shard', 'person', 'party', 'body', 'term', 'year', 'limit', 'offset']),
   graph: route(graph, '/_api/graph', 'The semantic graph: entities and statements',
     ['entity', 'browse', 'slug', 'q', 'limit', 'offset', 'related', 'view']),
   stats: route(stats, '/_api/stats', 'Headline counts of the records'),
+  find: route(find, '/_api/find', 'Browse search: every record type at once, by label and aliases, with counts by type',
+    ['q', 'type', 'view', 'limit', 'offset']),
+  lists: route(lists, '/_api/lists', 'Browse\'s Elections and Maps lists: a page, filtered, faceted and sorted, or the whole list as CSV',
+    ['type', 'q', 'scope', 'group', 'body', 'category', 'kind', 'provider', 'show', 'from', 'to', 'sort', 'dir', 'limit', 'offset', 'facets', 'format']),
   catalogue: route(catalogue, '/_api/catalogue', 'The map catalogue',
     ['id', 'slug', 'category', 'visible', 'view']),
   layers: route(layers, '/_api/layers', 'Map layers: the full metadata, the startup index, each layer record and its duplicate-id sidecar',

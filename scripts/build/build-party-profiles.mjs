@@ -83,7 +83,7 @@ const NOTABLE_LIMIT = 15;
  */
 /** @typedef {{ matches?: Record<string, WdMatch>, retrieved?: string }} WikidataFile */
 /** A candidacy of a person shard. @typedef {{ key?: string, party?: string, elected?: unknown, firstPrefs?: unknown, constituency?: string, year?: unknown, date?: string }} PersonElection */
-/** A person of a person shard. @typedef {{ id: string | number, slug: string, name?: string, title?: string, elections?: PersonElection[] }} PersonItem */
+/** A person of a person shard. @typedef {{ id: string | number, slug: string, name?: string, title?: string, wikidata?: string, elections?: PersonElection[] }} PersonItem */
 /** A party-internal body of the elections index. @typedef {{ slug: string, name: string, bodyType?: string, partyId?: string, dates?: { date: string }[] }} IndexBody */
 /**
  * A party ballot's bundle, the fields read.
@@ -109,7 +109,7 @@ const readJson = (rel, fallback) => {
   return existsSync(full) ? JSON.parse(readFileSync(full, 'utf8')) : fallback;
 };
 const normalizeName = (/** @type {unknown} */ value) => String(value || '').replace(/\s+/g, ' ').trim()
-  .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  .normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 /**
  * @template {object} T
  * @param {T} object
@@ -184,6 +184,15 @@ function main() {
     /** @type {string[]} */ (registryIdsBySlug.get(s)).push(e.id);
   }
   const personById = new Map(persons.map((p) => [String(p.id), p]));
+  // A Wikidata leader is linked to the Civgraph person of the same Q-id, when exactly one person
+  // record carries it (Browse review C10: the leaders linked only to wikidata.org).
+  /** @type {Map<string, string | null>} */
+  const personSlugByQid = new Map();
+  for (const p of persons) {
+    const qid = typeof p.wikidata === 'string' ? p.wikidata : '';
+    if (!qid) continue;
+    personSlugByQid.set(qid, personSlugByQid.has(qid) ? null : String(p.slug));
+  }
   const personRef = (/** @type {unknown} */ id) => {
     const p = personById.get(String(id));
     return p ? { personSlug: p.slug, name: p.name || p.title } : { name: `person ${id}` };
@@ -466,7 +475,8 @@ function main() {
       });
     })).sort((a, b) => String(a.date).localeCompare(String(b.date)));
     const leaders = (wd?.leaders || []).map((leader) => compact({
-      name: leader.name, qid: leader.qid, start: leader.start?.date, end: leader.end?.date, office: leader.officeLabel, officeQid: leader.office
+      name: leader.name, qid: leader.qid, personSlug: (leader.qid && personSlugByQid.get(leader.qid)) || undefined,
+      start: leader.start?.date, end: leader.end?.date, office: leader.officeLabel, officeQid: leader.office
     }));
     const notable = [...(members.get(slug)?.values() || [])]
       .filter((member) => member.elected > 0)

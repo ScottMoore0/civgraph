@@ -717,6 +717,53 @@ export interface DocumentPartsRow {
   row_hash_n: number;
 }
 
+/** Table `browse_search` (group browse-lists; primary key doc_id; ordered by ord). */
+export interface BrowseSearchRow {
+  doc_id: string;
+  type: string;
+  slug: string;
+  label: string;
+  label_norm: string;
+  detail: string | null;
+  year_from: number | null;
+  year_to: number | null;
+  boost: number;
+  ord: number;
+  row_hash: string;
+  row_hash_n: number;
+}
+
+/** Table `browse_search_terms` (group browse-lists; primary key term, doc_id; ordered by term, doc_id). */
+export interface BrowseSearchTermsRow {
+  term: string;
+  doc_id: string;
+  row_hash: string;
+  row_hash_n: number;
+}
+
+/** Table `browse_list_rows` (group browse-lists; primary key row_id; ordered by type, ord). */
+export interface BrowseListRowsRow {
+  row_id: string;
+  type: string;
+  slug: string;
+  title: string;
+  search_norm: string;
+  entry: string;
+  kind: string | null;
+  body: string | null;
+  body_slug: string | null;
+  grouping: string | null;
+  scope: string | null;
+  provider: string | null;
+  date: string | null;
+  year_from: number | null;
+  year_to: number | null;
+  ord: number;
+  card: string;
+  row_hash: string;
+  row_hash_n: number;
+}
+
 export interface Tables {
   dataset: DatasetRow;
   documents: DocumentsRow;
@@ -775,6 +822,9 @@ export interface Tables {
   map_cards: MapCardsRow;
   feature_groups: FeatureGroupsRow;
   document_parts: DocumentPartsRow;
+  browse_search: BrowseSearchRow;
+  browse_search_terms: BrowseSearchTermsRow;
+  browse_list_rows: BrowseListRowsRow;
 }
 
 export type TableName = keyof Tables;

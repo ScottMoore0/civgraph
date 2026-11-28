@@ -75,6 +75,12 @@ export const BALLOT_LABELS = defineToggle('browse ballot labels', ['hidden', 'sh
  */
 export const CONTRIBUTOR_EDITOR = defineToggle('browse inline contributor editor', ['hidden', 'shown']);
 
+/**
+ * UI-L. The sidebar box's typeahead (#browseSuggest, Browse review phase 1, 28 Nov 2026): open with
+ * suggestions, or closed; its `hidden` attribute and the box's aria-expanded follow this.
+ */
+export const SUGGESTIONS = defineToggle('browse typeahead', ['closed', 'open']);
+
 /** UI-L. Party labels as printed on historical ballot papers (kept in localStorage when it can be). */
 export const PRINTED_LABELS = defineToggle('browse printed labels', ['hidden', 'shown']);
 

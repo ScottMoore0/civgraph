@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:find",
+  "title": "/api/v1/find",
+  "description": "Browse search: every record type at once, by label and aliases, with counts by type. The answer of /_api/find, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/find",
+    "parameters": [
+      "q",
+      "type",
+      "view",
+      "limit",
+      "offset"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "suggest",
+      "when": {
+        "view": "suggest"
+      },
+      "summary": "Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type"
+    },
+    {
+      "name": "results",
+      "when": {},
+      "summary": "Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type"
+    }
+  ],
+  "anyOf": [
+    {
+      "$ref": "#/$defs/suggest"
+    },
+    {
+      "$ref": "#/$defs/results"
+    }
+  ],
+  "$defs": {
+    "suggest": {
+      "description": "Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type",
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "limit": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "detail": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "yearFrom": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "yearTo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "slug",
+              "label",
+              "detail",
+              "yearFrom",
+              "yearTo"
+            ]
+          }
+        }
+      },
+      "required": [
+        "q",
+        "total",
+        "counts",
+        "limit",
+        "offset",
+        "items"
+      ]
+    },
+    "results": {
+      "description": "Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type",
+      "type": "object",
+      "properties": {
+        "q": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limit": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "detail": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "yearFrom": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "yearTo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "slug",
+              "label",
+              "detail",
+              "yearFrom",
+              "yearTo"
+            ]
+          }
+        }
+      },
+      "required": [
+        "q",
+        "total",
+        "counts",
+        "type",
+        "limit",
+        "offset",
+        "items"
+      ]
+    },
+    "error": {
+      "description": "The JSON error answer (4xx, 5xx)",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}

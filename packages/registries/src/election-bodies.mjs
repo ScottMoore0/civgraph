@@ -229,3 +229,27 @@ export const JURISDICTION_LABELS = Object.freeze({ ireland: 'Republic of Ireland
 export function jurisdictionLabel(body) {
   return body ? JURISDICTION_LABELS[body.jurisdiction] || null : null;
 }
+
+/** The day partition took effect (3 May 1921): an election before it was held across the island. */
+export const PARTITION_DATE = '1921-05-03';
+
+/**
+ * Where an election was held, as the catalogue and Browse name it ('Northern Ireland', 'Republic
+ * of Ireland' or 'Ireland'): the island before partition for the Dáil's first election, the
+ * Westminster elections and the pre-partition local rounds; else the jurisdiction the registry
+ * gives the body; else the Republic for the Irish state's bodies ("ireland-..."), and Northern
+ * Ireland for the rest (Westminster's Northern Ireland seats, Stormont, the Assembly, the
+ * councils). The Browse elections list filters by it (Browse review E3); it follows the rule
+ * scripts/build/catalogue/build-catalogue.mjs applies to the catalogue's rows.
+ * @param {ElectionBodiesRegistry} registry
+ * @param {unknown} bodySlug
+ * @param {unknown} date
+ * @returns {string}
+ */
+export function electionScope(registry, bodySlug, date) {
+  const slug = String(bodySlug ?? '');
+  const day = String(date ?? '').slice(0, 10);
+  if (slug === 'irish-local-elections') return 'Ireland';
+  if (day && day < PARTITION_DATE && (slug === 'dail-eireann' || slug === 'house-of-commons-of-the-united-kingdom')) return 'Ireland';
+  return jurisdictionLabel(electionBody(registry, slug)) || (slug.startsWith('ireland-') ? 'Republic of Ireland' : 'Northern Ireland');
+}

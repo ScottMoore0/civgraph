@@ -167,7 +167,7 @@ test('Browse contest, election and person pages show a Sources panel of the orig
   assert.equal(await browse('renderOriginalSourcesPanel')('persons', { id: '999' }), '');
 });
 
-test('Browse facts: the original source first and linked, Civgraph\'s index only as "compiled in"', () => {
+test('Browse facts: the original source linked, Civgraph\'s own index never given as a source', () => {
   const html = browse('renderGraphStatement')({
     propertyLabel: 'date', valueText: '1946-09-18',
     references: [
@@ -175,14 +175,16 @@ test('Browse facts: the original source first and linked, Civgraph\'s index only
       { sourceTitle: GAZETTE.title, sourceKind: 'official', sourceUrl: GAZETTE.url },
     ],
   });
-  const gazette = html.indexOf('Belfast Gazette');
-  const compiled = html.indexOf('Compiled in Civgraph Browse election index');
-  assert.ok(gazette > 0 && compiled > gazette, html);
+  // The index is where the fact was compiled, never where it came from: it is not listed
+  // (Browse review D1, 28 Nov 2026: a circular reference on most candidatures).
+  assert.ok(html.indexOf('Belfast Gazette') > 0, html);
+  assert.doesNotMatch(html, /Compiled in Civgraph/);
   assert.match(html, /<a href="https:\/\/www\.thegazette\.co\.uk\/Belfast\/issue\/1404\/page\/300"/);
-  assert.doesNotMatch(html, /original sources under Sources/);
+  assert.doesNotMatch(html, /see the Sources panel/);
   // Data built before the provenance reached the graph: the index alone points to the Sources panel.
   const alone = browse('renderGraphStatement')({ propertyLabel: 'date', valueText: '1946', references: [{ sourceId: 'cg:source:civgraph-browse-person-index', sourceTitle: 'Civgraph Browse person index', sourceKind: 'generated-browse-index' }] });
-  assert.match(alone, /Compiled in Civgraph Browse person index; original sources under Sources/);
+  assert.match(alone, /Sources: see the Sources panel/);
+  assert.doesNotMatch(alone, /Civgraph Browse person index/);
   // A citation URL is data: anything but http(s) is not linked.
   const bad = browse('renderGraphStatement')({ propertyLabel: 'x', valueText: 'y', references: [{ sourceTitle: 'Bad', sourceUrl: 'javascript:alert(1)' }] });
   assert.doesNotMatch(bad, /href=/);

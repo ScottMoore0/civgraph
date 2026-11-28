@@ -1794,6 +1794,12 @@
       ]
     },
     "variants": {
+      "csv": {
+        "when": {
+          "format": "csv"
+        },
+        "contentType": "text/csv"
+      },
       "facets": {
         "when": {
           "facets": "1"
@@ -2718,6 +2724,12 @@
       ]
     },
     "variants": {
+      "csv": {
+        "when": {
+          "format": "csv"
+        },
+        "contentType": "text/csv"
+      },
       "detail": {
         "when": {
           "slug": "*",
@@ -2893,6 +2905,12 @@
       ]
     },
     "variants": {
+      "csv": {
+        "when": {
+          "format": "csv"
+        },
+        "contentType": "text/csv"
+      },
       "record": {
         "when": {
           "slug": "*"
@@ -4155,6 +4173,320 @@
             "geometryType",
             "minzoom",
             "maxzoom"
+          ]
+        }
+      }
+    }
+  },
+  "find": {
+    "errors": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "variants": {
+      "suggest": {
+        "when": {
+          "view": "suggest"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            },
+            "total": {
+              "type": "number"
+            },
+            "counts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "limit": {
+              "type": "number"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "yearFrom": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "yearTo": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "slug",
+                  "label",
+                  "detail",
+                  "yearFrom",
+                  "yearTo"
+                ]
+              }
+            }
+          },
+          "required": [
+            "q",
+            "total",
+            "counts",
+            "limit",
+            "offset",
+            "items"
+          ]
+        }
+      },
+      "results": {
+        "when": {},
+        "schema": {
+          "type": "object",
+          "properties": {
+            "q": {
+              "type": "string"
+            },
+            "total": {
+              "type": "number"
+            },
+            "counts": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "number"
+              }
+            },
+            "type": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "limit": {
+              "type": "number"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "detail": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "yearFrom": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "yearTo": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "type",
+                  "slug",
+                  "label",
+                  "detail",
+                  "yearFrom",
+                  "yearTo"
+                ]
+              }
+            }
+          },
+          "required": [
+            "q",
+            "total",
+            "counts",
+            "type",
+            "limit",
+            "offset",
+            "items"
+          ]
+        }
+      }
+    }
+  },
+  "lists": {
+    "errors": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    },
+    "variants": {
+      "csv": {
+        "when": {
+          "format": "csv"
+        },
+        "contentType": "text/csv"
+      },
+      "page": {
+        "when": {
+          "type": "*"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string"
+            },
+            "total": {
+              "type": "number"
+            },
+            "limit": {
+              "type": "number"
+            },
+            "offset": {
+              "type": "number"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "slug",
+                  "title"
+                ]
+              }
+            },
+            "applied": {
+              "type": "object",
+              "properties": {
+                "filters": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "sort": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "filters",
+                "sort"
+              ]
+            },
+            "facets": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label",
+                    "count"
+                  ]
+                }
+              }
+            },
+            "years": {
+              "type": "object",
+              "properties": {
+                "min": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "max": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "min",
+                "max"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "total",
+            "limit",
+            "offset",
+            "items",
+            "applied"
           ]
         }
       }

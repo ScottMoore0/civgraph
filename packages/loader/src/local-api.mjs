@@ -28,7 +28,7 @@ import { toD1 } from '@civgraph/storage/store.js';
 import { openSqlite } from '@civgraph/storage/node';
 
 /** The /_api/ routes whose Functions read only the records database (binding ELECTIONS_DB). */
-export const RECORD_API_ROUTES = ['elections', 'graph', 'parties', 'persons', 'register-interests', 'sources', 'stats', 'votes'];
+export const RECORD_API_ROUTES = ['elections', 'find', 'graph', 'lists', 'parties', 'persons', 'register-interests', 'sources', 'stats', 'votes'];
 const ROUTE = new RegExp(`^/_api/(${RECORD_API_ROUTES.join('|')})/?$`);
 
 /**

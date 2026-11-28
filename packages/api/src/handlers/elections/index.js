@@ -43,7 +43,7 @@
 import { reportError } from '../_error.js';
 import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import {
-  bundleObject, cachedJson, documentBody, electionAggregates, isMarker, parseJson, withoutMarkers,
+  bundleObject, cachedJson, documentBody, electionAggregates, HEAVY_ANSWER, isMarker, parseJson, withoutMarkers,
 } from '../_records.js';
 import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
@@ -94,7 +94,22 @@ function contestRow(row) {
 export async function onRequestGet(context) {
   const moved = retiredSlugRedirect(new URL(context.request.url));
   if (moved) return moved;
-  return cachedJson(context, CACHE_VERSION, () => handle(context));
+  return cachedJson(context, CACHE_VERSION, () => handle(context), heavyAnswer(new URL(context.request.url)) ? HEAVY_ANSWER : {});
+}
+
+/**
+ * Whether a request assembles a whole list (the elections list without a limit, the manifest, the
+ * area index): megabytes of rows parsed and written again. Before 28 Nov 2026 these were rebuilt
+ * with no gate and a five-minute edge life, so a burst of them (Browse's search fanned out to every
+ * section at once) piled whole-list reads onto D1 and the isolate, and some answered 500 (Browse
+ * review B1/G4). Now they go through the isolate's gate and keep their edge copy for the dataset's
+ * life, as the old /data/browse file routes do.
+ * @param {URL} url
+ */
+export function heavyAnswer(url) {
+  const view = url.searchParams.get('view') || '';
+  if (view === 'list') return !url.searchParams.get('limit') && !url.searchParams.has('format');
+  return view === 'manifest' || view === 'area-index';
 }
 
 /**
@@ -136,7 +151,7 @@ export function retiredSlugRedirect(url) {
 function foldName(value) {
   return String(value || '')
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, ' ')

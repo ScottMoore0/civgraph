@@ -23,7 +23,7 @@
  * with the other filters, the search and the sort as before. A database without that table
  * (a deployment ahead of its records load) gets the old json_each filter, with the same people.
  */
-import { browseIndexHandler } from '../_browse-index.js';
+import { browseIndexHandler, listNames } from '../_browse-index.js';
 import { parseJson } from '../_records.js';
 import { PERSONS } from '../../queries/cards.js';
 
@@ -59,6 +59,14 @@ export const onRequestGet = browseIndexHandler({
   version: 'persons-6',
   facets: true,
   views: { candidacies, votes },
+  csv: [
+    ['Name', (r) => r['name'] || r['title']],
+    ['First year', (r) => r['firstYear']],
+    ['Last year', (r) => r['lastYear']],
+    ['Parties', (r) => listNames(r['parties'])],
+    ['Contests', (r) => /** @type {{ stood?: unknown } | undefined} */ (r['totals'])?.stood],
+    ['Elected', (r) => /** @type {{ elected?: unknown } | undefined} */ (r['totals'])?.elected],
+  ],
   filters: {
     elected: 'elected',
   },

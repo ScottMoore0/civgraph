@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:lists",
+  "title": "/api/v1/lists",
+  "description": "Browse's Elections and Maps lists: a page, filtered, faceted and sorted, or the whole list as CSV. The answer of /_api/lists, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/lists",
+    "parameters": [
+      "type",
+      "q",
+      "scope",
+      "group",
+      "body",
+      "category",
+      "kind",
+      "provider",
+      "show",
+      "from",
+      "to",
+      "sort",
+      "dir",
+      "limit",
+      "offset",
+      "facets",
+      "format"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "csv",
+      "when": {
+        "format": "csv"
+      },
+      "summary": "The filtered Elections or Maps list as CSV (at most 30,000 rows)",
+      "contentType": "text/csv"
+    },
+    {
+      "name": "page",
+      "when": {
+        "type": "*"
+      },
+      "summary": "A page of the Elections or Maps list, searched (q), filtered (scope, group, body or category, kind, provider, show, from, to) and sorted; facets=1 adds each filter's options counted under the other filters, and the years"
+    }
+  ],
+  "anyOf": [
+    {
+      "$ref": "#/$defs/page"
+    }
+  ],
+  "$defs": {
+    "page": {
+      "description": "A page of the Elections or Maps list, searched (q), filtered (scope, group, body or category, kind, provider, show, from, to) and sorted; facets=1 adds each filter's options counted under the other filters, and the years",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "total": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "offset": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "slug",
+              "title"
+            ]
+          }
+        },
+        "applied": {
+          "type": "object",
+          "properties": {
+            "filters": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "sort": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "filters",
+            "sort"
+          ]
+        },
+        "facets": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "value",
+                "label",
+                "count"
+              ]
+            }
+          }
+        },
+        "years": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "min",
+            "max"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "total",
+        "limit",
+        "offset",
+        "items",
+        "applied"
+      ]
+    },
+    "error": {
+      "description": "The JSON error answer (4xx, 5xx)",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}

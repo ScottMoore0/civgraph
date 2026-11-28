@@ -473,6 +473,9 @@ export interface ElectionsErrorAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/persons (format=csv): The filtered, sorted list of people as CSV (at most 5,000 rows), each row with its address */
+export type PersonsCsvAnswer = unknown;
+
 /** GET /api/v1/persons (facets=1): The People filter options */
 export interface PersonsFacetsAnswer {
   facets: {
@@ -744,6 +747,9 @@ export interface PartiesErrorAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/sources (format=csv): The filtered, sorted list of sources as CSV (at most 5,000 rows), each row with its address */
+export type SourcesCsvAnswer = unknown;
+
 /** GET /api/v1/sources (slug=<given> view=detail): One source's full record */
 export interface SourcesDetailAnswer {
   schemaVersion: number;
@@ -801,6 +807,9 @@ export interface SourcesErrorAnswer {
   error: string;
   [key: string]: unknown;
 }
+
+/** GET /api/v1/register-interests (format=csv): The filtered, sorted list of register entries as CSV (at most 5,000 rows), each row with its address */
+export type RegisterInterestsCsvAnswer = unknown;
 
 /** GET /api/v1/register-interests (slug=<given>): One register entry */
 export interface RegisterInterestsRecordAnswer {
@@ -1217,6 +1226,96 @@ export interface LayersLayerAnswer {
 
 /** /api/v1/layers: its JSON error answers (4xx and 5xx). */
 export interface LayersErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/find (view=suggest): Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type */
+export interface FindSuggestAnswer {
+  q: string;
+  total: number;
+  counts: {
+    [key: string]: number;
+  };
+  limit: number;
+  offset: number;
+  items: Array<{
+    type: string;
+    slug: string;
+    label: string;
+    detail: string | null;
+    yearFrom: number | null;
+    yearTo: number | null;
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/find (): Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type */
+export interface FindResultsAnswer {
+  q: string;
+  total: number;
+  counts: {
+    [key: string]: number;
+  };
+  type: string | null;
+  limit: number;
+  offset: number;
+  items: Array<{
+    type: string;
+    slug: string;
+    label: string;
+    detail: string | null;
+    yearFrom: number | null;
+    yearTo: number | null;
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
+/** /api/v1/find: its JSON error answers (4xx and 5xx). */
+export interface FindErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/lists (format=csv): The filtered Elections or Maps list as CSV (at most 30,000 rows) */
+export type ListsCsvAnswer = unknown;
+
+/** GET /api/v1/lists (type=<given>): A page of the Elections or Maps list, searched (q), filtered (scope, group, body or category, kind, provider, show, from, to) and sorted; facets=1 adds each filter's options counted under the other filters, and the years */
+export interface ListsPageAnswer {
+  type: string;
+  total: number;
+  limit: number;
+  offset: number;
+  items: {
+    slug: string;
+    title: string;
+    [key: string]: unknown;
+  }[];
+  applied: {
+    filters: string[];
+    sort: string | null;
+    [key: string]: unknown;
+  };
+  facets?: {
+    [key: string]: {
+      value: string;
+      label: string;
+      count: number;
+      [key: string]: unknown;
+    }[];
+  };
+  years?: {
+    min: number | null;
+    max: number | null;
+    [key: string]: unknown;
+  };
+  [key: string]: unknown;
+}
+
+/** /api/v1/lists: its JSON error answers (4xx and 5xx). */
+export interface ListsErrorAnswer {
   error: string;
   [key: string]: unknown;
 }
@@ -1679,6 +1778,7 @@ export interface V1Routes {
   };
   persons: {
     variants: {
+      csv: PersonsCsvAnswer;
       facets: PersonsFacetsAnswer;
       candidacies: PersonsCandidaciesAnswer;
       votes: PersonsVotesAnswer;
@@ -1700,6 +1800,7 @@ export interface V1Routes {
   };
   sources: {
     variants: {
+      csv: SourcesCsvAnswer;
       detail: SourcesDetailAnswer;
       record: SourcesRecordAnswer;
       list: SourcesListAnswer;
@@ -1708,6 +1809,7 @@ export interface V1Routes {
   };
   "register-interests": {
     variants: {
+      csv: RegisterInterestsCsvAnswer;
       record: RegisterInterestsRecordAnswer;
       list: RegisterInterestsListAnswer;
     };
@@ -1763,6 +1865,20 @@ export interface V1Routes {
       layer: LayersLayerAnswer;
     };
     error: LayersErrorAnswer;
+  };
+  find: {
+    variants: {
+      suggest: FindSuggestAnswer;
+      results: FindResultsAnswer;
+    };
+    error: FindErrorAnswer;
+  };
+  lists: {
+    variants: {
+      csv: ListsCsvAnswer;
+      page: ListsPageAnswer;
+    };
+    error: ListsErrorAnswer;
   };
   search: {
     variants: {
