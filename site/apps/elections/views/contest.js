@@ -20,7 +20,7 @@ import { personAppUrl } from '../lib/place-urls.js';
 import { mountContestNav } from './contest-nav.js';
 import { STV_VIEW_TEXT, stvParts, wireStepper } from './stv-contest.js';
 import { countEvents, countLabel, fill, quotaFraction, wordText } from '../lib/stv.js';
-import { SOURCE_WORDS, sourceWords } from '../lib/source-words.js';
+import { SOURCE_WORDS, sourceWords, sourcesLead } from '../lib/source-words.js';
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { referendumContestHtml } from './referendum.js';
@@ -121,7 +121,7 @@ export async function render(root, route, ctx) {
     rows: quota.map((r) => [r.name, r.total, r.ratio]),
   }) : '';
   const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
-      ${citations.length ? `<p>Every figure on this page is from the sources below. Each says what it covers.</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
+      ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}
       <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
     </section>`;

@@ -182,9 +182,10 @@
       "import",
       "wikipedia-citation",
       "bibliography",
-      "web-check"
+      "web-check",
+      "correction"
      ],
-     "description": "import: the source_url recorded when the contest was imported. wikipedia-citation: a source Wikipedia cites for this contest, found by scripts/harvest_wikipedia_cited_sources.py. bibliography: a printed work whose stated coverage includes this body and date, attached from data/elections/walker-volumes.json. web-check: a source Civgraph fetched and compared figure by figure with the contest (data/elections/web-checked-sources.json); checked only where every compared figure agreed."
+     "description": "import: the source_url recorded when the contest was imported. wikipedia-citation: a source Wikipedia cites for this contest, found by scripts/harvest_wikipedia_cited_sources.py. bibliography: a printed work whose stated coverage includes this body and date, attached from data/elections/walker-volumes.json. web-check: a source Civgraph fetched and compared figure by figure with the contest (data/elections/web-checked-sources.json); checked only where every compared figure agreed. correction: the source a source-checked correction names (data/elections/corrections/source-checked-fixes.json): checked for what its `supplies` names, or, for a fill (basis transcribed), the figures taken from it."
     },
     "basis": {
      "type": [
