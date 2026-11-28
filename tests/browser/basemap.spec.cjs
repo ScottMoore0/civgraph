@@ -177,7 +177,8 @@ test('Liberty, the detailed street map, can be chosen in Map Settings', async ({
   await expect.poll(async () => (await basemapState(page)).active).toBe('osm-tiles');
   await page.locator('#baseMapSelect').selectOption('openfreemap-liberty', { force: true });
   await expect.poll(async () => (await basemapState(page)).active).toBe('openfreemap-liberty');
-  expect((await basemapState(page)).firstLayer).toBe('basemap-openfreemap-liberty-background');
+  // Named before its style is drawn (under load a read came between the two): wait for the style.
+  await expect.poll(async () => (await basemapState(page)).firstLayer).toBe('basemap-openfreemap-liberty-background');
 });
 
 test('Positron, the quiet grey map, can be chosen in Map Settings, and the default comes back', async ({ page }) => {
