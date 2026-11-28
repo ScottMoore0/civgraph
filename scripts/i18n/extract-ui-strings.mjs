@@ -33,7 +33,9 @@ export const SURFACES = {
   app: [...mapAppSourceFiles(), 'packages/map/app/boot.js', ...electionManagerSourceFiles(), 'packages/map/app/maplibre-main-adapter.js', 'packages/map/src/ui-controller.js', 'packages/map/src/entity-detail-data.mjs', 'packages/map/src/views/election-renderer.mjs', 'packages/core/src/election-view-model.mjs', 'packages/map/src/views/election-trend-chart.mjs', 'packages/map/src/election-trend-chart.mjs', 'packages/map/src/feature-loader.js'],
   browse: ['site/browse/browse.js'],
   // The two search apps, /proni and /qub, and the code they share (28 Nov 2026).
-  search: ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/index.html', 'site/apps/proni-search/app.js', 'functions/_proni-shell.js', 'site/apps/qub-catalogue/index.html', 'site/apps/qub-catalogue/app.js', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/config.js', 'packages/api/src/handlers/qub/page.js']
+  search: ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/index.html', 'site/apps/proni-search/app.js', 'functions/_proni-shell.js', 'site/apps/qub-catalogue/index.html', 'site/apps/qub-catalogue/app.js', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/config.js', 'packages/api/src/handlers/qub/page.js'],
+  // The Words in Parliament app, /apps/words/ (28 Nov 2026).
+  words: ['site/apps/words/index.html', 'site/apps/words/words.js']
 };
 
 /**

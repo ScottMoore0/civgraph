@@ -13,7 +13,7 @@
  */
 import { SITE } from '../../pkg/config/src/config.js';
 import { TOOLTIP } from './state-machines.js';
-import { siteNumber } from '../../pkg/core/src/format.js';
+import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
 
 (function () {
   'use strict';
@@ -39,12 +39,14 @@ import { siteNumber } from '../../pkg/core/src/format.js';
   /** @typedef {typeof BODIES[number]} WordsBody a chamber shown on the page */
   /** The chambers by code. @type {Record<string, WordsBody>} */
   var BODY = {}; BODIES.forEach(function (b) { BODY[b.code] = b; });
+  // The searched words are data (they stay as typed); a note says how the example is shown.
+  /** @type {Array<{ q: string, note?: string, split?: string, pb?: string, lang?: string }>} */
   var EXAMPLES = [
-    { q: 'partition, home rule', label: 'partition, home rule' },
-    { q: 'housing, health', label: 'housing, health' },
-    { q: 'border, brexit', label: 'border, brexit', split: 'body' },
-    { q: 'unemployment', label: 'unemployment by party', split: 'party', pb: 'dail' },
-    { q: 'gaeilge', label: 'gaeilge (in Irish)', lang: 'ga' }
+    { q: 'partition, home rule' },
+    { q: 'housing, health' },
+    { q: 'border, brexit', split: 'body' },
+    { q: 'unemployment', note: 'by party', split: 'party', pb: 'dail' },
+    { q: 'gaeilge', note: '(in Irish)', lang: 'ga' }
   ];
 
   /**
@@ -131,25 +133,59 @@ import { siteNumber } from '../../pkg/core/src/format.js';
   }
   /** @template {Node} N @param {N} n @returns {N} */
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); return n; }
+  // Numbers go through the shared formatter (R10), which writes them in the interface language's
+  // locale; only the CSV download keeps plain toFixed, as a machine-readable format.
   /** @param {number} n */
   function int(n) { return siteNumber(Math.round(n)); }
+  /** @param {number} v @param {number} digits fraction digits, exactly */
+  function fixed(v, digits) { return siteNumber(v, { minimumFractionDigits: digits, maximumFractionDigits: digits }); }
   /** @param {number | null | undefined} v a rate per million */
   function rateFmt(v) {
     if (v == null || !isFinite(v)) return '–';
     if (v === 0) return '0';
     if (v >= 100) return siteNumber(Math.round(v));
-    if (v >= 10) return v.toFixed(1);
-    if (v >= 1) return v.toFixed(2);
-    return v.toPrecision(2);
+    if (v >= 10) return fixed(v, 1);
+    if (v >= 1) return fixed(v, 2);
+    return siteNumber(v, { minimumSignificantDigits: 2, maximumSignificantDigits: 2 });
   }
   /** @param {number} n */
   function words(n) {
-    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M';
-    if (n >= 1e4) return Math.round(n / 1e3) + 'k';
+    if (n >= 1e6) return fixed(n / 1e6, n >= 1e7 ? 0 : 1) + 'M';
+    if (n >= 1e4) return siteNumber(Math.round(n / 1e3)) + 'k';
     return int(n);
   }
+  /** @param {number} share a fraction, 0 to 1 @returns {string} "12.3%" */
+  function percent(share) { return siteNumber(share, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
   /** @param {string} t */
   function quote(t) { return '“' + t + '”'; }
+
+  // The interface text is keyed in data/i18n/strings/words.txt (R10). The language runtime
+  // (civgraphI18n, site/assets/i18n/i18n.js: preview only) translates what this page renders by
+  // its English wording, so the code writes English, as whole sentences or as the patterns that
+  // file lists ("{n} uses in {size} words"). The runtime leaves SVG alone, so the chart's own
+  // words (its accessible summary and line labels) are put through it here, and the charts are
+  // redrawn when the language changes.
+  /** @param {string} english @returns {string} the interface language's wording, or the English */
+  function inLanguage(english) {
+    var i18n = /** @type {{ civgraphI18n?: { translate?: (s: string) => string } }} */ (globalThis).civgraphI18n;
+    return i18n && typeof i18n.translate === 'function' ? i18n.translate(english) : english;
+  }
+  /**
+   * Data on the page (a searched term, a person's or a party's name) is marked translate="no",
+   * so the runtime (and a browser's own translation) leaves it as it is.
+   * @param {string} tag @param {string} text @param {Record<string, AttrValue>} [attrs]
+   */
+  function dataEl(tag, text, attrs) { return el(tag, Object.assign({ translate: 'no', text: text }, attrs || {})); }
+  /** @param {WordsSeries} s @returns {UiElement} a line's label: data as it is, a chamber's or Other parties keyed */
+  function seriesLabel(s) { return s.data ? dataEl('span', s.label) : el('span', { text: s.label }); }
+  /** @param {WordsPanel} panel @returns {string} the chart's name: its term, and the chamber its party lines are in */
+  function panelName(panel) { return (panel.title || '') + (panel.chamber ? ' — ' + inLanguage(panel.chamber) : ''); }
+  /** @param {WordsRate} p @returns {string} a year's uses and words, as the tooltip notes them */
+  function pointNote(p) {
+    var c = int(p.c); var w = words(p.w);
+    if (S.sm) return p.low ? `${c} uses in ${w} words (that year), low volume` : `${c} uses in ${w} words (that year)`;
+    return p.low ? `${c} uses in ${w} words, low volume` : `${c} uses in ${w} words`;
+  }
 
   // md5 of a UTF-8 string, as the shard builder's bucket rule: int(md5(term)[:8], 16) % buckets.
   /** @param {string} str */
@@ -365,20 +401,23 @@ import { siteNumber } from '../../pkg/core/src/format.js';
   }
   /**
    * @typedef {{ y: number, c: number, w: number }} WordsPoint a year's uses and words
-   * @typedef {{ key: string, label: string, cls: string, pts: WordsPoint[] }} WordsSeries a line of a chart
-   * @typedef {{ title: string | null, series: WordsSeries[] }} WordsPanel a chart
+   * @typedef {{ key: string, label: string, cls: string, pts: WordsPoint[], data: boolean }} WordsSeries a line of a chart;
+   *   data: its label is a searched term or a party's name, which stay as they are (not interface text)
+   * @typedef {{ title: string | null, chamber?: string, series: WordsSeries[] }} WordsPanel a chart: its term, and
+   *   the chamber's label when the lines are its parties
    */
   /**
    * @param {string} key @param {string} label @param {string} cls its colour class
    * @param {(y: number) => number} cFn uses in a year @param {(y: number) => number} wFn words in a year
    * @param {[number, number]} yr
+   * @param {boolean} data the label is a term or a party's name (WordsSeries)
    * @returns {WordsSeries}
    */
-  function mkSeries(key, label, cls, cFn, wFn, yr) {
+  function mkSeries(key, label, cls, cFn, wFn, yr, data) {
     /** @type {WordsPoint[]} */
     var pts = [];
     for (var y = yr[0]; y <= yr[1]; y++) pts.push({ y: y, c: cFn(y), w: wFn(y) });
-    return { key: key, label: label, cls: cls, pts: pts };
+    return { key: key, label: label, cls: cls, pts: pts, data: data };
   }
   /** @param {Record<string, YearCounts>} map by chamber @param {string[]} bodies @param {number} y */
   function sumBodies(map, bodies, y) { var s = 0; bodies.forEach(function (b) { s += (map[b] && map[b][y]) || 0; }); return s; }
@@ -403,13 +442,13 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     var bodies = S.b.filter(function (b) { return W[b]; });
     if (S.split === 'none') {
       return [{ title: null, series: found.map(function (r, i) {
-        return mkSeries(r.term, r.term, 's' + (i + 1), function (y) { return sumBodies(r.entry.C, bodies, y); }, function (y) { return sumBodies(W, bodies, y); }, yr);
+        return mkSeries(r.term, r.term, 's' + (i + 1), function (y) { return sumBodies(r.entry.C, bodies, y); }, function (y) { return sumBodies(W, bodies, y); }, yr, true);
       }) }];
     }
     if (S.split === 'body') {
       return found.map(function (r) {
         return { title: r.term, series: bodies.map(function (b) {
-          return mkSeries(b, /** @type {(typeof BODY)[string]} */ (BODY[b]).label, 's' + /** @type {(typeof BODY)[string]} */ (BODY[b]).slot, function (y) { return (r.entry.C[b] && r.entry.C[b][y]) || 0; }, function (y) { return (W[b] && W[b][y]) || 0; }, yr);
+          return mkSeries(b, /** @type {(typeof BODY)[string]} */ (BODY[b]).label, 's' + /** @type {(typeof BODY)[string]} */ (BODY[b]).slot, function (y) { return (r.entry.C[b] && r.entry.C[b][y]) || 0; }, function (y) { return (W[b] && W[b][y]) || 0; }, yr, false);
         }) };
       });
     }
@@ -418,13 +457,13 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     return found.map(function (r) {
       var cp = r.entry.CP[body] || {};
       var series = lu.top.map(function (k, i) {
-        return mkSeries(k, /** @type {(typeof META.gByKey)[string]} */ (META.gByKey[k]).name, 's' + (i + 1), function (y) { return (cp[k] && cp[k][y]) || 0; }, function (y) { return (wp[k] && wp[k][y]) || 0; }, yr);
+        return mkSeries(k, /** @type {(typeof META.gByKey)[string]} */ (META.gByKey[k]).name, 's' + (i + 1), function (y) { return (cp[k] && cp[k][y]) || 0; }, function (y) { return (wp[k] && wp[k][y]) || 0; }, yr, k !== 'none');
       });
       if (lu.rest.length) {
         series.push(mkSeries('other', 'Other parties', 'so', function (y) { var s = 0; lu.rest.forEach(function (k) { s += (cp[k] && cp[k][y]) || 0; }); return s; },
-          function (y) { var s = 0; lu.rest.forEach(function (k) { s += (wp[k] && wp[k][y]) || 0; }); return s; }, yr));
+          function (y) { var s = 0; lu.rest.forEach(function (k) { s += (wp[k] && wp[k][y]) || 0; }); return s; }, yr, false));
       }
-      return { title: r.term + ' — ' + /** @type {(typeof BODY)[string]} */ (BODY[body]).label, series: series };
+      return { title: r.term, chamber: /** @type {(typeof BODY)[string]} */ (BODY[body]).label, series: series };
     });
   }
   // Rate per million at each point, pooled over the smoothing window (sum of uses over sum of words).
@@ -461,13 +500,15 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     var ystep = niceStep(max, 5); var ymax = Math.ceil(max * 1.04 / ystep) * ystep;
     var x = function (/** @type {number} */ y) { return M.l + (yr[1] === yr[0] ? iw / 2 : (y - yr[0]) / (yr[1] - yr[0]) * iw); };
     var yv = function (/** @type {number} */ v) { return M.t + ih - v / ymax * ih; };
-    var svg = sv('svg', { viewBox: '0 0 ' + width + ' ' + height, width: width, height: height, role: 'img',
-      'aria-label': (panel.title ? panel.title + ': ' : '') + 'uses per million words, ' + yr[0] + ' to ' + yr[1] + '. ' + panel.series.map(function (s, i) {
-        var best = /** @type {(typeof data)[number]} */ (data[i]).reduce(function (/** @type {{ r: number, y: number } | null} */ top, /** @type {{ r: number, y: number } | null} */ p) {
-          return p && (!top || p.r > top.r) ? p : top;
-        }, null);
-        return s.label + (best ? ', highest ' + rateFmt(best.r) + ' in ' + best.y : ', no uses');
-      }).join('; ') + '.' });
+    // The summary a screen reader reads: put through the language runtime here (inLanguage), as SVG is not.
+    var summary = panel.title ? inLanguage(`${panelName(panel)}: uses per million words, ${yr[0]} to ${yr[1]}.`) : inLanguage(`Uses per million words, ${yr[0]} to ${yr[1]}.`);
+    var lines = panel.series.map(function (s, i) {
+      var best = /** @type {(typeof data)[number]} */ (data[i]).reduce(function (/** @type {{ r: number, y: number } | null} */ top, /** @type {{ r: number, y: number } | null} */ p) {
+        return p && (!top || p.r > top.r) ? p : top;
+      }, null);
+      return inLanguage(best ? `${s.label}, highest ${rateFmt(best.r)} in ${best.y}` : `${s.label}, no uses`);
+    });
+    var svg = sv('svg', { viewBox: '0 0 ' + width + ' ' + height, width: width, height: height, role: 'img', 'aria-label': summary + ' ' + lines.join('; ') + '.' });
     for (var v = 0; v <= ymax + 1e-9; v += ystep) {
       svg.appendChild(sv('line', { class: v === 0 ? 'axis' : 'grid', x1: M.l, x2: M.l + iw, y1: yv(v), y2: yv(v) }));
       svg.appendChild(sv('text', { x: M.l - 6, y: yv(v) + 4, 'text-anchor': 'end', text: rateFmt(v) }));
@@ -513,7 +554,8 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     if (over > 0) labels.forEach(function (l) { l.y -= over; });
     labels.forEach(function (l) {
       svg.appendChild(sv('line', { class: l.s.cls, x1: M.l + iw + 6, x2: M.l + iw + 16, y1: l.y, y2: l.y, 'stroke-width': 3 }));
-      var name = l.s.label.length > 14 ? l.s.label.slice(0, 13) + '…' : l.s.label;
+      var label = l.s.data ? l.s.label : inLanguage(l.s.label);
+      var name = label.length > 14 ? label.slice(0, 13) + '…' : label;
       svg.appendChild(sv('text', { class: 'dl', x: M.l + iw + 20, y: l.y + 4, text: name }));
     });
     // Hover and keyboard layer.
@@ -536,22 +578,25 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       var idx = y - yr[0]; var xx = x(y);
       cross.setAttribute('x1', String(xx)); cross.setAttribute('x2', String(xx)); cross.setAttribute('visibility', 'visible');
       clear(tip); tip.appendChild(el('strong', { text: String(y) }));
-      /** @type {string[]} */
-      var spoken = [];
+      // The live region: the year, then a part per line (its label, kept apart when it is a term or
+      // a party, and its figures), so each part is matched by the language runtime on its own.
+      /** @type {Array<Node | string>} */
+      var spoken = [y + ': '];
       panel.series.forEach(function (s, i) {
         var p = /** @type {(typeof data)[number]} */ (data[i])[idx];
         if (p) { /** @type {SVGElement} */ (dots[i]).setAttribute('cx', String(xx)); /** @type {SVGElement} */ (dots[i]).setAttribute('cy', String(yv(p.r))); /** @type {SVGElement} */ (dots[i]).setAttribute('visibility', 'visible'); }
         else /** @type {SVGElement} */ (dots[i]).setAttribute('visibility', 'hidden');
-        var txt = p ? rateFmt(p.r) + ' per million' : 'no words in scope';
-        var sub = p ? int(p.c) + ' uses in ' + words(p.w) + ' words' + (S.sm ? ' (that year)' : '') + (p.low ? ', low volume' : '') : '';
-        tip.appendChild(el('div', { class: 'row' }, [el('i', { class: 'sw ' + s.cls, 'aria-hidden': 'true' }), el('span', { text: s.label }), el('span', { text: txt }), sub ? el('small', { text: sub }) : null]));
-        spoken.push(s.label + ' ' + txt + (p ? ', ' + int(p.c) + ' uses' : ''));
+        var txt = p ? `${rateFmt(p.r)} per million` : 'no words in scope';
+        var sub = !p ? '' : pointNote(p);
+        tip.appendChild(el('div', { class: 'row' }, [el('i', { class: 'sw ' + s.cls, 'aria-hidden': 'true' }), seriesLabel(s), el('span', { text: txt }), sub ? el('small', { text: sub }) : null]));
+        if (i) spoken.push('; ');
+        spoken.push(seriesLabel(s), ' ', el('span', { text: p ? `${rateFmt(p.r)} per million, ${int(p.c)} uses` : 'no words in scope' }));
       });
       setTip('shown');
       var tw = tip.offsetWidth; var left = xx / width * plot.clientWidth + 12;
       if (left + tw > plot.clientWidth) left = Math.max(0, xx / width * plot.clientWidth - tw - 12);
       tip.style.left = left + 'px'; tip.style.top = '8px';
-      if (announce) live.textContent = y + ': ' + spoken.join('; ');
+      if (announce) { clear(live); spoken.forEach(function (part) { live.appendChild(typeof part === 'string' ? document.createTextNode(part) : part); }); }
     }
     function hide() { cross.setAttribute('visibility', 'hidden'); dots.forEach(function (d) { d.setAttribute('visibility', 'hidden'); }); setTip('hidden'); }
     /** @param {PointerEvent} evt */
@@ -569,8 +614,9 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     plot.onblur = hide;
     var notes = /** @type {HTMLElement} */ (fig.querySelector('.chart-notes'));
     clear(notes);
-    if (anyLow) notes.appendChild(el('span', {}, [el('i', { class: 'sw-low', 'aria-hidden': 'true' }), 'Dotted: fewer than 100,000 words spoken that year in scope. ']));
-    notes.appendChild(document.createTextNode('Gaps: no sittings or no members in scope.' + (S.sm ? ' Smoothed over ' + (2 * S.sm + 1) + ' years.' : '')));
+    if (anyLow) notes.appendChild(el('span', {}, [el('i', { class: 'sw-low', 'aria-hidden': 'true' }), 'Dotted: fewer than 100,000 words spoken that year in scope.', ' ']));
+    notes.appendChild(el('span', { text: 'Gaps: no sittings or no members in scope.' }));
+    if (S.sm) notes.appendChild(el('span', {}, [' ', `Smoothed over ${2 * S.sm + 1} years.`]));
   }
 
   /** @param {WordsPanel} panel */
@@ -587,10 +633,10 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     }
     return el('details', { class: 'tbl' }, [
       el('summary', { text: 'Table of the plotted figures' }),
-      el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': 'Plotted figures' + (panel.title ? ', ' + panel.title : '') }, [
+      el('div', { class: 'scroll', tabindex: '0', role: 'region', 'aria-label': panel.title ? `Plotted figures, ${panelName(panel)}` : 'Plotted figures' }, [
         el('table', { class: 'data' }, [
           el('caption', { class: 'visually-hidden', text: 'Uses per million words by year, with the number of uses in brackets' }),
-          el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', text: 'Year' })].concat(panel.series.map(function (s) { return el('th', { scope: 'col', class: 'num', text: s.label }); })))]),
+          el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', text: 'Year' })].concat(panel.series.map(function (s) { return el('th', { scope: 'col', class: 'num' }, [seriesLabel(s)]); })))]),
           el('tbody', {}, rows)
         ])
       ])
@@ -606,17 +652,26 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     drawn = [];
     var ps = panels();
     var bodyNames = S.b.filter(function (b) { return META.W[S.lang] && /** @type {Record<string, Record<number, number>>} */ (META.W[S.lang])[b]; }).map(function (b) { return /** @type {(typeof BODY)[string]} */ (BODY[b]).label; });
-    $('chartIntro').textContent = (S.split === 'none' ? 'All the chambers selected, pooled: ' + bodyNames.join(', ') + '.'
-      : S.split === 'body' ? 'One chart per term, a line per chamber.'
-        : 'One chart per term, a line for each of the seven parties with the most words in the ' + /** @type {(typeof BODY)[string]} */ (BODY[S.pb]).name + ' over these years; the rest are Other parties.')
-      + (S.lang === 'ga' ? ' Irish-language paragraphs only.' : '') + ' Hover over a chart, or focus it and use the arrow keys, to read the figures for a year.';
+    // A sentence a text node, so the language runtime matches each on its own.
+    /** @type {Array<Node | string>} */
+    var intro = [];
+    if (S.split === 'none') {
+      intro.push('All the chambers selected, pooled:', ' ');
+      bodyNames.forEach(function (name, i) { if (i) intro.push(', '); intro.push(el('span', { text: name })); });
+      intro.push('.');
+    } else if (S.split === 'body') intro.push('One chart per term, a line per chamber.');
+    else intro.push(`One chart per term, a line for each of the seven parties with the most words in the ${/** @type {(typeof BODY)[string]} */ (BODY[S.pb]).name} over these years; the rest are Other parties.`);
+    if (S.lang === 'ga') intro.push(' ', 'Irish-language paragraphs only.');
+    intro.push(' ', 'Hover over a chart, or focus it and use the arrow keys, to read the figures for a year.');
+    var introEl = clear($('chartIntro'));
+    intro.forEach(function (part) { introEl.appendChild(typeof part === 'string' ? document.createTextNode(part) : part); });
     ps.forEach(function (panel) {
       var fig = el('figure', { class: 'panel' }, [
-        el('figcaption', {}, [panel.title ? el('h3', { text: panel.title }) : el('span', { class: 'visually-hidden', text: 'Uses per million words' }), el('span', { class: 'unit', text: 'uses per million words' })]),
-        el('div', { class: 'plot', tabindex: '0', 'aria-label': (panel.title || 'Chart') + '. Use the left and right arrow keys to read values by year.' }, [el('div', { class: 'tip', hidden: true })]),
-        el('div', { class: 'visually-hidden live', 'aria-live': 'polite' }),
+        el('figcaption', {}, [panel.title ? dataEl('h3', panelName(panel)) : el('span', { class: 'visually-hidden', text: 'Uses per million words' }), el('span', { class: 'unit', text: 'uses per million words' })]),
+        el('div', { class: 'plot', tabindex: '0', 'aria-label': panel.title ? `${panelName(panel)}. Use the left and right arrow keys to read values by year.` : 'Chart. Use the left and right arrow keys to read values by year.' }, [el('div', { class: 'tip', hidden: true })]),
+        el('div', { class: 'visually-hidden live', 'aria-live': 'polite', 'aria-atomic': 'true' }),
         panel.series.length > 1 ? el('ul', { class: 'legend', 'aria-label': 'Legend' }, panel.series.map(function (s) {
-          return el('li', {}, [el('i', { class: 'sw ' + s.cls, 'aria-hidden': 'true' }), s.label]);
+          return el('li', {}, [el('i', { class: 'sw ' + s.cls, 'aria-hidden': 'true' }), seriesLabel(s)]);
         })) : null,
         el('p', { class: 'chart-notes' }),
         panelTable(panel)
@@ -648,20 +703,22 @@ import { siteNumber } from '../../pkg/core/src/format.js';
   function personLink(row) {
     var key = row[0]; var pid = row[4];
     var m = /^p(\d+)$/.exec(pid || '');
-    if (m) return el('a', { href: '/browse/#/persons/' + m[1], text: row[1] });
+    if (m) return el('a', { href: '/browse/#/persons/' + m[1], text: row[1], translate: 'no' });
     /** The member's page elsewhere: [url, site]. @type {[string, string] | null} */
     var ext = null;
     if (/^oireachtas:/.test(key)) ext = ['https://www.oireachtas.ie/en/members/member/' + encodeURIComponent(key.slice(11)) + '/', 'Oireachtas'];
     else if (/^niassembly:\d+$/.test(key)) ext = ['https://aims.niassembly.gov.uk/mlas/details.aspx?per=' + key.slice(11) + '&sel=1&ind=0&prv=0', 'NI Assembly'];
     else if (/^ukparliament:\d+$/.test(key)) ext = ['https://members.parliament.uk/member/' + key.slice(13) + '/contact', 'UK Parliament'];
-    if (!ext) return document.createTextNode(row[1]);
-    return el('span', {}, [el('a', { href: ext[0], rel: 'noopener', text: row[1] }), el('span', { class: 'tag', text: ext[1] })]);
+    if (!ext) return dataEl('span', row[1]);
+    return el('span', {}, [el('a', { href: ext[0], rel: 'noopener', text: row[1], translate: 'no' }), el('span', { class: 'tag', text: ext[1] })]);
+  }
+  /** @param {PartyGroup} g @returns {Node} the party's name (data, so marked untranslated), linked to its record */
+  function partyName(g) {
+    if (g.key === 'none') return document.createTextNode(g.name); // "No party recorded" is interface text
+    return g.slug ? el('a', { href: '/browse/#/parties/' + encodeURIComponent(g.slug), text: g.name, translate: 'no' }) : dataEl('span', g.name);
   }
   /** @param {string} label */
-  function partyCell(label) {
-    var g = groupOf(label);
-    return g.slug ? el('a', { href: '/browse/#/parties/' + encodeURIComponent(g.slug), text: g.name }) : document.createTextNode(g.name);
-  }
+  function partyCell(label) { return partyName(groupOf(label)); }
   /** @returns {FoundResult | null} the term the speakers and parties tables are about */
   function focusResult() {
     var found = /** @type {FoundResult[]} */ (RESULTS.filter(function (r) { return r.entry; }));
@@ -684,10 +741,11 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     if (S.sort === 'rate') {
       var before = rows.length;
       rows = rows.filter(function (x) { return x.sp[5] >= RATE_FLOOR; }).sort(function (a, b) { return b.rate - a.rate; });
-      if (before > rows.length) note = (before - rows.length) + ' speaker' + (before - rows.length === 1 ? '' : 's') + ' with fewer than 20,000 words left out of this order.';
+      var left = before - rows.length;
+      if (left) note = left === 1 ? `${siteNumber(left)} speaker with fewer than 20,000 words left out of this order.` : `${siteNumber(left)} speakers with fewer than 20,000 words left out of this order.`;
     }
     if (!rows.length) {
-      mount.appendChild(el('p', { class: 'empty', text: 'None of the top thirty speakers for ' + quote(r.term) + ' sat in the chambers selected.' }));
+      mount.appendChild(el('p', { class: 'empty', text: `None of the top thirty speakers for ${quote(r.term)} sat in the chambers selected.` }));
       return;
     }
     var tbody = el('tbody');
@@ -700,14 +758,14 @@ import { siteNumber } from '../../pkg/core/src/format.js';
         el('td', {}, [partyCell(x.sp[3])]),
         el('td', { class: 'num hide-sm', text: x.sp[6] === x.sp[7] ? String(x.sp[6]) : x.sp[6] + '–' + x.sp[7] }),
         el('td', { class: 'num', text: int(x.c) }),
-        el('td', { class: 'num', text: x.sp[5] >= RATE_FLOOR ? x.rate.toFixed(2) : x.rate.toFixed(2) + '*' }),
+        el('td', { class: 'num', text: x.sp[5] >= RATE_FLOOR ? fixed(x.rate, 2) : fixed(x.rate, 2) + '*' }),
         el('td', {}, [distBtn])
       ]);
       tbody.appendChild(tr);
       if (distBtn) distBtn.addEventListener('click', function () { toggleDistinct(/** @type {HTMLElement} */ (distBtn), tr, x); });
     });
     mount.appendChild(el('div', { class: 'tablewrap' }, [el('table', { class: 'data' }, [
-      el('caption', { class: 'visually-hidden', text: 'Top speakers for ' + r.term }),
+      el('caption', { class: 'visually-hidden', text: `Top speakers for ${quote(r.term)}` }),
       el('thead', {}, [el('tr', {}, [
         el('th', { scope: 'col', class: 'num', text: '#' }), el('th', { scope: 'col', text: 'Speaker' }), el('th', { scope: 'col', text: 'Chamber' }),
         el('th', { scope: 'col', text: 'Party' }), el('th', { scope: 'col', class: 'num hide-sm', text: 'Years' }), el('th', { scope: 'col', class: 'num', text: 'Uses' }),
@@ -716,7 +774,7 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       tbody
     ])]));
     var foot = 'Party as most often recorded for the speaker in that chamber. * fewer than 20,000 words on record, so the rate is unreliable.';
-    mount.appendChild(el('p', { class: 'hint', text: (note ? note + ' ' : '') + foot }));
+    mount.appendChild(el('p', { class: 'hint' }, note ? [note, ' ', foot] : [foot]));
   }
   /** @param {HTMLElement} btn @param {HTMLElement} tr @param {SpeakerRow} x */
   function toggleDistinct(btn, tr, x) {
@@ -729,9 +787,9 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       clear(cell);
       var list = (obj && obj[String(x.si)]) || [];
       if (!list.length) { cell.appendChild(el('span', { class: 'hint', text: 'No distinctive words recorded for this speaker.' })); return; }
-      cell.appendChild(el('div', { class: 'hint', text: 'Words and phrases ' + x.sp[1] + ' used more often than the ' + /** @type {(typeof BODY)[string]} */ (BODY[x.sp[2]]).label + ' as a whole (times as often). Select one to search it.' }));
-      cell.appendChild(el('div', { class: 'termlist' }, list.slice(0, 20).map(function (t) {
-        return el('button', { type: 'button', text: t[0] + ' ×' + t[2], on: { click: function () { search(t[0], { lang: 'en' }); } } });
+      cell.appendChild(el('div', { class: 'hint', text: `Words and phrases ${x.sp[1]} used more often than the ${/** @type {(typeof BODY)[string]} */ (BODY[x.sp[2]]).label} as a whole (times as often). Select one to search it.` }));
+      cell.appendChild(el('div', { class: 'termlist', translate: 'no' }, list.slice(0, 20).map(function (t) {
+        return el('button', { type: 'button', text: t[0] + ' ×' + siteNumber(t[2]), on: { click: function () { search(t[0], { lang: 'en' }); } } });
       })));
     }).catch(function () { clear(cell).appendChild(el('span', { class: 'hint', text: 'Could not load this speaker’s words.' })); });
   }
@@ -749,35 +807,39 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       return { key: k, w: w, c: c };
     }).filter(function (x) { return x.w > 0; });
     var W = 0, C = 0; rows.forEach(function (x) { W += x.w; C += x.c; });
-    if (!W) { mount.appendChild(el('p', { class: 'empty', text: 'The ' + /** @type {(typeof BODY)[string]} */ (BODY[body]).name + ' has no ' + (S.lang === 'ga' ? 'Irish-language ' : '') + 'words on record in ' + yr[0] + '–' + yr[1] + '.' })); return; }
-    if (!C) { mount.appendChild(el('p', { class: 'empty', text: 'No uses of ' + quote(r.term) + ' in the ' + /** @type {(typeof BODY)[string]} */ (BODY[body]).name + ' in ' + yr[0] + '–' + yr[1] + '.' })); return; }
+    var name = /** @type {(typeof BODY)[string]} */ (BODY[body]).name; var yrs = yearSpan(yr[0], yr[1]);
+    if (!W) {
+      mount.appendChild(el('p', { class: 'empty', text: S.lang === 'ga' ? `The ${name} has no Irish-language words on record in ${yrs}.` : `The ${name} has no words on record in ${yrs}.` }));
+      return;
+    }
+    if (!C) { mount.appendChild(el('p', { class: 'empty', text: `No uses of ${quote(r.term)} in the ${name} in ${yrs}.` })); return; }
     rows.sort(function (a, b) { return b.c - a.c || b.w - a.w; });
     var show = rows.slice(0, 10); var rest = rows.slice(10);
     if (rest.length) {
-      var o = { key: 'other', w: 0, c: 0, label: 'Other parties (' + rest.length + ')' };
+      var o = { key: 'other', w: 0, c: 0, label: `Other parties (${siteNumber(rest.length)})` };
       rest.forEach(function (x) { o.w += x.w; o.c += x.c; }); show.push(o);
     }
     var maxShare = 0; show.forEach(function (x) { maxShare = Math.max(maxShare, x.c / C, x.w / W); });
     /** @param {string} cls @param {number} share */
     function bar(cls, share) {
-      return el('div', { class: 'bar' }, [el('i', { class: cls, style: 'width:' + Math.max(1, share / maxShare * 90).toFixed(0) + 'px', 'aria-hidden': 'true' }), el('span', { text: (share * 100).toFixed(1) + '%' })]);
+      return el('div', { class: 'bar' }, [el('i', { class: cls, style: 'width:' + Math.max(1, share / maxShare * 90).toFixed(0) + 'px', 'aria-hidden': 'true' }), el('span', { text: percent(share) })]);
     }
     var tbody = el('tbody', {}, show.map(function (x) {
       var g = /** @type {(typeof META.gByKey)[string]} */ (META.gByKey[x.key]); var ratio = (x.c / C) / (x.w / W);
       return el('tr', {}, [
-        el('td', {}, [x.label ? document.createTextNode(x.label) : g.slug ? el('a', { href: '/browse/#/parties/' + encodeURIComponent(g.slug), text: g.name }) : document.createTextNode(g.name)]),
+        el('td', {}, [x.label ? document.createTextNode(x.label) : partyName(g)]),
         el('td', { class: 'num', text: int(x.c) }),
         el('td', {}, [bar('u', x.c / C)]),
         el('td', {}, [bar('w', x.w / W)]),
-        el('td', { class: 'num over', text: x.w / W < 0.002 ? '–' : ratio.toFixed(2) })
+        el('td', { class: 'num over', text: x.w / W < 0.002 ? '–' : fixed(ratio, 2) })
       ]);
     }));
     mount.appendChild(el('div', { class: 'tablewrap' }, [el('table', { class: 'data' }, [
-      el('caption', { class: 'visually-hidden', text: 'Party shares of ' + r.term + ' in the ' + /** @type {(typeof BODY)[string]} */ (BODY[body]).name + ', ' + yr[0] + '–' + yr[1] }),
+      el('caption', { class: 'visually-hidden', text: `Party shares of ${quote(r.term)} in the ${name}, ${yrs}` }),
       el('thead', {}, [el('tr', {}, [el('th', { scope: 'col', text: 'Party' }), el('th', { scope: 'col', class: 'num', text: 'Uses' }), el('th', { scope: 'col', text: 'Share of uses' }), el('th', { scope: 'col', text: 'Share of words' }), el('th', { scope: 'col', class: 'num', text: 'Ratio' })])]),
       tbody
     ])]));
-    mount.appendChild(el('p', { class: 'hint', text: quote(r.term) + ' in the ' + /** @type {(typeof BODY)[string]} */ (BODY[body]).name + ', ' + yr[0] + '–' + yr[1] + ': ' + int(C) + ' uses in ' + words(W) + ' words. Ratio not shown for parties with under 0.2% of the words.' }));
+    mount.appendChild(el('p', { class: 'hint' }, [`${quote(r.term)} in the ${name}, ${yrs}: ${int(C)} uses in ${words(W)} words.`, ' ', 'Ratio not shown for parties with under 0.2% of the words.']));
   }
 
   // ------------------------------------------------------------------ CSV
@@ -842,7 +904,8 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     $('searchForm').addEventListener('submit', function (e) { e.preventDefault(); closeSuggest(); search($input('q').value); });
     var ex = $('examples');
     EXAMPLES.forEach(function (x) {
-      ex.appendChild(el('button', { type: 'button', class: 'linkish', text: x.label, on: { click: function () { search(x.q, x); } } }));
+      // The words and the note are separate text, so the note is translated and the words are not.
+      ex.appendChild(el('button', { type: 'button', class: 'linkish', on: { click: function () { search(x.q, x); } } }, x.note ? [x.q, ' ', el('span', { text: x.note })] : [x.q]));
     });
     setupSuggest();
   }
@@ -862,7 +925,7 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     sb.value = S.sb;
     var found = RESULTS.filter(function (r) { return r.entry; });
     var f = clear($('focus'));
-    found.forEach(function (r, i) { f.appendChild(el('option', { value: String(i), text: r.term })); });
+    found.forEach(function (r, i) { f.appendChild(dataEl('option', r.term, { value: String(i) })); });
     if (S.t >= found.length) S.t = 0;
     f.value = String(S.t); $('focusField').hidden = found.length < 2;
   }
@@ -899,7 +962,7 @@ import { siteNumber } from '../../pkg/core/src/format.js';
         if (!sugItems.length) { closeSuggest(); return; }
         sugItems.forEach(function (row, i) {
           list.appendChild(el('li', { id: 'sug-' + i, role: 'option', 'aria-selected': 'false', on: { mousedown: function (e) { e.preventDefault(); pick(i); } } },
-            [el('span', { text: row[0] }), el('span', { class: 'n', text: words(row[1]) + ' uses' })]));
+            [dataEl('span', row[0]), el('span', { class: 'n' }, [words(row[1]), ' uses'])]));
         });
         list.hidden = false; input.setAttribute('aria-expanded', 'true');
       }).catch(function () { closeSuggest(); });
@@ -921,8 +984,11 @@ import { siteNumber } from '../../pkg/core/src/format.js';
   }
 
   // ------------------------------------------------------------------ run
-  /** @param {string} t */
-  function setStatus(t) { $('status').textContent = t; }
+  /** @param {string | Array<Node | string>} t the status, or its parts (each matched on its own by the language runtime) */
+  function setStatus(t) {
+    var status = clear($('status'));
+    (typeof t === 'string' ? [t] : t).forEach(function (part) { if (part) status.appendChild(typeof part === 'string' ? document.createTextNode(part) : part); });
+  }
   function notices() {
     var mount = clear($('notices'));
     var missing = RESULTS.filter(function (r) { return !r.entry && !r.error; });
@@ -931,19 +997,21 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       mount.appendChild(el('div', { class: 'notice warn' }, [
         el('strong', { text: 'Not in the counts:' }),
         el('ul', {}, missing.map(function (r) {
-          return el('li', {}, [quote(r.term) + ' — ' + (r.reason === 'long' ? 'only single words and two-word phrases are counted.'
-            : r.n === 2 ? 'two-word phrases are kept only if used at least 100 times' + (S.lang === 'ga' ? ' in Irish' : '') + ', and not if both words are stop words.'
-              : 'words are kept only if used at least 10 times' + (S.lang === 'ga' ? ' in Irish' : '') + ', and stop words such as “the” are not counted.')]);
+          var ga = S.lang === 'ga';
+          var why = r.reason === 'long' ? 'only single words and two-word phrases are counted.'
+            : r.n === 2 ? (ga ? 'two-word phrases are kept only if used at least 100 times in Irish, and not if both words are stop words.' : 'two-word phrases are kept only if used at least 100 times, and not if both words are stop words.')
+              : ga ? 'words are kept only if used at least 10 times in Irish, and stop words such as “the” are not counted.' : 'words are kept only if used at least 10 times, and stop words such as “the” are not counted.';
+          return el('li', {}, [dataEl('span', quote(r.term)), ' — ', el('span', { text: why })]);
         }))
       ]));
     }
     if (failed.length) {
       mount.appendChild(el('div', { class: 'notice err', role: 'alert' }, [
-        'Could not load the counts for ' + failed.map(function (r) { return quote(r.term); }).join(', ') + ' (' + /** @type {(typeof failed)[number]} */ (failed[0]).error + ').',
+        `Could not load the counts for ${failed.map(function (r) { return quote(r.term); }).join(', ')} (${/** @type {(typeof failed)[number]} */ (failed[0]).error}).`,
         el('button', { type: 'button', class: 'btn', text: 'Try again', on: { click: function () { run(false); } } })
       ]));
     }
-    if (S.q.length > MAX_TERMS) mount.appendChild(el('div', { class: 'notice warn', text: 'Only the first ' + MAX_TERMS + ' terms are shown.' }));
+    if (S.q.length > MAX_TERMS) mount.appendChild(el('div', { class: 'notice warn', text: `Only the first ${siteNumber(MAX_TERMS)} terms are shown.` }));
   }
   function render() {
     var found = RESULTS.filter(function (r) { return r.entry; });
@@ -960,7 +1028,7 @@ import { siteNumber } from '../../pkg/core/src/format.js';
     syncControls();
     if (!S.q.length) { RESULTS = []; setStatus(''); render(); return; }
     var items = S.q.slice(0, MAX_TERMS).map(function (t) { return { term: t, n: t.split(' ').length }; });
-    setStatus('Loading ' + items.map(function (x) { return quote(x.term); }).join(', ') + '…');
+    setStatus(`Loading ${items.map(function (x) { return quote(x.term); }).join(', ')}…`);
     var speakers = SPEAKERS ? Promise.resolve(SPEAKERS) : fetchData('speakers.json.gz').then(function (/** @type {WordsSpeaker[]} */ s) { SPEAKERS = s; return s; }).catch(function () { return null; });
     Promise.all(items.map(function (it) {
       return loadTerm(S.lang, it).catch(function (e) { return { term: it.term, n: it.n, entry: null, error: e.message }; });
@@ -969,7 +1037,11 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       RESULTS = res;
       syncControls();
       var found = /** @type {FoundResult[]} */ (res.filter(function (r) { return r.entry; }));
-      setStatus(found.length ? found.map(function (r) { return quote(r.term) + ': ' + int(r.entry.total) + ' uses'; }).join('; ') + (S.lang === 'ga' ? ' (in Irish).' : '.') : '');
+      /** @type {Array<Node | string>} */
+      var parts = [];
+      found.forEach(function (r, i) { if (i) parts.push('; '); parts.push(el('span', { text: `${quote(r.term)}: ${int(r.entry.total)} uses` })); });
+      if (found.length) parts.push(S.lang === 'ga' ? ' ' : '', S.lang === 'ga' ? el('span', { text: '(in Irish)' }) : '', '.');
+      setStatus(parts);
       render();
       speakers.then(function () { if (mine === renderToken) renderSpeakers(); });
     });
@@ -989,11 +1061,16 @@ import { siteNumber } from '../../pkg/core/src/format.js';
       .catch(function (e) {
         setStatus('');
         clear($('notices')).appendChild(el('div', { class: 'notice err', role: 'alert' }, [
-          'The word counts could not be loaded (' + e.message + ').',
+          `The word counts could not be loaded (${e.message}).`,
           el('button', { type: 'button', class: 'btn', text: 'Try again', on: { click: function () { location.reload(); } } })
         ]));
       });
     window.addEventListener('popstate', function () { S = readUrl(); run(false); }, { signal: pageLifetime.signal });
+    // The interface language changed (the language runtime, preview only). The charts' SVG is
+    // drawn in it, so they are drawn again. The runtime also writes the interface language in
+    // the address as ?lang=, which on this page is the counts' language: the page's own address
+    // is put back, and the interface language stays chosen in the browser.
+    document.addEventListener('civgraph:langchange', function () { writeUrl(false); if (META) render(); }, { signal: pageLifetime.signal });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
