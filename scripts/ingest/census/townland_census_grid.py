@@ -533,7 +533,19 @@ def grid_pages(pdf, pages, cache, ncols, jobs=10, log=None, note=None):
     tpath = os.path.join(cache, 'template.json')
     if os.path.exists(tpath):
         with open(tpath, encoding='utf-8') as f:
-            template = json.load(f)['template']
+            meta = json.load(f)
+        template = meta['template']
+        if template is None and pages:
+            # an empty template (the first pass's, copied in) borrows the layout's and keeps
+            # it, so the volume is not cut again on every run (Carlow, Kilkenny, Dublin 1911)
+            others = layout_templates(cache, pdf, ncols)
+            template = borrowed_template(others, O.page_scale(pymupdf.open(pdf)[pages[0] - 1]), ncols)
+            if template:
+                meta.update({'template': template, 'borrowed_from': len(others)})
+                with open(tpath, 'w', encoding='utf-8') as f:
+                    json.dump(meta, f)
+                if note:
+                    note(f'empty column template: borrowed from {len(others)} volumes of the layout')
     else:
         got = O.pool_run(O._frame_work, [(pdf, p) for p in pages], jobs)
         frames = [v for k, v in sorted(got.items()) if isinstance(v, dict)]

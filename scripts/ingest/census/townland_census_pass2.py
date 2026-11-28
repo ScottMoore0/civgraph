@@ -176,7 +176,13 @@ def label_drift(fig, words, unit, slope, xm):
     sm = []
     for i in range(len(pts)):
         win = [un[j] for j in range(max(0, i - k // 2), min(len(pts), i + k // 2 + 1))]
-        sm.append((pts[i][0], statistics.median(win)))
+        d = statistics.median(win)
+        if abs(d) > 0.8 * pitch:
+            # a drift of most of a row is the unwrapping slipping a whole row
+            # (two-line names and headings between the figures; Tyrone 1891 pp.16, 19): the
+            # names belong to the nearest row of figures
+            d -= pitch * round(d / pitch)
+        sm.append((pts[i][0], d))
     if max(abs(d) for _, d in sm) < 0.3 * unit:
         return lambda y: 0.0
 
@@ -406,7 +412,7 @@ def join_labels(rows):
 
 RE_TOTAL = re.compile(r'(?:^|\W)(?:T\s*o\s*t\s*a\s*[l1I]|T\s*O\s*T\s*A\s*[L1I]|Tota|TOTA)|otal\s*of|otal\b|OTAL\b|\bof\s+Parish\b|\bof\s+Barony\b'
                       r"|\b[TR]\s*[oO0]\s*[rtTnR]\s*[aA]\s*[lLIt1nN]\b")   # 'TOTAL' in small capitals: ToraL, Torat, Toran
-RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|\bPAR\b|GRANGE|Grange|\bPa[rkx]\s*[.,]|\bpt\.?\s*of\b')
+RE_PARISH_MARK = re.compile(r'P\s*[.,:;]\s*(?:pt|part|of|$|[—–-]|\()|\bP\s*[.,:;]|\sP\s*$|PARISH|PAR\.|\bPAR\b|GRANGE|\bGrange\s+of\b|\bPa[rkx]\s*[.,]|\bpt\.?\s*of\b')
 RE_TOWN = re.compile(r'\sT\s*$|\bT\s*\.\s*[,(;:.]|\bT\s*\.\s*$|\bT\.,|\bTown\b|\bTOWN\b|\bTowns?\b(?!land)')
 RE_DED_H = re.compile(r'D\s*\.?\s*E\s*\.?\s*D\b|\bE\s*\.\s*D\s*\.|\bD\.E\.|\bD\s*E\s*D\b')
 RE_DIST_H = re.compile(r"^\W*[A-Z][A-Za-z'’ .-]{2,}\s+D\s*\.\s*(?:[—–-]\s*Con.*)?$")

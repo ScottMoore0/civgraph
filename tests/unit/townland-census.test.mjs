@@ -257,3 +257,16 @@ print(json.dumps([[r['label'] for r in q], [r['label'] for r in c], len(n), [r['
   assert.deepEqual(out, [['Bally windelland Lower, -'], ['Ballyclogh, North Centre'], 2,
     ['ENNISKILLEN Rurat D.E.D.', '', '—Continued.'], true, 16]);
 });
+
+test('pass 2 review 28 Nov: a townland named Grange is no parish heading; a name drift of a whole row is the unwrapping slipping', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import RE_PARISH_MARK, label_drift
+marks = [bool(RE_PARISH_MARK.search(s)) for s in ('Grange Mountain', 'Grange of Layd', 'GRANGE OF LAYD', 'Carnavy, Grange')]
+fig = [{'base': 1000 + 50 * i} for i in range(20)]
+# every name sits 48 px (about one row) above its figures: read as no drift, not as a whole row off
+words = [(350, 500, 1000 + 50 * i - 48 - 13 - 1, 1000 + 50 * i - 48 - 13 + 1, 'Name') for i in range(20)]
+d = label_drift(fig, words, 29.0, 0.0, 1800.0)
+print(json.dumps(marks + [abs(round(d(1500))) < 10]))`);
+  if (!out) return;
+  assert.deepEqual(out, [false, true, true, false, true]);
+});
