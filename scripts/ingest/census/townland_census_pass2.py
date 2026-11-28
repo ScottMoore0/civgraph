@@ -126,11 +126,15 @@ def ones_only(old, new):
 
 
 # nats by which the digit reader may prefer the old reading of a cell over a re-reading: a
-# dropped 1 as much as any (the reader is blind to it); a likely confusion (3/8, 5/6, 1/7 and
+# dropped 1 most (OCR_CAP_ONES); a likely confusion (3/8, 5/6, 1/7 and
 # the like) OCR_CAP; anything unlikelier OCR_CAP_UNLIKELY (Ramoan 1891: Cape Castle 56 'read
 # again' 66 at 6.2 nats and Cregganboy 57 -> 67 at 7.5, both crisp 5s on the page)
 OCR_CAP = 5.0
 OCR_CAP_UNLIKELY = 2.5
+# a dropped 1: the reader is blind to it, but not wholly (Tyrone 1891 Artrea: two crisp 9s 'read
+# again' 19 at 10.9 and 11.4 nats, both wrong; the dropped 1s checked right on the images of
+# Antrim, Armagh, King's, Monaghan and Tyrone 1891 cost at most 8.1)
+OCR_CAP_ONES = 9.0
 
 
 def ocr_cap(infos):
@@ -195,7 +199,7 @@ def rereading_cost(row, c, old, new, vals=None):
     sc = series_cost(vals, c, old or 0, new or 0)
     if sc > MAX_SERIES:
         return INF, {'why': f'fits the other census years {sc:.1f} nats worse'}
-    cap = MAX_CELL_LOSS if ones_only(old, new) else (OCR_CAP if ed <= 2.0 else OCR_CAP_UNLIKELY)
+    cap = OCR_CAP_ONES if ones_only(old, new) else (OCR_CAP if ed <= 2.0 else OCR_CAP_UNLIKELY)
     info = {'edit': round(ed, 2), 'series': round(sc, 2), 'cap': cap}
     xv = (row.get('xvals') or {}).get(c)
     if xv:

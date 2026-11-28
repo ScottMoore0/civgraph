@@ -398,7 +398,7 @@ from townland_census_pass2 import ones_only, rereading_cost
 caps = [rereading_cost({'kind': 'townland'}, 'p1871', a, b, {'p1861': 60, 'p1881': 62})[1].get('cap') for a, b in [(5, 15), (56, 66), (8, 58)]]
 print(json.dumps([ones_only(3, 13), ones_only(1, 11), ones_only(2, 21), ones_only(2, 23), ones_only(56, 66), caps, ones_only(0, 1)]))`);
   if (!out) return;
-  assert.deepEqual(out, [true, true, true, false, false, [16, 5, 2.5], false]);
+  assert.deepEqual(out, [true, true, true, false, false, [9, 5, 2.5], false]);
 });
 
 test('pass 2 review 28 Nov (trust): a sum both totals confirm may differ by any likely digit confusion', (t) => {
