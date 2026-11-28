@@ -12,9 +12,9 @@ import {
   classifyCommonsFile, hasDied, licenceFamily, officialItemQids, plainText, portraitBasis, portraitFileName,
   recordPortrait, thumbnailExtension, unrepeated,
 } from '../../scripts/lib/person-portraits.mjs';
-import { portraitView } from '../../packages/core/src/portrait.mjs';
-import { portrait } from '../../packages/ui/src/templates/components/index.js';
-import { PORTRAITS, SITE } from '../../packages/config/src/config.js';
+import { portraitView } from '@civgraph/core/portrait.mjs';
+import { portrait } from '@civgraph/ui/templates/components/index.js';
+import { PORTRAITS, SITE } from '@civgraph/config';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
