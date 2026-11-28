@@ -13,6 +13,8 @@
  * (state-machines.js SHEET_KINDS, EL-12; whether a contest was unopposed is core's one rule.)
  */
 import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { contestStages } from '../../../pkg/core/src/stv-stages.mjs';
+import { countWordFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { num } from './format.js';
 
 /**
@@ -27,7 +29,12 @@ import { num } from './format.js';
 
 /**
  * @param {Array<Record<string, unknown>>} candidates  the API's candidates (each with its counts)
- * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown }} contest  the contest row as the API gives it
+ * The stages a candidate was elected and excluded at are read by the shared rules
+ * (packages/core/src/stv-stages.mjs, owner 28 Nov 2026) wherever the sheet has real stages:
+ * elected at the stage they reached the quota, excluded at the stage at whose end they were
+ * lowest, and a candidate still holding votes when the count ended is not excluded. `word` is the
+ * body's word for one round of the count ('count' or 'stage', the election-types registry).
+ * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown }} contest  the contest row as the API gives it, and the election's body
  */
 export function countSheet(candidates, contest = {}) {
   const stageSet = new Set();
@@ -84,6 +91,17 @@ export function countSheet(candidates, contest = {}) {
     kind = contestPollStatus({ candidates: candidates || [], contestStatus: contest.contestStatus }) === 'unopposed' ? 'unopposed' : 'none';
   } else if (stages.length > 1 && moving) kind = 'stages';
   else if (ordered) kind = 'order';
+  if (kind === 'stages') {
+    const polled = rows.filter((r) => !r.unopposed && !r.autoReturned);
+    const read = contestStages(polled.map((r) => ({ ...r, excluded: r.excludedAt !== null || /^excluded$/i.test(r.status), counts: r.cells })), { quota: contest.quota, lastStage: stages[stages.length - 1] ?? null });
+    polled.forEach((r, i) => {
+      const s = /** @type {(typeof read)[number]} */ (read[i]);
+      if (r.elected) r.electedAt = s.electedAt;
+      else r.excludedAt = s.excludedAt;
+      // Left over when the seats were filled: "Not elected", whatever the source's sheet says.
+      if (!r.elected && s.excludedAt === null && /^excluded$/i.test(r.status)) r.status = '';
+    });
+  }
 
   // Non-transferable votes per stage, where the source records them.
   const ntByCount = new Map();
@@ -105,6 +123,7 @@ export function countSheet(candidates, contest = {}) {
     validPoll: num(contest.validPoll) ?? (votes ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
+    word: countWordFor(contest.bodySlug),
   };
 }
 

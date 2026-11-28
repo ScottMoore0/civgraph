@@ -98,9 +98,10 @@ test.describe('Civgraph Elections', () => {
   test('contest: full count sheet, transfers, quota, sources with what they cover', async ({ page }) => {
     await page.goto('/elections/northern-ireland-assembly-2022-05-05/belfast-east/');
     await expect(page.locator('h2#el-result')).toHaveText('Count sheet');
-    await expect(page.locator('table.el-sheet thead th', { hasText: /^Count \d+$/ })).toHaveCount(11);
+    // Belfast East is a Northern Ireland contest: each stage's header says "Stage" and what it did (owner, 28 Nov 2026).
+    await expect(page.locator('table.el-sheet thead th.el-stage-head', { hasText: /^Stage \d+ / })).toHaveCount(11);
     await expect(page.locator('table.el-sheet tbody tr.cg-elected')).toHaveCount(5);
-    await expect(page.locator('.el-count-labels li').nth(1)).toContainText("distribution of Naomi Long's surplus");
+    await expect(page.locator('.el-count-labels li').nth(1)).toContainText("Transfer of Naomi Long's surplus");
     await expect(page.locator('#el-quota')).toBeVisible();
     await expect(page.locator('ol.el-cites li').first()).toContainText('covers');
     await expect(page.locator('ol.el-cites .el-check').first()).toBeVisible();

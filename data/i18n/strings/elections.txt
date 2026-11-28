@@ -485,18 +485,40 @@ parliamentary constituencies ¦ ¦
 # el-stv (14 Nov 2026): readable STV counts (site/apps/elections/lib/stv.js, lib/sankey.js,
 # views/stv-contest.js, views/stv-election.js). {count} is a count number, {n} {k} {m} {total} numbers,
 # {name} {other} a candidate, {names} {others} a comma list of candidates.
-@elections.stv.count.label_first Count {count}: first preferences ¦ ¦
-@elections.stv.count.label_surplus Count {count}: distribution of {name}'s surplus ({n}) ¦ ¦
-@elections.stv.count.label_surpluses Count {count}: distribution of the surpluses of {names} ({n}) ¦ ¦
-@elections.stv.count.label_exclusion Count {count}: exclusion of {name} ({n}) ¦ ¦
-@elections.stv.count.label_exclusions Count {count}: exclusion of {names} ({n}) ¦ ¦
-@elections.stv.count.label_mixed Count {count}: distribution of the surplus of {names} and exclusion of {others} ({n}) ¦ ¦
-@elections.stv.count.label_unrecorded Count {count}: what was distributed is not recorded ¦ ¦
-@elections.stv.count.label_quiet Count {count}: no votes moved ¦ ¦
-@elections.stv.count.label_order_elected Count {count}: {names} elected ¦ ¦
-@elections.stv.count.label_order_excluded Count {count}: exclusion of {names} ¦ ¦
-@elections.stv.count.label_order_both Count {count}: exclusion of {others}; {names} elected ¦ ¦
-@elections.stv.count.label_order_none Count {count}: not recorded ¦ ¦
+# Headers and badges of a count in each body's word (owner, 28 Nov 2026): "Count" for the Irish bodies,
+# "Stage" for the Northern Ireland bodies (the election-types registry's countWords; lib/stv.js COUNT_WORD_TEXT).
+@elections.stv.count_word.column Count {count} ¦ ¦
+@elections.stv.count_word.first Count {count} First preferences ¦ ¦
+@elections.stv.count_word.surplus Count {count} Transfer of {name}'s surplus ¦ ¦
+@elections.stv.count_word.surpluses Count {count} Transfer of the surpluses of {names} ¦ ¦
+@elections.stv.count_word.exclusion Count {count} Exclusion of {names} ¦ ¦
+@elections.stv.count_word.mixed Count {count} Transfer of the surplus of {names} and exclusion of {others} ¦ ¦
+@elections.stv.count_word.unrecorded Count {count} What was passed on is not recorded ¦ ¦
+@elections.stv.count_word.quiet Count {count} No votes moved ¦ ¦
+@elections.stv.count_word.order_elected Count {count} {names} elected ¦ ¦
+@elections.stv.count_word.order_excluded Count {count} {names} excluded ¦ ¦
+@elections.stv.count_word.order_both Count {count} {others} excluded; {names} elected ¦ ¦
+@elections.stv.count_word.order_none Count {count} Not recorded ¦ ¦
+@elections.stv.count_word.elected Elected Count {count} ¦ ¦
+@elections.stv.count_word.excluded Excluded Count {count}/{total} ¦ ¦
+@elections.stv.count_word.position Count {count} of {total} ¦ ¦
+@elections.stv.count_word.last This was the last count. ¦ ¦
+@elections.stv.stage_word.column Stage {count} ¦ ¦
+@elections.stv.stage_word.first Stage {count} First preferences ¦ ¦
+@elections.stv.stage_word.surplus Stage {count} Transfer of {name}'s surplus ¦ ¦
+@elections.stv.stage_word.surpluses Stage {count} Transfer of the surpluses of {names} ¦ ¦
+@elections.stv.stage_word.exclusion Stage {count} Exclusion of {names} ¦ ¦
+@elections.stv.stage_word.mixed Stage {count} Transfer of the surplus of {names} and exclusion of {others} ¦ ¦
+@elections.stv.stage_word.unrecorded Stage {count} What was passed on is not recorded ¦ ¦
+@elections.stv.stage_word.quiet Stage {count} No votes moved ¦ ¦
+@elections.stv.stage_word.order_elected Stage {count} {names} elected ¦ ¦
+@elections.stv.stage_word.order_excluded Stage {count} {names} excluded ¦ ¦
+@elections.stv.stage_word.order_both Stage {count} {others} excluded; {names} elected ¦ ¦
+@elections.stv.stage_word.order_none Stage {count} Not recorded ¦ ¦
+@elections.stv.stage_word.elected Elected Stage {count} ¦ ¦
+@elections.stv.stage_word.excluded Excluded Stage {count}/{total} ¦ ¦
+@elections.stv.stage_word.position Stage {count} of {total} ¦ ¦
+@elections.stv.stage_word.last This was the last stage. ¦ ¦
 @elections.stv.count.first_counted The first preferences were counted. ¦ ¦
 @elections.stv.count.quota_is The quota is {n} votes. ¦ ¦
 @elections.stv.count.reached {name} reached the quota and was elected. ¦ ¦
@@ -506,8 +528,8 @@ parliamentary constituencies ¦ ¦
 @elections.stv.count.elected_plain {name} was elected. ¦ ¦
 @elections.stv.count.surplus_one {name} had {n} votes more than the quota, and these were passed on to the next preferences marked. ¦ ¦
 @elections.stv.count.surplus_many The surpluses of {names}, {n} votes in all, were passed on to the next preferences marked. ¦ ¦
-@elections.stv.count.exclusion_one {name} was excluded, and their {n} votes were passed on to the next preferences marked. ¦ ¦
-@elections.stv.count.exclusion_many {names} were excluded together, and their {n} votes were passed on to the next preferences marked. ¦ ¦
+@elections.stv.count.exclusion_one {name}'s {n} votes were passed on to the next preferences marked. ¦ ¦
+@elections.stv.count.exclusion_many The {n} votes of {names}, excluded together, were passed on to the next preferences marked. ¦ ¦
 @elections.stv.count.pooled The source gives each candidate's gain, not whose votes it came from, so the votes passed on at this count are shown as one pool. ¦ ¦
 @elections.stv.count.unrecorded The source does not say whose votes were passed on at this count. ¦ ¦
 @elections.stv.count.unknown_mover The source does not say why {name}'s total fell by {n} at this count. ¦ ¦
@@ -516,7 +538,6 @@ parliamentary constituencies ¦ ¦
 @elections.stv.count.nt_derived {n} votes did not pass to any candidate (worked out from the totals). ¦ ¦
 @elections.stv.count.excluded_only {name} was excluded. ¦ ¦
 @elections.stv.count.quiet No votes moved at this count. ¦ ¦
-@elections.stv.count.last_count This was the last count. ¦ ¦
 @elections.stv.count.order_only The source gives the count at which each candidate was elected or excluded, but not the votes moved, so no transfers are shown. ¦ ¦
 @elections.stv.count.droop The quota is {n} votes: the valid poll of {total} divided by {k} (the {m} seats plus one), rounded down, plus one. This is the Droop quota. ¦ ¦
 @elections.stv.count.droop_differs The source gives a quota of {n} votes. The Droop formula on the valid poll here gives {k}, so the count may have used another rule or another valid poll. ¦ ¦
@@ -551,7 +572,6 @@ parliamentary constituencies ¦ ¦
 @elections.stv.contest.prev Previous count ¦ ¦
 @elections.stv.contest.next Next count ¦ ¦
 @elections.stv.contest.last Last count ¦ ¦
-@elections.stv.contest.position Count {count} of {total} ¦ ¦
 @elections.stv.contest.link_here Link to this count ¦ ¦
 @elections.stv.contest.stepper_caption Each candidate at the count shown, whether elected, excluded or still in the count: the change since the count before, the votes held, and how far they are towards the quota. ¦ ¦
 @elections.stv.contest.matrix Transfers between candidates ¦ ¦

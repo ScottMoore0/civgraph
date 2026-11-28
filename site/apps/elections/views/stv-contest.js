@@ -8,7 +8,7 @@
  * after the quota bars. Every word is keyed in data/i18n/strings/elections.txt (R10).
  */
 import {
-  contestMatrix, countEvents, countLabel, countSentences, fill, inQuotas, lastSeatMargin, marginSentence, orderLabels,
+  contestMatrix, countEvents, countLabel, countSentences, fill, inQuotas, lastSeatMargin, marginSentence, orderLabels, wordText,
   quotaExplained, standingAt, stepFromQuery, stepSearch, stepTo, STV_TEXT,
 } from '../lib/stv.js';
 import { countSankey } from '../lib/sankey.js';
@@ -41,7 +41,6 @@ export const STV_VIEW_TEXT = Object.freeze({
   prev: 'Previous count',
   next: 'Next count',
   last: 'Last count',
-  position: 'Count {count} of {total}',
   linkHere: 'Link to this count',
   stepperCaption: 'Each candidate at the count shown, whether elected, excluded or still in the count: the change since the count before, the votes held, and how far they are towards the quota.',
   matrix: 'Transfers between candidates',
@@ -91,11 +90,11 @@ export function afterSheetHtml(sheet, events) {
     return labels.length ? `<h3 class="el-stv-h3">${esc(STV_VIEW_TEXT.whatEachDid)}</h3><p class="el-muted">${esc(STV_TEXT.orderOnly)}</p><ol class="el-count-labels">${labels.map((l) => `<li>${esc(l.label)}</li>`).join('')}</ol>` : '';
   }
   if (sheet.kind !== 'stages' || !events.length) return '';
-  const list = `<div class="el-wide-only"><h3 class="el-stv-h3">${esc(STV_VIEW_TEXT.whatEachDid)}</h3><ol class="el-count-labels">${events.map((ev) => `<li>${esc(countLabel(ev))}</li>`).join('')}</ol></div>`;
+  const list = `<div class="el-wide-only"><h3 class="el-stv-h3">${esc(STV_VIEW_TEXT.whatEachDid)}</h3><ol class="el-count-labels">${events.map((ev) => `<li>${esc(countLabel(ev, sheet))}</li>`).join('')}</ol></div>`;
   const stacked = events.map((ev) => {
     const rows = standingAt(sheet, ev.stage).filter((s) => s.total !== null && (s.total > 0.005 || (s.change !== null && Math.abs(s.change) > 0.005)));
     const nt = sheet.nonTransferable.get(ev.stage);
-    return `<section class="el-stack-count"><h3>${esc(countLabel(ev))}</h3><table class="cg-table cg-table--compact"><caption class="el-sr">${esc(STV_VIEW_TEXT.stackedCaption)}</caption>
+    return `<section class="el-stack-count"><h3>${esc(countLabel(ev, sheet))}</h3><table class="cg-table cg-table--compact"><caption class="el-sr">${esc(STV_VIEW_TEXT.stackedCaption)}</caption>
       <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.candidate)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.change)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.votes)}</th></tr></thead>
       <tbody>${rows.map((s) => `<tr${s.state === 'elected' ? ' class="cg-elected"' : ''}><th scope="row">${esc(s.row.name)}${s.here ? ` ${stateBadge(s.state, true)}` : ''}</th><td class="num">${esc(signed(s.change))}</td><td class="num">${fmtInt(s.total)}</td></tr>`).join('')}
       ${ev.nonTransferable > 0 || (nt && nt.total) ? `<tr class="el-nt"><th scope="row">${esc(STV_VIEW_TEXT.nonTransferable)}</th><td class="num">${esc(signed(ev.index ? ev.nonTransferable : null))}${ev.ntRecorded || !ev.nonTransferable ? '' : esc(STV_VIEW_TEXT.workedOut)}</td><td class="num">${nt && nt.total !== null ? fmtInt(nt.total) : ''}</td></tr>` : ''}
@@ -131,7 +130,7 @@ function stepperHtml(sheet, stage) {
     <div class="el-stepper__bar" role="group" aria-label="${esc(STV_VIEW_TEXT.stepperControls)}" aria-describedby="el-stepper-help">
       <button type="button" class="cg-button" data-step="first">${esc(STV_VIEW_TEXT.first)}</button>
       <button type="button" class="cg-button" data-step="prev">${esc(STV_VIEW_TEXT.prev)}</button>
-      <span class="el-stepper__pos" data-step-pos>${esc(fill(STV_VIEW_TEXT.position, { count: stage, total }))}</span>
+      <span class="el-stepper__pos" data-step-pos>${esc(fill(wordText(sheet).position, { count: stage, total }))}</span>
       <button type="button" class="cg-button cg-button--primary" data-step="next">${esc(STV_VIEW_TEXT.next)}</button>
       <button type="button" class="cg-button" data-step="last">${esc(STV_VIEW_TEXT.last)}</button>
     </div>
@@ -166,8 +165,8 @@ export function drawStep(el, sheet, events, stage, pathname, search) {
   const ev = /** @type {import("../lib/stv.js").CountEvent} */ (events[i]);
   const scale = stepScale(sheet);
   const now = /** @type {HTMLElement} */ (el.querySelector('[data-step-now]'));
-  now.innerHTML = `<h3>${esc(countLabel(ev))}</h3><p>${countSentences(ev, sheet.quota).map((s) => `<span>${esc(s)}</span>`).join(' ')}</p>`;
-  /** @type {HTMLElement} */ (el.querySelector('[data-step-pos]')).textContent = fill(STV_VIEW_TEXT.position, { count: stage, total: sheet.stages.length });
+  now.innerHTML = `<h3>${esc(countLabel(ev, sheet))}</h3><p>${countSentences(ev, sheet.quota, sheet).map((s) => `<span>${esc(s)}</span>`).join(' ')}</p>`;
+  /** @type {HTMLElement} */ (el.querySelector('[data-step-pos]')).textContent = fill(wordText(sheet).position, { count: stage, total: sheet.stages.length });
   for (const s of standingAt(sheet, stage)) {
     const tr = el.querySelector(`tr[data-id="${CSS.escape(s.row.id)}"]`);
     if (!tr) continue;
@@ -193,7 +192,7 @@ export function drawStep(el, sheet, events, stage, pathname, search) {
  * @param {Sheet} sheet @param {CountEvent[]} events
  */
 export function matrixHtml(sheet, events) {
-  const rows = contestMatrix(events);
+  const rows = contestMatrix(events, sheet);
   if (!rows.length) return '';
   const gainers = sheet.rows.filter((r) => rows.some((m) => m.cells.has(r.id)));
   const anyNt = rows.some((m) => m.nonTransferable > 0);
@@ -226,13 +225,13 @@ export function matrixHtml(sheet, events) {
  * The flow's figures as rows (the chart-data table and CSV behind it): one row a transfer, from
  * the candidate passed on (or the pool, for several at once) to each candidate who gained and to
  * non-transferable.
- * @param {CountEvent[]} events
+ * @param {CountEvent[]} events @param {Sheet | null} [sheet]  the sheet, for its word
  * @returns {Array<[number, string, string, string, number]>}
  */
-export function transferRows(events) {
+export function transferRows(events, sheet = null) {
   /** @type {Array<[number, string, string, string, number]>} */
   const rows = [];
-  for (const m of contestMatrix(events)) {
+  for (const m of contestMatrix(events, sheet)) {
     const ev = /** @type {CountEvent} */ (events.find((e) => e.stage === m.stage));
     const from = m.from.length === 1 ? /** @type {import("../lib/stv.js").Mover} */ (m.from[0]).name : `${m.from.map((f) => f.name).join(', ')} (${STV_VIEW_TEXT.together})`;
     for (const g of ev.gains) rows.push([m.stage, m.label, from, g.name, g.amount]);
@@ -257,7 +256,7 @@ export function stvParts(sheet, query, file) {
       <figure class="cg-chart el-sankey-fig"><div class="el-sankey-wrap" tabindex="0" role="region" aria-label="${esc(STV_VIEW_TEXT.sankeyRegion)}">${sankey}</div>${chartData({
         id: 'transfers', caption: STV_VIEW_TEXT.flowData, file: file || 'civgraph-transfers',
         columns: [{ label: STV_VIEW_TEXT.count, num: true }, { label: STV_VIEW_TEXT.whatEachDid }, { label: STV_VIEW_TEXT.from }, { label: STV_VIEW_TEXT.to }, { label: STV_VIEW_TEXT.votes, num: true, format: fmtInt }],
-        rows: transferRows(events),
+        rows: transferRows(events, sheet),
       })}</figure></section>` : '',
   ].join('');
   return { events, afterSheet: afterSheetHtml(sheet, events), sections };
