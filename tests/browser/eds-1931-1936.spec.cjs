@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * The 1931 and 1936 ED composites must be reachable and must render their OWN geometry.

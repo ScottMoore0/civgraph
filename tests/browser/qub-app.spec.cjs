@@ -12,7 +12,7 @@
  *
  *   npx playwright test --config config/playwright.config.cjs tests/browser/qub-app.spec.cjs
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 let pageErrors = [];
 test.beforeEach(({ page }) => {

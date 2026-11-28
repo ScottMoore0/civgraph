@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * T1-01 (focus restoration) and T1-02 (load announcements), verified by driving the real

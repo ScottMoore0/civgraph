@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * Boundary changes on the timeline slider (reviewer report, Phelim, 2026-11-01).

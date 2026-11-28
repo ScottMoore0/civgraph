@@ -35,7 +35,7 @@
  * joined the gallery's APP_SPECIMENS, and so this spec, on 13 Nov 2026 (rf10-gallery, REFACTOR-PLAN.md
  * G-5), with baselines of their own and no change here; the STV count viewer is still to come.
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');

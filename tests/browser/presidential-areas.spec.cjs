@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // A presidential election's results by area (data/registries/election-bodies.json areaResults,
 // built by build-test2-election-manifest.mjs buildAreaResultsGeographyModes): the Constituency

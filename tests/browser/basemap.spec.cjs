@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The base map provider chain (packages/map/src/renderer/basemap.mjs; QA 2026-11-11, H8). Since
 // 27 Nov 2026 (owner): OpenStreetMap's own tiles first, in the dark theme too; then OpenStreetMap
@@ -189,15 +189,16 @@ test('Positron, the quiet grey map, can be chosen in Map Settings, and the defau
   await expect(option).toHaveText('Quiet grey map (OpenFreeMap Positron)');
   await page.locator('#baseMapSelect').selectOption('openfreemap-positron', { force: true });
   await expect.poll(async () => (await basemapState(page)).active).toBe('openfreemap-positron');
+  // The provider is named before its style is drawn: under load the first read came between the two.
+  await expect.poll(async () => (await basemapState(page)).firstLayer).toBe('basemap-openfreemap-positron-background');
   let state = await basemapState(page);
   expect(state.mode, 'a chosen base map, not the chain').toBe('fixed');
-  expect(state.firstLayer).toBe('basemap-openfreemap-positron-background');
   expect(state.rasterTiles).toBeNull();
   await page.locator('#baseMapSelect').selectOption('osm-standard', { force: true });
   await expect.poll(async () => (await basemapState(page)).active).toBe('osm-tiles');
+  await expect.poll(async () => (await basemapState(page)).firstLayer).toBe('basemap-raster');
   state = await basemapState(page);
   expect(state.mode).toBe('chain');
-  expect(state.firstLayer).toBe('basemap-raster');
 });
 
 // The credit, on the default and on the fallback with the longest raster credit.

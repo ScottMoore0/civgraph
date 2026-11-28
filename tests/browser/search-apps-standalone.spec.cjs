@@ -15,7 +15,7 @@
  *
  *   npx playwright test --config config/playwright.config.cjs tests/browser/search-apps-standalone.spec.cjs
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 const path = require('path');
 
 const OUT = path.join(__dirname, '..', '..', 'test-results', 'search-apps-standalone');

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The 80 census statistic overlays (data/database/data-entries.json) on the MapLibre map.
 //

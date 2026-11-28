@@ -2,7 +2,7 @@
 // the owner's approval. Each test starts a load and, before it finishes, does what used to break
 // it: before the fix the election reopened, a second load of one layer threw "source already
 // exists", and a layer removed while loading appeared anyway.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 async function openApp(page) {
   await page.goto('/maps/');

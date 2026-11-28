@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The catalogue pane's sticky shell: basemap, blurb placement, and dark-mode legibility.
 // All three regressed together and none had a test.

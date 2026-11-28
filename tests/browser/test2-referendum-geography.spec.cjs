@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // Verifies the Constituency/Counting-Area(NI) geography toggle on the
 // 1998 and 2011 NI referendums: turnout mode swaps geometry + data + style.

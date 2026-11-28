@@ -1,24 +1,15 @@
 // The rebuilt catalogue in the browser, against the local test site (tools/dev-site/), which
 // switches it on. C01-C23 are the capability checklist (CAPABILITIES.md): every capability of the
 // current pane, kept or deliberately replaced. N01-N07 cover what is new.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('../browser/helpers/no-tile-network.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..', '..');
 
-// The base map: since 27 Nov 2026 the default is OpenStreetMap's own tiles (tile.openstreetmap.org,
-// then tile.openstreetmap.de; packages/map/src/renderer/basemap.mjs). These tests are about the
-// catalogue, not the base map (tests/browser/basemap.spec.cjs tests that), so a blank tile stands in
-// for both servers: the OSMF's tile policy asks for no heavy automated use, and a slow tile server
-// kept the map from settling within open()'s wait. The service worker fetches tiles itself, out of
-// the routes' reach, so it is blocked.
-const BLANK_TILE = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
-test.use({ serviceWorkers: 'block' });
-test.beforeEach(async ({ page }) => {
-  await page.route((url) => url.hostname === 'tile.openstreetmap.org' || url.hostname === 'tile.openstreetmap.de',
-    (route) => route.fulfill({ contentType: 'image/png', body: BLANK_TILE }));
-});
+// The base map's tile servers are never asked (tests/browser/helpers/no-tile-network.cjs answers
+// them with a blank tile and blocks the service worker, which would fetch tiles out of the routes'
+// reach): these tests are about the catalogue, not the base map (tests/browser/basemap.spec.cjs).
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/catalogue.json'), 'utf8'));
 const books = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/database/books.json'), 'utf8')).books || [];
 const LGD = 'local-government-local-government-districts';

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // Browse's contributor sign-in (site/browse/browse.js renderContributorPanel; QA 2026-11-11, M14):
 // not offered to every visitor, whom it sent to a Cloudflare Access sign-in they cannot use, but

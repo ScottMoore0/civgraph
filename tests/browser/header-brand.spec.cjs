@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The wordmark must SCALE on a narrow screen, never truncate and never disappear.
 //

@@ -15,7 +15,7 @@
  *
  *   npx playwright test --config config/playwright.config.cjs tests/browser/ui-state-machines.spec.cjs
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // A move a machine's table refuses throws; any page error fails the test.
 let pageErrors = [];
