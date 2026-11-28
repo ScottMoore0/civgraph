@@ -164,8 +164,11 @@ export class MainElectionPaneContract {
     // The citation follows the figures it is a citation for. Above the table it sat between the
     // tabs and the results, pushing the first rows down and reading as a heading rather than an
     // attribution; the table's own header row is what stays put while the pane scrolls.
+    // Every source (review C4): the manager fills a slot from view=citations, a contest's
+    // citations (in the note's own line) or the election's distinct sources (beside the map
+    // display controls). Neither takes a line of its own from the results table.
     const content = selectedResult
-      ? `${this.renderConstituencyResults(selectedResult, view)}${this.renderSourceNote(selectedResult)}`
+      ? `${this.renderConstituencyResults(selectedResult, view)}${this.renderSourceNote(selectedResult, '<span data-election-sources="contest"></span>') || '<div data-election-sources="contest"></div>'}`
       : this.renderOverallResults(view);
     return `<div data-election-renderer="${escapeHtml(this.rendererId)}">${content}</div>`;
   }
@@ -180,8 +183,9 @@ export class MainElectionPaneContract {
    * these figures. An unchecked citation says so plainly. The Wikipedia article is offered as
    * related reading, never as the citation.
    * @param {ElectionResult | null | undefined} result
+   * @param {string} [slotHtml] markup put at the end of the note (the slot for every source)
    */
-  renderSourceNote(result) {
+  renderSourceNote(result, slotHtml = '') {
     const contests = this.host.activeBundle?.provenance;
     const name = /** @type {string} */ (result?.constituency || result?.localBody || '');
     if (!contests || !name) return '';
@@ -221,7 +225,7 @@ export class MainElectionPaneContract {
     // electorate came from somewhere else, or that another source gives a different one.
     const figures = (entry.figureNotes || [])
       .map((n) => `<br><cite>${escapeHtml(n.title || '')}</cite>: ${escapeHtml(n.text || '')}.`).join('');
-    return `<div class="test2-election-source-note" role="note">${body}${archived}${dead}${related}${figures}</div>`;
+    return `<div class="test2-election-source-note" role="note">${body}${archived}${dead}${related}${figures}${slotHtml}</div>`;
   }
 
   renderOverallResults(view = 'party') {
@@ -247,14 +251,22 @@ export class MainElectionPaneContract {
       return `
         ${this.host.renderDataCoverageNotice()}
         ${view === 'constituency' ? this.host.renderReferendumConstituencySummaryTable(results) : this.host.renderMainParityPartyTable(rowsWithDeltas, results, { referendum: true })}
-        ${this.host.renderMapDisplayControls()}
+        ${this.renderPaneFoot()}
       `;
     }
     return `
       ${this.host.renderDataCoverageNotice()}
       ${view === 'candidate' ? this.host.renderCandidateSummaryTable(candidateRows) : view === 'local-party' ? this.host.renderLocalPartySummaryTable(results) : this.host.renderMainParityPartyTable(rowsWithDeltas, results)}
-      ${this.host.renderMapDisplayControls()}
+      ${this.renderPaneFoot()}
     `;
+  }
+
+  /**
+   * The line under an election's overall results: the map display controls and, beside them,
+   * the election's sources (filled by the manager; review C4).
+   */
+  renderPaneFoot() {
+    return `<div class="test2-election-pane-foot">${this.host.renderMapDisplayControls()}<div data-election-sources="election"></div></div>`;
   }
 
   /**

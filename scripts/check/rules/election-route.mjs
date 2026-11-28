@@ -611,7 +611,7 @@ const selectedPartyEnd = electionManagerSource.indexOf('renderMainParityLeafTh',
 const selectedPartySource = selectedPartyStart >= 0 && selectedPartyEnd > selectedPartyStart
   ? electionManagerSource.slice(selectedPartyStart, selectedPartyEnd)
   : '';
-assert(selectedPartySource.includes('election-results-table--constituency-party') && selectedPartySource.includes('data-sort-key="stood"') && selectedPartySource.includes('data-sort-key="elected"') && selectedPartySource.includes('data-sort-key="firstPrefs"') && selectedPartySource.includes('No change in party control'), '/test2 selected constituency/DEA party panes must use the main flat selected-party table contract');
+assert(selectedPartySource.includes('election-results-table--constituency-party') && selectedPartySource.includes('data-sort-key="stood"') && selectedPartySource.includes('data-sort-key="elected"') && selectedPartySource.includes('data-sort-key="firstPrefs"') && selectedPartySource.includes('partyControlNoteRow(') && !selectedPartySource.includes('No change in party control'), '/test2 selected constituency/DEA party panes must use the main flat selected-party table contract, with a party-control line only where both winners are known (review A11)');
 assert(!selectedPartySource.includes('<th colspan="2">Candidates</th>') && !selectedPartySource.includes('<th colspan="2">Seats</th>') && !selectedPartySource.includes('<th colspan="4">1st preferences</th>'), '/test2 selected constituency/DEA party panes must not reuse the overall grouped party table headers');
 assert(selectedPartySource.includes('selectedPaneStatusKind(row.Status)') && !selectedPartySource.includes("status.includes('quota')") && !selectedPartySource.includes('status.includes("quota")'), '/test2 selected constituency/DEA party panes must use main selected-pane status semantics and must not count quota-only statuses as directly elected');
 assert(electionManagerSource.includes('mainStyleCandidateDisplayName(row)') && electionManagerSource.includes('row.candidateName') && electionManagerSource.includes('row.Firstname') && electionManagerSource.includes('row.Surname'), '/test2 selected constituency/DEA party panes must mirror main _isValidCandidateRow candidate-name admissibility');
@@ -682,9 +682,10 @@ assert(
     && electionManagerSource.includes('data-action="clear-filter"')
     && electionManagerSource.includes('election-th-btn--open')
     && electionManagerSource.includes('positionElectionFilterMenu')
-    && electionManagerSource.includes('clampToViewport')
-    && electionManagerSource.includes("window.addEventListener('resize', activeMenuPositioner)")
-    && electionManagerSource.includes("window.addEventListener('scroll', activeMenuPositioner, true)"),
+    && electionManagerSource.includes('placeColumnMenu(')
+    && electionManagerSource.includes('menuViewport(window')
+    && electionManagerSource.includes("window.addEventListener('resize', activeMenuPositioner, { signal: controls.signal })")
+    && electionManagerSource.includes("window.addEventListener('scroll', activeMenuPositioner, { capture: true, signal: controls.signal })"),
   '/test2 election tables must preserve main-style party ordering, full menu-based sort/filter controls, and viewport-contained filter menus'
 );
 assert(electionManagerSource.includes('MAIN_ELECTION_GEOGRAPHY_STYLE') && electionManagerSource.includes('unmatchedFillColor: MAP_COLOURS.unmatchedFill') && MAP_COLOURS.unmatchedFill === '#dfe4ec' && electionManagerSource.includes('matchedFillOpacity: 0.6') && electionManagerSource.includes('matchedStrokeColor: MAP_COLOURS.matchedStroke') && MAP_COLOURS.matchedStroke === '#333', '/test2 election geography styling must mirror main fill/stroke constants');

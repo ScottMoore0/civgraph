@@ -1591,13 +1591,57 @@ body.test2-election-pane-resizing * {
   margin-bottom: 0;
 }
 
+/* Every source of the contest or election (review of 28 Nov 2026, C4): closed, at the end of
+   the source note's line, or beside the map display controls, so the results table keeps its
+   height in a short pane. */
+.test2-election-pane-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: flex-start;
+}
+
+.test2-election-sources {
+  margin: 8px 0 0;
+  color: var(--color-text-muted, var(--raw-5f6b7c));
+  font-size: 12px;
+}
+
+.test2-election-source-note .test2-election-sources {
+  display: inline;
+  margin: 0 0 0 4px;
+}
+
+.test2-election-source-note .test2-election-sources__heading {
+  display: inline;
+}
+
+.test2-election-sources__heading {
+  width: max-content;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.test2-election-sources__list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* A party row's ballot labels, where they differ from the party's name (owner, O3). */
+.election-label-as-printed {
+  color: var(--color-text-muted, var(--raw-5f6b7c));
+  font-size: 0.85em;
+}
+
 /* Links inside the note took the navy brand colour, 2.3:1 on the dark pane. */
-[data-theme="dark"] .test2-election-source-note a {
+[data-theme="dark"] .test2-election-source-note a,
+[data-theme="dark"] .test2-election-sources a {
   color: var(--raw-9ec5fe);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .test2-election-source-note a {
+  :root:not([data-theme="light"]) .test2-election-source-note a,
+  :root:not([data-theme="light"]) .test2-election-sources a {
     color: var(--raw-9ec5fe);
   }
 }
