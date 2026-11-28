@@ -59,6 +59,13 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
     kind: 'd1', name: 'qub-catalogue', environments: ['production'], optional: true,
     purpose: 'the Independent QUB Catalogue (records within Civgraph scope) with its FTS5 index; bound in production (owner, 27 Nov 2026)',
   }),
+  // The Irish University Libraries Search (/libraries): QUB, University of Galway, UL and DCU records within Civgraph
+  // scope, one search over works with "Held by" lists (FTS5, so kept apart as QUB's), built by
+  // scripts/records/library/build_app_db.py. Not bound anywhere yet: the owner approves the database (LANDING.md of w29-libraries).
+  LIBRARY_DB: /* @__PURE__ */ Object.freeze({
+    kind: 'd1', name: 'library-catalogue', environments: [], optional: true,
+    purpose: 'the combined Irish university libraries catalogue (records within Civgraph scope, clustered into works) with its FTS5 index; not bound yet',
+  }),
   // The Lawmakers app's speech search: one database per chamber (FTS5, so kept apart from the records,
   // as PRONI's and QUB's), built by scripts/records/speeches/build-speeches-db.py. Not bound anywhere yet:
   // the owner approves each database before it is created (LANDING.md of w27-lawmakers).

@@ -37,7 +37,8 @@ test('the search strings are built, with Irish drafts flagged for review', () =>
   assert.ok(drafted.length >= 120, `${drafted.length} Irish drafts`);
   const review = read('data/i18n/review/strings-ga.tsv').split('\n').filter((l) => l.startsWith('search.'));
   assert.equal(review.length, keys.length, 'every search string is on the Irish review list');
-  assert.ok(review.every((l) => /\tdraft - needs review$|\tmissing/.test(l)), 'each is a draft or missing');
+  // the /libraries strings (28 Nov 2026) have no Irish draft yet: the list says UNTRANSLATED, English shown
+  assert.ok(review.every((l) => /\tdraft - needs review$|\tmissing|\tUNTRANSLATED - English shown$/.test(l)), 'each is a draft or missing');
 });
 
 test('PRONI\'s counts use the shared number formatter, not a bare toLocaleString', () => {

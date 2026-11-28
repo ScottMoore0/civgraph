@@ -29,6 +29,9 @@ import * as proniCount from '../handlers/proni/count.js';
 import * as proniExport from '../handlers/proni/export.js';
 import * as proniNode from '../handlers/proni/node.js';
 import * as proniSearch from '../handlers/proni/search.js';
+import * as librariesExport from '../handlers/libraries/export.js';
+import * as librariesRecord from '../handlers/libraries/record.js';
+import * as librariesSearch from '../handlers/libraries/search.js';
 import * as qubExport from '../handlers/qub/export.js';
 import * as qubRecord from '../handlers/qub/record.js';
 import * as qubSearch from '../handlers/qub/search.js';
@@ -114,6 +117,12 @@ export const ROUTES = Object.freeze({
   'qub/record': route(qubRecord, '/_api/qub/record', 'QUB Library catalogue: one record with its QUB link, or the figures', ['id']),
   'qub/export': route(qubExport, '/_api/qub/export', 'QUB Library catalogue: matches as CSV (at most 50,000 rows)',
     ['q', 'scope', 'tag', 'format', 'from', 'to']),
+  // The combined Irish university libraries catalogue (28 Nov 2026): answers 503 where LIBRARY_DB is not bound (not bound anywhere yet).
+  'libraries/search': route(librariesSearch, '/_api/libraries/search', 'Irish university library catalogues (QUB, University of Galway, UL, DCU), within Civgraph scope: works with their Held by lists',
+    ['q', 'tag', 'format', 'lib', 'from', 'to', 'sort', 'dir', 'limit', 'offset']),
+  'libraries/record': route(librariesRecord, '/_api/libraries/record', 'Irish university library catalogues: one library record with its Held by list, or the figures', ['lib', 'id']),
+  'libraries/export': route(librariesExport, '/_api/libraries/export', 'Irish university library catalogues: matches as CSV (at most 50,000 rows)',
+    ['q', 'tag', 'format', 'lib', 'from', 'to']),
   // The Lawmakers app's speech search (28 Nov 2026): answers 503 for a chamber whose database is not bound (none is yet).
   'speeches/search': route(speechesSearch, '/_api/speeches/search', 'Speeches in one chamber: full-text search with speaker, party, language and year filters',
     ['body', 'q', 'speaker', 'party', 'lang', 'from', 'to', 'sort', 'limit', 'offset']),

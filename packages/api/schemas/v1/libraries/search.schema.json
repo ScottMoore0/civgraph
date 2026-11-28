@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:libraries:search",
+  "title": "/api/v1/libraries/search",
+  "description": "Irish university library catalogues (QUB, University of Galway, UL, DCU), within Civgraph scope: works with their Held by lists. The answer of /_api/libraries/search, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/libraries/search",
+    "parameters": [
+      "q",
+      "tag",
+      "format",
+      "lib",
+      "from",
+      "to",
+      "sort",
+      "dir",
+      "limit",
+      "offset"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "results",
+      "when": {},
+      "summary": "A page of matching works (one more than limit), each with its Held by list, and on the first page the capped total and the count for each library"
+    }
+  ],
+  "anyOf": [
+    {
+      "$ref": "#/$defs/results"
+    }
+  ],
+  "$defs": {
+    "results": {
+      "description": "A page of matching works (one more than limit), each with its Held by list, and on the first page the capped total and the count for each library",
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "libraries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "workKey": {
+                "type": "string"
+              },
+              "library": {
+                "type": "string"
+              },
+              "mmsId": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "author": {
+                "type": "string"
+              },
+              "imprint": {
+                "type": "string"
+              },
+              "year": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "format": {
+                "type": "string"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "url": {
+                "type": "string"
+              },
+              "holdingUrl": {
+                "type": "string"
+              },
+              "heldBy": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "library": {
+                      "type": "string"
+                    },
+                    "mmsId": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "holdingUrl": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "library",
+                    "mmsId",
+                    "url",
+                    "holdingUrl"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "workKey",
+              "library",
+              "mmsId",
+              "title",
+              "author",
+              "imprint",
+              "year",
+              "format",
+              "tags",
+              "url",
+              "holdingUrl",
+              "heldBy"
+            ]
+          }
+        },
+        "count": {
+          "type": "integer"
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "totalCapped": {
+          "type": "boolean"
+        },
+        "libraryCounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "library": {
+                "type": "string"
+              },
+              "n": {
+                "type": "integer"
+              },
+              "capped": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "library",
+              "n",
+              "capped"
+            ]
+          }
+        }
+      },
+      "required": [
+        "query",
+        "tags",
+        "libraries",
+        "results",
+        "count",
+        "libraryCounts"
+      ]
+    },
+    "error": {
+      "description": "The JSON error answer (4xx, 5xx)",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}
