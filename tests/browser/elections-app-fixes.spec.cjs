@@ -135,14 +135,35 @@ test.describe('Civgraph Elections: el-fixes', () => {
     test.skip(!EXTRACTS, 'needs the pivot extracts (npm run build:elections-app)');
     test.skip(!WASM, "needs DuckDB's WebAssembly built locally (npm run build:elections-app:vendor)");
 
-    test('the swingometer starts from the seats won (Sinn Féin 27 in 2022, not the model\'s 30)', async ({ page }) => {
+    test('the swingometer starts from the seats won (Sinn Féin 7 at Westminster in 2019)', async ({ page }) => {
       test.setTimeout(90000);
-      await page.goto(`/elections/swing/?e=${NI_2022}`);
+      await page.goto('/elections/swing/?e=house-of-commons-of-the-united-kingdom-2019-12-12');
       await expect(page.locator('#sw-seats table')).toBeVisible({ timeout: 60000 });
       const sf = page.locator('#sw-seats tbody tr', { hasText: 'Sinn Féin' });
-      await expect(sf.locator('td').nth(0)).toHaveText('27');
-      await expect(sf.locator('td').nth(1)).toHaveText('27');
+      await expect(sf.locator('td').nth(0)).toHaveText('7');
+      await expect(sf.locator('td').nth(1)).toHaveText('7');
       await expect(page.locator('#sw-seats thead')).toContainText('Won');
+    });
+
+    test('D1: Compare lists only bodies with more than one seat and votes at two elections or more', async ({ page }) => {
+      test.setTimeout(90000);
+      await page.goto(`/elections/compare/?b=${NI_2022}`);
+      await expect(page.locator('#cmp-body-a')).toBeVisible({ timeout: 60000 });
+      const bodies = await page.locator('#cmp-body-a option').evaluateAll((os) => os.map((o) => o.value));
+      for (const yes of ['northern-ireland-assembly', 'dail-eireann', 'house-of-commons-of-the-united-kingdom']) expect(bodies).toContain(yes);
+      for (const no of ['uup-leadership', 'fianna-fail-leadership', 'fianna-fail-presidential-nomination', 'ireland-president', 'limerick-mayor']) expect(bodies).not.toContain(no);
+    });
+
+    test('D3: the home page and the by-elections page give the same by-election counts', async ({ page }) => {
+      test.setTimeout(90000);
+      const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'), 'utf8'));
+      test.skip(!index.byElections, 'needs extracts with the by-election counts (npm run build:elections-app)');
+      const hoc = index.byElections['house-of-commons-of-the-united-kingdom'].byElections;
+      await page.goto('/elections/');
+      const row = page.locator('table.el-bodies tbody tr', { has: page.locator('a[href*="house-of-commons-of-the-united-kingdom"]') });
+      await expect(row.locator('td').nth(2)).toHaveText(hoc.toLocaleString('en-GB'), { timeout: 60000 });
+      await page.goto('/elections/byelections/?body=house-of-commons-of-the-united-kingdom&type=by-election');
+      await expect(page.locator('#be-summary')).toContainText(`${hoc.toLocaleString('en-GB')} by-elections`, { timeout: 60000 });
     });
 
     test('the pivot offers the folded party, with the ballot label as its own dimension', async ({ page }) => {
@@ -151,7 +172,7 @@ test.describe('Civgraph Elections: el-fixes', () => {
       await expect(page.locator('#pv-status')).toHaveAttribute('data-state', 'shown', { timeout: 60000 });
       await expect(page.locator('#pv-rows option[value="party_folded"]')).toHaveText('Party');
       await expect(page.locator('#pv-rows option[value="party"]')).toHaveText('Party (ballot label)');
-      await expect(page.locator('#pv-notes [data-limit="party"]')).toContainText('under its most used label');
+      await expect(page.locator('#pv-notes [data-limit="party"]')).toContainText("under the party's name");
       const labels = await page.locator('table.el-pivot tbody th').allTextContents();
       expect(new Set(labels).size).toBe(labels.length);
     });

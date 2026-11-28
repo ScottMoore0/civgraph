@@ -21,3 +21,42 @@ export const partyColour = (colour) => (/^#[0-9a-f]{3,8}$/i.test(String(colour |
 export function partyChip(name, colour) {
   return String(chip(String(name || 'No party recorded'), partyColour(colour)));
 }
+
+/**
+ * The key a party-summary row is matched by across elections: its party id (the records' party
+ * resolver, owner O3), else its name, as before party ids.
+ * @param {{ partyId?: unknown, party?: unknown }} row
+ */
+export const partyKey = (row) => String(row.partyId || row.party || '');
+
+/**
+ * The party words (keys of data/i18n/strings/elections.txt, R10). asPrinted: the label on the
+ * ballot paper or in the source, shown beside the merged party where the two differ (owner,
+ * 28 Nov 2026, O3).
+ */
+export const PARTY_TEXT = Object.freeze({ asPrinted: 'as printed: {label}' });
+
+/**
+ * The label as printed beside a merged party, as HTML ('' when there is none or it is the party's
+ * own name, accents, case and punctuation aside).
+ * @param {unknown} party  the merged party's name
+ * @param {unknown} printed  the label as printed
+ * @param {(s: string) => string} esc
+ */
+export function asPrintedHtml(party, printed, esc) {
+  const fold = (/** @type {unknown} */ v) => String(v || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  if (!printed || !fold(printed) || fold(printed) === fold(party)) return '';
+  return ` <span class="el-muted el-as-printed">${esc(PARTY_TEXT.asPrinted.replace('{label}', String(printed)))}</span>`;
+}
+
+/**
+ * The labels as printed of a party-summary row (`labels`, the labels the records' party resolver
+ * merged into it), less the row's own name: what asPrintedHtml shows beside the row.
+ * @param {{ party?: unknown, labels?: unknown }} row
+ * @returns {string}
+ */
+export function rowLabelsAsPrinted(row) {
+  const labels = Array.isArray(row.labels) ? row.labels.map(String) : [];
+  const own = String(row.party || '').trim().toLowerCase();
+  return [...new Set(labels.filter((l) => l.trim() && l.trim().toLowerCase() !== own))].join(', ');
+}

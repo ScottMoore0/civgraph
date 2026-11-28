@@ -7,6 +7,7 @@ import { siteNumber } from '../../../pkg/core/src/format.js';
 import { mountSearch, searchFormHtml } from './search-box.js';
 import { ELECTIONS_HOME_ORDER, alsoListedUnderBody, electionsHomeGroup } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 import { alsoListedSources, bodyListing, bodySummaries } from '../lib/body-list.js';
+import { extractsIndex } from '../lib/duck.js';
 
 /**
  * The group a body belongs to on the home page: the election-bodies registry's electionsHome groups
@@ -27,8 +28,10 @@ export async function render(root, route, ctx) {
     const [own, ...others] = await Promise.all([bodyElections(slug), ...[...alsoListedSources(keys, slug).keys()].map((body) => bodyElections(body))]);
     return renderBody(root, bodyListing(own.filter((e) => e.bodySlug === slug), others.flat(), keys), slug);
   }
-  const all = await electionIndex();
-  const bodies = bodySummaries(all, alsoListedUnderBody);
+  const [all, extracts] = await Promise.all([electionIndex(), extractsIndex()]);
+  // The by-election counts of the tracker (review D3), so the two pages agree.
+  const counts = /** @type {Record<string, import('../lib/body-list.js').ByElectionCount> | null} */ (extracts?.['byElections'] || null);
+  const bodies = bodySummaries(all, alsoListedUnderBody, counts);
   /** @type {Map<string, Array<import('../lib/body-list.js').BodySummary>>} */
   const groups = new Map(GROUP_ORDER.map((g) => [g, []]));
   for (const b of bodies.values()) groups.get(bodyGroup(b.slug))?.push(b);
@@ -46,7 +49,7 @@ export async function render(root, route, ctx) {
     ${[...groups].filter(([, bs]) => bs.length).map(([g, bs]) => `
       <section aria-label="${esc(g)}"><h2>${esc(g)}</h2>
         <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-bodies"><thead><tr><th scope="col">Body</th><th scope="col">Years</th><th scope="col" class="num">Elections</th><th scope="col" class="num">By-elections</th></tr></thead>
-        <tbody>${bs.sort((a, b) => b.n - a.n).map((b) => `<tr><th scope="row"><a href="${appUrl.body(b.slug)}">${esc(b.name)}</a></th><td>${b.from.slice(0, 4)}–${b.to.slice(0, 4)}</td><td class="num">${b.n - b.by}</td><td class="num">${b.by || ''}</td></tr>`).join('')}</tbody></table></div>
+        <tbody>${bs.sort((a, b) => b.n - a.n).map((b) => `<tr><th scope="row"><a href="${appUrl.body(b.slug)}">${esc(b.name)}</a></th><td>${b.from.slice(0, 4)}–${b.to.slice(0, 4)}</td><td class="num">${b.general}</td><td class="num">${b.by || ''}</td></tr>`).join('')}</tbody></table></div>
       </section>`).join('')}`;
   // The search: places, people, parties and elections (views/search-box.js, el-places).
   mountSearch(root, { elections: all, query: route.query }, ctx);

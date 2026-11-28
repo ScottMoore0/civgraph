@@ -5,21 +5,43 @@
  * too). The record stays one; only the listing repeats it. Pure.
  */
 
+import { TOOL_BODIES } from '../config.js';
+
 /** @typedef {import('./api.js').ElectionRow} ElectionRow */
-/** @typedef {{ slug: string, name: string, n: number, by: number, from: string, to: string }} BodySummary */
+/**
+ * A body's figures for the tools (the extracts' index.json `tools`, model.mjs bodyToolStats).
+ * @typedef {{ generalElections: number, votedElections: number, maxContests: number, maxSeats?: number, mapped: boolean }} ToolStats
+ * @typedef {'swing' | 'compare' | 'map'} Tool
+ */
+/**
+ * A body's row: `n` its elections listed, `general` its general elections, `by` its by-elections.
+ * @typedef {{ slug: string, name: string, n: number, general: number, by: number, from: string, to: string }} BodySummary
+ */
+/**
+ * A body's by-election counts by the tracker's classifier (the extracts index's `byElections`,
+ * scripts/build/elections-app/bodies-model.mjs byElectionCounts): its by-election contests, and
+ * its elections of the ordinary kind that are all by-elections (a council's casual vacancies).
+ * @typedef {{ byElections: number, filedAsGeneral: number }} ByElectionCount
+ */
 
 /**
  * A body's row on the home page: how many elections and by-elections it lists, and their years.
+ * With `counts` (review D3) a body's by-elections are the tracker's (one classifier for both
+ * pages: council casual vacancies filed under the ordinary kind count, and a by-election of two
+ * seats is two), and its general elections leave out the elections of the ordinary kind that are
+ * all by-elections.
+ * Without them, the election kind decides, as before.
  * @param {readonly ElectionRow[]} all  every election of the index
  * @param {(slug: string) => readonly string[]} alsoFor  the keys also listed under a body
+ * @param {Readonly<Record<string, ByElectionCount>> | null} [counts]
  * @returns {Map<string, BodySummary>}
  */
-export function bodySummaries(all, alsoFor) {
+export function bodySummaries(all, alsoFor, counts = null) {
   /** @type {Map<string, BodySummary>} */
   const bodies = new Map();
   /** @param {string} slug @param {string} name @param {ElectionRow} e */
   const count = (slug, name, e) => {
-    const b = bodies.get(slug) || { slug, name, n: 0, by: 0, from: e.date, to: e.date };
+    const b = bodies.get(slug) || { slug, name, n: 0, general: 0, by: 0, from: e.date, to: e.date };
     b.n += 1;
     if (e.kind === 'by-election') b.by += 1;
     if (e.date < b.from) b.from = e.date;
@@ -33,6 +55,11 @@ export function bodySummaries(all, alsoFor) {
       const e = byKey.get(key);
       if (e && e.bodySlug !== b.slug) count(b.slug, b.name, e);
     }
+  }
+  for (const b of bodies.values()) {
+    const c = counts?.[b.slug];
+    b.general = Math.max(0, b.n - b.by - (c ? c.filedAsGeneral : 0));
+    if (c) b.by = c.byElections;
   }
   return bodies;
 }
@@ -65,4 +92,44 @@ export function bodyListing(own, others, keys) {
   const seen = new Set(own.map((e) => e.key));
   const also = others.filter((e) => keys.includes(e.key) && !seen.has(e.key));
   return [...own, ...also].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+/**
+ * Whether a body's figures suit a tool (config.js TOOL_BODIES; review D1): both want general
+ * elections with votes; the swingometer more than one contest to swing and a body drawn on a map
+ * layer (elected by territorial constituencies), Compare more than one seat to share out (not a
+ * leadership vote, a nomination, the presidency or a mayoralty); the map a map layer.
+ * @param {Tool} tool @param {ToolStats} stats
+ * @param {{ minVotedElections: number, minContests: number, minSeats: number }} [limits]
+ */
+export function fitsTool(tool, stats, limits = TOOL_BODIES) {
+  const voted = stats.votedElections >= limits.minVotedElections;
+  if (tool === 'swing') return voted && stats.maxContests >= limits.minContests && stats.mapped;
+  if (tool === 'compare') return voted && (stats.maxSeats ?? stats.maxContests) >= limits.minSeats;
+  return stats.mapped;
+}
+
+/**
+ * The body slugs a tool's picker lists, from the extracts index's bodies; null when the index has
+ * no tool figures (older extracts, or none), so the picker lists every body as before.
+ * @param {Tool} tool
+ * @param {ReadonlyArray<{ slug: string, tools?: ToolStats }> | null | undefined} bodies
+ * @returns {Set<string> | null}
+ */
+export function toolBodySlugs(tool, bodies) {
+  const withStats = (bodies || []).filter((b) => b && b.tools);
+  if (!withStats.length) return null;
+  return new Set(withStats.filter((b) => fitsTool(tool, /** @type {ToolStats} */ (b.tools))).map((b) => b.slug));
+}
+
+/**
+ * A picker's bodies ([slug, name], by name) from the elections it can show, kept to `allowed`
+ * when given, the current body always in.
+ * @param {readonly ElectionRow[]} index @param {Set<string> | null} allowed @param {string} current
+ * @returns {Array<[string, string]>}
+ */
+export function pickerBodies(index, allowed, current) {
+  const all = [...new Map(index.map((e) => [e.bodySlug, e.body])).entries()];
+  return /** @type {Array<[string, string]>} */ (all.filter(([s]) => !allowed || allowed.has(s) || s === current)
+    .sort((x, y) => String(x[1]).localeCompare(String(y[1]))));
 }

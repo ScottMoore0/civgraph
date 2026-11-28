@@ -17,7 +17,7 @@ import { num } from './format.js';
 
 /**
  * @typedef {{ count: number, total: number | null, transfers: number | null, status: string }} Cell
- * @typedef {{ id: string, name: string, party: string, colour: string, personId: string | null, personSlug: string | null,
+ * @typedef {{ id: string, name: string, party: string, partyAsPrinted: string | null, colour: string, personId: string | null, personSlug: string | null,
  *   firstPrefs: number | null, finalVotes: number | null, elected: boolean, unopposed: boolean, autoReturned: boolean,
  *   electedAt: number | null, excludedAt: number | null, status: string, cells: Cell[] }} SheetRow
  * @typedef {{ id: string, name: string, party: string, colour: string, amount: number }} Flow
@@ -47,7 +47,10 @@ export function countSheet(candidates, contest = {}) {
     return {
       id: String(c['id'] ?? c['name']),
       name: String(c['name'] || ''),
-      party: String(c['party'] || 'No party recorded'),
+      // The merged party (the records' party resolver, owner O3), else the label; the label as
+      // printed stays beside it where it differs (lib/party.js asPrintedHtml).
+      party: String(c['partyName'] || c['party'] || 'No party recorded'),
+      partyAsPrinted: c['partyName'] ? String(c['partyAsPrinted'] || c['party'] || '') || null : null,
       colour: String(c['colour'] || ''),
       personId: c['personId'] ? String(c['personId']) : null,
       personSlug: c['personSlug'] ? String(c['personSlug']) : null,

@@ -112,12 +112,13 @@ export function queryFromState(/** @type {PivotInput} */ s) {
 export const lit = (/** @type {unknown} */ v) => `'${String(v).replace(/'/g, "''")}'`;
 
 /**
- * The folded party's names: each party record a ballot label folds to (the extracts' party_slug,
- * from the records' party_label_map) named by its most used label in the bodies read, the
+ * The folded party's names: each party a ballot label folds to (the extracts' party_slug: the
+ * records' party id, else the label's party_label_map slug) named by its party_name (the merged
+ * party's name; a build without party ids gives the label) most used in the bodies read, the
  * alphabetically first on a tie. Joined as `pf` when a pivot uses the folded party.
  */
-export const FOLDED_PARTY_SQL = 'LEFT JOIN (SELECT party_slug AS pf_slug, first(party ORDER BY n DESC, party) AS pf_name '
-  + 'FROM (SELECT party_slug, party, COUNT(*) AS n FROM rows WHERE party_slug IS NOT NULL GROUP BY party_slug, party) GROUP BY party_slug) pf '
+export const FOLDED_PARTY_SQL = 'LEFT JOIN (SELECT party_slug AS pf_slug, first(party_name ORDER BY n DESC, party_name) AS pf_name '
+  + 'FROM (SELECT party_slug, party_name, COUNT(*) AS n FROM rows WHERE party_slug IS NOT NULL GROUP BY party_slug, party_name) GROUP BY party_slug) pf '
   + 'ON rows.party_slug = pf.pf_slug';
 
 /** The column expression of a dimension (booleans and nulls made readable). */
@@ -125,7 +126,7 @@ export function dimSql(/** @type {string} */ d) {
   if (!Object.hasOwn(DIMENSIONS, d)) throw new Error(`unknown dimension ${d}`);
   // The party a ballot label folds to (one party under its several spellings); a label that
   // folds to no party record stays as printed.
-  if (d === 'party_folded') return 'COALESCE(pf.pf_name, party)';
+  if (d === 'party_folded') return 'COALESCE(pf.pf_name, party_name)';
   if (d === 'gender') return "COALESCE(gender, 'not recorded')";
   if (d === 'incumbent') return "CASE WHEN incumbent IS NULL THEN 'unknown' WHEN incumbent THEN 'incumbent' ELSE 'not incumbent' END";
   if (d === 'unopposed') return "CASE WHEN unopposed THEN 'unopposed' ELSE 'contested' END";
