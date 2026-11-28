@@ -38,4 +38,23 @@ export interface ElectionTypesRegistry {
     /** The bodies (an election bundle’s bodySlug) whose count sheets say count. */
     count: string[];
   };
+  /** Which note a count sheet's non-transferable row carries: the first rule whose fields all match the contest. */
+  nonTransferableNotes?: {
+    about: string;
+    rules: Array<{
+      body?: string;
+      votingSystem?: string;
+      word?: "stage" | "count";
+      note: "ni" | "irish" | "seanad-panels";
+    }>;
+  };
+  /** The value each ballot paper carries in a count's printed figures where it is not one vote: the first rule whose fields all match the contest. */
+  paperValues?: {
+    about: string;
+    rules: {
+      body?: string;
+      votingSystem?: string;
+      value: number;
+    }[];
+  };
 }

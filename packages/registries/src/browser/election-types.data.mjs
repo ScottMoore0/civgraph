@@ -26,5 +26,35 @@ export default {
    "ireland-president",
    "limerick-mayor"
   ]
- }
+ },
+ "nonTransferableNotes": [
+  {
+   "votingSystem": "stv-hare",
+   "note": "irish"
+  },
+  {
+   "body": "seanad-eireann",
+   "votingSystem": "stv-gregory",
+   "note": "seanad-panels"
+  },
+  {
+   "votingSystem": "stv-gregory",
+   "note": "ni"
+  },
+  {
+   "word": "count",
+   "note": "irish"
+  },
+  {
+   "word": "stage",
+   "note": "ni"
+  }
+ ],
+ "paperValues": [
+  {
+   "body": "seanad-eireann",
+   "votingSystem": "stv-gregory",
+   "value": 1000
+  }
+ ]
 };

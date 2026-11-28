@@ -1,7 +1,7 @@
 import statuses from '../../registries/src/browser/statuses.mjs';
 import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
 import { isUnopposedCandidate, isWinnersOnlyRecord, WINNERS_ONLY } from './unopposed.mjs';
-import { contestStages } from './stv-stages.mjs';
+import { contestStages, electionOrder } from './stv-stages.mjs';
 
 export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, isWinnersOnlyRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE, WINNERS_ONLY } from './unopposed.mjs';
 
@@ -553,6 +553,9 @@ export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
     }
     if (!existing.partyAsPrinted && row['Party_As_Printed']) existing.partyAsPrinted = fixText(row['Party_As_Printed']);
     if (!existing.subPanel && row['Sub_Panel']) existing.subPanel = fixText(row['Sub_Panel']);
+    // The order of election, where the source prints it (Order_Of_Election or Elected_Order).
+    const printedOrder = parseNumber(row['Order_Of_Election'] ?? row['Elected_Order']);
+    if (printedOrder && !existing['sourceOrder']) existing['sourceOrder'] = printedOrder;
     // Many files (the NI council ones) mark Status on EVERY row of a candidate and record the stage
     // that decided it in Occurred_On_Count; the first such row is count 1, not that stage.
     const occurred = parseNumber(row['Occurred_On_Count']);
@@ -1521,6 +1524,19 @@ export function summarizeResult(raw, fallbackConstituency) {
   const ranked = [...candidates].sort((a, b) => numberOrZero(b.firstPrefs) - numberOrZero(a.firstPrefs));
   const seatsTotal = parseNumber(info['Number_Of_Seats'] ?? raw?.meta?.['seats'] ?? raw?.['seats']);
   if (!forumRows) candidates = completeElectedCandidateSet(candidates, seatsTotal);
+  // The order of election (owner, 28 Nov 2026): the source's where it prints one, else derived
+  // from the count where that is unambiguous (packages/core/src/stv-stages.mjs electionOrder).
+  {
+    const orders = electionOrder(candidates.map((candidate) => ({
+      elected: candidate.elected, electedAt: candidate.electedAt, sourceOrder: candidate['sourceOrder'],
+      counts: (candidate.counts || []).map((k) => ({ count: Number(k.count), total: k.total ?? null, transfers: k.transfers ?? null })),
+    })), { quota: info['Quota'] ?? raw?.meta?.['quota'] ?? raw?.['quota'] });
+    candidates = candidates.map((candidate, i) => {
+      const { sourceOrder: _printed, ...rest } = /** @type {typeof candidate & { sourceOrder?: number }} */ (candidate);
+      const o = /** @type {import('./stv-stages.mjs').ElectionOrder} */ (orders[i]);
+      return o.order === null ? rest : { ...rest, electedOrder: o.order, electedOrderBasis: o.basis };
+    });
+  }
   let elected = extractElected({ candidates, seatsTotal });
   const leading = ranked[0] || null;
   const runnerUp = ranked[1] || null;

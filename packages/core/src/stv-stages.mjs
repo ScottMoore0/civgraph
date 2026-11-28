@@ -172,3 +172,55 @@ export function contestStages(candidates, { quota = null, lastStage = null } = {
     return { electedAt: null, excludedAt: out, continuing: false };
   });
 }
+
+/** @typedef {{ order: number | null, basis: 'source' | 'derived' | null }} ElectionOrder */
+
+/**
+ * The order in which a contest's candidates were elected (owner, 28 Nov 2026). Where the source
+ * prints it (`sourceOrder`, as the NI and Irish local returning officers declare it), that order.
+ * Otherwise derived from the count only where it is unambiguous: by the stage each reached the
+ * quota (or was deemed elected), then, within one stage, the larger total first (the larger
+ * surplus is transferred first: SI 2001/2599 Sch 1 r.44L; S.I. 297/1995 art 88). Candidates level
+ * at one stage get no order (ties are never guessed); nor does anyone where the figures are padded,
+ * the quota is not known, or one seat was filled.
+ * @param {ReadonlyArray<{ elected?: unknown, electedAt?: unknown, sourceOrder?: unknown, counts?: ReadonlyArray<Record<string, unknown> | StageFigure> | null }>} candidates  electedAt: the stage by contestStages
+ * @param {{ quota?: unknown }} [contest]
+ * @returns {ElectionOrder[]}
+ */
+export function electionOrder(candidates, { quota = null } = {}) {
+  const none = () => candidates.map(() => /** @type {ElectionOrder} */ ({ order: null, basis: null }));
+  const elected = candidates.map((c, i) => ({ c, i })).filter(({ c }) => c.elected);
+  if (elected.length && elected.every(({ c }) => numeric(c.sourceOrder) !== null)) {
+    const out = none();
+    for (const { c, i } of elected) out[i] = { order: numeric(c.sourceOrder), basis: 'source' };
+    return out;
+  }
+  /** @param {Record<string, unknown>} k @returns {StageFigure} */
+  const figure = (k) => ({ count: Number(k['count']), total: numeric(k['total']), transfers: numeric(k['transfers']) });
+  const figures = candidates.map((c) => (c.counts || []).map((k) => figure(/** @type {Record<string, unknown>} */ (k))));
+  if (elected.length < 2 || numeric(quota) === null || !stagesMove(figures)) return none();
+  if (elected.some(({ c }) => numeric(c.electedAt) === null)) return none();
+  /** @param {number} i @param {number} stage */
+  const totalAt = (i, stage) => numeric(/** @type {StageFigure[]} */ (figures[i]).find((k) => k.count === stage)?.total) ?? -Infinity;
+  const ranked = elected.map(({ c, i }) => ({ i, stage: /** @type {number} */ (numeric(c.electedAt)), total: totalAt(i, /** @type {number} */ (numeric(c.electedAt))) }))
+    .sort((a, b) => a.stage - b.stage || b.total - a.total);
+  const out = none();
+  ranked.forEach((r, pos) => {
+    const level = ranked.some((o) => o !== r && o.stage === r.stage && Math.abs(o.total - r.total) <= STAGE_EPS);
+    if (!level && Number.isFinite(r.total)) out[r.i] = { order: pos + 1, basis: 'derived' };
+  });
+  return out;
+}
+
+/**
+ * Which English ordinal ending a number takes (1st, 2nd, 3rd, 4th, 11th, 22nd): the key of the
+ * keyed pattern a surface shows ("{n}st elected"), so each pattern translates on its own.
+ * @param {number} n
+ * @returns {'st' | 'nd' | 'rd' | 'th'}
+ */
+export function ordinalKey(n) {
+  const tens = Math.abs(n) % 100;
+  if (tens >= 11 && tens <= 13) return 'th';
+  const last = Math.abs(n) % 10;
+  return last === 1 ? 'st' : last === 2 ? 'nd' : last === 3 ? 'rd' : 'th';
+}

@@ -22,3 +22,39 @@ export function countWordFor(bodySlug) {
   if (countWords.count.includes(String(bodySlug ?? ''))) return 'count';
   return countWords.default === 'count' ? 'count' : 'stage';
 }
+
+/** @typedef {{ bodySlug?: unknown, votingSystem?: unknown }} CountContest */
+
+/**
+ * The first rule whose fields all match a contest (its body, voting system and count word): the
+ * browser half of packages/registries/src/election-types.mjs matchCountRule.
+ * @template {{ body?: string, votingSystem?: string, word?: string }} R
+ * @param {readonly R[]} rules @param {CountContest} contest
+ * @returns {R | null}
+ */
+function firstRule(rules, contest) {
+  const word = countWordFor(contest.bodySlug);
+  return rules.find((rule) => (!rule.body || rule.body === String(contest.bodySlug ?? ''))
+    && (!rule.votingSystem || rule.votingSystem === String(contest.votingSystem ?? ''))
+    && (!rule.word || rule.word === word)) || null;
+}
+
+/**
+ * Which note a contest's non-transferable row carries ('ni', 'irish' or 'seanad-panels'), from
+ * the registry's nonTransferableNotes; null when no rule matches.
+ * @param {CountContest} contest
+ * @returns {string | null}
+ */
+export function nonTransferableNoteFor(contest) {
+  return firstRule(electionTypes.nonTransferableNotes, contest)?.note ?? null;
+}
+
+/**
+ * The value of one ballot paper in a contest's printed count figures (the registry's
+ * paperValues): 1,000 for a Seanad panel, else 1.
+ * @param {CountContest} contest
+ * @returns {number}
+ */
+export function paperValueFor(contest) {
+  return firstRule(electionTypes.paperValues, contest)?.value ?? 1;
+}
