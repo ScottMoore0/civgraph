@@ -11,6 +11,7 @@ import dataService from '../../data-service.js';
 import { formatHectares, timelineChangeName } from './dates.mjs';
 import { TIMELINE_FIRST_EDITION_TEXT, timelineChangesPanelHtml } from '../../views/timeline-view.mjs';
 import { setHidden } from '../../state-helpers.mjs';
+import { containMapOverlay } from '../../renderer/map-overlay.mjs';
 import {
   limitTimelineSinceSteps, movedHectares, resolveTimelineSinceIndex, timelineChangeKind, timelineSinceOptions, timelineSinceSteps, timelineSinceSummary,
 } from './since.mjs';
@@ -437,6 +438,8 @@ export class TimelineChangeMethods {
     panel.className = 'timeline-changes-panel';
     panel.setAttribute('aria-label', 'Boundary changes');
     setHidden(panel, true);
+    // Scrolling the list scrolls the list, not the map (Phelim Birch, 28 Nov 2026).
+    containMapOverlay(panel);
     panel.addEventListener('click', (event) => {
       const zoom = /** @type {HTMLElement | null | undefined} */ (/** @type {Element} */ (event.target).closest?.('[data-change-key]'));
       if (zoom) {

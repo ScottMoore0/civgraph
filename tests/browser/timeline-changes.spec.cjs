@@ -399,3 +399,123 @@ test.describe('changes since the preceding edition, and the "Changes since" menu
     expect(layout.close.right).toBeGreaterThan(layout.panel.right - 24);
   });
 });
+
+/**
+ * Phelim Birch, 28 Nov 2026: "Two finger scrolling the changes list zooms in/out on the map." The
+ * panel sits inside the map's container, outside MapLibre's canvas, so MapLibre never saw the
+ * wheel; the map controller's gesture fallbacks, listening on the whole container, took it for
+ * the map and zoomed. A pane over the map is now the page's (packages/map/src/renderer/map-overlay.mjs):
+ * scrolling it, with a trackpad, a wheel, a pinch or a finger, scrolls it and leaves the map be.
+ * Wards 2012 (in force 22 May 2014) since 1993 lists 582 changes, Phelim's case.
+ */
+test.describe('scrolling a pane over the map scrolls the pane, not the map', () => {
+  test.setTimeout(120000);
+
+  const zoomOf = (page) => page.evaluate(() => window.__civgraphTest2.mapController.map.getZoom());
+  const settle = (page) => page.evaluate(() => new Promise((resolve) => {
+    // Past the fallback's frame check and its 140 ms wheel-end timer.
+    setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(resolve)), 400);
+  }));
+
+  async function openWardsPanel(page) {
+    await bootApp(page);
+    await openSeries(page, 'wards-2012');
+    const i2012 = await indexOf(page, 'wards-2012');
+    expect(i2012).toBeGreaterThan(0);
+    await stepTo(page, i2012 - 1);
+    await stepTo(page, i2012);
+    await page.locator('#timelineChanges').click();
+    const panel = page.locator('#timelineChangesPanel');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('.timeline-changes-panel__item').first()).toBeVisible();
+    const sizes = await panel.evaluate((el) => ({ scroll: el.scrollHeight, client: el.clientHeight }));
+    expect(sizes.scroll).toBeGreaterThan(sizes.client * 2);
+    return panel;
+  }
+
+  test('a trackpad or wheel scroll over the list scrolls it and does not zoom the map', async ({ page }) => {
+    const panel = await openWardsPanel(page);
+    await page.evaluate(() => window.__civgraphTest2.mapController.map.jumpTo({ zoom: 8 }));
+    await settle(page);
+    const before = await zoomOf(page);
+    const item = panel.locator('.timeline-changes-panel__item').nth(2);
+    const box = await item.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    // A two-finger trackpad scroll: a run of small wheel steps, downwards.
+    for (let i = 0; i < 8; i += 1) await page.mouse.wheel(0, 60);
+    await settle(page);
+    expect(await panel.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
+    expect(Math.abs((await zoomOf(page)) - before)).toBeLessThan(0.001);
+
+    // Dispatched wheel events too (what the fallback listened to), and a pinch: ctrl + wheel.
+    const result = await item.evaluate((el) => {
+      const fire = (init) => {
+        const event = new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 120, ...init });
+        el.dispatchEvent(event);
+        return event.defaultPrevented;
+      };
+      const plain = [0, 1, 2, 3].map(() => fire({}));
+      const pinch = fire({ ctrlKey: true, deltaY: -40 });
+      return { plain, pinch };
+    });
+    expect(result.pinch).toBe(true);
+    await settle(page);
+    expect(Math.abs((await zoomOf(page)) - before)).toBeLessThan(0.001);
+
+    // Over the map itself a wheel still zooms it.
+    const mapBox = await page.locator('#map .maplibregl-canvas').boundingBox();
+    await page.mouse.move(mapBox.x + 80, mapBox.y + 80);
+    await page.mouse.wheel(0, -300);
+    await page.waitForFunction((z) => Math.abs(window.__civgraphTest2.mapController.map.getZoom() - z) > 0.05, before, { timeout: 10000 });
+  });
+
+  test('the legend over the map is a pane of its own too', async ({ page }) => {
+    await openWardsPanel(page);
+    const legend = page.locator('#test2MapLegend');
+    if (await legend.count()) await expect(legend).toHaveAttribute('data-map-overlay', '');
+    await expect(page.locator('#timelineChangesPanel')).toHaveAttribute('data-map-overlay', '');
+    const styles = await page.locator('#timelineChangesPanel').evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { overscroll: style.overscrollBehaviorY, touch: style.touchAction };
+    });
+    expect(styles.overscroll).toBe('contain');
+    expect(styles.touch).toBe('pan-x pan-y');
+  });
+});
+
+test.describe('on a phone, a finger on the list scrolls the list, not the map', () => {
+  test.setTimeout(120000);
+  test.use({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+
+  test('a one-finger swipe up the list scrolls it and leaves the map where it was', async ({ page }) => {
+    await bootApp(page);
+    await openSeries(page, 'wards-2012');
+    const i2012 = await indexOf(page, 'wards-2012');
+    await stepTo(page, i2012 - 1);
+    await stepTo(page, i2012);
+    await page.locator('#timelineChanges').click();
+    const panel = page.locator('#timelineChangesPanel');
+    await expect(panel).toBeVisible();
+    await expect(panel.locator('.timeline-changes-panel__item').first()).toBeVisible();
+    const camera = () => page.evaluate(() => {
+      const map = window.__civgraphTest2.mapController.map;
+      return { ...map.getCenter(), zoom: map.getZoom() };
+    });
+    const before = await camera();
+    const box = await panel.locator('.timeline-changes-panel__list').boundingBox();
+    const x = box.x + box.width / 2;
+    const top = Math.max(box.y + 20, 0);
+    const bottom = Math.min(box.y + box.height - 20, top + 200);
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+    await touch('touchStart', bottom);
+    for (let step = 1; step <= 10; step += 1) await touch('touchMove', bottom - ((bottom - top) * step) / 10);
+    await touch('touchEnd', top);
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 500)));
+    expect(await panel.evaluate((el) => el.scrollTop)).toBeGreaterThan(40);
+    const after = await camera();
+    expect(Math.abs(after.lng - before.lng)).toBeLessThan(1e-6);
+    expect(Math.abs(after.lat - before.lat)).toBeLessThan(1e-6);
+    expect(Math.abs(after.zoom - before.zoom)).toBeLessThan(0.001);
+  });
+});
