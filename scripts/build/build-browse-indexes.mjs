@@ -1989,6 +1989,17 @@ function buildParties(partyIds, electionDetails) {
   for (const party of partyIds.party_ids || []) {
     const fold = folds.get(partyIdOf(party));
     if (!fold) continue;
+    // A merge (label-folds.json merges) may name a party that only the results carry, with no
+    // party-ids record: it gets its record here, under the name the merge gives it.
+    if (!byId.has(fold.target)) {
+      const name = resolver.nameOf(fold.target.replace(/^party:/, '')) || cleanText(party.canonical_name);
+      byId.set(fold.target, {
+        id: fold.target, slug: fold.target.replace(/^party:/, ''), type: 'party', title: name, canonicalName: name,
+        observedNames: [name], knownAliases: [], occurrenceCount: 0, fileCount: 0, relatedElections: [],
+        totals: { stood: 0, seats: 0, votes: 0 }, firstYear: null, lastYear: null, colour: cleanText(partyColour(name)),
+        browseUrl: `/browse/parties/${encodeURIComponent(fold.target.replace(/^party:/, ''))}`
+      });
+    }
     const target = byId.get(fold.target);
     const label = cleanText(party.canonical_name);
     const names = [label, ...normalizeArray(party.observed_names).map(cleanText), ...normalizeArray(party.known_aliases).map(cleanText)];

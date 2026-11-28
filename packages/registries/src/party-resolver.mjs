@@ -242,6 +242,13 @@ export function createPartyResolver(registry) {
       ...(fullName ? [fullName] : []), ...(entry?.shortName ? [entry.shortName] : [])];
     for (const name of names) if (name) aliasToId.set(partyNameKey(name), id);
   }
+  // A record's own name is that record, whatever other party lists it as an alias ("Unionist",
+  // which neverFold keeps apart, is not the Irish Unionist Alliance; "Conservative Unionist" is not
+  // the Conservatives): as Browse linked names before the resolver.
+  for (const party of parties) {
+    const id = recordId(party);
+    if (!folds.has(id) && party.canonical_name) aliasToId.set(partyNameKey(party.canonical_name), id);
+  }
   for (const party of parties) {
     const fold = folds.get(recordId(party));
     if (!fold) continue;
@@ -322,6 +329,8 @@ export function createPartyResolver(registry) {
     isNoParty,
     aliasToId,
     folds,
+    /** @param {string} id  a party id: its name, or null for one the registry does not name */
+    nameOf: (id) => nameOf.get(`party:${id}`) ?? null,
     /** @param {string} id */
     mergedSlugsOf: (id) => [...new Set(mergedSlugs.get(`party:${id}`) || [])],
   };
