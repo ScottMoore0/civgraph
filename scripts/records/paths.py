@@ -39,7 +39,8 @@ def record_paths(env=None):
         'PROVENANCE_SHARD_DIR': at('election-provenance', 'render/metadata/election-provenance'),
         'BROWSE_DIR': at('browse', 'data/browse'),
         'GRAPH_DIR': at('graph', 'data/graph'),
-        'RECORDS_DB': os.path.join(REPO_ROOT, 'tmp', 'records', 'civgraph-records.sqlite'),
+        # CIVGRAPH_RECORDS_DB (a copy of a build elsewhere) or the build's own.
+        'RECORDS_DB': os.path.join(REPO_ROOT, (os.environ.get('CIVGRAPH_RECORDS_DB') or '').strip() or os.path.join('tmp', 'records', 'civgraph-records.sqlite')),
     }
 
 

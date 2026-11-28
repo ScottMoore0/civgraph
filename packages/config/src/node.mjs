@@ -114,7 +114,8 @@ export function recordPaths(env = process.env) {
     PROVENANCE_SHARD_DIR: at('election-provenance', 'render/metadata/election-provenance'),
     BROWSE_DIR: at('browse', 'data/browse'),
     GRAPH_DIR: at('graph', 'data/graph'),
-    RECORDS_DB: path.join(REPO_ROOT, 'tmp/records/civgraph-records.sqlite'),
+    // CIVGRAPH_RECORDS_DB (a copy of a build elsewhere, e.g. on another drive) or the build's own.
+    RECORDS_DB: path.resolve(REPO_ROOT, String(/** @type {{ CIVGRAPH_RECORDS_DB?: string }} */ (env).CIVGRAPH_RECORDS_DB || '').trim() || 'tmp/records/civgraph-records.sqlite'),
   };
 }
 
