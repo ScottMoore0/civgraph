@@ -140,7 +140,7 @@ test('the map pane: headers say whose votes a stage passes on, statuses give the
 test('Browse: each STV outcome with its stage, in the body\'s word', async () => {
   const { stageOutcomes } = await import('../../site/browse/record-model.js');
   assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'northern-ireland-assembly' }),
-    ['Elected Stage 1', 'Elected Stage 3', 'Not elected', 'Excluded Stage 2/4', 'Excluded Stage 2/4']);
+    ['Elected Stage 1 · 1st elected', 'Elected Stage 3 · 2nd elected', 'Not elected', 'Excluded Stage 2/4', 'Excluded Stage 2/4']);
   assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann' }).slice(3), ['Excluded Count 2/4', 'Excluded Count 2/4']);
 });
 
@@ -148,4 +148,39 @@ test('a column that stops before the stage the source records: excluded at the l
   // The presidential area sheets record the count that passes the votes on (last + 1).
   assert.equal(exclusionStage({ recorded: 2, counts: stages([50]), lastStage: 2 }), 1);
   assert.equal(exclusionStage({ recorded: 5, counts: stages([500, 520, 530]), lastStage: 9 }), 3);
+});
+
+test('the order of election: the source\'s where printed, else derived only where unambiguous', async () => {
+  const { electionOrder, ordinalKey } = await import('@civgraph/core/stv-stages.mjs');
+  const c = (electedAt, totals, extra = {}) => ({ elected: true, electedAt, counts: stages(totals), ...extra });
+  // By the stage the quota was reached, then the larger total.
+  assert.deepEqual(electionOrder([c(3, [900, 950, 1010]), c(1, [1200, 1001, 1001]), c(1, [1100, 1001, 1001]), { elected: false, counts: stages([500, 600, 700]) }], { quota: 1001 }).map((o) => o.order), [3, 1, 2, null]);
+  // Level at one stage: no order for those two; the third is still third.
+  assert.deepEqual(electionOrder([c(1, [1100, 1001]), c(1, [1100, 1001]), c(2, [800, 1002])], { quota: 1001 }).map((o) => o.order), [null, null, 3]);
+  // The source's order where every elected candidate has one.
+  assert.deepEqual(electionOrder([c(1, [1100, 1001], { sourceOrder: 2 }), c(1, [1200, 1001], { sourceOrder: 1 })], { quota: 1001 }), [{ order: 2, basis: 'source' }, { order: 1, basis: 'source' }]);
+  // Padded figures, no quota, or one seat: none.
+  assert.deepEqual(electionOrder([c(1, [1100, 1100]), c(2, [900, 900])], { quota: 1001 }).map((o) => o.order), [null, null]);
+  assert.deepEqual(electionOrder([c(1, [1100, 1001]), c(2, [900, 1002])], {}).map((o) => o.order), [null, null]);
+  assert.deepEqual(electionOrder([c(1, [1100, 1001])], { quota: 1001 }).map((o) => o.order), [null]);
+  assert.deepEqual([1, 2, 3, 4, 11, 12, 13, 21, 111].map(ordinalKey), ['st', 'nd', 'rd', 'th', 'th', 'th', 'th', 'st', 'th']);
+  // At build time the summary carries it (summarizeResult): Belfast East style, derived.
+  const result = summarizeResult({ Constituency: { countInfo: { Quota: '1001', Number_Of_Seats: '2', Valid_Poll: '2800' }, countGroup: FEED } }, 'Test');
+  assert.deepEqual(result.candidates.filter((x) => x.elected).map((x) => [x.id, x.electedOrder, x.electedOrderBasis]), [['A', 1, 'derived'], ['B', 2, 'derived']]);
+});
+
+test('the map pane and Browse: combined columns, the non-transferable note, the order and the Seanad panels\' values', async () => {
+  const { countFiguresAsVotes, electedOrderText, nonTransferableNote, paperValueOfResult, transferOutLabel } = await import('@civgraph/map/election/count-words.mjs');
+  assert.equal(transferOutLabel({ surpluses: ['Long', 'Bunting'] }), 'Transfer of the surpluses of Long, Bunting (combined in the source)');
+  assert.equal(transferOutLabel({ surpluses: ['Long'], exclusions: ['Ross'] }), "Transfer of Long's surplus and exclusion of Ross (combined in the source)");
+  assert.equal(nonTransferableNote({ bodySlug: 'northern-ireland-assembly' }, { votingSystem: 'stv-gregory' }).slice(0, 37), 'Papers with no further usable prefere');
+  assert.match(nonTransferableNote({ key: 'seanad-eireann__2020-03-30' }, { votingSystem: 'stv-gregory' }), /recorded separately/);
+  assert.match(nonTransferableNote({ key: 'dail-eireann__2024-11-29' }, { votingSystem: 'stv-hare' }), /not effective/);
+  assert.equal(electedOrderText(2), '2nd elected');
+  assert.equal(paperValueOfResult({ key: 'seanad-eireann__2020-03-30' }, { votingSystem: 'stv-gregory' }), 1000);
+  const scaled = countFiguresAsVotes({ quota: 141751, validPoll: 1134000, electorate: 1200, nonTransferable: [{ count: 2, total: 2000, transfers: 2000 }] }, [{ firstPrefs: 120000, counts: [{ count: 1, total: 120000, transfers: null }] }], 1000);
+  assert.deepEqual([scaled.result.quota, scaled.result.validPoll, scaled.result.electorate, scaled.result.nonTransferable[0].total, scaled.candidates[0].firstPrefs, scaled.candidates[0].counts[0].total, scaled.candidates[0].counts[0].transfers], [141.751, 1134, 1200, 2, 120, 120, null]);
+  const { countFigures, electedOrders } = await import('../../site/browse/record-model.js');
+  assert.deepEqual(countFigures({ bodySlug: 'seanad-eireann', votingSystem: 'stv-gregory' }), { paperValue: 1000, ntNote: 'seanad-panels' });
+  assert.deepEqual(electedOrders([{ elected: true, electedOrder: 2, electedOrderBasis: 'source' }, { elected: true, electedOrder: 1, electedOrderBasis: 'source' }]), [{ order: 2, derived: false }, { order: 1, derived: false }]);
 });

@@ -646,9 +646,18 @@ app.excluded_stage_count_total	app	Excluded Stage {count}/{total}		UNTRANSLATED 
 app.excluded_count_count_total	app	Excluded Count {count}/{total}		UNTRANSLATED - English shown
 app.exclusion_of_names	app	Exclusion of {names}		UNTRANSLATED - English shown
 app.transfer_of_name_s_surplus	app	Transfer of {name}'s surplus		UNTRANSLATED - English shown
-app.transfer_of_the_surpluses_of_names	app	Transfer of the surpluses of {names}		UNTRANSLATED - English shown
-app.transfer_of_name_s_surplus_exclusion_of_others	app	Transfer of {name}'s surplus; exclusion of {others}		UNTRANSLATED - English shown
-app.transfer_of_the_surpluses_of_names_exclusion_of_others	app	Transfer of the surpluses of {names}; exclusion of {others}		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names_combined_in_the_sourc	app	Transfer of the surpluses of {names} (combined in the source)		UNTRANSLATED - English shown
+app.transfer_of_name_s_surplus_and_exclusion_of_others_combi	app	Transfer of {name}'s surplus and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names_and_exclusion_of_othe	app	Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+app.papers_with_no_further_usable_preference_plus_the_votes_	app	Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.		UNTRANSLATED - English shown
+app.non_transferable_papers_not_effective_papers_with_no_fur	app	Non-transferable papers not effective: papers with no further preference for a candidate still in the count.		UNTRANSLATED - English shown
+app.papers_with_no_further_usable_preference_the_value_lost_	app	Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.		UNTRANSLATED - English shown
+app.nst_elected	app	{n}st elected		UNTRANSLATED - English shown
+app.nnd_elected	app	{n}nd elected		UNTRANSLATED - English shown
+app.nrd_elected	app	{n}rd elected		UNTRANSLATED - English shown
+app.nth_elected	app	{n}th elected		UNTRANSLATED - English shown
+app.order_derived_from_the_count	app	order derived from the count		UNTRANSLATED - English shown
+app.show_values_n_per_vote	app	Show values ({n} per vote)		UNTRANSLATED - English shown
 browse.required	browse	(required)	(riachtanach)	draft - needs review
 browse.unnamed	browse	(unnamed)	(gan ainm)	draft - needs review
 browse.1st_pref	browse	1st pref	1ú rogha	draft - needs review
@@ -1154,6 +1163,10 @@ browse.sources_see_the_sources_panel	browse	Sources: see the Sources panel		UNTR
 browse.not_elected_elected_in_a_constituency	browse	Not elected (elected in a constituency)		UNTRANSLATED - English shown
 browse.filter_the_elections	browse	Filter the elections		UNTRANSLATED - English shown
 browse.filter_the_maps	browse	Filter the maps		UNTRANSLATED - English shown
+browse.papers_with_no_further_usable_preference_plus_the_votes_	browse	Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.		UNTRANSLATED - English shown
+browse.non_transferable_papers_not_effective_papers_with_no_fur	browse	Non-transferable papers not effective: papers with no further preference for a candidate still in the count.		UNTRANSLATED - English shown
+browse.papers_with_no_further_usable_preference_the_value_lost_	browse	Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.		UNTRANSLATED - English shown
+browse.the_order_of_election_is_derived_from_the_count_the_stag	browse	The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none.		UNTRANSLATED - English shown
 catalogue-names.historic_geographies	catalogue-names	Historic Geographies	Tíreolaíochtaí Stairiúla	draft - needs review
 catalogue-names.the_territorial_fabric_the_units_ireland_has_been_divide	catalogue-names	The territorial fabric: the units Ireland has been divided into, from the townland up.	An fabraic chríochach: na haonaid ina bhfuil Éire roinnte, ón mbaile fearainn aníos.	draft - needs review
 catalogue-names.government_administration	catalogue-names	Government & Administration	Rialtas agus Riarachán	draft - needs review
@@ -2240,9 +2253,10 @@ elections.places.returned_unopposed	elections	Returned unopposed		UNTRANSLATED -
 elections.stv.count_word.column	elections	Count {count}		UNTRANSLATED - English shown
 elections.stv.count_word.first	elections	Count {count} First preferences		UNTRANSLATED - English shown
 elections.stv.count_word.surplus	elections	Count {count} Transfer of {name}'s surplus		UNTRANSLATED - English shown
-elections.stv.count_word.surpluses	elections	Count {count} Transfer of the surpluses of {names}		UNTRANSLATED - English shown
+elections.stv.count_word.surpluses	elections	Count {count} Transfer of the surpluses of {names} (combined in the source)		UNTRANSLATED - English shown
 elections.stv.count_word.exclusion	elections	Count {count} Exclusion of {names}		UNTRANSLATED - English shown
-elections.stv.count_word.mixed	elections	Count {count} Transfer of the surplus of {names} and exclusion of {others}		UNTRANSLATED - English shown
+elections.stv.count_word.mixed	elections	Count {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.count_word.mixed_many	elections	Count {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
 elections.stv.count_word.unrecorded	elections	Count {count} What was passed on is not recorded		UNTRANSLATED - English shown
 elections.stv.count_word.quiet	elections	Count {count} No votes moved		UNTRANSLATED - English shown
 elections.stv.count_word.order_elected	elections	Count {count} {names} elected		UNTRANSLATED - English shown
@@ -2256,9 +2270,10 @@ elections.stv.count_word.last	elections	This was the last count.		UNTRANSLATED -
 elections.stv.stage_word.column	elections	Stage {count}		UNTRANSLATED - English shown
 elections.stv.stage_word.first	elections	Stage {count} First preferences		UNTRANSLATED - English shown
 elections.stv.stage_word.surplus	elections	Stage {count} Transfer of {name}'s surplus		UNTRANSLATED - English shown
-elections.stv.stage_word.surpluses	elections	Stage {count} Transfer of the surpluses of {names}		UNTRANSLATED - English shown
+elections.stv.stage_word.surpluses	elections	Stage {count} Transfer of the surpluses of {names} (combined in the source)		UNTRANSLATED - English shown
 elections.stv.stage_word.exclusion	elections	Stage {count} Exclusion of {names}		UNTRANSLATED - English shown
-elections.stv.stage_word.mixed	elections	Stage {count} Transfer of the surplus of {names} and exclusion of {others}		UNTRANSLATED - English shown
+elections.stv.stage_word.mixed	elections	Stage {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.stage_word.mixed_many	elections	Stage {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
 elections.stv.stage_word.unrecorded	elections	Stage {count} What was passed on is not recorded		UNTRANSLATED - English shown
 elections.stv.stage_word.quiet	elections	Stage {count} No votes moved		UNTRANSLATED - English shown
 elections.stv.stage_word.order_elected	elections	Stage {count} {names} elected		UNTRANSLATED - English shown
@@ -2411,6 +2426,18 @@ elections.referendum.areas_note	elections	The result in each counting area, with
 elections.referendum.option_votes	elections	{option} votes		UNTRANSLATED - English shown
 elections.referendum.option_share	elections	{option} %		UNTRANSLATED - English shown
 elections.referendum.sources_note	elections	Each area's page lists the sources of its own figures. For the referendum as a whole:		UNTRANSLATED - English shown
+elections.stv.nt_note.ni	elections	Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.		UNTRANSLATED - English shown
+elections.stv.nt_note.irish	elections	Non-transferable papers not effective: papers with no further preference for a candidate still in the count.		UNTRANSLATED - English shown
+elections.stv.nt_note.seanad_panels	elections	Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.		UNTRANSLATED - English shown
+elections.stv.order.st	elections	{n}st elected		UNTRANSLATED - English shown
+elections.stv.order.nd	elections	{n}nd elected		UNTRANSLATED - English shown
+elections.stv.order.rd	elections	{n}rd elected		UNTRANSLATED - English shown
+elections.stv.order.th	elections	{n}th elected		UNTRANSLATED - English shown
+elections.stv.order.derived	elections	The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none.		UNTRANSLATED - English shown
+elections.stv.order.derived_short	elections	order derived from the count		UNTRANSLATED - English shown
+elections.stv.values.show	elections	Show values ({n} per vote)		UNTRANSLATED - English shown
+elections.stv.values.votes	elections	Figures are votes: the printed values divided by {n}.		UNTRANSLATED - English shown
+elections.stv.values.values	elections	Figures are the printed values: {n} for each vote.		UNTRANSLATED - English shown
 general.january	general	January	Eanáir	draft - needs review
 general.february	general	February	Feabhra	draft - needs review
 general.march	general	March	Márta	draft - needs review
@@ -2949,6 +2976,12 @@ patterns.elected_stage_n	patterns	Elected Stage {n}		UNTRANSLATED - English show
 patterns.elected_count_n	patterns	Elected Count {n}		UNTRANSLATED - English shown
 patterns.excluded_stage_n_total	patterns	Excluded Stage {n}/{total}		UNTRANSLATED - English shown
 patterns.excluded_count_n_total	patterns	Excluded Count {n}/{total}		UNTRANSLATED - English shown
+patterns.show_values_n_per_vote	patterns	Show values ({n} per vote)		UNTRANSLATED - English shown
+patterns.n_k_as_printed	patterns	{n} ({k} as printed)		UNTRANSLATED - English shown
+patterns.nst_elected	patterns	{n}st elected		UNTRANSLATED - English shown
+patterns.nnd_elected	patterns	{n}nd elected		UNTRANSLATED - English shown
+patterns.nrd_elected	patterns	{n}rd elected		UNTRANSLATED - English shown
+patterns.nth_elected	patterns	{n}th elected		UNTRANSLATED - English shown
 patterns.fade_from_name_to_name2	patterns	Fade from {name} to {name2}		UNTRANSLATED - English shown
 patterns.hide_the_extra_maps_of_name	patterns	Hide the extra maps of {name}		UNTRANSLATED - English shown
 patterns.legend_name	patterns	Legend: {name}		UNTRANSLATED - English shown
