@@ -129,7 +129,10 @@ test('register categories that differ only in case are one, and sources are list
     sourceRefs: [{ sourceTitle: 'Register 2010', sourceUrl: 'https://a', date: '2010-11-29' }],
     interests: [{ sourceRefs: [{ sourceTitle: 'Register 2010', sourceUrl: 'https://a' }, { sourceTitle: 'PDF', date: '2010-11-29' }, { sourceTitle: 'PDF', date: '2010-11-29' }] }],
   });
-  assert.deepEqual(sources, [{ title: 'Register 2010', url: 'https://a', date: '2010-11-29' }, { title: 'PDF', url: '', date: '2010-11-29' }]);
+  assert.deepEqual(sources, [{ title: 'Register 2010', url: 'https://a', date: '2010-11-29', format: '' }, { title: 'PDF', url: '', date: '2010-11-29', format: '' }]);
+  // One edition published as a PDF and as a web page is two sources, each saying which.
+  const both = registerSources({ sourceRefs: [{ sourceTitle: 'Register', sourceUrl: 'https://x/r.pdf', date: '2010' }, { sourceTitle: 'Register', sourceUrl: 'https://x/r.htm', date: '2010' }] });
+  assert.deepEqual(both.map((x) => x.format), ['PDF', 'web page']);
 });
 
 test('a place name key ignores word order, case, accents and "&"', () => {

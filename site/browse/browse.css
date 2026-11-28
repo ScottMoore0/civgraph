@@ -2812,3 +2812,252 @@ p.browse-panel-note.browse-detail__body { margin: 0; padding-bottom: var(--space
 .browse-reader-facts > div {
   outline: 1px solid var(--color-border);
 }
+
+/* ---- Phase 1: the typeahead, the search page and the Elections and Maps tables (Browse review,
+   28 Nov 2026). Layout only over the cg-* components (cg-search, cg-tabs, cg-table, cg-pager,
+   cg-segmented); colours are the tokens. */
+.browse-search.cg-search {
+  display: block;
+  max-width: none;
+  margin: 0 0 var(--space-4);
+}
+
+/* The box keeps its own padding (room for its icon) over the component's. */
+.browse-search.cg-search input[type="search"].browse-search__field {
+  padding: var(--space-3) var(--space-4) var(--space-3) 2.5rem;
+  border-radius: var(--radius-lg);
+}
+
+.browse-suggest {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown, 20);
+  max-height: min(70vh, 28rem);
+  overflow-y: auto;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.browse-suggest__group {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-muted);
+  font-size: .7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.browse-suggest [role="option"] {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.browse-suggest [role="option"]:hover,
+.browse-suggest [role="option"][aria-selected="true"] {
+  background: var(--color-surface-elevated);
+}
+
+.browse-suggest__label {
+  color: var(--color-text);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.browse-suggest small,
+.browse-result__facts,
+.browse-list-sub {
+  color: var(--color-text-muted);
+  font-size: .78rem;
+}
+
+.browse-search-tabs small {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.browse-results-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.browse-result {
+  display: grid;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.browse-result__kind {
+  color: var(--color-text-muted);
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.browse-result__label {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.browse-list-controls__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: flex-end;
+}
+
+.browse-list-filter {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.browse-list-filter__label,
+.browse-years > span:first-child {
+  color: var(--color-text-muted);
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.browse-list-filter .cg-segmented {
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.browse-list-filter .cg-segmented > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.browse-list-filter .cg-segmented small {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.browse-list-filter .cn-scope-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.browse-years {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.browse-years__boxes {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.browse-years__box {
+  width: 5.2rem;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.browse-list-table {
+  max-height: none;
+}
+
+.browse-sort {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  cursor: pointer;
+}
+
+.browse-sort span {
+  color: var(--color-text-muted);
+  font-size: .7em;
+}
+
+.browse-list-sub {
+  display: block;
+}
+
+.browse-list-pager {
+  align-items: center;
+}
+
+.browse-list-size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Below 600px a row of the table reads as a card: each cell on its own line, labelled. */
+@media (max-width: 600px) {
+  .browse-list-table .cg-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .browse-list-table .cg-table,
+  .browse-list-table .cg-table tbody,
+  .browse-list-table .cg-table tr,
+  .browse-list-table .cg-table td {
+    display: block;
+  }
+
+  .browse-list-table .cg-table tr {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .browse-list-table .cg-table td {
+    border: 0;
+    padding: 2px var(--space-3);
+    text-align: left;
+  }
+
+  .browse-list-table .cg-table td:empty {
+    display: none;
+  }
+
+  .browse-list-table .cg-table td:not(.browse-list-title)::before {
+    content: attr(data-label) ": ";
+    color: var(--color-text-muted);
+    font-size: .75rem;
+    font-weight: 700;
+  }
+}
+
+/* On a phone the sidebar is the page's top bar: the typeahead hangs over the page below it, so
+   the bar does not clip it (it scrolled inside the bar). */
+@media (max-width: 900px) {
+  .browse-sidebar {
+    min-width: 0;
+    overflow: visible;
+  }
+}

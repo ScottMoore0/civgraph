@@ -8,12 +8,13 @@ import { foldSearchText, personRecordKey, siteNumber, slugify } from '../pkg/cor
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { SITE } from '../pkg/config/src/config.js';
-import { electionKindLabels } from '../pkg/registries/src/browser/election-type-names.mjs';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
 import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
-import { SEARCH_ALL_SHOWN, searchAllAnnouncement, summariseSearchAll } from './search-all.js';
+import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
+import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddress, parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
+import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
 import { renderMapLicenceBlock } from './map-licence.js';
 import {
   contestOutcome, groupElectionSources, headerRows, isCompiledInReference, mergeInterestCategories,
@@ -85,7 +86,7 @@ const THUMBNAIL_ASSET_VERSION = '20260604-tight-admin-frame';
 /** @type {Record<string, EntityConfig>} */
 const ENTITY_CONFIG = {
   maps: { label: 'Maps', singular: 'Map', index: 'maps.json', detailDir: 'maps', action: 'Open in interactive map', layer: 'data' },
-  elections: { label: 'Elections', singular: 'Election', index: 'elections.json', listIndex: 'elections-list.json', listApi: '/_api/elections?view=list', detailDir: 'elections', detailApi: (slug) => `/_api/elections?view=detail&key=${encodeURIComponent(slug)}`, action: 'Open election layer', layer: 'data' },
+  elections: { label: 'Elections', singular: 'Election', index: 'elections.json', detailDir: 'elections', detailApi: (slug) => `/_api/elections?view=detail&key=${encodeURIComponent(slug)}`, action: 'Open election layer', layer: 'data' },
   features: { label: 'Features', singular: 'Feature group', index: 'features.json', detailDir: null, action: 'Open source map', layer: 'data' },
   parties: { label: 'Parties / Labels', singular: 'Party / label', index: 'parties.json', indexApi: '/_api/parties', detailDir: 'parties', detailApi: (slug) => `/_api/parties?slug=${encodeURIComponent(slug)}`, layer: 'data' },
   persons: { label: 'Persons', singular: 'Person', index: 'persons.json', detailDir: null, action: 'Latest election on map', layer: 'data' },
@@ -142,26 +143,8 @@ const SOURCE_FILTERS = [
 
 // Filters for the lists read whole from a static index, so the options come from every record
 // rather than a page of them. `value` reads the facet from an item; `label` names an option.
-/** @type {Record<string, string>} */
-// The kinds of election are named by the election-types registry (REG-2); referendums and the rest here.
-const ELECTION_KIND_LABELS = { ...electionKindLabels, referendum: 'Referendums', other: 'Other' };
 /** @type {Record<string, ListFilter[]>} */
 const LIST_FILTERS = {
-  elections: [
-    { key: 'body', label: 'Body', value: (item) => item['body'] },
-    { key: 'decade', label: 'Decade', value: (item) => item['decade'], order: 'desc' },
-    { key: 'kind', label: 'Type', value: (item) => electionKind(item), optionLabel: (value) => ELECTION_KIND_LABELS[value] || value },
-    {
-      key: 'results',
-      label: 'Show',
-      value: (item) => (!item['entryKind'] || item['entryKind'] === 'election' ? 'elections' : 'results'),
-      optionLabel: (value) => (value === 'elections' ? 'Elections only' : 'Constituency and overall results only'),
-      allLabel: 'Elections and their results'
-    }
-  ],
-  maps: [
-    { key: 'category', label: 'Category', value: (item) => item['category'] }
-  ],
   // `values` for a facet a record has several of: a party contested several bodies.
   parties: [
     { key: 'body', label: 'Body contested', values: (item) => item['bodies'] || [] },
@@ -263,13 +246,6 @@ async function loadPersonFacets() {
   }
   state.personFacets = { facets, partyBySpelling, partyNames };
   return state.personFacets;
-}
-
-/** @param {BrowseItem} item */
-function electionKind(item) {
-  // A kind the election-types registry lists (general, by-election, the Union's members).
-  if (item['kind'] && Object.hasOwn(electionKindLabels, item['kind'])) return item['kind'];
-  return /referendum/i.test(`${item['body'] || ''} ${item['title'] || ''}`) ? 'referendum' : 'other';
 }
 
 const REGISTER_INTEREST_SORT_OPTIONS = [
@@ -380,6 +356,8 @@ const MAP_FEATURES_BASE = `${SITE.dataOrigin}/data/browse/map-features`;
 // (these listings run to thousands of cards) and the button appends rather than
 // replacing, so scroll position survives.
 const LIST_PAGE_SIZE = 200;
+// How long the typeahead waits after a key before it asks (Browse review C.5: about 150 ms).
+const SUGGEST_DELAY_MS = 150;
 // How long a failed request waits before it is asked once more (loadJsonRetry).
 const RETRY_DELAY_MS = 800;
 
@@ -443,6 +421,8 @@ const state = {
   listSort: {},
   /** @type {PersonFacets | null} */
   personFacets: null,
+  /** The Elections and Maps lists' default totals, from /_api/lists (loadListTotals). @type {Record<string, number> | null} */
+  listTotals: null,
   graph: {
     // /_api/graph answers, by URL (loadGraphJson).
     responses: new Map()
@@ -528,6 +508,7 @@ async function init() {
   renderContributorPanel();
   renderGroups();
   applyRoute();
+  loadListTotals();
   // Who is signed in is asked after the page has rendered, not before: the two requests took
   // about 340 ms on every first load. A contributor's record page is drawn again with their
   // tools once the answer arrives.
@@ -560,6 +541,13 @@ function bindEvents() {
   let searchTimer = null;
   els.search?.addEventListener('input', () => {
     clearTimeout(/** @type {number | undefined} clearTimeout ignores null as it does undefined */ (searchTimer));
+    // On the index page, the search page and a record the box searches everything: suggestions
+    // as the reader types, the search page on Enter (Browse review B2-B4). On a list it filters it.
+    if (searchBoxSearches()) {
+      const q = els.search.value.trim();
+      searchTimer = setTimeout(() => { showSuggestions(q); }, SUGGEST_DELAY_MS);
+      return;
+    }
     searchTimer = setTimeout(() => {
       state.query = els.search.value.trim();
       // On the PRONI page the sidebar box searches PRONI, the only search that page has; it
@@ -570,11 +558,31 @@ function bindEvents() {
         scheduleProniSearch(state.query);
         return;
       }
+      if (tableList && tableList.type === state.activeType && !state.activeId) {
+        changeTableList({ q: state.query });
+        return;
+      }
       state.listShown = LIST_PAGE_SIZE;   // T2-09: a new query starts at page one
       syncListAddress();
       renderCurrent();
     }, 250);
   });
+  els.search?.addEventListener('keydown', (/** @type {KeyboardEvent} */ event) => {
+    if (!searchBoxSearches()) return;
+    const open = Boolean(suggestBox && !suggestBox.hidden);
+    if (event.key === 'ArrowDown' && open) { event.preventDefault(); moveSuggestion(suggestActive + 1); }
+    else if (event.key === 'ArrowUp' && open) { event.preventDefault(); moveSuggestion(suggestActive - 1); }
+    else if (event.key === 'Escape' && open) { event.preventDefault(); closeSuggestions(); }
+    else if (event.key === 'Enter') { event.preventDefault(); clearTimeout(/** @type {number | undefined} */ (searchTimer)); submitSearchBox(); }
+  });
+  // A suggestion is chosen with the pointer before the box loses focus (mousedown, not click).
+  suggestBox?.addEventListener('mousedown', (event) => {
+    const option = /** @type {Element | null} */ (event.target)?.closest?.('[role="option"]');
+    if (!option) return;
+    event.preventDefault();
+    openSuggestion(String(option.getAttribute('data-suggest-href')));
+  });
+  els.search?.addEventListener('blur', () => { setTimeout(closeSuggestions, 150); });
 
   // Where the reader had scrolled to, per address, so Back returns them to the same card. Not
   // while a navigation is rendering: the page shrinks to "Loading" and the clamped position
@@ -596,6 +604,37 @@ function bindEvents() {
       event.preventDefault();
       const target = document.querySelector(String(portalJump.getAttribute('href')));
       target?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      return;
+    }
+
+    // The Elections and Maps tables: a filter button or a page link changes the list in place
+    // (no new history entry, as the other filters), a column heading sorts it.
+    const listLink = event.target.closest('[data-list-link]');
+    if (listLink && tableList && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      const href = String(listLink.getAttribute('href') || '');
+      const params = new URLSearchParams(href.split('?')[1] || '');
+      state.routeParams = params;
+      history.replaceState(history.state, '', `${pathRouteParts() ? SHELL_PATH : location.pathname}${location.search}${href}`);
+      lastRoutedAddress = currentAddress();
+      const rel = listLink.getAttribute('rel');
+      renderCurrent().then(() => {
+        if (rel) { els.results.querySelector('.browse-list-table')?.scrollIntoView({ block: 'start' }); /** @type {HTMLElement | null} */ (els.results.querySelector(`[data-list-link][rel="${rel}"]`))?.focus({ preventScroll: true }); }
+        else /** @type {HTMLElement | null} */ (els.results.querySelector('.cg-segmented [aria-current="true"]'))?.focus({ preventScroll: true });
+      });
+      return;
+    }
+    const sortColumn = event.target.closest('[data-list-sort-col]');
+    if (sortColumn && tableList) {
+      event.preventDefault();
+      const sort = String(sortColumn.dataset['listSortCol']);
+      changeTableList({ sort });
+      return;
+    }
+    if (event.target.closest('[data-list-clear]') && tableList) {
+      event.preventDefault();
+      if (els.search) els.search.value = '';
+      changeTableList({ clear: true });
       return;
     }
 
@@ -746,6 +785,26 @@ function bindEvents() {
       return;
     }
 
+    const listParam = event.target.closest('[data-list-param]');
+    if (listParam && tableList) {
+      changeTableList({ filter: [String(listParam.dataset['listParam']), listParam.value || ''] });
+      return;
+    }
+    const listYear = event.target.closest('[data-list-year]');
+    if (listYear && tableList) {
+      const year = (/** @type {string} */ end) => {
+        const box = /** @type {HTMLInputElement | null} */ (els.results.querySelector(`[data-list-year="${end}"]`));
+        return /^\d{3,4}$/.test(box?.value.trim() || '') ? Number(box?.value) : null;
+      };
+      changeTableList({ years: [year('from'), year('to')] });
+      return;
+    }
+    const listSize = event.target.closest('[data-list-size]');
+    if (listSize && tableList) {
+      changeTableList({ size: Number(listSize.value) });
+      return;
+    }
+
     const listSort = event.target.closest('[data-list-sort]');
     if (listSort) {
       state.listSort[state.activeType] = listSort.value || '';
@@ -800,6 +859,16 @@ function applyRoute() {
   const firstRoute = lastRoutedAddress === null;
   lastRoutedAddress = address;
   const route = parseRoute();
+  // The index page asked with words (/browse/?q=, #/?q=) is the search page for them, at its own
+  // address, so a search can be shared, bookmarked and returned to (Browse review B3).
+  const homeQuery = route.isHome ? String(route.params.get('q') || '').trim() : '';
+  if (homeQuery) {
+    history.replaceState(history.state, '', `${location.pathname}${searchRoute({ q: homeQuery, type: '', page: 1 })}`);
+    lastRoutedAddress = null;
+    applyRoute();
+    return;
+  }
+  closeSuggestions();
   state.isHome = route.isHome;
   state.activeType = route.type;
   state.activeId = route.id;
@@ -1064,6 +1133,8 @@ function parseRoute() {
   // The fallback type is the first one this section owns, not always 'maps' -- on
   // /catalogue/ that would land the reader in a section the page does not show.
   const fallback = sectionTypes()[0] || 'maps';
+  // The search page's own ?type= is the kind of record it shows, not the route's type.
+  if (parts[0] === 'search') return { isHome: false, type: 'search', id: null, params };
   const hasExplicitType = params.has('type') || parts.length > 0;
   if (!hasExplicitType) {
     return { isHome: true, type: fallback, id: null, params };
@@ -1101,6 +1172,7 @@ function renderGroups() {
 
 /** @param {string} id @param {Record<string, number>} counts */
 function countForGroup(id, counts) {
+  if (state.listTotals && Object.hasOwn(state.listTotals, id)) return state.listTotals[id] || 0;
   if (id === 'features') return counts['featureGroups'] || counts['features'] || 0;
   return counts[id] || 0;
 }
@@ -1129,6 +1201,11 @@ async function renderCurrent() {
     await renderDivisionRoute(state.activeId);
     return;
   }
+  if (state.activeType === 'search') {
+    state.currentDetail = null;
+    await renderSearchPage();
+    return;
+  }
   const config = /** @type {EntityConfig} */ (ENTITY_CONFIG[state.activeType]);
   state.currentDetail = null;
   // While a record loads, its page keeps the title it arrived with (the server writes the
@@ -1137,6 +1214,11 @@ async function renderCurrent() {
   if (state.activeId) {
     els.hero.innerHTML = `<p class="browse-kicker">${escapeHtml(config.singular)}</p><h1 class="browse-title">Loading…</h1>`;
   } else setHero(config, null);
+  // The Elections and Maps lists are tables paged by the server (/_api/lists): no index is read.
+  if (!state.activeId && LIST_VIEWS[state.activeType]) {
+    await renderTableList(state.activeType);
+    return;
+  }
   els.results.innerHTML = '<div class="browse-loading">Loading browse data...</div>';
 
   // A DEEP LINK TO ONE RECORD SHOULD NOT COST THE WHOLE INDEX.
@@ -1194,10 +1276,10 @@ async function renderCurrent() {
     return;
   }
 
-  // A list reads the list index where there is one (elections: 2.8 MB, not 54 MB).
+  // A small index read whole (maps, features, parties, offices): a list, or the record found in it.
   let data;
   try {
-    data = await loadIndex(state.activeType, { list: !state.activeId });
+    data = await loadIndex(state.activeType);
   } catch (error) {
     if (token !== renderSeq) return;
     console.warn(`Browse ${state.activeType} could not be loaded.`, error);
@@ -1319,11 +1401,6 @@ function renderSectionSwitch() {
 }
 
 function renderPortalLanding() {
-  const query = state.query.trim();
-  if (query) {
-    renderPortalSearch(query);
-    return;
-  }
   els.results.innerHTML = `
     <nav class="browse-portal-jump" aria-label="Browse directory sections">
       ${portalSections().map((section) => `<a href="#portal-${escapeAttr(section.id)}" data-portal-jump>${escapeHtml(section.title)}</a>`).join('')}
@@ -1332,74 +1409,249 @@ function renderPortalLanding() {
   `;
 }
 
+// ---- Phase 1: one search, its typeahead, and the server-paged lists (Browse review, 28 Nov 2026)
+
+/** The formatters the list and search renderers write with. @type {import('./list-render.js').Formats} */
+const FORMATS = { number: (n) => formatNumber(n), date: (d) => formatDate(d) };
+
 /**
- * The index page's search covers every record type (owner, 13 Nov 2026): each section of this
- * page is searched as its own page searches it, and the first few matches of each are shown
- * with a link to that section's search, which lists them all (site/browse/search-all.js).
- * @param {string} query
+ * The view on screen's lifetime (R8): each navigation aborts the last view's requests, so a slow
+ * answer for a page the reader has left changes nothing.
  */
-async function renderPortalSearch(query) {
+let viewLifetime = new AbortController();
+function newViewSignal() {
+  viewLifetime.abort();
+  viewLifetime = new AbortController();
+  return viewLifetime.signal;
+}
+
+/** What a kind of record is called on the search page and in the typeahead. @param {string} type */
+function kindLabel(type) {
+  return ENTITY_CONFIG[type]?.singular || type;
+}
+
+/** The types the search page offers, in the site's order. */
+function searchTypes() {
+  return sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label }));
+}
+
+const SEARCH_PAGE_SIZE = 20;
+
+/**
+ * The search page (#/search?q=&type=&page=): every record type found at once by /_api/find, with a
+ * tab a type and the counts of each, and PRONI's archive catalogue as its own tab (Browse review
+ * B1-B4: the index page used to run nine searches, five of them by downloading whole indexes).
+ */
+async function renderSearchPage() {
   const token = renderSeq;
-  els.results.innerHTML = '<div class="browse-loading">Searching every section...</div>';
-  const answers = await Promise.all(sectionTypes().map((type) => searchSection(type, query)));
+  const signal = newViewSignal();
+  const search = parseSearchAddress(state.routeParams || new URLSearchParams());
+  state.query = search.q;
+  if (els.search && document.activeElement !== els.search) els.search.value = search.q;
+  els.hero.innerHTML = `
+    <p class="browse-kicker">${escapeHtml(sectionName())}</p>
+    <h1 class="browse-title">${search.q ? `Search: “${escapeHtml(search.q)}”` : 'Search'}</h1>`;
+  setDocumentHead({ title: `${search.q ? `${search.q} – ` : ''}Search – ${sectionName()} – Civgraph` });
+  if (search.q.replace(/\s+/g, '').length < 2) {
+    els.results.innerHTML = '<p class="browse-empty">Type at least two letters in the search box.</p>';
+    return;
+  }
+  els.results.innerHTML = '<div class="browse-loading">Searching…</div>';
+  if (search.type === 'proni') {
+    /** @type {BrowseItem | null} */
+    let data = null;
+    try { data = await fetchProniSearch(search.q, PRONI_SEARCH_LIMIT); } catch { data = null; }
+    if (token !== renderSeq) return;
+    const counts = await findRecords({ q: search.q, limit: 1 }, signal).then((a) => a.counts, () => ({}));
+    if (token !== renderSeq) return;
+    const rows = normalizeArray(data?.['results']);
+    els.results.innerHTML = `
+      ${searchTabsHtml(search.q, 'proni', counts, searchTypes(), FORMATS, searchRoute)}
+      ${data ? (rows.length ? `<ul class="proni-child-list">${rows.map((r) => proniResultRow(/** @type {BrowseItem} */ (r))).join('')}</ul>
+        <p class="browse-supporting-note">The first ${formatNumber(rows.length)} matches in PRONI's catalogue. <a href="#/proni" data-browse-link>Search PRONI records</a> to see them all.</p>`
+        : '<p class="browse-empty">No PRONI records match.</p>') : '<p class="browse-empty">PRONI records could not be searched just now.</p>'}`;
+    announce(`PRONI records: ${formatNumber(rows.length)} shown for ${search.q}.`);
+    return;
+  }
+  /** @type {import('./browse-api.js').FindAnswer} */
+  let answer;
+  try {
+    answer = await findRecords({ q: search.q, type: search.type, limit: SEARCH_PAGE_SIZE, offset: (search.page - 1) * SEARCH_PAGE_SIZE }, signal);
+  } catch (error) {
+    if (token !== renderSeq || signal.aborted) return;
+    console.warn('Browse search failed.', error);
+    renderLoadFailed({ label: 'Search', singular: 'Search', index: '', detailDir: null, layer: 'data' });
+    return;
+  }
   if (token !== renderSeq) return;
-  const summary = summariseSearchAll(query, answers, { format: formatNumber });
-  const note = summary.groups.length
-    ? `${summary.atLeast ? 'At least ' : ''}${formatNumber(summary.total)} ${summary.total === 1 ? 'match' : 'matches'} for “${escapeHtml(query)}”. Each section shows its first ${formatNumber(SEARCH_ALL_SHOWN)}; open a section to see them all and filter them.`
-    : `Nothing matches “${escapeHtml(query)}” in any section.`;
+  const pages = Math.max(1, Math.ceil(answer.total / SEARCH_PAGE_SIZE));
+  const pageLink = (/** @type {number} */ page, /** @type {string} */ rel, /** @type {string} */ text) => `<a href="${escapeAttr(searchRoute({ ...search, page }))}" rel="${rel}" data-browse-link>${escapeHtml(text)}</a>`;
+  const status = answer.total
+    ? `${formatNumber((search.page - 1) * SEARCH_PAGE_SIZE + 1)}–${formatNumber(Math.min(answer.total, search.page * SEARCH_PAGE_SIZE))} of ${countText(answer.total, 'record')}`
+    : `No records match “${search.q}”${search.type ? ` among the ${kindLabel(search.type).toLowerCase()} records` : ''}.`;
   els.results.innerHTML = `
-    <section class="browse-portal-search-note">
-      <h2>Results in every section</h2>
-      <p>${note}</p>
-      ${summary.empty.length ? `<p>No matches in ${escapeHtml(joinList(summary.empty))}.</p>` : ''}
-      ${summary.failed.length ? `<p>${escapeHtml(joinList(summary.failed))} could not be searched just now. Please try again in a moment.</p>` : ''}
-    </section>
-    <div class="browse-portal">
-      ${summary.groups.map((group) => `
-        <section class="browse-portal-section" aria-labelledby="search-all-${escapeAttr(group.type)}">
-          <div class="browse-portal-section__header">
-            <div>
-              <h2 id="search-all-${escapeAttr(group.type)}"><a href="${escapeAttr(group.href)}" data-browse-link>${escapeHtml(group.label)}</a></h2>
-              <p>${escapeHtml(group.count)}</p>
-            </div>
-          </div>
-          ${group.type === 'proni'
-            ? `<ul class="proni-child-list">${group.items.map((item) => proniResultRow(/** @type {BrowseItem} */ (item))).join('')}</ul>`
-            : `<div class="browse-grid">${group.items.map((item) => renderCard(group.type, /** @type {BrowseItem} */ (item), /** @type {EntityConfig} */ (ENTITY_CONFIG[group.type]), 3)).join('')}</div>`}
-          ${group.seeAll ? `<p class="browse-section-switch"><a href="${escapeAttr(group.href)}" data-browse-link>${escapeHtml(group.seeAll)}</a></p>` : ''}
-        </section>
-      `).join('')}
-    </div>
-  `;
-  announce(searchAllAnnouncement(query, summary, formatNumber));
+    ${searchTabsHtml(search.q, search.type, answer.counts, searchTypes(), FORMATS, searchRoute)}
+    ${answer.items.length ? `<ol class="browse-results-list" start="${(search.page - 1) * SEARCH_PAGE_SIZE + 1}">${answer.items.map((item) => foundRecordHtml(item, kindLabel(item.type), FORMATS)).join('')}</ol>` : ''}
+    <nav class="cg-pager" aria-label="Pages of results">
+      <p class="cg-pager__status" role="status">${escapeHtml(status)}</p>
+      <p class="cg-pager__links">${search.page > 1 ? pageLink(search.page - 1, 'prev', 'Previous') : ''} ${search.page < pages ? pageLink(search.page + 1, 'next', 'Next') : ''}</p>
+    </nav>
+    ${!search.type ? `<p class="browse-supporting-note">PRONI's archive catalogue is searched on its own: <a href="${escapeAttr(searchRoute({ q: search.q, type: 'proni', page: 1 }))}" data-browse-link>search PRONI records for “${escapeHtml(search.q)}”</a>.</p>` : ''}`;
+  announce(answer.total ? `${countText(answer.total, 'record')} found for ${search.q}.` : `Nothing found for ${search.q}.`);
+}
+
+/** The list on screen (renderTableList), for its controls. @type {{ type: string, address: import('./list-view.js').ListAddress } | null} */
+let tableList = null;
+
+/**
+ * The Elections or Maps list as a table, a page at a time from /_api/lists (Browse review E1-E3):
+ * sortable columns, the catalogue's Where buttons, filters whose counts follow the other filters,
+ * a year range, rows a page and the list as CSV.
+ * @param {string} type
+ */
+async function renderTableList(type) {
+  const token = renderSeq;
+  const signal = newViewSignal();
+  const config = /** @type {EntityConfig} */ (ENTITY_CONFIG[type]);
+  const address = parseListAddress(type, state.routeParams || new URLSearchParams(), slugify);
+  state.query = address.q;
+  if (els.search && document.activeElement !== els.search) els.search.value = address.q;
+  tableList = { type, address };
+  showListAddress(type, address);
+  if (!els.results.querySelector('.browse-list-table')) els.results.innerHTML = '<div class="browse-loading">Loading browse data...</div>';
+  const query = listApiQuery(type, address);
+  /** @type {import('./browse-api.js').ListAnswer} */
+  let answer;
+  try {
+    answer = await listPage(query, signal);
+  } catch (error) {
+    if (token !== renderSeq || signal.aborted) return;
+    console.warn(`Browse ${type} list could not be loaded.`, error);
+    renderLoadFailed(config);
+    return;
+  }
+  if (token !== renderSeq) return;
+  els.results.innerHTML = `
+    ${listControlsHtml(type, address, answer, FORMATS)}
+    ${listTableHtml(type, address, answer, FORMATS)}
+    ${listPagerHtml(type, address, answer, FORMATS, listCsvAddress(query))}`;
+  state.lastListRender = () => renderTableList(type);
+  announceList(config, answer.total);
 }
 
 /**
- * One section searched for the index page, as its own page searches it: the people, sources
- * and register entries in D1 (one page of matches, and their count), PRONI through its search,
- * the rest in their index. A section whose search fails is reported, not retried through its
- * whole static index (the people alone are tens of megabytes).
- * @param {string} type
- * @param {string} query
- * @returns {Promise<import('./search-all.js').SectionAnswer>}
+ * Show a list's state in the address without a new history entry (filters, sort and page are
+ * kept for Back, a reload and a shared link, as the other lists do).
+ * @param {string} type @param {import('./list-view.js').ListAddress} address
  */
-async function searchSection(type, query) {
-  const label = /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label;
+function showListAddress(type, address) {
+  const query = listAddressParams(type, address).toString();
+  const hash = `#/${type}${query ? `?${query}` : ''}`;
+  if (location.hash === hash) return;
+  history.replaceState(history.state, '', `${pathRouteParts() ? SHELL_PATH : location.pathname}${location.search}${hash}`);
+  lastRoutedAddress = currentAddress();
+}
+
+/**
+ * Apply one change to the list on screen and draw it again (no new history entry).
+ * @param {Parameters<typeof changeList>[2]} change
+ */
+function changeTableList(change) {
+  if (!tableList) return;
+  const next = changeList(tableList.type, tableList.address, change);
+  const query = listAddressParams(tableList.type, next).toString();
+  state.routeParams = new URLSearchParams(query);
+  state.query = next.q;
+  history.replaceState(history.state, '', `${pathRouteParts() ? SHELL_PATH : location.pathname}${location.search}#/${tableList.type}${query ? `?${query}` : ''}`);
+  lastRoutedAddress = currentAddress();
+  // The control that made the change keeps the focus once the list is drawn again.
+  const active = document.activeElement;
+  const key = ['data-list-param', 'data-list-year', 'data-list-size', 'data-list-sort-col']
+    .map((name) => (active?.hasAttribute?.(name) ? `[${name}="${CSS.escape(String(active.getAttribute(name)))}"]` : ''))
+    .find(Boolean) || (active?.hasAttribute?.('data-list-clear') ? '.browse-list-controls select' : '');
+  renderCurrent().then(() => {
+    if (key) /** @type {HTMLElement | null} */ (els.results.querySelector(key))?.focus({ preventScroll: true });
+  });
+}
+
+// ---- The typeahead on the sidebar box (index page, search page, records): suggestions after two
+// letters, grouped by kind; arrows move, Enter opens (or searches), Escape closes.
+
+/** @type {HTMLElement | null} */
+const suggestBox = document.getElementById('browseSuggest');
+let suggestRun = new AbortController();
+let suggestActive = -1;
+
+/** Whether the box searches everything here (not filtering a list). */
+function searchBoxSearches() {
+  return state.isHome || Boolean(state.activeId) || ['search', 'entities', 'divisions'].includes(state.activeType);
+}
+
+function closeSuggestions() {
+  suggestRun.abort();
+  suggestActive = -1;
+  if (!suggestBox) return;
+  suggestBox.hidden = true;
+  suggestBox.innerHTML = '';
+  els.search?.setAttribute('aria-expanded', 'false');
+  els.search?.removeAttribute('aria-activedescendant');
+}
+
+/** @param {string} q */
+async function showSuggestions(q) {
+  suggestRun.abort();
+  suggestRun = new AbortController();
+  const { signal } = suggestRun;
+  if (!suggestBox || q.replace(/\s+/g, '').length < 2) { closeSuggestions(); return; }
+  /** @type {import('./browse-api.js').FindAnswer} */
+  let answer;
   try {
-    if (type === 'proni') {
-      if (query.length < 2) return { type, label, items: [], total: 0 };
-      const data = await fetchProniSearch(query, SEARCH_ALL_SHOWN);
-      return { type, label, items: normalizeArray(data['results']).map((r) => /** @type {BrowseItem} */ (r)), total: null };
-    }
-    if (D1_INDEXES.has(type)) {
-      const page = await fetchIndexPage(type, { query, sort: '', dir: '', filters: {}, offset: 0, limit: SEARCH_ALL_SHOWN });
-      return page ? { type, label, items: page.items, total: page.total } : { type, label, items: [], total: 0, failed: true };
-    }
-    const found = filterItems((await loadIndex(type, { list: true })).items || [], query);
-    return { type, label, items: found, total: found.length };
+    answer = await suggestRecords(q, signal);
   } catch {
-    return { type, label, items: [], total: 0, failed: true };
+    if (!signal.aborted) closeSuggestions();
+    return;
   }
+  if (signal.aborted || els.search?.value.trim() !== q) return;
+  suggestActive = -1;
+  suggestBox.innerHTML = suggestionsHtml(q, suggestionGroups(answer.items), kindLabel, FORMATS, searchRoute({ q, type: '', page: 1 }));
+  suggestBox.hidden = false;
+  els.search?.setAttribute('aria-expanded', 'true');
+}
+
+/** @param {number} index */
+function moveSuggestion(index) {
+  if (!suggestBox) return;
+  const options = [...suggestBox.querySelectorAll('[role="option"]')];
+  if (!options.length) return;
+  suggestActive = (index + options.length) % options.length;
+  options.forEach((option, i) => option.setAttribute('aria-selected', String(i === suggestActive)));
+  const active = /** @type {HTMLElement} */ (options[suggestActive]);
+  els.search?.setAttribute('aria-activedescendant', active.id);
+  active.scrollIntoView({ block: 'nearest' });
+}
+
+/** @param {string} href */
+function openSuggestion(href) {
+  closeSuggestions();
+  navigateTo(href);
+}
+
+/** The box's Enter: the chosen suggestion, else the search page for its words. */
+function submitSearchBox() {
+  const q = els.search?.value.trim() || '';
+  const chosen = suggestActive >= 0 ? suggestBox?.querySelectorAll('[role="option"]')[suggestActive] : null;
+  if (chosen) { openSuggestion(String(chosen.getAttribute('data-suggest-href'))); return; }
+  if (q.replace(/\s+/g, '').length < 2) return;
+  openSuggestion(searchRoute({ q, type: '', page: 1 }));
+}
+
+/** The lists' counts in the rail, from the lists themselves (Browse review A2: the rail said 27,928 elections, the list 26,517). */
+async function loadListTotals() {
+  try {
+    const answers = await Promise.all(Object.keys(LIST_VIEWS).map((type) => listPage(listApiQuery(type, { ...parseListAddress(type, new URLSearchParams(), slugify), size: 50 }), pageLifetime.signal)));
+    state.listTotals = Object.fromEntries(answers.map((answer) => [answer.type, answer.total]));
+    renderGroups();
+  } catch { /* the rail keeps the manifest's counts */ }
 }
 
 function renderPortalSections() {
@@ -2750,7 +3002,7 @@ function renderRegisterSourcePanel(item) {
       <h2>Sources</h2>
       <ol class="browse-citation-list">${sources.map((source) => `<li>${source.url
         ? `<a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>`
-        : escapeHtml(source.title)}${source.date ? ` <small class="browse-muted">(${escapeHtml(formatDate(source.date))})</small>` : ''}</li>`).join('')}</ol>
+        : escapeHtml(source.title)}${source.format || source.date ? ` <small class="browse-muted">(${escapeHtml([source.format, formatDate(source.date)].filter(Boolean).join(', '))})</small>` : ''}</li>`).join('')}</ol>
     </section>
   `;
 }
@@ -6878,25 +7130,15 @@ async function loadElectionRecord(id) {
 }
 
 /**
+ * A static index read whole (maps, features, parties, offices). Never the elections': their list
+ * is /_api/lists and their records /_api/elections, and their whole index is 73 MB (Browse review
+ * B1, G1: a transient 5xx of the list used to start that download).
  * @param {string} type
- * @param {{ list?: boolean }} [options]
  */
-async function loadIndex(type, { list = false } = {}) {
+async function loadIndex(type) {
   const config = /** @type {EntityConfig} */ (ENTITY_CONFIG[type]);
-  if (list && config.listIndex) {
-    const cacheKey = `${type}:list`;
-    if (state.indexes.has(cacheKey)) return state.indexes.get(cacheKey);
-    if (state.indexes.has(type)) return state.indexes.get(type);
-    // No fallback to the whole index: for the elections that is elections.json, 73 MB decoded,
-    // and any transient 5xx of the list used to start that download (Browse review B1, G1). A
-    // failed list is asked once more, then reported (renderLoadFailed), never swapped for it.
-    const listData = expandElectionList(await loadJsonRetry(config.listApi || `${DATA_ROOT}/${config.listIndex}`));
-    state.indexes.set(cacheKey, listData);
-    return listData;
-  }
   if (state.indexes.has(type)) return state.indexes.get(type);
-  // A type with a list index is never read whole here (the elections' whole index is 73 MB).
-  if (config.listIndex) throw Object.assign(new Error(`${type}: the whole index is not read`), { status: 0 });
+  if (type === 'elections') throw Object.assign(new Error('elections: the whole index is not read'), { status: 0 });
   const data = await loadJsonRetry(config.indexApi || `${DATA_ROOT}/${config.index}`);
   if (data.indexLayout === 'sharded' && Array.isArray(data.shards)) {
     const shardData = await Promise.all(data.shards.map((/** @type {BrowseItem} */ shard) => loadJson(shard['url'])));
@@ -6904,44 +7146,6 @@ async function loadIndex(type, { list = false } = {}) {
   }
   state.indexes.set(type, data);
   return data;
-}
-
-/**
- * elections-list.json carries each contest as its title, slug and constituency with `of`, the
- * place of its election in the list; the date, body, kind, status, thumbnail and map link are
- * its election's and are copied back here, so cards, filters and search see whole items.
- * @param {Json} data
- */
-function expandElectionList(data) {
-  const thumbnails = data.thumbnails || {};
-  const items = data.items || [];
-  for (const item of items) {
-    if (item.thumb && thumbnails[item.thumb]) item.thumbnail = thumbnails[item.thumb];
-  }
-  for (const item of items) {
-    const parent = Number.isInteger(item.of) ? items[item.of] : null;
-    if (!parent) continue;
-    /**
-     * What an elections-list entry is: an election, or one of its results listed as an entry of its
-     * own (derived here from `result`; an entry without one is an election).
-     * @typedef {'election' | 'election-constituency-result' | 'election-overall-result'} ElectionEntryKind
-     */
-    /** @type {ElectionEntryKind} */
-    const entryKind = item.result === 'overall' ? 'election-overall-result' : 'election-constituency-result';
-    item.entryKind = entryKind;
-    item.parentTitle = parent.title;
-    item.subtitle = `${item.result === 'overall' ? 'Overall result' : item.result === 'regional-list' ? 'Regional list result' : 'Constituency result'}: ${parent.title}`;
-    // A pre-1973 NI council round's contest files under its year's entry
-    // ("1946 Northern Ireland local elections"), as the round itself does.
-    const group = Number.isInteger(parent.grp) ? items[parent.grp] : null;
-    if (group?.body && item.body === undefined) item.body = group.body;
-    for (const key of ['date', 'decade', 'body', 'kind', 'status', 'thumbnail', 'interactiveUrl']) {
-      if (parent[key] !== undefined && item[key] === undefined) item[key] = parent[key];
-    }
-  }
-  // The rounds themselves are listed by their year's entry, which links to each of them; their
-  // pages and addresses are unchanged.
-  return { ...data, items: items.filter((/** @type {BrowseItem} */ item) => !Number.isInteger(item['grp'])) };
 }
 
 /**

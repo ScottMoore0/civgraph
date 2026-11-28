@@ -363,15 +363,17 @@ export function mergeInterestCategories(interests) {
  * C8): one a title and date, the linked copy kept where one of them has a link; in the order
  * first met, the entry's own sources first.
  * @param {Json} item
- * @returns {{ title: string, url: string, date: string }[]}
+ * Each says what its link opens (a PDF, a web page): an edition was often published both ways.
+ * @returns {{ title: string, url: string, date: string, format: string }[]}
  */
 export function registerSources(item) {
   const refs = [
     ...(Array.isArray(item?.sourceRefs) ? item.sourceRefs : []),
     ...(Array.isArray(item?.interests) ? item.interests.flatMap((/** @type {Json} */ i) => (Array.isArray(i?.sourceRefs) ? i.sourceRefs : [])) : []),
   ];
-  /** @type {Map<string, { title: string, url: string, date: string }>} */
+  /** @type {Map<string, { title: string, url: string, date: string, format: string }>} */
   const byKey = new Map();
+  const formatOf = (/** @type {string} */ url) => (/\.pdf(?:$|[?#])/i.test(url) ? 'PDF' : /\.html?(?:$|[?#])/i.test(url) ? 'web page' : '');
   const urls = new Set();
   for (const ref of refs) {
     const url = /^https?:\/\//i.test(String(ref?.sourceUrl || '')) ? String(ref.sourceUrl) : '';
@@ -382,12 +384,12 @@ export function registerSources(item) {
     const key = title ? `${title}|${date}`.toLowerCase() : url;
     const kept = byKey.get(key);
     if (kept) {
-      if (url && !kept.url) { kept.url = url; urls.add(url); }
-      else if (url && kept.url !== url) byKey.set(`${key}|${url}`, { title, url, date });
+      if (url && !kept.url) { kept.url = url; kept.format = formatOf(url); urls.add(url); }
+      else if (url && kept.url !== url) { urls.add(url); byKey.set(`${key}|${url}`, { title, url, date, format: formatOf(url) }); }
       continue;
     }
     if (url) urls.add(url);
-    byKey.set(key, { title: title || url, url, date });
+    byKey.set(key, { title: title || url, url, date, format: url ? formatOf(url) : '' });
   }
   return [...byKey.values()];
 }

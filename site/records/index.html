@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
 <script defer src="/assets/site/site-chrome.js?v=55992f98f38b"></script>
 <!-- /site:head -->
+  <link rel="stylesheet" href="/assets/ui/components.css">
   <link rel="stylesheet" href="/browse/browse.css?v=22560dd7942c">
 </head>
 
@@ -100,13 +101,15 @@
 <!-- site:browse-shell -->
   <main id="main-content" class="browse-shell">
     <aside class="browse-sidebar" aria-label="Browse sections">
-      <div class="browse-search">
-        <label class="visually-hidden" for="browseSearch">Search browse data</label>
+      <div class="browse-search cg-search" role="search">
+        <label class="visually-hidden" for="browseSearch">Search all of Browse</label>
         <svg class="browse-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
-        <input id="browseSearch" class="browse-search__field" type="search" placeholder="Search maps, elections, people...">
+        <input id="browseSearch" class="browse-search__field" type="search" placeholder="Search maps, elections, people..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="browseSuggest" autocomplete="off">
+        <!-- The typeahead (browse.js showSuggestions): records of every kind as the reader types. -->
+        <ul id="browseSuggest" class="browse-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
       </div>
       <nav id="browseGroups" class="browse-groups" aria-label="Browse data groups"></nav>
       <!-- After the sections, not above them: signed out it is one line inviting contributors
