@@ -35,6 +35,7 @@ const SERVED = [
   'pkg/core/src/format.js',
   'pkg/core/src/html.js',
   'pkg/core/src/link-health.mjs',
+  'pkg/core/src/state-machine.mjs',
   'pkg/core/src/unopposed.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
@@ -55,6 +56,10 @@ const SERVED = [
   'pkg/registries/src/browser/statuses.data.mjs',
   'pkg/registries/src/browser/statuses.mjs',
   'pkg/ui/src/page-types.mjs',
+  'pkg/ui/src/search-app/controller.js',
+  'pkg/ui/src/search-app/state-machines.js',
+  'pkg/ui/src/search-app/templates.js',
+  'pkg/ui/src/search-app/url-state.js',
   'pkg/ui/src/templates/components/index.js',
   'pkg/ui/src/templates/proni/record-view.js',
 ];
