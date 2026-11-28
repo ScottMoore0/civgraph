@@ -1,0 +1,237 @@
+/**
+ * Browse's search index and its Elections and Maps lists (Browse review phase 1, owner-approved
+ * 28 Nov 2026), built from the cards the ingests before it wrote:
+ *
+ *   browse_search        one row a Browse record of any type: its label, a short line of facts,
+ *                        its years and how prominent it is (/_api/find)
+ *   browse_search_terms  the words of each row's label and aliases (searchTerms), one row a word,
+ *                        so a search reads the records that have its words, not the whole table
+ *   browse_list_rows     the Elections and Maps lists, a row an entry, with the columns their
+ *                        filters, facets and sorts read (/_api/lists)
+ *
+ * Nothing here is written for a reader: the labels are the records' own, and `detail` joins
+ * facts (body, parties, institution, category), never a sentence (the owner's rule).
+ *
+ * Where an election was held is the election-bodies registry's (electionScope); its group of
+ * bodies is the registry's electionsHome groups. A map's shelf and where it applies come from the
+ * catalogue (data/catalogue/catalogue.json): its series' shelf and scope.
+ */
+import path from 'node:path';
+import { foldSearchText, searchTerms } from '@civgraph/core/format.js';
+import { electionScope } from '@civgraph/registries/election-bodies.mjs';
+import { groupLabel } from '@civgraph/registries/browser/body-groups.mjs';
+import { electionKindLabels } from '@civgraph/registries/browser/election-type-names.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { TableWriter, readJson, transaction } from './db.mjs';
+import { searchText } from './browse-columns.mjs';
+import { REPO_ROOT } from './paths.mjs';
+
+/** @typedef {import('@civgraph/storage/node').SqliteHandle} SqliteHandle */
+/** A card of a Browse table, parsed: open JSON. @typedef {Record<string, any>} Card */
+/**
+ * One search document before it is written.
+ * @typedef {{ type: string, slug: string, label: string, aliases: unknown[], detail: string,
+ *   yearFrom: number | null, yearTo: number | null, boost: number }} SearchDoc
+ */
+
+/** The parts of the catalogue this reads. @typedef {{ shelves?: { id: string, name: string }[], subjects?: { name: string, shelf?: string }[], series?: { id: string, shelf?: string, scope?: string, members?: { id: string }[], todo?: { id: string }[] }[] }} Catalogue */
+
+const parse = (/** @type {unknown} */ text) => {
+  try { return /** @type {Card} */ (JSON.parse(String(text))); } catch { return null; }
+};
+const year = (/** @type {unknown} */ v) => {
+  const m = /^(\d{4})/.exec(String(v ?? ''));
+  return m ? Number(m[1]) : null;
+};
+/** @param {unknown} v */
+const names = (v) => (Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' ? x.name || x.title || x.label : x)).filter(Boolean).map(String) : []);
+/** A count on a log scale, so a party's 16,000 candidacies and a person's 15 contests compare. @param {number} n */
+const scaled = (n) => Math.round(Math.log2(1 + Math.max(0, n)) * 10);
+/** @param {unknown[]} parts */
+const facts = (parts) => parts.map((p) => String(p ?? '').trim()).filter(Boolean).join(' · ');
+
+/** An election list entry's kind, as browse.js electionKind reads it. @param {Card} item @param {Set<string>} kinds */
+function electionKind(item, kinds) {
+  if (item['kind'] && kinds.has(String(item['kind']))) return String(item['kind']);
+  return /referendum/i.test(`${item['body'] || ''} ${item['title'] || ''}`) ? 'referendum' : 'other';
+}
+
+/**
+ * @param {SqliteHandle} db
+ * @param {{ root?: string }} [options]
+ * @returns {{ counts: Record<string, number> }}
+ */
+export function ingestBrowseLists(db, { root = REPO_ROOT } = {}) {
+  const registry = loadRegistry('election-bodies', { root });
+  const kinds = new Set(Object.keys(electionKindLabels));
+  const homeGroups = /** @type {import('@civgraph/registries/browser/body-groups.mjs').LabelledGroups} */ (/** @type {any} */ (registry).groups.electionsHome);
+  const catalogue = /** @type {Catalogue} */ (readJson(path.join(root, 'data', 'catalogue', 'catalogue.json')));
+  const shelfName = new Map((catalogue.shelves || []).map((s) => [s.id, s.name]));
+  /** @type {Map<string, { shelf: string, scope: string }>} */
+  const mapPlace = new Map();
+  for (const series of catalogue.series || []) {
+    // A map waiting in a series' "to be added" row belongs to it as much as a listed one.
+    for (const member of [...(series.members || []), ...(series.todo || [])]) {
+      if (!mapPlace.has(member.id)) mapPlace.set(member.id, { shelf: shelfName.get(String(series.shelf)) || '', scope: series.scope || '' });
+    }
+  }
+
+  // A map in no series is shelved by its category, where a subject of that name has a shelf.
+  const subjectShelf = new Map((catalogue.subjects || []).map((subject) => [foldSearchText(subject.name), shelfName.get(String(subject.shelf)) || '']));
+  /** @type {SearchDoc[]} */
+  const docs = [];
+  const list = new TableWriter(db, 'browse_list_rows');
+  const counts = { browse_list_rows: 0, browse_search: 0, browse_search_terms: 0 };
+
+  transaction(db, () => {
+    // ---- the elections list, in the order /_api/elections?view=list gives it: an entry's `of`
+    // and `grp` are places in that order (its election; the year's entry of a grouped council round)
+    const rows = /** @type {{ slug: string, entry_kind: string, body: string | null, body_slug: string | null, search_norm: string | null, list_card: string }[]} */ (
+      db.prepare('SELECT slug, entry_kind, body, body_slug, search_norm, list_card FROM election_cards WHERE list_card IS NOT NULL ORDER BY ord, slug').all());
+    const items = rows.map((row) => parse(row.list_card) || {});
+    let ord = 0;
+    rows.forEach((row, index) => {
+      const item = /** @type {Card} */ (items[index]);
+      // A council round grouped under its year's entry is listed there, not on its own.
+      if (Number.isInteger(item['grp'])) return;
+      const parent = Number.isInteger(item['of']) ? items[item['of']] : null;
+      const group = parent && Number.isInteger(parent['grp']) ? items[parent['grp']] : null;
+      const own = /** @type {Card} */ ({ ...item });
+      if (parent) for (const key of ['date', 'decade', 'body', 'kind', 'interactiveUrl']) if (own[key] === undefined && parent[key] !== undefined) own[key] = parent[key];
+      if (group?.['body'] && item['body'] === undefined) own['body'] = group['body'];
+      const bodySlug = row.body_slug || '';
+      const date = String(own['date'] || '');
+      const kind = electionKind(own, kinds);
+      const scope = electionScope(registry, bodySlug, date);
+      const card = {
+        slug: row.slug,
+        title: own['title'],
+        date: own['date'],
+        body: own['body'],
+        kind,
+        entry: parent ? (item['result'] === 'overall' ? 'overall' : item['result'] === 'regional-list' ? 'regional-list' : 'constituency') : 'election',
+        constituencies: parent ? undefined : own['totalConstituencies'],
+        constituency: parent ? item['constituency'] : undefined,
+        election: parent ? { slug: parent['slug'], title: parent['title'] } : undefined,
+        scope,
+        interactiveUrl: own['interactiveUrl'],
+      };
+      list.add({
+        row_id: `elections:${row.slug}`, type: 'elections', slug: row.slug, title: String(own['title'] || row.slug),
+        search_norm: row.search_norm || foldSearchText(own['title']), entry: parent ? 'result' : 'election', kind,
+        body: own['body'] || row.body || null, body_slug: bodySlug || null, grouping: groupLabel(homeGroups, bodySlug),
+        scope, provider: null, date: date || null,
+        year_from: year(date), year_to: year(date), ord: ord++, card: JSON.stringify(card),
+      });
+      docs.push({
+        type: 'elections', slug: row.slug, label: String(own['title'] || row.slug), aliases: parent ? [item['constituency']] : [],
+        detail: facts([own['body']]), yearFrom: year(date), yearTo: year(date),
+        // An election before its results: the 22,500 constituency results share its words.
+        boost: parent ? 5 : (kind === 'general' ? 70 : 50),
+      });
+    });
+
+    // ---- the maps list, in the Browse order
+    ord = 0;
+    for (const row of /** @type {{ slug: string, card: string }[]} */ (db.prepare('SELECT slug, card FROM map_cards ORDER BY ord, slug').all())) {
+      const item = parse(row.card);
+      if (!item) continue;
+      const years = (Array.isArray(item['years']) ? item['years'] : [item['date']]).map(year).filter((y) => y !== null);
+      const from = years.length ? Math.min(...years) : null;
+      const to = years.length ? Math.max(...years) : null;
+      const place = mapPlace.get(String(item['id'] || row.slug)) || mapPlace.get(row.slug) || null;
+      const providers = names(item['provider']);
+      const card = {
+        slug: row.slug, title: item['title'], subtitle: item['subtitle'], category: item['category'], years: from === null ? undefined : [from, to],
+        provider: providers.slice(0, 2), statistic: item['type'] === 'data-entry' || undefined, scope: place?.scope || undefined,
+        interactiveUrl: item['interactiveUrl'],
+      };
+      list.add({
+        row_id: `maps:${row.slug}`, type: 'maps', slug: row.slug, title: String(item['title'] || row.slug), search_norm: searchText(item),
+        entry: item['type'] === 'data-entry' ? 'statistic' : 'map', kind: item['categoryId'] || null, body: item['category'] || null, body_slug: null,
+        grouping: place?.shelf || subjectShelf.get(foldSearchText(item['category'])) || item['group'] || null, scope: place?.scope || null, provider: providers[0] || null,
+        date: from === null ? null : String(from), year_from: from, year_to: to, ord: ord++, card: JSON.stringify(card),
+      });
+      docs.push({
+        type: 'maps', slug: row.slug, label: String(item['title'] || row.slug), aliases: [item['subtitle']], detail: facts([item['category']]),
+        yearFrom: from, yearTo: to, boost: item['featured'] ? 60 : 40,
+      });
+    }
+    counts.browse_list_rows = list.finish();
+
+    // ---- the other record types: search documents only (their lists are paged already)
+    for (const row of /** @type {{ slug: string, card: string }[]} */ (db.prepare('SELECT slug, card FROM person_cards ORDER BY ord, slug').all())) {
+      const item = parse(row.card);
+      if (!item) continue;
+      const elected = Number(item['totals']?.elected) || 0;
+      const stood = Number(item['totals']?.stood) || 0;
+      docs.push({
+        type: 'persons', slug: row.slug, label: String(item['name'] || item['title'] || row.slug),
+        aliases: [...names(item['names']), ...names(item['formalNames'])],
+        detail: facts([names(item['parties']).slice(0, 2).join(', ')]),
+        yearFrom: year(item['firstYear']), yearTo: year(item['lastYear']), boost: scaled(elected * 10 + stood),
+      });
+    }
+    for (const row of /** @type {{ slug: string, card: string, occurrences: number | null }[]} */ (db.prepare('SELECT slug, card, occurrences FROM party_cards ORDER BY ord, slug').all())) {
+      const item = parse(row.card);
+      if (!item) continue;
+      docs.push({
+        type: 'parties', slug: row.slug, label: String(item['title'] || row.slug),
+        aliases: [item['shortName'], item['canonicalName'], ...(Array.isArray(item['knownAliases']) ? item['knownAliases'].slice(0, 12) : [])],
+        detail: facts([item['ballotLabel'] ? 'Ballot-paper label' : item['shortName']]),
+        yearFrom: year(item['firstYear']), yearTo: year(item['lastYear']), boost: scaled(Number(row.occurrences ?? item['occurrenceCount']) || 0),
+      });
+    }
+    for (const row of /** @type {{ slug: string, card: string }[]} */ (db.prepare('SELECT slug, card FROM office_cards ORDER BY ord, slug').all())) {
+      const item = parse(row.card);
+      if (!item) continue;
+      docs.push({
+        type: 'offices', slug: row.slug, label: String(item['title'] || row.slug), aliases: [],
+        detail: facts([item['institution']]), yearFrom: year(item['firstYear']), yearTo: year(item['lastYear']),
+        boost: 30 + scaled(Number(item['holderCount']) || 0),
+      });
+    }
+    for (const row of /** @type {{ card: string }[]} */ (db.prepare('SELECT card FROM feature_groups ORDER BY ord').all())) {
+      const item = parse(row.card);
+      if (!item?.['id']) continue;
+      docs.push({
+        type: 'features', slug: String(item['mapSlug'] || item['id']), label: String(item['title'] || item['id']), aliases: [],
+        detail: facts([item['category']]), yearFrom: null, yearTo: null, boost: 15,
+      });
+    }
+    for (const row of /** @type {{ slug: string, card: string }[]} */ (db.prepare('SELECT slug, card FROM sources ORDER BY ord, slug').all())) {
+      const item = parse(row.card);
+      if (!item) continue;
+      docs.push({
+        type: 'sources', slug: row.slug, label: String(item['title'] || row.slug).replace(/^[:\s]+/, ''), aliases: [],
+        detail: facts([item['category'], names(item['provider'])[0]]), yearFrom: year(item['date']), yearTo: year(item['date']), boost: 2,
+      });
+    }
+    for (const row of /** @type {{ slug: string, card: string }[]} */ (db.prepare('SELECT slug, card FROM register_entries ORDER BY ord, slug').all())) {
+      const item = parse(row.card);
+      if (!item) continue;
+      docs.push({
+        type: 'register-interests', slug: row.slug, label: String(item['title'] || row.slug), aliases: [item['memberName']],
+        detail: facts([item['constituency']]), yearFrom: year(item['date']), yearTo: year(item['date']), boost: 1,
+      });
+    }
+
+    const search = new TableWriter(db, 'browse_search');
+    const terms = new TableWriter(db, 'browse_search_terms');
+    const seen = new Set();
+    ord = 0;
+    for (const doc of docs) {
+      const docId = `${doc.type}:${doc.slug}`;
+      if (seen.has(docId)) continue;
+      seen.add(docId);
+      search.add({
+        doc_id: docId, type: doc.type, slug: doc.slug, label: doc.label, label_norm: foldSearchText(doc.label).replace(/\s+/g, ' ').trim(),
+        detail: doc.detail || null, year_from: doc.yearFrom, year_to: doc.yearTo, boost: doc.boost, ord: ord++,
+      });
+      for (const term of new Set([doc.label, ...doc.aliases].flatMap((text) => (text ? searchTerms(text) : [])))) terms.add({ term, doc_id: docId });
+    }
+    counts.browse_search = search.finish();
+    counts.browse_search_terms = terms.finish();
+  });
+  return { counts };
+}

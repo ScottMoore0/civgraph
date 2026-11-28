@@ -13,7 +13,7 @@
 export function slugify(value) {
   return String(value ?? '')
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
@@ -31,9 +31,40 @@ export function slugify(value) {
 export function foldSearchText(value) {
   return String(value ?? '')
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[‘’`]/g, "'")
     .toLowerCase();
+}
+
+/**
+ * The commonest short words, left out of the search index and of a search's words: every title
+ * has them, so they find nothing a reader wants and would make the index much larger.
+ */
+export const SEARCH_STOP_WORDS = Object.freeze(new Set(['a', 'an', 'and', 'at', 'by', 'for', 'in', 'of', 'on', 'or', 'the', 'to']));
+
+/**
+ * The words of a text as the Browse search index holds them (browse_search_terms, built by
+ * packages/loader/src/ingest-browse-lists.mjs) and as /_api/find looks them up: folded
+ * (foldSearchText: no accents, lower case), split on anything not a letter or digit, without the
+ * stop words and single letters, each once, at most 40 characters. A word with an apostrophe is
+ * held whole as well ("O'Neill" gives "neill" and "oneill"), so either spelling finds it.
+ * @param {unknown} value
+ * @returns {string[]}
+ */
+export function searchTerms(value) {
+  const folded = foldSearchText(value);
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const raw of folded.split(/\s+/)) {
+    const joined = raw.replace(/[^a-z0-9]+/g, '');
+    const parts = raw.split(/[^a-z0-9]+/).filter(Boolean);
+    for (const word of parts.length > 1 ? [...parts, joined] : parts) {
+      if (word.length < 2 && !/^\d$/.test(word)) continue;
+      if (SEARCH_STOP_WORDS.has(word)) continue;
+      out.add(word.slice(0, 40));
+    }
+  }
+  return [...out];
 }
 
 /**

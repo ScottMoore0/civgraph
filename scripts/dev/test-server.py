@@ -128,7 +128,7 @@ def _api_file(path, query):
 _LOCAL_API = os.path.join(REPO, 'packages', 'loader', 'src', 'local-api.mjs')
 _RECORDS_DB = os.path.join(REPO, 'tmp', 'records', 'civgraph-records.sqlite')
 # The same routes as RECORD_API_ROUTES in packages/loader/src/local-api.mjs.
-_API_ROUTE = re.compile(r'^/_api/(elections|graph|parties|persons|register-interests|sources|stats|votes)/?$')
+_API_ROUTE = re.compile(r'^/_api/(elections|find|graph|lists|parties|persons|register-interests|sources|stats|votes)/?$')
 _api_port = None
 
 

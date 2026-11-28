@@ -64,6 +64,13 @@ const BUILDER_SAMPLES = {
   'elections.ELECTION_CARDS.wordFilter': [['?1']],
   'elections.ELECTION_CARDS.list': [['WHERE list_card IS NOT NULL', ''], ['WHERE decade IN (?1) AND list_card IS NOT NULL', ' LIMIT 50 OFFSET 0']],
   'elections.ELECTION_CARDS.listCount': [['WHERE list_card IS NOT NULL']],
+  'browse-lists.FIND.page': [[[['?3', '?4']], null, '?5', '?6'], [[['?3', '?4'], ['?5', '?6']], '?7', '?8', '?9']],
+  'browse-lists.FIND.counts': [[[['?1', '?2']]], [[['?1', '?2'], ['?3', '?4']]]],
+  'browse-lists.LISTS.page': [['', 'ord, slug', 1], [' AND scope IN (?2) AND year_to >= ?3', 'date IS NULL, date DESC, ord, slug', 3]],
+  'browse-lists.LISTS.count': [[''], [' AND search_norm LIKE ?2']],
+  'browse-lists.LISTS.facet': [['scope', 'scope', ''], ['body_slug', 'body', ' AND kind IN (?2)']],
+  'browse-lists.LISTS.years': [[''], [' AND grouping IN (?2)']],
+  'browse-lists.LISTS.csv': [['', 'ord, slug', 1], [' AND entry IN (?2)', 'title IS NULL, title ASC, ord, slug', 2]],
 };
 
 /**

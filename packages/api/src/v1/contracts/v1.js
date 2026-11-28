@@ -68,6 +68,9 @@ const STATEMENT = obj({ id: str, propertyId: str, propertyLabel: str, valueType:
 // retiredId (12 Nov 2026): the id asked for, when it was retired and the answer is the entity it became.
 const ENTITY = obj({ entityId: str, summary: either('object', 'null'), statements: arr(STATEMENT), total: num, retiredId: str }, ['entityId', 'summary', 'statements', 'total']);
 const MAP = obj({ id: str, name: str, slug: str, category: str });
+// Browse's search and lists (28 Nov 2026): a record found by /_api/find, a row of /_api/lists.
+const FIND_ITEM = obj({ type: str, slug: str, label: str, detail: either('string', 'null'), yearFrom: either('number', 'null'), yearTo: either('number', 'null') });
+const LIST_ITEM = obj({ slug: str, title: str }, ['slug', 'title']);
 const LAYER = obj({ id: str, sourceMapId: str, name: str, category: str, renderer: str, geometryType: str });
 const CONTEST = obj({ constituency: object, feature: either('object', 'null'), candidates: arr(), counts: arr(), animationPayload: either('object', 'null') });
 
@@ -296,6 +299,25 @@ export const CONTRACTS = Object.freeze({
       v('duplicates', { path: '<id>/duplicates' }, 'One layer\'s duplicate-feature-id sidecar',
         obj({ layerId: str, sourceMapId: str, featureCount: num, duplicateFeatureIds: arr() })),
       v('layer', { path: '<id>' }, 'One layer\'s full record', obj({ ...LAYER.properties, minzoom: num, maxzoom: num }, [...LAYER.required, 'minzoom', 'maxzoom'])),
+    ],
+  },
+  find: {
+    errors: ERROR,
+    variants: [
+      v('suggest', { view: 'suggest' }, 'Browse typeahead: the first 24 records of any type whose label or aliases have every word (by prefix), with the count of each type',
+        obj({ q: str, total: num, counts: dict(num), limit: num, offset: num, items: arr(FIND_ITEM) })),
+      v('results', {}, 'Browse search: a page of records whose label or aliases have every word (by prefix), of one type (type) or all, with the count of each type',
+        obj({ q: str, total: num, counts: dict(num), type: either('string', 'null'), limit: num, offset: num, items: arr(FIND_ITEM) })),
+    ],
+  },
+  lists: {
+    errors: ERROR,
+    variants: [
+      { name: 'csv', when: { format: 'csv' }, summary: 'The filtered Elections or Maps list as CSV (at most 30,000 rows)', contentType: 'text/csv' },
+      v('page', { type: '*' }, 'A page of the Elections or Maps list, searched (q), filtered (scope, group, body or category, kind, provider, show, from, to) and sorted; facets=1 adds each filter\'s options counted under the other filters, and the years',
+        obj({ type: str, total: num, limit: num, offset: num, items: arr(LIST_ITEM), applied: obj({ filters: arr(str), sort: either('string', 'null') }),
+          facets: dict(arr(obj({ value: str, label: str, count: num }))), years: obj({ min: either('number', 'null'), max: either('number', 'null') }) },
+        ['type', 'total', 'limit', 'offset', 'items', 'applied'])),
     ],
   },
   search: {

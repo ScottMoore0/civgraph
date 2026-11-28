@@ -46,6 +46,7 @@ import path from 'node:path';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { createDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
 import { ingestBrowse } from './ingest-browse.mjs';
+import { ingestBrowseLists } from './ingest-browse-lists.mjs';
 import { ingestElections } from './ingest-elections.mjs';
 import { ingestGraph } from './ingest-graph.mjs';
 import { ingestMaps } from './ingest-maps.mjs';
@@ -215,8 +216,32 @@ function mainMapsOnly() {
   for (const [name, n] of Object.entries(result.counts)) console.log(`  ${name.padEnd(26)} ${n}`);
 }
 
+/**
+ * --only browse-lists --into FILE (development): the search index and the Elections and Maps
+ * lists (ingest-browse-lists.mjs) written again into an existing records database, from the cards
+ * it already holds: their tables are created if the database predates migration 0007, and emptied
+ * first. For trying /_api/find and /_api/lists on a copy of a build without building it again;
+ * the publish builds them with everything else.
+ */
+function mainBrowseListsOnly() {
+  const into = option('--into');
+  if (!into || !existsSync(into)) {
+    console.error('records:build --only browse-lists needs --into <an existing records database>');
+    process.exit(1);
+  }
+  const db = openSqliteHandle(path.resolve(into));
+  const tables = ['browse_search_terms', 'browse_search', 'browse_list_rows'];
+  const have = new Set(/** @type {{ name: string }[]} */ (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).map((r) => r.name));
+  if (!tables.every((t) => have.has(t))) db.exec(readFileSync(path.join(REPO_ROOT, 'packages', 'schema', 'migrations', '0007_browse_search_lists.sql'), 'utf8'));
+  for (const t of tables) db.exec(`DELETE FROM ${t}`);
+  const result = step('ingest browse lists', () => ingestBrowseLists(db));
+  db.close();
+  for (const [name, n] of Object.entries(result.counts)) console.log(`  ${name.padEnd(26)} ${n}`);
+}
+
 function main() {
   if (option('--only') === 'maps') return mainMapsOnly();
+  if (option('--only') === 'browse-lists') return mainBrowseListsOnly();
   console.log('records:build');
   // The inputs as this build begins (step 7); null when an option makes the output differ.
   const manifest = args.every((a) => MANIFEST_SAFE_ARGS.includes(a)) ? step('inputs manifest', () => currentInputsManifest(process.env)) : null;
@@ -269,6 +294,8 @@ function main() {
     step('ingest graph', () => merge(ingestGraph(db, { graphDir: P.GRAPH_DIR })));
   }
   step('ingest maps', () => merge(ingestMaps(db, { browseDir: P.BROWSE_DIR })));
+  // After the cards it reads: the search index and the Elections and Maps lists.
+  step('ingest browse lists', () => merge(ingestBrowseLists(db)));
   step('documents', () => transaction(db, () => {
     const w = new TableWriter(db, 'documents');
     for (const d of docs.sort((a, b) => a.name.localeCompare(b.name))) w.add(d);

@@ -435,6 +435,11 @@ async function recordsCases(env) {
       ['graph', `?entity=${encodeURIComponent(entity.id)}&related=1`, 'entity'], ['graph', `?slug=${entity.slug}`, 'slug'],
       ['graph', `?browse=person:${person.slug}`, 'browse'],
       ['stats', '', 'counts'],
+      // Browse's search and lists (28 Nov 2026): the fixture's tables answer, empty or not.
+      ['find', '?q=belfast', 'results'], ['find', '?q=belfast&type=persons&limit=5', 'results'], ['find', '?q=b', 'results'],
+      ['find', '?q=belfast&view=suggest', 'suggest'],
+      ['lists', '?type=elections&limit=3', 'page'], ['lists', '?type=elections&limit=3&facets=1&scope=Northern%20Ireland&from=1900&to=2000', 'page'],
+      ['lists', '?type=maps&limit=3&facets=1&sort=date', 'page'], ['lists', '?type=maps&format=csv', 'csv'],
       ['catalogue', '', 'document'], ['catalogue', '?visible=1', 'document'], ['catalogue', `?id=${map.id}`, 'record-by-id'],
       ['catalogue', `?slug=${map.slug}`, 'record-by-slug'], ['catalogue', `?category=${map.category}`, 'category'],
       ['catalogue', '?view=pane', 'pane'], ['catalogue', '?view=pane-core', 'pane-core'], ['catalogue', '?view=contests', 'contests'], ['catalogue', '?view=places', 'places'], ['catalogue', '?view=people', 'people'], ['catalogue', '?view=agent', 'agent'],
@@ -463,7 +468,7 @@ async function recordsCases(env) {
     }
     // error answers of each envelope
     for (const url of ['/elections?key=no-such-election', '/elections?view=nonsense', '/elections?view=areas&key=no-such-election', '/elections?view=area-history&slug=no-such-place', '/elections?view=area-history','/persons?slug=no-such-person', '/catalogue?id=no-such-map',
-      '/catalogue?view=nonsense', '/layers/no-such-layer-vector', '/graph', '/votes', '/sources?slug=no-such-source']) {
+      '/catalogue?view=nonsense', '/layers/no-such-layer-vector', '/graph', '/votes', '/sources?slug=no-such-source', '/lists?type=nonsense']) {
       installCaches();
       resetDatasetMemo();
       const { status } = await conforms(`${PREFIX}${url}`, env);
@@ -474,7 +479,7 @@ async function recordsCases(env) {
 }
 
 /** The records routes: every route whose answers come from ELECTIONS_DB. */
-const RECORDS_ROUTES = ['elections', 'persons', 'parties', 'sources', 'register-interests', 'votes', 'graph', 'stats', 'catalogue', 'layers'];
+const RECORDS_ROUTES = ['elections', 'persons', 'parties', 'sources', 'register-interests', 'votes', 'graph', 'stats', 'find', 'lists', 'catalogue', 'layers'];
 
 test('over the records fixture, every records variant and its errors fit the contracts', async () => {
   const env = { ELECTIONS_DB: recordsMini() };

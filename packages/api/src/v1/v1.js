@@ -19,8 +19,10 @@
 import * as catalogue from '../handlers/catalogue/index.js';
 import * as dataIndex from '../handlers/data-index/index.js';
 import * as elections from '../handlers/elections/index.js';
+import * as find from '../handlers/find/index.js';
 import * as graph from '../handlers/graph/index.js';
 import * as layers from '../handlers/layers/[[path]].js';
+import * as lists from '../handlers/lists/index.js';
 import * as parties from '../handlers/parties/index.js';
 import * as persons from '../handlers/persons/index.js';
 import * as proniCount from '../handlers/proni/count.js';
@@ -84,6 +86,10 @@ export const ROUTES = Object.freeze({
   graph: route(graph, '/_api/graph', 'The semantic graph: entities and statements',
     ['entity', 'browse', 'slug', 'q', 'limit', 'offset', 'related', 'view']),
   stats: route(stats, '/_api/stats', 'Headline counts of the records'),
+  find: route(find, '/_api/find', 'Browse search: every record type at once, by label and aliases, with counts by type',
+    ['q', 'type', 'view', 'limit', 'offset']),
+  lists: route(lists, '/_api/lists', 'Browse\'s Elections and Maps lists: a page, filtered, faceted and sorted, or the whole list as CSV',
+    ['type', 'q', 'scope', 'group', 'body', 'category', 'kind', 'provider', 'show', 'from', 'to', 'sort', 'dir', 'limit', 'offset', 'facets', 'format']),
   catalogue: route(catalogue, '/_api/catalogue', 'The map catalogue',
     ['id', 'slug', 'category', 'visible', 'view']),
   layers: route(layers, '/_api/layers', 'Map layers: the full metadata, the startup index, each layer record and its duplicate-id sidecar',
