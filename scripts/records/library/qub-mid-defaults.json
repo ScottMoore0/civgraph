@@ -1,0 +1,690 @@
+{
+ "about": "Mid-band defaults by reason kind, from the 27 Nov 2026 QUB review (Claude subagents judged 2,154 mid-band records; owner rule: B is civic subjects only). A mid-band record nobody judged takes its kind's default (in only when at least 5 were judged and most were in); an unseen kind defaults to out. Computed with D:\\civgraph-intake\\qub-app\\scripts\finalise.py kind().",
+ "kinds": {
+  "Irish ; civic A?: title": {
+   "in": 2,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish ; civic B?: title": {
+   "in": 2,
+   "out": 7,
+   "default": "out"
+  },
+  "Irish ; civic C?: title": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "Irish ; civic D?: title": {
+   "in": 4,
+   "out": 0,
+   "default": "out"
+  },
+  "Irish ; civic E: local history": {
+   "in": 24,
+   "out": 30,
+   "default": "out"
+  },
+  "Irish ; civic E: local history but main subject": {
+   "in": 3,
+   "out": 32,
+   "default": "out"
+  },
+  "Irish ; civic E: local history s Church of Ireland Cathedral (Armagh,": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish ; civic E: local history s Royal Theatre --HistoryTheatre'": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish ; civic E: local history s University Hospital, Temple Street (D": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish ; civic E: subject": {
+   "in": 6,
+   "out": 1,
+   "default": "in"
+  },
+  "Irish ; civic E: subject but main subject": {
+   "in": 3,
+   "out": 11,
+   "default": "out"
+  },
+  "Irish ; civic E?: class DA": {
+   "in": 1,
+   "out": 4,
+   "default": "out"
+  },
+  "Irish ; civic E?: class DA.": {
+   "in": 1,
+   "out": 3,
+   "default": "out"
+  },
+  "Irish ; civic E?: title": {
+   "in": 1,
+   "out": 2,
+   "default": "out"
+  },
+  "Irish ; civic F?: title": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "Irish ; civic G: subject": {
+   "in": 14,
+   "out": 33,
+   "default": "out"
+  },
+  "Irish ; civic G: subject but main subject": {
+   "in": 13,
+   "out": 175,
+   "default": "out"
+  },
+  "Irish ; title or class suggests A?: title": {
+   "in": 50,
+   "out": 15,
+   "default": "in"
+  },
+  "Irish ; title or class suggests B?: UK parliamentary/government author": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish ; title or class suggests B?: title": {
+   "in": 19,
+   "out": 33,
+   "default": "out"
+  },
+  "Irish ; title or class suggests C?: title": {
+   "in": 4,
+   "out": 1,
+   "default": "in"
+  },
+  "Irish ; title or class suggests C?: title s'": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "Irish ; title or class suggests D?: title": {
+   "in": 28,
+   "out": 22,
+   "default": "in"
+  },
+  "Irish ; title or class suggests E?: title": {
+   "in": 19,
+   "out": 64,
+   "default": "out"
+  },
+  "Irish ; title or class suggests F?: title": {
+   "in": 38,
+   "out": 37,
+   "default": "in"
+  },
+  "Irish ; title or class suggests G?: title": {
+   "in": 54,
+   "out": 64,
+   "default": "out"
+  },
+  "Irish ; title or class suggests H?: title": {
+   "in": 23,
+   "out": 22,
+   "default": "in"
+  },
+  "Irish ; title suggests A?: title": {
+   "in": 12,
+   "out": 17,
+   "default": "out"
+  },
+  "Irish ; title suggests B?: title": {
+   "in": 11,
+   "out": 35,
+   "default": "out"
+  },
+  "Irish ; title suggests C?: title": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "Irish ; title suggests D?: title": {
+   "in": 1,
+   "out": 2,
+   "default": "out"
+  },
+  "Irish ; title suggests E?: title": {
+   "in": 7,
+   "out": 9,
+   "default": "out"
+  },
+  "Irish ; title suggests F?: title": {
+   "in": 4,
+   "out": 9,
+   "default": "out"
+  },
+  "Irish ; title suggests G?: title": {
+   "in": 12,
+   "out": 34,
+   "default": "out"
+  },
+  "Irish ; title suggests H?: title": {
+   "in": 2,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish history , class DA": {
+   "in": 94,
+   "out": 262,
+   "default": "out"
+  },
+  "Irish history , class DA.": {
+   "in": 16,
+   "out": 79,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; A: class KF.": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; A: statute or proclamation": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; A: subject": {
+   "in": 3,
+   "out": 28,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; A?: title": {
+   "in": 1,
+   "out": 22,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; A?: title 'Bill of Exclusion": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; B: parliamentary author": {
+   "in": 2,
+   "out": 8,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; B: subject": {
+   "in": 4,
+   "out": 29,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; B?: title": {
+   "in": 1,
+   "out": 20,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; C: subject": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; C?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; D: subject": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; D?: title": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; E: subject": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; E?: title": {
+   "in": 0,
+   "out": 6,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; F?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; G: subject": {
+   "in": 1,
+   "out": 6,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; G?: title": {
+   "in": 1,
+   "out": 17,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; H: subject": {
+   "in": 0,
+   "out": 13,
+   "default": "out"
+  },
+  "Irish title but subjects elsewhere; H?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law:": {
+   "in": 1,
+   "out": 10,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: class KD; A?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: class KN": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: class KN.; E: subject": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: class KN; B?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: statute or proclamation": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: statute or proclamation ; A": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: statute or proclamation ; B": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: statute or proclamation ; D": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: subject": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: subject ; B: class JN": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: subject ; B: subject": {
+   "in": 0,
+   "out": 11,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: subject ; B?: UK parliament": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: subject ; B?: title": {
+   "in": 1,
+   "out": 2,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A: subject ; C: subject": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A?: title ; B: class JN": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: A?: title ; B: subject": {
+   "in": 2,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B: class JN; B?: title": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B: class JN; C: subject": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B: parliamentary author; B?: t": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B: subject": {
+   "in": 2,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B: subject ; C: subject": {
+   "in": 3,
+   "out": 4,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B: subject ; G?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B?: title": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: B?: title ; E?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: C: subject ; H: subject": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: D: subject": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: D?: title": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "UK-wide electoral/local-government law: H: subject": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class K": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KA": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KA.": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KB": {
+   "in": 1,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KC": {
+   "in": 0,
+   "out": 9,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KC.": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KD": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KF": {
+   "in": 0,
+   "out": 5,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KH": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KJ": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KL": {
+   "in": 3,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KL.": {
+   "in": 3,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KM": {
+   "in": 10,
+   "out": 14,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KM.": {
+   "in": 3,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KN": {
+   "in": 23,
+   "out": 23,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KN.": {
+   "in": 4,
+   "out": 3,
+   "default": "in"
+  },
+  "possibly Irish ; A: class KO": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KP": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KP.": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KQ": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KR": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KT": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KV": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KW.": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWE": {
+   "in": 2,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWF": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWH.": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWI": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWJ": {
+   "in": 2,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWM": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWN": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWP": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWQ": {
+   "in": 0,
+   "out": 3,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWQ.": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWR": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KWT": {
+   "in": 2,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; A: class KXH": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; A: subject": {
+   "in": 5,
+   "out": 68,
+   "default": "out"
+  },
+  "possibly Irish ; A?: title": {
+   "in": 2,
+   "out": 6,
+   "default": "out"
+  },
+  "possibly Irish ; B: class JN": {
+   "in": 3,
+   "out": 4,
+   "default": "out"
+  },
+  "possibly Irish ; B: parliamentary author": {
+   "in": 2,
+   "out": 8,
+   "default": "out"
+  },
+  "possibly Irish ; B: subject": {
+   "in": 1,
+   "out": 47,
+   "default": "out"
+  },
+  "possibly Irish ; C: subject": {
+   "in": 1,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; D: subject": {
+   "in": 1,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; D?: title": {
+   "in": 1,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; E: class GA": {
+   "in": 8,
+   "out": 0,
+   "default": "in"
+  },
+  "possibly Irish ; E: class GA.": {
+   "in": 3,
+   "out": 0,
+   "default": "out"
+  },
+  "possibly Irish ; E: local history": {
+   "in": 0,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; E: subject": {
+   "in": 3,
+   "out": 23,
+   "default": "out"
+  },
+  "possibly Irish ; F: class HA": {
+   "in": 1,
+   "out": 1,
+   "default": "out"
+  },
+  "possibly Irish ; F: class HA.": {
+   "in": 0,
+   "out": 2,
+   "default": "out"
+  },
+  "possibly Irish ; F: subject": {
+   "in": 0,
+   "out": 6,
+   "default": "out"
+  }
+ }
+}
