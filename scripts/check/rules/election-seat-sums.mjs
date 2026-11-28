@@ -44,8 +44,8 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
     partySummary: bundle.partySummary || [],
     contests: bundle.results.map((/** @type {any} */ r) => ({ name: String(r.constituency ?? ''), seats: Number(r.seatsTotal) || null, candidates: r.candidates || [] })),
   });
-  candidacies += bundle.results.reduce((n, /** @type {any} */ r) => n + (r.candidates || []).length, 0);
-  withId += bundle.results.reduce((n, /** @type {any} */ r) => n + (r.candidates || []).filter((/** @type {any} */ c) => c.partyId).length, 0);
+  candidacies += bundle.results.reduce((/** @type {number} */ n, /** @type {any} */ r) => n + (r.candidates || []).length, 0);
+  withId += bundle.results.reduce((/** @type {number} */ n, /** @type {any} */ r) => n + (r.candidates || []).filter((/** @type {any} */ c) => c.partyId).length, 0);
   if (!report.ok) failures.push(`${report.key}: party seats ${report.partySeats}, elected ${report.elected}, seats ${report.seats}${report.duplicateParties.length ? `; listed twice: ${report.duplicateParties.join(', ')}` : ''}${report.over.length ? `; more winners than seats: ${report.over.map((o) => `${o.name} ${o.elected}/${o.seats}`).join(', ')}` : ''}`);
   if (report.missingPartyIds) failures.push(`${report.key}: ${report.missingPartyIds} candidacies without a party id`);
   const short = report.seats - report.elected;

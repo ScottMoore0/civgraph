@@ -7,7 +7,6 @@ import { siteNumber } from '../../../pkg/core/src/format.js';
 import { mountSearch, searchFormHtml } from './search-box.js';
 import { ELECTIONS_HOME_ORDER, alsoListedUnderBody, electionsHomeGroup } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 import { alsoListedSources, bodyListing, bodySummaries } from '../lib/body-list.js';
-import { extractsIndex } from '../lib/duck.js';
 
 /**
  * The group a body belongs to on the home page: the election-bodies registry's electionsHome groups
@@ -28,7 +27,8 @@ export async function render(root, route, ctx) {
     const [own, ...others] = await Promise.all([bodyElections(slug), ...[...alsoListedSources(keys, slug).keys()].map((body) => bodyElections(body))]);
     return renderBody(root, bodyListing(own.filter((e) => e.bodySlug === slug), others.flat(), keys), slug);
   }
-  const [all, extracts] = await Promise.all([electionIndex(), extractsIndex()]);
+  // Loaded when the view runs, not when the module is read: duck.js reads the page's location at load.
+  const [all, extracts] = await Promise.all([electionIndex(), import('../lib/duck.js').then((m) => m.extractsIndex())]);
   // The by-election counts of the tracker (review D3), so the two pages agree.
   const counts = /** @type {Record<string, import('../lib/body-list.js').ByElectionCount> | null} */ (extracts?.['byElections'] || null);
   const bodies = bodySummaries(all, alsoListedUnderBody, counts);
