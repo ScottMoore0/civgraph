@@ -245,7 +245,7 @@ function mainBrowseListsOnly() {
  * --only browse-entities --into FILE (development): the entity pages and their links
  * (ingest-browse-entities.mjs), then the search index and lists again so search has the new types,
  * written into an existing records database from the tables it already holds. Their tables are
- * created if the database predates migrations 0007 and 0008, and emptied first.
+ * dropped and created again from migrations 0007 and 0008 first.
  */
 function mainBrowseEntitiesOnly() {
   const into = option('--into');
@@ -254,21 +254,23 @@ function mainBrowseEntitiesOnly() {
     process.exit(1);
   }
   const db = openSqliteHandle(path.resolve(into));
-  const have = new Set(/** @type {{ name: string }[]} */ (db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).map((r) => r.name));
+  // Dropped and created again from their migrations: a DELETE of 600,000 search terms took minutes.
   const migrations = /** @type {[string, string[]][]} */ ([
     ['0007_browse_search_lists.sql', ['browse_search_terms', 'browse_search', 'browse_list_rows']],
     ['0008_browse_entities.sql', ['browse_links', 'browse_entities']],
   ]);
-  for (const [file, tables] of migrations) {
-    if (!tables.every((t) => have.has(t))) db.exec(readFileSync(path.join(REPO_ROOT, 'packages', 'schema', 'migrations', file), 'utf8'));
-    for (const t of tables) db.exec(`DELETE FROM ${t}`);
-  }
+  step('reset browse tables', () => transaction(db, () => {
+    for (const [file, tables] of migrations) {
+      for (const t of tables) db.exec(`DROP TABLE IF EXISTS ${t}`);
+      db.exec(readFileSync(path.join(REPO_ROOT, 'packages', 'schema', 'migrations', file), 'utf8'));
+    }
+  }));
   const entities = step('ingest browse entities', () => ingestBrowseEntities(db));
   const lists = step('ingest browse lists', () => ingestBrowseLists(db));
-  db.close();
+  step('close', () => db.close());
   for (const [name, n] of Object.entries({ ...entities.counts, ...lists.counts })) console.log(`  ${name.padEnd(26)} ${n}`);
   for (const [type, n] of Object.entries(entities.stats.byType)) console.log(`  ${type.padEnd(26)} ${n}`);
-  for (const p of entities.stats.places) console.log(`  places of ${p.series}: ${p.places} from ${p.mapId} (${p.layerId || 'no layer'})${p.missing ? `, ${p.missing}` : ''}${p.truncated ? ', truncated' : ''}`);
+  for (const p of entities.stats.places) console.log(`  places of ${p.series}: ${p.places} from ${p.mapId} (${p.layerId || 'no layer'})${p.fallback ? `, not the primary ${p.primary}` : ''}${p.missing ? `, ${p.missing}` : ''}${p.truncated ? ', truncated' : ''}`);
   if (entities.stats.slugCollisions) console.log(`  slug collisions resolved: ${entities.stats.slugCollisions}`);
 }
 

@@ -30,4 +30,5 @@ CREATE TABLE browse_links (
   row_hash_n INTEGER NOT NULL,
   PRIMARY KEY (target_type, target_slug, ord)
 );
+CREATE INDEX browse_links_from ON browse_links(from_type, from_slug, target_type);
 

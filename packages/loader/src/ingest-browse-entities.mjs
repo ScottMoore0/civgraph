@@ -4,8 +4,9 @@
  *
  *   browse_entities  one row a constituency, election body, publisher or place: a small card for
  *                    lists and search, and the page's JSON (`detail`)
- *   browse_links     the records that link to a record of any type, by relation, at most
- *                    LINK_CAP of each relation for a target, the most recent first
+ *   browse_links     the records that link to a record of any type, by relation, every one
+ *                    (LINK_CAP is only a safety cap), the most recent first: read by target
+ *                    for "what links here" with true counts, and by source for a page's own links
  *
  * The types:
  *   constituencies  one per election body and contest name (r_elections.body_slug, contests.slug),
@@ -21,9 +22,10 @@
  *                   becomes that entry; an unresolved one is its own publisher, never merged by
  *                   guesswork. A personal account handle and an election source's body are not
  *                   publishers.
- *   places          the features of the primary map of the catalogue's place series (the series
- *                   of PLACE_SUBJECTS), from the layer's feature index. A series whose primary
- *                   map has no layer or no index gives none, and the counts say so.
+ *   places          the features of one map of each of the catalogue's place series (the series
+ *                   of PLACE_SUBJECTS), from its layer's feature index: the primary map (the
+ *                   first member), else the first other member, then local map, with an index.
+ *                   A series none of whose maps has an index gives none, and the counts say so.
  *
  * Nothing here is written for a reader: every field is a fact of the records (names, dates,
  * counts, slugs), never a sentence (the owner's rule).
@@ -52,22 +54,25 @@ import { REPO_ROOT } from './paths.mjs';
  * @typedef {{ fromType: string, fromSlug: string, fromLabel: string, year: number | null }} Link
  * @typedef {{ type: string, slug: string, title: string, yearFrom: number | null, yearTo: number | null,
  *   card: Record<string, unknown>, detail: Record<string, unknown> }} Entity
- * @typedef {{ subject: string, series: string, mapId: string, layerId: string | null, places: number,
- *   missing?: 'no layer' | 'no feature index', truncated?: true }} PlaceSeriesCount
+ * @typedef {{ subject: string, series: string, primary: string, mapId: string, layerId: string | null, places: number,
+ *   fallback?: true, missing?: 'no layer' | 'no feature index', truncated?: true }} PlaceSeriesCount
+ *   primary: the series' first member; mapId and layerId: the map the places came from (the primary,
+ *   or with `fallback` the first other member or local map with a feature index); `missing`: what
+ *   the primary lacks when no map of the series has an index.
  * @typedef {{ id?: unknown, name?: unknown, aliases?: unknown, center?: unknown }} FeatureIndexItem
  * @typedef {{ items?: FeatureIndexItem[], truncated?: boolean }} FeatureIndex
  * @typedef {{ shelves?: unknown[], subjects?: { id: string, name: string, series?: string[] }[],
- *   series?: { id: string, subject?: string, members?: { id: string }[] }[] }} Catalogue
+ *   series?: { id: string, subject?: string, members?: { id: string }[], local?: { id: string }[] }[] }} Catalogue
  */
 
 /**
  * The catalogue's own subjects (data/catalogue/catalogue.json `subjects`, by id) whose series'
- * primary maps are places: their features become Browse places, of the subject's name.
+ * maps are places: their features become Browse places, of the subject's name.
  */
 export const PLACE_SUBJECTS = Object.freeze(['counties', 'settlements', 'civil-parishes', 'townlands']);
 
-/** At most this many links of one relation for one target (the most recent first). */
-export const LINK_CAP = 300;
+/** A safety cap: at most this many links of one relation for one target (the most recent first). */
+export const LINK_CAP = 50_000;
 /** A detail is cut to stay under this many bytes (D1's row limit is 2 MB). */
 export const MAX_DETAIL_BYTES = 200_000;
 /** The relations of browse_links, in the order a target's links are numbered. */
@@ -170,15 +175,15 @@ class Links {
     if (!had || (link.year ?? -Infinity) > (had.year ?? -Infinity)) links.set(from, link);
   }
 
-  /** @param {TableWriter} writer */
-  write(writer) {
+  /** @param {TableWriter} writer @param {number} cap */
+  write(writer, cap) {
     for (const target of this.targets.values()) {
       let ord = 0;
       const relations = [...target.relations.keys()].sort((a, b) => LINK_RELATIONS.indexOf(a) - LINK_RELATIONS.indexOf(b));
       for (const relation of relations) {
         const links = [...(/** @type {Map<string, Link>} */ (target.relations.get(relation))).values()]
           .sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity) || byText(a.fromLabel, b.fromLabel) || (a.fromSlug < b.fromSlug ? -1 : 1))
-          .slice(0, LINK_CAP);
+          .slice(0, cap);
         for (const link of links) {
           writer.add({
             target_type: target.type, target_slug: target.slug, ord: ord++, from_type: link.fromType, from_slug: link.fromSlug,
@@ -193,12 +198,12 @@ class Links {
 
 /**
  * @param {SqliteHandle} db
- * @param {{ root?: string, catalogue?: Catalogue, featureIndexDir?: string }} [options]
+ * @param {{ root?: string, catalogue?: Catalogue, featureIndexDir?: string, linkCap?: number }} [options]
  *   root: the repository (registries, catalogue, feature indexes); catalogue and featureIndexDir
- *   override those read from it (the unit test's fixtures).
+ *   override those read from it (the unit test's fixtures); linkCap the safety cap (LINK_CAP).
  * @returns {{ counts: Record<string, number>, stats: { byType: Record<string, number>, places: PlaceSeriesCount[], slugCollisions: number } }}
  */
-export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureIndexDir } = {}) {
+export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureIndexDir, linkCap = LINK_CAP } = {}) {
   const bodiesRegistry = loadRegistry('election-bodies', { root });
   const councils = loadRegistry('councils', { root });
   const providers = loadRegistry('providers', { root });
@@ -537,20 +542,29 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
     if (!subject) continue;
     const seriesList = (subject.series || []).map((id) => seriesById.get(id)).filter((s) => s !== undefined);
     for (const series of seriesList) {
-      const mapId = series.members?.[0]?.id;
-      if (!mapId) continue;
-      const layers = layersOf.get(mapId) || [];
+      // The primary map (the series' first member), else the first of its other members, then of
+      // its local maps, that has a feature index: a place comes from one map of each series.
+      const candidates = [...(series.members || []), ...(series.local || [])].map((m) => m.id).filter(Boolean);
+      const primary = candidates[0];
+      if (!primary) continue;
+      /** @type {{ mapId: string, layer: { layer_id: string }, file: string } | undefined} */
+      let found;
+      for (const mapId of candidates) {
+        found = (layersOf.get(mapId) || []).map((l) => ({
+          mapId,
+          layer: l,
+          // The layer's own index (its featureIndexUrl), else the one named after it.
+          file: l.index_url && !/^https?:/i.test(l.index_url) ? path.join(indexDir, path.basename(String(l.index_url).split('?')[0] || '')) : path.join(indexDir, `${l.layer_id}.json`),
+        })).find((x) => existsSync(x.file));
+        if (found) break;
+      }
+      const primaryLayers = layersOf.get(primary) || [];
       /** @type {PlaceSeriesCount} */
-      const count = { subject: subject.name, series: series.id, mapId, layerId: null, places: 0 };
+      const count = { subject: subject.name, series: series.id, primary, mapId: found?.mapId || primary, layerId: found?.layer.layer_id || primaryLayers[0]?.layer_id || null, places: 0 };
       placeCounts.push(count);
-      if (!layers.length) { count.missing = 'no layer'; continue; }
-      // The layer's own index (its featureIndexUrl), else the one named after it.
-      const found = layers.map((l) => {
-        const file = l.index_url && !/^https?:/i.test(l.index_url) ? path.join(indexDir, path.basename(String(l.index_url).split('?')[0] || '')) : path.join(indexDir, `${l.layer_id}.json`);
-        return { layer: l, file };
-      }).find((x) => existsSync(x.file));
-      count.layerId = (found?.layer || /** @type {{ layer_id: string }} */ (layers[0])).layer_id;
-      if (!found) { count.missing = 'no feature index'; continue; }
+      if (!found) { count.missing = primaryLayers.length ? 'no feature index' : 'no layer'; continue; }
+      if (found.mapId !== primary) count.fallback = true;
+      const mapId = found.mapId;
       const index = /** @type {FeatureIndex} */ (readJson(found.file));
       if (index.truncated) count.truncated = true;
       const map = mapById.get(mapId);
@@ -625,7 +639,7 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
       });
     }
     counts.browse_entities = writer.finish();
-    counts.browse_links = links.write(new TableWriter(db, 'browse_links'));
+    counts.browse_links = links.write(new TableWriter(db, 'browse_links'), linkCap);
   });
   return { counts, stats: { byType, places: placeCounts, slugCollisions } };
 }

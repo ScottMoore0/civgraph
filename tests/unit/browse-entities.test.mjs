@@ -8,7 +8,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { TABLE, createTableSql } from '@civgraph/schema';
-import { ingestBrowseEntities, isAccountHandle, LINK_CAP } from '@civgraph/loader/ingest-browse-entities.mjs';
+import { ingestBrowseEntities, isAccountHandle } from '@civgraph/loader/ingest-browse-entities.mjs';
 import { ingestBrowseLists } from '@civgraph/loader/ingest-browse-lists.mjs';
 
 const TABLES = ['r_elections', 'contests', 'candidacies', 'contest_features', 'person_cards', 'map_cards', 'sources', 'register_entries', 'office_cards', 'layers',
@@ -40,7 +40,8 @@ const detailOf = (db, type, slug) => {
 const linksOf = (db, type, slug) => db.prepare('SELECT relation, from_type AS fromType, from_slug AS fromSlug, year FROM browse_links WHERE target_type = ? AND target_slug = ? ORDER BY ord').all(type, slug)
   .map((r) => `${r['relation']} ${r['fromType']}:${r['fromSlug']}${r['year'] === null ? '' : ` ${r['year']}`}`);
 
-function fixture() {
+/** @param {{ linkCap?: number }} [options] */
+function fixture(options = {}) {
   const { db, insert } = database();
   const election = (/** @type {string} */ body, /** @type {string} */ date, /** @type {Record<string, unknown>} */ extra = {}) =>
     insert('r_elections', { key: `${body}__${date}`, slug: `${body}-${date}`, body_slug: body, date, kind: 'general', ...extra });
@@ -87,28 +88,39 @@ function fixture() {
   source('s-cso-2', { title: 'More census tables', date: '2021-03-01', category: 'Census', provider: ['Central Statistics Office'] });
   source('s-handle', { title: 'A layer', date: '1500', category: 'Peatland', provider: ['Megan.Ryan_DAERANI', 'Some Local Society'] });
   source('s-election', { id: 'election-source:test-parliament__1990-01-01', type: 'election-source', title: '1990 general election', date: '1990-01-01', provider: ['Test Parliament'] });
-  for (let i = 0; i < LINK_CAP + 5; i += 1) source(`s-society-${i}`, { title: `Minutes ${i}`, date: String(1700 + i), category: 'Minutes', provider: ['Some Local Society'] });
+  for (let i = 0; i < 305; i += 1) source(`s-society-${i}`, { title: `Minutes ${i}`, date: String(1700 + i), category: 'Minutes', provider: ['Some Local Society'] });
   insert('register_entries', { slug: 'reg-1', card: JSON.stringify({ title: 'Alice Able - 2001-02-03', date: '2001-02-03', personSlug: 'alice-able-p1' }) });
   insert('office_cards', { slug: 'speaker', title: 'Speaker', detail: JSON.stringify({ title: 'Speaker', holders: [{ personSlug: 'alice-able-p1', name: 'Alice Able', start: '1996', end: '1999' }, { name: 'No page' }] }) });
   insert('layers', { layer_id: 'counties-map-vector', map_id: 'counties-map', kind: 'vector', record: '{}' });
   insert('layers', { layer_id: 'townlands-map-vector', map_id: 'townlands-map', kind: 'vector', record: '{}' });
+  insert('layers', { layer_id: 'local-townlands-map-vector', map_id: 'local-townlands-map', kind: 'vector', record: JSON.stringify({ featureIndexUrl: '/feature-indexes/local-townlands-map-vector.json' }) });
+  insert('layers', { layer_id: 'provinces-1899-vector', map_id: 'provinces-1899', kind: 'vector', record: '{}' });
+  insert('layers', { layer_id: 'no-index-map-vector', map_id: 'no-index-map', kind: 'vector', record: '{}' });
+  insert('map_cards', { slug: 'townlands-local', id: 'local-townlands-map', title: 'Townlands (a council)', card: JSON.stringify({ id: 'local-townlands-map', title: 'Townlands (a council)' }) });
   const dir = mkdtempSync(path.join(tmpdir(), 'civgraph-browse-entities-'));
   writeFileSync(path.join(dir, 'counties-map-vector.json'), JSON.stringify({
     layerId: 'counties-map-vector', truncated: true,
     items: [{ id: 1, name: 'Antrim', aliases: ['Antrim', 'Aontroim'], center: [-6.2, 54.8] }, { id: 2, name: 'Down', aliases: ['Down'] }, { id: 3, name: 'Antrim', aliases: [] }],
   }));
+  writeFileSync(path.join(dir, 'local-townlands-map-vector.json'), JSON.stringify({ items: [{ id: 'T9', name: 'Ballymore', aliases: ['Ballymore'] }] }));
+  writeFileSync(path.join(dir, 'provinces-1899-vector.json'), JSON.stringify({ items: [{ id: 'U', name: 'Ulster', aliases: ['Ulster', 'Cúige Uladh'] }] }));
   const catalogue = {
     subjects: [
       { id: 'counties', name: 'Counties & Provinces', series: ['counties-counties', 'counties-provinces'] },
+      { id: 'settlements', name: 'Settlements & Urban Areas', series: ['settlements-none', 'settlements-unindexed'] },
       { id: 'townlands', name: 'Townlands', series: ['townlands-townlands'] },
     ],
     series: [
       { id: 'counties-counties', subject: 'counties', members: [{ id: 'counties-map' }, { id: 'other-counties-map' }] },
-      { id: 'counties-provinces', subject: 'counties', members: [{ id: 'provinces-map' }] },
-      { id: 'townlands-townlands', subject: 'townlands', members: [{ id: 'townlands-map' }] },
+      // The primary has no layer: the next member with an index is taken, before a local map.
+      { id: 'counties-provinces', subject: 'counties', members: [{ id: 'provinces-map' }, { id: 'provinces-1899' }], local: [{ id: 'local-townlands-map' }] },
+      { id: 'settlements-none', subject: 'settlements', members: [{ id: 'no-layer-map' }] },
+      { id: 'settlements-unindexed', subject: 'settlements', members: [{ id: 'no-index-map' }, { id: 'no-layer-map' }] },
+      // No member has an index: the first local map with one is taken.
+      { id: 'townlands-townlands', subject: 'townlands', members: [{ id: 'townlands-map' }, { id: 'no-layer-map' }], local: [{ id: 'local-townlands-map' }] },
     ],
   };
-  const result = ingestBrowseEntities(/** @type {any} */ (db), { catalogue, featureIndexDir: dir });
+  const result = ingestBrowseEntities(/** @type {any} */ (db), { catalogue, featureIndexDir: dir, ...options });
   rmSync(dir, { recursive: true, force: true });
   return { db, result };
 }
@@ -194,22 +206,45 @@ test('publishers: resolved through the registries, an alias kept, handles and el
   assert.equal(isAccountHandle('Some Local Society'), false);
 });
 
-test('a long list is capped with its full count, and its links at LINK_CAP the most recent first', () => {
+test("a page's long list is cut with its full count; its links are all kept, the most recent first", () => {
   const society = detailOf(db, 'publishers', 'some-local-society');
-  assert.equal(society.sourceCount, LINK_CAP + 6);
+  assert.equal(society.sourceCount, 306);
   assert.equal(society.sources.length, 300);
-  assert.equal(society.sources[0].slug, `s-society-${LINK_CAP + 4}`);
+  assert.equal(society.sources[0].slug, 's-society-304');
   const links = linksOf(db, 'publishers', 'some-local-society');
-  assert.equal(links.length, LINK_CAP);
-  assert.equal(links[0], `source sources:s-society-${LINK_CAP + 4} ${1700 + LINK_CAP + 4}`);
+  assert.equal(links.length, 306);
+  assert.equal(links[0], 'source sources:s-society-304 2004');
+  assert.equal(links[305], 'source sources:s-handle 1500');
+  // The safety cap keeps the most recent of a relation for a target.
+  const capped = fixture({ linkCap: 2 }).db;
+  assert.deepEqual(linksOf(capped, 'publishers', 'some-local-society'), ['source sources:s-society-304 2004', 'source sources:s-society-303 2003']);
 });
 
-test("places: the primary map's features of the catalogue's place subjects, and what is missing said", () => {
+test("a record's own links: an election to its body and constituency, a person to a constituency, a source and a map to their publishers", () => {
+  const from = (/** @type {string} */ type, /** @type {string} */ slug) => db.prepare('SELECT target_type AS t, target_slug AS s, relation AS r FROM browse_links WHERE from_type = ? AND from_slug = ? ORDER BY target_type, ord').all(type, slug)
+    .map((x) => `${x['r']} ${x['t']}:${x['s']}`);
+  assert.deepEqual(from('elections', 'test-parliament-1990-01-01'), ['election bodies:test-parliament']);
+  assert.deepEqual(from('elections', 'test-parliament-1990-01-01-north'), ['election constituencies:test-parliament-north']);
+  assert.deepEqual(from('persons', 'alice-able-p1'), ['elected constituencies:test-parliament-north']);
+  assert.deepEqual(from('sources', 's-cso-1'), ['source publishers:cso']);
+  assert.deepEqual(from('sources', 's-election'), ['source bodies:test-parliament']);
+  assert.deepEqual(from('maps', 'map-b'), ['map publishers:osni']);
+});
+
+test("places: one map's features for each of the catalogue's place series, the primary first, and what is missing said", () => {
   assert.deepEqual(result.stats.places, [
-    { subject: 'Counties & Provinces', series: 'counties-counties', mapId: 'counties-map', layerId: 'counties-map-vector', places: 3, truncated: true },
-    { subject: 'Counties & Provinces', series: 'counties-provinces', mapId: 'provinces-map', layerId: null, places: 0, missing: 'no layer' },
-    { subject: 'Townlands', series: 'townlands-townlands', mapId: 'townlands-map', layerId: 'townlands-map-vector', places: 0, missing: 'no feature index' },
+    { subject: 'Counties & Provinces', series: 'counties-counties', primary: 'counties-map', mapId: 'counties-map', layerId: 'counties-map-vector', places: 3, truncated: true },
+    { subject: 'Counties & Provinces', series: 'counties-provinces', primary: 'provinces-map', mapId: 'provinces-1899', layerId: 'provinces-1899-vector', places: 1, fallback: true },
+    { subject: 'Settlements & Urban Areas', series: 'settlements-none', primary: 'no-layer-map', mapId: 'no-layer-map', layerId: null, places: 0, missing: 'no layer' },
+    { subject: 'Settlements & Urban Areas', series: 'settlements-unindexed', primary: 'no-index-map', mapId: 'no-index-map', layerId: 'no-index-map-vector', places: 0, missing: 'no feature index' },
+    { subject: 'Townlands', series: 'townlands-townlands', primary: 'townlands-map', mapId: 'local-townlands-map', layerId: 'local-townlands-map-vector', places: 1, fallback: true },
   ]);
+  // A place from a fallback map names the map and layer it came from.
+  const townland = detailOf(db, 'places', 'ballymore-t9');
+  assert.equal(townland.kind, 'Townlands');
+  assert.equal(townland.mapSlug, 'townlands-local');
+  assert.equal(townland.layerId, 'local-townlands-map-vector');
+  assert.deepEqual(detailOf(db, 'places', 'ulster-u').aliases, ['Cúige Uladh']);
   const antrim = detailOf(db, 'places', 'antrim-1');
   assert.deepEqual(antrim, {
     slug: 'antrim-1', title: 'Antrim', kind: 'Counties & Provinces', aliases: ['Aontroim'], mapSlug: 'counties-map', mapTitle: 'Counties',

@@ -19,6 +19,10 @@ export const BROWSE_ENTITIES = Object.freeze({
 export const BROWSE_LINKS = Object.freeze({
   /** [target type, target slug, limit] -> { fromType, fromSlug, fromLabel, relation, year }: its links, in order */
   forTarget: 'SELECT from_type AS fromType, from_slug AS fromSlug, from_label AS fromLabel, relation, year FROM browse_links WHERE target_type = ?1 AND target_slug = ?2 ORDER BY ord LIMIT ?3',
+  /** [target type, target slug, relation, from type, limit] -> the same, of one relation and type */
+  forRelation: 'SELECT from_type AS fromType, from_slug AS fromSlug, from_label AS fromLabel, relation, year FROM browse_links WHERE target_type = ?1 AND target_slug = ?2 AND relation = ?3 AND from_type = ?4 ORDER BY ord LIMIT ?5',
   /** [target type, target slug] -> { relation, fromType, n }: how many links of each relation and type */
   counts: 'SELECT relation, from_type AS fromType, COUNT(*) AS n FROM browse_links WHERE target_type = ?1 AND target_slug = ?2 GROUP BY relation, from_type',
+  /** [from type, from slug] -> { targetType, targetSlug, relation }: the links a record's own page makes (browse_links_from) */
+  fromSource: 'SELECT target_type AS targetType, target_slug AS targetSlug, relation FROM browse_links WHERE from_type = ?1 AND from_slug = ?2 ORDER BY target_type, ord',
 });

@@ -570,14 +570,16 @@ export const TABLES = [
   {
     // What links here: a row a record that links to a target record of any type, by `relation`
     // (candidate, elected, election, constituency, body, register-entry, office-holder, source,
-    // map), at most 300 of a relation for a target, the most recent first; `ord` numbers a
-    // target's rows in that order.
+    // map), every one (a safety cap of 50,000 of a relation for a target), so a count is the true
+    // total; `ord` numbers a target's rows by relation, the most recent first. browse_links_from
+    // reads them the other way: the links a record's own page makes.
     name: 'browse_links', group: 'browse-entities', hashed: true, pk: ['target_type', 'target_slug', 'ord'], order: 'target_type, target_slug, ord', since: 8,
     stableOrder: { sort: ['ord'], group: ['target_type', 'target_slug'], identity: 'content' },
     columns: [
       c('target_type', T, true), c('target_slug', T, true), c('ord', I, true), c('from_type', T, true), c('from_slug', T, true),
       c('from_label', T, true), c('relation', T, true), c('year', I), ...HASH,
     ],
+    indexes: [['browse_links_from', ['from_type', 'from_slug', 'target_type']]],
   },
 ];
 
