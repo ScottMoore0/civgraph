@@ -3,13 +3,13 @@
  * button, the export bar and the result count. Pure string functions (no DOM, no fetch), so the
  * server render (packages/api/src/handlers/proni/page.js, through the PRONI record view), the
  * browser apps and the unit tests all write the same markup. Served at
- * /pkg/ui/src/search-app/templates.js (packages/served.json).
+ * /pkg/ui/search-app/templates.js (packages/served.json).
  *
  * Every function takes the app's class names, so each app keeps its own stylesheet (the Independent
  * PRONI Search draws `ps-*`, the Independent QUB Library Search `qs-*`): the look is the app's
  * config, the markup and behaviour are written once.
  */
-import { escapeHtml as esc } from '../../../core/src/html.js';
+import { escapeHtml as esc } from '../../core/src/html.js';
 
 /**
  * Where a record sits among its neighbours: its siblings in an archive (PRONI's `nav`), or its

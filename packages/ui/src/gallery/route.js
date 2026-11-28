@@ -282,6 +282,14 @@ export const APP_SPECIMENS = [
     render: () => `<div id="viewRecord">${recordHtml(SAMPLE_PRONI_RECORD, { fmt: siteNumber })}</div><p>On a search result card:</p>${refWidget('D0000/1/2', true)}`,
   },
   {
+    id: 'qub-results', title: 'QUB Library Search: filters and result cards', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['tagFilters', 'formatFilters', 'exportBarHtml', 'resultCard'],
+    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+  },
+  {
+    id: 'qub-record', title: 'QUB Library Search: a record page (sections, jump menu, pager)', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['recordPage', 'recordSections'],
+    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+  },
+  {
     id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/browse.js', functions: ['renderPortalStat', 'renderListFilterControls'],
     stylesheets: ['browse/browse.css'],
     render: () => `<div class="browse-portal-stats" aria-label="Sample totals"><div class="browse-portal-stat"><strong>${siteNumber(22067)}</strong><span>Elections</span></div><div class="browse-portal-stat"><strong>${siteNumber(81540)}</strong><span>Candidacies</span></div><div class="browse-portal-stat"><strong>${siteNumber(38219)}</strong><span>People</span></div></div>`

@@ -1,5 +1,5 @@
 /**
- * The search apps' shared module (packages/ui/src/search-app/): the machine tables, the markup and
+ * The search apps' shared module (packages/ui/search-app/): the machine tables, the markup and
  * the URL-state codec the Independent PRONI Search and the Independent QUB Library Search share.
  * The DOM wiring (controller.js) is driven in the browser by tests/browser/ui-state-machines.spec.cjs
  * (PRONI) and tests/browser/qub-app.spec.cjs (QUB).
@@ -9,12 +9,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defineMachine, defineToggle } from '../../site/assets/ui/state/machine.js';
-import { COPY_FLASH_STATES, DISCLOSURE_STATES, MODAL_STATES, resultsSpec, viewSpec } from '../../site/pkg/ui/src/search-app/state-machines.js';
-import { copyButton, exportBar, fieldTable, pager, resultCount } from '../../site/pkg/ui/src/search-app/templates.js';
-import { defaultState, differsFromDefault, parseState, serializeState } from '../../site/pkg/ui/src/search-app/url-state.js';
+import { COPY_FLASH_STATES, MODAL_STATES, resultsSpec, viewSpec } from '../../site/pkg/ui/search-app/state-machines.js';
+import { copyButton, exportBar, fieldTable, pager, resultCount } from '../../site/pkg/ui/search-app/templates.js';
+import { defaultState, differsFromDefault, parseState, serializeState } from '../../site/pkg/ui/search-app/url-state.js';
 import { pager as proniPager, refWidget } from '../../site/pkg/ui/src/templates/proni/record-view.js';
 
-/** Every move of a machine: allowed ones pass, every forbidden one throws. @param {import('../../packages/core/src/state-machine.mjs').Machine<string>} m */
+/** Every move of a machine: allowed ones pass, every forbidden one throws. @param {import('@civgraph/core/state-machine.mjs').Machine<string>} m */
 function walkAll(m) {
   for (const from of m.states) {
     for (const to of m.states) {
@@ -29,8 +29,7 @@ test('state machines: the shared tables, every forbidden move throws', () => {
   const view = defineMachine(viewSpec('test view', ['search', 'record']));
   const modal = defineToggle('test dialog', MODAL_STATES);
   const flash = defineToggle('test copy', COPY_FLASH_STATES);
-  const disclosure = defineToggle('test disclosure', DISCLOSURE_STATES);
-  for (const m of [results, view, modal, flash, disclosure]) walkAll(m);
+  for (const m of [results, view, modal, flash]) walkAll(m);
   assert.equal(results.name, 'test results');
   assert.deepEqual([...results.states], ['idle', 'loading', 'done', 'failed']);
   assert.equal(results.can('done', 'loading'), false, 'a finished query loads nothing more');
@@ -40,7 +39,6 @@ test('state machines: the shared tables, every forbidden move throws', () => {
   assert.ok(view.can('record', 'record') && view.can('search', 'record') && view.can('record', 'search'));
   assert.deepEqual([...modal.states], ['closed', 'open']);
   assert.deepEqual([...flash.states], ['idle', 'copied']);
-  assert.deepEqual([...disclosure.states], ['closed', 'open']);
   results.assertPath(['loading', 'idle', 'loading', 'done', 'idle', 'loading', 'failed', 'idle']);
 });
 
@@ -96,7 +94,7 @@ test('copyButton, exportBar and resultCount', () => {
 });
 
 test('URL state: parse clamps, serialise leaves defaults out, the round trip holds', () => {
-  const fields = /** @type {import('../../packages/ui/src/search-app/url-state.js').UrlFields} */ ({
+  const fields = /** @type {import('@civgraph/ui/search-app/url-state.js').UrlFields} */ ({
     q: { kind: 'text', param: 'q', max: 10 },
     tags: { kind: 'list', param: 'tag', values: ['A', 'B', 'C'], upper: true },
     from: { kind: 'year', param: 'from' },

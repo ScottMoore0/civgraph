@@ -8,8 +8,8 @@
  */
 import { defineMachine, defineToggle } from '../../assets/ui/state/machine.js';
 // The tables the search apps share (results, view, dialog, copy confirmation): written once in
-// packages/ui/src/search-app/state-machines.js, named here as PRONI's machines.
-import { COPY_FLASH_STATES, MODAL_STATES, resultsSpec, viewSpec } from '../../pkg/ui/src/search-app/state-machines.js';
+// packages/ui/search-app/state-machines.js, named here as PRONI's machines.
+import { COPY_FLASH_STATES, MODAL_STATES, resultsSpec, viewSpec } from '../../pkg/ui/search-app/state-machines.js';
 
 /**
  * UI-03. The current query's results, page by page (search() and renderAllRoots()).

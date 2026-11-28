@@ -5,7 +5,7 @@
 // rather than drawing it again. Pure string functions: no DOM, no fetch.
 import { escapeHtml } from '../../../../core/src/html.js';
 // The search apps' shared markup (the pager, the field table, the copy button), drawn with PRONI's classes.
-import { copyButton, fieldTable, pager as sharedPager } from '../../search-app/templates.js';
+import { copyButton, fieldTable, pager as sharedPager } from '../../../search-app/templates.js';
 /**
  * The record answer of /_api/proni/node (node.js loadNode); the server's has `childCount`.
  * @typedef {import('../../../../types/index.js').ApiV1.ProniNodeNodeAnswer & { childCount?: number }} ProniNodeAnswer

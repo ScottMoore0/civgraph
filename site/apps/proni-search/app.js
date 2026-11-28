@@ -30,7 +30,7 @@ import { AZ_SCOPE, CARD_CHILDREN, CARD_DESCRIPTION, COPY_FLASH, MODAL, RESULTS, 
 import { esc, recordHtml, recordNotFound, recordShell, refToPath, refWidget } from '../../pkg/ui/src/templates/proni/record-view.js';
 // The search apps' shared behaviour (routing, the dialog, copying, the sort and advanced-search
 // buttons, endless scroll, export), written once for this app and the QUB Library Search.
-import { bindDisclosure, bindExport, bindSortDirection, copyText, createCopyFlash, createModal, createRouter, nearSentinel, observeSentinel, onClicks } from '../../pkg/ui/src/search-app/controller.js';
+import { bindDisclosure, bindExport, bindSortDirection, copyText, createCopyFlash, createModal, createRouter, nearSentinel, observeSentinel, onClicks } from '../../pkg/ui/search-app/controller.js';
 
 const API = '/_api/proni/search';
 const COUNT_API = '/_api/proni/count';

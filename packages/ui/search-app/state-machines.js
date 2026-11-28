@@ -4,7 +4,7 @@
  * (site/apps/qub-catalogue/) both run, written once. Each app makes its machines from them with
  * the shared helper (assets/ui/state/machine.js) in its own state-machines.js, under its own
  * machine name, so an error and the tests still name the app. Pure data: served to the browser at
- * /pkg/ui/src/search-app/state-machines.js (packages/served.json).
+ * /pkg/ui/search-app/state-machines.js (packages/served.json).
  *
  * tests/unit/search-app.test.mjs walks every forbidden move of each table; each app's own test walks
  * its machines (tests/unit/ui-state-machines.test.mjs for PRONI, tests/unit/qub-app.test.mjs).
@@ -57,6 +57,3 @@ export const MODAL_STATES = ['closed', 'open'];
  * @type {['idle', 'copied']}
  */
 export const COPY_FLASH_STATES = ['idle', 'copied'];
-
-/** A disclosure (advanced search, the filter panel on a phone), for defineToggle. @type {['closed', 'open']} */
-export const DISCLOSURE_STATES = ['closed', 'open'];

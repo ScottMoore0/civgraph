@@ -3,7 +3,7 @@
  * (site/apps/proni-search/app.js) and the Independent QUB Library Search
  * (site/apps/qub-catalogue/app.js) both run, written once. Each app supplies its config (its
  * elements, labels, API adapter and renderers); nothing here knows either catalogue. Served at
- * /pkg/ui/src/search-app/controller.js (packages/served.json).
+ * /pkg/ui/search-app/controller.js (packages/served.json).
  *
  *   createRouter          client routing: go, back (to the app's home when the reader arrived on a
  *                         deep link), popstate, a route token so a stale render changes nothing

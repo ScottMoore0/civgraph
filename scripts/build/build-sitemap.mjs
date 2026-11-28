@@ -57,7 +57,8 @@ const CHECK = process.argv.includes('--check');
 const ALLOW_SHRINK = process.argv.includes('--allow-shrink');
 
 // The public pages a reader can reach from the site's navigation. /proni is the PRONI
-// search app (functions/proni.js); everything else is a static page.
+// search app (functions/proni.js) and /qub the QUB Library search app (functions/qub.js);
+// everything else is a static page.
 export const TOP_LEVEL_PAGES = [
   '/',
   '/maps/',
@@ -67,6 +68,7 @@ export const TOP_LEVEL_PAGES = [
   '/apps/',
   '/apps/words/',
   '/proni',
+  '/qub',
   '/pages/about',
   '/pages/census-explorer',
   '/pages/status',

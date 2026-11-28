@@ -2,7 +2,7 @@
  * The search apps' URL state (architecture rule R8: one pure, tested parse and serialise per view),
  * from a declared field list, so an app states its fields and the codec is written once. Defaults
  * are left out of the address, so the plain app address is the default search. Served at
- * /pkg/ui/src/search-app/url-state.js (packages/served.json).
+ * /pkg/ui/search-app/url-state.js (packages/served.json).
  *
  * A field is one of:
  *   { kind: 'text', param, max? }                    free text, trimmed (and cut to max)

@@ -40,6 +40,3 @@ export function qubFormatGroup(format) {
   const value = String(format ?? '');
   return QUB_FORMAT_GROUPS.find((g) => g.formats.includes(value))?.id ?? 'other';
 }
-
-/** Is the copy electronic ("Book (online)")? @param {unknown} format */
-export const isOnlineFormat = (format) => /\(online\)\s*$/i.test(String(format ?? ''));
