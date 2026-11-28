@@ -31,6 +31,7 @@ const MACHINES = {
   'browse BALLOT_LABELS': browse.BALLOT_LABELS,
   'browse PRINTED_LABELS': browse.PRINTED_LABELS,
   'browse CONTRIBUTOR_EDITOR': browse.CONTRIBUTOR_EDITOR,
+  'browse SUGGESTIONS': browse.SUGGESTIONS,
   'proni RESULTS': proni.RESULTS,
   'proni VIEW': proni.VIEW,
   'proni AZ_SCOPE': proni.AZ_SCOPE,

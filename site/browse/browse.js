@@ -1,5 +1,5 @@
 import {
-  BALLOT_LABELS, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, CONTRIBUTOR_SUBMISSION, PRINTED_LABELS, ROUTER, SUBMISSION_STATUS_CLASS, settle,
+  BALLOT_LABELS, CONTRIBUTOR_EDITOR, CONTRIBUTOR_FORM, CONTRIBUTOR_SUBMISSION, PRINTED_LABELS, ROUTER, SUBMISSION_STATUS_CLASS, SUGGESTIONS, settle,
 } from './state-machines.js';
 // The packages' own escaping, slug and no-poll rules (packages/core, served at /pkg/ through
 // packages/served.json; the imports resolve to site/pkg/ in Node and tsc): Browse keeps no copy.
@@ -569,7 +569,7 @@ function bindEvents() {
   });
   els.search?.addEventListener('keydown', (/** @type {KeyboardEvent} */ event) => {
     if (!searchBoxSearches()) return;
-    const open = Boolean(suggestBox && !suggestBox.hidden);
+    const open = suggestions.state() === 'open';
     if (event.key === 'ArrowDown' && open) { event.preventDefault(); moveSuggestion(suggestActive + 1); }
     else if (event.key === 'ArrowUp' && open) { event.preventDefault(); moveSuggestion(suggestActive - 1); }
     else if (event.key === 'Escape' && open) { event.preventDefault(); closeSuggestions(); }
@@ -1581,6 +1581,8 @@ function changeTableList(change) {
 const suggestBox = document.getElementById('browseSuggest');
 let suggestRun = new AbortController();
 let suggestActive = -1;
+/** Whether the typeahead is open (state-machines.js SUGGESTIONS). */
+const suggestions = SUGGESTIONS.start();
 
 /** Whether the box searches everything here (not filtering a list). */
 function searchBoxSearches() {
@@ -1591,6 +1593,7 @@ function closeSuggestions() {
   suggestRun.abort();
   suggestActive = -1;
   if (!suggestBox) return;
+  settle(suggestions, 'closed');
   suggestBox.hidden = true;
   suggestBox.innerHTML = '';
   els.search?.setAttribute('aria-expanded', 'false');
@@ -1614,6 +1617,7 @@ async function showSuggestions(q) {
   if (signal.aborted || els.search?.value.trim() !== q) return;
   suggestActive = -1;
   suggestBox.innerHTML = suggestionsHtml(q, suggestionGroups(answer.items), kindLabel, FORMATS, searchRoute({ q, type: '', page: 1 }));
+  settle(suggestions, 'open');
   suggestBox.hidden = false;
   els.search?.setAttribute('aria-expanded', 'true');
 }
