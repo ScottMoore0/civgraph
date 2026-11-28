@@ -9,6 +9,8 @@ import { icon, SHELF_LOOK, SHELF_ICON_IN, FLAT_SECTIONS } from './icons.js';
 import { esc, plural, span, inkOn, longDate, mapDate, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
+import { scopeIcon } from './scope-icons.js';
+import { filteredLine, shelfTotals, sortProviders } from './filter-model.mjs';
 import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
 import { rowCreditLine } from '../../../core/src/credits.mjs';
@@ -29,6 +31,8 @@ import { setHidden } from '../state-helpers.mjs';
 /** @typedef {import('./search.js').PersonRow} PersonRow */
 /** @typedef {import('./catalogue-types.d.ts').CataloguePeopleDoc} CataloguePeopleDoc */
 /** @typedef {import('./index.js').LngLat} LngLat */
+/** @typedef {import('./filter-model.mjs').ProviderChoice} ProviderChoice */
+/** @typedef {import('./filter-model.mjs').ProviderOrder} ProviderOrder */
 /** The editions a search matched or a point is in (a row's hit). @typedef {{ members?: string[] } | null | undefined} RowHit */
 const FALLBACK = MAP_COLOURS.catalogueFallback;
 /** Every chip, dot and Add button in a row takes the row's (category's) colour: a map's own colour
@@ -37,33 +41,32 @@ const FALLBACK = MAP_COLOURS.catalogueFallback;
  * @param {CatalogueRow} s */
 const rowColour = (s) => s.color || FALLBACK;
 
-/** Where (one of all, NI, ROI, Ireland) and kind (boundaries or data, or neither for both) share a
- * row; the years slider sits below. "What's here?" and "On the map" are built but not shown yet. */
-/** @param {CatalogueNext} c */
+/**
+ * The filter box (owner, 28 Nov 2026): Where (All, NI, ROI or All-island, each with its small map),
+ * Provider (a button with its list beside it) and Years (the slider and the two year boxes beside
+ * the label). Hidden until the filter button beside the tabs opens it (CatalogueNext.tabsHtml); it
+ * then stays at the top of the pane, under the tabs. The section's count and the key to the chip
+ * dots sit above the list (resultsHtml). "What's here?" and "On the map" are built but not shown.
+ * @param {CatalogueNext} c
+ */
 export function toolbarHtml(c) {
   const f = c.filters;
-  /** @param {'scope'} group @param {string} value @param {string} label */
-  const chip = (group, value, label) => `<button type="button" class="cn-fchip" data-cn-filter="${group}" data-value="${esc(value)}" aria-pressed="${String(f[group] === value)}">${esc(label)}</button>`;
-  const active = c.activeFilterCount('maps');
+  /** @param {'scope'} group @param {string} value @param {string} label @param {string} pic */
+  const chip = (group, value, label, pic) => `<button type="button" class="cn-fchip cn-fchip--scope" data-cn-filter="${group}" data-value="${esc(value)}" aria-pressed="${String(f[group] === value)}">${scopeIcon(pic)}${esc(label)}</button>`;
   const { i, j } = c.yearRange('maps');
-  return `<div class="cn-toolbar" data-cn-toolbar="maps"${c.filtersOpen ? ' data-open' : ''}>
-    <button type="button" class="cn-filters-toggle" data-cn-act="filters" aria-expanded="${c.filtersOpen}">${icon('sliders')}Filters${active ? ` <span class="cn-badge">${active}</span>` : ''}</button>
-    <span class="cn-tally" data-cn-tally aria-hidden="true"></span>
+  return `<div class="cn-toolbar" id="cn-filterbox" data-cn-toolbar="maps" role="region" aria-label="Filters"${c.filtersOpen ? '' : ' hidden'}>
     <div class="cn-filters">
       <div class="cn-frow">
-        <span class="cn-fgroup" role="group" aria-label="Where"><span class="cn-label">Where</span>${chip('scope', '', 'All')}${chip('scope', 'Northern Ireland', /** @type {string} */ (SCOPE_SHORT['Northern Ireland']))}${chip('scope', 'Republic of Ireland', /** @type {string} */ (SCOPE_SHORT['Republic of Ireland']))}${chip('scope', 'Ireland', /** @type {string} */ (SCOPE_SHORT['Ireland']))}</span>
+        <span class="cn-fgroup" role="group" aria-label="Where">${chip('scope', '', 'All', 'all')}${chip('scope', 'Northern Ireland', /** @type {string} */ (SCOPE_SHORT['Northern Ireland']), 'ni')}${chip('scope', 'Republic of Ireland', /** @type {string} */ (SCOPE_SHORT['Republic of Ireland']), 'roi')}${chip('scope', 'Ireland', /** @type {string} */ (SCOPE_SHORT['Ireland']), 'island')}</span>
       </div>
-      ${providerFilterHtml(c.providerChoices())}
+      ${providerFilterHtml(c.providerChoices(), c.providerOrder, c.providerListOpen)}
       ${sliderHtml('maps', c.mapBins, i, j, c.yearState('maps'))}
       <label class="cn-check" data-cn-undated-wrap${c.yearRange('maps').narrowed ? '' : ' hidden'}><input type="checkbox" id="cn-undated" data-cn-undated${c.filters.undated ? ' checked' : ''}> Include undated maps</label>
     </div>
-    ${keyHtml()}
   </div>`;
 }
 
-/** One provider of the filter's list (CatalogueNext.providerChoices). @typedef {{ id: string, full: string, short: string, count: number, chosen: boolean }} ProviderChoice */
-
-/** What the closed Provider filter says: "All", or the chosen providers' short names.
+/** What the Provider button says: "All", or the chosen providers' short names.
  * @param {ProviderChoice[]} choices */
 function providerSummary(choices) {
   const chosen = choices.filter((p) => p.chosen);
@@ -71,27 +74,53 @@ function providerSummary(choices) {
   return chosen.length <= 2 ? chosen.map((p) => p.short).join(', ') : `${chosen.length} chosen`;
 }
 
+/** The chip a provider of one jurisdiction carries, NI or ROI as the Where buttons name them, and its title. @type {Record<string, [string, string]>} */
+const JURISDICTION_CHIP = {
+  NI: [/** @type {string} */ (SCOPE_SHORT['Northern Ireland']), 'Northern Ireland'],
+  IE: [/** @type {string} */ (SCOPE_SHORT['Republic of Ireland']), 'Republic of Ireland'],
+};
+
+/** One provider of the list: its box, its name (with its short name when that differs, and its
+ * jurisdiction's chip), and how many rows credit it.
+ * @param {ProviderChoice} p */
+function providerItemHtml(p) {
+  const juris = JURISDICTION_CHIP[p.jurisdiction];
+  const chip = juris ? ` <span class="cn-prov__juris" title="${esc(juris[1])}">${esc(juris[0])}</span>` : '';
+  const abbr = p.short !== p.listed && p.short !== p.full ? ` <span class="cn-muted">(${esc(p.short)})</span>` : '';
+  return `<li><label class="cn-prov__item${p.count || p.chosen ? '' : ' cn-prov__item--none'}" title="${esc(p.full)}"><input type="checkbox" data-cn-provider="${esc(p.id)}"${p.chosen ? ' checked' : ''}><span class="cn-prov__name">${esc(p.listed)}${abbr}${chip}</span><span class="cn-count" data-cn-provider-count="${esc(p.id)}">${p.count}</span></label></li>`;
+}
+
+/** The list's order controls: by count or by name, and which way round.
+ * @param {ProviderOrder} order */
+function providerOrderHtml(order) {
+  /** @param {ProviderOrder['by']} by @param {string} label @param {string} title */
+  const key = (by, label, title) => `<button type="button" class="cn-seg" data-cn-act="provider-order" data-step="by-${by}" aria-pressed="${String(order.by === by)}" title="${title}">${label}</button>`;
+  const words = order.by === 'count' ? (order.dir === 'desc' ? 'most maps first' : 'fewest maps first') : (order.dir === 'asc' ? 'A to Z' : 'Z to A');
+  return `<div class="cn-prov__order" role="group" aria-label="Order of the providers">${key('count', 'Count', 'Order by how many series each provider has')}${key('name', 'A–Z', 'Order by name')}<button type="button" class="cn-seg cn-seg--dir" data-cn-act="provider-order" data-step="flip" data-dir="${order.dir}" aria-label="Reverse the order (now ${words})" title="Reverse the order (now ${words})">${icon('arrow-down', 'cn-icon cn-prov__dir')}</button></div>`;
+}
+
 /**
- * The Provider filter (Phelim Birch's notes, 19 Nov 2026): a list of the section's providers, each a
- * checkbox with how many rows it is credited on under the other filters; several may be chosen, and
- * a row shows when it credits any of them. Combines with Where and Years.
- * @param {ProviderChoice[]} choices
+ * The Provider filter (Phelim Birch's notes, 19 Nov 2026; the owner's layout, 28 Nov 2026): a button
+ * with the section's providers listed beside it, most credited first by default, each a checkbox
+ * with how many rows credit it under the other filters, and a chip for a body of NI or ROI. Several
+ * may be chosen; a row shows when it credits any of them. Combines with Where and Years.
+ * @param {ProviderChoice[]} choices @param {ProviderOrder} order @param {boolean} open
  */
-export function providerFilterHtml(choices) {
+export function providerFilterHtml(choices, order, open) {
   if (!choices.length) return '';
   const chosen = choices.filter((p) => p.chosen).length;
-  return `<div class="cn-frow"><div class="cn-fgroup cn-prov" role="group" aria-label="Provider"><span class="cn-label" id="cn-prov-label">Provider</span>
-    <details class="cn-prov__box" data-cn-providers><summary class="cn-fchip cn-prov__summary" aria-describedby="cn-prov-label"><span data-cn-provider-summary>${esc(providerSummary(choices))}</span>${icon('chevron-down', 'cn-icon cn-prov__chev')}</summary>
-      <div class="cn-prov__panel">
-        <ul class="cn-prov__list" role="list">${choices.map((p) => `<li><label class="cn-prov__item${p.count || p.chosen ? '' : ' cn-prov__item--none'}" title="${esc(p.full)}"><input type="checkbox" data-cn-provider="${esc(p.id)}"${p.chosen ? ' checked' : ''}><span class="cn-prov__name">${esc(p.full)}${p.short !== p.full ? ` <span class="cn-muted">(${esc(p.short)})</span>` : ''}</span><span class="cn-count" data-cn-provider-count="${esc(p.id)}">${p.count}</span></label></li>`).join('')}</ul>
-        <button type="button" class="cn-link" data-cn-act="clear-providers"${chosen ? '' : ' hidden'}>Clear providers</button>
-      </div>
-    </details></div></div>`;
+  return `<div class="cn-frow cn-frow--prov"><div class="cn-fgroup cn-prov" data-cn-providers><span class="cn-label" id="cn-prov-label">Provider</span>
+    <button type="button" class="cn-fchip cn-prov__summary" data-cn-act="providers" aria-expanded="${String(open)}" aria-controls="cn-prov-panel" aria-describedby="cn-prov-label"><span data-cn-provider-summary>${esc(providerSummary(choices))}</span>${icon('chevron-down', 'cn-icon cn-prov__chev')}</button>
+    <div class="cn-prov__panel" id="cn-prov-panel" role="group" aria-labelledby="cn-prov-label"${open ? '' : ' hidden'}>
+      ${providerOrderHtml(order)}
+      <ul class="cn-prov__list" role="list" data-cn-provider-list>${sortProviders(choices, order).map(providerItemHtml).join('')}</ul>
+      <button type="button" class="cn-link" data-cn-act="clear-providers"${chosen ? '' : ' hidden'}>Clear providers</button>
+    </div></div></div>`;
 }
 
 /**
  * The Provider filter brought up to date in place (counts, ticks, summary), so an open list keeps
- * its place and focus while a box is ticked.
+ * its place and focus while a box is ticked; its order changes only when asked (reorderProviders).
  * @param {ParentNode} bar @param {ProviderChoice[]} choices
  */
 export function updateProviderFilter(bar, choices) {
@@ -110,19 +139,50 @@ export function updateProviderFilter(bar, choices) {
   if (clear) setHidden(clear, !choices.some((p) => p.chosen));
 }
 
+/**
+ * The Provider list redrawn in a new order, with its order controls; focus stays on the control used.
+ * @param {ParentNode} bar @param {ProviderChoice[]} choices @param {ProviderOrder} order @param {string} [step] the control used
+ */
+export function reorderProviders(bar, choices, order, step) {
+  const list = bar.querySelector('[data-cn-provider-list]');
+  if (list) list.innerHTML = sortProviders(choices, order).map(providerItemHtml).join('');
+  const controls = bar.querySelector('.cn-prov__order');
+  if (!controls) return;
+  controls.outerHTML = providerOrderHtml(order);
+  if (step) /** @type {HTMLElement | null} */ (bar.querySelector(`.cn-prov__order [data-step="${step}"]`))?.focus();
+}
+
+/**
+ * The line above the list: the section's series and maps, and, while filters are set, how many
+ * they leave ("12 series, 40 maps currently filtered between 1900 and 1950"; owner, 28 Nov 2026).
+ * @param {CatalogueNext} c @param {{ series: number, maps: number }} shown
+ */
+function countLine(c, shown) {
+  const sectionLabel = SECTIONS.find(([id]) => id === c.section)?.[2] || '';
+  const filtered = c.activeFilterCount('maps');
+  if (c.query) return shown.series ? `${plural(shown.series, 'series', 'series')} match “${esc(c.query)}”${filtered ? ' with these filters' : ''}.` : '';
+  const all = filtered ? shelfTotals(c.visibleShelves({ ignoreFilters: true })) : shown;
+  const base = `${plural(all.series, 'series', 'series')}, ${plural(all.maps, 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}.`;
+  if (!filtered) return base;
+  const f = c.filters;
+  const { from, to } = c.yearRange('maps');
+  const scope = f.scope === 'Ireland' ? 'all-island maps' : SCOPE_SHORT[f.scope] || '';
+  const providers = c.providerChoices().filter((p) => p.chosen).map((p) => p.short);
+  // The maps in the chosen years only (a row with one edition in them shows all its editions).
+  const left = from !== null || to !== null ? shelfTotals(c.visibleShelves(), (id) => c.editionInYears(id)) : shown;
+  return `${base} <span class="cn-summary__filtered" data-cn-filtered>${esc(filteredLine(left, { scope, providers, from, to }))}</span>`;
+}
+
 /** @param {CatalogueNext} c */
 export function resultsHtml(c) {
   if (c.here) return hereHtml(c);
   const shelves = c.visibleShelves();
-  const total = shelves.reduce((n, x) => n + x.count, 0);
   // Maps counted as the section's tab counts them (tabCounts): every map a row can add, its council
   // maps included, so the line under the tabs and the tab itself give the same figure (QA
   // 2026-11-11, M3: "324 maps" here beside "Boundaries 343" on the tab), named for its section.
-  const maps = shelves.reduce((n, x) => n + x.subjects.reduce((m, y) => m + y.series.reduce((k, s) => k + s.members.length + (s.local?.length || 0), 0), 0), 0);
-  const sectionLabel = SECTIONS.find(([id]) => id === c.section)?.[2] || '';
-  const summary = c.query
-    ? (total ? `${plural(total, 'series', 'series')} match “${esc(c.query)}”${c.activeFilterCount('maps') ? ' with these filters' : ''}.` : '')
-    : `${plural(total, 'series', 'series')}, ${plural(maps, 'map')}${sectionLabel ? ` in ${esc(sectionLabel)}` : ''}${c.activeFilterCount('maps') ? ', filtered' : ''}.`;
+  const shown = shelfTotals(shelves);
+  const total = shown.series;
+  const summary = countLine(c, shown);
   const empty = !total ? `<p class="cn-empty" role="status">${c.query ? `No maps match “${esc(c.query)}”${c.activeFilterCount('maps') ? ' with these filters' : ''}.` : 'No maps match these filters.'}
     ${c.activeFilterCount('maps') ? ' <button type="button" class="cn-link" data-cn-act="clear-filters">Clear the filters</button>' : ''}${c.otherTabHint()}</p>` : '';
   // "Westminster 2019" on the Maps tab: the election comes first, as a way across to it.
@@ -130,16 +190,17 @@ export function resultsHtml(c) {
   const toElections = elections
     ? `<p class="cn-summary cn-summary--elections"><button type="button" class="cn-btn" data-cn-tab="elections">${icon('vote')}<span>${plural(elections, 'election')} match “${esc(c.query)}”</span></button></p>`
     : '';
+  // The key to the chip dots sits beside the count (owner, 28 Nov 2026).
+  const head = summary ? `<div class="cn-summary-row"><p class="cn-summary cn-summary--count" role="status">${summary}</p>${total ? keyHtml() : ''}</div>` : '';
   return `${toElections}<div data-cn-extras>${c.query ? extrasHtml(c) : ''}</div>
-    ${summary ? `<p class="cn-summary cn-summary--count" role="status">${summary}</p>` : ''}
+    ${head}
     ${empty}
-    ${shelves.map((x) => shelfHtml(c, x, shelves.length === 1)).join('')}
-    ${total ? keyHtml('cn-keyfoot') : ''}`;
+    ${shelves.map((x) => shelfHtml(c, x, shelves.length === 1)).join('')}`;
 }
 
-/** What the chip dots mean: in the filters, or at the foot of the list when the filters fold away. */
-function keyHtml(cls = 'cn-key') {
-  return `<p class="${cls}"><span class="cn-key__item"><span class="cn-chip__dot cn-chip__dot--part" aria-hidden="true"></span>Incomplete</span><span class="cn-key__item"><span class="cn-chip__dot cn-chip__dot--todo" aria-hidden="true"></span>To be added</span></p>`;
+/** What the chip dots mean, beside the section's count (owner, 28 Nov 2026). */
+function keyHtml() {
+  return `<p class="cn-key"><span class="cn-key__item"><span class="cn-chip__dot cn-chip__dot--part" aria-hidden="true"></span>Incomplete</span><span class="cn-key__item"><span class="cn-chip__dot cn-chip__dot--todo" aria-hidden="true"></span>To be added</span></p>`;
 }
 
 // A shelf can go by another name inside one section: under Boundaries, "People & Places" holds
