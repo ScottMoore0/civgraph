@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * Browse's one search and its server-paged lists (Browse review phases 0 and 1, 28 Nov 2026):

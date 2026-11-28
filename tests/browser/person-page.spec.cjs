@@ -1,6 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The person page redesign (owner, 28 Nov 2026): the heading as a map's Details page has it, the
 // four figures on one line, Party and Constituencies as a two-column list, a tighter Election
