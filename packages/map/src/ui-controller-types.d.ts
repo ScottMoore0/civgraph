@@ -549,6 +549,8 @@ export interface EntityDetail {
   born?: string | null;
   died?: string | null;
   lifeSource?: string;
+  gender?: string | null;
+  genderSource?: string;
   firstYear?: string | number | null | undefined;
   lastYear?: string | number | null | undefined;
   stoodCount?: unknown;

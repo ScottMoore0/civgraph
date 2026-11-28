@@ -63,6 +63,18 @@ test('a ledger or other build output never re-stamps person ids (the 13 Nov 2026
   assert.equal(persons, false);
 });
 
+test('the person gender and DIB facts and their fetchers are a records input, never a person-id re-stamp (28 Nov 2026)', () => {
+  for (const paths of [
+    ['data/facts/wikidata-person-facts.json', 'data/facts/official-gender.json', 'data/facts/gender-rules.json'],
+    ['scripts/ingest/facts/fetch-wikidata-person-facts.mjs', 'scripts/ingest/facts/fetch-official-gender.mjs', 'scripts/ingest/facts/polite-fetch.mjs'],
+    ['scripts/lib/person-gender.mjs'],
+  ]) {
+    const { persons, plan } = planFor(paths);
+    assert.equal(persons, false, paths.join());
+    assert.equal(plan.filter((s) => s.args.some((a) => /rebuild-person-ids|persons:rebuild/.test(a))).length, 0, paths.join());
+  }
+});
+
 test('the plan follows the class of what changed', () => {
   assert.equal(planFor(['packages/map/app/app.js']).mode, 'app');
   assert.equal(planFor(['site/pages/contact.html']).mode, 'code');

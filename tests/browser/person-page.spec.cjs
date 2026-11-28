@@ -53,9 +53,12 @@ test.describe('person page, desktop', () => {
     const figureTops = await card.locator('.catalogue-detail__figure').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
     expect(new Set(figureTops).size).toBe(1);
     await expect(view.locator('.catalogue-detail__metric-card')).toHaveCount(0);
-    // Constituencies and Official records as a two-column list in the card (one party: the
-    // heading's link says it, so no Party row).
-    await expect(card.locator('.catalogue-detail__facts > dt')).toHaveText(['Constituencies', 'Official records']);
+    // Constituencies, Gender and Official records as a two-column list in the card (one party: the
+    // heading's link says it, so no Party row). The gender is shown only with its sources, which
+    // the footer names (owner, 28 Nov 2026: the official results and Wikidata for her).
+    await expect(card.locator('.catalogue-detail__facts > dt')).toHaveText(['Constituencies', 'Gender', 'Official records']);
+    await expect(card.locator('.catalogue-detail__facts > dd').nth(1)).toHaveText('Female');
+    await expect(view.locator('.catalogue-detail__footer .catalogue-detail__note', { hasText: 'Gender:' })).toContainText('Wikidata, Q84729304');
     expect(await card.locator('.catalogue-detail__facts').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
     // The ids in a small footer, folded.
     const footer = view.locator('.catalogue-detail__footer');

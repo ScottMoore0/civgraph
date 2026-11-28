@@ -5,7 +5,7 @@
  * and the client show the same facts. Everything is in the HTML; nothing needs JavaScript.
  */
 import { html } from '@civgraph/core/html.js';
-import { dateText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
+import { dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { badges, citations, dataTable, facts, link, notice } from '../components/index.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { citationItem } from './election.js';
@@ -44,6 +44,8 @@ import { citationItem } from './election.js';
  * @property {string} [died]
  * @property {string} [bornSource]
  * @property {string} [diedSource]
+ * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
+ * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
  * @property {NamedCount[]} [parties]
  * @property {NamedCount[]} [constituencies]
  * @property {string[]} [bodies]
@@ -128,6 +130,7 @@ function sourceItems(record) {
   for (const f of record.formalNames || []) if (f.source) items.push({ label: f.source, url: f.url, note: `formal name ${f.name}` });
   if (record.bornSource) items.push({ label: record.bornSource, note: 'date of birth' });
   if (record.diedSource && record.diedSource !== record.bornSource) items.push({ label: record.diedSource, note: 'date of death' });
+  for (const g of record.genderCitations || []) items.push({ label: g.label, url: g.url, licence: g.licence, note: 'gender' });
   return items;
 }
 
@@ -176,6 +179,7 @@ ${record.spanImplausible || record.reviewNote ? notice({ title: 'This record may
 ${facts([
     { label: 'Born', value: record.born ? dateText(record.born) : '' },
     { label: 'Died', value: record.died ? dateText(record.died) : '' },
+    { label: 'Gender', value: genderLabel(record.gender) },
     { label: 'Parties', value: counted(record.parties) },
     { label: 'Constituencies', value: counted(record.constituencies) },
     { label: 'Bodies', value: (record.bodies || []).join(', ') },

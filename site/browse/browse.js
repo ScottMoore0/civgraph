@@ -4,7 +4,7 @@ import {
 // The packages' own escaping, slug and no-poll rules (packages/core, served at /pkg/ through
 // packages/served.json; the imports resolve to site/pkg/ in Node and tsc): Browse keeps no copy.
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { foldSearchText, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
+import { foldSearchText, genderLabel, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { SITE } from '../pkg/config/src/config.js';
@@ -2780,6 +2780,8 @@ function readerSummaryRows(type, item) {
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
       ['Born', formatDate(item['born'])],
       ['Died', formatDate(item['died'])],
+      // Only from a source, each cited below the record's tables (scripts/lib/person-gender.mjs).
+      ['Gender', genderLabel(item['gender']) || null],
       ['Years', yearSpan(item['firstYear'], item['lastYear'])],
       ['Parties', joinList(item['parties']?.slice(0, 5).map((/** @type {BrowseItem} */ party) => party['name']))],
       ['Elected to', joinList(personElectedBodies(item, slugify))],
@@ -4014,6 +4016,12 @@ function renderRelatedPanel(type, item) {
       ? `<p class="browse-supporting-note">${escapeHtml(item['bornSource'] && item['diedSource'] && item['bornSource'] !== item['diedSource']
         ? `Born: ${item['bornSource']}. Died: ${item['diedSource']}`
         : `${item['bornSource'] && item['diedSource'] ? 'Born and died' : item['bornSource'] ? 'Born' : 'Died'}: ${item['bornSource'] || item['diedSource']}`)}.</p>`
+      : '')
+    // Where the gender comes from: each source, linked where it has a page.
+    + (normalizeArray(item['genderCitations']).length
+      ? `<p class="browse-supporting-note">Gender: ${normalizeArray(item['genderCitations']).map((/** @type {BrowseItem} */ c) => (c['url']
+        ? `<a href="${escapeAttr(c['url'])}" rel="noopener">${escapeHtml(c['label'] || c['url'])}</a>`
+        : escapeHtml(c['label'] || ''))).join('; ')}.</p>`
       : '');
   }
   if (type === 'register-interests') return renderRegisterInterestRelated(item);

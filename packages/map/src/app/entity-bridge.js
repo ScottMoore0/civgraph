@@ -69,7 +69,7 @@ import { recordPagePath } from '../../../ui/src/page-types.mjs';
 /**
  * A person as /_api/persons gives them (ApiV1 PersonsRecordAnswer's person, PersonsListAnswer's
  * persons), or a party's members row (party-members.mjs DecodedMember), the fields read here.
- * @typedef {{ id?: string, slug?: string, name?: string, title?: string, subtitle?: string, names?: Array<{ name?: string }>, elections?: PersonElectionRow[], parties?: Array<{ name?: string } | string>, totals?: { stood?: unknown, elected?: unknown, firstPrefs?: unknown }, firstYear?: string | number, lastYear?: string | number, born?: string, died?: string, bornSource?: string, diedSource?: string, officialProfiles?: Array<{ url: string, source?: string, label?: string }>, ord?: number | null }} PersonCard
+ * @typedef {{ id?: string, slug?: string, name?: string, title?: string, subtitle?: string, names?: Array<{ name?: string }>, elections?: PersonElectionRow[], parties?: Array<{ name?: string } | string>, totals?: { stood?: unknown, elected?: unknown, firstPrefs?: unknown }, firstYear?: string | number, lastYear?: string | number, born?: string, died?: string, bornSource?: string, diedSource?: string, gender?: string, genderSource?: string, officialProfiles?: Array<{ url: string, source?: string, label?: string }>, ord?: number | null }} PersonCard
  */
 /** The people who stood for a party, and whether the list stopped short (loadPartyPersons). @typedef {{ persons: PersonCard[], capped: boolean }} PartyPersons */
 /**
@@ -621,6 +621,9 @@ export class EntityBridgeMethods {
       born: item.born || null,
       died: item.died || null,
       lifeSource: [...new Set([item.bornSource, item.diedSource].filter(Boolean))].join(', '),
+      // Only from a source, which the footer names (scripts/lib/person-gender.mjs).
+      gender: item.gender || null,
+      genderSource: item.genderSource || '',
       officialProfiles: Array.isArray(item.officialProfiles) ? item.officialProfiles : [],
       browseUrl: recordPagePath('persons', slug)
     };
