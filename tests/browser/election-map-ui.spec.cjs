@@ -86,3 +86,86 @@ test.describe('the party strip above the timeline', () => {
     expect(heights.map).toBeGreaterThanOrEqual(heights.min - 2);
   });
 });
+
+test.describe('the results pane maximises and minimises from its header', () => {
+  const sizes = (page) => page.evaluate(() => ({
+    pane: Math.round(document.getElementById('electionResultsPane').getBoundingClientRect().height),
+    map: Math.round(document.getElementById('map').getBoundingClientRect().height),
+    timeline: Math.round(document.getElementById('timelineSlider').getBoundingClientRect().height),
+    header: Math.round(document.querySelector('.app-header')?.getBoundingClientRect().height || 0),
+    overflow: document.documentElement.scrollWidth - window.innerWidth
+  }));
+
+  test('desktop: maximise hides the map and keeps the timeline; minimise folds to the header; the session remembers', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const maximise = page.locator('#electionPaneMaximise');
+    const fold = page.locator('#electionPaneCollapse');
+    await expect(maximise).toHaveAttribute('aria-pressed', 'false');
+    await expect(maximise).toHaveAttribute('aria-label', 'Maximise the election results');
+    const before = await sizes(page);
+    await maximise.click();
+    await expect(maximise).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#map')).toBeHidden();
+    await expect(page.locator('#timelineSlider')).toBeVisible();
+    await expect(page.locator('#electionPartyStrip')).toBeHidden();
+    const big = await sizes(page);
+    expect(big.pane).toBeGreaterThanOrEqual(800 - big.header - big.timeline - 4);
+    // The tables get the room: nothing is pushed off the page.
+    expect(big.overflow).toBeLessThanOrEqual(0);
+    // Back to the pane's own height, and the map is drawn at its size again.
+    await maximise.click();
+    await expect(maximise).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(async () => (await sizes(page)).pane).toBe(before.pane);
+    await expect.poll(() => page.evaluate(() => {
+      const map = window.__civgraphTest2.app.mapController.map;
+      return Math.abs(map.getCanvas().clientHeight - map.getContainer().clientHeight) <= 1 && map.getContainer().clientHeight > 200;
+    })).toBe(true);
+    // Minimise, then maximise straight from the folded bar.
+    await fold.click();
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(async () => (await sizes(page)).pane).toBe(40);
+    await maximise.click();
+    await expect(maximise).toHaveAttribute('aria-pressed', 'true');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    // Remembered for the tab's session: a reload opens it maximised.
+    await page.reload();
+    await page.waitForFunction(() => window.__civgraphTest2?.app?.elections?.activeBundle && document.querySelector('#electionPaneContent table'), null, { timeout: 60000 });
+    await expect(page.locator('#electionPaneMaximise')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => sessionStorage.getItem('civgraph:test2:electionPaneSize'))).toBe('maximised');
+  });
+
+  test('keyboard: the buttons take Enter and Space and say what they do', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const maximise = page.locator('#electionPaneMaximise');
+    await maximise.focus();
+    await page.keyboard.press('Enter');
+    await expect(maximise).toHaveAttribute('aria-pressed', 'true');
+    await expect(maximise).toHaveAttribute('aria-label', 'Restore the map and the results to their sizes');
+    await page.keyboard.press('Space');
+    await expect(maximise).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#electionPaneCollapse').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#electionPaneCollapse')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('phone: maximised results fill the screen under the header and the timeline; restore brings the map back', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page);
+    await page.locator('#electionPaneMaximise').click();
+    await expect(page.locator('#map')).toBeHidden();
+    const big = await sizes(page);
+    expect(big.pane).toBeGreaterThanOrEqual(812 - big.header - big.timeline - 4);
+    expect(big.overflow).toBeLessThanOrEqual(0);
+    // The phone's one-pane mode: showing the catalogue, the results keep to their own height.
+    await page.locator('.mobile-pane-toggle').click();
+    await expect.poll(() => page.evaluate(() => document.body.dataset.splitState)).toBe('info-full');
+    expect((await sizes(page)).pane).toBeLessThan(812 * 0.5);
+    await page.locator('.mobile-pane-toggle').click();
+    await expect.poll(() => page.evaluate(() => document.body.dataset.splitState)).not.toBe('info-full');
+    await page.locator('#electionPaneMaximise').click();
+    await expect(page.locator('#map')).toBeVisible();
+    expect((await sizes(page)).map).toBeGreaterThan(150);
+  });
+});

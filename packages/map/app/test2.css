@@ -518,6 +518,47 @@ body.app-shell.test2-election-collapsed #electionResultsPane .test2-election-pan
   display: none;
 }
 
+/* The results maximised (the header's maximise button, ElectionManager.setPaneSize): the whole
+   map column under the site header, the map and the party strip hidden, the timeline kept to step
+   between elections. !important for the same reason as the folded bar's. Not while a phone shows
+   the catalogue instead of the map (its one-pane mode): the catalogue stays on top there. */
+body.app-shell.test2-election-open.test2-election-maximised:not([data-split-state="info-full"]) {
+  --test2-election-pane-height: calc(100dvh - var(--header-height, 64px) - var(--timeline-row-height, 58px)) !important;
+}
+
+body.app-shell.test2-election-open.test2-election-maximised:not([data-split-state="info-full"]) .pane--map {
+  min-height: 0;
+}
+
+body.app-shell.test2-election-maximised .pane--map > #map,
+body.app-shell.test2-election-maximised .pane--map > .test2-party-strip,
+body.app-shell.test2-election-maximised #electionResultsPane .test2-election-pane-resizer {
+  display: none;
+}
+
+/* The maximise button: arrows out, or in while pressed; it takes the push to the right that the
+   fold button had, the fold button sitting beside it. */
+.election-pane__maximise {
+  margin-left: auto;
+}
+
+.election-pane__maximise + .election-pane__collapse {
+  margin-left: 4px;
+}
+
+.election-pane__maximise .election-pane__icon-shrink,
+.election-pane__maximise[aria-pressed="true"] .election-pane__icon-grow {
+  display: none;
+}
+
+.election-pane__maximise[aria-pressed="true"] .election-pane__icon-shrink {
+  display: block;
+}
+
+.election-pane__maximise[aria-pressed="true"] {
+  border-color: var(--focus-ring);
+}
+
 .election-pane__collapse {
   flex-shrink: 0;
   display: inline-flex;
@@ -544,7 +585,7 @@ body.app-shell.test2-election-collapsed #electionResultsPane .test2-election-pan
   transition: transform 0.15s ease;
 }
 
-body.test2-election-collapsed .election-pane__collapse svg {
+body.test2-election-collapsed .election-pane__collapse:not(.election-pane__maximise) svg {
   transform: rotate(180deg);
 }
 

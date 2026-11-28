@@ -12,10 +12,36 @@ import {
   electionURLState,
   freshPanelState,
   normalizePanelView,
+  PANE_SIZE,
+  paneSizeAfter,
   restoredPanelView,
   selectedResultKey,
+  storedPaneSize,
   stylingModeFor
 } from '@civgraph/map/election/panel-model.mjs';
+
+test('the results pane size: the header buttons toggle their own size and switch from the other', () => {
+  assert.deepEqual(PANE_SIZE.values, ['normal', 'minimised', 'maximised']);
+  assert.equal(PANE_SIZE.initial, 'normal');
+  /** @type {Array<[import('@civgraph/map/election/panel-model.mjs').PaneSize, 'maximise' | 'minimise', string]>} */
+  const moves = [
+    ['normal', 'maximise', 'maximised'],
+    ['maximised', 'maximise', 'normal'],
+    ['minimised', 'maximise', 'maximised'],
+    ['normal', 'minimise', 'minimised'],
+    ['minimised', 'minimise', 'normal'],
+    ['maximised', 'minimise', 'minimised']
+  ];
+  for (const [from, button, to] of moves) assert.equal(paneSizeAfter(from, button), to, `${from} + ${button}`);
+  // Every move between the three is allowed; nothing outside them is.
+  for (const from of PANE_SIZE.values) for (const to of PANE_SIZE.values) assert.ok(PANE_SIZE.machine.can(from, to), `${from} -> ${to}`);
+  assert.throws(() => PANE_SIZE.check('collapsed'), /election pane size/);
+  // What the session remembered: anything unknown or missing opens at the pane's own height.
+  assert.equal(storedPaneSize('maximised'), 'maximised');
+  assert.equal(storedPaneSize('minimised'), 'minimised');
+  assert.equal(storedPaneSize(null), 'normal');
+  assert.equal(storedPaneSize('1'), 'normal');
+});
 
 test('the colouring mode an election opens in', () => {
   assert.equal(DEFAULT_MODE_ORDER[0], 'winner');

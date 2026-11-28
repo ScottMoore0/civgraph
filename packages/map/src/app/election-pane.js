@@ -208,6 +208,9 @@ export class ElectionPaneMethods {
       // On a phone the folded bar opens with the finger once it moves, or to the default
       // height on a plain tap; a tap must not fold it straight back on release.
       let folded = phone && document.body.classList.contains('test2-election-collapsed');
+      // Folded or maximised (the header's buttons, ElectionManager.setPaneSize), a drag that moves
+      // gives the pane back its own height, then sets it.
+      let sized = !folded && Boolean(this.elections) && this.elections?.paneSize() !== 'normal';
       const startY = event.clientY;
       let moved = false;
       try {
@@ -227,6 +230,10 @@ export class ElectionPaneMethods {
         if (folded) {
           folded = false;
           this.elections?.setPaneCollapsed?.(false, { refit: false });
+        }
+        if (sized) {
+          sized = false;
+          this.elections?.setPaneSize('normal', { refit: false });
         }
         const nextHeight = setPaneHeight(window.innerHeight - moveEvent.clientY, { invalidate: false, persist: false });
         handle.setAttribute('aria-valuenow', String(nextHeight));
@@ -272,6 +279,10 @@ export class ElectionPaneMethods {
       if (!handle) return;
       const pane = document.getElementById('electionResultsPane');
       if (!pane?.classList.contains('election-results-pane--open')) return;
+      // The resizer's keys work from the pane's own height, not from the maximised column.
+      if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key) && this.elections?.paneSize() === 'maximised') {
+        this.elections.setPaneSize('normal', { refit: false });
+      }
       const current = pane.getBoundingClientRect().height || defaultPaneHeight();
       const step = event.shiftKey ? 50 : 20;
       if (event.key === 'ArrowUp') {

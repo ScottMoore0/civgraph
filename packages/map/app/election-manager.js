@@ -110,10 +110,16 @@ import {
   LOCAL_MODE,
   normalizePanelView as modelNormalizePanelView,
   OVERLAY_MODE,
+  PANE_SIZE,
+  paneSizeAfter,
   restoredPanelView,
   selectedResultKey,
+  storedPaneSize,
   stylingModeFor
 } from '../src/election/panel-model.mjs';
+
+/** Where the results pane's size is kept for the session (setPaneSize). */
+const PANE_SIZE_STORAGE_KEY = 'civgraph:test2:electionPaneSize';
 import {
   addGroupedYears,
   findGroupedYear,
@@ -309,6 +315,8 @@ export class Test2ElectionManager {
     /** @type {string} */
     this.activeMode = 'winner';
     this.overlayMode = OVERLAY_MODE.check('circles');
+    /** The results pane's size (setPaneSize). @type {import('../src/election/panel-model.mjs').PaneSize} */
+    this.paneSizeState = PANE_SIZE.check('normal');
     /** @type {string} */
     this.activePanelView = 'party';
     /** @type {string | null} */
@@ -4570,7 +4578,7 @@ export class Test2ElectionManager {
   ensurePanel() {
     const pane = document.getElementById('electionResultsPane');
     if (!pane) return null;
-    if (!pane.querySelector('#electionPaneTitle') || !pane.querySelector('#electionPaneContent') || !pane.querySelector('#electionPaneHeaderRight') || !pane.querySelector('#electionPaneCollapse') || !pane.querySelector('#electionPanePeek')) {
+    if (!pane.querySelector('#electionPaneTitle') || !pane.querySelector('#electionPaneContent') || !pane.querySelector('#electionPaneHeaderRight') || !pane.querySelector('#electionPaneCollapse') || !pane.querySelector('#electionPaneMaximise') || !pane.querySelector('#electionPanePeek')) {
       pane.innerHTML = `
         <div class="test2-election-pane-resizer" data-election-pane-resize role="separator" aria-label="Resize election results pane" aria-orientation="horizontal" tabindex="0" title="Drag to resize election results"></div>
         <div class="election-pane__header">
@@ -4578,39 +4586,71 @@ export class Test2ElectionManager {
           <h3 id="electionPaneTitle" class="election-pane__title">Election results</h3>
           <div class="election-pane__header-right" id="electionPaneHeaderRight"></div>
           <div id="electionPanePeek" class="election-pane__peek" title="Show the election results"></div>
+          <button type="button" id="electionPaneMaximise" class="election-pane__collapse election-pane__maximise" aria-controls="electionPaneContent" aria-pressed="false"><svg class="election-pane__icon-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg><svg class="election-pane__icon-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg></button>
           <button type="button" id="electionPaneCollapse" class="election-pane__collapse" aria-controls="electionPaneContent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div id="electionPaneContent" class="election-pane__content"></div>
       `;
-      // The markup above holds both.
-      /** @type {Element} */ (pane.querySelector('#electionPaneCollapse')).addEventListener('click', () => this.setPaneCollapsed(!document.body.classList.contains('test2-election-collapsed')));
+      // The markup above holds them.
+      /** @type {Element} */ (pane.querySelector('#electionPaneCollapse')).addEventListener('click', () => this.setPaneSize(paneSizeAfter(this.paneSize(), 'minimise')));
+      /** @type {Element} */ (pane.querySelector('#electionPaneMaximise')).addEventListener('click', () => this.setPaneSize(paneSizeAfter(this.paneSize(), 'maximise')));
       // Not a button, so a drag that starts on it still moves the pane (setupElectionPaneResize).
       /** @type {Element} */ (pane.querySelector('#electionPanePeek')).addEventListener('click', () => {
-        if (document.body.classList.contains('test2-election-collapsed')) this.setPaneCollapsed(false);
+        if (this.paneSize() === 'minimised') this.setPaneSize('normal');
       });
-      this.setPaneCollapsed(this.readPaneCollapsed(), { refit: false });
+      this.setPaneSize(this.readPaneSize(), { refit: false, persist: false });
     }
     return pane;
   }
 
-  /** Fold the results down to their header so the election map takes the column, or open them
-   * again. Remembered for the next election and the next visit.
-   * @param {boolean} collapsed
-   * @param {{ refit?: boolean }} [options]
+  /**
+   * The results pane's size (panel-model.mjs PANE_SIZE): its own height, folded to its header bar,
+   * or the whole map column. @returns {import('../src/election/panel-model.mjs').PaneSize}
    */
-  setPaneCollapsed(collapsed, { refit = true } = {}) {
-    document.body.classList.toggle('test2-election-collapsed', Boolean(collapsed));
-    if (collapsed) this.renderPanePeek();
-    const button = document.getElementById('electionPaneCollapse');
-    if (button) {
-      const label = collapsed ? 'Show the election results' : 'Hide the election results to see more of the map';
-      button.setAttribute('aria-expanded', String(!collapsed));
-      button.setAttribute('aria-label', label);
-      button.title = label;
+  paneSize() {
+    return this.paneSizeState || 'normal';
+  }
+
+  /**
+   * Fold the results down to their header so the election map takes the column, give them the
+   * whole column (the map hidden, the timeline kept), or put them back at their own height.
+   * Remembered for the rest of the browser tab's session (sessionStorage).
+   * @param {import('../src/election/panel-model.mjs').PaneSize} size
+   * @param {{ refit?: boolean, persist?: boolean }} [options]
+   */
+  setPaneSize(size, { refit = true, persist = true } = {}) {
+    const next = PANE_SIZE.check(size);
+    const previous = this.paneSize();
+    this.paneSizeState = next;
+    document.body.classList.toggle('test2-election-collapsed', next === 'minimised');
+    document.body.classList.toggle('test2-election-maximised', next === 'maximised');
+    if (next === 'minimised') this.renderPanePeek();
+    const collapse = document.getElementById('electionPaneCollapse');
+    if (collapse) {
+      const label = next === 'minimised' ? 'Show the election results' : 'Hide the election results to see more of the map';
+      collapse.setAttribute('aria-expanded', String(next !== 'minimised'));
+      collapse.setAttribute('aria-label', label);
+      collapse.title = label;
     }
-    try { localStorage.setItem('civgraph:test2:electionPaneCollapsed', collapsed ? '1' : '0'); } catch { /* private mode */ }
-    if (refit && this.activeEntry?.sourceMapId) this.app.refitAfterElectionPane?.(this.electionFitLayerIds());
+    const maximise = document.getElementById('electionPaneMaximise');
+    if (maximise) {
+      const label = next === 'maximised' ? 'Restore the map and the results to their sizes' : 'Maximise the election results';
+      maximise.setAttribute('aria-pressed', String(next === 'maximised'));
+      maximise.setAttribute('aria-label', label);
+      maximise.title = label;
+    }
+    if (persist) {
+      try { sessionStorage.setItem(PANE_SIZE_STORAGE_KEY, next); } catch { /* private mode */ }
+    }
+    this.app.syncElectionPaneResizerAria?.();
+    // The map comes back from hiding at its own size, so it is measured again before any fit.
+    if (refit && next !== 'maximised' && previous !== next && this.activeEntry?.sourceMapId) this.app.refitAfterElectionPane?.(this.electionFitLayerIds());
     else requestAnimationFrame(() => this.app.mapController?.invalidateSize?.());
+  }
+
+  /** Fold the results to their header, or open them again (setPaneSize). @param {boolean} collapsed @param {{ refit?: boolean }} [options] */
+  setPaneCollapsed(collapsed, { refit = true } = {}) {
+    this.setPaneSize(collapsed ? 'minimised' : 'normal', { refit });
   }
 
   /** The folded bar's one line: seats by party, largest first. An election with no seats
@@ -4639,8 +4679,9 @@ export class Test2ElectionManager {
     peek.innerHTML = items.join('') || `<span>${escapeHtml(this.activeEntry?.displayTitle || 'Election results')}</span>`;
   }
 
-  readPaneCollapsed() {
-    try { return localStorage.getItem('civgraph:test2:electionPaneCollapsed') === '1'; } catch { return false; }
+  /** The size this session left the pane at (setPaneSize). @returns {import('../src/election/panel-model.mjs').PaneSize} */
+  readPaneSize() {
+    try { return storedPaneSize(sessionStorage.getItem(PANE_SIZE_STORAGE_KEY)); } catch { return 'normal'; }
   }
 
   /** @param {ElectionEntry} entry */
@@ -4670,7 +4711,7 @@ export class Test2ElectionManager {
     const pane = document.getElementById('electionResultsPane');
     pane?.classList.remove('election-results-pane--open');
     if (pane) pane.innerHTML = '';
-    document.body.classList.remove('test2-election-open', 'test2-election-collapsed');
+    document.body.classList.remove('test2-election-open', 'test2-election-collapsed', 'test2-election-maximised');
     // The party strip keys the election, so it goes with it (legend.js updatePartyStrip).
     this.app.updatePartyStrip?.(null);
   }

@@ -192,6 +192,8 @@ export interface ElectionsView extends Pick<ElectionManager,
   | 'renderPanel'
   | 'restoreURLState'
   | 'setPaneCollapsed'
+  | 'setPaneSize'
+  | 'paneSize'
   | 'showFeatureResults'
   | 'unloadElection'
   | 'updateElectionTimeline'> {

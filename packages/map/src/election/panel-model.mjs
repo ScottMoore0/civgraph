@@ -28,6 +28,38 @@ export const OVERLAY_MODE = defineChoice('election overlay', ['circles', 'bars']
 export const LOCAL_MODE = defineChoice('election local level', ['dea', 'district', 'constituency']);
 
 /**
+ * How much of the map column the results pane takes (owner-approved 28 Nov 2026, map UI review
+ * item 3): its own height (`normal`, dragged or keyed by the resizer), folded to its header bar
+ * (`minimised`, the peek line of seats shows) or the whole column with the map hidden
+ * (`maximised`). Every move between the three is allowed; the buttons in the pane's header pick
+ * the next one (paneSizeAfter). Remembered for the browser tab's session.
+ */
+export const PANE_SIZE = defineChoice('election pane size', ['normal', 'minimised', 'maximised']);
+
+/** @typedef {'normal' | 'minimised' | 'maximised'} PaneSize */
+
+/**
+ * The size a header button moves the pane to: each button toggles its own size against normal,
+ * and from the other size goes straight to its own.
+ * @param {PaneSize} current
+ * @param {'maximise' | 'minimise'} button
+ * @returns {PaneSize}
+ */
+export function paneSizeAfter(current, button) {
+  const own = button === 'maximise' ? 'maximised' : 'minimised';
+  return PANE_SIZE.check(current === own ? 'normal' : own);
+}
+
+/**
+ * The size remembered for this session, read from storage: anything unknown is normal.
+ * @param {unknown} stored
+ * @returns {PaneSize}
+ */
+export function storedPaneSize(stored) {
+  return PANE_SIZE.has(stored) ? /** @type {PaneSize} */ (stored) : 'normal';
+}
+
+/**
  * The views the pane draws (MA-04). `results` is the one-seat first-past-the-post result's own
  * view; `counts` and `animation` need a constituency. Kept as a list, not a checked choice: a
  * view named in the address for a selected multi-seat result is kept as it is (normalizePanelView)
