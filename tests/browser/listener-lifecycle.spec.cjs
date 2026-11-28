@@ -11,6 +11,7 @@
  *   npx playwright test --config config/playwright.config.cjs tests/browser/listener-lifecycle.spec.cjs
  */
 const { test, expect } = require('./helpers/no-tile-network.cjs');
+const { emptyFlatGeobuf, fulfillBytes } = require('./helpers/layer-data-stand-ins.cjs');
 
 function countListeners() {
   const live = new Map([[document, new Set()], [window, new Set()]]);
@@ -78,24 +79,47 @@ test('Browse: going between its views and back adds no listener to document or w
   }
 });
 
+// Settled: the counts on document and window are the same for a second (five reads 250 ms apart).
+// The settle conditions below replaced fixed sleeps (28 Nov 2026), which under parallel load ended
+// before the app's start-up and lazily loaded code had bound their listeners.
+async function quiet(page) {
+  let last = '';
+  let same = 0;
+  await expect.poll(async () => {
+    const now = JSON.stringify(await live(page));
+    same = now === last ? same + 1 : 0;
+    last = now;
+    return same;
+  }, { timeout: 30000, intervals: [250] }).toBeGreaterThanOrEqual(4);
+}
+
 test('the map: opening maps and going back adds no listener, and dispose() takes the app listeners away', async ({ page }) => {
-  test.setTimeout(120000);
+  test.setTimeout(180000);
+  // A Details page reads its map's FlatGeobuf for the attribute table: a stand-in answers.
+  const fgb = emptyFlatGeobuf({ NAME: 'Stand-in' });
+  await page.route('https://data.civgraph.net/data/maps/**/*.fgb*', (route) => fulfillBytes(route, fgb));
   await page.goto('/maps/');
   await page.waitForFunction(() => window.__civgraphTest2?.metadataService?.layers?.length
-    && typeof window.uiController?.showCatalogueDetailView === 'function', null, { timeout: 60000 });
-  await page.waitForTimeout(1500);
-  const ids = await page.evaluate(() => window.__civgraphTest2.metadataService.layers.slice(0, 3).map((layer) => layer.id));
+    && typeof window.uiController?.showCatalogueDetailView === 'function'
+    && window.__civgraphTest2?.mapController?.map?.loaded?.(), null, { timeout: 60000 });
+  await quiet(page);
+  // Three maps' Details pages. Until 28 Nov 2026 this took the render layers' own ids (such as
+  // "...-vector"), which name no map, so no Details page opened and only the list was visited.
+  const ids = await page.evaluate(() => window.__civgraphTest2.metadataService.layers.slice(0, 3).map((layer) => layer.sourceMapId || layer.id));
+  const detail = page.locator('#catalogueDetailView');
   const visit = async () => {
     for (const id of ids) {
       await page.evaluate((mapId) => window.uiController.showCatalogueDetailView(mapId), id);
-      await page.waitForTimeout(300);
+      await expect(detail).toBeVisible();
       await page.evaluate(() => window.uiController.showCatalogueListView(true));
-      await page.waitForTimeout(300);
+      await expect(detail).toBeHidden();
     }
+    const here = page.url();
     await page.goBack();
-    await page.waitForTimeout(300);
+    await expect.poll(() => page.url()).not.toBe(here);
     await page.goForward();
-    await page.waitForTimeout(300);
+    await expect.poll(() => page.url()).toBe(here);
+    await quiet(page);
   };
   // Start-up finishes on the first visits: the map's load listeners go, and the catalogue's code,
   // loaded on demand, binds its own once. Visit until a visit changes nothing (a listener added

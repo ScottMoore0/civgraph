@@ -2,6 +2,7 @@
 // switches it on. C01-C23 are the capability checklist (CAPABILITIES.md): every capability of the
 // current pane, kept or deliberately replaced. N01-N07 cover what is new.
 const { test, expect } = require('../browser/helpers/no-tile-network.cjs');
+const { emptyFlatGeobuf, emptyPmtiles, fulfillBytes } = require('../browser/helpers/layer-data-stand-ins.cjs');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -1098,6 +1099,20 @@ test('N41 a row of dated editions counts its latest complete edition\'s features
 });
 
 test('N42 the Details page: its actions, and no Style, Data File or Keywords', async ({ page }) => {
+  // The layer's files come from stand-ins, not data.civgraph.net: the Details page read the whole
+  // 35 MB FlatGeobuf for its attribute table and Add read the PMTiles archive, and under parallel
+  // load the wait for the layer ran out (28 Nov 2026). What is tested is the page and that Add
+  // puts the map on, not the files.
+  const archive = emptyPmtiles();
+  const fgb = emptyFlatGeobuf({ COUNTY: 'Stand-in' });
+  await page.route('https://data.civgraph.net/data/maps/test/pmtiles/generated/counties-ireland-vector-test.pmtiles*', (r) => fulfillBytes(r, archive));
+  await page.route('https://data.civgraph.net/data/maps/baronies-parishes/Counties_Ireland.fgb*', (r) => fulfillBytes(r, fgb));
+  await page.route('https://data.civgraph.net/data/maps/labels/counties-ireland-vector.labels.geojson*', (r) => r.fulfill({ contentType: 'application/geo+json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' }));
+  // A stand-in's response has no server address; one from the network has.
+  const answered = [];
+  page.on('response', (response) => {
+    if (/^https:\/\/data\.civgraph\.net\/data\/maps\/.*(counties-ireland|Counties_Ireland)/.test(response.url())) answered.push(response.serverAddr().then((addr) => (addr ? response.url() : null), () => null));
+  });
   await open(page);
   await page.evaluate(() => window.uiController.showCatalogueDetailView('counties-ireland', true));
   const strip = page.locator('[data-cn-detail-actions]');
@@ -1120,6 +1135,8 @@ test('N42 the Details page: its actions, and no Style, Data File or Keywords', a
   await strip.locator('[data-cn-toggle]').click();
   await expect.poll(() => loaded(page)).toContain('counties-ireland');
   await expect(strip.locator('[data-cn-toggle]')).toHaveAttribute('aria-pressed', 'true');
+  expect(answered.length, 'the layer files were asked for').toBeGreaterThan(0);
+  expect((await Promise.all(answered)).filter(Boolean), 'the layer files came from the stand-ins').toEqual([]);
 });
 
 test('N43 load-order colours, the legend\'s names in the loaded-layers panel, and a colour of the reader\'s own', async ({ page }) => {
