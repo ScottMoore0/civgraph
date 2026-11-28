@@ -16,7 +16,7 @@
  */
 import { escapeHtml, html, raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../templates/shell.js';
-import { badges, citations, dataTable, facts, link, notice, partyChip } from '../templates/components/index.js';
+import { badges, citations, dataTable, facts, link, notice, partyChip, portrait } from '../templates/components/index.js';
 import colours from '@civgraph/registries/browser/colours.mjs';
 import { siteNumber } from '@civgraph/core/format.js';
 import { recordHtml, refWidget } from '../templates/proni/record-view.js';
@@ -32,6 +32,9 @@ import {
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
 const SAMPLE = colours.gallery.specimens;
+
+// The portrait specimen's picture: a grey silhouette, so the gallery loads nothing from the bucket.
+const PORTRAIT_SAMPLE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><circle cx="1.5" cy="1.4" r="0.7" fill-opacity="0.3"/><ellipse cx="1.5" cy="3.6" rx="1.3" ry="1.1" fill-opacity="0.3"/></svg>')}`;
 
 export const GALLERY_PATH = '/design-system/';
 export const ROBOTS = 'noindex, nofollow';
@@ -96,6 +99,14 @@ export const SPECIMENS = [
       { label: 'A printed source, p. 12', note: 'table 3' },
       { label: 'An online register', url: 'https://example.org/register', licence: 'OGL v3.0' },
     ])}</div>`,
+  },
+  {
+    // A sample photograph drawn inline (no request to the bucket), credited as a portrait is.
+    id: 'portrait', title: 'Portrait with credit line', stylesheet: 'portrait.css', templates: ['portrait'],
+    render: () => portrait({
+      src: PORTRAIT_SAMPLE, width: 330, height: 440, alt: 'Photo of a sample person', author: 'A photographer',
+      licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/Main_Page',
+    }),
   },
   {
     id: 'card', title: 'Cards and record header', stylesheet: 'card.css', templates: [],

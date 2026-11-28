@@ -8,11 +8,13 @@ import { foldSearchText, genderLabel, personRecordKey, siteNumber, slugify, year
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
-import { SITE } from '../pkg/config/src/config.js';
+import { PORTRAITS, SITE } from '../pkg/config/src/config.js';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
 import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
+import { portraitView } from '../pkg/core/src/portrait.mjs';
+import { portrait } from '../pkg/ui/src/templates/components/index.js';
 import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
 import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddress, parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
 import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
@@ -2712,9 +2714,15 @@ function renderHeaderPanel(type, item, pinnedRows = []) {
   const completeness = type === 'elections' && item['completenessNote']
     ? `<p class="browse-note browse-completeness-note" role="note">${escapeHtml(item['completenessNote'])}</p>`
     : '';
+  // A person's portrait, Civgraph's copy of a Wikimedia Commons file with its credit, beside the
+  // facts (scripts/lib/person-portraits.mjs says who has one).
+  const portraitShown = type === 'persons'
+    ? portraitView(item['portrait'], item['name'] || item['title'], { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page })
+    : null;
   return `
-    <section class="browse-detail__panel browse-reader-summary">
+    <section class="browse-detail__panel browse-reader-summary${portraitShown ? ' browse-reader-summary--portrait' : ''}">
       <div class="browse-detail__body">
+        ${portraitShown ? String(portrait(portraitShown, { className: 'browse-reader-summary__portrait' })) : ''}
         ${completeness}
         ${lede ? `<p class="browse-reader-summary__lede">${escapeHtml(lede)}</p>` : ''}
         ${renderDefinitionRows(primary, 'browse-reader-facts')}

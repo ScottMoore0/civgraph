@@ -29,6 +29,24 @@ export const SITE = /* @__PURE__ */ Object.freeze({
 });
 
 /**
+ * Portraits of persons (owner-approved 28 Nov 2026): the Wikimedia Commons image a person's
+ * Wikidata item names (P18), copied at Commons' standard thumbnail widths to the public bucket
+ * under `prefix` and served from dataOrigin with a credit line beside it, never hotlinked.
+ * scripts/ingest/wikipedia/fetch-person-portraits.mjs fetches them; the Browse person record
+ * carries the one it shows (scripts/lib/person-portraits.mjs).
+ *
+ * `showLiving` says whether a person with no death date is shown with a portrait: on (the owner,
+ * 28 Nov 2026). Turning it off needs a records rebuild (the records drop living persons'
+ * portraits) and the files under the prefix removed; turning it on, the fetch and a rebuild.
+ */
+export const PORTRAITS = /* @__PURE__ */ Object.freeze({
+  showLiving: true,
+  prefix: 'data/portraits',
+  /** Commons standard widths (the API rounds a request up to one): the person page and lists. */
+  widths: /* @__PURE__ */ Object.freeze({ page: 330, list: 120 }),
+});
+
+/**
  * The public API. `/_api/*` is the original, unversioned surface and stays an alias for good;
  * `/api/v1/*` is the versioned one (functions/api/v1/[[path]].js), which delegates to the same
  * handlers. A breaking change to a contract makes a v2; v1 keeps answering.

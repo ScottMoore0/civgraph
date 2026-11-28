@@ -561,6 +561,18 @@ export interface PersonsRecordAnswer {
       source?: string;
       [key: string]: unknown;
     }[];
+    portrait?: {
+      file: string;
+      width: number;
+      height: number;
+      listWidth?: number;
+      listHeight?: number;
+      author?: string;
+      licence: string;
+      licenceUrl?: string;
+      source: string;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   record: {
@@ -599,6 +611,18 @@ export interface PersonsRecordAnswer {
       source?: string;
       [key: string]: unknown;
     }[];
+    portrait?: {
+      file: string;
+      width: number;
+      height: number;
+      listWidth?: number;
+      listHeight?: number;
+      author?: string;
+      licence: string;
+      licenceUrl?: string;
+      source: string;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   [key: string]: unknown;
@@ -642,6 +666,18 @@ export interface PersonsListAnswer {
       source?: string;
       [key: string]: unknown;
     }[];
+    portrait?: {
+      file: string;
+      width: number;
+      height: number;
+      listWidth?: number;
+      listHeight?: number;
+      author?: string;
+      licence: string;
+      licenceUrl?: string;
+      source: string;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   }[];
   total: number;

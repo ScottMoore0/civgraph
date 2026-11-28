@@ -36,6 +36,7 @@ const SERVED = [
   'pkg/core/src/html.js',
   'pkg/core/src/life-dates.mjs',
   'pkg/core/src/link-health.mjs',
+  'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
   'pkg/core/src/unopposed.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',

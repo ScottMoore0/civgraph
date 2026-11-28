@@ -16,6 +16,8 @@ import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_
 import { referenceOffices, referenceRelatives } from '../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../lib/wikidata-persons.mjs';
 import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../lib/person-gender.mjs';
+import { recordPortrait } from '../lib/person-portraits.mjs';
+import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../lib/person-address-ledger.mjs';
 import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
@@ -2719,6 +2721,12 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   let withOffices = 0;
   let withRelatives = 0;
   let withNotes = 0;
+  // Portraits from Wikimedia Commons (data/portraits/person-portraits.json, fetched by
+  // scripts/ingest/wikipedia/fetch-person-portraits.mjs): the stored copy and its credit, for a
+  // person whose item is still the record's; a living person's only while PORTRAITS.showLiving.
+  const portraitsDoc = readJson('data/portraits/person-portraits.json', { persons: {} });
+  const portraitOptions = { showLiving: PORTRAITS.showLiving, pageWidth: PORTRAITS.widths.page, listWidth: PORTRAITS.widths.list };
+  let withPortrait = 0;
   // The references Wikidata gives for those dates (scripts/ingest/facts/fetch-wikidata-life-references.mjs, data/facts/: not a person-registry input):
   // a date is cited to the work Wikidata names ("Dictionary of Irish Biography (via Wikidata)"), or
   // said to be imported from Wikipedia, or to have no reference (owner, 28 Nov 2026).
@@ -2957,12 +2965,15 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(notes.length ? { notes } : {}),
       ...gender,
     };
-    return [detail.slug, detail];
+    const portrait = recordPortrait(portraitsDoc.persons?.[String(person.id)], detail, portraitOptions);
+    if (portrait) withPortrait += 1;
+    return [detail.slug, portrait ? { ...detail, portrait } : detail];
   }));
   console.log(`- persons: ${withOfficial} record(s) link to an official or Wikidata record of the person`
     + ` (${withCrosswalkQid} through the Wikidata crosswalk)`);
   console.log(`- persons: ${withOffices} record(s) list offices and ${withRelatives} list relatives from a reference work`);
   console.log(`- persons: ${withNotes} record(s) carry a note of their own (identity or dates)`);
+  console.log(`- persons: ${withPortrait} record(s) carry a portrait${PORTRAITS.showLiving ? '' : ' (living persons not shown: PORTRAITS.showLiving is off)'}`);
   console.log(`- persons: Wikidata dates cited: ${lifeCitationCounts.works} to a work or URL Wikidata names, ${lifeCitationCounts.imported} imported from a Wikimedia project only, ${lifeCitationCounts.unreferenced} with no reference, ${lifeCitationCounts.plain} with no statement on file`);
   const withGender = Object.values(details).filter((d) => d.gender).length;
   console.log(`- persons: gender on ${withGender} record(s) (by source: ${Object.entries(genderBySource).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}); `

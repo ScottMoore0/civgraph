@@ -535,6 +535,7 @@ export interface EntityDetail {
   firstPrefs?: unknown;
   relatedElectionCount?: unknown;
   officialProfiles?: Array<{ url: string; source?: string; label?: string }>;
+  portrait?: import('../../core/src/portrait.mjs').RecordPortrait | null;
   constituencyGroups?: EntityConstituencyGroup[];
   headlineCards?: Array<{ label: string; value: unknown; subtext?: string }>;
   metrics?: {
