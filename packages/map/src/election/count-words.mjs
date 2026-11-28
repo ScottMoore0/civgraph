@@ -10,7 +10,8 @@
  *     were filled is "Not elected".
  * Pure; every pattern is a line of data/i18n/strings/app.txt.
  */
-import { countWordFor } from '../../../registries/src/browser/election-type-names.mjs';
+import { countWordFor, nonTransferableNoteFor, paperValueFor } from '../../../registries/src/browser/election-type-names.mjs';
+import { ordinalKey } from '../../../core/src/stv-stages.mjs';
 
 /** @typedef {'stage' | 'count'} CountWord */
 
@@ -19,11 +20,76 @@ export const COUNT_WORDS_TEXT = Object.freeze({
   count: Object.freeze({ word: 'Count', column: 'Count {count}', electedBadge: 'Elected Count {count}', excludedBadge: 'Excluded Count {count}/{total}' }),
   exclusion: 'Exclusion of {names}',
   surplus: "Transfer of {name}'s surplus",
-  surpluses: 'Transfer of the surpluses of {names}',
-  mixed: "Transfer of {name}'s surplus; exclusion of {others}",
-  mixedSurpluses: 'Transfer of the surpluses of {names}; exclusion of {others}',
+  // One operation a header: what a source merged into one column says so (owner, 28 Nov 2026).
+  surpluses: 'Transfer of the surpluses of {names} (combined in the source)',
+  mixed: "Transfer of {name}'s surplus and exclusion of {others} (combined in the source)",
+  mixedSurpluses: 'Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)',
   notElected: 'Not elected',
+  // What the non-transferable row counts, by system (the registry's nonTransferableNotes).
+  ntNotes: Object.freeze({
+    ni: 'Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.',
+    irish: 'Non-transferable papers not effective: papers with no further preference for a candidate still in the count.',
+    'seanad-panels': 'Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.',
+  }),
+  // The order of election, one pattern an ordinal ending.
+  order: Object.freeze({ st: '{n}st elected', nd: '{n}nd elected', rd: '{n}rd elected', th: '{n}th elected' }),
+  orderDerived: 'order derived from the count',
+  showValues: 'Show values ({n} per vote)',
 });
+
+/**
+ * "1st elected", "2nd elected" ...; '' for no order.
+ * @param {number | null | undefined} order
+ */
+export function electedOrderText(order) {
+  return order ? fill(COUNT_WORDS_TEXT.order[ordinalKey(order)], { n: order }) : '';
+}
+
+/**
+ * The note on a contest's non-transferable row, or ''.
+ * @param {{ bodySlug?: unknown, key?: unknown } | null | undefined} election @param {{ votingSystem?: unknown } | null | undefined} result
+ */
+export function nonTransferableNote(election, result) {
+  const slug = election?.bodySlug || String(election?.key || '').split('__')[0];
+  const note = nonTransferableNoteFor({ bodySlug: slug, votingSystem: result?.votingSystem || /** @type {{ votingSystem?: unknown }} */ (election || {}).votingSystem });
+  return note ? COUNT_WORDS_TEXT.ntNotes[/** @type {keyof typeof COUNT_WORDS_TEXT.ntNotes} */ (note)] || '' : '';
+}
+
+/**
+ * The value one ballot paper carries in a contest's printed figures (the Seanad panels: 1,000).
+ * @param {{ bodySlug?: unknown, key?: unknown } | null | undefined} election @param {{ votingSystem?: unknown } | null | undefined} result
+ */
+export function paperValueOfResult(election, result) {
+  const slug = election?.bodySlug || String(election?.key || '').split('__')[0];
+  return paperValueFor({ bodySlug: slug, votingSystem: result?.votingSystem || /** @type {{ votingSystem?: unknown }} */ (election || {}).votingSystem });
+}
+
+/**
+ * A contest's count figures as votes: each figure the printed value divides by `value` (the
+ * quota, valid poll, totals, transfers, first preferences and non-transferable rows; the
+ * electorate and the poll of members are people, not values). The input is not changed.
+ * @template {object} R
+ * @template {object} C
+ * @param {R} result @param {C[]} candidates @param {number} value
+ * @returns {{ result: R, candidates: C[] }}
+ */
+export function countFiguresAsVotes(result, candidates, value) {
+  if (!(value > 1)) return { result, candidates };
+  /** @param {unknown} v */
+  const d = (v) => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? v : Number(v) / value);
+  /** @param {Record<string, unknown>} k */
+  const row = (k) => ({ ...k, total: d(k['total']), transfers: d(k['transfers']), firstPrefs: d(k['firstPrefs']) });
+  /** @param {unknown} list */
+  const rows = (list) => (Array.isArray(list) ? list.map((k) => row(/** @type {Record<string, unknown>} */ (k))) : list);
+  const r = /** @type {Record<string, unknown>} */ (result);
+  return {
+    result: /** @type {R} */ ({ ...r, quota: d(r['quota']), validPoll: d(r['validPoll']), totalVotes: d(r['totalVotes']), nonTransferable: rows(r['nonTransferable']) }),
+    candidates: candidates.map((candidate) => {
+      const c = /** @type {Record<string, unknown>} */ (candidate);
+      return /** @type {C} */ ({ ...c, firstPrefs: d(c['firstPrefs']), votes: d(c['votes']), finalVotes: d(c['finalVotes']), counts: rows(c['counts']) });
+    }),
+  };
+}
 
 /** @param {string} pattern @param {Record<string, string | number>} values */
 const fill = (pattern, values) => pattern.replace(/\{(\w+)\}/g, (all, k) => (values[k] === undefined ? all : String(values[k])));

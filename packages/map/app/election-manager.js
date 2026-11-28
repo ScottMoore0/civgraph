@@ -41,8 +41,8 @@ import { partyAbbreviation, partyFullName, partyLabelHtml } from '../../core/src
 import { initPrintedLabels, printedLabelsToggleHtml, printedLabelText } from '../src/printed-labels.mjs';
 import { buildTrendChartModel, mountTrendChart } from '../src/election-trend-chart.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
-import { COUNT_WORDS_TEXT, countWordOfElection, statusText, transferOutLabel } from '../src/election/count-words.mjs';
-import { contestStages } from '../../core/src/stv-stages.mjs';
+import { COUNT_WORDS_TEXT, countFiguresAsVotes, countWordOfElection, electedOrderText, nonTransferableNote, paperValueOfResult, statusText, transferOutLabel } from '../src/election/count-words.mjs';
+import { contestStages, electionOrder } from '../../core/src/stv-stages.mjs';
 import {
   colourForMode as paletteColourForMode,
   knownPartyColour as paletteKnownPartyColour,
@@ -334,6 +334,8 @@ export class Test2ElectionManager {
     this.activeGeographyModeId = null;
     // The count table's detailed view (a flag: countDetailedView reads and sets it).
     this.countDetail = createFlag('election count detail');
+    // The Seanad panels' count figures as printed (1,000 a paper) rather than as votes (owner, 28 Nov 2026).
+    this.paperValues = createFlag('election count paper values');
     // The year of pre-1973 Northern Ireland council elections open, if any (grouped-year-methods.js makes it).
     /** @type {NiLocalGroupedView | undefined} */
     this.niLocal;
@@ -1360,6 +1362,10 @@ export class Test2ElectionManager {
         this.renderElectionOverlay().catch((error) => console.warn('[test2 elections] Overlay refresh failed', error));
         this.app.updateURLState();
       });
+    });
+    pane.querySelector('[data-election-paper-values]')?.addEventListener('change', (event) => {
+      this.paperValues.set(/** @type {HTMLInputElement} */ (event.target).checked);
+      this.renderPanel(selectedResult, 'counts');
     });
     pane.querySelector('#test2ElectionCountDetail')?.addEventListener('click', () => {
       this.countDetailedView = !this.countDetailedView;
@@ -3940,6 +3946,14 @@ export class Test2ElectionManager {
    * @param {StvCandidate[]} candidates
    */
   renderCountTable(result, candidates) {
+    // The Seanad panels value each paper at 1,000: shown as votes unless the reader asks for the values.
+    const election = /** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {});
+    const paperValue = paperValueOfResult(election, /** @type {{ votingSystem?: unknown }} */ (result));
+    const valuesSwitch = paperValue > 1
+      ? `<label class="election-values-switch"><input type="checkbox" data-election-paper-values${this.paperValues.on ? ' checked' : ''}> ${escapeHtml(COUNT_WORDS_TEXT.showValues.replace('{n}', formatNumber(paperValue)))}</label>`
+      : '';
+    if (paperValue > 1 && !this.paperValues.on) ({ result, candidates } = countFiguresAsVotes(result, candidates, paperValue));
+    const ntNote = nonTransferableNote(election, /** @type {{ votingSystem?: unknown }} */ (result));
     const sourceCountNumbers = result.countNumbers?.length
       ? result.countNumbers
       // The count numbers the candidates' rows carry.
@@ -3979,6 +3993,15 @@ export class Test2ElectionManager {
     const stagesOf = new Map(stvResult
       ? contestStages(candidates, { quota: result.quota ?? result.countInfo?.['Quota'] ?? null, lastStage: Number(rawCountNumbers[rawCountNumbers.length - 1]) || null }).map((stage, i) => [candidates[i], stage])
       : []);
+    // The order of election (owner, 28 Nov 2026): the records' where they carry one, else derived
+    // from the count where unambiguous (core electionOrder), and then said to be derived.
+    const derivedOrders = stvResult && !candidates.some((c) => c['electedOrder'])
+      ? electionOrder(candidates.map((c) => ({ elected: c['elected'], electedAt: stagesOf.get(c)?.electedAt ?? null, counts: (c.counts || []).map((k) => ({ count: Number(k['count']), total: finiteNumber(k['total']), transfers: finiteNumber(k['transfers']) })) })), { quota: result.quota ?? null })
+      : [];
+    /** @type {Map<unknown, { order: number | null, derived: boolean }>} */
+    const orderOf = new Map(candidates.map((c, i) => [c, c['electedOrder']
+      ? { order: Number(c['electedOrder']), derived: c['electedOrderBasis'] === 'derived' }
+      : { order: derivedOrders[i]?.order ?? null, derived: true }]));
     /** @param {unknown} rawCount */
     const displayCountForRaw = (rawCount) => {
       const raw = Number(rawCount) || 1;
@@ -4036,6 +4059,7 @@ export class Test2ElectionManager {
     `;
     return `
       ${this.printedLabelsToggle()}
+      ${valuesSwitch}
       <div class="election-count-wrapper election-count-wrapper--pane-sticky" tabindex="0" role="region" aria-label="Count by count">
         <table class="election-count-table election-results-table--fixed${this.isLocalGovernmentElection() ? ' election-results-table--local' : ' election-results-table--nonlocal'}">
           <thead>
@@ -4070,8 +4094,10 @@ export class Test2ElectionManager {
               const firstPrefPct = validPoll > 0 ? firstPrefs / validPoll * 100 : null;
               const terminalCount = candidate.electedAt || candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1];
               const stage = stagesOf.get(candidate);
+              const place = orderOf.get(candidate);
+              const placeHtml = place?.order ? `<br><span class="election-elected-order"${place.derived ? ` title="${escapeHtml(COUNT_WORDS_TEXT.orderDerived)}"` : ''}>${escapeHtml(electedOrderText(place.order))}</span>` : '';
               const statusCount = stage
-                ? escapeHtml(statusText(stage, Boolean(candidate['elected']), { word: countWord, total: totalCountCount, display: displayCountForRaw }))
+                ? `${escapeHtml(statusText(stage, Boolean(candidate['elected']), { word: countWord, total: totalCountCount, display: displayCountForRaw }))}${placeHtml}`
                 : candidate['elected']
                 ? `Elected<br>${escapeHtml(words.word)} ${displayCountForRaw(candidate.electedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
                 : candidate['excluded']
@@ -4116,7 +4142,7 @@ export class Test2ElectionManager {
               <tr class="election-table-summary-row">
                 <td class="election-rank-col">-</td>
                 <td></td>
-                <td><strong>Non-<br>transferable</strong></td>
+                <td><strong>${ntNote ? `<span class="election-nt-tip" tabindex="0" data-tip="${escapeHtml(ntNote)}" aria-label="${escapeHtml(`Non-transferable: ${ntNote}`)}">Non-<br>transferable</span>` : 'Non-<br>transferable'}</strong></td>
                 <td>-</td>
                 <td class="election-col-printed"></td>
                 <td>-</td>

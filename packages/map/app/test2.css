@@ -4574,3 +4574,11 @@ body.test2-election-collapsed .election-pane__peek {
   min-width: 0;
   text-align: right;
 }
+
+/* The By Count table's non-transferable note on hover and focus, the order of election, and the
+   Seanad panels' values switch (owner, 28 Nov 2026). */
+.election-nt-tip { position: relative; cursor: help; text-decoration: underline dotted; text-underline-offset: 2px; }
+.election-nt-tip:hover::after,
+.election-nt-tip:focus-visible::after { content: attr(data-tip); position: absolute; inset-inline-start: 0; top: 100%; z-index: 5; width: max-content; max-width: 16rem; margin-top: var(--space-1); padding: var(--space-2); background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-weight: var(--weight-normal); white-space: normal; text-align: start; }
+.election-elected-order { color: var(--text-muted); font-size: var(--text-xs); }
+.election-values-switch { display: inline-flex; gap: var(--space-2); align-items: center; margin-block: var(--space-2); }
