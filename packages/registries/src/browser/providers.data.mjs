@@ -641,5 +641,11 @@ export default {
     "XrysD"
    ]
   ]
+ ],
+ "people": [
+  "paddy-matthews",
+  "phelim-birch",
+  "scott-moore",
+  "xrysd"
  ]
 };

@@ -33,9 +33,9 @@ export function checkProviders(registry) {
 /**
  * The browser's slice: [id, full name, short name, the provider strings it stands for] for every
  * entry, in the registry's order, followed by its jurisdiction and the name the filter lists beside
- * it ('' for none) when it has either.
+ * it ('' for none) when it has either; and the ids of the entries that are people.
  * @param {ProvidersRegistry} registry
- * @returns {{ providers: Array<[string, string, string, string[]] | [string, string, string, string[], string, string]> }}
+ * @returns {{ providers: Array<[string, string, string, string[]] | [string, string, string, string[], string, string]>, people: string[] }}
  */
 export function browserProviders(registry) {
   return {
@@ -44,5 +44,6 @@ export function browserProviders(registry) {
       const entry = [p.id, p.full, p.short, [p.name, ...(p.aliases || [])]];
       return p.jurisdiction || p.filterName ? [...entry, p.jurisdiction || '', p.filterName || ''] : entry;
     }),
+    people: registry.providers.filter((p) => p.person).map((p) => p.id),
   };
 }

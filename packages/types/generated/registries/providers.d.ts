@@ -27,5 +27,7 @@ export interface ProvidersRegistry {
     jurisdiction?: "NI" | "IE";
     /** The name the filter's list shows beside the jurisdiction chip, where the full name states the jurisdiction again. */
     filterName?: string;
+    /** A named person (an individual contributor in the attribution registry), not a body: a collapsed catalogue row keeps the people its maps were derived from in its credit line. */
+    person?: true;
   }>;
 }
