@@ -1,8 +1,8 @@
-// Every browser spec takes `test` and `expect` from tests/browser/helpers/no-tile-network.cjs, which
+// Every browser spec takes `test` and `expect` from no-tile-network.cjs, which
 // answers the base map's tile hosts with a blank tile and fails a test on any tile request that
 // reaches a real server (28 Nov 2026: about 36 of the 51 specs fetched tile.openstreetmap.org).
 //
-//   node --test tests/unit/browser-specs-no-tile-network.test.mjs
+//   node --test browser-specs-no-tile-network.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -23,7 +23,7 @@ test('the browser suites have specs', () => {
 
 test('no spec imports @playwright/test directly', () => {
   const direct = specs.filter((rel) => /require\(\s*['"]@playwright\/test['"]\s*\)|from\s+['"]@playwright\/test['"]/.test(readFileSync(path.join(ROOT, rel), 'utf8')));
-  assert.deepEqual(direct, [], 'take test and expect from tests/browser/helpers/no-tile-network.cjs');
+  assert.deepEqual(direct, [], 'take test and expect from the no-tile-network helper');
 });
 
 test('every spec takes test from the shared helper', () => {

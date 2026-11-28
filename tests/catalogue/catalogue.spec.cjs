@@ -8,9 +8,9 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..', '..');
 
-// The base map's tile servers are never asked (tests/browser/helpers/no-tile-network.cjs answers
+// The base map's tile servers are never asked (no-tile-network.cjs answers
 // them with a blank tile and blocks the service worker, which would fetch tiles out of the routes'
-// reach): these tests are about the catalogue, not the base map (tests/browser/basemap.spec.cjs).
+// reach): these tests are about the catalogue, not the base map (basemap.spec.cjs).
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/catalogue.json'), 'utf8'));
 const books = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/database/books.json'), 'utf8')).books || [];
 const LGD = 'local-government-local-government-districts';

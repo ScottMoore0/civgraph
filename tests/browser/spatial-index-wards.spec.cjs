@@ -4,7 +4,7 @@
  * and a link to one could not frame it. scripts/build/build-spatial-index.mjs now writes one entry
  * per ward, with its WARD93_ID and a council qualifier on a shared name.
  *
- *   npx playwright test --config config/playwright.config.cjs tests/browser/spatial-index-wards.spec.cjs
+ *   npx playwright test --config config/playwright.config.cjs <this file>
  */
 const fs = require('node:fs');
 const path = require('node:path');

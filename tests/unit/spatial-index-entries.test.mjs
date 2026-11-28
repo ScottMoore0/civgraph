@@ -3,7 +3,7 @@
 // 28 Nov 2026, Wards 1993 listed 568 entries for 582 wards, the lost May 2026 tool having kept one
 // entry per name.
 //
-//   node --test tests/unit/spatial-index-entries.test.mjs
+//   node --test spatial-index-entries.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
