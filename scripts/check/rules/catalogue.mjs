@@ -58,7 +58,7 @@ import { seriesRedirectProblems } from '@civgraph/map/catalogue/route-state.mjs'
  *   elections: import('../../build/catalogue/build-catalogue.mjs').ElectionOut[], redirects?: Record<string, string>
  * }} BuiltCatalogue
  */
-/** @typedef {{ text?: unknown, links?: ({ label?: unknown, url?: string } | null)[] } | null} Description */
+/** @typedef {{ text?: unknown, links?: ({ label?: unknown, url?: string } | null)[], by?: unknown } | null} Description */
 /** The record fields the quality rule reads. @typedef {{ references?: unknown[], sourceDownloads?: unknown[], source?: unknown, downloads?: object, isGroup?: unknown, variants?: { id: string }[], files?: unknown, tileUrl?: unknown, origin?: string, placeholder?: unknown }} QualityFields */
 
 const ROOT = process.cwd();
@@ -242,6 +242,7 @@ if (existsSync(peoplePath)) {
   const checkOne = (/** @type {string} */ where, /** @type {Description | undefined} */ d) => {
     if (!Array.isArray(d?.text) || !d.text.length || !d.text.every((p) => typeof p === 'string' && p.trim())) fail(`descriptions: ${where} has no text`);
     for (const l of d?.links || []) if (!l?.label || !/^https?:\/\//.test(l.url || '')) fail(`descriptions: ${where} has a link without a label or an http(s) address`);
+    if (d?.by !== undefined && (typeof d.by !== 'string' || !d.by.trim())) fail(`descriptions: ${where} has an empty or non-text author (by)`);
   };
   for (const [id, d] of Object.entries(desc.rows || {})) { if (!seriesIds.has(id)) fail(`descriptions: row ${id} is not a catalogue series`); checkOne(`row ${id}`, d); }
   for (const [key, d] of Object.entries(desc.elections || {})) { if (!electionKeys.has(key)) fail(`descriptions: election ${key} does not exist`); checkOne(`election ${key}`, d); }

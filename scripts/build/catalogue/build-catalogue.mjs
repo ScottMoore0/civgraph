@@ -146,11 +146,18 @@ const descriptions = read('data/catalogue/descriptions.json');
 const descriptionAuthor = typeof descriptions.author === 'string' ? descriptions.author.trim() : '';
 /**
  * A description with its author, credited under it wherever it is shown: "Description: Phelim
- * Birch" (citations review P07, owner-approved 24 Nov 2026).
+ * Birch" (citations review P07, owner-approved 24 Nov 2026). A description's own `by` names its
+ * author where it is not the file's: the Northern Ireland rows were written by Scott Moore (Phelim
+ * Birch's comment 62 on his document; owner, 28 Nov 2026).
  * @param {unknown} about
  * @returns {unknown}
  */
-const describedBy = (about) => (descriptionAuthor && about && typeof about === 'object' ? { ...about, by: descriptionAuthor } : about);
+const describedBy = (about) => {
+  if (!about || typeof about !== 'object') return about;
+  const own = /** @type {{ by?: unknown }} */ (about).by;
+  const by = (typeof own === 'string' && own.trim()) || descriptionAuthor;
+  return by ? { ...about, by } : about;
+};
 // Maps kept out of the pane on purpose, each with its reason; their parts may be placed instead.
 const hiddenIds = new Set((source.hidden || []).map((h) => h.id));
 /** @type {{ records: Map<string, MapRecord>, parts: Map<string, PartLink[]> }} */
