@@ -10,7 +10,14 @@ const { test, expect } = require('@playwright/test');
 // a long, narrow list or table into side-by-side blocks (packages/ui/src/columns.mjs, cg-columns).
 //
 // Heights measured on 28 Nov 2026 before the redesign, at 1440x900 (pane 564px) and 375x812:
-// Sorca Clarke 1,055px / 1,155px, Fidelma Bennett 747 / 784, Gerry Adams 2,328 / 2,470.
+// Sorca Clarke 1,055px / 1,155px, Fidelma Bennett 747 / 784, Gerry Adams 2,328 / 2,470,
+// Sinn Féin 11,776 / 11,940, Belfast West 5,743 / 5,852.
+//
+// Follow-up the same day: the history fits a 564px pane without scrolling sideways (Contest and
+// Win became the Result's title and screen-reader text, a person's several parties are named in
+// the Constituency cell, the votes column is "Votes · %"); a person's summary is in the heading's
+// card, their latest party a link there; a party's and an area's cards keep the key figures
+// (the rest stay in the row for a screen reader) and the party's candidates are cards too.
 
 const PERSON = (slug) => `/maps/#page=person:${slug}`;
 const HISTORY = '[data-entity-table-id="catalogue-candidate-history-table"]';
@@ -40,15 +47,16 @@ test.describe('person page, desktop', () => {
     const view = page.locator('#catalogueDetailView');
     const card = view.locator('.catalogue-detail__card');
     await expect(card.locator('#catalogueDetailHeading')).toHaveText('Sorca Clarke');
-    await expect(card.locator('.catalogue-detail__date')).toContainText('Sinn Féin');
+    await expect(card.locator('.catalogue-detail__date a[data-election-entity-detail-kind="party"]')).toHaveText('Sinn Féin');
     // The four figures, one line, in the heading; no big cards.
     await expect(card.locator('.catalogue-detail__figures dt')).toHaveText(['Contests', 'Won', 'Votes (1st pref.)', 'Constituencies']);
     const figureTops = await card.locator('.catalogue-detail__figure').evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
     expect(new Set(figureTops).size).toBe(1);
     await expect(view.locator('.catalogue-detail__metric-card')).toHaveCount(0);
-    // Party, Constituencies and Official records as a two-column list.
-    await expect(view.locator('.catalogue-detail__summary .catalogue-detail__facts > dt')).toHaveText(['Party', 'Constituencies', 'Official records']);
-    expect(await view.locator('.catalogue-detail__summary .catalogue-detail__facts').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
+    // Constituencies and Official records as a two-column list in the card (one party: the
+    // heading's link says it, so no Party row).
+    await expect(card.locator('.catalogue-detail__facts > dt')).toHaveText(['Constituencies', 'Official records']);
+    expect(await card.locator('.catalogue-detail__facts').evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(2);
     // The ids in a small footer, folded.
     const footer = view.locator('.catalogue-detail__footer');
     await expect(footer.locator('details > summary')).toHaveText('Technical details');
@@ -58,9 +66,10 @@ test.describe('person page, desktop', () => {
 
     // The history: votes and share in one column, dates as shown, shorter names with the full one as title.
     const labels = await history.locator('thead th .election-th-label').allTextContents();
-    expect(labels).toContain('Votes · share');
-    expect(labels).not.toContain('Share');
-    expect(labels).not.toContain('Party'); // one party all along: the heading says it
+    expect(labels).toEqual(['Date', 'Election', 'Constituency', 'Result', 'Votes · %']);
+    // Contest and Win are the result's title, and read to a screen reader.
+    await expect(history.locator('tbody td[data-col="status"] > span[title]').first()).toHaveAttribute('title', '1st contest (1st Local)');
+    await expect(history.locator('tbody td[data-col="status"] .visually-hidden').nth(1)).toHaveText(': 2nd contest (2nd Local), 1st win (1st Local)');
     const votes = await history.locator('tbody td[data-col="firstPref"]').allTextContents();
     for (const text of votes) expect(text.trim()).toMatch(/^[\d,]+ · \d+\.\d%$/);
     for (const text of await history.locator('tbody td[data-col="date"]').allTextContents()) expect(text.trim()).toMatch(/^\d{2} [A-Z][a-z]{2,3} \d{4}$/);
@@ -75,13 +84,29 @@ test.describe('person page, desktop', () => {
     expect(await pageHeight(page)).toBeLessThan(720);
   });
 
+  test('the history fits the pane without scrolling sideways, several parties and all', async ({ page }) => {
+    test.setTimeout(180000);
+    for (const slug of ['sorca-clarke-103707', 'gerry-adams-27771', 'ian-paisley-48601', 'eamon-de-valera-112666']) {
+      const history = await openPerson(page, slug);
+      const sizes = await history.evaluate((table) => {
+        const wrap = /** @type {HTMLElement} */ (table.closest('.catalogue-detail__table-wrap'));
+        return { over: wrap.scrollWidth - wrap.clientWidth, width: wrap.clientWidth };
+      });
+      expect(sizes.width, slug).toBeLessThan(600);
+      expect(sizes.over, slug).toBeLessThanOrEqual(1);
+    }
+    // Ian Paisley stood for more than one party: each row names its party beside the place.
+    const paisley = page.locator(HISTORY);
+    await expect(paisley.locator('tbody td[data-col="constituency"] a[data-election-entity-detail-kind="party"]').first()).toBeVisible();
+  });
+
   test('a long career is less than half its old height, and the menus still sort', async ({ page }) => {
     test.setTimeout(120000);
     const history = await openPerson(page, 'gerry-adams-27771');
     expect(await history.locator('tbody tr').count()).toBe(15);
     // 2,328px before.
-    expect(await pageHeight(page)).toBeLessThan(1200);
-    await history.locator('thead th', { hasText: 'Votes · share' }).locator('[data-table-filter-sort-btn]').click();
+    expect(await pageHeight(page)).toBeLessThan(1000);
+    await history.locator('thead th', { hasText: 'Votes · %' }).locator('[data-table-filter-sort-btn]').click();
     await page.locator('.election-filter-menu [data-action="sort-desc"]').click();
     const shown = (await history.locator('tbody td[data-col="firstPref"]').allTextContents())
       .map((text) => Number(text.split('·')[0].replace(/[^\d]/g, '')) || -1);
@@ -98,7 +123,7 @@ test.describe('person page, desktop', () => {
     await expect(view.locator('#catalogueDetailHeading')).toHaveText('Sinn Féin');
     expect(await view.locator('.catalogue-detail__card .catalogue-detail__figure').count()).toBeGreaterThan(1);
     await expect(view.locator('.catalogue-detail__metric-card')).toHaveCount(0);
-    expect(await history.locator('thead th .election-th-label').allTextContents()).toContain('Votes · share');
+    expect(await history.locator('thead th .election-th-label').allTextContents()).toContain('Votes · %');
     for (const text of (await history.locator('tbody td[data-col="electionDisplayName"] a').allTextContents()).slice(0, 20)) expect(text.trim()).not.toMatch(/^\d{4} /);
     await expect(page.locator('[data-entity-table-id="catalogue-party-candidates-table"] tbody tr').first()).toBeVisible({ timeout: 60000 });
   });
@@ -115,7 +140,7 @@ for (const theme of ['light', 'dark']) {
       const rows = history.locator('tbody tr');
       expect(await rows.first().evaluate((el) => getComputedStyle(el).display)).toBe('flex');
       const heights = await rows.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
-      for (const height of heights) expect(height).toBeLessThan(100);
+      for (const height of heights) expect(height).toBeLessThan(70);
       // Nothing runs off the side.
       const overflow = await history.evaluate((table) => {
         const wrap = /** @type {HTMLElement} */ (table.closest('.catalogue-detail__table-wrap'));
@@ -137,7 +162,33 @@ for (const theme of ['light', 'dark']) {
       await page.locator('.election-filter-menu [data-action="sort-desc"]').click();
       await expect(rows.first().locator('td[data-col="date"]')).toHaveText('26 Feb 2016');
       // 2,470px before.
-      expect(await pageHeight(page)).toBeLessThan(1900);
+      expect(await pageHeight(page)).toBeLessThan(1400);
+    });
+
+    test(`a party's and an area's cards keep the key figures (${theme})`, async ({ page }) => {
+      test.setTimeout(180000);
+      await page.addInitScript((value) => { try { localStorage.setItem('theme', value); } catch { /* private window */ } }, theme);
+      await page.goto('/maps/#page=party:sinn-fein');
+      const party = page.locator('[data-entity-table-id="catalogue-party-history-table"]');
+      await party.locator('tbody tr').first().waitFor({ timeout: 60000 }).catch(() => {});
+      test.skip((await party.locator('tbody tr').count()) < 2, 'needs the records build for the party page');
+      const candidates = page.locator('[data-entity-table-id="catalogue-party-candidates-table"] tbody tr');
+      await candidates.first().waitFor({ timeout: 60000 });
+      const card = party.locator('tbody tr').first();
+      for (const col of ['date', 'electionType', 'electionDisplayName', 'firstPrefs', 'elected']) expect(await card.locator(`td[data-col="${col}"]`).evaluate((el) => el.getBoundingClientRect().width > 2), col).toBe(true);
+      // The rest stay in the row, out of sight.
+      expect(await card.locator('td[data-col="stood"]').evaluate((el) => el.getBoundingClientRect().width)).toBeLessThanOrEqual(1);
+      for (const height of await party.locator('tbody tr').evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))) expect(height).toBeLessThan(70);
+      expect(await candidates.first().evaluate((el) => getComputedStyle(el).display)).toBe('flex');
+      // 11,940px before.
+      expect(await pageHeight(page)).toBeLessThan(8000);
+
+      await page.goto('/maps/#page=constituency:Belfast%20West');
+      const area = page.locator('[data-entity-table-id="catalogue-constituency-history-table"]');
+      await area.locator('tbody tr').first().waitFor({ timeout: 60000 });
+      expect(await area.locator('tbody tr').first().evaluate((el) => getComputedStyle(el).display)).toBe('flex');
+      // 5,852px before.
+      expect(await pageHeight(page)).toBeLessThan(4500);
     });
   });
 }

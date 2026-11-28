@@ -9861,7 +9861,7 @@ class UIController {
             ? `<p class="catalogue-detail__note">${fmt(entry.listEntriesLeftOut)} party-list ${entry.listEntriesLeftOut === 1 ? 'entry' : 'entries'} (such as the 1996 Forum's regional lists) ${entry.listEntriesLeftOut === 1 ? 'is' : 'are'} not a person and ${entry.listEntriesLeftOut === 1 ? 'is' : 'are'} left out.</p>`
             : '';
         const html = tableSection(entry.candidatesCapped ? `Candidates (first ${fmt(candidates.length)})` : `Candidates (${fmt(candidates.length)})`, 'catalogue-party-candidates-table', capNote + listNote);
-        return { html, table: { tableId: 'catalogue-party-candidates-table', columns: candidateColumns, rows: candidates, caption: `${entry.name}: candidates`, pageSize: 50 } };
+        return { html, table: { tableId: 'catalogue-party-candidates-table', columns: candidateColumns, rows: candidates, caption: `${entry.name}: candidates`, pageSize: 50, cards: true } };
     }
 
     /**
@@ -9936,11 +9936,15 @@ class UIController {
         // ---------------------------------------------------------------- heading
         // As a map's Details page heads it (owner, 28 Nov 2026): the colour, the name, party and
         // years, life dates, and the headline figures on one line beneath, not four big cards.
+        // A person's latest party is a link to its page (the summary's Party row went: it said
+        // the same, follow-up of 28 Nov 2026), unless they stood for several.
         const subtitleParts = isCandidate
-            ? [entry.latestParty ? partyFullName(entry.latestParty) : 'Independent', years]
-            : isParty
+            ? [entry.latestParty
+                ? `<a href="#" class="catalogue-detail__entity-link catalogue-detail__entity-link--text" data-election-entity-detail-kind="party" data-election-entity-detail-key="${esc(entry.latestParty)}">${esc(partyFullName(entry.latestParty))}</a>`
+                : 'Independent', esc(years)]
+            : (isParty
                 ? [entry.shortName && entry.shortName !== entry.name ? entry.shortName : '', 'Political party', years]
-                : [entry.subtitle || '', years];
+                : [entry.subtitle || '', years]).map((part) => esc(part));
         const lifeDates = isCandidate && (entry.born || entry.died)
             ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(formatDisplayDate(entry.born))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(formatDisplayDate(entry.died))}` : ''}</div>`
             : '';
@@ -9978,6 +9982,9 @@ class UIController {
         /** @param {string} label @param {string} valueHtml */
         const fact = (label, valueHtml) => (valueHtml ? `<dt>${esc(label)}</dt><dd>${valueHtml}</dd>` : '');
         let summaryHtml = '';
+        // A person's summary sits in the heading's card, under the figures (follow-up of 28 Nov
+        // 2026: on a phone it came after every card).
+        let cardFactsHtml = '';
         let footerHtml = '';
         if (isCandidate) {
             // Each constituency once, with its years (M3); the record's ids in the footer.
@@ -9991,8 +9998,8 @@ class UIController {
             }).join('');
             const parties = (entry.parties || []).map((party) => r.renderPartyLink(party)).join(', ');
             const profiles = (entry.officialProfiles || []).map((profile) => `<li><a href="${esc(profile.url)}" target="_blank" rel="noopener noreferrer">${esc(profile.source || profile.label || profile.url)}</a></li>`).join('');
-            summaryHtml = `<dl class="catalogue-detail__facts">
-                ${fact((entry.parties?.length ?? 0) > 1 ? 'Parties' : 'Party', parties)}
+            cardFactsHtml = `<dl class="catalogue-detail__facts catalogue-detail__facts--card">
+                ${(entry.parties?.length ?? 0) > 1 || !entry.latestParty ? fact((entry.parties?.length ?? 0) > 1 ? 'Parties' : 'Party', parties) : ''}
                 ${fact('Constituencies', constituencies ? `<ul class="catalogue-detail__inline-items" aria-label="Constituencies, those won in bold">${constituencies}</ul>` : '')}
                 ${fact('Official records', profiles ? `<ul class="catalogue-detail__inline-items catalogue-detail__inline-items--links">${profiles}</ul>` : '')}
             </dl>`;
@@ -10035,7 +10042,7 @@ class UIController {
          */
         const votesAndShare = (votesKey, shareKey) => ({
             key: votesKey,
-            label: 'Votes · share',
+            label: 'Votes · %',
             kind: 'numeric',
             align: 'num',
             optional: true,
@@ -10105,33 +10112,43 @@ class UIController {
             if (candidatesPart.table) tables.push(candidatesPart.table);
         } else if (isCandidate) {
             const appearances = entry.appearances || [];
-            /** @param {EntityRow} row */
-            const contestText = (row) => (row['overallStandingNumber'] ? `${ord(row['overallStandingNumber'])} · ${ord(row['bodyStandingNumber'])} ${row.electionType || ''}`.trim() : dash);
-            /** @param {EntityRow} row */
-            const winText = (row) => (row['overallElectedNumber'] ? `${ord(row['overallElectedNumber'])} · ${ord(row['bodyElectedNumber'])} ${row.electionType || ''}`.trim() : dash);
-            // One party all along is the heading's; a column of it says nothing more.
+            /**
+             * The result. Which contest and which win this was ("7th contest (4th Westminster),
+             * 6th win (3rd Westminster)") is the result's title and is read to a screen reader:
+             * these were the Contest and Win columns, numbered in date order, so the Date sort
+             * orders them too (follow-up of 28 Nov 2026: the table fits a 564px pane).
+             * @param {EntityRow} row
+             */
+            const resultHtml = (row) => {
+                const type = row.electionType || '';
+                /** @param {unknown} overall @param {unknown} inBody @param {string} noun */
+                const nth = (overall, inBody, noun) => (overall ? `${ord(overall)} ${noun}${inBody ? ` (${ord(inBody)}${type ? ` ${type}` : ''})` : ''}` : '');
+                const detail = [nth(row['overallStandingNumber'], row['bodyStandingNumber'], 'contest'), nth(row['overallElectedNumber'], row['bodyElectedNumber'], 'win')].filter(Boolean).join(', ');
+                const title = [row.statusSource && row.statusSource !== row.status ? `As the source puts it: ${row.statusSource}.` : '', detail].filter(Boolean).join(' ');
+                return `<span${title ? ` title="${esc(title)}"` : ''}>${esc(row.status || dash)}</span>${detail ? `<span class="visually-hidden">: ${esc(detail)}</span>` : ''}`;
+            };
+            // One party all along is the heading's; several are named in the Constituency cell
+            // ("DUP · North Antrim"), not a column of their own, so the table fits a 564px pane.
             const oneParty = new Set(appearances.map((row) => row.party || '')).size <= 1;
             /** @type {EntityColumn[]} */
             const candidateHistoryColumns = [
                 { key: 'date', label: 'Date', kind: 'date', getValue: (row) => row.date, render: (row) => esc(formatElectionDate(row.date || '')) },
                 shortElectionColumn(appearances, true),
-                ...(oneParty ? [] : [/** @type {EntityColumn} */ ({ key: 'party', label: 'Party', kind: 'text', optional: true, getValue: (row) => row.party || null, render: (row) => r.renderPartyLink(row.party) })]),
                 {
                     key: 'constituency',
                     label: 'Constituency',
                     kind: 'text',
                     getValue: (row) => row.constituency,
                     render: (row) => {
+                        const party = oneParty ? '' : `${row.party ? r.renderPartyLink(row.party) : 'Independent'} <span class="catalogue-detail__muted">·</span> `;
                         const label = row.constituency || dash;
-                        if (!row.constituency || !row.body || !row.date || row.constituency === 'Northern Ireland') return esc(label);
+                        if (!row.constituency || !row.body || !row.date || row.constituency === 'Northern Ireland') return party + esc(label);
                         // Whole, on one line where it fits (a narrow column cut "Longford Westmeath" in two).
-                        return renderElectionConstituencyFeatureLink(row.body, row.date, row.constituency, row.constituency, 'election-cell-wrap election-cell-wrap--full', row.electionType === 'Local' ? 'dea' : 'constituency');
+                        return party + renderElectionConstituencyFeatureLink(row.body, row.date, row.constituency, row.constituency, 'election-cell-wrap election-cell-wrap--full', row.electionType === 'Local' ? 'dea' : 'constituency');
                     }
                 },
-                { key: 'status', label: 'Result', kind: 'text', getValue: (row) => row.status || null, render: (row) => (row.statusSource && row.statusSource !== row.status ? `<span title="${esc(`As the source puts it: ${row.statusSource}`)}">${esc(row.status)}</span>` : esc(row.status || dash)) },
-                votesAndShare('firstPref', 'firstPrefPct'),
-                { key: 'overallStandingNumber', label: 'Contest', kind: 'ordinal', getValue: (row) => row['overallStandingNumber'], render: (row) => esc(contestText(row)) },
-                { key: 'overallElectedNumber', label: 'Win', kind: 'ordinal', optional: true, getValue: (row) => row['overallElectedNumber'], render: (row) => esc(winText(row)) }
+                { key: 'status', label: 'Result', kind: 'text', getValue: (row) => row.status || null, render: resultHtml },
+                votesAndShare('firstPref', 'firstPrefPct')
             ];
             sectionsHtml += tableSection(`Election history (${appearances.length})`, 'catalogue-candidate-history-table');
             tables.push({ tableId: 'catalogue-candidate-history-table', columns: candidateHistoryColumns, rows: appearances, caption: `${entry.name}: elections stood in`, rowClassNameFn: byElectionRow, groupBy: (row) => row.bodyGroup, cards: true, flow: true });
@@ -10139,7 +10156,9 @@ class UIController {
             const rows = entry.historyRows || [];
             const tableId = `catalogue-${entry.kind}-history-table`;
             sectionsHtml += tableSection(`Election history (${rows.length})`, tableId);
-            tables.push({ tableId, columns: this._areaHistoryColumns(entry.kind), rows, caption: `${entry.name}: elections`, rowClassNameFn: byElectionRow, groupBy: (row) => (row.isByElection ? 'By-elections' : 'General elections'), cards: true });
+            // The same shorter election names as a person's history.
+            const columns = this._areaHistoryColumns(entry.kind).map((column) => (column.key === 'electionDisplayName' ? shortElectionColumn(rows, entry.kind !== 'lgd') : column));
+            tables.push({ tableId, columns, rows, caption: `${entry.name}: elections`, rowClassNameFn: byElectionRow, groupBy: (row) => (row.isByElection ? 'By-elections' : 'General elections'), cards: true });
         }
 
         // On a phone the history comes straight after the heading, and the summary list after it
@@ -10154,12 +10173,13 @@ class UIController {
             <div class="catalogue-detail__card catalogue-detail__card--entity">
                 <div class="catalogue-detail__color" style="background-color: ${esc(entry.colour || MAP_COLOURS.swatch)}"></div>
                 <h2 class="catalogue-detail__name" id="catalogueDetailHeading" tabindex="-1">${esc(isCandidate ? (entry.name || entry.personId) : entry.name)}</h2>
-                <div class="catalogue-detail__date">${esc(subtitleParts.filter(Boolean).join(' · '))}</div>
+                <div class="catalogue-detail__date">${subtitleParts.filter(Boolean).join(' · ')}</div>
                 ${lifeDates}
                 ${figuresHtml}
+                ${cardFactsHtml}
             </div>
             ${browseLink}
-            <div class="catalogue-detail__body catalogue-detail__body--entity${isCandidate ? ' catalogue-detail__body--person' : ''}">
+            <div class="catalogue-detail__body catalogue-detail__body--entity">
                 ${summaryHtml ? `<div class="catalogue-detail__summary">${summaryHtml}</div>` : ''}
                 <div class="catalogue-detail__sections">${sectionsHtml}</div>
             </div>
