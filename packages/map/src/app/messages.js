@@ -8,6 +8,7 @@
 import uiController from '../ui-controller.js';
 import dataService from '../data-service.js';
 import { setHidden } from '../state-helpers.mjs';
+import { containMapOverlay } from '../renderer/map-overlay.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 
 /**
@@ -126,6 +127,7 @@ export class MessageMethods {
     if (!status) {
       status = document.createElement('div');
       status.id = 'test2Status';
+      containMapOverlay(status);
       // On the map itself: the election pane covers the foot of .pane--map.
       (document.getElementById('map') || document.querySelector('.pane--map'))?.appendChild(status);
     }

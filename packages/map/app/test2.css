@@ -831,6 +831,13 @@ body.test2-election-pane-resizing * {
   }
 }
 
+/* A pane over the map (the list of changes, the legend, a notice: packages/map/src/renderer/map-overlay.mjs)
+   scrolls itself under a finger or two, and its scroll does not run on into the map or the page. */
+#map [data-map-overlay] {
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+}
+
 /* The map legend (app.updateMapLegend): bottom left, above the map settings button. */
 .test2-map-legend {
   position: absolute;

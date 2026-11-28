@@ -32,10 +32,63 @@ test('an all-caps name is drawn in title case (the styling plan samples)', () =>
   for (const [caps, wanted] of Object.entries(samples)) assert.equal(titleCaseCaps(caps), wanted, caps);
 });
 
-test('a name with any lower case, a number alone or nothing is left as it is', () => {
-  for (const value of ['Malone Upper', 'McVicker', 'Dún Laoghaire No. 2', '12', '', 'ÁTHA an tSLÉIBHE']) assert.equal(titleCaseCaps(value), value);
+test('a name with no capitals words, a number alone or nothing is left as it is', () => {
+  for (const value of ['Malone Upper', 'McVicker', 'Dún Laoghaire No. 2', 'Átha an tSléibhe', 'Mc Kenna', '12', '2A', '']) assert.equal(titleCaseCaps(value), value);
   assert.equal(titleCaseCaps(null), '');
   assert.equal(titleCaseCaps(undefined), '');
+});
+
+// Phelim Birch, 28 Nov 2026: names that mix cases were left in capitals. Those marked with a layer
+// are real names from its feature index (render/metadata/feature-indexes).
+test('a name that mixes cases has its capitals words title-cased, the rest left as written', () => {
+  const samples = {
+    "St. ANNE'S": "St. Anne's", // the forms Phelim named
+    "St ANNE'S": "St Anne's",
+    'BALLYHACKAMORE and KNOCK': 'Ballyhackamore and Knock',
+    'COALISLAND WEST and NEWMILLS': 'Coalisland West and Newmills', // wards-1984
+    'BOHO, CLEENISH and LETTERBREEN': 'Boho, Cleenish and Letterbreen', // wards-1984
+    'BELLEEK and BOA': 'Belleek and Boa', // wards-1984
+    'MOSS-SIDE and MOYARGET': 'Moss-Side and Moyarget', // wards-1984
+    'KESH, EDERNEY and LACK': 'Kesh, Ederney and Lack', // wards-1993
+    'TORR HEAD and RATHLIN': 'Torr Head and Rathlin', // wards-2012
+    'NEWRY and MOURNE': 'Newry and Mourne', // lgd-1991-provisional
+    'BALLYHOLME and GROOMSPORT': 'Ballyholme and Groomsport', // deas-1984
+    'ROCKFIELD or KILLADEAS': 'Rockfield or Killadeas', // ded-1921-05-03
+    'BALLYMENA No. 2 URBAN (TOWN HALL)': 'Ballymena No. 2 Urban (Town Hall)', // ded-1921-05-03
+    "St. MARY'S (PART)": "St. Mary's (Part)", // eds-leinster-1985
+    'St. LAWRENCE GATE': 'St. Lawrence Gate', // eds-leinster-1910
+    'HILL of DOWN': 'Hill of Down', // eds-leinster-1910
+    'BORRIS-in-OSSORY': 'Borris-in-Ossory', // eds-leinster-1910
+    'CARRICK-on-SHANNON NO. 1 RURAL AREA': 'Carrick-on-Shannon No. 1 Rural Area', // tailte-rural-areas
+    'CLONMEL No.1 RURAL AREA': 'Clonmel No.1 Rural Area', // tailte-rural-areas
+    'DÚN LAOGHAIRE No. 4': 'Dún Laoghaire No. 4', // eds-leinster-1919
+    'CORK No. 5 URBAN (SOUTH WARD)': 'Cork No. 5 Urban (South Ward)', // eds-munster-1907
+    "St. PATRICK'S B": "St. Patrick's B", // eds-munster-1996
+    "RATHFARNHAM-St. ENDA'S": "Rathfarnham-St. Enda's", // electoral-divisions-fcc2
+    'DECIES without DRUM': 'Decies without Drum', // baronies-all-ireland
+    'CARBERY EAST (East Division)': 'Carbery East (East Division)', // baronies-all-ireland
+    'DRUMGEENY (Farney By)': 'Drumgeeny (Farney By)', // townland-boundaries
+    'AGHNASKEW (CREMORNE By)': 'Aghnaskew (Cremorne By)', // townland-boundaries
+    'DRUMMOND (ED Inishkeen)': 'Drummond (ED Inishkeen)', // townland-boundaries
+    'NURE BEG (Part Of)': 'Nure Beg (Part Of)', // townland-boundaries
+    'LEONSGARVE or LEONS (Mc Kenna)': 'Leonsgarve or Leons (Mc Kenna)', // townland-boundaries
+    'MOY (Cremorne By)': 'Moy (Cremorne By)', // townland-boundaries
+    'GLEBE (Castlecary ED)': 'Glebe (Castlecary ED)', // tailte-hvd-sites
+    'GLENRONE RIVER AT McCREA PARK': 'Glenrone River at McCrea Park', // river-and-lake-monitoring-points-2024
+    'ÁTHA an tSLÉIBHE': 'Átha an tSléibhe',
+    'BAILE na nGALL': 'Baile na nGall',
+    'CNOC bPORT': 'Cnoc bPort'
+  };
+  for (const [mixed, wanted] of Object.entries(samples)) assert.equal(titleCaseCaps(mixed), wanted, mixed);
+});
+
+test('a mixed name whose capitals are initials keeps them', () => {
+  // Real names from the feature indexes: museums, parks, railways, geology, parking, 1918 seats.
+  for (const value of ['UCD Archives', 'The GAA Museum', 'GPO Witness History - An Post Museum', 'OPW Maynooth University Archive & Research Centre',
+    'National Irish Visual Arts Library (NIVAL)', 'Tramore Valley Park BMX Track', 'Westlink Junction to GVS', 'ORS, sandstone, conglomerate & mudstone',
+    'Castletymon SC, Tymon Road North, Tallaght, D24', 'F.E. McWilliam Studio and Gallery', 'Tyrone NE', 'N.E. Liberties of Coleraine', 'Tribute Head II']) {
+    assert.equal(titleCaseCaps(value), value);
+  }
 });
 
 test('the Irish name is a second line only when it says something else, and never broken', () => {

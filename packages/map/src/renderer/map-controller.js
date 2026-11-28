@@ -24,6 +24,7 @@ import {
   setIrishNameFields
 } from './labels.js';
 import { indexLabelPoints, labelCollisionBox, resolveLabelPointsUrl } from './label-text.mjs';
+import { MAP_OVERLAY_SELECTOR } from './map-overlay.mjs';
 import { repairFeatureProperties } from './feature-property-repairs.js';
 import { boundsToMapLibre, clamp } from './utils.js';
 import { approximateSegmentIds, approximateSegmentLabel, resolveApproximateSegmentsUrl } from './approximate-segments.js';
@@ -254,7 +255,9 @@ const MOBILE_GESTURE_CHROME_SELECTOR = [
   '.feature-info',
   '.test2-source-panel',
   '.test2-election-pane-resizer',
-  '#timelineSlider'
+  '#timelineSlider',
+  // The panes over the map: the timeline's list of changes, the legend, a notice (map-overlay.mjs).
+  MAP_OVERLAY_SELECTOR
 ].join(',');
 /** @type {Readonly<import('geojson').FeatureCollection>} */
 const EMPTY_FEATURE_COLLECTION = Object.freeze({

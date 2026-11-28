@@ -13,6 +13,7 @@ import { legendBodyHtml, legendShellHtml, legendSummaryText } from '../views/leg
 // clouds (the layer-types registry's rasterSource and threeD types).
 const NO_SWATCH_SOURCE_TYPES = new Set([...layerTypes.behaviour.rasterSource, ...layerTypes.behaviour.threeD]);
 import { MAP_COLOURS } from '../views/colours.mjs';
+import { containMapOverlay } from '../renderer/map-overlay.mjs';
 
 /** @typedef {import('./map-app').MapApp & LegendMethods} LegendApp */
 /** @typedef {import('../views/legend-view.mjs').CensusLegend} CensusLegend */
@@ -64,6 +65,8 @@ export class LegendMethods {
       // open key would cover much of what it explains.
       const roomy = !this.isPhoneLayout() && host.getBoundingClientRect().height >= 420;
       legend.innerHTML = legendShellHtml(roomy);
+      // A long key scrolls itself, not the map.
+      containMapOverlay(legend);
       host.appendChild(legend);
     }
     // The election map as a Wikipedia-style SVG of this view, areas in their party colours.
