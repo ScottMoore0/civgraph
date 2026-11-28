@@ -471,7 +471,7 @@ export interface EntityRow {
 export interface EntityColumn {
   key: string;
   label: string;
-  kind?: 'numeric' | 'ordinal' | 'text' | 'date';
+  kind?: import('./table-column-menu.mjs').TableColumnKind;
   align?: string;
   /** Left out when no row has a value. */
   optional?: boolean;

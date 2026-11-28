@@ -108,3 +108,123 @@ test('T3-08 · the Trends chart has room for its own x-axis', async ({ page }) =
   // measured, the lowest sits 11px above the svg's bottom edge.
   expect(geometry.lowestLabel).toBeLessThanOrEqual(geometry.svgBottom);
 });
+
+// Owner, 28 Nov 2026: with the By Count table scrolled right, the hovered row's frozen Name
+// and Party cells let the scrolled Status and "1st pref %" columns show through. The pane's
+// hover wash was a translucent colour on its own (rgba white 6% in dark); it is now laid over
+// the solid table surface. Every sticky cell of the hovered row and of the header must
+// resolve to an opaque fill, in both themes, and the frozen cell must be what is on top.
+const PANE_COUNT_URL = '/maps/#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.6&zoom=8.00'
+  + '&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29&electionView=counts&electionSelected=longford+westmeath';
+
+/** Every sticky cell of the hovered row and the header with a fill that is not opaque. */
+const seeThroughStickyCells = (page, tableSelector) => page.evaluate((selector) => {
+  const table = document.querySelector(selector);
+  const hovered = [...table.tBodies[0].rows].find((row) => row.matches(':hover'));
+  const alpha = (colour) => {
+    const parts = (colour.match(/rgba?\(([^)]+)\)/)?.[1] || '').split(/[ ,/]+/).filter(Boolean);
+    return colour === 'transparent' ? 0 : (parts.length === 4 ? Number(parts[3]) : 1);
+  };
+  const cells = [...(hovered ? hovered.cells : []), ...table.tHead.querySelectorAll('th')]
+    .filter((cell) => getComputedStyle(cell).position === 'sticky' && cell.getBoundingClientRect().width > 0);
+  return {
+    hovered: Boolean(hovered),
+    checked: cells.length,
+    seeThrough: cells.filter((cell) => alpha(getComputedStyle(cell).backgroundColor) < 1)
+      .map((cell) => `${cell.tagName} ${cell.className} ${getComputedStyle(cell).backgroundColor}`)
+  };
+}, tableSelector);
+
+for (const theme of ['light', 'dark']) {
+  test(`frozen columns stay opaque on the hovered row once the table is scrolled right (${theme})`, async ({ page }) => {
+    test.setTimeout(120000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(PANE_COUNT_URL);
+    const table = '#electionPaneContent .election-count-table';
+    await page.waitForSelector(`${table} tbody tr:nth-child(2) td.election-col-name`, { timeout: 60000 });
+    await page.evaluate((t) => { document.documentElement.dataset['theme'] = t; }, theme);
+    await page.evaluate((selector) => {
+      const wrapper = document.querySelector(selector).closest('.election-count-wrapper');
+      wrapper.scrollLeft = 160;
+    }, table);
+    const nameCell = page.locator(`${table} tbody tr:nth-child(2) td.election-col-name`);
+    await nameCell.hover();
+
+    const result = await seeThroughStickyCells(page, table);
+    expect(result.hovered).toBe(true);
+    expect(result.checked).toBeGreaterThan(3);
+    expect(result.seeThrough).toEqual([]);
+
+    // What is drawn at the middle of the frozen Name cell is that cell (or its link), not
+    // the Status column scrolled beneath it.
+    const onTop = await nameCell.evaluate((cell) => {
+      const box = cell.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return Boolean(hit && cell.contains(hit));
+    });
+    expect(onTop).toBe(true);
+  });
+}
+
+test('the overall By Candidate table keeps its frozen columns opaque on hover after scrolling', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/maps/#layers=election-dil-ireann-2024-11-29&lng=-8.12&lat=53.48&zoom=7.00');
+  await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
+  await page.evaluate(() => window.__civgraphTest2.restorePromise);
+  await page.waitForFunction(() => window.__civgraphTest2.app.elections?.activeBundle?.results?.length, null, { timeout: 60000 });
+  // The By Candidate view tab, as a reader opens it.
+  await page.evaluate(() => { document.documentElement.dataset['theme'] = 'dark'; });
+  await page.locator('#electionPaneHeaderRight .election-view-tab').filter({ hasText: 'By Candidate' }).first().click();
+  const table = '#electionPaneContent .election-count-table--candidate-sticky3';
+  await page.waitForSelector(`${table} tbody tr:nth-child(3)`, { timeout: 30000 });
+  await page.waitForTimeout(500);
+  await page.evaluate((selector) => { document.querySelector(selector).closest('.election-count-wrapper').scrollLeft = 200; }, table);
+  await page.locator(`${table} tbody tr:nth-child(3) td:nth-child(2)`).hover();
+  const result = await seeThroughStickyCells(page, table);
+  expect(result.hovered).toBe(true);
+  expect(result.seeThrough).toEqual([]);
+});
+
+// Owner, 28 Nov 2026: a date column's menu says "Sort Newest to Oldest" / "Sort Oldest to
+// Newest" (newest first) and lists dates as the table shows them ("05 Jun 2009"), not ISO;
+// the search still finds them by year or month and the sort stays chronological.
+test('a person\'s Election history Date menu sorts newest/oldest and lists dates as shown', async ({ page }) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(PANE_COUNT_URL);
+  const link = page.locator('#electionPaneContent .election-entity-link[data-election-entity-kind="candidate"]', { hasText: 'Sorca Clarke' });
+  await link.first().waitFor({ timeout: 60000 });
+  await link.first().click();
+  const history = page.locator('[data-entity-table-id="catalogue-candidate-history-table"]');
+  await history.locator('tbody tr').first().waitFor({ timeout: 30000 });
+  test.skip((await history.locator('tbody tr').count()) < 2, 'needs the records build for the person page');
+
+  const openDateMenu = async () => {
+    await history.locator('thead th', { hasText: 'Date' }).locator('[data-table-filter-sort-btn]').click();
+    return page.locator('.election-filter-menu');
+  };
+  let menu = await openDateMenu();
+  await expect(menu.locator('.election-filter-menu__action')).toHaveText(['Sort Newest to Oldest', 'Sort Oldest to Newest', 'Reset Sort']);
+  const values = await menu.locator('.election-filter-menu__value span').allTextContents();
+  expect(values.length).toBeGreaterThan(1);
+  for (const value of values) expect(value).toMatch(/^\d{2} [A-Z][a-z]{2,3} \d{4}$/);
+  // Listed in date order, oldest first.
+  const asTime = (text) => Date.parse(text.replace(/Sept/, 'Sep'));
+  expect(values.map(asTime)).toEqual([...values.map(asTime)].sort((a, b) => a - b));
+
+  const search = menu.locator('.election-filter-menu__search');
+  await search.fill('2009');
+  await expect(menu.locator('.election-filter-menu__value span')).toHaveText(['05 Jun 2009']);
+  await search.fill('Jun');
+  await expect(menu.locator('.election-filter-menu__value span').first()).toContainText('Jun');
+
+  await menu.locator('[data-action="sort-desc"]').click();
+  const shownDates = async () => (await history.locator('tbody tr td:first-child').allTextContents()).map((text) => asTime(text.trim()));
+  const desc = await shownDates();
+  expect(desc).toEqual([...desc].sort((a, b) => b - a));
+  menu = await openDateMenu();
+  await menu.locator('[data-action="sort-asc"]').click();
+  const asc = await shownDates();
+  expect(asc).toEqual([...asc].sort((a, b) => a - b));
+});

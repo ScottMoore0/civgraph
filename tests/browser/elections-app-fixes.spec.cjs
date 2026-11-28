@@ -156,4 +156,27 @@ test.describe('Civgraph Elections: el-fixes', () => {
       expect(new Set(labels).size).toBe(labels.length);
     });
   });
+
+  // Owner, 28 Nov 2026: a frozen first column must stay opaque on the hovered row once the
+  // table is scrolled right. The data table's hover wash (--table-hover) is translucent; on a
+  // cg-table--sticky-first table it is laid over the solid surface.
+  test('a cg-table with a frozen first column keeps it opaque on hover after scrolling right', async ({ page }) => {
+    for (const theme of ['light', 'dark']) {
+      await page.setViewportSize({ width: 700, height: 900 });
+      await page.goto('/elections/northern-ireland-assembly-2022-05-05/belfast-east/');
+      await page.evaluate((t) => { document.documentElement.dataset['theme'] = t; }, theme);
+      const table = page.locator('table.cg-table--sticky-first:visible').first();
+      await table.locator('tbody tr').nth(1).waitFor();
+      await table.evaluate((el) => { const wrap = el.closest('.cg-table-wrap') || el.parentElement; wrap.scrollLeft = 200; });
+      const first = table.locator('tbody tr').nth(1).locator(':scope > :first-child');
+      await first.hover();
+      const fill = await first.evaluate((cell) => {
+        const colour = getComputedStyle(cell).backgroundColor;
+        const parts = (colour.match(/rgba?\(([^)]+)\)/)?.[1] || '').split(/[ ,/]+/).filter(Boolean);
+        return { hovered: cell.parentElement.matches(':hover'), colour, alpha: colour === 'transparent' ? 0 : (parts.length === 4 ? Number(parts[3]) : 1) };
+      });
+      expect(fill.hovered, theme).toBe(true);
+      expect(fill.alpha, `${theme}: ${fill.colour}`).toBe(1);
+    }
+  });
 });

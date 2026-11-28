@@ -20,6 +20,7 @@ import {
   seatPositions
 } from '../../core/src/election-domain.mjs';
 import { candidateReturnWithoutPoll, contestPollStatus, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../core/src/unopposed.mjs';
+import { chronologicalColumnKind, columnSortActions, columnValueLabel, columnValueMatches, compareColumnValues } from '../src/table-column-menu.mjs';
 
 /** What a votes cell says for a seat returned without a poll (QA H4: never "0"). */
 const NO_POLL_LABELS = { unopposed: 'Unopposed', 'auto-returned': 'Returned automatically' };
@@ -2585,6 +2586,8 @@ export class Test2ElectionManager {
       const ordHits = sample.filter((value) => parseMaybeOrdinal(value) !== null).length;
       const headerText = (th?.textContent || '').trim().toLowerCase();
       if (headerText.includes('rank')) return 'ordinal';
+      const chronological = chronologicalColumnKind(sample, headerText);
+      if (chronological) return chronological;
       if (sample.length > 0 && numHits / sample.length >= 0.8) return 'numeric';
       if (sample.length > 0 && ordHits / sample.length >= 0.8) return 'ordinal';
       return 'text';
@@ -2602,7 +2605,9 @@ export class Test2ElectionManager {
       const av = getCellText(a.row, colIdx);
       const bv = getCellText(b.row, colIdx);
       let comparison = 0;
-      if (kind === 'numeric') {
+      if (kind === 'date' || kind === 'year') {
+        comparison = compareColumnValues(kind, av, bv);
+      } else if (kind === 'numeric') {
         const an = parseMaybeNumber(av);
         const bn = parseMaybeNumber(bv);
         if (an !== null && bn !== null) comparison = an - bn;
@@ -2707,14 +2712,14 @@ export class Test2ElectionManager {
       menu.style.top = `${top}px`;
     };
 
-    /** @param {number} colIdx */
-    const getUniqueValues = (colIdx) => {
+    /** @param {number} colIdx @param {string} kind */
+    const getUniqueValues = (colIdx, kind) => {
       const values = new Map();
       sortableRows.forEach(({ row }) => {
         const raw = getCellText(row, colIdx);
         if (!values.has(raw)) values.set(raw, raw);
       });
-      return [...values.values()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+      return [...values.values()].sort((a, b) => compareColumnValues(kind, a, b));
     };
 
     const applyState = () => {
@@ -2775,21 +2780,16 @@ export class Test2ElectionManager {
       const th = headers[idx];
       const colIdx = headerColumnIndex(th, idx);
       const kind = inferColumnKind(colIdx, th);
-      const options = getUniqueValues(colIdx);
+      const options = getUniqueValues(colIdx, kind);
       const current = filterState.get(colIdx);
       const selected = new Set(current instanceof Set ? current : options);
-      const sortAscLabel = kind === 'numeric'
-        ? 'Sort Smallest to Largest'
-        : (kind === 'ordinal' ? 'Sort Lowest to Highest' : 'Sort A to Z');
-      const sortDescLabel = kind === 'numeric'
-        ? 'Sort Largest to Smallest'
-        : (kind === 'ordinal' ? 'Sort Highest to Lowest' : 'Sort Z to A');
+      const sortItems = columnSortActions(kind)
+        .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
 
       const menu = document.createElement('div');
       menu.className = 'election-filter-menu';
       menu.innerHTML = `
-        <button type="button" class="election-filter-menu__action" data-action="sort-asc">${sortAscLabel}</button>
-        <button type="button" class="election-filter-menu__action" data-action="sort-desc">${sortDescLabel}</button>
+        ${sortItems}
         <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
         <div class="election-filter-menu__divider"></div>
         <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
@@ -2814,11 +2814,11 @@ export class Test2ElectionManager {
         const query = needle.trim().toLowerCase();
         valuesHost.innerHTML = '';
         options
-          .filter((raw) => !query || String(raw).toLowerCase().includes(query))
+          .filter((raw) => columnValueMatches(kind, String(raw), query))
           .forEach((raw) => {
             const item = document.createElement('label');
             item.className = 'election-filter-menu__value';
-            item.innerHTML = `<input type="checkbox" value="${escapeHtml(raw)}" ${selected.has(raw) ? 'checked' : ''}><span>${escapeHtml(raw || '(Blank)')}</span>`;
+            item.innerHTML = `<input type="checkbox" value="${escapeHtml(raw)}" ${selected.has(raw) ? 'checked' : ''}><span>${escapeHtml(columnValueLabel(kind, raw) || '(Blank)')}</span>`;
             const checkbox = /** @type {HTMLInputElement} */ (item.querySelector('input'));
             checkbox.addEventListener('change', () => {
               if (checkbox.checked) selected.add(raw);
