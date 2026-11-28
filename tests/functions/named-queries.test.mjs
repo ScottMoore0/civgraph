@@ -268,3 +268,21 @@ test('the stats figures are named queries, one per figure /_api/stats answers', 
   assert.deepEqual(Object.keys(STATS), ['elections', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities']);
   for (const sql of Object.values(STATS)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+$/);
 });
+
+test('the Browse entity and link queries prepare on their tables as the schema writes them', async () => {
+  // Over the schema, not the local build: a build from before migration 0008 lacks the tables.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const { BROWSE_ENTITIES, BROWSE_LINKS } = await import(pathToFileURL(path.join(QUERIES, 'browse-entities.js')).href);
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['browse_entities', 'browse_links']) db.exec(createTableSql(TABLE[name]));
+    const failures = [];
+    for (const [name, sql] of Object.entries({ ...BROWSE_ENTITIES, ...BROWSE_LINKS })) {
+      try { db.prepare(sql); } catch (error) { failures.push(`${name}: ${error.message}`); }
+    }
+    assert.deepEqual(failures, []);
+    assert.deepEqual(Object.keys(BROWSE_ENTITIES), ['bySlug', 'page', 'count', 'any']);
+    assert.deepEqual(Object.keys(BROWSE_LINKS), ['forTarget', 'counts']);
+  } finally { db.close(); }
+});
