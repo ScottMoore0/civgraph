@@ -63,7 +63,8 @@ STRICT_EDIT = 0.5         # a re-reading that is one of several: the likeliest c
 MAX_ALONE_EDIT = 5.0      # any re-reading: one unlikely digit edit at most
 STRICT_SERIES = 1.0       # ... and one that fits the row's other census years about as well
 FITS_BETTER = 0.5         # nats: an unlikelier re-reading must fit the other years this much better
-MAX_SERIES = 4.0          # nats: a re-reading this much less like the row's other years is refused
+MAX_SERIES = 1.0          # nats: a re-reading this much less like the row's other years is refused
+                          # (King's 1901 Ballyroe: houses 1881 3 'read again' 13 beside 3s, 2.35)
 
 
 def digit_edit_cost(old, new):
