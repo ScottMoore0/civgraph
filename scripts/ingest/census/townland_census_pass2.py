@@ -712,6 +712,78 @@ def targeted_fix2(members, total, gcols, resid, scorer, n_uncertain=25):
     return [(best[3], dict(best[4])), (best[5], best[6])], max(0.0, best[0])
 
 
+def leading_one_fix(members, gcols, resid, scorer, max_changes=12):
+    """Rows whose leading '1' the digit reader dropped ('13' read 3, '11' read 1 or nothing:
+    a thin 1 on the shaded columns of some scans, Cavan 1891), several in one run so that no
+    one or two re-readings meet the printed total: the set of members whose figures, each
+    given a leading 1 (a blank cell 1 or 11; in a constrained group the part and the group's
+    total alike, when both rise by the same amount), adds exactly what the total requires and
+    that the digit reader finds clearly the most plausible such set. Returns
+    [(row, new values)], loss, or None."""
+    gk = g_key(gcols)
+    rv = tuple(resid.get(c, 0) for c in gcols)
+    if not any(rv) or any(v < 0 for v in rv):
+        return None
+    tot_c = gcols[-1] if len(gcols) > 1 else None
+
+    def up(v):
+        return [v + 10 ** len(str(v))] if v > 0 else [1, 11]
+    opts = []      # (row, cur values, new values, increment vector)
+    for m in members:
+        sols = m.get('sol', {}).get(gk)
+        if not sols:
+            continue
+        cur = {c: sols[0][1].get(c) or 0 for c in gcols}
+        for i, c in enumerate(gcols):
+            if not rv[i] or c == tot_c or c not in m['cells']:
+                continue
+            for nv in up(cur[c]):
+                new = dict(cur)
+                new[c] = nv
+                inc = nv - cur[c]
+                if tot_c is not None:
+                    if tot_c not in m['cells'] or inc not in [x - cur[tot_c] for x in up(cur[tot_c])]:
+                        continue
+                    new[tot_c] = cur[tot_c] + inc
+                vec = tuple(new[x] - cur[x] for x in gcols)
+                if all(a <= b for a, b in zip(vec, rv)):
+                    opts.append((m, cur, new, vec))
+    if not opts:
+        return None
+    pairs = sorted({(o[0]['cells'][c], v) for o in opts for c in gcols if o[2][c] != o[1][c]
+                    for v in (o[1][c], o[2][c])})
+    sc = dict(zip(pairs, scorer(pairs)))
+    costed = []
+    for m, cur, new, vec in opts:
+        ls = [sc[(m['cells'][c], cur[c])] - sc[(m['cells'][c], new[c])] for c in gcols if new[c] != cur[c]]
+        if max(ls) <= MAX_CELL_LOSS:
+            costed.append((max(0.0, sum(ls)), m, new, vec))
+    # the cheapest sets reaching the residual exactly (one option per row), the best two kept
+    states = {tuple(0 for _ in gcols): [(0.0, ())]}
+    by_row = defaultdict(list)
+    for k, o in enumerate(costed):
+        by_row[id(o[1])].append(k)
+    for ks in by_row.values():
+        nxt = {st: list(v) for st, v in states.items()}
+        for st, lst in states.items():
+            for k in ks:
+                ns = tuple(a + b for a, b in zip(st, costed[k][3]))
+                if any(a > b for a, b in zip(ns, rv)):
+                    continue
+                for loss, ch in lst:
+                    if len(ch) >= max_changes:
+                        continue
+                    nxt.setdefault(ns, []).append((loss + costed[k][0], ch + (k,)))
+        states = {st: sorted(v, key=lambda t: t[0])[:2] for st, v in nxt.items()}
+    got = states.get(rv)
+    if not got:
+        return None
+    best = got[0]
+    if best[0] > max(MAX_FIX_LOSS, 4.0 * len(best[1])) or (len(got) > 1 and got[1][0] - best[0] < MARGIN):
+        return None
+    return [(costed[k][1], costed[k][2]) for k in best[1]], best[0]
+
+
 def g_key(gcols):
     return '|'.join(gcols)
 
@@ -1099,6 +1171,22 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                                                       'label': row['label']})
                         nchg += 2
                         resid = {}
+                    else:
+                        got3 = leading_one_fix(members, g, resid, scorer)
+                        if got3:
+                            changes3, loss = got3
+                            for row, new in changes3:
+                                old = row['sol'][gk][0][1]
+                                row['sol'][gk] = [(row['sol'][gk][0][0] - loss, new)] + row['sol'][gk]
+                                row.setdefault('flags', []).append('fixed-by-total:' + gk)
+                                for c in g:
+                                    if old.get(c) != new.get(c):
+                                        corr_made.append({'page': row['page'], 'y': row['base'], 'field': c, 'old': old.get(c),
+                                                          'new': new.get(c), 'reason': f'{level} total {name or ""}: '
+                                                          f'{len(changes3)} figures read again with the leading 1 the reader dropped '
+                                                          f'meet the printed total (cost {loss:.1f} nats)', 'label': row['label']})
+                            nchg += len(changes3)
+                            resid = {}
             resid_all.update(resid)
         if resid_all and nchg:
             for r, sol, flags in saved:
@@ -1211,6 +1299,13 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             by_hand = 'kind-by-hand' in r.get('flags', [])
             if k == 'sum' and not r.get('fixed') and not by_hand and phantom(r, lay, nbr.get(id(r))):
                 continue          # stray marks under a total's rule or at the page foot, no printed sum
+            if (k == 'townland' and not by_hand and not r.get('fixed') and junk_label(r['label'])
+                    and looks_like_sum(r, members, ([subtotal] if subtotal is not None else []) + towns
+                                       if not members else towns)):
+                # a printed sum whose label line was read as a few stray letters ('oe Met 2',
+                # 'ito': Cavan 1891 p.12): its rule or its figures make it the sum it is
+                k = r['kind'] = 'sum'
+                r.setdefault('flags', []).append('sum-by-figures')
             if k == 'sum' and not by_hand and not looks_like_sum(r, members, towns):
                 k = r['kind'] = 'townland'
                 r['label'] = r['label'] or '[name not read]'
@@ -1498,6 +1593,12 @@ def phantom(r, lay, around=None):
     if sum(1 for c, x in v.items() if x and not c.startswith('out')) > 2:
         return False
     return not any(v.get(t) and v.get(t) == sum(v.get(c) or 0 for c in parts) for parts, t in lay['constraints'])
+
+
+def junk_label(lab):
+    """A figures row's label that is no name: no word of four letters or more ('oe Met 2',
+    'ito', stray marks read beside a printed sum)."""
+    return not re.search(r'[A-Za-z]{4,}', lab or '')
 
 
 def looks_like_sum(r, members, towns):

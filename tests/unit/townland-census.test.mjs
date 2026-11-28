@@ -302,3 +302,31 @@ print(json.dumps([len(seen), max(abs(p - q) for p, q in zip(xs, true))]))`);
   assert.equal(out[0], 20);
   assert.ok(out[1] <= 3, `boundaries off by ${out[1]}`);
 });
+
+test('pass 2 review 28 Nov (cont.): several leading 1s the reader dropped are given back to meet a total', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import leading_one_fix
+read = [3, 11, 5, 20]
+S = {(0, 3): -0.1, (0, 13): -2.0, (1, 11): -0.1, (1, 111): -12.0, (2, 5): -0.1, (2, 15): -2.5,
+     (3, 20): -0.1, (3, 120): -14.0}
+members = [{'sol': {'h1851': [(-0.1, {'h1851': v})]}, 'cells': {'h1851': i}} for i, v in enumerate(read)]
+scorer = lambda pairs: [S.get(p, -30.0) for p in pairs]
+got = leading_one_fix(members, ['h1851'], {'h1851': 20}, scorer)
+none = leading_one_fix(members, ['h1851'], {'h1851': -10}, scorer)
+print(json.dumps([sorted(new['h1851'] for _, new in got[0]), none]))`);
+  if (!out) return;
+  assert.deepEqual(out, [[13, 15], null]);
+});
+
+test('pass 2 review 28 Nov (cont.): a printed sum whose label was read as stray letters is a sum by its figures', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import junk_label, looks_like_sum
+rows = [{'cells': {}, 'sol': {'p1891': [(0, {'p1891': v})], 'h1891': [(0, {'h1891': h})]}} for v, h in [(120, 20), (80, 15), (40, 9)]]
+import townland_census_pass2 as P2
+P2.values_of = lambda r: {k: s[0][1][k] for k, s in r['sol'].items()}
+tot = {'ruled': 0, 'sol': {'p1891': [(0, {'p1891': 240})], 'h1891': [(0, {'h1891': 44})]}}
+print(json.dumps([junk_label('oe Met 2'), junk_label('ito'), junk_label('Moy'), junk_label('Rath'), junk_label('Ballyjamesduff Town'),
+                  looks_like_sum(tot, rows, [])]))`);
+  if (!out) return;
+  assert.deepEqual(out, [true, true, true, false, false, true]);
+});
