@@ -5,12 +5,17 @@
  *   q      free text: "phrase", -exclude, field:value (title, author, subject, notes)
  *   scope  'in' (default: Within Civgraph scope) | 'out' | 'all'
  *   tag    one or more of A-H (comma-separated): every tag must be present
+ *   format one or more format groups (comma-separated; packages/core/src/qub-formats.mjs): any
+ *          may match (added 28 Nov 2026 for the app's Format filter; a request parameter only,
+ *          every answer's shape is unchanged)
  *   from, to   publication year range (inclusive)
  *
  * The rights basis (owner, 27 Nov 2026): QUB's metadata reuse policy allows reuse for
  * not-for-profit purposes when each record links back to its record in QUB's catalogue; every
  * record answer carries that link (qubRecordUrl) and the credit (QUB_CREDIT).
  */
+
+import { QUB_FORMAT_GROUPS, QUB_FORMAT_IDS, QUB_NAMED_FORMATS } from '@civgraph/core/qub-formats.mjs';
 
 /** Civgraph's scope topics (SCOPE.md, owner-approved 27 Nov 2026). */
 export const QUB_TAGS = Object.freeze({
@@ -40,6 +45,7 @@ export const LIMITS = Object.freeze({ page: 25, maxPage: 60, exportRows: 50000, 
  * @property {string} q
  * @property {QubScope} scope
  * @property {string[]} tags
+ * @property {import('@civgraph/core/qub-formats.mjs').QubFormatGroup[]} formats
  * @property {number | null} from
  * @property {number | null} to
  * @property {QubSort} sort
@@ -78,12 +84,14 @@ export function readParams(params) {
   /** @type {QubScope} */
   const scope = scopeRaw === 'all' || scopeRaw === 'out' ? scopeRaw : 'in';
   const tags = [...new Set(g('tag').toUpperCase().split(/[\s,]+/).filter((t) => Object.hasOwn(QUB_TAGS, t)))].sort();
+  const formats = /** @type {QubParams['formats']} */ ([...new Set(g('format').toLowerCase().split(/[\s,]+/)
+    .filter((f) => /** @type {readonly string[]} */ (QUB_FORMAT_IDS).includes(f)))].sort());
   const sortRaw = g('sort');
   /** @type {QubSort} */
   const sort = sortRaw === 'year' || sortRaw === 'title' ? sortRaw : 'relevance';
   const limit = Math.min(Math.max(parseInt(g('limit'), 10) || LIMITS.page, 1), LIMITS.maxPage);
   const offset = Math.max(parseInt(g('offset'), 10) || 0, 0);
-  return { q: g('q').slice(0, 300), scope, tags, from: year(g('from')), to: year(g('to')), sort,
+  return { q: g('q').slice(0, 300), scope, tags, formats, from: year(g('from')), to: year(g('to')), sort,
     dir: g('dir').toLowerCase() === 'desc' ? 'DESC' : 'ASC', limit, offset };
 }
 
@@ -127,17 +135,29 @@ export function buildMatch({ q, scope, tags }) {
 }
 
 /**
- * The base-table filters: the publication year range.
- * @param {Pick<QubParams, 'from' | 'to'>} p
- * @returns {{ where: string[], binds: number[] }}
+ * The base-table filters: the publication year range, and the format groups (any of them; Other is
+ * every format no named group holds, an empty one included).
+ * @param {Pick<QubParams, 'from' | 'to'> & { formats?: QubParams['formats'] }} p
+ * @returns {{ where: string[], binds: Array<number | string> }}
  */
-export function buildFilters({ from, to }) {
+export function buildFilters({ from, to, formats = [] }) {
   /** @type {string[]} */
   const where = [];
-  /** @type {number[]} */
+  /** @type {Array<number | string>} */
   const binds = [];
   if (from !== null) { where.push('q.year >= ?'); binds.push(from); }
   if (to !== null) { where.push('q.year <= ?'); binds.push(to); }
+  if (formats.length && formats.length < QUB_FORMAT_IDS.length) {
+    const named = QUB_FORMAT_GROUPS.filter((g) => formats.includes(g.id)).flatMap((g) => g.formats);
+    /** @type {string[]} */
+    const any = [];
+    if (named.length) { any.push(`q.format IN (${named.map(() => '?').join(', ')})`); binds.push(...named); }
+    if (formats.includes('other')) {
+      any.push(`coalesce(q.format, '') NOT IN (${QUB_NAMED_FORMATS.map(() => '?').join(', ')})`);
+      binds.push(...QUB_NAMED_FORMATS);
+    }
+    where.push(any.length === 1 ? /** @type {string} */ (any[0]) : `(${any.join(' OR ')})`);
+  }
   return { where, binds };
 }
 

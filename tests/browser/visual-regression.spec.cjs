@@ -56,7 +56,8 @@ const PAGES = [
   { name: 'home', url: '/', mask: ['.stat__n', '[data-stat]', '.constellation__signals'] },
   { name: 'about', url: '/pages/about.html' },
   { name: 'apps', url: '/apps/' },
-  { name: 'proni-search', url: '/apps/proni-search/' },
+  // No site header since 28 Nov 2026 (owner): the app's own header band, always light.
+  { name: 'proni-search', url: '/apps/proni-search/', standalone: true },
   { name: '404', url: '/404.html' },
 ];
 
@@ -152,7 +153,7 @@ for (const size of SIZES) {
         needBaseline(name);
         const { context, page } = await open(browser, size, theme);
         await page.goto(pageDef.url, { waitUntil: 'load' });
-        await expect(page.locator('header.app-header')).toBeVisible();
+        await expect(page.locator(pageDef.standalone ? '[data-civgraph-return]' : 'header.app-header')).toBeVisible();
         await settle(page);
         await expect(page).toHaveScreenshot(`${name}.png`, {
           ...COMPARE,

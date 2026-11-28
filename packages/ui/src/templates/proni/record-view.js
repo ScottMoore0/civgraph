@@ -4,6 +4,8 @@
 // handlers/proni/page.js). Both write the same markup, so the app keeps the server's page on load
 // rather than drawing it again. Pure string functions: no DOM, no fetch.
 import { escapeHtml } from '../../../../core/src/html.js';
+// The search apps' shared markup (the pager, the field table, the copy button), drawn with PRONI's classes.
+import { copyButton, fieldTable, pager as sharedPager } from '../../../search-app/templates.js';
 /**
  * The record answer of /_api/proni/node (node.js loadNode); the server's has `childCount`.
  * @typedef {import('../../../../types/index.js').ApiV1.ProniNodeNodeAnswer & { childCount?: number }} ProniNodeAnswer
@@ -36,24 +38,15 @@ export function refWidget(ref, withLabel) {
     <div class="ps-refwidget__row">
       ${withLabel ? '<span class="ps-refwidget__label">PRONI Ref:</span>' : ''}
       <span class="ps-ref">${rid}</span>
-      <button type="button" class="ps-copy" data-copy="${rid}" title="Copy reference to clipboard" aria-label="Copy PRONI reference to clipboard">⧉ Copy</button>
+      ${copyButton({ cls: 'ps-copy', value: ref, label: '⧉ Copy', title: 'Copy reference to clipboard', aria: 'Copy PRONI reference to clipboard' })}
       <button type="button" class="ps-copy ps-source" data-ecat="${rid}" title="How to view this record on the official PRONI eCatalogue" aria-label="View this record's source on the official PRONI eCatalogue">↗ Source</button>
     </div>
   </div>`;
 }
 
-/** @param {ProniSiblingNav} nav */
+/** The sibling pager: the search apps' shared pager, with PRONI's classes and its "[2 – 4]" count. @param {ProniSiblingNav} nav */
 export function pager(nav) {
-  const btn = (/** @type {string} */ label, /** @type {string | null | undefined} */ target, /** @type {boolean} */ disabled) => disabled || !target
-    ? `<span class="ps-pager__btn is-disabled">${label}</span>`
-    : `<a class="ps-pager__btn" href="${refToPath(target)}" data-go="${refToPath(target)}">${label}</a>`;
-  return `<div class="ps-pager" role="navigation" aria-label="Sibling records">
-    ${btn('« First', nav.first, !nav.prev)}
-    ${btn('‹ Previous', nav.prev, !nav.prev)}
-    <span class="ps-pager__count">[${nav.position || 0} – ${nav.total || 0}]</span>
-    ${btn('Next ›', nav.next, !nav.next)}
-    ${btn('Last »', nav.last, !nav.next)}
-  </div>`;
+  return sharedPager(nav, { cls: 'ps-pager', path: refToPath, label: 'Sibling records', count: (n) => `[${n.position || 0} – ${n.total || 0}]` });
 }
 
 // The levels between this record and the top of the archive, shown vertically
@@ -111,18 +104,14 @@ export function recordHtml(data, { fmt = (n) => n.toLocaleString() } = {}) {
     ['Description', it.description ? `<div class="ps-rec__desc">${esc(it.description)}</div>` : ''],
     ['Digital Record', esc(digital)],
   ];
-  const table = `<table class="ps-rec__table"><tbody>${
-    rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v || ''}</td></tr>`).join('')
-  }</tbody></table>`;
+  const table = fieldTable(/** @type {Array<[string, string]>} */ (rows), { cls: 'ps-rec__table' });
 
   // Civgraph "Additional Data" — a layer on top of the untouched PRONI fields.
   // First field: Extracted Dates (a cleaned/structured reading of the raw Dates).
   const ed = /** @type {ProniExtractedDates | null} */ (it.extractedDates);
   const additional = ed ? `<section class="ps-rec__additional">
     <h3 class="ps-rec__addhead">Additional Data <span class="ps-rec__addtag">by Civgraph</span></h3>
-    <table class="ps-rec__table"><tbody>
-      <tr><th scope="row">Extracted Dates</th><td>${esc(ed.display || 'Undated')}${extractedDateNote(ed)}</td></tr>
-    </tbody></table>
+    ${fieldTable([['Extracted Dates', `${esc(ed.display || 'Undated')}${extractedDateNote(ed)}`]], { cls: 'ps-rec__table' })}
   </section>` : '';
 
   const kids = data.children || [];

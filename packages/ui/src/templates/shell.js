@@ -25,6 +25,15 @@ export const SITE_NAME = SITE.name;
  */
 export const THEME_BOOTSTRAP = "<script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>";
 
+/**
+ * The head of a page that is always light, whatever the saved or system theme: the Independent
+ * PRONI Search and the Independent QUB Library Search (owner, 28 Nov 2026), whose looks follow
+ * the archives' own light catalogues. It replaces THEME_BOOTSTRAP (head({ theme: 'light' })), so
+ * the page reads no saved theme and every token takes its light value; the dark rules stay in the
+ * stylesheets for an in-app toggle later.
+ */
+export const LIGHT_THEME_BOOTSTRAP = "<script>document.documentElement.dataset.theme='light';</script>";
+
 const SVG_OPEN = (/** @type {string} */ cls, /** @type {string} */ name, extra = '') => `<svg aria-hidden="true" class="${cls}" data-icon="lucide" data-icon-name="${name}"${extra} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">`;
 
 /** Main navigation, in order. `key` is what header({ active }) and the partial markers use. */
@@ -82,14 +91,19 @@ const LANG_PREVIEW = (/** @type {string} */ src) => "<script>(function(){var K='
 export const FONT_PRELOADS = ['/assets/fonts/inter-latin.woff2', '/assets/fonts/plus-jakarta-sans-latin.woff2']
   .map((href) => `<link rel="preload" href="${href}" as="font" type="font/woff2" crossorigin>`);
 
-/** @param {{ version?: ((path: string) => string | null) | undefined }} [options] */
-export function head({ version } = {}) {
+/**
+ * @param {{ version?: ((path: string) => string | null) | undefined, theme?: 'light' | undefined }} [options]
+ *   theme 'light' pins the page to the light theme (LIGHT_THEME_BOOTSTRAP); omitted, the page
+ *   follows the reader's saved or system theme.
+ */
+export function head({ version, theme } = {}) {
   const url = (/** @type {string} */ path) => {
     const v = version ? version(path) : null;
     return v ? `/${path}?v=${v}` : `/${path}`;
   };
+  if (theme !== undefined && theme !== 'light') throw new Error('head(): theme is "light" or not given');
   return raw([
-    THEME_BOOTSTRAP,
+    theme === 'light' ? LIGHT_THEME_BOOTSTRAP : THEME_BOOTSTRAP,
     ...FONT_PRELOADS,
     // The language control (fc1efce887): loads nothing unless the reader has revealed it.
     LANG_PREVIEW(url('assets/i18n/i18n.js')),
@@ -117,6 +131,15 @@ const skipLinkTo = (/** @type {{ href: string, label: string }} */ { href, label
 };
 
 /**
+ * The skip links alone, for a page with no site header (the search apps, which have their own
+ * header band): "Skip to main content", then any skipAlso links, as header() starts.
+ * @param {{ skipAlso?: Array<{href: string, label: string}> }} [options]
+ */
+export function skipLinks({ skipAlso = [] } = {}) {
+  return raw([SKIP_LINK, ...skipAlso.map(skipLinkTo)].join('\n'));
+}
+
+/**
  * The site header and its collapsed mobile navigation (behaviour: assets/site/site-chrome.js),
  * preceded by the skip link.
  * @param {{active?: string, layout?: string, skipLink?: boolean, skipAlso?: Array<{href: string, label: string}>}} [options] active is a NAV key
@@ -128,7 +151,7 @@ export function header({ active = 'none', layout = 'page', skipLink = true, skip
   if (!NAV_KEYS.has(active)) throw new Error(`header(): active must be one of ${[...NAV_KEYS].join(', ')}`);
   if (!/^[a-z-]+$/.test(layout)) throw new Error('header(): layout must be a plain word');
   return raw([
-    ...(skipLink ? [SKIP_LINK, ...skipAlso.map(skipLinkTo)] : []),
+    ...(skipLink ? [String(skipLinks({ skipAlso }))] : []),
     `<header class="app-header" data-site-chrome data-header-layout="${layout}">`,
     '<a class="app-header__brand" href="/">',
     `<img alt="" class="app-header__logo-icon" src="${LOGO}"/>`,

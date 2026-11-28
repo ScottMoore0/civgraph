@@ -65,6 +65,7 @@ const ROLE_SHEETS = {
   'site/assets/css/main.css': 'map',
   'site/browse/browse.css': 'browse',
   'site/apps/proni-search/app.css': 'proni',
+  'site/apps/qub-catalogue/app.css': 'qub',
   'site/assets/site/site-chrome.css': 'chrome',
   'site/assets/pages/css/shared.css': 'pages',
   'site/assets/pages/css/status.css': 'pages',
@@ -78,7 +79,7 @@ test('the role tokens: one raw colour each, by part, kind and theme, never overr
   assert.ok(roles.size > 100, `only ${roles.size} role tokens found`);
   const seen = new Map();
   for (const [name, value] of roles) {
-    const m = name.match(/^--(map|browse|proni|chrome|pages|chip|dialog)-(ink|bg|line|shade|fill|stroke)(-dark)?-(\d+)$/);
+    const m = name.match(/^--(map|browse|proni|qub|chrome|pages|chip|dialog)-(ink|bg|line|shade|fill|stroke)(-dark)?-(\d+)$/);
     assert.ok(m, `${name}: --<part>-<kind>[-dark]-<n>`);
     const ref = value.match(/^var\((--raw-[0-9a-f]{6}(?:-a\d+)?)\)$/);
     assert.ok(ref && raw.has(ref[1]), `${name}: ${value} must read one raw palette colour`);

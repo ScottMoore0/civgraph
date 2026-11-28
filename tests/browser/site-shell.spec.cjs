@@ -33,7 +33,8 @@ const PAGES = [
   { name: 'browse', url: '/browse/' },
   { name: 'records', url: '/records/' },
   { name: 'catalogue', url: '/catalogue/' },
-  { name: 'proni-search', url: '/apps/proni-search/' },
+  // The Independent PRONI Search and QUB Library Search have no site shell since 28 Nov 2026
+  // (owner): tests/browser/search-apps-standalone.spec.cjs holds them instead.
   { name: '404', url: '/404.html' },
   { name: 'maps', url: '/maps/', app: true },
 ];

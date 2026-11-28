@@ -24,8 +24,10 @@
  * the design-system stylesheets (assets/ui/tokens.css, tokens-legacy.css, base.css, then
  * assets/site/site-chrome.css); site:header starts with the skip link to <main
  * id="main-content"> (skip-link="page" when the page has its own, as the map app does).
+ * The two search apps (PRONI, QUB) have no site header or footer: site:head theme="light" pins
+ * them to the light theme and site:skip-links gives them the skip links alone.
  * The page-specific regions (site:browse-shell, PRONI Search's proni:header and proni:footer,
- * its title block and notice inside the site shell) are still files under partials/.
+ * its title block and notice) are still files under partials/.
  *
  * --check also holds every public page to the shell: each HTML page in the repository is
  * either listed in PAGES or exempt with a reason (SHELL_EXEMPT); a shell page links no
@@ -49,7 +51,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { toHtmlString } from '@civgraph/core/html.js';
-import { footer, head, header, supportModal } from '@civgraph/ui/templates/shell.js';
+import { footer, head, header, LIGHT_THEME_BOOTSTRAP, skipLinks, supportModal } from '@civgraph/ui/templates/shell.js';
 import { INFO_PAGES, draftBanner, draftHead, fillLastUpdated, hasLastUpdatedPlaceholder, isLiveInfoPage } from '@civgraph/ui/templates/info-pages.js';
 import { sourceOf } from './site.mjs';
 
@@ -67,6 +69,12 @@ const BROWSE_PAGE = [...SITE_PAGE, 'site:browse-shell'];
 // a noindex line in the head and a banner in the body while the page's `live` flag is false
 // (packages/ui/src/templates/info-pages.js), both empty once it is true.
 const INFO_PAGE = [...SITE_PAGE, 'site:draft-head', 'site:draft-banner'];
+// The two search apps (Independent PRONI Search, Independent QUB Library Search) stand on their
+// own (owner, 28 Nov 2026): no site header or footer (so no support dialog, which only those
+// open), each with its own header band carrying a "Return to the main Civgraph site" link, and
+// always light (<!-- site:head theme="light" -->). They keep the head (tokens, base styles,
+// fonts) and the skip links (site:skip-links).
+const SEARCH_APP_PAGE = ['site:head', 'site:skip-links'];
 const PAGES = new Map([
   ['site/index.html', SITE_PAGE],
   ['site/pages/about.html', SITE_PAGE],
@@ -78,8 +86,8 @@ const PAGES = new Map([
   ['site/apps/words/index.html', SITE_PAGE],
   // The Elections app (11 Nov 2026): not public yet (noindex, unlinked, not in a sitemap).
   ['site/apps/elections/index.html', SITE_PAGE],
-  // The Independent QUB Catalogue (27 Nov 2026): local only, noindex, unlinked, not in a sitemap (LANDING/qub-app).
-  ['site/apps/qub-catalogue/index.html', SITE_PAGE],
+  // The Independent QUB Library Search (/qub), on the shared search app since 28 Nov 2026.
+  ['site/apps/qub-catalogue/index.html', SEARCH_APP_PAGE],
   ['site/pages/census-explorer.html', SITE_PAGE],
   ['site/pages/status.html', SITE_PAGE],
   ['site/pages/api.html', SITE_PAGE],
@@ -92,9 +100,9 @@ const PAGES = new Map([
   // The 404 is served at any missing path, so it needs the real header (nav and theme toggle)
   // and the saved theme; its bespoke banner had neither and stayed light in dark mode.
   ['site/404.html', SITE_PAGE],
-  // PRONI Search keeps its own title block and notice (proni-header, proni-footer: its look
-  // follows the PRONI eCatalogue by design) inside the site shell, like every other app.
-  ['site/apps/proni-search/index.html', [...SITE_PAGE, 'proni:header', 'proni:footer']],
+  // PRONI Search has its own title block and notice (proni-header, proni-footer: its look
+  // follows the PRONI eCatalogue by design); since 28 Nov 2026 without the site header and footer.
+  ['site/apps/proni-search/index.html', [...SEARCH_APP_PAGE, 'proni:header', 'proni:footer']],
 ]);
 
 /** HTML files in the repository that are deliberately not shell pages, and why. Any other
@@ -114,7 +122,12 @@ const NOT_PUBLIC = /^(archive|analysis|docs|tests|tools|scripts|data|node_module
 // edit for both. The page-specific regions below are still partial files.
 /** @type {Record<string, (attrs: Record<string, string>, page: string) => string>} */
 const SHELL_REGIONS = {
-  'site:head': () => toHtmlString(head({ version: versionOf })),
+  // theme="light" pins the page to the light theme (the search apps).
+  'site:head': (attrs) => toHtmlString(head({ version: versionOf, theme: attrs['theme'] === 'light' ? 'light' : undefined })),
+  // The skip links without the header, for a page with its own header band (the search apps).
+  'site:skip-links': (attrs) => toHtmlString(skipLinks({
+    skipAlso: attrs['skip-also'] ? [{ href: /** @type {string} */ (attrs['skip-also'].split(':')[0]), label: attrs['skip-also'].split(':').slice(1).join(':') }] : [],
+  })),
   // skip-also="#id:Label" adds a second skip link (Browse: to the results; PRONI: to the search).
   'site:header': (attrs) => toHtmlString(header({
     active: /** @type {string} */ (attrs['active']),
@@ -137,7 +150,11 @@ const PARTIAL_FILES = {
 
 const NAV_KEYS = new Set(['home', 'maps', 'browse', 'apps', 'about', 'none']);
 /** @type {Record<string, Set<string>>} */
-const ALLOWED_ATTRS = { 'site:header': new Set(['active', 'layout', 'skip-link', 'skip-also']) };
+const ALLOWED_ATTRS = {
+  'site:header': new Set(['active', 'layout', 'skip-link', 'skip-also']),
+  'site:head': new Set(['theme']),
+  'site:skip-links': new Set(['skip-also']),
+};
 const MARKER = /<!-- ((?:site|proni):[a-z-]+)((?:\s+[a-z-]+="[^"]*")*) -->[\s\S]*?<!-- \/\1 -->/g;
 const OPENING = /<!-- ((?:site|proni):[a-z-]+)(?:\s+[a-z-]+="[^"]*")* -->/g;
 
@@ -169,6 +186,9 @@ function render(name, attrs, page) {
   const allowed = ALLOWED_ATTRS[name] || new Set();
   for (const key of Object.keys(attrs)) {
     if (!allowed.has(key)) throw new Error(`${page}: <!-- ${name} --> does not take ${key}="..."`);
+  }
+  if (name === 'site:head' && attrs['theme'] !== undefined && attrs['theme'] !== 'light') {
+    throw new Error(`${page}: <!-- site:head --> takes theme="light" or no theme`);
   }
   if (name === 'site:header' && !NAV_KEYS.has(/** @type {string} */ (attrs['active']))) {
     throw new Error(`${page}: <!-- site:header --> needs active="${[...NAV_KEYS].join('|')}"`);
@@ -244,11 +264,17 @@ if (CHECK) {
     const firstSheet = source.search(/<link\b[^>]*\brel="stylesheet"/);
     if (firstSheet !== -1 && firstSheet < headAt) problems.push(`${page}: links a stylesheet before <!-- site:head -->, ahead of the tokens`);
     const bootstraps = source.split("localStorage.getItem('theme')").length - 1;
-    if (bootstraps !== 1) problems.push(`${page}: carries the theme bootstrap ${bootstraps} times; it belongs in site:head only`);
-    if (expected.includes('site:header') && !/<main\b[^>]*\bid="main-content"/.test(source)) {
+    const pinned = source.split(LIGHT_THEME_BOOTSTRAP).length - 1;
+    if (/<!-- site:head\b[^>]*\btheme="light"/.test(source)) {
+      // A light-only page (the search apps) reads no saved theme.
+      if (pinned !== 1 || bootstraps !== 0) problems.push(`${page}: a light-only page carries the light bootstrap once and no theme bootstrap (found ${pinned} and ${bootstraps})`);
+    } else if (bootstraps !== 1 || pinned !== 0) {
+      problems.push(`${page}: carries the theme bootstrap ${bootstraps} times; it belongs in site:head only`);
+    }
+    if ((expected.includes('site:header') || expected.includes('site:skip-links')) && !/<main\b[^>]*\bid="main-content"/.test(source)) {
       problems.push(`${page}: has no <main id="main-content">, the skip link's target`);
     }
-    for (const m of source.matchAll(/<!-- site:header[^>]*\bskip-also="#([^":]+):/g)) {
+    for (const m of source.matchAll(/<!-- site:(?:header|skip-links)[^>]*\bskip-also="#([^":]+):/g)) {
       if (!source.includes(`id="${m[1]}"`)) problems.push(`${page}: skip-also points at #${m[1]}, which is not on the page`);
     }
   }

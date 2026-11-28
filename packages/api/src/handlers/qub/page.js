@@ -1,12 +1,14 @@
 /**
- * /qub and /qub/<mms_id>: the Independent QUB Catalogue app shell (site/apps/qub-catalogue/
- * index.html), with a record's own <title> and description on its page, and 404 for an id the
- * catalogue does not hold (the app still loads and says so).
+ * /qub and /qub/<mms_id>: the Independent QUB Library Search app shell (site/apps/qub-catalogue/
+ * index.html), with a record's own <title>, description, canonical link and share tags on its
+ * page, and 404 for an id the catalogue does not hold (the app still loads and says so). Indexed
+ * since 28 Nov 2026 (owner: /qub is listed on the Apps page and in the sitemap, as /proni is).
  *
  * QUB_DB is bound in production (owner approval of 27 Nov 2026). Where it is not bound (the
  * preview, a local run without --db) every /qub address answers 404.
  */
-import { binding } from '@civgraph/config';
+import { binding, SITE } from '@civgraph/config';
+import { withShareTags } from '@civgraph/ui/templates/share.js';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { reportError } from '../_error.js';
 import { QUB } from '../../queries/qub.js';
@@ -38,28 +40,34 @@ export function clip(text, limit = DESCRIPTION_LIMIT) {
   return `${(space > limit * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.-]+$/, '')}…`;
 }
 
+/** A record's canonical address. @param {string} id */
+export const qubPageUrl = (id) => `${SITE.origin}/qub/${encodeURIComponent(id)}`;
+
 /**
- * A record's head: "<title> – QUB catalogue record – Civgraph".
- * @param {{ title?: unknown, author?: unknown, imprint?: unknown }} item
+ * A record's head: "<title> – QUB catalogue record – Civgraph", and its canonical address.
+ * @param {{ mmsId?: unknown, title?: unknown, author?: unknown, imprint?: unknown }} item
  */
 export function recordHead(item) {
   const name = clip(item.title || 'Untitled', 110);
   const facts = [item.author, item.imprint].map((v) => String(v || '').trim()).filter(Boolean).join('. ');
   return {
     title: `${name} – QUB catalogue record – Civgraph`,
-    description: clip(`${name}${facts ? `. ${facts}` : ''}. A record of Queen’s University Belfast Library’s catalogue, in Civgraph’s Independent QUB Catalogue.`),
+    description: clip(`${name}${facts ? `. ${facts}` : ''}. A record of Queen’s University Belfast Library’s catalogue, in Civgraph’s Independent QUB Library Search.`),
+    url: qubPageUrl(String(item.mmsId ?? '')),
   };
 }
 
 /**
- * Write a record's head into the shell; a pattern that no longer matches leaves it as it was.
+ * Write a record's head into the shell (title, description, canonical link and share tags); a
+ * pattern that no longer matches leaves it as it was.
  * @param {string} html
- * @param {{ title: string, description: string }} head
+ * @param {{ title: string, description: string, url?: string }} head
  */
 export function renderShell(html, head) {
-  return html
+  const out = html
     .replace(/<title>[^<]*<\/title>/i, `<title>${htmlEscape(head.title)}</title>`)
     .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${htmlEscape(head.description)}">`);
+  return head.url ? withShareTags(out, { title: head.title, description: head.description, url: head.url }) : out;
 }
 
 /** @param {FunctionContext} context @param {URL} url */
@@ -77,7 +85,7 @@ export async function serveQub(context) {
   if (!bound || id === null) return new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain' } });
   const shell = await fetchShell(context, url);
   const html = await shell.text();
-  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Robots-Tag': 'noindex' };
+  const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' };
   if (!id) return new Response(html, { status: shell.status, headers });
   if (!isMmsId(id)) return new Response(html, { status: 404, headers });
   try {

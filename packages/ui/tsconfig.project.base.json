@@ -1,5 +1,5 @@
 {
-  "//": "ui-base: The two ui modules the api imports: the page types (src/page-types.mjs) and the PRONI record renderer (src/templates/proni/record-view.js). A project of their own because the rest of ui imports the api (the election template types its page from packages/api/src/pages/election.js), and tsc -b refuses a cycle. One project of npm run check:types:packages (tsc -b config/tsconfig.packages.json, packages/README.md); not tsconfig.json, which esbuild would read.",
+  "//": "ui-base: The two ui modules the api imports: the page types (src/page-types.mjs) and the PRONI record renderer (src/templates/proni/record-view.js) with the search apps' shared module it draws with (search-app/: the shared markup, and beside it the shared behaviour, URL codec and machine tables of the PRONI and QUB search apps, which live outside src/ so that this project, not ui's main one, compiles them). A project of their own because the rest of ui imports the api (the election template types its page from packages/api/src/pages/election.js), and tsc -b refuses a cycle. One project of npm run check:types:packages (tsc -b config/tsconfig.packages.json, packages/README.md); not tsconfig.json, which esbuild would read.",
   "compilerOptions": {
     "composite": true,
     "declaration": true,
@@ -25,7 +25,8 @@
   },
   "include": [
     "src/page-types.mjs",
-    "src/templates/proni/record-view.js"
+    "src/templates/proni/record-view.js",
+    "search-app/*.js"
   ],
   "references": [
     { "path": "../core/tsconfig.project.json" },

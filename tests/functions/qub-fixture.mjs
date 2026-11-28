@@ -19,6 +19,8 @@ export function catalogue() {
   const add = db.prepare('INSERT INTO qub (rowid, mms_id, title, author, imprint, year, date_text, format, language, shelf, subjects, notes, facets, scope, tags, scope_reason, scope_method, detail) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
   /** @type {Record<string, number>} */
   const stats = { all: 0, in: 0, out: 0 };
+  // Mostly books; every tenth record a map, an online journal, an image (in no named format group) and an online book.
+  const FORMATS = ['Book', 'Book', 'Book', 'Book', 'Book', 'Book (online)', 'Book', 'Image', 'Journal or series (online)', 'Map'];
   for (let i = 0; i < 60; i += 1) {
     const k = i % 6;
     const tags = TAGS[k] ?? '';
@@ -29,7 +31,7 @@ export function catalogue() {
       online: [{ label: 'Online copy', url: 'https://example.org/x' }], isbn: [] });
     const title = `${['Belfast elections', 'Home rule debates', 'Collected poems', 'Townlands of Down', 'Organic chemistry', 'Census of Ireland'][k]} ${i}`;
     const facets = `${scope ? 'scopein' : 'scopeout'} ${tags.split('').map((t) => `tag${t.toLowerCase()}`).join(' ')}`.trim();
-    add.run(i + 1, mms, title, `Author ${i % 4}`, `Belfast : Press, ${1850 + i}`, 1850 + i, `${1850 + i}.`, 'Book', 'English', `SH ${i}`,
+    add.run(i + 1, mms, title, `Author ${i % 4}`, `Belfast : Press, ${1850 + i}`, 1850 + i, `${1850 + i}.`, FORMATS[i % 10], 'English', `SH ${i}`,
       SUBJECTS[k] ?? '', 'Irish series', facets, scope, tags, scope ? 'Irish subject; civic topic' : 'no Irish signal', 'rules', detail);
     stats.all += 1;
     stats[scope ? 'in' : 'out'] = (stats[scope ? 'in' : 'out'] ?? 0) + 1;

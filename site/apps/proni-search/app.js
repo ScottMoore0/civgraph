@@ -28,6 +28,9 @@
  */
 import { AZ_SCOPE, CARD_CHILDREN, CARD_DESCRIPTION, COPY_FLASH, MODAL, RESULTS, ROOTS, VIEW } from './state-machines.js';
 import { esc, recordHtml, recordNotFound, recordShell, refToPath, refWidget } from '../../pkg/ui/src/templates/proni/record-view.js';
+// The search apps' shared behaviour (routing, the dialog, copying, the sort and advanced-search
+// buttons, endless scroll, export), written once for this app and the QUB Library Search.
+import { bindDisclosure, bindExport, bindSortDirection, copyText, createCopyFlash, createModal, createRouter, nearSentinel, observeSentinel, onClicks } from '../../pkg/ui/search-app/controller.js';
 
 const API = '/_api/proni/search';
 const COUNT_API = '/_api/proni/count';
@@ -44,16 +47,6 @@ const $ = (id) => /** @type {UiElement} */ (document.getElementById(id));
 const $input = (id) => /** @type {HTMLInputElement} */ (document.getElementById(id));
 /** @param {string} id @returns {HTMLSelectElement} */
 const $select = (id) => /** @type {HTMLSelectElement} */ (document.getElementById(id));
-/**
- * The element `selector` finds inside `root`, which the page's markup always contains. A missing
- * one throws a TypeError where the old `root.querySelector(selector).x` did.
- * @param {ParentNode} root @param {string} selector @returns {Element}
- */
-function child(root, selector) {
-  const el = root.querySelector(selector);
-  if (!el) throw new TypeError(`${selector} is missing`);
-  return el;
-}
 const els = {
   q: $input('q'), clear: $('clearBtn'), adv: $('advToggle'), advanced: $('advanced'),
   fTitle: $input('fTitle'), fDescription: $input('fDescription'), fRef: $input('fRef'), fDates: $input('fDates'),
@@ -62,8 +55,12 @@ const els = {
   az: $('azBar'), status: $('status'), results: $('results'), sentinel: $('sentinel'),
   modal: $('modal'), modalBody: $('modalBody'),
   viewSearch: $('viewSearch'), viewRecord: $('viewRecord'), viewEcat: $('viewEcat'),
-  exportResults: $('exportResults'), exportAll: $('exportAll'),
+  exportResults: /** @type {HTMLButtonElement} */ ($('exportResults')), exportAll: $('exportAll'),
 };
+
+// The app's lifetime: every listener, the scroll observer and the timers are released when it ends.
+const life = new AbortController();
+const { signal } = life;
 
 const state = {
   // seen: the references shown for the current query.
@@ -405,8 +402,7 @@ async function search(reset) {
     if (rid === state.reqId && state.results.state() === 'loading') state.results.to('idle');
     // keep loading until the results fill the viewport (short result sets, so the
     // scroll observer alone would never re-fire) — only while the home view is up
-    if (rid === state.reqId && view.state() === 'search' && !resultsEnded() && hasAnyInput() &&
-        els.sentinel.getBoundingClientRect().top < window.innerHeight + 300) {
+    if (rid === state.reqId && view.state() === 'search' && !resultsEnded() && hasAnyInput() && nearSentinel(els.sentinel)) {
       setTimeout(() => search(false), 80);
     }
   }
@@ -476,17 +472,17 @@ async function renderRecord(ref) {
   window.scrollTo(0, 0);
   document.title = `${ref} - Independent PRONI Search`;
   els.viewRecord.innerHTML = '<p class="ps-loading">Loading record…</p>';
-  const token = routeToken;
+  const token = router.token();
 
   /** @type {ProniNodeAnswer | undefined} */
   let data;
   try {
     data = await (await fetch(`${NODE_API}?ref=${encodeURIComponent(ref)}`)).json();
   } catch {
-    if (token === routeToken) els.viewRecord.innerHTML = recordShell('<p class="ps-empty">Could not load this record. Please try again.</p>');
+    if (token === router.token()) els.viewRecord.innerHTML = recordShell('<p class="ps-empty">Could not load this record. Please try again.</p>');
     return;
   }
-  if (token !== routeToken) return;
+  if (token !== router.token()) return;
   if (!data || !data.item) {
     els.viewRecord.innerHTML = recordNotFound(ref);
     return;
@@ -544,8 +540,6 @@ function showView(name) {
   els.viewEcat.hidden = name !== 'ecat';
 }
 let homeScrollY = 0;
-let routeToken = 0;
-let inAppNavs = 0;
 
 function currentRef() {
   const p = decodeURIComponent(location.pathname);
@@ -566,9 +560,9 @@ function showHome() {
 const ssrRef = els.viewRecord.dataset['ssrRef'];
 delete els.viewRecord.dataset['ssrRef'];
 
-function route() {
+/** @param {number} routeToken this route's token (createRouter) */
+function route(routeToken) {
   if (view.state() === 'search') homeScrollY = window.scrollY;
-  routeToken += 1;
   closeModal();
   const ecat = new URLSearchParams(location.search).get('ecat');
   if (ecat) { renderEcat(ecat); return; }
@@ -578,71 +572,23 @@ function route() {
   showHome();
 }
 
-/** @param {string | null} url @param {boolean} [replace] replace the history entry instead of adding one */
-function go(url, replace) {
-  closeModal();
-  if (replace) history.replaceState(null, '', url); else history.pushState(null, '', url);
-  inAppNavs += 1;
-  route();
-}
-
-function goBack() {
-  if (inAppNavs > 0) history.back(); else go('/proni', true);
-}
+// Client routing (shared): go() adds a history entry, back() returns to /proni from a deep link.
+const router = createRouter({ home: '/proni', onRoute: route, beforeGo: () => closeModal(), signal });
+const go = router.go;
 
 /* ============================ clipboard ============================ */
 
-/** @param {string} text */
-function fallbackCopy(text) {
-  // Restore focus afterwards. The textarea has to take focus for execCommand('copy') to
-  // work, and removing it leaves focus on <body> -- so a keyboard user who copied a
-  // reference lost their place in the results and had to tab back from the top.
-  const previous = /** @type {HTMLElement | null} */ (document.activeElement);
-  const ta = document.createElement('textarea');
-  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-  document.body.appendChild(ta); ta.focus(); ta.select();
-  try { document.execCommand('copy'); } catch { /* no-op */ }
-  document.body.removeChild(ta);
-  if (previous && typeof previous.focus === 'function' && document.contains(previous)) {
-    previous.focus();
-  }
-}
-
 /**
- * The copy confirmation of each element (COPY_FLASH). `show` puts it up and returns what takes
- * it down; a second copy while it shows only restarts the timer, so the button no longer saves
- * '✓ Copied' as the label to put back, and the guide's note no longer hides at the first timer.
- * @type {WeakMap<Element, { run: ReturnType<typeof COPY_FLASH.start>, timer: ReturnType<typeof setTimeout> | undefined, hide: () => void }>}
+ * The copy confirmation of each element (COPY_FLASH, the shared timer): `show` puts it up and
+ * returns what takes it down; a second copy while it shows only restarts the timer.
  */
-const copyFlashes = new WeakMap();
-/**
- * @param {Element} el
- * @param {number} ms
- * @param {() => () => void} show
- */
-function flashCopied(el, ms, show) {
-  let flash = copyFlashes.get(el);
-  if (!flash) {
-    flash = { run: COPY_FLASH.start(), timer: undefined, hide: () => {} };
-    copyFlashes.set(el, flash);
-  }
-  const current = flash;
-  if (current.run.state() === 'idle') {
-    current.run.to('copied');
-    current.hide = show();
-  }
-  clearTimeout(current.timer);
-  current.timer = setTimeout(() => {
-    current.run.to('idle');
-    current.hide();
-  }, ms);
-}
+const flashCopied = createCopyFlash(COPY_FLASH, signal);
 
 /** @param {UiElement} el the copy button, or the guide's reference field */
 async function copyRef(el) {
   const ref = el.getAttribute('data-copy');
   if (!ref) return;
-  try { await navigator.clipboard.writeText(ref); } catch { fallbackCopy(ref); }
+  await copyText(ref);
   if (el.classList.contains('ps-copy')) {
     flashCopied(el, 1400, () => {
       const old = el.innerHTML;
@@ -729,20 +675,13 @@ async function expandOrOpen(button) {
   if (after !== before) window.scrollBy(0, after - before);
 }
 
-// The record dialog, open or closed; the page behind it does not scroll while it is open.
-const modal = MODAL.start();
-/** @param {boolean} open */
-function showModal(open) {
-  const next = open ? 'open' : 'closed';
-  if (modal.state() !== next) modal.to(next);
-  els.modal.hidden = !open;
-  document.body.style.overflow = open ? 'hidden' : '';
-}
+// The record dialog (shared), open or closed; the page behind it does not scroll while it is open,
+// and Escape or [data-close] closes it.
+const modal = createModal({ root: els.modal, body: els.modalBody, machine: MODAL.start(), signal });
 
 /** @param {string} ref */
 async function openModal(ref) {
-  showModal(true);
-  els.modalBody.innerHTML = '<p class="ps-loading">Loading record…</p>';
+  modal.open('<p class="ps-loading">Loading record…</p>');
   try {
     const data = /** @type {ProniNodeAnswer} */ (await (await fetch(`${NODE_API}?ref=${encodeURIComponent(ref)}`)).json());
     const it = data.item;
@@ -762,7 +701,7 @@ async function openModal(ref) {
     els.modalBody.innerHTML = '<p class="ps-empty">Could not load this record.</p>';
   }
 }
-function closeModal() { showModal(false); }
+function closeModal() { modal.close(); }
 
 /* ============================== A-Z bar ============================== */
 
@@ -789,27 +728,16 @@ const debounced = () => {
 [els.q, els.fTitle, els.fDescription, els.fRef, els.fDates].forEach((el) => el.addEventListener('input', debounced));
 [els.from, els.to, els.sort, els.fLevel, els.fAccess].forEach((el) => el.addEventListener('change', () => search(true)));
 
-els.dir.addEventListener('click', () => {
-  const next = els.dir.dataset['dir'] === 'asc' ? 'desc' : 'asc';
-  els.dir.dataset['dir'] = next;
-  child(els.dir, '.ps-sortdir__label').textContent = next === 'asc' ? 'A–Z' : 'Z–A';
-  child(els.dir, '.ps-sortdir__arrow').textContent = next === 'asc' ? '▲' : '▼';
-  els.dir.title = next === 'asc' ? 'Sort ascending - click for descending' : 'Sort descending - click for ascending';
-  els.dir.setAttribute('aria-label', `Sort direction: ${next === 'asc' ? 'ascending' : 'descending'}`);
-  search(true);
-});
-els.adv.addEventListener('click', () => {
-  const open = els.advanced.hidden;
-  els.advanced.hidden = !open;
-  els.adv.setAttribute('aria-expanded', String(open));
-  els.adv.textContent = open ? 'Advanced search ▴' : 'Advanced search ▾';
-});
+bindSortDirection(els.dir, { labelSel: '.ps-sortdir__label', arrowSel: '.ps-sortdir__arrow', onChange: () => search(true), signal });
+bindDisclosure(els.adv, els.advanced, { text: (open) => (open ? 'Advanced search ▴' : 'Advanced search ▾'), signal });
 els.clear.addEventListener('click', () => { els.q.value = ''; els.clear.hidden = true; search(true); els.q.focus(); });
-els.exportResults.addEventListener('click', () => {
-  if (!hasAnyInput()) return;
-  const qp = queryParams();
-  if (!qp) return;   // do not export a query the user cannot have meant
-  window.location.href = `${EXPORT_API}?${qp}`; // streamed CSV download
+bindExport(els.exportResults, {
+  href: () => {
+    if (!hasAnyInput()) return null;
+    const qp = queryParams();
+    return qp ? `${EXPORT_API}?${qp}` : null; // not a query the user cannot have meant
+  },
+  signal,
 });
 els.az.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { const e = /** @type {ElementEvent<MouseEvent>} */ (rawEvent);
   const btn = e.target.closest('[data-letter]');
@@ -834,48 +762,29 @@ els.az.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { const
   search(true);
 });
 
-// One delegated handler for the whole app (search cards, record page, guide).
-const isModified = (/** @type {MouseEvent} */ e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0;
-document.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { const e = /** @type {ElementEvent<MouseEvent>} */ (rawEvent);
-  const copyEl = e.target.closest('[data-copy]');
-  if (copyEl) { e.preventDefault(); copyRef(copyEl); return; }
-
-  const expandEl = e.target.closest('[data-expand]');
-  if (expandEl) { e.preventDefault(); toggleExpand(/** @type {string} */ (expandEl.getAttribute('data-expand')), expandEl); return; }
-
-  const moreEl = e.target.closest('[data-more]');
-  if (moreEl) { e.preventDefault(); expandOrOpen(moreEl); return; }
-
-  if (e.target.closest('[data-close]')) { closeModal(); return; }
-
-  const backEl = e.target.closest('[data-back]');
-  if (backEl) { e.preventDefault(); goBack(); return; }
-
-  if (isModified(e)) return; // let ctrl/cmd-click open a new tab
-
-  const ecatEl = e.target.closest('[data-ecat]');
-  if (ecatEl) { e.preventDefault(); go(`${location.pathname}?ecat=${encodeURIComponent(String(ecatEl.getAttribute('data-ecat')))}`); return; }
-
-  const homeEl = e.target.closest('[data-home]');
-  if (homeEl) { e.preventDefault(); go('/proni'); return; }
-
-  const goEl = e.target.closest('[data-go]');
-  if (goEl) { e.preventDefault(); go(goEl.getAttribute('data-go')); return; }
-});
+// One delegated handler for the whole app (search cards, record page, guide); from the eCatalogue
+// rule on, a ctrl/cmd-click is left to the browser (a new tab). The dialog's close is its own.
+onClicks(document, [
+  { sel: '[data-copy]', run: (el) => { void copyRef(el); } },
+  { sel: '[data-expand]', run: (el) => { void toggleExpand(/** @type {string} */ (el.getAttribute('data-expand')), el); } },
+  { sel: '[data-more]', run: (el) => { void expandOrOpen(el); } },
+  { sel: '[data-close]', keepDefault: true, run: () => {} },
+  { sel: '[data-back]', run: () => router.back() },
+  { sel: '[data-ecat]', plain: true, run: (el) => go(`${location.pathname}?ecat=${encodeURIComponent(String(el.getAttribute('data-ecat')))}`) },
+  { sel: '[data-home]', plain: true, run: () => go('/proni') },
+  { sel: '[data-go]', plain: true, run: (el) => go(el.getAttribute('data-go')) },
+], signal);
 
 document.addEventListener('keydown', (/** @type {KeyboardEvent} */ rawEvent) => { const e = /** @type {ElementEvent<KeyboardEvent>} */ (rawEvent);
-  if (e.key === 'Escape' && modal.state() === 'open') { closeModal(); return; }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-copy].ps-guide__reffield')) {
     e.preventDefault(); copyRef(e.target);
   }
-});
+}, { signal });
 
-window.addEventListener('popstate', route);
-
-new IntersectionObserver((entries) => {
-  if (/** @type {IntersectionObserverEntry} */ (entries[0]).isIntersecting && view.state() === 'search' && state.results.state() === 'idle' && hasAnyInput()) search(false);
-}, { rootMargin: '600px' }).observe(els.sentinel);
+observeSentinel(els.sentinel, () => {
+  if (view.state() === 'search' && state.results.state() === 'idle' && hasAnyInput()) search(false);
+}, { rootMargin: '600px', signal });
 
 // Initialise the home view, then render whatever the current URL asks for.
 search(true);
-route();
+router.run();

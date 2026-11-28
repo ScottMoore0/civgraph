@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="Apps by Civgraph - independent tools built on public data, including Independent PRONI Search.">
+        content="Apps by Civgraph - independent tools built on public data, including Independent PRONI Search and Independent QUB Library Search.">
     <title>Apps - Civgraph</title>
     <link rel="canonical" href="https://civgraph.net/apps/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Civgraph">
     <meta property="og:url" content="https://civgraph.net/apps/">
     <meta property="og:title" content="Apps - Civgraph">
-    <meta property="og:description" content="Apps by Civgraph - independent tools built on public data, including Independent PRONI Search.">
+    <meta property="og:description" content="Apps by Civgraph - independent tools built on public data, including Independent PRONI Search and Independent QUB Library Search.">
     <meta property="og:image" content="https://civgraph.net/assets/images/og-preview.png?v=96771fe39997">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta property="og:locale" content="en_GB">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Apps - Civgraph">
-    <meta name="twitter:description" content="Apps by Civgraph - independent tools built on public data, including Independent PRONI Search.">
+    <meta name="twitter:description" content="Apps by Civgraph - independent tools built on public data, including Independent PRONI Search and Independent QUB Library Search.">
     <meta name="twitter:image" content="https://civgraph.net/assets/images/og-preview.png?v=96771fe39997">
     <meta name="twitter:image:alt" content="Civgraph, the civic record of Ireland: the name and logo beside a map of Ireland with its county boundaries.">
 
@@ -30,7 +30,7 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=ee8f308dd46f',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=715de51f3b57">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=79dc38312bf0">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
@@ -165,6 +165,32 @@
         .app-card--proni .app-card__cta {
             color: #135a9a;
         }
+
+        /* Independent QUB Library Search: the app's own QUB look, read from its --qub-* tokens
+           (assets/ui/tokens.css): Source Sans 3 (or its fallbacks), a white panel edged in the
+           search band's dark grey, a blue link, and QUB red only as the thin rule under the title. */
+        .app-card--qub {
+            font-family: var(--font-qub);
+            background: var(--qub-bg-3);
+            border-color: var(--qub-line-1);
+            border-left-color: var(--qub-bg-2);
+        }
+        .app-card--qub:hover {
+            border-color: var(--qub-ink-3);
+        }
+        .app-card--qub .app-card__title {
+            font-family: var(--font-qub);
+            font-weight: 600;
+            color: var(--qub-ink-1);
+            padding-bottom: var(--space-2);
+            border-bottom: 3px solid var(--qub-line-2);
+        }
+        .app-card--qub .app-card__desc {
+            color: var(--qub-ink-1);
+        }
+        .app-card--qub .app-card__cta {
+            color: var(--qub-ink-3);
+        }
     </style>
 </head>
 
@@ -241,6 +267,22 @@
                     Office of Northern Ireland (PRONI) eCatalogue - with advanced search, exportable
                     spreadsheets of record data, and easily shareable record links. Built by Civgraph using
                     PRONI data; not an official PRONI service.
+                </p>
+                <span class="app-card__cta">Open app →</span>
+            </a>
+
+            <!-- Independent QUB Library Search (/qub, owner 28 Nov 2026): the records of Queen's
+                 University Belfast Library's catalogue within Civgraph's scope, from a November 2026
+                 snapshot, served from D1 (QUB_DB). Keep it independent: no QUB logo, crest or
+                 product name, and never live availability. -->
+            <a class="app-card app-card--qub" href="/qub">
+                <h2 class="app-card__title">Independent QUB Library Search</h2>
+                <p class="app-card__desc">
+                    Search the records of Queen’s University Belfast Library’s catalogue on the civic
+                    history of Ireland (law, parliaments, elections, local government, places and maps,
+                    population, political history and reference works), from a November 2026 snapshot,
+                    with filters by topic, format and year and a link from every record back to QUB’s
+                    own catalogue. Built by Civgraph; independent of QUB and not an official QUB service.
                 </p>
                 <span class="app-card__cta">Open app →</span>
             </a>

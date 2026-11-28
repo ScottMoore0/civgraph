@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { footer, head, header, NAV, NAV_KEYS, page, sectionNav, SHELL_STYLES, SKIP_LINK, supportModal, THEME_BOOTSTRAP } from '@civgraph/ui/templates/shell.js';
+import { footer, head, header, LIGHT_THEME_BOOTSTRAP, NAV, NAV_KEYS, page, sectionNav, SHELL_STYLES, SKIP_LINK, skipLinks, supportModal, THEME_BOOTSTRAP } from '@civgraph/ui/templates/shell.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8').replace(/\r\n/g, '\n');
@@ -23,6 +23,22 @@ test('head() bootstraps the theme first, then loads tokens, aliases, base and ch
   assert.ok(at.every((i) => i > 0), 'every shell stylesheet is linked');
   assert.deepEqual([...at].sort((x, y) => x - y), at, 'in cascade order');
   assert.ok(out.includes('<script defer src="/assets/site/site-chrome.js"></script>'));
+});
+
+test('head({ theme: "light" }) pins the light theme instead of reading the saved or system one', () => {
+  const out = String(head({ theme: 'light' }));
+  assert.ok(out.startsWith(LIGHT_THEME_BOOTSTRAP));
+  assert.ok(!out.includes(THEME_BOOTSTRAP) && !out.includes("localStorage.getItem('theme')"), 'no saved theme is read');
+  assert.equal(out.slice(LIGHT_THEME_BOOTSTRAP.length), String(head()).slice(THEME_BOOTSTRAP.length), 'the rest of the head is the same');
+  assert.throws(() => head({ theme: /** @type {any} */ ('dark') }));
+});
+
+test('skipLinks() is the skip links header() starts with, without the header', () => {
+  const skipAlso = [{ href: '#q', label: 'Skip to search' }];
+  const out = String(skipLinks({ skipAlso }));
+  assert.equal(out, `${SKIP_LINK}\n<a class="cg-skip-link" href="#q">Skip to search</a>`);
+  assert.ok(String(header({ active: 'apps', skipAlso })).startsWith(`${out}\n<header class="app-header"`));
+  assert.equal(String(skipLinks()), SKIP_LINK);
 });
 
 test('head() versions every asset it links when given a version function', () => {
@@ -69,8 +85,18 @@ test('the static pages carry the shell exactly as shell.js renders it', () => {
   const maps = read('site/maps/index.html');
   assert.ok(maps.includes(String(header({ active: 'maps', layout: 'app', skipLink: false }))));
   // The theme bootstrap exists once per page: in the stamped head, nowhere else.
-  for (const rel of ['site/index.html', 'site/browse/index.html', 'site/maps/index.html', 'site/apps/proni-search/index.html', 'site/404.html']) {
+  for (const rel of ['site/index.html', 'site/browse/index.html', 'site/maps/index.html', 'site/404.html']) {
     assert.equal(read(rel).split("localStorage.getItem('theme')").length - 1, 1, rel);
+  }
+  // The two search apps (owner, 28 Nov 2026): always light, with skip links but no site header,
+  // footer or support dialog, and a "Return to the main Civgraph site" link to the home page.
+  for (const rel of ['site/apps/proni-search/index.html', 'site/apps/qub-catalogue/index.html']) {
+    const html = read(rel);
+    assert.equal(html.split(LIGHT_THEME_BOOTSTRAP).length - 1, 1, rel);
+    assert.equal(html.split("localStorage.getItem('theme')").length - 1, 0, rel);
+    assert.ok(html.includes(String(skipLinks({ skipAlso: [{ href: '#q', label: 'Skip to search' }] }))), rel);
+    assert.ok(!html.includes('class="app-header"') && !html.includes('class="ftr"') && !html.includes('id="supportModal"'), rel);
+    assert.match(html, /<a class="[a-z]+-return__link" href="\/" data-civgraph-return>[\s\S]*?Return to the main Civgraph site<\/span><\/a>/, rel);
   }
 });
 

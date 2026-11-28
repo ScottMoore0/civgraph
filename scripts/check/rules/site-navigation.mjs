@@ -48,7 +48,6 @@ const PAGES = [
   'site/apps/index.html',
   'site/apps/words/index.html',
   'site/apps/elections/index.html',
-  'site/apps/qub-catalogue/index.html',
   'site/pages/about.html',
   'site/pages/census-explorer.html',
   'site/pages/status.html',
@@ -58,8 +57,7 @@ const PAGES = [
   'site/pages/cite.html',
   'site/pages/downloads.html',
   'site/pages/accessibility.html',
-  // PRONI Search and the 404 joined the shared shell on 7 Nov 2026 (site-shell stream).
-  'site/apps/proni-search/index.html',
+  // The 404 joined the shared shell on 7 Nov 2026 (site-shell stream).
   'site/404.html',
 ];
 
@@ -68,8 +66,16 @@ const PAGES = [
  * exemption is an accident; a listed one is a decision someone has to delete a
  * line to reverse.
  */
+const STANDALONE_APP = 'a standalone search app (owner, 28 Nov 2026): no site header or footer; its own header band links back with "Return to the main Civgraph site"';
 const EXEMPT = new Map([
+  ['site/apps/proni-search/index.html', STANDALONE_APP],
+  ['site/apps/qub-catalogue/index.html', STANDALONE_APP],
 ]);
+
+/** An exempt page still has a way back: one link to the home page marked data-civgraph-return. */
+function hasReturnLink(/** @type {string} */ html) {
+  return /<a\b[^>]*\bhref="\/"[^>]*\bdata-civgraph-return\b[^>]*>[\s\S]*?Return to the main Civgraph site[\s\S]*?<\/a>/.test(html);
+}
 
 /**
  * Read the nav LABELS, from whichever header wrapper the page uses.
@@ -130,6 +136,16 @@ for (const page of PAGES) {
   }
   const beyond = labels.filter((l) => !CORE.includes(l));
   if (beyond.length) extras.push(`${page}: also offers ${beyond.join(', ')}`);
+}
+
+for (const page of EXEMPT.keys()) {
+  if (!existsSync(page)) {
+    failures.push(`${page}: exempt but does not exist`);
+    continue;
+  }
+  const html = readFileSync(page, 'utf8');
+  if (!hasReturnLink(html)) failures.push(`${page}: exempt from the site nav, so it needs its "Return to the main Civgraph site" link (href="/" data-civgraph-return)`);
+  if (/<!-- site:header/.test(html) || /<!-- site:footer/.test(html)) failures.push(`${page}: exempt as a standalone app but still carries the site header or footer`);
 }
 
 // A validator that only ever looks at pages someone remembered to list is not
