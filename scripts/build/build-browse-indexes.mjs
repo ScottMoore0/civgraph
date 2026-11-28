@@ -14,6 +14,8 @@ import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntr
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../lib/person-name-artefacts.mjs';
 import { referenceOffices, referenceRelatives } from '../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../lib/wikidata-persons.mjs';
+import { recordPortrait } from '../lib/person-portraits.mjs';
+import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../lib/person-address-ledger.mjs';
 import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
@@ -2687,6 +2689,12 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   let withOffices = 0;
   let withRelatives = 0;
   let withNotes = 0;
+  // Portraits from Wikimedia Commons (data/portraits/person-portraits.json, fetched by
+  // scripts/ingest/wikipedia/fetch-person-portraits.mjs): the stored copy and its credit, for a
+  // person whose item is still the record's; a living person's only while PORTRAITS.showLiving.
+  const portraitsDoc = readJson('data/portraits/person-portraits.json', { persons: {} });
+  const portraitOptions = { showLiving: PORTRAITS.showLiving, pageWidth: PORTRAITS.widths.page, listWidth: PORTRAITS.widths.list };
+  let withPortrait = 0;
   const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null }} */ official, /** @type {{ value: unknown, preferred: boolean, source: string } | null} */ reference, /** @type {string} */ field) => {
     if (hop.length) return {};
     const wikidata = official.life?.[field];
@@ -2866,12 +2874,15 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(formalNames.length ? { formalNames, knownAliases: formalNames.map((entry) => entry.name) } : {}),
       ...(notes.length ? { notes } : {}),
     };
-    return [detail.slug, detail];
+    const portrait = recordPortrait(portraitsDoc.persons?.[String(person.id)], detail, portraitOptions);
+    if (portrait) withPortrait += 1;
+    return [detail.slug, portrait ? { ...detail, portrait } : detail];
   }));
   console.log(`- persons: ${withOfficial} record(s) link to an official or Wikidata record of the person`
     + ` (${withCrosswalkQid} through the Wikidata crosswalk)`);
   console.log(`- persons: ${withOffices} record(s) list offices and ${withRelatives} list relatives from a reference work`);
   console.log(`- persons: ${withNotes} record(s) carry a note of their own (identity or dates)`);
+  console.log(`- persons: ${withPortrait} record(s) carry a portrait${PORTRAITS.showLiving ? '' : ' (living persons not shown: PORTRAITS.showLiving is off)'}`);
   const staleReferenceIds = [...new Set([...Object.keys(referenceOfficeDoc.people || {}), ...Object.keys(referenceRelationDoc.people || {}), ...missingRelatives])]
     .filter((id) => !byId.has(id));
   if (staleReferenceIds.length) {

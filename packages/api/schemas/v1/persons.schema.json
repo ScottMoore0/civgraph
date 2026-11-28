@@ -357,6 +357,45 @@
                   "name"
                 ]
               }
+            },
+            "portrait": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "listWidth": {
+                  "type": "number"
+                },
+                "listHeight": {
+                  "type": "number"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "licence": {
+                  "type": "string"
+                },
+                "licenceUrl": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "width",
+                "height",
+                "licence",
+                "source"
+              ]
             }
           },
           "required": [
@@ -488,6 +527,45 @@
                   "name"
                 ]
               }
+            },
+            "portrait": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "number"
+                },
+                "height": {
+                  "type": "number"
+                },
+                "listWidth": {
+                  "type": "number"
+                },
+                "listHeight": {
+                  "type": "number"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "licence": {
+                  "type": "string"
+                },
+                "licenceUrl": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "file",
+                "width",
+                "height",
+                "licence",
+                "source"
+              ]
             }
           },
           "required": [
@@ -631,6 +709,45 @@
                     "name"
                   ]
                 }
+              },
+              "portrait": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number"
+                  },
+                  "listWidth": {
+                    "type": "number"
+                  },
+                  "listHeight": {
+                    "type": "number"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "licence": {
+                    "type": "string"
+                  },
+                  "licenceUrl": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "width",
+                  "height",
+                  "licence",
+                  "source"
+                ]
               }
             },
             "required": [

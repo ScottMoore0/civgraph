@@ -59,7 +59,9 @@ const page = (/** @type {string} */ key, /** @type {JsonSchemaNode} */ item) => 
 // The Elections app's person page (14 Nov 2026) reads a candidacy's share and votes, the years and bodies, and relatives.
 const PERSON_ELECTION = obj({ key: str, title: str, date: str, constituency: str, party: str, elected: bool, firstPrefs: num, share: num, status: str }, ['key', 'constituency', 'elected']);
 const RELATIVE = obj({ relation: str, name: str, slug: str, personId: str, source: str }, ['relation', 'name']);
-const PERSON = obj({ id: str, slug: str, type: str, title: str, name: str, browseUrl: str, parties: arr(), elections: arr(PERSON_ELECTION), notes: arr(obj({ kind: str, text: str })), firstYear: num, lastYear: num, bodies: arr(str), relatives: arr(RELATIVE) }, ['id', 'slug', 'type', 'title', 'name', 'browseUrl']);
+// A person's portrait (28 Nov 2026): the stored copy of a Wikimedia Commons file and its credit (scripts/lib/person-portraits.mjs).
+const PORTRAIT = obj({ file: str, width: num, height: num, listWidth: num, listHeight: num, author: str, licence: str, licenceUrl: str, source: str }, ['file', 'width', 'height', 'licence', 'source']);
+const PERSON = obj({ id: str, slug: str, type: str, title: str, name: str, browseUrl: str, parties: arr(), elections: arr(PERSON_ELECTION), notes: arr(obj({ kind: str, text: str })), firstYear: num, lastYear: num, bodies: arr(str), relatives: arr(RELATIVE), portrait: PORTRAIT }, ['id', 'slug', 'type', 'title', 'name', 'browseUrl']);
 const PARTY = obj({ id: str, slug: str, type: str, title: str, colour: str, browseUrl: str, knownAliases: arr(str) }, ['id', 'slug', 'type', 'title', 'colour', 'browseUrl']);
 const SOURCE = obj({ id: str, slug: str, type: str, title: str, browseUrl: str });
 const REGISTER_ENTRY = obj({ id: str, slug: str, type: str, title: str, memberName: str });

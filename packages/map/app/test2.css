@@ -4530,3 +4530,19 @@ body.test2-election-collapsed .election-pane__peek {
   min-width: 0;
   text-align: right;
 }
+
+/* A person's portrait (cg-portrait) in the heading card of their page: a third column beside
+   the name, party and years and the life dates; the figures and facts run full width below.
+   The fourth row takes the picture's extra height, so the heading lines keep their spacing. */
+.catalogue-detail__card--portrait {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.catalogue-detail__portrait {
+  --portrait-width: 6.5rem;
+  --portrait-width-small: 5rem;
+  grid-column: 3;
+  grid-row: 1 / span 4;
+  align-self: start;
+}
