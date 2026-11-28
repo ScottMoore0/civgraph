@@ -294,3 +294,48 @@ export function leadingPartyOf(result = {}, { normalise = (v) => String(v || '')
 export function isListPseudoCandidate(name) {
   return /(^|\s)list$/i.test(String(name || '').trim());
 }
+
+/**
+ * A shorter name for an election in a person's history (owner, 28 Nov 2026), where the table's
+ * other columns already say what was dropped: the year (or month and year) the Date column shows,
+ * and "in Northern Ireland" the Constituency column shows. "1983 UK general election in Northern
+ * Ireland" on 9 Jun 1983 is "UK general election"; a name whose year is not the row's keeps it.
+ * @param {unknown} title
+ * @param {unknown} date ISO date of the row
+ * @returns {string}
+ */
+export function shortElectionLabel(title, date) {
+  const text = String(title ?? '').trim();
+  const year = String(date ?? '').slice(0, 4);
+  let short = text;
+  if (/^\d{4}$/.test(year)) {
+    // A month before the year ("February 1974") is the date's too.
+    const lead = new RegExp(`^(?:[A-Z][a-z]+ )?${year} `);
+    short = short.replace(lead, '');
+  }
+  short = short.replace(/ in Northern Ireland$/, '');
+  if (!short) return text;
+  return short.charAt(0).toUpperCase() + short.slice(1);
+}
+
+/**
+ * Each row's short election name (shortElectionLabel), unless two different elections on the
+ * same date would read alike: those keep their full names. Returns full name -> label, by date.
+ * @param {Array<{ electionDisplayName?: unknown, date?: unknown }>} rows
+ * @returns {(row: { electionDisplayName?: unknown, date?: unknown }) => string}
+ */
+export function shortElectionLabels(rows = []) {
+  /** @type {Map<string, Set<string>>} */
+  const titlesByShort = new Map();
+  for (const row of rows) {
+    const full = String(row.electionDisplayName ?? '');
+    const key = `${String(row.date ?? '')}|${shortElectionLabel(full, row.date)}`;
+    if (!titlesByShort.has(key)) titlesByShort.set(key, new Set());
+    titlesByShort.get(key)?.add(full);
+  }
+  return (row) => {
+    const full = String(row.electionDisplayName ?? '');
+    const short = shortElectionLabel(full, row.date);
+    return (titlesByShort.get(`${String(row.date ?? '')}|${short}`)?.size ?? 0) > 1 ? full : short;
+  };
+}

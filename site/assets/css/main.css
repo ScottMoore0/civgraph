@@ -1540,45 +1540,6 @@ button.catalogue-flat__toc-toplink {
   margin-bottom: var(--space-4);
 }
 
-.catalogue-detail__metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-.catalogue-detail__metric-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-}
-
-.catalogue-detail__metric-label {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.catalogue-detail__metric-value {
-  font-size: var(--text-lg);
-  color: var(--color-text);
-  font-weight: var(--font-bold);
-}
-
-.catalogue-detail__metric-subtext {
-  display: block;
-  margin-top: var(--space-1);
-  font-size: var(--text-xs);
-  font-weight: var(--font-medium);
-  color: var(--color-text-muted);
-}
-
 .catalogue-detail__table-wrap {
   position: relative;
   overflow-x: auto;
@@ -1843,6 +1804,8 @@ button.catalogue-flat__toc-toplink {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+  /* A long list of members flows into columns on a wide pane (cg-columns-list). */
+  --cg-columns-row-gap: var(--space-2);
 }
 
 .catalogue-detail__variant {
@@ -7888,7 +7851,6 @@ a.visually-hidden:focus-visible {
 
 [data-theme="dark"] .catalogue-detail__card,
 [data-theme="dark"] .catalogue-detail__meta,
-[data-theme="dark"] .catalogue-detail__metric-card,
 [data-theme="dark"] .catalogue-detail__table-wrap,
 [data-theme="dark"] .catalogue-detail__description,
 [data-theme="dark"] .catalogue-detail__variant,
@@ -7899,7 +7861,6 @@ a.visually-hidden:focus-visible {
 }
 
 [data-theme="dark"] .catalogue-detail__name,
-[data-theme="dark"] .catalogue-detail__metric-value,
 [data-theme="dark"] .catalogue-detail__description,
 [data-theme="dark"] .catalogue-detail__keyword {
   color: var(--gray-50);
@@ -7907,8 +7868,6 @@ a.visually-hidden:focus-visible {
 
 [data-theme="dark"] .catalogue-detail__date,
 [data-theme="dark"] .catalogue-detail__meta-label,
-[data-theme="dark"] .catalogue-detail__metric-label,
-[data-theme="dark"] .catalogue-detail__metric-subtext,
 [data-theme="dark"] .catalogue-detail__section-title,
 [data-theme="dark"] .catalogue-detail__file-path,
 [data-theme="dark"] .catalogue-detail__ref,
@@ -13721,7 +13680,6 @@ abbr.party-abbr {
 
   :root:not([data-theme="light"]) .catalogue-detail__card,
   :root:not([data-theme="light"]) .catalogue-detail__meta,
-  :root:not([data-theme="light"]) .catalogue-detail__metric-card,
   :root:not([data-theme="light"]) .catalogue-detail__table-wrap,
   :root:not([data-theme="light"]) .catalogue-detail__description,
   :root:not([data-theme="light"]) .catalogue-detail__variant,
@@ -13732,7 +13690,6 @@ abbr.party-abbr {
   }
 
   :root:not([data-theme="light"]) .catalogue-detail__name,
-  :root:not([data-theme="light"]) .catalogue-detail__metric-value,
   :root:not([data-theme="light"]) .catalogue-detail__description,
   :root:not([data-theme="light"]) .catalogue-detail__keyword,
   :root:not([data-theme="light"]) .election-entity-page__title,
@@ -13742,8 +13699,6 @@ abbr.party-abbr {
 
   :root:not([data-theme="light"]) .catalogue-detail__date,
   :root:not([data-theme="light"]) .catalogue-detail__meta-label,
-  :root:not([data-theme="light"]) .catalogue-detail__metric-label,
-  :root:not([data-theme="light"]) .catalogue-detail__metric-subtext,
   :root:not([data-theme="light"]) .catalogue-detail__section-title,
   :root:not([data-theme="light"]) .catalogue-detail__file-path,
   :root:not([data-theme="light"]) .catalogue-detail__ref,
@@ -14502,5 +14457,249 @@ button.feature-info__metric {
 
   .catalogue-detail__body--person .catalogue-detail__summary {
     order: 2;
+  }
+}
+
+/* ---- Person, party and area pages, compact (owner, 28 Nov 2026) ----
+   The heading as a map's Details page has it, the headline figures on one line in it, the
+   summary as a two-column list, a tighter Election history and the record's ids in a footer:
+   about half the height, at the same text size. On a phone each election is a card. */
+.catalogue-detail__card--entity {
+  row-gap: 0;
+  margin-bottom: var(--space-2);
+}
+
+.catalogue-detail__figures {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+}
+
+.catalogue-detail__figure dt {
+  display: inline;
+  color: var(--color-text-muted);
+  font-weight: var(--font-medium);
+}
+
+.catalogue-detail__figure dd {
+  display: inline;
+  margin: 0 0 0 var(--space-1);
+  color: var(--color-text);
+  font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.catalogue-detail__page-actions.cn-detail-actions {
+  margin: 0 0 var(--space-3);
+}
+
+.catalogue-detail__page-actions .cn-btn {
+  min-height: 28px;
+  padding: 2px 10px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.catalogue-detail__facts {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.catalogue-detail__facts dt {
+  color: var(--color-text-muted);
+  font-weight: var(--font-medium);
+}
+
+.catalogue-detail__facts dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.catalogue-detail__facts--small {
+  font-size: var(--text-xs);
+  margin: var(--space-1) 0 0;
+}
+
+/* A short list read as a line: "Mullingar West 2009 · Mullingar 2019". */
+.catalogue-detail__inline-items {
+  display: inline;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catalogue-detail__inline-items > li {
+  display: inline;
+}
+
+.catalogue-detail__inline-items > li + li::before {
+  content: " \00B7  ";
+  color: var(--color-text-muted);
+  font-weight: var(--font-normal, 400);
+}
+
+.catalogue-detail__inline-items--links {
+  font-size: var(--text-xs);
+}
+
+.catalogue-detail__body--entity .catalogue-detail__section {
+  margin-bottom: var(--space-3);
+}
+
+.catalogue-detail__body--entity .catalogue-detail__table-controls {
+  margin-bottom: var(--space-1);
+}
+
+.catalogue-detail__body--entity .catalogue-detail__chip {
+  min-height: 24px;
+  padding: 1px 8px;
+}
+
+.catalogue-detail__footer {
+  margin: var(--space-2) 0 var(--space-4);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.catalogue-detail__footer .catalogue-detail__technical {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* The history tables: as wide as their content (a narrow pane scrolls them, the date column
+   staying put), less padding, one line where a cell is short. */
+.catalogue-detail__body--entity .catalogue-detail__table-wrap--history .catalogue-detail__entity-table {
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.catalogue-detail__body--entity .catalogue-detail__table-wrap--history .catalogue-detail__entity-table th,
+.catalogue-detail__body--entity .catalogue-detail__table-wrap--history .catalogue-detail__entity-table td {
+  padding: 3px 6px;
+}
+
+.catalogue-detail__body--entity td:is([data-col="date"], [data-col="status"], [data-col^="overall"], .catalogue-detail__entity-num) {
+  white-space: nowrap;
+}
+
+.catalogue-detail__body--entity .catalogue-detail__entity-table td[data-col="electionDisplayName"] {
+  min-width: 9rem;
+}
+
+.catalogue-detail__body--entity .catalogue-detail__entity-table .election-th-label {
+  white-space: nowrap;
+}
+
+/* On a phone each election is a card, still one table: the header row a scrolling line of
+   sort-and-filter buttons; each card the date, place and result, then the election and votes,
+   then the other figures, each named, in a line. */
+@media (max-width: 600px) {
+  .catalogue-detail__table-wrap--history:has(.catalogue-detail__entity-table--cards) {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .catalogue-detail__entity-table--cards,
+  .catalogue-detail__entity-table--cards :is(thead, tbody) {
+    display: block;
+    min-width: 0 !important;
+  }
+
+  .catalogue-detail__entity-table--cards thead tr {
+    display: flex;
+    gap: var(--space-1);
+    overflow-x: auto;
+    margin-bottom: var(--space-2);
+  }
+
+  .catalogue-detail__entity-table--cards thead th {
+    position: static !important;
+    flex: none;
+    padding: 0 0 0 var(--space-2) !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+  }
+
+  .catalogue-detail__entity-table--cards tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    margin-bottom: 6px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    line-height: 1.3;
+  }
+
+  .catalogue-detail__entity-table--cards tbody tr::before,
+  .catalogue-detail__entity-table--cards tbody tr::after {
+    content: "";
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .catalogue-detail__entity-table--cards tbody tr::after {
+    order: 4;
+  }
+
+  .catalogue-detail__entity-table--cards tbody td {
+    position: static !important;
+    display: block;
+    order: 5;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    text-align: left !important;
+    white-space: normal !important;
+    font-size: var(--text-xs);
+  }
+
+  .catalogue-detail__entity-table--cards tbody td:is(:first-child, [data-col="constituency"], [data-col="status"], [data-col="winnerParty"], [data-col="electionType"], [colspan]) {
+    order: 1;
+    font-size: inherit;
+  }
+
+  .catalogue-detail__entity-table--cards tbody td:is(:first-child, [data-col="status"], [data-col="winnerParty"], [data-col="electionType"]) {
+    font-weight: var(--font-semibold);
+  }
+
+  .catalogue-detail__entity-table--cards tbody td:is([data-col="status"], [data-col="winnerParty"], [data-col="electionType"], [data-col="firstPref"]) {
+    margin-left: auto;
+  }
+
+  .catalogue-detail__entity-table--cards tbody td[data-col="constituency"]::before {
+    content: "\00B7  ";
+    color: var(--color-text-muted);
+  }
+
+  .catalogue-detail__entity-table--cards tbody td:is([data-col="electionDisplayName"], [data-col="party"], [data-col="firstPref"]) {
+    order: 3;
+    font-size: inherit;
+  }
+
+  .catalogue-detail__entity-table--cards tbody td[data-col="firstPref"] {
+    white-space: nowrap !important;
+  }
+
+  .catalogue-detail__entity-table--cards tbody td:is(.catalogue-detail__entity-num, [data-col^="overall"]):not([data-col="firstPref"])::before {
+    content: attr(data-label) " ";
+    color: var(--color-text-muted);
   }
 }
