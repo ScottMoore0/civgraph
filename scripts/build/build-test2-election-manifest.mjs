@@ -23,6 +23,8 @@ import { ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_REPORT } from '@civgra
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { manifestCouncilSets } from '@civgraph/registries/councils.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
+import { personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
@@ -615,6 +617,30 @@ function rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) {
 // anything no rule settles stay blank, which the site shows as "No label".
 // The file is part of the parties registry (data/registries/parties.json parts.labelInterpretations).
 const partyLabelInterpreter = createPartyLabelInterpreter(labelInterpretationRules(loadRegistry('parties')));
+// The one party resolver (Elections review of 28 Nov 2026, phase 0.1): every candidacy carries the
+// party it is counted under, however its label was printed.
+const PARTY_RESOLVER = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+
+/**
+ * Each candidate's partyId and partyName (party-resolver.mjs) and nameParts, in place; `party`
+ * stays the label as the source prints it. The body and date pick the registry's narrowed aliases ("Republican" is
+ * Sinn Féin in the Dáil of 1923-27).
+ * @param {Array<{ candidates?: Array<Record<string, unknown>> }>} results
+ * @param {{ bodySlug?: string | null, bodyGroup?: string | null, date?: string | null }} entry
+ */
+function stampCandidateParties(results, entry) {
+  const context = { body: entry.bodySlug || null, bodyGroup: entry.bodyGroup || null, date: entry.date || null };
+  for (const result of results) {
+    for (const candidate of result.candidates || []) {
+      const party = PARTY_RESOLVER.resolve(candidate['party'], context);
+      candidate['partyId'] = party.id;
+      candidate['partyName'] = party.name;
+      // The cleaned name in its parts (owner decision O5); nameAsPrinted stays verbatim, titles and all.
+      const parts = personNameParts(candidate['name']);
+      if (parts.last) candidate['nameParts'] = parts;
+    }
+  }
+}
 
 /**
  * @template {RawResult | null | undefined} R
@@ -1714,7 +1740,9 @@ function resolveElectionGeography(entry) {
     ]);
   }
   if (body === 'Northern Ireland Assembly') {
-    if (year >= 2007) return { sourceMapId: 'assembly-areas-2008' };
+    // The Assembly is elected in the Westminster constituencies. The 2008 order took effect at the
+    // 2010 general election, so the Assembly first used them in 2011; 2007 was on the 1995 seats.
+    if (year >= 2011) return { sourceMapId: 'assembly-areas-2008' };
     if (year >= 1998) return { sourceMapId: 'assembly-areas-1995' };
     if (year === 1982) return { sourceMapId: 'assembly-areas-1982' };
     return { sourceMapId: 'assembly-areas-1970' };
@@ -1736,7 +1764,10 @@ function resolveElectionGeography(entry) {
     if (date >= '2016-02-26') return { sourceMapId: 'dail-2013' };
     if (date >= '2011-02-25') return { sourceMapId: 'dail-2009' };
     if (date >= '2007-05-24') return { sourceMapId: 'dail-2005' };
-    if (date >= '1997-06-06') return { sourceMapId: 'dail-1998' };
+    // The Electoral (Amendment) Act 1995's constituencies were fought in 1997, the 1998 Act's in
+    // 2002 (as DAIL_SETS_BY_FIRST_USE below has it).
+    if (date >= '2002-05-17') return { sourceMapId: 'dail-1998' };
+    if (date >= '1997-06-06') return { sourceMapId: 'dail-1995' };
     if (date >= '1992-11-25') return { sourceMapId: 'dail-1990' };
     if (date >= '1987-02-17') return { sourceMapId: 'dail-1983' };
     if (date >= '1981-06-11') return { sourceMapId: 'dail-1980' };
@@ -2443,14 +2474,17 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
   // apply to them: otherwise the 2024 Laois candidate filed under Austin Stack's id would be
   // detached in the results and quietly re-attached through the summary.
   applyLifespanEvidence(entry, { candidates: mainLikeCandidateSummary.rows });
+  stampCandidateParties(results, entry);
+  stampCandidateParties([{ candidates: mainLikeCandidateSummary.rows }], entry);
   // A party's own ballots have no party summary: every candidate is of one party, and adding up
-  // the ballots of an exhaustive ballot would count one vote several times.
+  // the ballots of an exhaustive ballot would count one vote several times. Every other body,
+  // the Dáil included, is summed from the corrected results: the Dáil's table was summed from the
+  // raw scraper rows, before the source-checked fixes and the de-duplication, and gave September
+  // 1927 161 seats for a 153-seat Dáil (Elections review of 28 Nov 2026, A1).
   const partySummary = isPartyInternalBody(entry)
     ? []
-    : entry.bodySlug === 'dail-eireann'
-      ? mainLikePartySummary.rows
-      // Neither reads localBody, the one field whose type differs (null outside the councils).
-      : ElectionDomain.buildPartySummary(/** @type {ContestResult[]} */ (results));
+    // Neither reads localBody, the one field whose type differs (null outside the councils).
+    : ElectionDomain.buildPartySummary(/** @type {ContestResult[]} */ (results));
   const entityIndex = ElectionDomain.buildEntityIndex(/** @type {ContestResult[]} */ (results));
   return {
     schemaVersion: 1,
@@ -2490,7 +2524,8 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
     unmatchedConstituencies: unique(unmatched),
     availableStyleModes,
     partySummary,
-    mainLikePartySummary: mainLikePartySummary.rows,
+    // The map pane's overall table reads this: the corrected table, as every other view has it.
+    mainLikePartySummary: isPartyInternalBody(entry) ? mainLikePartySummary.rows : partySummary,
     mainLikeTotals: mainLikePartySummary.totals,
     mainLikeCandidateSummary: mainLikeCandidateSummary.rows,
     mainLikeCandidateTotals: mainLikeCandidateSummary.totals,

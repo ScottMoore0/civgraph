@@ -157,7 +157,7 @@ export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, 
  * `unopposedSeats` (present only when above 0) counts the seats returned without a poll: they
  * are in `seats` and `stood` but add nothing to `votes`, and a party whose every candidate was
  * returned unopposed has a `share` of null, not 0 (no vote was cast for or against it).
- * @typedef {{ party: string, seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number }} PartySummaryRow
+ * @typedef {{ party: string, partyId?: string, labels?: string[], seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number }} PartySummaryRow
  */
 
 // The election palette: the parties registry's (data/registries/parties/palettes.json `elections`,
@@ -1610,6 +1610,16 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
 
 /**
  * Seats, candidates and first preferences by party over a set of contest results.
+ *
+ * A candidate is counted under its party: `partyId` and `partyName` where the election manifest
+ * resolved them (packages/registries/src/party-resolver.mjs: one party, however its label was
+ * printed), else its label folded by spelling. A row's `labels` are the labels as printed that it
+ * counts, so a table can say "as printed" where they differ from the party's name.
+ *
+ * Seats are the candidates the results mark elected, and nobody else: a contest whose sources
+ * name fewer winners than seats is short, never topped up with the best-placed losers (Elections
+ * review of 28 Nov 2026: the 1996 Forum read 110 seats for the 68 members its files name). So the
+ * seats of the rows always add up to the elected candidacies.
  * @param {ContestResult[]} [results]
  * @returns {PartySummaryRow[]}
  */
@@ -1617,20 +1627,21 @@ export function buildPartySummary(results = []) {
   /** @type {Map<string, Omit<PartySummaryRow, 'share'>>} */
   const rows = new Map();
   let totalVotes = 0;
+  const rowOf = (/** @type {ResultCandidate} */ candidate) => {
+    // A member with no label is counted as such, never as the winning party of the contest.
+    const label = candidate.party || NO_LABEL;
+    const party = candidate.partyName || label;
+    const key = candidate.partyId ? `id:${candidate.partyId}` : (normalizeName(label) || label);
+    if (!rows.has(key)) rows.set(key, { party, ...(candidate.partyId ? { partyId: candidate.partyId, labels: [] } : {}), seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
+    const row = /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key));
+    if (row.labels && candidate.party && !row.labels.includes(candidate.party)) row.labels.push(candidate.party);
+    return row;
+  };
   for (const result of results) {
-    for (const candidate of extractElected(result)) {
-      // A member with no label is counted as such, never as the winning party of the contest.
-      const party = candidate.party || NO_LABEL;
-      const key = normalizeName(party) || party;
-      if (!rows.has(key)) rows.set(key, { party, seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
-      /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key)).seats += 1;
-    }
     for (const candidate of result.candidates || []) {
+      if (candidate.elected) rowOf(candidate).seats += 1;
       if (candidate.autoReturnedCeannComhairle) continue;
-      const party = candidate.party || NO_LABEL;
-      const key = normalizeName(party) || party;
-      if (!rows.has(key)) rows.set(key, { party, seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
-      const row = /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key)); // set above
+      const row = rowOf(candidate);
       row.stood += 1;
       // An unopposed return counts as a seat (above) and a candidate, never as votes.
       if (isUnopposedCandidate(candidate)) {
@@ -1643,7 +1654,7 @@ export function buildPartySummary(results = []) {
     }
   }
   return [...rows.values()]
-    .map((row) => ({ ...row, share: partyShare(row, totalVotes) }))
+    .map((row) => ({ ...row, ...(row.labels ? { labels: [...row.labels].sort() } : {}), share: partyShare(row, totalVotes) }))
     .sort((a, b) => b.seats - a.seats || b.votes - a.votes || a.party.localeCompare(b.party));
 }
 
