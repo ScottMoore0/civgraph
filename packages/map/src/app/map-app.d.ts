@@ -233,6 +233,8 @@ export interface MapApp {
   searchQuery: string;
   /** The entity page shown, if one is (entity-bridge.js). */
   currentPage: { kind?: string; key?: string; title?: string; typeLabel?: string } | null;
+  /** The page the address names while a restore opens it (url-state.js), else null. */
+  pendingPage: { kind: string; key: string } | null;
   /** The catalogue's search worker (search.js) and its answers by request number. */
   searchWorker: Worker | null;
   searchWorkerReady: ReturnType<typeof import('../state-helpers.mjs').createFlag>;
