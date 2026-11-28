@@ -11,6 +11,7 @@ import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
 import dataService, { resolveMapDownloadUrl } from './data-service.js';
 import featureLoader from './feature-loader.js';
 import { formatElectionDate, shortBodyName, renderElectionConstituencyFeatureLink } from './election-utils.js';
+import { chronologicalColumnKind, columnSortActions, columnValueLabel, columnValueMatches, compareColumnValues } from './table-column-menu.mjs';
 import { cdnUrl } from './cdn-url.js';
 import { catalogueNextRequested, initialCatalogueRoute } from './catalogue/flag.js';
 import { installSplit } from './catalogue/split.js';
@@ -81,7 +82,7 @@ import { BODY_COLOURS, MAP_COLOURS } from './views/colours.mjs';
 /** @typedef {import('./globals.d.ts').FuseResult<SearchIndexItem>} SearchIndexResult */
 
 // Derived kinds, not state (architecture rule R7): each is worked out from data where it is read.
-/** @typedef {'numeric' | 'ordinal' | 'text' | 'date'} ColumnKind how a table column sorts: inferColumnKind's answer, an entity table column's `kind` */
+/** @typedef {import('./table-column-menu.mjs').TableColumnKind} ColumnKind how a table column sorts: inferColumnKind's answer, an entity table column's `kind` (defined once, in table-column-menu.mjs) */
 /** @typedef {'candidate' | 'party' | 'constituency' | 'dea' | 'lgd'} EntityKind the kind of record an entity page shows (an entry's `kind`) */
 /** @typedef {'election-decade' | 'map-card' | 'books'} CatalogueTargetKind what a deferred catalogue anchor stands for (data-catalogue-target-kind) */
 
@@ -1238,6 +1239,8 @@ class UIController {
                 const ordHits = sample.filter((v) => parseMaybeOrdinal(v) !== null).length;
                 const headerText = String(key || '').trim().toLowerCase();
                 if (headerText.includes('rank')) return 'ordinal';
+                const chronological = chronologicalColumnKind(sample, headerText);
+                if (chronological) return chronological;
                 if (sample.length > 0 && numHits / sample.length >= 0.8) return 'numeric';
                 if (sample.length > 0 && ordHits / sample.length >= 0.8) return 'ordinal';
                 return 'text';
@@ -1249,7 +1252,9 @@ class UIController {
                 const av = getFeatureValue(a, key);
                 const bv = getFeatureValue(b, key);
                 let cmp = 0;
-                if (kind === 'numeric') {
+                if (kind === 'date' || kind === 'year') {
+                    cmp = compareColumnValues(kind, av, bv);
+                } else if (kind === 'numeric') {
                     const an = parseMaybeNumber(av);
                     const bn = parseMaybeNumber(bv);
                     if (an !== null && bn !== null) cmp = an - bn;
@@ -1316,14 +1321,14 @@ class UIController {
                 }
                 updateFooter();
             };
-            /** @param {string} key @returns {string[]} */
-            const getUniqueValues = (key) => {
+            /** @param {string} key @param {ColumnKind} kind @returns {string[]} */
+            const getUniqueValues = (key, kind) => {
                 const values = new Map();
                 state.allFeatures.forEach(({ feature }) => {
                     const raw = getFeatureValue(feature, key);
                     if (!values.has(raw)) values.set(raw, raw);
                 });
-                return [...values.values()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+                return [...values.values()].sort((a, b) => compareColumnValues(kind, a, b));
             };
             const applyState = () => {
                 let visible = state.allFeatures.filter(({ feature }) => {
@@ -1365,21 +1370,16 @@ class UIController {
                 closeMenu();
                 const key = /** @type {string} */ (attrKeys[idx]);
                 const kind = inferColumnKind(key);
-                const options = getUniqueValues(key);
+                const options = getUniqueValues(key, kind);
                 const current = state.filters.get(key);
                 const selected = new Set(current instanceof Set ? current : options);
-                const sortAscLabel = kind === 'numeric'
-                    ? 'Sort Smallest to Largest'
-                    : (kind === 'ordinal' ? 'Sort Lowest to Highest' : 'Sort A to Z');
-                const sortDescLabel = kind === 'numeric'
-                    ? 'Sort Largest to Smallest'
-                    : (kind === 'ordinal' ? 'Sort Highest to Lowest' : 'Sort Z to A');
+                const sortItems = columnSortActions(kind)
+                    .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
 
                 const menu = document.createElement('div');
                 menu.className = 'election-filter-menu';
                 menu.innerHTML = `
-                    <button type="button" class="election-filter-menu__action" data-action="sort-asc">${sortAscLabel}</button>
-                    <button type="button" class="election-filter-menu__action" data-action="sort-desc">${sortDescLabel}</button>
+                    ${sortItems}
                     <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
                     <div class="election-filter-menu__divider"></div>
                     <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
@@ -1422,7 +1422,7 @@ class UIController {
                     const q = needle.trim().toLowerCase();
                     valuesHost.innerHTML = '';
                     options
-                        .filter((v) => !q || v.toLowerCase().includes(q))
+                        .filter((v) => columnValueMatches(kind, v, q))
                         .forEach((raw) => {
                             const item = document.createElement('label');
                             item.className = 'election-filter-menu__value';
@@ -9071,6 +9071,13 @@ class UIController {
         const bv = column.getValue ? column.getValue(b) : b[column.key];
         const asc = dir === 'asc' ? 1 : -1;
 
+        if (kind === 'year') {
+            // A year or a span of years, by its first year; a row without one sorts last.
+            const aText = av === null || av === undefined ? '' : String(av);
+            const bText = bv === null || bv === undefined ? '' : String(bv);
+            if (!aText || !bText) return aText ? -1 : (bText ? 1 : 0);
+            return compareColumnValues(kind, aText, bText) * asc;
+        }
         if (kind === 'numeric' || kind === 'ordinal' || kind === 'date') {
             // Date.parse reads any value as its text.
             const aNum = kind === 'date' ? Date.parse(/** @type {string} */ (av)) : Number(av);
@@ -9190,23 +9197,19 @@ class UIController {
         /** @param {EntityColumn} column @param {HTMLElement} anchorBtn */
         const openMenuForColumn = (column, anchorBtn) => {
             closeMenu();
+            /** @type {ColumnKind} */
+            const kind = column.kind || 'text';
             const optionsList = [...new Set(rows.map((row) => this._getEntityTableFilterValue(row, column)))]
-                .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+                .sort((a, b) => compareColumnValues(kind, a, b));
             const current = state.filters.get(column.key);
             const selected = new Set(current instanceof Set ? current : optionsList);
-            const kind = column.kind || 'text';
-            const sortAscLabel = kind === 'numeric'
-                ? 'Sort Smallest to Largest'
-                : (kind === 'ordinal' || kind === 'date' ? 'Sort Lowest to Highest' : 'Sort A to Z');
-            const sortDescLabel = kind === 'numeric'
-                ? 'Sort Largest to Smallest'
-                : (kind === 'ordinal' || kind === 'date' ? 'Sort Highest to Lowest' : 'Sort Z to A');
+            const sortItems = columnSortActions(kind)
+                .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
 
             const menu = document.createElement('div');
             menu.className = 'election-filter-menu';
             menu.innerHTML = `
-                <button type="button" class="election-filter-menu__action" data-action="sort-asc">${sortAscLabel}</button>
-                <button type="button" class="election-filter-menu__action" data-action="sort-desc">${sortDescLabel}</button>
+                ${sortItems}
                 <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
                 <div class="election-filter-menu__divider"></div>
                 <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
@@ -9249,11 +9252,11 @@ class UIController {
                 const q = needle.trim().toLowerCase();
                 valuesHost.innerHTML = '';
                 optionsList
-                    .filter((value) => !q || value.toLowerCase().includes(q))
+                    .filter((value) => columnValueMatches(kind, value, q))
                     .forEach((value) => {
                         const item = document.createElement('label');
                         item.className = 'election-filter-menu__value';
-                        item.innerHTML = `<input type="checkbox" ${selected.has(value) ? 'checked' : ''}><span>${this.escapeHtml(value || '(Blank)')}</span>`;
+                        item.innerHTML = `<input type="checkbox" ${selected.has(value) ? 'checked' : ''}><span>${this.escapeHtml(columnValueLabel(kind, value) || '(Blank)')}</span>`;
                         const cb = /** @type {HTMLInputElement} */ (item.querySelector('input'));
                         cb.addEventListener('change', () => {
                             if (cb.checked) selected.add(value);
@@ -9809,7 +9812,7 @@ class UIController {
             { key: 'timesStood', label: 'Contests', kind: 'numeric', align: 'num', getValue: (row) => row['timesStood'], render: (row) => fmt(row['timesStood']) },
             { key: 'timesElected', label: 'Won', kind: 'numeric', align: 'num', getValue: (row) => row['timesElected'], render: (row) => fmt(row['timesElected']) },
             { key: 'totalFirstPrefs', label: 'Votes (1st pref.)', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['totalFirstPrefs'], render: (row) => fmt(row['totalFirstPrefs']) },
-            { key: 'years', label: 'Years', kind: 'text', getValue: (row) => yearRange(row.firstYear, row.lastYear) || null, render: (row) => esc(yearRange(row.firstYear, row.lastYear) || dash) },
+            { key: 'years', label: 'Years', kind: 'year', getValue: (row) => yearRange(row.firstYear, row.lastYear) || null, render: (row) => esc(yearRange(row.firstYear, row.lastYear) || dash) },
             { key: 'byGroup', label: 'Won / stood by body', kind: 'text', getValue: (row) => (row.byGroup || []).map((g) => `${g.group} ${g.won}/${g.stood}`).join(' · ') || null, render: (row) => esc((row.byGroup || []).map((g) => `${g.group} ${g.won}/${g.stood}`).join(' · ') || dash) },
             {
                 key: 'constituencies',

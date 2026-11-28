@@ -2736,10 +2736,12 @@ body.test2-election-pane-resizing * {
   box-shadow: inset 0 -1.5px 0 var(--table-header-rule) !important;
 }
 
-/* No zebra striping; a light wash on hover only. */
+/* No zebra striping; a light wash on hover only. The wash is translucent, so it is laid over
+   the solid surface rather than used alone: the frozen (sticky) cells of a row scrolled right
+   would otherwise show the scrolled columns through them (owner, 28 Nov 2026). */
 .election-pane__content .election-party-table tbody tr:hover td:not(.election-colour-col),
 .election-pane__content .election-count-table tbody tr:hover td:not(.election-colour-col) {
-  background: var(--table-hover) !important;
+  background: linear-gradient(var(--table-hover), var(--table-hover)), var(--table-surface) !important;
 }
 
 /* Totals row: bold, upright, closed with a firmer rule above. */

@@ -66,6 +66,12 @@
   background: var(--surface);
 }
 
+/* The hover wash is translucent: on the frozen first column it is laid over the solid
+   surface, or the columns scrolled beneath it show through. */
+.cg-table--sticky-first tbody tr:hover > :first-child {
+  background: linear-gradient(var(--table-hover), var(--table-hover)), var(--surface);
+}
+
 .cg-table--sticky-first thead th:first-child {
   z-index: 2;
   background: var(--surface-raised);
