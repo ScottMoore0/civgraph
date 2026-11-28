@@ -214,6 +214,10 @@ def fit_columns(rules, template, tol=14):
 def _fit_score(rules, template, a_, b_, tol):
     """((matched, -error), boundaries) of the template at scale a_ and shift b_."""
     pred = [a_ * t + b_ for t in template]
+    if pred[0] < rules[0] - 3 * tol or pred[-1] > rules[-1] + 3 * tol:
+        # the table reaching past the outermost rule found: a fit a whole column off (column
+        # widths alike, Tyrone 1891 p.46), not the table
+        return (0, float('-inf')), [int(round(p)) for p in pred]
     match = [min(rules, key=lambda r: abs(r - p)) for p in pred]
     ok = [abs(r - p) <= tol for r, p in zip(match, pred)]
     err = sum(abs(r - p) for r, p, o in zip(match, pred, ok) if o)

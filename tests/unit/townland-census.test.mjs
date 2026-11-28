@@ -270,3 +270,14 @@ print(json.dumps(marks + [abs(round(d(1500))) < 10]))`);
   if (!out) return;
   assert.deepEqual(out, [false, true, true, false, true]);
 });
+
+test('pass 2 review 28 Nov: a column fit reaching a column past the outermost rule is no fit', (t) => {
+  const out = py(t, `
+from townland_census_ocr import fit_columns
+template = [0, 517, 761, 885, 1012, 1137, 1263, 1372, 1479, 1587, 1695, 1834, 1957, 2079, 2201, 2327, 2450, 2559, 2666, 2903]
+rules = [374, 879, 1118, 1239, 1361, 1477, 1592, 1693, 1793, 1893, 1993, 2127, 2982, 3209]
+xs, m = fit_columns(rules, template)
+print(json.dumps([xs[0], xs[-1]]))`);
+  if (!out) return;
+  assert.deepEqual(out, [374, 3209]);
+});
