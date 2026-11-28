@@ -640,7 +640,7 @@ const resultHasAnimationSource = resultHasAnimationStart >= 0 && resultHasAnimat
 assert(resultHasAnimationSource.includes('result.syntheticCountGroup') && resultHasAnimationSource.includes('animationRows.length') && resultHasAnimationSource.includes('Number(row.Count_Number) > 1') && !resultHasAnimationSource.includes('if (result.animationPayload) return true'), '/test2 selected result Transfers tab must expose Dail scraper stage payloads while still requiring an animation payload');
 assert(electionManagerSource.includes('renderCountTable') && electionManagerSource.includes('election-count-row') && electionManagerSource.includes('election-count-wrapper--pane-sticky') && electionManagerSource.includes('visibleCounts'), '/test2 count panes must use the main visible-count table contract');
 assert(electionManagerSource.includes('terminalTransferOutCount') && electionManagerSource.includes('terminalTransferOutDisplayRow') && electionManagerSource.includes('previousSourceCount') && electionManagerSource.includes('negativeAbs') && electionManagerSource.includes('shouldDashAfterTerminalTransfer') && !electionManagerSource.includes('quotaHoldStartCount') && !electionManagerSource.includes('laterHeldAtQuota || candidate.elected'), '/test2 STV By Count panes must show real transfer-out terminal counts and must not infer fictional post-final deductions from elected/not-elected state alone');
-assert(electionManagerSource.includes('inferCountTransferOutEvents') && electionManagerSource.includes('${uniqueNameList(elected)} elected') && electionManagerSource.includes('${uniqueNameList(excluded)} excluded') && electionManagerSource.includes('candidateEventSurname') && electionManagerSource.includes('? inferCountTransferOutEvents(result, candidates, rawCountNumbers)'), '/test2 STV Detailed By Count headers must label transfer-out donor events with candidate surnames ("Smyth elected", "Smyth, Jones excluded")');
+assert(electionManagerSource.includes('inferCountTransferOutEvents') && electionManagerSource.includes('transferOutLabel({ surpluses: uniqueNames(elected), exclusions: uniqueNames(excluded) })') && electionManagerSource.includes('candidateEventSurname') && electionManagerSource.includes('? inferCountTransferOutEvents(result, candidates, rawCountNumbers)'), '/test2 STV Detailed By Count headers must say whose votes each stage passes on, by surname ("Exclusion of Smyth, Jones", "Transfer of Long\'s surplus"; owner, 28 Nov 2026)');
 assert(electionDomainSource.includes('__syntheticCountGroup: true') && electionDomainSource.includes('__syntheticCountStages') && electionDomainSource.includes('Synthetic_Scraper_Stage_Row') && electionManagerSource.includes('const rawCountNumbers = sourceCountNumbers') && !electionManagerSource.includes('Not Elected<br>Count 1/1'), '/test2 scraper-style election results must expose available encoded Dail count stages without hard-coding all synthetic rows as first-count-only');
 assert(existsSync('scripts/ingest/wikipedia/import-dail-wikipedia-counts.mjs') && electionManifestBuilderSource.includes('DAIL_WIKIPEDIA_COUNTS_ROOT') && electionManifestBuilderSource.includes('Wikipedia_Count_Row') && electionManifestBuilderSource.includes('buildDailWikipediaCountPayload'), '/test2 Dail bundles must prefer locally imported Wikipedia count-table sidecars over synthetic scraper rows where available');
 assert(
@@ -724,13 +724,13 @@ assert(
   '/test2 election panes must expose a lazy Trends tab with chart styling and same-family/all-family controls'
 );
 assert(
-  electionManagerSource.includes('Stage ${formatNumber(count)}')
-    && electionManagerSource.includes("'Stage'")
-    && electionManagerSource.includes('Elected<br>Stage')
+  electionManagerSource.includes('countWordOfElection(')
+    && electionManagerSource.includes('stageColumn(count)')
+    && electionManagerSource.includes('statusText(stage,')
     && !electionManagerSource.includes('Elected<br>Count')
     && !electionManagerSource.includes('Excluded<br>Count')
     && !electionManagerSource.includes('Not Elected<br>Count'),
-  '/test2 STV count panes must display Stage labels instead of Count labels in visible table headers/status cells'
+  '/test2 STV count panes must head and badge each round in the body\'s word (Stage in Northern Ireland, Count in Ireland; owner, 28 Nov 2026), never a hard-coded Count'
 );
 assert(
   mainElectionPaneContractSource.includes("['party', 'Full Results']")

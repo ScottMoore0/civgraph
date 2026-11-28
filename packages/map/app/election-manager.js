@@ -41,6 +41,8 @@ import { partyAbbreviation, partyFullName, partyLabelHtml } from '../../core/src
 import { initPrintedLabels, printedLabelsToggleHtml, printedLabelText } from '../src/printed-labels.mjs';
 import { buildTrendChartModel, mountTrendChart } from '../src/election-trend-chart.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
+import { COUNT_WORDS_TEXT, countWordOfElection, statusText, transferOutLabel } from '../src/election/count-words.mjs';
+import { contestStages } from '../../core/src/stv-stages.mjs';
 import {
   colourForMode as paletteColourForMode,
   knownPartyColour as paletteKnownPartyColour,
@@ -3829,7 +3831,7 @@ export class Test2ElectionManager {
             <tr>
               ${isLocal ? `<th data-leaf-col-idx="3">District</th><th data-leaf-col-idx="4">DEA</th>` : ''}
               ${isWestminster ? '' : `<th data-leaf-col-idx="${isLocal ? 5 : 4}">Outcome</th>
-              <th class="election-num election-col-status-count" data-leaf-col-idx="${isLocal ? 6 : 5}">Count</th>`}
+              <th class="election-num election-col-status-count" data-leaf-col-idx="${isLocal ? 6 : 5}">${escapeHtml(COUNT_WORDS_TEXT[countWordOfElection(/** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {}))].word)}</th>`}
               ${this.renderMainParityLeafTh('No.', leafStart, 'First preference votes, with change')}
               ${this.renderMainParityLeafTh('%', leafStart + 1, 'First preference vote share, with change')}
               ${this.renderMainParityLeafTh('%', leafStart + 2, `${widePercentLabel}, with change`)}
@@ -3968,6 +3970,15 @@ export class Test2ElectionManager {
       return Math.abs(Number(nonTransferable.get(n)?.transfers) || 0) > 0.0001;
     });
     const totalCountCount = visibleCounts.length + 1;
+    // The body's word for one round of the count ("Stage" in Northern Ireland, "Count" in Ireland),
+    // and each candidate's stages by the shared rules (owner, 28 Nov 2026; src/election/count-words.mjs).
+    const countWord = countWordOfElection(/** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {}));
+    const words = COUNT_WORDS_TEXT[countWord];
+    /** @param {unknown} count */
+    const stageColumn = (count) => words.column.replace('{count}', formatNumber(count));
+    const stagesOf = new Map(stvResult
+      ? contestStages(candidates, { quota: result.quota ?? result.countInfo?.['Quota'] ?? null, lastStage: Number(rawCountNumbers[rawCountNumbers.length - 1]) || null }).map((stage, i) => [candidates[i], stage])
+      : []);
     /** @param {unknown} rawCount */
     const displayCountForRaw = (rawCount) => {
       const raw = Number(rawCount) || 1;
@@ -4041,8 +4052,8 @@ export class Test2ElectionManager {
                 const event = countEvents.find((item) => Number(item.count) === Number(count));
                 const base = this.countDetailedView ? 7 + (index * 4) : 7 + index;
                 return `
-                  <th class="election-num election-count-col" data-leaf-col-idx="${base}">${this.renderTwoLineHeader(this.countDetailedView ? `Stage ${formatNumber(count)}` : 'Stage', this.countDetailedView && event ? event.label : formatNumber(displayCountForRaw(count)))}</th>
-                  ${this.countDetailedView ? `<th class="election-num election-count-col" data-leaf-col-idx="${base + 1}">${this.renderTwoLineHeader(`Stage ${formatNumber(count)}`, '%')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 2}">${this.renderTwoLineHeader(`Stage ${formatNumber(count)}`, '+/- %')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 3}">${this.renderTwoLineHeader(`Stage ${formatNumber(count)}`, '+/-')}</th>` : ''}
+                  <th class="election-num election-count-col" data-leaf-col-idx="${base}">${this.renderTwoLineHeader(this.countDetailedView ? stageColumn(count) : words.word, this.countDetailedView && event ? event.label : formatNumber(displayCountForRaw(count)))}</th>
+                  ${this.countDetailedView ? `<th class="election-num election-count-col" data-leaf-col-idx="${base + 1}">${this.renderTwoLineHeader(stageColumn(count), '%')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 2}">${this.renderTwoLineHeader(stageColumn(count), '+/- %')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 3}">${this.renderTwoLineHeader(stageColumn(count), '+/-')}</th>` : ''}
                 `;
               }).join('')}
             </tr>
@@ -4058,11 +4069,14 @@ export class Test2ElectionManager {
                 : numberOrZero(candidate['firstPrefs'] ?? candidate['votes']);
               const firstPrefPct = validPoll > 0 ? firstPrefs / validPoll * 100 : null;
               const terminalCount = candidate.electedAt || candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1];
-              const statusCount = candidate['elected']
-                ? `Elected<br>Stage ${displayCountForRaw(candidate.electedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
+              const stage = stagesOf.get(candidate);
+              const statusCount = stage
+                ? escapeHtml(statusText(stage, Boolean(candidate['elected']), { word: countWord, total: totalCountCount, display: displayCountForRaw }))
+                : candidate['elected']
+                ? `Elected<br>${escapeHtml(words.word)} ${displayCountForRaw(candidate.electedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
                 : candidate['excluded']
-                ? `Excluded<br>Stage ${displayCountForRaw(candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
-                : `Not Elected<br>Stage ${displayCountForRaw(terminalCount)}/${totalCountCount}`;
+                ? `Excluded<br>${escapeHtml(words.word)} ${displayCountForRaw(candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
+                : `Not Elected<br>${escapeHtml(words.word)} ${displayCountForRaw(terminalCount)}/${totalCountCount}`;
               return `
                 <tr class="election-count-row${candidate['elected'] ? ' election-count-row--elected' : ''}">
                   <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
@@ -6161,12 +6175,11 @@ function inferCountTransferOutEvents(result = {}, candidates = [], countNumbers 
       if (classifyTransferOutEvent(candidate, row, result, count, normalizedCounts) === 'elected') elected.push(surname);
       else excluded.push(surname);
     }
-    const labels = [];
-    // Name first, outcome after: "Smyth, Jones elected" rather than "Election of Smyth,
-    // Jones". The name is what the reader scans a count header for.
-    if (elected.length) labels.push(`${uniqueNameList(elected)} elected`);
-    if (excluded.length) labels.push(`${uniqueNameList(excluded)} excluded`);
-    if (labels.length) events.push({ count: Number(count), label: labels.join('; ') });
+    // Whose votes the stage passes on (owner, 28 Nov 2026): "Exclusion of Smyth, Jones" (everyone
+    // excluded together in one header) or "Transfer of Long's surplus" -- a surplus is passed on by
+    // a candidate already elected, at the stage they reached the quota or earlier.
+    const label = transferOutLabel({ surpluses: uniqueNames(elected), exclusions: uniqueNames(excluded) });
+    if (label) events.push({ count: Number(count), label });
   }
   return events;
 }
@@ -6206,17 +6219,15 @@ function candidateEventSurname(name = '') {
   return last;
 }
 
-/** @param {unknown[]} [names] */
-function uniqueNameList(names = []) {
+/** The names once each, in order. @param {string[]} [names] @returns {string[]} */
+function uniqueNames(names = []) {
   const seen = new Set();
-  return names
-    .filter((name) => {
-      const key = normalizeName(name);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .join(', ');
+  return names.filter((name) => {
+    const key = normalizeName(name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /** @param {BundleResult} [result] */
