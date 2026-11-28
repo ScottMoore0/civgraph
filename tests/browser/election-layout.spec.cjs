@@ -201,16 +201,18 @@ test('a person\'s Election history Date menu sorts newest/oldest and lists dates
   test.skip((await history.locator('tbody tr').count()) < 2, 'needs the records build for the person page');
 
   const openDateMenu = async () => {
-    await history.locator('thead th', { hasText: 'Date' }).locator('[data-table-filter-sort-btn]').click();
+    // The header cell itself opens the menu, as in the election pane (owner, 28 Nov 2026).
+    await history.locator('thead th[data-col="date"]').click();
     return page.locator('.election-filter-menu');
   };
   let menu = await openDateMenu();
   await expect(menu.locator('.election-filter-menu__action')).toHaveText(['Sort Newest to Oldest', 'Sort Oldest to Newest', 'Reset Sort']);
   const values = await menu.locator('.election-filter-menu__value span').allTextContents();
   expect(values.length).toBeGreaterThan(1);
-  for (const value of values) expect(value).toMatch(/^\d{2} [A-Z][a-z]{2,3} \d{4}$/);
+  // Three-letter months, September too ("12 Sep 2002", owner, 28 Nov 2026).
+  for (const value of values) expect(value).toMatch(/^\d{2} [A-Z][a-z]{2} \d{4}$/);
   // Listed in date order, oldest first.
-  const asTime = (text) => Date.parse(text.replace(/Sept/, 'Sep'));
+  const asTime = (text) => Date.parse(text);
   expect(values.map(asTime)).toEqual([...values.map(asTime)].sort((a, b) => a - b));
 
   const search = menu.locator('.election-filter-menu__search');

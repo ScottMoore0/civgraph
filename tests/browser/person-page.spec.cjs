@@ -15,9 +15,16 @@ const { test, expect } = require('@playwright/test');
 //
 // Follow-up the same day: the history fits a 564px pane without scrolling sideways (Contest and
 // Win became the Result's title and screen-reader text, a person's several parties are named in
-// the Constituency cell, the votes column is "Votes · %"); a person's summary is in the heading's
+// the Constituency cell, the votes column was "Votes · %"); a person's summary is in the heading's
 // card, their latest party a link there; a party's and an area's cards keep the key figures
 // (the rest stay in the row for a screen reader) and the party's candidates are cards too.
+//
+// Second follow-up the same day: the tables are drawn as the election pane's results tables, each
+// header cell the trigger of its column's sort-and-filter menu (no separate buttons); votes and
+// share are two columns again; a Party column with the party's colour in each row; dates in
+// monospaced figures, every month three letters ("12 Sep 2002"); and the dates' source said by
+// which dates there are ("Date of birth: ...", not "Born and died" for someone alive), citing
+// the reference Wikidata gives.
 
 const PERSON = (slug) => `/maps/#page=person:${slug}`;
 const HISTORY = '[data-entity-table-id="catalogue-candidate-history-table"]';
@@ -64,21 +71,45 @@ test.describe('person page, desktop', () => {
     await expect(footer.locator('dt')).toHaveText(['Person ID', 'Record']);
     await expect(view.locator('.catalogue-detail__browse-link')).toHaveAttribute('href', /\/browse\/persons?\//);
 
-    // The history: votes and share in one column, dates as shown, shorter names with the full one as title.
+    // The history: a Party column, votes and share in two, dates as shown, shorter names with the full one as title.
     const labels = await history.locator('thead th .election-th-label').allTextContents();
-    expect(labels).toEqual(['Date', 'Election', 'Constituency', 'Result', 'Votes · %']);
+    expect(labels).toEqual(['Date', 'Election', 'Constituency', 'Party', 'Result', 'Votes', '%']);
+    // The header cells are the menus' triggers: no buttons, each focusable, the share named in full.
+    await expect(history.locator('thead button')).toHaveCount(0);
+    for (const th of await history.locator('thead th').all()) {
+      await expect(th).toHaveAttribute('tabindex', '0');
+      await expect(th).toHaveAttribute('aria-haspopup', 'dialog');
+    }
+    await expect(history.locator('thead th[data-col="firstPrefPct"]')).toHaveAttribute('aria-label', 'Share (%). Sort and filter');
     // Contest and Win are the result's title, and read to a screen reader.
     await expect(history.locator('tbody td[data-col="status"] > span[title]').first()).toHaveAttribute('title', '1st contest (1st Local)');
     await expect(history.locator('tbody td[data-col="status"] .visually-hidden').nth(1)).toHaveText(': 2nd contest (2nd Local), 1st win (1st Local)');
-    const votes = await history.locator('tbody td[data-col="firstPref"]').allTextContents();
-    for (const text of votes) expect(text.trim()).toMatch(/^[\d,]+ · \d+\.\d%$/);
-    for (const text of await history.locator('tbody td[data-col="date"]').allTextContents()) expect(text.trim()).toMatch(/^\d{2} [A-Z][a-z]{2,3} \d{4}$/);
+    for (const text of await history.locator('tbody td[data-col="firstPref"]').allTextContents()) expect(text.trim()).toMatch(/^[\d,]+$/);
+    for (const text of await history.locator('tbody td[data-col="firstPrefPct"]').allTextContents()) expect(text.trim()).toMatch(/^\d+\.\d%$/);
+    // Three-letter months, in monospaced figures (the header too).
+    for (const text of await history.locator('tbody td[data-col="date"]').allTextContents()) expect(text.trim()).toMatch(/^\d{2} [A-Z][a-z]{2} \d{4}$/);
+    for (const cell of [history.locator('tbody td[data-col="date"]').first(), history.locator('thead th[data-col="date"]')]) {
+      expect(await cell.evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/mono/i);
+    }
+    expect(await history.locator('tbody td[data-col="electionDisplayName"]').first().evaluate((el) => getComputedStyle(el).fontFamily)).not.toMatch(/mono/i);
+    // The party in each row: its short name with the full one as its title, a link to its page,
+    // and its colour as a tab down the cell's edge, as in the results pane.
+    const party = history.locator('tbody td[data-col="party"]').first();
+    await expect(party.locator('a[data-election-entity-detail-kind="party"] abbr')).toHaveAttribute('title', 'Sinn Féin');
+    await expect(party.locator('abbr')).toHaveText('SF');
+    const tab = await party.evaluate((el) => getComputedStyle(el, '::before').backgroundColor);
+    expect(tab).not.toBe('rgba(0, 0, 0, 0)');
     const elections = history.locator('tbody td[data-col="electionDisplayName"] a');
     for (const text of await elections.allTextContents()) expect(text.trim()).not.toMatch(/^\d{4} /);
     await expect(elections.first()).toHaveAttribute('title', /^2009 Irish local elections/);
     expect(await history.locator('tbody td').first().evaluate((el) => getComputedStyle(el).position)).toBe('sticky');
-    // Same text size as before, less padding.
-    expect(await history.locator('tbody td').first().evaluate((el) => getComputedStyle(el).fontSize)).toBe('13.12px');
+    // The results pane's text size (0.76rem).
+    expect(await history.locator('tbody td[data-col="constituency"]').first().evaluate((el) => getComputedStyle(el).fontSize)).toBe('12.16px');
+    // The dates' source, said by which dates the record has: Sorca Clarke has a date of birth only.
+    const lifeSource = view.locator('.catalogue-detail__footer [data-life-source]');
+    await expect(lifeSource).toHaveCount(1);
+    await expect(lifeSource).toHaveText(/^Date of birth: /);
+    await expect(lifeSource).not.toContainText('death');
 
     // About half the height: 1,055px before.
     expect(await pageHeight(page)).toBeLessThan(720);
@@ -86,7 +117,7 @@ test.describe('person page, desktop', () => {
 
   test('the history fits the pane without scrolling sideways, several parties and all', async ({ page }) => {
     test.setTimeout(180000);
-    for (const slug of ['sorca-clarke-103707', 'gerry-adams-27771', 'ian-paisley-48601', 'eamon-de-valera-112666']) {
+    for (const slug of ['sorca-clarke-103707', 'gerry-adams-27771', 'eamon-de-valera-112666', 'ian-paisley-48601']) {
       const history = await openPerson(page, slug);
       const sizes = await history.evaluate((table) => {
         const wrap = /** @type {HTMLElement} */ (table.closest('.catalogue-detail__table-wrap'));
@@ -95,9 +126,43 @@ test.describe('person page, desktop', () => {
       expect(sizes.width, slug).toBeLessThan(600);
       expect(sizes.over, slug).toBeLessThanOrEqual(1);
     }
-    // Ian Paisley stood for more than one party: each row names its party beside the place.
+    // Ian Paisley stood for more than one party: the Party column names each.
     const paisley = page.locator(HISTORY);
-    await expect(paisley.locator('tbody td[data-col="constituency"] a[data-election-entity-detail-kind="party"]').first()).toBeVisible();
+    const parties = new Set((await paisley.locator('tbody td[data-col="party"] abbr').allTextContents()).map((text) => text.trim()));
+    expect(parties.size).toBeGreaterThan(1);
+    // He has both dates: each is said with its source, or both on one line when they share one.
+    const notes = await page.locator('#catalogueDetailView .catalogue-detail__footer [data-life-source]').allTextContents();
+    expect(notes.length).toBeGreaterThan(0);
+    if (notes.length === 1) expect(notes[0]).toMatch(/^Date of birth and date of death: /);
+    else expect(notes.map((text) => text.split(':')[0])).toEqual(['Date of birth', 'Date of death']);
+    // A Wikidata date names the work Wikidata cites, linked, and links the statement.
+    await expect(page.locator('#catalogueDetailView [data-life-source] a[href*="wikidata.org/wiki/Q296597#P569"]')).toHaveCount(1);
+  });
+
+  test('a header cell opens its menu by click and by keyboard, and says how its column is sorted', async ({ page }) => {
+    test.setTimeout(120000);
+    const history = await openPerson(page, 'gerry-adams-27771');
+    const votes = history.locator('thead th[data-col="firstPref"]');
+    await votes.focus();
+    await page.keyboard.press('Enter');
+    const menu = page.locator('.election-filter-menu');
+    await expect(menu.locator('.election-filter-menu__action')).toHaveText(['Sort Smallest to Largest', 'Sort Largest to Smallest', 'Reset Sort']);
+    await menu.locator('[data-action="sort-desc"]').click();
+    await expect(votes).toHaveAttribute('aria-sort', 'descending');
+    await expect(votes.locator('[data-table-filter-sort-indicator]')).toHaveText('↓');
+    await expect(votes).toHaveAttribute('aria-label', 'Votes, sorted descending. Sort and filter');
+    // The Party column filters by the party's full name.
+    await history.locator('thead th[data-col="party"]').click();
+    await expect(page.locator('.election-filter-menu .election-filter-menu__value span').first()).toHaveText('Sinn Féin');
+    // Escape closes it and gives the focus back to the header, as in the election pane.
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.election-filter-menu')).toHaveCount(0);
+    await expect(history.locator('thead th[data-col="party"]')).toBeFocused();
+    // A click elsewhere closes it too.
+    await history.locator('thead th[data-col="status"]').click();
+    await expect(page.locator('.election-filter-menu')).toHaveCount(1);
+    await page.locator('#catalogueDetailHeading').click();
+    await expect(page.locator('.election-filter-menu')).toHaveCount(0);
   });
 
   test('a long career is less than half its old height, and the menus still sort', async ({ page }) => {
@@ -106,10 +171,10 @@ test.describe('person page, desktop', () => {
     expect(await history.locator('tbody tr').count()).toBe(15);
     // 2,328px before.
     expect(await pageHeight(page)).toBeLessThan(1000);
-    await history.locator('thead th', { hasText: 'Votes · %' }).locator('[data-table-filter-sort-btn]').click();
+    await history.locator('thead th[data-col="firstPref"]').click();
     await page.locator('.election-filter-menu [data-action="sort-desc"]').click();
     const shown = (await history.locator('tbody td[data-col="firstPref"]').allTextContents())
-      .map((text) => Number(text.split('·')[0].replace(/[^\d]/g, '')) || -1);
+      .map((text) => Number(text.replace(/[^\d]/g, '')) || -1);
     expect(shown).toEqual([...shown].sort((a, b) => b - a));
   });
 
@@ -123,7 +188,9 @@ test.describe('person page, desktop', () => {
     await expect(view.locator('#catalogueDetailHeading')).toHaveText('Sinn Féin');
     expect(await view.locator('.catalogue-detail__card .catalogue-detail__figure').count()).toBeGreaterThan(1);
     await expect(view.locator('.catalogue-detail__metric-card')).toHaveCount(0);
-    expect(await history.locator('thead th .election-th-label').allTextContents()).toContain('Votes · %');
+    const partyLabels = await history.locator('thead th .election-th-label').allTextContents();
+    expect(partyLabels).toContain('Votes');
+    expect(partyLabels).toContain('%');
     for (const text of (await history.locator('tbody td[data-col="electionDisplayName"] a').allTextContents()).slice(0, 20)) expect(text.trim()).not.toMatch(/^\d{4} /);
     await expect(page.locator('[data-entity-table-id="catalogue-party-candidates-table"] tbody tr').first()).toBeVisible({ timeout: 60000 });
   });
@@ -156,8 +223,11 @@ for (const theme of ['light', 'dark']) {
       // Card text is not the card's background colour.
       const colours = await first.evaluate((tr) => [getComputedStyle(tr).backgroundColor, getComputedStyle(tr.cells[0]).color]);
       expect(colours[0]).not.toBe(colours[1]);
-      // The sort-and-filter buttons are still there, a line above the cards.
-      await history.locator('thead th', { hasText: 'Date' }).locator('[data-table-filter-sort-btn]').click();
+      // The party, with its colour, and the votes and share are on the card.
+      for (const col of ['party', 'firstPref', 'firstPrefPct']) expect(await first.locator(`td[data-col="${col}"]`).evaluate((el) => el.getBoundingClientRect().width > 2), col).toBe(true);
+      expect(await first.locator('td[data-col="party"]').evaluate((el) => getComputedStyle(el, '::before').backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
+      // The header cells, a line above the cards, open the menus.
+      await history.locator('thead th[data-col="date"]').click();
       await expect(page.locator('.election-filter-menu [data-action="sort-desc"]')).toBeVisible();
       await page.locator('.election-filter-menu [data-action="sort-desc"]').click();
       await expect(rows.first().locator('td[data-col="date"]')).toHaveText('26 Feb 2016');
@@ -259,6 +329,36 @@ test.describe('cg-columns helper', () => {
     expect(result.sorted).toEqual(['Row 45', 'Row 30', 'Row 15']);
     expect(result.narrow).toBe(1);
     expect(result.narrowRows).toBe(45);
+  });
+
+  test('a header cell that is its own trigger passes clicks and Enter from a flowed copy', async ({ page }) => {
+    test.setTimeout(90000);
+    await page.goto('/maps/');
+    await page.waitForFunction(() => [...document.styleSheets].some((sheet) => { try { return [...sheet.cssRules].some((rule) => String(/** @type {CSSStyleRule} */ (rule).selectorText || '').includes('.cg-columns')); } catch { return false; } }), null, { timeout: 60000 });
+    const source = fs.readFileSync(path.join(__dirname, '..', '..', 'packages', 'ui', 'src', 'columns.mjs'), 'utf8').replace(/^export /gm, '');
+    await page.addScriptTag({ content: `(() => {${source}
+window.__cgColumns2 = { createTableFlow, takeProxyAnchor };})();` });
+    const result = await page.evaluate(() => {
+      const { createTableFlow, takeProxyAnchor } = /** @type {any} */ (window).__cgColumns2;
+      const holder = document.createElement('div');
+      holder.style.cssText = 'position:fixed;left:0;top:0;width:1000px;background:white;z-index:99999';
+      holder.innerHTML = `<div class="block"><table><thead><tr><th data-table-menu-trigger="1" tabindex="0">Ward</th></tr></thead><tbody>${Array.from({ length: 45 }, (_, i) => `<tr><td>Row ${i + 1}</td></tr>`).join('')}</tbody></table></div>`;
+      document.body.appendChild(holder);
+      const table = /** @type {HTMLTableElement} */ (holder.querySelector('table'));
+      const real = /** @type {HTMLElement} */ (table.querySelector('th'));
+      /** @type {Array<boolean>} */
+      const fromCopy = [];
+      real.addEventListener('click', () => { const anchor = takeProxyAnchor(real); fromCopy.push(Boolean(anchor && anchor !== real)); });
+      const flow = createTableFlow(/** @type {HTMLElement} */ (holder.querySelector('.block')), { table });
+      flow.update();
+      const copy = /** @type {HTMLElement} */ ([...holder.querySelectorAll('table')][1]?.querySelector('th'));
+      copy.click();
+      copy.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      flow.destroy();
+      holder.remove();
+      return fromCopy;
+    });
+    expect(result).toEqual([true, true]);
   });
 
   test('a long list flows into columns only when it is long and its box wide', async ({ page }) => {
