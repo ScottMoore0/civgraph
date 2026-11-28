@@ -17,7 +17,7 @@
  *    After the rows are rewritten (a sort, a filter) the caller calls update() and the new rows
  *    are flowed again.
  *
- * planColumns() is the pure part (tests/unit/ui-columns.test.mjs).
+ * planColumns() is the pure part (unit test ui-columns.test.mjs).
  */
 
 /**

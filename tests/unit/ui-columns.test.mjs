@@ -1,5 +1,5 @@
 // When a long, narrow list flows into side-by-side blocks (packages/ui/src/columns.mjs, planColumns).
-// The flowing itself is tested in the browser: tests/browser/person-page.spec.cjs.
+// The flowing itself is tested in the browser by person-page.spec.cjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { planColumns } from '@civgraph/ui/columns.mjs';
