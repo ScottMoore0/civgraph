@@ -214,7 +214,9 @@ const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">Ope
  */
 export const CHOOSABLE_BASE_MAPS = Object.freeze({
   'osm-humanitarian': {
-    tiles: ['https://tile-{a-c}.openstreetmap.fr/hot/{z}/{x}/{y}.png'],
+    // Three URLs, not 'tile-{a-c}': MapLibre expands no subdomain template, so until 28 Nov 2026 it
+    // asked the unresolvable host "tile-{a-c}.openstreetmap.fr" and this base map never drew.
+    tiles: ['a', 'b', 'c'].map((sub) => `https://tile-${sub}.openstreetmap.fr/hot/{z}/{x}/{y}.png`),
     attribution: `${OSM_CREDIT}, style by Humanitarian OpenStreetMap Team, hosted by OpenStreetMap France`
   },
   'opentopomap': {
@@ -226,6 +228,24 @@ export const CHOOSABLE_BASE_MAPS = Object.freeze({
     attribution: 'Tiles courtesy of the <a href="https://www.usgs.gov/">U.S. Geological Survey</a>'
   }
 });
+
+/**
+ * Every host the base map code can contact, sorted: the default chain, the dark chain and the Map
+ * Settings choices (a vector style's tiles, sprites and glyphs come from its style's own host).
+ * The privacy page lists exactly these (tests/unit/privacy-basemap-hosts.test.mjs), and the browser
+ * suite answers each with a blank tile (tests/browser/helpers/no-tile-network.cjs).
+ * @returns {string[]}
+ */
+export function basemapHosts() {
+  /** @type {string[]} */
+  const urls = [];
+  for (const provider of [...DEFAULT_BASEMAP_CHAIN, ...DARK_BASEMAP_CHAIN, ...Object.values(CHOOSABLE_STYLE_BASE_MAPS)]) {
+    if (provider.kind === 'style') urls.push(provider.styleUrl);
+    else urls.push(...provider.tiles);
+  }
+  for (const provider of Object.values(CHOOSABLE_BASE_MAPS)) urls.push(...provider.tiles);
+  return [...new Set(urls.map((url) => new URL(url).hostname))].sort();
+}
 
 /**
  * The base map to use for an id from Map Settings, an address or a saved setting: the id itself
