@@ -1,5 +1,5 @@
 {
-  "description": "Ballot-paper party labels that Browse lists under their party instead of as parties of their own (scripts/build/build-browse-indexes.mjs, partyLabelFolds). Each label is matched exactly against a canonical_name in data/elections-source/data/party-ids.json and folded into the party whose id is the key. Only a label that is plainly the same party belongs here: a misspelling, the party's other name, the leader's name or the candidate's occupation printed in the party field. Coalitions, independents and splinter groups that carry a party's name are different parties and are listed under neverFold, which also stops the automatic misspelling match. The old address of a folded label still opens its party (previousSlugs). Every fold is printed by the build and written to data/browse/party-label-folds.json. retiredSlugs lists the addresses of party pages that are no longer built because their candidacies now carry another party's label (a source-checked relabel or a registry merge); each still opens the party it is listed under. Batch 4c (2026-11-06): the party-ids.json labels are a scan of the source rows of 25 May 2026, when the 1973-2011 council results still carried ARK's ballot descriptions (party and occupation side by side, OCR slips, a party's name printed twice); those rows have since been replaced, so no candidacy carries these labels and every interpreted label in the results is a party. Each such label is folded into the party the same candidacies read as in the results (an occupation alone into the candidate's party, usually Independent), or, where a label names a party the results read less precisely, into that party with the source cited. tests/elections/party-label-occupations.test.mjs fails when a listed label has an occupation, a misspelt party name or a party named twice.",
+  "description": "Ballot-paper party labels that Browse lists under their party instead of as parties of their own (scripts/build/build-browse-indexes.mjs, partyLabelFolds). Each label is matched exactly against a canonical_name in data/elections-source/data/party-ids.json and folded into the party whose id is the key. Only a label that is plainly the same party belongs here: a misspelling, the party's other name, the leader's name or the candidate's occupation printed in the party field. Coalitions, independents and splinter groups that carry a party's name are different parties and are listed under neverFold, which also stops the automatic misspelling match. The old address of a folded label still opens its party (previousSlugs). Every fold is printed by the build and written to data/browse/party-label-folds.json. retiredSlugs lists the addresses of party pages that are no longer built because their candidacies now carry another party's label (a source-checked relabel or a registry merge); each still opens the party it is listed under. Batch 4c (2026-11-06): the party-ids.json labels are a scan of the source rows of 25 May 2026, when the 1973-2011 council results still carried ARK's ballot descriptions (party and occupation side by side, OCR slips, a party's name printed twice); those rows have since been replaced, so no candidacy carries these labels and every interpreted label in the results is a party. Each such label is folded into the party the same candidacies read as in the results (an occupation alone into the candidate's party, usually Independent), or, where a label names a party the results read less precisely, into that party with the source cited. tests/elections/party-label-occupations.test.mjs fails when a listed label has an occupation, a misspelt party name or a party named twice. merges (Elections review of 28 Nov 2026, phase 0.1; owner decision O3) are labels that are plainly the same party but that the folds above may not take, because the label is used often, is a provisional registry entry or is carried only by the results: a Wikipedia article title (\"Labour Party (Ireland)\"), an abbreviation (\"Ir Lab\", \"P.D.\"), a party's other spelling. Every place a party is counted reads them through one resolver (packages/registries/src/party-resolver.mjs): the election manifest stamps each candidacy's partyId and partyName with it, Browse lists the label under its party and keeps the label's own address as one of the party's previousSlugs. The label as printed stays on the candidacy and is shown beside the party where it differs.",
   "folds": {
     "dup": {
       "reason": "the Democratic Unionist Party: misspelt, with the leader's name, or with the candidate's occupation in the party field",
@@ -386,6 +386,206 @@
       "reason": "the 1891-92 Parnellite candidates, relabelled Home Rule as Walker prints them (HR (P)), party research 2026-11-02",
       "slugs": [
         "parnellite-home-rule-league"
+      ]
+    }
+  },
+  "merges": {
+    "irish-labour": {
+      "reason": "the Labour Party of Ireland under its Wikipedia title, its abbreviations (Ir Lab at Westminster 1945-51, Lab. in the Dail by-election files) and its full name (the Seanad files print Labour Party; the 1973 NI council files Irish Labour Party)",
+      "labels": [
+        "Labour Party (Ireland)",
+        "Ir Lab",
+        "Lab.",
+        "LAB.",
+        "Labour Party",
+        "Irish Labour Party"
+      ]
+    },
+    "independent": {
+      "reason": "an independent candidate under the Wikipedia article title, or the Irish and abbreviated forms of non-party",
+      "labels": [
+        "Independent politician (Ireland)",
+        "NON-P",
+        "NON-P.",
+        "Neamh Pháirtí"
+      ]
+    },
+    "irish-worker-league": {
+      "reason": "Larkin's Irish Worker League, also printed Irish Workers League",
+      "name": "Irish Worker League",
+      "labels": [
+        "Irish Workers League"
+      ]
+    },
+    "national-league": {
+      "reason": "the National League Party of 1926-31, printed with and without Party",
+      "labels": [
+        "National League Party"
+      ]
+    },
+    "democratic-left": {
+      "reason": "Democratic Left under its Wikipedia title",
+      "labels": [
+        "Democratic Left (Ireland)"
+      ]
+    },
+    "national-front": {
+      "reason": "the National Front under its Wikipedia title",
+      "labels": [
+        "National Front (UK)"
+      ]
+    },
+    "ulster-third-way": {
+      "reason": "the Third Way under its Wikipedia title; it stood in Northern Ireland as Ulster Third Way",
+      "labels": [
+        "Third Way (UK organisation)"
+      ]
+    },
+    "people-s-democracy": {
+      "reason": "People's Democracy under its Wikipedia title",
+      "labels": [
+        "People's Democracy (Ireland)"
+      ]
+    },
+    "communist-party-of-ireland-marxist-leninist": {
+      "reason": "the Communist Party of Ireland (Marxist-Leninist), also printed Communist (Marxist-Leninist)",
+      "labels": [
+        "Communist (Marxist-Leninist)"
+      ]
+    },
+    "nationalist-party": {
+      "reason": "the Nationalist Party under its Wikipedia title",
+      "labels": [
+        "Nationalist Party (Northern Ireland)"
+      ]
+    },
+    "green": {
+      "reason": "the Green Party under its earlier names (Ecology Party of Ireland, Green Alliance) and its abbreviation",
+      "labels": [
+        "G.P.",
+        "Green Alliance/Comhaontas Glas",
+        "Ecology Party Ireland"
+      ]
+    },
+    "progressive-democrats": {
+      "reason": "the Progressive Democrats' abbreviation",
+      "labels": [
+        "P.D."
+      ]
+    },
+    "anti-austerity-alliance": {
+      "reason": "the Anti-Austerity Alliance's abbreviation",
+      "labels": [
+        "A.A.A."
+      ]
+    },
+    "pbp": {
+      "reason": "People Before Profit's abbreviation",
+      "labels": [
+        "P.B.P.A."
+      ]
+    },
+    "solidarity-pbp": {
+      "reason": "Solidarity-People Before Profit's abbreviation",
+      "labels": [
+        "S.P.B.P."
+      ]
+    },
+    "direct-democracy-ireland": {
+      "reason": "Direct Democracy Ireland's abbreviation",
+      "labels": [
+        "D.D.I."
+      ]
+    },
+    "comhar-criostai-christian-solidarity": {
+      "reason": "the Christian Solidarity Party's abbreviation",
+      "labels": [
+        "C.S.P."
+      ]
+    },
+    "workers-party": {
+      "reason": "the Workers' Party ruling of 2 Nov 2026: abbreviations of the Workers' Party and Sinn Fein The Workers' Party",
+      "labels": [
+        "W.P.",
+        "S.F.W.P."
+      ]
+    },
+    "fis-nua": {
+      "reason": "Fis Nua, unregistered and so printed Non party/Fis Nua, and its abbreviation in the 2014 by-election files",
+      "name": "Fís Nua",
+      "labels": [
+        "Non party/Fis Nua",
+        "F.N."
+      ]
+    },
+    "renua": {
+      "reason": "Renua Ireland's abbreviation in the 2015 and 2021 by-election files",
+      "labels": [
+        "R.I",
+        "R.I."
+      ]
+    },
+    "socialist": {
+      "reason": "the Socialist Party's abbreviation in the 2011 and 2014 by-election files",
+      "labels": [
+        "S.P."
+      ]
+    },
+    "republican-labour": {
+      "reason": "the Republican Labour Party's abbreviation",
+      "labels": [
+        "Rep Lab"
+      ]
+    },
+    "independent-labour": {
+      "reason": "Independent Labour abbreviated",
+      "labels": [
+        "Ind Lab"
+      ]
+    },
+    "independent-nationalist": {
+      "reason": "Independent Nationalist abbreviated",
+      "labels": [
+        "Ind Nat"
+      ]
+    },
+    "independent-republican": {
+      "reason": "Independent Republican abbreviated",
+      "labels": [
+        "Ind Rep"
+      ]
+    },
+    "farmers": {
+      "reason": "the Farmers' Party of 1922-32, printed Farmers' Party in the Seanad files (once inside a Wikipedia template)",
+      "labels": [
+        "Farmers' Party",
+        "{{nowrap|Farmers' Party}}"
+      ]
+    },
+    "aontacht-eireann": {
+      "reason": "Aontacht Eireann, printed with its English gloss",
+      "name": "Aontacht Éireann",
+      "labels": [
+        "Aontacht Eireann (Irish Unity)"
+      ]
+    },
+    "workers-and-unemployed-action-group": {
+      "reason": "the Workers and Unemployed Action Group, printed without Group",
+      "labels": [
+        "Workers and Unemployed Action"
+      ]
+    },
+    "socialist-labour-party": {
+      "reason": "the Socialist Labour Party of 1977-82, printed without Party",
+      "name": "Socialist Labour Party",
+      "labels": [
+        "Socialist Labour"
+      ]
+    },
+    "natural-law": {
+      "reason": "the Natural Law Party, printed with and without Party",
+      "labels": [
+        "Natural Law Party"
       ]
     }
   }

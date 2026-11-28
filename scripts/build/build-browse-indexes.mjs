@@ -21,6 +21,7 @@ import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { BROWSE_DIR, ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { electionBody, fillYear } from '@civgraph/registries/election-bodies.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 
@@ -97,7 +98,7 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   loadable?: boolean, placeholder?: boolean, resultUrl?: string, anchorUrl?: string, references?: RawReferenceItem[], previousKey?: string
  * }} ManifestEntry
  * @typedef {{ party?: string, name?: string, seats?: number, elected?: number, stood?: number, votes?: number, firstPrefs?: number,
- *   share?: number, unopposedSeats?: number, colour?: string, color?: string }} PartyRow
+ *   share?: number, unopposedSeats?: number, colour?: string, color?: string, partyId?: string, labels?: string[] }} PartyRow
  * @typedef {{
  *   name?: string, candidate?: string, Candidate?: string, personId?: string | number, person_id?: string | number, personID?: string | number,
  *   sourcePersonId?: string, officialPersonIds?: (string | number)[], name_id?: string,
@@ -228,8 +229,8 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   occurrence_count?: number, file_count?: number, colour?: string, color?: string }} PartyIdRecord
  * @typedef {{ party_ids?: PartyIdRecord[], aliases?: Record<string, string> }} PartyIdsFile
  * @typedef {{ id: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[] }} RegistryParty
- * @typedef {{ target: string, reason: string, label: string, occurrences: number }} PartyFold
- * @typedef {Map<string, PartyFold> & { missing: string[], ambiguous: string[] }} PartyFolds
+ * @typedef {import('@civgraph/registries/party-resolver.mjs').PartyFold} PartyFold
+ * @typedef {import('@civgraph/registries/party-resolver.mjs').PartyFolds} PartyFolds
  */
 /**
  * The History of Parliament page a person's record cites (loadHopPages).
@@ -1946,7 +1947,11 @@ function buildParties(partyIds, electionDetails) {
     .map((alias) => (typeof alias === 'string' ? alias : alias?.string))
     .filter(Boolean);
   const partyIdOf = (/** @type {PartyIdRecord} */ party) => party.party_id || `party:${slugify(party.canonical_name)}`;
-  const folds = partyLabelFolds(partyIds.party_ids || [], registry, registryAliases, partyIdOf);
+  // The one party resolver (packages/registries/src/party-resolver.mjs), which the election
+  // manifest stamps every candidacy's partyId with: its folds and its names, so a party page
+  // counts exactly the candidacies that carry its id.
+  const resolver = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+  const folds = resolver.folds;
   for (const party of partyIds.party_ids || []) {
     const id = partyIdOf(party);
     // A misspelling of a party is merged into it below, not listed as a party of its own.
@@ -1975,9 +1980,6 @@ function buildParties(partyIds, electionDetails) {
       browseUrl: `/browse/parties/${encodeURIComponent(id.replace(/^party:/, ''))}`
     };
     byId.set(id, detail);
-    for (const name of [detail.canonicalName, ...detail.observedNames, ...detail.knownAliases]) {
-      if (name) aliasToId.set(normalizeName(name), id);
-    }
   }
 
   // Each folded label becomes one of its party's spellings: its candidacies are counted there,
@@ -1995,8 +1997,8 @@ function buildParties(partyIds, electionDetails) {
     target.occurrenceCount += Number(party.occurrence_count) || 0;
     target.fileCount += Number(party.file_count) || 0;
     target.previousSlugs = [...new Set([...(target.previousSlugs || []), partyIdOf(party).replace(/^party:/, '')])];
-    for (const name of names) if (name) aliasToId.set(normalizeName(name), fold.target);
   }
+  for (const [key, id] of resolver.aliasToId) aliasToId.set(key, id);
 
   for (const [key, detail] of electionDetails) {
     for (const row of normalizeArray(detail.mainLikePartySummary || detail.partySummary)) {
@@ -2004,15 +2006,17 @@ function buildParties(partyIds, electionDetails) {
       // "No party recorded" (before 1832) and "No label" (nothing printed or inferred) are the
       // absence of a party, not one: no party page.
       if (!partyName || partyName === NO_PARTY_RECORDED || partyName === NO_LABEL) continue;
-      const id = aliasToId.get(normalizeName(partyName)) || `party:${slugify(partyName)}`;
+      // The row's party as the manifest resolved it, else its name through the same resolver.
+      const resolved = row.partyId ? { id: row.partyId, name: partyName } : resolver.resolve(partyName);
+      const id = `party:${resolved.id}`;
       if (!byId.has(id)) {
         byId.set(id, {
           id,
           slug: id.replace(/^party:/, ''),
           type: 'party',
-          title: partyName,
-          canonicalName: partyName,
-          observedNames: [partyName],
+          title: resolved.name,
+          canonicalName: resolved.name,
+          observedNames: [...new Set([resolved.name, partyName, ...normalizeArray(row.labels)])],
           knownAliases: [],
           occurrenceCount: 0,
           fileCount: 0,
@@ -2053,6 +2057,15 @@ function buildParties(partyIds, electionDetails) {
   // 2026-11-02, for one). The old address still opens the party, as a folded label's does.
   const retired = readJson('data/registries/parties/label-folds.json', { retiredSlugs: {} }).retiredSlugs || {};
   const claimed = new Set([...byId.values()].flatMap((party) => party.previousSlugs || []));
+  // A merged label that only the results carry (label-folds.json merges) had a page of its own:
+  // its address now opens its party.
+  for (const party of byId.values()) {
+    for (const oldSlug of resolver.mergedSlugsOf(party.slug)) {
+      if (byId.has(`party:${oldSlug}`) || claimed.has(oldSlug)) continue;
+      party.previousSlugs = [...new Set([...(party.previousSlugs || []), oldSlug])];
+      claimed.add(oldSlug);
+    }
+  }
   for (const [targetSlug, group] of Object.entries(retired)) {
     const target = byId.get(`party:${targetSlug}`);
     if (!target) {
@@ -2103,6 +2116,11 @@ function buildParties(partyIds, electionDetails) {
   // person's elections and a contest's candidates with it (one small file, not parties.json).
   /** @type {Record<string, string>} */
   const partyNames = {};
+  // The resolver's names first, so a label links to the party its candidacies are counted under.
+  for (const [key, id] of resolver.aliasToId) {
+    const slug = id.replace(/^party:/, '');
+    if (key && details[slug]) partyNames[key] = slug;
+  }
   for (const party of Object.values(details)) {
     for (const name of [party.title, party.canonicalName, party.shortName, ...party.observedNames, ...party.knownAliases]) {
       const key = normalizeName(name);
@@ -2111,154 +2129,6 @@ function buildParties(partyIds, electionDetails) {
   }
 
   return { parties: items, partyDetails: details, partyNames, folds };
-}
-
-/**
- * Which party-ids.json labels are another party under a different spelling.
- *
- * Three sources, in this order, each auditable:
- *   1. data/registries/parties/label-folds.json, a curated list: misspellings, the party's other
- *      name, a leader's name or a candidate's occupation in the party field.
- *   2. The curated party registry: a label that is exactly one of a registry party's aliases.
- *   3. Plain typing errors: a label that differs from an established party's name only by a
- *      letter or two in one or two words ("Demcratic Unionist", "Progrssive Unionist Party").
- *
- * Only a little-used label (fewer than ESTABLISHED appearances) is ever folded, never a party
- * in the registry, and never one on the curated neverFold list. The typo rule is strict on
- * purpose: words of five letters or more, the same first letter, at most one edit (two for
- * words of eight letters or more), the same number of words, and the label's word must not
- * itself be a word of another party's name ("Liberal" is not a misspelling of "Libertas").
- * A label that matches two parties is not folded. Every fold is reported by the caller.
- * @param {PartyIdRecord[]} parties
- * @param {Map<string, RegistryParty>} registry
- * @param {(entry: RegistryParty | undefined) => (string | undefined)[]} registryAliases
- * @param {(party: PartyIdRecord) => string} partyIdOf
- * @returns {PartyFolds}
- */
-function partyLabelFolds(parties, registry, registryAliases, partyIdOf) {
-  const ESTABLISHED = 50;
-  const curated = readJson('data/registries/parties/label-folds.json', { folds: {}, neverFold: [] });
-  const ids = new Set(parties.map(partyIdOf));
-  const byLabel = new Map(parties.map((party) => [cleanText(party.canonical_name), party]));
-  const never = new Set(normalizeArray(curated.neverFold).map(cleanText));
-  const isEstablished = (/** @type {PartyIdRecord} */ party) => registry.has(partyIdOf(party).replace(/^party:/, '')) || Number(party.occurrence_count) >= ESTABLISHED;
-  // missing and ambiguous are set before it is returned
-  const folds = /** @type {PartyFolds} */ (new Map());
-  const missing = [];
-  const ambiguous = [];
-  const add = (/** @type {PartyIdRecord} */ party, /** @type {string} */ target, /** @type {string} */ reason) => {
-    const sourceId = partyIdOf(party);
-    if (sourceId === target || !ids.has(target) || folds.has(sourceId)) return;
-    if (isEstablished(party) || never.has(cleanText(party.canonical_name))) return;
-    folds.set(sourceId, { target, reason, label: cleanText(party.canonical_name), occurrences: Number(party.occurrence_count) || 0 });
-  };
-
-  for (const [targetSlug, group] of Object.entries(curated.folds || {})) {
-    for (const label of normalizeArray(group.labels)) {
-      const party = byLabel.get(cleanText(label));
-      if (!party) missing.push(label);
-      else add(party, `party:${targetSlug}`, `curated: ${group.reason}`);
-    }
-  }
-
-  // Registry aliases, for registry parties that are also party-ids records (the registry and
-  // party-ids share ids for the main parties only).
-  const aliasTarget = new Map();
-  for (const [id, entry] of registry) {
-    if (!ids.has(`party:${id}`)) continue;
-    for (const alias of [entry.name, entry.shortName, ...registryAliases(entry)]) {
-      if (alias) aliasTarget.set(foldKey(alias), `party:${id}`);
-    }
-  }
-  for (const party of parties) {
-    const target = aliasTarget.get(foldKey(party.canonical_name));
-    if (target) add(party, target, 'a name of this party in the party registry');
-  }
-
-  const targets = [];
-  const vocabulary = new Set();
-  for (const party of parties) {
-    if (!isEstablished(party)) continue;
-    const entry = registry.get(partyIdOf(party).replace(/^party:/, ''));
-    for (const name of [party.canonical_name, entry?.name, ...normalizeArray(party.known_aliases)]) {
-      const key = foldKey(name);
-      if (key.length < 10) continue;
-      const words = key.split(' ');
-      targets.push({ id: partyIdOf(party), name: cleanText(name), words });
-      for (const word of words) vocabulary.add(word);
-    }
-  }
-  for (const party of parties) {
-    if (folds.has(partyIdOf(party)) || isEstablished(party)) continue;
-    const key = foldKey(party.canonical_name);
-    if (key.length < 10) continue;
-    const words = key.split(' ');
-    const matched = new Map();
-    for (const target of targets) {
-      if (isTypoOf(words, target.words, vocabulary)) matched.set(target.id, target.name);
-    }
-    if (matched.size === 1) {
-      const [[target, name]] = /** @type {[[string, string]]} */ ([...matched]);
-      add(party, target, `misspelling of "${name}"`);
-    } else if (matched.size > 1) {
-      ambiguous.push(`${party.canonical_name} (${[...matched.keys()].join(', ')})`);
-    }
-  }
-  folds.missing = missing;
-  folds.ambiguous = ambiguous;
-  return folds;
-}
-
-/**
- * A party name for comparison: no accents, case, punctuation or apostrophes.
- * @param {unknown} value
- */
-function foldKey(value) {
-  return cleanText(value)
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-/**
- * @param {string[]} words
- * @param {string[]} targetWords
- * @param {Set<string>} vocabulary
- */
-function isTypoOf(words, targetWords, vocabulary) {
-  if (words.length !== targetWords.length) return false;
-  let differing = 0;
-  for (let i = 0; i < words.length; i += 1) {
-    const word = /** @type {string} */ (words[i]);
-    const target = /** @type {string} */ (targetWords[i]);
-    if (word === target) continue;
-    if (word.length < 5 || target.length < 5 || word[0] !== target[0] || vocabulary.has(word)) return false;
-    if (editDistance(word, target) > (Math.min(word.length, target.length) >= 8 ? 2 : 1)) return false;
-    differing += 1;
-  }
-  return differing > 0 && differing <= 2;
-}
-
-/**
- * Optimal string alignment distance: insertions, deletions, substitutions and swaps of two neighbours.
- * @param {string} a
- * @param {string} b
- */
-function editDistance(a, b) {
-  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 1; j <= b.length; j += 1) /** @type {number[]} */ (rows[0])[j] = j;
-  for (let i = 1; i <= a.length; i += 1) {
-    for (let j = 1; j <= b.length; j += 1) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      /** @type {number[]} */ (rows[i])[j] = Math.min(/** @type {number} */ (/** @type {number[]} */ (rows[i - 1])[j]) + 1, /** @type {number} */ (/** @type {number[]} */ (rows[i])[j - 1]) + 1, /** @type {number} */ (/** @type {number[]} */ (rows[i - 1])[j - 1]) + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) /** @type {number[]} */ (rows[i])[j] = Math.min(/** @type {number} */ (/** @type {number[]} */ (rows[i])[j]), /** @type {number} */ (/** @type {number[]} */ (rows[i - 2])[j - 2]) + 1);
-    }
-  }
-  return /** @type {number} */ (/** @type {number[]} */ (rows[a.length])[b.length]);
 }
 
 /**
