@@ -3,8 +3,8 @@
 // controls make, and what the tables, pager, tabs and typeahead draw.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify } from '../../packages/core/src/format.js';
-import { ESCOPE_SHORT, SCOPE_SHORT } from '../../packages/map/src/catalogue/util.js';
+import { slugify } from '@civgraph/core/format.js';
+import { ESCOPE_SHORT, SCOPE_SHORT } from '@civgraph/map/catalogue/util.js';
 import {
   activeFilterCount, changeList, listAddressParams, listApiQuery, pageStatus, parseListAddress, parseSearchAddress,
   searchRoute, suggestionGroups,

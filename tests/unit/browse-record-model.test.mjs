@@ -8,7 +8,7 @@ import {
   mergeInterestCategories, orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText,
   registerSources, repairText, statementDate,
 } from '../../site/browse/record-model.js';
-import { placeNameKey, slugify } from '../../packages/core/src/format.js';
+import { placeNameKey, slugify } from '@civgraph/core/format.js';
 
 const fmt = { formatNumber: (/** @type {number} */ n) => n.toLocaleString('en-GB'), formatDate: (/** @type {string} */ d) => `<${d}>` };
 

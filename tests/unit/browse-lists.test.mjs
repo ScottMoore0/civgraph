@@ -6,12 +6,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { TABLE, createTableSql } from '@civgraph/schema';
-import { searchTerms } from '../../packages/core/src/format.js';
-import { electionScope } from '../../packages/registries/src/election-bodies.mjs';
-import { loadRegistry } from '../../packages/registries/src/index.mjs';
-import { findWords, listClause, listOrder, parseListRequest, LIST_LIMIT } from '../../packages/api/src/handlers/lists/request.js';
-import { csvField, toCsv } from '../../packages/core/src/csv.mjs';
-import { ingestBrowseLists } from '../../packages/loader/src/ingest-browse-lists.mjs';
+import { searchTerms } from '@civgraph/core/format.js';
+import { electionScope } from '@civgraph/registries/election-bodies.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { findWords, listClause, listOrder, parseListRequest, LIST_LIMIT } from '@civgraph/api/handlers/lists/request.js';
+import { csvField, toCsv } from '@civgraph/core/csv.mjs';
+import { ingestBrowseLists } from '@civgraph/loader/ingest-browse-lists.mjs';
 
 const url = (/** @type {string} */ query) => new URL(`https://civgraph.net/_api/lists?${query}`);
 
@@ -121,8 +121,8 @@ test('the records build writes the search index and the lists from the cards', (
 });
 
 test('the whole-list answers go through the gate and keep their edge copy (Browse review G4)', async () => {
-  const { heavyAnswer } = await import('../../packages/api/src/handlers/elections/index.js');
-  const { HEAVY_ANSWER } = await import('../../packages/api/src/handlers/_records.js');
+  const { heavyAnswer } = await import('@civgraph/api/handlers/elections/index.js');
+  const { HEAVY_ANSWER } = await import('@civgraph/api/handlers/_records.js');
   const at = (/** @type {string} */ q) => heavyAnswer(new URL(`https://civgraph.net/_api/elections?${q}`));
   assert.equal(at('view=list'), true);
   assert.equal(at('view=list&limit=50'), false);
