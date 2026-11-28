@@ -209,6 +209,7 @@ export const CONTRACTS = Object.freeze({
   persons: {
     errors: ERROR,
     variants: [
+      { name: 'csv', when: { format: 'csv' }, summary: 'The filtered, sorted list of people as CSV (at most 5,000 rows), each row with its address', contentType: 'text/csv' },
       v('facets', { facets: '1' }, 'The People filter options', obj({ facets: obj({ body: arr(), decade: arr(), elected: arr(), party: arr() }) })),
       v('candidacies', { slug: '*', view: 'candidacies' }, 'Every candidacy of one person, in date order',
         obj({ slug: str, personId: str, total: num, candidacies: arr(obj({ electionKey: str, electionSlug: str, date: str, contest: str, name: str, elected: bool,
@@ -234,6 +235,7 @@ export const CONTRACTS = Object.freeze({
   sources: {
     errors: ERROR,
     variants: [
+      { name: 'csv', when: { format: 'csv' }, summary: 'The filtered, sorted list of sources as CSV (at most 5,000 rows), each row with its address', contentType: 'text/csv' },
       v('detail', { slug: '*', view: 'detail' }, 'One source\'s full record', obj({ schemaVersion: num, item: object })),
       v('record', { slug: '*' }, 'One source', obj({ source: SOURCE, record: SOURCE })),
       v('list', {}, 'A page of sources, searched, filtered and sorted', page('sources', SOURCE)),
@@ -242,6 +244,7 @@ export const CONTRACTS = Object.freeze({
   'register-interests': {
     errors: ERROR,
     variants: [
+      { name: 'csv', when: { format: 'csv' }, summary: 'The filtered, sorted list of register entries as CSV (at most 5,000 rows), each row with its address', contentType: 'text/csv' },
       v('record', { slug: '*' }, 'One register entry', obj({ 'register-interest': REGISTER_ENTRY, record: REGISTER_ENTRY })),
       v('list', {}, 'A page of register entries, searched, filtered and sorted', page('register-interests', REGISTER_ENTRY)),
     ],

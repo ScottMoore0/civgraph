@@ -431,6 +431,8 @@ async function recordsCases(env) {
       ['parties', `?slug=${party.slug}&view=members&limit=5`, 'members'],
       ['sources', '?limit=3', 'list'], ['sources', `?slug=${source.slug}`, 'record'], ['sources', `?slug=${source.slug}&view=detail`, 'detail'],
       ['register-interests', '?limit=3', 'list'], ['register-interests', `?slug=${entry.slug}`, 'record'],
+      // Each paged list as CSV (Browse review phase 1, 28 Nov 2026).
+      ['persons', '?format=csv&q=a', 'csv'], ['sources', '?format=csv', 'csv'], ['register-interests', '?format=csv', 'csv'],
       ['graph', '?view=manifest', 'manifest'], ['graph', '?q=belfast&limit=3', 'search'],
       ['graph', `?entity=${encodeURIComponent(entity.id)}&related=1`, 'entity'], ['graph', `?slug=${entity.slug}`, 'slug'],
       ['graph', `?browse=person:${person.slug}`, 'browse'],

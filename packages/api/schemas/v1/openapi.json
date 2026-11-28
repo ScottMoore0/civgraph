@@ -1887,7 +1887,7 @@
       "get": {
         "operationId": "persons",
         "summary": "People: search, list and one record with candidacies and votes",
-        "description": "The answer of /_api/persons, which stays as an alias. Variants: facets (facets=1); candidacies (slug=…, view=candidacies); votes (slug=…, view=votes); record (slug=…); list (the default).",
+        "description": "The answer of /_api/persons, which stays as an alias. Variants: csv (format=csv); facets (facets=1); candidacies (slug=…, view=candidacies); votes (slug=…, view=votes); record (slug=…); list (the default).",
         "parameters": [
           {
             "name": "slug",
@@ -1971,6 +1971,14 @@
           },
           {
             "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
             "in": "query",
             "required": false,
             "schema": {
@@ -2587,6 +2595,12 @@
                     }
                   ]
                 }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The filtered, sorted list of people as CSV (at most 5,000 rows), each row with its address"
               }
             }
           },
@@ -2996,7 +3010,7 @@
       "get": {
         "operationId": "sources",
         "summary": "Catalogued sources and their citations",
-        "description": "The answer of /_api/sources, which stays as an alias. Variants: detail (slug=…, view=detail); record (slug=…); list (the default).",
+        "description": "The answer of /_api/sources, which stays as an alias. Variants: csv (format=csv); detail (slug=…, view=detail); record (slug=…); list (the default).",
         "parameters": [
           {
             "name": "slug",
@@ -3064,6 +3078,14 @@
           },
           {
             "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
             "in": "query",
             "required": false,
             "schema": {
@@ -3232,6 +3254,12 @@
                     }
                   ]
                 }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The filtered, sorted list of sources as CSV (at most 5,000 rows), each row with its address"
               }
             }
           },
@@ -3284,7 +3312,7 @@
       "get": {
         "operationId": "registerInterests",
         "summary": "Registers of members' interests",
-        "description": "The answer of /_api/register-interests, which stays as an alias. Variants: record (slug=…); list (the default).",
+        "description": "The answer of /_api/register-interests, which stays as an alias. Variants: csv (format=csv); record (slug=…); list (the default).",
         "parameters": [
           {
             "name": "slug",
@@ -3352,6 +3380,14 @@
           },
           {
             "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
             "in": "query",
             "required": false,
             "schema": {
@@ -3503,6 +3539,12 @@
                     }
                   ]
                 }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The filtered, sorted list of register entries as CSV (at most 5,000 rows), each row with its address"
               }
             }
           },

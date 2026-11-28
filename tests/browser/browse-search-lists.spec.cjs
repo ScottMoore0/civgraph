@@ -138,3 +138,16 @@ test("a register entry's text is repaired and its sources listed once", async ({
   const sources = await page.locator('.browse-sources-panel li').allTextContents();
   expect(new Set(sources).size).toBe(sources.length);
 });
+
+test('the People list offers itself as CSV, with its filters', async ({ page }) => {
+  await page.goto(`${BASE}/browse/#/persons?q=adams`);
+  const link = page.locator('.browse-list-download a[download]');
+  await expect(link).toBeVisible({ timeout: 20_000 });
+  const href = await link.getAttribute('href');
+  expect(href).toMatch(/^\/_api\/persons\?q=adams.*format=csv$/);
+  const answer = await page.request.get(`${BASE}${href}`);
+  expect(answer.headers()['content-type']).toMatch(/^text\/csv/);
+  const lines = (await answer.text()).trim().split('\r\n');
+  expect(lines[0]).toBe('Name,First year,Last year,Parties,Contests,Elected,Address');
+  expect(lines.some((line) => line.startsWith('Gerry Adams,'))).toBe(true);
+});

@@ -29,6 +29,13 @@ export const onRequestGet = browseIndexHandler({
   key: 'register-interests',
   version: 'register-interests-2',
   views: { detail },
+  csv: [
+    ['Politician', (r) => r['memberName']],
+    ['Body', (r) => r['electedBody']],
+    ['Date', (r) => r['date']],
+    ['Constituency', (r) => r['constituency']],
+    ['Interests', (r) => r['interestCount']],
+  ],
   filters: {
     memberName: 'member_name',
     electedBody: 'elected_body',

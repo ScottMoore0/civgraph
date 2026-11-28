@@ -9,7 +9,8 @@ import { TABLE, createTableSql } from '@civgraph/schema';
 import { searchTerms } from '../../packages/core/src/format.js';
 import { electionScope } from '../../packages/registries/src/election-bodies.mjs';
 import { loadRegistry } from '../../packages/registries/src/index.mjs';
-import { csvField, findWords, listClause, listOrder, parseListRequest, toCsv, LIST_LIMIT } from '../../packages/api/src/handlers/lists/request.js';
+import { findWords, listClause, listOrder, parseListRequest, LIST_LIMIT } from '../../packages/api/src/handlers/lists/request.js';
+import { csvField, toCsv } from '../../packages/core/src/csv.mjs';
 import { ingestBrowseLists } from '../../packages/loader/src/ingest-browse-lists.mjs';
 
 const url = (/** @type {string} */ query) => new URL(`https://civgraph.net/_api/lists?${query}`);

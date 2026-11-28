@@ -16,7 +16,7 @@
  * list. This returns kilobytes.
  */
 import { resolveElectionSourceSlugAlias } from '@civgraph/core/election-slug-aliases.js';
-import { browseIndexHandler } from '../_browse-index.js';
+import { browseIndexHandler, listNames } from '../_browse-index.js';
 import { parseJson } from '../_records.js';
 import { SOURCES } from '../../queries/cards.js';
 
@@ -41,6 +41,13 @@ const sources = browseIndexHandler({
   // Bump on RESPONSE SHAPE changes, not data changes: it is part of the edge cache key.
   version: 'sources-3',
   views: { detail },
+  csv: [
+    ['Title', (r) => r['title']],
+    ['Category', (r) => r['category']],
+    ['Publisher', (r) => listNames(r['provider'])],
+    ['Date', (r) => r['date']],
+    ['Licence', (r) => (typeof r['license'] === 'string' ? r['license'] : '')],
+  ],
   filters: {
     provider: 'provider',
     category: 'category',

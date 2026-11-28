@@ -6844,7 +6844,23 @@ async function fetchIndexRecord(type, id) {
  * @param {string} type
  * @param {IndexPageRequest} request
  */
-async function fetchIndexPage(type, { query, sort, dir, filters, offset, limit }) {
+async function fetchIndexPage(type, request) {
+  const params = indexPageParams(request);
+  try {
+    const payload = await loadJsonRetry(`/_api/${type}?${params}`);
+    const items = payload[type] || payload.records || null;
+    if (!Array.isArray(items)) return null;
+    return { items, total: Number(payload.total) || 0, applied: payload.applied || null };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A D1 list's request as /_api/<type> parameters.
+ * @param {IndexPageRequest} request
+ */
+function indexPageParams({ query, sort, dir, filters, offset, limit }) {
   const params = new URLSearchParams();
   if (query) params.set('q', query);
   if (sort) params.set('sort', sort);
@@ -6854,14 +6870,7 @@ async function fetchIndexPage(type, { query, sort, dir, filters, offset, limit }
   for (const [key, value] of Object.entries(filters || {})) {
     for (const one of Array.isArray(value) ? value : [value]) if (one) params.append(key, one);
   }
-  try {
-    const payload = await loadJsonRetry(`/_api/${type}?${params}`);
-    const items = payload[type] || payload.records || null;
-    if (!Array.isArray(items)) return null;
-    return { items, total: Number(payload.total) || 0, applied: payload.applied || null };
-  } catch {
-    return null;
-  }
+  return params;
 }
 
 /**
@@ -6960,9 +6969,25 @@ async function renderServerList(type, { append = false } = {}) {
     ${renderFilterSummary(page.total, unfiltered)}
     <div class="browse-grid">${items.map((item) => renderCard(type, item, config)).join('')}</div>
     ${more}
+    ${page.total ? `<p class="browse-list-download"><a class="browse-btn" href="${escapeAttr(indexCsvAddress(type, request))}" download>Download this list (CSV${page.total > INDEX_CSV_ROWS ? `, the first ${formatNumber(INDEX_CSV_ROWS)} rows` : ''})</a></p>` : ''}
   `;
   state.lastListRender = () => renderServerList(type);
   announceList(config, page.total);
+}
+
+/** Most rows a D1 list's CSV holds (packages/api/src/handlers/_browse-index.js CSV_ROWS). */
+const INDEX_CSV_ROWS = 5000;
+
+/**
+ * The address of a D1 list's whole filtered, sorted list as CSV (Browse review E3).
+ * @param {string} type @param {IndexPageRequest} request
+ */
+function indexCsvAddress(type, request) {
+  const params = indexPageParams(request);
+  params.delete('limit');
+  params.delete('offset');
+  params.set('format', 'csv');
+  return `/_api/${type}?${params}`;
 }
 
 /**

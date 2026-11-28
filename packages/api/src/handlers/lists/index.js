@@ -17,7 +17,8 @@ import { reportError } from '../_error.js';
 import { binding, SITE } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { LISTS } from '../../queries/browse-lists.js';
-import { CSV_LIMIT, LIST_SPECS, listClause, listOrder, parseListRequest, toCsv } from './request.js';
+import { toCsv } from '@civgraph/core/csv.mjs';
+import { CSV_LIMIT, LIST_SPECS, listClause, listOrder, parseListRequest } from './request.js';
 
 const VERSION = 'lists-1';
 

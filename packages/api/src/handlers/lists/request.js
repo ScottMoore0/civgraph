@@ -149,23 +149,3 @@ export function findWords(q) {
     ranges: words.map((word) => [word, `${word.slice(0, -1)}${String.fromCharCode(word.charCodeAt(word.length - 1) + 1)}`]),
   };
 }
-
-/**
- * One CSV field: quoted when it holds a comma, quote or line break, and with a leading apostrophe
- * when it would start a spreadsheet formula (=, +, -, @).
- * @param {unknown} value
- */
-export function csvField(value) {
-  let text = value === null || value === undefined ? '' : String(value);
-  if (/^[=+\-@]/.test(text)) text = `'${text}`;
-  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
-
-/**
- * A CSV document: a header row and the rows, CRLF line ends (RFC 4180).
- * @param {readonly string[]} headers
- * @param {readonly unknown[][]} rows
- */
-export function toCsv(headers, rows) {
-  return [headers, ...rows].map((row) => row.map(csvField).join(',')).join('\r\n') + '\r\n';
-}

@@ -16,10 +16,19 @@
       "decade",
       "elected",
       "party",
-      "sort"
+      "sort",
+      "format"
     ]
   },
   "x-civgraph-variants": [
+    {
+      "name": "csv",
+      "when": {
+        "format": "csv"
+      },
+      "summary": "The filtered, sorted list of people as CSV (at most 5,000 rows), each row with its address",
+      "contentType": "text/csv"
+    },
     {
       "name": "facets",
       "when": {

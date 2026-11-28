@@ -14,10 +14,19 @@
       "electedBody",
       "category",
       "view",
-      "sort"
+      "sort",
+      "format"
     ]
   },
   "x-civgraph-variants": [
+    {
+      "name": "csv",
+      "when": {
+        "format": "csv"
+      },
+      "summary": "The filtered, sorted list of register entries as CSV (at most 5,000 rows), each row with its address",
+      "contentType": "text/csv"
+    },
     {
       "name": "record",
       "when": {

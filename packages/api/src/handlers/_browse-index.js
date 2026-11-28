@@ -26,6 +26,8 @@ import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { CARDS } from '../queries/cards.js';
 import { foldSearchText } from '@civgraph/core/format.js';
+import { toCsv } from '@civgraph/core/csv.mjs';
+import { SITE } from '@civgraph/config';
 
 /** @typedef {import('../types.js').ApiContext} ApiContext */
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
@@ -43,6 +45,16 @@ import { foldSearchText } from '@civgraph/core/format.js';
 
 const MAX_LIMIT = 200;
 const DEFAULT_LIMIT = 50;
+/** Most rows a list's CSV holds (format=csv; Browse review phase 1, 28 Nov 2026). */
+export const CSV_ROWS = 5000;
+
+/**
+ * A record's list of names (its parties, its publishers) as one CSV field: "Sinn Féin; SDLP".
+ * @param {unknown} value  strings, or objects with a name
+ */
+export const listNames = (value) => (Array.isArray(value)
+  ? value.map((x) => (x && typeof x === 'object' ? /** @type {{ name?: unknown }} */ (x).name : x)).filter(Boolean).join('; ')
+  : String(value ?? ''));
 
 const json = (/** @type {unknown} */ body, status = 200, cacheable = true, version = '') => new Response(JSON.stringify(body), {
   status,
@@ -91,6 +103,8 @@ const clampLimit = (/** @type {string | null} */ raw) => {
  * @param {string} [options.facetsTable]  the one-row facet table (default `${table}_facets`)
  * @param {Record<string, (ctx: ViewContext) => Promise<Response>>} [options.views]
  *   extra ?view=<name> answers for one record (?slug=), e.g. a person's candidacies
+ * @param {[string, (record: BrowseRecord) => unknown][]} [options.csv]  the columns of the list as
+ *   CSV (?format=csv: the filtered, sorted list, at most CSV_ROWS rows, each with its address)
  *
  * A list response says which filters and which sort it applied (`applied`), so a client can
  * tell a filter this deployment does not know -- or a table not yet re-imported with its
@@ -99,7 +113,7 @@ const clampLimit = (/** @type {string | null} */ raw) => {
  */
 export function browseIndexHandler({
   table, key, version, filters = {}, listFilters = {}, sorts = {}, where: extraWhere = null, facets = false,
-  recordColumn = 'record', aliasTable = `${table}_aliases`, facetsTable = `${table}_facets`, views = {},
+  recordColumn = 'record', aliasTable = `${table}_aliases`, facetsTable = `${table}_facets`, views = {}, csv = null,
 }) {
   const RECORD = recordColumn === 'record' ? 'record' : `${recordColumn} AS record`;
   /** @param {ApiContext} context */
@@ -114,8 +128,9 @@ export function browseIndexHandler({
     const url = new URL(context.request.url);
     const slug = url.searchParams.get('slug');
     const query = (url.searchParams.get('q') || '').trim();
-    const limit = clampLimit(url.searchParams.get('limit'));
-    const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0);
+    const asCsv = Boolean(csv) && url.searchParams.get('format') === 'csv';
+    const limit = asCsv ? CSV_ROWS : clampLimit(url.searchParams.get('limit'));
+    const offset = asCsv ? 0 : Math.max(0, Number(url.searchParams.get('offset')) || 0);
 
     const binding_ = binding(context.env, 'ELECTIONS_DB');
     if (!binding_) return json({ error: 'ELECTIONS_DB binding not configured' }, 503, false, version);
@@ -241,6 +256,23 @@ export function browseIndexHandler({
         };
       };
 
+      if (asCsv && csv) {
+        let answer;
+        try { answer = await runList(true); } catch (error) {
+          if (!/no such (column|table)/i.test(String(/** @type {Error} */ (error)?.message || error))) throw error;
+          answer = await runList(false);
+        }
+        const records = /** @type {BrowseRecord[]} */ (answer[key]);
+        const rows = records.map((record) => [...csv.map(([, read]) => read(record)), `${SITE.origin}/browse/${key}/${encodeURIComponent(String(record['slug'] || ''))}`]);
+        return new Response(toCsv([...csv.map(([header]) => header), 'Address'], rows), {
+          headers: {
+            'Content-Type': 'text/csv; charset=utf-8',
+            'Content-Disposition': `attachment; filename="civgraph-${key}.csv"`,
+            'Cache-Control': 'public, max-age=3600',
+            'Access-Control-Allow-Origin': '*',
+          },
+        });
+      }
       try {
         return json(await runList(true), 200, true, version);
       } catch (error) {
