@@ -1772,13 +1772,17 @@ def run_residual(members, total, cols, skip=()):
     return out
 
 
+SUM_EDIT = 2.0            # a sum that two printed totals confirm: any likely digit confusion
+
+
 def confirm_sums(runs, count_groups, corr_made):
     """A printed sum misread ('1,357' read 357: the leading '1,' dropped) misses both checks it
     stands in: its own rows add to more than it, and the total over it adds to less, by the
     same amount. A sum is never read again to meet its own check alone; but where one re-reading
-    of it, a likely misreading of its digits (a dropped leading 1, 3/8, 5/6, 1/7), makes both
-    the rows under it and the total over it agree, two printed figures confirm it: it is taken,
-    and both checks are marked met by re-reading."""
+    of it, a likely misreading of its digits (a dropped leading 1, 3/8, 5/6, 1/7, 9/0 and the
+    other likely pairs: SUM_EDIT), makes both the rows under it and the total over it agree, two
+    printed figures confirm it (Drumcree 1891: rows 9,607, Total less the towns 9,607, the sum
+    read 9,697): it is taken, and both checks are marked met by re-reading."""
     by_total = {id(tot): k for k, (chk, mem, tot) in enumerate(runs)}
     for k, (pchk, pmem, ptot) in enumerate(runs):
         if pchk['ok'] or not pchk['off']:
@@ -1798,7 +1802,7 @@ def confirm_sums(runs, count_groups, corr_made):
             for c, d in pchk['off'].items():
                 new[c] = (old.get(c) or 0) + d
             if any(v < 0 for v in new.values()) or any(
-                    c in (s.get('hand') or {}) or digit_edit_cost(old.get(c) or 0, new[c])[0] > STRICT_EDIT
+                    c in (s.get('hand') or {}) or digit_edit_cost(old.get(c) or 0, new[c])[0] > SUM_EDIT
                     for c in pchk['off']):
                 continue
             # the sum's own arithmetic (males + females = persons and the houses) still holds

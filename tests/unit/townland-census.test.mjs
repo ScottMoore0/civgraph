@@ -400,3 +400,17 @@ print(json.dumps([ones_only(3, 13), ones_only(1, 11), ones_only(2, 21), ones_onl
   if (!out) return;
   assert.deepEqual(out, [true, true, true, false, false, [16, 5, 2.5], false]);
 });
+
+test('pass 2 review 28 Nov (trust): a sum both totals confirm may differ by any likely digit confusion', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import confirm_sums, values_of
+def row(kind, v, y):
+    return {'kind': kind, 'page': 22, 'base': y, 'label': kind, 'sol': {'p1861': [(0.0, {'p1861': v})]}}
+s = row('sum', 9697, 3)
+c = {'level': 'parish-townlands', 'name': 'Drumcree', 'ok': False, 'off': {'p1861': 90}}
+p = {'level': 'parish-total', 'name': 'Drumcree', 'ok': False, 'off': {'p1861': -90}}
+confirm_sums([(c, [row('townland', 9607, 1)], s), (p, [s, row('town', 393, 4)], row('total', 10000, 5))], [['p1861']], [])
+print(json.dumps([values_of(s)['p1861'], c['ok'], p['ok']]))`);
+  if (!out) return;
+  assert.deepEqual(out, [9607, true, true]);
+});
