@@ -4772,7 +4772,8 @@ class UIController {
             // ── Roads, Transport & Public Safety ──
             { id: 'flat-railways', name: 'Railways', years: '', extent: 'Northern Ireland', mapIds: ['railways-network'] },
             { id: 'flat-transport-lines', name: 'Transport Lines (Roads and Railways)', years: '', extent: 'Northern Ireland', mapIds: ['transport-lines-road-rail'] },
-            { id: 'flat-dfi-pothole', name: 'NI DfI Pothole Enquiries (2014-2021)', years: '2014-2021', extent: 'Northern Ireland',
+            // DfI's years run April to March: each file is a financial year (read from the data, 28 Nov 2026).
+            { id: 'flat-dfi-pothole', name: 'NI DfI Pothole Enquiries (2014/15-2021/22)', years: '2014/15-2021/22', extent: 'Northern Ireland',
               mapIds: [
                   'dfi-pothole-enquiries-2014', 'dfi-pothole-enquiries-2015',
                   'dfi-pothole-enquiries-2016', 'dfi-pothole-enquiries-2017',
@@ -4780,7 +4781,7 @@ class UIController {
                   'dfi-pothole-enquiries-2020', 'dfi-pothole-enquiries-2021',
                   'roads-pothole-enquiries'
               ] },
-            { id: 'flat-dfi-surface', name: 'NI DfI Road Surface Defects (2008-2021)', years: '2008-2021', extent: 'Northern Ireland',
+            { id: 'flat-dfi-surface', name: 'NI DfI Road Surface Defects (2008/09-2021/22)', years: '2008/09-2021/22', extent: 'Northern Ireland',
               mapIds: [
                   'dfi-surface-defects-2008', 'dfi-surface-defects-2010', 'dfi-surface-defects-2011',
                   'dfi-surface-defects-2012', 'dfi-surface-defects-2013', 'dfi-surface-defects-2014',
