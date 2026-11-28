@@ -414,3 +414,13 @@ print(json.dumps([values_of(s)['p1861'], c['ok'], p['ok']]))`);
   if (!out) return;
   assert.deepEqual(out, [9607, true, true]);
 });
+
+test('pass 2 review 28 Nov (evening): a townland row under a D.E.D. heading continues that D.E.D.', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import continues_ded
+labels = ['Carrownrush Townland', 'Aghacashel T\u2019land', 'Knockaree Slieveroe, or Siberia Townland',
+          'D.E.D. ToraL', 'TOTAL', 'Clooneen', 'Roestown Townland ToraL']
+print(json.dumps([continues_ded(l, l) for l in labels]))`);
+  if (!out) return;
+  assert.deepEqual(out, [true, true, true, false, false, false, false]);
+});

@@ -619,6 +619,18 @@ RE_DIST_H = re.compile(r"^\W*[A-Z][A-Za-z'’ .-]{2,}\s+D\s*\.\s*(?:[—–-]\s*
 RE_UNION_H = re.compile(r'\bUni[o0]n?\b|\bUNI[O0]N?\b')
 # '—continued' as printed and as misread ('eantinuct', 'coutinued', '—con.')
 RE_CONT = re.compile(r'con\b|con\.|contin|[—–-]\s*c|ntinu|tinue[dc]|ontinu', re.I)
+# 'Townland' after a name ('Carrownrush Townland', 'Aghacashel T'land'), as printed and misread
+RE_TLAND = re.compile(r"Town\s*l|T\s*[’'`]\s*la|\bTland\b|Townla|Towul|Towil", re.I)
+
+
+def continues_ded(lab, raw):
+    """A figures row under a D.E.D. heading whose label names a townland is that D.E.D.'s first row on
+    a new page, the heading being the same D.E.D. carried over with its '—Continued' misread or read
+    apart: a D.E.D.'s own total is printed 'TOTAL' and never names a townland (Sligo 1911 p.22
+    'Easky East D.E.D.' over 'Carrownrush Townland'; Meath 1911 pp.14, 25, 45, 47 and others)."""
+    return bool(RE_TLAND.search(raw or lab or '')) and not RE_TOTAL.search(lab or '')
+
+
 RE_BP = re.compile(r'\bB\s*\.\s*;|\bP\s*\.\s*\)|\(\s*[A-Z][a-z]+.*\bB\s*\.')
 
 
@@ -1661,7 +1673,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             lab = r['label']
             raw = r['label_raw'] or lab
             # '—Con.' also misread at the end of a heading ('D.E.D.—Cow', 'D.E.D.—Cor')
-            cont = bool(re.search(r'con\b|con\.|contin|ntinu|tinue[dc]', raw, re.I)
+            cont = bool(re.search(r'con\b|con\.|contin|ntinu|tinue[dc]|\bcont\W?d\b', raw, re.I)
                         or (k in ('union', 'district', 'ded') and re.search(r'[—–�-]\s*C[o0]\w{0,2}\.?\s*$', raw)))
             if k in ('blank', 'text') and re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', lab):
                 k = 'ded'
@@ -1697,6 +1709,9 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 lvl = 'union'
             elif RE_DED_H.search(lab):
                 lvl = 'ded'
+            elif expect == 'ded' and continues_ded(lab, raw):
+                heading_name.pop('ded', None)   # the D.E.D. carried over a page: this row is a member
+                expect = None
             elif expect is not None:
                 lvl = expect
             elif k == 'total' or re.search(r'TOTAL|OTAL', lab):
