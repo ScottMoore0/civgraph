@@ -15,10 +15,11 @@ import type { LayerIndex, Test2MapLibreMainAdapter } from '../../app/maplibre-ma
 import type { Test2ElectionManager } from '../../app/election-manager.js';
 import type { GroupedYearMethods } from './grouped-year-methods.js';
 import type { ElectionGroupMethods } from './election-group-methods.js';
+import type { TransfersSvgMethods } from './transfers-svg-methods.js';
 import type { ElectionRecord, ElectionResult } from '../../../core/src/election-view-model.mjs';
 
 /** The manager with the methods installMethods puts on its prototype. */
-export type ElectionManager = Test2ElectionManager & GroupedYearMethods & ElectionGroupMethods;
+export type ElectionManager = Test2ElectionManager & GroupedYearMethods & ElectionGroupMethods & TransfersSvgMethods;
 
 /** What the manager uses of the map app (packages/map/app/app.js and its method modules). */
 export interface ElectionHost extends Pick<MapApp,

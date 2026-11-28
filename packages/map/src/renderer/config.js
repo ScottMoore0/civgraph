@@ -24,3 +24,11 @@ export const TEST_CAPABILITIES = Object.freeze({
   conditionalStylingScaffold: true,
   migrationReadiness: true
 });
+
+/**
+ * The engine of a contest's Transfers tab (packages/map/src/election/transfers-engine.mjs):
+ * 'legacy', the classic ElectionsNI viewer, until the owner switches to 'svg', the SVG transfers
+ * view (w29-transfers-svg). ?transfers=svg previews the new view on any page.
+ * @type {'svg' | 'legacy'}
+ */
+export const TRANSFERS_ENGINE_DEFAULT = 'legacy';

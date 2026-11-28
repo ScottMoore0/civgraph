@@ -125,6 +125,8 @@ import {
 } from '../src/election/grouped-years.mjs';
 import { GroupedYearMethods } from '../src/election/grouped-year-methods.js';
 import { ElectionGroupMethods } from '../src/election/election-group-methods.js';
+import { TransfersSvgMethods } from '../src/election/transfers-svg-methods.js';
+import { transfersEngine } from '../src/election/transfers-engine.mjs';
 import { addElectionGroups, groupsByMember, inGroupTimelineSeries, withoutGroupMembers } from '../src/election-groups.mjs';
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
 import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
@@ -4214,6 +4216,8 @@ export class Test2ElectionManager {
 
   /** @param {BundleResult} result */
   async runAnimation(result) {
+    // The SVG transfers view, behind its switch (?transfers=svg; renderer/config.js).
+    if (transfersEngine() === 'svg') return withMethods(this).runSvgTransfers(result);
     const container = document.getElementById('electionAnimationContainer');
     const status = document.getElementById('test2ElectionAnimationStatus');
     if (!container) return;
@@ -5507,7 +5511,7 @@ export class Test2ElectionManager {
 }
 
 // Opening a grouped year (packages/map/src/election/grouped-year-methods.js).
-installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods]);
+installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods]);
 
 /** @param {unknown} value */
 function mainElectionSlug(value) {
