@@ -9,6 +9,7 @@ import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/electio
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
 import { personSlug, placeNameKey } from '@civgraph/core/format.js';
 import { wikipediaReferenceUrl } from '@civgraph/core/link-health.mjs';
+import { lifeCitationText, wikidataLifeCitation } from '@civgraph/core/life-dates.mjs';
 import { isPublicMap, isPublicStatistic, statisticGeographyIds } from '@civgraph/map/public-map.mjs';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../lib/election-names.mjs';
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../lib/person-name-artefacts.mjs';
@@ -2542,7 +2543,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       bodies: new Map(),
       firstYear: null,
       lastYear: null,
-      registeredLife: { born: p.born || null, died: p.died || null, source: p.lifeSource || null },
+      registeredLife: { born: p.born || null, died: p.died || null, source: p.lifeSource || null, qid: (p.officialPersonIds || []).find((/** @type {string} */ id) => id.startsWith('wikidata:'))?.slice('wikidata:'.length) || null },
       browseUrl: `/browse/persons/${encodeURIComponent(personSlug(personId, p.displayName))}`
     });
     registeredAdded += 1;
@@ -2695,13 +2696,37 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   const portraitsDoc = readJson('data/portraits/person-portraits.json', { persons: {} });
   const portraitOptions = { showLiving: PORTRAITS.showLiving, pageWidth: PORTRAITS.widths.page, listWidth: PORTRAITS.widths.list };
   let withPortrait = 0;
-  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null }} */ official, /** @type {{ value: unknown, preferred: boolean, source: string } | null} */ reference, /** @type {string} */ field) => {
+  // The references Wikidata gives for those dates (scripts/ingest/facts/fetch-wikidata-life-references.mjs, data/facts/: not a person-registry input):
+  // a date is cited to the work Wikidata names ("Dictionary of Irish Biography (via Wikidata)"), or
+  // said to be imported from Wikipedia, or to have no reference (owner, 28 Nov 2026).
+  const lifeReferencesDoc = readJson('data/facts/wikidata-life-references.json', { labels: {}, people: {} });
+  const lifeCitationCounts = { works: 0, imported: 0, unreferenced: 0, plain: 0 };
+  const wikidataLifeSource = (/** @type {string | null | undefined} */ qid, /** @type {string} */ field, /** @type {string | null | undefined} */ enwiki) => {
+    const statement = qid ? lifeReferencesDoc.people?.[qid]?.[field] : null;
+    if (!qid || !statement) {
+      lifeCitationCounts.plain += 1;
+      return { [`${field}Source`]: 'Wikidata' };
+    }
+    // An import from English Wikipedia links the article the item names.
+    const references = (statement.references || []).map((/** @type {{ importedFrom?: string, url?: string }} */ ref) => (ref.importedFrom === 'Q328' && !ref.url && enwiki ? { ...ref, url: wikiUrl(enwiki) || undefined } : ref));
+    const citation = /** @type {import('@civgraph/core/life-dates.mjs').LifeDateCitation} */ (wikidataLifeCitation({ references }, lifeReferencesDoc.labels || {}, `https://www.wikidata.org/wiki/${qid}#${field === 'born' ? 'P569' : 'P570'}`));
+    if (citation.works?.length) lifeCitationCounts.works += 1;
+    else if (citation.importedFrom) lifeCitationCounts.imported += 1;
+    else lifeCitationCounts.unreferenced += 1;
+    return { [`${field}Source`]: lifeCitationText(citation), [`${field}Citation`]: citation };
+  };
+  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, source: string } | null} */ reference, /** @type {string} */ field) => {
     if (hop.length) return {};
     const wikidata = official.life?.[field];
     if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source };
-    // wikidata was read from official.life
-    return wikidata ? { [field]: wikidata, [`${field}Source`]: /** @type {Record<string, string>} */ (official.life)[`${field}Source`] || 'Wikidata' } : {};
+    // wikidata was read from official.life; a date given there with its own source keeps it.
+    if (!wikidata) return {};
+    const own = /** @type {Record<string, string>} */ (official.life)[`${field}Source`];
+    return { [field]: wikidata, ...(own ? { [`${field}Source`]: own } : wikidataLifeSource(official.qid, field, /** @type {Record<string, string>} */ (official.life)['enwiki'])) };
   };
+  // A registered non-candidate's dates are Wikidata's unless the register names another source.
+  const registeredLifeSource = (/** @type {{ source?: string | null, qid?: string | null }} */ life, /** @type {string} */ field) => (
+    !life.source || life.source === 'Wikidata' ? wikidataLifeSource(life.qid, field, null) : { [`${field}Source`]: life.source });
   let withOfficial = 0;
   // A citation as the person page shows it: the work and page, and the link where there is one.
   const shortCitation = (/** @type {{ title?: string, url?: string | null, page?: string | number | null }} */ c) => compactObject({ title: c.title, url: c.url || undefined, page: c.page || undefined });
@@ -2868,8 +2893,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(honours.length ? { honours } : {}),
       // A registered non-candidate's dates, from Wikidata, where nothing above gives them.
       // (A reference date the second sources confirm and that is preferred stays.)
-      ...(registeredLife?.born && !hop.length && !official.life?.born && !referenceDate(person.id, 'born')?.preferred ? { born: registeredLife.born, bornSource: registeredLife.source || 'Wikidata' } : {}),
-      ...(registeredLife?.died && !hop.length && !official.life?.died && !referenceDate(person.id, 'died')?.preferred ? { died: registeredLife.died, diedSource: registeredLife.source || 'Wikidata' } : {}),
+      ...(registeredLife?.born && !hop.length && !official.life?.born && !referenceDate(person.id, 'born')?.preferred ? { born: registeredLife.born, ...registeredLifeSource(registeredLife, 'born') } : {}),
+      ...(registeredLife?.died && !hop.length && !official.life?.died && !referenceDate(person.id, 'died')?.preferred ? { died: registeredLife.died, ...registeredLifeSource(registeredLife, 'died') } : {}),
       ...(relatives.length ? { relatives } : {}),
       ...(formalNames.length ? { formalNames, knownAliases: formalNames.map((entry) => entry.name) } : {}),
       ...(notes.length ? { notes } : {}),
@@ -2883,6 +2908,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   console.log(`- persons: ${withOffices} record(s) list offices and ${withRelatives} list relatives from a reference work`);
   console.log(`- persons: ${withNotes} record(s) carry a note of their own (identity or dates)`);
   console.log(`- persons: ${withPortrait} record(s) carry a portrait${PORTRAITS.showLiving ? '' : ' (living persons not shown: PORTRAITS.showLiving is off)'}`);
+  console.log(`- persons: Wikidata dates cited: ${lifeCitationCounts.works} to a work or URL Wikidata names, ${lifeCitationCounts.imported} imported from a Wikimedia project only, ${lifeCitationCounts.unreferenced} with no reference, ${lifeCitationCounts.plain} with no statement on file`);
   const staleReferenceIds = [...new Set([...Object.keys(referenceOfficeDoc.people || {}), ...Object.keys(referenceRelationDoc.people || {}), ...missingRelatives])]
     .filter((id) => !byId.has(id));
   if (staleReferenceIds.length) {

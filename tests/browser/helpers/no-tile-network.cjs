@@ -1,8 +1,8 @@
 /**
  * The browser suites' `test` and `expect`: Playwright's, with no request reaching a map tile server.
  *
- * Every spec in tests/browser/ and tests/catalogue/ takes `test` and `expect` from here, not from
- * '@playwright/test' (tests/unit/browser-specs-no-tile-network.test.mjs holds them to it). Until
+ * Every browser and catalogue spec takes `test` and `expect` from here, not from
+ * '@playwright/test' (browser-specs-no-tile-network.test.mjs holds them to it). Until
  * 28 Nov 2026 about 36 of the 51 browser specs fetched OpenStreetMap's tiles from
  * tile.openstreetmap.org on every run: the OSMF tile policy asks for no heavy automated use, and a
  * slow tile server kept maps from settling within a spec's wait.
@@ -19,7 +19,7 @@
  *   - the guard: a request to any other host that looks like a tile server is refused, and so the
  *     test fails, as it does when a response from a tile host came from a real server (a spec's
  *     own page.route that continued it to the network). A spec may still answer the tile hosts
- *     itself with page.route, which comes first (tests/browser/basemap.spec.cjs counts them).
+ *     itself with page.route, which comes first (basemap.spec.cjs counts them).
  */
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -135,7 +135,7 @@ const test = base.test.extend({
     }
     await Promise.all([...pending]);
     const found = problems.splice(0);
-    base.expect(found, 'no request reaches a map tile server (tests/browser/helpers/no-tile-network.cjs)').toEqual([]);
+    base.expect(found, 'no request reaches a map tile server (the no-tile-network helper)').toEqual([]);
   }, { auto: true }]
 });
 

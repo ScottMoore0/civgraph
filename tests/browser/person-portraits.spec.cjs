@@ -108,10 +108,15 @@ test.describe('person portraits', () => {
     await page.goto(`${BASE}/maps/#page=person:${SAMPLE.slug}`);
     const card = page.locator('#catalogueDetailView .catalogue-detail__card--portrait');
     await expectPortrait(card.locator('.catalogue-detail__portrait'), SAMPLE.name, SAMPLE.entry);
-    // Beside the heading, not over it.
+    // Beside the heading, not over it; the credit one line across the card under it (the
+    // figure is display: contents in a wide pane), and the headline figures below that.
     const heading = await card.locator('#catalogueDetailHeading').boundingBox();
-    const figure = await card.locator('.catalogue-detail__portrait').boundingBox();
-    expect(heading && figure && heading.x + heading.width <= figure.x + 1).toBe(true);
+    const frame = await card.locator('.catalogue-detail__portrait .cg-portrait__frame').boundingBox();
+    const credit = await card.locator('.catalogue-detail__portrait figcaption').boundingBox();
+    const figures = await card.locator('.catalogue-detail__figures').boundingBox();
+    expect(heading && frame && heading.x + heading.width <= frame.x + 1).toBe(true);
+    expect(frame && credit && credit.y >= frame.y + frame.height - 1 && credit.height < 24).toBe(true);
+    if (figures) expect(credit && figures.y >= credit.y + credit.height - 1).toBe(true);
     expect(asked.filter((u) => /wikimedia\.org/.test(u))).toEqual([]);
   });
 });

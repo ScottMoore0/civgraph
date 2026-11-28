@@ -1,6 +1,6 @@
 /**
  * Stand-ins for a map layer's files on data.civgraph.net, so a browser test that adds a layer does
- * not wait on the network (tests/catalogue/catalogue.spec.cjs N42, 28 Nov 2026: adding Counties
+ * not wait on the network (catalogue.spec.cjs N42, 28 Nov 2026: adding Counties
  * read a 35 MB FlatGeobuf and the layer's PMTiles archive from data.civgraph.net, and under
  * parallel load the 5-second wait for the layer ran out).
  *

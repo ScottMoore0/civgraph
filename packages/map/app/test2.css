@@ -2639,8 +2639,11 @@ body.test2-election-pane-resizing * {
    Trends chart: white surface, hairline row rules, no vertical grid, quiet bold headers,
    plain dark links, softer change colours. Scoped to the map app's election pane so the
    shared table rules in assets/css/main.css keep serving the rest of the site unchanged.
+   The left pane's person, party and area tables (catalogue-detail__entity-table) are drawn
+   the same way (owner, 28 Nov 2026), from the same rules.
    ------------------------------------------------------------------------------------------ */
-.election-pane__content {
+.election-pane__content,
+.catalogue-detail__table-wrap {
   --table-surface: var(--color-surface, var(--raw-ffffff));
   --table-text: var(--color-text, var(--raw-111827));
   --table-muted: var(--color-text-muted, var(--raw-6b7280));
@@ -2661,7 +2664,8 @@ body.test2-election-pane-resizing * {
 }
 
 .election-pane__content .election-party-table,
-.election-pane__content .election-count-table {
+.election-pane__content .election-count-table,
+.catalogue-detail__entity-table {
   background: var(--table-surface);
   color: var(--table-text);
   font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
@@ -2672,7 +2676,8 @@ body.test2-election-pane-resizing * {
 .election-pane__content .election-party-table th,
 .election-pane__content .election-party-table td,
 .election-pane__content .election-count-table th,
-.election-pane__content .election-count-table td {
+.election-pane__content .election-count-table td,
+.catalogue-detail__entity-table :is(th, td) {
   border: 0;
   border-bottom: 1px solid var(--table-rule);
   padding: 6px 8px;
@@ -2690,7 +2695,8 @@ body.test2-election-pane-resizing * {
 .election-pane__content .election-party-table--grouped thead tr:nth-child(2) th,
 .election-pane__content .election-count-table--grouped thead tr:nth-child(2) th,
 .election-pane__content .election-party-table--grouped thead tr:nth-child(3) th,
-.election-pane__content .election-count-table--grouped thead tr:nth-child(3) th {
+.election-pane__content .election-count-table--grouped thead tr:nth-child(3) th,
+.catalogue-detail__entity-table th {
   background: var(--table-surface);
   color: var(--table-text);
   font-weight: 700;
@@ -2715,7 +2721,8 @@ body.test2-election-pane-resizing * {
   box-shadow: 0 1.5px 0 var(--table-header-rule);
 }
 
-.election-pane__content .election-th-indicator {
+.election-pane__content .election-th-indicator,
+.catalogue-detail__entity-table .election-th-indicator {
   color: var(--color-accent, var(--raw-2563eb));
 }
 
@@ -2723,7 +2730,8 @@ body.test2-election-pane-resizing * {
    shadows through many specific selectors (and dark-theme copies of each), so this layer
    states the fill once, with !important, for every body cell except the party colour tab. */
 .election-pane__content .election-party-table tbody td:not(.election-colour-col),
-.election-pane__content .election-count-table tbody td:not(.election-colour-col) {
+.election-pane__content .election-count-table tbody td:not(.election-colour-col),
+.catalogue-detail__entity-table tbody td {
   background: var(--table-surface) !important;
   border: 0 !important;
   box-shadow: inset 0 -1px 0 var(--table-rule) !important;
@@ -2731,7 +2739,8 @@ body.test2-election-pane-resizing * {
 }
 
 .election-pane__content .election-party-table thead th,
-.election-pane__content .election-count-table thead th {
+.election-pane__content .election-count-table thead th,
+.catalogue-detail__entity-table thead th {
   border: 0 !important;
   box-shadow: inset 0 -1px 0 var(--table-rule) !important;
 }
@@ -2739,7 +2748,8 @@ body.test2-election-pane-resizing * {
 .election-pane__content .election-party-table thead tr:last-child th,
 .election-pane__content .election-count-table thead tr:last-child th,
 .election-pane__content .election-party-table thead th[rowspan],
-.election-pane__content .election-count-table thead th[rowspan] {
+.election-pane__content .election-count-table thead th[rowspan],
+.catalogue-detail__entity-table thead th {
   box-shadow: inset 0 -1.5px 0 var(--table-header-rule) !important;
 }
 
@@ -2747,7 +2757,8 @@ body.test2-election-pane-resizing * {
    the solid surface rather than used alone: the frozen (sticky) cells of a row scrolled right
    would otherwise show the scrolled columns through them (owner, 28 Nov 2026). */
 .election-pane__content .election-party-table tbody tr:hover td:not(.election-colour-col),
-.election-pane__content .election-count-table tbody tr:hover td:not(.election-colour-col) {
+.election-pane__content .election-count-table tbody tr:hover td:not(.election-colour-col),
+.catalogue-detail__entity-table tbody tr:hover td {
   background: linear-gradient(var(--table-hover), var(--table-hover)), var(--table-surface) !important;
 }
 
@@ -2762,13 +2773,15 @@ body.test2-election-pane-resizing * {
 /* Text reads from the left; numbers stay on the right. */
 .election-pane__content .election-party-table tbody td:has(.election-entity-link),
 .election-pane__content .election-count-table tbody td:has(.election-entity-link),
-.election-pane__content td.election-party-cell {
+.election-pane__content td.election-party-cell,
+.catalogue-detail__entity-table td.election-party-cell {
   text-align: left;
 }
 
 /* One link per row: the row's own name (candidate, party or constituency) in dark text with a
    quiet underline. The other linked cells in the row are plain until hovered. */
-.election-pane__content .election-entity-link {
+.election-pane__content .election-entity-link,
+.catalogue-detail__entity-table :is(.catalogue-detail__entity-link, .election-entity-link) {
   color: var(--table-text);
   text-decoration: underline;
   text-decoration-color: var(--table-link-rule);
@@ -2782,7 +2795,8 @@ body.test2-election-pane-resizing * {
 }
 
 .election-pane__content .election-entity-link:hover,
-.election-pane__content .election-entity-link:focus-visible {
+.election-pane__content .election-entity-link:focus-visible,
+.catalogue-detail__entity-table :is(.catalogue-detail__entity-link, .election-entity-link):is(:hover, :focus-visible) {
   color: var(--table-link);
   text-decoration-color: currentColor;
 }
@@ -2793,7 +2807,8 @@ body.test2-election-pane-resizing * {
   font-variant-numeric: tabular-nums;
 }
 
-.election-pane__content td.election-party-cell::before {
+.election-pane__content td.election-party-cell::before,
+.catalogue-detail__entity-table td.election-party-cell::before {
   width: 3px;
   top: 5px;
   bottom: 5px;
@@ -2861,7 +2876,90 @@ body.test2-election-pane-resizing * {
   box-shadow: inset 0 0 0 1px var(--table-rule);
 }
 
-[data-theme="dark"] .election-pane__content {
+/* The left pane's tables beyond the rules they share with the pane's above: the header row and
+   the first column stay in view, a date column (its header too) reads in monospaced figures
+   (owner, 28 Nov 2026), a figure on one line,
+   and on a phone (main.css, catalogue-detail__entity-table--cards) each row is a card, its party
+   colour a small swatch before the party. */
+.catalogue-detail__entity-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.catalogue-detail__entity-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.catalogue-detail__entity-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.catalogue-detail__entity-table th:first-child {
+  z-index: 3;
+}
+
+.catalogue-detail__entity-table td {
+  vertical-align: middle;
+}
+
+/* The pane's row height, a little less space between columns: a person's seven columns and an
+   area's eight fit a 564px pane. */
+.catalogue-detail__entity-table :is(th, td) {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.catalogue-detail__entity-table :is(.catalogue-detail__entity-date, .catalogue-detail__entity-num) {
+  white-space: nowrap;
+}
+
+.catalogue-detail__entity-date {
+  font-family: var(--font-mono-figures, monospace);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalogue-detail__entity-table td.election-party-cell {
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+.catalogue-detail__entity-table td[data-col="electionDisplayName"] {
+  min-width: 5.5rem;
+}
+
+@media (max-width: 600px) {
+  /* A card's cells carry no rules or fills of their own: the card has them. */
+  .catalogue-detail__entity-table--cards tbody :is(tr, tr:hover) td:not(.election-colour-col) {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .catalogue-detail__entity-table--cards td.election-party-cell {
+    padding-left: 0 !important;
+  }
+
+  .catalogue-detail__entity-table--cards td.election-party-cell::before {
+    position: static;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 2px;
+    vertical-align: baseline;
+  }
+}
+
+[data-theme="dark"] .election-pane__content,
+[data-theme="dark"] .catalogue-detail__table-wrap {
   --table-link: var(--raw-8fb4ff);
   --table-link-rule: var(--raw-8fb4ff-a400);
   --table-muted: var(--color-text-muted, var(--raw-a8b3c5));
@@ -2873,7 +2971,8 @@ body.test2-election-pane-resizing * {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .election-pane__content {
+  :root:not([data-theme="light"]) .election-pane__content,
+  :root:not([data-theme="light"]) .catalogue-detail__table-wrap {
     --table-link: var(--raw-8fb4ff);
     --table-link-rule: var(--raw-8fb4ff-a400);
     --table-muted: var(--color-text-muted, var(--raw-a8b3c5));
@@ -4533,7 +4632,10 @@ body.test2-election-collapsed .election-pane__peek {
 
 /* A person's portrait (cg-portrait) in the heading card of their page: a third column beside
    the name, party and years and the life dates; the figures and facts run full width below.
-   The fourth row takes the picture's extra height, so the heading lines keep their spacing. */
+   The fourth row takes the picture's extra height, so the heading lines keep their spacing.
+   In a wider pane the credit is one line across the card under the photograph (the figure's
+   frame and caption take grid cells of their own), so the card is no taller than it must be
+   and the headline figures keep their one line. */
 .catalogue-detail__card--portrait {
   grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-rows: auto auto auto 1fr;
@@ -4545,4 +4647,31 @@ body.test2-election-collapsed .election-pane__peek {
   grid-column: 3;
   grid-row: 1 / span 4;
   align-self: start;
+}
+
+@media (min-width: 601px) {
+  .catalogue-detail__card--portrait > .catalogue-detail__portrait {
+    display: contents;
+  }
+
+  .catalogue-detail__portrait > .cg-portrait__frame {
+    grid-column: 3;
+    grid-row: 1 / span 4;
+    align-self: start;
+    width: var(--portrait-width);
+  }
+
+  .catalogue-detail__portrait > .cg-portrait__credit {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    text-align: right;
+  }
+}
+
+/* The works a person's dates are cited to, and the Wikidata statement, read as links. */
+.catalogue-detail__note[data-life-source] a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--table-rule, currentColor);
+  text-underline-offset: 2px;
 }

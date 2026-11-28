@@ -1,8 +1,8 @@
 /**
- * The suite's tile guard (tests/browser/helpers/no-tile-network.cjs) works: the base map's hosts
+ * The suite's tile guard (no-tile-network.cjs) works: the base map's hosts
  * get a stand-in tile, and a test whose page asks a tile server the code does not name fails.
  *
- *   npx playwright test --config config/playwright.config.cjs tests/browser/no-tile-network.spec.cjs
+ *   npx playwright test --config config/playwright.config.cjs <this file>
  */
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 

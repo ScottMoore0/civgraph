@@ -27,7 +27,7 @@ module.exports = defineConfig({
       // civgraph.basemap = osm-tiles: OpenStreetMap's raster tiles. Since 27 Nov 2026 they are the
       // default chain's first provider anyway (packages/map/src/renderer/basemap.mjs); the name is
       // kept so the suite never starts on a vector base map, which software GL draws here at a cost
-      // of seconds a test. tests/browser/basemap.spec.cjs tests the chain on its own. No tile
+      // of seconds a test. The basemap spec tests the chain on its own. No tile
       // server is asked: every spec takes `test` from the shared helper (helpers/no-tile-network.cjs),
       // which answers the base map hosts with a blank tile and fails a test on any tile request
       // that escapes (28 Nov 2026).

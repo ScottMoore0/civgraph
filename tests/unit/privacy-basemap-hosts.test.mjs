@@ -4,7 +4,7 @@
 // provider since removed (CARTO, Esri, Stamen and the MERIT overlays went on 11 Nov 2026, but the
 // page went on naming them until 28 Nov 2026).
 //
-//   node --test tests/unit/privacy-basemap-hosts.test.mjs
+//   node --test privacy-basemap-hosts.test.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';

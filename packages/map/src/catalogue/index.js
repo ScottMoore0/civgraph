@@ -22,6 +22,7 @@
 import { CatalogueSearch, PeopleSearch, STOP_WORDS, coveringPoint, normalise } from './search.js';
 import { AddressGeocoder, parsePostcode } from './geocoder.js';
 import { CATALOGUE_CSS } from './styles.js';
+import { groupPlaces, singularUnit } from './place-model.mjs';
 import dataService, { resolveMapDownloadUrl } from '../data-service.js';
 import { CATALOGUE_CONTESTS_URL, initialCatalogueRoute, takeCatalogueData } from './flag.js';
 import { compositeChildIds } from '../map-relations.mjs';
@@ -29,7 +30,7 @@ import { icon, SHELF_LOOK, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, F
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
-import { creditLine, derivedFromLines } from '../../../core/src/credits.mjs';
+import { compactRowCreditLine, creditLine, derivedFromLines } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
 import { openMenu, closeMenu } from './menu.js';
 import { loadAuth, loginHref, openEditDialog, suggestEditOffered } from './edit.js';
@@ -44,7 +45,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
-import { PROVIDERS } from './util.js';
+import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
@@ -85,7 +86,8 @@ import { MAP_COLOURS } from '../views/colours.mjs';
  * The addresses for the search box (geocoder.js), with how the search for them went.
  * @typedef {{ query: string, results: AddressResult[], loading?: boolean, paused?: boolean, searched?: boolean, failed?: boolean, source?: string }} AddressState
  */
-/** Named features of one name the search found, each with its record. @typedef {{ name: string, items: Array<{ record: CatalogueSearchRecord }> }} PlaceGroup */
+/** @typedef {import('./place-model.mjs').PlaceGroup} PlaceGroup */
+/** @typedef {import('./place-model.mjs').PlaceEntry} PlaceEntry */
 /**
  * What a search found besides maps: places, people, parties and sources, and people who stood; or that it is still looking.
  * @typedef {{ loading?: boolean, places?: PlaceGroup[], people?: CatalogueSearchRecord[], persons?: Array<{ row: PersonRow, score: number }> }} SearchExtras
@@ -133,8 +135,7 @@ export const sectionOfKind = (kind) => SECTION_OF_KIND[/** @type {string} */ (ki
  * @param {number} n
  */
 export function unitWord(unit, n) {
-  if (n !== 1) return unit;
-  return String(unit).replace(/(\w+)$/, (w) => (/ies$/i.test(w) ? w.slice(0, -3) + 'y' : /(ches|shes|sses|xes)$/i.test(w) ? w.slice(0, -2) : /s$/i.test(w) && !/ss$/i.test(w) ? w.slice(0, -1) : w));
+  return n === 1 ? singularUnit(unit) : unit;
 }
 
 // CSS.escape is missing from some old browsers, which the lib types do not allow for.
@@ -801,14 +802,17 @@ export class CatalogueNext {
   }
 
   /** What a map is, in one form everywhere (hover, rows): "date · provider · count", the date
-   * left out when there is none. */
-  /** @param {string} id @param {{ date?: boolean, short?: boolean }} [options] */
-  mapSummary(id, { date = true, short = false } = {}) {
+   * left out when there is none. `compact`: the credit as a collapsed row shows it, keeping the
+   * people it was derived from but not the derived-from sentences (credits.mjs compactRowCreditLine). */
+  /** @param {string} id @param {{ date?: boolean, short?: boolean, compact?: boolean }} [options] */
+  mapSummary(id, { date = true, short = false, compact = false } = {}) {
     const r = this.rec(id);
     const m = this.full(id);
-    const names = (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean).map((p) => (short ? shortProvider(p) : p));
+    const raw = (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean);
+    const shown = (/** @type {string} */ p) => (short ? shortProvider(p) : p);
     // A layer built from other people's maps says so after its provider (packages/core/src/credits.mjs).
-    const providers = creditLine(names, r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits));
+    const derived = r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits);
+    const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : creditLine(raw.map(shown), derived);
     let count = '';
     const n = r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null);
     // Number.isFinite has passed the count used.
@@ -1164,16 +1168,14 @@ export class CatalogueNext {
       norm.length >= 3 ? this.ensurePeople() : null,
     ]);
     if (token !== this.searchToken || q !== this.query) return;
-    /** @type {Map<string, PlaceGroup>} */
-    const groups = new Map();
+    // Grouped by name and kind, each kind's editions by year (place-model.mjs; owner, 28 Nov 2026).
+    /** @type {PlaceEntry[]} */
+    const entries = [];
     for (const f of (features || []).slice(0, 150)) {
       const record = ui.featureSearchResultToCatalogueRecord ? ui.featureSearchResultToCatalogueRecord(f) : null;
-      if (!record) continue;
-      const k = normalise(record.title);
-      if (!groups.has(k)) groups.set(k, { name: record.title, items: [] });
-      /** @type {PlaceGroup} */ (groups.get(k)).items.push({ record });
+      if (record) entries.push(MapsView.placeEntry(this, record));
     }
-    const places = [...groups.values()].sort((a, b) => Number(normalise(b.name) === norm) - Number(normalise(a.name) === norm) || b.items.length - a.items.length);
+    const places = groupPlaces(entries, q);
     const qn = ui.normalizeCatalogueSearchText ? ui.normalizeCatalogueSearchText(q) : norm;
     const terms = qn.split(/\s+/).filter(Boolean);
     // The current pane's scorer counts a record that matches ANY word, so "general election 2020"

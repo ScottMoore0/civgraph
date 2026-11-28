@@ -8,9 +8,9 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..', '..');
 
-// The base map's tile servers are never asked (tests/browser/helpers/no-tile-network.cjs answers
+// The base map's tile servers are never asked (no-tile-network.cjs answers
 // them with a blank tile and blocks the service worker, which would fetch tiles out of the routes'
-// reach): these tests are about the catalogue, not the base map (tests/browser/basemap.spec.cjs).
+// reach): these tests are about the catalogue, not the base map (basemap.spec.cjs).
 const catalogue = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalogue/catalogue.json'), 'utf8'));
 const books = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/database/books.json'), 'utf8')).books || [];
 const LGD = 'local-government-local-government-districts';
@@ -348,6 +348,79 @@ test('C17 search finds places, each with its own buttons', async ({ page }) => {
   await expect(strip.locator('[data-catalogue-search-action="copy-feature-url"]')).toBeAttached();
   await expect(strip.locator('[data-catalogue-search-action="download-feature"]')).toBeAttached();
   await expect(pane(page).locator('.cn-place__thumb img, .cn-place__thumb svg').first()).toBeAttached();
+});
+
+test('N69 places group by name and kind: a point shows a pin, a district lists its editions by year', async ({ page }) => {
+  // The owner's choices of 28 Nov 2026: the gazetteer's LISBURN (a point) is a row of its own, apart
+  // from the Local Government District of that name, whose row lists its editions by year.
+  await open(page);
+  await search(page, 'lisburn');
+  const named = pane(page).locator('.cn-place', { has: page.locator('.cn-place__name', { hasText: /^LISBURN$/ }) });
+  const town = named.filter({ has: page.locator('[data-map-id="place-names-gazetteer"]') });
+  const lgd = named.filter({ has: page.locator('[data-map-id="lgd-1993"]') });
+  await expect(town).toHaveCount(1, { timeout: 20000 });
+  await expect(lgd).toHaveCount(1);
+  // Named as searched, they lead the list: the district (more editions) first.
+  await expect(pane(page).locator('.cn-place').first()).toHaveAttribute('data-cn-place-kind', 'Local Government District');
+  await expect(lgd.locator('summary .cn-place__kind')).toHaveText('Local Government District · 3 editions');
+  await expect(town.locator('summary .cn-place__kind')).toHaveText('Urban Place Name');
+  // The district's closed row shows a shape; the town's its pin, an icon's size in the gazetteer's colour.
+  await expect(lgd.locator('summary .cn-place__thumb--pin')).toHaveCount(0);
+  const pin = town.locator('summary .cn-place__thumb--pin svg');
+  await expect(pin).toBeVisible();
+  const look = await pin.evaluate((svg) => ({ width: svg.getBoundingClientRect().width, fill: getComputedStyle(svg).fill }));
+  expect(look.width).toBeLessThan(30);
+  expect(look.fill).toBe('rgb(255, 102, 0)');
+  // Opened, the district lists its editions oldest first, each with its shape and its own buttons.
+  await lgd.locator('summary').click();
+  await expect(lgd.locator('.cn-place__map')).toHaveText(['Local Government Districts 1972', 'Local Government Districts 1984', 'Local Government Districts 1993']);
+  await expect(lgd.locator('.cn-place__item .cn-place__thumb--pin')).toHaveCount(0);
+  await expect(lgd.locator('.cn-place__item .catalogue-search__action-strip')).toHaveCount(3);
+});
+
+test('N70 the section tabs and the filter button share one line at every desktop pane width, both themes', async ({ page }) => {
+  // A live bug (owner, 28 Nov 2026): at a 760px pane the filter button dropped to a line of its own.
+  test.setTimeout(240000);
+  const VW = 1600;
+  await page.setViewportSize({ width: VW, height: 900 });
+  await open(page);
+  for (const theme of ['light', 'dark']) {
+    for (const width of [340, 380, 480, 564, 640, 707, 760, 1000]) {
+      // The split keeps a dragged width as a share of the page (split.js); the theme is the reader's.
+      await page.evaluate(([pct, t]) => {
+        localStorage.setItem('civgraph.catalogueNext.split.v1', JSON.stringify({ manual: pct }));
+        localStorage.setItem('theme', t);
+      }, [(width / VW) * 100, theme]);
+      await page.reload();
+      await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
+      const tabs = pane(page).locator('.cn-tabs');
+      const at = await tabs.evaluate((row) => {
+        const box = (/** @type {Element | null} */ el) => /** @type {Element} */ (el).getBoundingClientRect();
+        const elections = box(row.querySelector('[data-cn-tab="elections"]'));
+        const filter = box(row.querySelector('[data-cn-act="filters"]'));
+        const pane = box(document.querySelector('.pane--info'));
+        return {
+          pane: Math.round(pane.width),
+          tops: [...row.querySelectorAll('.cn-tab, [data-cn-act="filters"]')].map((el) => Math.round(box(el).top)),
+          electionsTop: Math.round(elections.top),
+          filterTop: Math.round(filter.top),
+          between: Math.round(filter.left - elections.right),
+          inView: filter.right <= box(row).right + 1,
+          clipped: [...row.querySelectorAll('.cn-tab')].filter((t) => t.scrollWidth > t.clientWidth + 1).length,
+          overflow: row.scrollWidth - row.clientWidth,
+        };
+      });
+      const label = `${theme} ${width}px pane (${at.pane}px)`;
+      expect(Math.abs(at.pane - width), label).toBeLessThanOrEqual(2);
+      expect(at.filterTop, label).toBe(at.electionsTop);
+      expect(new Set(at.tops).size, label).toBe(1);
+      expect(at.between, label).toBeGreaterThanOrEqual(0);
+      expect(at.between, label).toBeLessThanOrEqual(8);
+      expect(at.inView, label).toBe(true);
+      expect(at.clipped, label).toBe(0);
+      expect(at.overflow, label).toBeLessThanOrEqual(0);
+    }
+  }
 });
 
 test('C18 search finds maps (despite typos, by year) and elections (by constituency)', async ({ page }) => {
@@ -1741,3 +1814,43 @@ test('N65 "Show N to be added" sits to the right of "+N more", on the strip\'s o
     expect(Math.abs(t.y - m.y)).toBeLessThan(4);
   }
 });
+
+for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['phone', { width: 375, height: 812 }]]) {
+  test(`N71 a closed row's credit line is compact, keeps the people it was derived from, and opens to the full credit (${name})`, async ({ page }) => {
+    // The owner's report (28 Nov 2026): the NUTS Regions row ran four makers' derived-from sentences
+    // into one long line. Closed, a row names its makers and the people its maps were derived from
+    // (the owner's rule of 27 Nov 2026); the opened row keeps the full credit.
+    await page.setViewportSize(viewport);
+    if (name === 'phone') {
+      await page.addInitScript((ids) => {
+        const KEY = 'civgraph.catalogueNext.v2';
+        if (!sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, JSON.stringify({ opened: ids }));
+      }, SHELF_IDS);
+      await page.goto('/maps/');
+      await page.getByRole('button', { name: 'Open the catalogue' }).click({ timeout: 45000 });
+      await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
+    } else await open(page);
+    // At most two lines: the credit line's own box, or on a narrow pane the facts it runs on from.
+    const lines = (r) => r.locator('.cn-row__facts').evaluate((facts) => {
+      const box = getComputedStyle(facts).display === 'contents' ? /** @type {HTMLElement} */ (facts.querySelector('.cn-row__credit')) : facts;
+      return Math.round(box.getBoundingClientRect().height / parseFloat(getComputedStyle(box).lineHeight));
+    });
+    const nuts = row(page, 'census-nuts-2-regions');
+    await nuts.scrollIntoViewIfNeeded();
+    const credit = nuts.locator('.cn-row__credit');
+    await expect(credit).toContainText('TÉ, OSNI, CSO');
+    await expect(credit).not.toContainText('derived from');
+    expect((await credit.textContent()).length).toBeLessThan(40);
+    expect(await lines(nuts)).toBeLessThanOrEqual(2);
+    await expect(credit).toHaveAttribute('title', /Eurostat's NUTS codes and names/);
+    await nuts.locator('[data-cn-expand]').click();
+    await expect(nuts.locator('.cn-row__credit')).toContainText("TÉ, OSNI; derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names");
+    // A row of maps derived from a person's maps keeps that person, and XrysD's own edition.
+    const admin = row(page, 'local-government-administrative-areas');
+    await admin.scrollIntoViewIfNeeded();
+    await expect(admin.locator('.cn-row__credit')).toContainText('Moore; derived from Paddy Matthews · XrysD (1966 edition)');
+    expect(await lines(admin)).toBeLessThanOrEqual(2);
+    await admin.locator('[data-cn-expand]').click();
+    await expect(admin.locator('.cn-row__credit')).toContainText("Moore; derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore");
+  });
+}
