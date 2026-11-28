@@ -6,8 +6,8 @@
  * machine name, so an error and the tests still name the app. Pure data: served to the browser at
  * /pkg/ui/search-app/state-machines.js (packages/served.json).
  *
- * tests/unit/search-app.test.mjs walks every forbidden move of each table; each app's own test walks
- * its machines (tests/unit/ui-state-machines.test.mjs for PRONI, tests/unit/qub-app.test.mjs).
+ * The unit test search-app.test.mjs walks every forbidden move of each table; each app's own test walks
+ * its machines (unit tests ui-state-machines.test.mjs for PRONI, qub-app.test.mjs for QUB).
  */
 
 /** @typedef {'idle' | 'loading' | 'done' | 'failed'} ResultsState */

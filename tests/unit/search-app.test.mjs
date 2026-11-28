@@ -1,10 +1,10 @@
 /**
  * The search apps' shared module (packages/ui/search-app/): the machine tables, the markup and
  * the URL-state codec the Independent PRONI Search and the Independent QUB Library Search share.
- * The DOM wiring (controller.js) is driven in the browser by tests/browser/ui-state-machines.spec.cjs
- * (PRONI) and tests/browser/qub-app.spec.cjs (QUB).
+ * The DOM wiring (controller.js) is driven in the browser by the browser specs ui-state-machines.spec.cjs
+ * (PRONI) and qub-app.spec.cjs (QUB).
  *
- *   node --test tests/unit/search-app.test.mjs
+ *   node --test <this file>
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

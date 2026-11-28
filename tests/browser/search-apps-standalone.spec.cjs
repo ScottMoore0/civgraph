@@ -13,7 +13,7 @@
  * The API answers are stubbed, so no database is needed. Screenshots go to
  * test-results/search-apps-standalone/ for review.
  *
- *   npx playwright test --config config/playwright.config.cjs tests/browser/search-apps-standalone.spec.cjs
+ *   npx playwright test --config config/playwright.config.cjs <this file>
  */
 const { test, expect } = require('@playwright/test');
 const path = require('path');

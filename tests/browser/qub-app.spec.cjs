@@ -10,7 +10,7 @@
  * The API answers are stubbed with page.route, so no database is needed. Any uncaught page error
  * fails the test.
  *
- *   npx playwright test --config config/playwright.config.cjs tests/browser/qub-app.spec.cjs
+ *   npx playwright test --config config/playwright.config.cjs <this file>
  */
 const { test, expect } = require('@playwright/test');
 
