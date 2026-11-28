@@ -6,7 +6,7 @@ column of the next (1851 in the 1851 and 1891 volumes; 1881 in 1891 and 1901; 18
 
 Given each volume's records with their townland ids (townland_census_series.py), this
 module lists, for every printed cell whose townland is read once in its volume, the values
-the other volumes print for the same townland and year where they differ. The volume reader
+the other volumes print for the same townland and year (agreeing or not). The volume reader
 (townland_census_pass2.py) scores those values against the cell image and may take one when it
 is plausible there and a printed total needs it; agreement is reported per year.
 """
@@ -75,7 +75,9 @@ def compare(vol_records):
                     if len(recs) != 1:
                         continue
                     for vol2, (tot2, _, _) in vals.items():
-                        if vol2 != vol and tot2 != tot:
+                        # every other volume's figure, agreeing or not: the reader takes a
+                        # differing one as a candidate, and checks its re-readings against all
+                        if vol2 != vol:
                             props[vol][(recs[0].get('part', 1), recs[0]['page'], recs[0]['y'])][f].add(tot2)
             agree.setdefault(year, {})[kind] = [a, n]
     return props, agree

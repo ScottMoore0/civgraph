@@ -137,21 +137,23 @@ from townland_census_pass2 import fix_group
 g = ['m1851', 'f1851', 'p1851']
 def row(*sols):
     return {'sol': {'|'.join(g): [(lp, dict(zip(g, v))) for lp, v in sols]}}
-members = [row((-0.1, (10, 12, 22)), (-6.0, (16, 12, 28))), row((-0.2, (30, 31, 61)), (-9.0, (30, 37, 67)))]
-total = row((-0.1, (46, 43, 89)))
+# re-readings that are likely misreadings of the digits: 3/8 (row 1), 1/7 (row 2)
+members = [row((-0.1, (3, 10, 13)), (-6.0, (8, 10, 18))), row((-0.2, (30, 31, 61)), (-9.0, (30, 37, 67)))]
+total = row((-0.1, (38, 41, 79)))
 ch, loss, res = fix_group(members, total, g)
 met = fix_group([row((-0.1, (10, 12, 22)))], row((0, (10, 12, 22))), g)
 # two equally cheap ways: left unmet
-amb = fix_group([row((0, (10, 12, 22)), (-5, (16, 12, 28))), row((0, (10, 12, 22)), (-5, (16, 12, 28)))],
-                row((0, (26, 24, 50))), g)
+amb = fix_group([row((0, (3, 10, 13)), (-5, (8, 10, 18))), row((0, (3, 10, 13)), (-5, (8, 10, 18)))],
+                row((0, (11, 20, 31))), g)
 print(json.dumps([ch, round(loss, 1), res, met, amb[0], amb[2]]))`);
   if (!out) return;
   assert.deepEqual(out[0], [[0, 1]]);
-  assert.equal(out[1], 5.9);
+  // 5.9 nats of the reader + nothing for 3->8 and 13->18 + 1 a cell changed
+  assert.equal(out[1], 7.9);
   assert.deepEqual(out[2], {});
   assert.deepEqual(out[3], [[], 0, {}]);
   assert.equal(out[4], null);
-  assert.deepEqual(out[5], { m1851: 6, p1851: 6 });
+  assert.deepEqual(out[5], { m1851: 5, p1851: 5 });
 });
 
 test('pass 2 digits: training labels from first-pass readings; values as digit strings', (t) => {
@@ -171,7 +173,8 @@ props, agree = compare({'1851': v1851, '1891': v1891})
 print(json.dumps([{k: {f: sorted(v) for f, v in d.items()} for k, d in [(str(k), d) for k, d in props['1851'].items()]},
                   agree[1851]]))`);
   if (!out) return;
-  assert.deepEqual(out[0], { '(1, 3, 100)': { p1851: [126] } });
+  // every other volume's figure, agreeing (h1851 20) or not (p1851 126)
+  assert.deepEqual(out[0], { '(1, 3, 100)': { p1851: [126], h1851: [20] } });
   assert.deepEqual(out[1], { persons: [0, 1], houses: [1, 1] });
 });
 
@@ -329,4 +332,71 @@ print(json.dumps([junk_label('oe Met 2'), junk_label('ito'), junk_label('Moy'), 
                   looks_like_sum(tot, rows, [])]))`);
   if (!out) return;
   assert.deepEqual(out, [true, true, true, false, false, true]);
+});
+
+test('pass 2 review 28 Nov (trust): re-readings are weighed as misreadings; totals and sums are never re-read', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import digit_edit_cost, series_cost, rereading_cost, fix_group, targeted_fix, INF
+import townland_census_pass2 as P2
+ed = [digit_edit_cost(3, 13)[0], digit_edit_cost(0, 11)[0], digit_edit_cost(38, 88)[0], digit_edit_cost(8, 89)[0],
+      digit_edit_cost(8, 38)[0], digit_edit_cost(1234, 5678)[0] == INF, digit_edit_cost(17, 11)[0]]
+# Cordevlis South, Tullycorbet (Monaghan 1891): houses 8 in 1851 beside 9 in 1861 is no 89
+vals = {'h1851': 8, 'h1861': 9, 'h1871': 7, 'p1851': 45}
+s89 = series_cost(vals, 'h1851', 8, 89)
+s13 = series_cost({'h1851': 3, 'h1861': 14, 'p1851': 70}, 'h1851', 3, 13)
+lock = [rereading_cost({'kind': k, 'cells': {}}, 'h1851', 106, 166)[0] == INF for k in ('total', 'sum', 'townland')]
+hand = rereading_cost({'kind': 'townland', 'hand': {'h1851': {}}}, 'h1851', 8, 18)[0] == INF
+P2.values_of = lambda r: {k: s[0][1][k] for k, s in r['sol'].items() for k in s[0][1]}
+xr = {'kind': 'townland', 'xvals': {'p1851': {52}}, 'sol': {'p1851': [(0, {'p1851': 52})]}}
+cross = [rereading_cost(xr, 'p1851', 52, 152)[0] == INF, rereading_cost(xr, 'p1851', 152, 52)[1].get('cross')]
+# a total that a second reading of the total itself would meet: left unmet
+g = ['h1851']
+def row(kind, *sols):
+    return {'kind': kind, 'cells': {'h1851': 0}, 'sol': {'h1851': [(lp, {'h1851': v}) for lp, v in sols]}}
+tot = row('total', (-0.1, 106), (-0.5, 166))
+mem = [row('townland', (-0.1, 98)), row('townland', (-0.1, 68))]
+fg = fix_group(mem, tot, g)
+tf = targeted_fix(mem, tot, g, {'h1851': fg[2]['h1851']}, lambda pairs: [-0.1 for p in pairs])
+print(json.dumps([ed[:5] + ed[5:], round(s89, 1), round(s13, 1), lock, hand, cross, fg[0], fg[2], tf[0]['kind'] if tf else None]))`);
+  if (!out) return;
+  assert.deepEqual(out[0], [0, 0, 0, 5, 3, true, 0]);
+  assert.ok(out[1] > 5, 'houses 8 -> 89 beside 9 and 7 costs dearly');
+  assert.ok(out[2] < 0, 'houses 3 -> 13 beside 14 fits better');
+  assert.deepEqual(out[3], [true, true, false]);
+  assert.equal(out[4], true);
+  assert.deepEqual(out[5], [true, 'confirms']);
+  assert.equal(out[6], null);
+  assert.deepEqual(out[7], { h1851: -60 });
+  // never the total; nor 98 -> 38 (9/3) or 68 -> 8, unlikely misreadings with no other year to fit
+  assert.equal(out[8], null);
+});
+
+test('pass 2 review 28 Nov (trust): a misread sum is read again only when both totals it stands in confirm it', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import confirm_sums, values_of
+def row(kind, v, page=13, y=0):
+    return {'kind': kind, 'page': page, 'base': y, 'label': kind, 'sol': {'h1851': [(0.0, {'h1851': v})]}}
+def case(sub, child_off, parent_off):
+    a, b, s, town, tot = row('townland', 1000, y=1), row('townland', 357, y=2), row('sum', sub, y=3), row('town', 143, y=4), row('total', 1500, y=5)
+    c = {'level': 'parish-townlands', 'name': 'Connor', 'ok': False, 'off': child_off}
+    p = {'level': 'parish-total', 'name': 'Connor', 'ok': False, 'off': parent_off}
+    made = []
+    confirm_sums([(c, [a, b], s), (p, [s, town], tot)], [['h1851']], made)
+    return [values_of(s)['h1851'], c['ok'], p['ok'], c.get('status'), len(made)]
+print(json.dumps([case(357, {'h1851': -1000}, {'h1851': 1000}),     # '1,357' read 357: both confirm
+                  case(357, {'h1851': -1000}, {'h1851': 990}),      # the totals disagree: left
+                  case(457, {'h1851': -900}, {'h1851': 900})]))     # 457 -> 1357 is no likely misreading`);
+  if (!out) return;
+  assert.deepEqual(out[0], [1357, true, true, 'met-by-rereading', 1]);
+  assert.deepEqual(out[1], [357, false, false, null, 0]);
+  assert.deepEqual(out[2], [457, false, false, null, 0]);
+});
+
+test('pass 2 review 28 Nov (trust): how far the digit reader may be overruled depends on the misreading', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import ones_only, rereading_cost
+caps = [rereading_cost({'kind': 'townland'}, 'p1871', a, b, {'p1861': 60, 'p1881': 62})[1].get('cap') for a, b in [(5, 15), (56, 66), (8, 58)]]
+print(json.dumps([ones_only(3, 13), ones_only(1, 11), ones_only(2, 21), ones_only(2, 23), ones_only(56, 66), caps, ones_only(0, 1)]))`);
+  if (!out) return;
+  assert.deepEqual(out, [true, true, true, false, false, [16, 5, 2.5], false]);
 });

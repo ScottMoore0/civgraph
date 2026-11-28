@@ -152,11 +152,20 @@ def write_checks(vols, path):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['volume', 'part', 'level', 'name', 'page', 'y', 'rows', 'met', 'off', 'rows_swapped'])
+        w.writerow(['volume', 'part', 'level', 'name', 'page', 'y', 'rows', 'met', 'status', 'off', 'rows_swapped',
+                    'rereadings'])
         for y, v in sorted(vols.items()):
             for c in v['checks']:
+                st = c.get('status') or ('met' if c['ok'] else 'off')
+                if not c['ok'] and c.get('printing_error'):
+                    st = 'printing-error'
+                if st == 'met-by-rereading' and c.get('cross_confirmed'):
+                    st = 'met-by-rereading (all confirmed by another volume)'
+                rr = '; '.join(f"p.{r['page']} y{r['y']} {r.get('label') or ''} {r['field']} {r['old']}->{r['new']}"
+                               for r in c.get('rereadings') or [])
                 w.writerow([y, c.get('part', 1), c['level'], c['name'], c['page'], c['y'], c['rows'],
-                            'yes' if c['ok'] else ('printing-error' if c.get('printing_error') else 'no'), json.dumps(c['off']) if c['off'] else '', c['swaps']])
+                            'yes' if c['ok'] else ('printing-error' if c.get('printing_error') else 'no'), st,
+                            json.dumps(c['off']) if c['off'] else '', c['swaps'], rr])
 
 
 def main():

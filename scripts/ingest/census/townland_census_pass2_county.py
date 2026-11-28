@@ -106,7 +106,7 @@ def read_part(county, year, part, pdf, args, cross=None):
     base = os.path.join(args.base_models, f'digits-{year}.pt') if args.base_models else None
     recs, checks, made, stats, extra = P2.read_volume(
         v2cache, v1cache, v1vol, year, county, corr if os.path.exists(corr) else None,
-        log=lambda m: progress(args.out, m), cross=cross,
+        log=lambda m: progress(args.out, m), cross=cross, printing_errors=printing_errors(args.out).get(key, []),
         gazetteer=os.path.join(args.v1_out, 'gazetteer', f'{slug(county)}.csv'), base_model=base)
     for r in recs:
         r['part'] = part
@@ -163,9 +163,30 @@ def write_auto_corrections(out, county, year, part, made):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
-        w.writerow(['page', 'y', 'label', 'field', 'old', 'new', 'reason'])
+        w.writerow(['page', 'y', 'label', 'field', 'old', 'new', 'reason', 'ocr_nats', 'edit_nats', 'series_nats', 'cross'])
         for m in made:
-            w.writerow([m['page'], m['y'], m.get('label', ''), m['field'], m['old'], m['new'], m['reason']])
+            info = m.get('info') or {}
+            w.writerow([m['page'], m['y'], m.get('label', ''), m['field'], m['old'], m['new'], m['reason'],
+                        info.get('ocr', ''), info.get('edit', ''), info.get('series', ''), info.get('cross', '')])
+
+
+def write_rereadings(vols, path):
+    """Every re-reading by which a printed total was met, one line each, for review against
+    the page images: the check, the cell, the values, and why it was thought plausible (digit
+    edit, the row's other years, another volume's figure)."""
+    with open(path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['volume', 'part', 'check', 'check_page', 'check_y', 'page', 'y', 'label', 'field', 'old', 'new',
+                    'ocr_nats', 'edit_nats', 'series_nats', 'cross', 'verified'])
+        for y, v in sorted(vols.items()):
+            for c in v['checks']:
+                if not c.get('ok'):
+                    continue
+                for r in c.get('rereadings') or []:
+                    info = r.get('info') or {}
+                    w.writerow([y, c.get('part', 1), f"{c['level']} {c['name'] or ''}", c['page'], c['y'], r['page'], r['y'],
+                                r.get('label') or '', r['field'], r['old'], r['new'], info.get('ocr', ''), info.get('edit', ''),
+                                info.get('series', ''), info.get('cross', ''), ''])
 
 
 def run_county(county, args):
@@ -198,7 +219,8 @@ def run_county(county, args):
         vols[year] = {'county': county, 'layout': year, 'records': recs, 'checks': checks, 'made': made,
                       'stats': st, 'cross': False}
         ok = sum(1 for c in checks if c['ok'])
-        progress(args.out, f'{county} {year}: {len(recs)} rows; totals met {ok}/{len(checks)} (before cross-reading)')
+        rr = sum(1 for c in checks if c['ok'] and c.get('status') == 'met-by-rereading')
+        progress(args.out, f'{county} {year}: {len(recs)} rows; totals met {ok}/{len(checks)}, {rr} of them by re-reading (before cross-reading)')
     if not vols:
         return None
     gdir = os.path.join(args.v1_out, 'gazetteer')
@@ -232,7 +254,8 @@ def run_county(county, args):
             with open(os.path.join(args.out, 'volumes', f'{slug(county)}-{year}.json'), 'w', encoding='utf-8') as f:
                 json.dump(vols[year], f)
             ok = sum(1 for c in checks if c['ok'])
-            progress(args.out, f'{county} {year}: {len(recs)} rows; totals met {ok}/{len(checks)}')
+            rr = sum(1 for c in checks if c['ok'] and c.get('status') == 'met-by-rereading')
+            progress(args.out, f'{county} {year}: {len(recs)} rows; totals met {ok}/{len(checks)}, {rr} of them by re-reading')
     rows = S.build(county, vols, gdir, cw, careful=True)
     for v in vols.values():
         for r in v['records']:
@@ -242,6 +265,7 @@ def run_county(county, args):
     S.write_csv(rows, os.path.join(args.out, 'counties', f'{slug(county)}.csv'))
     C.write_matches(rows, os.path.join(args.out, 'crosswalk', f'{slug(county)}-matches.csv'))
     C.write_checks(vols, os.path.join(args.out, 'validation', f'{slug(county)}-checks.csv'))
+    write_rereadings(vols, os.path.join(args.out, 'validation', f'{slug(county)}-rereadings.csv'))
     summ = summarise(county, vols, rows, agree)
     with open(os.path.join(args.out, 'validation', f'{slug(county)}-summary.json'), 'w', encoding='utf-8') as f:
         json.dump(summ, f, indent=1)
@@ -304,6 +328,9 @@ def summarise(county, vols, rows, agree):
         tl = [r for r in v['records'] if r['kind'] == 'townland']
         out['volumes'][y] = {
             'rows': len(fig), 'totals_checked': len(checks), 'totals_met': sum(1 for c in checks if c['ok']),
+            'totals_met_by_rereading': sum(1 for c in checks if c['ok'] and c.get('status') == 'met-by-rereading'),
+            'totals_met_by_rereading_cross_confirmed': sum(1 for c in checks if c['ok'] and c.get('status') == 'met-by-rereading'
+                                                           and c.get('cross_confirmed')),
             'totals_printing_error': sum(1 for c in checks if c.get('printing_error')),
             'by_level': lv, 'arith': ar,
             'corrections_auto': len(v.get('made', [])),

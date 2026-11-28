@@ -24,6 +24,7 @@ from __future__ import annotations
 import csv
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -38,6 +39,200 @@ MAX_CELL_LOSS = 16.0      # nats: a re-reading less likely than this against the
 MAX_FIX_LOSS = 30.0
 MARGIN = 2.5              # the chosen fix must beat the next by this much
 CROSS_BONUS = 1.0         # nats: a value another volume prints for the same townland and year
+EDIT_PENALTY = 1.0        # nats per cell changed: of re-readings that meet a total, the fewest
+INF = float('inf')
+
+# ---------------------------------------------------------------------------------------------
+# How plausible a re-reading is, beyond the digit reader's own score (review of 28 Nov 2026:
+# a search that only asks for the right sum meets a total with any same-sum combination of
+# changes, Tullycorbet's Cordevlis South 8 -> 89 and Total 106 -> 166)
+
+# digit pairs the printing and the scans confuse: (a, b) -> nats for reading b where a was read
+_CONFUSE = {}
+for _a, _b, _c in [('3', '8', 0.0), ('5', '6', 0.0), ('1', '7', 0.0),
+                   ('6', '8', 2.0), ('0', '8', 2.0), ('0', '6', 2.0), ('8', '9', 2.0), ('0', '9', 2.0),
+                   ('3', '5', 2.0), ('2', '7', 2.0), ('1', '4', 2.0), ('3', '9', 2.0), ('5', '8', 2.0)]:
+    _CONFUSE[(_a, _b)] = _CONFUSE[(_b, _a)] = _c
+SUB_OTHER = 3.0           # any other one-digit substitution
+INS_ONE = 0.5             # a '1' dropped or added ('11' read 1)
+INS_OTHER = 5.0           # any other digit dropped or added ('89' read 8)
+LEAD_ONE = 0.0            # a leading 1 (or 11) dropped: the thin 1 of the shaded columns
+LEAD_OTHER = 3.0          # another leading digit dropped ('58' read 8, '23' read 3)
+MAX_EDITS = 2             # a re-reading changing more digits than this is not a misreading
+STRICT_EDIT = 0.5         # a re-reading that is one of several: the likeliest confusions only
+MAX_ALONE_EDIT = 5.0      # any re-reading: one unlikely digit edit at most
+STRICT_SERIES = 1.0       # ... and one that fits the row's other census years about as well
+FITS_BETTER = 0.5         # nats: an unlikelier re-reading must fit the other years this much better
+MAX_SERIES = 4.0          # nats: a re-reading this much less like the row's other years is refused
+
+
+def digit_edit_cost(old, new):
+    """(nats, edits) of reading `new` where the reader read `old`, as digit-string edits that
+    the printing and the scans make plausible: a leading 1 dropped costs nothing, 3/8, 5/6 and
+    1/7 nothing, other likely pairs a little, any other change more; more than MAX_EDITS digit
+    edits is no misreading (INF). 0 is a blank cell (no digits)."""
+    a = '' if not old else str(old)
+    b = '' if not new else str(new)
+    if a == b:
+        return 0.0, 0
+    for lead in ('1', '11'):
+        if b == lead + a:
+            return LEAD_ONE, len(lead)
+    if a and len(b) == len(a) + 1 and b[1:] == a:
+        return LEAD_OTHER, 1
+    n, m = len(a), len(b)
+    # weighted Levenshtein with the edit count carried along
+    dp = [[(INF, 0)] * (m + 1) for _ in range(n + 1)]
+    dp[0][0] = (0.0, 0)
+    for i in range(n + 1):
+        for j in range(m + 1):
+            c, k = dp[i][j]
+            if c == INF:
+                continue
+            if i < n and j < m:
+                s = 0.0 if a[i] == b[j] else _CONFUSE.get((a[i], b[j]), SUB_OTHER)
+                e = 0 if a[i] == b[j] else 1
+                if (c + s, k + e) < dp[i + 1][j + 1]:
+                    dp[i + 1][j + 1] = (c + s, k + e)
+            if j < m:                    # a digit the reader dropped
+                s = INS_ONE if b[j] == '1' else INS_OTHER
+                if (c + s, k + 1) < dp[i][j + 1]:
+                    dp[i][j + 1] = (c + s, k + 1)
+            if i < n:                    # a digit the reader added
+                s = INS_ONE if a[i] == '1' else INS_OTHER
+                if (c + s, k + 1) < dp[i + 1][j]:
+                    dp[i + 1][j] = (c + s, k + 1)
+    c, k = dp[n][m]
+    if k > MAX_EDITS:
+        return INF, k
+    return c, k
+
+
+def ones_only(old, new):
+    """True when new is old (a figure, not a blank) with one or more '1's put in (a leading 1
+    dropped, '11' read 1): the misreading the digit reader is blind to on some scans, whatever
+    its own score says."""
+    a = '' if not old else str(old)
+    b = '' if not new else str(new)
+    if not a or len(b) <= len(a):
+        return False      # a blank cell read as a figure is no dropped 1 (Ardclinis 1891: '.' -> 1, twice)
+    i = 0
+    for ch in b:
+        if i < len(a) and ch == a[i]:
+            i += 1
+        elif ch != '1':
+            return False
+    return i == len(a)
+
+
+# nats by which the digit reader may prefer the old reading of a cell over a re-reading: a
+# dropped 1 as much as any (the reader is blind to it); a likely confusion (3/8, 5/6, 1/7 and
+# the like) OCR_CAP; anything unlikelier OCR_CAP_UNLIKELY (Ramoan 1891: Cape Castle 56 'read
+# again' 66 at 6.2 nats and Cregganboy 57 -> 67 at 7.5, both crisp 5s on the page)
+OCR_CAP = 5.0
+OCR_CAP_UNLIKELY = 2.5
+
+
+def ocr_cap(infos):
+    return sum(i.get('cap', OCR_CAP) for i in infos.values())
+
+
+RE_SERIES = re.compile(r'^([hp])(\d{4})$')
+SERIES_FREE = math.log(1.6)     # a townland's figure may change this much a decade unremarked
+SERIES_W = 3.0                  # nats per unit of log-ratio beyond that
+RATIO_FREE = math.log(2.4)      # persons per house, about 5.5, may stray this far unremarked
+RATIO_W = 3.0
+
+
+def _logdev(v, ref, free):
+    return max(0.0, abs(math.log((v + 1.0) / (ref + 1.0))) - free)
+
+
+def series_cost(vals, c, old, new):
+    """Nats for the change old -> new of a townland's houses or persons column c against the
+    same row's other census years (the figures beside it) and against its persons per house
+    of that year: positive when the new value fits them worse than the old, negative (a little)
+    when better. vals: the row's current values."""
+    m = RE_SERIES.match(c)
+    if not m:
+        return 0.0
+    kind, year = m.group(1), int(m.group(2))
+    years = sorted(int(k[1:]) for k in vals if RE_SERIES.match(k) and k[0] == kind)
+    nb = [y for y in years if y != year]
+    cost = 0.0
+    if nb:
+        before = [y for y in nb if y < year]
+        after = [y for y in nb if y > year]
+        near = ([before[-1]] if before else []) + ([after[0]] if after else [])
+        ref_vals = [vals.get(f'{kind}{y}') for y in near]
+        ref_vals = [v for v in ref_vals if v is not None]
+        if ref_vals:
+            ref = math.exp(sum(math.log(v + 1.0) for v in ref_vals) / len(ref_vals)) - 1.0
+            cost += SERIES_W * (_logdev(new, ref, SERIES_FREE) - _logdev(old, ref, SERIES_FREE))
+    other = vals.get(('p' if kind == 'h' else 'h') + str(year))
+    if other and other >= 3:
+        def dev(v):
+            if v < 3:
+                return 0.0
+            ratio = (v / other) if kind == 'p' else (other / v)
+            return max(0.0, abs(math.log(ratio / 5.5)) - RATIO_FREE)
+        cost += RATIO_W * (dev(new) - dev(old))
+    return max(-3.0, cost)
+
+
+def rereading_cost(row, c, old, new, vals=None):
+    """(nats, info) of re-reading cell c of a row from old to new, beyond the digit reader's
+    score: the digit edit's plausibility, the row's other census years and its persons per
+    house, and the figure another volume prints for the same townland and year (a value the
+    other volume confirms costs nothing more; any other value is refused). INF when the cell may not be re-read: a printed total or sum (a total is never
+    bent to meet itself, nor a sum to meet another), a hand-typed cell, an inserted row."""
+    if row.get('kind', 'townland') not in ('townland', 'town') or 'fixed' in row or c in (row.get('hand') or {}):
+        return INF, {'why': 'locked'}
+    ed, ne = digit_edit_cost(old, new)
+    if ed == INF:
+        return INF, {'why': f'{ne} digit edits'}
+    vals = vals if vals is not None else values_of(row)
+    sc = series_cost(vals, c, old or 0, new or 0)
+    if sc > MAX_SERIES:
+        return INF, {'why': f'fits the other census years {sc:.1f} nats worse'}
+    cap = MAX_CELL_LOSS if ones_only(old, new) else (OCR_CAP if ed <= 2.0 else OCR_CAP_UNLIKELY)
+    info = {'edit': round(ed, 2), 'series': round(sc, 2), 'cap': cap}
+    xv = (row.get('xvals') or {}).get(c)
+    if xv:
+        if new in xv:
+            info['cross'] = 'confirms'
+        else:
+            # another volume prints a different figure for this townland and year (Barmeen
+            # 1851: the 1851 volume prints 7; 1 'read again' 14): refused
+            return INF, {'why': 'another volume prints ' + ','.join(str(x) for x in sorted(xv)), 'cross': sorted(xv)}
+    return ed + sc + EDIT_PENALTY, info
+
+
+def change_cost(row, old_vals, new_vals, cols, strict=False):
+    """Summed rereading_cost over the cells of cols that change; (INF, info) if any is refused.
+    strict (a re-reading that is one of several meeting a total together, where any same-sum
+    combination would do): each change must be a likely misreading of the digits (a dropped
+    or added 1, 3/8, 5/6, 1/7 and the like: at most STRICT_EDIT nats) that fits the row's other
+    census years about as well as the old reading (STRICT_SERIES)."""
+    tot, infos = 0.0, {}
+    vals = values_of(row)
+    for c in cols:
+        a, b = old_vals.get(c) or 0, new_vals.get(c) or 0
+        if a != b:
+            x, info = rereading_cost(row, c, a, b, vals)
+            if x == INF or info['edit'] > MAX_ALONE_EDIT or (strict and (info['edit'] > STRICT_EDIT or info['series'] > STRICT_SERIES)):
+                return INF, {c: info}
+            tot += x
+            infos[c] = info
+    if any(i['edit'] > STRICT_EDIT for i in infos.values()):
+        # a digit dropped or misread beyond the likeliest confusions ('58' read 8, 9/0): only
+        # where the new figure fits the row's other census years clearly better than the old
+        # (Muckno 1891: Township houses 391 'read again' 341, Edenaforan 19 'read' 10, both
+        # wrong, both fitting the other years no better)
+        ser = [i['series'] for c, i in infos.items() if RE_SERIES.match(c)]
+        if not ser or max(ser) > 0 or min(ser) > -FITS_BETTER:
+            return INF, infos
+    return tot, infos
 
 
 # ---------------------------------------------------------------------------------------------
@@ -544,6 +739,7 @@ def fix_group(members, total_row, gcols, max_changes=3):
     if not any(r0):
         return [], 0.0, {}
     moves = defaultdict(list)     # delta -> [(loss, row ref, sol index)]
+    smoves = defaultdict(list)    # the same, likely digit confusions only (for sets of changes)
     for i, m in enumerate(members):
         sols = m['sol'][g_key(gcols)]
         for j, (lp, vals) in enumerate(sols[1:], 1):
@@ -552,39 +748,37 @@ def fix_group(members, total_row, gcols, max_changes=3):
                 continue
             d = tuple(a - b for a, b in zip(vec(vals), cur[i]))
             if any(d):
-                moves[d].append((loss, i, j))
-    tsols = total_row['sol'][g_key(gcols)]
-    for j, (lp, vals) in enumerate(tsols[1:], 1):
-        loss = tsols[0][0] - lp
-        if loss > MAX_CELL_LOSS * len(gcols) / 2 + 4:
-            continue
-        d = tuple(b - a for a, b in zip(vec(vals), tot))     # lowering the total = raising the members
-        if any(d):
-            moves[d].append((loss, -1, j))
-    for v in moves.values():
+                extra, infos = change_cost(m, sols[0][1], vals, gcols)
+                if extra == INF or loss > ocr_cap(infos):
+                    continue
+                moves[d].append((loss + extra, i, j))
+                if change_cost(m, sols[0][1], vals, gcols, strict=True)[0] != INF:
+                    smoves[d].append((loss + extra, i, j))
+    # the printed total is never read again to meet itself (Tullycorbet: Total 106 -> 166)
+    for v in list(moves.values()) + list(smoves.values()):
         v.sort()
     found = []
     if r0 in moves:
         for m in moves[r0][:2]:
             found.append((m[0], [m]))
     if max_changes >= 2:
-        keys = list(moves)
+        keys = list(smoves)
         for d1 in keys:
             need = tuple(a - b for a, b in zip(r0, d1))
-            for m2 in moves.get(need, [])[:3]:
-                for m1 in moves[d1][:3]:
+            for m2 in smoves.get(need, [])[:3]:
+                for m1 in smoves[d1][:3]:
                     if m1[1] != m2[1] and (d1 <= need or d1 == need):
                         found.append((m1[0] + m2[0], [m1, m2]))
-    if max_changes >= 3 and not found and len(moves) <= 400:
-        keys = list(moves)
+    if max_changes >= 3 and not found and len(smoves) <= 400:
+        keys = list(smoves)
         for a in range(len(keys)):
             for b in range(a, len(keys)):
                 need = tuple(r - x - y for r, x, y in zip(r0, keys[a], keys[b]))
-                if need not in moves:
+                if need not in smoves:
                     continue
-                for m1 in moves[keys[a]][:2]:
-                    for m2 in moves[keys[b]][:2]:
-                        for m3 in moves[need][:2]:
+                for m1 in smoves[keys[a]][:2]:
+                    for m2 in smoves[keys[b]][:2]:
+                        for m3 in smoves[need][:2]:
                             if len({m1[1], m2[1], m3[1]}) == 3:
                                 found.append((m1[0] + m2[0] + m3[0], [m1, m2, m3]))
     # one solution per set of rows changed
@@ -612,17 +806,20 @@ def targeted_fix(members, total, gcols, resid, scorer):
     gk = g_key(gcols)
     rv = [resid.get(c, 0) for c in gcols]
     tries = []
-    for row, sign in [(m, 1) for m in members] + [(total, -1)]:
+    for row in members:          # the printed total itself is never read again to meet itself
         sols = row.get('sol', {}).get(gk)
         if not sols:
             continue
         cur = sols[0][1]
-        new = {c: (cur.get(c) or 0) + sign * d for c, d in zip(gcols, rv)}
+        new = {c: (cur.get(c) or 0) + d for c, d in zip(gcols, rv)}
         if any(v < 0 for v in new.values()) or any(c not in row['cells'] for c, d in zip(gcols, rv) if d):
             continue
-        tries.append((row, cur, new))
+        extra, infos = change_cost(row, cur, new, gcols)
+        if extra == INF:
+            continue
+        tries.append((row, cur, new, extra, infos))
     pairs = []
-    for row, cur, new in tries:
+    for row, cur, new, extra, infos in tries:
         for c in gcols:
             if new[c] != (cur.get(c) or 0):
                 pairs += [(row['cells'][c], cur.get(c) or 0), (row['cells'][c], new[c])]
@@ -630,14 +827,19 @@ def targeted_fix(members, total, gcols, resid, scorer):
         return None
     sc = dict(zip(pairs, scorer(pairs)))
     ranked = []
-    for row, cur, new in tries:
-        loss, worst = 0.0, 0.0
+    for row, cur, new, extra, infos in tries:
+        loss, worst, over = 0.0, 0.0, False
         for c in gcols:
             if new[c] != (cur.get(c) or 0):
                 d = sc[(row['cells'][c], cur.get(c) or 0)] - sc[(row['cells'][c], new[c])]
                 loss += d
                 worst = max(worst, d)
-        ranked.append((loss, worst, id(row), row, new))
+                over = over or d > infos[c]['cap']
+        if over:
+            continue
+        ranked.append((max(0.0, loss) + extra, worst, id(row), row, new))
+    if not ranked:
+        return None
     ranked.sort(key=lambda t: t[0])
     best = ranked[0]
     if best[1] > MAX_CELL_LOSS or best[0] > MAX_FIX_LOSS:
@@ -672,6 +874,9 @@ def targeted_fix2(members, total, gcols, resid, scorer, n_uncertain=25):
             rem = tuple(a - b for a, b in zip(rv, d))
             if not any(rem) or not any(d):
                 continue
+            xm, im = change_cost(m, sols[0][1], alt, gcols, strict=True)
+            if xm == INF or li > ocr_cap(im):
+                continue
             for k in unc:
                 if k is m:
                     continue
@@ -679,11 +884,14 @@ def targeted_fix2(members, total, gcols, resid, scorer, n_uncertain=25):
                 new = tuple(a + b for a, b in zip(ck, rem))
                 if any(v < 0 for v in new) or any(c not in k['cells'] for c, x in zip(gcols, rem) if x):
                     continue
-                trials.append((li, m, alt, k, ck, new))
+                xk, ik = change_cost(k, k['sol'][gk][0][1], dict(zip(gcols, new)), gcols, strict=True)
+                if xk == INF:
+                    continue
+                trials.append((li + xm + xk, m, alt, k, ck, new, ik))
     if not trials:
         return None
     pairs = set()
-    for li, m, alt, k, ck, new in trials:
+    for li, m, alt, k, ck, new, ik in trials:
         for c, a, b in zip(gcols, ck, new):
             if a != b:
                 pairs.add((k['cells'][c], a))
@@ -691,15 +899,17 @@ def targeted_fix2(members, total, gcols, resid, scorer, n_uncertain=25):
     pairs = sorted(pairs)
     sc = dict(zip(pairs, scorer(pairs)))
     ranked = []
-    for li, m, alt, k, ck, new in trials:
+    for li, m, alt, k, ck, new, ik in trials:
         lk = 0.0
         worst = 0.0
+        over = False
         for c, a, b in zip(gcols, ck, new):
             if a != b:
                 d = sc[(k['cells'][c], a)] - sc[(k['cells'][c], b)]
                 lk += d
                 worst = max(worst, d)
-        if worst > MAX_CELL_LOSS:
+                over = over or d > ik[c]['cap']
+        if worst > MAX_CELL_LOSS or over:
             continue
         ranked.append((li + lk, id(m), id(k), m, alt, k, dict(zip(gcols, new))))
     if not ranked:
@@ -757,7 +967,10 @@ def leading_one_fix(members, gcols, resid, scorer, max_changes=12):
     for m, cur, new, vec in opts:
         ls = [sc[(m['cells'][c], cur[c])] - sc[(m['cells'][c], new[c])] for c in gcols if new[c] != cur[c]]
         if max(ls) <= MAX_CELL_LOSS:
-            costed.append((max(0.0, sum(ls)), m, new, vec))
+            extra, infos = change_cost(m, cur, new, gcols, strict=True)
+            if extra == INF or any(l > infos[c]['cap'] for l, c in zip(ls, [c for c in gcols if new[c] != cur[c]])):
+                continue
+            costed.append((max(0.0, sum(ls)) + extra, m, new, vec))
     # the cheapest sets reaching the residual exactly (one option per row), the best two kept
     states = {tuple(0 for _ in gcols): [(0.0, ())]}
     by_row = defaultdict(list)
@@ -804,8 +1017,10 @@ def training_plan(n_labels, has_base):
 
 
 def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=None, log=print,
-                retrain=True, model_dir=None, cross=None, gazetteer=None, base_model=None):
-    """Read one volume part with pass 2. Returns (records, checks, corrections made, stats)."""
+                retrain=True, model_dir=None, cross=None, gazetteer=None, base_model=None, printing_errors=None):
+    """Read one volume part with pass 2. Returns (records, checks, corrections made, stats).
+    printing_errors: [{page, y, off}] printed totals checked on the page images and found to
+    disagree with their rows (printing-errors.csv): no re-reading is made to meet them."""
     import numpy as np
     import townland_census_digits as D
     lay = P.layouts()[layout_name]
@@ -829,7 +1044,7 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
             # the cells its readings confirm (row arithmetic and a printed total) teach it this
             # volume's scan
             lp0 = D.logits(base, imgs)
-            _, _, _, ex0 = _structure_and_solve(pages, lp0, lay, county, corrections, cross, parishes)
+            _, _, _, ex0 = _structure_and_solve(pages, lp0, lay, county, corrections, cross, parishes, printing_errors)
             labels = {i: lab for i, lab in labels.items() if D.greedy(lp0[i]) == lab}
             labels.update(ex0['confirmed'])
         idx = np.array(sorted(labels), dtype=np.int64)
@@ -847,7 +1062,7 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
         stats = {'train_cells': int(len(idx)), 'heldout_acc': acc}
         if retrain and plan == 'base':
             # the base reader confirmed too little of this volume to learn its scan from
-            recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes)
+            recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes, printing_errors)
             conf = extra['confirmed']
             if training_plan(len(conf), True) == 'base':
                 log(f'  {county} {layout_name}: not retrained ({len(conf)} confirmed cells)')
@@ -855,7 +1070,7 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
         if retrain:
             # second round: the first round's confident readings that the first pass agrees with
             # or that row arithmetic will confirm are added (self-training on this volume)
-            recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes)
+            recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes, printing_errors)
             conf = extra['confirmed']
             # a first-pass label the new reader contradicts and no printed total confirms is
             # dropped (Tesseract agreeing with itself on a misread)
@@ -872,12 +1087,12 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
             json.dump({str(i): lab for i, lab in labels.items()}, f)
         with open(os.path.join(model_dir or grid_cache, 'digits.json'), 'w') as f:
             json.dump(stats, f)
-    recs, checks, corr_made, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes)
+    recs, checks, corr_made, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes, printing_errors)
     stats.update(extra.get('stats', {}))
     return recs, checks, corr_made, stats, extra
 
 
-def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=None):
+def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=None, printing_errors=None):
     import townland_census_digits as D
     grouping = lay['grouping']
     greedy = [D.greedy(x) for x in lp]
@@ -919,6 +1134,7 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
         if cross:
             for c, vals in (cross.get((r['page'], r['base'])) or {}).items():
                 if c in r['cand']:
+                    r.setdefault('xvals', {})[c] = set(vals)
                     have = {v for v, _ in r['cand'][c]}
                     for v in vals:
                         if v not in have:
@@ -965,7 +1181,7 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
             r['sol'][g_key(g)] = sols or [(-1e4, {c: (r['cand'].get(c) or [(0, 0)])[0][0] for c in g})]
     # structure and checks
     checks, corr_made = [], []
-    recs = structure(rows, lay, county, gs, checks, corr_made, parishes,
+    recs = structure(rows, lay, county, gs, checks, corr_made, parishes, printing_errors=printing_errors,
                      scorer=lambda pairs: [float(x) for x in D.score(lp, pairs)])
     # rows confirmed (for retraining): arithmetic holds with every cell within 1 nat of its best,
     # in a run that met its total
@@ -1096,7 +1312,7 @@ def values_of(r):
     return v
 
 
-def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=None):
+def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=None, printing_errors=None):
     """Context (barony/parish or union/district/DED) for every row, and every printed total
     checked (and met where a clear re-reading allows). Returns the records."""
     grouping = lay['grouping']
@@ -1116,6 +1332,10 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                  for r in members + [total]]
         n_corr0 = len(corr_made)
         not_printed = []
+        known_off = set()
+        for e in printing_errors or []:
+            if e['page'] == total['page'] and abs(e['y'] - total['base']) <= 6:
+                known_off |= set(e['off'])
         for g in count_groups:
             gk = g_key(g)
             if any(gk not in m.get('sol', {}) for m in members) or gk not in total['sol']:
@@ -1124,6 +1344,12 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 # the total prints no figure for this year ('*': the division did not exist
                 # then, or its figure is not comparable): nothing to check it against
                 not_printed.extend(g)
+                continue
+            if any(c in known_off for c in g):
+                # a documented printing error: every cell was read on the image, so no
+                # re-reading may bend the rows to the misprinted total (Killanny 1871 63 -> 53)
+                resid = run_residual(members, total, g)
+                resid_all.update(resid)
                 continue
             changes, loss, resid = fix_group(members, total, g)
             if changes:
@@ -1206,8 +1432,36 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                         resid_all[c] = d
         if not [c for g in count_groups for c in g if c not in not_printed and g_key(g) in total['sol']]:
             return            # the 'total' prints none of the figures: nothing was checked
+        # the re-readings this check made, each with why it is thought plausible, for review
+        at = {(m['page'], m['base']): m for m in members}
+        rereads = []
+        new_made = corr_made[n_corr0:]
+        ocr = {}
+        if new_made and scorer is not None:
+            prs = []
+            for e in new_made:
+                row = at.get((e['page'], e['y']))
+                if row is not None and e['field'] in row['cells']:
+                    prs += [(row['cells'][e['field']], e['old'] or 0), (row['cells'][e['field']], e['new'] or 0)]
+            if prs:
+                ocr = dict(zip(prs, scorer(prs)))
+        for e in new_made:
+            row = at.get((e['page'], e['y']))
+            info = {}
+            if row is not None:
+                _, info = rereading_cost(row, e['field'], e['old'] or 0, e['new'] or 0)
+                ci = row['cells'].get(e['field'])
+                if (ci, e['old'] or 0) in ocr:
+                    # nats by which the digit reader prefers the old reading of the cell image
+                    info['ocr'] = round(float(ocr[(ci, e['old'] or 0)] - ocr[(ci, e['new'] or 0)]), 2)
+            e['info'] = info
+            e['check'] = f'{level} {name or ""} p.{total["page"]} y{total["base"]}'
+            rereads.append({k: e[k] for k in ('page', 'y', 'label', 'field', 'old', 'new')} | {'info': info})
+        status = 'off' if resid_all else ('met-by-rereading' if rereads else 'met')
         checks.append({'level': level, 'name': name, 'page': total['page'], 'y': total['base'], 'rows': len(members),
-                       'ok': not resid_all, 'off': resid_all, 'swaps': nchg, 'not_printed': not_printed})
+                       'ok': not resid_all, 'status': status, 'rereadings': rereads,
+                       'cross_confirmed': bool(rereads) and all(r['info'].get('cross') == 'confirms' for r in rereads),
+                       'off': resid_all, 'swaps': nchg, 'not_printed': not_printed})
         runs.append((checks[-1], list(members), total))
         for m in members:
             if m['kind'] in ('townland', 'town'):
@@ -1470,6 +1724,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             r['ctx'] = dict(ctx)
             kept.append(r)
         close_union()
+    confirm_sums(runs, count_groups, corr_made)
     rebalance(runs, count_groups, kept)
     recs = []
     for r in kept:
@@ -1517,6 +1772,63 @@ def run_residual(members, total, cols, skip=()):
     return out
 
 
+def confirm_sums(runs, count_groups, corr_made):
+    """A printed sum misread ('1,357' read 357: the leading '1,' dropped) misses both checks it
+    stands in: its own rows add to more than it, and the total over it adds to less, by the
+    same amount. A sum is never read again to meet its own check alone; but where one re-reading
+    of it, a likely misreading of its digits (a dropped leading 1, 3/8, 5/6, 1/7), makes both
+    the rows under it and the total over it agree, two printed figures confirm it: it is taken,
+    and both checks are marked met by re-reading."""
+    by_total = {id(tot): k for k, (chk, mem, tot) in enumerate(runs)}
+    for k, (pchk, pmem, ptot) in enumerate(runs):
+        if pchk['ok'] or not pchk['off']:
+            continue
+        for s in pmem:
+            j = by_total.get(id(s))
+            if j is None or j == k:
+                continue
+            cchk, cmem, _ = runs[j]
+            if cchk['ok'] or not cchk['off']:
+                continue
+            cols = set(pchk['off']) | set(cchk['off'])
+            if any(pchk['off'].get(c, 0) != -cchk['off'].get(c, 0) for c in cols):
+                continue
+            old = values_of(s)
+            new = dict(old)
+            for c, d in pchk['off'].items():
+                new[c] = (old.get(c) or 0) + d
+            if any(v < 0 for v in new.values()) or any(
+                    c in (s.get('hand') or {}) or digit_edit_cost(old.get(c) or 0, new[c])[0] > STRICT_EDIT
+                    for c in pchk['off']):
+                continue
+            # the sum's own arithmetic (males + females = persons and the houses) still holds
+            gs = [g for g in count_groups if any(c in pchk['off'] for c in g)]
+            if any(len(g) > 1 and all(c in new for c in g) and sum(new[c] for c in g[:-1]) != new[g[-1]] for g in gs):
+                continue
+            for g in gs:
+                gk = g_key(g)
+                sols = s['sol'][gk]
+                s['sol'][gk] = [(sols[0][0], {c: new.get(c, sols[0][1].get(c)) for c in g})] + sols
+            s.setdefault('flags', []).append('sum-confirmed-by-two-totals')
+            rr = []
+            for c, d in sorted(pchk['off'].items()):
+                e = {'page': s['page'], 'y': s['base'], 'field': c, 'old': old.get(c), 'new': new[c],
+                     'reason': f"{pchk['level']} total {pchk['name'] or ''} and {cchk['level']} {cchk['name'] or ''}: "
+                               'the printed sum read again meets both its own rows and the total over it',
+                     'label': s['label'],
+                     'info': {'edit': digit_edit_cost(old.get(c) or 0, new[c])[0], 'series': 0.0,
+                              'cross': 'two printed totals agree'}}
+                corr_made.append(e)
+                rr.append({x: e[x] for x in ('page', 'y', 'label', 'field', 'old', 'new', 'info')})
+            for chk, mem in ((pchk, pmem), (cchk, cmem)):
+                chk.update({'ok': True, 'off': {}, 'status': 'met-by-rereading',
+                            'rereadings': (chk.get('rereadings') or []) + rr, 'cross_confirmed': False})
+                for m in mem:
+                    if m['kind'] in ('townland', 'town'):
+                        m['seg'] = 'ok'
+            break
+
+
 def rebalance(runs, count_groups, kept):
     """Runs of rows cut at the wrong place: where two runs of the same level that follow each
     other both miss their printed totals, and moving one to three rows across the boundary
@@ -1548,7 +1860,8 @@ def rebalance(runs, count_groups, kept):
                             m.setdefault('flags', []).append('run-boundary-moved')
                         ma[:], mb[:] = na, nb
                         for chk, mem in ((ca, na), (cb, nb)):
-                            chk.update({'ok': True, 'off': {}, 'rows': len(mem), 'fix': 'run boundary moved'})
+                            chk.update({'ok': True, 'off': {}, 'rows': len(mem), 'fix': 'run boundary moved',
+                                        'status': 'met-by-rereading' if chk.get('rereadings') else 'met'})
                             for m in mem:
                                 if m['kind'] in ('townland', 'town'):
                                     m['seg'] = 'ok'
@@ -1570,7 +1883,8 @@ def rebalance(runs, count_groups, kept):
                 mem.remove(m)
                 if m in kept:
                     kept.remove(m)
-                chk.update({'ok': True, 'off': {}, 'rows': len(mem), 'fix': 'a printed sum read as a townland left out'})
+                chk.update({'ok': True, 'off': {}, 'rows': len(mem), 'fix': 'a printed sum read as a townland left out',
+                            'status': 'met-by-rereading' if chk.get('rereadings') else 'met'})
                 for x in mem:
                     if x['kind'] in ('townland', 'town'):
                         x['seg'] = 'ok'
