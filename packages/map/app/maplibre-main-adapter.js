@@ -2009,7 +2009,7 @@ export class Test2MapLibreMainAdapter {
     if (!record) return [];
     return (record.layerIds || []).filter((id) => {
       if (!this.map.getLayer(id)) return false;
-      if (/-((hover)|(hover-line)|(selected)|(selected-fill)|(label)|(raster))$/.test(id)) return false;
+      if (/-((hover)|(hover-line)|(selected)|(selected-fill)|(label)|(raster))$/.test(id) || /-fallback-(hover|selected)/.test(id)) return false;
       if (options.includeHidden) return true;
       return this.map.getLayoutProperty(id, 'visibility') !== 'none';
     });

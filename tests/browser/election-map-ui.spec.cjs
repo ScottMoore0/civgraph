@@ -169,3 +169,39 @@ test.describe('the results pane maximises and minimises from its header', () => 
     expect((await sizes(page)).map).toBeGreaterThan(150);
   });
 });
+
+test.describe('a selected or hovered area is outlined, not filled', () => {
+  test('a constituency: an orange outline over a casing from one overlay, the party colours untouched; hover is thinner; a dark base map takes a white casing', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.3&lat=53.5&zoom=8.2&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    const layer = await page.evaluate(() => window.__civgraphTest2.app.elections.getActiveElectionStyleSourceMapId());
+    const testId = await page.evaluate((id) => window.__civgraphTest2.app.mapController.mainToTest?.get(id) || id, layer);
+    const fillBefore = await page.evaluate((id) => JSON.stringify(window.__civgraphTest2.app.mapController.map.getPaintProperty(`${id}-fill`, 'fill-color')), testId);
+    await page.waitForFunction((id) => window.__civgraphTest2.app.mapController.map.isSourceLoaded(`${id}-source`), testId, { timeout: 30000 });
+    const box = await page.locator('#map').boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForFunction((id) => window.__civgraphTest2.app.mapController.map.queryRenderedFeatures({ layers: [`${id}-fallback-selected-line`] }).length > 0, testId, { timeout: 15000 });
+    const state = await page.evaluate((id) => {
+      const map = window.__civgraphTest2.app.mapController.map;
+      const order = map.getStyle().layers.map((l) => l.id);
+      return {
+        fills: [`${id}-hover`, `${id}-selected-fill`, `${id}-fallback-selected-fill`].filter((l) => map.getLayer(l)),
+        stroke: map.getPaintProperty(`${id}-fallback-selected-line`, 'line-color'),
+        casing: map.getPaintProperty(`${id}-fallback-selected-casing`, 'line-color'),
+        above: order.indexOf(`${id}-fallback-selected-line`) > order.indexOf(`${id}-fill`) && order.indexOf(`${id}-fallback-selected-casing`) < order.indexOf(`${id}-fallback-selected-line`),
+        fill: JSON.stringify(map.getPaintProperty(`${id}-fill`, 'fill-color'))
+      };
+    }, testId);
+    expect(state.fills).toEqual([]);
+    expect(state.stroke).toBe('#FF7A1A');
+    expect(state.casing).toBe('#1f2937');
+    expect(state.above).toBe(true);
+    expect(state.fill).toBe(fillBefore);
+    // Hover another area: a thinner outline of its own.
+    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.2);
+    await page.waitForFunction((id) => window.__civgraphTest2.app.mapController.map.queryRenderedFeatures({ layers: [`${id}-fallback-hover-line`] }).length > 0, testId, { timeout: 15000 });
+    // The dark base map, chosen in Map Settings: the casing turns white.
+    await page.locator('#baseMapSelect').selectOption('openfreemap-dark', { force: true });
+    await expect.poll(() => page.evaluate((id) => window.__civgraphTest2.app.mapController.map.getPaintProperty(`${id}-fallback-selected-casing`, 'line-color'), testId), { timeout: 15000 }).toBe('#ffffff');
+  });
+});
