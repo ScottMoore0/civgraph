@@ -287,6 +287,21 @@ async function proniFixture() {
   return { PRONI_DB: d1(db) };
 }
 
+test('the speech-search routes over a Seanad fixture fit their contracts', async () => {
+  const { installCaches, d1 } = await import('../records/d1-shim.mjs');
+  const { speechesDb } = await import('./speeches-fixture.mjs');
+  installCaches();
+  const env = { SPEECHES_SEANAD_DB: d1(speechesDb(), { readOnly: false }) };
+  await conforms(`${PREFIX}/speeches/search?body=seanad&q=neutrality`, env, 'results');
+  await conforms(`${PREFIX}/speeches/search?body=seanad&speaker=p108630&sort=relevance`, env, 'results');
+  await conforms(`${PREFIX}/speeches/search?body=seanad`, env, 'results');
+  await conforms(`${PREFIX}/speeches/speech?body=seanad&id=${encodeURIComponent('seanad/2019-05-02/spk_5')}`, env, 'speech');
+  await conforms(`${PREFIX}/speeches/meta?body=seanad`, env, 'meta');
+  await conforms(`${PREFIX}/speeches/meta`, env, 'bodies');
+  assert.equal((await conforms(`${PREFIX}/speeches/speech?body=seanad&id=seanad/2019-05-02/spk_99`, env)).status, 404);
+  assert.equal((await conforms(`${PREFIX}/speeches/search?body=dail&q=x`, env)).status, 503);
+});
+
 test('the PRONI routes over a catalogue fixture fit their contracts', async () => {
   const { installCaches } = await import('../records/d1-shim.mjs');
   installCaches();
@@ -405,7 +420,7 @@ async function recordsCases(env) {
     const entry = await one('SELECT slug FROM register_entries ORDER BY slug LIMIT 1');
     const map = await one('SELECT map_id AS id, slug, category FROM maps ORDER BY ord LIMIT 1');
     const entity = await one('SELECT entity_id AS id, slug FROM graph_entities ORDER BY shard, ord LIMIT 1');
-    const division = await one('SELECT division_id AS id, shard FROM divisions ORDER BY shard, ord LIMIT 1');
+    const division = await one('SELECT division_id AS id, shard, body, substr(date, 1, 4) AS year FROM divisions ORDER BY shard, ord LIMIT 1');
     const voter = await one('SELECT person_id AS id FROM vote_persons ORDER BY person_id LIMIT 1');
     const voteParty = await one('SELECT slug FROM vote_parties ORDER BY slug LIMIT 1');
     const layer = await one('SELECT layer_id AS id FROM layers ORDER BY layer_id LIMIT 1');
@@ -448,7 +463,8 @@ async function recordsCases(env) {
     if (division) {
       cases.push(['votes', '?view=index', 'index'], ['votes', `?division=${encodeURIComponent(division.id)}`, 'division'],
         ['votes', `?shard=${String(division.shard).padStart(3, '0')}`, 'shard'], ['votes', `?person=${voter.id}`, 'person'],
-        ['votes', `?party=${voteParty.slug}`, 'party'], ['persons', `?slug=${person.slug}&view=votes`, null]);
+        ['votes', `?party=${voteParty.slug}`, 'party'], ['persons', `?slug=${person.slug}&view=votes`, null],
+        ['votes', `?view=list&body=${division.body}`, 'list'], ['votes', `?view=list&body=${division.body}&year=${division.year}&limit=5`, 'list']);
       const votingPerson = await one('SELECT slug FROM person_cards WHERE id IN (SELECT person_id FROM vote_persons) ORDER BY ord LIMIT 1');
       if (votingPerson) cases.push(['persons', `?slug=${votingPerson.slug}&view=votes`, 'votes']);
     }

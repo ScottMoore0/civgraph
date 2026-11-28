@@ -396,3 +396,8 @@
 # page), not linked from the site, not in a sitemap.
 /elections    /apps/elections/  200
 /elections/*  /apps/elections/  200
+
+# Lawmakers (owner, 28 Nov 2026): one app with a page for each legislature. The app shell answers
+# every /lawmakers/ URL and its client routes the rest (site/apps/lawmakers/route.js).
+/lawmakers    /apps/lawmakers/  200
+/lawmakers/*  /apps/lawmakers/  200

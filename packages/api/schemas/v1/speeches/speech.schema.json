@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:speeches:speech",
+  "title": "/api/v1/speeches/speech",
+  "description": "One speech in the context of its debate section. The answer of /_api/speeches/speech, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/speeches/speech",
+    "parameters": [
+      "body",
+      "id"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "speech",
+      "when": {
+        "id": "*"
+      },
+      "summary": "One speech and every speech of its debate section, in order, with the credit"
+    }
+  ],
+  "anyOf": [
+    {
+      "$ref": "#/$defs/speech"
+    }
+  ],
+  "$defs": {
+    "speech": {
+      "description": "One speech and every speech of its debate section, in order, with the credit",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "sourceUrl": {
+          "type": "string"
+        },
+        "speech": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "speaker": {
+              "type": "string"
+            },
+            "speakerKey": {
+              "type": "string"
+            },
+            "personId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "personUrl": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "party": {
+              "type": "string"
+            },
+            "constituency": {
+              "type": "string"
+            },
+            "role": {
+              "type": "string"
+            },
+            "lang": {
+              "type": "string"
+            },
+            "words": {
+              "type": "integer"
+            },
+            "text": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "speaker",
+            "speakerKey",
+            "personId",
+            "personUrl",
+            "party",
+            "constituency",
+            "role",
+            "lang",
+            "words",
+            "text",
+            "url"
+          ]
+        },
+        "section": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "speaker": {
+                "type": "string"
+              },
+              "speakerKey": {
+                "type": "string"
+              },
+              "personId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "personUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "party": {
+                "type": "string"
+              },
+              "constituency": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "lang": {
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              },
+              "text": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "speaker",
+              "speakerKey",
+              "personId",
+              "personUrl",
+              "party",
+              "constituency",
+              "role",
+              "lang",
+              "words",
+              "text",
+              "url"
+            ]
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "licenceUrl": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "body",
+        "date",
+        "title",
+        "sourceUrl",
+        "speech",
+        "section",
+        "truncated",
+        "credit",
+        "licence",
+        "licenceUrl"
+      ]
+    },
+    "error": {
+      "description": "The JSON error answer (4xx, 5xx)",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}

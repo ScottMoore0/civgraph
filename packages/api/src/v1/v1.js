@@ -33,6 +33,9 @@ import * as qubSearch from '../handlers/qub/search.js';
 import * as registerInterests from '../handlers/register-interests/index.js';
 import * as search from '../handlers/search.js';
 import * as sources from '../handlers/sources/index.js';
+import * as speechesMeta from '../handlers/speeches/meta.js';
+import * as speechesSearch from '../handlers/speeches/search.js';
+import * as speechesSpeech from '../handlers/speeches/speech.js';
 import * as spatial from '../handlers/spatial.js';
 import * as stats from '../handlers/stats/index.js';
 import * as votes from '../handlers/votes/index.js';
@@ -80,7 +83,7 @@ export const ROUTES = Object.freeze({
   'register-interests': route(registerInterests, '/_api/register-interests', 'Registers of members\' interests',
     ['slug', 'q', 'limit', 'offset', 'memberName', 'electedBody', 'category', 'view', 'sort']),
   votes: route(votes, '/_api/votes', 'Parliamentary divisions and how members voted',
-    ['view', 'division', 'shard', 'person', 'party', 'body', 'term']),
+    ['view', 'division', 'shard', 'person', 'party', 'body', 'term', 'year', 'limit', 'offset']),
   graph: route(graph, '/_api/graph', 'The semantic graph: entities and statements',
     ['entity', 'browse', 'slug', 'q', 'limit', 'offset', 'related', 'view']),
   stats: route(stats, '/_api/stats', 'Headline counts of the records'),
@@ -105,6 +108,11 @@ export const ROUTES = Object.freeze({
   'qub/record': route(qubRecord, '/_api/qub/record', 'QUB Library catalogue: one record with its QUB link, or the figures', ['id']),
   'qub/export': route(qubExport, '/_api/qub/export', 'QUB Library catalogue: matches as CSV (at most 50,000 rows)',
     ['q', 'scope', 'tag', 'format', 'from', 'to']),
+  // The Lawmakers app's speech search (28 Nov 2026): answers 503 for a chamber whose database is not bound (none is yet).
+  'speeches/search': route(speechesSearch, '/_api/speeches/search', 'Speeches in one chamber: full-text search with speaker, party, language and year filters',
+    ['body', 'q', 'speaker', 'party', 'lang', 'from', 'to', 'sort', 'limit', 'offset']),
+  'speeches/speech': route(speechesSpeech, '/_api/speeches/speech', 'One speech in the context of its debate section', ['body', 'id']),
+  'speeches/meta': route(speechesMeta, '/_api/speeches/meta', 'What a chamber’s speech search holds: figures, speakers, parties, years', ['body']),
 });
 
 /**

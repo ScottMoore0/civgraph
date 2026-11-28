@@ -7,6 +7,9 @@
  *   GET /_api/votes?person=<id>             -> data/browse/votes/persons/<id>.json
  *   GET /_api/votes?party=<slug>[&body=&term=] -> data/browse/votes/parties/<slug>.json (cohesion by
  *                                              body and term, as built; body/term narrow its terms)
+ *   GET /_api/votes?view=list&body=<body>[&year=YYYY&limit=&offset=] -> a page of one body's divisions,
+ *                                              newest first, with the total and the divisions per year
+ *                                              (the Lawmakers app, 28 Nov 2026)
  */
 import { cachedJson, documentBody, isMarker, jsonResponse, parseJson } from '../_records.js';
 import { reportError } from '../_error.js';
@@ -18,6 +21,32 @@ import { VOTES } from '../../queries/votes.js';
 /** @typedef {import('@civgraph/types').ApiV1.VotesShardAnswer} VotesShardAnswer */
 
 const VERSION = 'votes-1';
+/** The bodies the divisions are filed under (data/browse/votes/index.json bodies). */
+const LIST_BODY = /^[a-z][a-z-]{1,30}$/;
+const LIST_PAGE = Object.freeze({ page: 50, max: 200 });
+
+/**
+ * A page of one body's divisions (view=list), as the answer gives it.
+ * @param {RecordStore} db
+ * @param {{ body: string, year: number | null, limit: number, offset: number }} q
+ */
+export async function divisionList(db, { body, year, limit, offset }) {
+  const from = year ? `${year}-01-01` : '0000';
+  const to = year ? `${year}-12-31` : '9999';
+  const [rows, count, years] = await Promise.all([
+    db.all(VOTES.list, [body, from, to, limit, offset]),
+    db.first(VOTES.listCount, [body, from, to]),
+    db.all(VOTES.listYears, [body]),
+  ]);
+  return {
+    body, year, offset, limit, total: Number(count?.['n'] ?? 0),
+    divisions: rows.map((r) => ({
+      id: String(r['id']), date: String(r['date'] || ''), number: String(r['number'] ?? ''), title: String(r['title'] || ''),
+      question: String(r['question'] || ''), result: String(r['result'] || ''), ayes: Number(r['ayes'] ?? 0) || 0, noes: Number(r['noes'] ?? 0) || 0,
+    })),
+    years: years.map((r) => ({ year: Number(r['year']), divisions: Number(r['n']) })),
+  };
+}
 
 /** @param {import('../../types.js').ApiContext} context */
 export async function onRequestGet(context) {
@@ -70,6 +99,13 @@ async function handle(context) {
   const url = new URL(context.request.url);
   const p = (/** @type {string} */ name) => (url.searchParams.get(name) || '').trim();
   try {
+    if (p('view') === 'list') {
+      if (!LIST_BODY.test(p('body'))) return jsonResponse({ error: 'give body (dail, seanad, commons, niassembly or stormont)' }, 400);
+      const year = /^\d{4}$/.test(p('year')) ? Number(p('year')) : null;
+      const limit = Math.min(Math.max(parseInt(p('limit'), 10) || LIST_PAGE.page, 1), LIST_PAGE.max);
+      const offset = Math.max(parseInt(p('offset'), 10) || 0, 0);
+      return jsonResponse(await divisionList(db, { body: p('body'), year, limit, offset }));
+    }
     if (p('view') === 'index') {
       const doc = await documentBody(db, 'votes/index.json');
       return doc ? jsonResponse(doc) : jsonResponse({ error: 'no votes loaded' }, 404);

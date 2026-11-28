@@ -138,6 +138,12 @@ const CITATION = obj({
 const PRONI_CHILD = obj({ ref: str, slug: str, title: str, level: str, dates: str, hasChildren: bool });
 const PRONI_ROW = obj({ ref: str, slug: str, title: str, level: str, dates: str, parent: str, hasChildren: bool, fond: str, description: str, descTruncated: bool, exact: bool, url: str });
 // The Independent QUB Catalogue (27 Nov 2026; QUB_DB bound in production, owner approval of 27 Nov 2026).
+// The Lawmakers app's speech search (28 Nov 2026): every answer carries the publisher's attribution statement and licence.
+const SPEECH_CREDIT = { credit: str, licence: str, licenceUrl: str };
+const SPEECH_ROW = obj({ id: str, date: str, title: str, speaker: str, speakerKey: str, personId: either('string', 'null'),
+  personUrl: either('string', 'null'), party: str, constituency: str, lang: str, words: int, snippet: str, marks: arr(arr(int)), url: str, sourceUrl: str });
+const SPEECH_TEXT = obj({ id: str, speaker: str, speakerKey: str, personId: either('string', 'null'), personUrl: either('string', 'null'),
+  party: str, constituency: str, role: str, lang: str, words: int, text: str, url: str });
 const QUB_ROW = obj({ mmsId: str, title: str, author: str, imprint: str, year: either('integer', 'null'), format: str, inScope: bool, tags: arr(str), url: str, qubUrl: str });
 const QUB_ITEM = obj({
   mmsId: str, title: str, author: str, imprint: str, year: either('integer', 'null'), dateText: str, format: str, language: str, shelfMark: str,
@@ -246,6 +252,11 @@ export const CONTRACTS = Object.freeze({
   votes: {
     errors: ERROR,
     variants: [
+      v('list', { view: 'list' }, 'A page of one body’s divisions, newest first, with the total and the divisions per year', obj({
+        body: str, year: either('integer', 'null'), offset: int, limit: int, total: int,
+        divisions: arr(obj({ id: str, date: str, number: str, title: str, question: str, result: str, ayes: int, noes: int })),
+        years: arr(obj({ year: int, divisions: int })),
+      })),
       v('index', { view: 'index' }, 'What the votes data holds', obj({ schemaVersion: num, shards: num, bodies: dict(object), persons: num, parties: num })),
       v('division', { division: '*' }, 'One division with its votes', obj({ id: str, body: str, date: str, title: str, votes: arr() })),
       v('shard', { shard: '*' }, 'One shard of divisions', obj({ schemaVersion: num, shard: num, divisions: dict(object) })),
@@ -351,6 +362,30 @@ export const CONTRACTS = Object.freeze({
     variants: [
       v('record', { id: '*' }, 'One QUB catalogue record, its Civgraph scope label, its QUB catalogue link and the credit', obj({ item: QUB_ITEM, qubUrl: str, credit: str, sharedSource: bool })),
       v('stats', {}, 'The catalogue figures and the scope topics', obj({ total: int, inScope: int, outOfScope: int, tags: arr(obj({ tag: str, name: str, count: int })), credit: str })),
+    ],
+  },
+  'speeches/search': {
+    errors: ERROR,
+    variants: [v('results', {}, 'A page of matching speeches (one more than limit) with snippets, the capped total on the first page, and the credit', obj({
+      body: str, query: str, results: arr(SPEECH_ROW), count: int, total: either('integer', 'null'), totalCapped: bool, limit: int, offset: int, ...SPEECH_CREDIT,
+    }, ['body', 'query', 'results', 'count', 'limit', 'offset', 'credit', 'licence', 'licenceUrl']))],
+  },
+  'speeches/speech': {
+    errors: ERROR,
+    variants: [v('speech', { id: '*' }, 'One speech and every speech of its debate section, in order, with the credit', obj({
+      id: str, body: str, date: str, title: str, sourceUrl: str, speech: SPEECH_TEXT, section: arr(SPEECH_TEXT), truncated: bool, ...SPEECH_CREDIT,
+    }))],
+  },
+  'speeches/meta': {
+    errors: ERROR,
+    variants: [
+      v('meta', { body: '*' }, 'A chamber’s speech figures, speakers, party labels and years, with the credit', obj({
+        body: str, first: str, last: str, speeches: int, words: int, built: str,
+        speakers: arr(obj({ key: str, name: str, personId: either('string', 'null'), personUrl: either('string', 'null'), party: str, speeches: int, words: int, first: str, last: str })),
+        parties: arr(obj({ party: str, speeches: int, words: int, first: str, last: str })),
+        years: arr(obj({ year: int, speeches: int, words: int })), ...SPEECH_CREDIT,
+      })),
+      v('bodies', {}, 'Which chambers have a speech database here', obj({ bodies: arr(obj({ body: str, loaded: bool })) })),
     ],
   },
   'qub/export': {

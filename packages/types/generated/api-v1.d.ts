@@ -851,6 +851,32 @@ export interface RegisterInterestsErrorAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/votes (view=list): A page of one body’s divisions, newest first, with the total and the divisions per year */
+export interface VotesListAnswer {
+  body: string;
+  year: number | null;
+  offset: number;
+  limit: number;
+  total: number;
+  divisions: {
+    id: string;
+    date: string;
+    number: string;
+    title: string;
+    question: string;
+    result: string;
+    ayes: number;
+    noes: number;
+    [key: string]: unknown;
+  }[];
+  years: {
+    year: number;
+    divisions: number;
+    [key: string]: unknown;
+  }[];
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/votes (view=index): What the votes data holds */
 export interface VotesIndexAnswer {
   schemaVersion: number;
@@ -1472,6 +1498,151 @@ export interface QubRecordErrorAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/speeches/search (): A page of matching speeches (one more than limit) with snippets, the capped total on the first page, and the credit */
+export interface SpeechesSearchResultsAnswer {
+  body: string;
+  query: string;
+  results: Array<{
+    id: string;
+    date: string;
+    title: string;
+    speaker: string;
+    speakerKey: string;
+    personId: string | null;
+    personUrl: string | null;
+    party: string;
+    constituency: string;
+    lang: string;
+    words: number;
+    snippet: string;
+    marks: number[][];
+    url: string;
+    sourceUrl: string;
+    [key: string]: unknown;
+  }>;
+  count: number;
+  total?: number | null;
+  totalCapped?: boolean;
+  limit: number;
+  offset: number;
+  credit: string;
+  licence: string;
+  licenceUrl: string;
+  [key: string]: unknown;
+}
+
+/** /api/v1/speeches/search: its JSON error answers (4xx and 5xx). */
+export interface SpeechesSearchErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/speeches/speech (id=<given>): One speech and every speech of its debate section, in order, with the credit */
+export interface SpeechesSpeechSpeechAnswer {
+  id: string;
+  body: string;
+  date: string;
+  title: string;
+  sourceUrl: string;
+  speech: {
+    id: string;
+    speaker: string;
+    speakerKey: string;
+    personId: string | null;
+    personUrl: string | null;
+    party: string;
+    constituency: string;
+    role: string;
+    lang: string;
+    words: number;
+    text: string;
+    url: string;
+    [key: string]: unknown;
+  };
+  section: Array<{
+    id: string;
+    speaker: string;
+    speakerKey: string;
+    personId: string | null;
+    personUrl: string | null;
+    party: string;
+    constituency: string;
+    role: string;
+    lang: string;
+    words: number;
+    text: string;
+    url: string;
+    [key: string]: unknown;
+  }>;
+  truncated: boolean;
+  credit: string;
+  licence: string;
+  licenceUrl: string;
+  [key: string]: unknown;
+}
+
+/** /api/v1/speeches/speech: its JSON error answers (4xx and 5xx). */
+export interface SpeechesSpeechErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/speeches/meta (body=<given>): A chamber’s speech figures, speakers, party labels and years, with the credit */
+export interface SpeechesMetaMetaAnswer {
+  body: string;
+  first: string;
+  last: string;
+  speeches: number;
+  words: number;
+  built: string;
+  speakers: Array<{
+    key: string;
+    name: string;
+    personId: string | null;
+    personUrl: string | null;
+    party: string;
+    speeches: number;
+    words: number;
+    first: string;
+    last: string;
+    [key: string]: unknown;
+  }>;
+  parties: {
+    party: string;
+    speeches: number;
+    words: number;
+    first: string;
+    last: string;
+    [key: string]: unknown;
+  }[];
+  years: {
+    year: number;
+    speeches: number;
+    words: number;
+    [key: string]: unknown;
+  }[];
+  credit: string;
+  licence: string;
+  licenceUrl: string;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/speeches/meta (): Which chambers have a speech database here */
+export interface SpeechesMetaBodiesAnswer {
+  bodies: {
+    body: string;
+    loaded: boolean;
+    [key: string]: unknown;
+  }[];
+  [key: string]: unknown;
+}
+
+/** /api/v1/speeches/meta: its JSON error answers (4xx and 5xx). */
+export interface SpeechesMetaErrorAnswer {
+  error: string;
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/qub/export (): The matches as CSV (at most 50,000 rows), streamed */
 export type QubExportCsvAnswer = unknown;
 
@@ -1544,6 +1715,7 @@ export interface V1Routes {
   };
   votes: {
     variants: {
+      list: VotesListAnswer;
       index: VotesIndexAnswer;
       division: VotesDivisionAnswer;
       shard: VotesShardAnswer;
@@ -1648,6 +1820,25 @@ export interface V1Routes {
       stats: QubRecordStatsAnswer;
     };
     error: QubRecordErrorAnswer;
+  };
+  "speeches/search": {
+    variants: {
+      results: SpeechesSearchResultsAnswer;
+    };
+    error: SpeechesSearchErrorAnswer;
+  };
+  "speeches/speech": {
+    variants: {
+      speech: SpeechesSpeechSpeechAnswer;
+    };
+    error: SpeechesSpeechErrorAnswer;
+  };
+  "speeches/meta": {
+    variants: {
+      meta: SpeechesMetaMetaAnswer;
+      bodies: SpeechesMetaBodiesAnswer;
+    };
+    error: SpeechesMetaErrorAnswer;
   };
   "qub/export": {
     variants: {

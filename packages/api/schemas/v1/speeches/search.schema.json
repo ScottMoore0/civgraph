@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:speeches:search",
+  "title": "/api/v1/speeches/search",
+  "description": "Speeches in one chamber: full-text search with speaker, party, language and year filters. The answer of /_api/speeches/search, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/speeches/search",
+    "parameters": [
+      "body",
+      "q",
+      "speaker",
+      "party",
+      "lang",
+      "from",
+      "to",
+      "sort",
+      "limit",
+      "offset"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "results",
+      "when": {},
+      "summary": "A page of matching speeches (one more than limit) with snippets, the capped total on the first page, and the credit"
+    }
+  ],
+  "anyOf": [
+    {
+      "$ref": "#/$defs/results"
+    }
+  ],
+  "$defs": {
+    "results": {
+      "description": "A page of matching speeches (one more than limit) with snippets, the capped total on the first page, and the credit",
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "speaker": {
+                "type": "string"
+              },
+              "speakerKey": {
+                "type": "string"
+              },
+              "personId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "personUrl": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "party": {
+                "type": "string"
+              },
+              "constituency": {
+                "type": "string"
+              },
+              "lang": {
+                "type": "string"
+              },
+              "words": {
+                "type": "integer"
+              },
+              "snippet": {
+                "type": "string"
+              },
+              "marks": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "url": {
+                "type": "string"
+              },
+              "sourceUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "date",
+              "title",
+              "speaker",
+              "speakerKey",
+              "personId",
+              "personUrl",
+              "party",
+              "constituency",
+              "lang",
+              "words",
+              "snippet",
+              "marks",
+              "url",
+              "sourceUrl"
+            ]
+          }
+        },
+        "count": {
+          "type": "integer"
+        },
+        "total": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "totalCapped": {
+          "type": "boolean"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "licence": {
+          "type": "string"
+        },
+        "licenceUrl": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "body",
+        "query",
+        "results",
+        "count",
+        "limit",
+        "offset",
+        "credit",
+        "licence",
+        "licenceUrl"
+      ]
+    },
+    "error": {
+      "description": "The JSON error answer (4xx, 5xx)",
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "error"
+      ]
+    }
+  }
+}

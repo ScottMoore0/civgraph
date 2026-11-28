@@ -3555,7 +3555,7 @@
       "get": {
         "operationId": "votes",
         "summary": "Parliamentary divisions and how members voted",
-        "description": "The answer of /_api/votes, which stays as an alias. Variants: index (view=index); division (division=…); shard (shard=…); person (person=…); party (party=…).",
+        "description": "The answer of /_api/votes, which stays as an alias. Variants: list (view=list); index (view=index); division (division=…); shard (shard=…); person (person=…); party (party=…).",
         "parameters": [
           {
             "name": "view",
@@ -3612,6 +3612,30 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -3621,6 +3645,100 @@
               "application/json": {
                 "schema": {
                   "anyOf": [
+                    {
+                      "title": "list (view=list)",
+                      "description": "A page of one body’s divisions, newest first, with the total and the divisions per year",
+                      "type": "object",
+                      "properties": {
+                        "body": {
+                          "type": "string"
+                        },
+                        "year": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        },
+                        "divisions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "number": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "question": {
+                                "type": "string"
+                              },
+                              "result": {
+                                "type": "string"
+                              },
+                              "ayes": {
+                                "type": "integer"
+                              },
+                              "noes": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "date",
+                              "number",
+                              "title",
+                              "question",
+                              "result",
+                              "ayes",
+                              "noes"
+                            ]
+                          }
+                        },
+                        "years": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "year": {
+                                "type": "integer"
+                              },
+                              "divisions": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "year",
+                              "divisions"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "body",
+                        "year",
+                        "offset",
+                        "limit",
+                        "total",
+                        "divisions",
+                        "years"
+                      ]
+                    },
                     {
                       "title": "index (view=index)",
                       "description": "What the votes data holds",
@@ -6757,6 +6875,787 @@
               "text/plain": {
                 "schema": {
                   "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/speeches/search": {
+      "get": {
+        "operationId": "speechesSearch",
+        "summary": "Speeches in one chamber: full-text search with speaker, party, language and year filters",
+        "description": "The answer of /_api/speeches/search, which stays as an alias. Variants: results (the default).",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "speaker",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "party",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "title": "results (the default)",
+                      "description": "A page of matching speeches (one more than limit) with snippets, the capped total on the first page, and the credit",
+                      "type": "object",
+                      "properties": {
+                        "body": {
+                          "type": "string"
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "speaker": {
+                                "type": "string"
+                              },
+                              "speakerKey": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "personUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "party": {
+                                "type": "string"
+                              },
+                              "constituency": {
+                                "type": "string"
+                              },
+                              "lang": {
+                                "type": "string"
+                              },
+                              "words": {
+                                "type": "integer"
+                              },
+                              "snippet": {
+                                "type": "string"
+                              },
+                              "marks": {
+                                "type": "array",
+                                "items": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer"
+                                  }
+                                }
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "sourceUrl": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "date",
+                              "title",
+                              "speaker",
+                              "speakerKey",
+                              "personId",
+                              "personUrl",
+                              "party",
+                              "constituency",
+                              "lang",
+                              "words",
+                              "snippet",
+                              "marks",
+                              "url",
+                              "sourceUrl"
+                            ]
+                          }
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "totalCapped": {
+                          "type": "boolean"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "offset": {
+                          "type": "integer"
+                        },
+                        "credit": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "licenceUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "body",
+                        "query",
+                        "results",
+                        "count",
+                        "limit",
+                        "offset",
+                        "credit",
+                        "licence",
+                        "licenceUrl"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "301": {
+            "description": "A renamed record: Location gives its current address under this version"
+          },
+          "304": {
+            "description": "Not modified (If-None-Match matched the ETag)"
+          },
+          "4XX": {
+            "description": "A bad or unknown request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "The data store is unavailable or failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/speeches/speech": {
+      "get": {
+        "operationId": "speechesSpeech",
+        "summary": "One speech in the context of its debate section",
+        "description": "The answer of /_api/speeches/speech, which stays as an alias. Variants: speech (id=…).",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "title": "speech (id=…)",
+                      "description": "One speech and every speech of its debate section, in order, with the credit",
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "body": {
+                          "type": "string"
+                        },
+                        "date": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "sourceUrl": {
+                          "type": "string"
+                        },
+                        "speech": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "speaker": {
+                              "type": "string"
+                            },
+                            "speakerKey": {
+                              "type": "string"
+                            },
+                            "personId": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "personUrl": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "party": {
+                              "type": "string"
+                            },
+                            "constituency": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string"
+                            },
+                            "lang": {
+                              "type": "string"
+                            },
+                            "words": {
+                              "type": "integer"
+                            },
+                            "text": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "speaker",
+                            "speakerKey",
+                            "personId",
+                            "personUrl",
+                            "party",
+                            "constituency",
+                            "role",
+                            "lang",
+                            "words",
+                            "text",
+                            "url"
+                          ]
+                        },
+                        "section": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "speaker": {
+                                "type": "string"
+                              },
+                              "speakerKey": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "personUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "party": {
+                                "type": "string"
+                              },
+                              "constituency": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "type": "string"
+                              },
+                              "lang": {
+                                "type": "string"
+                              },
+                              "words": {
+                                "type": "integer"
+                              },
+                              "text": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "speaker",
+                              "speakerKey",
+                              "personId",
+                              "personUrl",
+                              "party",
+                              "constituency",
+                              "role",
+                              "lang",
+                              "words",
+                              "text",
+                              "url"
+                            ]
+                          }
+                        },
+                        "truncated": {
+                          "type": "boolean"
+                        },
+                        "credit": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "licenceUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "body",
+                        "date",
+                        "title",
+                        "sourceUrl",
+                        "speech",
+                        "section",
+                        "truncated",
+                        "credit",
+                        "licence",
+                        "licenceUrl"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "301": {
+            "description": "A renamed record: Location gives its current address under this version"
+          },
+          "304": {
+            "description": "Not modified (If-None-Match matched the ETag)"
+          },
+          "4XX": {
+            "description": "A bad or unknown request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "The data store is unavailable or failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/speeches/meta": {
+      "get": {
+        "operationId": "speechesMeta",
+        "summary": "What a chamber’s speech search holds: figures, speakers, parties, years",
+        "description": "The answer of /_api/speeches/meta, which stays as an alias. Variants: meta (body=…); bodies (the default).",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "title": "meta (body=…)",
+                      "description": "A chamber’s speech figures, speakers, party labels and years, with the credit",
+                      "type": "object",
+                      "properties": {
+                        "body": {
+                          "type": "string"
+                        },
+                        "first": {
+                          "type": "string"
+                        },
+                        "last": {
+                          "type": "string"
+                        },
+                        "speeches": {
+                          "type": "integer"
+                        },
+                        "words": {
+                          "type": "integer"
+                        },
+                        "built": {
+                          "type": "string"
+                        },
+                        "speakers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "personId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "personUrl": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "party": {
+                                "type": "string"
+                              },
+                              "speeches": {
+                                "type": "integer"
+                              },
+                              "words": {
+                                "type": "integer"
+                              },
+                              "first": {
+                                "type": "string"
+                              },
+                              "last": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "name",
+                              "personId",
+                              "personUrl",
+                              "party",
+                              "speeches",
+                              "words",
+                              "first",
+                              "last"
+                            ]
+                          }
+                        },
+                        "parties": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "party": {
+                                "type": "string"
+                              },
+                              "speeches": {
+                                "type": "integer"
+                              },
+                              "words": {
+                                "type": "integer"
+                              },
+                              "first": {
+                                "type": "string"
+                              },
+                              "last": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "party",
+                              "speeches",
+                              "words",
+                              "first",
+                              "last"
+                            ]
+                          }
+                        },
+                        "years": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "year": {
+                                "type": "integer"
+                              },
+                              "speeches": {
+                                "type": "integer"
+                              },
+                              "words": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "year",
+                              "speeches",
+                              "words"
+                            ]
+                          }
+                        },
+                        "credit": {
+                          "type": "string"
+                        },
+                        "licence": {
+                          "type": "string"
+                        },
+                        "licenceUrl": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "body",
+                        "first",
+                        "last",
+                        "speeches",
+                        "words",
+                        "built",
+                        "speakers",
+                        "parties",
+                        "years",
+                        "credit",
+                        "licence",
+                        "licenceUrl"
+                      ]
+                    },
+                    {
+                      "title": "bodies (the default)",
+                      "description": "Which chambers have a speech database here",
+                      "type": "object",
+                      "properties": {
+                        "bodies": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "body": {
+                                "type": "string"
+                              },
+                              "loaded": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "body",
+                              "loaded"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "bodies"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "301": {
+            "description": "A renamed record: Location gives its current address under this version"
+          },
+          "304": {
+            "description": "Not modified (If-None-Match matched the ETag)"
+          },
+          "4XX": {
+            "description": "A bad or unknown request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "The data store is unavailable or failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
                 }
               }
             }

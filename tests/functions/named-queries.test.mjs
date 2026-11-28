@@ -52,6 +52,7 @@ const BUILDER_SAMPLES = {
   'proni.PRONI.searchFiltered': [[160, ["p.parent = ''"], 'p.ref ASC']],
   'proni.PRONI.ancestors': [[1], [3]],
   'qub.QUB.searchMatched': [[[], 'bm25(qub_fts, 10.0, 4.0, 3.0, 1.0, 0.0)', 'ASC'], [['q.year >= ?', 'q.year <= ?'], 'coalesce(q.year, -1)', 'DESC']],
+  'speeches.SPEECHES.byDate': [['newest'], ['oldest']],
   'qub.QUB.searchFiltered': [[['q.year >= ?'], 'q.year ASC, q.mms_id']],
   'qub.QUB.countMatched': [[[]], [['q.year <= ?']]],
   'qub.QUB.countFiltered': [[['q.year >= ?']]],
@@ -77,6 +78,16 @@ const DATABASES = {
            CREATE VIRTUAL TABLE proni_fts USING fts5(ref, title, dates, content='proni', content_rowid='rowid', prefix='2 3', tokenize='unicode61 remove_diacritics 2');
            CREATE TABLE ext (ref TEXT PRIMARY KEY, ext_start_date TEXT, ext_end_date TEXT, ext_start_year INTEGER, ext_end_year INTEGER,
              ext_circa INTEGER, ext_estimated INTEGER, ext_bound TEXT, ext_undated INTEGER, ext_display TEXT);`,
+  // The Lawmakers speech search (SPEECHES_<BODY>_DB, local only) as scripts/records/speeches/build-speeches-db.py builds it.
+  speeches: `CREATE TABLE speeches (speech_id TEXT NOT NULL, body TEXT NOT NULL, date TEXT NOT NULL, year INTEGER NOT NULL, section INTEGER,
+             ord INTEGER NOT NULL, lang TEXT NOT NULL, debate_title TEXT, speaker_name TEXT, speaker_key TEXT, person_id TEXT, ext_id TEXT,
+             party TEXT, constituency TEXT, role TEXT, n_words INTEGER, text TEXT NOT NULL, source_url TEXT, facets TEXT NOT NULL);
+           CREATE TABLE speech_speakers (speaker_key TEXT PRIMARY KEY, name TEXT NOT NULL, person_id TEXT, ext_id TEXT, party TEXT,
+             speeches INTEGER NOT NULL, words INTEGER NOT NULL, first_date TEXT, last_date TEXT);
+           CREATE TABLE speech_parties (party TEXT PRIMARY KEY, speeches INTEGER NOT NULL, words INTEGER NOT NULL, first_date TEXT, last_date TEXT);
+           CREATE TABLE speech_years (year INTEGER PRIMARY KEY, speeches INTEGER NOT NULL, words INTEGER NOT NULL, first_rowid INTEGER NOT NULL, last_rowid INTEGER NOT NULL);
+           CREATE TABLE speech_stats (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+           CREATE VIRTUAL TABLE speeches_fts USING fts5(text, facets, content='speeches', content_rowid='rowid', tokenize='unicode61 remove_diacritics 2');`,
   // The Independent QUB Catalogue (QUB_DB, local only) as scripts/records/qub/build-qub-db.py builds it.
   qub: `CREATE TABLE qub (mms_id TEXT NOT NULL, title TEXT, author TEXT, imprint TEXT, year INTEGER, date_text TEXT, format TEXT,
              language TEXT, shelf TEXT, subjects TEXT, notes TEXT, facets TEXT, scope INTEGER NOT NULL, tags TEXT, scope_reason TEXT,
@@ -112,6 +123,7 @@ const DIALECT = {
   'rowid': /\browid\b/i,
   'FTS MATCH': /\bMATCH\b/,
   'bm25()': /\bbm25\s*\(/i,
+  'snippet()': /\bsnippet\s*\(/i,
   'row values ((a, b) < (?, ?))': /\)\s*(<|>|<=|>=)\s*\(\?/,
   'INSERT OR': /\bINSERT\s+OR\b/i,
   'LIMIT/OFFSET': /\bOFFSET\b/i,
@@ -126,6 +138,7 @@ const DIALECT_USED = [
   'numbered parameters (?1)',
   'row values ((a, b) < (?, ?))',
   'rowid',
+  'snippet()',
 ];
 
 const walk = (dir, out = []) => {
@@ -218,6 +231,15 @@ test('every QUB catalogue query prepares on the QUB schema', async () => {
   try {
     db.exec(DATABASES.qub);
     await prepareAll('qub', db);
+  } finally { db.close(); }
+});
+
+test('every speech-search query prepares on the speeches schema', async () => {
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  try {
+    db.exec(DATABASES.speeches);
+    await prepareAll('speeches', db);
   } finally { db.close(); }
 });
 

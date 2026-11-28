@@ -12,10 +12,20 @@
       "person",
       "party",
       "body",
-      "term"
+      "term",
+      "year",
+      "limit",
+      "offset"
     ]
   },
   "x-civgraph-variants": [
+    {
+      "name": "list",
+      "when": {
+        "view": "list"
+      },
+      "summary": "A page of one body’s divisions, newest first, with the total and the divisions per year"
+    },
     {
       "name": "index",
       "when": {
@@ -54,6 +64,9 @@
   ],
   "anyOf": [
     {
+      "$ref": "#/$defs/list"
+    },
+    {
       "$ref": "#/$defs/index"
     },
     {
@@ -70,6 +83,99 @@
     }
   ],
   "$defs": {
+    "list": {
+      "description": "A page of one body’s divisions, newest first, with the total and the divisions per year",
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "offset": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "divisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "number": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "question": {
+                "type": "string"
+              },
+              "result": {
+                "type": "string"
+              },
+              "ayes": {
+                "type": "integer"
+              },
+              "noes": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "date",
+              "number",
+              "title",
+              "question",
+              "result",
+              "ayes",
+              "noes"
+            ]
+          }
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "year": {
+                "type": "integer"
+              },
+              "divisions": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "year",
+              "divisions"
+            ]
+          }
+        }
+      },
+      "required": [
+        "body",
+        "year",
+        "offset",
+        "limit",
+        "total",
+        "divisions",
+        "years"
+      ]
+    },
     "index": {
       "description": "What the votes data holds",
       "type": "object",
