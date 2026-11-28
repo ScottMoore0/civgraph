@@ -67,10 +67,12 @@
   --ps-shade-4: var(--proni-shade-4);
   --ps-logo-filter: none;
 }
-/* The site shell (header, footer, Support popup, theme) wraps the app; its tokens and base
-   rules load first (assets/ui/). In the dark theme the app follows the site (owner, 13 Nov 2026):
-   its surfaces, text, lines and links take the token set's dark values, so the page matches the
-   shell around it, and the navy "provided by" logo is drawn light. The footer keeps its navy. */
+/* The site's tokens and base rules load first (assets/ui/), but since 28 Nov 2026 (owner) the app
+   stands alone: no site header or footer (a "Return to the main Civgraph site" bar instead) and
+   always light (<!-- site:head theme="light" --> pins <html data-theme="light">, whatever the
+   saved or system theme). The dark values below are kept for an in-app toggle later: with one,
+   the surfaces, text, lines and links take the token set's dark values (owner, 13 Nov 2026), the
+   navy "provided by" logo is drawn light, and the footer and return bar keep their navy. */
 :root[data-theme="dark"] {
   --brand: var(--color-primary);
   --navy-dark: var(--color-primary-light);
@@ -186,6 +188,17 @@ a { color: var(--accent-dark); }
 .ps-provided__by { grid-column: 1; grid-row: 1; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); align-self: center; }
 .ps-provided__logo { grid-column: 2; grid-row: 1; height: 34px; width: auto; display: block; }
 .ps-provided__note { grid-column: 2; grid-row: 2; font-family: var(--sans); font-size: 0.7rem; color: var(--muted); text-align: right; margin-top: 1px; }
+
+/* The way back to Civgraph (owner, 28 Nov 2026): a slim bar above the title in the footer's navy,
+   with Civgraph's white mark; its text lines up with the title's. */
+.ps-return {
+  background: var(--navy); border-bottom: 3px solid var(--navy-dark);
+  padding: 0.35rem max(clamp(0.75rem, 3vw, 2rem), calc((100% - 1080px) / 2 + clamp(0.75rem, 3vw, 2rem)));
+}
+.ps-return__link { display: inline-flex; align-items: center; gap: 0.45rem; color: var(--ps-ink-10); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+.ps-return__link:hover { color: var(--ps-ink-8); text-decoration: underline; text-underline-offset: 3px; }
+.ps-return__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.ps-return__mark { display: block; width: 14px; height: 17px; }
 
 /* PRONI-style dotted divider (border-bottom: .125em dotted on the original) */
 .ps-divider { max-width: 1080px; margin: 0.35rem auto 0.9rem; height: 0; border-top: 2px dotted var(--brand); padding: 0 clamp(0.75rem, 3vw, 2rem); }

@@ -1,10 +1,26 @@
 /* Independent QUB Library Search: the QUB look ("minimal version", owner 28 Nov 2026), a light grey
    page with a dark grey search band, results on white panels, blue titles, a green line for what the
    November 2026 snapshot held, and QUB red only as the thin rule under the app title (red is an
-   error colour everywhere else on Civgraph). The site's header, footer, theme toggle and skip links
-   wrap it unchanged. Layout only, painted with the --qub-* roles of assets/ui/tokens.css (rule R9),
-   read through the --qs-* names below so the dark theme swaps them in one place. Font: Source Sans 3
-   (SIL OFL) where present, with system fallbacks (--font-qub). */
+   error colour everywhere else on Civgraph). The app stands alone (owner, 28 Nov 2026): no site
+   header or footer, a "Return to the main Civgraph site" bar above the title, the site's skip
+   links, and always light (<!-- site:head theme="light" --> pins <html data-theme="light">, whatever
+   the saved or system theme; the dark values below are kept for an in-app toggle later). Layout
+   only, painted with the --qub-* roles of assets/ui/tokens.css (rule R9), read through the --qs-*
+   names below so a dark theme swaps them in one place. Font: Source Sans 3 (--font-qub, with
+   system fallbacks), self-hosted below. */
+
+/* Source Sans 3 (Adobe, SIL Open Font License 1.1: /assets/fonts/source-sans-3-LICENSE.txt), the
+   variable font of release 3.052R cut to Latin and to weights 400-700 (all the app uses). A modified
+   font may not carry the licence's Reserved Font Name ("Source"), so the cut is named Civgraph Sans 3,
+   first in --font-qub. Characters outside the subset fall back to the next font of --font-qub. */
+@font-face {
+  font-family: 'Civgraph Sans 3';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(/assets/fonts/source-sans-3-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
   --qs-page: var(--qub-bg-1);
   --qs-band: var(--qub-bg-2);
@@ -77,6 +93,14 @@ body[data-app="qub"] { margin: 0; background: var(--qs-page); }
 .qs-icon { flex: none; vertical-align: -0.15em; }
 .qs-muted { color: var(--qs-muted); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── the way back to Civgraph (owner, 28 Nov 2026): a slim bar in the search band's dark grey,
+   with Civgraph's white mark; its text lines up with the title's ── */
+.qs-return { background: var(--qs-band); padding: var(--space-2) max(var(--space-4), calc((100% - 76rem) / 2 + var(--space-4))); }
+.qs-return__link { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--qs-on-band); font-family: var(--font-qub); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+.qs-return__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.qs-return__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: var(--radius-sm); }
+.qs-return__mark { display: block; width: 14px; height: 17px; }
 
 /* ── the app's header: title, the thin QUB-red rule, the independence statement ── */
 .qs-head { max-width: 76rem; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-3); }
