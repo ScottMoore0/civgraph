@@ -208,7 +208,11 @@ export function siteNumber(value, options) {
 export function siteDate(date, options) {
   // As toLocaleDateString: an invalid date reads "Invalid Date" (Intl would throw).
   if (Number.isNaN(Number(date))) return 'Invalid Date';
-  return new Intl.DateTimeFormat(siteLocale(), options).format(date);
+  const format = new Intl.DateTimeFormat(siteLocale(), options);
+  // Every short month has three letters (owner, 28 Nov 2026): British English Intl writes
+  // September "Sept", where the site's dates elsewhere (date-format.mjs) say "Sep".
+  if (options?.month !== 'short') return format.format(date);
+  return format.formatToParts(date).map((part) => (part.type === 'month' && part.value === 'Sept' ? 'Sep' : part.value)).join('');
 }
 
 /** "1,234" (the site's grouping), or '' for null, '' and anything not a finite number. */

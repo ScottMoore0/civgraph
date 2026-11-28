@@ -1,5 +1,5 @@
-// Facts about people, parties and offices: the Elliott & Flackes (1999) directory extraction and
-// the Wikidata links for non-candidate persons.
+// Facts about people, parties and offices: the Elliott & Flackes (1999) directory extraction,
+// the Wikidata links for non-candidate persons and the references of Wikidata's life dates.
 import { definePlugin } from '@civgraph/intake/plugins.mjs';
 
 export default definePlugin({
@@ -19,6 +19,13 @@ export default definePlugin({
     'elliott-flackes': {
       title: 'Load the offices, tenures, party events and affiliations (data/offices, data/elections/persons, data/elections/parties)',
       argv: ['python', 'scripts/ingest/facts/import_elliott_flackes_facts.py', '--facts', '{input:facts}', '--unmapped', '{input:unmapped}', '--write'],
+    },
+    // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
+    // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.
+    'life-references': {
+      title: 'Fetch the references of the Wikidata birth and death dates (data/facts/wikidata-life-references.json)',
+      argv: ['node', 'scripts/ingest/facts/fetch-wikidata-life-references.mjs'],
+      network: true,
     },
     'noncandidate-wikidata': {
       title: 'Attach Wikidata and UK Parliament ids to the non-candidate persons',

@@ -7,6 +7,7 @@ import { escapeHtml } from '../pkg/core/src/html.js';
 import { foldSearchText, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
+import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
 import { SITE } from '../pkg/config/src/config.js';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
@@ -4010,11 +4011,8 @@ function renderRelatedPanel(type, item) {
     : '')
     // Where the dates of birth and death come from, whether or not the person has an official
     // record: a reference work's date (Boylan, Elliott & Flackes) is cited with its second sources.
-    + (item['bornSource'] || item['diedSource']
-      ? `<p class="browse-supporting-note">${escapeHtml(item['bornSource'] && item['diedSource'] && item['bornSource'] !== item['diedSource']
-        ? `Born: ${item['bornSource']}. Died: ${item['diedSource']}`
-        : `${item['bornSource'] && item['diedSource'] ? 'Born and died' : item['bornSource'] ? 'Born' : 'Died'}: ${item['bornSource'] || item['diedSource']}`)}.</p>`
-      : '');
+    // "Date of birth: Dictionary of Irish Biography (via Wikidata)." (core's life-dates module).
+    + lifeDateNotes(item).map((note) => `<p class="browse-supporting-note">${lifeNoteHtml(note)}</p>`).join('');
   }
   if (type === 'register-interests') return renderRegisterInterestRelated(item);
   if (type === 'maps') return renderMapVariants(item);
