@@ -119,3 +119,16 @@ test('the records build writes the search index and the lists from the cards', (
   assert.equal(person?.detail, 'Sinn Féin');
   assert.ok(Number(person?.boost) > 0);
 });
+
+test('the whole-list answers go through the gate and keep their edge copy (Browse review G4)', async () => {
+  const { heavyAnswer } = await import('../../packages/api/src/handlers/elections/index.js');
+  const { HEAVY_ANSWER } = await import('../../packages/api/src/handlers/_records.js');
+  const at = (/** @type {string} */ q) => heavyAnswer(new URL(`https://civgraph.net/_api/elections?${q}`));
+  assert.equal(at('view=list'), true);
+  assert.equal(at('view=list&limit=50'), false);
+  assert.equal(at('view=manifest'), true);
+  assert.equal(at('view=area-index'), true);
+  assert.equal(at('view=record&slug=x'), false);
+  assert.equal(at('key=dail-eireann__2024-11-29'), false);
+  assert.deepEqual({ ...HEAVY_ANSWER }, { edgeTtl: 30 * 86400, gate: true });
+});

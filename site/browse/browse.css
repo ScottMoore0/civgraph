@@ -1173,6 +1173,9 @@ a:hover {
 }
 
 .browse-graph-group__property {
+  /* A heading (h3) since 28 Nov 2026, so the facts panel has an outline; it keeps its look. */
+  margin: 0;
+  font-family: inherit;
   padding: .55rem .7rem;
   background: var(--browse-bg-1);
   color: var(--color-text-muted);
