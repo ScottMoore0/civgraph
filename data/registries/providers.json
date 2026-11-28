@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The bodies and people the map catalogue credits, as the catalogue's provider filter and rows name them (w19-catalogue-ui, 19 Nov 2026): one entry for each provider string in data/catalogue/catalogue.json, with its full name (the filter's list) and short name (a row's credit line, the filter's summary). A spelling of the same body is an alias of its entry (LPS and Land & Property Services; DfI Roads and Department for Infrastructure - Roads); distinct bodies are never merged, even where data/database/providers.json leaves a question open (OSNI and Land & Property Services (OSNI); the Database of British and Irish Hills and Hill Bagging; Copernicus and its products). `body` is the entry's id in data/database/providers.json, the attribution registry, where it has one. tests/unit/registries-providers.test.mjs holds every catalogue provider to an entry. Schema: packages/registries/schemas/providers.schema.json; views: packages/registries/src/providers.mjs.",
+ "description": "The bodies and people the map catalogue credits, as the catalogue's provider filter and rows name them (w19-catalogue-ui, 19 Nov 2026): one entry for each provider string in data/catalogue/catalogue.json, with its full name (the filter's list) and short name (a row's credit line, the filter's summary). A spelling of the same body is an alias of its entry (LPS and Land & Property Services; DfI Roads and Department for Infrastructure - Roads); distinct bodies are never merged, even where data/database/providers.json leaves a question open (OSNI and Land & Property Services (OSNI); the Database of British and Irish Hills and Hill Bagging; Copernicus and its products). `body` is the entry's id in data/database/providers.json, the attribution registry, where it has one. `jurisdiction` (NI or IE) puts a chip beside the entry in the filter's list: a body of Northern Ireland or of the Republic of Ireland, as the attribution registry has it; bodies of the island, the United Kingdom or further afield, community projects and people have none (owner, 28 Nov 2026). `filterName` is the name the list shows beside that chip, where the full name says the jurisdiction again (Ordnance Survey, for the Ordnance Survey of Northern Ireland). tests/unit/registries-providers.test.mjs holds every catalogue provider to an entry. Schema: packages/registries/schemas/providers.schema.json; views: packages/registries/src/providers.mjs.",
  "providers": [
   {
    "id": "bgs",
@@ -14,14 +14,17 @@
    "name": "Boundary Commission for Northern Ireland",
    "full": "Boundary Commission for Northern Ireland",
    "short": "BCNI",
-   "body": "bc-ni"
+   "body": "bc-ni",
+   "jurisdiction": "NI",
+   "filterName": "Boundary Commission"
   },
   {
    "id": "cso",
    "name": "CSO",
    "full": "Central Statistics Office",
    "short": "CSO",
-   "body": "cso"
+   "body": "cso",
+   "jurisdiction": "IE"
   },
   {
    "id": "copernicus",
@@ -49,14 +52,16 @@
    "name": "Cork City Council",
    "full": "Cork City Council",
    "short": "Cork City Council",
-   "body": "cork-city"
+   "body": "cork-city",
+   "jurisdiction": "IE"
   },
   {
    "id": "daera",
    "name": "DAERA",
    "full": "Department of Agriculture, Environment and Rural Affairs",
    "short": "DAERA",
-   "body": "daera"
+   "body": "daera",
+   "jurisdiction": "NI"
   },
   {
    "id": "dobih",
@@ -70,21 +75,24 @@
    "name": "Department for Communities",
    "full": "Department for Communities",
    "short": "DfC",
-   "body": "dfc"
+   "body": "dfc",
+   "jurisdiction": "NI"
   },
   {
    "id": "dfc-hed",
    "name": "Department for Communities - Historic Environment Division",
-   "full": "Department for Communities, Historic Environment Division",
+   "full": "Historic Environment Division",
    "short": "HED",
-   "body": "dfc-hed"
+   "body": "dfc-hed",
+   "jurisdiction": "NI"
   },
   {
    "id": "dfi-rivers",
    "name": "Department for Infrastructure - Rivers",
    "full": "Department for Infrastructure, Rivers",
    "short": "DfI Rivers",
-   "body": "dfi-rivers"
+   "body": "dfi-rivers",
+   "jurisdiction": "NI"
   },
   {
    "id": "dfi-roads",
@@ -94,56 +102,65 @@
    "body": "dfi-roads",
    "aliases": [
     "DfI Roads"
-   ]
+   ],
+   "jurisdiction": "NI"
   },
   {
    "id": "dfi-walking",
    "name": "Department for Infrastructure - Walking and Cycling Branch",
    "full": "Department for Infrastructure, Walking and Cycling Branch",
    "short": "DfI Walking and Cycling",
-   "body": "dfi-walking"
+   "body": "dfi-walking",
+   "jurisdiction": "NI"
   },
   {
    "id": "dfe-minerals",
    "name": "Department for the Economy - Minerals and Petroleum Branch",
    "full": "Department for the Economy, Minerals and Petroleum Branch",
    "short": "DfE Minerals and Petroleum",
-   "body": "dfe-minerals"
+   "body": "dfe-minerals",
+   "jurisdiction": "NI"
   },
   {
    "id": "doh-ni",
    "name": "Department of Health (NI)",
    "full": "Department of Health (Northern Ireland)",
    "short": "DoH NI",
-   "body": "doh-ni"
+   "body": "doh-ni",
+   "jurisdiction": "NI",
+   "filterName": "Department of Health"
   },
   {
    "id": "dhlgh",
    "name": "Department of Housing, Local Government and Heritage",
    "full": "Department of Housing, Local Government and Heritage",
    "short": "DHLGH",
-   "body": "dhlgh"
+   "body": "dhlgh",
+   "jurisdiction": "IE"
   },
   {
    "id": "dublin-city",
    "name": "Dublin City Council",
    "full": "Dublin City Council",
    "short": "Dublin City Council",
-   "body": "dublin-city"
+   "body": "dublin-city",
+   "jurisdiction": "IE"
   },
   {
    "id": "dlr",
    "name": "Dún Laoghaire-Rathdown County Council",
    "full": "Dún Laoghaire-Rathdown County Council",
    "short": "DLR",
-   "body": "dlr"
+   "body": "dlr",
+   "jurisdiction": "IE"
   },
   {
    "id": "epa-ie",
    "name": "EPA",
    "full": "Environmental Protection Agency",
    "short": "EPA",
-   "body": "epa-ie"
+   "body": "epa-ie",
+   "jurisdiction": "IE"
   },
   {
    "id": "esa",
@@ -164,14 +181,17 @@
    "name": "Electoral Office for Northern Ireland",
    "full": "Electoral Office for Northern Ireland",
    "short": "EONI",
-   "body": "eoni"
+   "body": "eoni",
+   "jurisdiction": "NI",
+   "filterName": "Electoral Office"
   },
   {
    "id": "fingal",
    "name": "Fingal County Council",
    "full": "Fingal County Council",
    "short": "Fingal",
-   "body": "fingal"
+   "body": "fingal",
+   "jurisdiction": "IE"
   },
   {
    "id": "fugro-bks",
@@ -184,14 +204,17 @@
    "name": "GSNI",
    "full": "Geological Survey of Northern Ireland",
    "short": "GSNI",
-   "body": "gsni"
+   "body": "gsni",
+   "jurisdiction": "NI",
+   "filterName": "Geological Survey"
   },
   {
    "id": "gsi",
    "name": "Geological Survey Ireland",
    "full": "Geological Survey Ireland",
    "short": "GSI",
-   "body": "gsi"
+   "body": "gsi",
+   "jurisdiction": "IE"
   },
   {
    "id": "global-watersheds",
@@ -219,7 +242,9 @@
    "name": "Interim Boundary Commission for Northern Ireland",
    "full": "Interim Boundary Commission for Northern Ireland",
    "short": "Interim Boundary Commission",
-   "body": "ibc-ni-1967"
+   "body": "ibc-ni-1967",
+   "jurisdiction": "NI",
+   "filterName": "Interim Boundary Commission"
   },
   {
    "id": "lps",
@@ -229,125 +254,146 @@
    "body": "lps",
    "aliases": [
     "LPS"
-   ]
+   ],
+   "jurisdiction": "NI"
   },
   {
    "id": "lps-osni",
    "name": "Land & Property Services (OSNI)",
    "full": "Land & Property Services (OSNI)",
    "short": "LPS (OSNI)",
-   "body": "lps-osni"
+   "body": "lps-osni",
+   "jurisdiction": "NI"
   },
   {
    "id": "lgbc-ni",
    "name": "Local Government Boundary Commission for Northern Ireland",
    "full": "Local Government Boundary Commission for Northern Ireland",
    "short": "LGBC NI",
-   "body": "lgbc-ni"
+   "body": "lgbc-ni",
+   "jurisdiction": "NI",
+   "filterName": "Local Government Boundary Commission"
   },
   {
    "id": "mid-ulster",
    "name": "Mid Ulster District Council",
    "full": "Mid Ulster District Council",
    "short": "Mid Ulster Council",
-   "body": "mid-ulster"
+   "body": "mid-ulster",
+   "jurisdiction": "NI"
   },
   {
    "id": "monaghan",
    "name": "Monaghan County Council",
    "full": "Monaghan County Council",
    "short": "Monaghan County Council",
-   "body": "monaghan"
+   "body": "monaghan",
+   "jurisdiction": "IE"
   },
   {
    "id": "roscommon",
    "name": "Roscommon County Council",
    "full": "Roscommon County Council",
    "short": "Roscommon County Council",
-   "body": "roscommon"
+   "body": "roscommon",
+   "jurisdiction": "IE"
   },
   {
    "id": "wicklow",
    "name": "Wicklow County Council",
    "full": "Wicklow County Council",
    "short": "Wicklow County Council",
-   "body": "wicklow"
+   "body": "wicklow",
+   "jurisdiction": "IE"
   },
   {
    "id": "westmeath",
    "name": "Westmeath County Council",
    "full": "Westmeath County Council",
    "short": "Westmeath County Council",
-   "body": "westmeath"
+   "body": "westmeath",
+   "jurisdiction": "IE"
   },
   {
    "id": "galway-city",
    "name": "Galway City Council",
    "full": "Galway City Council",
    "short": "Galway City Council",
-   "body": "galway-city"
+   "body": "galway-city",
+   "jurisdiction": "IE"
   },
   {
    "id": "galway-county",
    "name": "Galway County Council",
    "full": "Galway County Council",
    "short": "Galway County Council",
-   "body": "galway-county"
+   "body": "galway-county",
+   "jurisdiction": "IE"
   },
   {
    "id": "nta",
    "name": "National Transport Authority",
    "full": "National Transport Authority",
    "short": "National Transport Authority",
-   "body": "nta"
+   "body": "nta",
+   "jurisdiction": "IE"
   },
   {
    "id": "heritage-council",
    "name": "Heritage Council",
    "full": "Heritage Council",
    "short": "Heritage Council",
-   "body": "heritage-council"
+   "body": "heritage-council",
+   "jurisdiction": "IE"
   },
   {
    "id": "nms",
    "name": "National Monuments Service",
    "full": "National Monuments Service",
    "short": "National Monuments Service",
-   "body": "nms"
+   "body": "nms",
+   "jurisdiction": "IE"
   },
   {
    "id": "niea",
    "name": "NIEA",
    "full": "Northern Ireland Environment Agency",
    "short": "NIEA",
-   "body": "niea"
+   "body": "niea",
+   "jurisdiction": "NI",
+   "filterName": "Environment Agency"
   },
   {
    "id": "nisra",
    "name": "NISRA",
    "full": "Northern Ireland Statistics and Research Agency",
    "short": "NISRA",
-   "body": "nisra"
+   "body": "nisra",
+   "jurisdiction": "NI",
+   "filterName": "Statistics and Research Agency"
   },
   {
    "id": "niah",
    "name": "National Inventory of Architectural Heritage (NIAH)",
    "full": "National Inventory of Architectural Heritage",
    "short": "NIAH",
-   "body": "niah"
+   "body": "niah",
+   "jurisdiction": "IE"
   },
   {
    "id": "npws",
    "name": "National Parks & Wildlife Service (NPWS)",
    "full": "National Parks & Wildlife Service",
    "short": "NPWS",
-   "body": "npws"
+   "body": "npws",
+   "jurisdiction": "IE"
   },
   {
    "id": "newry-mourne-down",
    "name": "Newry, Mourne and Down District Council",
    "full": "Newry, Mourne and Down District Council",
-   "short": "Newry, Mourne and Down Council"
+   "short": "Newry, Mourne and Down Council",
+   "jurisdiction": "NI"
   },
   {
    "id": "nio",
@@ -368,14 +414,17 @@
    "name": "OSNI",
    "full": "Ordnance Survey of Northern Ireland",
    "short": "OSNI",
-   "body": "osni"
+   "body": "osni",
+   "jurisdiction": "NI",
+   "filterName": "Ordnance Survey"
   },
   {
    "id": "opw",
    "name": "Office of Public Works",
    "full": "Office of Public Works",
    "short": "OPW",
-   "body": "opw"
+   "body": "opw",
+   "jurisdiction": "IE"
   },
   {
    "id": "opentopography",
@@ -417,7 +466,9 @@
    "name": "Police Service of Northern Ireland",
    "full": "Police Service of Northern Ireland",
    "short": "PSNI",
-   "body": "psni"
+   "body": "psni",
+   "jurisdiction": "NI",
+   "filterName": "Police Service"
   },
   {
    "id": "scott-moore",
@@ -431,42 +482,48 @@
    "name": "South Dublin County Council",
    "full": "South Dublin County Council",
    "short": "South Dublin County Council",
-   "body": "south-dublin"
+   "body": "south-dublin",
+   "jurisdiction": "IE"
   },
   {
    "id": "tailte",
    "name": "Tailte Éireann",
    "full": "Tailte Éireann",
    "short": "TÉ",
-   "body": "tailte"
+   "body": "tailte",
+   "jurisdiction": "IE"
   },
   {
    "id": "tellus",
    "name": "Tellus",
    "full": "Tellus",
    "short": "Tellus",
-   "body": "tellus"
+   "body": "tellus",
+   "jurisdiction": "NI"
   },
   {
    "id": "translink",
    "name": "Translink",
    "full": "Translink",
    "short": "Translink",
-   "body": "translink"
+   "body": "translink",
+   "jurisdiction": "NI"
   },
   {
    "id": "tii",
    "name": "Transport Infrastructure Ireland",
    "full": "Transport Infrastructure Ireland",
    "short": "TII",
-   "body": "tii"
+   "body": "tii",
+   "jurisdiction": "IE"
   },
   {
    "id": "tcd",
    "name": "Trinity College Dublin",
    "full": "Trinity College Dublin",
    "short": "TCD",
-   "body": "tcd"
+   "body": "tcd",
+   "jurisdiction": "IE"
   },
   {
    "id": "ulster-wildlife",

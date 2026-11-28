@@ -129,7 +129,12 @@ export function rowCitation(s, url, accessed) {
   return `${who}. ${s.name}${years && !s.name.includes(years) ? ` (${years})` : ''} [map series]. Civgraph, ${url} (accessed ${accessed}).`;
 }
 
-/** A provider of the catalogue (the providers registry's browser slice): id, full name, short name, the strings it stands for. @typedef {[string, string, string, string[]]} ProviderEntry */
+/** A provider of the catalogue (the providers registry's browser slice): id, full name, short name,
+ * the strings it stands for, then, for some, its jurisdiction ('NI' or 'IE') and the name the
+ * filter lists beside it ('' for none).
+ * @typedef {[string, string, string, string[]] | [string, string, string, string[], string, string]} ProviderEntry */
+/** A body's jurisdiction, as the filter's chip gives it: Northern Ireland, the Republic of Ireland, or neither. @typedef {'NI' | 'IE' | ''} ProviderJurisdiction */
+/** One provider as the catalogue reads it: `listed` is the name the filter shows beside its chip. @typedef {{ id: string, full: string, short: string, jurisdiction: ProviderJurisdiction, listed: string }} ProviderInfo */
 
 /**
  * The provider registry as lookups: a provider string's entry id, and an id's entry.
@@ -138,10 +143,10 @@ export function rowCitation(s, url, accessed) {
 export function providerIndex(entries) {
   /** @type {Map<string, string>} */
   const idOf = new Map();
-  /** @type {Map<string, { id: string, full: string, short: string }>} */
+  /** @type {Map<string, ProviderInfo>} */
   const byId = new Map();
-  for (const [id, full, short, names] of entries) {
-    byId.set(id, { id, full, short });
+  for (const [id, full, short, names, jurisdiction = '', filterName = ''] of entries) {
+    byId.set(id, { id, full, short, jurisdiction: jurisdiction === 'NI' || jurisdiction === 'IE' ? jurisdiction : '', listed: filterName || full });
     for (const n of names) idOf.set(n, id);
   }
   return { idOf, byId };

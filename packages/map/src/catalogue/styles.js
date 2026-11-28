@@ -9,32 +9,7 @@
  * with it while the map is on; each shelf has its own icon colour; amber marks maps still to be
  * added. Jurisdictions are deliberately colourless.
  */
-/** The folded filters, shared by two width rules below. */
-const FOLD = `
-  .cn-filters-toggle { display: inline-flex; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .cn-toolbar:not([data-open]) .cn-filters { display: none; }
-  .cn-frow > .cn-label { min-width: 0; width: 100%; }
-  .cn-toolbar { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 10px; }
-  .cn-toolbar > :not(.cn-filters-toggle, .cn-tally) { grid-column: 1 / -1; }
-  .cn-toolbar:not([data-open]) { margin: 2px 0 6px; padding: 0 2px; border: 0; background: none; }
-  .cn-toolbar:not([data-open]) .cn-key { display: none; }
-  .cn-tally { display: block; }
-  .cn-view:has([data-cn-tally]) .cn-summary--count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .cn-keyfoot.cn-keyfoot { display: flex; }
-  .cn-view:has(.cn-toolbar[data-open]) .cn-keyfoot.cn-keyfoot { display: none; }`;
-
 export const CATALOGUE_CSS = `
-/* The Filters button beside the search bar (outside .cn, so on the site's own tokens). */
-.cn-filters-button { display: inline-flex; align-items: center; gap: 5px; flex: none; align-self: center; min-height: 36px; padding: 4px 10px;
-  border: 1px solid var(--color-border, rgba(127,127,127,.4)); border-radius: 10px; background: var(--color-surface, #fff); color: var(--color-text, inherit);
-  font: 600 13px/1 var(--font-sans, system-ui, sans-serif); cursor: pointer; }
-.cn-filters-button[hidden] { display: none; }
-.cn-filters-button[aria-expanded="true"] { border-color: var(--color-primary, #0f766e); }
-.cn-filters-button svg { width: 16px; height: 16px; }
-/* On a phone the button is its icon (and badge) only; the label stays for screen readers. */
-@media (max-width: 520px) { .cn-filters-button { padding: 4px 8px; } .cn-filters-button .cn-filters-button__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-.cn-filters-button .cn-badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--color-primary, #0f766e); color: #fff; font-size: 11px; }
-
 .cn { --cn-surface: var(--color-surface, #fff); --cn-raised: var(--color-surface-elevated, #f7fafc);
   --cn-text: var(--color-text, #1a202c); --cn-muted: var(--color-text-muted, #5f6b7a); --cn-line: var(--color-border, #e2e8f0);
   --cn-hover: color-mix(in srgb, var(--cn-text) 7%, transparent); --cn-press: color-mix(in srgb, var(--cn-text) 12%, transparent);
@@ -67,44 +42,48 @@ export const CATALOGUE_CSS = `
 .cn-tabs .cn-tab { flex: 1 1 auto; white-space: nowrap; justify-content: center; }
 .cn-tab .cn-tab__count { font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
 @container (max-width: 430px) { .cn-tab .cn-tab__count { display: none; } }
+/* The filter button, right of Elections (owner, 28 Nov 2026): square, a tab's look; a ring while the
+   box is open and a count of the filters set, so filters hidden with the box are not forgotten. */
+.cn-tabs .cn-filter-btn { position: relative; flex: 0 0 auto; width: 40px; padding: 6px; }
+.cn-tabs .cn-filter-btn .cn-icon { width: 18px; height: 18px; }
+.cn-tabs .cn-filter-btn[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--cn-link); }
+.cn-filter-btn__count { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  display: inline-grid; place-items: center; background: var(--cn-link); color: var(--cn-surface); font-size: 10.5px; font-weight: 800; line-height: 1;
+  box-shadow: 0 0 0 2px var(--cn-raised); font-variant-numeric: tabular-nums; }
 /* A phone: all five sections on one row, icon over the section's name. A pane too narrow even for that
    scrolls the row sideways rather than squeeze a label. */
 @container (max-width: 520px) {
   .cn-tabs.catalogue-flat__sections { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 3px; margin: 4px 0; padding: 3px; }
   .cn-tabs.catalogue-flat__sections::-webkit-scrollbar { display: none; }
   .cn-tabs .cn-tab.catalogue-flat__section-tab { flex: 1 0 auto; flex-direction: column; gap: 3px; min-height: 42px; padding: 4px 3px; font-size: 11px; }
+  /* The row scrolls sideways when it must: the filter button stays at its right end, in view. */
+  .cn-tabs .cn-filter-btn { position: sticky; right: 0; z-index: 1; width: 36px; min-height: 42px; }
+  /* The scrolling row would clip a count above the button: it sits inside it instead. */
+  .cn-filter-btn__count { top: 2px; right: 2px; }
 }
 
-/* Filters */
-.cn-toolbar { display: grid; gap: 8px; margin: 4px 0 10px; padding: 10px 12px; border: 1px solid var(--cn-line); border-radius: 12px; background: var(--cn-raised); }
+/* Filters: a box under the tabs, shown by the filter button and then held there while the list
+   scrolls (owner, 28 Nov 2026). The shelf headings stick below it (--cn-filters-h, measured). */
+.cn-toolbar { position: sticky; top: calc(var(--cn-sticky) + var(--cn-tabs-h, 52px)); z-index: 5; display: grid; gap: 8px; margin: 4px 0 10px; padding: 10px 12px;
+  border: 1px solid var(--cn-line); border-radius: 12px; background: var(--cn-raised); box-shadow: 0 -6px 0 var(--cn-surface), 0 6px 12px -10px color-mix(in srgb, var(--cn-text) 45%, transparent); }
 .cn-filters { display: grid; gap: 9px; }
 .cn-frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
 .cn-fgroup { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.cn-frow > .cn-label { min-width: 52px; }
 .cn-fgroup > .cn-label { margin-right: 2px; }
+.cn-filters .cn-prov > .cn-label, .cn-years > .cn-label { min-width: 66px; }
 .cn-fchip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 11px; border-radius: 999px; border: 1px solid var(--cn-line);
   background: var(--cn-surface); cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; }
 .cn-fchip:hover { background: var(--cn-hover); }
 .cn-fchip[aria-pressed="true"] { background: var(--cn-grad); border-color: transparent; color: #fff; }
 .cn-fchip[aria-pressed="true"] .cn-count { color: rgba(255,255,255,.85); }
-.cn-filters-toggle { display: none; align-items: center; gap: 6px; justify-self: start; min-height: 30px; padding: 3px 12px; border-radius: 999px;
-  border: 1px solid var(--cn-line); background: var(--cn-surface); cursor: pointer; font-weight: 600; }
-.cn-filters-toggle .cn-badge { background: var(--cn-grad); color: #fff; }
-/* Folded, the filters are a button with the count beside it; the key to the chip dots moves to the
-   foot of the list. Only a really narrow pane, or any pane on a touch screen up to 560px wide,
-   folds: on a desktop the filters stay in view at 400-560px. */
-.cn-tally { display: none; color: var(--cn-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.cn-keyfoot.cn-keyfoot { display: none; margin: 4px 6px 0; }
-@container (max-width: 380px) { ${FOLD} }
-@media (pointer: coarse) { @container (max-width: 560px) { ${FOLD} } }
+/* Where: each button's small map in a square beside its name (scope-icons.js), in currentColor. */
+.cn-fchip--scope { padding-left: 7px; gap: 5px; }
+.cn-scope-icon { width: 18px; height: 18px; flex: none; }
 
-/* Years: two handles on one track */
-.cn-years { display: grid; gap: 2px; }
-.cn-years__head { display: flex; align-items: baseline; gap: 10px; }
-.cn-years__out { font-weight: 600; font-variant-numeric: tabular-nums; }
-.cn-years__head .cn-link { margin-left: auto; font-size: 12px; }
-.cn-years__row { display: flex; align-items: center; gap: 10px; }
-.cn-years__row .cn-range { flex: 1 1 auto; min-width: 90px; }
+/* Years: the label, then the two handles on one track and the two year boxes on its right. */
+.cn-years { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.cn-years .cn-range { flex: 1 1 140px; min-width: 110px; }
+.cn-years__reset { font-size: 12px; }
 .cn-range { position: relative; height: 22px; }
 .cn-years__boxes { display: flex; align-items: center; gap: 6px; color: var(--cn-muted); }
 .cn-years__box { box-sizing: content-box; width: 5ch; min-height: 24px; padding: 2px 10px; border: 1px solid var(--border-input, var(--cn-line)); border-radius: 8px;
@@ -125,13 +104,18 @@ export const CATALOGUE_CSS = `
 .cn-range input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cn-focus) 45%, transparent); }
 
 .cn-summary { margin: 0 4px 6px; color: var(--cn-muted); font-size: 13px; }
+/* The section's count with the key to the chip dots beside it (owner, 28 Nov 2026). */
+.cn-summary-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 4px 6px; }
+.cn-summary-row > .cn-summary { margin: 0; flex: 0 1 auto; }
+.cn-summary-row > .cn-key { flex: 0 0 auto; gap: 4px 10px; margin: 0; }
+.cn-summary__filtered { color: var(--cn-text); font-weight: 600; }
 
 /* Shelves and subjects */
-.cn-shelf { margin: 0 0 8px; scroll-margin-top: calc(var(--cn-sticky) + 52px); }
+.cn-shelf { margin: 0 0 8px; scroll-margin-top: calc(var(--cn-sticky) + 52px + var(--cn-filters-h, 0px)); }
 /* An open shelf's heading stays in view below the section tabs until its section scrolls past: a
    sticky element is held inside its parent, so it lets go at the end of its own shelf. Its shadow
    only closes the hairline above it: a taller one painted over the count line above the first shelf. */
-.cn-shelf__head { margin: 0; position: sticky; top: calc(var(--cn-sticky) + var(--cn-tabs-h, 52px)); z-index: 4; background: var(--cn-surface);
+.cn-shelf__head { margin: 0; position: sticky; top: calc(var(--cn-sticky) + var(--cn-tabs-h, 52px) + var(--cn-filters-h, 0px)); z-index: 4; background: var(--cn-surface);
   box-shadow: 0 -3px 0 var(--cn-surface); }
 .cn-shelf__toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 6px; border: 0; border-bottom: 2px solid var(--shelf, var(--cn-line));
   background: none; cursor: pointer; text-align: left; font-family: var(--font-display, inherit); font-size: 16px; font-weight: 800; }
@@ -143,7 +127,7 @@ export const CATALOGUE_CSS = `
 .cn-shelf__chev { transition: transform .15s ease; color: var(--cn-muted); }
 .cn-shelf__toggle[aria-expanded="false"] .cn-shelf__chev { transform: rotate(-90deg); }
 .cn-shelf__blurb { margin: 6px 6px 2px; color: var(--cn-muted); font-size: 13px; }
-.cn-subject { scroll-margin-top: calc(var(--cn-sticky) + 62px); }
+.cn-subject { scroll-margin-top: calc(var(--cn-sticky) + 62px + var(--cn-filters-h, 0px)); }
 .cn-subject__head { display: flex; align-items: baseline; gap: 8px; margin: 12px 6px 4px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--cn-muted); }
 .cn-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--cn-line); border-radius: 10px; overflow: hidden; background: var(--cn-surface); }
 
@@ -229,9 +213,9 @@ export const CATALOGUE_CSS = `
 .cn-erow__about { grid-column: 1 / -1; margin: 2px 0 2px; font-size: 13px; }
 .cn-erow__about > summary { cursor: pointer; color: var(--cn-link); font-size: 12.5px; width: max-content; }
 .cn-erow__about[open] > summary { margin-bottom: 6px; }
-.cn-key, .cn-keyfoot { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 0; font-size: 12px; color: var(--cn-muted); }
+.cn-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 0 0; font-size: 12px; color: var(--cn-muted); }
 .cn-key__item { display: inline-flex; align-items: center; gap: 6px; }
-.cn-key .cn-chip__dot--todo, .cn-keyfoot .cn-chip__dot--todo { color: var(--cn-amber-ink); }
+.cn-key .cn-chip__dot--todo { color: var(--cn-amber-ink); }
 .cn-chip--todo:hover { background: var(--cn-amber-bg); border-color: transparent; }
 .cn-chip--todo-toggle { color: var(--cn-amber-ink); border-style: dashed; border-color: color-mix(in srgb, var(--cn-amber-ink) 55%, transparent); background: none; }
 .cn-chip--todo-toggle:hover { background: var(--cn-amber-bg); border-color: var(--cn-amber-ink); }
@@ -299,19 +283,35 @@ export const CATALOGUE_CSS = `
 .cn-btn--primary { background: var(--cn-grad); border-color: transparent; color: #fff; }
 .cn-btn--primary:hover { filter: brightness(1.06); background: var(--cn-grad); }
 /* The Provider filter: a disclosure holding the section's providers as checkboxes with counts. */
-.cn-prov { flex-wrap: nowrap; align-items: flex-start; }
-.cn-prov__box { position: relative; min-width: 0; flex: 1; }
-.cn-prov__summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; }
-.cn-prov__summary::-webkit-details-marker { display: none; }
+/* Provider: the label, the button, and the list beside the button, not under it (owner, 28 Nov 2026). */
+.cn-frow--prov { display: block; }
+.cn-prov { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 8px; width: 100%; }
+.cn-prov > .cn-label { padding-top: 7px; }
+.cn-prov__summary { cursor: pointer; display: inline-flex; align-items: center; gap: 4px; flex: 0 1 auto; max-width: 11em; }
 .cn-prov__summary > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-.cn-prov__box[open] .cn-prov__chev { transform: rotate(180deg); }
-.cn-prov__panel { margin-top: 6px; padding: 6px; border: 1px solid var(--cn-line); border-radius: 10px; background: var(--cn-surface); display: grid; gap: 4px; }
-.cn-prov__list { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; display: grid; gap: 1px; }
+.cn-prov__summary .cn-prov__chev { transform: rotate(-90deg); transition: transform .15s ease; }
+.cn-prov__summary[aria-expanded="true"] .cn-prov__chev { transform: rotate(90deg); }
+.cn-prov__panel { flex: 1 1 0; min-width: 10em; max-width: 380px; padding: 6px; border: 1px solid var(--cn-line); border-radius: 10px; background: var(--cn-surface); display: grid; gap: 4px; }
+.cn-prov__order { display: flex; align-items: center; gap: 4px; padding: 0 2px 5px; border-bottom: 1px solid var(--cn-line); }
+.cn-seg { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 26px; padding: 2px 9px; border: 1px solid var(--cn-line); border-radius: 7px;
+  background: none; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--cn-muted); }
+.cn-seg:hover { background: var(--cn-hover); }
+.cn-seg[aria-pressed="true"] { color: var(--cn-text); border-color: var(--cn-link); background: color-mix(in srgb, var(--cn-link) 12%, transparent); }
+.cn-seg--dir { margin-left: auto; padding: 2px 6px; color: var(--cn-text); }
+.cn-seg--dir .cn-prov__dir { width: 15px; height: 15px; transition: transform .15s ease; }
+.cn-seg--dir[data-dir="asc"] .cn-prov__dir { transform: rotate(180deg); }
+.cn-prov__list { list-style: none; margin: 0; padding: 0; max-height: min(260px, 32vh); overflow-y: auto; display: grid; gap: 1px; }
 .cn-prov__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
 .cn-prov__item:hover { background: var(--cn-hover); }
 .cn-prov__item input { margin: 0; accent-color: var(--cn-link); }
 .cn-prov__name { overflow-wrap: anywhere; }
 .cn-prov__item--none { color: var(--cn-muted); }
+/* NI or ROI beside a body of one jurisdiction, in place of the jurisdiction in its name. */
+.cn-prov__juris { display: inline-block; margin-left: 2px; padding: 0 5px; border: 1px solid var(--cn-line); border-radius: 5px; font-size: 10.5px; font-weight: 700;
+  line-height: 16px; letter-spacing: .03em; color: var(--cn-muted); white-space: nowrap; vertical-align: 1px; }
+/* A narrow pane (a phone): the label goes above, so the button and the list beside it have the width. */
+@container (max-width: 440px) { .cn-prov { flex-wrap: wrap; row-gap: 4px; } .cn-prov > .cn-label { flex-basis: 100%; padding-top: 0; } }
+@media (prefers-reduced-motion: reduce) { .cn-seg--dir .cn-prov__dir, .cn-prov__summary .cn-prov__chev { transition: none; } }
 .cn-prov__panel > .cn-link { justify-self: start; }
 
 /* An opened row of several maps (Phelim Birch, 25 Nov 2026: the strip of chips open or closed):
@@ -336,7 +336,7 @@ export const CATALOGUE_CSS = `
 .cn-block { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--cn-line); border-radius: 12px; background: var(--cn-surface); }
 .cn-block__head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; font-weight: 800; }
 .cn-block__head .cn-icon { color: #0b8a6a; }
-.cn-block__head--sticky { position: sticky; top: calc(var(--cn-sticky) + var(--cn-tabs-h, 52px)); z-index: 4; background: var(--cn-surface); box-shadow: 0 -12px 0 var(--cn-surface);
+.cn-block__head--sticky { position: sticky; top: calc(var(--cn-sticky) + var(--cn-tabs-h, 52px) + var(--cn-filters-h, 0px)); z-index: 4; background: var(--cn-surface); box-shadow: 0 -12px 0 var(--cn-surface);
   margin: -10px -12px 6px; padding: 10px 12px 6px; border-radius: 12px 12px 0 0; }
 .cn-block__toggle { margin-left: auto; font-size: 12.5px; font-weight: 600; }
 .cn-place__kind { flex: 0 1 auto; min-width: 0; font-size: 12px; font-weight: 500; color: var(--cn-muted); overflow-wrap: anywhere; }
@@ -476,15 +476,16 @@ a.cn-iconbtn { text-decoration: none; }
 
 /* On a phone the pinned search bar and section tabs step aside while the list scrolls down and come
    back on any scroll up (index.js sets data-chrome-away); the open shelf's heading moves up to the top. */
-.pane__content .catalogue-sticky-shell, .cn-tabs.catalogue-flat__sections, .cn-shelf__head { transition: top .2s ease; }
+.pane__content .catalogue-sticky-shell, .cn-tabs.catalogue-flat__sections, .cn-toolbar, .cn-shelf__head { transition: top .2s ease; }
 .pane__content[data-chrome-away] .catalogue-sticky-shell { top: calc(-1 * var(--space-5, 20px) - var(--catalogue-sticky-shell-height, 110px) - 8px); }
 .pane__content[data-chrome-away] .cn-tabs.catalogue-flat__sections { top: calc(var(--cn-sticky) - var(--catalogue-sticky-shell-height, 110px) - var(--cn-tabs-h, 52px) - 16px); }
+.pane__content[data-chrome-away] .cn-toolbar { top: calc(var(--cn-sticky) - var(--catalogue-sticky-shell-height, 110px) - var(--cn-tabs-h, 52px) - var(--cn-filters-h, 0px) - 24px); }
 .pane__content[data-chrome-away] .cn-shelf__head { top: calc(var(--cn-sticky) - var(--catalogue-sticky-shell-height, 110px)); }
 @media (prefers-reduced-motion: reduce) {
-  .pane__content .catalogue-sticky-shell, .cn-tabs.catalogue-flat__sections, .cn-shelf__head { transition: none; }
+  .pane__content .catalogue-sticky-shell, .cn-tabs.catalogue-flat__sections, .cn-toolbar, .cn-shelf__head { transition: none; }
 }
 .pane__content[data-chrome-instant] .catalogue-sticky-shell, .pane__content[data-chrome-instant] .cn-tabs.catalogue-flat__sections,
-.pane__content[data-chrome-instant] .cn-shelf__head { transition: none; }
+.pane__content[data-chrome-instant] .cn-toolbar, .pane__content[data-chrome-instant] .cn-shelf__head { transition: none; }
 
 /* The menu lives on <body>, outside .cn, so it names the site's tokens directly. */
 .cn-menu { min-width: 220px; max-width: min(360px, calc(100vw - 16px)); padding: 6px; border-radius: 10px; border: 1px solid var(--color-border, #e2e8f0);
@@ -500,7 +501,6 @@ a.cn-iconbtn { text-decoration: none; }
 /* Contents: a button left of the search box (the row gains a column for it) and a panel from the
    right of the pane, over a dimmed pane. Outside .cn, so it names the site's tokens directly. */
 .catalogue-sticky-shell.cn-shell--contents { grid-template-columns: auto minmax(0, 1fr) auto; }
-.catalogue-sticky-shell.cn-shell--contents:has(> .cn-filters-button:not([hidden])) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 .catalogue-sticky-shell .cn-contents-nav { justify-self: start; }
 .cn-drawer { position: fixed; z-index: 9000; overflow: hidden; font-family: var(--font-sans, system-ui, sans-serif); color: var(--color-text, #1a202c); }
 .cn-drawer__scrim { position: absolute; inset: 0; background: rgba(10, 14, 20, .5); opacity: 0; transition: opacity .2s ease; }

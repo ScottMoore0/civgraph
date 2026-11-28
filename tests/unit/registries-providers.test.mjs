@@ -68,3 +68,27 @@ test('the filter: a row passes when it credits any chosen provider; counts are r
   assert.equal(passesProviders(ids, ['cso']), false);
   assert.deepEqual([...providerCounts([new Set(['a', 'b']), new Set(['a'])])], [['a', 2], ['b', 1]]);
 });
+
+test("jurisdiction chips follow the attribution registry: NI and IE bodies carry one, others none (owner, 28 Nov 2026)", () => {
+  const bodies = new Map(read('data/database/providers.json').providers.map((/** @type {{ id: string, jurisdiction?: string }} */ p) => [p.id, p.jurisdiction]));
+  for (const p of registry.providers) {
+    const j = p.body ? bodies.get(p.body) : undefined;
+    if (j === 'NI' || j === 'IE') assert.equal(p.jurisdiction, j, `${p.id}: the attribution registry has ${j}`);
+    else if (p.body) assert.equal(p.jurisdiction, undefined, `${p.id}: ${j || 'no'} jurisdiction takes no chip`);
+  }
+  // A name shown beside its chip drops only the jurisdiction the chip says.
+  for (const p of registry.providers) {
+    if (!p.filterName) continue;
+    assert.ok(p.jurisdiction, `${p.id}: a filterName goes with a chip`);
+    assert.ok(/Northern Ireland/.test(p.full) && !/Northern Ireland/.test(p.filterName), `${p.id}: ${p.filterName}`);
+  }
+  const { byId } = PROVIDERS;
+  assert.deepEqual(byId.get('osni'), { id: 'osni', full: 'Ordnance Survey of Northern Ireland', short: 'OSNI', jurisdiction: 'NI', listed: 'Ordnance Survey' });
+  assert.equal(byId.get('tailte')?.jurisdiction, 'IE');
+  assert.equal(byId.get('osm')?.jurisdiction, '');
+  assert.equal(byId.get('nio')?.listed, 'Northern Ireland Office');
+});
+
+test('the Historic Environment Division is listed by its own name, keeping HED (owner, 28 Nov 2026)', () => {
+  assert.deepEqual(PROVIDERS.byId.get('dfc-hed'), { id: 'dfc-hed', full: 'Historic Environment Division', short: 'HED', jurisdiction: 'NI', listed: 'Historic Environment Division' });
+});

@@ -7,12 +7,12 @@ import { icon } from './icons.js';
 import { ELECTION_SHELF_COLOURS } from '../views/colours.mjs';
 import { esc, plural, shortDate, ESCOPE_SHORT } from './util.js';
 import { sliderHtml } from './slider.js';
+import { scopeIcon } from './scope-icons.js';
 import { extrasHtml, aboutHtml } from './view-maps.js';
 import { PeopleSearch } from './search.js';
 import electionBodies from '../../../registries/src/browser/election-bodies.mjs';
 import electionGroups from '../../../registries/src/browser/election-groups.mjs';
 import { alsoListedTitles, alsoListedUnder } from '../../../registries/src/browser/body-groups.mjs';
-import { siteNumber } from '../../../core/src/format.js';
 /** @typedef {import('./index.js').CatalogueNext} CatalogueNext */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueRowElection} CatalogueRowElection */
 /**
@@ -68,19 +68,21 @@ export const BODY_GROUPS = electionGroups.shelves.map((/** @type {{ id: string, 
 /** @param {string} slug */
 export const groupOfBody = (slug) => BODY_GROUPS.find((g) => g.bodies.includes(slug))?.id || '';
 
-/** @param {CatalogueNext} c */
+/**
+ * The Elections filter box: kind, where (each with its small map, as the maps' box has) and years.
+ * Hidden until the filter button beside the tabs opens it, as the maps' box is (owner, 28 Nov 2026).
+ * @param {CatalogueNext} c
+ */
 export function toolbarHtml(c) {
   const f = c.efilters;
-  /** @param {'ekind' | 'escope'} group @param {string} value @param {string} label @param {number} [count] */
-  const chip = (group, value, label, count) => `<button type="button" class="cn-fchip" data-cn-filter="${group}" data-value="${esc(value)}" aria-pressed="${String(f[group] === value)}">${esc(label)}${count !== undefined ? ` <span class="cn-count">${siteNumber(count)}</span>` : ''}</button>`;
+  /** @param {'ekind' | 'escope'} group @param {string} value @param {string} label @param {string} [pic] */
+  const chip = (group, value, label, pic = '') => `<button type="button" class="cn-fchip${pic ? ' cn-fchip--scope' : ''}" data-cn-filter="${group}" data-value="${esc(value)}" aria-pressed="${String(f[group] === value)}">${scopeIcon(pic)}${esc(label)}</button>`;
   const { i, j } = c.yearRange('elections');
-  const active = c.activeFilterCount('elections');
-  return `<div class="cn-toolbar" data-cn-toolbar="elections"${c.filtersOpen ? ' data-open' : ''}>
-    <button type="button" class="cn-filters-toggle" data-cn-act="filters" aria-expanded="${c.filtersOpen}">${icon('sliders')}Filters${active ? ` <span class="cn-badge">${active}</span>` : ''}</button>
+  return `<div class="cn-toolbar" id="cn-filterbox" data-cn-toolbar="elections" role="region" aria-label="Filters"${c.filtersOpen ? '' : ' hidden'}>
     <div class="cn-filters">
       <div class="cn-frow">
         <span class="cn-fgroup" role="group" aria-label="Kind"><span class="cn-label">Kind</span>${chip('ekind', 'general', 'General elections')}${chip('ekind', 'by-election', 'By-elections')}${chip('ekind', '', 'All')}</span>
-        <span class="cn-fgroup" role="group" aria-label="Where"><span class="cn-label">Where</span>${chip('escope', 'Northern Ireland', ESCOPE_SHORT['Northern Ireland'])}${chip('escope', 'Republic of Ireland', ESCOPE_SHORT['Republic of Ireland'])}${chip('escope', 'Ireland', ESCOPE_SHORT.Ireland)}</span>
+        <span class="cn-fgroup" role="group" aria-label="Where">${chip('escope', 'Northern Ireland', ESCOPE_SHORT['Northern Ireland'], 'ni')}${chip('escope', 'Republic of Ireland', ESCOPE_SHORT['Republic of Ireland'], 'roi')}${chip('escope', 'Ireland', ESCOPE_SHORT.Ireland, 'island')}</span>
       </div>
       ${sliderHtml('elections', c.electionBins, i, j, c.yearState('elections'))}
     </div>

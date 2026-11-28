@@ -45,6 +45,7 @@ import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLangua
 import { siteNumber } from '../../../core/src/format.js';
 import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
 import { PROVIDERS } from './util.js';
+import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
 /** @typedef {import('./catalogue-types.d.ts').CatalogueDoc} CatalogueDoc */
@@ -58,6 +59,9 @@ import { MAP_COLOURS } from '../views/colours.mjs';
 /** @typedef {import('./catalogue-types.d.ts').CatalogueSearchRecord} CatalogueSearchRecord */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueUi} CatalogueUi */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueApp} CatalogueApp */
+/** @typedef {import('./filter-model.mjs').ProviderOrder} ProviderOrder */
+/** @typedef {import('./filter-model.mjs').ProviderOrderStep} ProviderOrderStep */
+/** @typedef {import('./filter-model.mjs').ProviderChoice} ProviderChoice */
 /** @typedef {import('./catalogue-types.d.ts').CatalogueMapView} CatalogueMapView */
 /** @typedef {import('./search.js').PersonRow} PersonRow */
 /** @typedef {import('./search.js').SearchHit} SearchHit */
@@ -111,7 +115,7 @@ const BLANK_EFILTERS = { body: '', ekind: 'general', escope: '', from: null, to:
 
 const app = () => (typeof window !== 'undefined' ? /** @type {CatalogueApp | undefined} */ (window.__civgraphTest2?.['app']) : null);
 // JSON.parse(null), nothing stored, is null, so the empty record.
-/** @returns {{ v?: number, filters?: Partial<MapFilters>, efilters?: Partial<ElectionFilters>, opened?: string[] }} */
+/** @returns {{ v?: number, filters?: Partial<MapFilters>, efilters?: Partial<ElectionFilters>, opened?: string[], providerOrder?: unknown }} */
 const readStore = () => { try { return JSON.parse(/** @type {string} */ (sessionStorage.getItem(STORE))) || {}; } catch { return {}; } };
 // The map sections, each the maps of one kind.
 // [section, kind, label, icon]: the catalogue-kinds registry's kinds (data/registries/catalogue-kinds.json), in order.
@@ -152,7 +156,7 @@ export class CatalogueNext {
     // dispose() takes them away.
     this.lifecycle = new AbortController();
     // Two-state fields as flags, and placesReady as a latch (MA-L): reads and writes unchanged.
-    defineFlagFields(this, ['drawn', 'picking', 'electionsFirst', 'langNotice']);
+    defineFlagFields(this, ['drawn', 'picking', 'electionsFirst', 'langNotice', 'filtersOpen', 'providerListOpen']);
     defineFlagFields(this, ['placesReady', 'contestsReady'], { latch: true });
     this.ui = ui;
     // Made by load() and mount(); what reads them before then tests for them first.
@@ -210,7 +214,16 @@ export class CatalogueNext {
     this.efilters = { ...BLANK_EFILTERS, ...efilters, body: '' };
     /** @type {Set<string>} the shelves open */
     this.opened = new Set(saved.opened || []);
+    // The filter box starts hidden behind the button beside the tabs (owner, 28 Nov 2026), and the
+    // Provider list beside its button closed; the list's order is kept for the session.
     this.filtersOpen = false;
+    this.providerListOpen = false;
+    /** @type {ProviderOrder} */
+    this.providerOrder = providerOrderOf(saved.providerOrder);
+    /** @type {ResizeObserver | null} follows the filter box's height (measureFilterBox) */
+    this.filterBoxObserver = null;
+    /** @type {HTMLElement | null} */
+    this.observedFilterBox = null;
     /** @type {Set<string>} the rows open */
     this.expanded = new Set();
     /** @type {Map<string, string>} each row's chosen edition */
@@ -529,53 +542,70 @@ export class CatalogueNext {
     const undated = /** @type {HTMLElement | null} */ (bar.querySelector('[data-cn-undated-wrap]'));
     if (undated) setHidden(undated, !narrowed);
     if (key === 'maps') MapsView.updateProviderFilter(bar, this.providerChoices());
-    const n = this.activeFilterCount(key);
-    const toggle = bar.querySelector('.cn-filters-toggle');
-    if (toggle) toggle.innerHTML = `${icon('sliders')}Filters${n ? ` <span class="cn-badge">${n}</span>` : ''}`;
-    this.placeFiltersButton();
+  }
+
+  /** The toolbar of the open tab (the filter box), if it has one. @returns {HTMLElement | null} */
+  filterBox() {
+    return /** @type {HTMLElement | null} */ (this.viewEl?.querySelector('[data-cn-toolbar]') || null);
   }
 
   /**
-   * The Filters button sits beside the search bar (owner, 1 Nov 2026). The toolbar keeps its own
-   * button, visually hidden, so the folded-layout rules (a narrow catalogue) still decide whether a
-   * button is needed at all; this copy mirrors it and passes clicks to it.
+   * The filter box's height, for what sticks below it (the shelf headings): 0 while it is hidden.
+   * A ResizeObserver follows it as the Provider list opens or a line wraps; it is released with
+   * the catalogue (R8).
    */
-  placeFiltersButton() {
-    const search = document.querySelector('.search-input');
-    if (!search) return;
-    let copy = /** @type {HTMLButtonElement | null} */ (document.getElementById('cnFiltersButton'));
-    if (!copy) {
-      copy = document.createElement('button');
-      copy.type = 'button';
-      copy.id = 'cnFiltersButton';
-      copy.className = 'cn-filters-button';
-      copy.addEventListener('click', () => {
-        /** @type {HtmlScope | undefined} */ (this.viewEl)?.querySelector('[data-cn-toolbar] .cn-filters-toggle')?.click();
-        this.placeFiltersButton();
-      });
-      search.after(copy);
-      if (!this._filtersButtonResize) {
-        this._filtersButtonResize = () => this.placeFiltersButton();
-        window.addEventListener('resize', this._filtersButtonResize, { signal: this.lifecycle.signal });
-      }
+  measureFilterBox() {
+    const box = this.filterBox();
+    const h = box && !box.hidden ? box.offsetHeight : 0;
+    this.root.style.setProperty('--cn-filters-h', `${h}px`);
+    if (!box || typeof ResizeObserver === 'undefined') return;
+    if (!this.filterBoxObserver) {
+      this.filterBoxObserver = new ResizeObserver(() => this.measureFilterBox());
+      const observer = this.filterBoxObserver;
+      this.lifecycle.signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     }
-    const original = this.viewEl?.querySelector('[data-cn-toolbar] .cn-filters-toggle');
-    setHidden(copy, !original || getComputedStyle(original).display === 'none');
-    if (original) {
-      copy.innerHTML = original.innerHTML.replace('Filters', '<span class="cn-filters-button__label">Filters</span>');
-      copy.title = 'Filters';
-      copy.setAttribute('aria-expanded', original.getAttribute('aria-expanded') || 'false');
+    if (this.observedFilterBox !== box) {
+      if (this.observedFilterBox) this.filterBoxObserver.unobserve(this.observedFilterBox);
+      this.filterBoxObserver.observe(box);
+      this.observedFilterBox = box;
     }
+  }
+
+  /** Show or hide the filter box (the filter button beside the tabs). @param {boolean} open */
+  setFiltersOpen(open) {
+    this.filtersOpen = open;
+    const box = this.filterBox();
+    if (box) setHidden(box, !open);
+    this.tabsEl?.querySelector('[data-cn-act="filters"]')?.setAttribute('aria-expanded', String(open));
+    this.measureFilterBox();
+  }
+
+  /** Open or close the Provider list beside its button. @param {boolean} open @param {{ focus?: boolean }} [options] */
+  setProviderListOpen(open, { focus = false } = {}) {
+    this.providerListOpen = open;
+    const box = this.filterBox();
+    const button = /** @type {HTMLElement | null | undefined} */ (box?.querySelector('[data-cn-act="providers"]'));
+    button?.setAttribute('aria-expanded', String(open));
+    const panel = /** @type {HTMLElement | null | undefined} */ (box?.querySelector('#cn-prov-panel'));
+    if (panel) setHidden(panel, !open);
+    if (focus) button?.focus();
+    this.measureFilterBox();
+  }
+
+  /** The Provider list in another order (its Count, A–Z and reverse controls). @param {ProviderOrderStep} step */
+  orderProviders(step) {
+    this.providerOrder = nextProviderOrder(this.providerOrder, step);
+    this.saveStore();
+    const box = this.filterBox();
+    if (box) MapsView.reorderProviders(box, this.providerChoices(), this.providerOrder, step);
   }
 
   /** @param {ParentNode} scope */
   afterDraw(scope) {
-    this.placeFiltersButton();
-    // Sticky headings sit just below the section tabs, which wrap to two rows in a narrow pane.
+    // Sticky headings sit just below the section tabs, which wrap to two rows in a narrow pane, and
+    // below the filter box while it is open.
     if (this.tabsEl?.offsetHeight) this.root.style.setProperty('--cn-tabs-h', `${this.tabsEl.offsetHeight}px`);
-    // The folded filters show the count beside their button; the list keeps its own for screen readers.
-    const tally = this.viewEl?.querySelector('[data-cn-tally]');
-    if (tally) tally.textContent = this.resultsEl?.querySelector('.cn-summary--count')?.textContent || '';
+    this.measureFilterBox();
     this.fitChips(scope);
     this.observeThumbs(scope);
     this.ui.hydrateLazyThumbnails?.(scope);
@@ -598,7 +628,24 @@ export class CatalogueNext {
     // phone puts it under the icon (styles.js).
     /** @param {string} id @param {string} ic @param {string} label @param {number} n */
     const tab = (id, ic, label, n) => `<button type="button" class="catalogue-flat__section-tab cn-tab" data-cn-tab="${id}" aria-current="${String(this.openSection === id)}">${icon(ic, 'catalogue-flat__section-icon')}<span class="cn-tab__label">${label}</span><span class="cn-tab__count">${siteNumber(n)}</span></button>`;
-    return /** @type {Array<[string, string, string, string]>} */ (SECTIONS).map(([id, , label, ic]) => tab(id, ic, label, /** @type {number} */ (counts[id]))).join('') + tab('elections', 'vote', 'Elections', /** @type {number} */ (counts['elections']));
+    return /** @type {Array<[string, string, string, string]>} */ (SECTIONS).map(([id, , label, ic]) => tab(id, ic, label, /** @type {number} */ (counts[id]))).join('') + tab('elections', 'vote', 'Elections', /** @type {number} */ (counts['elections'])) + this.filterButtonHtml();
+  }
+
+  /** Whether the open tab has a filter box: a section of maps (not "What's here?") or Elections. */
+  get hasFilters() {
+    return !this.langNotice && (this.tab === 'elections' || (this.tab === 'maps' && !this.here));
+  }
+
+  /**
+   * The filter button, right of the Elections tab (owner, 28 Nov 2026): it shows and hides the
+   * filter box, and carries a count of the filters set, so filters hidden with the box are not
+   * forgotten.
+   */
+  filterButtonHtml() {
+    if (!this.hasFilters) return '';
+    const n = this.activeFilterCount(this.tab === 'elections' ? 'elections' : 'maps');
+    const label = n ? `Filters (${n} set)` : 'Filters';
+    return `<button type="button" class="catalogue-flat__section-tab cn-filter-btn" data-cn-act="filters" aria-expanded="${String(this.filtersOpen)}" aria-controls="cn-filterbox" aria-label="${label}" title="${label}">${icon('funnel')}${n ? `<span class="cn-filter-btn__count" aria-hidden="true">${n}</span>` : ''}</button>`;
   }
 
   /** Series per section (those a search found, while searching) and elections. */
@@ -726,20 +773,12 @@ export class CatalogueNext {
     return { i, j, from, to, lo: from ?? -Infinity, hi: to ?? Infinity, narrowed: from !== null || to !== null };
   }
 
-  /** What the year filter shows: the chosen years, the data's span, and how many it holds. */
+  /** What the year boxes show: the chosen years and the data's span. */
   /** @param {FilterKey} key @returns {SliderState} */
   yearState(key) {
     const r = this.yearRange(key);
-    const years = key === 'maps'
-      ? this.data.series.filter((s) => this.seriesShown(s, { ignoreYears: true })).flatMap((s) => s.members.map((m) => yearOf(this.rec(m.id).date)))
-      : this.data.elections.filter((e) => this.electionShown(e, { ignoreYears: true })).map((e) => yearOf(e.date));
     const all = key === 'maps' ? this.allMapYears : this.allElectionYears;
-    return {
-      from: r.from, to: r.to, min: all[0], max: all[1],
-      // Number.isFinite has passed each year compared.
-      total: years.filter((y) => Number.isFinite(y) && /** @type {number} */ (y) >= r.lo && /** @type {number} */ (y) <= r.hi).length,
-      noun: key === 'maps' ? 'dated map' : 'election',
-    };
+    return { from: r.from, to: r.to, min: all[0], max: all[1] };
   }
 
   /** @param {FilterKey} key @param {number | null} y */
@@ -831,22 +870,27 @@ export class CatalogueNext {
 
   /**
    * The provider filter's choices for the open section: every provider credited on one of its rows,
-   * with how many rows show for it under the other filters (Where, Years, a search), full names
-   * in alphabetical order. A chosen provider stays listed whatever its count.
-   * @returns {Array<{ id: string, full: string, short: string, count: number, chosen: boolean }>}
+   * with how many rows show for it under the other filters (Where, Years, a search), its
+   * jurisdiction and the name the list shows. A chosen provider stays listed whatever its count.
+   * The list orders them (filter-model.mjs sortProviders).
+   * @returns {ProviderChoice[]}
    */
   providerChoices() {
     const inSection = this.data.series.filter((s) => s.kind === KIND_OF_SECTION[this.section]);
     const counts = providerCounts(inSection.filter((s) => this.seriesShown(s, { ignoreProviders: true })).map((s) => this.providersOf(s)));
     const listed = new Set([...inSection.flatMap((s) => [...this.providersOf(s)]), ...(this.filters.providers || [])]);
     return [...listed].map((id) => {
-      const p = PROVIDERS.byId.get(id) || { id, full: id, short: id };
-      return { id, full: p.full, short: p.short, count: counts.get(id) || 0, chosen: (this.filters.providers || []).includes(id) };
-    }).sort((a, b) => a.full.localeCompare(b.full, undefined, { sensitivity: 'base' }));
+      const p = PROVIDERS.byId.get(id) || { id, full: id, short: id, listed: id, jurisdiction: '' };
+      return { id, full: p.full, short: p.short, listed: p.listed, jurisdiction: p.jurisdiction, count: counts.get(id) || 0, chosen: (this.filters.providers || []).includes(id) };
+    });
   }
 
-  /** @param {CatalogueRow} s @param {{ ignoreYears?: boolean, ignoreSection?: boolean, ignoreProviders?: boolean }} [options] */
-  seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false } = {}) {
+  /**
+   * Whether a row shows. ignoreFilters leaves out every filter of the box (Where, Provider, Years,
+   * On the map), so the section's own count can stand beside the filtered one; a search still counts.
+   * @param {CatalogueRow} s @param {{ ignoreYears?: boolean, ignoreSection?: boolean, ignoreProviders?: boolean, ignoreFilters?: boolean }} [options] */
+  seriesShown(s, { ignoreYears = false, ignoreSection = false, ignoreProviders = false, ignoreFilters = false } = {}) {
+    if (ignoreFilters) return (ignoreSection || s.kind === KIND_OF_SECTION[this.section]) && (!this.searching || Boolean(this.searchHits?.has(s.id)));
     const f = this.filters;
     if (f.scope && s.scope !== f.scope) return false;
     if (!ignoreProviders && !passesProviders(this.providersOf(s), f.providers)) return false;
@@ -865,13 +909,14 @@ export class CatalogueNext {
   }
 
   /** @returns {VisibleShelf[]} */
-  visibleShelves() {
+  /** @param {{ ignoreFilters?: boolean }} [options] ignoreFilters: the section's rows whatever the filters (seriesShown) */
+  visibleShelves({ ignoreFilters = false } = {}) {
     /** @param {CatalogueRow} s */
     const score = (s) => this.searchHits?.get(s.id)?.score || 0;
     let shelves = this.data.shelves.map((sh) => {
       // Every id the document lists is in it: filter(Boolean) only guards against one that is not.
       const subjects = /** @type {CatalogueSubject[]} */ (sh.subjects.map((sid) => this.subjectById.get(sid)).filter(Boolean)).map((sub) => {
-        let series = /** @type {CatalogueRow[]} */ (sub.series.map((id) => this.seriesById.get(id)).filter((s) => s && this.seriesShown(s)));
+        let series = /** @type {CatalogueRow[]} */ (sub.series.map((id) => this.seriesById.get(id)).filter((s) => s && this.seriesShown(s, { ignoreFilters })));
         if (this.query) series = series.sort((a, b) => score(b) - score(a));
         return { sub, series, best: Math.max(0, ...series.map(score)) };
       }).filter((x) => x.series.length);
@@ -955,7 +1000,7 @@ export class CatalogueNext {
 
   saveStore() {
     try {
-      sessionStorage.setItem(STORE, JSON.stringify({ v: 3, filters: this.filters, efilters: this.efilters, opened: [...this.opened] }));
+      sessionStorage.setItem(STORE, JSON.stringify({ v: 3, filters: this.filters, efilters: this.efilters, opened: [...this.opened], providerOrder: this.providerOrder }));
     } catch { /* private mode */ }
   }
 
@@ -1524,6 +1569,12 @@ export class CatalogueNext {
 
   /** @param {KeyboardEvent} e */
   onKeyDown(e) {
+    // Escape in the Provider list closes it, back to its button.
+    if (e.key === 'Escape' && this.providerListOpen && /** @type {Element} */ (e.target).closest?.('[data-cn-providers]')) {
+      e.preventDefault();
+      this.setProviderListOpen(false, { focus: true });
+      return;
+    }
     // Arrow keys move along a row's chips; Tab moves on to the next control.
     const chip = /** @type {HTMLButtonElement | null} */ (/** @type {Element} */ (e.target).closest?.('.cn-chips .cn-chip'));
     if (chip && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) {
@@ -1613,12 +1664,9 @@ export class CatalogueNext {
         if (this.ui.showTab) this.ui.showTab('tables');
         else /** @type {HTMLElement | null} */ (document.querySelector('[data-tab-target="tables"]'))?.click();
         break;
-      case 'filters': {
-        this.filtersOpen = !this.filtersOpen;
-        el.closest('[data-cn-toolbar]')?.toggleAttribute('data-open', this.filtersOpen);
-        el.setAttribute('aria-expanded', String(this.filtersOpen));
-        break;
-      }
+      case 'filters': this.setFiltersOpen(!this.filtersOpen); break;
+      case 'providers': this.setProviderListOpen(!this.providerListOpen); break;
+      case 'provider-order': this.orderProviders(/** @type {ProviderOrderStep} */ (el.dataset['step'])); break;
       case 'years-reset': {
         const f = el.dataset['key'] === 'maps' ? this.filters : this.efilters;
         f.from = null;

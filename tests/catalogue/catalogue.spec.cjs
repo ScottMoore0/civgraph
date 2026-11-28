@@ -81,6 +81,13 @@ async function open(page, hash = '', { shelves = 'open' } = {}) {
   return errors;
 }
 
+// The filter box is hidden behind the filter button right of the Elections tab (owner, 28 Nov 2026).
+async function openFilters(page) {
+  const button = pane(page).locator('.cn-tabs [data-cn-act="filters"]');
+  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
+  await expect(pane(page).locator('[data-cn-toolbar]')).toBeVisible();
+}
+
 async function search(page, q) {
   await page.fill('#searchInput', q);
   await expect.poll(() => page.evaluate(() => window.uiController._catalogueNext?.query || '')).toBe(q);
@@ -311,6 +318,7 @@ test('C14 elections on a shelf per body, with thumbnails, open in one click and 
 
 test('C15 by-elections are one filter away', async ({ page }) => {
   await open(page, 'cat=elections');
+  await openFilters(page);
   await pane(page).locator('[data-cn-filter="ekind"][data-value="by-election"]').click();
   const expected = catalogue.elections.filter((e) => e.kind === 'by-election').length;
   await expect(pane(page).locator('.cn-erow')).toHaveCount(expected);
@@ -390,7 +398,8 @@ test('C22 the History, Back and Home controls are still there', async ({ page })
 
 test('C23 the sections are what a map draws, then Elections; Boundaries first', async ({ page }) => {
   await open(page);
-  const tabs = pane(page).locator('.catalogue-flat__sections .catalogue-flat__section-tab');
+  // The five sections; the filter button after them takes a tab's look but is not one (N66).
+  const tabs = pane(page).locator('.catalogue-flat__sections .catalogue-flat__section-tab[data-cn-tab]');
   await expect(tabs).toHaveCount(5);
   await expect(tabs).toContainText(['Boundaries', 'Places', 'Statistics', 'Historic', 'Elections']);
   await expect(tabs.first()).toHaveAttribute('aria-current', 'true');
@@ -411,6 +420,7 @@ test('C23 the sections are what a map draws, then Elections; Boundaries first', 
 
 test('N01 filters narrow the list in place: where, kind, years', async ({ page }) => {
   await open(page);
+  await openFilters(page);
   const all = await pane(page).locator('.cn-row').count();
   await pane(page).locator('[data-cn-filter="scope"][data-value="Northern Ireland"]').click();
   const ni = await pane(page).locator('.cn-row').count();
@@ -428,7 +438,9 @@ test('N01 filters narrow the list in place: where, kind, years', async ({ page }
   const from = pane(page).locator('[data-cn-range="from"][data-key="maps"]');
   await from.focus();
   await page.keyboard.press('End');
-  await expect(pane(page).locator('[data-cn-years-out]')).toContainText('2020');
+  // No readout under the slider now: the line above the list says what the years leave.
+  await expect(pane(page).locator('[data-cn-years-out]')).toHaveCount(0);
+  await expect(pane(page).locator('.cn-summary__filtered')).toContainText('from 2020 on');
   await expect.poll(() => pane(page).locator('.cn-row').count()).toBeLessThan(all);
   // With years chosen, maps with no date leave unless the reader includes them.
   await expect(row(page, 'civil-parishes-civil-parishes')).toHaveCount(0);
@@ -442,6 +454,7 @@ test('N01 filters narrow the list in place: where, kind, years', async ({ page }
 
 test('N14 with years chosen, the maps in those years lead their row', async ({ page }) => {
   await open(page);
+  await openFilters(page);
   const to = pane(page).locator('[data-cn-year="to"][data-key="maps"]');
   await to.fill('1930');
   await to.press('Enter');
@@ -691,6 +704,7 @@ test('N08 elections: grouped bodies, and where they were held', async ({ page })
   await expect(pane(page).locator('[data-cn-filter="body"]')).toHaveCount(0);
   await expect(pane(page).locator('#cn-shelf-e-ni-devolved .cn-erow')).toHaveCount(generals.filter((e) => devolved.includes(e.bodySlug)).length);
   const ni = pane(page).locator('[data-cn-filter="escope"][data-value="Northern Ireland"]');
+  await openFilters(page);
   await ni.click();
   // The 1921 Northern Ireland general election is on the Dáil shelf too (alsoListed), so it is two rows.
   await expect(pane(page).locator('.cn-erow')).toHaveCount(rowsOf(generals.filter((e) => heldIn(e, 'Northern Ireland'))));
@@ -731,6 +745,7 @@ test('W19 the European shelf lists each year 1979-2019 as one entry for both ele
   await expect(y2019.locator('.cn-erow__members a').first()).toHaveAttribute('href', '/browse/elections/ireland-european-2019-05-24');
   await expect(y2019.locator('.cn-erow__members a').last()).toHaveAttribute('href', '/browse/elections/european-parliament-2019-05-23');
   // Held in both places: each Where filter keeps it.
+  await openFilters(page);
   for (const scope of ['Northern Ireland', 'Republic of Ireland']) {
     const chip = pane(page).locator(`[data-cn-filter="escope"][data-value="${scope}"]`);
     await chip.click();
@@ -915,7 +930,8 @@ test('N23 elections: shelves start closed, general elections by default, by-elec
   for (const v of await pane(page).locator('[data-cn-shelf]').evaluateAll((els) => els.map((e) => e.getAttribute('aria-expanded')))) expect(v).toBe('false');
   await expect(pane(page).locator('[data-cn-filter="ekind"][data-value="general"]')).toHaveAttribute('aria-pressed', 'true');
   await expect(pane(page).locator('.cn-erow')).toHaveCount(rowsOf(generals));
-  await expect(pane(page).locator('.cn-filters-toggle .cn-badge')).toHaveCount(0);
+  // The default is no filter set: the filter button carries no count.
+  await expect(pane(page).locator('.cn-filter-btn__count')).toHaveCount(0);
   // The summary offers the by-elections the default leaves out.
   const by = catalogue.elections.length - generals.length;
   const show = pane(page).locator('.cn-summary [data-cn-filter="ekind"][data-value=""]');
@@ -1143,9 +1159,8 @@ test('N43 load-order colours, the legend\'s names in the loaded-layers panel, an
 test('N44 the Provider filter: several providers, with counts, combined with Where', async ({ page }) => {
   await open(page);
   const box = pane(page).locator('[data-cn-providers]');
-  // A narrow pane folds the filters behind the Filters button beside the search box.
-  if (!(await box.isVisible())) await page.locator('#cnFiltersButton').click();
-  await box.locator('summary').click();
+  await openFilters(page);
+  await box.locator('[data-cn-act="providers"]').click();
   const osni = box.locator('[data-cn-provider="osni"]');
   const count = Number(await box.locator('[data-cn-provider-count="osni"]').textContent());
   expect(count).toBeGreaterThan(5);
@@ -1163,6 +1178,125 @@ test('N44 the Provider filter: several providers, with counts, combined with Whe
   expect(await page.evaluate(() => window.uiController._catalogueNext.filters.providers)).toEqual(['osni', 'cso']);
   await box.locator('[data-cn-act="clear-providers"]').click();
   expect(await page.evaluate(() => window.uiController._catalogueNext.filters.providers)).toEqual([]);
+});
+
+test('N66 the filter box: hidden behind the filter button right of Elections, held under the tabs while open', async ({ page }) => {
+  await open(page);
+  const button = pane(page).locator('.cn-tabs [data-cn-act="filters"]');
+  const box = pane(page).locator('[data-cn-toolbar="maps"]');
+  // The button follows the Elections tab, last in the bar; the box starts hidden.
+  await expect(pane(page).locator('.cn-tabs > button').last()).toHaveAttribute('data-cn-act', 'filters');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(button).toHaveAttribute('aria-controls', 'cn-filterbox');
+  await expect(box).toBeHidden();
+  // Keyboard: Enter opens it, and it shows Where (no label), Provider and Years.
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(box).toBeVisible();
+  await expect(box.locator('[data-cn-filter="scope"]')).toHaveText(['All', 'NI', 'ROI', 'All-island']);
+  await expect(box.locator('[data-cn-filter="scope"] svg.cn-scope-icon')).toHaveCount(4);
+  await expect(box.locator('.cn-label', { hasText: /^Where$/ })).toHaveCount(0);
+  // Years: the slider and the boxes on the label's right, no readout line.
+  const label = await box.locator('.cn-years > .cn-label').boundingBox();
+  const range = await box.locator('.cn-years .cn-range').boundingBox();
+  expect(range.x).toBeGreaterThan(label.x + label.width - 1);
+  expect(Math.abs((range.y + range.height / 2) - (label.y + label.height / 2))).toBeLessThan(14);
+  await expect(box.locator('[data-cn-years-out]')).toHaveCount(0);
+  // The key to the chip dots sits with the count above the list, not in the box.
+  await expect(box.locator('.cn-key')).toHaveCount(0);
+  await expect(pane(page).locator('.cn-summary-row .cn-key')).toContainText(['Incomplete']);
+  // Open, it stays under the tabs while the list scrolls; an open shelf's heading stops below it.
+  await pane(page).locator('.cn-shelf__head').nth(1).scrollIntoViewIfNeeded();
+  await page.evaluate(() => { const el = document.querySelector('#catalogueFlatView [data-cn-root]'); let s = el; while (s && !/(auto|scroll)/.test(getComputedStyle(s).overflowY)) s = s.parentElement; if (s) s.scrollTop += 1500; });
+  await page.waitForTimeout(300);
+  const tabs = await pane(page).locator('.cn-tabs').boundingBox();
+  const held = await box.boundingBox();
+  expect(Math.abs(held.y - (tabs.y + tabs.height))).toBeLessThan(12);
+  // Shelves already scrolled past let go of their headings; one still under the box holds its own below it.
+  const heads = await pane(page).locator('.cn-shelf__body:not([hidden])').evaluateAll((els) => els.map((b) => [b.parentElement.querySelector('.cn-shelf__head').getBoundingClientRect().top, b.parentElement.getBoundingClientRect().bottom]));
+  const under = heads.filter(([, bottom]) => bottom > held.y + held.height + 80);
+  expect(under.length).toBeGreaterThan(0);
+  for (const [top] of under) expect(top).toBeGreaterThanOrEqual(held.y + held.height - 2);
+  // A filter set while it is closed stays shown on the button.
+  await box.locator('[data-cn-filter="scope"][data-value="Northern Ireland"]').click();
+  await button.click();
+  await expect(box).toBeHidden();
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await expect(pane(page).locator('.cn-filter-btn__count')).toHaveText('1');
+  await expect(button).toHaveAttribute('aria-label', 'Filters (1 set)');
+});
+
+test('N67 the Provider list: beside its button, most credited first, reorderable, with NI and ROI chips', async ({ page }) => {
+  await open(page);
+  await openFilters(page);
+  const prov = pane(page).locator('[data-cn-providers]');
+  const button = prov.locator('[data-cn-act="providers"]');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  const panel = prov.locator('#cn-prov-panel');
+  await expect(panel).toBeVisible();
+  // Beside the button, not under it.
+  const b = await button.boundingBox();
+  const p = await panel.boundingBox();
+  expect(p.x).toBeGreaterThanOrEqual(b.x + b.width - 1);
+  expect(p.y).toBeLessThan(b.y + b.height);
+  const counts = async () => (await prov.locator('[data-cn-provider-count]').allTextContents()).map(Number);
+  const names = () => prov.locator('.cn-prov__item').evaluateAll((els) => els.map((el) => el.querySelector('.cn-prov__name').firstChild.textContent.trim()));
+  const desc = await counts();
+  expect(desc).toEqual([...desc].sort((x, y) => y - x));
+  // The arrow turns the count round; A–Z orders by name, from A, and the arrow turns that round too.
+  await prov.locator('[data-step="flip"]').click();
+  const asc = await counts();
+  expect(asc).toEqual([...asc].sort((x, y) => x - y));
+  await prov.locator('[data-step="by-name"]').click();
+  await expect(prov.locator('[data-step="by-name"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(prov.locator('[data-step="by-name"]')).toBeFocused();
+  const az = await names();
+  expect(az).toEqual([...az].sort((x, y) => x.localeCompare(y, undefined, { sensitivity: 'base' })));
+  await prov.locator('[data-step="flip"]').click();
+  expect(await names()).toEqual([...az].reverse());
+  expect(await page.evaluate(() => window.uiController._catalogueNext.providerOrder)).toEqual({ by: 'name', dir: 'desc' });
+  await prov.locator('[data-step="by-count"]').click();
+  expect(await counts()).toEqual(desc);
+  // A body of one jurisdiction carries its chip instead of saying it in its name; others carry none.
+  const osni = prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="osni"]') });
+  await expect(osni.locator('.cn-prov__name')).toContainText('Ordnance Survey');
+  await expect(osni.locator('.cn-prov__name')).not.toContainText('Northern Ireland');
+  await expect(osni.locator('.cn-prov__juris')).toHaveText('NI');
+  await expect(prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="tailte"]') }).locator('.cn-prov__juris')).toHaveText('ROI');
+  await expect(prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="osm"]') }).locator('.cn-prov__juris')).toHaveCount(0);
+  const hed = prov.locator('.cn-prov__item', { has: page.locator('[data-cn-provider="dfc-hed"]') });
+  if (await hed.count()) await expect(hed.locator('.cn-prov__name')).toContainText('Historic Environment Division (HED)');
+  if (await hed.count()) await expect(hed.locator('.cn-prov__name')).not.toContainText('Department for Communities');
+  // Escape closes the list, back to its button.
+  await prov.locator('[data-cn-provider]').first().focus();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(button).toBeFocused();
+});
+
+test('N68 the count line says what the filters leave, beside the section\'s own count', async ({ page }) => {
+  await open(page);
+  const line = pane(page).locator('.cn-summary--count');
+  const total = `${mapsOf('Boundary').toLocaleString('en-GB')} maps in Boundaries.`;
+  await expect(line).toContainText(total);
+  await expect(pane(page).locator('.cn-summary__filtered')).toHaveCount(0);
+  await openFilters(page);
+  await pane(page).locator('[data-cn-filter="scope"][data-value="Northern Ireland"]').click();
+  // The section's count stays; the filtered one follows it.
+  await expect(line).toContainText(total);
+  await expect(pane(page).locator('.cn-summary__filtered')).toHaveText(/^\d+ series, [\d,]+ maps? currently filtered to NI\.$/);
+  const from = pane(page).locator('[data-cn-year="from"][data-key="maps"]');
+  await from.fill('1900');
+  await from.press('Enter');
+  const to = pane(page).locator('[data-cn-year="to"][data-key="maps"]');
+  await to.fill('1950');
+  await to.press('Enter');
+  await expect(pane(page).locator('.cn-summary__filtered')).toHaveText(/^\d+ series, [\d,]+ maps? currently filtered to NI, between 1900 and 1950\.$/);
+  const rows = await pane(page).locator('.cn-row').count();
+  expect(Number((await pane(page).locator('.cn-summary__filtered').textContent()).match(/^(\d+) series/)[1])).toBe(rows);
 });
 
 test('N45 the map\'s timeline: the date above, the catalogue category under it', async ({ page }) => {

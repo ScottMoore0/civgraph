@@ -15,7 +15,9 @@ export default {
    "BCNI",
    [
     "Boundary Commission for Northern Ireland"
-   ]
+   ],
+   "NI",
+   "Boundary Commission"
   ],
   [
    "cso",
@@ -23,7 +25,9 @@ export default {
    "CSO",
    [
     "CSO"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "copernicus",
@@ -55,7 +59,9 @@ export default {
    "Cork City Council",
    [
     "Cork City Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "daera",
@@ -63,7 +69,9 @@ export default {
    "DAERA",
    [
     "DAERA"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "dobih",
@@ -79,15 +87,19 @@ export default {
    "DfC",
    [
     "Department for Communities"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "dfc-hed",
-   "Department for Communities, Historic Environment Division",
+   "Historic Environment Division",
    "HED",
    [
     "Department for Communities - Historic Environment Division"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "dfi-rivers",
@@ -95,7 +107,9 @@ export default {
    "DfI Rivers",
    [
     "Department for Infrastructure - Rivers"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "dfi-roads",
@@ -104,7 +118,9 @@ export default {
    [
     "Department for Infrastructure - Roads",
     "DfI Roads"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "dfi-walking",
@@ -112,7 +128,9 @@ export default {
    "DfI Walking and Cycling",
    [
     "Department for Infrastructure - Walking and Cycling Branch"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "dfe-minerals",
@@ -120,7 +138,9 @@ export default {
    "DfE Minerals and Petroleum",
    [
     "Department for the Economy - Minerals and Petroleum Branch"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "doh-ni",
@@ -128,7 +148,9 @@ export default {
    "DoH NI",
    [
     "Department of Health (NI)"
-   ]
+   ],
+   "NI",
+   "Department of Health"
   ],
   [
    "dhlgh",
@@ -136,7 +158,9 @@ export default {
    "DHLGH",
    [
     "Department of Housing, Local Government and Heritage"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "dublin-city",
@@ -144,7 +168,9 @@ export default {
    "Dublin City Council",
    [
     "Dublin City Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "dlr",
@@ -152,7 +178,9 @@ export default {
    "DLR",
    [
     "Dún Laoghaire-Rathdown County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "epa-ie",
@@ -160,7 +188,9 @@ export default {
    "EPA",
    [
     "EPA"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "esa",
@@ -184,7 +214,9 @@ export default {
    "EONI",
    [
     "Electoral Office for Northern Ireland"
-   ]
+   ],
+   "NI",
+   "Electoral Office"
   ],
   [
    "fingal",
@@ -192,7 +224,9 @@ export default {
    "Fingal",
    [
     "Fingal County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "fugro-bks",
@@ -208,7 +242,9 @@ export default {
    "GSNI",
    [
     "GSNI"
-   ]
+   ],
+   "NI",
+   "Geological Survey"
   ],
   [
    "gsi",
@@ -216,7 +252,9 @@ export default {
    "GSI",
    [
     "Geological Survey Ireland"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "global-watersheds",
@@ -248,7 +286,9 @@ export default {
    "Interim Boundary Commission",
    [
     "Interim Boundary Commission for Northern Ireland"
-   ]
+   ],
+   "NI",
+   "Interim Boundary Commission"
   ],
   [
    "lps",
@@ -257,7 +297,9 @@ export default {
    [
     "Land & Property Services",
     "LPS"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "lps-osni",
@@ -265,7 +307,9 @@ export default {
    "LPS (OSNI)",
    [
     "Land & Property Services (OSNI)"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "lgbc-ni",
@@ -273,7 +317,9 @@ export default {
    "LGBC NI",
    [
     "Local Government Boundary Commission for Northern Ireland"
-   ]
+   ],
+   "NI",
+   "Local Government Boundary Commission"
   ],
   [
    "mid-ulster",
@@ -281,7 +327,9 @@ export default {
    "Mid Ulster Council",
    [
     "Mid Ulster District Council"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "monaghan",
@@ -289,7 +337,9 @@ export default {
    "Monaghan County Council",
    [
     "Monaghan County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "roscommon",
@@ -297,7 +347,9 @@ export default {
    "Roscommon County Council",
    [
     "Roscommon County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "wicklow",
@@ -305,7 +357,9 @@ export default {
    "Wicklow County Council",
    [
     "Wicklow County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "westmeath",
@@ -313,7 +367,9 @@ export default {
    "Westmeath County Council",
    [
     "Westmeath County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "galway-city",
@@ -321,7 +377,9 @@ export default {
    "Galway City Council",
    [
     "Galway City Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "galway-county",
@@ -329,7 +387,9 @@ export default {
    "Galway County Council",
    [
     "Galway County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "nta",
@@ -337,7 +397,9 @@ export default {
    "National Transport Authority",
    [
     "National Transport Authority"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "heritage-council",
@@ -345,7 +407,9 @@ export default {
    "Heritage Council",
    [
     "Heritage Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "nms",
@@ -353,7 +417,9 @@ export default {
    "National Monuments Service",
    [
     "National Monuments Service"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "niea",
@@ -361,7 +427,9 @@ export default {
    "NIEA",
    [
     "NIEA"
-   ]
+   ],
+   "NI",
+   "Environment Agency"
   ],
   [
    "nisra",
@@ -369,7 +437,9 @@ export default {
    "NISRA",
    [
     "NISRA"
-   ]
+   ],
+   "NI",
+   "Statistics and Research Agency"
   ],
   [
    "niah",
@@ -377,7 +447,9 @@ export default {
    "NIAH",
    [
     "National Inventory of Architectural Heritage (NIAH)"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "npws",
@@ -385,7 +457,9 @@ export default {
    "NPWS",
    [
     "National Parks & Wildlife Service (NPWS)"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "newry-mourne-down",
@@ -393,7 +467,9 @@ export default {
    "Newry, Mourne and Down Council",
    [
     "Newry, Mourne and Down District Council"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "nio",
@@ -417,7 +493,9 @@ export default {
    "OSNI",
    [
     "OSNI"
-   ]
+   ],
+   "NI",
+   "Ordnance Survey"
   ],
   [
    "opw",
@@ -425,7 +503,9 @@ export default {
    "OPW",
    [
     "Office of Public Works"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "opentopography",
@@ -473,7 +553,9 @@ export default {
    "PSNI",
    [
     "Police Service of Northern Ireland"
-   ]
+   ],
+   "NI",
+   "Police Service"
   ],
   [
    "scott-moore",
@@ -489,7 +571,9 @@ export default {
    "South Dublin County Council",
    [
     "South Dublin County Council"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "tailte",
@@ -497,7 +581,9 @@ export default {
    "TÉ",
    [
     "Tailte Éireann"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "tellus",
@@ -505,7 +591,9 @@ export default {
    "Tellus",
    [
     "Tellus"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "translink",
@@ -513,7 +601,9 @@ export default {
    "Translink",
    [
     "Translink"
-   ]
+   ],
+   "NI",
+   ""
   ],
   [
    "tii",
@@ -521,7 +611,9 @@ export default {
    "TII",
    [
     "Transport Infrastructure Ireland"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "tcd",
@@ -529,7 +621,9 @@ export default {
    "TCD",
    [
     "Trinity College Dublin"
-   ]
+   ],
+   "IE",
+   ""
   ],
   [
    "ulster-wildlife",

@@ -1,19 +1,18 @@
 /**
  * The year filter: two handles on one track that snap to decades (1830, 1840 ...), and two boxes
  * for typing an exact first and last year (Phelim Birch's review, 2026-10-06). The handles and
- * the boxes set the same two years; a readout gives the range and how many maps (or elections)
- * it holds.
+ * the boxes set the same two years.
  *
  * Decades are fixed once from all the data (decadeDomain), so the handles keep their meaning
  * while other filters change only the count.
  */
-import { esc, plural } from './util.js';
+import { esc } from './util.js';
 import { setHidden } from '../state-helpers.mjs';
 
 const FLOOR = 1800;
 
 /** One step of the track: a decade (or everything before 1800). @typedef {{ label: string, start: number, end: number }} YearBin */
-/** What the readout and boxes show: the chosen years (null for no limit), the data's range, the count and its noun. @typedef {{ from: number | null, to: number | null, min: number | null, max: number | null, total: number, noun: string }} SliderState */
+/** What the boxes show: the chosen years (null for no limit) and the data's range. @typedef {{ from: number | null, to: number | null, min: number | null, max: number | null }} SliderState */
 
 /** The steps the handles run over: one per decade from the earliest to the latest year, with
  * anything before 1800 gathered into one first step.
@@ -71,17 +70,9 @@ export function stepYear(bins, i, end) {
   return Number.isFinite(/** @type {YearBin} */ (bins[i]).start) ? /** @type {YearBin} */ (bins[i]).start : FLOOR - 1;
 }
 
-/** st: { from, to, min, max, total, noun } -- from/to are the chosen years, or null for no limit.
- * @param {YearBin[]} bins
- * @param {SliderState} st */
-function readout(bins, st) {
-  const a = st.from ?? (Number.isFinite(bins[0]?.start) ? /** @type {YearBin} */ (bins[0]).start : `before ${FLOOR}`);
-  const b = st.to ?? st.max;
-  return `${a === b ? a : `${a} – ${b}`} · ${plural(st.total, st.noun)}`;
-}
-
 /**
- * The slider's markup: the readout, the two handles at steps i and j, and the two year boxes.
+ * The slider's markup: the label, then on its right the two handles at steps i and j and the two
+ * year boxes (owner, 28 Nov 2026: no readout line; the count beside the list says what is left).
  * @param {string} key
  * @param {YearBin[]} bins
  * @param {number} i
@@ -95,19 +86,14 @@ export function sliderHtml(key, bins, i, j, st) {
   const narrowed = st.from !== null || st.to !== null;
   /** @param {string} end @param {number | null} value @param {string} label @param {string} hint */
   const box = (end, value, label, hint) => `<input type="number" inputmode="numeric" class="cn-years__box" data-cn-year="${end}" data-key="${esc(key)}" min="${st.min}" max="${st.max}" step="1" value="${value ?? ''}" placeholder="${esc(hint)}" aria-label="${esc(label)}">`;
-  return `<div class="cn-years" data-cn-slider="${esc(key)}">
-    <div class="cn-years__head">
-      <span class="cn-label">Years</span>
-      <output class="cn-years__out" data-cn-years-out>${esc(readout(bins, st))}</output>
-      <button type="button" class="cn-link" data-cn-act="years-reset" data-key="${esc(key)}"${narrowed ? '' : ' hidden'}>All years</button>
+  return `<div class="cn-years" data-cn-slider="${esc(key)}" role="group" aria-labelledby="cn-years-label-${esc(key)}">
+    <span class="cn-label" id="cn-years-label-${esc(key)}">Years</span>
+    <div class="cn-range">
+      <input type="range" min="0" max="${last}" step="1" value="${i}" data-cn-range="from" data-key="${esc(key)}" aria-label="Earliest year" aria-valuetext="${esc(/** @type {YearBin} */ (bins[i]).label)}">
+      <input type="range" min="0" max="${last}" step="1" value="${j}" data-cn-range="to" data-key="${esc(key)}" aria-label="Latest year" aria-valuetext="${esc(/** @type {YearBin} */ (bins[j]).label)}">
     </div>
-    <div class="cn-years__row">
-      <div class="cn-range">
-        <input type="range" min="0" max="${last}" step="1" value="${i}" data-cn-range="from" data-key="${esc(key)}" aria-label="Earliest year" aria-valuetext="${esc(/** @type {YearBin} */ (bins[i]).label)}">
-        <input type="range" min="0" max="${last}" step="1" value="${j}" data-cn-range="to" data-key="${esc(key)}" aria-label="Latest year" aria-valuetext="${esc(/** @type {YearBin} */ (bins[j]).label)}">
-      </div>
-      <div class="cn-years__boxes">${box('from', st.from, 'First year', 'From')}<span aria-hidden="true">–</span>${box('to', st.to, 'Last year', 'To')}</div>
-    </div>
+    <div class="cn-years__boxes">${box('from', st.from, 'First year', 'From')}<span aria-hidden="true">–</span>${box('to', st.to, 'Last year', 'To')}</div>
+    <button type="button" class="cn-link cn-years__reset" data-cn-act="years-reset" data-key="${esc(key)}"${narrowed ? '' : ' hidden'}>All years</button>
   </div>`;
 }
 
@@ -120,8 +106,6 @@ export function sliderHtml(key, bins, i, j, st) {
  * @param {SliderState} st */
 export function updateSlider(el, bins, i, j, st) {
   if (!el) return;
-  const out = el.querySelector('[data-cn-years-out]');
-  if (out) out.textContent = readout(bins, st);
   const [a, b] = /** @type {NodeListOf<HTMLInputElement>} */ (el.querySelectorAll('input[type="range"]'));
   if (a && Number(a.value) !== i) a.value = String(i);
   if (b && Number(b.value) !== j) b.value = String(j);

@@ -10,7 +10,7 @@
 export interface ProvidersRegistry {
   schemaVersion: 1;
   description: string;
-  providers: {
+  providers: Array<{
     /** The provider's id, as the filter's state keeps it. */
     id: string;
     /** The provider as the catalogue credits it (a map's provider string). */
@@ -23,5 +23,9 @@ export interface ProvidersRegistry {
     body?: string;
     /** Other provider strings for the same body. */
     aliases?: string[];
-  }[];
+    /** A body of Northern Ireland (NI) or of the Republic of Ireland (IE), as the attribution registry has it: the filter's list shows a chip for it. None for bodies of the island, the United Kingdom or further afield, community projects and people. */
+    jurisdiction?: "NI" | "IE";
+    /** The name the filter's list shows beside the jurisdiction chip, where the full name states the jurisdiction again. */
+    filterName?: string;
+  }>;
 }
