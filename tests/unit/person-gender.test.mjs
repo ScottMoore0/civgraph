@@ -7,7 +7,7 @@ import {
   democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedStyle,
   printedTitleGender, resolveGender, resolveQid, statuteGender, styleGender, ukParliamentGender, usableQid, wikidataGender,
 } from '../../scripts/lib/person-gender.mjs';
-import { genderLabel } from '../../packages/core/src/format.js';
+import { genderLabel } from '@civgraph/core/format.js';
 
 const rules = JSON.parse(readFileSync(new URL('../../data/facts/gender-rules.json', import.meta.url), 'utf8'));
 const facts = {
