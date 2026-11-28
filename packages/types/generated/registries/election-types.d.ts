@@ -31,4 +31,11 @@ export interface ElectionTypesRegistry {
       contestTypes?: string[];
     };
   };
+  /** The word for one round of an STV count by body (stage or count): the bodies under count say count, every other body says the default. */
+  countWords?: {
+    about: string;
+    default: "stage" | "count";
+    /** The bodies (an election bundle’s bodySlug) whose count sheets say count. */
+    count: string[];
+  };
 }

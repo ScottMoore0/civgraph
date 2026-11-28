@@ -9,3 +9,16 @@ export const votingSystemNames = electionTypes.votingSystemNames;
 export const electionKindLabels = electionTypes.electionKindLabels;
 /** The voting systems whose count transfers votes (the registry's `transfers`): a seat estimate from first preferences leaves the transfers out. @type {readonly string[]} */
 export const votingSystemsWithTransfers = electionTypes.votingSystemsWithTransfers;
+/** The count word by body (the registry's countWords): the default and the bodies that say count. @type {Readonly<{ default: string, count: readonly string[] }>} */
+export const countWords = electionTypes.countWords;
+
+/**
+ * The word a body's STV count sheets use for one round of the count: 'count' (Ireland) or 'stage'
+ * (Northern Ireland), from the registry's countWords (packages/registries/src/election-types.mjs countWordOf).
+ * @param {unknown} bodySlug  an election's bodySlug
+ * @returns {'stage' | 'count'}
+ */
+export function countWordFor(bodySlug) {
+  if (countWords.count.includes(String(bodySlug ?? ''))) return 'count';
+  return countWords.default === 'count' ? 'count' : 'stage';
+}

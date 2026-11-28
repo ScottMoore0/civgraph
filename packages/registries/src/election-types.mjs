@@ -67,16 +67,33 @@ export function checkElectionTypes(registry) {
   return errors;
 }
 
+/** The word for one round of an STV count: 'stage' (Northern Ireland) or 'count' (Ireland). @typedef {'stage' | 'count'} CountWord */
+
 /**
- * The browser's slice: each voting system's name (where it has one), each kind's list label, and the
- * voting systems whose count transfers votes (the swingometer's caveat beside its seat estimate).
+ * The word a body's count sheets use for one round of an STV count (countWords): 'count' for a body
+ * listed under count, else the default ('stage' when the registry has no countWords).
+ * @param {Pick<ElectionTypesRegistry, 'countWords'>} registry
+ * @param {unknown} bodySlug  an election bundle's bodySlug
+ * @returns {CountWord}
+ */
+export function countWordOf(registry, bodySlug) {
+  const words = registry.countWords;
+  if (!words) return 'stage';
+  return words.count.includes(String(bodySlug ?? '')) ? 'count' : words.default;
+}
+
+/**
+ * The browser's slice: each voting system's name (where it has one), each kind's list label, the
+ * voting systems whose count transfers votes (the swingometer's caveat beside its seat estimate),
+ * and the count word by body (countWords: the default and the bodies that say count).
  * @param {ElectionTypesRegistry} registry
- * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[] }}
+ * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[], countWords: { default: CountWord, count: string[] } }}
  */
 export function browserElectionTypes(registry) {
   return {
     votingSystemNames: Object.fromEntries(Object.entries(registry.votingSystems).filter(([, system]) => system.name).map(([id, system]) => [id, /** @type {string} */ (system.name)])),
     electionKindLabels: Object.fromEntries(Object.entries(registry.electionKinds).map(([id, kind]) => [id, kind.listLabel])),
     votingSystemsWithTransfers: Object.entries(registry.votingSystems).filter(([, system]) => system.transfers === true).map(([id]) => id),
+    countWords: { default: registry.countWords?.default ?? 'stage', count: [...(registry.countWords?.count ?? [])] },
   };
 }

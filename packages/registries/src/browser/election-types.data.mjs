@@ -15,5 +15,16 @@ export default {
  "votingSystemsWithTransfers": [
   "stv-gregory",
   "stv-hare"
- ]
+ ],
+ "countWords": {
+  "default": "stage",
+  "count": [
+   "dail-eireann",
+   "seanad-eireann",
+   "ireland-local",
+   "ireland-european",
+   "ireland-president",
+   "limerick-mayor"
+  ]
+ }
 };

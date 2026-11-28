@@ -43,6 +43,17 @@
           }
         }
       }
+    },
+    "countWords": {
+      "type": "object",
+      "description": "The word for one round of an STV count by body (stage or count): the bodies under count say count, every other body says the default.",
+      "required": ["about", "default", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "minLength": 1 },
+        "default": { "enum": ["stage", "count"] },
+        "count": { "type": "array", "description": "The bodies (an election bundle’s bodySlug) whose count sheets say count.", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }, "uniqueItems": true }
+      }
     }
   }
 }
