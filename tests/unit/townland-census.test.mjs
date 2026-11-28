@@ -281,3 +281,24 @@ print(json.dumps([xs[0], xs[-1]]))`);
   if (!out) return;
   assert.deepEqual(out, [374, 3209]);
 });
+
+test('pass 2 review 28 Nov (cont.): broken column rules found as dark image columns fit the template', (t) => {
+  const out = py(t, `
+import numpy as np
+from townland_census_grid import profile_rules
+from townland_census_ocr import fit_columns
+template = [0, 500, 736, 857, 978, 1099, 1222, 1331, 1436, 1542, 1651, 1795, 1924, 2053, 2182, 2315, 2444, 2558, 2670, 2905]
+true = [356 + x + (0 if x < 1700 else int((x - 1700) * 0.045)) for x in template]
+a = np.full((3000, 3400), 235, np.uint8)
+rng = np.random.default_rng(1)
+for x in true:
+    a[:, x - 1:x + 2] = 20
+    for y0 in rng.integers(0, 2900, 12):      # broken rules: gaps
+        a[y0:y0 + 70, x - 1:x + 2] = 235
+seen = profile_rules(a, 250, 3350, 500, 2900)
+xs, m = fit_columns(seen, template)
+print(json.dumps([len(seen), max(abs(p - q) for p, q in zip(xs, true))]))`);
+  if (!out) return;
+  assert.equal(out[0], 20);
+  assert.ok(out[1] <= 3, `boundaries off by ${out[1]}`);
+});

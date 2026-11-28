@@ -289,12 +289,41 @@ def cell_image(grey, x0, x1, y0, y1, keep0=None, keep1=None):
     return out
 
 
-def snap_to_rules(xs, vr, top, bottom, reach=45):
+def profile_rules(a, x0, x1, top, bottom, frac=0.5, contrast=0.3):
+    """Column rules seen as dark columns of the page image between top and bottom: x where at
+    least frac of the rows are ink and the darkness stands contrast above its neighbourhood
+    (a broken or faint printed rule that the rule finder's long-fragment test misses, Armagh
+    1891 p.16, whose right-hand rules the template then set 20-60 px off)."""
+    import numpy as np
+    top, bottom = max(0, int(top)), min(a.shape[0], int(bottom))
+    x0, x1 = max(0, int(x0)), min(a.shape[1], int(x1))
+    if bottom - top < 200 or x1 - x0 < 100:
+        return []
+    prof = (a[top:bottom, x0:x1] < 128).mean(axis=0)
+    out = []
+    for i in range(2, len(prof) - 2):
+        v = prof[i]
+        if v < frac or v < prof[i - 1] or v < prof[i + 1]:
+            continue
+        lo, hi = max(0, i - 20), min(len(prof), i + 21)
+        if v - float(np.median(prof[lo:hi])) < contrast:
+            continue
+        x = x0 + i
+        if out and x - out[-1][1] <= 6:
+            if v > out[-1][0]:
+                out[-1] = (v, x)
+            continue
+        out.append((v, x))
+    return [x for _, x in out]
+
+
+def snap_to_rules(xs, vr, top, bottom, reach=45, seen=None):
     """A column boundary the template placed where no rule was found, moved to the printed rule
     beside it (a page printed or scanned a little wider on one side puts the last columns'
     rules 20-40 px from where the template's single scale sets them, and cells cut there lose
     their right-hand digits): the nearest long rule (fragments over 40% of the block's height,
-    clustered) within reach that is nearer this boundary than any other."""
+    clustered; or seen, rules found as dark image columns by profile_rules) within reach that
+    is nearer this boundary than any other."""
     span = max(1, bottom - top)
     tot = {}
     for x, y0, y1 in vr:
@@ -303,6 +332,10 @@ def snap_to_rules(xs, vr, top, bottom, reach=45):
             k = next((c for c in tot if abs(c - x) <= 8), int(x))
             tot[k] = tot.get(k, 0) + ov
     rules = sorted(x for x, l in tot.items() if l >= 0.4 * span)
+    for x in seen or []:
+        if not any(abs(x - r) <= 8 for r in rules):
+            rules.append(int(x))
+    rules.sort()
     out = list(xs)
     for i, x in enumerate(xs):
         if not rules or min(abs(r - x) for r in rules) <= 6:
@@ -384,8 +417,11 @@ def page_grid(pdf, page_no, template, name_cols=1):
     unit = None
     prev_bottom = 0
     for bi, blk in enumerate(blocks):
-        xs, matched = O.fit_columns(blk['rules'], template) if template else (blk['rules'], 0)
-        xs = snap_to_rules([int(x) for x in xs], vr, blk['top'], blk['bottom'])
+        seen = profile_rules(a, min(blk['rules']) - 60, max(blk['rules']) + 60,
+                             blk['top'] + (blk['bottom'] - blk['top']) * 0.2, blk['bottom'] - 20)             if len(blk['rules']) >= 2 else []
+        rules = sorted(set(blk['rules']) | {x for x in seen if not any(abs(x - r) <= 8 for r in blk['rules'])})
+        xs, matched = O.fit_columns(rules, template) if template else (blk['rules'], 0)
+        xs = snap_to_rules([int(x) for x in xs], vr, blk['top'], blk['bottom'], seen=seen)
         if xs[0] < 0 or xs[-1] > W or any(b <= a for a, b in zip(xs, xs[1:])):
             continue          # the template does not fit this block: not the townland table
         top, bottom = blk['top'], blk['bottom']
