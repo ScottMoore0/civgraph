@@ -4,7 +4,7 @@ import {
 // The packages' own escaping, slug and no-poll rules (packages/core, served at /pkg/ through
 // packages/served.json; the imports resolve to site/pkg/ in Node and tsc): Browse keeps no copy.
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { foldSearchText, personRecordKey, siteNumber, slugify } from '../pkg/core/src/format.js';
+import { foldSearchText, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { SITE } from '../pkg/config/src/config.js';
@@ -18,7 +18,7 @@ import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, search
 import { renderMapLicenceBlock } from './map-licence.js';
 import {
   contestOutcome, groupElectionSources, headerRows, isCompiledInReference, mergeInterestCategories,
-  orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText, yearSpan,
+  orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText,
 } from './record-model.js';
 
 /**

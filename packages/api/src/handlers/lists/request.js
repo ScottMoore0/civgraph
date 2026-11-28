@@ -18,8 +18,7 @@ import { foldSearchText, searchTerms } from '@civgraph/core/format.js';
  * }} ListSpec
  */
 
-/** @type {Readonly<Record<string, ListSpec>>} */
-export const LIST_SPECS = Object.freeze({
+export const LIST_SPECS = /** @type {Readonly<Record<string, ListSpec>>} */ (/** @type {unknown} */ (Object.freeze({
   elections: Object.freeze({
     filters: Object.freeze({ scope: 'scope', group: 'grouping', body: 'body_slug', kind: 'kind', show: 'entry' }),
     facets: Object.freeze({
@@ -52,7 +51,7 @@ export const LIST_SPECS = Object.freeze({
     }),
     csv: Object.freeze([['Map', 'title'], ['From', 'yearFrom'], ['To', 'yearTo'], ['Category', 'body'], ['Shelf', 'grouping'], ['Where', 'scope'], ['Publisher', 'provider'], ['Entry', 'entry'], ['Address', 'url']]),
   }),
-});
+})));
 
 /** Most rows a page holds; most rows a CSV holds. */
 export const LIST_LIMIT = 200;

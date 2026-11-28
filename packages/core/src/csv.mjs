@@ -1,7 +1,8 @@
 /**
  * CSV as Civgraph's list downloads write it (RFC 4180: comma-separated, CRLF line ends, a field
  * quoted when it holds a comma, a quote or a line break). A field that would start a spreadsheet
- * formula (=, +, -, @) is written with a leading apostrophe, so a downloaded list cannot run one
+ * formula (an equals, plus, minus or at sign first) is written with a leading apostrophe, so a
+ * downloaded list cannot run one
  * (Browse's list exports, 28 Nov 2026). Pure: the Workers and Node use it.
  */
 

@@ -35,7 +35,7 @@ async function handle(context) {
   const url = new URL(context.request.url);
   const request = parseListRequest(url);
   if (!request) return jsonResponse({ error: `type must be one of ${Object.keys(LIST_SPECS).join(', ')}` }, 400);
-  const spec = LIST_SPECS[request.type];
+  const spec = /** @type {import('./request.js').ListSpec} */ (LIST_SPECS[request.type]);
   // cachedJson calls this only when ELECTIONS_DB is bound
   const db = fromD1(/** @type {D1Database} */ (binding(context.env, 'ELECTIONS_DB')));
   try {

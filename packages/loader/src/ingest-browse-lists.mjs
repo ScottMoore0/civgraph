@@ -27,7 +27,8 @@ import { searchText } from './browse-columns.mjs';
 import { REPO_ROOT } from './paths.mjs';
 
 /** @typedef {import('@civgraph/storage/node').SqliteHandle} SqliteHandle */
-/** A card of a Browse table, parsed: open JSON. @typedef {Record<string, any>} Card */
+/** A value of a parsed card: open JSON, read field by field. @typedef {ReturnType<JSON['parse']>} Json */
+/** A card of a Browse table, parsed. @typedef {Record<string, Json>} Card */
 /**
  * One search document before it is written.
  * @typedef {{ type: string, slug: string, label: string, aliases: unknown[], detail: string,
@@ -64,7 +65,7 @@ function electionKind(item, kinds) {
 export function ingestBrowseLists(db, { root = REPO_ROOT } = {}) {
   const registry = loadRegistry('election-bodies', { root });
   const kinds = new Set(Object.keys(electionKindLabels));
-  const homeGroups = /** @type {import('@civgraph/registries/browser/body-groups.mjs').LabelledGroups} */ (/** @type {any} */ (registry).groups.electionsHome);
+  const homeGroups = /** @type {import('@civgraph/registries/browser/body-groups.mjs').LabelledGroups} */ (/** @type {{ groups: { electionsHome: unknown } }} */ (/** @type {unknown} */ (registry)).groups.electionsHome);
   const catalogue = /** @type {Catalogue} */ (readJson(path.join(root, 'data', 'catalogue', 'catalogue.json')));
   const shelfName = new Map((catalogue.shelves || []).map((s) => [s.id, s.name]));
   /** @type {Map<string, { shelf: string, scope: string }>} */

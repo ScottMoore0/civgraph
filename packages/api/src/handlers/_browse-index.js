@@ -103,7 +103,7 @@ const clampLimit = (/** @type {string | null} */ raw) => {
  * @param {string} [options.facetsTable]  the one-row facet table (default `${table}_facets`)
  * @param {Record<string, (ctx: ViewContext) => Promise<Response>>} [options.views]
  *   extra ?view=<name> answers for one record (?slug=), e.g. a person's candidacies
- * @param {[string, (record: BrowseRecord) => unknown][]} [options.csv]  the columns of the list as
+ * @param {[string, (record: BrowseRecord) => unknown][] | null} [options.csv]  the columns of the list as
  *   CSV (?format=csv: the filtered, sorted list, at most CSV_ROWS rows, each with its address)
  *
  * A list response says which filters and which sort it applied (`applied`), so a client can

@@ -4,9 +4,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  contestOutcome, countWords, decodeEntities, enDashYears, groupElectionSources, headerRows, isCompiledInReference,
+  contestOutcome, decodeEntities, enDashYears, groupElectionSources, headerRows, isCompiledInReference,
   mergeInterestCategories, orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText,
-  registerSources, repairText, statementDate, yearSpan,
+  registerSources, repairText, statementDate,
 } from '../../site/browse/record-model.js';
 import { placeNameKey, slugify } from '../../packages/core/src/format.js';
 
@@ -25,13 +25,6 @@ test('entities are decoded and the broken pound signs, dashes and apostrophes re
 });
 
 test('counts, year spans and subtitles read as the site writes them', () => {
-  assert.equal(countWords(1, 'contest'), '1 contest');
-  assert.equal(countWords(15, 'contest'), '15 contests');
-  assert.equal(countWords(2, 'candidacy', 'candidacies', String), '2 candidacies');
-  assert.equal(yearSpan(1982, 2016), '1982–2016');
-  assert.equal(yearSpan(1990, 1990), '1990');
-  assert.equal(yearSpan(null, 2001), '2001');
-  assert.equal(yearSpan(null, null), '');
   assert.equal(enDashYears('Sinn Féin / 1982-2016'), 'Sinn Féin / 1982–2016');
   assert.equal(publicSubtitle('30 constituencies; 30 unmatched'), '30 constituencies');
   assert.equal(publicSubtitle('Sinn Féin / 1982-2016 / 15 contests'), 'Sinn Féin · 1982–2016 · 15 contests');

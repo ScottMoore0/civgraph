@@ -1,11 +1,10 @@
 /**
  * The HTML of Browse's server-paged lists, its search page and its typeahead (Browse review phase
  * 1, 28 Nov 2026), from their answers: pure string builders over the site's components (cg-table,
- * cg-pager, cg-tabs, cg-segmented, cg-search's listbox) and the catalogue's Where icons. browse.js
+ * cg-pager, cg-tabs, cg-segmented, cg-search's listbox) and the catalogue's Where names. browse.js
  * puts them on the page and wires their controls; the browse-list-view unit test holds them.
  */
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { scopeIcon } from '../pkg/map/src/catalogue/scope-icons.js';
 import { electionKindLabels } from '../pkg/registries/src/browser/election-type-names.mjs';
 import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParams, pageStatus } from './list-view.js';
 
@@ -18,13 +17,14 @@ import { LIST_VIEWS, PAGE_SIZES, activeFilterCount, defaultDir, listAddressParam
 const attr = (value) => escapeHtml(String(value ?? '')).replace(/"/g, '&quot;');
 
 // copy-of: packages/map/src/catalogue/util.js SCOPE_SHORT and ESCOPE_SHORT (the catalogue's Where
-// buttons): the short names of the jurisdictions, and each one's icon; held equal by the
-// browse-list-view unit test.
-/** @type {Readonly<Record<string, { short: string, electionShort: string, icon: string }>>} */
+// buttons): the short names of the jurisdictions; held equal by the browse-list-view unit test.
+// (The catalogue's small maps beside them, scope-icons.js, are in the map app's unit, which a
+// served page may not import: moving them to packages/map/src/views/ is a follow-up.)
+/** @type {Readonly<Record<string, { short: string, electionShort: string }>>} */
 export const SCOPES = Object.freeze({
-  'Northern Ireland': { short: 'NI', electionShort: 'NI', icon: 'ni' },
-  'Republic of Ireland': { short: 'ROI', electionShort: 'ROI', icon: 'roi' },
-  Ireland: { short: 'All-island', electionShort: 'Pre-partition', icon: 'island' },
+  'Northern Ireland': { short: 'NI', electionShort: 'NI' },
+  'Republic of Ireland': { short: 'ROI', electionShort: 'ROI' },
+  Ireland: { short: 'All-island', electionShort: 'Pre-partition' },
 });
 
 /** What a list's entry kinds are called (the Show filter). @type {Readonly<Record<string, string>>} */
@@ -65,14 +65,14 @@ export function listControlsHtml(type, address, answer, fmt) {
     const current = address.filters[filter.param] || filter.fallback || '';
     if (filter.control === 'chips') {
       const total = options.reduce((sum, o) => sum + o.count, 0);
-      const chip = (/** @type {string} */ value, /** @type {string} */ label, /** @type {string} */ icon, /** @type {number} */ count) => {
+      const chip = (/** @type {string} */ value, /** @type {string} */ label, /** @type {number} */ count) => {
         const next = { ...address, filters: { ...address.filters }, page: 1 };
         if (value) next.filters[filter.param] = value; else delete next.filters[filter.param];
-        return `<a href="${attr(listHref(type, next))}" data-list-link${current === value ? ' aria-current="true"' : ''}>${scopeIcon(icon)}<span>${escapeHtml(label)}</span> <small>${escapeHtml(fmt.number(count))}</small></a>`;
+        return `<a href="${attr(listHref(type, next))}" data-list-link${current === value ? ' aria-current="true"' : ''}><span>${escapeHtml(label)}</span> <small>${escapeHtml(fmt.number(count))}</small></a>`;
       };
       const ordered = Object.keys(SCOPES).map((name) => options.find((o) => o.value === name)).filter((o) => o !== undefined);
       return `<div class="browse-list-filter browse-list-filter--chips"><span class="browse-list-filter__label" id="list-${attr(filter.param)}-label">${escapeHtml(filter.label)}</span>
-        <nav class="cg-segmented" aria-labelledby="list-${attr(filter.param)}-label">${chip('', 'All', 'all', total)}${ordered.map((o) => chip(o.value, optionLabel(type, filter.param, o), SCOPES[o.value]?.icon || '', o.count)).join('')}</nav></div>`;
+        <nav class="cg-segmented" aria-labelledby="list-${attr(filter.param)}-label">${chip('', 'All', total)}${ordered.map((o) => chip(o.value, optionLabel(type, filter.param, o), o.count)).join('')}</nav></div>`;
     }
     if (options.length < 2 && !address.filters[filter.param]) return '';
     const all = filter.all ? `<option value="${attr(filter.all)}"${current === filter.all ? ' selected' : ''}>${escapeHtml(filter.allLabel || 'All')}</option>` : `<option value="">All</option>`;
@@ -99,7 +99,7 @@ export function listControlsHtml(type, address, answer, fmt) {
 
 /**
  * One row's cells, by column.
- * @param {string} type @param {string} key @param {Record<string, any>} row @param {Formats} fmt
+ * @param {string} type @param {string} key @param {Record<string, import('./browse-api.js').Json>} row @param {Formats} fmt
  */
 function cellHtml(type, key, row, fmt) {
   const scope = SCOPES[String(row['scope'] || '')];

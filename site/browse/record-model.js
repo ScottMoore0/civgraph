@@ -52,31 +52,7 @@ export function repairText(value) {
     .replace(/(\w)s\ufffd(?=\s)/g, '$1s’');
 }
 
-/**
- * "1 contest", "15 contests", with the number formatted.
- * @param {number} n
- * @param {string} one
- * @param {string} [many]
- * @param {(n: number) => string} [format]
- */
-export function countWords(n, one, many = `${one}s`, format = String) {
-  return `${format(n)} ${n === 1 ? one : many}`;
-}
-
-/**
- * A year range with an en dash ("1982–2016"); a hyphen between two years in source text is made
- * one too.
- * @param {unknown} first
- * @param {unknown} last
- */
-export function yearSpan(first, last) {
-  const a = Number(first) || null;
-  const b = Number(last) || null;
-  if (a && b) return a === b ? String(a) : `${a}–${b}`;
-  return a ? String(a) : b ? String(b) : '';
-}
-
-/** @param {unknown} text */
+/** A hyphen between two years made an en dash ("1982-2016" is "1982–2016"). @param {unknown} text */
 export const enDashYears = (text) => String(text ?? '').replace(/\b(\d{4})-(\d{2,4})\b/g, '$1–$2');
 
 /**

@@ -10,6 +10,7 @@
 /** How long a failed request waits before it is asked once more. */
 const RETRY_DELAY_MS = 800;
 
+/** A value of an answer: parsed JSON, read field by field. @typedef {ReturnType<JSON['parse']>} Json */
 /**
  * A record found by /_api/find.
  * @typedef {{ type: string, slug: string, label: string, detail: string | null, yearFrom: number | null, yearTo: number | null }} FoundRecord
@@ -24,7 +25,7 @@ const RETRY_DELAY_MS = 800;
  */
 /**
  * An answer of /_api/lists.
- * @typedef {{ type: string, total: number, limit: number, offset: number, items: Record<string, any>[],
+ * @typedef {{ type: string, total: number, limit: number, offset: number, items: Record<string, Json>[],
  *   applied: { filters: string[], sort: string | null }, facets?: Record<string, FacetOption[]>, years?: { min: number | null, max: number | null } }} ListAnswer
  */
 
@@ -32,7 +33,7 @@ const RETRY_DELAY_MS = 800;
  * A JSON answer, asked once more on a 5xx or a failed request; a 4xx is final.
  * @param {string} url
  * @param {AbortSignal} [signal]
- * @returns {Promise<any>}
+ * @returns {Promise<Json>}
  */
 export async function requestJson(url, signal) {
   const once = async () => {
