@@ -27,7 +27,7 @@ test.describe('STV count conventions', () => {
     await expect(sheet.locator('thead th.el-stage-head').nth(3)).toHaveText("Stage 4 Transfer of Joanne Bunting's surplus");
     const outcome = (name) => sheet.locator('tbody tr', { hasText: name }).locator('td').last();
     await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 2/11');
-    await expect(outcome('Joanne Bunting')).toHaveText('Elected Stage 1');
+    await expect(outcome('Joanne Bunting')).toHaveText(/^Elected Stage 1\b/);
     await expect(outcome('Brian Smyth')).toHaveText('Not elected');
   });
 
@@ -38,7 +38,7 @@ test.describe('STV count conventions', () => {
     const outcome = (name) => sheet.locator('tbody tr', { hasText: name }).locator('td').last();
     await expect(outcome('Liam Minehan')).toHaveText(/^Excluded Count 2\/\d+$/);
     await expect(outcome('Justin Phelan')).toHaveText(/^Excluded Count 2\/\d+$/);
-    await expect(outcome('Michael Lowry')).toHaveText('Elected Count 1');
+    await expect(outcome('Michael Lowry')).toHaveText(/^Elected Count 1\b/);
   });
 
   test('Browse contest record: the outcome gives the stage in the body\'s word', async ({ page }) => {
@@ -47,7 +47,7 @@ test.describe('STV count conventions', () => {
     await table.waitFor({ timeout: 30000 });
     const outcome = (name) => table.locator('tbody tr', { hasText: name }).locator('td').last();
     await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 2/11');
-    await expect(outcome('Joanne Bunting')).toHaveText('Elected Stage 1');
+    await expect(outcome('Joanne Bunting')).toHaveText(/^Elected Stage 1\b/);
     await expect(outcome('Brian Smyth')).toHaveText('Not elected');
   });
 
@@ -65,7 +65,71 @@ test.describe('STV count conventions', () => {
     expect(joined.some((h) => /Stage/.test(h))).toBe(false);
     const status = (name) => table.locator('tbody tr', { hasText: name }).locator('td.election-col-status');
     await expect(status('Liam Minehan')).toHaveText(/^Excluded Count 2\/\d+$/);
-    await expect(status('Michael Lowry')).toHaveText('Elected Count 1');
+    await expect(status('Michael Lowry')).toHaveText(/^Elected Count 1(1st elected)?$/);
     await page.screenshot({ path: path.join(ROOT, 'tmp', 'scratch', 'stv-map-bycount.png') });
+  });
+});
+
+// Owner decisions of 28 Nov 2026 (second set): one operation a header (a merged column says so,
+// unit-tested), the non-transferable row's note by system on hover and focus, the order of
+// election ("1st elected"), and the Seanad panels' figures as votes with a switch to the printed
+// values (1,000 a paper).
+test.describe('STV count figures', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+
+  test('Elections app: the non-transferable note on focus, and the order of election', async ({ page }) => {
+    await page.goto('/elections/northern-ireland-assembly-2022-05-05/belfast-east/');
+    // The NI sheet records no non-transferable row; the transfers table works it out and carries the note.
+    const tip = page.locator('.el-nt-tip:visible').first();
+    await expect(tip).toHaveAttribute('data-tip', /rounding fractional transfer values down to two decimal places/);
+    await expect(tip).toHaveAttribute('aria-describedby', 'el-nt-note');
+    await expect(page.locator('#el-nt-note')).toContainText('rounding fractional transfer values');
+    await tip.focus();
+    const shown = await tip.evaluate((el) => getComputedStyle(el, '::after').content);
+    expect(shown).toContain('two decimal places');
+    const sheet = page.locator('table.el-sheet').first();
+    await expect(sheet.locator('tbody tr', { hasText: 'Naomi Long' }).locator('[data-elected-order]')).toHaveText('1st elected');
+    await expect(sheet.locator('tbody tr', { hasText: 'Joanne Bunting' }).locator('[data-elected-order]')).toHaveText('2nd elected');
+    await expect(page.locator('[data-order-note]')).toContainText('derived from the count');
+    await page.locator('table.el-sheet').first().screenshot({ path: path.join(ROOT, 'tmp', 'scratch', 'stv-app-order-nt.png') });
+  });
+
+  test('Elections app, a Seanad panel: votes by default, the printed values on the switch', async ({ page }) => {
+    await page.goto('/elections/seanad-eireann-2020-03-30/administrative-panel/');
+    const facts = page.locator('dl.cg-facts');
+    await expect(facts).toContainText('141.75');
+    await expect(page.locator('[data-values-note]')).toContainText('divided by 1,000');
+    const tip = page.locator('table.el-sheet .el-nt-tip').first();
+    if (await tip.count()) await expect(tip).toHaveAttribute('data-tip', /recorded separately/);
+    await page.locator('[data-values-switch]').check();
+    await expect(page).toHaveURL(/values=1/);
+    await expect(page.locator('dl.cg-facts')).toContainText('141,751');
+    await expect(page.locator('[data-values-switch]')).toBeChecked();
+  });
+
+  test('Browse, a Seanad panel: votes by default, the printed values on the switch', async ({ page }) => {
+    await page.goto('/browse/elections/seanad-eireann-2020-03-30-administrative-panel');
+    const table = page.locator('.browse-contest table.browse-table');
+    await table.waitFor({ timeout: 30000 });
+    const daly = table.locator('tbody tr', { hasText: 'Mark Daly' });
+    await expect(daly.locator('.browse-as-votes')).toHaveText('167');
+    await expect(daly.locator('.browse-as-values')).toBeHidden();
+    await page.locator('[data-paper-values]').check();
+    await expect(daly.locator('.browse-as-values')).toHaveText('167,000');
+    await expect(daly.locator('.browse-as-votes')).toBeHidden();
+  });
+
+  test('map By Count: the non-transferable note on focus and the order of election', async ({ page }) => {
+    test.setTimeout(150000);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/maps/#layers=election-dil-ireann-2024-11-29&lng=-8.0&lat=52.9&zoom=8.00'
+      + '&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29&electionView=counts&electionSelected=tipperary+north');
+    const table = page.locator('#electionPaneContent .election-count-table');
+    await table.locator('tbody tr').nth(2).waitFor({ timeout: 90000 });
+    const tip = table.locator('.election-nt-tip');
+    await expect(tip).toHaveAttribute('data-tip', /not effective/);
+    await tip.focus();
+    expect(await tip.evaluate((el) => getComputedStyle(el, '::after').content)).toContain('not effective');
+    await expect(table.locator('tbody tr', { hasText: 'Michael Lowry' }).locator('.election-elected-order')).toHaveText('1st elected');
   });
 });
