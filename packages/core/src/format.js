@@ -37,6 +37,25 @@ export function foldSearchText(value) {
 }
 
 /**
+ * A place's name as a key that does not depend on word order or punctuation: "West Belfast" and
+ * "Belfast West", "Fermanagh & South Tyrone" and "Fermanagh and South Tyrone" are one key. The
+ * register of interests names constituencies one way and the election results the other, so a
+ * member was left unlinked to their person record (Browse review C8).
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function placeNameKey(value) {
+  return foldSearchText(value)
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean)
+    .sort()
+    .join(' ');
+}
+
+/**
  * A person record's slug, which the Browse build gives each person (scripts/build/
  * build-browse-indexes.mjs): a URL a reader can recognise that still resolves uniquely. The name
  * alone is not enough, because the registry keeps distinct people who share a name apart, so the

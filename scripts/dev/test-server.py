@@ -214,6 +214,12 @@ class Handler(SimpleHTTPRequestHandler):
         built = local_path_for_url(unquote(bare))
         if built and os.path.exists(built):
             return built
+        # A record's own page (/browse/<type>/<slug>, functions/browse/ in production) is the Browse
+        # shell here; the app reads the record from the path. Without this a reload of a record's
+        # page answered 404 (the app shows the path once a record is open).
+        record = re.match(r'^/browse/([^/]+)/.+$', unquote(bare))
+        if record and not os.path.exists(os.path.join(REPO, 'site', 'browse', record.group(1))):
+            return os.path.join(REPO, 'site', 'browse', 'index.html')
         # The site's own files are in site/ (root tidy, 8 Nov 2026): /X is site/X when site/ has X.
         top = unquote(bare).lstrip('/').split('/', 1)[0]
         if top == '' or os.path.exists(os.path.join(REPO, 'site', top)):

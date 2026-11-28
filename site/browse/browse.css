@@ -2787,3 +2787,28 @@ a.visually-hidden:focus-visible {
 .browse-party-sources { padding: var(--space-4); }
 .browse-party-bodies .browse-party-body:first-of-type { border-top: 0; padding-top: 0; }
 p.browse-panel-note.browse-detail__body { margin: 0; padding-bottom: var(--space-3); }
+
+/* Explanations inside a panel use the plain supporting-note style, not the warning-coloured
+   .browse-note (Browse review I3). */
+.browse-detail__panel > .browse-supporting-note,
+.browse-results > .browse-supporting-note {
+  margin: var(--space-3) var(--space-4);
+}
+
+/* A folded panel's title is its section heading (Browse review J1); it keeps the summary's look. */
+.browse-collapsible__title {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+
+/* The facts grid draws its lines with each cell's outline, over the 1px gaps, rather than with the
+   grid's background: an empty track at the end of the last row was a shaded cell (Browse review C2). */
+.browse-reader-facts {
+  background: var(--color-surface);
+}
+
+.browse-reader-facts > div {
+  outline: 1px solid var(--color-border);
+}

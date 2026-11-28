@@ -11,7 +11,7 @@
  *   GET /_api/parties?view=names            -> data/browse/party-names.json (ballot label -> party)
  *   GET /_api/parties?view=folds            -> data/browse/party-label-folds.json
  */
-import { cachedJson, documentBody, jsonResponse, parseJson } from '../_records.js';
+import { cachedJson, documentBody, HEAVY_ANSWER, jsonResponse, parseJson } from '../_records.js';
 import { reportError } from '../_error.js';
 import { binding } from '@civgraph/config';
 import { asStore } from '@civgraph/storage/d1.js';
@@ -22,7 +22,11 @@ const VERSION = 'parties-1';
 
 /** @param {import('../../types.js').ApiContext} context */
 export async function onRequestGet(context) {
-  return cachedJson(context, VERSION, () => handle(context));
+  const url = new URL(context.request.url);
+  // The whole list (and the 1,010 label rows of view=names) through the gate, kept at the edge
+  // (Browse review G4: /_api/parties answered 500 in a burst of whole-list rebuilds).
+  const whole = !url.searchParams.get('slug') && ['', 'names', 'folds'].includes(url.searchParams.get('view') || '');
+  return cachedJson(context, VERSION, () => handle(context), whole ? HEAVY_ANSWER : {});
 }
 
 /**

@@ -15,6 +15,10 @@ import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
 import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 import { SEARCH_ALL_SHOWN, searchAllAnnouncement, summariseSearchAll } from './search-all.js';
 import { renderMapLicenceBlock } from './map-licence.js';
+import {
+  contestOutcome, groupElectionSources, headerRows, isCompiledInReference, mergeInterestCategories,
+  orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText, yearSpan,
+} from './record-model.js';
 
 /**
  * An element of the page reached by a delegated listener or a selector: any HTML element, with
@@ -376,6 +380,8 @@ const MAP_FEATURES_BASE = `${SITE.dataOrigin}/data/browse/map-features`;
 // (these listings run to thousands of cards) and the button appends rather than
 // replacing, so scroll position survives.
 const LIST_PAGE_SIZE = 200;
+// How long a failed request waits before it is asked once more (loadJsonRetry).
+const RETRY_DELAY_MS = 800;
 
 /**
  * A value parsed from a JSON answer (data/browse or /_api), as loadJson returns it: not
@@ -620,6 +626,12 @@ function bindEvents() {
       return;
     }
 
+    if (event.target.closest('[data-browse-retry]')) {
+      event.preventDefault();
+      renderCurrent();
+      return;
+    }
+
     const loadMore = event.target.closest('[data-feature-load-more]');
     if (loadMore) {
       event.preventDefault();
@@ -801,6 +813,7 @@ function applyRoute() {
   // link shows the same list (T2-09: without a depth in the address, page one).
   state.listShown = Math.max(LIST_PAGE_SIZE, Math.min(5000, Number(route.params.get('shown')) || LIST_PAGE_SIZE));
   if (!route.id) readListControls(route.type, route.params);
+  labelSearchBox();
   renderGroups();
   // Only the latest navigation moves the router: an earlier render that finishes or fails
   // after a newer one began is stale.
@@ -810,6 +823,20 @@ function applyRoute() {
     () => { if (navigation === routeNavigation) afterRouteRender(address, { firstRoute, isList: !route.id && !route.isHome }); },
     (error) => { if (navigation === routeNavigation) state.router.to('failed'); console.error(error); }
   );
+}
+
+/**
+ * The sidebar box says what it searches: everything on the index page and on a record, the list
+ * on a list ("Filter elections…"); it used to say "Search maps, elections, people…" while it
+ * filtered one section (Browse review B2).
+ */
+function labelSearchBox() {
+  if (!els.search) return;
+  const config = ENTITY_CONFIG[state.activeType];
+  const listing = !state.isHome && !state.activeId && config && state.activeType !== 'proni';
+  const text = listing ? `Filter ${config.label.toLowerCase()}…` : 'Search maps, elections, people…';
+  els.search.placeholder = text;
+  els.search.setAttribute('aria-label', listing ? `Filter ${config.label.toLowerCase()}` : 'Search all of Browse');
 }
 
 /** Whether the parties list shows the ballot-paper labels. */
@@ -991,7 +1018,10 @@ const RECORD_LINK = /^#\/(?:elections|maps|offices|parties|people|persons|regist
 function shareableRecordLinks(root) {
   for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (root.querySelectorAll('a[data-browse-link][href^="#/"]'))) {
     const href = link.getAttribute('href') || '';
-    if (RECORD_LINK.test(href)) link.setAttribute('href', addressForRoute(href));
+    // A record with a page gets its path; on a record's own path page every other in-app link gets
+    // the shell's path too, so it does not read /browse/persons/<slug>#/divisions/... when copied
+    // or opened in a new tab (Browse review H1).
+    if (RECORD_LINK.test(href) || pathRouteParts()) link.setAttribute('href', addressForRoute(href));
   }
 }
 
@@ -1057,7 +1087,7 @@ function renderGroups() {
     const count = countForGroup(group.id, counts);
     const active = !state.isHome && group.id === state.activeType ? ' browse-group-link--active' : '';
     return `
-      <a href="#/${group.id}" class="browse-group-link${active}" data-browse-link>
+      <a href="#/${group.id}" class="browse-group-link${active}" data-browse-link${active ? ' aria-current="page"' : ''}>
         <span class="browse-group-link__name">${escapeHtml(group.label)}</span>
         <span class="browse-count">${formatNumber(count)}</span>
         <span class="browse-group-link__description">${escapeHtml(group.description || '')}</span>
@@ -1101,7 +1131,12 @@ async function renderCurrent() {
   }
   const config = /** @type {EntityConfig} */ (ENTITY_CONFIG[state.activeType]);
   state.currentDetail = null;
-  setHero(config, null);
+  // While a record loads, its page keeps the title it arrived with (the server writes the
+  // record's own): the list's head in between made the tab read "Persons – Browse" and back
+  // (Browse review H3).
+  if (state.activeId) {
+    els.hero.innerHTML = `<p class="browse-kicker">${escapeHtml(config.singular)}</p><h1 class="browse-title">Loading…</h1>`;
+  } else setHero(config, null);
   els.results.innerHTML = '<div class="browse-loading">Loading browse data...</div>';
 
   // A DEEP LINK TO ONE RECORD SHOULD NOT COST THE WHOLE INDEX.
@@ -1145,16 +1180,30 @@ async function renderCurrent() {
   if (state.activeId && state.activeType === 'elections') {
     const record = await loadElectionRecord(state.activeId);
     if (token !== renderSeq) return;
-    if (record) {
-      // A retired slug: the API answered with a 301 to the current one (followed by fetch).
-      adoptRecordAddress('elections', record);
-      await renderDetail('elections', record);
+    if (record === RECORD_NOT_FOUND) {
+      renderNotFound(config, state.activeId);
       return;
     }
+    if (!record) {
+      renderLoadFailed(config);
+      return;
+    }
+    // A retired slug: the API answered with a 301 to the current one (followed by fetch).
+    adoptRecordAddress('elections', record);
+    await renderDetail('elections', record);
+    return;
   }
 
   // A list reads the list index where there is one (elections: 2.8 MB, not 54 MB).
-  const data = await loadIndex(state.activeType, { list: !state.activeId });
+  let data;
+  try {
+    data = await loadIndex(state.activeType, { list: !state.activeId });
+  } catch (error) {
+    if (token !== renderSeq) return;
+    console.warn(`Browse ${state.activeType} could not be loaded.`, error);
+    renderLoadFailed(config);
+    return;
+  }
   if (token !== renderSeq) return;
   if (state.activeType === 'features') {
     await renderFeatureGroups(data);
@@ -1224,54 +1273,34 @@ function renderNotFound(config, id) {
   announce(`${config.singular} not found.`);
 }
 
+/**
+ * A list or record whose data could not be loaded (after one retry): say so and offer to try
+ * again, rather than download a whole index in its place (Browse review B1).
+ * @param {EntityConfig} config
+ */
+function renderLoadFailed(config) {
+  els.results.innerHTML = `
+    <div class="browse-empty" role="status">
+      <p>${escapeHtml(config.label)} could not be loaded just now.</p>
+      <p><button type="button" class="browse-btn" data-browse-retry>Try again</button></p>
+    </div>`;
+  announce(`${config.label} could not be loaded.`);
+}
+
 function setPortalHero() {
   resetDocumentHead();
-  const counts = state.manifest?.counts || {};
-  const total = (counts['maps'] || 0)
-    + (counts['elections'] || 0)
-    + (counts['featureGroups'] || 0)
-    + (counts['parties'] || 0)
-    + (counts['persons'] || 0)
-    + (counts['register-interests'] || 0)
-    + (counts['sources'] || 0);
   const copy = SECTION_COPY[/** @type {'source' | 'data'} null reads undefined: the default copy below */ (SECTION_LAYER)] || {
     kicker: 'Browse',
     title: 'Civgraph data directory',
-    description: 'A structured portal into maps, elections, boundary features, parties and labels, people, books, tables, downloads, and source records. Use the directory below to browse by subject, or search within a chosen section.'
+    description: 'Maps, elections, boundary features, parties, people, offices, register entries, books, tables and source records. Search them all from the box, or open a section below.'
   };
-  // Maps and Elections count Browse's pages, not the headline figures: a map page for every
-  // catalogue entry (the homepage counts public maps), an election page for every election and
-  // contest (the homepage counts contests). Labelled as pages so the two cannot be read as one
-  // claim (QA 2026-11-11, M3).
-  // PRONI is deliberately absent from the unscoped totals: at 1.5m records it is larger
-  // than everything else combined, so adding it to one "total" tells the reader nothing.
-  // The source section counts it on its own tile instead.
-  const stats = SECTION_LAYER === 'source'
-    ? `${renderPortalStat('Sources', counts['sources'])}
-       ${renderPortalStat('PRONI records', counts['proni'])}`
-    : SECTION_LAYER === 'data'
-      ? `${renderPortalStat('Map pages', counts['maps'])}
-         ${renderPortalStat('Election pages', counts['elections'])}
-         ${renderPortalStat('Feature groups', counts['featureGroups'])}
-         ${renderPortalStat('Parties / labels', counts['parties'])}
-         ${renderPortalStat('Persons', counts['persons'])}
-         ${renderPortalStat('Register interests', counts['register-interests'])}
-         ${renderPortalStat('Total records', total - (counts['sources'] || 0))}`
-      : `${renderPortalStat('Map pages', counts['maps'])}
-         ${renderPortalStat('Election pages', counts['elections'])}
-         ${renderPortalStat('Feature groups', counts['featureGroups'])}
-         ${renderPortalStat('Parties / labels', counts['parties'])}
-         ${renderPortalStat('Persons', counts['persons'])}
-         ${renderPortalStat('Register interests', counts['register-interests'])}
-         ${renderPortalStat('Sources', counts['sources'])}
-         ${renderPortalStat('Total entries', total)}`;
+  // No grid of totals here: the section rail beside it and the directory below it each give
+  // every section's count, and the grid was a third copy that left Offices out and summed to a
+  // "total" that meant nothing (Browse review A2).
   els.hero.innerHTML = `
     <p class="browse-kicker">${escapeHtml(copy.kicker)}</p>
     <h1 class="browse-title">${escapeHtml(copy.title)}</h1>
     <p class="browse-description">${escapeHtml(copy.description)}</p>
-    <div class="browse-portal-stats" aria-label="Browse totals">
-      ${stats}
-    </div>
     ${renderSectionSwitch()}
   `;
 }
@@ -1451,6 +1480,16 @@ function allPortalSections() {
       ]
     },
     {
+      id: 'offices',
+      title: 'Offices',
+      href: '#/offices',
+      count: counts['offices'],
+      summary: 'Ministries, mayoralties, party leaderships and other offices, with the holders the loaded sources record.',
+      columns: [
+        { heading: 'Offices', links: [['All offices', '#/offices'], ['Taoiseach', '#/offices/taoiseach'], ['Northern Ireland offices', portalLink('offices', { q: 'northern ireland' })]] }
+      ]
+    },
+    {
       id: 'register-interests',
       title: 'Register interests',
       href: '#/register-interests',
@@ -1510,15 +1549,6 @@ function renderPortalSection(section) {
   `;
 }
 
-/** @param {string} label @param {number | undefined} value */
-function renderPortalStat(label, value) {
-  return `
-    <div class="browse-portal-stat">
-      <strong>${formatNumber(value || 0)}</strong>
-      <span>${escapeHtml(label)}</span>
-    </div>
-  `;
-}
 
 /** @param {{ label: string, singular: string }} config @param {BrowseItem | null} item */
 function setHero(config, item) {
@@ -1646,12 +1676,12 @@ function heroDescriptionForItem(type, item) {
       item['memberName'],
       item['electedBody'],
       formatDate(item['date']),
-      item['interestCount'] ? `${formatNumber(item['interestCount'])} grouped ${item['interestCount'] === 1 ? 'interest' : 'interests'}` : null,
-      item['nonNilInterestCount'] !== undefined ? `${formatNumber(item['nonNilInterestCount'])} non-nil` : null
+      item['interestCount'] ? countText(item['interestCount'], 'interest') : null,
+      item['nonNilInterestCount'] !== undefined ? `${formatNumber(item['nonNilInterestCount'])} declared` : null
     ].filter(Boolean);
-    return parts.join(' / ');
+    return parts.join(' · ');
   }
-  return item['description'] || item['subtitle'] || '';
+  return repairText(item['description']) || publicSubtitle(item['subtitle']);
 }
 
 /** @param {string} type @param {BrowseItem[]} items */
@@ -1737,7 +1767,7 @@ function renderListFilterControls(type, items, facets = null) {
     return `
       <label class="browse-filter">
         <span>${escapeHtml(filter.label)}</span>
-        <select data-list-filter="${escapeAttr(filter.key)}">
+        <select data-list-filter="${escapeAttr(filter.key)}" aria-label="${escapeAttr(filter.label)}">
           <option value="">${escapeHtml(filter.allLabel || 'All')}</option>
           ${options.map((option) => `<option value="${escapeAttr(option)}"${option === value ? ' selected' : ''}>${escapeHtml(labelOf(option))} (${formatNumber(counts.get(option))})</option>`).join('')}
         </select>
@@ -1749,7 +1779,7 @@ function renderListFilterControls(type, items, facets = null) {
   const sortSelect = sorts ? `
       <label class="browse-filter">
         <span>Sort by</span>
-        <select data-list-sort>
+        <select data-list-sort aria-label="Sort by">
           ${sorts.map((option) => `<option value="${escapeAttr(option.key)}"${option.key === sortKey ? ' selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}
         </select>
       </label>` : '';
@@ -1842,7 +1872,7 @@ function renderSourceControls(filteredCount, totalCount, facets) {
     return `
       <label class="browse-filter">
         <span>${escapeHtml(filter.label)}</span>
-        <select data-source-filter="${escapeAttr(filter.key)}">
+        <select data-source-filter="${escapeAttr(filter.key)}" aria-label="${escapeAttr(filter.label)}">
           <option value="">All</option>
           ${options.map((/** @type {string} */ option) => `<option value="${escapeAttr(option)}"${option === value ? ' selected' : ''}>${escapeHtml(filter.key === 'publicationStatus' ? `${publicationStatusLabel(option)} (${option.replace(/-/g, ' ')})` : option)}</option>`).join('')}
         </select>
@@ -1868,7 +1898,7 @@ function renderRegisterInterestFilter(filter, items, facets = null) {
   return `
     <label class="browse-filter">
       <span>${escapeHtml(filter.label)}</span>
-      <select data-register-filter="${escapeAttr(filter.key)}">
+      <select data-register-filter="${escapeAttr(filter.key)}" aria-label="${escapeAttr(filter.label)}">
         <option value="">All</option>
         ${options.map((option) => `<option value="${escapeAttr(option.value)}"${option.value === value ? ' selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}
       </select>
@@ -1960,7 +1990,9 @@ function compareRegisterInterestValues(left, right, key) {
 /** @param {string} type @param {BrowseItem} item @param {EntityConfig} config */
 function renderCard(type, item, config, level = 2) {
   const slug = item['slug'] || slugify(item['id'] || item['key'] || item['title']);
-  const status = cleanStatus(item['status']);
+  // A card with a map link does not also say where it is on the map ("Not yet on the map" beside
+  // "Open election layer" contradicted itself, Browse review C3).
+  const status = item['interactiveUrl'] ? '' : cleanStatus(item['status']);
   const summary = item['description'] || summaryForItem(type, item);
   const title = readerTitle(type, item);
   return `
@@ -2007,6 +2039,12 @@ function readerTitle(type, item) {
 // node has a self-contained shard (data/browse/details/proni/<slug>.json) listing
 // its children; leaf Items carry their full detail inside the parent shard. The
 // route renders directly from shards rather than the generic index lookup.
+// The site's line icons (Lucide "folder" and "file-text", as the header uses), not emoji, which a
+// screen reader could read aloud and which drew in another style (Browse review J4).
+const PRONI_ICON = Object.freeze({
+  folder: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>',
+  page: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>',
+});
 const PRONI_LICENCE_NOTE = 'Catalogue data from the PRONI eCatalogue (Public Record Office of Northern Ireland), Crown copyright, published under the Open Government Licence.';
 const PRONI_ECAT_URL = 'https://apps.proni.gov.uk/eCatNI_IE/Default.aspx';
 
@@ -2069,7 +2107,7 @@ function renderProniLanding(_config, items) {
         ${items.slice(0, 800).map((it) => `
           <li class="proni-child proni-child--container">
             <a href="#/proni/${encodeURIComponent(it['slug'])}" data-browse-link>
-              <span class="proni-child-icon" aria-hidden="true">&#128193;</span>
+              <span class="proni-child-icon" aria-hidden="true">${PRONI_ICON.folder}</span>
               <span class="proni-child-main">
                 <span class="proni-child-title">${escapeHtml(it['title'] || it['ref'])}</span>
                 <span class="proni-child-meta">${escapeHtml(it['ref'])}${it['level'] ? `<span class="proni-child-level">${escapeHtml(it['level'])}</span>` : ''}</span>
@@ -2134,7 +2172,7 @@ function proniResultRow(r) {
   return `
         <li class="proni-child proni-child--${r['hasChildren'] ? 'container' : 'item'}">
           <a href="#/proni/${encodeURIComponent(String(r['slug']))}" data-browse-link>
-            <span class="proni-child-icon" aria-hidden="true">${r['hasChildren'] ? '&#128193;' : '&#128196;'}</span>
+            <span class="proni-child-icon" aria-hidden="true">${r['hasChildren'] ? PRONI_ICON.folder : PRONI_ICON.page}</span>
             <span class="proni-child-main">
               <span class="proni-child-title">${escapeHtml(r['title'])}</span>
               <span class="proni-child-meta">${escapeHtml(r['ref'])}${r['level'] ? `<span class="proni-child-level">${escapeHtml(r['level'])}</span>` : ''}${r['dates'] ? `<span class="proni-child-dates">${escapeHtml(r['dates'])}</span>` : ''}</span>
@@ -2190,7 +2228,7 @@ function proniMetaRows(it) {
 /** @param {BrowseItem} c */
 function proniChildRow(c) {
   const badge = c['hasChildren'] ? 'container' : 'item';
-  const icon = c['hasChildren'] ? '&#128193;' : '&#128196;'; // folder / page
+  const icon = c['hasChildren'] ? PRONI_ICON.folder : PRONI_ICON.page;
   const dates = c['dates'] ? `<span class="proni-child-dates">${escapeHtml(c['dates'])}</span>` : '';
   const lvl = c['level'] ? `<span class="proni-child-level">${escapeHtml(c['level'])}</span>` : '';
   return `
@@ -2280,50 +2318,67 @@ async function renderDetail(type, indexItem) {
   state.currentDetail = { type, item };
   setHero(config, item);
   const isMap = type === 'maps';
-  // Load the entity's statements once and reuse them for both the header (pinned
-  // facts) and the statements panel, so the page is a single view over the graph.
-  let graph = null;
-  try {
-    graph = await loadGraphStatementsForBrowseItem(type, item);
-  } catch (error) {
+  // Everything the page needs is asked for at once (Browse review G2: the person page loaded its
+  // graph, party names, votes and sources one after another, about 850 ms in series). The entity's
+  // statements are loaded once and serve both the header's pinned facts and the facts panel.
+  const graphRequest = loadGraphStatementsForBrowseItem(type, item).catch((error) => {
     console.warn('Graph statements could not be loaded for Browse detail page.', error);
-  }
+    return null;
+  });
+  const [graph, , contestPanel, areaResultsPanel, partyProfile, votesPanel, sourcesPanel] = await Promise.all([
+    graphRequest,
+    // Party names in a person's elections and a contest's candidates link to the party.
+    type === 'persons' || type === 'elections' || type === 'register-interests' ? loadPartyNames() : null,
+    // A contest (one constituency's result) shows its candidates and count summary.
+    isContestItem(type, item) ? renderContestResultPanel(item) : '',
+    // A national contest broken down by area (a presidential election by Dáil constituency).
+    type === 'elections' && item.areaResults ? renderAreaResultsPanel(item) : '',
+    // A party's profile: history, leaders, seats and votes by body, its members.
+    type === 'parties' ? loadPartyProfile(item) : null,
+    // Votes in divisions: a person's record of votes, a party's cohesion.
+    type === 'persons' ? renderPersonVotesPanel(item) : type === 'parties' ? renderPartyVotesPanel(item) : '',
+    // Where the results came from: the newspapers, returns and books each contest cites (QA H5).
+    type === 'register-interests' ? '' : renderOriginalSourcesPanel(type, item),
+  ]);
   if (token !== renderSeq) return;
   const pinnedRows = pinnedStatementRows(graph?.statements || []);
-  // The facts panel is folded below the readable tables on every record but a source's: on
-  // Gerry Adams the election appearances started about 6,700px down, under hundreds of raw
-  // statements, and a map's opened on its raw "cg:map-layer" wiring. A map's files are listed
-  // in their own open panel instead of inside the statements.
+  // The facts panel is folded below the readable tables on every record but a source's. A map's
+  // files are listed in their own open panel instead of inside the statements.
   const statementsFolded = type !== 'sources';
-  const graphPanel = await renderGraphStatementsPanel(type, item, { collapsed: statementsFolded, graph });
+  const [graphPanel, featuresPanel] = await Promise.all([
+    renderGraphStatementsPanel(type, item, { collapsed: statementsFolded, graph }),
+    // Map layers get a table of the features that comprise them.
+    isMap ? renderMapFeaturesTable(item, graph?.entityId) : '',
+  ]);
   if (token !== renderSeq) return;
   if (type === 'register-interests') {
-    await loadPartyNames();
-    if (token !== renderSeq) return;
     els.results.innerHTML = renderRegisterInterestDetailPage(config, item, graphPanel);
     announce(`Loaded ${item.title || config.singular}.`);
     return;
   }
-  // Party names in a person's elections and a contest's candidates link to the party.
-  if (type === 'persons' || type === 'elections') await loadPartyNames();
-  // Map layers get a table of the features that comprise them.
-  const featuresPanel = isMap ? await renderMapFeaturesTable(item, graph?.entityId) : '';
-  // A contest (one constituency's result) shows its candidates and count summary.
-  const contestPanel = isContestItem(type, item) ? await renderContestResultPanel(item) : '';
-  // A national contest broken down by area (a presidential election by Dáil constituency).
-  const areaResultsPanel = type === 'elections' && item.areaResults ? await renderAreaResultsPanel(item) : '';
-  // A party's profile: history, leaders, seats and votes by body, its members.
-  const partyProfile = type === 'parties' ? await loadPartyProfile(item) : null;
-  // Votes in divisions: a person's record of votes, a party's cohesion (data/browse/votes/).
-  const votesPanel = type === 'persons' ? await renderPersonVotesPanel(item)
-    : type === 'parties' ? await renderPartyVotesPanel(item) : '';
-  // Where the results came from: the newspapers, returns and books each contest cites (QA H5),
-  // not "Civgraph Browse election index".
-  const sourcesPanel = await renderOriginalSourcesPanel(type, item);
-  if (token !== renderSeq) return;
   // Maps render their own header (thumbnail beside the title), so the generic
   // hero would just duplicate the title — blank it for map detail pages.
   if (isMap) els.hero.innerHTML = '';
+  // A person's page leads with their electoral career, then offices and the other facts held on
+  // them, then the votes (folded, with a summary line), the sources and every fact (Browse review
+  // C1: the 1,048-row votes table came first and the career started 7,787 px down on a phone).
+  if (type === 'persons') {
+    els.results.innerHTML = `
+      <div class="browse-detail browse-detail--reader">
+        ${renderDetailActions(config, item)}
+        ${renderContributorDetailActions(type, item)}
+        ${renderHeaderPanel(type, item, pinnedRows)}
+        ${renderRelatedPanel(type, item)}
+        ${votesPanel}
+        ${sourcesPanel}
+        ${graphPanel}
+        ${renderLinksPanel(item, { collapsed: true })}
+        ${renderTechnicalPanel(type, item)}
+      </div>
+    `;
+    announce(`Loaded ${item.title || config.singular}.`);
+    return;
+  }
   els.results.innerHTML = `
     <div class="browse-detail browse-detail--reader${isMap ? ' browse-detail--map' : ''}">
       ${isMap ? renderMapHeaderPanel(item) : ''}
@@ -2383,12 +2438,11 @@ function renderHeaderPanel(type, item, pinnedRows = []) {
   // constituencies) and the graph's pinned statements follow, where they add something. The
   // header used to switch wholesale to the statements once there were two, which hid the
   // curated facts in a closed "More fields" behind "Instance of: Person".
-  const curatedPinned = readerSummaryRows(type, item).filter(([, value]) => !isEmptyValue(value));
-  const curatedLabels = summaryLabelSet(curatedPinned);
-  const primary = dedupeRows([
-    ...curatedPinned,
-    ...pinnedRows.filter(([label]) => !curatedLabels.has(String(label).toLowerCase()))
-  ]);
+  // A row repeating the heading, or a statement a curated row already says, is left out
+  // (headerRows: "Name: Gerry Adams" under "Gerry Adams"; "Member of political party" beside
+  // "Parties", Browse review C2). A person's elected bodies come from their contests.
+  const pinned = type === 'persons' ? pinnedRows.filter(([label]) => String(label).toLowerCase() !== 'elected body') : pinnedRows;
+  const primary = dedupeRows(headerRows(readerSummaryRows(type, item), pinned, { title: readerTitle(type, item) }));
   const primaryLabels = summaryLabelSet(primary);
   const secondary = dedupeRows(metadataRows(type, item))
     .filter(([label, value]) => !isEmptyValue(value) && !primaryLabels.has(String(label).toLowerCase()));
@@ -2426,10 +2480,11 @@ function renderMoreFields(rows, label = 'More fields') {
 
 /** @param {string} type @param {BrowseItem} item */
 function readerSummaryText(type, item) {
-  if (type === 'elections') return item['description'] || `${formatNumber(item['totalConstituencies'] || 0)} constituencies/features in this election record.`;
-  if (type === 'persons') return joinList(item['parties']?.slice(0, 4).map((/** @type {BrowseItem} */ party) => party['name'])) || item['subtitle'] || '';
-  // The detail record has no relatedElectionCount, so this read 0 above a 141-row table.
-  if (type === 'parties') return `${item['title'] || item['canonicalName']} appears in ${formatNumber(item['relatedElectionCount'] ?? item['relatedElections']?.length ?? 0)} election summaries.`;
+  // Facts, not sentences made from them (owner: no generated text on the site): the person's
+  // parties and the party's "appears in 160 election summaries" repeated, in other words and
+  // with other counts, the rows beside them (Browse review C2).
+  if (type === 'elections') return item['description'] || '';
+  if (type === 'persons' || type === 'parties') return '';
   if (type === 'sources') return item['description'] || joinList(item['downloads']?.slice(0, 2).map((/** @type {BrowseItem} */ link) => link['label'])) || '';
   return item['description'] || item['subtitle'] || '';
 }
@@ -2458,8 +2513,8 @@ function readerSummaryRows(type, item) {
       ['Name', item['title'] || item['canonicalName']],
       ['Short name', item['shortName']],
       // The years alone: the subtitle also repeats the short name and the count of elections.
-      ['Years', yearRange(item['firstYear'], item['lastYear']) || item['subtitle']],
-      ['Spellings on ballot papers', item['observedNames']?.length],
+      ['Years', yearSpan(item['firstYear'], item['lastYear'])],
+      ['Spellings on ballot papers', normalizeArray(item['observedNames']).length || null],
       ['Candidacies', item['occurrenceCount']]
     ];
   }
@@ -2469,10 +2524,12 @@ function readerSummaryRows(type, item) {
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
       ['Born', formatDate(item['born'])],
       ['Died', formatDate(item['died'])],
-      ['Years', yearRange(item['firstYear'], item['lastYear']) || item['subtitle']],
+      ['Years', yearSpan(item['firstYear'], item['lastYear'])],
       ['Parties', joinList(item['parties']?.slice(0, 5).map((/** @type {BrowseItem} */ party) => party['name']))],
-      ['Contests', item['totals']?.stood],
-      ['Elected', item['totals']?.elected]
+      ['Elected to', joinList(personElectedBodies(item, slugify))],
+      // The rows of the Contests table below, so the two counts agree (Browse review C2).
+      ['Contests', normalizeArray(item['elections']).length || item['totals']?.stood],
+      ['Elected', normalizeArray(item['elections']).length ? normalizeArray(item['elections']).filter((row) => row && row.elected === true).length : item['totals']?.elected]
     ];
   }
   if (type === 'offices') {
@@ -2537,13 +2594,11 @@ function renderRegisterInterestSummaryPanel(item) {
     ['Interests', item['interestCount'] === undefined || item['interestCount'] === null ? '' : formatNumber(item['interestCount'])],
     ['Non-nil', item['nonNilInterestCount'] === undefined || item['nonNilInterestCount'] === null ? '' : formatNumber(item['nonNilInterestCount'])]
   ];
-  const lede = item['isNone']
-    ? `${item['memberName'] || 'This member'} had a nil return for this register edition.`
-    : `${item['memberName'] || 'This member'} had ${formatNumber(item['interestCount'] || 0)} grouped ${item['interestCount'] === 1 ? 'interest' : 'interests'} in this ${item['electedBody'] || 'register'} edition.`;
+  // Facts only (no sentence made from them): a nil return is its own row.
+  if (item['isNone']) rows.push(['Return', 'Nil']);
   return `
     <section class="browse-detail__panel browse-reader-summary browse-register-summary">
       <div class="browse-detail__body">
-        <p class="browse-reader-summary__lede">${escapeHtml(lede)}</p>
         <dl class="browse-reader-facts">${rows.filter(([, value]) => value).map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${value}</dd></div>`).join('')}</dl>
       </div>
     </section>
@@ -2552,9 +2607,10 @@ function renderRegisterInterestSummaryPanel(item) {
 
 /** @param {BrowseItem} item */
 function renderRegisterInterestEntriesPanel(item) {
-  const interests = normalizeArray(item['interests']);
+  // Categories that differ only in case are one (Browse review C8).
+  const interests = mergeInterestCategories(normalizeArray(item['interests']));
   if (!interests.length) {
-    const text = item['interestText'] || item['interestSummary'] || item['description'] || '';
+    const text = item['interestText'] || item['interestSummary'] || '';
     if (!text) return '';
     return `
       <section class="browse-detail__panel browse-register-interests-panel">
@@ -2579,18 +2635,18 @@ function renderRegisterInterestEntriesPanel(item) {
 
 /** @param {BrowseItem} interest @param {number} index */
 function renderInterestEntry(interest, index) {
-  const sourceSummary = summarizeInterestSources(interest);
+  // The entry's sources are listed once, under Sources at the foot of the page: they were the
+  // same two links under each of 13 categories (Browse review C8).
   return `
     <article class="browse-interest-entry">
       <header class="browse-interest-entry__header">
         <div>
           <span class="browse-interest-entry__number">${formatNumber(index + 1)}</span>
-          <h3>${escapeHtml(interest['category'] || 'Registered interest')}</h3>
+          <h3>${escapeHtml(repairText(interest['category'] || 'Registered interest'))}</h3>
         </div>
         <span class="browse-interest-entry__status">${interest['isNone'] ? 'Nil' : 'Declared'}</span>
       </header>
       ${renderInterestText(interest['interestText'] || interest['interestSummary'] || '')}
-      ${sourceSummary ? `<div class="browse-interest-entry__sources">${sourceSummary}</div>` : ''}
     </article>
   `;
 }
@@ -2666,7 +2722,9 @@ function parseInterestText(text) {
 
 /** @param {string} text */
 function cleanInterestText(text) {
-  return String(text || '')
+  // Entities decoded and the source's broken pound signs and dashes repaired ("\ufffd9,600", Browse
+  // review C8), before the text is escaped for the page.
+  return repairText(text)
     .replace(/([a-z)])([A-Z][a-z]+ interest details:)/g, '$1 $2')
     .replace(/(\d{4})(Parent interest details:)/g, '$1 $2')
     .replace(/\s+/g, ' ')
@@ -2678,98 +2736,47 @@ function canonicalInterestLabel(label) {
   return String(label || '').replace(/\b(Of|For|And|The|In|Uk)\b/g, (match) => match.toLowerCase() === 'uk' ? 'UK' : match.toLowerCase());
 }
 
-/** @param {BrowseItem} interest */
-function summarizeInterestSources(interest) {
-  const refs = normalizeArray(interest['sourceRefs']);
-  const labels = [...new Set(refs.map((ref) => [ref.sourceTitle || sourceKindLabel(ref.sourceKind), formatDate(ref.date)].filter(Boolean).join(', ')).filter(Boolean))];
-  const sourceCount = interest['sourceCount'] || refs.length;
-  const parts = [
-    sourceCount ? `${formatNumber(sourceCount)} ${sourceCount === 1 ? 'source row' : 'source rows'}` : null,
-    labels.slice(0, 2).join(' / ')
-  ].filter(Boolean);
-  return parts.length ? parts.map((part) => `<span>${escapeHtml(part)}</span>`).join('') : '';
-}
 
-/** @param {BrowseItem} item */
+/**
+ * The entry's sources, each once, at the foot of the page (Browse review C8): the edition's
+ * documents and pages, linked, with their dates.
+ * @param {BrowseItem} item
+ */
 function renderRegisterSourcePanel(item) {
-  const sourceRows = normalizeArray(item['sourceRefs']);
-  if (!sourceRows.length) return '';
-  const body = `
-    <div class="browse-detail__body browse-source-provenance">
-      <p class="browse-supporting-note">These are the source rows merged into the readable record above. They are kept here for audit and provenance rather than repeated in the main text.</p>
-      <div class="browse-table-wrap" tabindex="0" role="region" aria-label="${escapeAttr('Provenance records')}">
-        <table class="browse-table browse-table--compact">
-          <caption class="visually-hidden">Provenance records</caption>
-          <thead>
-            <tr><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Source</th><th scope="col">Method</th><th scope="col">Confidence</th></tr>
-          </thead>
-          <tbody>
-            ${sourceRows.map((row) => `
-              <tr>
-                <td>${escapeHtml(formatDate(row.date || row.editionDate || row.latestDeclaration || row.earliestDeclaration))}</td>
-                <td>${escapeHtml(row.category || '')}</td>
-                <td>${row.sourceUrl ? `<a href="${escapeAttr(row.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(row.sourceTitle || row.sourceUrl)}</a>` : escapeHtml(row.sourceTitle || sourceKindLabel(row.sourceKind) || '')}</td>
-                <td>${escapeHtml(row.extractionMethod || '')}</td>
-                <td>${escapeHtml(row.extractionConfidence || '')}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
+  const sources = registerSources(item);
+  if (!sources.length) return '';
+  return `
+    <section class="browse-detail__panel browse-sources-panel">
+      <h2>Sources</h2>
+      <ol class="browse-citation-list">${sources.map((source) => `<li>${source.url
+        ? `<a href="${escapeAttr(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)}</a>`
+        : escapeHtml(source.title)}${source.date ? ` <small class="browse-muted">(${escapeHtml(formatDate(source.date))})</small>` : ''}</li>`).join('')}</ol>
+    </section>
   `;
-  return renderCollapsiblePanel('Sources and provenance', body, `${formatNumber(sourceRows.length)} source ${sourceRows.length === 1 ? 'row' : 'rows'}`, {
-    className: 'browse-detail__panel--supporting browse-source-panel'
-  });
 }
 
 // Curated secondary fields for a record, as data. The header panel pins the
 // headline subset and tucks the rest behind its "More fields" disclosure.
 /** @param {string} type @param {BrowseItem} item */
 function metadataRows(type, item) {
+  // Only facts a reader asks about: the pipeline's own state (matched and unmatched counts, parent
+  // keys, record kinds, extraction methods, duplicate rows merged) is not shown (Browse review C3).
   const rows = [
-    ['Status', statusLabel(item['status'])],
     ['Keywords', joinList(item['keywords'])]
   ];
   if (type === 'elections') {
     if (item['entryKind'] && item['entryKind'] !== 'election') {
-      rows.push(
-        ['Parent election key', item['parentElectionKey']],
-        ['Matched feature', item['matched'] === undefined ? '' : item['matched'] ? 'Yes' : 'No'],
-        ['Feature name', item['featureName']],
-        ['Local body', item['localBody']]
-      );
-    } else {
-      rows.push(
-        ['Matched constituencies/features', item['matchedCount']],
-        ['Unmatched constituencies/features', item['unmatchedCount']],
-        ['Result entries', item['resultEntryCount']],
-        ['Result source', item['resultUrl'] ? 'Available' : '']
-      );
+      rows.push(['Local body', item['localBody']]);
     }
   } else if (type === 'parties') {
     rows.push(
       ['Spellings on ballot papers', joinList(item['observedNames']?.slice(0, 30))]
     );
-  } else if (type === 'persons') {
-    rows.push(
-      ['Contests', item['totals']?.stood],
-      ['Elected', item['totals']?.elected]
-    );
   } else if (type === 'register-interests') {
     rows.push(
-      ['Record kind', item['recordKind']],
-      ['Source kind', sourceKindLabel(item['sourceKind'])],
-      ['Source kinds', joinList((item['sourceKinds'] || []).map(sourceKindLabel))],
-      ['Extraction method', item['extractionMethod']],
-      ['Extraction confidence', item['extractionConfidence']],
-      ['Duplicate source rows merged', item['duplicateSourceRowCount']],
-      ['Nil-only record', item['isNone'] === undefined ? '' : item['isNone'] ? 'Yes' : 'No'],
-      ['Includes nil entries', item['hasNilInterests'] === undefined ? '' : item['hasNilInterests'] ? 'Yes' : 'No'],
-      ['Earliest declaration', item['earliestDeclaration']],
-      ['Latest declaration', item['latestDeclaration']],
-      ['Parties', joinList(item['parties'])],
-      ['Election dates', joinList(item['electionDates'])]
+      ['Earliest declaration', formatDate(item['earliestDeclaration'])],
+      ['Latest declaration', formatDate(item['latestDeclaration'])],
+      ['Parties', joinList(item['parties'])]
     );
   }
   return rows;
@@ -2814,20 +2821,18 @@ function renderStatisticSummary(item) {
   `;
 }
 
-/** @param {BrowseItem} item */
+/**
+ * Under a map's thumbnail, only a link to the picture at full size: the asset's id ("Thumbnail
+ * asset: ded-1921-05-03") and the fallback's description were the build's captions, not the
+ * reader's (Browse review C3, C11).
+ * @param {BrowseItem} item
+ */
 function renderMapThumbnailNote(item) {
   const thumbnail = item['thumbnail'] || fallbackThumbnail(item);
-  if (thumbnail.kind === 'asset') {
-    return `
-      <p class="browse-thumb-caption browse-map-thumbnail-note">
-        Thumbnail asset: <span>${escapeHtml(thumbnail.id || fileName(thumbnail.url))}</span>
-        ${thumbnail.url ? ` · <a href="${escapeAttr(versionedThumbnailUrl(thumbnail.url))}" target="_blank" rel="noopener noreferrer">Open actual size</a>` : ''}
-      </p>
-    `;
-  }
+  if (thumbnail.kind !== 'asset' || !thumbnail.url) return '';
   return `
     <p class="browse-thumb-caption browse-map-thumbnail-note">
-      Cartographic fallback thumbnail with grey land context.
+      <a href="${escapeAttr(versionedThumbnailUrl(thumbnail.url))}" target="_blank" rel="noopener noreferrer">Open the picture at full size</a>
     </p>
   `;
 }
@@ -3109,8 +3114,8 @@ async function renderPersonVotesPanel(item) {
   const bodyOptions = bodies.map((body) => `<option value="${escapeAttr(body)}">${escapeHtml(terms.find((row) => row.body === body)?.bodyLabel || body)}</option>`).join('');
   const controls = `
     <div class="browse-votes-controls" data-votes-controls>
-      ${bodies.length > 1 ? `<label>Body <select data-votes-filter="body"><option value="">All</option>${bodyOptions}</select></label>` : ''}
-      <label>Vote <select data-votes-filter="vote"><option value="">All</option><option value="aye">Aye</option><option value="no">No</option><option value="abstain">Abstained</option></select></label>
+      ${bodies.length > 1 ? `<label>Body <select data-votes-filter="body" aria-label="Body"><option value="">All</option>${bodyOptions}</select></label>` : ''}
+      <label>Vote <select data-votes-filter="vote" aria-label="Vote"><option value="">All</option><option value="aye">Aye</option><option value="no">No</option><option value="abstain">Abstained</option></select></label>
       <label><input type="checkbox" data-votes-filter="against"> Against own party only</label>
     </div>`;
   const body = `
@@ -3120,7 +3125,10 @@ async function renderPersonVotesPanel(item) {
     ${summary}
     ${controls}
     <div data-votes-table>${renderPersonVotesRows()}</div>`;
-  return renderCollapsiblePanel('Votes in divisions', body, countText(data.divisions.length, 'vote'), { open: true });
+  // Folded, with its summary on the fold, below the career (Browse review C1); the table inside
+  // shows 50 rows a page.
+  const against = terms.reduce((sum, row) => sum + (Number(row.againstParty) || 0), 0);
+  return renderCollapsiblePanel('Votes in divisions', body, `${countText(data.divisions.length, 'vote')}; ${formatNumber(against)} against own party`, { open: false });
 }
 
 function filteredVoteRows() {
@@ -3148,7 +3156,7 @@ function renderPersonVotesRows() {
       </table>
     </div>`;
   const more = rows.length > shown.length
-    ? `<p><button type="button" class="browse-load-more" data-votes-more>Show ${formatNumber(Math.min(VOTES_PAGE * 4, rows.length - shown.length))} more</button> <span class="browse-muted">${formatNumber(shown.length)} of ${formatNumber(rows.length)}</span></p>`
+    ? `<p><button type="button" class="browse-btn" data-votes-more>Show ${formatNumber(Math.min(VOTES_PAGE, rows.length - shown.length))} more</button> <span class="browse-muted">${formatNumber(shown.length)} of ${formatNumber(rows.length)}</span></p>`
     : `<p class="browse-muted">${formatNumber(rows.length)} shown.</p>`;
   return table + more;
 }
@@ -3172,7 +3180,7 @@ document.addEventListener('click', (/** @type {MouseEvent} */ rawEvent) => { con
   const more = event.target.closest?.('[data-votes-more]');
   if (!more) return;
   event.preventDefault();
-  votesView.shown += VOTES_PAGE * 4;
+  votesView.shown += VOTES_PAGE;
   rerenderVotesTable(more);
 });
 
@@ -3401,7 +3409,11 @@ function renderPartyLeadersPanel(profile) {
   if (!leaders.length) return '';
   const offices = [...new Set(leaders.map((row) => row.office).filter(Boolean))];
   const rows = leaders.map((row) => [
-    row.qid ? `<a href="https://www.wikidata.org/wiki/${escapeAttr(row.qid)}" rel="noopener" target="_blank">${escapeHtml(row.name)}</a>` : escapeHtml(row.name),
+    // The leader's Civgraph person record where one carries their Wikidata id (the party-profiles
+    // build matches them), with the Wikidata item beside it (Browse review C10).
+    row.personSlug
+      ? `${personRecordLink(row.personSlug, row.name)}${row.qid ? ` <small class="browse-muted">(<a href="https://www.wikidata.org/wiki/${escapeAttr(row.qid)}" rel="noopener" target="_blank">Wikidata</a>)</small>` : ''}`
+      : row.qid ? `<a href="https://www.wikidata.org/wiki/${escapeAttr(row.qid)}" rel="noopener" target="_blank">${escapeHtml(row.name)}</a>` : escapeHtml(row.name),
     row.start ? escapeHtml(formatDate(row.start)) : '<span class="browse-muted">not recorded</span>',
     row.end ? escapeHtml(formatDate(row.end)) : (row.start ? '' : '<span class="browse-muted">not recorded</span>'),
     ...(offices.length > 1 ? [escapeHtml(row.office || '')] : [])
@@ -3964,27 +3976,6 @@ function renderPartyInternalContestsPanel(profile) {
     </section>`;
 }
 
-/**
- * One way of saying how a contest went. The source files say "Elected", "Made Quota", "Deemed
- * elected" (used for every first-past-the-post Westminster win), "Elected at constituency",
- * "Excluded", "Eliminated" or "Not Elected" for the same two outcomes, so one person's table
- * read four ways. Elected or Not elected, with the way of it in brackets where that says more.
- * @param {BrowseItem} row
- */
-function contestOutcome(row) {
-  const status = String(row['status'] || '').trim();
-  const lower = status.toLowerCase();
-  const elected = /^elected|made quota|deemed elected/.test(lower) || (row['elected'] === true && !/^(not|excluded|eliminated)/.test(lower));
-  if (elected) {
-    if (lower === 'made quota') return 'Elected (reached the quota)';
-    if (/auto returned/.test(lower)) return 'Elected (returned unopposed)';
-    if (/unopposed/.test(lower)) return 'Elected unopposed';
-    if (/regional list/.test(lower)) return 'Elected (regional list)';
-    return 'Elected';
-  }
-  if (/^(excluded|eliminated)/.test(lower)) return 'Not elected (excluded)';
-  return status || row['elected'] === false ? 'Not elected' : '';
-}
 
 // Variants are alternative editions/versions of the same map layer (e.g. a
 // redrawn or differently-styled cut). Each opens as its own layer in the
@@ -4274,7 +4265,9 @@ async function renderGraphStatementsPanel(type, item, options = {}) {
   const fileLinks = options.fileLinks || [];
   const statements = graph?.statements || [];
   if (!statements.length && !fileLinks.length) return '';
-  const entitySummary = graph?.entityId ? await loadGraphEntitySummary(graph.entityId) : null;
+  // The browse= answer carries the entity's summary: asking entity= for it again fetched the same
+  // 117 KB a second time (Browse review G2).
+  const entitySummary = graph?.summary || (graph?.entityId ? await loadGraphEntitySummary(graph.entityId) : null);
   const groups = groupGraphStatements(statements);
   // ?graph=1: the entity route otherwise opens the Browse record, which is this page.
   const entityHref = entitySummary?.slug ? `#/entities/${encodeURIComponent(graph.entityId)}?graph=1` : '';
@@ -4336,11 +4329,13 @@ function renderStatementGroups(groups, fileLinks = []) {
  * @param {GraphStatementGroup} group
  */
 function renderGraphStatementGroup(group) {
-  const visibleStatements = group.statements.slice(0, 12);
-  const hiddenCount = Math.max(0, group.statements.length - visibleStatements.length);
+  // In time order, as the tables above them (Browse review D1).
+  const ordered = orderStatements(group.statements);
+  const visibleStatements = ordered.slice(0, 12);
+  const hiddenCount = Math.max(0, ordered.length - visibleStatements.length);
   return `
     <div class="browse-graph-group">
-      <div class="browse-graph-group__property">${escapeHtml(group.label)}</div>
+      <h3 class="browse-graph-group__property">${escapeHtml(group.label)}</h3>
       <div class="browse-graph-group__values">
         ${visibleStatements.map(renderGraphStatement).join('')}
         ${hiddenCount ? `<div class="browse-graph-statement browse-graph-statement--more">+ ${formatNumber(hiddenCount)} more</div>` : ''}
@@ -4350,26 +4345,34 @@ function renderGraphStatementGroup(group) {
 }
 
 /**
+ * One fact: its value, its qualifiers formatted (numbers with separators, dates as the site writes
+ * them, results worded as the Contests table words them), and its sources, each once, without
+ * Civgraph's own indexes (Browse review D1).
  * @param {BrowseItem} statement
  */
 function renderGraphStatement(statement) {
   const qualifiers = normalizeArray(statement['qualifiers'])
-    .filter((qualifier) => qualifier.propertyId !== 'cg:property:name')
+    .map((qualifier) => qualifierText(qualifier, { formatNumber, formatDate, statement }))
+    .filter((entry) => entry !== null)
     .slice(0, 8);
-  const references = normalizeArray(statement['references']).slice(0, 4);
-  const omittedReferences = Math.max(0, Number(statement['referenceCount'] || 0) - references.length);
+  const all = normalizeArray(statement['references']);
+  const references = publicReferences(all).slice(0, 4);
+  const shownOf = publicReferences(all).length;
+  const omittedReferences = Math.max(0, shownOf - references.length);
+  const onlyCompiled = !references.length && all.some(isCompiledInReference);
   return `
     <div class="browse-graph-statement">
       <div class="browse-graph-statement__value">${graphStatementValueHtml(statement)}</div>
       ${qualifiers.length ? `
         <div class="browse-graph-statement__qualifiers">
-          ${qualifiers.map((qualifier) => `<span><b>${escapeHtml(qualifier.propertyLabel || qualifier.propertyId)}</b> ${escapeHtml(graphStatementValueText(qualifier))}</span>`).join('')}
+          ${qualifiers.map((entry) => `<span><b>${escapeHtml(entry.label)}</b> ${escapeHtml(entry.value)}</span>`).join('')}
         </div>
       ` : ''}
-      ${(references.length || omittedReferences) ? `
+      ${(references.length || omittedReferences || onlyCompiled) ? `
         <div class="browse-graph-statement__references">
-          ${orderGraphReferences(references).map(graphReferenceHtml).join('')}
+          ${references.map(graphReferenceHtml).join('')}
           ${omittedReferences ? `<span>+ ${formatNumber(omittedReferences)} more</span>` : ''}
+          ${onlyCompiled ? '<span class="browse-muted">Sources: see the Sources panel</span>' : ''}
         </div>
       ` : ''}
     </div>
@@ -4380,9 +4383,11 @@ function renderGraphStatement(statement) {
  * @param {BrowseItem} statement
  */
 function graphStatementValueText(statement) {
-  const text = statement['valueLabel'] || statement['valueText'] || statement['valueId'] || '';
+  const text = repairText(statement['valueLabel'] || statement['valueText'] || statement['valueId'] || '');
   // Dates as everywhere else on the site ("29 Nov 2024", not "2024-11-29").
-  return /^\d{4}-\d{2}(-\d{2})?$/.test(text) ? formatDate(text) : text;
+  if (/^\d{4}-\d{2}(-\d{2})?$/.test(text)) return formatDate(text);
+  // A register record's label ends in its ISO date ("Gerry Adams - Assembly - 2010-03-09").
+  return text.replace(/ - (\d{4}-\d{2}-\d{2})$/, (_m, date) => ` – ${formatDate(date)}`).replace(/ - /g, ' – ');
 }
 
 // Render a statement value as a link to the value's own entity page when the
@@ -4423,40 +4428,16 @@ function graphStatementValueHtml(statement) {
  * @param {BrowseItem} reference
  */
 function graphReferenceLabel(reference) {
-  return [reference['sourceTitle'] || reference['sourceRecordId'] || reference['sourceKind'] || 'Source', reference['date']].filter(Boolean).join(' / ');
+  return [reference['sourceTitle'] || reference['sourceRecordId'] || reference['sourceKind'] || 'Source', formatDate(reference['date'])].filter(Boolean).join(', ');
 }
 
+
 /**
- * True for a reference to one of Civgraph's own generated indexes (the semantic graph's
- * "Civgraph Browse election index" and "person index", sourceKind generated-browse-index): where
- * a fact was compiled, never where it came from (QA H5).
+ * One reference of a fact: the source, linked where it has a URL.
  * @param {BrowseItem} reference
  */
-function isCompiledInReference(reference) {
-  return reference?.['sourceKind'] === 'generated-browse-index' || /^cg:source:civgraph-browse-/.test(String(reference?.['sourceId'] || ''));
-}
-
-/**
- * Original sources first, Civgraph's own index last.
- * @param {BrowseItem[]} references
- */
-function orderGraphReferences(references) {
-  return [...references].sort((a, b) => Number(isCompiledInReference(a)) - Number(isCompiledInReference(b)));
-}
-
-/**
- * One reference of a fact: the source, linked where it has a URL; a Civgraph index only as a
- * muted "compiled in" note, and with a pointer to the Sources panel when it is the only one.
- * @param {BrowseItem} reference
- * @param {number} _index
- * @param {BrowseItem[]} all
- */
-function graphReferenceHtml(reference, _index, all) {
-  if (isCompiledInReference(reference)) {
-    const alone = all.every((other) => isCompiledInReference(other));
-    return `<span class="browse-muted">Compiled in ${escapeHtml(reference['sourceTitle'] || 'Civgraph\u2019s index')}${alone ? '; original sources under Sources' : ''}</span>`;
-  }
-  const label = escapeHtml(graphReferenceLabel(reference));
+function graphReferenceHtml(reference) {
+  const label = escapeHtml(repairText(graphReferenceLabel(reference)));
   const url = safeExternalUrl(reference['sourceUrl']);
   return url ? `<span><a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">${label}</a></span>` : `<span>${label}</span>`;
 }
@@ -4526,12 +4507,14 @@ async function renderOriginalSourcesPanel(type, item) {
   // An election (not a grouped year of council rounds, whose councils each have their page).
   if (type === 'elections' && (item['entryKind'] || 'election') === 'election' && item['key'] && !normalizeArray(item['councils']).length) {
     const data = await fetchJsonOrNull(`/_api/elections?view=citations&key=${encodeURIComponent(item['key'])}`);
-    const sources = normalizeArray(data?.sources);
+    // One row a source: the pages of one site, one a contest, are one row (Browse review C5).
+    const sources = groupElectionSources(normalizeArray(data?.sources));
     if (!sources.length) return '';
     const total = Number(data?.contests) || 0;
     const many = total > 1;
-    const rows = sources.map((source) => [citationHtml(source), ...(many ? [`${formatNumber(source.contests)} of ${formatNumber(total)}`] : [])]);
-    const intro = many ? '<p class="browse-note">The sources the results of this election are taken from, and how many of its contests each covers.</p>' : '';
+    const rows = sources.map((source) => [citationHtml(source), ...(many ? [`${formatNumber(Math.min(total, source.contests))} of ${formatNumber(total)}`] : [])]);
+    // An explanation, in the plain note style, not the warning one (Browse review I3).
+    const intro = many ? '<p class="browse-supporting-note">The sources the results of this election are taken from, and how many of its contests each covers.</p>' : '';
     return renderTablePanel('Sources', ['Source', ...(many ? ['Contests'] : [])], rows, { before: intro })
       .replace(/<\/section>\s*$/, `${COMPILED_IN_NOTE}</section>`);
   }
@@ -4554,7 +4537,7 @@ async function renderOriginalSourcesPanel(type, item) {
       <div class="browse-detail__body">
         ${renderInlineTable('Sources of each contest', ['Contest', 'Source'], rows)}
         ${COMPILED_IN_NOTE.replace('Each contest page lists the sources for that contest.', 'Each contest links to its page.')}
-      </div>`, countText(rows.length, 'contest'), { open: rows.length <= 12, className: 'browse-sources-panel' });
+      </div>`, `${formatNumber(rows.length)} of ${countText(normalizeArray(item['elections']).length || rows.length, 'contest')} cite a source`, { open: false, className: 'browse-sources-panel' });
   }
   return '';
 }
@@ -4650,7 +4633,7 @@ function dedupeRows(rows) {
  */
 async function loadGraphStatementsForBrowseItem(type, item) {
   const payload = await loadGraphForBrowseItem(type, item);
-  return payload?.entityId ? { entityId: payload.entityId, statements: normalizeArray(payload.statements) } : null;
+  return payload?.entityId ? { entityId: payload.entityId, statements: normalizeArray(payload.statements), summary: payload.summary || null } : null;
 }
 
 /**
@@ -4788,7 +4771,7 @@ function isContestItem(type, item) {
 function foldName(value) {
   return String(value || '')
     .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, ' ')
@@ -6325,7 +6308,7 @@ async function renderFeatureGroups(data) {
   if (selected) setHero(/** @type {EntityConfig} */ (ENTITY_CONFIG['features']), { ...selected, description: selected.category || '' });
   els.results.innerHTML = `
     ${selected ? selectedHtml : `
-      <p class="browse-note">Each map's boundaries by name, grouped by map.</p>
+      <p class="browse-supporting-note">Each map's boundaries by name, grouped by map.</p>
       ${renderFilterSummary(items.length, data.items?.length || 0)}
       ${renderListPage(items, (entry) => renderCard('features', entry, /** @type {EntityConfig} */ (ENTITY_CONFIG['features'])))}
     `}
@@ -6431,7 +6414,7 @@ function renderCollapsiblePanel(title, bodyHtml, summaryText = '', options = {})
     <section class="${escapeAttr(className)}">
       <details class="browse-collapsible"${options.open ? ' open' : ''}>
         <summary>
-          <span>${escapeHtml(title)}</span>
+          <h2 class="browse-collapsible__title">${escapeHtml(title)}</h2>
           ${summaryText ? `<small>${escapeHtml(summaryText)}</small>` : ''}
         </summary>
         ${bodyHtml}
@@ -6522,9 +6505,9 @@ function renderDefinitionRows(rows, className = 'browse-detail__meta') {
  * @param {BrowseItem} item
  */
 function renderBadges(item) {
+  // Not "Placeholder" (the pipeline's word), and no status where the page links the map.
   const badges = [];
-  if (item['placeholder']) badges.push('Placeholder');
-  if (item['status']) badges.push(statusLabel(item['status']));
+  if (item['status'] && !item['interactiveUrl']) badges.push(statusLabel(item['status']));
   if (!badges.length) return '';
   return `<div class="browse-badges">${badges.map((badge) => `<span class="browse-badge">${escapeHtml(badge)}</span>`).join('')}</div>`;
 }
@@ -6620,9 +6603,7 @@ async function fetchIndexPage(type, { query, sort, dir, filters, offset, limit }
     for (const one of Array.isArray(value) ? value : [value]) if (one) params.append(key, one);
   }
   try {
-    const response = await fetch(`/_api/${type}?${params}`);
-    if (!response.ok) return null;
-    const payload = await response.json();
+    const payload = await loadJsonRetry(`/_api/${type}?${params}`);
     const items = payload[type] || payload.records || null;
     if (!Array.isArray(items)) return null;
     return { items, total: Number(payload.total) || 0, applied: payload.applied || null };
@@ -6691,11 +6672,9 @@ async function renderServerList(type, { append = false } = {}) {
     page.items = [...page.items, ...next.items];
   }
   if (!page) {
-    // The endpoint is unavailable. Fall back to the static index, which still works.
-    if (isPersons && !append) els.results.innerHTML = '<div class="browse-loading">Loading the full list of people...</div>';
-    const data = await loadIndex(type);
-    if (token !== renderSeq) return;
-    renderList(type, data.items || []);
+    // The endpoint failed twice (fetchIndexPage asks once more). The whole static index is not
+    // read in its place: it is tens of megabytes (Browse review B1).
+    renderLoadFailed(config);
     return;
   }
 
@@ -6889,12 +6868,12 @@ async function loadElectionRecord(id) {
     // An election's detail item, or a contest's entry: /_api/elections finds the contest's
     // election itself (it replaces election-contest-parents and its 64 bucket files).
     /** @type {ApiV1ElectionsRecord & { item?: BrowseItem, parent?: Json }} */
-    const record = await loadJson(`/_api/elections?view=record&slug=${encodeURIComponent(slug)}`);
-    if (!record?.item) return null;
+    const record = await loadJsonRetry(`/_api/elections?view=record&slug=${encodeURIComponent(slug)}`);
+    if (!record?.item) return RECORD_NOT_FOUND;
     if (!record.parent) state.details.set(`elections:${record.item['slug'] || slug}`, { item: record.item });
     return record.item;
-  } catch {
-    return null;
+  } catch (error) {
+    return /** @type {HttpError} */ (error).status === 404 ? RECORD_NOT_FOUND : null;
   }
 }
 
@@ -6908,16 +6887,17 @@ async function loadIndex(type, { list = false } = {}) {
     const cacheKey = `${type}:list`;
     if (state.indexes.has(cacheKey)) return state.indexes.get(cacheKey);
     if (state.indexes.has(type)) return state.indexes.get(type);
-    try {
-      const listData = expandElectionList(await loadJson(config.listApi || `${DATA_ROOT}/${config.listIndex}`));
-      state.indexes.set(cacheKey, listData);
-      return listData;
-    } catch {
-      // No list index (an older build): the full index still lists everything.
-    }
+    // No fallback to the whole index: for the elections that is elections.json, 73 MB decoded,
+    // and any transient 5xx of the list used to start that download (Browse review B1, G1). A
+    // failed list is asked once more, then reported (renderLoadFailed), never swapped for it.
+    const listData = expandElectionList(await loadJsonRetry(config.listApi || `${DATA_ROOT}/${config.listIndex}`));
+    state.indexes.set(cacheKey, listData);
+    return listData;
   }
   if (state.indexes.has(type)) return state.indexes.get(type);
-  const data = await loadJson(config.indexApi || `${DATA_ROOT}/${config.index}`);
+  // A type with a list index is never read whole here (the elections' whole index is 73 MB).
+  if (config.listIndex) throw Object.assign(new Error(`${type}: the whole index is not read`), { status: 0 });
+  const data = await loadJsonRetry(config.indexApi || `${DATA_ROOT}/${config.index}`);
   if (data.indexLayout === 'sharded' && Array.isArray(data.shards)) {
     const shardData = await Promise.all(data.shards.map((/** @type {BrowseItem} */ shard) => loadJson(shard['url'])));
     data.items = shardData.flatMap((shard) => Array.isArray(shard.items) ? shard.items : []);
@@ -7050,6 +7030,23 @@ async function loadJson(url, init = undefined) {
 }
 
 /**
+ * loadJson, asked once more after a short wait when the answer is a 5xx or the request fails (a
+ * transient D1 or isolate failure clears in a moment); a 4xx is final. Throws the last error.
+ * @param {string} url
+ * @returns {Promise<Json>}
+ */
+async function loadJsonRetry(url) {
+  try {
+    return await loadJson(url);
+  } catch (error) {
+    const status = /** @type {HttpError} */ (error).status;
+    if (status && status < 500) throw error;
+    await new Promise((resolve) => { setTimeout(resolve, RETRY_DELAY_MS); });
+    return loadJson(url);
+  }
+}
+
+/**
  * @param {Json[]} items
  * @param {string} query
  */
@@ -7134,18 +7131,17 @@ function findItem(items, id) {
  * @param {BrowseItem} item
  */
 function metaForItem(type, item) {
-  if (type === 'elections') return [formatDate(item['date']), item['body'], String(item['subtitle'] || '').replace(/^1 constituencies\b/, '1 constituency'), item['geography']];
+  if (type === 'elections') return [formatDate(item['date']), item['body'], publicSubtitle(String(item['subtitle'] || '').replace(/^1 constituencies\b/, '1 constituency')), item['geography']];
   if (type === 'features') return [item['category'], item['featureCount'] ? countText(item['featureCount'], 'feature') : null, item['relatedElectionCount'] ? countText(item['relatedElectionCount'], 'election') : null];
   // The subtitle already says the years and the number of linked elections; the counts that
   // followed repeated it ("26 contests 26 contests").
-  if (type === 'parties') return [item['subtitle'], item['occurrenceCount'] ? countText(item['occurrenceCount'], 'candidacy', 'candidacies') : null];
-  if (type === 'persons') return [item['subtitle'], item['totals']?.elected !== undefined ? `${formatNumber(item['totals'].elected)} elected` : null];
+  if (type === 'parties') return [publicSubtitle(item['subtitle']), item['occurrenceCount'] ? countText(item['occurrenceCount'], 'candidacy', 'candidacies') : null];
+  if (type === 'persons') return [publicSubtitle(item['subtitle']), item['totals']?.elected !== undefined ? `${formatNumber(item['totals'].elected)} elected` : null];
   if (type === 'register-interests') return [
     formatDate(item['date']),
     item['electedBody'] || item['memberType'],
     item['constituency'] || joinList(item['constituencies']),
-    item['interestCount'] ? `${formatNumber(item['interestCount'])} interests` : item['category'],
-    item['sourceCount'] ? `${formatNumber(item['sourceCount'])} source rows` : null
+    item['interestCount'] ? countText(item['interestCount'], 'interest') : item['category']
   ];
   if (type === 'sources') return [sourceTypeLabel(item['type']), item['category'], formatDate(item['date'])];
   return [item['category'], item['group'], item['subtitle']];
@@ -7180,10 +7176,12 @@ function countText(count, singular, plural = `${singular}s`) {
 function summaryForItem(type, item) {
   // The subtitle already gives an election's number of constituencies.
   if (type === 'elections') return '';
-  if (type === 'features') return item['spatialIndexUrl'] ? `The ${item['title']} features, by name and extent.` : 'No feature list here; the map record has its features table.';
-  if (type === 'parties') return item['relatedElectionCount'] ? `In the party tables of ${countText(item['relatedElectionCount'], 'election')}.` : '';
+  // Facts only: the sentences built here ("In the party tables of 160 elections.") repeated the
+  // counts in the line above in other words (owner: no generated text on the site).
+  if (type === 'features') return '';
+  if (type === 'parties') return '';
   if (type === 'persons') return joinList(item['parties']?.slice(0, 3).map((/** @type {BrowseItem} */ party) => party['name']));
-  if (type === 'register-interests') return item['interestSummary'] || item['description'] || joinList(item['categories']);
+  if (type === 'register-interests') return repairText(item['interestSummary'] || joinList(item['categories']));
   if (type === 'sources') return item['description'] || joinList(item['downloads']?.slice(0, 2).map((/** @type {BrowseItem} */ link) => link['label']));
   return item['subtitle'];
 }

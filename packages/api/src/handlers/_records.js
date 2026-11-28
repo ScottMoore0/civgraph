@@ -259,6 +259,14 @@ export async function cachedJson(context, codeVersion, handler, options = {}) {
   }
 }
 
+/**
+ * cachedJson's options for an answer that assembles a whole list from D1 (the elections list, the
+ * parties list): rebuilt through the gate, and kept at the edge for 30 days under its
+ * dataset-versioned key (a publish changes the key, so the copy is never stale).
+ * @type {Readonly<CachedJsonOptions>}
+ */
+export const HEAVY_ANSWER = Object.freeze({ edgeTtl: 30 * 86400, gate: true });
+
 /** The isolate's gate on expensive rebuilds (cachedJson `gate`). */
 export const GATE_ACTIVE = 2;
 export const GATE_QUEUE = 32;

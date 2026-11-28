@@ -7,7 +7,7 @@ import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../lib/sourc
 import { mapRights } from '../lib/map-licence.mjs';
 import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
-import { personSlug } from '@civgraph/core/format.js';
+import { personSlug, placeNameKey } from '@civgraph/core/format.js';
 import { wikipediaReferenceUrl } from '@civgraph/core/link-health.mjs';
 import { isPublicMap, isPublicStatistic, statisticGeographyIds } from '@civgraph/map/public-map.mjs';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../lib/election-names.mjs';
@@ -2216,7 +2216,7 @@ function partyLabelFolds(parties, registry, registryAliases, partyIdOf) {
 function foldKey(value) {
   return cleanText(value)
     .normalize('NFKD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/['’]/g, '')
@@ -2919,9 +2919,11 @@ function linkRegisterInterestsToPersons(records, persons) {
   let linked = 0;
   for (const record of records) {
     const candidates = byName.get(normalizeName(record.memberName)) || [];
-    const places = new Set([record.constituency, ...normalizeArray(record.constituencies)].map(normalizeName).filter(Boolean));
+    // By the place's words, in any order: the register writes "West Belfast" where the results
+    // write "Belfast West" (Browse review C8).
+    const places = new Set([record.constituency, ...normalizeArray(record.constituencies)].map(placeNameKey).filter(Boolean));
     const matches = candidates.filter((person) => normalizeArray(person['constituencies'])
-      .some((place) => places.has(normalizeName(place?.name || place))));
+      .some((place) => places.has(placeNameKey(place?.name || place))));
     if (matches.length === 1) {
       record.personSlug = /** @type {(typeof matches)[number]} */ (matches[0])['slug'];
       linked += 1;
@@ -3313,7 +3315,7 @@ function mergeDuplicateSources(sources) {
     'approved-medium-priority-source', 'approved-table-source', 'approved-variant-source',
     'raw-source-document', 'raw-source-table'
   ];
-  const foldTitle = (/** @type {unknown} */ value) => String(value || '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
+  const foldTitle = (/** @type {unknown} */ value) => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const canonicalUrl = (/** @type {unknown} */ value) => String(value || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '')
     .replace(/[#?].*$/, '').replace(/\/+$/, '').toLowerCase();
