@@ -513,6 +513,10 @@ export interface EntityTableSpec {
   groupBy?: (row: EntityRow) => string | null | undefined;
   pageSize?: number;
   persist?: EntityTablePersist;
+  /** On a phone (600px or less), each row as a card (main.css catalogue-detail__entity-table--cards). */
+  cards?: boolean;
+  /** A long, narrow table flows into side-by-side blocks on a wide pane (packages/ui/src/columns.mjs). */
+  flow?: boolean;
 }
 
 /** A constituency group of a candidate's page: the constituency, its years, and its latest contest. */

@@ -1,0 +1,36 @@
+/*
+ * Side-by-side columns for a long, narrow list or table (component cg-columns, owner 28 Nov 2026).
+ * packages/ui/src/columns.mjs says when a list flows and how a table does.
+ *
+ * .cg-columns-list: a plain list (ul, ol, or a div of items) of more than 20 items flows into up
+ * to three columns, read down each in turn, once its box is at least twice --cg-columns-width
+ * wide (CSS columns: one list, so a screen reader reads one list). A shorter list, or a narrower
+ * box, stays one column. Not for a list that scrolls in a box of its own height: its columns
+ * would run sideways. A list that had a gap between its items (flex or grid) sets
+ * --cg-columns-row-gap, since a column flow has no gap; --cg-columns-max (3) and
+ * --cg-columns-width (15rem) may be set too.
+ *
+ * .cg-columns: the blocks createTableFlow() makes of a long table, side by side, each with its
+ * own header; --cg-columns-count is set by the script.
+ */
+.cg-columns-list:has(> :nth-child(21)) {
+  display: block;
+  columns: var(--cg-columns-max, 3) var(--cg-columns-width, 15rem);
+  column-gap: var(--cg-columns-gap, var(--space-6));
+}
+
+.cg-columns-list:has(> :nth-child(21)) > * {
+  break-inside: avoid;
+  margin-bottom: var(--cg-columns-row-gap, 0);
+}
+
+.cg-columns {
+  display: grid;
+  grid-template-columns: repeat(var(--cg-columns-count, 2), minmax(0, 1fr));
+  gap: var(--cg-columns-gap, var(--space-4));
+  align-items: start;
+}
+
+.cg-columns > * {
+  min-width: 0;
+}

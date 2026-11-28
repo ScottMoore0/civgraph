@@ -12,6 +12,8 @@ import {
   leadingPartyOf,
   normaliseStatus,
   partyHeadlineCards,
+  shortElectionLabel,
+  shortElectionLabels,
   yearRange
 } from '@civgraph/map/entity-detail-data.mjs';
 
@@ -92,4 +94,31 @@ test('body groups and list labels', () => {
   assert.equal(bodyGroupOf('Forum'), 'Devolved');
   assert.equal(isListPseudoCandidate('DUP list'), true);
   assert.equal(isListPseudoCandidate('Ian Paisley'), false);
+});
+
+test('an election\'s short name drops what the Date and Constituency columns say', () => {
+  assert.equal(shortElectionLabel('1983 UK general election in Northern Ireland', '1983-06-09'), 'UK general election');
+  assert.equal(shortElectionLabel('February 1974 UK general election in Northern Ireland', '1974-02-28'), 'UK general election');
+  assert.equal(shortElectionLabel('2009 Irish local elections (administrative counties)', '2009-06-05'), 'Irish local elections (administrative counties)');
+  assert.equal(shortElectionLabel('1982 Northern Ireland Assembly election', '1982-10-20'), 'Northern Ireland Assembly election');
+  // A year that is not the row's stays, and a name with no year is left alone.
+  assert.equal(shortElectionLabel('1918 UK general election in Ireland (First Dáil)', '1919-01-21'), '1918 UK general election in Ireland (First Dáil)');
+  assert.equal(shortElectionLabel('Dublin West by-election 2014', '2014-05-23'), 'Dublin West by-election 2014');
+  assert.equal(shortElectionLabel('', '2014-05-23'), '');
+});
+
+test('two different elections of one day that would read alike keep their full names', () => {
+  const rows = [
+    { electionDisplayName: '1984 European election in Northern Ireland', date: '1984-06-14' },
+    { electionDisplayName: '1984 European election', date: '1984-06-14' },
+    { electionDisplayName: '1996 Northern Ireland Forum election', date: '1996-05-30' },
+    { electionDisplayName: '1996 Northern Ireland Forum election', date: '1996-05-30' }
+  ];
+  const label = shortElectionLabels(rows);
+  assert.deepEqual(rows.map(label), [
+    '1984 European election in Northern Ireland',
+    '1984 European election',
+    'Northern Ireland Forum election',
+    'Northern Ireland Forum election'
+  ]);
 });

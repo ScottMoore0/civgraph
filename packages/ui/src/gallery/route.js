@@ -153,6 +153,12 @@ export const SPECIMENS = [
     id: 'chart', title: 'Chart frame', stylesheet: 'chart.css', templates: [],
     render: () => raw('<figure class="cg-chart"><svg viewBox="0 0 240 80" role="img" aria-label="Sample trend"><line x1="0" y1="70" x2="240" y2="70" stroke="var(--chart-baseline)"/><line x1="0" y1="40" x2="240" y2="40" stroke="var(--chart-grid)"/><polyline fill="none" stroke="var(--color-accent)" stroke-width="2" points="0,60 60,52 120,30 180,36 240,18"/></svg><figcaption>Share of the vote, sample data</figcaption></figure>'),
   },
+  {
+    // A list of more than 20 flows into up to three columns once its box is twice
+    // --cg-columns-width wide; a table does the same through packages/ui/src/columns.mjs.
+    id: 'columns', title: 'Long list in columns', stylesheet: 'columns.css', templates: [],
+    render: () => raw(`<ol class="cg-columns-list" style="--cg-columns-width: 10rem" aria-label="Sample wards">${Array.from({ length: 30 }, (_, i) => `<li>Ward ${i + 1}</li>`).join('')}</ol>`),
+  },
 ];
 
 /**

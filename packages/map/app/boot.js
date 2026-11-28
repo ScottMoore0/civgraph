@@ -2,6 +2,9 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import './test2.css';
 // The design system's button (cg-button): the count toolbar's button uses it.
 import '../../ui/assets/components/button.css';
+// Long, narrow lists in side-by-side columns (cg-columns): a map's members and variants on its
+// Details page, and a person's election history on a very wide pane.
+import '../../ui/assets/components/columns.css';
 
 const start = () => {
   if (window.__civgraphTest2BootStarted) return;
