@@ -5,7 +5,7 @@
  *   /lawmakers/                                     the legislatures
  *   /lawmakers/<chamber>/                           a chamber's page (?year= narrows its divisions)
  *   /lawmakers/<chamber>/speeches?q=&speaker=&party=&lang=&from=&to=&sort=   its speech search
- *   /lawmakers/<chamber>/speeches/<date>/spk_<n>[-ga]                        a speech in its debate
+ *   /lawmakers/<chamber>/speeches/<date>/spk_<n>[letter][-ga]                a speech in its debate
  *
  * The app is served at /lawmakers/ (a site/_redirects rewrite to /apps/lawmakers/) and answers at
  * /apps/lawmakers/ too, so both prefixes route.
@@ -89,7 +89,7 @@ export function parseRoute(pathname, search = '') {
  * @param {string} chamber @param {string} date @param {string} spk
  */
 export function speechIdOf(chamber, date, spk) {
-  const m = /^(spk_\d{1,6})(-ga)?$/.exec(spk);
+  const m = /^(spk_\d{1,6}[a-z]?)(-ga)?$/.exec(spk); // spk_22a: an id the build gave (_query.js speechId)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !m) return null;
   return `${chamber}/${date}/${m[1]}${m[2] ? '#ga' : ''}`;
 }

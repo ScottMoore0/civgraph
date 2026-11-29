@@ -41,6 +41,8 @@ test('routes: home, chamber, search and speech, from either base; anything else 
   assert.equal(parseRoute('/lawmakers/seanad/speeches/2020-01-21/x').view, 'missing');
   assert.equal(parseRoute('/lawmakers/westminster/').view, 'missing');
   assert.equal(speechIdOf('seanad', '2020-1-1', 'spk_1'), null);
+  assert.deepEqual(parseRoute('/lawmakers/dail/speeches/1919-04-10/spk_22a'), { view: 'speech', chamber: 'dail', id: 'dail/1919-04-10/spk_22a' });
+  assert.equal(speechIdOf('dail', '1919-04-10', 'spk_22ab'), null);
 });
 
 test('robots: a speech search is never indexed or followed; the other pages carry no robots tag', () => {

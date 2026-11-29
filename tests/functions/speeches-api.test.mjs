@@ -51,6 +51,11 @@ test('speech ids, addresses, snippets and person links', () => {
   assert.equal(speechId('nia/2010-01-21/spk_4'), null);
   assert.equal(speechId("seanad/2020-01-21/spk_4' OR 1"), null);
   assert.equal(speechPath('seanad/2020-01-21/spk_4#ga'), '/lawmakers/seanad/speeches/2020-01-21/spk_4-ga');
+  // an id the build gave a speech the source left without one (build-speeches-db.py fill_missing_ids)
+  assert.equal(speechId('dail/1919-04-10/spk_22a'), 'dail/1919-04-10/spk_22a');
+  assert.equal(speechId('dail/1919-04-10/spk_22ab'), null);
+  assert.equal(speechId('dail/1919-04-10/None'), null);
+  assert.equal(speechPath('dail/1919-04-10/spk_27d'), '/lawmakers/dail/speeches/1919-04-10/spk_27d');
   assert.deepEqual(parseSnippet('a \u0002b\u0003 c \u0002dé\u0003'), { text: 'a b c dé', marks: [[2, 3], [6, 8]] });
   assert.equal(personUrl('p101847'), '/browse/#/persons/101847');
   assert.equal(personUrl('oireachtas:x'), null);

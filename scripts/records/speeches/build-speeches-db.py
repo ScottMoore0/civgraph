@@ -115,6 +115,36 @@ def speaker_key(person_id, ext_id, name, body):
 # and numbers the day's debates (a new section where the debate's page or title changes). An id is stable for the same
 # input records.
 OIREACHTAS_IDS = ("dail", "seanad")
+OIREACHTAS_ID = re.compile(r"^[a-z]+/\d{4}-\d{2}-\d{2}/spk_(\d+)(#ga)?$")
+SUFFIXES = "abcdefghijklmnopqrstuvwxyz"
+
+
+def fill_missing_ids(body, rows):
+    """Give the Oireachtas rows that came without a speech id (the source XML's speech has no eId, so the record reads
+    <body>/<date>/None: six Dail speeches of 10 April 1919) an id of our own: the id of the speech before it in the
+    sitting (document order, the same date) plus a letter, spk_22a, spk_22b, ..., so it is stable across rebuilds, keeps
+    its place, and cannot collide with a number the Oireachtas may fill in later. A row with no speech before it that
+    day hangs off spk_0. The rows keep the order they come in; returns the [(old id, new id)] it gave, in order.
+    Each row gets "suffix" ("" for a source id) for the sort, and the filled ones their "ord" (the base speech's)."""
+    filled, day, base, used = [], None, 0, 0
+    for r in rows:
+        if r["date"] != day:
+            day, base, used = r["date"], 0, 0
+        m = OIREACHTAS_ID.match(r["speech_id"] or "")
+        if m:
+            if int(m.group(1)) != base:
+                base, used = int(m.group(1)), 0
+            r["suffix"] = ""
+            continue
+        if used >= len(SUFFIXES):
+            raise SystemExit(f"build-speeches-db: more than {len(SUFFIXES)} speeches without an id after "
+                             f"{body}/{day}/spk_{base}")
+        old, suffix = r["speech_id"], SUFFIXES[used]
+        used += 1
+        r["speech_id"] = f"{body}/{day}/spk_{base}{suffix}{'#ga' if r.get('lang') == 'ga' else ''}"
+        r["suffix"], r["ord"] = suffix, base
+        filled.append((old, r["speech_id"]))
+    return filled
 
 
 def hansard_section_key(row):
@@ -183,6 +213,7 @@ def main():
     t0 = time.time()
     rowid = 0
     refused = 0
+    filled_ids = []
     speakers = {}
     speaker_party_words = defaultdict(lambda: defaultdict(int))
     parties = {}
@@ -203,7 +234,12 @@ def main():
             for r in rows:
                 r["section"] = section_of(r["source_url"])
                 r["ord"] = order_of(r["speech_id"])
-            rows.sort(key=lambda r: (r["date"], r["section"] or 0, r["ord"], r["lang"] != "en", r["speech_id"]))
+            for old, new in fill_missing_ids(a.body, rows):
+                filled_ids.append((old, new))
+                print(f"  no speech id in the source: {old} -> {new}", flush=True)
+            # a filled id (spk_22a) follows its base speech (spk_22, either language), in the order it came
+            rows.sort(key=lambda r: (r["date"], r["section"] or 0, r["ord"], r["suffix"], r["lang"] != "en",
+                                     r["speech_id"] if not r["suffix"] else ""))
         else:
             rows.sort(key=lambda r: r["date"])  # stable: each day keeps the records' own order
             number_hansard(a.body, rows)
@@ -251,6 +287,7 @@ def main():
                     [(y, v["speeches"], v["words"], v["first"], v["last"]) for y, v in sorted(years.items())])
     stats = {"body": a.body, "first": first_date or "", "last": last_date or "", "speeches": str(rowid), "words": str(total_words),
              "speakers": str(len(speakers)), "parties": str(len(parties)), "refused": str(refused),
+             "filled_ids": str(len(filled_ids)),
              "built": time.strftime("%Y-%m-%d"), "source": "Words in parliament speech records ("
              + ("Oireachtas Open Data debate XML)" if a.body in OIREACHTAS_IDS else "Hansard: historic Hansard and TheyWorkForYou)")}
     out.executemany("INSERT INTO speech_stats VALUES (?,?)", list(stats.items()))

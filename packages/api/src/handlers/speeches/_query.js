@@ -166,12 +166,13 @@ export function buildMatch({ q, speaker, party, lang }) {
 
 /**
  * A speech id as the database holds it (seanad/2020-01-21/spk_4, or …#ga for its Irish half), or
- * null when the text is not one.
+ * null when the text is not one. A letter after the number (dail/1919-04-10/spk_22a) is an id the build gave a speech
+ * the source left without one (build-speeches-db.py, fill_missing_ids).
  * @param {unknown} id
  */
 export function speechId(id) {
   const s = String(id ?? '');
-  return /^(seanad|dail|commons)\/\d{4}-\d{2}-\d{2}\/spk_\d{1,6}(#ga)?$/.test(s) ? s : null;
+  return /^(seanad|dail|commons)\/\d{4}-\d{2}-\d{2}\/spk_\d{1,6}[a-z]?(#ga)?$/.test(s) ? s : null;
 }
 
 /**
@@ -201,6 +202,6 @@ export const personUrl = (personId) => {
 
 /** The speech's address in the Lawmakers app. @param {string} id */
 export function speechPath(id) {
-  const m = /^([a-z]+)\/(\d{4}-\d{2}-\d{2})\/(spk_\d+)(#ga)?$/.exec(id);
+  const m = /^([a-z]+)\/(\d{4}-\d{2}-\d{2})\/(spk_\d+[a-z]?)(#ga)?$/.exec(id);
   return m ? `/lawmakers/${m[1]}/speeches/${m[2]}/${m[3]}${m[4] ? '-ga' : ''}` : null;
 }
