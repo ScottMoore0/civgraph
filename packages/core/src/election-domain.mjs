@@ -1,6 +1,7 @@
 import statuses from '../../registries/src/browser/statuses.mjs';
 import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
 import { isUnopposedCandidate, isWinnersOnlyRecord, WINNERS_ONLY } from './unopposed.mjs';
+import { contestStages, electionOrder } from './stv-stages.mjs';
 
 export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, isWinnersOnlyRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE, WINNERS_ONLY } from './unopposed.mjs';
 
@@ -156,7 +157,7 @@ export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, 
  * `unopposedSeats` (present only when above 0) counts the seats returned without a poll: they
  * are in `seats` and `stood` but add nothing to `votes`, and a party whose every candidate was
  * returned unopposed has a `share` of null, not 0 (no vote was cast for or against it).
- * @typedef {{ party: string, seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number }} PartySummaryRow
+ * @typedef {{ party: string, partyId?: string, labels?: string[], seats: number, stood: number, votes: number, colour: string, share: number | null, unopposedSeats?: number }} PartySummaryRow
  */
 
 // The election palette: the parties registry's (data/registries/parties/palettes.json `elections`,
@@ -469,10 +470,17 @@ function sourcePersonIdEntry(row) {
 /**
  * The candidates of a contest from its count rows: one entry per candidate, with first
  * preferences, final votes, outcome and the count-by-count stages.
+ *
+ * The stages a candidate was elected and excluded at follow the owner's conventions (28 Nov 2026,
+ * packages/core/src/stv-stages.mjs): elected at the stage they reached the quota (given the
+ * contest's quota), else at the stage the source records; excluded at the stage at whose end they
+ * were lowest, the stage before their votes went out; a candidate the source marks excluded but
+ * who still holds votes at the last stage was continuing when the seats were filled: not excluded.
  * @param {SourceRow[]} [rows]
+ * @param {{ quota?: unknown }} [options]  the contest's quota (countInfo Quota)
  * @returns {ResultCandidate[]}
  */
-export function summarizeCandidateRows(rows = []) {
+export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
   /** @type {Map<unknown, ResultCandidate & { counts: CandidateCount[] }>} */
   const byCandidate = new Map();
   for (const row of Array.isArray(rows) ? rows : []) {
@@ -545,6 +553,9 @@ export function summarizeCandidateRows(rows = []) {
     }
     if (!existing.partyAsPrinted && row['Party_As_Printed']) existing.partyAsPrinted = fixText(row['Party_As_Printed']);
     if (!existing.subPanel && row['Sub_Panel']) existing.subPanel = fixText(row['Sub_Panel']);
+    // The order of election, where the source prints it (Order_Of_Election or Elected_Order).
+    const printedOrder = parseNumber(row['Order_Of_Election'] ?? row['Elected_Order']);
+    if (printedOrder && !existing['sourceOrder']) existing['sourceOrder'] = printedOrder;
     // Many files (the NI council ones) mark Status on EVERY row of a candidate and record the stage
     // that decided it in Occurred_On_Count; the first such row is count 1, not that stage.
     const occurred = parseNumber(row['Occurred_On_Count']);
@@ -574,13 +585,29 @@ export function summarizeCandidateRows(rows = []) {
   // Carried only where the source names a person. Emitting an empty string on every
   // candidacy would add a quarter of a million meaningless lines to the metadata, the
   // browse indexes and D1, and would make "we do not know who this is" look like data.
-  for (const candidate of byCandidate.values()) {
-    if (candidate.decidedAt) {
-      if (candidate.elected) candidate.electedAt = candidate.decidedAt;
-      else if (candidate.excluded) {
-        candidate.excludedAt = candidate.droppedAt && candidate.droppedAt < candidate.decidedAt ? candidate.droppedAt : candidate.decidedAt;
+  // The stages by the shared rules (packages/core/src/stv-stages.mjs contestStages), from the stage
+  // the source records (Occurred_On_Count where it gives one) and the figures. Padded figures
+  // (the ElectionsIreland imports and scraper payloads repeat first preferences at every count)
+  // keep the recorded stages.
+  const list = [...byCandidate.values()];
+  // arch-ok R6: elected and excluded are a candidate row's own fields, not status values
+  const stages = contestStages(list.map((candidate) => ({
+    elected: candidate.elected, excluded: candidate.excluded, counts: candidate.counts,
+    electedAt: candidate.decidedAt || candidate.electedAt, excludedAt: candidate.decidedAt || candidate.excludedAt,
+  })), { quota });
+  list.forEach((candidate, i) => {
+    const stage = /** @type {(typeof stages)[number]} */ (stages[i]);
+    if (candidate.elected) candidate.electedAt = stage.electedAt;
+    else if (candidate.excluded) {
+      candidate.excludedAt = stage.excludedAt;
+      if (stage.excludedAt === null) {
+        // Still in the count when the seats were filled, or never passed on: not excluded.
+        candidate.excluded = false;
+        if (statusKind(candidate.status) === 'excluded') candidate.status = 'Not Elected';
       }
     }
+  });
+  for (const candidate of byCandidate.values()) {
     delete candidate.decidedAt;
     delete candidate.droppedAt;
     if (!candidate.sourcePersonId) delete candidate.sourcePersonId;
@@ -1175,8 +1202,10 @@ function inferMainLikeCandidateLifecycle(candidate, info, lastCount) {
     const transfer = current?.transfers ?? 0;
 
     if (!electedAt && typeof quota === 'number' && Number.isFinite(quota) && total >= (quota - 0.01)) electedAt = countNum;
+    // Excluded at the stage at whose end they were lowest, the one before their votes went out
+    // (packages/core/src/stv-stages.mjs, owner 28 Nov 2026).
     if (!excludedAt && previous && previous.total > 0.01 && total <= 0.01 && transfer < -0.01) {
-      excludedAt = countNum;
+      excludedAt = /** @type {number} index is past the first */ (counts[index - 1]);
       terminalCount = countNum;
     }
     if (!terminalCount && previous && typeof quota === 'number' && Number.isFinite(quota) && previous.total > (quota + 0.01)
@@ -1485,7 +1514,7 @@ export function summarizeResult(raw, fallbackConstituency) {
   const rows = forumRows || source.countGroup || raw?.candidates || [];
   const constituency = contestName(source['constituency'] || raw?.['constituency'] || info['Constituency_Name'] || fallbackConstituency);
   const recallPetition = source['recallPetition'] || raw?.['recallPetition'] || raw?.['petition'] || null;
-  let candidates = forumRows ? summarizeForumRows(forumRows) : summarizeCandidateRows(rows);
+  let candidates = forumRows ? summarizeForumRows(forumRows) : summarizeCandidateRows(rows, { quota: info['Quota'] ?? raw?.meta?.['quota'] ?? raw?.['quota'] });
   // Before 1832 no party was printed against a candidate. Such a contest says so
   // (partyLabels: "none-recorded") and a blank party reads "No party recorded" rather than
   // falling through to "Independent", which nobody was.
@@ -1495,6 +1524,19 @@ export function summarizeResult(raw, fallbackConstituency) {
   const ranked = [...candidates].sort((a, b) => numberOrZero(b.firstPrefs) - numberOrZero(a.firstPrefs));
   const seatsTotal = parseNumber(info['Number_Of_Seats'] ?? raw?.meta?.['seats'] ?? raw?.['seats']);
   if (!forumRows) candidates = completeElectedCandidateSet(candidates, seatsTotal);
+  // The order of election (owner, 28 Nov 2026): the source's where it prints one, else derived
+  // from the count where that is unambiguous (packages/core/src/stv-stages.mjs electionOrder).
+  {
+    const orders = electionOrder(candidates.map((candidate) => ({
+      elected: candidate.elected, electedAt: candidate.electedAt, sourceOrder: candidate['sourceOrder'],
+      counts: (candidate.counts || []).map((k) => ({ count: Number(k.count), total: k.total ?? null, transfers: k.transfers ?? null })),
+    })), { quota: info['Quota'] ?? raw?.meta?.['quota'] ?? raw?.['quota'] });
+    candidates = candidates.map((candidate, i) => {
+      const { sourceOrder: _printed, ...rest } = /** @type {typeof candidate & { sourceOrder?: number }} */ (candidate);
+      const o = /** @type {import('./stv-stages.mjs').ElectionOrder} */ (orders[i]);
+      return o.order === null ? rest : { ...rest, electedOrder: o.order, electedOrderBasis: o.basis };
+    });
+  }
   let elected = extractElected({ candidates, seatsTotal });
   const leading = ranked[0] || null;
   const runnerUp = ranked[1] || null;
@@ -1584,6 +1626,16 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
 
 /**
  * Seats, candidates and first preferences by party over a set of contest results.
+ *
+ * A candidate is counted under its party: `partyId` and `partyName` where the election manifest
+ * resolved them (packages/registries/src/party-resolver.mjs: one party, however its label was
+ * printed), else its label folded by spelling. A row's `labels` are the labels as printed that it
+ * counts, so a table can say "as printed" where they differ from the party's name.
+ *
+ * Seats are the candidates the results mark elected, and nobody else: a contest whose sources
+ * name fewer winners than seats is short, never topped up with the best-placed losers (Elections
+ * review of 28 Nov 2026: the 1996 Forum read 110 seats for the 68 members its files name). So the
+ * seats of the rows always add up to the elected candidacies.
  * @param {ContestResult[]} [results]
  * @returns {PartySummaryRow[]}
  */
@@ -1591,20 +1643,21 @@ export function buildPartySummary(results = []) {
   /** @type {Map<string, Omit<PartySummaryRow, 'share'>>} */
   const rows = new Map();
   let totalVotes = 0;
+  const rowOf = (/** @type {ResultCandidate} */ candidate) => {
+    // A member with no label is counted as such, never as the winning party of the contest.
+    const label = candidate.party || NO_LABEL;
+    const party = candidate.partyName || label;
+    const key = candidate.partyId ? `id:${candidate.partyId}` : (normalizeName(label) || label);
+    if (!rows.has(key)) rows.set(key, { party, ...(candidate.partyId ? { partyId: candidate.partyId, labels: [] } : {}), seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
+    const row = /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key));
+    if (row.labels && candidate.party && !row.labels.includes(candidate.party)) row.labels.push(candidate.party);
+    return row;
+  };
   for (const result of results) {
-    for (const candidate of extractElected(result)) {
-      // A member with no label is counted as such, never as the winning party of the contest.
-      const party = candidate.party || NO_LABEL;
-      const key = normalizeName(party) || party;
-      if (!rows.has(key)) rows.set(key, { party, seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
-      /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key)).seats += 1;
-    }
     for (const candidate of result.candidates || []) {
+      if (candidate.elected) rowOf(candidate).seats += 1;
       if (candidate.autoReturnedCeannComhairle) continue;
-      const party = candidate.party || NO_LABEL;
-      const key = normalizeName(party) || party;
-      if (!rows.has(key)) rows.set(key, { party, seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
-      const row = /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key)); // set above
+      const row = rowOf(candidate);
       row.stood += 1;
       // An unopposed return counts as a seat (above) and a candidate, never as votes.
       if (isUnopposedCandidate(candidate)) {
@@ -1617,7 +1670,7 @@ export function buildPartySummary(results = []) {
     }
   }
   return [...rows.values()]
-    .map((row) => ({ ...row, share: partyShare(row, totalVotes) }))
+    .map((row) => ({ ...row, ...(row.labels ? { labels: [...row.labels].sort() } : {}), share: partyShare(row, totalVotes) }))
     .sort((a, b) => b.seats - a.seats || b.votes - a.votes || a.party.localeCompare(b.party));
 }
 

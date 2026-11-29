@@ -20,7 +20,7 @@ import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddre
 import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
 import { renderMapLicenceBlock } from './map-licence.js';
 import {
-  contestOutcome, groupElectionSources, headerRows, isCompiledInReference, mergeInterestCategories,
+  NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, contestOutcome, countFigures, electedOrders, groupElectionSources, headerRows, stageOutcomes, isCompiledInReference, mergeInterestCategories,
   orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText,
 } from './record-model.js';
 
@@ -5257,16 +5257,26 @@ async function renderContestResultPanel(item) {
   // would read as nobody voting for them (QA H4, Falls 1946).
   const uncontested = contestWasUncontested(constituency, sorted);
   const valid = uncontested ? 0 : Number(constituency.validPoll || constituency.totalVotes) || sorted.reduce((sum, candidate) => sum + firstPrefs(candidate), 0);
+  // The stage of each STV outcome by the shared rules, in the body's word (record-model.js stageOutcomes).
+  const bodySlug = item['bodySlug'] || String(item['parentElectionKey'] || '').split('__')[0];
+  const staged = stv ? stageOutcomes(sorted, { quota: constituency.quota, bodySlug, countNumbers: constituency.countNumbers }) : [];
+  const orderDerived = stv && electedOrders(sorted, { quota: constituency.quota }).some((o) => o.order !== null && o.derived);
+  // The Seanad panels value each paper at 1,000: votes by default, the printed values on the switch.
+  const { paperValue } = countFigures({ bodySlug, votingSystem: constituency.votingSystem });
+  /** @param {number} n */
+  const votesOrValues = (n) => (paperValue > 1
+    ? `<span class="browse-as-votes">${formatNumber(Math.round((n / paperValue) * 100) / 100)}</span><span class="browse-as-values">${formatNumber(n)}</span>`
+    : formatNumber(n));
   const outcome = (/** @type {BrowseItem} */ candidate) => {
     if (candidate['elected'] && candidateReturnWithoutPoll(candidate) === 'unopposed') return 'Elected unopposed';
-    if (candidate['elected']) return stv && candidate['electedAt'] ? `Elected (count ${candidate['electedAt']})` : 'Elected';
-    if (stv && candidate['excluded'] && candidate['excludedAt']) return `Excluded (count ${candidate['excludedAt']})`;
-    return 'Not elected';
+    const withStage = staged[sorted.indexOf(candidate)];
+    if (withStage) return withStage;
+    return candidate['elected'] ? 'Elected' : 'Not elected';
   };
   const rows = sorted.map((candidate) => {
     const noPoll = candidateReturnWithoutPoll(candidate);
     const share = noPoll ? '&ndash;' : valid ? `${(firstPrefs(candidate) / valid * 100).toFixed(1)}%` : '';
-    const votes = noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : formatNumber(firstPrefs(candidate));
+    const votes = noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : votesOrValues(firstPrefs(candidate));
     // Nothing printed and nothing inferred reads "No label", in grey, with no party page:
     // never "Independent", which is a label someone stood under.
     const party = !candidate.party || candidate.party === NO_LABEL
@@ -5292,9 +5302,9 @@ async function renderContestResultPanel(item) {
     ['Poll', uncontested ? 'No poll: returned unopposed' : ''],
     ['Total poll', !uncontested && constituency.totalPoll ? formatNumber(constituency.totalPoll) : ''],
     ['Invalid', constituency.spoiled ? formatNumber(constituency.spoiled) : ''],
-    ['Valid', valid ? formatNumber(valid) : ''],
+    ['Valid', valid ? (paperValue > 1 ? `${formatNumber(Math.round((valid / paperValue) * 100) / 100)} (${formatNumber(valid)} as printed)` : formatNumber(valid)) : ''],
     ['Turnout', !uncontested && Number.isFinite(turnout) && turnout > 0 ? `${turnout.toFixed(2)}%` : ''],
-    ['Quota', stv && constituency.quota ? formatNumber(constituency.quota) : ''],
+    ['Quota', stv && constituency.quota ? (paperValue > 1 ? `${formatNumber(Math.round((Number(constituency.quota) / paperValue) * 100) / 100)} (${formatNumber(constituency.quota)} as printed)` : formatNumber(constituency.quota)) : ''],
     ['Counts', stv && normalizeArray(constituency.countNumbers).length > 1 ? normalizeArray(constituency.countNumbers).length : '']
   ];
   const elected = sorted.filter((candidate) => candidate.elected).length;
@@ -5303,6 +5313,7 @@ async function renderContestResultPanel(item) {
       <h2>Result</h2>
       ${renderDefinitionRows(summaryRows, 'browse-reader-facts')}
       ${printedLabelsToggleHtml()}
+      ${paperValue > 1 ? `<label class="browse-values-switch"><input type="checkbox" data-paper-values> ${escapeHtml(`Show values (${formatNumber(paperValue)} per vote)`)}</label>` : ''}
       <div class="browse-table-wrap" tabindex="0" role="region" aria-label="${escapeAttr('Candidates')}">
         <table class="browse-table">
           <caption class="visually-hidden">Candidates in ${escapeHtml(item['resultName'] || item['constituency'] || '')}, ${escapeHtml(item['parentTitle'] || '')}: ${formatNumber(sorted.length)} standing, ${formatNumber(elected)} elected</caption>
@@ -5317,6 +5328,7 @@ async function renderContestResultPanel(item) {
           <tbody>${rows}</tbody>
         </table>
       </div>
+      ${orderDerived ? `<p class="browse-note" data-order-note>${escapeHtml(ORDER_OUTCOME_TEXT.derived)}</p>` : ''}
     </section>
   `;
 }
@@ -5348,6 +5360,8 @@ async function renderAreaResultsPanel(item) {
   // Linked by the person's own slug where the answer has it, as contestPersonLink.
   const personCell = (/** @type {BrowseItem} */ c) => (c?.['personId'] ? `<a href="#/persons/${encodeURIComponent(personRecordKey({ personSlug: c['personSlug'], personId: c['personId'] }))}" data-browse-link>${swatch(c)}</a>` : swatch(c));
   const numCounts = Math.max(1, Number(data.numCounts) || 1);
+  const ntKey = countFigures({ bodySlug: String(item['key'] || item['id'] || '').split('__')[0], votingSystem: data.votingSystem || item['votingSystem'] }).ntNote;
+  const ntNoteText = ntKey ? NT_NOTE_TEXT[/** @type {keyof typeof NT_NOTE_TEXT} */ (ntKey)] : '';
   const pct = (/** @type {unknown} */ value) => (Number.isFinite(Number(value)) && value !== null ? `${Number(value).toFixed(2)}%` : '');
   const head = candidates.map((/** @type {BrowseItem} */ c) => `<th scope="col" class="browse-num">${personCell(c)}</th>`).join('');
   const rows = areas.map((/** @type {BrowseItem} */ area) => {
@@ -5365,7 +5379,7 @@ async function renderAreaResultsPanel(item) {
     const candidateRows = own.map((/** @type {BrowseItem} */ c) => `<tr><th scope="row">${personCell(byId.get(String(c['id'])) || { name: c['id'] })}</th>${normalizeArray(c['counts']).map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`).join('');
     const nt = normalizeArray(area['nonTransferable']);
     const ntRow = nt.some((/** @type {unknown} */ v) => v !== null && v !== undefined)
-      ? `<tr><th scope="row">Non-transferable</th>${nt.map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`
+      ? `<tr><th scope="row">${ntNoteText ? `<span class="browse-nt-tip" tabindex="0" data-tip="${escapeAttr(ntNoteText)}" aria-label="${escapeAttr(`Non-transferable: ${ntNoteText}`)}">Non-transferable</span>` : 'Non-transferable'}</th>${nt.map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`
       : '';
     const notes = normalizeArray(area['notes']).map((/** @type {string} */ n) => `<p class="browse-note">${escapeHtml(n)}</p>`).join('');
     return `

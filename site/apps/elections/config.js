@@ -90,3 +90,13 @@ export function currentSources() {
  * lib/embed.js). A local server can preview the panel (lib/embed.js EMBED_PREVIEW_KEY).
  */
 export const EMBED = Object.freeze({ offered: false });
+
+/**
+ * Which bodies each tool's Body picker lists (review D1, 28 Nov 2026), read against the extracts'
+ * per-body `tools` figures (scripts/build/elections-app/model.mjs bodyToolStats; lib/body-list.js
+ * fitsTool): the swingometer and Compare need general elections with votes for most of their
+ * contests (`minVotedElections` of them); the swingometer more than one contest (`minContests`)
+ * and a map layer, the mark of a body elected by territorial constituencies; Compare more than
+ * one seat (`minSeats`: not a leadership vote, a nomination, the presidency or a mayoralty).
+ */
+export const TOOL_BODIES = Object.freeze({ minVotedElections: 2, minContests: 2, minSeats: 2 });

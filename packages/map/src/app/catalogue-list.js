@@ -9,6 +9,7 @@ import uiController from '../ui-controller.js';
 import dataService from '../data-service.js';
 import featureLoader from '../feature-loader.js';
 import { publicMaps } from '../public-map.mjs';
+import { catalogueListMayTakeOver } from './helpers.mjs';
 
 /** @typedef {import('./map-app').MapApp & CatalogueListMethods} CatalogueListApp */
 /** @typedef {import('../ui-controller-types.d.ts').MapRecord} MapRecord */
@@ -92,16 +93,22 @@ export class CatalogueListMethods {
     if (!entry?.body || !entry?.date) return;
     // An election opened from a party, person or constituency page leaves the reader on that
     // page: putting the catalogue list back under them lost the page they came from.
-    if (this.currentPage && !document.getElementById('catalogueDetailView')?.classList.contains('hidden')) return;
+    // Asked again each time the mark runs: the page a shared address names (page=person:...)
+    // opens after the election in the same address, while this mark is still waiting for rows.
+    const mayTakeOver = () => catalogueListMayTakeOver({
+      currentPage: this.currentPage,
+      currentDetailMapId: this.currentDetailMapId,
+      pendingPage: this.pendingPage ?? null,
+      detailViewOpen: !document.getElementById('catalogueDetailView')?.classList.contains('hidden')
+    });
+    if (!mayTakeOver()) return;
+    // The category and provider filters are reset so the election's row can show; the reader's
+    // search (q= in the address) is theirs and stays.
     const restoreCatalogueListState = () => {
-      this.searchQuery = '';
       this.currentCategory = 'all';
       this.currentProviderCategory = 'all-providers';
       /** @type {string[]} */
       this.currentProviderList = [];
-      const search = /** @type {HTMLInputElement | null} */ (document.getElementById('searchInput'));
-      if (search) search.value = '';
-      document.getElementById('searchClear')?.classList.remove('visible');
       uiController.showCatalogueListView?.(false);
       this.updateMapList();
     };
@@ -139,6 +146,7 @@ export class CatalogueListMethods {
     const focusDeadline = performance.now() + FOCUS_DEADLINE_MS;
     let listStateRestored = false;
     const focusRow = () => {
+      if (!mayTakeOver()) return;
       const rows = /** @type {ViewElement[]} */ ([...document.querySelectorAll('#catalogueFlatView .flat-election-entry')]);
       const target = rows.find((row) => row.dataset['electionBody'] === entry.body && row.dataset['electionDate'] === entry.date);
       if (!target) {

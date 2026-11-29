@@ -1,0 +1,66 @@
+/**
+ * A cleaned person name in its parts: title, first, middle, last and suffix (owner decision O5,
+ * 28 Nov 2026). Verbatim names (as on the ballot paper or in the source: a candidacy's
+ * `nameAsPrinted`) keep their titles and are never parsed or changed; this reads the cleaned name
+ * a candidacy is shown under, so a table can sort by surname or set "Major" apart from "James".
+ *
+ * Where a part cannot be told, it is left out rather than guessed: a single word is a surname; an
+ * Irish patronymic prefix (Mac, Mc, O', Ó, Ní, Nic, Uí, Ua, de, Fitz…) stays with the surname, and a
+ * leading "de"/"van"/"von" joins it; a name in "Surname, First" form is turned round. Pure.
+ */
+
+/** Titles and ranks found in front of a name in the sources (compared without full stops, any case). */
+const TITLES = new Set([
+  'mr', 'mrs', 'miss', 'ms', 'dr', 'prof', 'professor', 'rev', 'revd', 'reverend', 'very rev', 'rt hon', 'right hon', 'hon',
+  'sir', 'dame', 'lady', 'lord', 'major', 'maj', 'captain', 'capt', 'colonel', 'col', 'lt col', 'lieutenant colonel',
+  'lieutenant', 'lt', 'general', 'gen', 'brigadier', 'commandant', 'comdt', 'admiral', 'commander', 'cdr', 'sergeant', 'sgt',
+  'alderman', 'ald', 'councillor', 'cllr', 'senator', 'canon', 'father', 'fr', 'monsignor', 'msgr', 'the o', 'count', 'countess',
+]);
+/** Suffixes after a name: generations and honours that are not part of it. */
+const SUFFIXES = new Set(['jr', 'jnr', 'junior', 'sr', 'snr', 'senior', 'ii', 'iii', 'iv', 'kc', 'qc', 'jp', 'mp', 'td', 'mla', 'mbe', 'obe', 'cbe', 'kbe']);
+/** Words that belong to the surname that follows them. */
+const SURNAME_PREFIXES = new Set(['mac', 'mc', "o'", 'ó', 'o', 'ní', 'ni', 'nic', 'uí', 'ui', 'ua', 'mag', 'de', 'di', 'da', 'van', 'von', 'le', 'la', 'fitz', 'st', 'st.']);
+
+/** @typedef {{ title?: string, first?: string, middle?: string, last?: string, suffix?: string }} NameParts */
+
+/** @param {string} word */
+const bare = (word) => word.toLowerCase().replace(/\./g, '').replace(/,$/, '');
+
+/**
+ * @param {unknown} value  a cleaned person name ("Major James Myles", "Ó Briain, Seán")
+ * @returns {NameParts}
+ */
+export function personNameParts(value) {
+  let text = String(value ?? '').replace(/\s+/g, ' ').trim();
+  if (!text) return {};
+  // "Surname, First Middle" (a list's order) reads as "First Middle Surname".
+  const comma = /^([^,]+),\s*([^,]+)$/.exec(text);
+  if (comma && !SUFFIXES.has(bare(/** @type {string} */ (comma[2])))) text = `${comma[2]} ${comma[1]}`;
+  const words = text.split(' ');
+  /** @type {NameParts} */
+  const out = {};
+  /** @type {string[]} */
+  const titles = [];
+  while (words.length > 1) {
+    const two = words.length > 2 ? bare(`${words[0]} ${words[1]}`) : '';
+    if (two && TITLES.has(two)) { titles.push(/** @type {string} */ (words.shift()), /** @type {string} */ (words.shift())); continue; }
+    if (TITLES.has(bare(/** @type {string} */ (words[0])))) { titles.push(/** @type {string} */ (words.shift())); continue; }
+    break;
+  }
+  if (titles.length) out.title = titles.join(' ');
+  /** @type {string[]} */
+  const suffixes = [];
+  while (words.length > 1 && SUFFIXES.has(bare(/** @type {string} */ (words[words.length - 1])))) suffixes.unshift(/** @type {string} */ (words.pop()).replace(/,$/, ''));
+  if (suffixes.length) out.suffix = suffixes.join(' ');
+  if (words.length && /,$/.test(/** @type {string} */ (words[words.length - 1]))) words[words.length - 1] = /** @type {string} */ (words[words.length - 1]).replace(/,$/, '');
+  if (!words.length) return out;
+  // The surname: the last word, with any prefixes before it.
+  let at = words.length - 1;
+  while (at > 1 && SURNAME_PREFIXES.has(bare(/** @type {string} */ (words[at - 1])))) at -= 1;
+  if (words.length === 1) { out.last = /** @type {string} */ (words[0]); return out; }
+  if (at === 0) at = 1;
+  out.last = words.slice(at).join(' ');
+  out.first = /** @type {string} */ (words[0]);
+  if (at > 1) out.middle = words.slice(1, at).join(' ');
+  return out;
+}

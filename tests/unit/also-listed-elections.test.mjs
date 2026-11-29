@@ -89,6 +89,6 @@ test('the Elections app lists the 1918 election on the House of Commons page too
   // Listed once, however often it is offered.
   assert.equal(bodyListing([...commons, row(KEY_1918)], dail, [KEY_1918]).filter((e) => e.key === KEY_1918).length, 1);
   const summaries = bodySummaries([...commons, ...dail], (slug) => (slug === COMMONS ? [KEY_1918] : []));
-  assert.deepEqual(summaries.get(COMMONS), { slug: COMMONS, name: 'House of Commons of the United Kingdom', n: 3, by: 0, from: '1910-12-03', to: '1922-11-15' });
-  assert.deepEqual(summaries.get('dail-eireann'), { slug: 'dail-eireann', name: 'Dáil Éireann', n: 3, by: 1, from: '1918-12-14', to: '1925-03-11' });
+  assert.deepEqual(summaries.get(COMMONS), { slug: COMMONS, name: 'House of Commons of the United Kingdom', n: 3, general: 3, by: 0, from: '1910-12-03', to: '1922-11-15' });
+  assert.deepEqual(summaries.get('dail-eireann'), { slug: 'dail-eireann', name: 'Dáil Éireann', n: 3, general: 2, by: 1, from: '1918-12-14', to: '1925-03-11' });
 });

@@ -87,8 +87,8 @@ export const METHODS = Object.freeze([
     link: 'How party labels are grouped',
     paragraphs: [
       'Candidates stand under the label printed on the ballot paper, and the records keep that label as printed.',
-      "An election's party table groups the labels. Labels that differ only in capital letters, accents, punctuation, '&' for 'and', or a note in brackets count as one party, shown under the first spelling met. At Dáil elections a few older spellings are read as the current name (Sinn Fein as Sinn Féin, Fianna Fail as Fianna Fáil, Labour as Irish Labour, People Before Profit as PBP), and a candidate with no label counts as Independent.",
-      "The pivot tables' Party joins the labels that belong to one party on file under its most used label; a label that belongs to no party on file stays as printed. The pivot tables' Party (ballot label), the share and change maps, the swingometer and the notional results do not group labels: each label as printed is a party of its own there, so one party can appear under several spellings. A candidacy with no label reads No party recorded.",
+      "An election's party table counts each party once. Every candidacy's label is read as a party on file: another spelling of the party, its other name or an earlier one (Official Sinn Féin, Sinn Féin The Workers' Party and the Republican Clubs, for one, are the Workers' Party), so its labels count as that party, under the party's name. Where a candidate's label differs from the party's name, it is shown beside it as printed. A label that belongs to no party on file is a party of its own, shown as printed.",
+      "The pivot tables' Party, the swingometer and the notional results count parties the same way. The pivot tables' Party (ballot label) keeps each label as printed, so one party can appear there under several spellings. A candidacy with no label reads No party recorded.",
     ],
   },
   {
@@ -107,6 +107,7 @@ export const METHODS = Object.freeze([
     paragraphs: [
       'The swingometer and the notional results estimate seats from vote shares alone. A contest with one seat goes to the party with the largest share. In a contest with several seats, each party gets a seat for every whole quota of 100 ÷ (seats + 1) per cent in its share, and any seats left go to the largest remainders.',
       "A party's candidates are pooled, so the estimate is of the party's seats, not of who would win them. Under the single transferable vote the real count transfers votes, which often decides the last seats. Transfers are not modelled, so these estimates can differ from the seats actually won. The notional results show the estimates as they are; the swingometer applies only their change to the seats actually won (below).",
+      'Seat estimates are not shown for elections counted by the single transferable vote (the Dáil, the Assembly, councils since 1973 and others) until a model that transfers votes is built and tested against the seats actually won: quotas of first preferences alone gave, for example, four seats to a party that won one. Their swingometer and notional pages show the votes and shares only. First past the post elections keep their estimates.',
     ],
   },
   {
@@ -154,7 +155,7 @@ export function methodLink(id) {
 /** The short notes beside worked-out figures (keys of data/i18n/strings/elections.txt). */
 export const METHOD_NOTE = Object.freeze({
   changeSince: "Change is against this body's previous general election.",
-  partyGrouped: 'Ballot labels that differ only in spelling are counted as one party.',
+  partyGrouped: "The labels of one party are counted as that party; a label that differs from the party's name is shown beside it as printed.",
   turnoutDerived: 'Worked out from the total poll and the electorate.',
   validDerived: "The source gives no valid poll: the candidates' votes added up stand for it.",
   majorityDerived: "Worked out from the candidates' votes.",

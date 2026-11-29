@@ -13,13 +13,16 @@
  * (state-machines.js SHEET_KINDS, EL-12; whether a contest was unopposed is core's one rule.)
  */
 import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.mjs';
+import { countWordFor, nonTransferableNoteFor, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { num } from './format.js';
 
 /**
  * @typedef {{ count: number, total: number | null, transfers: number | null, status: string }} Cell
- * @typedef {{ id: string, name: string, party: string, colour: string, personId: string | null, personSlug: string | null,
+ * @typedef {{ id: string, name: string, party: string, partyAsPrinted: string | null, colour: string, personId: string | null, personSlug: string | null,
  *   firstPrefs: number | null, finalVotes: number | null, elected: boolean, unopposed: boolean, autoReturned: boolean,
- *   electedAt: number | null, excludedAt: number | null, status: string, cells: Cell[] }} SheetRow
+ *   electedAt: number | null, excludedAt: number | null, status: string, cells: Cell[],
+ *   electedOrder: number | null, electedOrderBasis: 'source' | 'derived' | null }} SheetRow
  * @typedef {{ id: string, name: string, party: string, colour: string, amount: number }} Flow
  * @typedef {import('../state-machines.js').SheetKind} SheetKind
  * @typedef {import('../state-machines.js').StageKind} StageKind
@@ -27,15 +30,29 @@ import { num } from './format.js';
 
 /**
  * @param {Array<Record<string, unknown>>} candidates  the API's candidates (each with its counts)
- * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown }} contest  the contest row as the API gives it
+ * The stages a candidate was elected and excluded at are read by the shared rules
+ * (packages/core/src/stv-stages.mjs, owner 28 Nov 2026) wherever the sheet has real stages:
+ * elected at the stage they reached the quota, excluded at the stage at whose end they were
+ * lowest, and a candidate still holding votes when the count ended is not excluded. `word` is the
+ * body's word for one round of the count ('count' or 'stage', the election-types registry).
+ *
+ * Also (owner, 28 Nov 2026): each elected candidate's order of election (the source's, else derived
+ * from the count where unambiguous: electedOrderBasis); the note the non-transferable row carries
+ * (`ntNote`); and where a ballot paper is worth more than one vote in the printed figures (the
+ * Seanad panels, 1,000), the figures as votes, the value divided out, unless `showValues`.
+ * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown, votingSystem?: unknown, showValues?: boolean }} contest  the contest row as the API gives it, the election's body and the contest's system
  */
 export function countSheet(candidates, contest = {}) {
+  const paper = paperValueFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem });
+  const scale = paper > 1 && !contest.showValues ? paper : 1;
+  /** @param {number | null} v */
+  const scaled = (v) => (v === null || scale === 1 ? v : v / scale);
   const stageSet = new Set();
   /** @type {SheetRow[]} */
   const rows = (candidates || []).map((c) => {
     /** @type {Cell[]} */
     const cells = (Array.isArray(c['counts']) ? c['counts'] : []).map((/** @type {Record<string, unknown>} */ k) => ({
-      count: Number(k['count']), total: num(k['total']), transfers: num(k['transfers']), status: String(k['status'] || ''),
+      count: Number(k['count']), total: scaled(num(k['total'])), transfers: scaled(num(k['transfers'])), status: String(k['status'] || ''),
     })).filter((/** @type {Cell} */ k) => Number.isFinite(k.count)).sort((/** @type {Cell} */ a, /** @type {Cell} */ b) => a.count - b.count);
     for (const k of cells) if (k.total !== null) stageSet.add(k.count);
     // packages/core/src/unopposed.mjs (QA H4): an "Elected unopposed" or auto-returned (Ceann
@@ -47,12 +64,15 @@ export function countSheet(candidates, contest = {}) {
     return {
       id: String(c['id'] ?? c['name']),
       name: String(c['name'] || ''),
-      party: String(c['party'] || 'No party recorded'),
+      // The merged party (the records' party resolver, owner O3), else the label; the label as
+      // printed stays beside it where it differs (lib/party.js asPrintedHtml).
+      party: String(c['partyName'] || c['party'] || 'No party recorded'),
+      partyAsPrinted: c['partyName'] ? String(c['partyAsPrinted'] || c['party'] || '') || null : null,
       colour: String(c['colour'] || ''),
       personId: c['personId'] ? String(c['personId']) : null,
       personSlug: c['personSlug'] ? String(c['personSlug']) : null,
-      firstPrefs: noPoll && !num(c['firstPrefs']) ? null : num(c['firstPrefs']),
-      finalVotes: num(c['finalVotes']),
+      firstPrefs: noPoll && !num(c['firstPrefs']) ? null : scaled(num(c['firstPrefs'])),
+      finalVotes: scaled(num(c['finalVotes'])),
       elected: c['elected'] === 1 || c['elected'] === true || noPoll,
       unopposed,
       autoReturned,
@@ -60,6 +80,8 @@ export function countSheet(candidates, contest = {}) {
       excludedAt: num(c['excludedAt']),
       status: String(c['status'] || ''),
       cells,
+      electedOrder: num(c['electedOrder']),
+      electedOrderBasis: c['electedOrderBasis'] === 'source' || c['electedOrderBasis'] === 'derived' ? /** @type {'source' | 'derived'} */ (c['electedOrderBasis']) : null,
     };
   });
   const stages = [...stageSet].sort((a, b) => a - b);
@@ -81,12 +103,31 @@ export function countSheet(candidates, contest = {}) {
     kind = contestPollStatus({ candidates: candidates || [], contestStatus: contest.contestStatus }) === 'unopposed' ? 'unopposed' : 'none';
   } else if (stages.length > 1 && moving) kind = 'stages';
   else if (ordered) kind = 'order';
+  if (kind === 'stages') {
+    const polled = rows.filter((r) => !r.unopposed && !r.autoReturned);
+    const read = contestStages(polled.map((r) => ({ ...r, excluded: r.excludedAt !== null || /^excluded$/i.test(r.status), counts: r.cells })), { quota: scaled(num(contest.quota)), lastStage: stages[stages.length - 1] ?? null });
+    polled.forEach((r, i) => {
+      const s = /** @type {(typeof read)[number]} */ (read[i]);
+      if (r.elected) r.electedAt = s.electedAt;
+      else r.excludedAt = s.excludedAt;
+      // Left over when the seats were filled: "Not elected", whatever the source's sheet says.
+      if (!r.elected && s.excludedAt === null && /^excluded$/i.test(r.status)) r.status = '';
+    });
+    // The order of election where the records carry none: derived only where unambiguous.
+    if (!rows.some((r) => r.electedOrder !== null)) {
+      const orders = electionOrder(rows.map((r) => ({ elected: r.elected && !r.unopposed && !r.autoReturned, electedAt: r.electedAt, counts: r.cells })), { quota: scaled(num(contest.quota)) });
+      rows.forEach((r, i) => {
+        const o = orders[i];
+        if (o && o.order !== null) { r.electedOrder = o.order; r.electedOrderBasis = o.basis; }
+      });
+    }
+  }
 
   // Non-transferable votes per stage, where the source records them.
   const ntByCount = new Map();
   for (const k of Array.isArray(contest.nonTransferable) ? contest.nonTransferable : []) {
     const c = num(k?.count);
-    if (c !== null) ntByCount.set(c, { total: num(k.total), transfers: num(k.transfers) });
+    if (c !== null) ntByCount.set(c, { total: scaled(num(k.total)), transfers: scaled(num(k.transfers)) });
   }
   const sorted = [...rows].sort((a, b) => {
     // elected first (in order of election), then the rest by their last total / first preferences
@@ -98,10 +139,15 @@ export function countSheet(candidates, contest = {}) {
     kind,
     stages: kind === 'stages' ? stages : stages.slice(0, 1),
     rows: sorted,
-    quota: num(contest.quota),
-    validPoll: num(contest.validPoll) ?? (votes ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
+    quota: scaled(num(contest.quota)),
+    validPoll: scaled(num(contest.validPoll)) ?? (votes ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
+    word: countWordFor(contest.bodySlug),
+    ntNote: nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem }),
+    // A ballot paper's value in the printed figures, and whether the figures shown are those values.
+    paper,
+    showsValues: paper > 1 && !!contest.showValues,
   };
 }
 

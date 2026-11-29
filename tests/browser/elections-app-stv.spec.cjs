@@ -18,9 +18,10 @@ test.describe('Civgraph Elections: STV counts', () => {
     await page.goto(CONTEST);
     const labels = page.locator('.el-count-labels li');
     await expect(labels).toHaveCount(11);
-    await expect(labels.nth(0)).toHaveText('Count 1: first preferences');
-    await expect(labels.nth(1)).toHaveText("Count 2: distribution of Naomi Long's surplus (986)");
-    await expect(labels.nth(2)).toHaveText(/^Count 3: exclusion of Eoin MacNeill \(/);
+    // A Northern Ireland body says "Stage"; a stage that passes votes on says whose (owner, 28 Nov 2026).
+    await expect(labels.nth(0)).toHaveText('Stage 1 First preferences');
+    await expect(labels.nth(1)).toHaveText("Stage 2 Transfer of Naomi Long's surplus");
+    await expect(labels.nth(2)).toHaveText('Stage 3 Exclusion of Eoin MacNeill');
     await expect(page.locator('[data-quota-formula="droop"]')).toContainText('divided by 6 (the 5 seats plus one), rounded down, plus one');
     await expect(page.locator('[data-margin]')).toContainText('won the last seat ahead of');
     // A fraction of the quota is never written as a percentage.
@@ -30,21 +31,21 @@ test.describe('Civgraph Elections: STV counts', () => {
   test('the stepper steps with buttons and keys, keeps the count in the URL, and opens at a shared count', async ({ page }) => {
     await page.goto(`${CONTEST}?count=4`);
     const pos = page.locator('[data-step-pos]');
-    await expect(pos).toHaveText('Count 4 of 11');
-    await expect(page.locator('[data-step-now] h3')).toHaveText(/^Count 4: distribution of Joanne Bunting's surplus/);
+    await expect(pos).toHaveText('Stage 4 of 11');
+    await expect(page.locator('[data-step-now] h3')).toHaveText("Stage 4 Transfer of Joanne Bunting's surplus");
     await page.locator('button[data-step="next"]').click();
-    await expect(pos).toHaveText('Count 5 of 11');
+    await expect(pos).toHaveText('Stage 5 of 11');
     expect(new URL(page.url()).searchParams.get('count')).toBe('5');
     await page.locator('button[data-step="next"]').focus();
     await page.keyboard.press('ArrowLeft');
-    await expect(pos).toHaveText('Count 4 of 11');
+    await expect(pos).toHaveText('Stage 4 of 11');
     await page.keyboard.press('End');
-    await expect(pos).toHaveText('Count 11 of 11');
+    await expect(pos).toHaveText('Stage 11 of 11');
     await expect(page.locator('button[data-step="next"]')).toBeDisabled();
     // The button that was used is now disabled: focus moved to one still enabled.
     await expect(page.locator('button[data-step="prev"]')).toBeFocused();
     await page.keyboard.press('Home');
-    await expect(pos).toHaveText('Count 1 of 11');
+    await expect(pos).toHaveText('Stage 1 of 11');
     expect(new URL(page.url()).searchParams.get('count')).toBeNull();
     // The announcement is the count's label and sentences, not the whole page.
     await expect(page.locator('[data-step-now][aria-live="polite"]')).toContainText('The first preferences were counted.');
@@ -67,7 +68,7 @@ test.describe('Civgraph Elections: STV counts', () => {
     await page.goto(CONTEST);
     await expect(page.locator('.el-sheet-wrap')).toBeHidden();
     await expect(page.locator('.el-stacked .el-stack-count')).toHaveCount(11);
-    await expect(page.locator('.el-stacked h3').nth(1)).toHaveText("Count 2: distribution of Naomi Long's surplus (986)");
+    await expect(page.locator('.el-stacked h3').nth(1)).toHaveText("Stage 2 Transfer of Naomi Long's surplus");
     await expect(page.locator('table.el-matrix')).toBeHidden();
     const sizes = await page.evaluate(() => ({
       page: document.documentElement.scrollWidth,

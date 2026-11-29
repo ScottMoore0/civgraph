@@ -459,6 +459,12 @@ export class UrlStateMethods {
     /** @type {URLSearchParams} */
     const params = renameElectionDatesInParams(this.getCurrentURLParams());
     const query = params.get('q');
+    // The page the address names, while the layers and election before it load: the election's
+    // catalogue mark must not put the list back over it (catalogue-list.js, review E1).
+    /** @type {{ kind: string, key: string } | null} */
+    this.pendingPage = parsePageParam(params.get('page'));
+    /** Whether the page restore started below (it clears pendingPage when it settles). */
+    let pageRestoreStarted = false;
     try {
       if (options.sync) this.removeStateNotIn(params);
       this.searchQuery = query || '';
@@ -561,7 +567,11 @@ export class UrlStateMethods {
       if (page) {
         // Not awaited: a constituency page loads its elections' results, and the map behind it
         // should not wait for that. The page shows its name and a skeleton meanwhile.
-        this.restorePage(page, { initial: !options.sync });
+        pageRestoreStarted = true;
+        this.pendingPage = page;
+        this.restorePage(page, { initial: !options.sync }).finally(() => {
+          if (this.pendingPage === page) this.pendingPage = null;
+        });
       } else if (detailId && dataService.getMapById(detailId)) {
         uiController.showCatalogueDetailView(detailId, false);
         // An old address naming a part opens its map's page (data-service.js detailPageId).
@@ -595,6 +605,8 @@ export class UrlStateMethods {
       this.setActiveLayersPanelOpen(params.get('activePanel') === '1');
       this.setMapControlsOpen(params.get('controls') === '1');
     } finally {
+      // Kept only while the page it names is opening (above).
+      if (!pageRestoreStarted) this.pendingPage = null;
       // A hashchange that came in while restoring is replayed once this restore is done.
       const replay = this.urlRestore.end();
       if (shouldUpdateAfterRestore) this.updateURLState();

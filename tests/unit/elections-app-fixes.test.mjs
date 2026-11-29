@@ -130,8 +130,8 @@ test('the pivot offers the folded party, the ballot label kept apart', () => {
   assert.equal(DEFAULT_STATE.rows, 'party_folded');
   assert.equal(stateFromQuery(new URLSearchParams('rows=party')).rows, 'party', 'an old link keeps the ballot label');
   const sql = pivotSql({ ...stateFromQuery(new URLSearchParams('rows=party_folded&cols=year&f.party=SF')) });
-  assert.match(sql, /COALESCE\(pf\.pf_name, party\) AS r/);
-  assert.match(sql, /LEFT JOIN \(SELECT party_slug AS pf_slug, first\(party ORDER BY n DESC, party\)/);
+  assert.match(sql, /COALESCE\(pf\.pf_name, party_name\) AS r/);
+  assert.match(sql, /LEFT JOIN \(SELECT party_slug AS pf_slug, first\(party_name ORDER BY n DESC, party_name\)/);
   assert.match(sql, /WHERE party IN \('SF'\)/);
   assert.doesNotMatch(pivotSql(stateFromQuery(new URLSearchParams('rows=party&cols=year'))), /pf_name/);
   const notes = pivotLimits({ rows: 'party_folded', cols: 'year', measure: 'seats', filters: {} }, { total: 10, gender: 0, incumbent_unknown: 0, no_party: 0, unopposed: 0 }, fmt);

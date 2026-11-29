@@ -2,15 +2,18 @@
  * Swingometer (/elections/swing/?e=<election>&d.<party>=<points>): uniform swing from a base
  * election's first preferences, with the seats it would give (lib/project.js). Reads the pivot
  * extracts. Every projected figure is an estimate and says so; no polling data is used.
+ * For an STV election the seats are not estimated (owner, 28 Nov 2026, O2: lib/limits.js
+ * seatEstimatesShown): the shares move, and a note stands where the seats would be.
  */
 import { electionDetail, electionIndex, must } from '../lib/api.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtPct, isStv } from '../lib/format.js';
-import { swingLimit } from '../lib/limits.js';
+import { limitHtml, seatEstimatesShown, seatsHiddenLimit, swingLimit } from '../lib/limits.js';
 import { partyChip, partyColour } from '../lib/party.js';
 import { SWING_WORDS, baseContests, nationalShares, projectFromResult } from '../lib/project.js';
 import { SWING_EDITS, SWING_LIMIT, clampSwing } from '../state-machines.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
+import { pickerBodies, toolBodySlugs } from '../lib/body-list.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 
 /**
@@ -24,10 +27,11 @@ export async function render(root, route, ctx) {
   const want = q.get('e') || 'northern-ireland-assembly-2022-05-05';
   const el = must(index.find((e) => electionSlug(e.key) === want || e.key === want) || index.at(-1), 'election');
   const detail = await electionDetail(el.key);
-  const { queryBodies } = await import('../lib/duck.js');
+  const { queryBodies, extractsIndex } = await import('../lib/duck.js');
   const k = el.key.replace(/'/g, "''");
   const rows = /** @type {Array<{ area: string, party: string, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
-    `SELECT area, party, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party`,
+    // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
+    `SELECT area, party_name AS party, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
   ));
   if (ctx.stale()) return 'Swingometer';
   const contests = baseContests(rows);
@@ -46,11 +50,14 @@ export async function render(root, route, ctx) {
   // EL2: the seat estimate's own caveat, beside it, for a system whose count transfers votes
   // (the election-types registry's `transfers`; lib/limits.js).
   const transfers = swingLimit(el.votingSystem);
-  const bodies = [...new Map(index.map((e) => [e.bodySlug, e.body])).entries()].sort((x, y) => String(x[1]).localeCompare(String(y[1])));
+  const seatsShown = seatEstimatesShown(el.votingSystem);
+  const seatsHidden = seatsHiddenLimit(el.votingSystem);
+  // Only the bodies a swing means something for (review D1: lib/body-list.js toolBodySlugs).
+  const bodies = pickerBodies(index, toolBodySlugs('swing', (await extractsIndex())?.bodies), el.bodySlug);
 
   root.innerHTML = `
     <header class="el-head"><h1>Swingometer</h1>
-      <p class="el-lead">Move each party's share from the <a href="${appUrl.election(el.key)}">${esc(el.displayTitle)}</a> and see the seats under uniform swing.</p></header>
+      <p class="el-lead">Move each party's share from the <a href="${appUrl.election(el.key)}">${esc(el.displayTitle)}</a>${seatsShown ? ' and see the seats under uniform swing' : ' under uniform swing'}.</p></header>
     <p class="cg-notice el-estimate">These are estimates, not forecasts: every contest moves by the same points. No polling data is used. ${methodLink('swingometer')}</p>
     <form class="el-controls" id="sw-form" onsubmit="return false">
       <label>Body <select id="sw-body">${bodies.map(([s, n]) => `<option value="${esc(s)}"${s === el.bodySlug ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
@@ -63,11 +70,21 @@ export async function render(root, route, ctx) {
         <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${fmtPct(base.get(p))}</td>
           <td><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(p)}" aria-label="Change in ${esc(p)} share, points"> <output data-out="${esc(p)}">${fmtDelta(deltas.get(p) || 0, 1)}</output></td>
           <td class="num" data-new="${esc(p)}"></td></tr>`).join('')}</tbody></table></div>
-      <div><figure class="cg-chart" id="sw-chart"></figure><div id="sw-seats"></div></div>
+      <div>${seatsShown ? '<figure class="cg-chart" id="sw-chart"></figure><div id="sw-seats"></div>' : (seatsHidden ? limitHtml(seatsHidden, esc, 'cg-notice el-seats-hidden', methodLink('seat-estimates')) : '')}</div>
     </div>
-    <details><summary>Projected result in each contest</summary>${methodNote('swingometer', [METHOD_NOTE.uniformSwing])}<div id="sw-contests"></div></details>`;
+    ${seatsShown ? `<details><summary>Projected result in each contest</summary>${methodNote('swingometer', [METHOD_NOTE.uniformSwing])}<div id="sw-contests"></div></details>` : ''}`;
 
+  /** The new shares column (every system). */
+  const drawShares = () => {
+    const sum = parties.reduce((s, p) => s + Math.max(0, (base.get(p) || 0) + (deltas.get(p) || 0)), 0) + [...base].filter(([p]) => !parties.includes(p)).reduce((s, [, v]) => s + v, 0);
+    for (const p of parties) {
+      const cell = root.querySelector(`[data-new="${CSS.escape(p)}"]`);
+      if (cell) cell.textContent = fmtPct((100 * Math.max(0, (base.get(p) || 0) + (deltas.get(p) || 0))) / (sum || 1));
+    }
+  };
   const draw = () => {
+    drawShares();
+    if (!seatsShown) return;
     const res = projectFromResult(contests, deltas);
     const total = [...res.seats.values()].reduce((s, n) => s + n, 0);
     const order = [...new Set([...parties, ...res.seats.keys()])].filter((p) => (res.seats.get(p) || 0) + (baseSeats.get(p) || 0) > 0);
@@ -80,11 +97,6 @@ export async function render(root, route, ctx) {
     /** @type {HTMLElement} */ (root.querySelector('#sw-seats')).innerHTML = `<div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Party</th><th scope="col" class="num">${esc(SWING_WORDS.won)}</th><th scope="col" class="num">Projected</th><th scope="col" class="num">±</th></tr></thead><tbody>${order.sort((a, b) => (res.seats.get(b) || 0) - (res.seats.get(a) || 0)).map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${baseSeats.get(p) || 0}</td><td class="num">${res.seats.get(p) || 0}</td><td class="num">${fmtDelta((res.seats.get(p) || 0) - (baseSeats.get(p) || 0))}</td></tr>`).join('')}</tbody></table></div>
       <p class="el-muted">${esc(SWING_WORDS.base)}${stv ? ` ${esc(SWING_WORDS.baseStv)}` : ''} <a href="${appUrl.election(el.key)}">${esc(SWING_WORDS.resultLink)}</a></p>`;
     /** @type {HTMLElement} */ (root.querySelector('#sw-contests')).innerHTML = `<div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Contest</th><th scope="col">Projected seats</th></tr></thead><tbody>${res.contests.map((c) => `<tr><th scope="row">${esc(c.area)}</th><td>${[...c.seats].map(([p, n]) => `${esc(p)}${n > 1 ? ` ×${n}` : ''}`).join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
-    const sum = parties.reduce((s, p) => s + Math.max(0, (base.get(p) || 0) + (deltas.get(p) || 0)), 0) + [...base].filter(([p]) => !parties.includes(p)).reduce((s, [, v]) => s + v, 0);
-    for (const p of parties) {
-      const cell = root.querySelector(`[data-new="${CSS.escape(p)}"]`);
-      if (cell) cell.textContent = fmtPct((100 * Math.max(0, (base.get(p) || 0) + (deltas.get(p) || 0))) / (sum || 1));
-    }
   };
   const sync = () => {
     const u = new URLSearchParams({ e: electionSlug(el.key) });

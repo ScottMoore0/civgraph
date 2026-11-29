@@ -10,7 +10,7 @@ import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName,
 } from '../lib/format.js';
 import { NOTE, contestLimits, limitHtml, votesMissingNote, winnersOnly } from '../lib/limits.js';
-import { partyChip } from '../lib/party.js';
+import { asPrintedHtml, partyChip } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 import { checkedFact, comparedOn } from '../lib/checked.js';
@@ -18,10 +18,11 @@ import { areaContextSection, contestLinker, mountAreaContext } from './area-cont
 import { embedOfferSection, mountEmbedOffer } from './embed-offer.js';
 import { personAppUrl } from '../lib/place-urls.js';
 import { mountContestNav } from './contest-nav.js';
-import { STV_VIEW_TEXT, stvParts, wireStepper } from './stv-contest.js';
-import { quotaFraction } from '../lib/stv.js';
-import { SOURCE_WORDS, sourceWords } from '../lib/source-words.js';
+import { STV_VIEW_TEXT, ntLabelHtml, ntNoteHtml, stvParts, wireStepper } from './stv-contest.js';
+import { ORDER_TEXT, countEvents, countLabel, fill, orderText, quotaFraction, wordText } from '../lib/stv.js';
+import { SOURCE_WORDS, sourceWords, sourcesLead } from '../lib/source-words.js';
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
+import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { referendumContestHtml } from './referendum.js';
 
 /** @type {Record<string, string>} */
@@ -44,7 +45,8 @@ export async function render(root, route, ctx) {
   const stv = isStv(detail.votingSystem);
   const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), {
     quota: c['quota'], validPoll: c['validPoll'] ?? c['totalVotes'], seatsTotal: c['seatsTotal'], nonTransferable: c['nonTransferable'],
-    contestStatus: c['contestStatus'] || detail.contestStatus,
+    contestStatus: c['contestStatus'] || detail.contestStatus, bodySlug: detail.bodySlug,
+    votingSystem: c['votingSystem'] || detail.votingSystem, showValues: route.query.get('values') === '1',
   });
   const valid = sheet.validPoll;
   const share = (/** @type {number | null} */ v) => (v !== null && valid ? (100 * v) / valid : null);
@@ -80,15 +82,18 @@ export async function render(root, route, ctx) {
   let table = '';
   if (sheet.kind === 'unopposed' || sheet.kind === 'none') {
     table = `<table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col">Result</th></tr></thead><tbody>${
-      sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}</td><td>${r.elected ? (sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
+      sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
     }</tbody></table>`;
   } else if (sheet.kind === 'stages') {
     const stages = sheet.stages;
     const nt = sheet.nonTransferable;
+    // Each stage's header says what it did, in the body's word: "Stage 3 Exclusion of A, B",
+    // "Count 2 Transfer of A's surplus" (lib/stv.js countLabel; owner, 28 Nov 2026).
+    const heads = stv ? countEvents(sheet).map((ev) => countLabel(ev, sheet)) : stages.map((s) => fill(wordText(sheet).column, { count: s }));
     table = `<div class="cg-table-wrap el-sheet-wrap"><table class="cg-table cg-table--compact cg-table--sticky-first el-sheet">
       <caption class="el-sr">Count sheet: each candidate's total at each count, with the transfer received (+) or distributed (−) above it.</caption>
-      <thead><tr><th scope="col">Candidate</th><th scope="col">Party</th>${stages.map((s) => `<th scope="col" class="num">Count ${s}</th>`).join('')}<th scope="col">Outcome</th></tr></thead>
-      <tbody>${sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}</td>${
+      <thead><tr><th scope="col">Candidate</th><th scope="col">Party</th>${stages.map((s, i) => `<th scope="col" class="num el-stage-head">${esc(heads[i] || fill(wordText(sheet).column, { count: s }))}</th>`).join('')}<th scope="col">Outcome</th></tr></thead>
+      <tbody>${sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td>${
         stages.map((s, i) => {
           const k = cellAt(r, s);
           if (!k || k.total === null) return '<td class="num el-blank"></td>';
@@ -97,15 +102,17 @@ export async function render(root, route, ctx) {
           const done = (r.excludedAt !== null && s > r.excludedAt) || (r.elected && r.electedAt !== null && s > r.electedAt && t === 0);
           return `<td class="num${done ? ' el-done' : ''}${r.electedAt === s ? ' el-at-elected' : ''}${r.excludedAt === s ? ' el-at-excluded' : ''}">${t ? `<span class="el-transfer ${t > 0 ? 'cg-delta--positive' : 'cg-delta--negative'}">${fmtDelta(t, Number.isInteger(t) ? 0 : 2)}</span>` : ''}${fmtInt(k.total)}</td>`;
         }).join('')
-      }<td>${outcome(r)}</td></tr>`).join('')}
-      ${nt.size ? `<tr class="el-nt"><th scope="row">Non-transferable</th><td></td>${stages.map((s) => { const v = nt.get(s); return `<td class="num">${v && v.total !== null ? fmtInt(v.total) : ''}</td>`; }).join('')}<td></td></tr>` : ''}
+      }<td>${outcome(r, true, sheet)}</td></tr>`).join('')}
+      ${nt.size ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td></td>${stages.map((s) => { const v = nt.get(s); return `<td class="num">${v && v.total !== null ? fmtInt(v.total) : ''}</td>`; }).join('')}<td></td></tr>` : ''}
       </tbody></table></div>`;
   } else {
     table = `<div class="cg-table-wrap"><table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col" class="num">${stv ? 'First preferences' : 'Votes'}</th><th scope="col" class="num">Share</th><th scope="col">Outcome</th></tr></thead><tbody>${
-      [...sheet.rows].sort((a, b) => (b.firstPrefs ?? -1) - (a.firstPrefs ?? -1)).map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}</td><td class="num">${limits.votesMissing && r.firstPrefs === null && !r.unopposed && !r.autoReturned ? `<span class="el-muted">${esc(NOTE.votesNotRecorded)}</span>` : fmtInt(r.firstPrefs)}</td><td class="num">${fmtPct(share(r.firstPrefs))}</td><td>${outcome(r, sheet.kind === 'order')}</td></tr>`).join('')
+      [...sheet.rows].sort((a, b) => (b.firstPrefs ?? -1) - (a.firstPrefs ?? -1)).map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td class="num">${limits.votesMissing && r.firstPrefs === null && !r.unopposed && !r.autoReturned ? `<span class="el-muted">${esc(NOTE.votesNotRecorded)}</span>` : fmtInt(r.firstPrefs)}</td><td class="num">${fmtPct(share(r.firstPrefs))}</td><td>${outcome(r, sheet.kind === 'order', sheet)}</td></tr>`).join('')
     }</tbody></table></div>`;
   }
 
+  // The order of election, where it is derived rather than printed, says so once under the table.
+  const orderNote = sheet.rows.some((r) => r.electedOrderBasis === 'derived') ? `<p class="el-muted" data-order-note>${esc(ORDER_TEXT.derived)}</p>` : '';
   // el-stv: what each count did, the stepper, the transfers and the whole count as a flow (views/stv-contest.js).
   const stvp = stv ? stvParts(sheet, route.query, `${electionSlug(detail.key)}-${cslug}-transfers`) : null;
   const quota = stv && sheet.quota && (sheet.kind === 'stages' || sheet.kind === 'single' || sheet.kind === 'order') ? quotaProgress(sheet) : [];
@@ -117,7 +124,7 @@ export async function render(root, route, ctx) {
     rows: quota.map((r) => [r.name, r.total, r.ratio]),
   }) : '';
   const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
-      ${citations.length ? `<p>Every figure on this page is from the sources below. Each says what it covers.</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
+      ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}
       <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
     </section>`;
@@ -136,7 +143,7 @@ export async function render(root, route, ctx) {
     <dl class="cg-facts">${/** @type {string[][]} */ (facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}${checkedFact(citations)}</dl>
     ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}
-    <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${table}${stvp ? stvp.afterSheet : ''}</section>
+    <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
     ${areaContextSection()}
@@ -149,8 +156,33 @@ export async function render(root, route, ctx) {
   // Arrows to the contests before and after this one under the same name (el-places).
   void mountContestNav(root, { electionKey: detail.key, contestSlug: cslug, seq: Number(c['seq']), name: String(c['name'] || c['constituency']), bodySlug: detail.bodySlug, stale: ctx.stale });
   if (stvp) wireStepper(root, sheet, stvp.events, route.query, ctx);
+  // The Seanad panels' switch between votes and the printed values (?values=1).
+  root.querySelector('[data-values-switch]')?.addEventListener('change', (e) => {
+    const q = new URLSearchParams(route.query);
+    if (/** @type {HTMLInputElement} */ (e.target).checked) q.set('values', '1'); else q.delete('values');
+    const s = q.toString();
+    ctx.navigate(`${location.pathname}${s ? `?${s}` : ''}`, { replace: true, keepScroll: true });
+  }, { signal: ctx.signal });
   return title;
 }
+
+/**
+ * The Seanad panels' switch (owner, 28 Nov 2026): each ballot paper is valued at 1,000 in the
+ * printed figures; the sheet shows votes unless the reader asks for the values.
+ * @param {ReturnType<typeof countSheet>} sheet
+ */
+export function valuesSwitchHtml(sheet) {
+  if (sheet.paper <= 1) return '';
+  return `<label class="el-values-switch"><input type="checkbox" data-values-switch${sheet.showsValues ? ' checked' : ''}> ${esc(fill(VALUES_TEXT.show, { n: fmtInt(sheet.paper) }))}</label>`
+    + `<p class="el-muted" data-values-note>${esc(fill(sheet.showsValues ? VALUES_TEXT.values : VALUES_TEXT.votes, { n: fmtInt(sheet.paper) }))}</p>`;
+}
+
+/** The switch's words (data/i18n/strings/elections.txt). */
+export const VALUES_TEXT = Object.freeze({
+  show: 'Show values ({n} per vote)',
+  votes: 'Figures are votes: the printed values divided by {n}.',
+  values: 'Figures are the printed values: {n} for each vote.',
+});
 
 /** @param {import('../lib/count.js').SheetRow} r */
 function personLink(r) {
@@ -159,13 +191,24 @@ function personLink(r) {
   return url ? `<a href="${esc(url)}">${esc(r.name)}</a>` : esc(r.name);
 }
 
-/** @param {import('../lib/count.js').SheetRow} r @param {boolean} [order] */
-function outcome(r, order = true) {
+/**
+ * A candidate's outcome. With `order`, the stage: "Elected Stage 1" (the stage they reached the
+ * quota at), "Excluded Stage 2/6" (the stage at whose end they were lowest, of the stages), in the
+ * body's word (owner, 28 Nov 2026); a candidate still in the count when the seats were filled is
+ * "Not elected".
+ * @param {import('../lib/count.js').SheetRow} r @param {boolean} [order] @param {ReturnType<typeof countSheet> | null} [sheet]
+ */
+export function outcome(r, order = true, sheet = null) {
   if (r.unopposed) return '<span class="cg-badge cg-badge--success">Returned unopposed</span>';
   if (r.autoReturned) return '<span class="cg-badge cg-badge--success">Returned automatically</span> <span class="el-muted">outgoing Ceann Comhairle, no poll for this seat</span>';
-  if (r.elected) return `<span class="cg-badge cg-badge--success">Elected</span>${order && r.electedAt ? ` <span class="el-muted">count ${r.electedAt}</span>` : ''}`;
-  if (r.excludedAt) return `Excluded${order ? ` <span class="el-muted">count ${r.excludedAt}</span>` : ''}`;
-  return esc(r.status && !/^not elected$/i.test(r.status) ? r.status : 'Not elected');
+  const text = wordText(sheet);
+  const total = sheet?.kind === 'stages' ? sheet.stages.length : Math.max(r.electedAt || 0, r.excludedAt || 0, ...((sheet?.rows || []).map((x) => Math.max(x.electedAt || 0, x.excludedAt || 0))));
+  const place = r.electedOrder ? ` <span class="el-muted" data-elected-order>${esc(orderText(r.electedOrder))}</span>` : '';
+  if (r.elected) return `<span class="cg-badge cg-badge--success">${esc(order && r.electedAt ? fill(text.electedBadge, { count: r.electedAt }) : 'Elected')}</span>${place}`;
+  if (r.excludedAt) return `<span data-outcome="excluded">${esc(order ? fill(text.excludedBadge, { count: r.excludedAt, total }) : 'Excluded')}</span>`;
+  // A source's "Excluded" with no stage to it is a candidate left over when the seats were filled.
+  const kind = statusKind(r.status);
+  return esc(!r.status || kind === 'not-elected' || kind === 'excluded' ? 'Not elected' : r.status);
 }
 
 /** One citation: title (linked), publisher, kind and what it covers, and how it was checked (lib/source-words.js). */

@@ -21,6 +21,7 @@
 import { cellAt } from './count.js';
 import { fmtInt } from './format.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
+import { electedStage, ordinalKey } from '../../../pkg/core/src/stv-stages.mjs';
 
 /**
  * @typedef {import('./count.js').SheetRow} SheetRow
@@ -35,20 +36,90 @@ import { siteNumber } from '../../../pkg/core/src/format.js';
  * }} CountEvent
  */
 
+/**
+ * The headers and badges of a count, in each body's own word for one round of it (owner, 28 Nov
+ * 2026): "Stage" for the Northern Ireland bodies, "Count" for the Irish ones (the election-types
+ * registry's countWords; lib/count.js puts the sheet's `word`). A stage that passes votes on is
+ * headed by whose votes they are: "Stage 3 Exclusion of A, B" (everyone excluded together in one
+ * header) or "Stage 2 Transfer of A's surplus". A candidate's badge gives the stage they were
+ * excluded at (the stage at whose end they were lowest) out of the stages, or the stage they were
+ * elected at. One operation a header: where the source gives two surpluses, or a surplus and an
+ * exclusion, in one column that cannot be split, the header says they are combined in the source
+ * (owner, 28 Nov 2026). Each pattern is a line of data/i18n/strings/elections.txt.
+ */
+export const COUNT_WORD_TEXT = Object.freeze({
+  count: Object.freeze({
+    column: 'Count {count}',
+    first: 'Count {count} First preferences',
+    surplus: "Count {count} Transfer of {name}'s surplus",
+    surpluses: 'Count {count} Transfer of the surpluses of {names} (combined in the source)',
+    exclusion: 'Count {count} Exclusion of {names}',
+    mixed: "Count {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)",
+    mixedMany: 'Count {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)',
+    unrecorded: 'Count {count} What was passed on is not recorded',
+    quiet: 'Count {count} No votes moved',
+    orderElected: 'Count {count} {names} elected',
+    orderExcluded: 'Count {count} {names} excluded',
+    orderBoth: 'Count {count} {others} excluded; {names} elected',
+    orderNone: 'Count {count} Not recorded',
+    electedBadge: 'Elected Count {count}',
+    excludedBadge: 'Excluded Count {count}/{total}',
+    position: 'Count {count} of {total}',
+    last: 'This was the last count.',
+  }),
+  stage: Object.freeze({
+    column: 'Stage {count}',
+    first: 'Stage {count} First preferences',
+    surplus: "Stage {count} Transfer of {name}'s surplus",
+    surpluses: 'Stage {count} Transfer of the surpluses of {names} (combined in the source)',
+    exclusion: 'Stage {count} Exclusion of {names}',
+    mixed: "Stage {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)",
+    mixedMany: 'Stage {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)',
+    unrecorded: 'Stage {count} What was passed on is not recorded',
+    quiet: 'Stage {count} No votes moved',
+    orderElected: 'Stage {count} {names} elected',
+    orderExcluded: 'Stage {count} {names} excluded',
+    orderBoth: 'Stage {count} {others} excluded; {names} elected',
+    orderNone: 'Stage {count} Not recorded',
+    electedBadge: 'Elected Stage {count}',
+    excludedBadge: 'Excluded Stage {count}/{total}',
+    position: 'Stage {count} of {total}',
+    last: 'This was the last stage.',
+  }),
+});
+
+/** @typedef {'count' | 'stage'} CountWord */
+
+/**
+ * What the non-transferable row counts, by system (the election-types registry's
+ * nonTransferableNotes picks one; owner, 28 Nov 2026): the row's tooltip.
+ */
+export const NT_NOTE_TEXT = Object.freeze({
+  ni: 'Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.',
+  irish: 'Non-transferable papers not effective: papers with no further preference for a candidate still in the count.',
+  'seanad-panels': 'Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.',
+});
+
+/** The order of election, as "1st elected" (owner, 28 Nov 2026); each pattern keyed for translation. */
+export const ORDER_TEXT = Object.freeze({
+  st: '{n}st elected', nd: '{n}nd elected', rd: '{n}rd elected', th: '{n}th elected',
+  derived: 'The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none.',
+  derivedShort: 'order derived from the count',
+});
+
+/**
+ * "1st elected", "2nd elected" ...; '' for no order.
+ * @param {number | null} order
+ */
+export function orderText(order) {
+  return order ? fill(ORDER_TEXT[ordinalKey(order)], { n: order }) : '';
+}
+
+/** The headers and badges in a sheet's word ('count' when it gives none). @param {{ word?: CountWord } | null | undefined} sheet */
+export const wordText = (sheet) => COUNT_WORD_TEXT[sheet?.word === 'stage' ? 'stage' : 'count'];
+
 /** Every pattern this module writes (each a line of data/i18n/strings/elections.txt). */
 export const STV_TEXT = Object.freeze({
-  labelFirst: 'Count {count}: first preferences',
-  labelSurplus: "Count {count}: distribution of {name}'s surplus ({n})",
-  labelSurpluses: 'Count {count}: distribution of the surpluses of {names} ({n})',
-  labelExclusion: 'Count {count}: exclusion of {name} ({n})',
-  labelExclusions: 'Count {count}: exclusion of {names} ({n})',
-  labelMixed: 'Count {count}: distribution of the surplus of {names} and exclusion of {others} ({n})',
-  labelUnrecorded: 'Count {count}: what was distributed is not recorded',
-  labelQuiet: 'Count {count}: no votes moved',
-  labelOrderElected: 'Count {count}: {names} elected',
-  labelOrderExcluded: 'Count {count}: exclusion of {names}',
-  labelOrderBoth: 'Count {count}: exclusion of {others}; {names} elected',
-  labelOrderNone: 'Count {count}: not recorded',
   firstCounted: 'The first preferences were counted.',
   quotaIs: 'The quota is {n} votes.',
   reached: '{name} reached the quota and was elected.',
@@ -58,8 +129,8 @@ export const STV_TEXT = Object.freeze({
   electedPlain: '{name} was elected.',
   surplusOne: '{name} had {n} votes more than the quota, and these were passed on to the next preferences marked.',
   surplusMany: 'The surpluses of {names}, {n} votes in all, were passed on to the next preferences marked.',
-  exclusionOne: '{name} was excluded, and their {n} votes were passed on to the next preferences marked.',
-  exclusionMany: '{names} were excluded together, and their {n} votes were passed on to the next preferences marked.',
+  exclusionOne: "{name}'s {n} votes were passed on to the next preferences marked.",
+  exclusionMany: 'The {n} votes of {names}, excluded together, were passed on to the next preferences marked.',
   pooled: "The source gives each candidate's gain, not whose votes it came from, so the votes passed on at this count are shown as one pool.",
   unrecorded: 'The source does not say whose votes were passed on at this count.',
   unknownMover: "The source does not say why {name}'s total fell by {n} at this count.",
@@ -68,7 +139,6 @@ export const STV_TEXT = Object.freeze({
   ntDerived: '{n} votes did not pass to any candidate (worked out from the totals).',
   excludedOnly: '{name} was excluded.',
   quiet: 'No votes moved at this count.',
-  lastCount: 'This was the last count.',
   orderOnly: 'The source gives the count at which each candidate was elected or excluded, but not the votes moved, so no transfers are shown.',
   droop: 'The quota is {n} votes: the valid poll of {total} divided by {k} (the {m} seats plus one), rounded down, plus one. This is the Droop quota.',
   droopDiffers: 'The source gives a quota of {n} votes. The Droop formula on the valid poll here gives {k}, so the count may have used another rule or another valid poll.',
@@ -132,9 +202,8 @@ export function reachedQuotaAt(row, stages, quota) {
  */
 export function electedFrom(row, stages, quota) {
   if (!row.elected) return null;
-  const reached = reachedQuotaAt(row, stages, quota);
-  if (reached !== null && (row.electedAt === null || reached < row.electedAt)) return reached;
-  return row.electedAt;
+  // The one rule (packages/core/src/stv-stages.mjs electedStage), over the stages this sheet shows.
+  return electedStage(row.electedAt, row.cells.filter((k) => stages.includes(k.count)), quota);
 }
 
 /**
@@ -238,32 +307,33 @@ export function countEvents(sheet) {
 const round2 = (v) => Math.round(v * 100) / 100;
 
 /**
- * The label of a count: what it did ("Count 3: distribution of Smith's surplus (412)").
- * @param {CountEvent} ev
+ * The header of a count: what it did ("Count 3 Transfer of Smith's surplus", "Stage 4 Exclusion of
+ * Brown, Green"), in the sheet's word.
+ * @param {CountEvent} ev @param {{ word?: CountWord } | null} [sheet]
  */
-export function countLabel(ev) {
+export function countLabel(ev, sheet = null) {
+  const text = wordText(sheet);
   const count = ev.stage;
-  const n = fmtInt(ev.distributed);
   switch (ev.kind) {
-    case 'first': return fill(STV_TEXT.labelFirst, { count });
+    case 'first': return fill(text.first, { count });
     case 'surplus': return ev.surpluses.length === 1
-      ? fill(STV_TEXT.labelSurplus, { count, name: /** @type {Mover} */ (ev.surpluses[0]).name, n })
-      : fill(STV_TEXT.labelSurpluses, { count, names: nameList(ev.surpluses), n });
-    case 'exclusion': return ev.exclusions.length === 1
-      ? fill(STV_TEXT.labelExclusion, { count, name: /** @type {Mover} */ (ev.exclusions[0]).name, n })
-      : fill(STV_TEXT.labelExclusions, { count, names: nameList(ev.exclusions), n });
-    case 'mixed': return fill(STV_TEXT.labelMixed, { count, names: nameList(ev.surpluses), others: nameList(ev.exclusions), n });
-    case 'unrecorded': return fill(STV_TEXT.labelUnrecorded, { count });
-    default: return fill(STV_TEXT.labelQuiet, { count });
+      ? fill(text.surplus, { count, name: /** @type {Mover} */ (ev.surpluses[0]).name })
+      : fill(text.surpluses, { count, names: nameList(ev.surpluses) });
+    case 'exclusion': return fill(text.exclusion, { count, names: nameList(ev.exclusions) });
+    case 'mixed': return ev.surpluses.length === 1
+      ? fill(text.mixed, { count, name: /** @type {Mover} */ (ev.surpluses[0]).name, others: nameList(ev.exclusions) })
+      : fill(text.mixedMany, { count, names: nameList(ev.surpluses), others: nameList(ev.exclusions) });
+    case 'unrecorded': return fill(text.unrecorded, { count });
+    default: return fill(text.quiet, { count });
   }
 }
 
 /**
  * The plain sentences of a count: what moved, who gained most, what could not be passed on, who
  * was elected or excluded.
- * @param {CountEvent} ev @param {number | null} quota
+ * @param {CountEvent} ev @param {number | null} quota @param {{ word?: CountWord } | null} [sheet]
  */
-export function countSentences(ev, quota) {
+export function countSentences(ev, quota, sheet = null) {
   /** @type {string[]} */
   const out = [];
   if (ev.kind === 'first') {
@@ -286,7 +356,7 @@ export function countSentences(ev, quota) {
   /** @type {Record<string, string>} */
   const said = { 'reached-elected': STV_TEXT.reached, reached: STV_TEXT.reachedOnly, declared: STV_TEXT.declaredElected, 'no-quota': STV_TEXT.electedNoQuota, elected: STV_TEXT.electedPlain };
   for (const x of ev.electedHere) out.push(fill(/** @type {string} */ (said[x.how]), { name: x.name }));
-  if (ev.last && ev.index > 0) out.push(STV_TEXT.lastCount);
+  if (ev.last && ev.index > 0) out.push(wordText(sheet).last);
   return out;
 }
 
@@ -306,11 +376,12 @@ export function orderLabels(sheet) {
   for (let count = 1; count <= last; count += 1) {
     const elected = sheet.rows.filter((r) => r.elected && r.electedAt === count);
     const excluded = sheet.rows.filter((r) => !r.elected && r.excludedAt === count);
+    const text = wordText(sheet);
     let label;
-    if (elected.length && excluded.length) label = fill(STV_TEXT.labelOrderBoth, { count, names: nameList(elected), others: nameList(excluded) });
-    else if (elected.length) label = fill(STV_TEXT.labelOrderElected, { count, names: nameList(elected) });
-    else if (excluded.length) label = fill(STV_TEXT.labelOrderExcluded, { count, names: nameList(excluded) });
-    else label = fill(STV_TEXT.labelOrderNone, { count });
+    if (elected.length && excluded.length) label = fill(text.orderBoth, { count, names: nameList(elected), others: nameList(excluded) });
+    else if (elected.length) label = fill(text.orderElected, { count, names: nameList(elected) });
+    else if (excluded.length) label = fill(text.orderExcluded, { count, names: nameList(excluded) });
+    else label = fill(text.orderNone, { count });
     out.push({ stage: count, label });
   }
   return out;
@@ -414,15 +485,15 @@ export function marginSentence(m) {
  * The contest's transfer matrix: one row a count after the first, from the candidate(s) whose
  * votes were passed on to each candidate who gained, and the non-transferable votes. A row whose
  * votes came from several candidates at once is marked pooled.
- * @param {CountEvent[]} events
+ * @param {CountEvent[]} events @param {{ word?: CountWord } | null} [sheet]  the sheet, for its word
  * @returns {Array<{ stage: number, label: string, from: Mover[], pooled: boolean, cells: Map<string, number>, nonTransferable: number, ntRecorded: boolean, distributed: number }>}
  */
-export function contestMatrix(events) {
+export function contestMatrix(events, sheet = null) {
   return events.filter((ev) => ev.index > 0 && (ev.gains.length || ev.distributed > 0)).map((ev) => {
     const from = [...ev.surpluses, ...ev.exclusions, ...ev.unknown];
     return {
       stage: ev.stage,
-      label: countLabel(ev),
+      label: countLabel(ev, sheet),
       from,
       pooled: from.length !== 1,
       cells: new Map(ev.gains.map((g) => [g.id, g.amount])),

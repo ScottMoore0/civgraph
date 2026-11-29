@@ -38,7 +38,7 @@ const abs = (/** @type {string} */ url) => new URL(url, location.origin).href;
 /**
  * The extracts' index.json: one entry per body, with its row and election counts and the
  * content-named Parquet file.
- * @typedef {{ bodies: Array<{ body: string, slug: string, file: string, rows: number, elections: number }>, [key: string]: unknown }} ExtractsIndex
+ * @typedef {{ bodies: Array<{ body: string, slug: string, file: string, rows: number, elections: number, tools?: import('./body-list.js').ToolStats }>, [key: string]: unknown }} ExtractsIndex
  */
 
 /** EL-02 (state-machines.js ENGINE): not-started, starting, ready or failed (then tried again). */

@@ -16,8 +16,8 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildTables, districtCouncilId, irishCouncilUnits } from './bodies-model.mjs';
-import { foldLabel, hasPartyLabel, isUnopposedStatus, num, parseMeta, votesOf } from './model.mjs';
+import { buildTables, byElectionCounts, districtCouncilId, irishCouncilUnits } from './bodies-model.mjs';
+import { foldLabel, hasPartyLabel, isUnopposedStatus, num, parseMeta, partyOf, votesOf } from './model.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const readJson = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(REPO, rel), 'utf8'));
@@ -63,7 +63,14 @@ export function bodiesTables(db) {
   const councilBodies = new Set(registry.filter((r) => r.bodySlug === r.id).map((r) => r.id));
 
   const labelMap = new Map(/** @type {Array<{ label: string, party_slug: string }>} */ (/** @type {unknown} */ (db.prepare('SELECT label, party_slug FROM party_label_map').all())).map((r) => [r.label, r.party_slug]));
-  const partyKey = (/** @type {unknown} */ label) => (hasPartyLabel(/** @type {string | null} */ (label)) ? labelMap.get(foldLabel(label)) || `label:${foldLabel(label)}` : null);
+  // The party of a candidacy: its party id (the records' party resolver, owner O3) with the
+  // merged party's name, else the label folded through party_label_map (model.mjs partyOf).
+  const partyKey = (/** @type {Record<string, unknown>} */ c) => {
+    const p = partyOf({ party_id: /** @type {string | null} */ (c['party_id']), party_label: /** @type {string | null} */ (c['party_label']), meta: { partyName: c['party_name'] } }, labelMap);
+    if (p.key) return { key: p.key, name: p.name };
+    const label = /** @type {string | null} */ (c['party_label']);
+    return hasPartyLabel(label) && !c['party_id'] ? { key: `label:${foldLabel(label)}`, name: String(label) } : { key: null, name: null };
+  };
   /** @type {Map<string, Map<string, number>>} labels and colours seen per party key */
   const labelsSeen = new Map();
   /** @type {Map<string, Map<string, number>>} */
@@ -87,7 +94,7 @@ export function bodiesTables(db) {
   ).all()));
   const contestsOf = db.prepare('SELECT seq, name, slug, source_file, seats_total, electorate, turnout_pct, majority, majority_pct, meta FROM contests WHERE election_key = ? ORDER BY seq');
   const featureOf = db.prepare('SELECT contest_seq, layer_id, feature_id, matched FROM contest_features WHERE election_key = ?');
-  const candsOf = db.prepare('SELECT contest_seq, person_id, name, party_label, colour, first_prefs, elected, status FROM candidacies WHERE election_key = ? ORDER BY contest_seq, ord');
+  const candsOf = db.prepare("SELECT contest_seq, person_id, name, party_label, party_id, json_extract(meta, '$.partyName') AS party_name, colour, first_prefs, elected, status FROM candidacies WHERE election_key = ? ORDER BY contest_seq, ord");
 
   /** @type {El[]} */
   const els = [];
@@ -143,8 +150,8 @@ export function bodiesTables(db) {
         unopposed,
         notes: Array.isArray(meta.contestNotes) ? meta.contestNotes : [],
         cands: list.map((c) => {
-          const party = partyKey(c['party_label']);
-          if (party) { see(labelsSeen, party, c['party_label']); see(coloursSeen, party, c['colour']); }
+          const { key: party, name: partyName } = partyKey(c);
+          if (party) { see(labelsSeen, party, partyName); see(coloursSeen, party, c['colour']); }
           return {
             name: String(c['name'] || ''),
             personId: c['person_id'] ? String(c['person_id']) : null,
@@ -228,6 +235,9 @@ export function bodiesTables(db) {
       note: 'Civgraph Elections by-election tracker: every by-election and recorded co-option, built from the records build by scripts/build/elections-app/data.mjs --extracts (bodies-model.mjs says what it claims).',
       parties,
       units: unitsJson,
+      // Each body's by-election counts by the tracker's own classifier (bodies-model.mjs
+      // byElectionCounts), which the home page shows too (review D3).
+      bodies: byElectionCounts(els),
       rows,
     },
     control: {

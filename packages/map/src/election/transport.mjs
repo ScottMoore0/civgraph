@@ -226,6 +226,37 @@ export async function fetchConstituencyDetail(key, seq, { fetchImpl = defaultFet
 }
 
 /**
+ * Where a contest's original sources come from (view=citations, the answer the Elections app
+ * reads), or, with no seq, an election's distinct sources.
+ * @param {string} key
+ * @param {number | string | null} [seq]
+ */
+export function citationsUrl(key, seq = null) {
+  const base = `/_api/elections?view=citations&key=${encodeURIComponent(key)}`;
+  return seq === null || seq === undefined || seq === '' ? base : `${base}&constituency=${encodeURIComponent(String(seq))}`;
+}
+
+/**
+ * Every original source of one contest (`citations`) or of an election (`sources`). Null on any
+ * failure: the pane then keeps its one-line source note and lists nothing more.
+ * @param {string} key
+ * @param {number | string | null} [seq]
+ * @param {{ fetchImpl?: FetchImpl }} [options]
+ * @returns {Promise<Array<Record<string, unknown>> | null>}
+ */
+export async function fetchCitations(key, seq = null, { fetchImpl = defaultFetch } = {}) {
+  try {
+    const response = await fetchImpl(citationsUrl(key, seq), { cache: 'default' });
+    if (!response.ok) return null;
+    const answer = await response.json();
+    const list = seq === null || seq === undefined || seq === '' ? answer?.sources : answer?.citations;
+    return Array.isArray(list) ? list : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * A layer's feature index (names, centres, bounds), its items under `items`; null if it is missing.
  * @param {string} url
  * @param {{ fetchImpl?: FetchImpl }} [options]

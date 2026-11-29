@@ -43,6 +43,63 @@
           }
         }
       }
+    },
+    "countWords": {
+      "type": "object",
+      "description": "The word for one round of an STV count by body (stage or count): the bodies under count say count, every other body says the default.",
+      "required": ["about", "default", "count"],
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "minLength": 1 },
+        "default": { "enum": ["stage", "count"] },
+        "count": { "type": "array", "description": "The bodies (an election bundle’s bodySlug) whose count sheets say count.", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }, "uniqueItems": true }
+      }
+    },
+    "nonTransferableNotes": {
+      "type": "object",
+      "description": "Which note a count sheet's non-transferable row carries: the first rule whose fields all match the contest.",
+      "required": ["about", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "minLength": 1 },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["note"],
+            "additionalProperties": false,
+            "properties": {
+              "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "votingSystem": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+              "word": { "enum": ["stage", "count"] },
+              "note": { "enum": ["ni", "irish", "seanad-panels"] }
+            }
+          }
+        }
+      }
+    },
+    "paperValues": {
+      "type": "object",
+      "description": "The value each ballot paper carries in a count's printed figures where it is not one vote: the first rule whose fields all match the contest.",
+      "required": ["about", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "minLength": 1 },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["value"],
+            "additionalProperties": false,
+            "properties": {
+              "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "votingSystem": { "type": "string", "pattern": "^[a-z]+(-[a-z]+)*$" },
+              "value": { "type": "integer", "minimum": 2 }
+            }
+          }
+        }
+      }
     }
   }
 }
