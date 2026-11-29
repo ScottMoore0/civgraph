@@ -577,7 +577,7 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
         // A feature numbered under its layer's old id (<map>-vector-test-<n>) keeps that id, but
         // its slug takes the new spelling (launch decision D6); the old slug answers 301.
         let slug = `${slugify(title)}-${slugify(renameNumberedFeatureId(featureId))}`;
-        if (usedSlugs.has(`places\u0000${slug}`)) { slug = `${slugify(title)}-${slugify(found.layer.layer_id)}-${slugify(featureId)}`; slugCollisions += 1; }
+        if (usedSlugs.has(`places\u0000${slug}`)) { slug = `${slugify(title)}-${slugify(found.layer.layer_id)}-${slugify(renameNumberedFeatureId(featureId))}`; slugCollisions += 1; }
         slug = unique('places', slug);
         places.push({ slug, title, kind: subject.name, aliases, map, layerId: found.layer.layer_id, featureId, center: Array.isArray(item.center) ? item.center : null });
         count.places += 1;
