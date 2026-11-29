@@ -261,3 +261,23 @@ test('fix 8: the home page lists the latest general election of each body, not t
   const groupOf = (/** @type {string} */ s) => (/leadership/.test(s) ? 'Party contests' : 'Parliaments');
   assert.deepEqual(latestPerBody(all, groupOf, ['Parliaments']).map((x) => x.key), ['seanad-eireann__2025-01-30', 'dail-eireann__2024-11-29']);
 });
+
+// ------------------------------------------------------------------ 9. the pickers
+
+test('fix 9: the map and the swingometer list only bodies where they mean something', async () => {
+  const { fitsTool, toolBodySlugs } = await import('../../site/apps/elections/lib/body-list.js');
+  const stats = (/** @type {Partial<import('../../site/apps/elections/lib/body-list.js').ToolStats>} */ s) => ({ generalElections: 5, votedElections: 5, maxContests: 18, maxSeats: 90, mapped: true, ...s });
+  // One area: the presidency, a mayoralty, a single all-NI poll.
+  for (const one of [stats({ maxContests: 1, maxSeats: 1 }), stats({ maxContests: 1, maxSeats: 3 })]) {
+    assert.equal(fitsTool('map', one), false);
+    assert.equal(fitsTool('swing', one), false);
+  }
+  // A council's aldermanic polls are on the council's own map.
+  assert.equal(fitsTool('map', stats({ aldermen: true })), false);
+  assert.equal(fitsTool('swing', stats({ aldermen: true })), false);
+  assert.equal(fitsTool('compare', stats({ aldermen: true })), true);
+  assert.equal(fitsTool('map', stats({})), true);
+  const allowed = toolBodySlugs('map', [{ slug: 'ireland-president', tools: stats({ maxContests: 1, maxSeats: 1 }) }, { slug: 'dail-eireann', tools: stats({}) },
+    { slug: 'belfast-county-borough-council-aldermen', tools: stats({ maxContests: 15, aldermen: true }) }]);
+  assert.deepEqual([...(allowed || [])], ['dail-eireann']);
+});

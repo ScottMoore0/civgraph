@@ -9,6 +9,7 @@
  * or tap, and in the table under the map), and an area with no figure is hatched.
  */
 import { electionBundle, electionDetail, electionIndex, must } from '../lib/api.js';
+import { pickerBodies, toolBodySlugs } from '../lib/body-list.js';
 import { appUrl, electionSlug, esc, fmtInt, fmtPct } from '../lib/format.js';
 import { areaMap, idle, layerRecord, loadMapLibre } from '../lib/maplibre.js';
 import { MAP_PATTERNS, MAP_TEXT, NO_DATA, bundleAreas, closeContests, fill, isClose, modeFigures, sortRows, stripeImage } from '../lib/map-modes.js';
@@ -194,7 +195,11 @@ export async function render(root, route, ctx) {
   const rec = await layerRecord(String(el.layerId)).catch(() => null);
   const boundaries = rec ? [rec.category, rec.name].filter(Boolean).map(String).join(', ') : '';
 
-  const bodies = [...new Map(index.map((e) => [e.bodySlug, e.body])).entries()].sort((x, y) => String(x[1]).localeCompare(String(y[1])));
+  // Only the bodies a map means something for (lib/body-list.js toolBodySlugs: more than one area,
+  // not a council's aldermanic polls; benchmark of 29 Nov 2026, fix 9), the shown one always in.
+  // duck.js reads the page's location when loaded: loaded here, when the view runs.
+  const allowed = await import('../lib/duck.js').then((m) => m.extractsIndex()).then((x) => toolBodySlugs('map', x?.bodies)).catch(() => null);
+  const bodies = pickerBodies(index, allowed, String(el.bodySlug));
   const option = (/** @type {string} */ value, /** @type {string} */ label, /** @type {boolean} */ on) => `<option value="${esc(value)}"${on ? ' selected' : ''}>${esc(label)}</option>`;
   const notice = (/** @type {string} */ text) => `<p class="cg-notice cg-notice--warning">${esc(text)}</p>`;
   const filtering = st.under !== null;

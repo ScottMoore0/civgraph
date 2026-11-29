@@ -7,6 +7,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const RECORDS = fs.existsSync(process.env.CIVGRAPH_RECORDS_DB || path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
 const EXTRACTS = fs.existsSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'));
+const { emptyPmtiles, fulfillBytes } = require('./helpers/layer-data-stand-ins.cjs');
 const MISSING = /asks for (something|things) not found here/;
 
 /** The map page's messages (the "not found here" notice is one). */
@@ -100,5 +101,25 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
     expect(groups[0]).toBe('Parliaments, assemblies and offices');
     expect(groups).toContain('Other councils');
     await expect(body.locator('optgroup').first().locator('option', { hasText: 'Dáil Éireann' })).toHaveCount(1);
+  });
+
+  test('fix 9: the results map draws headless with no tile network, and its Body list has no single-area body', async ({ page }) => {
+    test.setTimeout(90000);
+    // The layer's record and an empty PMTiles archive stand in for /_api/layers (D1) and the CDN.
+    const archive = emptyPmtiles({ vectorLayers: ['pc_2008'] });
+    await page.route('**/_api/layers/**', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ layer: {
+      id: 'assembly-areas-2008-alias', sourceMapId: 'assembly-areas-2008', name: '2008', category: 'Devolved Constituencies', geometryType: 'polygon',
+      sourceType: 'pmtiles', sourceLayer: 'pc_2008', promoteId: 'OBJECTID', minzoom: 0, maxzoom: 12,
+      bounds: [[54.0227244, -8.1775025], [55.3129843, -5.4327894]], cdnUrl: 'https://data.civgraph.net/stand-in/pc-2008.pmtiles',
+    } }) }));
+    await page.route('https://data.civgraph.net/stand-in/**', (route) => fulfillBytes(route, archive));
+    await page.goto('/elections/map/?e=northern-ireland-assembly-2022-05-05&mode=winner');
+    await expect(page.locator('#mp-status')).toHaveAttribute('data-state', 'drawn', { timeout: 60000 });
+    await expect(page.locator('#mp-map canvas')).toBeVisible();
+    await expect(page.locator('#mp-legend .cg-legend__item')).not.toHaveCount(0);
+    if (!EXTRACTS) return; // the Body list is cut to the map's bodies by the extracts' tool figures
+    const bodies = await page.locator('#mp-body option').allTextContents();
+    for (const single of ['Mayor of Limerick', 'President of Ireland']) expect(bodies).not.toContain(single);
+    expect(bodies.some((b) => /aldermen/.test(b))).toBe(false);
   });
 });

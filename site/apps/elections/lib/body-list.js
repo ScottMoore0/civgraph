@@ -10,7 +10,9 @@ import { TOOL_BODIES } from '../config.js';
 /** @typedef {import('./api.js').ElectionRow} ElectionRow */
 /**
  * A body's figures for the tools (the extracts' index.json `tools`, model.mjs bodyToolStats).
- * @typedef {{ generalElections: number, votedElections: number, maxContests: number, maxSeats?: number, mapped: boolean }} ToolStats
+ * `aldermen`: the body is a council's aldermanic polls (the councils registry's aldermenOf), drawn
+ * on the council's own map already.
+ * @typedef {{ generalElections: number, votedElections: number, maxContests: number, maxSeats?: number, mapped: boolean, aldermen?: boolean }} ToolStats
  * @typedef {'swing' | 'compare' | 'map'} Tool
  */
 /**
@@ -98,15 +100,17 @@ export function bodyListing(own, others, keys) {
  * Whether a body's figures suit a tool (config.js TOOL_BODIES; review D1): both want general
  * elections with votes; the swingometer more than one contest to swing and a body drawn on a map
  * layer (elected by territorial constituencies), Compare more than one seat to share out (not a
- * leadership vote, a nomination, the presidency or a mayoralty); the map a map layer.
+ * leadership vote, a nomination, the presidency or a mayoralty); the map a map layer and more than
+ * one area to draw (not the presidency, a mayoralty or a single all-NI poll). Neither the
+ * swingometer nor the map lists a council's aldermanic polls (benchmark of 29 Nov 2026, fix 9).
  * @param {Tool} tool @param {ToolStats} stats
  * @param {{ minVotedElections: number, minContests: number, minSeats: number }} [limits]
  */
 export function fitsTool(tool, stats, limits = TOOL_BODIES) {
   const voted = stats.votedElections >= limits.minVotedElections;
-  if (tool === 'swing') return voted && stats.maxContests >= limits.minContests && stats.mapped;
+  if (tool === 'swing') return voted && stats.maxContests >= limits.minContests && stats.mapped && !stats.aldermen;
   if (tool === 'compare') return voted && (stats.maxSeats ?? stats.maxContests) >= limits.minSeats;
-  return stats.mapped;
+  return stats.mapped && stats.maxContests >= limits.minContests && !stats.aldermen;
 }
 
 /**

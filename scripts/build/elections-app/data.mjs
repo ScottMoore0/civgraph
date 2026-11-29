@@ -38,12 +38,17 @@ import { openSqliteHandle } from '@civgraph/storage/node';
 import { bodiesTables } from './bodies.mjs';
 import { transfersTable } from './stv-transfers.mjs';
 import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
 import {
   EXTRACT_COLUMNS, bodyToolStats, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
   tallyContest, tallyElection, toCsv,
 } from './model.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+// A council's aldermanic polls (the councils registry's aldermenOf): drawn on the council's own map,
+// so the swingometer and the map do not list them (index.json tools.aldermen; benchmark of 29 Nov 2026, fix 9).
+const ALDERMEN_BODIES = new Set(loadRegistry('councils').councils.filter((c) => c.aldermenOf).map((c) => c.bodySlug));
 const args = process.argv.slice(2);
 const opt = (/** @type {string} */ name, /** @type {string | null} */ dflt = null) => {
   const i = args.indexOf(name);
@@ -275,12 +280,12 @@ function extracts(db, outDir, o) {
 
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
-  /** @type {Array<{ body: string, slug: string, elections: number, rows: number, tools: ReturnType<typeof bodyToolStats>, file: string, sourceSha256: string }>} */
+  /** @type {Array<{ body: string, slug: string, elections: number, rows: number, tools: ReturnType<typeof bodyToolStats> & { aldermen?: boolean }, file: string, sourceSha256: string }>} */
   const index = [];
   for (const [slug, b] of byBody) {
     const { csv, sha } = csvOf(b.rows);
     writeFileSync(path.join(outDir, `${slug}.csv`), csv);
-    index.push({ body: b.name, slug, elections: b.elections, rows: b.rows.length, tools: bodyToolStats(b.rows, b.layered), file: `${slug}.csv`, sourceSha256: sha });
+    index.push({ body: b.name, slug, elections: b.elections, rows: b.rows.length, tools: { ...bodyToolStats(b.rows, b.layered), ...(ALDERMEN_BODIES.has(slug) ? { aldermen: true } : {}) }, file: `${slug}.csv`, sourceSha256: sha });
   }
   const ext = o.parquet ? 'parquet' : 'csv';
   let writer = 'csv';
