@@ -162,3 +162,13 @@ test('O3: counts and seats read the merged party, the label kept as printed', ()
   assert.equal(seatParty({ party: 'Ir Lab' }), 'Ir Lab');
   assert.equal(seatParty({ party: '', partyId: 'no-label' }), 'No party recorded');
 });
+
+test('a party= address written before party ids still opens the party (party=DUP -> its merged row)', async () => {
+  const { partyFromParam } = await import('../../site/apps/elections/lib/party.js');
+  const rows = [{ party: 'Sinn Féin', partyId: 'sinn-fein', labels: ['Sinn Féin'] }, { party: 'Democratic Unionist Party', partyId: 'dup', labels: ['DUP'] }];
+  assert.equal(partyFromParam(rows, 'DUP'), 'Democratic Unionist Party');
+  assert.equal(partyFromParam(rows, 'dup'), 'Democratic Unionist Party');
+  assert.equal(partyFromParam(rows, 'Democratic Unionist Party'), 'Democratic Unionist Party');
+  assert.equal(partyFromParam(rows, 'Nobody'), null);
+  assert.equal(partyFromParam(rows, ''), null);
+});

@@ -289,9 +289,10 @@ test.describe('Civgraph Elections', () => {
     test.setTimeout(180000);
     await page.goto('/elections/map/?e=northern-ireland-assembly-2022-05-05&mode=winner');
     await expect(page.locator('#mp-status')).toHaveAttribute('data-state', 'drawn', { timeout: 60000 });
-    // East Antrim 2022: DUP 2, Alliance 2. Never "Alliance most seats".
-    await expect(page.locator('#mp-legend')).toContainText('Tie: Alliance, DUP');
-    await expect(page.locator('#mp-table tr', { hasText: 'East Antrim' })).toContainText('Tie: Alliance, DUP, 2 seats each');
+    // East Antrim 2022: DUP 2, Alliance 2. Never "Alliance most seats". Parties by their merged
+    // names (the one party resolver, owner O3, 28 Nov 2026).
+    await expect(page.locator('#mp-legend')).toContainText('Tie: Alliance Party of Northern Ireland, Democratic Unionist Party');
+    await expect(page.locator('#mp-table tr', { hasText: 'East Antrim' })).toContainText('Tie: Alliance Party of Northern Ireland, Democratic Unionist Party, 2 seats each');
     for (const mode of ['margin', 'spoilt', 'topper', 'turnout']) {
       await page.selectOption('#mp-mode', mode);
       await expect(page).toHaveURL(new RegExp(`mode=${mode}`));
@@ -334,7 +335,8 @@ test.describe('Civgraph Elections', () => {
     await page.goto('/elections/map/?e=northern-ireland-assembly-2022-05-05&mode=swing&party=DUP&vs=northern-ireland-assembly-2003-11-26');
     await expect(page.locator('.cg-notice--warning')).toContainText('was fought on other boundaries');
     await expect(page.locator('#mp-status')).toHaveAttribute('data-state', 'drawn', { timeout: 60000 });
-    await expect(page.locator('#mp-legend')).toContainText("DUP's share");
+    // party=DUP, an address from before party ids, still opens the DUP under its merged name.
+    await expect(page.locator('#mp-legend')).toContainText("Democratic Unionist Party's share");
   });
 
   test('maps: fits a phone, its list scrolls in its own box', async ({ page, request }) => {

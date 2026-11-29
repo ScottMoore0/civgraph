@@ -13,6 +13,7 @@ import { appUrl, electionSlug, esc, fmtInt, fmtPct } from '../lib/format.js';
 import { areaMap, idle, layerRecord } from '../lib/maplibre.js';
 import { MAP_PATTERNS, MAP_TEXT, NO_DATA, bundleAreas, closeContests, fill, isClose, modeFigures, sortRows, stripeImage } from '../lib/map-modes.js';
 import { mapStateQuery, parseMapState } from '../lib/map-state.js';
+import { partyFromParam } from '../lib/party.js';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 import { MAP_MODES, MAP_STATUS, MULTIPLES, mapModeShown } from '../state-machines.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
@@ -180,8 +181,9 @@ export async function render(root, route, ctx) {
   const others = index.filter((e) => e.bodySlug === el.bodySlug && e.key !== el.key);
   const sameLayer = others.filter((e) => e.layerId === el.layerId);
   const detail = await electionDetail(el.key);
-  const parties = (detail.partySummary || []).filter((p) => p.votes > 0).map((p) => p.party);
-  const party = st.party && parties.includes(st.party) ? st.party : parties[0] || '';
+  const partyRows = (detail.partySummary || []).filter((p) => p.votes > 0);
+  const parties = partyRows.map((p) => p.party);
+  const party = partyFromParam(partyRows, st.party) || parties[0] || '';
   const vs = others.find((e) => electionSlug(e.key) === st.vs) || sameLayer.filter((e) => e.date < el.date).at(-1) || sameLayer.at(-1) || null;
   const shown = mapModeShown(mode, { party: !!party, vs: !!vs, sameBoundaries: !vs || vs.layerId === el.layerId });
   /** @param {Partial<import('../lib/map-state.js').MapState>} patch */

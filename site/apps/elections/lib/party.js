@@ -60,3 +60,20 @@ export function rowLabelsAsPrinted(row) {
   const own = String(row.party || '').trim().toLowerCase();
   return [...new Set(labels.filter((l) => l.trim() && l.trim().toLowerCase() !== own))].join(', ');
 }
+
+/**
+ * The party a page's `party=` parameter names, as a row's name: matched against the row's name, its
+ * party id or any label as printed it counts, ignoring case, so an address written before party
+ * ids (party=DUP, when the row is "Democratic Unionist Party") still opens that party (R13).
+ * @param {ReadonlyArray<{ party: string, partyId?: string, labels?: string[] }>} rows
+ * @param {string | null | undefined} param
+ * @returns {string | null}
+ */
+export function partyFromParam(rows, param) {
+  const want = String(param || '').trim().toLowerCase();
+  if (!want) return null;
+  const hit = rows.find((r) => r.party.toLowerCase() === want)
+    || rows.find((r) => String(r.partyId || '').toLowerCase() === want)
+    || rows.find((r) => (r.labels || []).some((l) => String(l).toLowerCase() === want));
+  return hit ? hit.party : null;
+}
