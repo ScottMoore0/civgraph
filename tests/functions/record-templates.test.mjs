@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { toHtmlString } from '@civgraph/core/html.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
-import { partyBody, partyLeaders, profileDateText } from '@civgraph/ui/templates/records/party.js';
+import { partyBody, partyLeaders, profileDateText, profileDateWithEvent } from '@civgraph/ui/templates/records/party.js';
 import { catalogueDescription, sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';
 import { holdersByDate, officeBody } from '@civgraph/ui/templates/records/office.js';
@@ -385,6 +385,11 @@ test('party: founding and dissolution dates shown to their precision, each with 
   assert.equal(profileDateText({ date: '1984-05', precision: 'day' }), 'May 1984');
   assert.equal(profileDateText({ date: '1905-11-28', precision: 'day' }), '28 November 1905');
   assert.equal(profileDateText(null), '');
+  // What the source records follows the date (owner, 29 Nov 2026).
+  assert.equal(String(profileDateWithEvent({ date: '2007-12-07', precision: 'day', kind: 'launched' })), '7 December 2007 <small>(launched)</small>');
+  assert.equal(String(profileDateWithEvent({ date: '1978-01-01', precision: 'year', kind: 'founded', name: 'Independent Unionist Group' })), '1978 <small>(as Independent Unionist Group)</small>');
+  assert.equal(profileDateWithEvent({ date: '1905-03-03', kind: 'founded' }), '3 March 1905');
+  assert.equal(profileDateWithEvent(null), '');
   const body = render(partyBody({
     slug: 'sinn-fein', title: 'Sinn Féin',
     profile: { founded: { date: '1905-11-28', precision: 'day', citations: [{ title: 'Civgraph party registry (x)' }, { title: 'National Library of Ireland', url: 'https://www.nli.ie/x.pdf' }] } },
@@ -775,6 +780,28 @@ test('party profile: founded, ideology, history, leaders merged, lineage, bodies
   assert.deepEqual(partyLeaders(PROFILE).map((l) => [l.name, l.wikidata]), [['Gerry Adams', true], ['Mary Lou McDonald', true]]);
   // A party with no profile renders as before.
   assert.deepEqual(sectionIds(render(partyBody({ title: 'X', relatedElections: [{ key: 'a__2000', title: 'A' }] }))), ['elections']);
+});
+
+test('party profile: each date says what its source records (registered, launched, deregistered; founded as a name)', () => {
+  const profile = {
+    founded: { date: '2007-12-07', precision: 'day', kind: 'launched', citations: [{ title: 'The Irish Times, 8 December 2007', url: 'https://example.org/it-2007' }] },
+    registered: { date: '2007-10-10', precision: 'day', citations: [{ title: 'The Electoral Commission, PP680', url: 'https://example.org/pp680' }] },
+    dissolved: { date: '2008-09-04', precision: 'day', kind: 'deregistered-voluntarily', citations: [{ title: 'The Electoral Commission, PP107', url: 'https://example.org/pp107' }] },
+    timeline: [
+      { date: '1978-01-01', precision: 'year', kind: 'founded', name: 'Independent Unionist Group', citations: [{ title: 'Elliott and Flackes, p. 399' }] },
+      { date: '1979', precision: 'year', kind: 'renamed', formerName: 'Independent Unionist Group', name: 'Progressive Unionist Party', citations: [{ title: 'Elliott and Flackes, p. 399' }] },
+      { date: '2007-10-10', precision: 'day', kind: 'registered', citations: [{ title: 'The Electoral Commission, PP680', url: 'https://example.org/pp680' }] },
+    ],
+  };
+  const body = render(partyBody({ slug: 'x', title: 'X', profile }, { canonical: CANONICAL }));
+  assert.match(body, /<dt>Founded<\/dt><dd>7 December 2007 <small>\(launched\)<\/small><sup class="cg-ref">/);
+  assert.match(body, /<dt>Registered<\/dt><dd>10 October 2007<sup class="cg-ref">/);
+  assert.match(body, /<dt>Dissolved<\/dt><dd>4 September 2008 <small>\(voluntarily deregistered\)<\/small><sup class="cg-ref">/);
+  const history = body.slice(body.indexOf('id="history"'));
+  assert.ok(history.includes('<td data-label="Event">Founded</td><td data-label="Election or party">Independent Unionist Group</td>'));
+  assert.ok(history.includes('<td data-label="Event">Renamed</td><td data-label="Election or party">Independent Unionist Group → Progressive Unionist Party</td>'));
+  assert.ok(history.includes('<td data-label="Event">Registered</td>'));
+  assert.ok(!history.includes('1 January 1978') && history.includes('>1978<'), 'a year-precise date is a year');
 });
 
 const VOTES_RECORD = {

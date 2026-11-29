@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  browsePartySlugResolver, checkFactsModel, datedFactCitations, formatFactDate, formatSpan, indexFactsModel, loadFactsModel, notAfter, precisionOf, schemaErrors,
+  browsePartySlugResolver, checkFactsModel, datedFactCitations, datedFactEvents, formatFactDate, formatSpan, indexFactsModel, loadFactsModel, notAfter, precisionOf, schemaErrors,
 } from '../../scripts/lib/facts-model.mjs';
 
 const cite = { kind: 'book', title: 'Elliott and Flackes (1999), Dictionary, p. 469', publisher: 'Blackstaff Press', url: null, page: '469', citation: 'Elliott & Flackes (1999), p. 469' };
@@ -133,4 +133,21 @@ test('a founding or dissolution date is cited only by events that give it to its
   assert.deepEqual(datedFactCitations('dissolved', '1970-04-21', 'day', events), []);
   assert.deepEqual(datedFactCitations('dissolved', '1984', 'day', [{ type: 'dissolved', date: '1984', citations: [a] }]), [a]);
   assert.deepEqual(datedFactCitations('founded', '', 'day', events), []);
+});
+
+test('the events that give a founding or end date are those of a founding or ending kind: a launch, a convention, a deregistration', () => {
+  const launched = { type: 'launched', date: '2007-12-07' };
+  const registered = { type: 'registered', date: '2007-12-07' };
+  const convention = { type: 'convention', date: '1905-11-28' };
+  const reunited = { type: 'reunited', date: '1970-03-15' };
+  const deregistered = { type: 'deregistered-voluntarily', date: '2008-09-04' };
+  const struck = { kind: 'struck-off', date: '1985' };
+  const merged = { type: 'merged-into', date: '1970-03-15' };
+  const all = [launched, registered, convention, reunited, deregistered, struck, merged];
+  assert.deepEqual(datedFactEvents('founded', '2007-12-07', 'day', all), [launched], 'a registration is no founding');
+  assert.deepEqual(datedFactEvents('founded', '1905-11-28', 'day', all), [convention]);
+  assert.deepEqual(datedFactEvents('founded', '1970-03-15', 'day', all), [reunited]);
+  assert.deepEqual(datedFactEvents('dissolved', '1970-03-15', 'day', all), [merged]);
+  assert.deepEqual(datedFactEvents('dissolved', '2008-09-04', 'day', all), [deregistered]);
+  assert.deepEqual(datedFactEvents('dissolved', '1985-01-01', 'year', all), [struck]);
 });

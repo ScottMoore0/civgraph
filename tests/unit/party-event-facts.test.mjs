@@ -5,11 +5,15 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PARTY_EVENT_LABELS, partyEventFacts, partyTimelineFacts } from '@civgraph/ui/templates/records/page-facts.js';
+import {
+  PARTY_EVENT_LABELS, partyDateQualifier, partyDateValue, partyEventFacts, partyTimelineFacts,
+} from '@civgraph/ui/templates/records/page-facts.js';
 
 test('the build\'s contest sentences become a label and a linked election', () => {
   const fact = partyEventFacts({ kind: 'first-contest', date: '1908-02-21', text: "First contest in Civgraph's records: 1908 North Leitrim by-election.", electionKey: 'house-of-commons-of-the-united-kingdom__1908-02-21' });
   assert.deepEqual(fact, { label: 'First contest on record', election: { key: 'house-of-commons-of-the-united-kingdom__1908-02-21', title: '1908 North Leitrim by-election' }, related: [], name: null });
+  // The build now writes the election's title and no sentence.
+  assert.equal(partyEventFacts({ kind: 'first-contest', date: '1908-02-21', electionKey: 'k', electionTitle: '1908 North Leitrim by-election' })?.election?.title, '1908 North Leitrim by-election');
   assert.equal(partyEventFacts({ kind: 'last-contest', date: '2024', text: 'Latest contest in Civgraph’s records: 2024 UK general election.', electionKey: 'k' })?.election?.title, '2024 UK general election');
 });
 
@@ -41,7 +45,10 @@ test('an event that is only text, or has no date, is left out of the timeline', 
 });
 
 test('every kind the build writes has a label, and a note has none', () => {
-  for (const kind of ['founded', 'first-contest', 'last-contest', 'split', 'split-from', 'renamed', 'merged-into', 're-formed', 'began-organising-in-ni', 'dissolved']) assert.ok(PARTY_EVENT_LABELS[kind], kind);
+  for (const kind of ['founded', 'first-contest', 'last-contest', 'split', 'split-from', 'renamed', 'merged-into', 're-formed', 'began-organising-in-ni', 'dissolved',
+    'registered', 'launched', 'convention', 'meeting', 'reunited', 'earlier-founding', 'named-in-legislation', 'deregistered-voluntarily', 'deregistered-statutorily', 'struck-off']) {
+    assert.ok(PARTY_EVENT_LABELS[kind], kind);
+  }
   assert.equal(PARTY_EVENT_LABELS['note'], undefined);
 });
 
@@ -51,7 +58,7 @@ test("a rename keeps the party's id, so its fact is the names it records", () =>
   assert.equal(JSON.stringify(renamed).includes('changed its name'), false, 'still no text');
   assert.deepEqual(partyEventFacts({ kind: 'renamed', date: '1989-12', name: 'Ulster Democratic Party' })?.name, { from: null, to: 'Ulster Democratic Party' });
   assert.equal(partyEventFacts({ kind: 'renamed', date: '1975' })?.name, null, 'a rename with no name recorded shows its label alone');
-  assert.equal(partyEventFacts({ kind: 'founded', date: '1975', name: 'X' })?.name, null, 'only a rename carries names');
+  assert.deepEqual(partyEventFacts({ kind: 'founded', date: '1975', name: 'X', formerName: 'Y' })?.name, { from: null, to: 'X' }, 'only a rename has a former name');
 });
 
 test('the renames of the party data record their names, and keep their ids', async () => {
@@ -64,4 +71,27 @@ test('the renames of the party data record their names, and keep their ids', asy
   assert.deepEqual(byParty['workers-party 1982-04-25'], ["Sinn Féin The Workers' Party", "Workers' Party"]);
   assert.deepEqual(byParty['uuup 1977-04-26'], ['United Ulster Unionist Movement', 'United Ulster Unionist Party']);
   for (const e of named) assert.ok((e.citations || []).length, `${e.id || e.party}: a name change keeps its references`);
+});
+
+test('exactly the event a source records: the name an event gives, and the words after a founding or end date', () => {
+  // A founding that gives the party's name shows it as a rename's does (owner, 29 Nov 2026).
+  assert.deepEqual(partyEventFacts({ kind: 'founded', date: '1978', name: 'Independent Unionist Group' })?.name, { from: null, to: 'Independent Unionist Group' });
+  assert.equal(partyEventFacts({ kind: 'renamed', date: '1979', name: ' ' })?.name, null);
+  assert.equal(partyEventFacts({ kind: 'launched', date: '2007-12-07' })?.label, 'Launched');
+  assert.equal(partyEventFacts({ kind: 'deregistered-voluntarily', date: '2008-09-04' })?.label, 'Voluntarily deregistered');
+  // A plain founding or dissolution needs no words; anything else says what it is.
+  assert.equal(partyDateQualifier({ kind: 'founded' }), '');
+  assert.equal(partyDateQualifier({ kind: 'dissolved' }), '');
+  assert.equal(partyDateQualifier(null), '');
+  assert.equal(partyDateQualifier({ kind: 'launched' }), 'launched');
+  assert.equal(partyDateQualifier({ kind: 'founded', name: 'Independent Unionist Group' }), 'as Independent Unionist Group');
+  assert.equal(partyDateQualifier({ kind: 'split-from', name: 'Official Sinn Féin' }), 'formed by a split, as Official Sinn Féin');
+  assert.equal(partyDateQualifier({ kind: 'convention', name: 'National Council' }), 'convention of the National Council');
+  assert.equal(partyDateQualifier({ kind: 'struck-off' }), 'struck off the Register of Political Parties');
+  assert.equal(partyDateQualifier({ kind: 'deregistered-statutorily' }), 'statutorily deregistered');
+  // A date reads to its precision: a padded year is a year.
+  assert.equal(partyDateValue({ date: '1978-01-01', precision: 'year' }), '1978');
+  assert.equal(partyDateValue({ date: '1933-06', precision: 'month' }), '1933-06');
+  assert.equal(partyDateValue({ date: '2007-10-10' }), '2007-10-10');
+  assert.equal(partyDateValue(null), '');
 });

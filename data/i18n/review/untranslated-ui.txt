@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 57, data 229, prose 102, code 97, part 97, later 0.
+# Counts: interface 57, data 229, prose 102, code 97, part 96, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -54,7 +54,6 @@ interface	app	packages/map/src/app/timeline/changes.js	{x} merged to form {x}
 part	pages	scripts/build/build-status.mjs	{x} on the site
 part	app	packages/map/src/ui-controller.js	{x} party-list {x} (such as the 1996 Forum's regional lists) {x} not a person and {x} left out.
 part	app	packages/map/src/views/election-renderer.mjs	{x} result {x} not styled on the map because no exact converted geography match is available yet.
-part	browse	site/browse/browse.js	{x} was founded {x} {x}{x}
 interface	app	packages/map/src/app/timeline/since.mjs	{x}, no boundary changes.
 part	browse	site/browse/browse.js	{x}: {x}, in the Civgraph semantic graph.
 part	app	packages/map/app/election-manager.js	{x}{x} constituencies in this election could not be matched to a boundary

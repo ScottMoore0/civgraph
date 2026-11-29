@@ -7,7 +7,10 @@
  * text, not facts. An event that is only text (a note, or a kind with no label) has no fact to
  * show and is left out (partyTimelineFacts). A rename keeps the party's id (the party registry's
  * rule), so its fact is the names: the name it took (`name`) and the one it had (`formerName`),
- * as the event records them with its references.
+ * as the event records them with its references; so is a founding's (the name it was founded
+ * under) or a convention's (the body it was of). A founding or end date says what its source
+ * records (partyDateQualifier: "launched", "voluntarily deregistered", "as Independent Unionist
+ * Group").
  *
  * Pure, no imports: the server-rendered party page (packages/ui) and Browse's client page (served
  * at /pkg/core/src/) both use it.
@@ -28,21 +31,78 @@ export const PARTY_EVENT_LABELS = Object.freeze({
   're-formed': 'Re-formed',
   'began-organising-in-ni': 'Began organising in Northern Ireland',
   dissolved: 'Dissolved',
+  // Exactly the event a source records (owner, 29 Nov 2026), not "founded" or "dissolved".
+  registered: 'Registered',
+  launched: 'Launched',
+  convention: 'Convention',
+  meeting: 'Meeting',
+  reunited: 'Reunited by a merger',
+  'earlier-founding': 'Earlier founding',
+  'named-in-legislation': 'Named in legislation',
+  'deregistered-voluntarily': 'Voluntarily deregistered',
+  'deregistered-statutorily': 'Statutorily deregistered',
+  'struck-off': 'Struck off the Register of Political Parties',
 });
+
+/**
+ * What a founding or end date is, where its source records more than "founded" or "dissolved":
+ * the words after the date on the party's page, "7 December 2007 (launched)". A founding or
+ * renaming that gives the party's name then adds it: "1978 (as Independent Unionist Group)".
+ * @type {Readonly<Record<string, string>>}
+ */
+export const PARTY_DATE_QUALIFIERS = Object.freeze({
+  'split-from': 'formed by a split',
+  launched: 'launched',
+  convention: 'convention',
+  reunited: 'reunited by a merger',
+  'merged-into': 'merged into another party',
+  'deregistered-voluntarily': 'voluntarily deregistered',
+  'deregistered-statutorily': 'statutorily deregistered',
+  'struck-off': 'struck off the Register of Political Parties',
+});
+
+/**
+ * A founding or end date as far as its precision goes: "1977-01-01" of precision year is "1977".
+ * @param {{ date?: string | null, precision?: string | null } | null | undefined} d
+ * @returns {string}  the ISO date, cut to its precision ('' without a date)
+ */
+export function partyDateValue(d) {
+  const date = String(d?.date || '');
+  return date ? date.slice(0, d?.precision === 'year' ? 4 : d?.precision === 'month' ? 7 : 10) : '';
+}
+
+/**
+ * The words for what a party's founding or end date is: '' for a plain founding or dissolution,
+ * else "launched", "as Independent Unionist Group", "convention of the National Council",
+ * "formed by a split, as Official Sinn Féin" (patterns keyed in patterns.txt).
+ * @param {{ kind?: string | null, name?: string | null } | null | undefined} d
+ * @returns {string}
+ */
+export function partyDateQualifier(d) {
+  const kind = String(d?.kind || '');
+  const name = String(d?.name || '').trim();
+  if (kind === 'convention') return name ? `convention of the ${name}` : 'convention';
+  const words = PARTY_DATE_QUALIFIERS[kind] || '';
+  if (!name) return words;
+  return words ? `${words}, as ${name}` : `as ${name}`;
+}
 
 /** The build's sentence for an election event, whose title the fact links. */
 const RECORDS_EVENT_TEXT = /^(?:First|Latest) contest in Civgraph['’]s records: (.+?)\.?$/;
 
 /**
- * @typedef {{ kind?: string, date?: string, text?: string, electionKey?: string, name?: string, formerName?: string,
+ * An event of a party profile's timeline. `text` is only in profiles built before 29 Nov 2026
+ * (the build now writes `electionTitle` and no text).
+ * @typedef {{ kind?: string, date?: string, name?: string, formerName?: string, text?: string, electionKey?: string, electionTitle?: string,
  *   related?: { slug?: string, title?: string, relation?: string }[], citations?: unknown[] }} PartyEvent
  * @typedef {{ label: string, election: { key: string, title: string } | null, related: { slug?: string, title: string }[],
  *   name: { from: string | null, to: string } | null }} PartyEventFact
- *   (name: a rename's names, the old one when recorded)
+ *   (name: the name the event gives, a rename's with the old one when recorded)
  */
 
 /**
- * One party timeline event as facts: its label, the election it names and the parties it links.
+ * One party timeline event as facts: its label, the name it gives, the election it names and the
+ * parties it links.
  * null when the event has no fact to show: its kind has no label (a note), or it has no date.
  * @param {PartyEvent | null | undefined} event
  * @returns {PartyEventFact | null}
@@ -54,14 +114,16 @@ export function partyEventFacts(event) {
   // An election's event names the election: the title in the build's sentence, or the text
   // itself (then the election's title), else its key.
   const election = event?.electionKey
-    ? { key: String(event.electionKey), title: RECORDS_EVENT_TEXT.exec(text)?.[1] || text || String(event.electionKey) }
+    ? { key: String(event.electionKey), title: String(event.electionTitle || '').trim() || RECORDS_EVENT_TEXT.exec(text)?.[1] || text || String(event.electionKey) }
     : null;
   return {
     label,
     election,
     related: (event?.related || []).filter((r) => r && r.title).map((r) => ({ ...(r.slug ? { slug: r.slug } : {}), title: String(r.title) })),
-    name: event?.kind === 'renamed' && String(event.name || '').trim()
-      ? { from: String(event.formerName || '').trim() || null, to: String(event.name).trim() }
+    // The name the event gives: a rename's (and the one it had, when recorded), the name a party
+    // was founded under, the body a convention was of.
+    name: String(event?.name || '').trim()
+      ? { from: event?.kind === 'renamed' ? String(event?.formerName || '').trim() || null : null, to: String(event?.name).trim() }
       : null,
   };
 }

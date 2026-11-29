@@ -27,14 +27,20 @@
  *
  * Precedence for a date: the curated registry, then a cited lineage event, then Wikidata.
  * Every fact carries its source; a registry date also carries the citations of the party's cited
- * events (party-events.json, party-lineage.json) that give that date to its precision. Run after scripts/build/build-browse-indexes.mjs (npm run build:browse).
+ * events (party-events.json, party-lineage.json) that give that date to its precision, and says
+ * what they record (launched, a convention, formed by a split, deregistered ...; the name then).
+ * A registry date that is only a candidacy-matching window (matchingWindowOnly) is not shown.
+ * The profile is facts only, as the party pages are (owner, 29 Nov 2026): each event is a date, a
+ * kind, a name, links and citations; no stored text, basis or note. Run after
+ * scripts/build/build-browse-indexes.mjs (npm run build:browse).
  *
  * Usage: node scripts/build/build-party-profiles.mjs [--check]
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR } from '@civgraph/loader/paths.mjs';
-import { browsePartySlugResolver, datedFactCitations, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
+import { browsePartySlugResolver, datedFactEvents, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
+import { PARTY_EVENT_LABELS } from '@civgraph/core/party-events.mjs';
 import { isPartyInternalBody } from '../lib/election-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { partyCharts } from '@civgraph/registries/election-bodies.mjs';
@@ -64,13 +70,14 @@ const NOTABLE_LIMIT = 15;
 /**
  * A party of party_registry.json.
  * @typedef {{ id: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[], source?: string, founded?: string,
- *   foundedPrecision?: string, dissolved?: string, status?: string, splitFrom?: string | string[], predecessor?: string | string[], successor?: string | string[] }} RegistryEntity
+ *   foundedPrecision?: string, dissolved?: string, dissolvedPrecision?: string, matchingWindowOnly?: boolean, status?: string, nameHistory?: { name: string }[],
+ *   splitFrom?: string | string[], predecessor?: string | string[], successor?: string | string[] }} RegistryEntity
  */
 /** A related party of a lineage event, or the party it resolves to. @typedef {{ party?: string, slug?: string, title?: string, relation?: string }} RelatedParty */
 /**
  * A cited event of party-lineage.json.
- * @typedef {{ party: string, kind?: string, date?: string, precision?: string, basis?: unknown, text?: string, note?: string,
- *   name?: string, formerName?: string, related?: RelatedParty[], citations?: unknown[] }} LineageEvent
+ * @typedef {{ party: string, kind?: string, date?: string, precision?: string, name?: string, formerName?: string, basis?: unknown, text?: string, note?: string,
+ *   related?: RelatedParty[], citations?: unknown[] }} LineageEvent
  */
 /** @typedef {{ events?: LineageEvent[], sources?: { irda?: string } }} LineageFile */
 /** @typedef {{ date: string, precision?: string }} WdDate */
@@ -90,7 +97,13 @@ const NOTABLE_LIMIT = 15;
  * A party ballot's bundle, the fields read.
  * @typedef {{ displayTitle?: string, results?: { constituency?: string, candidates?: { personId?: string, name?: string, firstPrefs?: unknown, votes?: unknown, elected?: unknown }[] }[] }} InternalBundle
  */
-/** A dated fact with its source. @typedef {{ date: string, precision?: string | undefined, source: string, basis?: unknown, citations?: unknown[] | undefined }} DateFact */
+/**
+ * A dated fact with its source: what the source records (kind: founded, launched, convention,
+ * split-from, reunited; dissolved, merged-into, deregistered-..., struck-off) and the party's name
+ * then, when it gives one.
+ * @typedef {{ date: string, precision?: string | undefined, kind?: string | undefined, name?: string | undefined, source: string,
+ *   related?: RelatedParty[] | undefined, citations?: unknown[] | undefined }} DateFact
+ */
 /**
  * An election in a body's chart.
  * @typedef {{ key?: string, title?: string, date?: string, kind?: string, body?: string, contests?: number, candidates?: number, seats?: number,
@@ -98,11 +111,11 @@ const NOTABLE_LIMIT = 15;
  */
 /** @typedef {{ id: string, label: string, note?: string | undefined, elections: ElectionRow[] }} BodyChart */
 /**
- * A dated item of a party's timeline.
- * @typedef {{ date?: string | undefined, precision?: string | undefined, kind?: string | undefined, text?: string | undefined, source?: string, basis?: unknown, note?: string | undefined, related?: RelatedParty[] | undefined,
- *   persons?: unknown[], citations?: unknown[] | undefined, electionKey?: string | undefined,
- *   name?: string | undefined, formerName?: string | undefined }} TimelineItem
- * (name and formerName: a rename's new and old names, the party keeping its id.)
+ * A dated item of a party's timeline: facts only (owner, 29 Nov 2026), the date, the event's kind,
+ * the name it gives (a rename's with the one it had: the party keeps its id), what it links
+ * (election, parties, persons) and its citations; no text.
+ * @typedef {{ date?: string | undefined, precision?: string | undefined, kind?: string | undefined, name?: string | undefined, formerName?: string | undefined, source?: string, related?: RelatedParty[] | undefined,
+ *   persons?: unknown[], citations?: unknown[] | undefined, electionKey?: string | undefined, electionTitle?: string | undefined }} TimelineItem
  */
 /** @typedef {{ relation?: string, slug?: string, title?: string, label?: string, qid?: string, source?: string }} Relation */
 
@@ -209,13 +222,6 @@ function main() {
   const OFFICE_ORDER = ['party-leader', 'party-deputy-leader', 'party-president', 'party-vice-president', 'party-chair', 'party-vice-chair',
     'party-general-secretary', 'party-secretary', 'party-chief-whip', 'party-group-leader'];
   const officeRank = (/** @type {string} */ kind) => (OFFICE_ORDER.includes(kind) ? OFFICE_ORDER.indexOf(kind) : OFFICE_ORDER.length);
-  /** @type {Record<string, string>} */
-  const EVENT_TEXT = {
-    founded: 'Founded.', dissolved: 'Dissolved.', renamed: 'Renamed.', 'merged-into': 'Merged into another party.',
-    'split-from': 'Formed by a split.', split: 'Split.', 'began-organising-in-ni': 'Began organising in Northern Ireland.',
-    'first-contested': 'First contested an election.', 'last-contested': 'Last contested an election.', suspended: 'Suspended.',
-    're-formed': 'Re-formed.', registered: 'Registered.'
-  };
   const titleOf = (/** @type {string} */ slug) => partyBySlug.get(slug)?.title || registry.get(slug)?.name || slug;
 
   // Candidacies by party and election, and each party's members.
@@ -355,26 +361,67 @@ function main() {
     }).sort((a, b) => BODY_GROUPS.findIndex((g) => g.id === a.id) - BODY_GROUPS.findIndex((g) => g.id === b.id));
 
     // Dates, each with its source. A registry date is cited by the party's events that give it
-    // (Civgraph's own registry is where it was compiled, never a reference).
+    // (Civgraph's own registry is where it was compiled, never a reference), and says what those
+    // events record: a launch, a convention, a deregistration (owner, 29 Nov 2026). A registry
+    // date that is only a candidacy-matching window (matchingWindowOnly) is no founding or end.
     const registryCitation = entry?.source ? { title: `Civgraph party registry (${entry.source})` } : null;
     const factEvents = registryIds.flatMap((id) => factsIndex.eventsByParty.get(id) || []);
-    /** @type {(fact: 'founded' | 'dissolved', date: string, precision: string) => { title?: string, url?: string }[]} */
-    const eventCitations = (fact, date, precision) => uniqueCitations(datedFactCitations(fact, date, precision, [...factEvents, ...events])
-      .map((c) => shortCitation(/** @type {{ title?: string, url?: string | null }} */ (c))));
+    /**
+     * Both event files as one list: a fact event's `type` is a lineage event's `kind`.
+     * @typedef {LineageEvent & { from: 'lineage' | 'party-events', relatedParties?: { partyId: string, relation: string }[], persons?: unknown[] }} CitedEvent
+     */
+    /** @type {CitedEvent[]} */
+    const cited = [
+      ...factEvents.map((e) => ({ ...e, party: e.partyId, kind: e.type, from: /** @type {'party-events'} */ ('party-events') })),
+      ...events.map((e) => ({ ...e, from: /** @type {'lineage'} */ ('lineage') }))
+    ];
+    /** @type {(e: CitedEvent) => RelatedParty[]} */
+    const relatedOf = (e) => e.related || (e.relatedParties || []).map((r) => ({ party: r.partyId, relation: r.relation }));
+    /** @type {(e: CitedEvent) => { title?: string, url?: string }[]} */
+    const citationsOf = (e) => (e.from === 'party-events'
+      ? (e.citations || []).map((c) => shortCitation(/** @type {{ title?: string, url?: string | null }} */ (c)))
+      : /** @type {{ title?: string, url?: string }[]} */ (e.citations || []));
+    /**
+     * A registry date as a fact, with what its events record: the first event of a kind more
+     * exact than the plain one wins, and the first name given.
+     * @param {'founded' | 'dissolved'} fact
+     * @param {string} date
+     * @param {string} precision
+     * @returns {{ fact: DateFact, used: Set<CitedEvent> }}
+     */
+    const registryDate = (fact, date, precision) => {
+      const matched = datedFactEvents(fact, date, precision, cited);
+      const exact = matched.find((e) => e.kind !== fact);
+      /** @type {RelatedParty[]} */
+      const related = [];
+      for (const r of matched.flatMap(relatedOf)) if (!related.some((o) => o.party === r.party)) related.push(r);
+      return {
+        fact: {
+          date, precision, kind: exact?.kind || fact, name: matched.find((e) => e.name)?.name, source: 'registry', related,
+          citations: uniqueCitations([...(registryCitation ? [registryCitation] : []), ...matched.flatMap(citationsOf)])
+        },
+        used: new Set(matched)
+      };
+    };
+    const useRegistry = Boolean(entry?.source && !entry.matchingWindowOnly);
+    const fromRegistry = {
+      founded: useRegistry && entry?.founded ? registryDate('founded', entry.founded, entry.foundedPrecision || 'day') : null,
+      dissolved: useRegistry && entry?.dissolved ? registryDate('dissolved', entry.dissolved, entry.dissolvedPrecision || 'day') : null
+    };
+    const lineageFounding = fromRegistry.founded ? null : events.find((e) => e.kind === 'founded' && e.date) || null;
     /** @type {DateFact | null} */
-    const founded = entry?.founded && entry.source
-      ? { date: entry.founded, precision: entry.foundedPrecision || 'day', source: 'registry', citations: [registryCitation, ...eventCitations('founded', entry.founded, entry.foundedPrecision || 'day')] }
-      : (() => {
-        const event = events.find((e) => e.kind === 'founded' && e.date);
-        // the find kept an event with a date
-        if (event) return { date: /** @type {string} */ (event.date), precision: event.precision, source: 'lineage', basis: event.basis, citations: event.citations };
-        if (wd?.inception) return { date: wd.inception.date, precision: wd.inception.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label), ...(wd.inception.refs || []).filter((r) => r.url).map((r) => ({ title: 'Reference given on Wikidata', url: r.url }))] };
-        return null;
-      })();
+    const founded = fromRegistry.founded?.fact || (() => {
+      // the find kept an event with a date
+      if (lineageFounding) return { date: /** @type {string} */ (lineageFounding.date), precision: lineageFounding.precision, kind: 'founded', name: lineageFounding.name, source: 'lineage', related: lineageFounding.related, citations: lineageFounding.citations };
+      if (wd?.inception) return { date: wd.inception.date, precision: wd.inception.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label), ...(wd.inception.refs || []).filter((r) => r.url).map((r) => ({ title: 'Reference given on Wikidata', url: r.url }))] };
+      return null;
+    })();
     /** @type {DateFact | null} */
-    const dissolved = entry?.dissolved && entry.source
-      ? { date: entry.dissolved, precision: 'day', source: 'registry', citations: [registryCitation, ...eventCitations('dissolved', entry.dissolved, 'day')] }
-      : wd?.dissolved ? { date: wd.dissolved.date, precision: wd.dissolved.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label)] } : null;
+    const dissolved = fromRegistry.dissolved?.fact
+      || (wd?.dissolved ? { date: wd.dissolved.date, precision: wd.dissolved.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label)] } : null);
+    // The party's registration, a row of its own (TUV registered 10 October 2007, launched 7 December).
+    const registration = factEvents.find((e) => e.type === 'registered');
+    const registered = registration ? { date: registration.date, precision: registration.precision, citations: (registration.citations || []).map(shortCitation) } : null;
     // No dissolution date is not proof a party still exists, so 'active' comes only from the registry.
     const status = entry?.status && entry.status !== 'unknown' && entry.source ? entry.status : dissolved ? 'dissolved' : undefined;
     /** @type {DateFact[]} */
@@ -383,25 +430,30 @@ function main() {
       otherFoundingDates.push({ date: wd.inception.date, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label)] });
     }
 
-    // Lineage: cited events, the registry's links, and Wikidata's follows / followed by.
+    // Lineage: cited events, the registry's links, and Wikidata's follows / followed by. Facts
+    // only: an event that is only text (a lineage note) has no fact to show and is left out.
+    /** @type {Set<CitedEvent | LineageEvent>} */
+    const used = new Set([...(fromRegistry.founded?.used || []), ...(fromRegistry.dissolved?.used || [])]);
     /** @type {TimelineItem[]} */
     const timeline = [];
-    if (founded) timeline.push({ date: founded.date, precision: founded.precision, kind: 'founded', text: 'Founded.', source: founded.source, basis: founded.basis, citations: founded.citations });
-    for (const event of events) {
-      // The founding event the infobox date already rests on is that timeline row, not a second one.
-      if (event.kind === 'founded' && (founded?.source === 'lineage' || founded?.source === 'registry') && event.date === founded.date) {
-        Object.assign(/** @type {TimelineItem} */ (timeline[0]), { text: event.text, related: event.related, note: event.note });
+    // The parties an event that is only text links (a lineage note): no timeline row, but its
+    // links stay under the party's splits and mergers.
+    /** @type {TimelineItem[]} */
+    const linksOnly = [];
+    if (founded) timeline.push({ date: founded.date, precision: founded.precision, kind: founded.kind || 'founded', name: founded.name, related: founded.related, source: founded.source, citations: founded.citations });
+    if (dissolved) timeline.push({ date: dissolved.date, precision: dissolved.precision, kind: dissolved.kind || 'dissolved', name: dissolved.name, related: dissolved.related, source: dissolved.source, citations: dissolved.citations });
+    for (const event of cited) {
+      if (used.has(event) || (lineageFounding && event.from === 'lineage' && event.kind === 'founded' && event.date === lineageFounding.date)) continue;
+      if (!PARTY_EVENT_LABELS[String(event.kind)]) {
+        if (relatedOf(event).length) linksOnly.push({ related: relatedOf(event) });
         continue;
       }
-      timeline.push(compact({ date: event.date, precision: event.precision, kind: event.kind, text: event.text, basis: event.basis, note: event.note, related: event.related,
-        name: event.name, formerName: event.formerName, source: 'lineage', citations: event.citations }));
-    }
-    if (dissolved) timeline.push({ date: dissolved.date, precision: dissolved.precision, kind: 'dissolved', text: 'Dissolved.', source: dissolved.source, citations: dissolved.citations });
-    // Cited events from the facts model (party-events.json). One the timeline already holds
-    // (the registry's founding day) gains the citation instead of appearing twice.
-    for (const event of factEvents) {
-      const citations = (event.citations || []).map(shortCitation);
-      const same = timeline.find((t) => t.kind === event.type && t.date && (String(t.date).startsWith(event.date) || event.date.startsWith(String(t.date))));
+      const citations = citationsOf(event);
+      // A facts-model event the timeline already holds (the same kind on the same date, to the
+      // less exact of the two) gains the citations instead of appearing twice.
+      const same = event.from === 'party-events'
+        ? timeline.find((t) => t.kind === event.kind && t.date && event.date && (String(t.date).startsWith(event.date) || event.date.startsWith(String(t.date))))
+        : null;
       if (same) {
         same.citations = uniqueCitations([.../** @type {{ title?: string, url?: string }[]} */ (same.citations || []), ...citations]);
         // A rename's names, where only this event records them.
@@ -409,21 +461,21 @@ function main() {
         continue;
       }
       timeline.push(compact({
-        date: event.date, precision: event.precision, kind: event.type,
-        text: event.note ? `${EVENT_TEXT[event.type] || 'Event.'} ${event.note}` : (EVENT_TEXT[event.type] || 'Event.'),
-        related: (event.relatedParties || []).map((r) => ({ party: r.partyId, relation: r.relation })),
-        persons: (event.persons || []).map((p) => ({ ...personRef(p.personId), role: p.role })),
-        name: event.name, formerName: event.formerName,
-        source: 'party-events', citations
+        date: event.date, precision: event.precision, kind: event.kind, name: event.name, formerName: event.kind === 'renamed' ? event.formerName : undefined, related: relatedOf(event),
+        persons: (event.persons || []).map((p) => {
+          const person = /** @type {{ personId?: unknown, role?: string }} */ (p);
+          return { ...personRef(person.personId), role: person.role };
+        }),
+        source: event.from, citations
       }));
     }
     // a body is charted only with its elections
     const firstElection = bodyList.flatMap((b) => /** @type {ElectionRow[]} */ (b.elections)).sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
     const lastElection = bodyList.flatMap((b) => /** @type {ElectionRow[]} */ (b.elections)).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
-    if (firstElection?.date) timeline.push({ date: firstElection.date, precision: 'day', kind: 'first-contest', text: `First contest in Civgraph's records: ${firstElection.title}.`, electionKey: firstElection.key, source: 'elections' });
-    if (lastElection?.date && lastElection.key !== firstElection?.key) timeline.push({ date: lastElection.date, precision: 'day', kind: 'last-contest', text: `Latest contest in Civgraph's records: ${lastElection.title}.`, electionKey: lastElection.key, source: 'elections' });
+    if (firstElection?.date) timeline.push({ date: firstElection.date, precision: 'day', kind: 'first-contest', electionKey: firstElection.key, electionTitle: firstElection.title, source: 'elections' });
+    if (lastElection?.date && lastElection.key !== firstElection?.key) timeline.push({ date: lastElection.date, precision: 'day', kind: 'last-contest', electionKey: lastElection.key, electionTitle: lastElection.title, source: 'elections' });
     timeline.sort((a, b) => String(a.date).localeCompare(String(b.date)));
-    for (const item of timeline) {
+    for (const item of [...timeline, ...linksOnly]) {
       if (item.related) item.related = item.related.map((r) => {
         // before this pass every related party names its party
         const target = partyBySlug.has(/** @type {string} */ (r.party)) ? r.party : slugOfParty(r.party);
@@ -441,9 +493,9 @@ function main() {
       if (!target.title || relations.some((r) => (r.slug ? r.slug === target.slug : r.title === target.title))) return;
       relations.push(compact({ relation, ...target }));
     };
-    for (const item of timeline) for (const r of item.related || []) {
+    for (const item of [...timeline, ...linksOnly]) for (const r of item.related || []) {
       // every related party names its relation
-      const relation = /split from|renamed from|stood as/.test(/** @type {string} */ (r.relation)) ? 'predecessor' : /split into|renamed/.test(/** @type {string} */ (r.relation)) ? 'successor' : 'related';
+      const relation = /split from|renamed from|stood as|merger of/.test(/** @type {string} */ (r.relation)) ? 'predecessor' : /split into|renamed|merged into/.test(/** @type {string} */ (r.relation)) ? 'successor' : 'related';
       addRelation(relation, { slug: r.slug, title: r.title, label: r.relation, source: 'lineage' });
     }
     for (const [field, relation] of /** @type {['splitFrom' | 'predecessor' | 'successor', string][]} */ ([['splitFrom', 'predecessor'], ['predecessor', 'predecessor'], ['successor', 'successor']])) {
@@ -453,10 +505,14 @@ function main() {
       }
     }
     // Wikidata's replaces / replaced by is succession; its looser follows / followed by is
-    // shown only as a related party, labelled as Wikidata states it.
+    // shown only as a related party, labelled as Wikidata states it. An item Wikidata keeps apart
+    // that is this record under an earlier name (the registry's nameHistory: the PUP was the
+    // Independent Unionist Group) is no other party.
+    const ownNames = new Set((entry?.nameHistory || []).map((n) => normalizeName(n.name)));
     for (const [list, relation, label] of /** @type {[WdLink[] | undefined, string, string][]} */ ([[wd?.replaces, 'predecessor', 'replaces, per Wikidata'], [wd?.replacedBy, 'successor', 'replaced by, per Wikidata'],
       [wd?.follows, 'related', 'follows, per Wikidata'], [wd?.followedBy, 'related', 'followed by, per Wikidata']])) {
       for (const target of list || []) {
+        if (!target.civgraphSlug && ownNames.has(normalizeName(target.label))) continue;
         addRelation(relation, { slug: target.civgraphSlug && partyBySlug.has(target.civgraphSlug) ? target.civgraphSlug : undefined, title: target.civgraphSlug ? titleOf(target.civgraphSlug) : target.label, qid: target.qid, label, source: 'wikidata' });
       }
     }
@@ -518,8 +574,9 @@ function main() {
       schemaVersion: 1,
       slug,
       title: party.title,
-      founded: founded ? compact(founded) : undefined,
-      dissolved: dissolved ? compact(dissolved) : undefined,
+      founded: founded ? compact({ ...founded, related: undefined }) : undefined,
+      dissolved: dissolved ? compact({ ...dissolved, related: undefined }) : undefined,
+      registered: registered ? compact(registered) : undefined,
       otherFoundingDates,
       status,
       timeline: timeline.map(compact),
