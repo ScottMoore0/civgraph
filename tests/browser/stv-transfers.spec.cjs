@@ -1,9 +1,9 @@
 /**
- * The SVG transfers view (packages/map/src/stv-transfers.mjs) in the map app, behind its switch:
- * ?transfers=svg. Real contests from the records build: NI Assembly 2022 Belfast East (stages,
+ * The SVG transfers view (packages/map/src/stv-transfers.mjs) in the map app, the default engine
+ * since 29 Nov 2026 (?transfers=legacy still shows the classic one). Real contests from the records build: NI Assembly 2022 Belfast East (stages,
  * fractional values), Dáil 2024 Tipperary North (counts, a bulk exclusion, the flow view and the
  * export), the 1996 Forum (D'Hondt seats). Desktop, phone and reduced-motion sizes; the keys; no
- * horizontal overflow; the classic engine stays the default.
+ * horizontal overflow; the switch: the SVG view by default, the classic engine on ?transfers=legacy.
  */
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 const AxeBuilder = require('@axe-core/playwright').default;
@@ -153,9 +153,11 @@ test('the 1996 Forum: D\'Hondt seat by seat', async ({ page }) => {
   await expect(page.locator('.stv-transfers__view')).toHaveCount(0);
 });
 
-test('the switch: without ?transfers=svg the classic engine draws the Transfers tab', async ({ page }) => {
+test('the switch: without ?transfers the SVG view draws the Transfers tab; ?transfers=legacy the classic engine', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await openTransfers(page, BELFAST_EAST, '');
+  await page.waitForSelector('.stv-transfers .stv-transfers__stage > svg');
+  await openTransfers(page, BELFAST_EAST, '?transfers=legacy');
   await page.waitForSelector('#electionAnimationContainer', { state: 'attached' });
   await expect(page.locator('.stv-transfers')).toHaveCount(0);
 });

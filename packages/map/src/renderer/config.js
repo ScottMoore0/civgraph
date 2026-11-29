@@ -27,8 +27,8 @@ export const TEST_CAPABILITIES = Object.freeze({
 
 /**
  * The engine of a contest's Transfers tab (packages/map/src/election/transfers-engine.mjs):
- * 'legacy', the classic ElectionsNI viewer, until the owner switches to 'svg', the SVG transfers
- * view (w29-transfers-svg). ?transfers=svg previews the new view on any page.
+ * 'svg', the SVG transfers view (w29-transfers-svg), since the owner switched to it (29 Nov 2026).
+ * 'legacy' is the classic ElectionsNI viewer, which ?transfers=legacy still shows on any page.
  * @type {'svg' | 'legacy'}
  */
-export const TRANSFERS_ENGINE_DEFAULT = 'legacy';
+export const TRANSFERS_ENGINE_DEFAULT = 'svg';

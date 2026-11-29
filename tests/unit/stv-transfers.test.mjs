@@ -259,13 +259,14 @@ test('renderers: the stage SVG, the flow SVG, the table and a standalone export'
   assert.match(forumSvg, /2 seats/);
 });
 
-test('the engine switch: the address, then the browser, then the config (legacy)', () => {
+test('the engine switch: the address, then the browser, then the config (svg)', () => {
   assert.equal(transfersEngine({ location: { search: '?transfers=svg' } }), 'svg');
   assert.equal(transfersEngine({ location: { search: '?transfers=legacy' }, localStorage: { getItem: () => 'svg' } }), 'legacy');
   assert.equal(transfersEngine({ location: { search: '' }, localStorage: { getItem: () => 'svg' } }), 'svg');
-  assert.equal(transfersEngine({ location: { search: '?transfers=bogus' } }), 'legacy');
-  assert.equal(transfersEngine({}), 'legacy');
-  assert.equal(transfersEngine({ location: { search: '' }, localStorage: { getItem: () => { throw new Error('blocked'); } } }), 'legacy');
+  assert.equal(transfersEngine({ location: { search: '' }, localStorage: { getItem: () => 'legacy' } }), 'legacy');
+  assert.equal(transfersEngine({ location: { search: '?transfers=bogus' } }), 'svg');
+  assert.equal(transfersEngine({}), 'svg');
+  assert.equal(transfersEngine({ location: { search: '' }, localStorage: { getItem: () => { throw new Error('blocked'); } } }), 'svg');
 });
 
 test('TRANSFERS_PLAYBACK: every allowed move, and the forbidden ones throw', () => {
