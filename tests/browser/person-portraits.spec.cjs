@@ -94,8 +94,9 @@ test.describe('person portraits', () => {
     test(`Browse person page shows the portrait and its credit (${label})`, async ({ page }) => {
       await page.setViewportSize(viewport);
       const asked = await servePortraits(page);
-      await page.goto(`${BASE}/browse/#/persons/${encodeURIComponent(SAMPLE.slug)}`, { waitUntil: 'domcontentloaded' });
-      const box = await expectPortrait(page.locator('.browse-reader-summary .cg-portrait'), SAMPLE.name, SAMPLE.entry);
+      // The server-rendered record page (the default since Browse phase 2): the portrait heads its infobox.
+      await page.goto(`${BASE}/browse/persons/${encodeURIComponent(SAMPLE.slug)}`, { waitUntil: 'domcontentloaded' });
+      const box = await expectPortrait(page.locator('.cg-infobox .cg-portrait'), SAMPLE.name, SAMPLE.entry);
       expect(box.width).toBeLessThanOrEqual(maxWidth);
       expect(asked.filter((u) => /wikimedia\.org/.test(u))).toEqual([]);
     });
