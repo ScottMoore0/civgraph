@@ -452,7 +452,9 @@ function main() {
       // A facts-model event the timeline already holds (the same kind on the same date, to the
       // less exact of the two) gains the citations instead of appearing twice.
       const same = event.from === 'party-events'
-        ? timeline.find((t) => t.kind === event.kind && t.date && event.date && (String(t.date).startsWith(event.date) || event.date.startsWith(String(t.date))))
+        ? timeline.find((t) => t.kind === event.kind && t.date && event.date && (String(t.date).startsWith(event.date) || event.date.startsWith(String(t.date)))
+          // two renames in one year (the PUP in 1979) are two events
+          && !(event.name && t.name && event.name !== t.name))
         : null;
       if (same) {
         same.citations = uniqueCitations([.../** @type {{ title?: string, url?: string }[]} */ (same.citations || []), ...citations]);

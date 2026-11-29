@@ -46,7 +46,7 @@ test('an event that is only text, or has no date, is left out of the timeline', 
 
 test('every kind the build writes has a label, and a note has none', () => {
   for (const kind of ['founded', 'first-contest', 'last-contest', 'split', 'split-from', 'renamed', 'merged-into', 're-formed', 'began-organising-in-ni', 'dissolved',
-    'registered', 'launched', 'convention', 'meeting', 'reunited', 'earlier-founding', 'named-in-legislation', 'deregistered-voluntarily', 'deregistered-statutorily', 'struck-off']) {
+    'registered', 'launched', 'convention', 'congress', 'meeting', 'reported-defunct', 'reunited', 'earlier-founding', 'named-in-legislation', 'deregistered-voluntarily', 'deregistered-statutorily', 'struck-off']) {
     assert.ok(PARTY_EVENT_LABELS[kind], kind);
   }
   assert.equal(PARTY_EVENT_LABELS['note'], undefined);
@@ -89,6 +89,7 @@ test('exactly the event a source records: the name an event gives, and the words
   assert.equal(partyDateQualifier({ kind: 'convention', name: 'National Council' }), 'convention of the National Council');
   assert.equal(partyDateQualifier({ kind: 'struck-off' }), 'struck off the Register of Political Parties');
   assert.equal(partyDateQualifier({ kind: 'deregistered-statutorily' }), 'statutorily deregistered');
+  assert.equal(partyDateQualifier({ kind: 'reported-defunct' }), 'reported defunct');
   // A date reads to its precision: a padded year is a year.
   assert.equal(partyDateValue({ date: '1978-01-01', precision: 'year' }), '1978');
   assert.equal(partyDateValue({ date: '1933-06', precision: 'month' }), '1933-06');

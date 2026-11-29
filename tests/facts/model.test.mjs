@@ -143,11 +143,15 @@ test('the events that give a founding or end date are those of a founding or end
   const deregistered = { type: 'deregistered-voluntarily', date: '2008-09-04' };
   const struck = { kind: 'struck-off', date: '1985' };
   const merged = { type: 'merged-into', date: '1970-03-15' };
-  const all = [launched, registered, convention, reunited, deregistered, struck, merged];
+  const defunct = { type: 'reported-defunct', date: '1983-05-11' };
+  const congress = { type: 'congress', date: '1970-03-14' };
+  const all = [launched, registered, convention, reunited, deregistered, struck, merged, defunct, congress];
   assert.deepEqual(datedFactEvents('founded', '2007-12-07', 'day', all), [launched], 'a registration is no founding');
   assert.deepEqual(datedFactEvents('founded', '1905-11-28', 'day', all), [convention]);
   assert.deepEqual(datedFactEvents('founded', '1970-03-15', 'day', all), [reunited]);
   assert.deepEqual(datedFactEvents('dissolved', '1970-03-15', 'day', all), [merged]);
   assert.deepEqual(datedFactEvents('dissolved', '2008-09-04', 'day', all), [deregistered]);
   assert.deepEqual(datedFactEvents('dissolved', '1985-01-01', 'year', all), [struck]);
+  assert.deepEqual(datedFactEvents('dissolved', '1983-05-11', 'day', all), [defunct], 'an end known only as reported defunct');
+  assert.deepEqual(datedFactEvents('founded', '1970-03-14', 'day', all), [], 'a congress is no founding');
 });

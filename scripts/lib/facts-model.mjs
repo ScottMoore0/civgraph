@@ -152,7 +152,7 @@ const PRECISION_LENGTH = /** @type {const} */ ({ year: 4, month: 7, day: 10 });
  * merger rather than a "dissolution" (party-events.json `type`, party-lineage.json `kind`).
  */
 export const FOUNDING_EVENT_KINDS = Object.freeze(['founded', 'split-from', 'launched', 'convention', 'reunited']);
-export const ENDING_EVENT_KINDS = Object.freeze(['dissolved', 'merged-into', 'deregistered-voluntarily', 'deregistered-statutorily', 'struck-off']);
+export const ENDING_EVENT_KINDS = Object.freeze(['dissolved', 'reported-defunct', 'merged-into', 'deregistered-voluntarily', 'deregistered-statutorily', 'struck-off']);
 
 /**
  * The party's cited events that give its founding or end date (party-events.json, which name the
