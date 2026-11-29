@@ -93,8 +93,8 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
     purpose: 'the Seanad debates 1922-2026 with their FTS5 index (Lawmakers speech search); bound in production (owner, 28 Nov 2026)',
   }),
   SPEECHES_DAIL_DB: /* @__PURE__ */ Object.freeze({
-    kind: 'd1', name: 'civgraph-speeches-dail', environments: [], optional: true,
-    purpose: 'the Dáil debates 1919-2026 with their FTS5 index (Lawmakers speech search); not built or bound yet',
+    kind: 'd1', name: 'civgraph-speeches-dail', environments: ['production'], optional: true,
+    purpose: 'the Dáil debates 1919-2026 with their FTS5 index (Lawmakers speech search); bound in production (owner, 28 Nov 2026)',
   }),
   SPEECHES_COMMONS_DB: /* @__PURE__ */ Object.freeze({
     kind: 'd1', name: 'civgraph-speeches-commons', environments: ['production'], optional: true,

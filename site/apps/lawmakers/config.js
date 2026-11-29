@@ -72,10 +72,10 @@ export const LEGISLATURES = Object.freeze([
   {
     id: 'dail', name: 'Dáil Éireann', theName: 'Dáil Éireann', short: 'Dáil', jurisdiction: 'Ireland', years: '1919–2026', scope: '',
     lede: 'The lower house of the Oireachtas, from the First Dáil of January 1919.',
-    words: 'dail', votes: 'dail', speeches: null, personsBody: 'Dáil Éireann', electionsBody: 'dail-eireann',
+    words: 'dail', votes: 'dail', speeches: 'dail', personsBody: 'Dáil Éireann', electionsBody: 'dail-eireann',
     textLicence: 'oireachtas',
     holdings: [
-      { what: 'Official Report of debates, full text', span: '1919–2026', rights: 'oireachtas', note: '8,886 sitting days in 26,415 Oireachtas debate transcripts (both houses), mirrored on data.civgraph.net. Speech search comes next, after the Seanad pilot.' },
+      { what: 'Official Report of debates, searchable', span: '1919–2026', rights: 'oireachtas', href: '/lawmakers/dail/speeches', note: '4,511,098 speeches on 8,886 sitting days, searchable by word, speaker, party and year. The 26,415 Oireachtas debate transcripts (both houses) are mirrored on data.civgraph.net.' },
       { what: 'Word and phrase counts', span: '1919–2026', rights: 'oireachtas', note: '565.6 million spoken words, by year, party and speaker.', href: '/apps/words/?b=dail' },
       { what: 'Divisions (votes)', span: '1922–2026', rights: 'oireachtas', note: '10,021 divisions with how each member voted.' },
       { what: 'Members', span: '1918–2026', rights: 'oireachtas', note: 'Every member Civgraph’s register of people holds, with their elections.' },
@@ -87,7 +87,7 @@ export const LEGISLATURES = Object.freeze([
     words: 'seanad', votes: 'seanad', speeches: 'seanad', personsBody: 'Seanad Éireann', electionsBody: 'seanad-eireann',
     textLicence: 'oireachtas',
     holdings: [
-      { what: 'Official Report of debates, searchable', span: '1922–2026', rights: 'oireachtas', href: '/lawmakers/seanad/speeches', note: '958,034 speeches on 5,185 sitting days, searchable by word, speaker, party and year (the speech search pilot).' },
+      { what: 'Official Report of debates, searchable', span: '1922–2026', rights: 'oireachtas', href: '/lawmakers/seanad/speeches', note: '958,034 speeches on 5,185 sitting days, searchable by word, speaker, party and year.' },
       { what: 'Word and phrase counts', span: '1922–2026', rights: 'oireachtas', note: '183.8 million spoken words, by year, party and speaker.', href: '/apps/words/?b=seanad' },
       { what: 'Divisions (votes)', span: '1923–2026', rights: 'oireachtas', note: '4,893 divisions with how each senator voted.' },
       { what: 'Members', span: '1922–2026', rights: 'oireachtas', note: 'Senators in Civgraph’s register of people. 308 Seanad-only speakers are known only by their Oireachtas member code so far.' },
