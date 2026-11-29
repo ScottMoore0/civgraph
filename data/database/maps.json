@@ -1893,7 +1893,13 @@
         "2015"
       ],
       "labelProperty": "Name",
-      "priorityProperty": "UR_ex"
+      "priorityProperty": "UR_ex",
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Settlement Development Limits 2015",
+          "url": "https://admin.opendatani.gov.uk/dataset/settlement-development-limits-2015"
+        }
+      ]
     },
     {
       "id": "settlements-2005",
@@ -1964,7 +1970,7 @@
       "category": "settlements",
       "date": "2011",
       "provider": [
-        "Tailte Éireann"
+        "CSO"
       ],
       "files": {
         "geojson": "https://data.civgraph.net/data/maps/physical/ROI_Legal_Towns_and_Cities.geojson",
@@ -1986,7 +1992,13 @@
         "town boundaries",
         "2011"
       ],
-      "labelProperty": "NAME"
+      "labelProperty": "NAME",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "roi-settlements-2011",
@@ -1995,7 +2007,7 @@
       "category": "settlements",
       "date": "2011",
       "provider": [
-        "Tailte Éireann"
+        "CSO"
       ],
       "files": {
         "geojson": "https://data.civgraph.net/data/maps/physical/ROI_Settlements_2011.geojson",
@@ -2020,7 +2032,13 @@
         "population"
       ],
       "labelProperty": "SETTL_NAME",
-      "priorityProperty": "TOTAL2011"
+      "priorityProperty": "TOTAL2011",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "lgd-2022-final-recommendations",
@@ -2087,7 +2105,13 @@
         "regions",
         "an garda siochana"
       ],
-      "labelProperty": "REGION"
+      "labelProperty": "REGION",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "roi-garda-divisions",
@@ -2117,7 +2141,13 @@
         "divisions",
         "an garda siochana"
       ],
-      "labelProperty": "DIVISION"
+      "labelProperty": "DIVISION",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "roi-garda-districts",
@@ -2147,7 +2177,13 @@
         "districts",
         "an garda siochana"
       ],
-      "labelProperty": "DISTRICT"
+      "labelProperty": "DISTRICT",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "roi-garda-sub-districts",
@@ -2177,7 +2213,13 @@
         "sub-districts",
         "an garda siochana"
       ],
-      "labelProperty": "SUB_DIST"
+      "labelProperty": "SUB_DIST",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "roi-gaeltacht-areas",
@@ -2207,7 +2249,13 @@
         "irish language",
         "gaeilge"
       ],
-      "labelProperty": "NAME"
+      "labelProperty": "NAME",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "roi-lea-1998",
@@ -2606,6 +2654,10 @@
           "label": "S.I. No. 47/2009 - County of South Dublin Local Electoral Areas Order 2009",
           "url": "https://www.irishstatutebook.ie/eli/2009/si/47/made/en/print",
           "note": "Listed by Phelim Birch in his Local Electoral Areas spreadsheet (List tab, following census year 2011)."
+        },
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
         }
       ]
     },
@@ -3166,7 +3218,13 @@
         "population",
         "housing"
       ],
-      "labelProperty": "SMALL_AREA"
+      "labelProperty": "SMALL_AREA",
+      "references": [
+        {
+          "label": "cso.ie — Census 2011 Boundary Files - CSO - Central Statistics Office",
+          "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/"
+        }
+      ]
     },
     {
       "id": "local-authorities-2024",
@@ -9461,6 +9519,10 @@
         {
           "label": "nisra.gov.uk — Northern Ireland Travel to Work Areas (TTWAs) | Northern Ireland Statistics and Research Agency",
           "url": "https://www.nisra.gov.uk/support/geography/northern-ireland-travel-work-areas-ttwas"
+        },
+        {
+          "label": "admin.opendatani.gov.uk — Travel to Work Areas 2011",
+          "url": "https://admin.opendatani.gov.uk/dataset/travel-to-work-areas-2011"
         }
       ]
     },
@@ -9594,6 +9656,10 @@
         {
           "label": "nisra.gov.uk — Data Zones (Census 2021) | Northern Ireland Statistics and Research Agency",
           "url": "https://www.nisra.gov.uk/support/geography/data-zones-census-2021#toc-1"
+        },
+        {
+          "label": "nisra.gov.uk — Data Zone boundaries in GIS format | Northern Ireland Statistics and Research Agency",
+          "url": "https://www.nisra.gov.uk/publications/data-zone-boundaries-gis-format"
         }
       ],
       "bounds": [
@@ -9645,6 +9711,10 @@
         {
           "label": "Super Output Area 2011 — MapInfo (ZIP) download",
           "url": "https://www.nisra.gov.uk/files/nisra/publications/SOA2011_MapInfo_Tab_0.zip"
+        },
+        {
+          "label": "admin.opendatani.gov.uk — NISRA Open Data Boundaries - Super Output Areas 2001",
+          "url": "https://admin.opendatani.gov.uk/dataset/nisra-open-data-boundaries-super-output-areas-2011"
         }
       ],
       "sourceDownloads": [
@@ -9710,6 +9780,10 @@
         {
           "label": "Small Area 2011 — MapInfo (ZIP) download",
           "url": "https://www.nisra.gov.uk/files/nisra/publications/SA2011_MapInfo_Tab_0.zip"
+        },
+        {
+          "label": "admin.opendatani.gov.uk — NISRA Open Data Boundaries - Small Areas 2011",
+          "url": "https://admin.opendatani.gov.uk/dataset/nisra-open-data-boundaries-small-areas-2011"
         }
       ],
       "sourceDownloads": [
@@ -9764,6 +9838,10 @@
         {
           "label": "nisra.gov.uk — Output Areas (Census 2001) | Northern Ireland Statistics and Research Agency",
           "url": "https://www.nisra.gov.uk/support/geography/output-areas-census-2001"
+        },
+        {
+          "label": "admin.opendatani.gov.uk — NISRA Open Data Boundaries - Census Output Areas 2001",
+          "url": "https://admin.opendatani.gov.uk/dataset/nisra-open-data-boundaries-output-areas-2001"
         }
       ],
       "bounds": [
@@ -10700,6 +10778,12 @@
           55.44658,
           -5.996278
         ]
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — CSO Electoral Divisions - National Statistical Boundaries - 2022 - Ungeneralised",
+          "url": "https://data.gov.ie/dataset/cso-electoral-divisions-national-statistical-boundaries-2022-ungeneralised"
+        }
       ]
     },
     {
@@ -34358,7 +34442,13 @@
         "settlements",
         "cso urban areas 2022"
       ],
-      "date": 2022
+      "date": 2022,
+      "references": [
+        {
+          "label": "data.gov.ie — CSO Urban Areas - National Statistical Boundaries - 2022 - Ungeneralised",
+          "url": "https://data.gov.ie/dataset/cso-urban-areas-national-statistical-boundaries-2022-ungeneralised"
+        }
+      ]
     },
     {
       "id": "gsi-bedrock-boreholes-50k",
@@ -34406,7 +34496,14 @@
       "keywords": [
         "geology-geophysics",
         "groundwater flooding — low probability (roi)"
-      ]
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Groundwater Flooding Low Probability 1:20,000 Ireland (ROI) ITM",
+          "url": "https://data.gov.ie/dataset/groundwater-flooding-low-probability-120000-ireland-roi-itm"
+        }
+      ],
+      "licenceReview": "Licence left blank on purpose (owner, 29 Nov 2026), so the map shows none. GSI licenses its groundwater flooding data CC BY-NC-ND 4.0 (the data.gov.ie record; the licence file in the download, which asks for the statement \"Contains Irish Public Sector Data (Geological Survey Ireland) licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0) International Licence\"), with GSI's Creative Commons Plus waiving only the non-commercial term for education, research and Irish public bodies. Data: GSI_Groundwater_Flooding_Low_Probability_20K_IE26_ITM (466 polygons) from IE_GSI_Groundwater_Flood_Probability_Maps_20k_IE26_ITM.zip (https://gsi.geodata.gov.ie/downloads/Groundwater/Data/IE_GSI_Groundwater_Flood_Probability_Maps_20k_IE26_ITM.zip, 12 Jun 2024); also ArcGIS MapServer https://gsi.geodata.gov.ie/server/rest/services/Groundwater/IE_GSI_Groundwater_Historic_and_Probability_Flood_Maps_20K_IE26_ITM/MapServer/3. Rebuilt 29 Nov 2026: the files held before were the High probability layer."
     },
     {
       "id": "gsi-groundwater-flooding-medium",
@@ -34427,7 +34524,14 @@
       "keywords": [
         "geology-geophysics",
         "groundwater flooding — medium probability (roi)"
-      ]
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Groundwater Flooding Medium Probability 1:20,000 Ireland (ROI) ITM",
+          "url": "https://data.gov.ie/dataset/groundwater-flooding-medium-probability-120000-ireland-roi-itm"
+        }
+      ],
+      "licenceReview": "Licence left blank on purpose (owner, 29 Nov 2026), so the map shows none. GSI licenses its groundwater flooding data CC BY-NC-ND 4.0 (the data.gov.ie record; the licence file in the download, which asks for the statement \"Contains Irish Public Sector Data (Geological Survey Ireland) licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0) International Licence\"), with GSI's Creative Commons Plus waiving only the non-commercial term for education, research and Irish public bodies. Data: GSI_Groundwater_Flooding_Medium_Probability_20K_IE26_ITM (485 polygons) from IE_GSI_Groundwater_Flood_Probability_Maps_20k_IE26_ITM.zip (https://gsi.geodata.gov.ie/downloads/Groundwater/Data/IE_GSI_Groundwater_Flood_Probability_Maps_20k_IE26_ITM.zip, 12 Jun 2024); also ArcGIS MapServer https://gsi.geodata.gov.ie/server/rest/services/Groundwater/IE_GSI_Groundwater_Historic_and_Probability_Flood_Maps_20K_IE26_ITM/MapServer/2. Rebuilt 29 Nov 2026: the files held before were the High probability layer."
     },
     {
       "id": "gsi-karst-data",
@@ -34493,8 +34597,7 @@
           "url": "https://data.gov.ie/dataset/nifm-river-flood-extents-current-scenario"
         }
       ],
-      "licence": "CC BY-NC-ND 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      "licenceReview": "Licence left blank on purpose (owner, 29 Nov 2026), so the map shows none. Its data.gov.ie dataset record (Office of Public Works) gives CC BY-NC-ND 4.0 (non-commercial, no derivatives); OPW assigns a licence per dataset (Flood Risk Management Data Release Policy v2.1, s.5.1). Whether converted or simplified copies may be published under it is for the owner."
     },
     {
       "id": "opw-coastal-flood-extents-2021-current",
@@ -34533,8 +34636,7 @@
           "url": "https://data.gov.ie/dataset/national-coastal-flood-extents-2021-current-scenario"
         }
       ],
-      "licence": "CC BY-NC-ND 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+      "licenceReview": "Licence left blank on purpose (owner, 29 Nov 2026), so the map shows none. Its data.gov.ie dataset record (Office of Public Works) gives CC BY-NC-ND 4.0 (non-commercial, no derivatives); OPW assigns a licence per dataset (Flood Risk Management Data Release Policy v2.1, s.5.1). Whether converted or simplified copies may be published under it is for the owner."
     },
     {
       "id": "opw-fsu-catchments-gauged",
@@ -47365,7 +47467,8 @@
           "url": "https://peatlands-geoportal-queensub.hub.arcgis.com/"
         }
       ],
-      "labelProperty": "annex1_code_1"
+      "labelProperty": "annex1_code_1",
+      "licenceReview": "Licence left blank on purpose (owner, 29 Nov 2026), so the map shows none. The data is DAERA's own ArcGIS service (item 6d0791eb3ac94ceebea3663d1b68f780, catalogued in QUB's Peatlands Geoportal), under NIEA/LPS terms that do not allow sub-licensing of LPS-derived mapping: not OGL, and not on OpenDataNI."
     },
     {
       "id": "npws-designated-areas",
@@ -47513,14 +47616,14 @@
     },
     {
       "id": "ni-licensed-waste-facilities",
-      "name": "Licensed Waste Facilities (NI)",
+      "name": "Licensed Waste Facilities (ROI)",
       "slug": "ni-licensed-waste-facilities",
       "category": "environment",
       "date": "2026-06-30",
       "dateKind": "as-at",
       "dateNote": "downloaded 30 Jun 2026 from the Peatlands Geoportal (QUB), with licences dated up to 28 Oct 2021",
       "provider": [
-        "NIEA"
+        "EPA"
       ],
       "files": {
         "fgb": "https://data.civgraph.net/data/maps/environment/NI_Licensed_Waste_Facilities.fgb"
@@ -47531,16 +47634,21 @@
         "fillOpacity": 0.5
       },
       "keywords": [
-        "NI",
+        "republic of ireland",
         "ireland",
         "waste",
         "facilities",
         "environment",
-        "NIEA"
+        "EPA",
+        "licensed"
       ],
       "references": [
         {
-          "label": "Peatlands Geoportal (QUB) — Licensed Waste Facilities (NI)",
+          "label": "data.gov.ie — Licensed Waste Facilities",
+          "url": "https://data.gov.ie/dataset/licensed-waste-facilities"
+        },
+        {
+          "label": "Peatlands Geoportal (QUB) — Licensed Waste Facilities",
           "url": "https://peatlands-geoportal-queensub.hub.arcgis.com/"
         }
       ],
