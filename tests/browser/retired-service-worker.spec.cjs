@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -22,6 +22,9 @@ const path = require('node:path');
  *
  * Self-contained: no records build, no network beyond 127.0.0.1, so it runs in CI with the map specs.
  */
+
+// Service workers are what this spec tests: the shared helper blocks them unless a spec asks.
+test.use({ serviceWorkers: 'allow' });
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const FIXTURES = path.join(__dirname, 'fixtures', 'legacy-service-workers');

@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * The pre-1973 Northern Ireland local elections, one entry a year (packages/map/app/ni-local-view.js):

@@ -1,0 +1,393 @@
+const { test, expect } = require('./helpers/no-tile-network.cjs');
+
+/**
+ * The election view's interface changes the owner approved on 28 Nov 2026 (map UI review, items
+ * 2 to 6): the party strip above the timeline, the results pane's maximise and minimise, the
+ * transfers animation fitted to its space, the selection drawn as an outline, and the hover cards.
+ */
+
+test.use({ serviceWorkers: 'block' });
+test.setTimeout(120000);
+
+const DAIL_2024 = '#layers=election-dil-ireann-2024-11-29&lng=-7.9&lat=53.4&zoom=6.6&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29';
+
+async function boot(page, hash = DAIL_2024) {
+  await page.goto(`/maps/${hash}`);
+  await page.waitForFunction(() => window.__civgraphTest2?.restorePromise, null, { timeout: 60000 });
+  await page.evaluate(() => window.__civgraphTest2.restorePromise);
+  await page.waitForFunction(() => window.__civgraphTest2.app.elections?.activeBundle && document.querySelector('#electionPaneContent table, #electionPaneContent #animation'), null, { timeout: 60000 });
+}
+
+test.describe('the party strip above the timeline', () => {
+  test('desktop: seats won by party, largest first, as the results table counts them; no legend box over the map', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const strip = page.locator('#electionPartyStrip');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('.test2-party-strip__heading')).toContainText('Seats won');
+    // Just above the slider, in the map column: it covers none of the map.
+    const boxes = await page.evaluate(() => {
+      const box = (/** @type {string} */ id) => document.getElementById(id)?.getBoundingClientRect();
+      return { strip: box('electionPartyStrip'), timeline: box('timelineSlider'), map: box('map') };
+    });
+    expect(Math.abs(boxes.strip.bottom - boxes.timeline.top)).toBeLessThanOrEqual(1);
+    expect(boxes.map.bottom).toBeLessThanOrEqual(boxes.strip.top + 1);
+    const chips = await strip.locator('[data-party]').evaluateAll((items) => items.map((item) => ({ party: item.dataset.party, title: item.getAttribute('title'), count: Number(item.querySelector('.test2-party-strip__count').textContent.replace(/\D/g, '')) })));
+    expect(chips.length).toBeGreaterThan(5);
+    for (let i = 1; i < chips.length; i += 1) expect(chips[i - 1].count).toBeGreaterThanOrEqual(chips[i].count);
+    // The same seats as the party table of the results pane.
+    const firstRow = await page.evaluate(() => {
+      const row = document.querySelector('#electionPaneContent table tbody tr');
+      const cells = [...row.querySelectorAll('td')].map((td) => td.textContent.trim());
+      return cells;
+    });
+    expect(firstRow.some((cell) => cell.startsWith(String(chips[0].count)))).toBe(true);
+    expect(chips[0].title).toMatch(/^Fianna Fáil: \d+ seats$/);
+    await expect(page.locator('#test2MapLegend')).toHaveCount(0);
+    // The SVG download moved with the parties.
+    await expect(strip.locator('[data-map-image-export]')).toHaveAttribute('aria-label', 'Download map (SVG)');
+  });
+
+  test('a colour ramp stays in the legend box; the strip still counts seats', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, `${DAIL_2024}&electionMode=turnout`);
+    await expect(page.locator('#electionPartyStrip [data-party]').first()).toBeVisible();
+    await expect(page.locator('#test2MapLegend .test2-map-legend__ramp')).toHaveCount(1);
+    await expect(page.locator('#test2MapLegend .test2-map-legend__list li')).toHaveCount(0);
+  });
+
+  test('phone: one row that scrolls sideways by keyboard, never the page; the map keeps its minimum height', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page);
+    const list = page.locator('#electionPartyStrip .test2-party-strip__list');
+    await expect(list).toBeVisible();
+    const sizes = await list.evaluate((el) => ({ scroll: el.scrollWidth, client: el.clientWidth, rows: new Set([...el.children].map((c) => Math.round(c.getBoundingClientRect().top))).size }));
+    expect(sizes.scroll).toBeGreaterThan(sizes.client);
+    expect(sizes.rows).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    await list.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect.poll(() => list.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+    // Chips are words too, for a screen reader: the party in full and its seats.
+    await expect(list.locator('[data-party] .visually-hidden').first()).toHaveText(/^.+: \d+ seats?$/);
+  });
+
+  test('the results pane cannot be dragged so tall that the strip eats the map', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const resizer = page.locator('[data-election-pane-resize]');
+    await resizer.focus();
+    await page.keyboard.press('Home');
+    const heights = await page.evaluate(() => ({
+      map: document.getElementById('map').getBoundingClientRect().height,
+      min: parseFloat(getComputedStyle(document.body).getPropertyValue('--map-min-height')) || 220
+    }));
+    expect(heights.map).toBeGreaterThanOrEqual(heights.min - 2);
+  });
+});
+
+test.describe('the results pane maximises and minimises from its header', () => {
+  const sizes = (page) => page.evaluate(() => ({
+    pane: Math.round(document.getElementById('electionResultsPane').getBoundingClientRect().height),
+    map: Math.round(document.getElementById('map').getBoundingClientRect().height),
+    timeline: Math.round(document.getElementById('timelineSlider').getBoundingClientRect().height),
+    header: Math.round(document.querySelector('.app-header')?.getBoundingClientRect().height || 0),
+    overflow: document.documentElement.scrollWidth - window.innerWidth
+  }));
+
+  test('desktop: maximise hides the map and keeps the timeline; minimise folds to the header; the session remembers', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const maximise = page.locator('#electionPaneMaximise');
+    const fold = page.locator('#electionPaneCollapse');
+    await expect(maximise).toHaveAttribute('aria-pressed', 'false');
+    await expect(maximise).toHaveAttribute('aria-label', 'Maximise the election results');
+    const before = await sizes(page);
+    await maximise.click();
+    await expect(maximise).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#map')).toBeHidden();
+    await expect(page.locator('#timelineSlider')).toBeVisible();
+    await expect(page.locator('#electionPartyStrip')).toBeHidden();
+    const big = await sizes(page);
+    expect(big.pane).toBeGreaterThanOrEqual(800 - big.header - big.timeline - 4);
+    // The tables get the room: nothing is pushed off the page.
+    expect(big.overflow).toBeLessThanOrEqual(0);
+    // Back to the pane's own height, and the map is drawn at its size again.
+    await maximise.click();
+    await expect(maximise).toHaveAttribute('aria-pressed', 'false');
+    await expect.poll(async () => (await sizes(page)).pane).toBe(before.pane);
+    await expect.poll(() => page.evaluate(() => {
+      const map = window.__civgraphTest2.app.mapController.map;
+      return Math.abs(map.getCanvas().clientHeight - map.getContainer().clientHeight) <= 1 && map.getContainer().clientHeight > 200;
+    })).toBe(true);
+    // Minimise, then maximise straight from the folded bar.
+    await fold.click();
+    await expect(fold).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(async () => (await sizes(page)).pane).toBe(40);
+    await maximise.click();
+    await expect(maximise).toHaveAttribute('aria-pressed', 'true');
+    await expect(fold).toHaveAttribute('aria-expanded', 'true');
+    // Remembered for the tab's session: a reload opens it maximised.
+    await page.reload();
+    await page.waitForFunction(() => window.__civgraphTest2?.app?.elections?.activeBundle && document.querySelector('#electionPaneContent table'), null, { timeout: 60000 });
+    await expect(page.locator('#electionPaneMaximise')).toHaveAttribute('aria-pressed', 'true');
+    expect(await page.evaluate(() => sessionStorage.getItem('civgraph:test2:electionPaneSize'))).toBe('maximised');
+  });
+
+  test('keyboard: the buttons take Enter and Space and say what they do', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    const maximise = page.locator('#electionPaneMaximise');
+    await maximise.focus();
+    await page.keyboard.press('Enter');
+    await expect(maximise).toHaveAttribute('aria-pressed', 'true');
+    await expect(maximise).toHaveAttribute('aria-label', 'Restore the map and the results to their sizes');
+    await page.keyboard.press('Space');
+    await expect(maximise).toHaveAttribute('aria-pressed', 'false');
+    await page.locator('#electionPaneCollapse').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#electionPaneCollapse')).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  test('phone: maximised results fill the screen under the header and the timeline; restore brings the map back', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page);
+    await page.locator('#electionPaneMaximise').click();
+    await expect(page.locator('#map')).toBeHidden();
+    const big = await sizes(page);
+    expect(big.pane).toBeGreaterThanOrEqual(812 - big.header - big.timeline - 4);
+    expect(big.overflow).toBeLessThanOrEqual(0);
+    // The phone's one-pane mode: showing the catalogue, the results keep to their own height.
+    await page.locator('.mobile-pane-toggle').click();
+    await expect.poll(() => page.evaluate(() => document.body.dataset.splitState)).toBe('info-full');
+    expect((await sizes(page)).pane).toBeLessThan(812 * 0.5);
+    await page.locator('.mobile-pane-toggle').click();
+    await expect.poll(() => page.evaluate(() => document.body.dataset.splitState)).not.toBe('info-full');
+    await page.locator('#electionPaneMaximise').click();
+    await expect(page.locator('#map')).toBeVisible();
+    expect((await sizes(page)).map).toBeGreaterThan(150);
+  });
+});
+
+test.describe('a selected or hovered area is outlined, not filled', () => {
+  test('a constituency: an orange outline over a casing from one overlay, the party colours untouched; hover is thinner; a dark base map takes a white casing', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.3&lat=53.5&zoom=8.2&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    const layer = await page.evaluate(() => window.__civgraphTest2.app.elections.getActiveElectionStyleSourceMapId());
+    const testId = await page.evaluate((id) => window.__civgraphTest2.app.mapController.mainToTest?.get(id) || id, layer);
+    const fillBefore = await page.evaluate((id) => JSON.stringify(window.__civgraphTest2.app.mapController.map.getPaintProperty(`${id}-fill`, 'fill-color')), testId);
+    await page.waitForFunction((id) => window.__civgraphTest2.app.mapController.map.isSourceLoaded(`${id}-source`), testId, { timeout: 30000 });
+    const box = await page.locator('#map').boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await page.waitForFunction((id) => window.__civgraphTest2.app.mapController.map.queryRenderedFeatures({ layers: [`${id}-fallback-selected-line`] }).length > 0, testId, { timeout: 15000 });
+    const state = await page.evaluate((id) => {
+      const map = window.__civgraphTest2.app.mapController.map;
+      const order = map.getStyle().layers.map((l) => l.id);
+      return {
+        fills: [`${id}-hover`, `${id}-selected-fill`, `${id}-fallback-selected-fill`].filter((l) => map.getLayer(l)),
+        stroke: map.getPaintProperty(`${id}-fallback-selected-line`, 'line-color'),
+        casing: map.getPaintProperty(`${id}-fallback-selected-casing`, 'line-color'),
+        above: order.indexOf(`${id}-fallback-selected-line`) > order.indexOf(`${id}-fill`) && order.indexOf(`${id}-fallback-selected-casing`) < order.indexOf(`${id}-fallback-selected-line`),
+        fill: JSON.stringify(map.getPaintProperty(`${id}-fill`, 'fill-color'))
+      };
+    }, testId);
+    expect(state.fills).toEqual([]);
+    expect(state.stroke).toBe('#FF7A1A');
+    expect(state.casing).toBe('#1f2937');
+    expect(state.above).toBe(true);
+    expect(state.fill).toBe(fillBefore);
+    // Hover another area: a thinner outline of its own.
+    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.2);
+    await page.waitForFunction((id) => window.__civgraphTest2.app.mapController.map.queryRenderedFeatures({ layers: [`${id}-fallback-hover-line`] }).length > 0, testId, { timeout: 15000 });
+    // The dark base map, chosen in Map Settings: the casing turns white.
+    await page.locator('#baseMapSelect').selectOption('openfreemap-dark', { force: true });
+    await expect.poll(() => page.evaluate((id) => window.__civgraphTest2.app.mapController.map.getPaintProperty(`${id}-fallback-selected-casing`, 'line-color'), testId), { timeout: 15000 }).toBe('#ffffff');
+  });
+});
+
+test.describe('hover cards', () => {
+  const card = (page) => page.locator('#electionHoverCard');
+  /** The election's areas drawn and the map still: hover queries need both. */
+  const settled = (page) => page.waitForFunction(() => {
+    const app = window.__civgraphTest2.app;
+    const id = app.mapController.mainToTest?.get(app.elections.getActiveElectionStyleSourceMapId());
+    return id && app.mapController.map.isSourceLoaded(`${id}-source`) && !app.mapController.map.isMoving();
+  }, null, { timeout: 30000 });
+
+  test('desktop: a constituency card follows the pointer and stays on the map; leaving hides it', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.6&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    await settled(page);
+    const box = await page.locator('#map').boundingBox();
+    await expect.poll(async () => {
+      await page.mouse.move(box.x + box.width * 0.45 + Math.random() * 4, box.y + box.height * 0.5, { steps: 3 });
+      return card(page).isVisible();
+    }, { timeout: 15000 }).toBe(true);
+    await expect(card(page)).toHaveAttribute('data-card', 'area');
+    await expect(card(page)).toHaveAttribute('role', 'tooltip');
+    // The card is the contest the pane would open for that point.
+    const expected = await page.evaluate(() => {
+      const e = window.__civgraphTest2.app.elections;
+      const text = document.querySelector('#electionHoverCard .test2-hover-card__title').textContent;
+      const result = e.currentResults().find((r) => text.startsWith(r.constituency));
+      return { text, winners: result ? result.candidates.filter((c) => c.elected).length : -1, quota: result?.quota };
+    });
+    expect(expected.winners).toBeGreaterThan(0);
+    await expect(card(page).locator('.test2-hover-card__winners li')).toHaveCount(expected.winners);
+    await expect(card(page)).toContainText('Turnout');
+    await expect(card(page)).toContainText('Quota');
+    await expect(card(page)).not.toContainText('Majority');
+    await expect(card(page).locator('.test2-hover-card__shares li').first()).toBeVisible();
+    // Inside the map at the right-hand edge too.
+    await page.mouse.move(box.x + box.width - 8, box.y + box.height - 8, { steps: 4 });
+    await page.waitForTimeout(300);
+    const inside = await page.evaluate(() => {
+      const c = document.getElementById('electionHoverCard');
+      if (c.hidden) return true;
+      const a = c.getBoundingClientRect();
+      const m = document.getElementById('map').getBoundingClientRect();
+      return a.left >= m.left && a.right <= m.right + 1 && a.top >= m.top && a.bottom <= m.bottom + 1;
+    });
+    expect(inside).toBe(true);
+    await page.mouse.move(box.x + box.width / 2, box.y - 30);
+    await expect(card(page)).toBeHidden();
+  });
+
+  test('desktop: a seat dot’s card names the candidate, their votes and the count they were elected at; keyboard focus on a seat group shows its constituency', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.6&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    // The seat group nearest the middle of the map, clear of the map's controls.
+    const index = await page.evaluate(() => {
+      const map = document.getElementById('map').getBoundingClientRect();
+      const groups = [...document.querySelectorAll('.test2-election-seat-circle')];
+      const distance = (el) => { const r = el.getBoundingClientRect(); return Math.hypot(r.left + r.width / 2 - (map.left + map.width / 2), r.top + r.height / 2 - (map.top + map.height / 2)); };
+      return groups.indexOf(groups.filter((g) => g.querySelector('.test2-election-seat-dot')).sort((a, b) => distance(a) - distance(b))[0]);
+    });
+    const group = page.locator('.test2-election-seat-circle').nth(index);
+    await expect(group).toBeVisible();
+    const dot = group.locator('.test2-election-seat-dot').first();
+    expect(await dot.getAttribute('title')).toBeNull();
+    await dot.hover();
+    await expect(card(page)).toHaveAttribute('data-card', 'seat');
+    await expect(card(page)).toContainText('First preferences');
+    await expect(card(page)).toContainText(/Elected at count \d+ of \d+/);
+    // The count is the count table's stage for that candidate.
+    const name = (await card(page).locator('.test2-hover-card__title').textContent()).trim();
+    const stage = await page.evaluate((who) => {
+      const e = window.__civgraphTest2.app.elections;
+      const result = e.currentResults().find((r) => (r.candidates || []).some((c) => c.name === who && c.elected));
+      const candidate = result.candidates.find((c) => c.name === who);
+      const stages = e.countStages(result);
+      return `Elected at count ${stages.displayCountForRaw(candidate.electedAt)} of ${stages.totalCountCount}`;
+    }, name);
+    await expect(card(page)).toContainText(stage);
+    // The group says its seats in words too.
+    await expect(group).toHaveAttribute('aria-label', /^Show election result for .+: .+\(.+\)/);
+    await page.mouse.move(5, 5);
+    await expect(card(page)).toBeHidden();
+    await group.focus();
+    await expect(card(page)).toBeVisible();
+    await expect(card(page)).toHaveAttribute('data-card', 'area');
+    await group.evaluate((el) => el.blur());
+    await expect(card(page)).toBeHidden();
+  });
+
+  test('a first-past-the-post constituency shows its majority, not a quota', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await boot(page);
+    await page.evaluate(async () => {
+      const app = window.__civgraphTest2.app;
+      const entry = app.elections.catalogue.elections.find((x) => /2019 UK general election/.test(x.displayTitle || ''));
+      await app.openElection(entry.body, entry.date);
+    });
+    await page.waitForFunction(() => /2019 UK general/.test(window.__civgraphTest2.app.elections.activeEntry?.displayTitle || '') && window.__civgraphTest2.app.elections.currentResults().length > 10, null, { timeout: 60000 });
+    const html = await page.evaluate(() => {
+      const e = window.__civgraphTest2.app.elections;
+      const result = e.currentResults().find((r) => Number(r.majority) > 0);
+      e.showAreaHoverCard(result, { point: { x: 40, y: 40 } });
+      return document.getElementById('electionHoverCard').innerText;
+    });
+    expect(html).toContain('Majority');
+    expect(html).not.toContain('Quota');
+  });
+
+  test('touch: a tap still opens the results, and no card shows', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true, serviceWorkers: 'block', storageState: { cookies: [], origins: [{ origin: new URL(test.info().project.use.baseURL || 'http://127.0.0.1:5050').origin, localStorage: [{ name: 'civgraph.electionsApi', value: '0' }, { name: 'civgraph.basemap', value: 'osm-tiles' }] }] } });
+    const page = await context.newPage();
+    await boot(page, '#layers=election-dil-ireann-2024-11-29&lng=-7.6&lat=53.4&zoom=7.4&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29');
+    await settled(page);
+    await page.waitForTimeout(1000);
+    const box = await page.locator('#map').boundingBox();
+    await page.touchscreen.tap(box.x + box.width * 0.4, box.y + box.height * 0.6);
+    await expect(page.locator('#electionPaneBack')).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#electionHoverCard')).toBeHidden();
+    await context.close();
+  });
+});
+
+test.describe('the transfers animation fits its pane', () => {
+  const CARLOW_KILKENNY = '#layers=election-dil-ireann-2024-11-29&lng=-7.2&lat=52.6&zoom=8&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29&electionView=animation&electionSelected=carlow+kilkenny';
+  /** Rows drawn, sizes, and whether anything runs past the pane. */
+  const state = (page) => page.evaluate(() => {
+    const content = document.getElementById('electionPaneContent').getBoundingClientRect();
+    const container = document.getElementById('electionAnimationContainer');
+    const stage = document.getElementById('animation');
+    const labels = [...stage.querySelectorAll(':scope > .candidateLabel:not(.static-info-label)')];
+    const bars = [...stage.querySelectorAll(':scope > [id^="candidate"]')];
+    const fonts = [...stage.querySelectorAll(':scope > .candidateLabel, :scope > [id^="candidate"], :scope > .pctLabel')]
+      .filter((el) => getComputedStyle(el).display !== 'none').map((el) => parseFloat(getComputedStyle(el).fontSize) * (container.getBoundingClientRect().width / (container.offsetWidth || 1)));
+    const right = Math.max(...[...stage.querySelectorAll(':scope > .candidateLabel, :scope > [id^="candidate"]')].map((el) => el.getBoundingClientRect().right));
+    // Each label sits on its own bar.
+    const aligned = labels.every((label) => {
+      const bar = document.getElementById(label.id.replace('cname', 'candidate'));
+      return !bar || Math.abs(label.getBoundingClientRect().top - bar.getBoundingClientRect().top) <= 2;
+    });
+    return { labels: labels.length, bars: bars.length, minFont: Math.min(...fonts), overflowRight: right - content.right, aligned, clip: getComputedStyle(container).overflowY, compact: container.classList.contains('ev-compact'), k: Number(getComputedStyle(container).getPropertyValue('--ev-k')) || 1, pageOverflow: document.documentElement.scrollWidth - window.innerWidth };
+  });
+  const ready = (page) => page.waitForFunction(() => document.querySelectorAll('#animation > .candidateLabel').length > 10, null, { timeout: 60000 }).then(() => page.waitForTimeout(800));
+
+  for (const [name, size] of [['desktop', { width: 1280, height: 800 }], ['tablet', { width: 820, height: 1180 }], ['phone', { width: 375, height: 812 }]]) {
+    test(`${name}: every candidate drawn, nothing past the pane, no text under 11px, nothing clipped`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await boot(page, CARLOW_KILKENNY);
+      await ready(page);
+      const s = await state(page);
+      expect(s.labels).toBeGreaterThanOrEqual(13);
+      expect(s.aligned).toBe(true);
+      expect(s.overflowRight).toBeLessThanOrEqual(2);
+      expect(s.minFont).toBeGreaterThanOrEqual(10.9);
+      expect(s.clip).not.toBe('hidden');
+      expect(s.pageOverflow).toBeLessThanOrEqual(0);
+      // Compact where the pane is narrower than 480px (a phone; a portrait tablet's pane beside the catalogue).
+      if (size.width < 480) expect(s.compact).toBe(true);
+      if (size.width >= 1280) expect(s.compact).toBe(false);
+      // The last candidate can be scrolled to and read.
+      const last = page.locator('#animation > .candidateLabel:not(.static-info-label)').last();
+      await last.scrollIntoViewIfNeeded();
+      await expect(last).toBeInViewport();
+      // Maximised, the animation is laid out again for the room: every candidate on screen at once
+      // where it fits (a desktop and a tablet do here).
+      await page.locator('#electionPaneMaximise').click();
+      await expect.poll(async () => (await state(page)).k, { timeout: 10000 }).toBeGreaterThanOrEqual(s.k);
+      if (size.width >= 768) {
+        await page.locator('#electionPaneContent').evaluate((el) => { el.scrollTop = 0; });
+        await expect.poll(() => page.evaluate(() => {
+          const pane = document.getElementById('electionPaneContent').getBoundingClientRect();
+          return [...document.querySelectorAll('#animation > .candidateLabel:not(.static-info-label)')].every((l) => l.getBoundingClientRect().bottom <= pane.bottom + 1);
+        }), { timeout: 10000 }).toBe(true);
+      }
+      expect((await state(page)).overflowRight).toBeLessThanOrEqual(2);
+    });
+  }
+
+  test('turning a phone lays it out again for the new width', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await boot(page, CARLOW_KILKENNY);
+    await ready(page);
+    const before = await page.locator('#animation').evaluate((el) => el.offsetWidth);
+    await page.setViewportSize({ width: 812, height: 375 });
+    await expect.poll(() => page.locator('#animation').evaluate((el) => el.offsetWidth), { timeout: 10000 }).toBeGreaterThan(before + 30);
+    expect((await state(page)).overflowRight).toBeLessThanOrEqual(2);
+  });
+});

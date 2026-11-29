@@ -90,6 +90,8 @@ const PAGES = new Map([
   ['site/apps/elections/index.html', SITE_PAGE],
   // The Independent QUB Library Search (/qub), on the shared search app since 28 Nov 2026.
   ['site/apps/qub-catalogue/index.html', SEARCH_APP_PAGE],
+  // The Irish University Libraries Search (/libraries, 28 Nov 2026), on the same shared search app; unlisted, noindex.
+  ['site/apps/library-search/index.html', SEARCH_APP_PAGE],
   ['site/pages/census-explorer.html', SITE_PAGE],
   ['site/pages/status.html', SITE_PAGE],
   ['site/pages/api.html', SITE_PAGE],

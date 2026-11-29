@@ -7,7 +7,8 @@
  */
 
 import layerTypes from '../../../registries/src/browser/layer-types.mjs';
-import { legendBodyHtml, legendShellHtml, legendSummaryText } from '../views/legend-view.mjs';
+import { electionKeptInBox, legendBodyHtml, legendShellHtml, legendSummaryText } from '../views/legend-view.mjs';
+import { partyStripHtml } from '../views/party-strip-view.mjs';
 
 // Layers with no vector features to colour, so no swatch: rasters, images, terrain and point
 // clouds (the layer-types registry's rasterSource and threeD types).
@@ -51,8 +52,16 @@ export class LegendMethods {
       .filter((id) => this.isMapVisible(id))
       .map((id) => this.approximateSegmentsLegend(id))
       .filter(/** @returns {entry is ApproximateLegend} */ (entry) => Boolean(entry));
+    // The election's parties are a strip of chips above the timeline (party-strip-view.mjs); the
+    // box over the map keeps what is not a party list.
+    const electionMapId = election && elections ? elections.getActiveElectionStyleSourceMapId?.() || null : null;
+    const strip = election && elections ? elections.partyStripModel?.(electionMapId) || null : null;
+    this.updatePartyStrip(strip);
     let legend = document.getElementById('test2MapLegend');
-    if (!election && !showLayers && !statistics.length && !approximate.length) {
+    const body = (election || showLayers || statistics.length || approximate.length)
+      ? legendBodyHtml({ election, statistics, layers, showLayers, approximate, electionMapId, partyStrip: Boolean(strip) })
+      : '';
+    if (!body) {
       legend?.remove();
       return;
     }
@@ -69,14 +78,65 @@ export class LegendMethods {
       containMapOverlay(legend);
       host.appendChild(legend);
     }
-    // The election map as a Wikipedia-style SVG of this view, areas in their party colours.
-    const electionMapId = election && elections ? elections.getActiveElectionStyleSourceMapId?.() : null;
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body')).innerHTML = legendBodyHtml({ election, statistics, layers, showLayers, approximate, electionMapId: electionMapId || null });
-    legend.querySelector('[data-map-image-export]')?.addEventListener('click', (event) => {
+    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__body')).innerHTML = body;
+    this.bindMapImageExport(legend);
+    // With the parties in the strip, the box names the election only when it still keys it.
+    const boxElection = election && (!strip || electionKeptInBox(election)) ? election : null;
+    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(boxElection, statistics);
+  }
+
+  /**
+   * Draw, refresh or remove the party strip above the timeline slider. Its height comes out of the
+   * map, so the results pane's limits are measured again (election-pane.js maxPaneHeight).
+   * @this {LegendApp}
+   * @param {import('../views/party-strip-view.mjs').PartyStripModel | null} model
+   */
+  updatePartyStrip(model) {
+    const html = partyStripHtml(model);
+    let strip = document.getElementById('electionPartyStrip');
+    const hadStrip = Boolean(strip);
+    if (!html) {
+      strip?.remove();
+      document.body.classList.remove('test2-party-strip-open');
+      if (hadStrip) this.mapController?.invalidateSize?.();
+      return;
+    }
+    if (!strip) {
+      const timeline = document.getElementById('timelineSlider');
+      const parent = timeline?.parentElement || document.getElementById('map')?.parentElement;
+      if (!parent) return;
+      strip = document.createElement('section');
+      strip.id = 'electionPartyStrip';
+      strip.className = 'test2-party-strip';
+      strip.setAttribute('aria-label', 'Election key: parties');
+      parent.insertBefore(strip, timeline && timeline.parentElement === parent ? timeline : null);
+    }
+    // The same markup again changes nothing (updateMapLegend runs on every layer change).
+    if (strip.dataset['html'] !== html) {
+      const scroll = strip.querySelector('.test2-party-strip__list')?.scrollLeft || 0;
+      strip.innerHTML = html;
+      strip.dataset['html'] = html;
+      const list = strip.querySelector('.test2-party-strip__list');
+      if (list) list.scrollLeft = scroll;
+      this.bindMapImageExport(strip);
+    }
+    document.body.classList.add('test2-party-strip-open');
+    if (!hadStrip) {
+      this.mapController?.invalidateSize?.();
+      /** @type {{ reclampElectionPaneHeight?: () => void }} */ (/** @type {unknown} */ (this)).reclampElectionPaneHeight?.();
+    }
+  }
+
+  /**
+   * Wire an SVG download button in the legend or the strip.
+   * @this {LegendApp}
+   * @param {ParentNode} root
+   */
+  bindMapImageExport(root) {
+    root.querySelector('[data-map-image-export]')?.addEventListener('click', (event) => {
       const button = /** @type {HTMLElement} */ (event.currentTarget);
       this.exportMapImage(/** @type {string} */ (button.dataset['mapImageExport']), 'svg', { trigger: button });
     });
-    /** @type {HTMLElement} */ (legend.querySelector('.test2-map-legend__summary span')).textContent = legendSummaryText(election, statistics);
   }
 
   /**

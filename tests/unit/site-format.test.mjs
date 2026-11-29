@@ -17,6 +17,9 @@ import { formatNumber as censusNumber } from '@civgraph/map/census-overlay.mjs';
 import { formatHectares } from '@civgraph/map/src/app/timeline/dates.mjs';
 
 const OLD = 'en-GB';
+// Since 28 Nov 2026 every short month has three letters (owner): en-GB writes September "Sept",
+// the site "Sep". Otherwise the dates are what en-GB wrote.
+const sep = (/** @type {string} */ text) => text.replace(/\bSept\b/, 'Sep');
 const NUMBERS = [0, 1, 7, 12, 999, 1000, 1234, 9999, 10000, 21912, 79894, 123456, 1234567, 37496, -1, -1234, -98765.4321,
   0.5, 0.125, 1.005, 2.5, 12.3456, 1234.5678, 99.999, 1e9, 1e21, Number.MAX_SAFE_INTEGER, NaN, Infinity, -Infinity];
 // The option sets the replaced call sites passed (Elections app fmtInt/pivot, census overlay).
@@ -47,7 +50,7 @@ test('siteDate writes what toLocaleDateString(en-GB, options) wrote, an invalid 
   const options = /** @type {const} */ ({ day: '2-digit', month: 'short', year: 'numeric' });
   for (const iso of ['1801-01-01', '1918-12-14', '1921-05-24', '1969-04-01', '1983-09-13', '2022-05-05', '2024-03-08', '2024-11-29']) {
     const d = new Date(`${iso}T00:00:00`);
-    assert.equal(siteDate(d, options), d.toLocaleDateString(OLD, options), iso);
+    assert.equal(siteDate(d, options), sep(d.toLocaleDateString(OLD, options)), iso);
   }
   const invalid = new Date('not a date');
   assert.equal(siteDate(invalid, options), invalid.toLocaleDateString(OLD, options));
@@ -57,12 +60,19 @@ test('formatElectionDate (src/election-utils.js) is unchanged', () => {
   const old = (/** @type {string} */ value) => {
     const iso = String(value || '').match(/^(\d{4}-\d{2}-\d{2})/);
     if (!iso) return value;
-    return new Date(`${iso[1]}T00:00:00`).toLocaleDateString(OLD, { day: '2-digit', month: 'short', year: 'numeric' });
+    return sep(new Date(`${iso[1]}T00:00:00`).toLocaleDateString(OLD, { day: '2-digit', month: 'short', year: 'numeric' }));
   };
   for (const value of ['2024-03-08-care', '1983-09-13', '1922-06-16', '1801', 'unknown', '2024-13-45']) {
     assert.equal(formatElectionDate(value), old(value), value);
   }
   assert.equal(formatElectionDate(null), null);
+});
+
+test('September is "Sep", as every other month has three letters (owner, 28 Nov 2026)', () => {
+  assert.equal(formatElectionDate('2002-09-12'), '12 Sep 2002');
+  assert.equal(siteDate(new Date('2002-09-12T00:00:00'), { day: '2-digit', month: 'short', year: 'numeric' }), '12 Sep 2002');
+  // A long month is written in full.
+  assert.equal(siteDate(new Date('2002-09-12T00:00:00'), { day: 'numeric', month: 'long', year: 'numeric' }), '12 September 2002');
 });
 
 test('the month tables are the arrays they replaced', () => {
@@ -120,8 +130,8 @@ test('English pages write exactly what en-GB wrote: no runtime, the runtime in E
       }
       for (const iso of DATES) {
         const d = new Date(`${iso}T00:00:00`);
-        assert.equal(siteDate(d, DATE_OPTIONS), d.toLocaleDateString(OLD, DATE_OPTIONS), iso);
-        assert.equal(formatElectionDate(iso), d.toLocaleDateString(OLD, DATE_OPTIONS), iso);
+        assert.equal(siteDate(d, DATE_OPTIONS), sep(d.toLocaleDateString(OLD, DATE_OPTIONS)), iso);
+        assert.equal(formatElectionDate(iso), sep(d.toLocaleDateString(OLD, DATE_OPTIONS)), iso);
       }
     });
   }

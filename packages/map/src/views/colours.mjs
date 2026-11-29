@@ -17,6 +17,9 @@ export const MAP_COLOURS = Object.freeze({ ...colours.map });
 /** The Wikipedia-style SVG export (map-image-export.js WIKI_STYLE and its legend): the `mapExport` palette. */
 export const EXPORT_COLOURS = Object.freeze({ ...colours.mapExport });
 
+/** The SVG transfers view (views/stv-transfers-svg.mjs): its fills, and the colours of the image it exports. */
+export const TRANSFERS_COLOURS = Object.freeze({ ...colours.transfers });
+
 /** The election pane's numeric scale, low to high (views/election-renderer.mjs, election/palette.mjs). */
 export const NUMERIC_SCALE = Object.freeze([...colours.ramps.electionNumeric]);
 

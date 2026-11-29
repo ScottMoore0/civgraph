@@ -56,7 +56,7 @@ body.app-shell .app-main {
   --timeline-row-height: 58px;
   /* 30% of the window by default (38% until 2026-10-18): at 1280x800 the results took the map
      from 736px tall to 374px, and elections looked small. The reader can drag it taller. */
-  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - 6px)));
+  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - 6px)));
 }
 
 .pane--map {
@@ -518,6 +518,47 @@ body.app-shell.test2-election-collapsed #electionResultsPane .test2-election-pan
   display: none;
 }
 
+/* The results maximised (the header's maximise button, ElectionManager.setPaneSize): the whole
+   map column under the site header, the map and the party strip hidden, the timeline kept to step
+   between elections. !important for the same reason as the folded bar's. Not while a phone shows
+   the catalogue instead of the map (its one-pane mode): the catalogue stays on top there. */
+body.app-shell.test2-election-open.test2-election-maximised:not([data-split-state="info-full"]) {
+  --test2-election-pane-height: calc(100dvh - var(--header-height, 64px) - var(--timeline-row-height, 58px)) !important;
+}
+
+body.app-shell.test2-election-open.test2-election-maximised:not([data-split-state="info-full"]) .pane--map {
+  min-height: 0;
+}
+
+body.app-shell.test2-election-maximised .pane--map > #map,
+body.app-shell.test2-election-maximised .pane--map > .test2-party-strip,
+body.app-shell.test2-election-maximised #electionResultsPane .test2-election-pane-resizer {
+  display: none;
+}
+
+/* The maximise button: arrows out, or in while pressed; it takes the push to the right that the
+   fold button had, the fold button sitting beside it. */
+.election-pane__maximise {
+  margin-left: auto;
+}
+
+.election-pane__maximise + .election-pane__collapse {
+  margin-left: 4px;
+}
+
+.election-pane__maximise .election-pane__icon-shrink,
+.election-pane__maximise[aria-pressed="true"] .election-pane__icon-grow {
+  display: none;
+}
+
+.election-pane__maximise[aria-pressed="true"] .election-pane__icon-shrink {
+  display: block;
+}
+
+.election-pane__maximise[aria-pressed="true"] {
+  border-color: var(--focus-ring);
+}
+
 .election-pane__collapse {
   flex-shrink: 0;
   display: inline-flex;
@@ -544,7 +585,7 @@ body.app-shell.test2-election-collapsed #electionResultsPane .test2-election-pan
   transition: transform 0.15s ease;
 }
 
-body.test2-election-collapsed .election-pane__collapse svg {
+body.test2-election-collapsed .election-pane__collapse:not(.election-pane__maximise) svg {
   transform: rotate(180deg);
 }
 
@@ -1227,19 +1268,6 @@ body.test2-election-pane-resizing * {
   text-underline-offset: 2px;
 }
 
-.test2-source-btn span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  font-style: italic;
-}
-
 .test2-election-panel {
   position: static;
   width: 100%;
@@ -1257,34 +1285,6 @@ body.test2-election-pane-resizing * {
   display: none;
 }
 
-.test2-election-panel__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--color-border, var(--raw-d8e0ea));
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-}
-
-.test2-election-panel__header h3 {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.2;
-}
-
-.test2-election-panel__header p,
-.test2-election-panel__eyebrow {
-  margin: 0;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
-  font-size: 12px;
-}
-
-.test2-election-panel__header button {
-  min-height: 32px;
-  padding: 4px 10px;
-}
-
 .test2-election-panel__mode {
   display: grid;
   gap: 4px;
@@ -1298,18 +1298,6 @@ body.test2-election-pane-resizing * {
   font-size: 12px;
   line-height: 1.45;
   color: var(--test2-muted, var(--raw-55606b));
-}
-
-.test2-election-panel__mode--inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.test2-election-panel__mode--inline select {
-  max-width: 150px;
 }
 
 .flat-election-entry--loading {
@@ -1810,6 +1798,220 @@ body.test2-election-pane-resizing * {
   font-size: 12.5px;
 }
 
+/*
+ * The SVG transfers view (packages/map/src/stv-transfers.mjs; drawn by views/stv-transfers-*.mjs):
+ * a contest's count, stage by stage, behind the Transfers tab's engine switch. Layout and the
+ * drawing's chrome on the tokens; the bars' and bands' fills are party (registry) colours the
+ * renderer writes.
+ */
+.stv-transfers {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.stv-transfers__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.stv-transfers__transport,
+.stv-transfers__exports {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.stv-transfers__exports {
+  margin-left: auto;
+}
+
+.stv-transfers__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stv-transfers__button:hover,
+.stv-transfers__button[aria-pressed="true"],
+.stv-transfers__view[aria-pressed="true"] {
+  background: var(--surface-sunken);
+}
+
+.stv-transfers__button:focus-visible,
+.stv-transfers__view:focus-visible,
+.stv-transfers__slider:focus-visible,
+.stv-transfers__stage:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.stv-transfers__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.stv-transfers__scrub {
+  display: flex;
+  flex: 1 1 120px;
+  min-width: 96px;
+}
+
+.stv-transfers__slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.stv-transfers__position {
+  min-width: 3.5em;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stv-transfers__views {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.stv-transfers__view {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stv-transfers__view[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stv-transfers__heading {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.stv-transfers__notes {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stv-transfers__stage {
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.stv-transfers__svg {
+  display: block;
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stv-transfers__svg text {
+  fill: var(--text);
+}
+
+.stv-transfers__svg .stv-transfers__status,
+.stv-transfers__svg .stv-flow__column {
+  fill: var(--text-muted);
+  font-weight: 400;
+}
+
+.stv-transfers__track {
+  fill: var(--chart-grid);
+}
+
+.stv-transfers__value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  /* A halo in the pane's colour, so the quota line never strikes through a figure. */
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.stv-transfers__row--excluded .stv-transfers__bar,
+.stv-transfers__row--excluded .stv-transfers__name {
+  opacity: .45;
+}
+
+.stv-transfers__row--elected .stv-transfers__name {
+  font-weight: 700;
+}
+
+.stv-transfers__row.is-donor .stv-transfers__bar {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.stv-transfers__threshold line,
+.stv-transfers__threshold path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.stv-transfers__svg .stv-transfers__threshold text {
+  fill: var(--color-primary);
+  font-weight: 700;
+}
+
+.stv-flow__link--carry {
+  opacity: .25;
+}
+
+.stv-flow__link--transfer {
+  opacity: .6;
+}
+
+.stv-flow__link:hover {
+  opacity: .9;
+}
+
+.stv-flow__current {
+  fill: var(--chart-grid);
+}
+
+.stv-transfers__svg .stv-flow__column.is-current {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.stv-transfers__foot p,
+.stv-transfers__empty {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+
 .trend-chart {
   position: relative;
   display: grid;
@@ -2227,16 +2429,6 @@ body.test2-election-pane-resizing * {
   }
 }
 
-.test2-party-swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-  border: 1px solid var(--raw-0f172a-a250);
-  border-radius: 999px;
-  vertical-align: -1px;
-}
-
 .test2-election-panel__mode select {
   width: 100%;
   min-height: 34px;
@@ -2639,8 +2831,11 @@ body.test2-election-pane-resizing * {
    Trends chart: white surface, hairline row rules, no vertical grid, quiet bold headers,
    plain dark links, softer change colours. Scoped to the map app's election pane so the
    shared table rules in assets/css/main.css keep serving the rest of the site unchanged.
+   The left pane's person, party and area tables (catalogue-detail__entity-table) are drawn
+   the same way (owner, 28 Nov 2026), from the same rules.
    ------------------------------------------------------------------------------------------ */
-.election-pane__content {
+.election-pane__content,
+.catalogue-detail__table-wrap {
   --table-surface: var(--color-surface, var(--raw-ffffff));
   --table-text: var(--color-text, var(--raw-111827));
   --table-muted: var(--color-text-muted, var(--raw-6b7280));
@@ -2661,7 +2856,8 @@ body.test2-election-pane-resizing * {
 }
 
 .election-pane__content .election-party-table,
-.election-pane__content .election-count-table {
+.election-pane__content .election-count-table,
+.catalogue-detail__entity-table {
   background: var(--table-surface);
   color: var(--table-text);
   font-family: var(--font-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
@@ -2672,7 +2868,8 @@ body.test2-election-pane-resizing * {
 .election-pane__content .election-party-table th,
 .election-pane__content .election-party-table td,
 .election-pane__content .election-count-table th,
-.election-pane__content .election-count-table td {
+.election-pane__content .election-count-table td,
+.catalogue-detail__entity-table :is(th, td) {
   border: 0;
   border-bottom: 1px solid var(--table-rule);
   padding: 6px 8px;
@@ -2690,7 +2887,8 @@ body.test2-election-pane-resizing * {
 .election-pane__content .election-party-table--grouped thead tr:nth-child(2) th,
 .election-pane__content .election-count-table--grouped thead tr:nth-child(2) th,
 .election-pane__content .election-party-table--grouped thead tr:nth-child(3) th,
-.election-pane__content .election-count-table--grouped thead tr:nth-child(3) th {
+.election-pane__content .election-count-table--grouped thead tr:nth-child(3) th,
+.catalogue-detail__entity-table th {
   background: var(--table-surface);
   color: var(--table-text);
   font-weight: 700;
@@ -2715,7 +2913,8 @@ body.test2-election-pane-resizing * {
   box-shadow: 0 1.5px 0 var(--table-header-rule);
 }
 
-.election-pane__content .election-th-indicator {
+.election-pane__content .election-th-indicator,
+.catalogue-detail__entity-table .election-th-indicator {
   color: var(--color-accent, var(--raw-2563eb));
 }
 
@@ -2723,7 +2922,8 @@ body.test2-election-pane-resizing * {
    shadows through many specific selectors (and dark-theme copies of each), so this layer
    states the fill once, with !important, for every body cell except the party colour tab. */
 .election-pane__content .election-party-table tbody td:not(.election-colour-col),
-.election-pane__content .election-count-table tbody td:not(.election-colour-col) {
+.election-pane__content .election-count-table tbody td:not(.election-colour-col),
+.catalogue-detail__entity-table tbody td {
   background: var(--table-surface) !important;
   border: 0 !important;
   box-shadow: inset 0 -1px 0 var(--table-rule) !important;
@@ -2731,7 +2931,8 @@ body.test2-election-pane-resizing * {
 }
 
 .election-pane__content .election-party-table thead th,
-.election-pane__content .election-count-table thead th {
+.election-pane__content .election-count-table thead th,
+.catalogue-detail__entity-table thead th {
   border: 0 !important;
   box-shadow: inset 0 -1px 0 var(--table-rule) !important;
 }
@@ -2739,7 +2940,8 @@ body.test2-election-pane-resizing * {
 .election-pane__content .election-party-table thead tr:last-child th,
 .election-pane__content .election-count-table thead tr:last-child th,
 .election-pane__content .election-party-table thead th[rowspan],
-.election-pane__content .election-count-table thead th[rowspan] {
+.election-pane__content .election-count-table thead th[rowspan],
+.catalogue-detail__entity-table thead th {
   box-shadow: inset 0 -1.5px 0 var(--table-header-rule) !important;
 }
 
@@ -2747,7 +2949,8 @@ body.test2-election-pane-resizing * {
    the solid surface rather than used alone: the frozen (sticky) cells of a row scrolled right
    would otherwise show the scrolled columns through them (owner, 28 Nov 2026). */
 .election-pane__content .election-party-table tbody tr:hover td:not(.election-colour-col),
-.election-pane__content .election-count-table tbody tr:hover td:not(.election-colour-col) {
+.election-pane__content .election-count-table tbody tr:hover td:not(.election-colour-col),
+.catalogue-detail__entity-table tbody tr:hover td {
   background: linear-gradient(var(--table-hover), var(--table-hover)), var(--table-surface) !important;
 }
 
@@ -2762,13 +2965,15 @@ body.test2-election-pane-resizing * {
 /* Text reads from the left; numbers stay on the right. */
 .election-pane__content .election-party-table tbody td:has(.election-entity-link),
 .election-pane__content .election-count-table tbody td:has(.election-entity-link),
-.election-pane__content td.election-party-cell {
+.election-pane__content td.election-party-cell,
+.catalogue-detail__entity-table td.election-party-cell {
   text-align: left;
 }
 
 /* One link per row: the row's own name (candidate, party or constituency) in dark text with a
    quiet underline. The other linked cells in the row are plain until hovered. */
-.election-pane__content .election-entity-link {
+.election-pane__content .election-entity-link,
+.catalogue-detail__entity-table :is(.catalogue-detail__entity-link, .election-entity-link) {
   color: var(--table-text);
   text-decoration: underline;
   text-decoration-color: var(--table-link-rule);
@@ -2782,7 +2987,8 @@ body.test2-election-pane-resizing * {
 }
 
 .election-pane__content .election-entity-link:hover,
-.election-pane__content .election-entity-link:focus-visible {
+.election-pane__content .election-entity-link:focus-visible,
+.catalogue-detail__entity-table :is(.catalogue-detail__entity-link, .election-entity-link):is(:hover, :focus-visible) {
   color: var(--table-link);
   text-decoration-color: currentColor;
 }
@@ -2793,7 +2999,8 @@ body.test2-election-pane-resizing * {
   font-variant-numeric: tabular-nums;
 }
 
-.election-pane__content td.election-party-cell::before {
+.election-pane__content td.election-party-cell::before,
+.catalogue-detail__entity-table td.election-party-cell::before {
   width: 3px;
   top: 5px;
   bottom: 5px;
@@ -2861,7 +3068,90 @@ body.test2-election-pane-resizing * {
   box-shadow: inset 0 0 0 1px var(--table-rule);
 }
 
-[data-theme="dark"] .election-pane__content {
+/* The left pane's tables beyond the rules they share with the pane's above: the header row and
+   the first column stay in view, a date column (its header too) reads in monospaced figures
+   (owner, 28 Nov 2026), a figure on one line,
+   and on a phone (main.css, catalogue-detail__entity-table--cards) each row is a card, its party
+   colour a small swatch before the party. */
+.catalogue-detail__entity-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.catalogue-detail__entity-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.catalogue-detail__entity-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.catalogue-detail__entity-table th:first-child {
+  z-index: 3;
+}
+
+.catalogue-detail__entity-table td {
+  vertical-align: middle;
+}
+
+/* The pane's row height, a little less space between columns: a person's seven columns and an
+   area's eight fit a 564px pane. */
+.catalogue-detail__entity-table :is(th, td) {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.catalogue-detail__entity-table :is(.catalogue-detail__entity-date, .catalogue-detail__entity-num) {
+  white-space: nowrap;
+}
+
+.catalogue-detail__entity-date {
+  font-family: var(--font-mono-figures, monospace);
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+
+.catalogue-detail__entity-table td.election-party-cell {
+  padding-left: 10px;
+  white-space: nowrap;
+}
+
+.catalogue-detail__entity-table td[data-col="electionDisplayName"] {
+  min-width: 5.5rem;
+}
+
+@media (max-width: 600px) {
+  /* A card's cells carry no rules or fills of their own: the card has them. */
+  .catalogue-detail__entity-table--cards tbody :is(tr, tr:hover) td:not(.election-colour-col) {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .catalogue-detail__entity-table--cards td.election-party-cell {
+    padding-left: 0 !important;
+  }
+
+  .catalogue-detail__entity-table--cards td.election-party-cell::before {
+    position: static;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 2px;
+    vertical-align: baseline;
+  }
+}
+
+[data-theme="dark"] .election-pane__content,
+[data-theme="dark"] .catalogue-detail__table-wrap {
   --table-link: var(--raw-8fb4ff);
   --table-link-rule: var(--raw-8fb4ff-a400);
   --table-muted: var(--color-text-muted, var(--raw-a8b3c5));
@@ -2873,7 +3163,8 @@ body.test2-election-pane-resizing * {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .election-pane__content {
+  :root:not([data-theme="light"]) .election-pane__content,
+  :root:not([data-theme="light"]) .catalogue-detail__table-wrap {
     --table-link: var(--raw-8fb4ff);
     --table-link-rule: var(--raw-8fb4ff-a400);
     --table-muted: var(--color-text-muted, var(--raw-a8b3c5));
@@ -4529,4 +4820,330 @@ body.test2-election-collapsed .election-pane__peek {
 #catalogueDetailView .catalogue-detail__meta-value {
   min-width: 0;
   text-align: right;
+}
+
+/* A person's portrait (cg-portrait) in the heading card of their page: a third column beside
+   the name, party and years and the life dates; the figures and facts run full width below.
+   The fourth row takes the picture's extra height, so the heading lines keep their spacing.
+   In a wider pane the credit is one line across the card under the photograph (the figure's
+   frame and caption take grid cells of their own), so the card is no taller than it must be
+   and the headline figures keep their one line. */
+.catalogue-detail__card--portrait {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.catalogue-detail__portrait {
+  --portrait-width: 6.5rem;
+  --portrait-width-small: 5rem;
+  grid-column: 3;
+  grid-row: 1 / span 4;
+  align-self: start;
+}
+
+@media (min-width: 601px) {
+  .catalogue-detail__card--portrait > .catalogue-detail__portrait {
+    display: contents;
+  }
+
+  .catalogue-detail__portrait > .cg-portrait__frame {
+    grid-column: 3;
+    grid-row: 1 / span 4;
+    align-self: start;
+    width: var(--portrait-width);
+  }
+
+  .catalogue-detail__portrait > .cg-portrait__credit {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    text-align: right;
+  }
+}
+
+/* The works a person's dates are cited to, and the Wikidata statement, read as links. */
+.catalogue-detail__note[data-life-source] a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--table-rule, currentColor);
+  text-underline-offset: 2px;
+}
+
+/* The party strip: an election's parties as chips just above the timeline slider, seats won,
+   largest first (packages/map/src/views/party-strip-view.mjs; owner-approved 28 Nov 2026). A row of
+   its own in the map column, like the slider, so it covers none of the map. One line: on a phone
+   it scrolls sideways. */
+.app-shell {
+  --party-strip-height: 0px;
+}
+
+body.test2-party-strip-open {
+  --party-strip-height: 36px;
+}
+
+.pane--map > .test2-party-strip {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--party-strip-height);
+  padding: 4px var(--space-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.test2-party-strip__heading {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.test2-party-strip__dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.test2-party-strip__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.test2-party-strip__list {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+.test2-party-strip__list:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.test2-party-strip__chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  white-space: nowrap;
+}
+
+.test2-party-strip__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  /* A pale party colour (Independent grey) still has an edge on a dark surface. */
+  box-shadow: inset 0 0 0 1px var(--border-input);
+}
+
+.test2-party-strip__label {
+  font-weight: 600;
+}
+
+.test2-party-strip__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.test2-party-strip__group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.test2-party-strip__group:not(:first-child) {
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+
+.test2-party-strip__group-label {
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.test2-party-strip__export {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.test2-party-strip__export:hover,
+.test2-party-strip__export:focus-visible {
+  border-color: var(--focus-ring);
+}
+
+@media (max-width: 768px) {
+  body.test2-party-strip-open {
+    --party-strip-height: 34px;
+  }
+
+  .pane--map > .test2-party-strip {
+    gap: 6px;
+    padding: 3px 8px;
+  }
+
+  /* The chips need the width: the heading's words stay as the list's name (aria-labelledby reads
+     hidden text), the download keeps its icon. */
+  .test2-party-strip__heading > span:not(.test2-party-strip__dots):not(.visually-hidden),
+  .test2-party-strip__export-text {
+    display: none;
+  }
+}
+
+/* The election hover cards: a constituency's summary under the pointer, a seat's beside its dot
+   (packages/map/src/views/election-hover-card.mjs; owner-approved 28 Nov 2026). Over the map, never
+   taking the pointer; placed by translate so moving it does not lay out the page. None on touch. */
+.test2-hover-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: max-content;
+  min-width: 180px;
+  max-width: 280px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 12.5px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.test2-hover-card p,
+.test2-hover-card ul,
+.test2-hover-card dl,
+.test2-hover-card dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.test2-hover-card__title,
+.test2-hover-card__winners li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.test2-hover-card__title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.test2-hover-card__sub,
+.test2-hover-card__label,
+.test2-hover-card__hint,
+.test2-hover-card__party,
+.test2-hover-card dt {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.test2-hover-card .test2-hover-card__label,
+.test2-hover-card .test2-hover-card__hint,
+.test2-hover-card .test2-hover-card__elected,
+.test2-hover-card .test2-hover-card__facts {
+  margin-top: 6px;
+}
+
+.test2-hover-card__label,
+.test2-hover-card__elected,
+.test2-hover-card dd {
+  font-weight: 600;
+}
+
+.test2-hover-card__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--border-input);
+}
+
+.test2-hover-card abbr {
+  text-decoration: none;
+}
+
+.test2-hover-card__facts,
+.test2-hover-card__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.test2-hover-card__facts div {
+  gap: 4px;
+}
+
+.test2-hover-card__shares li {
+  display: grid;
+  grid-template-columns: 3.5em 1fr 3.5em;
+  align-items: center;
+  gap: 6px;
+}
+
+.test2-hover-card__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.test2-hover-card__bar i {
+  display: block;
+  height: 100%;
+}
+
+.test2-hover-card__share,
+.test2-hover-card dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .test2-hover-card {
+    display: none !important;
+  }
 }

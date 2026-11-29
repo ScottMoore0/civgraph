@@ -31,13 +31,14 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=ee8f308dd46f',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
-<link rel="stylesheet" href="/assets/ui/tokens.css?v=79dc38312bf0">
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=498b6f67bd4e">
 <link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
 <link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
 <script defer src="/assets/site/site-chrome.js?v=55992f98f38b"></script>
 <!-- /site:head -->
-  <link rel="stylesheet" href="/browse/browse.css?v=22560dd7942c">
+  <link rel="stylesheet" href="/browse/browse.css?v=bb1161dc606a">
+  <link rel="stylesheet" href="/assets/ui/components/portrait.css?v=9c978bc18adf">
 </head>
 
 <body>
@@ -100,13 +101,15 @@
 <!-- site:browse-shell -->
   <main id="main-content" class="browse-shell">
     <aside class="browse-sidebar" aria-label="Browse sections">
-      <div class="browse-search">
-        <label class="visually-hidden" for="browseSearch">Search browse data</label>
+      <div class="browse-search cg-search" role="search">
+        <label class="visually-hidden" for="browseSearch">Search all of Browse</label>
         <svg class="browse-search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
-        <input id="browseSearch" class="browse-search__field" type="search" placeholder="Search maps, elections, people...">
+        <input id="browseSearch" class="browse-search__field" type="search" placeholder="Search maps, elections, people..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="browseSuggest" autocomplete="off">
+        <!-- The typeahead (browse.js showSuggestions): records of every kind as the reader types. -->
+        <ul id="browseSuggest" class="browse-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
       </div>
       <nav id="browseGroups" class="browse-groups" aria-label="Browse data groups"></nav>
       <!-- After the sections, not above them: signed out it is one line inviting contributors
@@ -219,8 +222,8 @@
 </div>
 </div>
 <!-- /site:support-modal -->
-  <script type="importmap">{"imports":{"/assets/ui/state/machine.js":"/assets/ui/state/machine.js?v=0aa7e114e335","/browse/browse-api.js":"/browse/browse-api.js?v=5a7d9835075c","/browse/list-render.js":"/browse/list-render.js?v=04ab5437642c","/browse/list-view.js":"/browse/list-view.js?v=a155eb6aaf1d","/browse/map-licence.js":"/browse/map-licence.js?v=062a16fa3b4b","/browse/record-model.js":"/browse/record-model.js?v=a00ae851be19","/browse/state-machines.js":"/browse/state-machines.js?v=d0ef3ce4026e","/pkg/config/src/config.js":"/pkg/config/src/config.js?v=10199e1a39ba","/pkg/core/src/date-format.mjs":"/pkg/core/src/date-format.mjs?v=a20d36c310e5","/pkg/core/src/format.js":"/pkg/core/src/format.js?v=37978cae29c5","/pkg/core/src/html.js":"/pkg/core/src/html.js?v=530f0ca2b066","/pkg/core/src/link-health.mjs":"/pkg/core/src/link-health.mjs?v=5c052840770e","/pkg/core/src/unopposed.mjs":"/pkg/core/src/unopposed.mjs?v=b51272d72bfb","/pkg/registries/src/browser/colour-palettes.mjs":"/pkg/registries/src/browser/colour-palettes.mjs?v=a07d401dae0a","/pkg/registries/src/browser/colours.data.mjs":"/pkg/registries/src/browser/colours.data.mjs?v=d29d5775a64f","/pkg/registries/src/browser/colours.mjs":"/pkg/registries/src/browser/colours.mjs?v=e944dfe72caa","/pkg/registries/src/browser/election-type-names.mjs":"/pkg/registries/src/browser/election-type-names.mjs?v=67c2f660702b","/pkg/registries/src/browser/election-types.data.mjs":"/pkg/registries/src/browser/election-types.data.mjs?v=586b71979e34","/pkg/registries/src/browser/election-types.mjs":"/pkg/registries/src/browser/election-types.mjs?v=a6be3a572217","/pkg/registries/src/browser/source-kind-labels.mjs":"/pkg/registries/src/browser/source-kind-labels.mjs?v=59e63df79f1f","/pkg/registries/src/browser/source-kinds.data.mjs":"/pkg/registries/src/browser/source-kinds.data.mjs?v=891dac486584","/pkg/registries/src/browser/source-kinds.mjs":"/pkg/registries/src/browser/source-kinds.mjs?v=b56d94fca1c6","/pkg/ui/src/page-types.mjs":"/pkg/ui/src/page-types.mjs?v=938c860f67ff"}}</script>
-  <script type="module" src="/browse/browse.js?v=369eae7abe3d"></script>
+  <script type="importmap">{"imports":{"/assets/ui/state/machine.js":"/assets/ui/state/machine.js?v=0aa7e114e335","/browse/browse-api.js":"/browse/browse-api.js?v=5a7d9835075c","/browse/list-render.js":"/browse/list-render.js?v=04ab5437642c","/browse/list-view.js":"/browse/list-view.js?v=a155eb6aaf1d","/browse/map-licence.js":"/browse/map-licence.js?v=062a16fa3b4b","/browse/record-model.js":"/browse/record-model.js?v=a00ae851be19","/browse/state-machines.js":"/browse/state-machines.js?v=d0ef3ce4026e","/pkg/config/src/config.js":"/pkg/config/src/config.js?v=0693979ac220","/pkg/core/src/date-format.mjs":"/pkg/core/src/date-format.mjs?v=a20d36c310e5","/pkg/core/src/format.js":"/pkg/core/src/format.js?v=7558338eb44b","/pkg/core/src/html.js":"/pkg/core/src/html.js?v=530f0ca2b066","/pkg/core/src/life-dates.mjs":"/pkg/core/src/life-dates.mjs?v=01c10e779a4a","/pkg/core/src/link-health.mjs":"/pkg/core/src/link-health.mjs?v=5c052840770e","/pkg/core/src/portrait.mjs":"/pkg/core/src/portrait.mjs?v=eacce0337d45","/pkg/core/src/unopposed.mjs":"/pkg/core/src/unopposed.mjs?v=b51272d72bfb","/pkg/registries/src/browser/colour-palettes.mjs":"/pkg/registries/src/browser/colour-palettes.mjs?v=a07d401dae0a","/pkg/registries/src/browser/colours.data.mjs":"/pkg/registries/src/browser/colours.data.mjs?v=dea0a7396160","/pkg/registries/src/browser/colours.mjs":"/pkg/registries/src/browser/colours.mjs?v=e944dfe72caa","/pkg/registries/src/browser/election-type-names.mjs":"/pkg/registries/src/browser/election-type-names.mjs?v=67c2f660702b","/pkg/registries/src/browser/election-types.data.mjs":"/pkg/registries/src/browser/election-types.data.mjs?v=586b71979e34","/pkg/registries/src/browser/election-types.mjs":"/pkg/registries/src/browser/election-types.mjs?v=a6be3a572217","/pkg/registries/src/browser/source-kind-labels.mjs":"/pkg/registries/src/browser/source-kind-labels.mjs?v=59e63df79f1f","/pkg/registries/src/browser/source-kinds.data.mjs":"/pkg/registries/src/browser/source-kinds.data.mjs?v=891dac486584","/pkg/registries/src/browser/source-kinds.mjs":"/pkg/registries/src/browser/source-kinds.mjs?v=b56d94fca1c6","/pkg/ui/src/page-types.mjs":"/pkg/ui/src/page-types.mjs?v=938c860f67ff","/pkg/ui/src/templates/components/index.js":"/pkg/ui/src/templates/components/index.js?v=9c64ade927e8"}}</script>
+  <script type="module" src="/browse/browse.js?v=71e59c7a89bd"></script>
 </body>
 
 </html>

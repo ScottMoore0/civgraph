@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The homepage on a phone (QA 2026-11-11, M1 and M2): the two primary actions above the fold of a
 // 375x812 screen, the lede and the figures readable from the first paint (never faded in from 0 or

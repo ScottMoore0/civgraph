@@ -208,7 +208,11 @@ export function siteNumber(value, options) {
 export function siteDate(date, options) {
   // As toLocaleDateString: an invalid date reads "Invalid Date" (Intl would throw).
   if (Number.isNaN(Number(date))) return 'Invalid Date';
-  return new Intl.DateTimeFormat(siteLocale(), options).format(date);
+  const format = new Intl.DateTimeFormat(siteLocale(), options);
+  // Every short month has three letters (owner, 28 Nov 2026): British English Intl writes
+  // September "Sept", where the site's dates elsewhere (date-format.mjs) say "Sep".
+  if (options?.month !== 'short') return format.format(date);
+  return format.formatToParts(date).map((part) => (part.type === 'month' && part.value === 'Sept' ? 'Sep' : part.value)).join('');
 }
 
 /** "1,234" (the site's grouping), or '' for null, '' and anything not a finite number. */
@@ -289,4 +293,17 @@ export function safeUrl(value) {
   const url = String(value || '').trim();
   if (/^https?:\/\//i.test(url) || (url.startsWith('/') && !url.startsWith('//'))) return url;
   return '';
+}
+
+/**
+ * The words a person page shows for a stored gender (person records hold M or F, as the official
+ * results code them, or a source's own value such as "non-binary"): "Female", "Male", or the value.
+ * @param {unknown} gender
+ * @returns {string}
+ */
+export function genderLabel(gender) {
+  const g = String(gender || '');
+  if (g === 'F') return 'Female';
+  if (g === 'M') return 'Male';
+  return g ? g.charAt(0).toUpperCase() + g.slice(1) : '';
 }

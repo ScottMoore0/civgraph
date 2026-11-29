@@ -6,7 +6,7 @@ Moved here from build-qub-db.py, 28 Nov 2026. Nothing here touches the network.
     python -I -X utf8 scripts/records/library/build_db.py <inst> [--records <inst-full.sqlite>] [--labels <inst-labels.sqlite>]
                                                          [--out <inst-catalogue-in-scope.sqlite>] [--all]
 
-Defaults: the institution's out folder (institutions.py), e.g. E:\library-harvests\ul\out\ul-catalogue-in-scope.sqlite.
+Defaults: the institution's out folder (institutions.py), e.g. <harvest root>\ul\out\ul-catalogue-in-scope.sqlite.
 Tables (as QUB's):
   <t>        one row per record: display columns, scope (1 within Civgraph scope / 0 outside), tags ('ABG'),
              the scope reason and method, and the detail JSON the record page reads

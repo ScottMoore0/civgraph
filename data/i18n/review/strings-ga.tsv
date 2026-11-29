@@ -631,6 +631,57 @@ app.reset_the_colour_of_name	app	Reset the colour of {name}		UNTRANSLATED - Engl
 app.description_name	app	Description: {name}	Cur síos: {name}	draft - needs review
 app.animation_adapted_from	app	Animation adapted from	Beochan curtha in oiriúint ó	draft - needs review
 app.odi_belfast_at_nicva	app	(ODI Belfast at NICVA),	(ODI Béal Feirste ag NICVA),	draft - needs review
+app.election_key_parties	app	Election key: parties		UNTRANSLATED - English shown
+app.constituencies_won	app	Constituencies won		UNTRANSLATED - English shown
+app.constituencies_led	app	Constituencies led		UNTRANSLATED - English shown
+app.areas_won	app	Areas won		UNTRANSLATED - English shown
+app.areas_led	app	Areas led		UNTRANSLATED - English shown
+app.councils_won	app	Councils won		UNTRANSLATED - English shown
+app.councils_led	app	Councils led		UNTRANSLATED - English shown
+app.one_dot_per_seat_on_the_map_in_the_colour_of_the_party_t	app	One dot per seat on the map, in the colour of the party that won it		UNTRANSLATED - English shown
+app.bars_on_the_map_each_party_s_share_of_the_vote	app	Bars on the map: each party's share of the vote		UNTRANSLATED - English shown
+app.maximise_the_election_results	app	Maximise the election results		UNTRANSLATED - English shown
+app.restore_the_map_and_the_results_to_their_sizes	app	Restore the map and the results to their sizes		UNTRANSLATED - English shown
+app.click_for_full_results	app	Click for full results		UNTRANSLATED - English shown
+app.no_party_label	app	No party label		UNTRANSLATED - English shown
+app.count_n	app	Count {n}		UNTRANSLATED - English shown
+app.stage_n_of_m	app	Stage {n} of {m}		UNTRANSLATED - English shown
+app.count_n_of_m	app	Count {n} of {m}		UNTRANSLATED - English shown
+app.seat_n_of_m	app	Seat {n} of {m}		UNTRANSLATED - English shown
+app.transfer_of_name_s_surplus	app	Transfer of {name}'s surplus		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names	app	Transfer of the surpluses of {names}		UNTRANSLATED - English shown
+app.exclusion_of_names	app	Exclusion of {names}		UNTRANSLATED - English shown
+app.not_recorded_whose_votes_were_transferred	app	Not recorded whose votes were transferred		UNTRANSLATED - English shown
+app.no_votes_transferred	app	No votes transferred		UNTRANSLATED - English shown
+app.name_votes_d	app	{name}: {votes} ÷ {d}		UNTRANSLATED - English shown
+app.quota_n	app	Quota {n}		UNTRANSLATED - English shown
+app.highest_average_n	app	Highest average {n}		UNTRANSLATED - English shown
+app.elected_without_reaching_the_quota	app	Elected without reaching the quota		UNTRANSLATED - English shown
+app.n_transferred	app	{n} transferred		UNTRANSLATED - English shown
+app.n_non_transferable	app	{n} non-transferable		UNTRANSLATED - English shown
+app.non_transferable_no_further_preference_for_a_continuing_	app	Non-transferable: no further preference for a continuing candidate, or value lost by rounding transfer values down.		UNTRANSLATED - English shown
+app.non_transferable_papers_not_effective_no_further_prefere	app	Non-transferable papers not effective: no further preference for a continuing candidate.		UNTRANSLATED - English shown
+app.totals_are_values_each_ballot_paper_counts_1_000	app	Totals are values: each ballot paper counts 1,000.		UNTRANSLATED - English shown
+app.the_source_gives_each_candidate_s_gain_not_whose_votes_i	app	The source gives each candidate's gain, not whose votes it came from, so these votes travel as one parcel.		UNTRANSLATED - English shown
+app.name_s_surplus_of_n_was_not_transferred_at_this_stage	app	{name}'s surplus of {n} was not transferred at this stage.		UNTRANSLATED - English shown
+app.name_s_surplus_of_n_was_not_transferred_at_this_count	app	{name}'s surplus of {n} was not transferred at this count.		UNTRANSLATED - English shown
+app.seats_allocated_by_the_d_hondt_method_each_list_s_votes_	app	Seats allocated by the D'Hondt method: each list's votes are divided by one more than the seats it has won, and the highest average takes the next seat.		UNTRANSLATED - English shown
+app.the_seats_worked_out_here_differ_from_the_seats_the_sour	app	The seats worked out here differ from the seats the source records.		UNTRANSLATED - English shown
+app.no_count_figures_are_recorded_for_this_contest	app	No count figures are recorded for this contest.		UNTRANSLATED - English shown
+app.transfers_name	app	Transfers: {name}		UNTRANSLATED - English shown
+app.transfers_controls	app	Transfers controls		UNTRANSLATED - English shown
+app.play	app	Play		UNTRANSLATED - English shown
+app.pause	app	Pause		UNTRANSLATED - English shown
+app.stages	app	Stages		UNTRANSLATED - English shown
+app.flow	app	Flow		UNTRANSLATED - English shown
+app.download_svg	app	Download SVG		UNTRANSLATED - English shown
+app.download_png	app	Download PNG		UNTRANSLATED - English shown
+app.every_transfer_of_the_count_stage_by_stage_name	app	Every transfer of the count, stage by stage: {name}		UNTRANSLATED - English shown
+app.votes_at_the_end_of_each_stage_name	app	Votes at the end of each stage: {name}		UNTRANSLATED - English shown
+app.votes_at_the_end_of_each_count_name	app	Votes at the end of each count: {name}		UNTRANSLATED - English shown
+app.highest_averages_for_each_seat_name	app	Highest averages for each seat: {name}		UNTRANSLATED - English shown
+app.keys_space_plays_or_pauses_the_arrow_keys_step_home_and_	app	Keys: Space plays or pauses, the arrow keys step, Home and End go to the first and last.		UNTRANSLATED - English shown
+app.1_seat	app	1 seat		UNTRANSLATED - English shown
 browse.required	browse	(required)	(riachtanach)	draft - needs review
 browse.unnamed	browse	(unnamed)	(gan ainm)	draft - needs review
 browse.1st_pref	browse	1st pref	1ú rogha	draft - needs review
@@ -1136,6 +1187,11 @@ browse.sources_see_the_sources_panel	browse	Sources: see the Sources panel		UNTR
 browse.not_elected_elected_in_a_constituency	browse	Not elected (elected in a constituency)		UNTRANSLATED - English shown
 browse.filter_the_elections	browse	Filter the elections		UNTRANSLATED - English shown
 browse.filter_the_maps	browse	Filter the maps		UNTRANSLATED - English shown
+browse.gender	browse	Gender		UNTRANSLATED - English shown
+browse.female	browse	Female		UNTRANSLATED - English shown
+browse.male	browse	Male		UNTRANSLATED - English shown
+browse.photo	browse	Photo:		UNTRANSLATED - English shown
+browse.via	browse	via		UNTRANSLATED - English shown
 catalogue-names.historic_geographies	catalogue-names	Historic Geographies	Tíreolaíochtaí Stairiúla	draft - needs review
 catalogue-names.the_territorial_fabric_the_units_ireland_has_been_divide	catalogue-names	The territorial fabric: the units Ireland has been divided into, from the townland up.	An fabraic chríochach: na haonaid ina bhfuil Éire roinnte, ón mbaile fearainn aníos.	draft - needs review
 catalogue-names.government_administration	catalogue-names	Government & Administration	Rialtas agus Riarachán	draft - needs review
@@ -1737,6 +1793,8 @@ chrome.browse_data_groups	chrome	Browse data groups	Grúpaí sonraí le brabhsá
 chrome.browse_sections	chrome	Browse sections	Rannóga brabhsála	draft - needs review
 chrome.api	chrome	API		UNTRANSLATED - English shown
 chrome.submit_a_map	chrome	Submit a map	Seol léarscáil isteach	draft - needs review
+chrome.how_to_cite	chrome	How to cite	Conas tagairt a dhéanamh	draft - needs review
+chrome.civgraph_contributors	chrome	© Civgraph contributors ·	© Rannpháirtithe Civgraph ·	draft - needs review
 chrome.contributor_tools	chrome	Contributor tools	Uirlisí rannpháirtithe	draft - needs review
 chrome.contributor_submission	chrome	Contributor submission	Aighneacht rannpháirtí	draft - needs review
 chrome.propose_edit	chrome	Propose edit	Mol eagarthóireacht	draft - needs review
@@ -3004,6 +3062,183 @@ patterns.changes_since_date_n_steps_k_changes	patterns	Changes since {date}: {n}
 patterns.changes_since_date_n_steps_1_change	patterns	Changes since {date}: {n} steps, 1 change.		UNTRANSLATED - English shown
 patterns.changes_since_date_n_steps_no_boundary_changes	patterns	Changes since {date}: {n} steps, no boundary changes.		UNTRANSLATED - English shown
 patterns.date_the_first_edition_of_this_series_there_is_nothing_e	patterns	{date}: The first edition of this series: there is nothing earlier to compare it with.		UNTRANSLATED - English shown
+patterns.photo_of_name	patterns	Photo of {name}		UNTRANSLATED - English shown
+patterns.name_n_seats	patterns	{name}: {n} seats		UNTRANSLATED - English shown
+patterns.name_n_seat	patterns	{name}: {n} seat		UNTRANSLATED - English shown
+patterns.name_n_constituencies_won	patterns	{name}: {n} constituencies won		UNTRANSLATED - English shown
+patterns.name_n_constituency_won	patterns	{name}: {n} constituency won		UNTRANSLATED - English shown
+patterns.name_n_constituencies_led	patterns	{name}: {n} constituencies led		UNTRANSLATED - English shown
+patterns.name_n_constituency_led	patterns	{name}: {n} constituency led		UNTRANSLATED - English shown
+patterns.name_n_areas_won	patterns	{name}: {n} areas won		UNTRANSLATED - English shown
+patterns.name_n_area_won	patterns	{name}: {n} area won		UNTRANSLATED - English shown
+patterns.name_n_areas_led	patterns	{name}: {n} areas led		UNTRANSLATED - English shown
+patterns.name_n_area_led	patterns	{name}: {n} area led		UNTRANSLATED - English shown
+patterns.name_n_councils_won	patterns	{name}: {n} councils won		UNTRANSLATED - English shown
+patterns.name_n_council_won	patterns	{name}: {n} council won		UNTRANSLATED - English shown
+patterns.name_n_councils_led	patterns	{name}: {n} councils led		UNTRANSLATED - English shown
+patterns.name_n_council_led	patterns	{name}: {n} council led		UNTRANSLATED - English shown
+patterns.elected_n	patterns	Elected ({n})		UNTRANSLATED - English shown
+patterns.elected_at_count_n	patterns	Elected at count {n}		UNTRANSLATED - English shown
+patterns.elected_at_count_n_of_k	patterns	Elected at count {n} of {k}		UNTRANSLATED - English shown
+patterns.show_election_result_for_name_names	patterns	Show election result for {name}: {names}		UNTRANSLATED - English shown
+search.previous	search	‹ Previous	‹ Roimhe	draft - needs review
+search.next	search	Next ›	Ar aghaidh ›	draft - needs review
+search.first	search	« First	« An chéad cheann	draft - needs review
+search.last	search	Last »	An ceann deireanach »	draft - needs review
+search.back	search	← Back	← Siar	draft - needs review
+search.back_to_results	search	← Back to results	← Ar ais chuig na torthaí	draft - needs review
+search.skip_to_search	search	Skip to search	Léim go dtí an cuardach	draft - needs review
+search.return_to_the_main_civgraph_site	search	Return to the main Civgraph site	Fill ar phríomhshuíomh Civgraph	draft - needs review
+search.about_this_app	search	About this app	Maidir leis an aip seo	draft - needs review
+search.about_independent_proni_search	search	About Independent PRONI Search	Maidir le Cuardach Neamhspleách PRONI	draft - needs review
+search.an_app_made_by_civgraph	search	An app made by Civgraph	Aip a rinne Civgraph	draft - needs review
+search.provided_by_civgraph_using_proni_data	search	Provided by Civgraph, using PRONI data	Curtha ar fáil ag Civgraph, ag úsáid sonraí PRONI	draft - needs review
+search.independent_qub_library_search	search	Independent QUB Library Search	Cuardach Neamhspleách Leabharlann QUB	draft - needs review
+search.search_the_qub_catalogue_records	search	Search the QUB catalogue records	Cuardaigh taifid chatalóg QUB	draft - needs review
+search.search_titles_authors_subjects_notes	search	Search titles, authors, subjects, notes…	Cuardaigh teidil, údair, ábhair, nótaí…	draft - needs review
+search.search_titles_descriptions_references	search	Search titles, descriptions, references…	Cuardaigh teidil, cur síos, tagairtí…	draft - needs review
+search.clear_the_search	search	Clear the search	Glan an cuardach	draft - needs review
+search.advanced_search	search	Advanced search ▾	Ardchuardach ▾	draft - needs review
+search.advanced_search_83e536	search	Advanced search ▴	Ardchuardach ▴	draft - needs review
+search.field_specific_search	search	Field-specific search	Cuardach de réir réimse	draft - needs review
+search.search_one_field_every_field_filled_must_match	search	Search one field (every field filled must match)	Cuardaigh réimse amháin (caithfidh gach réimse líonta meaitseáil)	draft - needs review
+search.refine_results	search	Refine results	Beachtaigh na torthaí	draft - needs review
+search.filter_by_starting_letter	search	Filter by starting letter	Scag de réir na chéad litreach	draft - needs review
+search.any_level	search	Any level	Leibhéal ar bith	draft - needs review
+search.any_access	search	Any access	Rochtain ar bith	draft - needs review
+search.dates_text	search	Dates (text)	Dátaí (téacs)	draft - needs review
+search.description_text	search	Description / text	Cur síos / téacs	draft - needs review
+search.publication_year	search	Publication year	Bliain foilsithe	draft - needs review
+search.relevance	search	Relevance	Ábharthacht	draft - needs review
+search.sort_ascending_click_for_descending	search	Sort ascending - click for descending	In ord ardaitheach - cliceáil le haghaidh oird íslithigh	draft - needs review
+search.sort_descending_click_for_ascending	search	Sort descending - click for ascending	In ord íslitheach - cliceáil le haghaidh oird ardaithigh	draft - needs review
+search.sort_direction_ascending	search	Sort direction: ascending	Treo sórtála: ardaitheach	draft - needs review
+search.sort_direction_descending	search	Sort direction: descending	Treo sórtála: íslitheach	draft - needs review
+search.civgraph_s_scope_topics_a_record_must_have_every_topic_t	search	Civgraph’s scope topics: a record must have every topic ticked.	Ábhair raon Civgraph: caithfidh gach ábhar a bheith ticeáilte ar thaifead.	draft - needs review
+search.loading_the_topics	search	Loading the topics…	Na hábhair á lódáil…	draft - needs review
+search.the_topics_are_not_available	search	The topics are not available.	Níl na hábhair ar fáil.	draft - needs review
+search.press_search	search	Press ‘Search’.	Brúigh ‘Search’.	draft - needs review
+search.check_the_date_range	search	Check the date range.	Seiceáil an raon dátaí.	draft - needs review
+search.check_the_year_range	search	Check the year range.	Seiceáil an raon blianta.	draft - needs review
+search.from_from_is_later_than_to_to	search	From ({from}) is later than To ({to}).	Tá Ó ({from}) níos déanaí ná Go ({to}).	draft - needs review
+search.no_matching_records	search	No matching records.	Níl aon taifead a mheaitseálann.	draft - needs review
+search.no_records_match_your_search_try_fewer_or_broader_terms	search	No records match your search. Try fewer or broader terms.	Níl aon taifead a mheaitseálann do chuardach. Bain triail as níos lú téarmaí nó téarmaí níos leithne.	draft - needs review
+search.no_records_match_try_fewer_words_or_filters	search	No records match. Try fewer words or filters.	Níl aon taifead a mheaitseálann. Bain triail as níos lú focal nó scagairí.	draft - needs review
+search.no_sub_records_found	search	No sub-records found.	Níor aimsíodh aon fhothaifead.	draft - needs review
+search.search_error	search	Search error.	Earráid chuardaigh.	draft - needs review
+search.search_failed_name	search	Search failed: {name}	Theip ar an gcuardach: {name}	draft - needs review
+search.search_is_temporarily_unavailable	search	Search is temporarily unavailable.	Níl an cuardach ar fáil faoi láthair.	draft - needs review
+search.the_catalogue_s_figures_are_not_available	search	The catalogue’s figures are not available.	Níl figiúirí na catalóige ar fáil.	draft - needs review
+search.n_records_within_civgraph_scope_of_the_total_in_qub_libr	search	{n} records within Civgraph scope, of the {total} in QUB Library’s catalogue ({date}).	{n} taifead laistigh de raon Civgraph, as an {total} i gcatalóg Leabharlann QUB ({date}).	draft - needs review
+search.n_top_level_references_a_z	search	{n} top-level references, A–Z	{n} tagairt barrleibhéil, A–Z	draft - needs review
+search.reference_name_counting	search	Reference {name} - counting…	Tagairt {name} - á gcomhaireamh…	draft - needs review
+search.loading_the_full_reference_list	search	Loading the full reference list…	An liosta iomlán tagairtí á lódáil…	draft - needs review
+search.could_not_load_the_full_reference_list	search	Could not load the full reference list.	Níorbh fhéidir an liosta iomlán tagairtí a lódáil.	draft - needs review
+search.export_results_csv	search	⭳ Export results (CSV)	⭳ Easpórtáil na torthaí (CSV)	draft - needs review
+search.export_all_csv	search	⭳ Export all (CSV)	⭳ Easpórtáil gach taifead (CSV)	draft - needs review
+search.export_all_csv_internet_archive	search	⭳ Export all (CSV, Internet Archive) ↗	⭳ Easpórtáil gach taifead (CSV, Internet Archive) ↗	draft - needs review
+search.full_qub_catalogue_records_all_1_67_million_on_the_inter	search	Full QUB catalogue records (all 1.67 million) on the Internet Archive ↗	Taifid iomlána chatalóg QUB (1.67 milliún ar fad) ar an Internet Archive ↗	draft - needs review
+search.within_civgraph_scope	search	Within Civgraph scope	Laistigh de raon Civgraph	draft - needs review
+search.outside_of_civgraph_scope	search	Outside of Civgraph scope	Lasmuigh de raon Civgraph	draft - needs review
+search.civgraph_scope	search	Civgraph scope	Raon Civgraph	draft - needs review
+search.not_in_this_app	search	Not in this app	Ní san aip seo	draft - needs review
+search.nov_2026_snapshot	search	Nov 2026 snapshot	Cóip Shamhain 2026	draft - needs review
+search.loading_record	search	Loading record…	Taifead á lódáil…	draft - needs review
+search.could_not_load_this_record	search	Could not load this record.	Níorbh fhéidir an taifead seo a lódáil.	draft - needs review
+search.could_not_load_this_record_please_try_again	search	Could not load this record. Please try again.	Níorbh fhéidir an taifead seo a lódáil. Bain triail eile as.	draft - needs review
+search.record_not_found	search	Record not found.	Níor aimsíodh an taifead.	draft - needs review
+search.not_found	search	Not found	Níor aimsíodh é	draft - needs review
+search.untitled	search	Untitled	Gan teideal	draft - needs review
+search.show_full_record	search	Show full record	Taispeáin an taifead iomlán	draft - needs review
+search.open_full_record	search	Open full record ↗	Oscail an taifead iomlán ↗	draft - needs review
+search.expand	search	Expand	Leathnaigh	draft - needs review
+search.collapse	search	Collapse	Laghdaigh	draft - needs review
+search.access	search	Access:	Rochtain:	draft - needs review
+search.dates	search	Dates:	Dátaí:	draft - needs review
+search.level	search	Level:	Leibhéal:	draft - needs review
+search.proni_reference	search	PRONI reference	Tagairt PRONI	draft - needs review
+search.digital_record	search	Digital record	Taifead digiteach	draft - needs review
+search.digitised_held_by_proni	search	Digitised - held by PRONI	Digitithe - i seilbh PRONI	draft - needs review
+search.click_to_copy	search	Click to copy	Cliceáil le cóipeáil	draft - needs review
+search.copied	search	✓ Copied	✓ Cóipeáilte	draft - needs review
+search.copied_to_clipboard	search	Copied to clipboard ✓	Cóipeáilte chuig an ngearrthaisce ✓	draft - needs review
+search.copy_the_mms_id	search	Copy the MMS ID	Cóipeáil an MMS ID	draft - needs review
+search.copy_the_record_s_mms_id_to_the_clipboard	search	Copy the record’s MMS ID to the clipboard	Cóipeáil MMS ID an taifid chuig an ngearrthaisce	draft - needs review
+search.title_and_names	search	Title and names	Teideal agus ainmneacha	draft - needs review
+search.content_and_subjects	search	Content and subjects	Inneachar agus ábhair	draft - needs review
+search.identifiers_and_classification	search	Identifiers and classification	Aitheantóirí agus aicmiú	draft - needs review
+search.source_and_reuse	search	Source and reuse	Foinse agus athúsáid	draft - needs review
+search.uniform_title	search	Uniform title	Teideal aonfhoirmeach	draft - needs review
+search.other_titles	search	Other titles	Teidil eile	draft - needs review
+search.physical_description	search	Physical description	Cur síos fisiceach	draft - needs review
+search.publication	search	Publication	Foilseachán	draft - needs review
+search.shelf_mark	search	Shelf mark	Marc seilfe	draft - needs review
+search.dewey_class	search	Dewey class	Aicme Dewey	draft - needs review
+search.library_of_congress_class	search	Library of Congress class	Aicme Library of Congress	draft - needs review
+search.oclc_number	search	OCLC number	Uimhir OCLC	draft - needs review
+search.government_document_number	search	Government document number	Uimhir doiciméid rialtais	draft - needs review
+search.held_at_qub_name	search	Held at QUB ({name})	I seilbh QUB ({name})	draft - needs review
+search.qub_catalogue_record	search	QUB catalogue record ↗	Taifead catalóige QUB ↗	draft - needs review
+search.qub_library_s_own_catalogue	search	QUB Library’s own catalogue ↗	Catalóg Leabharlann QUB féin ↗	draft - needs review
+search.the_record_in_qub_library_s_catalogue	search	The record in QUB Library’s catalogue ↗	An taifead i gcatalóg Leabharlann QUB ↗	draft - needs review
+search.view_this_record_in_qub_library_s_catalogue	search	View this record in QUB Library’s catalogue ↗	Féach ar an taifead seo i gcatalóg Leabharlann QUB ↗	draft - needs review
+search.this_record_derives_at_least_in_part_from_a_shared_catal	search	This record derives at least in part from a shared cataloguing source (such as OCLC WorldCat).	Tagann an taifead seo, go páirteach ar a laghad, ó fhoinse chatalóigithe roinnte (mar OCLC WorldCat).	draft - needs review
+search.how_to_view_this_record_on_the_official_proni_ecatalogue	search	How to view this record on the official PRONI eCatalogue	Conas an taifead seo a fheiceáil ar r-Chatalóg oifigiúil PRONI	draft - needs review
+search.click_the_reference_below_to_copy_it_to_your_clipboard	search	Click the reference below to copy it to your clipboard:	Cliceáil ar an tagairt thíos chun í a chóipeáil chuig do ghearrthaisce:	draft - needs review
+search.paste_it_into_the_input_a_proni_reference_field_on_the_n	search	Paste it into the “Input a PRONI reference” field on the next page:	Greamaigh isteach sa réimse “Input a PRONI reference” í ar an gcéad leathanach eile:	draft - needs review
+search.view_record_on_proni_ecatalogue_now	search	View record on PRONI eCatalogue now ↗	Féach ar an taifead ar r-Chatalóg PRONI anois ↗	draft - needs review
+search.example_screenshot_of_the_official_proni_ecatalogue_not_	search	📷 Example screenshot of the official PRONI eCatalogue - not part of this page	📷 Gabháil scáileáin samplach de r-Chatalóg oifigiúil PRONI - ní cuid den leathanach seo í	draft - needs review
+search.the_official_proni_ecatalogue_browse_page_showing_the_in	search	The official PRONI eCatalogue browse page, showing the 'Input a PRONI reference' field and a Search button	Leathanach brabhsála r-Chatalóg oifigiúil PRONI, ar a bhfuil an réimse 'Input a PRONI reference' agus cnaipe Search	draft - needs review
+search.name_independent_proni_search	search	{name} - Independent PRONI Search	{name} - Cuardach Neamhspleách PRONI	draft - needs review
+search.view_on_proni_ecatalogue_independent_proni_search	search	View on PRONI eCatalogue - Independent PRONI Search	Féach ar r-Chatalóg PRONI - Cuardach Neamhspleách PRONI	draft - needs review
+search.name_proni_record_civgraph	search	{name} – PRONI record – Civgraph	{name} – taifead PRONI – Civgraph	draft - needs review
+search.name_ref_proni_record_civgraph	search	{name} ({ref}) – PRONI record – Civgraph	{name} ({ref}) – taifead PRONI – Civgraph	draft - needs review
+search.name_qub_catalogue_record_civgraph	search	{name} – QUB catalogue record – Civgraph	{name} – taifead catalóige QUB – Civgraph	draft - needs review
+search.a_record_in_the_public_record_office_of_northern_ireland	search	A record in the Public Record Office of Northern Ireland catalogue, on Civgraph.	Taifead i gcatalóg Oifig Taifead Poiblí Thuaisceart Éireann, ar Civgraph.	draft - needs review
+search.title	search	Title	Teideal	draft - needs review
+search.author	search	Author	Údar	draft - needs review
+search.subject	search	Subject	Ábhar	draft - needs review
+search.format	search	Format	Formáid	draft - needs review
+search.edition	search	Edition	Eagrán	draft - needs review
+search.results	search	Results	Torthaí	draft - needs review
+search.clear	search	Clear	Glan	draft - needs review
+search.copy	search	Copy	Cóipeáil	draft - needs review
+search.online	search	Online	Ar líne	draft - needs review
+search.sort	search	Sort	Sórtáil	draft - needs review
+search.n_result	search	{n} result	{n} toradh	draft - needs review
+search.n_result_in_reference_name	search	{n} result in reference {name}	{n} toradh sa tagairt {name}	draft - needs review
+search.n_results_in_reference_name	search	{n} results in reference {name}	{n} toradh sa tagairt {name}	draft - needs review
+search.n_record	search	{n} record	{n} taifead	draft - needs review
+search.n_records	search	{n} records	{n} taifead	draft - needs review
+search.type_to_search_1_538_177_proni_catalogue_records_or_pick	search	Type to search 1,538,177 PRONI catalogue records - or pick a starting letter.	Clóscríobh chun 1,538,177 taifead de chatalóg PRONI a chuardach - nó roghnaigh litir tosaigh.	draft - needs review
+search.irish_university_libraries_search	search	Irish University Libraries Search		UNTRANSLATED - English shown
+search.search_the_university_library_catalogue_records	search	Search the university library catalogue records		UNTRANSLATED - English shown
+search.held_by	search	Held by		UNTRANSLATED - English shown
+search.titles_any_ticked_library_holds	search	Titles any ticked library holds.		UNTRANSLATED - English shown
+search.loading_the_libraries	search	Loading the libraries…		UNTRANSLATED - English shown
+search.the_libraries_are_not_available	search	The libraries are not available.		UNTRANSLATED - English shown
+search.the_figures_are_not_available	search	The figures are not available.		UNTRANSLATED - English shown
+search.no_titles_match_try_fewer_words_or_filters	search	No titles match. Try fewer words or filters.		UNTRANSLATED - English shown
+search.the_libraries_and_their_credits	search	The libraries and their credits		UNTRANSLATED - English shown
+search.the_libraries_and_their_credits_name	search	The libraries and their credits – {name}		UNTRANSLATED - English shown
+search.this_record	search	This record		UNTRANSLATED - English shown
+search.library	search	Library		UNTRANSLATED - English shown
+search.records_here	search	Records here		UNTRANSLATED - English shown
+search.harvested	search	Harvested		UNTRANSLATED - English shown
+search.its_catalogue	search	Its catalogue		UNTRANSLATED - English shown
+search.held_at_name_date	search	Held at {name} ({date})		UNTRANSLATED - English shown
+search.record_from_name	search	Record from {name}		UNTRANSLATED - English shown
+search.name_s_record	search	{name}’s record		UNTRANSLATED - English shown
+search.in_name_s_catalogue	search	In {name}’s catalogue		UNTRANSLATED - English shown
+search.the_record_in_name_s_catalogue	search	The record in {name}’s catalogue		UNTRANSLATED - English shown
+search.view_this_record_in_name_s_catalogue	search	View this record in {name}’s catalogue		UNTRANSLATED - English shown
+search.name_s_own_catalogue	search	{name}’s own catalogue		UNTRANSLATED - English shown
+search.name_library_catalogue_record_civgraph	search	{name} – {library} catalogue record – Civgraph		UNTRANSLATED - English shown
+search.within_civgraph_scope_is_civgraph_s_own_label_made_by_ru	search	“Within Civgraph scope” is Civgraph’s own label, made by rules and review: not {name}’s.		UNTRANSLATED - English shown
+search.where_name_s_catalogue_placed_this_record_when_it_was_ha	search	Where {name}’s catalogue placed this record when it was harvested: not live availability. The library’s own catalogue says where it is now.		UNTRANSLATED - English shown
+search.export_results_downloads_every_library_s_record_of_the_t	search	Export results downloads every library’s record of the titles matching your search (at most {n} records), each with its link to the library’s own catalogue.		UNTRANSLATED - English shown
+search.n_title	search	{n} title		UNTRANSLATED - English shown
+search.n_titles	search	{n} titles		UNTRANSLATED - English shown
 units.constituencies	units	Constituencies	toghcheantar	draft - needs review
 units.electoral_divisions	units	Electoral Divisions	toghroinn	draft - needs review
 units.district_electoral_divisions	units	District Electoral Divisions	toghroinn cheantair	draft - needs review
@@ -3071,3 +3306,119 @@ units.dublin_electoral_counties	units	Dublin Electoral Counties	toghchontae Bhai
 units.water_bodies	units	Water Bodies	dobharlach	draft - needs review
 units.ringfort	units	Ringfort	ráth	draft - needs review
 units.standing_stones	units	Standing Stones	gallán	draft - needs review
+words.words_in_parliament	words	Words in parliament	Focail sa pharlaimint	draft - needs review
+words.words_in_parliament_civgraph	words	Words in parliament - Civgraph	Focail sa pharlaimint - Civgraph	draft - needs review
+words.how_often_a_word_or_phrase_was_used_in_the_dail_the_sean	words	How often a word or phrase was used in the Dáil, the Seanad and the Northern Ireland Assembly, and by Irish and Northern Ireland members at Westminster, from 1803 to 2026: year by year, by chamber, by party and by speaker. Counts come from the official reports of about 855 million spoken words.	Cé chomh minic a úsáideadh focal nó frása sa Dáil, sa Seanad agus i dTionól Thuaisceart Éireann, agus ag comhaltaí Éireannacha agus ó Thuaisceart Éireann i Westminster, ó 1803 go 2026: bliain ar bhliain, de réir tí, de réir páirtí agus de réir cainteora. Tagann na comhairimh ó na tuairiscí oifigiúla ar thart ar 855 milliún focal a labhraíodh.	draft - needs review
+words.commons	words	Commons	Teach na dTeachtaí	draft - needs review
+words.lords	words	Lords	Teach na dTiarnaí	draft - needs review
+words.house_of_commons_irish_and_ni_members	words	House of Commons (Irish and NI members)	Teach na dTeachtaí (comhaltaí Éireannacha agus ó TÉ)	draft - needs review
+words.house_of_lords_ni_linked_peers	words	House of Lords (NI-linked peers)	Teach na dTiarnaí (piaraí a bhfuil nasc acu le TÉ)	draft - needs review
+words.uk_parliament	words	UK Parliament	Parlaimint na Ríochta Aontaithe	draft - needs review
+words.words_or_two_word_phrases_separated_by_commas	words	Words or two-word phrases, separated by commas	Focail nó frásaí dhá fhocal, scartha le camóga	draft - needs review
+words.e_g_partition_home_rule	words	e.g. partition, home rule	m.sh. partition, home rule	draft - needs review
+words.suggested_terms	words	Suggested terms	Téarmaí molta	draft - needs review
+words.uses	words	uses	úsáid	draft - needs review
+words.up_to_seven_terms_single_words_and_two_word_phrases_only	words	Up to seven terms. Single words and two-word phrases only; capitals and accents as typed are folded to lower case.	Suas le seacht dtéarma. Focail aonair agus frásaí dhá fhocal amháin; déantar cás íochtair de cheannlitreacha agus d’aicinn mar a chlóscríobhtar iad.	draft - needs review
+words.type_a_word_or_phrase_above_or_try_one_of_these	words	Type a word or phrase above, or try one of these:	Clóscríobh focal nó frása thuas, nó bain triail as ceann díobh seo:	draft - needs review
+words.by_party	words	by party	de réir páirtí	draft - needs review
+words.in_irish	words	(in Irish)	(i nGaeilge)	draft - needs review
+words.chambers	words	Chambers	Tithe	draft - needs review
+words.lines	words	Lines	Línte	draft - needs review
+words.one_per_term	words	One per term	Ceann in aghaidh an téarma	draft - needs review
+words.by_chamber	words	By chamber	De réir tí	draft - needs review
+words.by_party_1e5039	words	By party	De réir páirtí	draft - needs review
+words.parties_in	words	Parties in	Páirtithe i	draft - needs review
+words.english	words	English	Béarla	draft - needs review
+words.smoothing	words	Smoothing	Slíomadh	draft - needs review
+words.none	words	None	Dada	draft - needs review
+words.3_years	words	3 years	3 bliana	draft - needs review
+words.5_years	words	5 years	5 bliana	draft - needs review
+words.7_years	words	7 years	7 mbliana	draft - needs review
+words.11_years	words	11 years	11 bliain	draft - needs review
+words.from_year	words	From year	Ón mbliain	draft - needs review
+words.to_year	words	To year	Go dtí an bhliain	draft - needs review
+words.to	words	to	go	draft - needs review
+words.term	words	Term	Téarma	draft - needs review
+words.order_by	words	Order by	Ordaigh de réir	draft - needs review
+words.uses_62be47	words	Uses	Úsáidí	draft - needs review
+words.uses_per_10_000_words	words	Uses per 10,000 words	Úsáidí in aghaidh 10,000 focal	draft - needs review
+words.all_selected	words	All selected	Gach ceann roghnaithe	draft - needs review
+words.loading_the_word_totals	words	Loading the word totals…	Iomláin na bhfocal á lódáil…	draft - needs review
+words.loading_name	words	Loading {name}…	{name} á lódáil…	draft - needs review
+words.loading	words	Loading…	Á lódáil…	draft - needs review
+words.term_n_uses	words	{term}: {n} uses	{term}: {n} úsáid	draft - needs review
+words.not_in_the_counts	words	Not in the counts:	Níl siad sna comhairimh:	draft - needs review
+words.only_single_words_and_two_word_phrases_are_counted	words	only single words and two-word phrases are counted.	ní chomhairtear ach focail aonair agus frásaí dhá fhocal.	draft - needs review
+words.two_word_phrases_are_kept_only_if_used_at_least_100_time	words	two-word phrases are kept only if used at least 100 times, and not if both words are stop words.	ní choinnítear frása dhá fhocal ach amháin má úsáideadh é 100 uair ar a laghad, agus ní choinnítear é más focail stad an dá fhocal.	draft - needs review
+words.two_word_phrases_are_kept_only_if_used_at_least_100_time_bceda5	words	two-word phrases are kept only if used at least 100 times in Irish, and not if both words are stop words.	ní choinnítear frása dhá fhocal ach amháin má úsáideadh é 100 uair ar a laghad i nGaeilge, agus ní choinnítear é más focail stad an dá fhocal.	draft - needs review
+words.words_are_kept_only_if_used_at_least_10_times_and_stop_w	words	words are kept only if used at least 10 times, and stop words such as “the” are not counted.	ní choinnítear focal ach amháin má úsáideadh é 10 n-uaire ar a laghad, agus ní chomhairtear focail stad ar nós “the”.	draft - needs review
+words.words_are_kept_only_if_used_at_least_10_times_in_irish_a	words	words are kept only if used at least 10 times in Irish, and stop words such as “the” are not counted.	ní choinnítear focal ach amháin má úsáideadh é 10 n-uaire ar a laghad i nGaeilge, agus ní chomhairtear focail stad ar nós “the”.	draft - needs review
+words.could_not_load_the_counts_for_terms_error	words	Could not load the counts for {terms} ({error}).	Níorbh fhéidir na comhairimh do {terms} a lódáil ({error}).	draft - needs review
+words.only_the_first_n_terms_are_shown	words	Only the first {n} terms are shown.	Ní thaispeántar ach an chéad {n} téarma.	draft - needs review
+words.the_word_counts_could_not_be_loaded_error	words	The word counts could not be loaded ({error}).	Níorbh fhéidir comhairimh na bhfocal a lódáil ({error}).	draft - needs review
+words.uses_per_million_words_by_year	words	Uses per million words, by year	Úsáidí in aghaidh an mhilliúin focal, de réir bliana	draft - needs review
+words.uses_per_million_words	words	Uses per million words	Úsáidí in aghaidh an mhilliúin focal	draft - needs review
+words.uses_per_million_words_5a1619	words	uses per million words	úsáidí in aghaidh an mhilliúin focal	draft - needs review
+words.all_the_chambers_selected_pooled	words	All the chambers selected, pooled:	Na tithe roghnaithe go léir, curtha le chéile:	draft - needs review
+words.one_chart_per_term_a_line_per_chamber	words	One chart per term, a line per chamber.	Cairt amháin in aghaidh an téarma, líne amháin in aghaidh an tí.	draft - needs review
+words.one_chart_per_term_a_line_for_each_of_the_seven_parties_	words	One chart per term, a line for each of the seven parties with the most words in the {name} over these years; the rest are Other parties.	Cairt amháin in aghaidh an téarma, líne do gach ceann de na seacht bpáirtí ba mhó focal in {name} sna blianta seo; is iad na cinn eile Páirtithe eile.	draft - needs review
+words.irish_language_paragraphs_only	words	Irish-language paragraphs only.	Ailt Ghaeilge amháin.	draft - needs review
+words.hover_over_a_chart_or_focus_it_and_use_the_arrow_keys_to	words	Hover over a chart, or focus it and use the arrow keys, to read the figures for a year.	Cuir an pointeoir ar chairt, nó dírigh uirthi agus úsáid na saigheadeochracha, chun figiúirí bliana a léamh.	draft - needs review
+words.chart_use_the_left_and_right_arrow_keys_to_read_values_b	words	Chart. Use the left and right arrow keys to read values by year.	Cairt. Úsáid na saigheadeochracha clé agus deas chun na luachanna a léamh de réir bliana.	draft - needs review
+words.name_use_the_left_and_right_arrow_keys_to_read_values_by	words	{name}. Use the left and right arrow keys to read values by year.	{name}. Úsáid na saigheadeochracha clé agus deas chun na luachanna a léamh de réir bliana.	draft - needs review
+words.name_uses_per_million_words_year_to_year2	words	{name}: uses per million words, {year} to {year2}.	{name}: úsáidí in aghaidh an mhilliúin focal, {year} go {year2}.	draft - needs review
+words.uses_per_million_words_year_to_year2	words	Uses per million words, {year} to {year2}.	Úsáidí in aghaidh an mhilliúin focal, {year} go {year2}.	draft - needs review
+words.name_highest_n_in_year	words	{name}, highest {n} in {year}	{name}, an ráta is airde {n} in {year}	draft - needs review
+words.name_no_uses	words	{name}, no uses	{name}, gan úsáid ar bith	draft - needs review
+words.other_parties	words	Other parties	Páirtithe eile	draft - needs review
+words.no_party_recorded	words	No party recorded	Gan páirtí taifeadta	draft - needs review
+words.n_per_million	words	{n} per million	{n} in aghaidh an mhilliúin	draft - needs review
+words.n_per_million_k_uses	words	{n} per million, {k} uses	{n} in aghaidh an mhilliúin, {k} úsáid	draft - needs review
+words.no_words_in_scope	words	no words in scope	gan focal laistigh den raon	draft - needs review
+words.n_uses_in_size_words	words	{n} uses in {size} words	{n} úsáid i {size} focal	draft - needs review
+words.n_uses_in_size_words_that_year	words	{n} uses in {size} words (that year)	{n} úsáid i {size} focal (an bhliain sin)	draft - needs review
+words.n_uses_in_size_words_low_volume	words	{n} uses in {size} words, low volume	{n} úsáid i {size} focal, líon íseal	draft - needs review
+words.n_uses_in_size_words_that_year_low_volume	words	{n} uses in {size} words (that year), low volume	{n} úsáid i {size} focal (an bhliain sin), líon íseal	draft - needs review
+words.dotted_fewer_than_100_000_words_spoken_that_year_in_scop	words	Dotted: fewer than 100,000 words spoken that year in scope.	Poncaithe: níos lú ná 100,000 focal a labhraíodh an bhliain sin laistigh den raon.	draft - needs review
+words.gaps_no_sittings_or_no_members_in_scope	words	Gaps: no sittings or no members in scope.	Bearnaí: gan suí ná comhaltaí laistigh den raon.	draft - needs review
+words.smoothed_over_n_years	words	Smoothed over {n} years.	Slíomtha thar {n} bliain.	draft - needs review
+words.no_chamber_selected_has_words_in_this_language	words	No chamber selected has words in this language.	Níl focail sa teanga seo ag aon teach roghnaithe.	draft - needs review
+words.table_of_the_plotted_figures	words	Table of the plotted figures	Tábla na bhfigiúirí breactha	draft - needs review
+words.plotted_figures	words	Plotted figures	Na figiúirí breactha	draft - needs review
+words.plotted_figures_name	words	Plotted figures, {name}	Na figiúirí breactha, {name}	draft - needs review
+words.uses_per_million_words_by_year_with_the_number_of_uses_i	words	Uses per million words by year, with the number of uses in brackets	Úsáidí in aghaidh an mhilliúin focal de réir bliana, le líon na n-úsáidí idir lúibíní	draft - needs review
+words.download_the_plotted_figures_csv	words	Download the plotted figures (CSV)	Íoslódáil na figiúirí breactha (CSV)	draft - needs review
+words.copy_link_to_this_view	words	Copy link to this view	Cóipeáil nasc chuig an amharc seo	draft - needs review
+words.link_copied	words	Link copied.	Cóipeáladh an nasc.	draft - needs review
+words.who_said_it_most	words	Who said it most	Cé is mó a dúirt é	draft - needs review
+words.the_thirty_speakers_who_used_the_term_most_across_all_th	words	The thirty speakers who used the term most, across all the chambers, for those with at least 5,000 words on record. Rates are uses per 10,000 of the speaker's own words in that chamber; the rate column ranks only speakers with 20,000 words or more.	Na tríocha cainteoir is mó a d’úsáid an téarma, sna tithe go léir, as na cainteoirí a bhfuil 5,000 focal ar a laghad acu ar taifead. Is é an ráta líon na n-úsáidí in aghaidh 10,000 d’fhocail an chainteora féin sa teach sin; ní rangaíonn colún an ráta ach cainteoirí a bhfuil 20,000 focal nó níos mó acu.	draft - needs review
+words.loading_speakers	words	Loading speakers…	Na cainteoirí á lódáil…	draft - needs review
+words.speaker	words	Speaker	Cainteoir	draft - needs review
+words.per_10_000_words	words	Per 10,000 words	In aghaidh 10,000 focal	draft - needs review
+words.distinctive_words	words	Distinctive words	Focail shainiúla	draft - needs review
+words.their_words	words	Their words	Focail an chainteora	draft - needs review
+words.words_this_speaker_used_more_than_colleagues	words	Words this speaker used more than colleagues	Focail a d’úsáid an cainteoir seo níos minice ná comhghleacaithe	draft - needs review
+words.top_speakers_for_term	words	Top speakers for {term}	Na cainteoirí is mó do {term}	draft - needs review
+words.none_of_the_top_thirty_speakers_for_term_sat_in_the_cham	words	None of the top thirty speakers for {term} sat in the chambers selected.	Níor shuigh aon duine de na tríocha cainteoir is mó do {term} sna tithe roghnaithe.	draft - needs review
+words.n_speaker_with_fewer_than_20_000_words_left_out_of_this_	words	{n} speaker with fewer than 20,000 words left out of this order.	{n} chainteoir le níos lú ná 20,000 focal fágtha as an ord seo.	draft - needs review
+words.n_speakers_with_fewer_than_20_000_words_left_out_of_this	words	{n} speakers with fewer than 20,000 words left out of this order.	{n} cainteoir le níos lú ná 20,000 focal fágtha as an ord seo.	draft - needs review
+words.party_as_most_often_recorded_for_the_speaker_in_that_cha	words	Party as most often recorded for the speaker in that chamber. * fewer than 20,000 words on record, so the rate is unreliable.	An páirtí is minice a taifeadadh don chainteoir sa teach sin. * níos lú ná 20,000 focal ar taifead, mar sin níl an ráta iontaofa.	draft - needs review
+words.no_distinctive_words_recorded_for_this_speaker	words	No distinctive words recorded for this speaker.	Níor taifeadadh aon fhocail shainiúla don chainteoir seo.	draft - needs review
+words.words_and_phrases_name_used_more_often_than_the_chamber_	words	Words and phrases {name} used more often than the {chamber} as a whole (times as often). Select one to search it.	Focail agus frásaí a d’úsáid {name} níos minice ná {chamber} ina iomláine (an líon uaireanta níos minice). Roghnaigh ceann acu chun é a chuardach.	draft - needs review
+words.could_not_load_this_speaker_s_words	words	Could not load this speaker’s words.	Níorbh fhéidir focail an chainteora seo a lódáil.	draft - needs review
+words.which_parties_said_it	words	Which parties said it	Cé na páirtithe a dúirt é	draft - needs review
+words.for_one_term_and_chamber_over_the_years_shown_each_party	words	For one term and chamber over the years shown: each party's share of the uses against its members' share of all the words spoken. A ratio above 1 means the party's members used the term more than their share of the debate would predict.	Do théarma amháin agus teach amháin sna blianta a thaispeántar: sciar gach páirtí de na húsáidí i gcomparáid le sciar a chomhaltaí de na focail go léir a labhraíodh. Ciallaíonn cóimheas os cionn 1 gur úsáid comhaltaí an pháirtí an téarma níos mó ná mar a thuarfadh a sciar den díospóireacht.	draft - needs review
+words.share_of_uses	words	Share of uses	Sciar na n-úsáidí	draft - needs review
+words.share_of_words	words	Share of words	Sciar na bhfocal	draft - needs review
+words.ratio	words	Ratio	Cóimheas	draft - needs review
+words.other_parties_n	words	Other parties ({n})	Páirtithe eile ({n})	draft - needs review
+words.party_shares_of_term_in_the_name_years	words	Party shares of {term} in the {name}, {years}	Sciar na bpáirtithe de {term} in {name}, {years}	draft - needs review
+words.term_in_the_name_years_n_uses_in_size_words	words	{term} in the {name}, {years}: {n} uses in {size} words.	{term} in {name}, {years}: {n} úsáid i {size} focal.	draft - needs review
+words.ratio_not_shown_for_parties_with_under_0_2_of_the_words	words	Ratio not shown for parties with under 0.2% of the words.	Ní thaispeántar an cóimheas do pháirtithe a bhfuil níos lú ná 0.2% de na focail acu.	draft - needs review
+words.the_name_has_no_words_on_record_in_years	words	The {name} has no words on record in {years}.	Níl focal ar bith ar taifead ag {name} in {years}.	draft - needs review
+words.the_name_has_no_irish_language_words_on_record_in_years	words	The {name} has no Irish-language words on record in {years}.	Níl focal Gaeilge ar bith ar taifead ag {name} in {years}.	draft - needs review
+words.no_uses_of_term_in_the_name_in_years	words	No uses of {term} in the {name} in {years}.	Níor úsáideadh {term} in {name} in {years}.	draft - needs review
+words.how_this_is_counted	words	How this is counted	Conas a chomhairtear é seo	draft - needs review
+words.sources_and_licences	words	Sources and licences	Foinsí agus ceadúnais	draft - needs review
+words.these_are_counts_of_words_no_debate_text_is_reproduced_h	words	These are counts of words: no debate text is reproduced here.	Comhairimh focal iad seo: ní atáirgtear aon téacs díospóireachta anseo.	draft - needs review
+words.members_and_parties	words	Members and parties	Comhaltaí agus páirtithe	draft - needs review

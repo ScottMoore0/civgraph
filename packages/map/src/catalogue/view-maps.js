@@ -6,15 +6,16 @@
  * (index.js) owns state and behaviour, and is passed in as `c`.
  */
 import { icon, SHELF_LOOK, SHELF_ICON_IN, FLAT_SECTIONS } from './icons.js';
-import { esc, plural, span, inkOn, longDate, mapDate, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
+import { esc, plural, span, inkOn, longDate, mapDate, PEOPLE, SCOPE_SHORT, shortProvider, yearOf, orderShelfRows, otherRowsLast } from './util.js';
 import { SECTIONS, unitWord } from './index.js';
 import { sliderHtml } from './slider.js';
 import { scopeIcon } from './scope-icons.js';
 import { filteredLine, shelfTotals, sortProviders } from './filter-model.mjs';
 import { PeopleSearch } from './search.js';
 import { MAP_COLOURS } from '../views/colours.mjs';
-import { rowCreditLine } from '../../../core/src/credits.mjs';
+import { compactRowCreditLine, rowCreditLine } from '../../../core/src/credits.mjs';
 import { rowActionKind, rowCount, comparable, rowEditions, stripItems, neighbours } from './row-model.mjs';
+import { placeGroupLine, placeKindName, placeThumbKind, safePinColour } from './place-model.mjs';
 import { siteNumber } from '../../../core/src/format.js';
 import { setHidden } from '../state-helpers.mjs';
 
@@ -283,12 +284,21 @@ export function seriesRowHtml(c, s, hit = c.hitFor(s)) {
   else if (s.status?.incomplete) meta.push('<span class="cn-badge cn-badge--warn">Incomplete</span>');
   // A row of census figures says which areas they are counted by ("by Ward 2014").
   const by = s.kind === 'Statistics' && single ? /\bby ([^,)]+)\)?\s*$/.exec(c.rec(/** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]).id).name || '')?.[1] : '';
-  const who = single ? c.mapSummary(/** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]).id, { date: false, short: true }) : rowCreditLine(s, { name: shortProvider });
+  // Collapsed, the row names its makers and the people its maps were derived from, in a line or
+  // two; opened, it gives the full credit, derived-from lines and all, as the Details page and the
+  // citation do (credits.mjs compactRowCreditLine; owner's report, 28 Nov 2026).
+  const first = /** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]);
+  const fullWho = single ? c.mapSummary(first.id, { date: false, short: true }) : rowCreditLine(s, { name: shortProvider });
+  const who = open ? fullWho : single ? c.mapSummary(first.id, { date: false, short: true, compact: true }) : compactRowCreditLine(s, { name: shortProvider, people: PEOPLE });
   const second = [by ? `by ${by}` : '', who, ...tally].filter(Boolean);
+  // A shortened or long line, clamped to two lines while the row is closed, keeps its full text
+  // for hovering; a row of one map has its summary on the title already.
+  const full = [by ? `by ${by}` : '', fullWho, ...tally].filter(Boolean).join(' · ');
+  const hover = !open && !single && (who !== fullWho || full.length > 80) ? ` title="${esc(full)}"` : '';
   // The line wraps word by word (Phelim Birch, 20 Nov 2026); a no-break space keeps each dot on
   // the line of the fact before it.
-  const credit = second.length ? `<span class="cn-row__credit">${second.map((t, k) => `<span class="cn-row__item">${esc(t)}${k < second.length - 1 ? '<span class="cn-row__dot" aria-hidden="true">&nbsp;·</span>' : ''}</span>`).join(' ')}</span>` : '';
-  const text = `<span class="cn-row__text"><span class="cn-row__name">${esc(s.name)}</span><span class="cn-row__meta">${meta.join('<span class="cn-row__dot" aria-hidden="true">·</span>')}</span>${credit}</span>`;
+  const credit = second.length ? `<span class="cn-row__credit"${hover}>${second.map((t, k) => `<span class="cn-row__item">${esc(t)}${k < second.length - 1 ? '<span class="cn-row__dot" aria-hidden="true">&nbsp;·</span>' : ''}</span>`).join(' ')}</span>` : '';
+  const text = `<span class="cn-row__text"><span class="cn-row__name">${esc(s.name)}</span><span class="cn-row__facts"><span class="cn-row__meta">${meta.join('<span class="cn-row__dot" aria-hidden="true">·</span>')}</span>${credit}</span></span>`;
   // A series with nothing to draw yet is a heading and its list of maps to come: nothing to open.
   const tip = single ? c.mapSummary(/** @type {import("./catalogue-types.js").CatalogueRowMember} */ (s.members[0]).id) : '';
   const title = drawable
@@ -675,12 +685,22 @@ function personsHtml(c, results) {
   </section>`;
 }
 
-/** @param {CatalogueNext} c @param {CatalogueSearchRecord} record */
+/** A place's picture in its thumbnail box: its shape, or a pin in its map's colour for a point,
+ * whose drawn dot read as a very small area (owner, 28 Nov 2026); a map icon when its box is not known.
+ * @param {CatalogueNext} c @param {CatalogueSearchRecord} record */
 function placeThumb(c, record) {
   const t = record.featureThumbnail;
-  if (t?.url) return `<img src="${esc(t.url)}" alt="" loading="lazy" decoding="async">`;
-  if (t?.bbox && c.ui._buildFeatureLocatorSvg) return c.ui._buildFeatureLocatorSvg(t.bbox, t.colour);
-  return icon('map-pin');
+  const kind = placeThumbKind(record);
+  if (kind === 'pin') {
+    const colour = safePinColour(t?.colour);
+    return `<span class="cn-place__thumb cn-place__thumb--pin"${colour ? ` style="--pin:${esc(colour)}"` : ''}>${icon('map-pin')}</span>`;
+  }
+  /** @param {string} inner */
+  const box = (inner) => `<span class="cn-place__thumb">${inner}</span>`;
+  if (kind === 'unknown') return box(icon('map'));
+  if (t?.url) return box(`<img src="${esc(t.url)}" alt="" loading="lazy" decoding="async">`);
+  if (t?.bbox && c.ui._buildFeatureLocatorSvg) return box(c.ui._buildFeatureLocatorSvg(t.bbox, t.colour));
+  return box(icon('map'));
 }
 
 /** What kind of geography a place's map is: "2012 Ward", "1993 District Electoral Area". The year
@@ -698,6 +718,21 @@ function placeKind(c, record) {
   return [year, what ? unitWord(what, 1) : ''].filter(Boolean).join(' ') || name;
 }
 
+/**
+ * A place the search found, with its kind from the catalogue row its map belongs to and its map's
+ * date, for grouping by name and kind (place-model.mjs groupPlaces).
+ * @param {CatalogueNext} c @param {CatalogueSearchRecord} record
+ * @returns {import('./place-model.mjs').PlaceEntry}
+ */
+export function placeEntry(c, record) {
+  const mapId = String(record.mapId || '');
+  const r = c.rec(mapId);
+  const s = c.seriesById?.get(/** @type {string} */ (c.seriesOfMap?.get(mapId)));
+  const kind = placeKindName({ seriesUnit: s?.unit, seriesName: s?.name, mapUnit: r.unit, mapName: r.name || record.subtitle });
+  const date = r.date ? String(r.date) : String(yearOf(r.name || record.subtitle) || '');
+  return { record, kind, date };
+}
+
 /** @param {CatalogueNext} c @param {PlaceGroup[]} groups */
 function placesHtml(c, groups) {
   const all = Boolean(c.limits['places']);
@@ -708,12 +743,12 @@ function placesHtml(c, groups) {
   return `<section class="cn-block cn-block--places" aria-labelledby="cn-places-h">
     <h3 class="cn-block__head cn-block__head--sticky" id="cn-places-h">${icon('map-pin')}<span>Places</span><span class="cn-count">${groups.length}</span>${toggle}</h3>
     <ul class="cn-places">${groups.slice(0, limit).map((g) => {
-      const kinds = [...new Set(g.items.map(({ record }) => placeKind(c, record)))];
-      const kind = kinds.length > 2 ? `${kinds.slice(0, 2).join(', ')} +${kinds.length - 2}` : kinds.join(', ');
-      return `<li class="cn-place"><details${groups.length === 1 ? ' open' : ''}>
-      <summary><span class="cn-place__thumb">${placeThumb(c, /** @type {(typeof g.items)[number]} */ (g.items[0]).record)}</span><span class="cn-place__name">${esc(g.name)}</span><span class="cn-place__kind">${esc(kind)}</span>${icon('chevron-down', 'cn-icon cn-place__chev')}</summary>
+      // A row is a place of one name and kind ("LISBURN", Local Government District · 3 editions),
+      // its editions by year inside (place-model.mjs groupPlaces).
+      return `<li class="cn-place" data-cn-place-kind="${esc(g.kind)}"><details${groups.length === 1 ? ' open' : ''}>
+      <summary>${placeThumb(c, /** @type {CatalogueSearchRecord} */ (g.thumb))}<span class="cn-place__name">${esc(g.name)}</span><span class="cn-place__kind">${esc(placeGroupLine(g, yearOf))}</span>${icon('chevron-down', 'cn-icon cn-place__chev')}</summary>
       <ul class="cn-place__list">${g.items.map(({ record }) => `<li class="cn-place__item">
-        <span class="cn-place__thumb">${placeThumb(c, record)}</span>
+        ${placeThumb(c, record)}
         <button type="button" class="cn-link cn-place__map" data-catalogue-search-action="open-feature-detail" data-map-id="${esc(record.mapId)}" data-feature-id="${esc(record.featureId || record.id)}" data-feature-name="${esc(record.title)}" data-feature-bbox="${esc((record.bbox || []).join(','))}">${esc(record.subtitle || record.mapId)}</button>
         <span class="cn-place__kind">${esc(placeKind(c, record))}</span>
         ${c.ui.renderCatalogueSearchActionStrip ? c.ui.renderCatalogueSearchActionStrip(record) : ''}

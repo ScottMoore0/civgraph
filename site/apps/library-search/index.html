@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Irish University Libraries Search</title>
+  <meta name="description" content="Search the records of Irish university library catalogues (Queen’s University Belfast, University of Galway, University of Limerick, Dublin City University) on the civic history of Ireland, a November 2026 snapshot: an independent app made by Civgraph, linking every record back to its library’s own catalogue.">
+  <!-- Unlisted and not indexed until the owner says otherwise (28 Nov 2026), as /qub was at first. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<!-- site:head theme="light" -->
+<script>document.documentElement.dataset.theme='light';</script>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var K='civgraph.langPreview',S='/assets/i18n/i18n.js?v=ee8f308dd46f',on=false;function load(){var i=window.civgraphI18n;if(i){if(i.show)i.show();return;}if(document.querySelector('script[data-i18n-runtime]'))return;var s=document.createElement('script');s.src=S;s.setAttribute('data-i18n-runtime','');document.head.appendChild(s);}window.civgraphLangReveal=function(){try{localStorage.setItem(K,'1');}catch(e){}load();};try{if(/[?&]lang-preview=0(?:&|$)/.test(location.search)){localStorage.removeItem(K);localStorage.removeItem('civgraph.lang');}on=localStorage.getItem(K)==='1';}catch(e){}if(on)load();})();</script>
+<link rel="stylesheet" href="/assets/ui/tokens.css?v=498b6f67bd4e">
+<link rel="stylesheet" href="/assets/ui/tokens-legacy.css?v=17646fa133f3">
+<link rel="stylesheet" href="/assets/ui/base.css?v=3afe8b0c1381">
+<link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
+<script defer src="/assets/site/site-chrome.js?v=55992f98f38b"></script>
+<!-- /site:head -->
+  <link rel="stylesheet" href="/assets/ui/search-app.css?v=16b90fcf740b">
+  <link rel="stylesheet" href="/apps/library-search/app.css?v=629233ace819">
+  <link rel="canonical" href="https://civgraph.net/libraries">
+</head>
+<body data-app="libraries">
+<!-- site:skip-links skip-also="#q:Skip to search" -->
+<a class="cg-skip-link" href="#main-content">Skip to main content</a>
+<a class="cg-skip-link" href="#q">Skip to search</a>
+<!-- /site:skip-links -->
+<nav class="qs-return" aria-label="Civgraph">
+<a class="qs-return__link" href="/" data-civgraph-return><span aria-hidden="true">←</span><img class="qs-return__mark" src="/assets/pages/img/bd2feea987bf.svg" alt="" width="14" height="17"><span>Return to the main Civgraph site</span></a>
+</nav>
+  <main id="main-content" class="qs-main">
+    <header class="qs-head">
+      <div class="qs-head__inner">
+        <h1 class="qs-title"><a href="/libraries" data-home>Irish University Libraries Search</a></h1>
+        <p class="qs-provided">provided by <a href="/">Civgraph</a></p>
+      </div>
+      <p class="qs-independent"><strong>Independent of the universities:</strong> this app is not an official service of any of them.
+        Each record is the library’s own catalogue record, with a link back to it in that library’s catalogue.
+        <a href="/libraries/sources" data-go="/libraries/sources">The libraries and their credits</a></p>
+    </header>
+
+    <div id="viewSearch">
+      <section class="qs-band" aria-label="Search">
+        <form id="searchForm" class="qs-band__inner" role="search">
+          <div class="qs-bar">
+            <svg aria-hidden="true" class="qs-icon qs-bar__icon" data-icon="lucide" data-icon-name="search" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" id="q" name="q" class="qs-bar__input" autocomplete="off" aria-label="Search the university library catalogue records"
+                   placeholder="Search titles, authors, subjects, notes…">
+            <button type="button" id="clearBtn" class="qs-bar__clear" aria-label="Clear the search" title="Clear" hidden>×</button>
+            <button type="submit" class="qs-bar__go">Search</button>
+          </div>
+          <div class="qs-band__row">
+            <button type="button" id="advToggle" class="qs-band__adv" aria-expanded="false" aria-controls="advanced">Advanced search ▾</button>
+            <p id="stats" class="qs-band__stats"></p>
+          </div>
+          <fieldset id="advanced" class="qs-advanced" hidden>
+            <legend class="qs-advanced__legend">Search one field (every field filled must match)</legend>
+            <label class="qs-field">Title<input type="text" id="f-title" name="title" autocomplete="off"></label>
+            <label class="qs-field">Author<input type="text" id="f-author" name="author" autocomplete="off"></label>
+            <label class="qs-field">Subject<input type="text" id="f-subject" name="subject" autocomplete="off"></label>
+            <label class="qs-field">Notes<input type="text" id="f-notes" name="notes" autocomplete="off"></label>
+            <button type="submit" class="qs-bar__go qs-advanced__go">Search</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <div class="qs-layout">
+        <aside class="qs-filters" aria-labelledby="filtersHead">
+          <button type="button" id="filtersToggle" class="qs-filters__toggle" aria-expanded="false" aria-controls="filtersPanel">
+            <svg aria-hidden="true" class="qs-icon" data-icon="lucide" data-icon-name="list-filter" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+            Filters
+          </button>
+          <div id="filtersPanel" class="qs-filters__panel" hidden>
+            <h2 id="filtersHead" class="qs-filters__title">Refine results</h2>
+            <fieldset class="qs-facet">
+              <legend>Held by</legend>
+              <p class="qs-facet__note">Titles any ticked library holds.</p>
+              <div id="libraryFilters" class="qs-facet__list"><p class="qs-muted">Loading the libraries…</p></div>
+            </fieldset>
+            <fieldset class="qs-facet">
+              <legend>Topic</legend>
+              <p class="qs-facet__note">Civgraph’s scope topics: a record must have every topic ticked.</p>
+              <div id="tagFilters" class="qs-facet__list"><p class="qs-muted">Loading the topics…</p></div>
+            </fieldset>
+            <fieldset class="qs-facet">
+              <legend>Format</legend>
+              <div id="formatFilters" class="qs-facet__list"></div>
+            </fieldset>
+            <fieldset class="qs-facet">
+              <legend>Publication year</legend>
+              <div class="qs-years">
+                <label class="qs-field qs-field--year">From<input type="number" id="from" name="from" form="searchForm" min="1" max="2100" inputmode="numeric" placeholder="year"></label>
+                <label class="qs-field qs-field--year">To<input type="number" id="to" name="to" form="searchForm" min="1" max="2100" inputmode="numeric" placeholder="year"></label>
+                <button type="submit" form="searchForm" class="qs-btn qs-btn--quiet">Apply</button>
+              </div>
+              <p id="yearError" class="qs-error" role="alert" hidden></p>
+            </fieldset>
+            <button type="button" id="clearFilters" class="qs-btn qs-btn--quiet">Clear filters</button>
+          </div>
+        </aside>
+
+        <section class="qs-results" aria-labelledby="resultsHead">
+          <h2 id="resultsHead" class="visually-hidden">Results</h2>
+          <div class="qs-toolbar">
+            <p id="status" class="qs-status" role="status" aria-live="polite"></p>
+            <div class="qs-sort">
+              <label for="sort" class="qs-sort__label">Sort by</label>
+              <select id="sort" name="sort" form="searchForm" class="qs-select">
+                <option value="relevance">Relevance</option>
+                <option value="year">Year</option>
+                <option value="title">Title</option>
+              </select>
+              <button type="button" id="dirBtn" class="qs-sortdir" data-dir="asc" title="Sort ascending - click for descending" aria-label="Sort direction: ascending">
+                <span class="qs-sortdir__label">A–Z</span><span class="qs-sortdir__arrow" aria-hidden="true">▲</span>
+              </button>
+            </div>
+          </div>
+          <div id="exportBar"></div>
+          <ol id="results" class="qs-list"></ol>
+          <div id="sentinel" class="qs-sentinel"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="viewRecord" hidden></div>
+    <div id="viewSources" hidden></div>
+
+    <section class="qs-about" aria-label="About this app">
+      <p>Irish University Libraries Search is an app made by Civgraph. It holds the records within Civgraph’s scope
+        (law, parliaments, elections, local government, places and maps, population, political history and reference works)
+        of the catalogues of Queen’s University Belfast Library, University of Galway Library, the Glucksman Library of the
+        University of Limerick and DCU Library, harvested in November 2026: what the catalogues recorded then, not live availability.</p>
+      <p>Civgraph, and this app, are independent of the universities. Every record links back to its record in its library’s
+        catalogue. “Within Civgraph scope” is Civgraph’s own label, made by rules and review.
+        <a href="/libraries/sources" data-go="/libraries/sources">The libraries and their credits</a></p>
+    </section>
+  </main>
+  <script type="importmap">{"imports":{"/apps/library-search/api.js":"/apps/library-search/api.js?v=1c228cb0c41e","/apps/library-search/config.js":"/apps/library-search/config.js?v=d4544979ad3f","/apps/library-search/state-machines.js":"/apps/library-search/state-machines.js?v=25983d46910b","/apps/library-search/url-state.js":"/apps/library-search/url-state.js?v=22e8e82cd5e9","/apps/library-search/views.js":"/apps/library-search/views.js?v=64d5f60b1f5a","/apps/qub-catalogue/config.js":"/apps/qub-catalogue/config.js?v=346b16f5b09d","/apps/qub-catalogue/url-state.js":"/apps/qub-catalogue/url-state.js?v=404383eeafc4","/assets/ui/state/machine.js":"/assets/ui/state/machine.js?v=0aa7e114e335","/pkg/core/src/format.js":"/pkg/core/src/format.js?v=7558338eb44b","/pkg/core/src/html.js":"/pkg/core/src/html.js?v=530f0ca2b066","/pkg/core/src/qub-formats.mjs":"/pkg/core/src/qub-formats.mjs?v=7233e05d7f2f","/pkg/ui/search-app/catalogue-views.js":"/pkg/ui/search-app/catalogue-views.js?v=6913f5670822","/pkg/ui/search-app/controller.js":"/pkg/ui/search-app/controller.js?v=71c60e3ce404","/pkg/ui/search-app/state-machines.js":"/pkg/ui/search-app/state-machines.js?v=4e4745b91b79","/pkg/ui/search-app/templates.js":"/pkg/ui/search-app/templates.js?v=cd235258d10f","/pkg/ui/search-app/url-state.js":"/pkg/ui/search-app/url-state.js?v=7e1a047619db"}}</script>
+  <script type="module" src="/apps/library-search/app.js?v=66543c31108f"></script>
+</body>
+</html>

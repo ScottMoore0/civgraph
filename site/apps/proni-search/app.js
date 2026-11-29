@@ -26,6 +26,7 @@
  * count.js's answer; `breakdown=1` adds `levels`.
  * @typedef {import('../../packages/types/index.js').ApiV1.ProniCountCountAnswer & { levels?: ProniLevelCount[] }} ProniCountAnswer
  */
+import { siteNumber } from '../../pkg/core/src/format.js';
 import { AZ_SCOPE, CARD_CHILDREN, CARD_DESCRIPTION, COPY_FLASH, MODAL, RESULTS, ROOTS, VIEW } from './state-machines.js';
 import { esc, recordHtml, recordNotFound, recordShell, refToPath, refWidget } from '../../pkg/ui/src/templates/proni/record-view.js';
 // The search apps' shared behaviour (routing, the dialog, copying, the sort and advanced-search
@@ -109,7 +110,7 @@ const pluralLevel = (/** @type {string} */ level, /** @type {number} */ n) => (n
 function formatLevels(levels) {
   return levels.slice()
     .sort((a, b) => levelRank(a.level) - levelRank(b.level) || String(a.level).localeCompare(String(b.level)))
-    .map((l) => `${l.n.toLocaleString()} ${pluralLevel(l.level || 'Other', l.n)}`)
+    .map((l) => `${siteNumber(l.n)} ${pluralLevel(l.level || 'Other', l.n)}`)
     .join(', ');
 }
 
@@ -249,7 +250,7 @@ function updateStatus() {
   const browseMode = state.letter && !hasTextInput();
   if (state.azScope.state() === 'all') {
     els.status.textContent = state.total != null
-      ? `${state.total.toLocaleString()} top-level references, A–Z`
+      ? `${siteNumber(state.total)} top-level references, A–Z`
       : 'Loading the full reference list…';
     return;
   }
@@ -258,12 +259,12 @@ function updateStatus() {
     // could not see how many records they were looking at. count.js already returns the
     // per-level numbers; the total is their sum, not another query.
     const total = state.levels.reduce((sum, l) => sum + (Number(l.n) || 0), 0);
-    els.status.textContent = `Reference ${state.letter} - ${total.toLocaleString()} record${total === 1 ? '' : 's'}: ${formatLevels(state.levels)}`;
+    els.status.textContent = `Reference ${state.letter} - ${siteNumber(total)} record${total === 1 ? '' : 's'}: ${formatLevels(state.levels)}`;
     return;
   }
   if (state.total != null && !browseMode) {
     const scope = state.letter ? ` in reference ${state.letter}` : '';
-    els.status.textContent = state.total === 0 ? 'No matching records.' : `${state.total.toLocaleString()} result${state.total === 1 ? '' : 's'}${scope}`;
+    els.status.textContent = state.total === 0 ? 'No matching records.' : `${siteNumber(state.total)} result${state.total === 1 ? '' : 's'}${scope}`;
     return;
   }
   // Deliberately no "N+" while the exact count is in flight. It is only ever wrong for a
@@ -272,7 +273,7 @@ function updateStatus() {
   // ended the loaded count IS exact, so it is shown then.
   const n = state.seen.size;
   if (browseMode) { els.status.textContent = `Reference ${state.letter} - counting…`; return; }
-  if (resultsEnded() && n) els.status.textContent = `${n.toLocaleString()} result${n === 1 ? '' : 's'}`;
+  if (resultsEnded() && n) els.status.textContent = `${siteNumber(n)} result${n === 1 ? '' : 's'}`;
   else if (resultsEnded()) els.status.textContent = 'No matching records.';
   else els.status.textContent = 'Searching…';
 }
@@ -340,7 +341,7 @@ async function renderAllRoots(reset, rid) {
   const slice = state.allSections.slice(state.allIndex, state.allIndex + ALL_SECTION_BATCH);
   for (const [letter, items] of slice) {
     const heading = `<li class="ps-section" role="presentation"><h2 class="ps-section__title" id="ps-section-${esc(letter)}">${esc(letter)}</h2>`
-      + `<span class="ps-section__count">${items.length.toLocaleString()} record${items.length === 1 ? '' : 's'}</span></li>`;
+      + `<span class="ps-section__count">${siteNumber(items.length)} record${items.length === 1 ? '' : 's'}</span></li>`;
     els.results.insertAdjacentHTML('beforeend', heading + items.map((r) => card(r)).join(''));
   }
   state.allIndex += slice.length;

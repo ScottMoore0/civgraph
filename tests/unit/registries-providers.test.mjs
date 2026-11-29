@@ -92,3 +92,10 @@ test("jurisdiction chips follow the attribution registry: NI and IE bodies carry
 test('the Historic Environment Division is listed by its own name, keeping HED (owner, 28 Nov 2026)', () => {
   assert.deepEqual(PROVIDERS.byId.get('dfc-hed'), { id: 'dfc-hed', full: 'Historic Environment Division', short: 'HED', jurisdiction: 'NI', listed: 'Historic Environment Division' });
 });
+
+test("people are the attribution registry's individuals, and the browser slice lists them (owner's report, 28 Nov 2026)", () => {
+  const bodies = new Map(read('data/database/providers.json').providers.map((/** @type {{ id: string, jurisdiction?: string }} */ p) => [p.id, p.jurisdiction]));
+  for (const p of registry.providers) assert.equal(Boolean(p.person), Boolean(p.body && bodies.get(p.body) === 'individual'), `${p.id}: person follows the attribution registry`);
+  assert.deepEqual(browserProviders(registry).people, registry.providers.filter((p) => p.person).map((p) => p.id));
+  assert.ok(browserProviders(registry).people.includes('paddy-matthews'));
+});

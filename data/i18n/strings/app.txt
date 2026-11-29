@@ -650,3 +650,61 @@ Reset the colour of {name} ¦ ¦
 Description: {name} ¦ Cur síos: {name} ¦
 Animation adapted from ¦ Beochan curtha in oiriúint ó ¦
 (ODI Belfast at NICVA), ¦ (ODI Béal Feirste ag NICVA), ¦
+
+# The party strip above the timeline (packages/map/src/views/party-strip-view.mjs, 28 Nov 2026)
+Election key: parties ¦ ¦
+Constituencies won ¦ ¦
+Constituencies led ¦ ¦
+Areas won ¦ ¦
+Areas led ¦ ¦
+Councils won ¦ ¦
+Councils led ¦ ¦
+One dot per seat on the map, in the colour of the party that won it ¦ ¦
+Bars on the map: each party's share of the vote ¦ ¦
+
+# The results pane's maximise button (election-manager.js setPaneSize, 28 Nov 2026)
+Maximise the election results ¦ ¦
+Restore the map and the results to their sizes ¦ ¦
+
+# The election hover cards (packages/map/src/views/election-hover-card.mjs, 28 Nov 2026)
+Click for full results ¦ ¦
+No party label ¦ ¦
+# The SVG transfers view (packages/map/src/views/stv-transfers-model.mjs TRANSFERS_TEXT).
+Count {n} ¦ ¦
+Stage {n} of {m} ¦ ¦
+Count {n} of {m} ¦ ¦
+Seat {n} of {m} ¦ ¦
+Transfer of {name}'s surplus ¦ ¦
+Transfer of the surpluses of {names} ¦ ¦
+Exclusion of {names} ¦ ¦
+Not recorded whose votes were transferred ¦ ¦
+No votes transferred ¦ ¦
+{name}: {votes} ÷ {d} ¦ ¦
+Quota {n} ¦ ¦
+Highest average {n} ¦ ¦
+Elected without reaching the quota ¦ ¦
+{n} transferred ¦ ¦
+{n} non-transferable ¦ ¦
+Non-transferable: no further preference for a continuing candidate, or value lost by rounding transfer values down. ¦ ¦
+Non-transferable papers not effective: no further preference for a continuing candidate. ¦ ¦
+Totals are values: each ballot paper counts 1,000. ¦ ¦
+The source gives each candidate's gain, not whose votes it came from, so these votes travel as one parcel. ¦ ¦
+{name}'s surplus of {n} was not transferred at this stage. ¦ ¦
+{name}'s surplus of {n} was not transferred at this count. ¦ ¦
+Seats allocated by the D'Hondt method: each list's votes are divided by one more than the seats it has won, and the highest average takes the next seat. ¦ ¦
+The seats worked out here differ from the seats the source records. ¦ ¦
+No count figures are recorded for this contest. ¦ ¦
+Transfers: {name} ¦ ¦
+Transfers controls ¦ ¦
+Play ¦ ¦
+Pause ¦ ¦
+Stages ¦ ¦
+Flow ¦ ¦
+Download SVG ¦ ¦
+Download PNG ¦ ¦
+Every transfer of the count, stage by stage: {name} ¦ ¦
+Votes at the end of each stage: {name} ¦ ¦
+Votes at the end of each count: {name} ¦ ¦
+Highest averages for each seat: {name} ¦ ¦
+Keys: Space plays or pauses, the arrow keys step, Home and End go to the first and last. ¦ ¦
+1 seat ¦ ¦
