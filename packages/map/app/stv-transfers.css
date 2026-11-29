@@ -1,0 +1,218 @@
+/*
+ * A lazy stylesheet (see election-trends.css): scripts/build/app-bundle.mjs builds it into
+ * app/build/chunks/, and the Transfers tab (packages/map/src/election/transfers-svg-methods.js)
+ * loads it with the view's code (lazy-stylesheet.mjs). Served as itself at
+ * /app/src/stv-transfers.css for the component gallery.
+ *
+ * The SVG transfers view (packages/map/src/stv-transfers.mjs; drawn by views/stv-transfers-*.mjs):
+ * a contest's count, stage by stage, behind the Transfers tab's engine switch. Layout and the
+ * drawing's chrome on the tokens; the bars' and bands' fills are party (registry) colours the
+ * renderer writes.
+ */
+.stv-transfers {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.stv-transfers__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.stv-transfers__transport,
+.stv-transfers__exports {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.stv-transfers__exports {
+  margin-left: auto;
+}
+
+.stv-transfers__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stv-transfers__button:hover,
+.stv-transfers__button[aria-pressed="true"],
+.stv-transfers__view[aria-pressed="true"] {
+  background: var(--surface-sunken);
+}
+
+.stv-transfers__button:focus-visible,
+.stv-transfers__view:focus-visible,
+.stv-transfers__slider:focus-visible,
+.stv-transfers__stage:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+}
+
+.stv-transfers__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.stv-transfers__scrub {
+  display: flex;
+  flex: 1 1 120px;
+  min-width: 96px;
+}
+
+.stv-transfers__slider {
+  width: 100%;
+  accent-color: var(--color-primary);
+}
+
+.stv-transfers__position {
+  min-width: 3.5em;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stv-transfers__views {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.stv-transfers__view {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.stv-transfers__view[aria-pressed="true"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.stv-transfers__heading {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.stv-transfers__notes {
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.stv-transfers__stage {
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.stv-transfers__svg {
+  display: block;
+  font-family: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.stv-transfers__svg text {
+  fill: var(--text);
+}
+
+.stv-transfers__svg .stv-transfers__status,
+.stv-transfers__svg .stv-flow__column {
+  fill: var(--text-muted);
+  font-weight: 400;
+}
+
+.stv-transfers__track {
+  fill: var(--chart-grid);
+}
+
+.stv-transfers__value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  /* A halo in the pane's colour, so the quota line never strikes through a figure. */
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.stv-transfers__row--excluded .stv-transfers__bar,
+.stv-transfers__row--excluded .stv-transfers__name {
+  opacity: .45;
+}
+
+.stv-transfers__row--elected .stv-transfers__name {
+  font-weight: 700;
+}
+
+.stv-transfers__row.is-donor .stv-transfers__bar {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.stv-transfers__threshold line,
+.stv-transfers__threshold path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.stv-transfers__svg .stv-transfers__threshold text {
+  fill: var(--color-primary);
+  font-weight: 700;
+}
+
+.stv-flow__link--carry {
+  opacity: .25;
+}
+
+.stv-flow__link--transfer {
+  opacity: .6;
+}
+
+.stv-flow__link:hover {
+  opacity: .9;
+}
+
+.stv-flow__current {
+  fill: var(--chart-grid);
+}
+
+.stv-transfers__svg .stv-flow__column.is-current {
+  fill: var(--text);
+  font-weight: 700;
+}
+
+.stv-transfers__foot p,
+.stv-transfers__empty {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}

@@ -18,7 +18,8 @@ const planFor = (paths, { full = false, manifestArgs } = {}) => {
 };
 
 const PERSON_FIXTURES = [
-  ['data/elections-source/dail/2024/dublin-bay-north.json'],
+  ['data/elections-source/data/elections/dail-eireann/2024-11-29/dublin-bay-north.json'],
+  ['data/elections-source/data/elections_index.json'],
   ['data/elections/persons/person_id_merges.csv'],
   ['data/elections/persons/person_registry.json', 'site/index.html'],
   ['scripts/ingest/persons/apply_person_ids_v2.py'],
@@ -43,6 +44,23 @@ test('every plan that re-stamps person ids passes --withhold-unmappable', () => 
   assert.equal(seen, PERSON_FIXTURES.length * 10);
   assert.equal(manifestArgsWithWithhold(undefined), WITHHOLD);
   assert.equal(manifestArgsWithWithhold('--a'), `--a ${WITHHOLD}`);
+});
+
+test('the election source\'s code (its css/ and js/, the STV animation engine), README and demo never re-stamp person ids (28 Nov 2026)', () => {
+  for (const paths of [
+    ['data/elections-source/js/stages2.js'],
+    ['data/elections-source/js/election_viewer.js', 'data/elections-source/js/animation_preview.js'],
+    ['data/elections-source/css/stages.css', 'data/elections-source/css/election-viewer.css'],
+    ['data/elections-source/README.md', 'data/elections-source/demo.html'],
+  ]) {
+    for (const manifestArgs of [undefined, WITHHOLD]) {
+      const { persons, plan } = planFor(paths, { manifestArgs });
+      assert.equal(persons, false, paths.join());
+      assert.equal(plan.filter((s) => s.id === 'persons' || s.args.some((a) => /rebuild-person-ids|persons:rebuild/.test(a))).length, 0, paths.join());
+    }
+  }
+  // The source's data beside them still does.
+  assert.equal(planFor(['data/elections-source/js/stages2.js', 'data/elections-source/data/party-ids.json']).persons, true);
 });
 
 test('the script never runs the person-id step any other way', () => {
@@ -99,7 +117,7 @@ test('the plan follows the class of what changed', () => {
 });
 
 test('the data chain runs each step after what it reads', () => {
-  const { plan } = planFor(['data/elections-source/dail/2024/x.json']);
+  const { plan } = planFor(['data/elections-source/data/elections/dail-eireann/2024-11-29/x.json']);
   const ids = plan.map((s) => s.id);
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [

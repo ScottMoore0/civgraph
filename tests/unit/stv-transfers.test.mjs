@@ -10,13 +10,13 @@ import { readFileSync } from 'node:fs';
 import {
   buildTransfersModel, formatTransferVotes, transferRowOrder, transferStageHeading, transferStageNotes, transferStatusText,
   transfersJurisdiction, transfersModelNotes, transferParcels,
-} from '../../packages/map/src/views/stv-transfers-model.mjs';
+} from '@civgraph/map/views/stv-transfers-model.mjs';
 import {
   COMPACT_BELOW, MIN_FONT, NT_ROW_ID, estimateTransfersText, fitTransfersText, layoutTransfersBars, layoutTransfersFlow, transfersFrame,
-} from '../../packages/map/src/views/stv-transfers-layout.mjs';
-import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersExportSvg, transfersTableHtml } from '../../packages/map/src/views/stv-transfers-svg.mjs';
-import { transfersEngine } from '../../packages/map/src/election/transfers-engine.mjs';
-import { TRANSFERS_PLAYBACK } from '../../packages/map/src/election/transfers-playback-state.mjs';
+} from '@civgraph/map/views/stv-transfers-layout.mjs';
+import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersExportSvg, transfersTableHtml } from '@civgraph/map/views/stv-transfers-svg.mjs';
+import { transfersEngine } from '@civgraph/map/election/transfers-engine.mjs';
+import { TRANSFERS_PLAYBACK } from '@civgraph/map/election/transfers-playback-state.mjs';
 
 const { contests } = JSON.parse(readFileSync(new URL('../fixtures/stv-transfers/contests.json', import.meta.url), 'utf8'));
 /** @param {string} id */
