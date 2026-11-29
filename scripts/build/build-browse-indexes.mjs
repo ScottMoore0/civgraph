@@ -691,6 +691,10 @@ function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, 
       provider: normalizeArray(map.provider || map.providers),
       credits: normalizeArray(map.credits || map.credit || map.sourceCredit),
       licence: rights.licence,
+      // A map under more than one licence (its providers' differ): each, with whom it covers.
+      licences: rights.licences,
+      // The sources its credits name, under their own licences (owner, 29 Nov 2026).
+      sourceLicences: rights.sourceLicences,
       licenceBasis: rights.licenceBasis,
       licenceNote: rights.licenceNote,
       attribution: rights.attribution,

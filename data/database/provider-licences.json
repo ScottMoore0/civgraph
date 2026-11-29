@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-11-29",
-  "about": "Standing licences by provider (owner decision D1, 29 Nov 2026). The licence a provider publishes its open data under, applied at build time to a map in data/database/maps.json that records no licence of its own (scripts/lib/provider-licences.mjs). A map's own licence always wins; a map that is a derived edition (cloneOf) takes its source map's licence; a map whose providers or credited sources resolve to different licences, or include a provider not listed here, gets none and is listed for the owner. `sourceHosts`: the entry applies only when the map's references or downloads link to one of these hosts (or a subdomain), because the licence covers what the body publishes as open data there, not everything it makes. Each public body's licence was checked against its own published licence statement, cited in `citations`; Browse map pages, the catalogue and the Licence page read this file.",
+  "about": "Standing licences by provider (owner decision D1, 29 Nov 2026). The licence a provider publishes its open data under, applied at build time to a map in data/database/maps.json that records no licence of its own (scripts/lib/provider-licences.mjs). A map's own licence always wins; a map that is a derived edition (cloneOf) takes its source map's licence; a map whose providers' licences differ is under each of them, part by part, and a source its credits name keeps its own licence, which must fit the map's (owner, 29 Nov 2026); a map with a provider not listed here, or whose sources' licences do not fit, gets none and is listed for the owner. A `sourceHosts` value with a path applies only to links under that path. `sourceHosts`: the entry applies only when the map's references or downloads link to one of these hosts (or a subdomain), because the licence covers what the body publishes as open data there, not everything it makes. Each public body's licence was checked against its own published licence statement, cited in `citations`; Browse map pages, the catalogue and the Licence page read this file.",
   "providers": [
     {
       "id": "tailte-eireann",
@@ -97,6 +97,175 @@
       "appliesTo": "Maps made by Scott Moore",
       "citations": [
         { "label": "The owner's statement of the licence, 29 November 2026 (decision D1)" }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "cso",
+      "names": ["CSO"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["www.cso.ie", "data.gov.ie"],
+      "appliesTo": "Central Statistics Office statistics and census boundary files, on its own site and data.gov.ie",
+      "citations": [
+        { "label": "CSO, Copyright Policy", "url": "https://www.cso.ie/en/aboutus/whoweare/copyrightpolicy/", "says": "Statistical information on the CSO website is free to use under CC BY 4.0; the Government of Ireland holds the copyright unless noted otherwise." },
+        { "label": "CSO, Census 2011 Boundary Files", "url": "https://www.cso.ie/en/census/census2011reports/census2011boundaryfiles/", "says": "The boundary files offered for download (Garda areas, Gaeltacht, local electoral areas, small areas, constituencies, electoral divisions, dioceses, parishes) are licensed CC BY 4.0." },
+        { "label": "data.gov.ie, Central Statistics Office datasets", "url": "https://data.gov.ie/organization/central-statistics-office", "says": "13,132 of the CSO's 13,133 datasets are CC BY 4.0; one states no licence." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "nisra",
+      "names": ["NISRA"],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk", "www.nisra.gov.uk/publications/super-data-zone-boundaries-gis-format"],
+      "appliesTo": "NISRA open data on OpenDataNI, and the Data Zone and Super Data Zone boundary files whose download page states the licence (not NISRA mapping in general: its statement exempts mapping derived from OSNI)",
+      "citations": [
+        { "label": "NISRA, Crown copyright", "url": "https://www.nisra.gov.uk/crown-copyright", "says": "Information on NISRA sites may be re-used under the Open Government Licence, except logos and Land & Property Services mapping, or anything derived from OSNI mapping." },
+        { "label": "NISRA, Super Data Zone boundaries in GIS format", "url": "https://www.nisra.gov.uk/publications/super-data-zone-boundaries-gis-format", "says": "The Data Zone and Super Data Zone boundary downloads contain OSNI information licensed under the Open Government Licence v3.0." },
+        { "label": "OpenDataNI, Northern Ireland Statistics and Research Agency datasets", "url": "https://www.opendatani.gov.uk/organization/northern-ireland-statistics-and-research-agency", "says": "All 34 of NISRA's datasets on OpenDataNI name the UK Open Government Licence." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "tii",
+      "names": ["Transport Infrastructure Ireland"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie"],
+      "appliesTo": "Transport Infrastructure Ireland open data on data.gov.ie",
+      "citations": [
+        { "label": "TII, Re-use of Public Sector Information", "url": "https://www.tii.ie/en/compliance/reuse-of-public-sector-information/", "says": "TII information is re-used under a public sector information licence conforming to CC BY 4.0, with an attribution statement naming TII." },
+        { "label": "data.gov.ie, Transport Infrastructure Ireland datasets", "url": "https://data.gov.ie/organization/transport-infrastructure-ireland", "says": "All 36 TII datasets are CC BY 4.0, including the seven these maps use." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "gsi",
+      "names": ["Geological Survey Ireland"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie"],
+      "appliesTo": "Geological Survey Ireland open data on data.gov.ie, except its groundwater flooding data (CC BY-NC-ND 4.0)",
+      "citations": [
+        { "label": "Geological Survey Ireland, Data and Maps", "url": "https://gsi.ie/data-and-maps/", "says": "Data produced by GSI is CC BY 4.0 unless otherwise specified; groundwater flooding data is licensed CC BY-NC-ND 4.0." },
+        { "label": "data.gov.ie, Geological Survey Ireland datasets", "url": "https://data.gov.ie/organization/geological-survey-of-ireland", "says": "59 of 64 GSI datasets are CC BY 4.0; the 5 groundwater and surface-water flood maps are CC BY-NC-ND 4.0." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "npws",
+      "names": ["National Parks & Wildlife Service (NPWS)"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie"],
+      "appliesTo": "National Parks & Wildlife Service open data on data.gov.ie",
+      "citations": [
+        { "label": "NPWS, Open Data Policy", "url": "https://www.npws.ie/maps-and-data/open-data-policy", "says": "NPWS publishes its data as open data under CC BY 4.0 by default, except sensitive, third-party, personal or draft data." },
+        { "label": "data.gov.ie, Special Protection Areas", "url": "https://data.gov.ie/dataset/special-protection-areas", "says": "The NPWS Special Protection Area and proposed Natural Heritage Area records are CC BY 4.0." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "niah",
+      "names": ["National Inventory of Architectural Heritage (NIAH)"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie"],
+      "appliesTo": "The NIAH national dataset on data.gov.ie (not the buildingsofireland.ie website, whose terms are non-commercial)",
+      "citations": [
+        { "label": "data.gov.ie, National Inventory of Architectural Heritage (NIAH) National Dataset", "url": "https://data.gov.ie/dataset/national-inventory-of-architectural-heritage-niah-national-dataset", "says": "The NIAH national dataset record is CC BY 4.0." },
+        { "label": "buildingsofireland.ie, Terms and Conditions", "url": "https://www.buildingsofireland.ie/terms-and-conditions/", "says": "The website's content may be used for educational or private purposes with credit; commercial use needs NIAH's written agreement." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "national-monuments-service",
+      "names": ["National Monuments Service"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie", "www.archaeology.ie"],
+      "appliesTo": "National Monuments Service open data, including the Archaeological Survey of Ireland",
+      "citations": [
+        { "label": "National Monuments Service, Open Data", "url": "https://www.archaeology.ie/collections-and-publications/open-data/", "says": "NMS open datasets, the Archaeological Survey of Ireland among them, are licensed CC BY 4.0 unless otherwise stated." },
+        { "label": "data.gov.ie, National Monuments Service - Archaeological Survey of Ireland", "url": "https://data.gov.ie/dataset/national-monuments-service-archaeological-survey-of-ireland", "says": "The dataset record is CC BY 4.0." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "bgs",
+      "names": ["BGS"],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk"],
+      "appliesTo": "British Geological Survey data published with GSNI on OpenDataNI (BGS uses other licences elsewhere, some non-commercial)",
+      "citations": [
+        { "label": "OpenDataNI, GSNI 250K Geology", "url": "https://admin.opendatani.gov.uk/dataset/gsni-250k-geology", "says": "The dataset record names the UK Open Government Licence v3." },
+        { "label": "BGS, OpenGeoscience", "url": "https://www.bgs.ac.uk/geological-data/opengeoscience/", "says": "BGS open products each use one of several licences (OGL, BGS Open Licence, BGS Non-Commercial, BGS Viewer)." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "ordnance-survey",
+      "names": ["Ordnance Survey"],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk"],
+      "appliesTo": "The historical Ordnance Survey six-inch sheets (Editions 1 and 2) as OSNI publishes them on OpenDataNI",
+      "citations": [
+        { "label": "OpenDataNI, OSNI Open Data - Historical Six Inch to One Mile County Series, Editions 1 and 2 (12 county records)", "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-historical-six-inch-to-one-mile-county-series-edition-1-1829-1835-antrim", "says": "All 12 county records, published by LPS (OSNI), name the UK Open Government Licence v3." },
+        { "label": "Copyright, Designs and Patents Act 1988, s.163", "url": "https://www.legislation.gov.uk/ukpga/1988/48/section/163", "says": "Crown copyright in a published work lasts until 50 years after the end of the year of first publication." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "dfi",
+      "names": ["Department for Infrastructure - Rivers", "DfI", "Roads NI"],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk"],
+      "appliesTo": "Department for Infrastructure (Rivers, Roads) open data on OpenDataNI",
+      "citations": [
+        { "label": "Department for Infrastructure, Crown copyright", "url": "https://www.infrastructure-ni.gov.uk/articles/crown-copyright-infrastructure", "says": "Information on the DfI website may be re-used under the Open Government Licence; OSNI mapping and anything derived from it is exempt." },
+        { "label": "OpenDataNI, Terms and conditions", "url": "https://www.opendatani.gov.uk/terms-and-conditions", "says": "Each dataset's licence is stated in its record; the Open Government Licence applies unless noted otherwise." },
+        { "label": "OpenDataNI, Carriageway and Footway Surface Defects; Coastal Flood Boundary Extreme Sea Levels (2018) - NI Extract", "url": "https://admin.opendatani.gov.uk/dataset/surface-defects", "says": "Both dataset records name the UK Open Government Licence." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "clms",
+      "names": ["Copernicus Land Monitoring Service (EEA)"],
+      "licence": "Copernicus data policy (Regulation (EU) No 1159/2013)",
+      "sourceHosts": ["land.copernicus.eu"],
+      "appliesTo": "Copernicus Land Monitoring Service products (such as CORINE Land Cover), distributed by the European Environment Agency",
+      "citations": [
+        { "label": "European Environment Agency, ArcGIS item 'Corine Land Cover 2018'", "url": "https://www.arcgis.com/sharing/rest/content/items/f9a8ae48d60a49f1bd9b16dba0f2c5fe?f=json", "says": "Full, open and free access under Regulation (EU) No 1159/2013, provided users credit the source, flag modifications and do not imply EU endorsement." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "osm",
+      "names": ["OSM"],
+      "licence": "ODbL 1.0",
+      "licenceUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "sourceHosts": ["openstreetmap.org"],
+      "appliesTo": "OpenStreetMap data",
+      "citations": [
+        { "label": "OpenStreetMap, Copyright and Licence", "url": "https://www.openstreetmap.org/copyright", "says": "OpenStreetMap data is open data under the ODbL: credit the contributors, and share altered or built-upon data under the same licence." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "trinity-college-dublin",
+      "names": ["Trinity College Dublin"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie"],
+      "appliesTo": "Trinity College Dublin's Irish Peat Soils Map on data.gov.ie",
+      "citations": [
+        { "label": "data.gov.ie, Irish Peat Soils Map", "url": "https://data.gov.ie/dataset/irish-peat-soil-map", "says": "The dataset record (Trinity College Dublin) is CC BY 4.0." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "epa",
+      "names": ["EPA"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie", "gis.epa.ie"],
+      "appliesTo": "Ireland's Environmental Protection Agency open data",
+      "citations": [
+        { "label": "EPA (Ireland), GIS data download", "url": "https://gis.epa.ie/GetData/Download", "says": "Data offered for download on the EPA GIS site is made available under CC BY 4.0." },
+        { "label": "data.gov.ie, Environmental Protection Agency datasets", "url": "https://data.gov.ie/organization/environmental-protection-agency", "says": "All 452 EPA datasets are CC BY 4.0." }
       ],
       "checked": "2026-11-29"
     }

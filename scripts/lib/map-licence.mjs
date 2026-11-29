@@ -20,7 +20,9 @@
  * map's (scripts/lib/provider-licences.mjs, data/database/provider-licences.json; owner decision
  * D1, 29 Nov 2026) when the caller passes a resolver: `licenceBasis` says which ('own', 'derived'
  * or 'standing'), and a standing licence links to its row of the Licence page's table
- * ("standing-<entry id>").
+ * ("standing-<entry id>"). A map whose providers' licences differ is under each of them
+ * (`licences`, each with the providers it covers), and the sources its credits name keep their
+ * own licences (`sourceLicences`) (owner, 29 Nov 2026).
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -105,23 +107,41 @@ export function licenceDisplay(raw, url) {
  */
 
 /**
+ * @typedef {{ name: string, url?: string, page: string }} LicenceShown
+ * @typedef {LicenceShown & { credit: string[] }} CreditedLicence  a licence with the providers or
+ *   sources it covers
+ */
+
+/**
  * The licence, attribution and source credits of one catalogue map, each null or empty when the
- * map records none.
+ * map records none. A map under more than one licence (its providers' standing licences differ)
+ * has `licence` null and each licence, with the providers it covers, in `licences`; the sources
+ * its credits name are listed under their own licences in `sourceLicences`.
  * @param {MapRightsFields} map
  * @param {((map: MapRightsFields) => import('./provider-licences.mjs').LicenceResolution) | null} [resolve]
  *   the standing-licence resolver (provider-licences.mjs licenceResolver); without it only the
  *   map's own licence is read
- * @returns {{ licence: { name: string, url?: string, page: string } | null, licenceBasis: import('./provider-licences.mjs').LicenceBasis | null, licenceNote: string | null, attribution: string | null, sourceCredits: string[] }}
+ * @returns {{ licence: LicenceShown | null, licences: CreditedLicence[], sourceLicences: CreditedLicence[], licenceBasis: import('./provider-licences.mjs').LicenceBasis | null, licenceNote: string | null, attribution: string | null, sourceCredits: string[] }}
  */
 export function mapRights(map, resolve = null) {
   const credits = Array.isArray(map.sourceCredits) ? map.sourceCredits : [map.sourceCredits];
   const own = licenceDisplay(map.licence ?? map.license, map.licenceUrl ?? map.licenseUrl);
   const resolved = !own && resolve ? resolve(map) : null;
-  const inherited = resolved?.licence ? licenceDisplay(resolved.licence) : null;
-  if (inherited && resolved?.licence && resolved.entries.length === 1) inherited.page = `${LICENCE_PAGE}#standing-${resolved.entries[0]}`;
+  const found = resolved && 'parts' in resolved ? resolved : null;
+  /** @param {import('./provider-licences.mjs').LicencePart} part @returns {CreditedLicence} */
+  const shown = (part) => {
+    const display = /** @type {LicenceShown} */ (licenceDisplay(part.licence, part.licenceUrl));
+    // A licence one row of the table gives links that row of the Licence page.
+    if (part.entries.length === 1) display.page = `${LICENCE_PAGE}#standing-${part.entries[0]}`;
+    return { ...display, credit: part.providers };
+  };
+  const parts = found ? found.parts.map(shown) : [];
+  const single = parts.length === 1 ? /** @type {CreditedLicence} */ (parts[0]) : null;
   return {
-    licence: own || inherited,
-    licenceBasis: own ? 'own' : inherited && resolved?.licence ? resolved.basis : null,
+    licence: own || (single ? { name: single.name, ...(single.url ? { url: single.url } : {}), page: single.page } : null),
+    licences: parts.length > 1 ? parts : [],
+    sourceLicences: found ? found.sources.map(shown) : [],
+    licenceBasis: own ? 'own' : found ? found.basis : null,
     licenceNote: clean(map.licenceNote ?? map.licenseNote) || null,
     attribution: clean(map.attribution) || null,
     sourceCredits: [...new Set(credits.map(clean).filter(Boolean))],

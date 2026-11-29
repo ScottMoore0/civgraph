@@ -158,14 +158,14 @@ function licenceKind(name) {
  */
 export function renderStanding(table) {
   const rows = (table.providers || []).map((entry) => {
-    const terms = Object.entries(RIGHTS).find(([key, w]) => [key, w.title].some((n) => licenceKind(n) === licenceKind(entry.licence)))?.[1].url;
+    const terms = entry.licenceUrl || Object.entries(RIGHTS).find(([key, w]) => [key, w.title].some((n) => licenceKind(n) === licenceKind(entry.licence)))?.[1].url;
     const licence = terms ? `<a href="${esc(terms)}" rel="noopener noreferrer" target="_blank">${esc(entry.licence)}</a>` : esc(entry.licence);
     const cites = (entry.citations || []).map((c) => (c.url ? `<a href="${esc(c.url)}" rel="noopener noreferrer" target="_blank">${esc(c.label)}</a>` : esc(c.label))).join('; ');
     return `<tr id="standing-${esc(entry.id)}"><th scope="row">${esc(entry.names.join(', '))}</th><td>${licence}</td><td>${esc(entry.appliesTo || '')}</td><td>${cites}${entry.checked ? ` (checked ${esc(entry.checked)})` : ''}</td></tr>`;
   });
   return [
     '<h3 id="standing-licences">Standing licences by publisher</h3>',
-    `<p>A map that records no licence of its own is under its publisher's standing licence below, where the map comes from that publisher's open data; a later edition of a map is under the licence of the map it was made from. A map whose sources are under different licences names none until it is reviewed. As of ${esc(table.asOf || '')}.</p>`,
+    `<p>A map that records no licence of its own is under its publisher's standing licence below, where the map comes from that publisher's open data; a later edition of a map is under the licence of the map it was made from. A map made by publishers under different licences is under each of them, and its page names each licence with the publisher it covers. A map made from another's map, such as one assembled from Paddy Matthews' district electoral divisions, is under its maker's licence and names its source's licence beside the source. A map with a publisher not listed here, or not from that publisher's open data, names none until it is reviewed. As of ${esc(table.asOf || '')}.</p>`,
     '<div class="table-scroll" tabindex="0" role="region" aria-labelledby="standing-licences"><table>',
     '<thead><tr><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Applies to</th><th scope="col">The publisher\'s licence statement</th></tr></thead>',
     `<tbody>${rows.join('')}</tbody>`,

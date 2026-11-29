@@ -518,6 +518,19 @@ test('map: preview, credit linked to its publisher page, licence, downloads, con
   assert.equal(ld.distribution.length, 2);
   // A map with no licence points at the Licence page.
   assert.ok(render(mapBody({ title: 'X' })).includes('<dt>Licence</dt><dd><a href="/pages/licence">Not recorded</a></dd>'));
+  // A map under two licences shows each with whom it covers; a credited source keeps its own.
+  const multi = mapBody({
+    title: 'Townlands',
+    licences: [
+      { name: 'Open Government Licence v3.0', page: '/pages/licence#standing-osni', credit: ['OSNI'] },
+      { name: 'CC BY 4.0', page: '/pages/licence#standing-tailte-eireann', credit: ['Tailte Éireann'] },
+    ],
+    sourceLicences: [{ name: 'CC BY 4.0', page: '/pages/licence#standing-paddy-matthews', credit: ['Paddy Matthews'] }],
+  });
+  const multiHtml = render(multi);
+  assert.ok(multiHtml.includes('<dt>Licence</dt><dd>OSNI: <a href="/pages/licence#standing-osni">Open Government Licence v3.0</a>; Tailte Éireann: <a href="/pages/licence#standing-tailte-eireann">CC BY 4.0</a></dd>'), multiHtml);
+  assert.ok(multiHtml.includes('<dt>Source licence</dt><dd>Paddy Matthews: <a href="/pages/licence#standing-paddy-matthews">CC BY 4.0</a></dd>'));
+  assert.deepEqual(multi.jsonLd.license, ['Open Government Licence v3.0', 'CC BY 4.0']);
   assert.equal(downloadName('https://x.org/a/PC%202008.fgb?x=1'), 'PC 2008.fgb');
   assert.equal(mapYears({ years: [1936, 1921] }), '1921–1936');
   assert.equal(mapFiles(record).length, 2);
