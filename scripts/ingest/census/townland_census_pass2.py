@@ -579,6 +579,7 @@ def join_labels(rows):
                      or re.match(r'\W*(?:of\b|[—–-]\s*con|con\b|[Cc]ontin|CONTIN|[a-z]|BARON|Barony)', r['label']))):
             p['label'] = (p['label'] + ' ' + r['label']).strip()
             p['label_raw'] = (p['label_raw'] + ' ' + r['label_raw']).strip()
+            p.setdefault('joined_from', []).append(r['base'])   # the joined line's own y
             continue
         merged.append(r)
     rows = merged
@@ -606,6 +607,7 @@ def join_labels(rows):
             nx['label'] = (r['label'] + ' ' + nx['label']).strip()
             nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
             nx['joined'] = True
+            nx.setdefault('joined_from', []).append(r['base'])   # the joined line's own y
             i += 1
             continue
         if (nx is not None and r['nfig'] == 0 and r['n'] <= 2 and nx['nfig'] > 0 and nx['page'] == r['page']
@@ -617,6 +619,7 @@ def join_labels(rows):
             nx['label'] = (r['label'].rstrip('-') + ('' if r['label'].rstrip().endswith('-') else ' ') + nx['label']).strip()
             nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
             nx['joined'] = True
+            nx.setdefault('joined_from', []).append(r['base'])   # the joined line's own y
             i += 1
             continue
         out.append(r)
@@ -1166,6 +1169,9 @@ def _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes=No
         by_page[r['page']].append(r)
     for pg, fxs in corr.items():
         for fx in fxs:
+            if fx['field'] == 'kind' and fx['value'] == 'blank' and any(
+                    abs(y - fx['y']) <= 4 for r in by_page.get(pg, []) for y in r.get('joined_from', [])):
+                continue      # the line it blanked by hand is now joined to its row (a wrapped name)
             near = [r for r in by_page.get(pg, []) if r['y0'] - 4 <= fx['y'] <= r['y1'] + 4]
             if near:
                 tgt = min(near, key=lambda r: abs(r['base'] - fx['y']))
