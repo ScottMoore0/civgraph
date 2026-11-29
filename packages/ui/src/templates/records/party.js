@@ -95,6 +95,15 @@ const ownRecords = (c) => /^Civgraph\b/i.test(String(c.title || '').trim());
  */
 const citeAll = (refs, list) => (list || []).filter((c) => !ownRecords(c)).map((c) => refs.cite({ label: c.title, url: c.url }));
 
+/**
+ * A founding or dissolution date as far as its precision goes: a year-precise "1977-01-01" is
+ * "1977", never "1 January 1977".
+ * @param {ProfileDate | null | undefined} d
+ */
+export const profileDateText = (d) => (d?.date
+  ? dateText(String(d.date).slice(0, d.precision === 'year' ? 4 : d.precision === 'month' ? 7 : 10))
+  : '');
+
 /** A Wikidata item's address. @param {string | null | undefined} qid */
 const wikidataUrl = (qid) => (qid && /^Q\d+$/.test(qid) ? `https://www.wikidata.org/wiki/${qid}` : '');
 
@@ -165,8 +174,8 @@ export function partyBody(record, { canonical, links } = {}) {
     title: 'Party',
     rows: [
       { label: 'Short name', value: record.shortName || '' },
-      { label: 'Founded', value: profile?.founded?.date ? dateText(profile.founded.date) : '', refs: foundedRefs },
-      { label: 'Dissolved', value: profile?.dissolved?.date ? dateText(profile.dissolved.date) : '', refs: dissolvedRefs },
+      { label: 'Founded', value: profileDateText(profile?.founded), refs: foundedRefs },
+      { label: 'Dissolved', value: profileDateText(profile?.dissolved), refs: dissolvedRefs },
       { label: 'Status', value: profile?.status || '' },
       { label: 'Ideology', value: ideologies.map((i) => i.label).join(', '), refs: wdRefs },
       { label: 'Alignment', value: alignment.map((i) => i.label).join(', '), refs: wdRefs },
@@ -326,8 +335,8 @@ export function partyBody(record, { canonical, links } = {}) {
 
   const facts = statements({
     groups: [
-      { property: 'inception', id: 'p-founded', values: profile?.founded?.date ? [{ value: dateText(profile.founded.date), refs: foundedRefs }] : [] },
-      { property: 'dissolved', id: 'p-dissolved', values: profile?.dissolved?.date ? [{ value: dateText(profile.dissolved.date), refs: dissolvedRefs }] : [] },
+      { property: 'inception', id: 'p-founded', values: profile?.founded?.date ? [{ value: profileDateText(profile.founded), refs: foundedRefs }] : [] },
+      { property: 'dissolved', id: 'p-dissolved', values: profile?.dissolved?.date ? [{ value: profileDateText(profile.dissolved), refs: dissolvedRefs }] : [] },
       { property: 'political ideology', id: 'p-ideology', values: ideologies.map((i) => ({ value: i.qid ? link(wikidataUrl(i.qid), i.label || i.qid) : i.label || '', refs: wdRefs })) },
       { property: 'political alignment', id: 'p-alignment', values: alignment.map((i) => ({ value: i.qid ? link(wikidataUrl(i.qid), i.label || i.qid) : i.label || '', refs: wdRefs })) },
       {

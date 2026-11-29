@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { toHtmlString } from '@civgraph/core/html.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
-import { partyBody, partyLeaders } from '@civgraph/ui/templates/records/party.js';
+import { partyBody, partyLeaders, profileDateText } from '@civgraph/ui/templates/records/party.js';
 import { catalogueDescription, sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';
 import { holdersByDate, officeBody } from '@civgraph/ui/templates/records/office.js';
@@ -378,6 +378,19 @@ test('party: header with its names, infobox with the colour, elections and spell
   assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2024-11-29">'));
   assert.ok(body.includes('data-label="Kind">On ballot papers</td>'));
   assert.deepEqual(ld.alternateName, ['Sinn Fein']);
+});
+
+test('party: founding and dissolution dates shown to their precision, each with its reference', () => {
+  assert.equal(profileDateText({ date: '1977-01-01', precision: 'year' }), '1977');
+  assert.equal(profileDateText({ date: '1984-05', precision: 'day' }), 'May 1984');
+  assert.equal(profileDateText({ date: '1905-11-28', precision: 'day' }), '28 November 1905');
+  assert.equal(profileDateText(null), '');
+  const body = render(partyBody({
+    slug: 'sinn-fein', title: 'Sinn Féin',
+    profile: { founded: { date: '1905-11-28', precision: 'day', citations: [{ title: 'Civgraph party registry (x)' }, { title: 'National Library of Ireland', url: 'https://www.nli.ie/x.pdf' }] } },
+  }, { canonical: CANONICAL }));
+  assert.match(body, /<dt>Founded<\/dt><dd>28 November 1905<sup/);
+  assert.ok(body.includes('National Library of Ireland') && !body.includes('Civgraph party registry'), 'the published source, never the registry');
 });
 
 test('source: publisher linked only when the record links it, description without the pipeline’s sentences', () => {
