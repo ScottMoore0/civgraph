@@ -26,6 +26,14 @@
  *   parties                               D1 party_cards (and party_aliases for retired slugs)
  *   offices                               D1 office_cards (the facts model's office pages)
  *   maps                                  D1 map_cards (data design phase 3; R2 details/maps before)
+ *   constituencies, bodies, publishers,   D1 browse_entities (Browse phases 2 and 3, 28 Nov 2026);
+ *   places                                /browse/<type>/ is their server-rendered list page
+ *
+ * A record's description (the meta and Open Graph description) is a line of facts joined by
+ * " · " ("Person · Sinn Féin · 1982–2016 · Belfast West, Louth · 15 contests"), never a
+ * sentence the code composes (the owner's rule). A description that is the record's own data (a
+ * source's or a map's description, an election's meta.description) is used as it is, with
+ * nothing added.
  *
  * A record that is definitely absent answers 404 (with the shell, which says "not found");
  * a lookup that cannot be made (no binding, a failed query, a detail file under another
@@ -33,23 +41,32 @@
  * 404s. A record reached by another of its ids (a person by number, an election by key)
  * is redirected to its canonical slug, so each record is indexed once.
  *
- * Only these seven types are routed: _routes.json includes /browse/<type>/* for each, so
+ * Only the page-types registry's types are routed: _routes.json includes /browse/<type>/* for each, so
  * /browse/, browse.js and browse.css never invoke a Function.
  *
  * SERVER-RENDERED BODIES (behind a flag)
  *
- * For persons, sources and register-interests the whole page can instead be rendered on
- * the server from the same D1 row, in the shared shell (packages/ui/src/templates/records/).
- * That happens only when CIVGRAPH_SSR_RECORDS names the type, or for ?ssr=1 when
- * CIVGRAPH_SSR_PREVIEW is set; with neither, this file behaves exactly as before.
+ * For the registry's `ssr` types the whole page can instead be rendered on the server from the
+ * same D1 rows, in the shared shell (packages/ui/src/templates/records/), with what links to
+ * the record (browse_links, loadRecordLinks). That happens only when CIVGRAPH_SSR_RECORDS names
+ * the type (or 'all'), or for ?ssr=1 when CIVGRAPH_SSR_PREVIEW is set; with neither, a record
+ * gets the Browse shell with its head. The entity types have no Browse view of their own, so
+ * their shell shows Browse's directory. Their list pages (/browse/<type>/) are always
+ * server-rendered: there is no other list of them.
  */
 import { reportError } from '@civgraph/api/handlers/_error.js';
 import { browseMapRecord } from '@civgraph/api/handlers/_maps.js';
-import { dateText, listText, numberText, slugify } from '@civgraph/core/format.js';
+import { dateText, listText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { datasetVersion, htmlResponse } from '@civgraph/api/respond.js';
 import { renderRecordPage, ssrMode } from '@civgraph/ui/templates/records/index.js';
 import { withShareTags } from '@civgraph/ui/templates/share.js';
 import { loadElectionPage, loadPersonContestSources } from '@civgraph/api/pages/election.js';
+import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
+import { NO_LINKS, loadRecordLinks } from '@civgraph/api/pages/links.js';
+import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
+import { loadPartyProfile } from '@civgraph/api/pages/party.js';
+import { loadPersonVotes } from '@civgraph/api/pages/person.js';
+import { counted, entityFactLine, factLine, listPageNumber, pagerState, renderEntityListPage } from '@civgraph/ui/templates/records/entity-list.js';
 import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/grouped-year.js';
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
@@ -110,13 +127,21 @@ const NOT_A_PARTY = notAPartyLabels('candidacies');
 /**
  * The record types with a page of their own, /browse/<type>/<slug>: the page-types registry
  * (packages/ui/src/page-types.mjs), in its order, with what a record page's head reads.
- * @type {Record<string, { singular: string, table?: string, aliasTable?: string }>}
+ * @type {Record<string, { singular: string, table?: string, aliasTable?: string, entity?: true }>}
  */
-export const BROWSE_PAGE_TYPES = Object.fromEntries(PAGE_TYPES.map(({ id, singular, table, aliasTable }) => [id, {
+export const BROWSE_PAGE_TYPES = Object.fromEntries(PAGE_TYPES.map(({ id, singular, table, aliasTable, entity }) => [id, {
   singular,
   ...(table ? { table } : {}),
   ...(aliasTable ? { aliasTable } : {}),
+  ...(entity ? { entity: /** @type {const} */ (true) } : {}),
 }]));
+
+/**
+ * Whether a type's records are browse_entities rows (constituencies, bodies, publishers, places).
+ * @param {string} type
+ * @returns {boolean}
+ */
+export const isEntityType = (type) => Boolean(BROWSE_PAGE_TYPES[type]?.entity);
 
 const htmlEscape = (/** @type {unknown} */ value) => String(value ?? '')
   .replace(/&/g, '&amp;')
@@ -165,59 +190,55 @@ export function pageTitle(type, title) {
     : `${title} – ${singular} – ${SITE_NAME}`;
 }
 
-/** @param {BrowseRecord} record */
-function personDescription(record) {
-  const name = record.name || record.title;
-  // "No label" is the absence of a party, not one: "Robert Shiels (No label) stood..." (site QA 12 Nov).
-  const parties = listText((record.parties || []).map((party) => party.name)
-    .filter((name) => name && !NOT_A_PARTY.has(name)), 3);
-  const places = listText((record.constituencies || []).map((place) => place.name), 4);
+/**
+ * A person page's description: "Person · Sinn Féin · 1982–2016 · Belfast West, Louth · 15
+ * contests · elected 13". "No label" is the absence of a party, not one (site QA 12 Nov).
+ * @param {BrowseRecord} record
+ * @returns {string}
+ */
+export function personDescription(record) {
+  const parties = (record.parties || []).map((party) => party.name)
+    .filter((name) => name && !NOT_A_PARTY.has(name));
+  const places = (record.constituencies || []).map((place) => place.name);
   const stood = Number(record.totals?.stood) || (record.elections || []).length;
   const elected = Number(record.totals?.elected)
     || (record.elections || []).filter((row) => row.elected).length;
-  const years = record.firstYear && record.lastYear
-    ? (record.firstYear === record.lastYear ? ` in ${record.firstYear}` : ` between ${record.firstYear} and ${record.lastYear}`)
-    : '';
-  let sentence = `${name}${parties ? ` (${parties})` : ''}`;
-  if (stood) {
-    sentence += ` stood in ${numberText(stood)} ${stood === 1 ? 'election' : 'elections'}${years}`;
-    if (places) sentence += ` in ${places}`;
-    if (elected) sentence += `, elected ${numberText(elected)} ${elected === 1 ? 'time' : 'times'}`;
-  } else if (places) {
-    sentence += `: ${places}`;
-  } else if (record.nonCandidate && record.subtitle) {
-    // A registered non-candidate (a Northern Ireland Office minister): the office is the record.
-    return `${sentence}: ${record.subtitle}. Offices and sources on Civgraph.`;
-  }
-  return `${sentence}. Election results, parties and sources on Civgraph.`;
+  // A registered non-candidate (a Northern Ireland Office minister): the office is the record.
+  if (!stood && !places.length && record.nonCandidate && record.subtitle) return factLine(['Person', record.subtitle]);
+  return factLine([
+    'Person',
+    listText(parties, 3),
+    yearSpan(record.firstYear, record.lastYear),
+    listText(places, 4),
+    counted(stood, 'contest', 'contests'),
+    elected ? `elected ${numberText(elected)}` : '',
+  ]);
 }
 
 /**
- * A party page's description. Its subtitle ("UUP / 1905-2024 / 1,234 linked elections") was the
- * description before, which for the 315 ballot-paper labels in no election's party table read
- * only "0 linked elections", however many candidacies carried the label (site QA 12 Nov).
+ * A party page's description: "Party / label · UUP · 1905–2024 · 1,234 candidacies · 12
+ * elections with party results". The candidacies are counted as well as the elections whose
+ * party table lists it: 315 ballot-paper labels are in no party table, however many candidacies
+ * carried the label (site QA 12 Nov).
  * @param {BrowseRecord} record
  * @param {string} title
  * @returns {string}
  */
 export function partyDescription(record, title) {
-  const short = record.shortName && record.shortName !== title ? ` (${record.shortName})` : '';
-  const years = record.firstYear && record.lastYear
-    ? (record.firstYear === record.lastYear ? `, ${record.firstYear}` : `, ${record.firstYear}–${record.lastYear}`)
-    : '';
-  const candidacies = Number(record.occurrenceCount) || 0;
   const linked = Number(record.relatedElectionCount ?? record.relatedElections?.length) || 0;
-  const counts = [
-    candidacies ? `${numberText(candidacies)} ${candidacies === 1 ? 'candidacy' : 'candidacies'}` : '',
-    linked ? `${numberText(linked)} ${linked === 1 ? 'election' : 'elections'} with party results` : '',
-  ].filter(Boolean).join(' and ');
-  return `${title}${short}: a party or ballot-paper label in Civgraph's election results${years}`
-    + `${counts ? `, on ${counts}` : ''}.`;
+  return factLine([
+    BROWSE_PAGE_TYPES['parties']?.singular,
+    record.shortName && record.shortName !== title ? record.shortName : '',
+    yearSpan(record.firstYear, record.lastYear),
+    counted(record.occurrenceCount, 'candidacy', 'candidacies'),
+    counted(linked, 'election with party results', 'elections with party results'),
+  ]);
 }
 
 /**
- * A map page's description. Many maps share their category's tagline ("Electoral ward
- * boundaries" on 19 maps), so a tagline is led by the map's own name; a full description stays.
+ * A map page's description. A full description is the map's own and stays as written. Many maps
+ * share their category's tagline ("Electoral ward boundaries" on 19 maps): a tagline is a fact
+ * of the map, so it goes in the map's fact line, after its type.
  * @param {string} title
  * @param {string} description
  * @returns {string}
@@ -225,7 +246,7 @@ export function partyDescription(record, title) {
 export function mapDescription(title, description) {
   const text = String(description || '').trim();
   if (!text || /[.!?]$/.test(text) || text.length > 80 || text.toLowerCase().includes(String(title).toLowerCase())) return text;
-  return `${title} map: ${text}.`;
+  return factLine([BROWSE_PAGE_TYPES['maps']?.singular, text]);
 }
 
 /**
@@ -235,27 +256,29 @@ export function mapDescription(title, description) {
  */
 function recordMeta(type, record) {
   const title = record.title || record.name || record.memberName || record.slug;
+  const singular = BROWSE_PAGE_TYPES[type]?.singular || '';
   let description = '';
   if (type === 'persons') description = personDescription(record);
+  else if (isEntityType(type)) description = entityFactLine(type, /** @type {Record<string, unknown>} */ (/** @type {unknown} */ (record)));
   else if (type === 'register-interests') {
-    description = [
-      `Register of interests entry for ${record.memberName || title}`,
+    description = factLine([
+      'Register of interests',
+      record.memberName || title,
       record.electedBody,
-      record.date,
-    ].filter(Boolean).join(', ');
-    if (record.interestCount) description += `: ${numberText(record.interestCount)} declared ${record.interestCount === 1 ? 'interest' : 'interests'}`;
-    description += '.';
+      dateText(record.date),
+      counted(record.interestCount, 'interest', 'interests'),
+    ]);
   } else if (type === 'parties' && !record.description) {
     description = partyDescription(record, /** @type {string} */ (title));
   } else {
     description = record.description || record.subtitle || '';
     if (type === 'maps') description = mapDescription(/** @type {string} */ (title), description);
     const provider = Array.isArray(record.provider) ? record.provider.join(', ') : record.provider;
-    if (!description && provider) description = `${title}, published by ${provider}.`;
+    if (!description && provider) description = factLine([singular, provider]);
   }
   return {
     title: /** @type {string} */ (title),   // every record has at least its slug
-    description: clip(description || `${title} on Civgraph.`),
+    description: clip(description || factLine([singular, title])),
     slug: /** @type {string} */ (record.slug || slugify(record.id || record.key || title)),
   };
 }
@@ -321,7 +344,7 @@ export async function lookupGroupedYear(source, slug) {
   const title = card.title || grouped.key;
   return {
     title,
-    description: clip(card.description || `${title}: the council elections of ${grouped.year} on Civgraph.`),
+    description: clip(card.description || factLine(['Council elections', String(grouped.year)])),
     slug: card.slug || grouped.slug,
     groupedYear: { ...grouped, card },
   };
@@ -349,7 +372,7 @@ export async function lookupElection(source, slug) {
   const electionTitle = election.title || election.key;
   const electionSlug = election.slug || slugify(election.key);
   const remainder = wanted === election.key || wanted === electionSlug ? '' : wanted.slice(electionSlug.length + 1);
-  const when = election.date ? ` (${dateText(election.date)})` : '';
+  const when = election.date ? dateText(election.date) : '';
   // A referendum has options, not candidates, parties or seats (site QA 12 Nov: "1 seat ...
   // Elected: No.").
   const referendum = /referendum/i.test(`${electionTitle} ${election.body || ''} ${election.key}`);
@@ -358,7 +381,7 @@ export async function lookupElection(source, slug) {
     const count = Array.isArray(meta.constituencies) ? meta.constituencies.length : 0;
     return {
       title: electionTitle,
-      description: clip(meta.description || `${electionTitle}: ${election.body || 'election'}${when}${count ? `, ${numberText(count)} ${count === 1 ? 'constituency' : 'constituencies'}` : ''}. ${referendum ? 'Results by constituency' : 'Results by constituency, candidates and parties'} on Civgraph.`),
+      description: clip(meta.description || factLine([referendum ? 'Referendum' : 'Election', election.body, when, counted(count, 'constituency', 'constituencies')])),
       slug: electionSlug,
       electionKey: election.key,
     };
@@ -367,7 +390,7 @@ export async function lookupElection(source, slug) {
     return {
       // The same title the Browse build gives the card (electionResultEntryLabel), en dash and all.
       title: `Overall results – ${electionTitle}`,
-      description: clip(`Overall results for the ${electionTitle}${when}: ${referendum ? 'votes for each option' : 'seats and votes by party'}.`),
+      description: clip(factLine(['Overall results', electionTitle, when])),
       slug: `${electionSlug}-overall-results`,
       electionKey: election.key,
     };
@@ -383,16 +406,18 @@ export async function lookupElection(source, slug) {
   const winners = elected
     .filter((row) => row.elected === 1 || row.elected === true || row.elected === '1')
     .map((row) => row.name);
-  const facts = [
-    contest.seatsTotal && !referendum ? `${numberText(contest.seatsTotal)} ${Number(contest.seatsTotal) === 1 ? 'seat' : 'seats'}` : '',
-    contest.electorate ? `electorate ${numberText(contest.electorate)}` : '',
-    contest.turnoutPct ? `turnout ${contest.turnoutPct}%` : '',
-    contest.quota && !referendum ? `quota ${numberText(contest.quota)}` : '',
-  ].filter(Boolean).join(', ');
   const outcome = !winners.length ? ''
-    : referendum ? ` Majority: ${listText(winners, 2)}.` : ` Elected: ${listText(winners, 6)}.`;
-  const description = `${name} result in the ${electionTitle}${when}${facts ? `: ${facts}` : ''}.`
-    + `${outcome} ${referendum ? 'Votes for each option' : 'Candidates and votes'} on Civgraph.`;
+    : referendum ? `Majority: ${listText(winners, 2)}` : `Elected: ${listText(winners, 6)}`;
+  const description = factLine([
+    referendum ? 'Referendum result' : 'Constituency result',
+    electionTitle,
+    when,
+    referendum ? '' : counted(contest.seatsTotal, 'seat', 'seats'),
+    contest.electorate ? `electorate ${numberText(contest.electorate)}` : '',
+    contest.turnoutPct ? `turnout ${percentText(contest.turnoutPct)}` : '',
+    contest.quota && !referendum ? `quota ${numberText(contest.quota)}` : '',
+    outcome,
+  ]);
   return {
     title: `${name} – ${electionTitle}`,
     description: clip(description),
@@ -444,6 +469,20 @@ export async function lookupMapRecord(source, slug) {
 }
 
 /**
+ * An entity page's record (browse_entities.detail): null when it certainly does not exist,
+ * undefined when that cannot be told (no binding, no table, an empty one).
+ * @param {Env} env
+ * @param {string} type
+ * @param {string} slug
+ * @returns {Promise<BrowseRecord | null | undefined>}
+ */
+export async function lookupEntityRecord(env, type, slug) {
+  const db = binding(env, 'ELECTIONS_DB');
+  if (!isEntityType(type) || !slug || !db) return undefined;
+  return /** @type {Promise<BrowseRecord | null | undefined>} */ (loadEntity(/** @type {D1Database} */ (db), type, slug));
+}
+
+/**
  * The whole browse_* record for a D1-backed type (persons, sources, register-interests):
  * the object, null when it certainly does not exist, undefined when that cannot be told.
  * @param {Env} env
@@ -468,6 +507,10 @@ export async function lookupBrowseTableRecord(env, type, slug) {
 export async function lookupBrowseRecord(env, type, slug) {
   const config = BROWSE_PAGE_TYPES[type];
   if (!config || !slug) return undefined;
+  if (config.entity) {
+    const record = await lookupEntityRecord(env, type, slug);
+    return record ? recordMeta(type, record) : record;
+  }
   if (config.table) {
     const record = await lookupBrowseTableRecord(env, type, slug);
     return record ? recordMeta(type, record) : record;
@@ -603,6 +646,39 @@ function decodePath(value) {
   }
 }
 
+/**
+ * /browse/<entity type>/: the type's list, server-rendered, one page of 50 (?page=N). A page
+ * number that is not one, or past the end, is a 404; a database without the entity pages (or an
+ * outage) sends the reader to Browse's own list, as the older types' empty paths do.
+ * @param {FunctionContext} context
+ * @param {URL} url
+ * @param {string} type  an entity page type
+ * @returns {Promise<Response>}
+ */
+async function entityListResponse(context, url, type) {
+  const fallback = () => Response.redirect(`${url.origin}/browse/#/${type}`, 302);
+  const db = binding(context.env, 'ELECTIONS_DB');
+  if (!db) return fallback();
+  const wanted = listPageNumber(url.searchParams.get('page'));
+  const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+  if (wanted === null) return notFound();
+  /** @type {Awaited<ReturnType<typeof loadEntityList>>} */
+  let list;
+  try {
+    list = await loadEntityList(/** @type {D1Database} */ (db), type, wanted);
+  } catch (error) {
+    reportError(context.env, `browse-list:${type}`, error);
+    list = undefined;
+  }
+  if (!list) return fallback();
+  const state = pagerState(list.total, list.page, list.perPage);
+  if (state.page > state.pages) return notFound();
+  return htmlResponse(context.request, renderEntityListPage(list), {
+    cacheControl: 'public, max-age=300',
+    datasetVersion: await datasetVersion(db),
+  });
+}
+
 /** The onRequestGet for /browse/<type>/*. */
 /**
  * @param {string} type  a BROWSE_PAGE_TYPES key
@@ -613,6 +689,7 @@ export function browsePageHandler(type) {
     const url = new URL(context.request.url);
     const prefix = `/browse/${type}/`;
     const slug = decodePath(url.pathname.slice(prefix.length)).replace(/\/+$/, '').trim();
+    if (!slug && isEntityType(type)) return entityListResponse(context, url, type);
     if (!slug) return Response.redirect(`${url.origin}/browse/#/${type}`, 302);
 
     const { ssr, preview } = ssrMode(context.env, type, url);
@@ -624,9 +701,22 @@ export function browsePageHandler(type) {
       if (ssr && type === 'elections') {
         found = await lookupBrowseRecord(context.env, type, slug);
         record = found ? await loadElectionPage(/** @type {D1Database} */ (binding(context.env, 'ELECTIONS_DB')), found) : found;
+      } else if (ssr && isEntityType(type)) {
+        record = await lookupEntityRecord(context.env, type, slug);
+        found = record ? recordMeta(type, /** @type {BrowseRecord} */ (record)) : record;
+      } else if (ssr && (type === 'offices' || type === 'maps')) {
+        const db = binding(context.env, 'ELECTIONS_DB');
+        record = db ? await (type === 'offices' ? lookupOfficeRecord : lookupMapRecord)(/** @type {D1Database} */ (db), slug) : undefined;
+        found = record ? recordMeta(type, /** @type {BrowseRecord} */ (record)) : record;
       } else if (ssr && type === 'parties') {
         record = binding(context.env, 'ELECTIONS_DB') ? await lookupPartyRecord(/** @type {D1Database} */ (binding(context.env, 'ELECTIONS_DB')), slug) : undefined;
         found = record ? recordMeta(type, record) : record;
+        // The party's profile (history, leaders, lineage, seats and votes by body) is its own column.
+        if (record) {
+          const party = /** @type {import('@civgraph/ui/templates/records/party.js').PartyRecord} */ (record);
+          party.profile = /** @type {import('@civgraph/ui/templates/records/party.js').PartyProfile | null} */ (
+            await loadPartyProfile(/** @type {D1Database} */ (binding(context.env, 'ELECTIONS_DB')), String(party.slug || found?.slug || slug)));
+        }
       } else if (ssr) {
         record = await lookupBrowseTableRecord(context.env, type, slug);
         found = record ? recordMeta(type, record) : record;
@@ -634,7 +724,17 @@ export function browsePageHandler(type) {
         const db = binding(context.env, 'ELECTIONS_DB');
         if (record && type === 'persons' && db) {
           const person = /** @type {PersonRecord} */ (record);
-          person.contestSources = await loadPersonContestSources(/** @type {D1Database} */ (db), person.id ?? null).catch(() => []);
+          const [contestSources, votes] = await Promise.all([
+            loadPersonContestSources(/** @type {D1Database} */ (db), person.id ?? null).catch(() => []),
+            loadPersonVotes(/** @type {D1Database} */ (db), person.id ?? null),
+          ]);
+          person.contestSources = contestSources;
+          // Their votes in divisions (vote_persons): the summary by term and the latest votes.
+          if (votes) person.votes = votes;
+        }
+        // A register entry's interests and sources are in its detail row, not its card.
+        if (record && type === 'register-interests' && db) {
+          record = await loadRegisterInterestPage(/** @type {D1Database} */ (db), /** @type {BrowseRecord} */ (record)).catch(() => record);
         }
       } else {
         found = await lookupBrowseRecord(context.env, type, slug);
@@ -655,6 +755,10 @@ export function browsePageHandler(type) {
     if (ssr && record && found) {
       let body = null;
       try {
+        // What links here, and what the record links to (browse_links): none when the table is
+        // missing or the lookup fails, never an error.
+        const db = binding(context.env, 'ELECTIONS_DB');
+        const links = db ? await loadRecordLinks(/** @type {D1Database} */ (db), type, found.slug) : NO_LINKS;
         body = renderRecordPage({
           type,
           record,
@@ -662,6 +766,7 @@ export function browsePageHandler(type) {
           pageTitle: pageTitle(type, found.title),
           canonical: canonicalUrl(type, found.slug),
           preview,
+          links,
         });
       } catch (error) {
         // A record the template cannot render still gets the Browse shell with its head.

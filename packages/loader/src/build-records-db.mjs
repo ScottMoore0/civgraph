@@ -32,6 +32,7 @@
  *                                             [--skip graph,votes] [--no-source-checks]
  *                                             [--ord-seed FILE | --no-ord-seed]
  *   node packages/loader/src/build-records-db.mjs --only maps [--browse-dir DIR] [--out FILE]
+ *   node packages/loader/src/build-records-db.mjs --only browse-lists|browse-entities --into FILE
  *
  * --only maps (development): a database with every table but only the maps group filled
  * (ingest-maps.mjs: maps.json, maps-test.json, the catalogue documents and, from --browse-dir or
@@ -46,6 +47,7 @@ import path from 'node:path';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { createDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
 import { ingestBrowse } from './ingest-browse.mjs';
+import { ingestBrowseEntities } from './ingest-browse-entities.mjs';
 import { ingestBrowseLists } from './ingest-browse-lists.mjs';
 import { ingestElections } from './ingest-elections.mjs';
 import { ingestGraph } from './ingest-graph.mjs';
@@ -239,9 +241,43 @@ function mainBrowseListsOnly() {
   for (const [name, n] of Object.entries(result.counts)) console.log(`  ${name.padEnd(26)} ${n}`);
 }
 
+/**
+ * --only browse-entities --into FILE (development): the entity pages and their links
+ * (ingest-browse-entities.mjs), then the search index and lists again so search has the new types,
+ * written into an existing records database from the tables it already holds. Their tables are
+ * dropped and created again from migrations 0007 and 0008 first.
+ */
+function mainBrowseEntitiesOnly() {
+  const into = option('--into');
+  if (!into || !existsSync(into)) {
+    console.error('records:build --only browse-entities needs --into <an existing records database>');
+    process.exit(1);
+  }
+  const db = openSqliteHandle(path.resolve(into));
+  // Dropped and created again from their migrations: a DELETE of 600,000 search terms took minutes.
+  const migrations = /** @type {[string, string[]][]} */ ([
+    ['0007_browse_search_lists.sql', ['browse_search_terms', 'browse_search', 'browse_list_rows']],
+    ['0008_browse_entities.sql', ['browse_links', 'browse_entities']],
+  ]);
+  step('reset browse tables', () => transaction(db, () => {
+    for (const [file, tables] of migrations) {
+      for (const t of tables) db.exec(`DROP TABLE IF EXISTS ${t}`);
+      db.exec(readFileSync(path.join(REPO_ROOT, 'packages', 'schema', 'migrations', file), 'utf8'));
+    }
+  }));
+  const entities = step('ingest browse entities', () => ingestBrowseEntities(db));
+  const lists = step('ingest browse lists', () => ingestBrowseLists(db));
+  step('close', () => db.close());
+  for (const [name, n] of Object.entries({ ...entities.counts, ...lists.counts })) console.log(`  ${name.padEnd(26)} ${n}`);
+  for (const [type, n] of Object.entries(entities.stats.byType)) console.log(`  ${type.padEnd(26)} ${n}`);
+  for (const p of entities.stats.places) console.log(`  places of ${p.series}: ${p.places} from ${p.mapId} (${p.layerId || 'no layer'})${p.fallback ? `, not the primary ${p.primary}` : ''}${p.missing ? `, ${p.missing}` : ''}${p.truncated ? ', truncated' : ''}`);
+  if (entities.stats.slugCollisions) console.log(`  slug collisions resolved: ${entities.stats.slugCollisions}`);
+}
+
 function main() {
   if (option('--only') === 'maps') return mainMapsOnly();
   if (option('--only') === 'browse-lists') return mainBrowseListsOnly();
+  if (option('--only') === 'browse-entities') return mainBrowseEntitiesOnly();
   console.log('records:build');
   // The inputs as this build begins (step 7); null when an option makes the output differ.
   const manifest = args.every((a) => MANIFEST_SAFE_ARGS.includes(a)) ? step('inputs manifest', () => currentInputsManifest(process.env)) : null;
@@ -294,7 +330,9 @@ function main() {
     step('ingest graph', () => merge(ingestGraph(db, { graphDir: P.GRAPH_DIR })));
   }
   step('ingest maps', () => merge(ingestMaps(db, { browseDir: P.BROWSE_DIR })));
-  // After the cards it reads: the search index and the Elections and Maps lists.
+  // After the tables they read: the entity pages and their links, then the search index (which
+  // reads the entities too) and the Elections and Maps lists.
+  step('ingest browse entities', () => merge(ingestBrowseEntities(db)));
   step('ingest browse lists', () => merge(ingestBrowseLists(db)));
   step('documents', () => transaction(db, () => {
     const w = new TableWriter(db, 'documents');

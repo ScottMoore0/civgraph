@@ -12,7 +12,7 @@ import { PORTRAITS, SITE } from '../pkg/config/src/config.js';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
-import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
+import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 import { portraitView } from '../pkg/core/src/portrait.mjs';
 import { portrait } from '../pkg/ui/src/templates/components/index.js';
 import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
@@ -848,8 +848,14 @@ function applyRoute() {
   // An old or hand-written #/<type>/<slug> address of a record with a page of its own becomes
   // that page's path, in place (no reload, no extra history entry): a shared /browse/#/... link
   // keeps working, and what the reader then copies is the address that previews as the record.
+  // Since phase 2 the record's page is the server's, so the address is loaded rather than rendered here.
   if (RECORD_LINK.test(location.hash)) {
-    history.replaceState(history.state, '', addressForRoute(location.hash));
+    const next = addressForRoute(location.hash);
+    if (next.split('?')[0] !== location.pathname) {
+      location.replace(next);
+      return;
+    }
+    history.replaceState(history.state, '', next);
   }
   // Leaving a path-style record page through an in-app #/ link: show the address as the
   // ordinary /browse/#/... one, so it does not read as the record it left. Same document, no
@@ -1061,6 +1067,12 @@ function addressForRoute(route) {
   return `${pathRouteParts() ? SHELL_PATH : `${location.pathname}${location.search}`}#/${raw}`;
 }
 
+/** Whether an address is a record's own page. @param {string} address */
+function isRecordPath(address) {
+  const match = /^\/browse\/([^/?#]+)\/[^?#]/.exec(address);
+  return Boolean(match && PATH_ROUTE_TYPES.has(/** @type {string} */ (match[1])));
+}
+
 /** A record's own page: /browse/<type>/<slug>[?query]. @param {string} type @param {string} slug @param {string} [query] */
 function recordAddress(type, slug, query = '') {
   return `/browse/${type}/${encodeURIComponent(slug)}${query ? `?${query}` : ''}`;
@@ -1075,6 +1087,13 @@ function recordAddress(type, slug, query = '') {
  */
 function navigateTo(route, { replace = false } = {}) {
   const next = addressForRoute(route);
+  // A record's page is rendered by the server (Browse review phase 2): go there, unless it is the
+  // page already shown (whose shell is this app, when server rendering is off).
+  if (isRecordPath(next) && next.split('?')[0] !== location.pathname) {
+    if (replace) location.replace(next);
+    else location.assign(next);
+    return;
+  }
   if (next !== currentAddress()) {
     if (replace) history.replaceState(history.state, '', next);
     else history.pushState(null, '', next);
@@ -1085,7 +1104,10 @@ function navigateTo(route, { replace = false } = {}) {
 // In-app record links are written as #/<type>/<slug> all over this file; the ones whose type has
 // a page get that page's path as their href, so "Copy link address", a middle-click and a new tab
 // give the shareable address too. A click is still handled in the app (the click handler).
-const RECORD_LINK = /^#\/(?:elections|maps|offices|parties|people|persons|register-interests|sources)\/./;
+const RECORD_LINK = new RegExp(`^#/(?:people|${PAGE_TYPE_IDS.join('|')})/.`);
+// The page types Browse has no list of its own for (constituencies, bodies, publishers, places): their
+// records are server-rendered pages with a server-rendered list (/browse/<type>/), reached from search.
+const ENTITY_TYPES = PAGE_TYPES.filter((type) => type.entity);
 /** @param {ParentNode} root */
 function shareableRecordLinks(root) {
   for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (root.querySelectorAll('a[data-browse-link][href^="#/"]'))) {
@@ -1430,12 +1452,15 @@ function newViewSignal() {
 
 /** What a kind of record is called on the search page and in the typeahead. @param {string} type */
 function kindLabel(type) {
-  return ENTITY_CONFIG[type]?.singular || type;
+  return ENTITY_CONFIG[type]?.singular || ENTITY_TYPES.find((t) => t.id === type)?.singular || type;
 }
 
 /** The types the search page offers, in the site's order. */
 function searchTypes() {
-  return sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label }));
+  return [
+    ...sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label })),
+    ...ENTITY_TYPES.map((type) => ({ type: type.id, label: /** @type {string} */ (type.crumb) })),
+  ];
 }
 
 const SEARCH_PAGE_SIZE = 20;
@@ -1705,7 +1730,9 @@ function allPortalSections() {
       columns: [
         { heading: 'By body', links: [['Dáil Éireann', elections({ 'f.body': 'Dáil Éireann' })], ['Westminster', elections({ 'f.body': 'House of Commons of the United Kingdom' })], ['Stormont', elections({ 'f.body': 'Parliament of Northern Ireland' })], ['NI Assembly', elections({ 'f.body': 'Northern Ireland Assembly' })], ['Referendums', elections({ 'f.kind': 'referendum' })]] },
         { heading: 'By decade', links: [['2020s', elections({ 'f.decade': '2020s' })], ['2010s', elections({ 'f.decade': '2010s' })], ['2000s', elections({ 'f.decade': '2000s' })], ['1990s', elections({ 'f.decade': '1990s' })], ['1920s', elections({ 'f.decade': '1920s' })]] },
-        { heading: 'Election data', links: [['General elections', elections({ 'f.kind': 'general', 'f.results': 'elections' })], ['By-elections', elections({ 'f.kind': 'by-election', 'f.results': 'elections' })], ['Constituency results', elections({ 'f.results': 'results' })], ['Parties and labels', '#/parties'], ['Candidates and representatives', '#/persons']] }
+        { heading: 'Election data', links: [['General elections', elections({ 'f.kind': 'general', 'f.results': 'elections' })], ['By-elections', elections({ 'f.kind': 'by-election', 'f.results': 'elections' })], ['Constituency results', elections({ 'f.results': 'results' })], ['Parties and labels', '#/parties'], ['Candidates and representatives', '#/persons']] },
+        // Server-rendered lists (Browse review phase 2): pages of their own, not app routes.
+        { heading: 'Places and institutions', links: [['Constituencies', '/browse/constituencies/'], ['Bodies', '/browse/bodies/']] }
       ]
     },
     {
@@ -1715,7 +1742,8 @@ function allPortalSections() {
       count: counts['featureGroups'],
       summary: 'Boundary and geography feature groups, with feature records loaded lazily by source map.',
       columns: [
-        { heading: 'Feature groups', links: [['Constituencies', portalLink('features', { q: 'constituencies' })], ['Wards', portalLink('features', { q: 'wards' })], ['Electoral divisions', portalLink('features', { q: 'electoral divisions' })], ['Civil parishes', portalLink('features', { q: 'civil parishes' })]] }
+        { heading: 'Feature groups', links: [['Constituencies', portalLink('features', { q: 'constituencies' })], ['Wards', portalLink('features', { q: 'wards' })], ['Electoral divisions', portalLink('features', { q: 'electoral divisions' })], ['Civil parishes', portalLink('features', { q: 'civil parishes' })]] },
+        { heading: 'Places', links: [['Townlands, baronies and settlements', '/browse/places/']] }
       ]
     },
     {
@@ -1767,7 +1795,7 @@ function allPortalSections() {
       summary: 'Books, tables, datasets, map source files, downloads, references, and provider records.',
       columns: [
         { heading: 'Source types', links: [['Books', portalLink('sources', { 'f.category': 'Books' })], ['Tables', portalLink('sources', { 'f.category': 'Tables' })], ['Map sources', portalLink('sources', { 'f.category': 'Map sources' })], ['Election sources', portalLink('sources', { 'f.category': 'Election sources' })]] },
-        { heading: 'Providers', links: [['OSNI', portalLink('sources', { q: 'osni' })], ['CSO', portalLink('sources', { q: 'cso' })], ['NISRA', portalLink('sources', { q: 'nisra' })], ['Open Data NI', portalLink('sources', { q: 'open data ni' })]] }
+        { heading: 'Providers', links: [['OSNI', portalLink('sources', { q: 'osni' })], ['CSO', portalLink('sources', { q: 'cso' })], ['NISRA', portalLink('sources', { q: 'nisra' })], ['Open Data NI', portalLink('sources', { q: 'open data ni' })], ['All publishers', '/browse/publishers/']] }
       ]
     },
     {
@@ -1799,7 +1827,7 @@ function renderPortalSection(section) {
           <div class="browse-portal-column">
             <h3>${escapeHtml(column.heading)}</h3>
             <ul>
-              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}" data-browse-link>${escapeHtml(label)}</a></li>`).join('')}
+              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${String(href).startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}
             </ul>
           </div>
         `).join('')}

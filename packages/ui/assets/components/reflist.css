@@ -1,0 +1,19 @@
+/* Numbered references: the [n] marks after a value and the list they point to. */
+.cg-ref {
+  font-size: var(--text-xs);
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.cg-ref a {
+  text-decoration: none;
+}
+
+.cg-reflist {
+  margin: 0 0 var(--space-8);
+}
+
+.cg-reflist li:target {
+  background: var(--surface-sunken);
+  border-radius: var(--radius-sm);
+}

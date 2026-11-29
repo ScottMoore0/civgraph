@@ -1,0 +1,34 @@
+/* What links here: the records that link to this one, grouped by kind. */
+.cg-backlinks {
+  margin: 0 0 var(--space-8);
+}
+
+.cg-backlinks__group h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.cg-backlinks__group ul {
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+  column-width: 16rem;
+  column-gap: var(--space-6);
+}
+
+.cg-backlinks__group li {
+  break-inside: avoid;
+  margin-bottom: var(--space-1);
+}
+
+.cg-backlinks__more > summary {
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--link);
+}
+
+.cg-backlinks__total {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

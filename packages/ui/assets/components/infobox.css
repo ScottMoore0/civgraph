@@ -1,0 +1,45 @@
+/* Infobox: a record's key facts beside the main column, an <aside> of definition rows. */
+.cg-infobox {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  font-size: var(--text-sm);
+}
+
+.cg-infobox__title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+}
+
+.cg-infobox__media {
+  margin: 0 0 var(--space-3);
+}
+
+.cg-infobox__media img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.cg-infobox dl {
+  display: grid;
+  grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.cg-infobox dt {
+  font-weight: var(--weight-semibold);
+  color: var(--text-muted);
+}
+
+.cg-infobox dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -202,7 +202,7 @@ test('SSR contest page: Unopposed in the votes column, "No poll", and no turnout
   };
   const html = toHtmlString(electionBody(page, {}).body);
   assert.equal((html.match(/>Unopposed</g) || []).length, 3, html);
-  assert.match(html, /No poll: returned unopposed/);
+  assert.match(html, /None: returned unopposed/);
   assert.doesNotMatch(html, />0</);
 });
 

@@ -124,7 +124,7 @@
     "test:browser:elections": "playwright test --config config/playwright.config.cjs tests/browser/elections-app.spec.cjs tests/browser/elections-bodies.spec.cjs tests/browser/elections-app-stv.spec.cjs tests/browser/elections-app-fixes.spec.cjs",
     "test:acceptance": "node scripts/check/acceptance.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\" \"tests/functions/*.test.mjs\"",
-    "dev:records": "npx wrangler pages dev . --port 8788 --ip 127.0.0.1 --compatibility-date 2026-04-04 --persist-to .wrangler/state --binding CIVGRAPH_SSR_RECORDS=persons,sources,register-interests --binding CIVGRAPH_SSR_PREVIEW=1",
+    "dev:records": "npx wrangler pages dev . --port 8788 --ip 127.0.0.1 --compatibility-date 2026-04-04 --persist-to .wrangler/state --binding CIVGRAPH_SSR_RECORDS=all --binding CIVGRAPH_SSR_PREVIEW=1",
     "records:build": "node packages/loader/src/build-records-db.mjs",
     "records:check": "node --test \"tests/records/*.test.mjs\"",
     "records:deploy": "node packages/loader/src/deploy-records.mjs",

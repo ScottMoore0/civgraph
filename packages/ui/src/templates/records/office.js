@@ -1,0 +1,146 @@
+/**
+ * The server-rendered office page: /browse/offices/<slug> (Browse review phase 2, C.4 "Office"),
+ * from office_cards.detail (scripts/build/build-office-pages.mjs): the office's facts, the holders
+ * Civgraph's loaded sources record (each linked to their person page and cited), its other names
+ * and its sources, numbered at the foot. Facts only: label: value rows and tables.
+ */
+import { html } from '@civgraph/core/html.js';
+import { dateText, numberText, yearSpan } from '@civgraph/core/format.js';
+import {
+  backlinks, createRefs, dataTable, infobox, link, recordHeader, recordLayout, recordSection, refList, refMarks, statements,
+} from '../components/index.js';
+import { recordPagePath } from '../../page-types.mjs';
+import { backlinkGroups } from './links.js';
+
+/**
+ * The office_cards.detail fields this page reads (every one may be absent).
+ * @typedef {{ title?: string, url?: string, page?: string }} OfficeCitation
+ * @typedef {{ personSlug?: string, name?: string, start?: string, end?: string, held?: string, note?: string,
+ *   began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
+ * @typedef {object} OfficeRecord
+ * @property {string} [slug]
+ * @property {string} [title]
+ * @property {string} [institution]
+ * @property {string} [jurisdiction]
+ * @property {string} [kind]
+ * @property {string} [party]
+ * @property {string} [partySlug]
+ * @property {string} [existed]
+ * @property {string} [note]           the source's note on the office
+ * @property {number} [holderCount]
+ * @property {number} [firstYear]
+ * @property {number} [lastYear]
+ * @property {OfficeHolder[]} [holders]
+ * @property {{ name?: string, note?: string }[]} [nameHistory]
+ * @property {OfficeCitation[]} [sources]
+ * @typedef {import('./links.js').RecordLinks} RecordLinks
+ */
+
+/** The words of a tenure's start and end, where the source says. */
+const BEGAN = Object.freeze(/** @type {Record<string, string>} */ ({ elected: 'elected', appointed: 'appointed', 'co-opted': 'co-opted', acting: 'acting', 'by-succession': 'by succession' }));
+const ENDED = Object.freeze(/** @type {Record<string, string>} */ ({ resigned: 'resigned', dismissed: 'dismissed', died: 'died in office', 'term-ended': 'term ended', defeated: 'defeated', 'office-abolished': 'office abolished' }));
+
+/**
+ * The holders oldest first (by start, else end), the undated last in their order.
+ * @param {readonly OfficeHolder[] | null | undefined} holders
+ * @returns {OfficeHolder[]}
+ */
+export function holdersByDate(holders) {
+  const key = (/** @type {OfficeHolder} */ h) => String(h.start || h.end || '');
+  return (holders || []).map((h, i) => ({ h, i }))
+    .sort((a, b) => {
+      const ka = key(a.h);
+      const kb = key(b.h);
+      return (ka && kb ? ka.localeCompare(kb) : ka ? -1 : kb ? 1 : 0) || a.i - b.i;
+    })
+    .map(({ h }) => h);
+}
+
+/**
+ * @param {OfficeRecord} record  an office_cards.detail record
+ * @param {{ canonical?: string, links?: RecordLinks | null }} [options]
+ */
+export function officeBody(record, { canonical, links } = {}) {
+  const title = record.title || record.slug || '';
+  const refs = createRefs();
+  const holders = holdersByDate(record.holders);
+  const holderRefs = holders.map((h) => (h.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
+  for (const s of record.sources || []) refs.cite({ label: s.title, url: s.url });
+  const person = (/** @type {OfficeHolder} */ h) => (h.personSlug ? link(recordPagePath('persons', h.personSlug), h.name || h.personSlug) : h.name || '');
+
+  const header = recordHeader({ kicker: 'Office', title, aliases: (record.nameHistory || []).map((n) => n.name || '').filter((n) => n && n !== title) });
+
+  const box = infobox({
+    title: 'Office',
+    rows: [
+      { label: 'Institution', value: record.institution || '' },
+      { label: 'Jurisdiction', value: record.jurisdiction || '' },
+      { label: 'Kind', value: record.kind || '' },
+      { label: 'Party', value: record.partySlug ? link(recordPagePath('parties', record.partySlug), record.party || record.partySlug) : record.party || '' },
+      { label: 'Existed', value: record.existed || '' },
+      { label: 'Holders', value: numberText(record.holderCount ?? (holders.length || null)) },
+      { label: 'Coverage', value: yearSpan(record.firstYear, record.lastYear) },
+      { label: 'Note', value: record.note || '' },
+    ],
+  });
+
+  const holderTable = dataTable({
+    label: 'Holders',
+    cards: true,
+    columns: [{ label: 'Holder', rowHeader: true }, { label: 'From' }, { label: 'To' }, { label: 'Began / ended' }, { label: 'Source' }],
+    rows: holders.map((h, i) => [
+      person(h),
+      h.start ? dateText(h.start) : '',
+      html`${h.end ? dateText(h.end) : ''}${h.note ? html`<br><span class="cg-muted">${h.note}</span>` : ''}`,
+      [BEGAN[h.began || ''] || h.began, ENDED[h.ended || ''] || h.ended].filter(Boolean).join('; '),
+      refMarks(holderRefs[i]),
+    ]),
+  });
+
+  const names = dataTable({
+    label: 'Other names',
+    cards: true,
+    columns: [{ label: 'Name', rowHeader: true }, { label: 'Note' }],
+    rows: (record.nameHistory || []).map((n) => [n.name || '', n.note || '']),
+  });
+
+  const facts = statements({
+    groups: [{
+      property: 'officeholder',
+      id: 'p-holder',
+      values: holders.map((h, i) => ({
+        value: person(h),
+        qualifiers: [{ label: 'start time', value: h.start ? dateText(h.start) : '' }, { label: 'end time', value: h.end ? dateText(h.end) : '' }],
+        refs: holderRefs[i],
+      })),
+    }],
+  });
+
+  // The holders' own pages link here ('office-holder'), which the Holders table already lists.
+  const elsewhere = links ? { ...links, incoming: links.incoming.filter((g) => g.relation !== 'office-holder') } : null;
+
+  const body = html`${recordLayout({
+    header,
+    infobox: box,
+    main: [
+      recordSection({ id: 'holders', title: 'Holders', count: holders.length || null, body: holderTable }),
+      recordSection({ id: 'names', title: 'Other names', count: record.nameHistory?.length || null, body: names }),
+    ],
+    after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
+  })}`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: title,
+    ...(canonical ? { url: canonical } : {}),
+    about: {
+      '@type': 'Role',
+      roleName: title,
+      ...(record.firstYear ? { startDate: String(record.firstYear) } : {}),
+      ...(record.lastYear ? { endDate: String(record.lastYear) } : {}),
+    },
+    ...(record.institution ? { mentions: { '@type': 'Organization', name: record.institution } } : {}),
+  };
+  return { body, jsonLd };
+}

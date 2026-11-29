@@ -275,3 +275,41 @@ test('the stats figures are named queries, one per figure /_api/stats answers', 
   assert.deepEqual(Object.keys(STATS), ['elections', 'electionContests', 'candidacies', 'people', 'cataloguedSources', 'parties', 'registerEntries', 'divisions', 'graphEntities']);
   for (const sql of Object.values(STATS)) assert.match(sql, /^SELECT COUNT\(\*\) AS n FROM \w+$/);
 });
+
+test('the Browse entity and link queries prepare on their tables as the schema writes them', async () => {
+  // Over the schema, not the local build: a build from before migration 0008 lacks the tables.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { TABLE, createTableSql } = await import('@civgraph/schema');
+  const { BROWSE_ENTITIES, BROWSE_LINKS } = await import(pathToFileURL(path.join(QUERIES, 'browse-entities.js')).href);
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const name of ['browse_entities', 'browse_links']) db.exec(createTableSql(TABLE[name]));
+    const failures = [];
+    for (const [name, sql] of Object.entries({ ...BROWSE_ENTITIES, ...BROWSE_LINKS })) {
+      try { db.prepare(sql); } catch (error) { failures.push(`${name}: ${error.message}`); }
+    }
+    assert.deepEqual(failures, []);
+    assert.deepEqual(Object.keys(BROWSE_ENTITIES), ['bySlug', 'page', 'count', 'any']);
+    assert.deepEqual(Object.keys(BROWSE_LINKS), ['forTarget', 'forRelation', 'counts', 'fromSource']);
+    // A page's own links are read through their index, not a scan of every link.
+    const plan = db.prepare(`EXPLAIN QUERY PLAN ${BROWSE_LINKS.fromSource}`).all().map((r) => String(r.detail)).join(' ');
+    assert.match(plan, /browse_links_from/);
+  } finally { db.close(); }
+});
+
+test('the record pages\' own queries prepare on the tables the migrations write', async () => {
+  // Over the migrations, not the local build: a build from before migration 0008 lacks browse_entities.
+  const { DatabaseSync } = await import('node:sqlite');
+  const { migrationFiles } = await import('@civgraph/loader/db.mjs');
+  const { RECORD_PAGE_QUERIES } = await import(pathToFileURL(path.join(QUERIES, 'record-pages.js')).href);
+  const db = new DatabaseSync(':memory:');
+  try {
+    for (const file of migrationFiles()) db.exec(readFileSync(file, 'utf8'));
+    const failures = [];
+    for (const [name, sql] of Object.entries(RECORD_PAGE_QUERIES)) {
+      try { db.prepare(sql); } catch (error) { failures.push(`${name}: ${error.message}`); }
+    }
+    assert.deepEqual(failures, []);
+    assert.deepEqual(Object.keys(RECORD_PAGE_QUERIES), ['electionCard', 'previousElection', 'nextElection', 'electionContests', 'electionElected', 'contestCounts', 'registerDetail', 'partyProfile']);
+  } finally { db.close(); }
+});
