@@ -24,7 +24,7 @@ import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { manifestCouncilSets } from '@civgraph/registries/councils.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
-import { personNameParts } from '@civgraph/core/person-name-parts.mjs';
+import { nameWithoutTitles, personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
@@ -652,6 +652,14 @@ function stampCandidateParties(results, entry) {
       }
       const parts = personNameParts(candidate['name']);
       if (parts.last) candidate['nameParts'] = parts;
+      // Honorifics and ranks are left to the name as printed (Elections plan 2.12; the pre-1973
+      // councils' table does the same): the shown name is the name without them. `name`, which the
+      // person ids are keyed on, is unchanged.
+      const shown = typeof candidate['name'] === 'string' ? nameWithoutTitles(candidate['name']) : '';
+      if (shown && shown !== candidate['name'] && !candidate['displayName']) {
+        candidate['displayName'] = shown;
+        if (!candidate['nameAsPrinted']) candidate['nameAsPrinted'] = candidate['name'];
+      }
     }
   }
 }
