@@ -95,3 +95,41 @@ test('a constituency found by search opens its page, with its boundary versions 
   expect(years.length).toBeGreaterThan(1);
   expect([...years].sort((a, b) => a - b)).toEqual(years);
 });
+
+test('on a phone the long sections start folded, the key one open; on a desktop all stay open', async ({ browser }) => {
+  for (const [url, key] of [['/browse/persons/gerry-adams-27771', 'career'], ['/browse/parties/sinn-fein', 'history'], ['/browse/elections/dail-eireann-2016-02-26', 'result']]) {
+    for (const size of SIZES) {
+      const context = await browser.newContext({ viewport: size });
+      const page = await context.newPage();
+      await page.goto(`${BASE}${url}`, { waitUntil: 'load', timeout: 120_000 });
+      const state = await page.evaluate(() => [...document.querySelectorAll('details.cg-record-section')].map((d) => ({ id: d.id, open: d.open, h: d.getBoundingClientRect().height })));
+      expect(state.find((s) => s.id === key)?.open, `${url} ${key} open at ${size.width}`).toBe(true);
+      if (size.width < 600) {
+        expect(state.filter((s) => s.id !== key && !s.open).length, `${url}: something folded`).toBeGreaterThan(0);
+        // what stays open beside the key is short (at most half the screen)
+        for (const s of state.filter((x) => x.open && x.id !== key)) expect(s.h, `${url} #${s.id}`).toBeLessThanOrEqual(size.height / 2 + 1);
+        // a folded section opens on a tap, without the page's script
+        const folded = state.find((s) => s.id !== key && !s.open);
+        await page.locator(`details#${folded?.id} > summary`).click();
+        expect(await page.locator(`details#${folded?.id}`).evaluate((d) => d.open)).toBe(true);
+      } else {
+        // the desktop page is as the server wrote it: only the sections the template folds are closed
+        for (const s of state.filter((x) => !x.open)) expect(['results-by-election', 'votes', 'counts', 'keywords'], `${url} #${s.id}`).toContain(s.id);
+      }
+      await context.close();
+    }
+  }
+});
+
+test("a register entry never shows a payer's postal address; a party's history is dated facts", async ({ page }) => {
+  await page.goto(`${BASE}/browse/register-interests/ni-register-record-f699e03fd7d27430`, { timeout: 120_000 });
+  await expect(page.locator('header.cg-record-header h1')).toBeVisible();
+  const text = await page.locator('main').innerText();
+  expect(text).toContain('Payer Name');
+  expect(text).not.toMatch(/Public Address|Address of donor|BT75 0LT/i);
+  await page.goto(`${BASE}/browse/parties/sinn-fein`, { timeout: 120_000 });
+  const history = await page.locator('#history').innerText();
+  expect(history).toContain('Split');
+  expect(history).not.toContain('Ard Fheis');
+  expect(await page.locator('#history thead th').allTextContents()).toEqual(['Date', 'Event', 'Election or party', 'Source']);
+});

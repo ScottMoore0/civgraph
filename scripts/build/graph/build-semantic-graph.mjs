@@ -15,6 +15,7 @@ import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
 import { idBase } from '@civgraph/core/graph-iri.js';
 import { citationLinkOrder } from '@civgraph/core/link-health.mjs';
+import { registerEntryWithoutAddresses } from '@civgraph/core/register-addresses.mjs';
 import { SITE } from '@civgraph/config/node';
 
 // Summary labels that are the absence of a party, not one: "No party recorded" (before 1832),
@@ -2314,7 +2315,8 @@ async function loadRegisterInterestRecords() {
       sameText(candidate.id, item.id)
     ));
     if (!match) throw new Error(`Register interest detail ${item.slug || item.id} not found in ${item.detailUrl}`);
-    records.push({ ...item, ...match, slug: item.slug || match.slug, browseUrl: item.browseUrl || match.browseUrl });
+    // payers' and donors' postal addresses are not published (owner, 29 Nov 2026)
+    records.push(registerEntryWithoutAddresses({ ...item, ...match, slug: item.slug || match.slug, browseUrl: item.browseUrl || match.browseUrl }));
   }
   return records;
 }

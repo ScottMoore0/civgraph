@@ -36,6 +36,12 @@ test('row counts are at least the 2026-11-06 figures', { skip: !built && 'no rec
   }
 });
 
+test('no register entry holds a payer\'s or donor\'s address field (owner, 29 Nov 2026)', { skip: !built && 'no records build' }, () => {
+  const db = open();
+  const n = db.prepare("SELECT COUNT(*) AS n FROM register_entries WHERE card LIKE '%Public Address:%' OR detail LIKE '%Public Address:%' OR card LIKE '%Address of donor:%' OR detail LIKE '%Address of donor:%'").get().n;
+  assert.equal(n, 0);
+});
+
 test('no value reaches D1\'s row limit (ireland-local 2004 and 2014 included)', { skip: !built && 'no records build' }, () => {
   const db = open();
   for (const t of TABLES) {

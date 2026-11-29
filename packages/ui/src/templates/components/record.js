@@ -212,15 +212,32 @@ export function recordHeader({ kicker, title, titleHtml, aliases, ids, actions, 
 
 /**
  * A folded section of the main column: <details> whose <summary> holds the section's <h2> and
- * count. '' when the body is empty.
- * @param {{ id: string, title: Interpolation, count?: number | string | null, open?: boolean, body: Interpolation, note?: Interpolation }} options
+ * count. '' when the body is empty. `key` marks the page's key section, which stays open on a
+ * phone (FOLD_ON_PHONES); without one, the first section of the main column is the key.
+ * @param {{ id: string, title: Interpolation, count?: number | string | null, open?: boolean, key?: boolean, body: Interpolation, note?: Interpolation }} options
  */
-export function recordSection({ id, title, count, open = true, body, note }) {
+export function recordSection({ id, title, count, open = true, key = false, body, note }) {
   const inner = html`${body}`.toString();
   if (!inner.trim()) return '';
   const counted = typeof count === 'number' ? numberText(count) : count;
-  return html`<details class="cg-record-section"${attrs({ id, open })}><summary><h2>${title}${present(counted) ? html` <span class="cg-count">${counted}</span>` : ''}</h2></summary><div class="cg-record-section__body">${present(note) ? html`<p class="cg-record-section__note">${note}</p>` : ''}${html`${body}`}</div></details>`;
+  return html`<details class="cg-record-section"${attrs({ id, open, 'data-key': key })}><summary><h2>${title}${present(counted) ? html` <span class="cg-count">${counted}</span>` : ''}</h2></summary><div class="cg-record-section__body">${present(note) ? html`<p class="cg-record-section__note">${note}</p>` : ''}${html`${body}`}</div></details>`;
 }
+
+/**
+ * The phone width below which a record page's long sections start folded: the width at which
+ * tables become cards (table.css).
+ */
+export const FOLD_WIDTH = '37.5rem';
+
+/**
+ * Folds a record page's long sections on a phone (owner, 29 Nov 2026), placed after the page's
+ * content so it runs before the page is first drawn. On a screen no wider than FOLD_WIDTH, each
+ * open section taller than half the screen is closed, except the key section (data-key, else the
+ * first of the main column) and the one the address's #fragment points into. The sections are
+ * <details>: a reader opens and closes them without JavaScript; without it (or on a wider screen)
+ * they stay as the server wrote them. It runs once, adds no listener and keeps no state.
+ */
+export const FOLD_ON_PHONES = `<script>(function(){try{var w=window,d=document;if(!w.matchMedia||!w.matchMedia('(max-width: ${FOLD_WIDTH})').matches)return;var r=d.querySelector('.cg-record');if(!r)return;var key=r.querySelector('details.cg-record-section[data-key]')||r.querySelector('.cg-record__main details.cg-record-section');var t=null;try{t=w.location.hash?d.getElementById(decodeURIComponent(w.location.hash.slice(1))):null;}catch(e){}var s=r.querySelectorAll('details.cg-record-section[open]'),limit=w.innerHeight/2;for(var i=0;i<s.length;i++){var x=s[i];if(x===key||(t&&x.contains(t)))continue;if(x.offsetHeight>limit)x.open=false;}}catch(e){}})();</script>`;
 
 /**
  * The page: header, then the grid (the infobox and the main column), then what comes after

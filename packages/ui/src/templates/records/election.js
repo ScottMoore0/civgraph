@@ -350,6 +350,8 @@ export function electionBody(page, { canonical, links } = {}) {
     const anyUnopposed = summary.some((p) => Number(p.unopposedSeats) > 0);
     const result = recordSection({
       id: 'result',
+      // the election's result stays open on a phone, after its description (FOLD_ON_PHONES)
+      key: true,
       title: 'Result',
       count: summary.length || null,
       note: anyUnopposed ? UNOPPOSED_SEATS_NOTE : '',

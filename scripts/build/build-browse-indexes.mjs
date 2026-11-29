@@ -25,6 +25,8 @@ import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { BROWSE_DIR, ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { accountNames, publisherIndex, recordWithoutAccounts } from '@civgraph/core/publisher-accounts.mjs';
+import { registerEntryWithoutAddresses } from '@civgraph/core/register-addresses.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { electionBody, fillYear } from '@civgraph/registries/election-bodies.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
@@ -445,10 +447,17 @@ function main() {
   const { parties, partyDetails, partyNames, folds: partyFolds } = buildParties(partyIds, electionDetails);
   reportPartyLabelFolds(partyFolds);
   const { persons } = buildPersons(electionDetails, parties, partyNames);
-  const registerInterests = buildRegisterInterests(niRegisterInterestsData);
+  // Payers' and donors' postal addresses never reach Browse (owner, 29 Nov 2026).
+  const registerInterests = buildRegisterInterests(niRegisterInterestsData).map(registerEntryWithoutAddresses);
   const sources = buildSources(booksData, dataEntriesData, maps, parentElections, thumbnailIds, browseSourceInputs, sourceEnrichmentInputs);
   for (const source of sources) applySourceReaderLabels(source);
   const sourceMerges = mergeDuplicateSources(sources);
+  // System accounts are not publishers (owner, 29 Nov 2026): out of the provider lists and the
+  // texts Browse shows, before anything reads them (lists, facets, pages, the graph).
+  const publishers = browsePublisherIndex();
+  const accounts = accountNames([...sources, ...maps], publishers);
+  sources.forEach((source, i) => { sources[i] = recordWithoutAccounts(source, publishers, accounts); });
+  maps.forEach((map, i) => { maps[i] = recordWithoutAccounts(map, publishers, accounts); });
   const rawMapsById = new Map((mapsData.maps || []).map((map) => [map.id, map]));
   const rawDataEntriesById = new Map(normalizeArray(dataEntriesData.dataEntries || dataEntriesData.entries).map((entry) => [entry.id || entry.slug || slugify(entry.name || entry.title), entry]));
   const rawElectionsByKey = new Map(normalizeArray(electionManifest.elections).map((entry) => [entry.key, entry]));
@@ -3008,6 +3017,19 @@ function buildRegisterInterests(data) {
       browseUrl: `/browse/register-interests/${encodeURIComponent(slug)}`
     });
   }).sort(sortRegisterInterestRecords);
+}
+
+/**
+ * The registered publishers (the providers registry and the attribution registry), for telling a
+ * publisher from a system account (packages/core/src/publisher-accounts.mjs).
+ */
+function browsePublisherIndex() {
+  const providers = loadRegistry('providers');
+  const attribution = /** @type {{ providers?: { name: string, aliases?: string[] }[] }} */ (readJson('data/database/providers.json', { providers: [] }));
+  return publisherIndex([
+    ...providers.providers.map((p) => ({ name: p.name, spellings: [p.full, ...(p.aliases || [])] })),
+    ...(attribution.providers || []).map((d) => ({ name: d.name, spellings: d.aliases || [] })),
+  ]);
 }
 
 /**
