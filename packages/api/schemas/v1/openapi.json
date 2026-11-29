@@ -584,6 +584,15 @@
                                   },
                                   "unopposedSeats": {
                                     "type": "number"
+                                  },
+                                  "partyId": {
+                                    "type": "string"
+                                  },
+                                  "labels": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
                                   }
                                 },
                                 "required": [

@@ -1159,6 +1159,9 @@ function readElectionDetails(elections) {
         availableStyleModes: normalizeArray(detail.availableStyleModes),
         partySummary: normalizeArray(detail.mainLikePartySummary || detail.partySummary).slice(0, 16).map((party) => compactObject({
           party: party.party,
+          // The party's id and the labels as printed it counts (the one party resolver).
+          partyId: party.partyId,
+          labels: party.labels?.length ? party.labels : undefined,
           seats: party.seats ?? party.elected,
           stood: party.stood,
           votes: party.votes ?? party.firstPrefs,
