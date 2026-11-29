@@ -6,7 +6,11 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { NEUTRAL_PARTY_COLOUR, buildPartySummary, isPlaceholderPartyColour, partyColourForId, summaryPartyColour } from '@civgraph/core/election-domain.mjs';
+import { importsOf, moduleGraph, pageParts, token } from '../../scripts/lib/import-map.mjs';
+import { FAILURE_TEXT, failureHtml, isStaleModuleError } from '../../site/apps/elections/lib/lifecycle.js';
+import { esc } from '../../site/apps/elections/lib/format.js';
 
 // ------------------------------------------------------------------ 1. party colours by id
 
@@ -59,4 +63,43 @@ test('fix 1: an id the registry does not colour falls back to its name, then to 
   assert.equal(summaryPartyColour({ partyId: 'not-a-party', party: 'Nobody', labels: ['SDLP'] }), '#2aa82c', 'a label as printed');
   assert.equal(summaryPartyColour({ partyId: 'not-a-party', party: 'Nobody' }, new Map([['#888888', 9], ['#123456', 2]])), '#123456', 'the files, placeholders aside');
   assert.equal(summaryPartyColour({ party: 'Nobody' }), NEUTRAL_PARTY_COLOUR);
+});
+
+// ------------------------------------------------------------------ 3. versioned modules, reload
+
+test('fix 3: a dynamic import with a literal path is an import; a JSDoc type is not', () => {
+  const source = [
+    "const VIEWS = { home: () => import('./views/home.js') };",
+    "/** @typedef {import('./lib/route.js').Route} Route */",
+    "const x = /** @type {import('./lib/api.js').Row} */ (y);",
+    " *   & { results?: import('../core.mjs').Result[] }",
+    "import('./lib/party-links.js').then((m) => m.go());",
+    "obj.import('./not-a-module.js');",
+  ].join('\n');
+  assert.deepEqual(importsOf(source), ['./views/home.js', './lib/party-links.js']);
+});
+
+test('fix 3: the Elections page versions every module its views reach, and its entry script', () => {
+  const html = readFileSync('site/apps/elections/index.html', 'utf8');
+  const { entry, map } = pageParts(html);
+  assert.equal(entry, '/apps/elections/app.js');
+  assert.ok(map);
+  const graph = moduleGraph('/apps/elections/app.js');
+  for (const path of ['/apps/elections/views/election.js', '/apps/elections/views/home.js', '/pkg/registries/src/browser/election-group-lists.mjs']) {
+    assert.ok(graph.has(path), `${path} is in the module graph`);
+    assert.equal(map[path], `${path}?v=${token(path.slice(1))}`, `${path} is versioned by the import map`);
+  }
+  assert.ok(html.includes(`src="/apps/elections/app.js?v=${token('apps/elections/app.js')}"`), 'the entry script carries its token');
+  assert.match(html, /href="\/apps\/elections\/elections\.css\?v=[0-9a-f]{12}"/);
+});
+
+test('fix 3: the failure panel says the site was updated after a deploy, and offers a reload', () => {
+  const stale = new SyntaxError("The requested module '../../../pkg/registries/src/browser/election-group-lists.mjs' does not provide an export named 'UNDER_REVIEW_TEXT'");
+  assert.ok(isStaleModuleError(stale));
+  assert.ok(isStaleModuleError(new TypeError('Failed to fetch dynamically imported module: https://x/apps/elections/views/election.js')));
+  assert.ok(!isStaleModuleError(new Error('HTTP 500')));
+  const html = failureHtml(stale, esc);
+  assert.ok(html.includes(esc(FAILURE_TEXT.updated)) && !html.includes('UNDER_REVIEW_TEXT'));
+  assert.match(html, /<button type="button" class="cg-button" data-reload>Reload the page<\/button>/);
+  assert.ok(failureHtml(new Error('HTTP 500 <b>'), esc).includes('HTTP 500 &lt;b&gt;'), 'any other error is shown, escaped');
 });

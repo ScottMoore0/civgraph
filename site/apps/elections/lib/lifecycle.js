@@ -83,3 +83,36 @@ export function serial() {
     return result;
   };
 }
+
+/**
+ * The words of the panel a view that failed shows (keys of data/i18n/strings/elections.txt, R10).
+ * `updated`: a module of the open page met a newer copy of another after a deploy (Elections
+ * benchmark of 29 Nov 2026, fix 3: "does not provide an export named UNDER_REVIEW_TEXT").
+ */
+export const FAILURE_TEXT = Object.freeze({
+  heading: 'Something went wrong',
+  updated: 'The site has been updated since this page was opened. Reload the page to use the new version.',
+  reload: 'Reload the page',
+});
+
+/**
+ * True for the errors a page gets when its modules no longer match each other or the server: a
+ * missing export, or a module that failed to load (Chrome, Firefox and Safari word them so).
+ * @param {unknown} err
+ */
+export function isStaleModuleError(err) {
+  const message = String(/** @type {{ message?: unknown } | null} */ (err)?.message ?? err ?? '');
+  return /does not provide an export named|doesn't provide an export named|Failed to fetch dynamically imported module|error loading dynamically imported module|Importing a module script failed|is not a valid JavaScript MIME type/i.test(message);
+}
+
+/**
+ * The failed view's panel as HTML: the heading, what went wrong (after a deploy, that the site
+ * was updated) and a button that reloads the page (app.js wires it: [data-reload]).
+ * @param {unknown} err
+ * @param {(s: unknown) => string} esc
+ */
+export function failureHtml(err, esc) {
+  const detail = isStaleModuleError(err) ? FAILURE_TEXT.updated : String(/** @type {{ message?: unknown } | null} */ (err)?.message ?? err ?? '');
+  return `<h1>${esc(FAILURE_TEXT.heading)}</h1><p class="cg-notice cg-notice--danger">${esc(detail)}</p>`
+    + `<p><button type="button" class="cg-button" data-reload>${esc(FAILURE_TEXT.reload)}</button></p>`;
+}

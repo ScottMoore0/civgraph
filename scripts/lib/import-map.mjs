@@ -45,7 +45,13 @@ export const readServed = (rel) => readFileSync(path.join(ROOT, sourceOf(rel)));
 export const token = (rel) => createHash('sha256').update(readServed(rel)).digest('hex').slice(0, 12);
 
 /**
- * Static import specifiers of a module (import ... from '...'; export ... from '...'; import '...').
+ * Import specifiers of a module: the static ones (import ... from '...'; export ... from '...';
+ * import '...') and the dynamic ones with a literal specifier (import('./views/election.js')).
+ * The dynamic ones count: the Elections app loads each view on demand, and a view left out of the
+ * map kept its plain URL, so after a deploy a cached old view met a new shared module ("does not
+ * provide an export named UNDER_REVIEW_TEXT", Elections benchmark of 29 Nov 2026, fix 3). A type
+ * in a JSDoc comment ({import('./api.js').Row}) is not an import: comment lines and an import( after
+ * a brace, bar, ampersand or angle bracket are skipped.
  * @param {string} source
  * @returns {string[]}
  */
@@ -53,6 +59,10 @@ export function importsOf(source) {
   const out = [];
   for (const match of source.matchAll(/^\s*(?:import|export)\s[^;'"]*?\sfrom\s+['"]([^'"]+)['"]/gm)) out.push(/** @type {string} the pattern's one group */ (match[1]));
   for (const match of source.matchAll(/^\s*import\s+['"]([^'"]+)['"]/gm)) out.push(/** @type {string} the pattern's one group */ (match[1]));
+  for (const line of source.split('\n')) {
+    if (/^\s*(?:\*|\/\/|\/\*)/.test(line)) continue;
+    for (const match of line.matchAll(/(?<![{|&<]\s*)(?<![\w.$])import\(\s*['"]([^'"]+)['"]\s*\)/g)) out.push(/** @type {string} the pattern's one group */ (match[1]));
+  }
   return out;
 }
 
