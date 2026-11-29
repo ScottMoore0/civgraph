@@ -119,9 +119,7 @@ export async function areaMap(container, rec, opts) {
   if (opts.signal?.aborted) return null;
   const prop = rec.labelProperty || rec.label_property || 'name';
   const key = ['upcase', ['to-string', ['get', prop]]];
-  const fill = ['match', key];
-  for (const [k, v] of opts.colours) fill.push(k, v);
-  fill.push(electionsAppColours.noFill);
+  const fill = fillColours(rec, opts.colours);
   const patterned = [...(opts.patterns || new Map())].filter(([, id]) => opts.images?.has(id));
   /** @type {unknown[]} */
   const pattern = ['match', key];
@@ -133,7 +131,7 @@ export async function areaMap(container, rec, opts) {
       version: 8,
       sources: { areas: { type: 'vector', url: `pmtiles://${tileUrlOf(rec)}`, ...(rec.promoteId ? { promoteId: rec.promoteId } : {}) } },
       layers: [
-        { id: 'fill', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'fill-color': opts.colours.size ? /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (fill)) : electionsAppColours.noFill, 'fill-opacity': 0.85 } },
+        { id: 'fill', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'fill-color': fill, 'fill-opacity': 0.85 } },
         ...(patterned.length ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
           id: 'pattern', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer,
           filter: /** @type {import('maplibre-gl').FilterSpecification} */ (/** @type {unknown} */ (['in', key, ['literal', patterned.map(([k]) => k)]])),
@@ -172,6 +170,30 @@ export async function areaMap(container, rec, opts) {
   }
   opts.signal?.addEventListener('abort', () => map.remove(), { once: true });
   return map;
+}
+
+/**
+ * The fill colour of a layer's areas from a colour per feature label (upper case): a MapLibre
+ * match expression, or the "no fill" colour when there are none.
+ * @param {LayerRecord} rec @param {Map<string, string>} colours
+ * @returns {import('maplibre-gl').ExpressionSpecification | string}
+ */
+export function fillColours(rec, colours) {
+  if (!colours.size) return electionsAppColours.noFill;
+  const prop = rec.labelProperty || rec.label_property || 'name';
+  /** @type {unknown[]} */
+  const fill = ['match', ['upcase', ['to-string', ['get', prop]]]];
+  for (const [k, v] of colours) fill.push(k, v);
+  fill.push(electionsAppColours.noFill);
+  return /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (fill));
+}
+
+/**
+ * Colour an areaMap's areas again (election night: contests declared since it was drawn).
+ * @param {import('maplibre-gl').Map} map @param {LayerRecord} rec @param {Map<string, string>} colours
+ */
+export function recolour(map, rec, colours) {
+  if (map.getLayer('fill')) map.setPaintProperty('fill', 'fill-color', fillColours(rec, colours));
 }
 
 /**

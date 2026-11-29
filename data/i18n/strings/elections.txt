@@ -759,3 +759,49 @@ parliamentary constituencies ¦ ¦
 @elections.polls.method.step_7 Each contest is then counted again by the transfer model, and the change is applied to the seats actually won. ¦ ¦
 @elections.polls.method.step_8 The range comes from 400 simulations: each draws the national shares from their intervals and adds a local variation in every contest (a party’s share multiplied by a factor with a spread of about 15%). ¦ ¦
 @elections.polls.method.step_9 The polls page’s figures are estimates from published polls, not forecasts. ¦ ¦
+
+# Election night (owner decision O-D, 29 Nov 2026; not public): site/apps/elections/lib/live.js. {filled}, {total}, {declared}, {contests}, {previous}, {name}, {count}, {inName}, {outName}, {gap}, {seatsLeft}, {time}, {n}, {quota}, {version} and {error} are filled in.
+@elections.live.live.title Election night ¦ ¦
+@elections.live.live.lead Counts as they are declared, from the official count sheets. ¦ ¦
+@elections.live.live.none No election is being counted. ¦ ¦
+@elections.live.live.dryrun Dry run: replay an archived count ¦ ¦
+@elections.live.live.dryrunnote A dry run: an archived count replayed declaration by declaration. Nothing is stored. ¦ ¦
+@elections.live.live.play Play ¦ ¦
+@elections.live.live.pause Pause ¦ ¦
+@elections.live.live.restart Start again ¦ ¦
+@elections.live.live.speed Speed ¦ ¦
+@elections.live.live.filled Seats filled: {filled} of {total} ¦ ¦
+@elections.live.live.declared Contests declared: {declared} of {contests} ¦ ¦
+@elections.live.live.change Seat change in the declared contests, against {previous} ¦ ¦
+@elections.live.live.nochange No declared contest yet. ¦ ¦
+@elections.live.live.keycounts Key counts to watch ¦ ¦
+@elections.live.live.keycountsnone No close last seat in the contests still counting. ¦ ¦
+@elections.live.live.keycount {name}, count {count}: {inName} leads {outName} by {gap} (seats still to fill: {seatsLeft}) ¦ ¦
+@elections.live.live.status Status ¦ ¦
+@elections.live.live.latestcount Latest count ¦ ¦
+@elections.live.live.not_started not started ¦ ¦
+@elections.live.live.counting counting ¦ ¦
+@elections.live.live.declared_status declared ¦ ¦
+@elections.live.live.frozen Frozen: the count is over and the archive holds this election. ¦ ¦
+@elections.live.live.updated Updated {time} ¦ ¦
+@elections.live.live.firstprefs First preferences ¦ ¦
+@elections.live.live.count Count {n} ¦ ¦
+@elections.live.live.quota Quota {quota} ¦ ¦
+@elections.live.live.excluded excluded ¦ ¦
+@elections.live.live.electedmark elected ¦ ¦
+@elections.live.live.map Declared contests, by the party with the most seats ¦ ¦
+@elections.live.live.operator Enter counts ¦ ¦
+@elections.live.live.operatorlead For the election-night operators only: each entry is checked, logged with who made it, and shown at once. ¦ ¦
+@elections.live.live.setup Set up the election ¦ ¦
+@elections.live.live.setuplead Paste the set-up (contests, seats and candidates in ballot order) or the importer’s counts, or rehearse with an archived election. ¦ ¦
+@elections.live.live.rehearse Rehearse with an archived election ¦ ¦
+@elections.live.live.countn Count number ¦ ¦
+@elections.live.live.total Total ¦ ¦
+@elections.live.live.source Source (URL of the official sheet) ¦ ¦
+@elections.live.live.submit Enter the count ¦ ¦
+@elections.live.live.declare Declare ¦ ¦
+@elections.live.live.reopen Reopen ¦ ¦
+@elections.live.live.freeze Freeze the election ¦ ¦
+@elections.live.live.freezeconfirm Freeze the election? No more counts can be entered. ¦ ¦
+@elections.live.live.saved Saved: version {version}. ¦ ¦
+@elections.live.live.refused Refused: {error} ¦ ¦

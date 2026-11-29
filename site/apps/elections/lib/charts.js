@@ -190,3 +190,33 @@ export function trendLines(series, opts = {}) {
   const title = opts.title || 'Trend';
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-trend"><title>${esc(title)}</title>${grid}${axis}${marks}</svg>`;
 }
+
+/**
+ * Seat change by party (election night's seat-change bar): a bar each, right of the axis for a
+ * gain and left for a loss, labelled with the change.
+ * @param {Array<{ party: string, change: number, colour?: string | undefined }>} rows
+ * @param {{ title?: string }} [opts]
+ */
+export function seatChangeBar(rows, opts = {}) {
+  const shown = rows.filter((r) => r.change !== 0);
+  if (!shown.length) return '';
+  const max = Math.max(1, ...shown.map((r) => Math.abs(r.change)));
+  const W = 560;
+  const L = 170;
+  const B = 22;
+  const mid = L + (W - L) / 2;
+  const half = (W - L) / 2 - 30;
+  const H = shown.length * B + 8;
+  const bars = shown.map((r, i) => {
+    const y = i * B + 4;
+    const w = (half * Math.abs(r.change)) / max;
+    const x = r.change > 0 ? mid : mid - w;
+    const label = r.party.length > 26 ? `${r.party.slice(0, 25)}…` : r.party;
+    const text = `${r.change > 0 ? '+' : '−'}${Math.abs(r.change)}`;
+    return `<g><text x="${L - 6}" y="${y + 13}" text-anchor="end" font-size="12" fill="currentColor">${esc(label)}<title>${esc(r.party)}</title></text>`
+      + `<rect x="${x.toFixed(1)}" y="${y + 2}" width="${w.toFixed(1)}" height="${B - 8}" rx="2" fill="${esc(partyColour(r.colour))}"><title>${esc(r.party)}: ${esc(text)}</title></rect>`
+      + `<text x="${(r.change > 0 ? x + w + 4 : x - 4).toFixed(1)}" y="${y + 13}" text-anchor="${r.change > 0 ? 'start' : 'end'}" font-size="12" fill="currentColor">${esc(text)}</text></g>`;
+  }).join('');
+  const title = opts.title || 'Seat change';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-hbars"><title>${esc(title)}</title><line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="currentColor" stroke-opacity="0.4"/>${bars}</svg>`;
+}

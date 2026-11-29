@@ -2725,6 +2725,50 @@ elections.polls.method.step_6	elections	The projection moves every candidate’s
 elections.polls.method.step_7	elections	Each contest is then counted again by the transfer model, and the change is applied to the seats actually won.		UNTRANSLATED - English shown
 elections.polls.method.step_8	elections	The range comes from 400 simulations: each draws the national shares from their intervals and adds a local variation in every contest (a party’s share multiplied by a factor with a spread of about 15%).		UNTRANSLATED - English shown
 elections.polls.method.step_9	elections	The polls page’s figures are estimates from published polls, not forecasts.		UNTRANSLATED - English shown
+elections.live.live.title	elections	Election night		UNTRANSLATED - English shown
+elections.live.live.lead	elections	Counts as they are declared, from the official count sheets.		UNTRANSLATED - English shown
+elections.live.live.none	elections	No election is being counted.		UNTRANSLATED - English shown
+elections.live.live.dryrun	elections	Dry run: replay an archived count		UNTRANSLATED - English shown
+elections.live.live.dryrunnote	elections	A dry run: an archived count replayed declaration by declaration. Nothing is stored.		UNTRANSLATED - English shown
+elections.live.live.play	elections	Play		UNTRANSLATED - English shown
+elections.live.live.pause	elections	Pause		UNTRANSLATED - English shown
+elections.live.live.restart	elections	Start again		UNTRANSLATED - English shown
+elections.live.live.speed	elections	Speed		UNTRANSLATED - English shown
+elections.live.live.filled	elections	Seats filled: {filled} of {total}		UNTRANSLATED - English shown
+elections.live.live.declared	elections	Contests declared: {declared} of {contests}		UNTRANSLATED - English shown
+elections.live.live.change	elections	Seat change in the declared contests, against {previous}		UNTRANSLATED - English shown
+elections.live.live.nochange	elections	No declared contest yet.		UNTRANSLATED - English shown
+elections.live.live.keycounts	elections	Key counts to watch		UNTRANSLATED - English shown
+elections.live.live.keycountsnone	elections	No close last seat in the contests still counting.		UNTRANSLATED - English shown
+elections.live.live.keycount	elections	{name}, count {count}: {inName} leads {outName} by {gap} (seats still to fill: {seatsLeft})		UNTRANSLATED - English shown
+elections.live.live.status	elections	Status		UNTRANSLATED - English shown
+elections.live.live.latestcount	elections	Latest count		UNTRANSLATED - English shown
+elections.live.live.not_started	elections	not started		UNTRANSLATED - English shown
+elections.live.live.counting	elections	counting		UNTRANSLATED - English shown
+elections.live.live.declared_status	elections	declared		UNTRANSLATED - English shown
+elections.live.live.frozen	elections	Frozen: the count is over and the archive holds this election.		UNTRANSLATED - English shown
+elections.live.live.updated	elections	Updated {time}		UNTRANSLATED - English shown
+elections.live.live.firstprefs	elections	First preferences		UNTRANSLATED - English shown
+elections.live.live.count	elections	Count {n}		UNTRANSLATED - English shown
+elections.live.live.quota	elections	Quota {quota}		UNTRANSLATED - English shown
+elections.live.live.excluded	elections	excluded		UNTRANSLATED - English shown
+elections.live.live.electedmark	elections	elected		UNTRANSLATED - English shown
+elections.live.live.map	elections	Declared contests, by the party with the most seats		UNTRANSLATED - English shown
+elections.live.live.operator	elections	Enter counts		UNTRANSLATED - English shown
+elections.live.live.operatorlead	elections	For the election-night operators only: each entry is checked, logged with who made it, and shown at once.		UNTRANSLATED - English shown
+elections.live.live.setup	elections	Set up the election		UNTRANSLATED - English shown
+elections.live.live.setuplead	elections	Paste the set-up (contests, seats and candidates in ballot order) or the importer’s counts, or rehearse with an archived election.		UNTRANSLATED - English shown
+elections.live.live.rehearse	elections	Rehearse with an archived election		UNTRANSLATED - English shown
+elections.live.live.countn	elections	Count number		UNTRANSLATED - English shown
+elections.live.live.total	elections	Total		UNTRANSLATED - English shown
+elections.live.live.source	elections	Source (URL of the official sheet)		UNTRANSLATED - English shown
+elections.live.live.submit	elections	Enter the count		UNTRANSLATED - English shown
+elections.live.live.declare	elections	Declare		UNTRANSLATED - English shown
+elections.live.live.reopen	elections	Reopen		UNTRANSLATED - English shown
+elections.live.live.freeze	elections	Freeze the election		UNTRANSLATED - English shown
+elections.live.live.freezeconfirm	elections	Freeze the election? No more counts can be entered.		UNTRANSLATED - English shown
+elections.live.live.saved	elections	Saved: version {version}.		UNTRANSLATED - English shown
+elections.live.live.refused	elections	Refused: {error}		UNTRANSLATED - English shown
 general.january	general	January	Eanáir	draft - needs review
 general.february	general	February	Feabhra	draft - needs review
 general.march	general	March	Márta	draft - needs review

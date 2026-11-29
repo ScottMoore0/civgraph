@@ -308,30 +308,10 @@ export const PROJECTION_RUN = defineMachine({
 export const POLL_SWING = defineToggle('elections poll swing', ['proportional', 'uniform']);
 
 /**
- * Election night (owner decision O-D, 29 Nov 2026; lib/live.js, views/live.js). One contest's count
- * as the night goes on: not started until its first count is in; counting while counts arrive;
- * declared once every seat is filled. A declared contest can be reopened by the operator (a
- * recount, a correction); a frozen election takes no more counts.
+ * Election night (owner decision O-D, 29 Nov 2026; lib/live.js, views/live.js): one contest's count
+ * and the election's state, shared with the operator's route (core live-count-machines.mjs).
  */
-export const LIVE_CONTEST = defineMachine({
-  name: 'elections live contest',
-  initial: 'not-started',
-  transitions: {
-    'not-started': ['counting', 'declared'],
-    counting: ['counting', 'declared'],
-    declared: ['counting'],
-  },
-});
-
-/**
- * Election night: the election as a whole. Open from the operator's set-up until the operator
- * freezes it (every contest declared, or the night over); frozen is final: the archive takes over.
- */
-export const LIVE_ELECTION = defineMachine({
-  name: 'elections live election',
-  initial: 'open',
-  transitions: { open: ['frozen'], frozen: [] },
-});
+export { LIVE_CONTEST, LIVE_ELECTION } from '../../pkg/core/src/live-count-machines.mjs';
 
 /**
  * Election night's dry run (views/live.js ?replay=): an archived count replayed declaration by

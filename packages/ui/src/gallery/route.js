@@ -416,6 +416,10 @@ export const APP_SPECIMENS = [
     stylesheets: ['apps/elections/elections.css'], frameClass: 'el-main', module: 'apps/elections/gallery-specimens.js',
   },
   {
+    id: 'elections-seat-change', title: 'Elections: seat change', app: 'elections', source: 'site/apps/elections/lib/charts.js', functions: ['seatChangeBar'],
+    stylesheets: ['apps/elections/elections.css'], frameClass: 'el-main', module: 'apps/elections/gallery-specimens.js',
+  },
+  {
     id: 'elections-chips', title: 'Elections: party chips', app: 'elections', source: 'site/apps/elections/lib/party.js', functions: ['partyChip'],
     stylesheets: ['apps/elections/elections.css'], frameClass: 'el-main', module: 'apps/elections/gallery-specimens.js',
   },
