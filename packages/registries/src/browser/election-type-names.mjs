@@ -2,7 +2,7 @@
 // (site/apps/elections/lib/format.js, site/browse/browse.js): a page reaches a package module through a
 // site/pkg/ shim, which is `export *` and so carries no default export (tests/unit/served-pkg.test.mjs).
 import electionTypes from './election-types.mjs';
-import { countWordOf } from '../election-types.mjs';
+import { countWordOf, isPagesOnlyContest, pagesOnlyBodies } from '../election-types.mjs';
 
 /** Voting system id -> the system in words (the Elections app's systemName). @type {Readonly<Record<string, string>>} */
 export const votingSystemNames = electionTypes.votingSystemNames;
@@ -61,3 +61,13 @@ export function nonTransferableNoteFor(contest) {
 export function paperValueFor(contest) {
   return firstRule(electionTypes.paperValues, contest)?.value ?? 1;
 }
+
+/**
+ * Whether a contest is shown on its own pages only, out of the Elections app's tools (the
+ * registry's pagesOnly: the Seanad's vocational panels, owner O7, 29 Nov 2026).
+ * @param {unknown} bodySlug @param {unknown} contestName
+ */
+export const pagesOnlyContest = (bodySlug, contestName) => isPagesOnlyContest(electionTypes, bodySlug, contestName);
+
+/** The bodies that have contests out of the tools. @type {readonly string[]} */
+export const bodiesWithPagesOnlyContests = pagesOnlyBodies(electionTypes);

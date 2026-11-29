@@ -35,6 +35,7 @@ import { fileURLToPath } from 'node:url';
 import { recordPaths } from '@civgraph/config/node';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { bodiesTables } from './bodies.mjs';
+import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
 import {
   EXTRACT_COLUMNS, bodyToolStats, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
   tallyContest, tallyElection, toCsv,
@@ -216,6 +217,9 @@ function extractRows(db, bodies = []) {
     const before = sitting.get(el.body_slug) || null;
     const all = [];
     for (const c of contests) {
+      // The Seanad's vocational panels are on their own pages only, never in the tools (owner O7,
+      // 29 Nov 2026: the registry's pagesOnly); their members still count as sitting for incumbency.
+      if (pagesOnlyContest(el.body_slug, c.row.name)) { all.push(...c.cands); continue; }
       const f = contestFacts(c.row, c.meta, c.cands, { contestStatus: el.contest_status });
       for (const cand of c.cands) {
         b.rows.push(extractRow(el, c.row, cand, { labelMap: lm, incumbents: before || undefined, unopposed: f.unopposed, stages: f.stages }));

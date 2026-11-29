@@ -13,6 +13,33 @@ import { CHART_TEXT, chartData, fill } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 import { pickerBodies, toolBodySlugs } from '../lib/body-list.js';
 import { extractsIndex } from '../lib/duck.js';
+import { bodiesWithPagesOnlyContests, pagesOnlyContest } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+
+/** The note under a comparison that leaves contests out (keys of data/i18n/strings/elections.txt). */
+export const COMPARE_TEXT = Object.freeze({
+  pagesOnly: "The Seanad's vocational panels are shown on each election's own page only: this comparison leaves them out.",
+});
+
+/**
+ * An election's party rows for the tools: its own partySummary, or, for a body with contests on
+ * their own pages only (the Seanad's vocational panels, owner O7, 29 Nov 2026: the registry's
+ * pagesOnly), the rows of its other contests from the pivot extracts, which leave the panels out.
+ * @param {import('../lib/api.js').ElectionDetail} detail
+ * @param {string} bodySlug
+ * @returns {Promise<import('../lib/api.js').ElectionDetail>}
+ */
+async function toolDetail(detail, bodySlug) {
+  if (!bodiesWithPagesOnlyContests.includes(bodySlug)) return detail;
+  const { queryBodies } = await import('../lib/duck.js');
+  const k = String(detail.key).replace(/'/g, "''");
+  const rows = /** @type {Array<{ party: string, party_id: string | null, seats: number, votes: number, stood: number }>} */ (await queryBodies([bodySlug],
+    `SELECT party_name AS party, min(party_slug) AS party_id, SUM(seats) AS seats, SUM(COALESCE(votes, 0)) AS votes, COUNT(*) AS stood FROM rows WHERE election_key = '${k}' GROUP BY party_name`));
+  const all = rows.reduce((s, r) => s + (Number(r.votes) || 0), 0);
+  const colours = new Map((detail.partySummary || []).map((p) => [p.party, p.colour]));
+  const partySummary = rows.map((r) => ({ party: r.party, partyId: r.party_id || undefined, seats: Number(r.seats) || 0, votes: Number(r.votes) || 0, share: all ? (100 * (Number(r.votes) || 0)) / all : 0, stood: Number(r.stood) || 0, colour: colours.get(r.party) || '' }))
+    .sort((x, y) => y.seats - x.seats || y.votes - x.votes);
+  return /** @type {import('../lib/api.js').ElectionDetail} */ ({ ...detail, partySummary });
+}
 
 /** @param {import('../lib/api.js').ElectionDetail} d */
 const seatChart = (d) => {
@@ -37,10 +64,17 @@ export async function render(root, route, ctx) {
   const index = (await electionIndex()).filter((e) => e.contestType === 'election');
   const find = (/** @type {string | null} */ s) => (s ? index.find((e) => electionSlug(e.key) === s || e.key === s) : null);
   const b = must(find(route.query.get('b')) || index.filter((e) => e.bodySlug === 'northern-ireland-assembly').at(-1) || index.at(-1), 'election');
-  const bDetail = await electionDetail(b.key);
+  const bDetail = await toolDetail(await electionDetail(b.key), b.bodySlug);
   const a = find(route.query.get('a')) || (bDetail.previousKey ? find(bDetail.previousKey) : null) || b;
   if (!a) throw new Error('no election to compare');
-  const [aDetail, aSum, bSum, aBody] = await Promise.all([electionDetail(a.key), electionSummary(a.key), electionSummary(b.key), bodyElections(a.bodySlug)]);
+  const [aDetailAll, aSumAll, bSumAll, aBody] = await Promise.all([electionDetail(a.key), electionSummary(a.key), electionSummary(b.key), bodyElections(a.bodySlug)]);
+  const aDetail = await toolDetail(aDetailAll, a.bodySlug);
+  if (ctx.stale()) return 'Compare elections';
+  // The contests in the tools: the Seanad's vocational panels are left out (owner O7).
+  const inTools = (/** @type {import('../lib/api.js').SummaryAnswer} */ s, /** @type {string} */ body) => ({ ...s, results: (s.results || []).filter((r) => !pagesOnlyContest(body, r.constituency)) });
+  const aSum = inTools(aSumAll, a.bodySlug);
+  const bSum = inTools(bSumAll, b.bodySlug);
+  const leftOut = [a.bodySlug, b.bodySlug].some((s) => bodiesWithPagesOnlyContests.includes(s));
   const bBody = a.bodySlug === b.bodySlug ? aBody : await bodyElections(b.bodySlug);
   const polled = (/** @type {Parameters<typeof summaryPollStatus>[0]} */ r) => summaryPollStatus(r) === 'polled';
   const votesA = (aSum.results || []).some(polled);
@@ -64,6 +98,7 @@ export async function render(root, route, ctx) {
       <label>Body <select id="cmp-body-b">${bodiesFor(b.bodySlug).map(([s, n]) => `<option value="${esc(s)}"${s === b.bodySlug ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label>Later ${picker('cmp-b', bBody, b)}</label>
     </form>
+    ${leftOut ? `<p class="cg-notice" data-limit="pages-only">${esc(COMPARE_TEXT.pagesOnly)}</p>` : ''}
     ${a.bodySlug !== b.bodySlug ? `<p class="cg-notice cg-notice--warning">These are elections to different bodies: the parties are matched by party, not by seat. ${methodLink('party-labels')}</p>` : ''}
     <div class="el-grid">
       <figure class="cg-chart">${seatChart(aDetail)}<figcaption><a href="${appUrl.election(a.key)}">${esc(aDetail.title)}</a></figcaption>${seatData(aDetail, 'seats-earlier')}</figure>

@@ -104,6 +104,20 @@ export function countWordOf(registry, bodySlug, contestName) {
   return words.count.includes(String(bodySlug ?? '')) ? 'count' : words.default;
 }
 
+/**
+ * Whether a contest is shown on its own pages only, out of the Elections app's tools (pagesOnly:
+ * the Seanad's vocational panels, owner O7, 29 Nov 2026).
+ * @param {{ pagesOnly?: { rules: ReadonlyArray<{ body: string, contests: readonly string[] }> } }} registry
+ * @param {unknown} bodySlug @param {unknown} contestName
+ */
+export function isPagesOnlyContest(registry, bodySlug, contestName) {
+  const key = contestNameKey(contestName);
+  return (registry.pagesOnly?.rules || []).some((rule) => rule.body === String(bodySlug ?? '') && rule.contests.some((n) => contestNameKey(n) === key));
+}
+
+/** The bodies with contests out of the tools (pagesOnly). @param {{ pagesOnly?: { rules: ReadonlyArray<{ body: string }> } }} registry */
+export const pagesOnlyBodies = (registry) => [...new Set((registry.pagesOnly?.rules || []).map((r) => r.body))];
+
 /** A contest a count rule is matched against. @typedef {{ body?: unknown, votingSystem?: unknown, contest?: unknown }} CountContest */
 /** @typedef {'ni' | 'irish' | 'seanad-panels'} NonTransferableNote */
 
@@ -144,7 +158,7 @@ export function paperValueOf(registry, contest) {
  * the count word by body (countWords: the default and the bodies that say count), and the rules
  * for the non-transferable row's note and the value of a paper (nonTransferableNotes, paperValues).
  * @param {ElectionTypesRegistry} registry
- * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[], countWords: { default: CountWord, count: string[], contests?: { bodies: string[], count: string[], stage: string[] } }, nonTransferableNotes: Array<{ body?: string, votingSystem?: string, word?: string, note: string }>, paperValues: Array<{ body?: string, votingSystem?: string, value: number }> }}
+ * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[], countWords: { default: CountWord, count: string[], contests?: { bodies: string[], count: string[], stage: string[] } }, nonTransferableNotes: Array<{ body?: string, votingSystem?: string, word?: string, note: string }>, paperValues: Array<{ body?: string, votingSystem?: string, value: number }>, pagesOnly: { rules: Array<{ body: string, contests: string[] }> } }}
  */
 export function browserElectionTypes(registry) {
   return {
@@ -154,5 +168,6 @@ export function browserElectionTypes(registry) {
     countWords: { default: registry.countWords?.default ?? 'stage', count: [...(registry.countWords?.count ?? [])], ...(registry.countWords?.contests ? { contests: { bodies: [...registry.countWords.contests.bodies], count: [...(registry.countWords.contests.count ?? [])], stage: [...(registry.countWords.contests.stage ?? [])] } } : {}) },
     nonTransferableNotes: (registry.nonTransferableNotes?.rules ?? []).map((rule) => ({ ...rule })),
     paperValues: (registry.paperValues?.rules ?? []).map((rule) => ({ ...rule })),
+    pagesOnly: { rules: (registry.pagesOnly?.rules ?? []).map((rule) => ({ body: rule.body, contests: [...rule.contests] })) },
   };
 }

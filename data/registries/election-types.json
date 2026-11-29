@@ -55,6 +55,12 @@
    "stage": ["Queen's University Belfast", "Queen's University of Belfast"]
   }
  },
+ "pagesOnly": {
+  "about": "Contests shown on their own pages only, left out of the Elections app's tools (the pivot tables, Compare, the swingometer, the by-election tracker; owner decision O7, 29 Nov 2026): the Seanad's vocational panels, elected by members of the Oireachtas and of councils. The Seanad's university seats stay in the tools. A contest is matched by its body and its name, ignoring case, accents and punctuation.",
+  "rules": [
+   { "body": "seanad-eireann", "contests": ["Administrative Panel", "Agricultural Panel", "Cultural and Educational Panel", "Industrial and Commercial Panel", "Labour Panel"] }
+  ]
+ },
  "nonTransferableNotes": {
   "about": "Which note a count sheet's non-transferable row carries, explaining how the system counts it (owner decision, 28 Nov 2026): ni, papers with no further usable preference plus the votes lost by rounding fractional transfer values down to two decimal places (SI 2001/2599 Sch 1 r.44G(2)(c)); irish, non-transferable papers not effective (Electoral Act 1992 s.121(5), s.122); seanad-panels, papers with no further usable preference, the loss of value from disregarded fractions being recorded separately (Seanad Electoral (Panel Members) Act 1947 Sch 2 r.12). The first rule whose fields all match a contest (its body, its voting system, its body's count word) gives the note; the texts are keyed in data/i18n/strings.",
   "rules": [

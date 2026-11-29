@@ -17,6 +17,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildTables, byElectionCounts, districtCouncilId, irishCouncilUnits } from './bodies-model.mjs';
+import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
 import { foldLabel, hasPartyLabel, isUnopposedStatus, num, parseMeta, partyOf, votesOf } from './model.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -113,6 +114,8 @@ export function bodiesTables(db) {
     /** @type {Map<string, El>} */
     const byUnit = new Map();
     for (const row of /** @type {Array<Record<string, unknown>>} */ (contestsOf.all(el.key))) {
+      // The Seanad's vocational panels are on their own pages only (owner O7, 29 Nov 2026).
+      if (pagesOnlyContest(el.body_slug, row['name'])) continue;
       const meta = parseMeta(/** @type {string | null} */ (row['meta']));
       let unit = el.body_slug;
       let unitName = el.body || el.body_slug;

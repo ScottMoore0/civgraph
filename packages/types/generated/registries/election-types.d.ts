@@ -45,6 +45,14 @@ export interface ElectionTypesRegistry {
       stage?: string[];
     };
   };
+  /** Contests shown on their own pages only, left out of the Elections app's tools: in a rule's body, the contests it names. */
+  pagesOnly?: {
+    about: string;
+    rules: {
+      body: string;
+      contests: string[];
+    }[];
+  };
   /** Which note a count sheet's non-transferable row carries: the first rule whose fields all match the contest. */
   nonTransferableNotes?: {
     about: string;

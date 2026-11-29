@@ -70,5 +70,19 @@ export default {
    "votingSystem": "stv-gregory",
    "value": 1000
   }
- ]
+ ],
+ "pagesOnly": {
+  "rules": [
+   {
+    "body": "seanad-eireann",
+    "contests": [
+     "Administrative Panel",
+     "Agricultural Panel",
+     "Cultural and Educational Panel",
+     "Industrial and Commercial Panel",
+     "Labour Panel"
+    ]
+   }
+  ]
+ }
 };

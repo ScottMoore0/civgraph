@@ -67,6 +67,27 @@
         }
       }
     },
+    "pagesOnly": {
+      "type": "object",
+      "description": "Contests shown on their own pages only, left out of the Elections app's tools: in a rule's body, the contests it names.",
+      "required": ["about", "rules"],
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "minLength": 1 },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["body", "contests"],
+            "additionalProperties": false,
+            "properties": {
+              "body": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+              "contests": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+            }
+          }
+        }
+      }
+    },
     "nonTransferableNotes": {
       "type": "object",
       "description": "Which note a count sheet's non-transferable row carries: the first rule whose fields all match the contest.",
