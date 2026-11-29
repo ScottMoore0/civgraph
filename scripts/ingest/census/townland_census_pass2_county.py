@@ -292,6 +292,7 @@ def train_base(year, keys, cache, out_path, epochs=10, log=print):
             log(f'base reader {year}: {k} left out (its own reader is not sure enough)')
             continue
         pages, imgs = P2.load_grid_volume(d)
+        imgs, _ = D.strip_marks_all(imgs)
         lp = np.load(os.path.join(d, 'logits.npy'))
         county = k.rsplit('-', 2)[0]
         # the cells this volume's own reading confirms: row arithmetic, printed totals

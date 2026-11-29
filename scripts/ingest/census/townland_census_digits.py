@@ -272,6 +272,199 @@ def label_text(t):
     return t.replace(',', '')
 
 
+# Footnote marks (review of 29 Nov 2026). The tables print note marks beside figures: italic
+# letters in brackets or bare ('(a) 156', '(b)2,076', 'e 3,824', 'c2,188'), superscript letters
+# and figures ('h1', '(a1)'), daggers and asterisks. The digit reader read them as digits
+# ('(a) 156' -> 90156, 'e 3,824' -> 23824, '(b)2,076' -> 52076). The figures are lining
+# numerals on the row's baseline, all of one height; the marks are not: an italic lower-case
+# letter is x-height (0.4-0.7 of a figure), a bracket is a thin stroke taller than a figure that
+# reaches below the baseline, a superscript stands clear above the baseline. A mark stands
+# apart from the figures (a gap of a fifth of a figure at least) and is never stacked over other
+# ink (the pieces of a broken figure are); it stands before the figures, or after them when the
+# next column's mark is cut into this cell. It and everything on its far side are whited out
+# before the cell is read. Left to the totals and the hand checks: bare ascender letters
+# ('b 3,385', a figure's height), daggers (in a shaded cell a figure and its shading make one
+# tall blot like a dagger), and cells cut too high or too low or of another type size.
+MARKS_VERSION = 1
+CELL_H_PX, CELL_U_PX = 32, 32 / 1.5        # cell height; nominal figure height (grid TOP_U + BOT_U)
+TOP_FRAC = 1.2 / 1.5                       # the baseline's place in the cell (grid TOP_U / (TOP_U + BOT_U))
+SHADED_SPECKS = 12                         # specks (ink of under 8 px) that make a cell shaded
+
+
+def _components(img, thr=140):
+    """Ink components of a cell image: ([(x, y, w, h, area)], their label ids, the label image);
+    specks under 8 px are left out."""
+    import cv2
+    import numpy as np
+    ink = (np.asarray(img) < thr).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(ink, connectivity=8)
+    keep = [i for i in range(1, n) if st[i][4] >= 8 and st[i][3] >= 4]
+    return [tuple(int(v) for v in st[i]) for i in keep], keep, lab
+
+
+def mark_kinds(comps, ink=None):
+    """The cell's figures and the marks among its components [(x, y, w, h, area)]: (figure
+    indexes, {index: 'bracket' | 'letter' | 'super'}, the figures' baseline, their height).
+    ink (the cell's ink as a 0/1 array, specks included): a letter or superscript with other
+    ink in its columns within a figure's height is a piece of a broken figure (a 5 whose thin
+    flag broke off, an 8 of a light face in pieces), never a mark."""
+    import statistics
+    U, H = CELL_U_PX, CELL_H_PX
+    nb = TOP_FRAC * H
+    digit = [i for i, c in enumerate(comps) if 0.8 * U <= c[3] <= 1.17 * U and c[2] >= 0.3 * U and
+             abs(c[1] + c[3] - nb) <= 0.2 * U and c[1] > 0 and c[1] + c[3] < H]
+    if any(0.75 * U <= c[3] <= 1.17 * U and c[2] >= 0.3 * U and i not in digit for i, c in enumerate(comps)):
+        digit = []                  # figures cut by the box or off its baseline: not judged
+    base = statistics.median(comps[i][1] + comps[i][3] for i in digit) if digit else nb
+    u = statistics.median(comps[i][3] for i in digit) if digit else U
+
+    def stacked(i, min_area):
+        c = comps[i]
+        for j, d in enumerate(comps):
+            if j == i or d[4] < min_area:
+                continue
+            # over or under it, or interlocked with it: pieces of one broken figure
+            if min(c[0] + c[2], d[0] + d[2]) - max(c[0], d[0]) > 0.3 * min(c[2], d[2]):
+                return True
+        return False
+
+    def crowded(x, w, a):
+        """Other ink in the component's columns within a figure's height (specks included):
+        the rest of a broken figure (a 5 whose thin flag broke off, an 8 in pieces)."""
+        if ink is None:
+            return False
+        y0, y1 = max(0, int(round(base - 1.1 * u))), min(H, int(round(base + 0.2 * u)))
+        return int(ink[y0:y1, max(0, x):x + w].sum()) - a > max(4, 0.15 * a)
+
+    kinds = {}
+    for i, (x, y, w, h, a) in enumerate(comps):
+        if i in digit or a < 20:
+            continue
+        bot = y + h
+        edge = not digit and (y <= 0 or bot >= H - 1)     # a bracket cut by the box ('(a)' alone)
+        if y <= 0 and bot >= H - 1:
+            continue                # a column rule through the whole box: the reader knows those
+        if (h >= 1.1 * u or (edge and h >= 0.95 * u)) and 0.22 * u <= w <= 0.45 * u and a <= 0.17 * u * h and \
+                (bot >= base + 0.12 * u or edge) and not stacked(i, 20):
+            kinds[i] = 'bracket'
+        elif 0.4 * u <= h <= 0.72 * u and abs(bot - base) <= 0.15 * u and a >= 0.1 * u * u and \
+                (w >= 0.42 * u or (w >= 0.3 * u and h >= 0.5 * u)) and not stacked(i, 16) and \
+                not crowded(x, w, a):
+            kinds[i] = 'letter'
+        elif bot <= base - 0.35 * u and y >= base - 1.3 * u and 0.25 * u <= h <= 0.7 * u and w >= 0.2 * u and \
+                not stacked(i, 16) and not crowded(x, w, a):
+            kinds[i] = 'super'
+    return digit, kinds, base, u
+
+
+def mark_components(comps, ink=None):
+    """Indexes of the components of one cell [(x, y, w, h, area)] that are footnote marks and of
+    the ink beyond them (see the note above MARKS_VERSION); [] when the cell is left as it is.
+    ink: the cell's ink as a 0/1 array (see mark_kinds)."""
+    U = CELL_U_PX
+    digit, kinds, base, u = mark_kinds(comps, ink)
+    if not digit and any(0.75 * U <= c[3] <= 1.17 * U and c[2] >= 0.3 * U for c in comps):
+        return []
+    if not digit:
+        # no figure printed: a cell holding only a bracketed mark ('(a)', '(c)') reads as none
+        big = [i for i, c in enumerate(comps) if c[4] >= 30]
+        br = sorted((i for i in big if kinds.get(i) == 'bracket'), key=lambda i: comps[i][0])
+        rest = [i for i in big if i not in br]
+        if len(br) == 2 and 1 <= len(rest) <= 2 and comps[br[1]][0] - comps[br[0]][0] <= 2.6 * U and \
+                all(comps[i][3] <= 1.05 * U and comps[i][2] <= 0.9 * U for i in rest) and \
+                all(comps[br[0]][0] < comps[i][0] and comps[i][0] + comps[i][2] <= comps[br[1]][0] + 1 for i in rest):
+            return list(range(len(comps)))
+        return []
+    if not kinds:
+        return []
+    gap = 0.2 * u
+
+    def clear_right(i):
+        """Mark i stands clear of the ink to its right (a bracket may touch: '(b)2,076'; a
+        letter or superscript a fifth of a figure off, so a piece of a broken figure beside a
+        comma or another piece is no mark)."""
+        a = comps[i]
+        right = [c for j, c in enumerate(comps) if j != i and c[4] >= 8 and c[0] + c[2] / 2 > a[0] + a[2]]
+        if not right:
+            return False
+        g = min(c[0] for c in right) - (a[0] + a[2])
+        return g >= (1 if kinds[i] == 'bracket' else gap)
+
+    drop = set()
+    # a bracketed mark: a pair of brackets round one or two figure-high glyphs ('(b)', '(l)')
+    br = sorted((i for i in kinds if kinds[i] == 'bracket'), key=lambda i: comps[i][0])
+    for o, c in zip(br, br[1:]):
+        inner = [j for j in digit if comps[o][0] < comps[j][0] and comps[j][0] + comps[j][2] <= comps[c][0] + 1]
+        if 1 <= len(inner) <= 2 and comps[c][0] - comps[o][0] <= 2.6 * u:
+            drop |= {i for i, d in enumerate(comps) if comps[o][0] <= d[0] and d[0] + d[2] <= comps[c][0] + comps[c][2]}
+    # before the figures: the mark nearest them with figures to its right; figure-high ink
+    # before it is part of the mark only inside brackets ('(b)2,076', '(l)', '(a1)')
+    # (a superscript alone is no cut: a raised piece of a broken first figure looks the same)
+    lead = sorted((i for i in kinds if kinds[i] != 'super' and
+                   any(comps[j][0] >= comps[i][0] + comps[i][2] for j in digit)),
+                  key=lambda i: comps[i][0] + comps[i][2], reverse=True)
+    for m in lead:
+        cut = comps[m][0] + comps[m][2]
+        if not clear_right(m):
+            continue
+        left = [j for j in digit if comps[j][0] + comps[j][2] / 2 < cut]
+        if left:
+            opening = [i for i in kinds if kinds[i] == 'bracket' and i != m and
+                       comps[i][0] + comps[i][2] <= min(comps[j][0] for j in left) + 1]
+            if kinds[m] != 'bracket' or not opening or len(left) > 2:
+                continue
+        drop |= {i for i, c in enumerate(comps) if c[0] + c[2] / 2 < cut}
+        break
+    if drop:
+        # a tall piece left before the first figure is the rest of the mark ('(f)349': 'f)' in one
+        # piece); figure-high pieces there may be a broken first figure and stay
+        first = min((comps[j][0] for j in digit if j not in drop), default=None)
+        if first is not None:
+            drop |= {i for i, c in enumerate(comps) if i not in digit and c[0] + c[2] <= first + 1 and
+                     (c[3] > 1.17 * u or kinds.get(i) == 'bracket')}
+    kept = [j for j in digit if j not in drop]
+    if not kept:
+        # only a bracketed mark: whited out, so the cell reads as the rest of its ink ('.')
+        return sorted(drop) if drop and len(drop) < len(comps) and             all(comps[i][3] < 0.5 * u for i in range(len(comps)) if i not in drop) else []
+    # after the figures: only a bracket (the next column's bracketed mark, or a piece of a
+    # rule) cut into this cell; letters there are too like the pieces of a broken last figure
+    d1 = max(comps[j][0] + comps[j][2] for j in kept)
+    trail = [i for i in kinds if i not in drop and kinds[i] == 'bracket' and comps[i][0] >= d1 + 1]
+    if trail:
+        cut = min(comps[i][0] for i in trail)
+        drop |= {i for i, c in enumerate(comps) if c[0] + c[2] / 2 > cut}
+    return sorted(drop)
+
+
+def strip_marks(img):
+    """A cell image with its footnote marks whited out (the image itself when it has none). A
+    shaded cell (a dithered scan's background: a dozen specks or more) is left as it is: there
+    clots of the shading look like marks."""
+    import numpy as np
+    comps, ids, lab = _components(img)
+    if int(lab.max()) - len(ids) >= SHADED_SPECKS:
+        return img
+    drop = mark_components(comps, (np.asarray(img) < 140).astype(np.uint8))
+    if not drop:
+        return img
+    out = np.array(img, copy=True)
+    out[np.isin(lab, [ids[i] for i in drop])] = 255
+    return out
+
+
+def strip_marks_all(imgs):
+    """strip_marks over a stack of cells -> (new stack, number of cells changed)."""
+    import numpy as np
+    out = np.array(imgs, copy=True)
+    n = 0
+    for i in range(len(out)):
+        s = strip_marks(out[i])
+        if s is not out[i] and not np.array_equal(s, out[i]):
+            out[i] = s
+            n += 1
+    return out, n
+
+
 def save(model, path):
     torch = _torch()
     torch.save({k: v.cpu() for k, v in model.state_dict().items()}, path)

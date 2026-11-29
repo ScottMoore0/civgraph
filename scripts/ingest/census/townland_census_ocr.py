@@ -14,7 +14,7 @@ columns and the white gaps between printed lines give the rows. Each cell is rea
 
 Output: <cache>/<key>/p<NNN>.json (rows, cells, readings) and p<NNN>.npz (glyph bitmaps).
 Usage: python townland_census_ocr.py PDF PAGE[-PAGE] --cache DIR [--jobs N] [--force]
-Tesseract: TESSERACT env var, else C:/Program Files/Tesseract-OCR/tesseract.exe, else on PATH.
+Tesseract: TESSERACT env var, else Tesseract-OCR/tesseract.exe under %ProgramFiles%, else on PATH.
 """
 from __future__ import annotations
 
@@ -30,7 +30,9 @@ DIGITS = '-c tessedit_char_whitelist=0123456789,.'
 
 
 def tesseract_cmd():
-    for c in (os.environ.get('TESSERACT'), 'C:/Program Files/Tesseract-OCR/tesseract.exe', shutil.which('tesseract')):
+    pf = os.environ.get('ProgramFiles')
+    for c in (os.environ.get('TESSERACT'), pf and os.path.join(pf, 'Tesseract-OCR', 'tesseract.exe'),
+              shutil.which('tesseract')):
         if c and os.path.exists(c):
             return c
     raise SystemExit('tesseract not found (set TESSERACT)')

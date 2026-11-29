@@ -433,3 +433,90 @@ print(json.dumps([bool(RE_COLHEAD.match(l)) for l in labels]))`);
   if (!out) return;
   assert.deepEqual(out, [true, true, true, true, true, false, false, false]);
 });
+
+test('pass 2 review 29 Nov (footnote marks): brackets, x-height letters and superscripts beside figures are whited out', (t) => {
+  // component boxes (x, y, w, h, area) measured on real 32 x 128 cells
+  const out = py(t, `
+import numpy as np
+from townland_census_digits import mark_components, strip_marks
+fig = [(63, 5, 14, 20, 162), (78, 21, 6, 10, 37), (86, 5, 13, 22, 130), (100, 5, 13, 22, 90), (115, 5, 12, 20, 126)]
+cases = {
+  # '(b)2,076' (Cork 1911 p.36): the brackets and the letter inside them
+  'bracketed': [(30, 3, 8, 27, 87), (38, 5, 13, 20, 106), (56, 5, 6, 25, 62)] + fig,
+  # 'e 3,824' (Galway 1891 p.24): a bare x-height letter before the figures
+  'letter': [(42, 11, 10, 15, 85)] + fig,
+  # '(f)349' (Antrim 1901 p.14): the italic f and the closing bracket print as one piece
+  'merged': [(38, 4, 7, 27, 85), (46, 4, 22, 28, 215), (70, 5, 13, 21, 149), (84, 5, 14, 22, 140), (98, 5, 14, 22, 177)],
+  # a raised glyph alone before the figures is left (a raised piece of a broken first figure
+  # looks the same); a bracketed superscript goes with its brackets ('(a1) 25')
+  'super': [(44, 6, 6, 9, 30)] + fig,
+  'bracketed_super': [(20, 3, 8, 27, 87), (29, 11, 12, 14, 90), (42, 4, 5, 8, 25), (50, 3, 6, 27, 62)] + fig,
+  # '(a)' alone (Cork 1911 p.36): a note mark and no figure
+  'alone': [(14, 6, 7, 26, 69), (40, 6, 6, 26, 65), (23, 13, 13, 14, 94)],
+  # after the figures only a bracket or a piece of a rule is cut away (the next column's mark):
+  # a letter there is too like a piece of a broken last figure
+  'trailing': fig[:-1] + [(119, 2, 5, 28, 60)],
+  'trailing_letter': fig[:-1] + [(118, 11, 9, 13, 60)],
+  # '(b) .' (Waterford 1891 p.28): the bracketed mark goes, the dot (no figure) stays
+  'bracketed_dot': [(30, 3, 8, 27, 87), (38, 5, 13, 20, 106), (56, 5, 6, 25, 62), (100, 22, 5, 5, 25)],
+  # plain figures, and '11' (two thin ones) are never touched
+  'plain': fig,
+  'eleven': [(89, 5, 9, 21, 93), (104, 5, 9, 21, 93)],
+  # a 5 broken in three (Tyrone 1891 p.17 '15'): interlocked pieces, no mark
+  'broken5': [(89, 5, 9, 21, 93), (102, 5, 10, 11, 51), (106, 12, 7, 14, 45), (100, 17, 5, 8, 23)],
+  # figures cut by the top of the box (a row cut too high): not judged
+  'offbase': [(54, 0, 12, 21, 132), (75, 0, 10, 19, 88), (87, 0, 7, 20, 58), (94, 0, 18, 20, 193)],
+}
+res = {k: mark_components(v) for k, v in cases.items()}
+# a leading 5 whose thin flag broke off as specks: its bowl looks like an x-height letter but has ink over it
+ink = np.zeros((32, 128), np.uint8)
+ink[13:26, 40:52] = 1            # the bowl
+ink[5:8, 40:50] = 1              # specks of the flag over it
+bowl = [(40, 13, 12, 13, 156), (63, 5, 14, 20, 162)]
+res['flagless5_ink'] = mark_components(bowl, ink)
+res['flagless5_noink'] = mark_components(bowl)
+img = np.full((32, 128), 255, np.uint8)
+img[13:26, 42:52] = 0            # 'e'
+img[5:25, 63:77] = 0             # a figure
+img[5:25, 86:99] = 0             # a figure
+out = strip_marks(img)
+res['strip'] = [int((out[:, 42:52] < 140).sum()), int((out[:, 63:99] < 140).sum()) == int((img[:, 63:99] < 140).sum())]
+# the same cell on a dithered, shaded background: clots of the shading look like marks, left alone
+shaded = img.copy()
+for k in range(16):
+    shaded[2 + (k % 4) * 7, 2 + k * 2] = 0
+res['shaded'] = bool((strip_marks(shaded) == shaded).all())
+print(json.dumps(res))`);
+  if (!out) return;
+  assert.deepEqual(out.bracketed, [0, 1, 2]);
+  assert.deepEqual(out.letter, [0]);
+  assert.deepEqual(out.merged, [0, 1]);
+  assert.deepEqual(out.super, []);
+  assert.deepEqual(out.bracketed_super, [0, 1, 2, 3]);
+  assert.deepEqual(out.alone, [0, 1, 2]);
+  assert.deepEqual(out.trailing, [4]);
+  assert.deepEqual(out.trailing_letter, []);
+  assert.deepEqual(out.bracketed_dot, [0, 1, 2]);
+  assert.deepEqual(out.plain, []);
+  assert.deepEqual(out.eleven, []);
+  assert.deepEqual(out.broken5, []);
+  assert.deepEqual(out.offbase, []);
+  assert.deepEqual(out.flagless5_ink, []);
+  assert.deepEqual(out.flagless5_noink, [0]);
+  assert.deepEqual(out.strip, [0, true]);
+  assert.equal(out.shaded, true);
+});
+
+test('pass 2 review 29 Nov: a name wrapped over two lines (second line set in) is one row, a centred heading is not', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import wrapped
+u = 30
+text = {'label': 'Dristernan and', 'label_x': 353, 'unit': u}
+second = {'label': 'Dredolt', 'label_x': 387, 'unit': u}
+flush = {'label': 'Aghnahoo', 'label_x': 352, 'unit': u}
+heading = {'label': 'Killeen Parish', 'label_x': 520, 'unit': u}
+total = {'label': 'Total', 'label_x': 400, 'unit': u}
+print(json.dumps([wrapped(text, second), wrapped(text, flush), wrapped(heading, flush), wrapped(text, total)]))`);
+  if (!out) return;
+  assert.deepEqual(out, [true, false, false, false]);
+});

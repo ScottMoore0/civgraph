@@ -6,7 +6,7 @@ agent, viewing the PNG) can compare them figure by figure. The verdicts go to
 validation/handcheck-<County>-<year>.csv (row, field, read, printed, verdict).
 
 Usage: python townland_census_handcheck.py --volume v2/volumes/Antrim-1851.json
-           --grid E:/civgraph-stage4-cache/v2/Antrim-1851-1 --n 30 --out DIR [--seed 1]
+           --grid <cache>/v2/Antrim-1851-1 --n 30 --out DIR [--seed 1]
 """
 from __future__ import annotations
 

@@ -548,6 +548,17 @@ def yearish_row(r):
     return sum(1 for v in r['greedy'].values() if RE_YEARISH.match(v or '')) >= 2
 
 
+def wrapped(r, nx):
+    """A name wrapped over two lines: its second line, beside the figures, is set in from the first
+    ('Dristernan and' / 'Dredolt', 'Favor Royal' / 'Demesne', 'Mountjoy Forest,' / 'East Division':
+    Tyrone 1891; King's and Antrim 1891 likewise), where a heading stands centred over names set
+    flush. r is a text row with no figures, nx the figures row just below it; never a total."""
+    x0, x1 = r.get('label_x', -1), nx.get('label_x', -1)
+    return (x0 is not None and x1 is not None and x0 >= 0 and x1 >= 0
+            and 0.8 * r['unit'] <= x1 - x0 <= 3.5 * r['unit']
+            and not RE_TOTAL.search(nx['label'] or '') and not RE_TOTAL.search(r['label'] or ''))
+
+
 def join_labels(rows):
     """A label printed over two lines (the figures stand beside the second): a text row followed
     closely by a figures row whose own label is empty, a ditto or starts in lower case."""
@@ -599,7 +610,7 @@ def join_labels(rows):
                 and re.search(r'[A-Za-z]{3}', r['label'])
                 and not P.RE_BARONY.search(r['label']) and not re.search(r'D\.\s*E\.\s*D|Union\b|\bB\s*\.\s*;|\bD\s*\.\s*$|:\s*$', r['label']) and not RE_PARISH_MARK.search(r['label'])
                 and not re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', r['label'])
-                and (bare or cont or ends or qual or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
+                and (bare or cont or ends or qual or wrapped(r, nx) or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
             nx['label'] = (r['label'].rstrip('-') + ('' if r['label'].rstrip().endswith('-') else ' ') + nx['label']).strip()
             nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
             nx['joined'] = True
@@ -1047,17 +1058,25 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
     import townland_census_digits as D
     lay = P.layouts()[layout_name]
     pages, imgs = load_grid_volume(grid_cache)
+    # footnote marks beside figures are whited out before any cell is read
+    imgs, n_marked = D.strip_marks_all(imgs)
+    log(f'  {county} {layout_name}: footnote marks whited out in {n_marked} cells')
     parishes, _ = gazetteer_names(gazetteer)
     model_path = os.path.join(model_dir or grid_cache, 'digits.pt')
     lp_path = os.path.join(model_dir or grid_cache, 'logits.npy')
+    stats_path = os.path.join(model_dir or grid_cache, 'digits.json')
     if os.path.exists(lp_path) and os.path.exists(model_path):
         lp = np.load(lp_path)
-        if len(lp) != len(imgs) or grid_newer(grid_cache, lp_path):
-            # pages gridded again since (with or without a change in the number of cells): the
-            # volume's own reader reads every cell afresh
+        stats = json.load(open(stats_path))
+        if len(lp) != len(imgs) or grid_newer(grid_cache, lp_path) or stats.get('marks') != D.MARKS_VERSION:
+            # pages gridded again since (with or without a change in the number of cells), or
+            # the cells were read before the footnote-mark filter: the volume's own reader reads
+            # every cell afresh
             lp = D.logits(D.load(model_path), imgs)
             np.save(lp_path, lp)
-        stats = json.load(open(os.path.join(model_dir or grid_cache, 'digits.json')))
+            stats['marks'] = D.MARKS_VERSION
+            with open(stats_path, 'w') as f:
+                json.dump(stats, f)
     else:
         labels = bootstrap_labels(pages, v1cache, v1vol, lay) if v1cache and os.path.isdir(v1cache) else {}
         base = D.load(base_model) if base_model and os.path.exists(base_model) else None
@@ -1081,7 +1100,7 @@ def read_volume(grid_cache, v1cache, v1vol, layout_name, county, corrections=Non
         else:
             model, acc = D.train(imgs[idx], [labels[i] for i in idx], init=base, epochs=6 if base is not None else 14)
         lp = D.logits(model, imgs)
-        stats = {'train_cells': int(len(idx)), 'heldout_acc': acc}
+        stats = {'train_cells': int(len(idx)), 'heldout_acc': acc, 'marks': D.MARKS_VERSION}
         if retrain and plan == 'base':
             # the base reader confirmed too little of this volume to learn its scan from
             recs, checks, _, extra = _structure_and_solve(pages, lp, lay, county, corrections, cross, parishes, printing_errors)

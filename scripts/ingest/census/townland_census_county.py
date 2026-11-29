@@ -34,8 +34,18 @@ NCOLS = {'1851': 17, '1891': 19, '1901': 15, '1911': 15}
 
 
 def volumes_config():
+    """County -> year -> [volume PDF paths]. The config names each PDF by its path under
+    CENSUS_PDF_DIR, the folder that holds the downloaded reports (an absolute entry is used as it
+    is)."""
     with open(os.path.join(HERE, 'townland-census-volumes.json'), encoding='utf-8') as f:
-        return json.load(f)
+        cfg = json.load(f)
+    root = os.environ.get('CENSUS_PDF_DIR', '')
+
+    def where(name):
+        if os.path.isabs(name) or not root:
+            return name
+        return root.rstrip('/\\') + '/' + name
+    return {c: {y: [where(p) for p in ps] for y, ps in years.items()} for c, years in cfg.items()}
 
 
 def progress(out, msg):
