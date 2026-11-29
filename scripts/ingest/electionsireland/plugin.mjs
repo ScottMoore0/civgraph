@@ -17,6 +17,10 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/electionsireland/ei_count_sidecars.py'],
       note: 'The pages are saved one at a time from the Internet Archive captures of counts.cfm; the script only reads them.',
     },
+    'seanad-fills': {
+      title: 'Seanad 1993 and 1997 panels held as winners only: first preferences from saved ElectionsIreland pages, as source-checked fixes (give PAGES_DIR after --)',
+      argv: ['python', 'scripts/ingest/electionsireland/ei_seanad_fills.py'],
+    },
     'candidate-ids': {
       title: 'Recover the per-person candidate ids (sourcePersonId) and, with --relatives, the relatives pages',
       argv: ['python', 'scripts/ingest/electionsireland/harvest_ei_candidate_ids.py'],

@@ -56,7 +56,8 @@
     "seanad-2025-handbook-2026-11-14": "Seanad 2025 contests checked against the Houses of the Oireachtas result sheets (the Seanad Returning Officer's counts, published in the 2025 election handbook): the stages where IrelandElection.com's count does not add up.",
     "seanad-2020-industrial-commercial-2026-11-15": "Seanad 2020 Industrial and Commercial Panel: the count as IrelandElection.com and Wikipedia print it, with one stage placed as the official count sheet of the Houses of the Oireachtas has it (Count 15 \"Elimination of Noone\", Count 16 \"Elimination of Griffin\").",
     "w24-bna-joins-2026-11-27": "BNA probable joins of 25 Nov 2026 (owner approval of 27 Nov 2026): two party labels read from newspaper reports found while checking the joins of William Morrison (Limavady Urban) and Alexander McGowan (Londonderry North Ward).",
-    "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29)."
+    "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29).",
+    "ei-seanad-2026-11-29": "Seanad general elections of 1993 and 1997, held with the winners only: every candidate's first preferences from ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly), used with credit (owner, 29 Nov 2026), filled only where the page's winners are the members the Houses of the Oireachtas seat."
   },
   "records": [
     {
@@ -353124,6 +353125,3882 @@
           "set": {
             "Surname": "Mullins",
             "candidateName": "Sarah Mullins"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/administrative-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1993, Administrative Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=1",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 7 members elected only; the 10 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "960000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 960 valid papers make a valid poll of 960,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Louis Belton",
+          "set": {
+            "Candidate_First_Pref_Votes": "83000",
+            "Total_Votes": "83000",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael O'Kennedy",
+          "set": {
+            "Candidate_First_Pref_Votes": "74000",
+            "Total_Votes": "74000",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Doyle",
+          "set": {
+            "Candidate_First_Pref_Votes": "76000",
+            "Total_Votes": "76000",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Finneran",
+          "set": {
+            "Candidate_First_Pref_Votes": "49000",
+            "Total_Votes": "49000",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Tom Enright",
+          "set": {
+            "Candidate_First_Pref_Votes": "63000",
+            "Total_Votes": "63000",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jan O'Sullivan",
+          "set": {
+            "Candidate_First_Pref_Votes": "96000",
+            "Total_Votes": "96000",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Dick Roche",
+          "set": {
+            "Candidate_First_Pref_Votes": "53000",
+            "Total_Votes": "53000",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "Tras",
+            "Surname": "Honan",
+            "candidateName": "Tras Honan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "71000",
+            "Transfers": "",
+            "Total_Votes": "71000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Pol Bainin O",
+            "Surname": "Foighil",
+            "candidateName": "Pol Bainin O Foighil",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "65000",
+            "Transfers": "",
+            "Total_Votes": "65000",
+            "Status": "",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "G V",
+            "Surname": "Wright",
+            "candidateName": "G V Wright",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "56000",
+            "Transfers": "",
+            "Total_Votes": "56000",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Pat",
+            "Surname": "Kennedy",
+            "candidateName": "Pat Kennedy",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "44000",
+            "Transfers": "",
+            "Total_Votes": "44000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Camillus",
+            "Surname": "Glynn",
+            "candidateName": "Camillus Glynn",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "48000",
+            "Transfers": "",
+            "Total_Votes": "48000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Tom",
+            "Surname": "Raftery",
+            "candidateName": "Tom Raftery",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "44000",
+            "Transfers": "",
+            "Total_Votes": "44000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Terry",
+            "Surname": "Leyden",
+            "candidateName": "Terry Leyden",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "39000",
+            "Transfers": "",
+            "Total_Votes": "39000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Anthony P",
+            "Surname": "Vesey",
+            "candidateName": "Anthony P Vesey",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "37000",
+            "Transfers": "",
+            "Total_Votes": "37000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Lynch",
+            "candidateName": "Michael Lynch",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Joachim A",
+            "Surname": "Loughrey",
+            "candidateName": "Joachim A Loughrey",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "29000",
+            "Transfers": "",
+            "Total_Votes": "29000",
+            "Status": "",
+            "Occurred_On_Count": "1"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1993, Industrial and Commercial Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=132",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 9 members elected only; the 18 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "967000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 967 valid papers make a valid poll of 967,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Ann Gallagher",
+          "set": {
+            "Candidate_First_Pref_Votes": "102000",
+            "Total_Votes": "102000",
+            "Occurred_On_Count": "1"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Se\u00e1n Fallon",
+          "set": {
+            "Candidate_First_Pref_Votes": "73000",
+            "Total_Votes": "73000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Liam T. Cosgrave",
+          "set": {
+            "Candidate_First_Pref_Votes": "56000",
+            "Total_Votes": "56000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Mick Lanigan",
+          "set": {
+            "Candidate_First_Pref_Votes": "53000",
+            "Total_Votes": "53000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Willie Farrell",
+          "set": {
+            "Candidate_First_Pref_Votes": "50000",
+            "Total_Votes": "50000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Eddie Bohan",
+          "set": {
+            "Candidate_First_Pref_Votes": "68000",
+            "Total_Votes": "68000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Gerry Reynolds",
+          "set": {
+            "Candidate_First_Pref_Votes": "55000",
+            "Total_Votes": "55000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Howard",
+          "set": {
+            "Candidate_First_Pref_Votes": "48000",
+            "Total_Votes": "48000",
+            "Occurred_On_Count": "22"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Cathy Honan",
+          "set": {
+            "Candidate_First_Pref_Votes": "62000",
+            "Total_Votes": "62000",
+            "Occurred_On_Count": "24"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Surname": "Stafford",
+            "candidateName": "John Stafford",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "40000",
+            "Transfers": "",
+            "Total_Votes": "40000",
+            "Status": "",
+            "Occurred_On_Count": "24"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Hegarty",
+            "candidateName": "Michael Hegarty",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "31000",
+            "Transfers": "",
+            "Total_Votes": "31000",
+            "Status": "",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Noel",
+            "Surname": "Brassil",
+            "candidateName": "Noel Brassil",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "30000",
+            "Transfers": "",
+            "Total_Votes": "30000",
+            "Status": "",
+            "Occurred_On_Count": "19"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Michael D",
+            "Surname": "Lawlor",
+            "candidateName": "Michael D Lawlor",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "38000",
+            "Transfers": "",
+            "Total_Votes": "38000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Michael Connor",
+            "Surname": "Scarteen",
+            "candidateName": "Michael Connor Scarteen",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "31000",
+            "Transfers": "",
+            "Total_Votes": "31000",
+            "Status": "",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Vivian",
+            "Surname": "O'Callaghan",
+            "candidateName": "Vivian O'Callaghan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "31000",
+            "Transfers": "",
+            "Total_Votes": "31000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Richard",
+            "Surname": "Conroy",
+            "candidateName": "Richard Conroy",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Andy",
+            "Surname": "Cotterrell",
+            "candidateName": "Andy Cotterrell",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "32000",
+            "Transfers": "",
+            "Total_Votes": "32000",
+            "Status": "",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Keating",
+            "candidateName": "Michael Keating",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "26000",
+            "Transfers": "",
+            "Total_Votes": "26000",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Peter",
+            "Surname": "Kelleher",
+            "candidateName": "Peter Kelleher",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "20000",
+            "Transfers": "",
+            "Total_Votes": "20000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "20",
+            "Count_Number": "1",
+            "Firstname": "Olga",
+            "Surname": "Bennett",
+            "candidateName": "Olga Bennett",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "16000",
+            "Transfers": "",
+            "Total_Votes": "16000",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "21",
+            "Count_Number": "1",
+            "Firstname": "Denis",
+            "Surname": "Lyons",
+            "candidateName": "Denis Lyons",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "17000",
+            "Transfers": "",
+            "Total_Votes": "17000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "22",
+            "Count_Number": "1",
+            "Firstname": "Shaun",
+            "Surname": "Lynch",
+            "candidateName": "Shaun Lynch",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "13000",
+            "Transfers": "",
+            "Total_Votes": "13000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "23",
+            "Count_Number": "1",
+            "Firstname": "Jeanette",
+            "Surname": "McDonnell",
+            "candidateName": "Jeanette McDonnell",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "11000",
+            "Transfers": "",
+            "Total_Votes": "11000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "24",
+            "Count_Number": "1",
+            "Firstname": "Sylvester",
+            "Surname": "Cotter",
+            "candidateName": "Sylvester Cotter",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "11000",
+            "Transfers": "",
+            "Total_Votes": "11000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "25",
+            "Count_Number": "1",
+            "Firstname": "Jim",
+            "Surname": "Doolan",
+            "candidateName": "Jim Doolan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "10000",
+            "Transfers": "",
+            "Total_Votes": "10000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "26",
+            "Count_Number": "1",
+            "Firstname": "Peter",
+            "Surname": "Hanna",
+            "candidateName": "Peter Hanna",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "10000",
+            "Transfers": "",
+            "Total_Votes": "10000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "27",
+            "Count_Number": "1",
+            "Firstname": "Andrew",
+            "Surname": "O'Rorke",
+            "candidateName": "Andrew O'Rorke",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "0",
+            "Transfers": "",
+            "Total_Votes": "0",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/labour-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1993, Labour Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=149",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 11 members elected only; the 14 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "959000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 959 valid papers make a valid poll of 959,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Donie Cassidy",
+          "set": {
+            "Candidate_First_Pref_Votes": "78000",
+            "Total_Votes": "78000",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Frank Fahey",
+          "set": {
+            "Candidate_First_Pref_Votes": "74000",
+            "Total_Votes": "74000",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Don Lydon",
+          "set": {
+            "Candidate_First_Pref_Votes": "67000",
+            "Total_Votes": "67000",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Sean Maloney",
+          "set": {
+            "Candidate_First_Pref_Votes": "46000",
+            "Total_Votes": "46000",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Dan Neville",
+          "set": {
+            "Candidate_First_Pref_Votes": "35000",
+            "Total_Votes": "35000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Sherlock",
+          "set": {
+            "Candidate_First_Pref_Votes": "48000",
+            "Total_Votes": "48000",
+            "Occurred_On_Count": "19"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Denis Cregan",
+          "set": {
+            "Candidate_First_Pref_Votes": "55000",
+            "Total_Votes": "55000",
+            "Occurred_On_Count": "19"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jarlath McDonagh",
+          "set": {
+            "Candidate_First_Pref_Votes": "40000",
+            "Total_Votes": "40000",
+            "Occurred_On_Count": "19"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Bill Cotter",
+          "set": {
+            "Candidate_First_Pref_Votes": "34000",
+            "Total_Votes": "34000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Dan Kiely",
+          "set": {
+            "Candidate_First_Pref_Votes": "44000",
+            "Total_Votes": "44000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Brian Mullooly",
+          "set": {
+            "Candidate_First_Pref_Votes": "49000",
+            "Total_Votes": "49000",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Des A",
+            "Surname": "Hanafin",
+            "candidateName": "Des A Hanafin",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "46000",
+            "Transfers": "",
+            "Total_Votes": "46000",
+            "Status": "",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Joe",
+            "Surname": "Burke",
+            "candidateName": "Joe Burke",
+            "Party_Name": "Progressive Democrats",
+            "Candidate_First_Pref_Votes": "48000",
+            "Transfers": "",
+            "Total_Votes": "48000",
+            "Status": "",
+            "Occurred_On_Count": "18"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Therese",
+            "Surname": "Ridge",
+            "candidateName": "Therese Ridge",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "28000",
+            "Transfers": "",
+            "Total_Votes": "28000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Jack",
+            "Surname": "Wall",
+            "candidateName": "Jack Wall",
+            "Party_Name": "Irish Labour",
+            "Candidate_First_Pref_Votes": "38000",
+            "Transfers": "",
+            "Total_Votes": "38000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Eddie",
+            "Surname": "Wade",
+            "candidateName": "Eddie Wade",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "36000",
+            "Transfers": "",
+            "Total_Votes": "36000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Lyons",
+            "candidateName": "Se\u00e1n Lyons",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "28000",
+            "Transfers": "",
+            "Total_Votes": "28000",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Terence",
+            "Surname": "Brennan",
+            "candidateName": "Terence Brennan",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "30000",
+            "Transfers": "",
+            "Total_Votes": "30000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Mary",
+            "Surname": "Jackman",
+            "candidateName": "Mary Jackman",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "24000",
+            "Transfers": "",
+            "Total_Votes": "24000",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "20",
+            "Count_Number": "1",
+            "Firstname": "Paddy",
+            "Surname": "Bourke",
+            "candidateName": "Paddy Bourke",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "29000",
+            "Transfers": "",
+            "Total_Votes": "29000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "21",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Surname": "Dennehy",
+            "candidateName": "John Dennehy",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "28000",
+            "Transfers": "",
+            "Total_Votes": "28000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "22",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "McGreal",
+            "candidateName": "Michael McGreal",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "23000",
+            "Transfers": "",
+            "Total_Votes": "23000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "23",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Cosgrave",
+            "candidateName": "Michael Cosgrave",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "16000",
+            "Transfers": "",
+            "Total_Votes": "16000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "24",
+            "Count_Number": "1",
+            "Firstname": "Larry",
+            "Surname": "McMahon",
+            "candidateName": "Larry McMahon",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "13000",
+            "Transfers": "",
+            "Total_Votes": "13000",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "25",
+            "Count_Number": "1",
+            "Firstname": "Shay",
+            "Surname": "Feely",
+            "candidateName": "Shay Feely",
+            "Party_Name": "Irish Labour",
+            "Candidate_First_Pref_Votes": "2000",
+            "Transfers": "",
+            "Total_Votes": "2000",
+            "Status": "",
+            "Occurred_On_Count": "1"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/national-university-of-ireland.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1993, National University of Ireland",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=189",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 3 members elected only; the 12 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "34842"
+        },
+        {
+          "op": "candidate",
+          "name": "Feargal Quinn",
+          "set": {
+            "Candidate_First_Pref_Votes": "5433",
+            "Total_Votes": "5433",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joe O'Toole",
+          "set": {
+            "Candidate_First_Pref_Votes": "6073",
+            "Total_Votes": "6073",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "J. J. Lee",
+          "set": {
+            "Candidate_First_Pref_Votes": "3638",
+            "Total_Votes": "3638",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "4",
+            "Count_Number": "1",
+            "Firstname": "Brendan",
+            "Surname": "Ryan",
+            "candidateName": "Brendan Ryan",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "4346",
+            "Transfers": "",
+            "Total_Votes": "4346",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "5",
+            "Count_Number": "1",
+            "Firstname": "William",
+            "Surname": "Binchy",
+            "candidateName": "William Binchy",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "4321",
+            "Transfers": "",
+            "Total_Votes": "4321",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "6",
+            "Count_Number": "1",
+            "Firstname": "Anthony",
+            "Surname": "Clare",
+            "candidateName": "Anthony Clare",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "2517",
+            "Transfers": "",
+            "Total_Votes": "2517",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "7",
+            "Count_Number": "1",
+            "Firstname": "Tommy",
+            "Surname": "Francis",
+            "candidateName": "Tommy Francis",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "2900",
+            "Transfers": "",
+            "Total_Votes": "2900",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "Paul",
+            "Surname": "McNulty",
+            "candidateName": "Paul McNulty",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "2063",
+            "Transfers": "",
+            "Total_Votes": "2063",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Joyce",
+            "Surname": "Andrews",
+            "candidateName": "Joyce Andrews",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "953",
+            "Transfers": "",
+            "Total_Votes": "953",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "Anne",
+            "Surname": "Colgan",
+            "candidateName": "Anne Colgan",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "698",
+            "Transfers": "",
+            "Total_Votes": "698",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Gerard",
+            "Surname": "Waters",
+            "candidateName": "Gerard Waters",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "596",
+            "Transfers": "",
+            "Total_Votes": "596",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "James",
+            "Surname": "Heffron",
+            "candidateName": "James Heffron",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "369",
+            "Transfers": "",
+            "Total_Votes": "369",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Brendan",
+            "Surname": "Price",
+            "candidateName": "Brendan Price",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "351",
+            "Transfers": "",
+            "Total_Votes": "351",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Benedict",
+            "Surname": "Reid",
+            "candidateName": "Benedict Reid",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "305",
+            "Transfers": "",
+            "Total_Votes": "305",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Dr Bill",
+            "Surname": "Tormey",
+            "candidateName": "Dr Bill Tormey",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "279",
+            "Transfers": "",
+            "Total_Votes": "279",
+            "Status": "",
+            "Occurred_On_Count": "1"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1993, University of Dublin",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=225",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 3 members elected only; the 11 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "11472"
+        },
+        {
+          "op": "candidate",
+          "name": "David Norris",
+          "set": {
+            "Candidate_First_Pref_Votes": "3569",
+            "Total_Votes": "3569",
+            "Occurred_On_Count": "1"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Shane Ross",
+          "set": {
+            "Candidate_First_Pref_Votes": "2672",
+            "Total_Votes": "2672",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Henry",
+          "set": {
+            "Candidate_First_Pref_Votes": "1980",
+            "Total_Votes": "1980",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "4",
+            "Count_Number": "1",
+            "Firstname": "James",
+            "Surname": "Rickard",
+            "candidateName": "James Rickard",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "1006",
+            "Transfers": "",
+            "Total_Votes": "1006",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "5",
+            "Count_Number": "1",
+            "Firstname": "Claire",
+            "Surname": "Wheeler",
+            "candidateName": "Claire Wheeler",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "505",
+            "Transfers": "",
+            "Total_Votes": "505",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "6",
+            "Count_Number": "1",
+            "Firstname": "Alan",
+            "Surname": "Stanford",
+            "candidateName": "Alan Stanford",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "360",
+            "Transfers": "",
+            "Total_Votes": "360",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "7",
+            "Count_Number": "1",
+            "Firstname": "Virginia",
+            "Surname": "Hogan",
+            "candidateName": "Virginia Hogan",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "291",
+            "Transfers": "",
+            "Total_Votes": "291",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "David",
+            "Surname": "Martin",
+            "candidateName": "David Martin",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "257",
+            "Transfers": "",
+            "Total_Votes": "257",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Surname": "Dillon",
+            "candidateName": "John Dillon",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "251",
+            "Transfers": "",
+            "Total_Votes": "251",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "Erick",
+            "Surname": "Dillon",
+            "candidateName": "Erick Dillon",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "225",
+            "Transfers": "",
+            "Total_Votes": "225",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Prabhu",
+            "Surname": "Kulkarni",
+            "candidateName": "Prabhu Kulkarni",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "129",
+            "Transfers": "",
+            "Total_Votes": "129",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Frederick",
+            "Surname": "O'Connell",
+            "candidateName": "Frederick O'Connell",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "118",
+            "Transfers": "",
+            "Total_Votes": "118",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Florence",
+            "Surname": "O'Donoghue",
+            "candidateName": "Florence O'Donoghue",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "81",
+            "Transfers": "",
+            "Total_Votes": "81",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Peter",
+            "Surname": "Cooke",
+            "candidateName": "Peter Cooke",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "28",
+            "Transfers": "",
+            "Total_Votes": "28",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1993-02-17/cultural-and-educational-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1993, Cultural and Educational Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1993S&cons=66",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 5 members elected only; the 18 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "961000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 961 valid papers make a valid poll of 961,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Ann Ormonde",
+          "set": {
+            "Candidate_First_Pref_Votes": "67000",
+            "Total_Votes": "67000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Madeleine Taylor-Quinn",
+          "set": {
+            "Candidate_First_Pref_Votes": "94000",
+            "Total_Votes": "94000",
+            "Occurred_On_Count": "19"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Maurice Manning",
+          "set": {
+            "Candidate_First_Pref_Votes": "60000",
+            "Total_Votes": "60000",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Paschal Mooney",
+          "set": {
+            "Candidate_First_Pref_Votes": "56000",
+            "Total_Votes": "56000",
+            "Occurred_On_Count": "22"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Kelly",
+          "set": {
+            "Candidate_First_Pref_Votes": "95000",
+            "Total_Votes": "95000",
+            "Occurred_On_Count": "22"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "6",
+            "Count_Number": "1",
+            "Firstname": "Tony",
+            "Surname": "McKenna",
+            "candidateName": "Tony McKenna",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "46000",
+            "Transfers": "",
+            "Total_Votes": "46000",
+            "Status": "",
+            "Occurred_On_Count": "21"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "7",
+            "Count_Number": "1",
+            "Firstname": "Joe",
+            "Surname": "O'Reilly",
+            "candidateName": "Joe O'Reilly",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "76000",
+            "Transfers": "",
+            "Total_Votes": "76000",
+            "Status": "",
+            "Occurred_On_Count": "18"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "Denis",
+            "Surname": "O'Donovan",
+            "candidateName": "Denis O'Donovan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "54000",
+            "Transfers": "",
+            "Total_Votes": "54000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Labhras O",
+            "Surname": "Murchu",
+            "candidateName": "Labhras O Murchu",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "Garry",
+            "Surname": "O'Halloran",
+            "candidateName": "Garry O'Halloran",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "49000",
+            "Transfers": "",
+            "Total_Votes": "49000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Jack",
+            "Surname": "Bourke",
+            "candidateName": "Jack Bourke",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "47000",
+            "Transfers": "",
+            "Total_Votes": "47000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Dan",
+            "Surname": "Boyle",
+            "candidateName": "Dan Boyle",
+            "Party_Name": "Green/Comhaontas Glas",
+            "Candidate_First_Pref_Votes": "48000",
+            "Transfers": "",
+            "Total_Votes": "48000",
+            "Status": "",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Byrne",
+            "candidateName": "Se\u00e1n Byrne",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "41000",
+            "Transfers": "",
+            "Total_Votes": "41000",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Breandan",
+            "Surname": "MacGearailt",
+            "candidateName": "Breandan MacGearailt",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "36000",
+            "Transfers": "",
+            "Total_Votes": "36000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Dermot",
+            "Surname": "Fitzpatrick",
+            "candidateName": "Dermot Fitzpatrick",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "37000",
+            "Transfers": "",
+            "Total_Votes": "37000",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Pat",
+            "Surname": "Finnegan",
+            "candidateName": "Pat Finnegan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Paraic",
+            "Surname": "Cosgrove",
+            "candidateName": "Paraic Cosgrove",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "22000",
+            "Transfers": "",
+            "Total_Votes": "22000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Thomas",
+            "Surname": "Honan",
+            "candidateName": "Thomas Honan",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "25000",
+            "Transfers": "",
+            "Total_Votes": "25000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Barry",
+            "Surname": "McGovern",
+            "candidateName": "Barry McGovern",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "20000",
+            "Transfers": "",
+            "Total_Votes": "20000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "20",
+            "Count_Number": "1",
+            "Firstname": "Patsy",
+            "Surname": "Lawlor",
+            "candidateName": "Patsy Lawlor",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "13000",
+            "Transfers": "",
+            "Total_Votes": "13000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "21",
+            "Count_Number": "1",
+            "Firstname": "Finbarr",
+            "Surname": "Hanrahan",
+            "candidateName": "Finbarr Hanrahan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "9000",
+            "Transfers": "",
+            "Total_Votes": "9000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "22",
+            "Count_Number": "1",
+            "Firstname": "Aidan",
+            "Surname": "Clarke",
+            "candidateName": "Aidan Clarke",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "0",
+            "Transfers": "",
+            "Total_Votes": "0",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "23",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Surname": "Nolan",
+            "candidateName": "John Nolan",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "0",
+            "Transfers": "",
+            "Total_Votes": "0",
+            "Status": "",
+            "Occurred_On_Count": "1"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/administrative-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, Administrative Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=1",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 7 members elected only; the 9 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "974000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 974 valid papers make a valid poll of 974,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Costello",
+          "set": {
+            "Candidate_First_Pref_Votes": "129000",
+            "Total_Votes": "129000",
+            "Occurred_On_Count": "1"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Camillus Glynn",
+          "set": {
+            "Candidate_First_Pref_Votes": "83000",
+            "Total_Votes": "83000",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Michael Finneran",
+          "set": {
+            "Candidate_First_Pref_Votes": "67000",
+            "Total_Votes": "67000",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Tony Kett",
+          "set": {
+            "Candidate_First_Pref_Votes": "91000",
+            "Total_Votes": "91000",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Doyle",
+          "set": {
+            "Candidate_First_Pref_Votes": "79000",
+            "Total_Votes": "79000",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Fintan Coogan",
+          "set": {
+            "Candidate_First_Pref_Votes": "62000",
+            "Total_Votes": "62000",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Fergus O'Dowd",
+          "set": {
+            "Candidate_First_Pref_Votes": "64000",
+            "Total_Votes": "64000",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "M J",
+            "Surname": "Nolan",
+            "candidateName": "M J Nolan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "57000",
+            "Transfers": "",
+            "Total_Votes": "57000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Pat",
+            "Surname": "Kennedy",
+            "candidateName": "Pat Kennedy",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "60000",
+            "Transfers": "",
+            "Total_Votes": "60000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "Mary",
+            "Surname": "Kerrigan",
+            "candidateName": "Mary Kerrigan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "50000",
+            "Transfers": "",
+            "Total_Votes": "50000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Aidan",
+            "Surname": "O'Connor",
+            "candidateName": "Aidan O'Connor",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "60000",
+            "Transfers": "",
+            "Total_Votes": "60000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Gilbride",
+            "candidateName": "Se\u00e1n Gilbride",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "38000",
+            "Transfers": "",
+            "Total_Votes": "38000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Mulcahy",
+            "candidateName": "Michael Mulcahy",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "34000",
+            "Transfers": "",
+            "Total_Votes": "34000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Margaret",
+            "Surname": "Forde",
+            "candidateName": "Margaret Forde",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Charles",
+            "Surname": "McDonald",
+            "candidateName": "Charles McDonald",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "34000",
+            "Transfers": "",
+            "Total_Votes": "34000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Byrne",
+            "candidateName": "Se\u00e1n Byrne",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/industrial-and-commercial-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, Industrial and Commercial Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=132",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 9 members elected only; the 23 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "973000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 973 valid papers make a valid poll of 973,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Pat Gallagher",
+          "set": {
+            "Candidate_First_Pref_Votes": "96000",
+            "Total_Votes": "96000",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Liam T. Cosgrave",
+          "set": {
+            "Candidate_First_Pref_Votes": "75000",
+            "Total_Votes": "75000",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Eddie Bohan",
+          "set": {
+            "Candidate_First_Pref_Votes": "66000",
+            "Total_Votes": "66000",
+            "Occurred_On_Count": "22"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Willie Farrell",
+          "set": {
+            "Candidate_First_Pref_Votes": "48000",
+            "Total_Votes": "48000",
+            "Occurred_On_Count": "26"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Denis O'Donovan",
+          "set": {
+            "Candidate_First_Pref_Votes": "49000",
+            "Total_Votes": "49000",
+            "Occurred_On_Count": "26"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Mick Lanigan",
+          "set": {
+            "Candidate_First_Pref_Votes": "42000",
+            "Total_Votes": "42000",
+            "Occurred_On_Count": "26"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Paul Coghlan",
+          "set": {
+            "Candidate_First_Pref_Votes": "47000",
+            "Total_Votes": "47000",
+            "Occurred_On_Count": "26"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Margaret Cox",
+          "set": {
+            "Candidate_First_Pref_Votes": "33000",
+            "Total_Votes": "33000",
+            "Occurred_On_Count": "29"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Ernie Caffrey",
+          "set": {
+            "Candidate_First_Pref_Votes": "37000",
+            "Total_Votes": "37000",
+            "Occurred_On_Count": "29"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "Billy",
+            "Surname": "Ireland",
+            "candidateName": "Billy Ireland",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "39000",
+            "Transfers": "",
+            "Total_Votes": "39000",
+            "Status": "",
+            "Occurred_On_Count": "29"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Richard",
+            "Surname": "Conroy",
+            "candidateName": "Richard Conroy",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "25"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Howard",
+            "candidateName": "Michael Howard",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "43000",
+            "Transfers": "",
+            "Total_Votes": "43000",
+            "Status": "",
+            "Occurred_On_Count": "24"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Dan",
+            "Surname": "Boyle",
+            "candidateName": "Dan Boyle",
+            "Party_Name": "Green/Comhaontas Glas",
+            "Candidate_First_Pref_Votes": "43000",
+            "Transfers": "",
+            "Total_Votes": "43000",
+            "Status": "",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Terry",
+            "Surname": "Leyden",
+            "candidateName": "Terry Leyden",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "31000",
+            "Transfers": "",
+            "Total_Votes": "31000",
+            "Status": "",
+            "Occurred_On_Count": "21"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Brendan",
+            "Surname": "Hughes",
+            "candidateName": "Brendan Hughes",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "29000",
+            "Transfers": "",
+            "Total_Votes": "29000",
+            "Status": "",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Jim",
+            "Surname": "McPadden",
+            "candidateName": "Jim McPadden",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "36000",
+            "Transfers": "",
+            "Total_Votes": "36000",
+            "Status": "",
+            "Occurred_On_Count": "19"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Cieran",
+            "Surname": "Temple",
+            "candidateName": "Cieran Temple",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "26000",
+            "Transfers": "",
+            "Total_Votes": "26000",
+            "Status": "",
+            "Occurred_On_Count": "18"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Peter",
+            "Surname": "Considine",
+            "candidateName": "Peter Considine",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "26000",
+            "Transfers": "",
+            "Total_Votes": "26000",
+            "Status": "",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Vivian",
+            "Surname": "Callaghan",
+            "candidateName": "Vivian Callaghan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "23000",
+            "Transfers": "",
+            "Total_Votes": "23000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "20",
+            "Count_Number": "1",
+            "Firstname": "Joe",
+            "Surname": "Tiernan",
+            "candidateName": "Joe Tiernan",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "22000",
+            "Transfers": "",
+            "Total_Votes": "22000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "21",
+            "Count_Number": "1",
+            "Firstname": "Miche\u00e1l",
+            "Surname": "O'Donnell",
+            "candidateName": "Miche\u00e1l O'Donnell",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "23000",
+            "Transfers": "",
+            "Total_Votes": "23000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "22",
+            "Count_Number": "1",
+            "Firstname": "Nicholas",
+            "Surname": "Dunlea",
+            "candidateName": "Nicholas Dunlea",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "20000",
+            "Transfers": "",
+            "Total_Votes": "20000",
+            "Status": "",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "23",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Kennedy",
+            "candidateName": "Michael Kennedy",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "18000",
+            "Transfers": "",
+            "Total_Votes": "18000",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "24",
+            "Count_Number": "1",
+            "Firstname": "Paddy",
+            "Surname": "Harte",
+            "candidateName": "Paddy Harte",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "18000",
+            "Transfers": "",
+            "Total_Votes": "18000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "25",
+            "Count_Number": "1",
+            "Firstname": "Brian",
+            "Surname": "O'Leary",
+            "candidateName": "Brian O'Leary",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "15000",
+            "Transfers": "",
+            "Total_Votes": "15000",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "26",
+            "Count_Number": "1",
+            "Firstname": "Thomas Hunter",
+            "Surname": "McGowan",
+            "candidateName": "Thomas Hunter McGowan",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "14000",
+            "Transfers": "",
+            "Total_Votes": "14000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "27",
+            "Count_Number": "1",
+            "Firstname": "Andrew",
+            "Surname": "Bridgett",
+            "candidateName": "Andrew Bridgett",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "6000",
+            "Transfers": "",
+            "Total_Votes": "6000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "28",
+            "Count_Number": "1",
+            "Firstname": "Jim",
+            "Surname": "Doolan",
+            "candidateName": "Jim Doolan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "6000",
+            "Transfers": "",
+            "Total_Votes": "6000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "29",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Surname": "Reddington",
+            "candidateName": "John Reddington",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "5000",
+            "Transfers": "",
+            "Total_Votes": "5000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "30",
+            "Count_Number": "1",
+            "Firstname": "Myles",
+            "Surname": "Staunton",
+            "candidateName": "Myles Staunton",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "4000",
+            "Transfers": "",
+            "Total_Votes": "4000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "31",
+            "Count_Number": "1",
+            "Firstname": "Desmond",
+            "Surname": "McCarthy",
+            "candidateName": "Desmond McCarthy",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "0",
+            "Transfers": "",
+            "Total_Votes": "0",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "32",
+            "Count_Number": "1",
+            "Firstname": "Richard",
+            "Surname": "Murray",
+            "candidateName": "Richard Murray",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "0",
+            "Transfers": "",
+            "Total_Votes": "0",
+            "Status": "",
+            "Occurred_On_Count": "1"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/labour-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, Labour Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=149",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 11 members elected only; the 12 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "969000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 969 valid papers make a valid poll of 969,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Donie Cassidy",
+          "set": {
+            "Candidate_First_Pref_Votes": "83000",
+            "Total_Votes": "83000",
+            "Occurred_On_Count": "1"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Don Lydon",
+          "set": {
+            "Candidate_First_Pref_Votes": "76000",
+            "Total_Votes": "76000",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Sean Ryan",
+          "set": {
+            "Candidate_First_Pref_Votes": "64000",
+            "Total_Votes": "64000",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Jackman",
+          "set": {
+            "Candidate_First_Pref_Votes": "45000",
+            "Total_Votes": "45000",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Therese Ridge",
+          "set": {
+            "Candidate_First_Pref_Votes": "40000",
+            "Total_Votes": "40000",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Brian Mullooly",
+          "set": {
+            "Candidate_First_Pref_Votes": "67000",
+            "Total_Votes": "67000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Des Hanafin",
+          "set": {
+            "Candidate_First_Pref_Votes": "64000",
+            "Total_Votes": "64000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jarlath McDonagh",
+          "set": {
+            "Candidate_First_Pref_Votes": "38000",
+            "Total_Votes": "38000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Dan Kiely",
+          "set": {
+            "Candidate_First_Pref_Votes": "57000",
+            "Total_Votes": "57000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Liam Fitzgerald",
+          "set": {
+            "Candidate_First_Pref_Votes": "56000",
+            "Total_Votes": "56000",
+            "Occurred_On_Count": "18"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Denis Cregan",
+          "set": {
+            "Candidate_First_Pref_Votes": "51000",
+            "Total_Votes": "51000",
+            "Occurred_On_Count": "18"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Joe",
+            "Surname": "Sherlock",
+            "candidateName": "Joe Sherlock",
+            "Party_Name": "Democratic Left",
+            "Candidate_First_Pref_Votes": "58000",
+            "Transfers": "",
+            "Total_Votes": "58000",
+            "Status": "",
+            "Occurred_On_Count": "18"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Jack",
+            "Surname": "Bourke",
+            "candidateName": "Jack Bourke",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "52000",
+            "Transfers": "",
+            "Total_Votes": "52000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Terence",
+            "Surname": "Brennan",
+            "candidateName": "Terence Brennan",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "35000",
+            "Transfers": "",
+            "Total_Votes": "35000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Maurice",
+            "Surname": "Cummins",
+            "candidateName": "Maurice Cummins",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "38000",
+            "Transfers": "",
+            "Total_Votes": "38000",
+            "Status": "",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Maloney",
+            "candidateName": "Se\u00e1n Maloney",
+            "Party_Name": "Irish Labour",
+            "Candidate_First_Pref_Votes": "37000",
+            "Transfers": "",
+            "Total_Votes": "37000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Lyons",
+            "candidateName": "Se\u00e1n Lyons",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "33000",
+            "Transfers": "",
+            "Total_Votes": "33000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Frank",
+            "Surname": "O'Kelly",
+            "candidateName": "Frank O'Kelly",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "25000",
+            "Transfers": "",
+            "Total_Votes": "25000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "McGreal",
+            "candidateName": "Michael McGreal",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "20000",
+            "Transfers": "",
+            "Total_Votes": "20000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "20",
+            "Count_Number": "1",
+            "Firstname": "Niamh",
+            "Surname": "Cosgrave",
+            "candidateName": "Niamh Cosgrave",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "15000",
+            "Transfers": "",
+            "Total_Votes": "15000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "21",
+            "Count_Number": "1",
+            "Firstname": "Billy",
+            "Surname": "Cotter",
+            "candidateName": "Billy Cotter",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "13000",
+            "Transfers": "",
+            "Total_Votes": "13000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "22",
+            "Count_Number": "1",
+            "Firstname": "Paddy",
+            "Surname": "Bourke",
+            "candidateName": "Paddy Bourke",
+            "Party_Name": "Irish Labour",
+            "Candidate_First_Pref_Votes": "1000",
+            "Transfers": "",
+            "Total_Votes": "1000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "23",
+            "Count_Number": "1",
+            "Firstname": "Paddy",
+            "Surname": "Banks",
+            "candidateName": "Paddy Banks",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "1000",
+            "Transfers": "",
+            "Total_Votes": "1000",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/national-university-of-ireland.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, National University of Ireland",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=189",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 3 members elected only; the 6 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "34078"
+        },
+        {
+          "op": "candidate",
+          "name": "Joe O'Toole",
+          "set": {
+            "Candidate_First_Pref_Votes": "7492",
+            "Total_Votes": "7492",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Feargal Quinn",
+          "set": {
+            "Candidate_First_Pref_Votes": "6964",
+            "Total_Votes": "6964",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Brendan Ryan",
+          "set": {
+            "Candidate_First_Pref_Votes": "5885",
+            "Total_Votes": "5885",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "4",
+            "Count_Number": "1",
+            "Firstname": "William",
+            "Surname": "Binchy",
+            "candidateName": "William Binchy",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "6736",
+            "Transfers": "",
+            "Total_Votes": "6736",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "5",
+            "Count_Number": "1",
+            "Firstname": "Tommy",
+            "Surname": "Francis",
+            "candidateName": "Tommy Francis",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "3111",
+            "Transfers": "",
+            "Total_Votes": "3111",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "6",
+            "Count_Number": "1",
+            "Firstname": "Linda O'Shea",
+            "Surname": "Farren",
+            "candidateName": "Linda O'Shea Farren",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "1601",
+            "Transfers": "",
+            "Total_Votes": "1601",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "7",
+            "Count_Number": "1",
+            "Firstname": "Eamon",
+            "Surname": "Ryan",
+            "candidateName": "Eamon Ryan",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "972",
+            "Transfers": "",
+            "Total_Votes": "972",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "Ann O",
+            "Surname": "Cleirigh",
+            "candidateName": "Ann O Cleirigh",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "873",
+            "Transfers": "",
+            "Total_Votes": "873",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Brendan",
+            "Surname": "Price",
+            "candidateName": "Brendan Price",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "444",
+            "Transfers": "",
+            "Total_Votes": "444",
+            "Status": "",
+            "Occurred_On_Count": "1"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/agricultural-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, Agricultural Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=2",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 11 members elected only; the 17 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "974000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 974 valid papers make a valid poll of 974,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Kathleen O'Meara",
+          "set": {
+            "Candidate_First_Pref_Votes": "87000",
+            "Total_Votes": "87000",
+            "Occurred_On_Count": "1"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Francis O'Brien",
+          "set": {
+            "Candidate_First_Pref_Votes": "78000",
+            "Total_Votes": "78000",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Paddy Burke",
+          "set": {
+            "Candidate_First_Pref_Votes": "50000",
+            "Total_Votes": "50000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "John Connor",
+          "set": {
+            "Candidate_First_Pref_Votes": "50000",
+            "Total_Votes": "50000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Tom Hayes",
+          "set": {
+            "Candidate_First_Pref_Votes": "45000",
+            "Total_Votes": "45000",
+            "Occurred_On_Count": "17"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Rory Kiely",
+          "set": {
+            "Candidate_First_Pref_Votes": "64000",
+            "Total_Votes": "64000",
+            "Occurred_On_Count": "21"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Jim Walsh",
+          "set": {
+            "Candidate_First_Pref_Votes": "57000",
+            "Total_Votes": "57000",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Peter Callanan",
+          "set": {
+            "Candidate_First_Pref_Votes": "51000",
+            "Total_Votes": "51000",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Pat Moylan",
+          "set": {
+            "Candidate_First_Pref_Votes": "40000",
+            "Total_Votes": "40000",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick McGowan",
+          "set": {
+            "Candidate_First_Pref_Votes": "46000",
+            "Total_Votes": "46000",
+            "Occurred_On_Count": "23"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Avril Doyle",
+          "set": {
+            "Candidate_First_Pref_Votes": "43000",
+            "Total_Votes": "43000",
+            "Occurred_On_Count": "24"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Gerard",
+            "Surname": "Murphy",
+            "candidateName": "Gerard Murphy",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "34000",
+            "Transfers": "",
+            "Total_Votes": "34000",
+            "Status": "",
+            "Occurred_On_Count": "24"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Tom",
+            "Surname": "Fitzgerald",
+            "candidateName": "Tom Fitzgerald",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "46000",
+            "Transfers": "",
+            "Total_Votes": "46000",
+            "Status": "",
+            "Occurred_On_Count": "22"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Kieran",
+            "Surname": "Phelan",
+            "candidateName": "Kieran Phelan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "37000",
+            "Transfers": "",
+            "Total_Votes": "37000",
+            "Status": "",
+            "Occurred_On_Count": "20"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Patrick",
+            "Surname": "O'Reilly",
+            "candidateName": "Patrick O'Reilly",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "34000",
+            "Transfers": "",
+            "Total_Votes": "34000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Frank",
+            "Surname": "McDermott",
+            "candidateName": "Frank McDermott",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "34000",
+            "Transfers": "",
+            "Total_Votes": "34000",
+            "Status": "",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Willie",
+            "Surname": "Aird",
+            "candidateName": "Willie Aird",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "25000",
+            "Transfers": "",
+            "Total_Votes": "25000",
+            "Status": "",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Thomas",
+            "Surname": "Crosby",
+            "candidateName": "Thomas Crosby",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "26000",
+            "Transfers": "",
+            "Total_Votes": "26000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Tom",
+            "Surname": "Berkery",
+            "candidateName": "Tom Berkery",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "23000",
+            "Transfers": "",
+            "Total_Votes": "23000",
+            "Status": "",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "20",
+            "Count_Number": "1",
+            "Firstname": "Richard",
+            "Surname": "Hourigan",
+            "candidateName": "Richard Hourigan",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "21000",
+            "Transfers": "",
+            "Total_Votes": "21000",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "21",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Begley",
+            "candidateName": "Michael Begley",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "21000",
+            "Transfers": "",
+            "Total_Votes": "21000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "22",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n \u00d3",
+            "Surname": "Feargha\u00edl",
+            "candidateName": "Se\u00e1n \u00d3 Feargha\u00edl",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "16000",
+            "Transfers": "",
+            "Total_Votes": "16000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "23",
+            "Count_Number": "1",
+            "Firstname": "Tim",
+            "Surname": "Buckley",
+            "candidateName": "Tim Buckley",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "15000",
+            "Transfers": "",
+            "Total_Votes": "15000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "24",
+            "Count_Number": "1",
+            "Firstname": "Joseph",
+            "Surname": "Dunne",
+            "candidateName": "Joseph Dunne",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "15000",
+            "Transfers": "",
+            "Total_Votes": "15000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "25",
+            "Count_Number": "1",
+            "Firstname": "Noel J",
+            "Surname": "Coonan",
+            "candidateName": "Noel J Coonan",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "13000",
+            "Transfers": "",
+            "Total_Votes": "13000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "26",
+            "Count_Number": "1",
+            "Firstname": "Colm",
+            "Surname": "Hilliard",
+            "candidateName": "Colm Hilliard",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "2000",
+            "Transfers": "",
+            "Total_Votes": "2000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "27",
+            "Count_Number": "1",
+            "Firstname": "Paddy",
+            "Surname": "Foley",
+            "candidateName": "Paddy Foley",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "1000",
+            "Transfers": "",
+            "Total_Votes": "1000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "28",
+            "Count_Number": "1",
+            "Firstname": "Matt",
+            "Surname": "Caufield",
+            "candidateName": "Matt Caufield",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "0",
+            "Transfers": "",
+            "Total_Votes": "0",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, University of Dublin",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=225",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 3 members elected only; the 7 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "13374"
+        },
+        {
+          "op": "candidate",
+          "name": "David Norris",
+          "set": {
+            "Candidate_First_Pref_Votes": "4866",
+            "Total_Votes": "4866",
+            "Occurred_On_Count": "1"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Mary Henry",
+          "set": {
+            "Candidate_First_Pref_Votes": "2410",
+            "Total_Votes": "2410",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Shane Ross",
+          "set": {
+            "Candidate_First_Pref_Votes": "2475",
+            "Total_Votes": "2475",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "4",
+            "Count_Number": "1",
+            "Firstname": "Se\u00e1n",
+            "Surname": "Barrett",
+            "candidateName": "Se\u00e1n Barrett",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "1491",
+            "Transfers": "",
+            "Total_Votes": "1491",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "5",
+            "Count_Number": "1",
+            "Firstname": "Ivana",
+            "Surname": "Bacik",
+            "candidateName": "Ivana Bacik",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "885",
+            "Transfers": "",
+            "Total_Votes": "885",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "6",
+            "Count_Number": "1",
+            "Firstname": "Henry",
+            "Surname": "Mountcharles",
+            "candidateName": "Henry Mountcharles",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "461",
+            "Transfers": "",
+            "Total_Votes": "461",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "7",
+            "Count_Number": "1",
+            "Firstname": "David",
+            "Surname": "Martin",
+            "candidateName": "David Martin",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "345",
+            "Transfers": "",
+            "Total_Votes": "345",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "Prabhu",
+            "Surname": "Kulkarni",
+            "candidateName": "Prabhu Kulkarni",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "218",
+            "Transfers": "",
+            "Total_Votes": "218",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Brian",
+            "Surname": "Caul",
+            "candidateName": "Brian Caul",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "149",
+            "Transfers": "",
+            "Total_Votes": "149",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "Nigel",
+            "Surname": "Hutson",
+            "candidateName": "Nigel Hutson",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "74",
+            "Transfers": "",
+            "Total_Votes": "74",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ei-seanad-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1997-09-17/cultural-and-educational-panel.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "ElectionsIreland.org: Seanad 1997, Cultural and Educational Panel",
+        "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+        "url": "https://electionsireland.org/result.cfm?election=1997S&cons=66",
+        "accessed": "2026-11-29"
+      },
+      "reason": "Held with the 5 members elected only; the 14 other candidates and every first preference are added from ElectionsIreland.org, whose winners are the same.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "974000"
+        },
+        {
+          "op": "set",
+          "path": "countSourceNote",
+          "value": "Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act 1947): 974 valid papers make a valid poll of 974,000, and every figure is a value, not a number of papers. Only the first count is on file."
+        },
+        {
+          "op": "candidate",
+          "name": "Ann Ormonde",
+          "set": {
+            "Candidate_First_Pref_Votes": "121000",
+            "Total_Votes": "121000",
+            "Occurred_On_Count": "12"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Paschal Mooney",
+          "set": {
+            "Candidate_First_Pref_Votes": "91000",
+            "Total_Votes": "91000",
+            "Occurred_On_Count": "14"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Labhras \u00d3 Murch\u00fa",
+          "set": {
+            "Candidate_First_Pref_Votes": "73000",
+            "Total_Votes": "73000",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Madeleine Taylor-Quinn",
+          "set": {
+            "Candidate_First_Pref_Votes": "82000",
+            "Total_Votes": "82000",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Maurice Manning",
+          "set": {
+            "Candidate_First_Pref_Votes": "93000",
+            "Total_Votes": "93000",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "6",
+            "Count_Number": "1",
+            "Firstname": "Eamonn",
+            "Surname": "Walsh",
+            "candidateName": "Eamonn Walsh",
+            "Party_Name": "Irish Labour",
+            "Candidate_First_Pref_Votes": "112000",
+            "Transfers": "",
+            "Total_Votes": "112000",
+            "Status": "",
+            "Occurred_On_Count": "16"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "7",
+            "Count_Number": "1",
+            "Firstname": "Joe",
+            "Surname": "O'Reilly",
+            "candidateName": "Joe O'Reilly",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "75000",
+            "Transfers": "",
+            "Total_Votes": "75000",
+            "Status": "",
+            "Occurred_On_Count": "15"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "8",
+            "Count_Number": "1",
+            "Firstname": "Henry",
+            "Surname": "Abbott",
+            "candidateName": "Henry Abbott",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "55000",
+            "Transfers": "",
+            "Total_Votes": "55000",
+            "Status": "",
+            "Occurred_On_Count": "13"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "9",
+            "Count_Number": "1",
+            "Firstname": "Frank",
+            "Surname": "Chambers",
+            "candidateName": "Frank Chambers",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "45000",
+            "Transfers": "",
+            "Total_Votes": "45000",
+            "Status": "",
+            "Occurred_On_Count": "11"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "10",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Surname": "Hillery",
+            "candidateName": "John Hillery",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "44000",
+            "Transfers": "",
+            "Total_Votes": "44000",
+            "Status": "",
+            "Occurred_On_Count": "10"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "11",
+            "Count_Number": "1",
+            "Firstname": "Pol Bainin O",
+            "Surname": "Foighil",
+            "candidateName": "Pol Bainin O Foighil",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "36000",
+            "Transfers": "",
+            "Total_Votes": "36000",
+            "Status": "",
+            "Occurred_On_Count": "9"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "12",
+            "Count_Number": "1",
+            "Firstname": "Nora",
+            "Surname": "Flynn",
+            "candidateName": "Nora Flynn",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "36000",
+            "Transfers": "",
+            "Total_Votes": "36000",
+            "Status": "",
+            "Occurred_On_Count": "8"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "13",
+            "Count_Number": "1",
+            "Firstname": "Geraldine",
+            "Surname": "Feeney",
+            "candidateName": "Geraldine Feeney",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "29000",
+            "Transfers": "",
+            "Total_Votes": "29000",
+            "Status": "",
+            "Occurred_On_Count": "7"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "14",
+            "Count_Number": "1",
+            "Firstname": "Denis",
+            "Surname": "Lyons",
+            "candidateName": "Denis Lyons",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "26000",
+            "Transfers": "",
+            "Total_Votes": "26000",
+            "Status": "",
+            "Occurred_On_Count": "6"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "15",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "O'Reilly",
+            "candidateName": "Michael O'Reilly",
+            "Party_Name": "Fine Gael",
+            "Candidate_First_Pref_Votes": "21000",
+            "Transfers": "",
+            "Total_Votes": "21000",
+            "Status": "",
+            "Occurred_On_Count": "5"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "16",
+            "Count_Number": "1",
+            "Firstname": "Noel",
+            "Surname": "Whelan",
+            "candidateName": "Noel Whelan",
+            "Party_Name": "Fianna F\u00e1il",
+            "Candidate_First_Pref_Votes": "20000",
+            "Transfers": "",
+            "Total_Votes": "20000",
+            "Status": "",
+            "Occurred_On_Count": "4"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "17",
+            "Count_Number": "1",
+            "Firstname": "Gerard",
+            "Surname": "Davis",
+            "candidateName": "Gerard Davis",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "8000",
+            "Transfers": "",
+            "Total_Votes": "8000",
+            "Status": "",
+            "Occurred_On_Count": "3"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "18",
+            "Count_Number": "1",
+            "Firstname": "Babette",
+            "Surname": "Walsh",
+            "candidateName": "Babette Walsh",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "4000",
+            "Transfers": "",
+            "Total_Votes": "4000",
+            "Status": "",
+            "Occurred_On_Count": "2"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_Id": "19",
+            "Count_Number": "1",
+            "Firstname": "Michael",
+            "Surname": "Herity",
+            "candidateName": "Michael Herity",
+            "Party_Name": "Non party/Independent",
+            "Candidate_First_Pref_Votes": "3000",
+            "Transfers": "",
+            "Total_Votes": "3000",
+            "Status": "",
+            "Occurred_On_Count": "1"
           }
         }
       ]
