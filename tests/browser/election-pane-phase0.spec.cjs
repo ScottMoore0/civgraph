@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 // The map app's elections mode after the Elections review of 28 Nov 2026 (phase 0):
 // - E1: a shared page=person (or page=party) link with an election layer opens the page, not the
