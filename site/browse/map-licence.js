@@ -5,7 +5,9 @@
  *
  * The builder (scripts/build/build-browse-indexes.mjs buildMaps, through
  * scripts/lib/map-licence.mjs) puts `licence` ({ name, url?, page }), `licenceNote`,
- * `attribution` and `sourceCredits` on each map record. Pure, so the browse-map-licence unit
+ * `attribution` and `sourceCredits` on each map record; a map under more than one licence has
+ * `licences` instead (each { name, url?, page, credit }: whom it covers), and the sources its
+ * credits name keep their own licences in `sourceLicences` (owner, 29 Nov 2026). Pure, so the browse-map-licence unit
  * test holds it; browse.js only places the rows.
  */
 import { escapeHtml } from '../pkg/core/src/html.js';
@@ -15,7 +17,9 @@ export const LICENCE_PAGE = '/pages/licence';
 
 /**
  * @typedef {{ name?: unknown, url?: unknown, page?: unknown }} LicenceFact
- * @typedef {{ provider?: unknown, licence?: LicenceFact | null, licenceNote?: unknown, attribution?: unknown, sourceCredits?: unknown }} MapRightsRecord
+ * @typedef {LicenceFact & { credit?: unknown }} CreditedLicenceFact  a licence with whom it covers
+ * @typedef {{ provider?: unknown, licence?: LicenceFact | null, licences?: CreditedLicenceFact[], sourceLicences?: CreditedLicenceFact[],
+ *   licenceNote?: unknown, attribution?: unknown, sourceCredits?: unknown }} MapRightsRecord
  */
 
 /** @param {unknown} value @returns {string} */
@@ -41,6 +45,31 @@ function link(href, label) {
 }
 
 /**
+ * A licence linked to its section of the Licence page, with its own terms.
+ * @param {LicenceFact | null} licence
+ */
+function licenceLink(licence) {
+  const page = safeHref(licence?.page) || LICENCE_PAGE;
+  const terms = safeHref(licence?.url);
+  return `${link(page, text(licence?.name))}${terms ? ` (${link(terms, 'licence terms')})` : ''}`;
+}
+
+/**
+ * Licences each with whom they cover ("OSNI: Open Government Licence v3.0; Tailte Éireann: CC BY
+ * 4.0"), as HTML, or '' when there are none.
+ * @param {CreditedLicenceFact[] | undefined} licences
+ */
+function credited(licences) {
+  return (Array.isArray(licences) ? licences : [])
+    .filter((l) => text(l?.name))
+    .map((l) => {
+      const who = list(l.credit).join(', ');
+      return `${who ? `${escapeHtml(who)}: ` : ''}${licenceLink(l)}`;
+    })
+    .join('; ');
+}
+
+/**
  * The block's rows, [label, HTML], in reading order. A map that records no licence still gets the
  * Licence row, pointing at the Licence page; the other rows appear only when the map has them.
  * @param {MapRightsRecord} item
@@ -53,10 +82,11 @@ export function mapLicenceRows(item) {
   if (credit.length) rows.push(['Credit', escapeHtml(credit.join(', '))]);
   const licence = item.licence || null;
   const name = text(licence?.name);
+  const parts = credited(item.licences);
   if (name) {
-    const page = safeHref(licence?.page) || LICENCE_PAGE;
-    const terms = safeHref(licence?.url);
-    rows.push(['Licence', `${link(page, name)}${terms ? ` (${link(terms, 'licence terms')})` : ''}`]);
+    rows.push(['Licence', licenceLink(licence)]);
+  } else if (parts) {
+    rows.push(['Licence', parts]);
   } else {
     rows.push(['Licence', link(LICENCE_PAGE, 'Not recorded for this map: see the Licence page')]);
   }
@@ -66,6 +96,8 @@ export function mapLicenceRows(item) {
   if (attribution) rows.push(['Attribution', escapeHtml(attribution)]);
   const sources = list(item.sourceCredits);
   if (sources.length) rows.push(['Sources', escapeHtml(sources.join('; '))]);
+  const sourceLicences = credited(item.sourceLicences);
+  if (sourceLicences) rows.push(['Source licence', sourceLicences]);
   return rows;
 }
 

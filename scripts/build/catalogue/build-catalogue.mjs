@@ -234,8 +234,14 @@ const providers = (/** @type {MapRecord} */ m) => (Array.isArray(m.provider) ? m
 // A map with no licence of its own takes its source map's, or its providers' standing licence
 // (data/database/provider-licences.json; owner decision D1, 29 Nov 2026), by its usual name.
 const resolveLicence = catalogueLicenceResolver(read('data/database/maps.json').maps || []);
+// A map under more than one licence names each with whom it covers: "Open Government Licence
+// v3.0 (OSNI); CC BY 4.0 (Tailte Éireann)" (owner, 29 Nov 2026).
+const standingLicenceOf = (/** @type {MapRecord} */ m) => {
+  const rights = mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (m), resolveLicence);
+  return rights.licence?.name || rights.licences.map((l) => `${l.name} (${l.credit.join(', ')})`).join('; ');
+};
 const licenceOf = (/** @type {MapRecord} */ m) => m.licence || m.license
-  || (m.origin === 'maps' ? mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (m), resolveLicence).licence?.name || '' : '')
+  || (m.origin === 'maps' ? standingLicenceOf(m) : '')
   // A census statistic records its licence with its source (data-entries.json source.licence).
   || (m.origin === 'data' ? String(/** @type {{ source?: { licence?: { short?: unknown } } }} */ (m).source?.licence?.short || '') : '');
 

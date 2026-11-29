@@ -32,6 +32,8 @@ import { publisherLinks, leadingYear } from './page-facts.js';
  * @property {MapLink[]} [references]
  * @property {string} [interactiveUrl]
  * @property {{ name?: string, url?: string, page?: string } | null} [licence]
+ * @property {CreditedLicence[]} [licences]       a map under more than one licence: each, with whom it covers
+ * @property {CreditedLicence[]} [sourceLicences] the sources its credits name, under their own licences
  * @property {string} [license]        a licence named as text (census statistics)
  * @property {string} [licenceNote]
  * @property {string} [attribution]
@@ -40,6 +42,7 @@ import { publisherLinks, leadingYear } from './page-facts.js';
  * @property {{ note?: string }} [approximate]
  * @property {{ slug?: string, title?: string, date?: string }[]} [elections]  the elections drawn on it, when the build lists them
  * @typedef {import('./links.js').RecordLinks} RecordLinks
+ * @typedef {{ name?: string, url?: string, page?: string, credit?: string[] }} CreditedLicence
  */
 
 /** The Licence page, where a map with no licence of its own sends the reader. */
@@ -49,6 +52,29 @@ const MAP_LICENCE_PAGE = '/pages/licence';
 const href = (value) => {
   const text = typeof value === 'string' ? value.trim() : '';
   return /^(\/(?!\/)|https?:\/\/)/.test(text) ? text : '';
+};
+
+/**
+ * A licence linked to its section of the Licence page, with its own terms.
+ * @param {{ name?: string, url?: string, page?: string }} licence
+ */
+const licenceLink = (licence) => {
+  const terms = href(licence.url);
+  return html`${link(href(licence.page) || MAP_LICENCE_PAGE, String(licence.name || '').trim())}${terms ? html` (${link(terms, 'terms')})` : ''}`;
+};
+
+/**
+ * Licences each with whom they cover ("OSNI: Open Government Licence v3.0; Tailte Éireann: CC BY
+ * 4.0"), as the client's map-licence block shows them (owner, 29 Nov 2026); '' when none.
+ * @param {CreditedLicence[] | undefined} licences
+ */
+export const creditedLicences = (licences) => {
+  const named = (licences || []).filter((l) => String(l?.name || '').trim());
+  if (!named.length) return '';
+  return join(named.map((l) => {
+    const who = (l.credit || []).filter(Boolean).join(', ');
+    return html`${who ? `${who}: ` : ''}${licenceLink(l)}`;
+  }), '; ');
 };
 
 /** A file's name from its address ("…/PC2008.fgb" is "PC2008.fgb"). @param {unknown} url */
@@ -115,11 +141,13 @@ export function mapBody(record, { canonical, links } = {}) {
         label: 'Licence',
         value: licenceName
           ? html`${link(licencePage, licenceName)}${licenceTerms ? html` (${link(licenceTerms, 'terms')})` : ''}`
-          : record.license ? record.license : link(MAP_LICENCE_PAGE, 'Not recorded'),
+          : record.licences?.length ? creditedLicences(record.licences)
+            : record.license ? record.license : link(MAP_LICENCE_PAGE, 'Not recorded'),
       },
       { label: 'Licence note', value: record.licenceNote || '' },
       { label: 'Attribution', value: record.attribution || '' },
       { label: 'Sources', value: (record.sourceCredits || []).filter(Boolean).join('; ') },
+      { label: 'Source licence', value: creditedLicences(record.sourceLicences) },
       { label: 'Date', value: date },
       { label: 'Category', value: record.category || '' },
       { label: 'Series', value: record.parentCard || '' },
@@ -197,7 +225,8 @@ export function mapBody(record, { canonical, links } = {}) {
     '@type': 'Dataset',
     name: title,
     ...(canonical ? { url: canonical } : {}),
-    ...(licenceTerms || licenceName || record.license ? { license: licenceTerms || licenceName || record.license } : {}),
+    ...(licenceTerms || licenceName || record.license ? { license: licenceTerms || licenceName || record.license }
+      : record.licences?.length ? { license: record.licences.map((l) => href(l.url) || String(l.name || '')).filter(Boolean) } : {}),
     ...(names.length ? { creator: names.map((name) => ({ '@type': 'Organization', name })) } : {}),
     ...(years ? { temporalCoverage: years.replace('–', '/') } : {}),
     ...(thumb ? { image: String(thumb.url) } : {}),

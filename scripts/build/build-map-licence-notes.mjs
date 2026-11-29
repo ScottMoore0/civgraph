@@ -49,11 +49,16 @@ export function licenceNote(map, title, resolve = null) {
   const page = `${SITE.origin}/browse/maps/${encodeURIComponent(text(map.slug) || map.id)}`;
   const lines = [`${title}`, `Civgraph map: ${page}`, ''];
   if (providers.length) lines.push(`Credit: ${providers.join(', ')}`);
-  lines.push(rights.licence ? `Licence: ${rights.licence.name}${rights.licence.url ? ` (${rights.licence.url})` : ''}`
-    : `Licence: not recorded for this map; see ${SITE.origin}/pages/licence`);
+  /** @param {{ name: string, url?: string }} l */
+  const named = (l) => `${l.name}${l.url ? ` (${l.url})` : ''}`;
+  if (rights.licence) lines.push(`Licence: ${named(rights.licence)}`);
+  // A map under more than one licence: each part with whom it covers (owner, 29 Nov 2026).
+  else if (rights.licences.length) for (const l of rights.licences) lines.push(`Licence (${l.credit.join(', ')}): ${named(l)}`);
+  else lines.push(`Licence: not recorded for this map; see ${SITE.origin}/pages/licence`);
   if (rights.licenceNote) lines.push(`Licence note: ${rights.licenceNote}`);
   if (rights.attribution) lines.push(`Attribution: ${rights.attribution}`);
   if (rights.sourceCredits.length) lines.push(`Sources: ${rights.sourceCredits.join('; ')}`);
+  for (const l of rights.sourceLicences) lines.push(`Source licence (${l.credit.join(', ')}): ${named(l)}`);
   const refs = (map.references || []).filter((r) => text(r.label) || text(r.url));
   if (refs.length) {
     lines.push('', 'References:');
