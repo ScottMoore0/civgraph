@@ -8,7 +8,14 @@
  * is one). This module is the only copy of the list (entity-slug-aliases.test.mjs).
  *
  * Each entry is [type, old slug, new slug]; a slug matches whole, in any case.
+ *
+ * Besides the list, one rule: a place slug ending in a feature id numbered under its layer's old
+ * id (abbey-tailte-centres-of-population-vector-test-1557, until 29 Nov 2026) is the same place
+ * under the layer id's new spelling (abbey-tailte-centres-of-population-vector-1557; launch
+ * decision D6, renameNumberedFeatureId in layer-renames.mjs, which the records build uses too).
  */
+import { renameNumberedFeatureId } from './layer-renames.mjs';
+
 export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The publisher page of the OpenDataNI account went when system-account publishers were dropped
   // (Browse decisions of 29 Nov 2026): the account spells the registered publisher Open Data NI.
@@ -24,5 +31,10 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
 export function resolveEntitySlugAlias(type, slug) {
   const wanted = String(slug || '').toLowerCase();
   const hit = ENTITY_SLUG_ALIASES.find(([t, from]) => t === type && from === wanted);
-  return hit ? hit[2] : slug;
+  if (hit) return hit[2];
+  if (type === 'places') {
+    const renamed = renameNumberedFeatureId(wanted);
+    if (renamed !== wanted) return renamed;
+  }
+  return slug;
 }

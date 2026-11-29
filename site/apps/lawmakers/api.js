@@ -15,7 +15,6 @@
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsIndexOfBodyAnswer} ElectionsAnswer
  */
 import { API, PAGE } from './config.js';
-import { searchQuery } from './route.js';
 
 /**
  * GET a JSON answer; an HTTP error rejects with the answer's `error` text, and its status.
@@ -33,10 +32,23 @@ async function getJson(url, signal) {
   return body;
 }
 
-/** The search API's address for a page of results. @param {string} body @param {import('./route.js').SearchState} s @param {number} offset */
+/**
+ * The search API's address for a page of results. The API's filter for the speeches' language is
+ * `lang` (v1 contract, unchanged): the page's own address calls it ?speech= (route.js), because
+ * there ?lang= is the interface language; the API has no interface language, so it keeps its name.
+ * @param {string} body @param {import('./route.js').SearchState} s @param {number} offset
+ */
 export function searchUrl(body, s, offset) {
-  const q = searchQuery(s);
-  return `${API.speechSearch}?body=${encodeURIComponent(body)}${q ? `&${q.slice(1)}` : ''}&limit=${PAGE.speeches}&offset=${offset}`;
+  const p = new URLSearchParams();
+  if (s.q) p.set('q', s.q);
+  if (s.speaker) p.set('speaker', s.speaker);
+  if (s.party) p.set('party', s.party);
+  if (s.speech) p.set('lang', s.speech);
+  if (s.from) p.set('from', s.from);
+  if (s.to) p.set('to', s.to);
+  if (s.sort !== 'newest') p.set('sort', s.sort);
+  const q = p.toString();
+  return `${API.speechSearch}?body=${encodeURIComponent(body)}${q ? `&${q}` : ''}&limit=${PAGE.speeches}&offset=${offset}`;
 }
 
 /** @param {string} body @param {import('./route.js').SearchState} s @param {number} offset @param {AbortSignal} [signal] */

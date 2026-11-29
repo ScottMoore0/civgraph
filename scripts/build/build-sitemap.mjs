@@ -29,8 +29,12 @@
  * Limits: a sitemap holds at most 50,000 URLs and 50 MB. Files are split at 45,000 URLs,
  * and the size is checked as each file is written.
  *
- * No <lastmod>: the indexes carry no per-record modification date, and a build date
- * would change every file on every build.
+ * <lastmod> only where the record itself carries the date its content last changed (recordLastmod):
+ * a register of interests entry is the register as published on its date, so that date is when the
+ * page's content last changed. Every other type carries no such date (an election's, a map's or a
+ * source's date is what it is about, not when its page changed), so its URLs have no <lastmod>
+ * rather than an invented one; and never the build date, which would mark every page changed on
+ * every build (owner, 29 Nov 2026).
  *
  *   node scripts/build/build-sitemap.mjs           write
  *   node scripts/build/build-sitemap.mjs --check   fail if the files on disk are invalid or stale
@@ -108,8 +112,15 @@ function slugify(/** @type {unknown} */ value) {
     .replace(/^-+|-+$/g, '') || 'entry';
 }
 
-export function urlsetXml(/** @type {string[]} */ urls) {
-  const body = urls.map((loc) => `  <url><loc>${xmlEscape(loc)}</loc></url>`).join('\n');
+/** @typedef {string | { loc: string, lastmod?: string | null }} SitemapEntry  a URL, with its last-changed date when known */
+
+const entryLoc = (/** @type {SitemapEntry} */ entry) => (typeof entry === 'string' ? entry : entry.loc);
+
+export function urlsetXml(/** @type {SitemapEntry[]} */ urls) {
+  const body = urls.map((entry) => {
+    const lastmod = typeof entry === 'string' ? null : entry.lastmod;
+    return `  <url><loc>${xmlEscape(entryLoc(entry))}</loc>${lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ''}</url>`;
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
@@ -179,6 +190,22 @@ export async function readEntitySlugs(type) {
   }
 }
 
+/** A W3C date (YYYY-MM-DD) that is a real calendar day. */
+const isCalendarDay = (/** @type {unknown} */ v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
+  && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
+
+/**
+ * The date a record's page content last changed, from the record's own data, or null when the
+ * record does not carry one (see the header): a register of interests entry's register date.
+ * @param {string} type
+ * @param {BrowseItem & { date?: unknown }} item
+ * @returns {string | null}
+ */
+export function recordLastmod(type, item) {
+  if (type === 'register-interests' && isCalendarDay(item.date)) return /** @type {string} */ (item.date);
+  return null;
+}
+
 function recordSlug(/** @type {BrowseItem} */ item) {
   return item.slug || slugify(item.id || item.key || item.title);
 }
@@ -219,11 +246,14 @@ function existingFiles(/** @type {string} */ prefix) {
  */
 /**
  * @param {string} prefix
- * @param {string[] | null} urls
+ * @param {SitemapEntry[] | null} urls
  */
 function planGroup(prefix, urls) {
   if (!urls) return null;
-  const unique = [...new Set(urls)];
+  /** @type {Map<string, SitemapEntry>} */
+  const byLoc = new Map();
+  for (const entry of urls) if (!byLoc.has(entryLoc(entry))) byLoc.set(entryLoc(entry), entry);
+  const unique = [...byLoc.values()];
   const committed = existingFiles(prefix)
     .reduce((sum, file) => sum + (readFileSync(onDisk(file), 'utf8').match(/<loc>/g) || []).length, 0);
   if (!ALLOW_SHRINK && committed && unique.length < committed * 0.9) {
@@ -247,7 +277,11 @@ async function buildPlan() {
     }
     const items = readBrowseItems(type);
     const urls = items
-      ? items.map((item) => browseRecordUrl(type, recordSlug(item))).sort()
+      ? items.map((item) => {
+        const loc = browseRecordUrl(type, recordSlug(item));
+        const lastmod = recordLastmod(type, item);
+        return lastmod ? { loc, lastmod } : loc;
+      }).sort((a, b) => (entryLoc(a) < entryLoc(b) ? -1 : entryLoc(a) > entryLoc(b) ? 1 : 0))
       : null;
     groups.push({ prefix: `browse-${type}`, files: planGroup(`browse-${type}`, urls) });
   }
@@ -274,6 +308,8 @@ function validateUrlset(file, xml) {
   if (Buffer.byteLength(xml) > MAX_BYTES) problems.push(`${Buffer.byteLength(xml)} bytes (limit 50 MB)`);
   const bad = locs.find((loc) => !loc.startsWith(`${SITE}/`) || /[\s<>"]/.test(loc));
   if (bad) problems.push(`bad URL ${bad}`);
+  const badDate = [...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]).find((d) => !isCalendarDay(d));
+  if (badDate !== undefined) problems.push(`bad lastmod ${badDate}`);
   return problems.map((problem) => `${file}: ${problem}`);
 }
 

@@ -105,7 +105,7 @@ function speechesHtml(l) {
   }
   return html`
     <p>Search every speech in the Official Report, and read each in its debate.</p>
-    <form class="cg-search" action="${searchPath(l.id, { q: '', speaker: '', party: '', lang: '', from: '', to: '', sort: 'newest' })}" method="get" role="search" data-lm-search>
+    <form class="cg-search" action="${searchPath(l.id, { q: '', speaker: '', party: '', speech: '', from: '', to: '', sort: 'newest' })}" method="get" role="search" data-lm-search>
       <label class="visually-hidden" for="lm-speech-q">Search the speeches</label>
       <input type="search" id="lm-speech-q" name="q" placeholder="e.g. neutrality, &quot;home rule&quot;" autocomplete="off">
       <button type="submit" class="cg-button cg-button--primary">Search</button>
@@ -264,10 +264,10 @@ export function searchPage(l, s, meta) {
             ${parties.map((p) => html`<option value="${p.party}" ${raw(s.party === p.party ? 'selected' : '')}>${p.party}</option>`)}
           </select></label>
         <label class="lm-field">Language
-          <select name="lang" class="lm-select">
+          <select name="speech" class="lm-select">
             <option value="">Either</option>
-            <option value="en" ${raw(s.lang === 'en' ? 'selected' : '')}>English</option>
-            <option value="ga" ${raw(s.lang === 'ga' ? 'selected' : '')} lang="ga">Gaeilge</option>
+            <option value="en" ${raw(s.speech === 'en' ? 'selected' : '')}>English</option>
+            <option value="ga" ${raw(s.speech === 'ga' ? 'selected' : '')} lang="ga">Gaeilge</option>
           </select></label>
         <label class="lm-field lm-field--year">From<input type="number" name="from" value="${s.from}" min="${first}" max="${last}" inputmode="numeric" placeholder="${first}"></label>
         <label class="lm-field lm-field--year">To<input type="number" name="to" value="${s.to}" min="${first}" max="${last}" inputmode="numeric" placeholder="${last}"></label>

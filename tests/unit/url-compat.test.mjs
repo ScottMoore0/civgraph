@@ -106,4 +106,7 @@ test('resolveLegacyLayerId tries the other suffix spelling against the loaded in
   assert.equal(resolveLegacyLayerId('county-ed-1957-04-01-vector', isKnown), 'counties-ireland-1957-vector-test', 'renamed prefix, then the suffix');
   assert.equal(resolveLegacyLayerId('unknown-vector', isKnown), 'unknown-vector', 'unknown in both spellings: unchanged');
   assert.equal(resolveLegacyLayerId('lgd-2012-vector'), 'lgd-2012-vector', 'without an index only the prefixes apply');
+  // The scanned-map image overlays lost "-test" on 29 Nov 2026: an old share link still opens them.
+  const images = new Set(['wards-1984-wards85-antrim-1-raster-image']);
+  assert.equal(resolveLegacyLayerId('wards-1984-wards85-antrim-1-raster-image-test', (id) => images.has(id)), 'wards-1984-wards85-antrim-1-raster-image');
 });

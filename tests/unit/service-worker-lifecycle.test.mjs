@@ -89,11 +89,11 @@ test('lifecycleMove agrees with the helper for every pair of states: it warns ex
 });
 
 test('install then activate walks the table, applies the activation policy and deletes only retired caches', async () => {
-  const current = [`civgraph-root-maplibre-${VERSION}-static`, `civgraph-root-maplibre-${VERSION}-runtime`];
-  const retired = ['civgraph-root-maplibre-root-maplibre-sw-000000000000-static', 'civgraph-test2-x', 'civgraph-static-v1',
-    'civgraph-runtime-v1', 'civgraph-fgb-v1', 'civgraph-thumb-v1', 'civgraph-tile-v1'];
+  const current = [`civgraph-root-maplibre-${VERSION}-static`, `civgraph-root-maplibre-${VERSION}-runtime`, `civgraph-root-maplibre-${VERSION}-tiles`];
+  const retired = ['civgraph-root-maplibre-root-maplibre-sw-000000000000-static', 'civgraph-root-maplibre-root-maplibre-sw-000000000000-tiles',
+    'civgraph-test2-x', 'civgraph-static-v1', 'civgraph-runtime-v1', 'civgraph-fgb-v1', 'civgraph-thumb-v1', 'civgraph-tile-v1'];
   const foreign = ['someone-else', 'civgraph-render-retired'];
-  const { context, handlers, log, warnings, caches } = loadWorker([current[1], ...retired, ...foreign]);
+  const { context, handlers, log, warnings, caches } = loadWorker([current[1], current[2], ...retired, ...foreign]);
   const states = () => vm.runInContext('lifecycleState', context);
 
   await fire(handlers, 'install');
@@ -131,5 +131,164 @@ test('cacheVersionOf is the filter activate used before: a root or legacy prefix
 test('the build can still stamp VERSION, and the cache names derive from it', () => {
   assert.match(SOURCE, /const VERSION = 'root-maplibre-sw-[^']+';/, 'scripts/build/app-bundle.mjs rewrites this line');
   const { context } = loadWorker();
-  assert.deepEqual([...vm.runInContext('ALL_CACHES', context)], [`civgraph-root-maplibre-${VERSION}-static`, `civgraph-root-maplibre-${VERSION}-runtime`]);
+  assert.deepEqual([...vm.runInContext('ALL_CACHES', context)], [`civgraph-root-maplibre-${VERSION}-static`, `civgraph-root-maplibre-${VERSION}-runtime`, `civgraph-root-maplibre-${VERSION}-tiles`]);
+});
+
+// ---------------------------------------------------------------- base map tiles
+// The OSMF tile usage policy: honour the tile servers' caching headers; no offline use of
+// tile.openstreetmap.org. The worker keeps a tile only while its headers say it is fresh, in a
+// cache of its own with at most MAX_TILE_ENTRIES entries.
+
+/** A Cache Storage stand-in that keeps real Responses, keyed by URL, in insertion order. */
+function memoryCaches() {
+  /** @type {Map<string, Map<string, Response>>} */
+  const stores = new Map();
+  const keyOf = (/** @type {any} */ req) => (typeof req === 'string' ? req : req.url);
+  return {
+    stores,
+    async keys() { return [...stores.keys()]; },
+    async delete(/** @type {string} */ name) { return stores.delete(name); },
+    async open(/** @type {string} */ name) {
+      if (!stores.has(name)) stores.set(name, new Map());
+      const store = /** @type {Map<string, Response>} */ (stores.get(name));
+      return {
+        async match(/** @type {any} */ req) { const r = store.get(keyOf(req)); return r ? r.clone() : undefined; },
+        async put(/** @type {any} */ req, /** @type {Response} */ res) { store.set(keyOf(req), res); },
+        async delete(/** @type {any} */ req) { return store.delete(keyOf(req)); },
+        async keys() { return [...store.keys()].map((url) => ({ url })); },
+      };
+    },
+  };
+}
+
+/** sw.js in a fake scope whose fetch answers from `answer(url)` (which may throw, as offline). */
+function tileWorker(/** @type {(url: string) => Response} */ answer) {
+  /** @type {Record<string, Function>} */
+  const handlers = {};
+  const caches = memoryCaches();
+  /** @type {string[]} */
+  const fetched = [];
+  const self = {
+    location: { origin: 'https://civgraph.net' },
+    registration: { scope: 'https://civgraph.net/' },
+    clients: { async claim() {} },
+    async skipWaiting() {},
+    addEventListener(/** @type {string} */ type, /** @type {Function} */ handler) { handlers[type] = handler; },
+  };
+  const context = vm.createContext({
+    self, caches, navigator: {}, URL, Headers, Response, Date, Number, Math, String,
+    console: { warn() {}, log() {}, error() {} },
+    fetch: async (/** @type {any} */ request) => { fetched.push(request.url); return answer(request.url); },
+  });
+  vm.runInContext(SOURCE, context);
+  /** What the worker answers for a URL, or null when it leaves the request to the browser. */
+  const get = async (/** @type {string} */ url) => {
+    /** @type {Promise<Response> | null} */
+    let answered = null;
+    handlers['fetch']?.({ request: { url, method: 'GET', mode: 'cors', headers: new Headers() }, respondWith: (/** @type {Promise<Response>} */ p) => { answered = p; } });
+    return answered ? await answered : null;
+  };
+  const tiles = () => caches.stores.get(`civgraph-root-maplibre-${VERSION}-tiles`) || new Map();
+  return { context, get, fetched, tiles, caches };
+}
+
+const OSM = (/** @type {number} */ n) => `https://tile.openstreetmap.org/12/${n}/1300.png`;
+const png = (/** @type {Record<string, string>} */ headers) => new Response('png', { status: 200, headers: { 'content-type': 'image/png', ...headers } });
+
+test('tileLifetimeSeconds follows Cache-Control max-age (less Age), then Expires; no-store, no-cache or no lifetime keep nothing', () => {
+  const { context } = tileWorker(() => png({}));
+  const lifetime = vm.runInContext('tileLifetimeSeconds', context);
+  const life = (/** @type {Record<string, string>} */ h) => lifetime(new Headers(h), Date.parse('2026-11-29T12:00:00Z'));
+  assert.equal(life({ 'cache-control': 'max-age=604800' }), 604800);
+  assert.equal(life({ 'cache-control': 'public, max-age=86400, stale-while-revalidate=3600', age: '400' }), 86000);
+  assert.equal(life({ 'cache-control': 'max-age=60', age: '600' }), 0);
+  assert.equal(life({ 'cache-control': 's-maxage=999' }), 0, 's-maxage is for shared caches, not this one');
+  assert.equal(life({ 'cache-control': 'no-store, max-age=600' }), 0);
+  assert.equal(life({ 'cache-control': 'no-cache' }), 0);
+  assert.equal(life({ 'cache-control': 'max-age=0' }), 0);
+  assert.equal(life({ expires: 'Sun, 29 Nov 2026 13:00:00 GMT' }), 3600, 'Expires less the time it was fetched');
+  assert.equal(life({ expires: 'Sun, 29 Nov 2026 13:00:00 GMT', date: 'Sun, 29 Nov 2026 12:30:00 GMT' }), 1800, 'Expires less Date');
+  assert.equal(life({ expires: 'Sun, 29 Nov 2026 11:00:00 GMT' }), 0);
+  assert.equal(life({ expires: '0' }), 0);
+  assert.equal(life({ 'cache-control': 'max-age=120', expires: 'Mon, 30 Nov 2026 12:00:00 GMT' }), 120, 'max-age wins over Expires');
+  assert.equal(life({}), 0, "no lifetime given: left to the browser's HTTP cache");
+});
+
+test('a fresh tile is answered from the tile cache; an expired one is fetched again; none is served expired when offline', async () => {
+  let online = true;
+  let maxAge = 3600;
+  const w = tileWorker(() => { if (!online) throw new TypeError('offline'); return png({ 'cache-control': `max-age=${maxAge}` }); });
+  assert.equal((await w.get(OSM(1)))?.status, 200);
+  assert.equal(w.fetched.length, 1);
+  assert.equal(w.tiles().size, 1, 'kept in the tile cache');
+  assert.ok(!w.caches.stores.get(`civgraph-root-maplibre-${VERSION}-static`)?.size, 'tiles no longer share the static cache');
+  assert.equal((await w.get(OSM(1)))?.status, 200);
+  assert.equal(w.fetched.length, 1, 'fresh: no second request to the tile server');
+  const stamp = Number(w.tiles().get(OSM(1))?.headers.get('x-civgraph-tile-expires'));
+  assert.ok(stamp > Date.now() + 3500 * 1000 && stamp <= Date.now() + 3600 * 1000, 'fresh for its max-age');
+  // Past its max-age: asked for again (the browser's HTTP cache revalidates it with the server).
+  w.tiles().set(OSM(1), png({ 'x-civgraph-tile-expires': String(Date.now() - 1) }));
+  await w.get(OSM(1));
+  assert.equal(w.fetched.length, 2, 'expired: fetched again');
+  // Expired and offline: the 503, never the expired tile, and the expired copy is gone.
+  w.tiles().set(OSM(1), png({ 'x-civgraph-tile-expires': String(Date.now() - 1) }));
+  online = false;
+  assert.equal((await w.get(OSM(1)))?.status, 503);
+  assert.equal(w.tiles().has(OSM(1)), false);
+  // max-age=0 is not kept, and drops an older copy of the tile.
+  online = true;
+  w.tiles().set(OSM(2), png({ 'x-civgraph-tile-expires': String(Date.now() - 1) }));
+  maxAge = 0;
+  await w.get(OSM(2));
+  assert.equal(w.tiles().has(OSM(2)), false);
+});
+
+test('failed, opaque or lifetime-less tile answers are not kept; tile.openstreetmap.de alike; OpenFreeMap and others are not intercepted', async () => {
+  const w = tileWorker((url) => {
+    if (url.includes('/404/')) return new Response('', { status: 404, headers: { 'cache-control': 'max-age=600' } });
+    if (url.includes('/none/')) return png({});
+    return png({ 'cache-control': 'max-age=600' });
+  });
+  await w.get('https://tile.openstreetmap.org/404/1/1.png');
+  await w.get('https://tile.openstreetmap.org/none/1/1.png');
+  assert.equal(w.tiles().size, 0);
+  await w.get('https://tile.openstreetmap.de/12/1/1.png');
+  await w.get('https://a.tile.openstreetmap.org/12/1/1.png');
+  assert.equal(w.tiles().size, 2);
+  assert.equal(await w.get('https://tiles.openfreemap.org/planet/20261120_001001_pt/12/1/1.pbf'), null, 'left to the browser');
+  assert.equal(await w.get('https://example.org/12/1/1.png'), null);
+  // An opaque answer's headers cannot be read: never kept.
+  const cache = await w.caches.open(`civgraph-root-maplibre-${VERSION}-tiles`);
+  await vm.runInContext('keepTile', w.context)(cache, { url: OSM(99) }, { ok: false, type: 'opaque', status: 0, headers: new Headers({ 'cache-control': 'max-age=600' }) }, Date.now());
+  assert.equal(w.tiles().has(OSM(99)), false);
+});
+
+test('the tile cache is bounded: past MAX_TILE_ENTRIES it is cut back, expired entries first, then the oldest', async () => {
+  const w = tileWorker(() => png({ 'cache-control': 'max-age=600' }));
+  const max = vm.runInContext('MAX_TILE_ENTRIES', w.context);
+  const target = Math.floor(max * vm.runInContext('TILE_TRIM_TO', w.context));
+  assert.ok(max >= 100 && max <= 1000, `a few megabytes of tiles at most (${max})`);
+  for (let n = 0; n < max; n += 1) await w.get(OSM(n));
+  assert.equal(w.tiles().size, max, 'up to the cap, nothing goes');
+  // Two expired entries among the newest: they go before any fresh one.
+  for (const n of [max - 1, max - 2]) w.tiles().set(OSM(n), png({ 'x-civgraph-tile-expires': '1' }));
+  await w.get(OSM(max));
+  assert.equal(w.tiles().size, target);
+  assert.ok(!w.tiles().has(OSM(max - 1)) && !w.tiles().has(OSM(max - 2)), 'the expired entries went');
+  const gone = max + 1 - 2 - target;
+  assert.ok(!w.tiles().has(OSM(gone - 1)) && w.tiles().has(OSM(gone)), 'then the oldest, and no more');
+  assert.ok(w.tiles().has(OSM(max)), 'the new tile stays');
+  for (let n = 0; n < 3 * max; n += 1) await w.get(OSM(10000 + n));
+  assert.ok(w.tiles().size <= max);
+});
+
+test('base map tiles never come from a Civgraph host', () => {
+  const { context } = tileWorker(() => png({}));
+  const isTile = (/** @type {string} */ u) => vm.runInContext('isTileUrl', context)(new URL(u));
+  assert.equal(isTile('https://tile.openstreetmap.org/1/1/1.png'), true);
+  assert.equal(isTile('https://tile.openstreetmap.de/1/1/1.png'), true);
+  assert.equal(isTile('https://civgraph.net/tile.openstreetmap.org/1/1/1.png'), false);
+  assert.equal(isTile('https://data.civgraph.net/1/1/1.png'), false);
+  const tileCode = SOURCE.slice(SOURCE.indexOf('function tileLifetimeSeconds'), SOURCE.indexOf('async function cacheFirstWithCap'));
+  assert.doesNotMatch(tileCode, /civgraph\.net|\/render\/tiles/, 'the tile code names no Civgraph address');
 });

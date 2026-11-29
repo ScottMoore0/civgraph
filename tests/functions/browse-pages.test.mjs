@@ -22,7 +22,7 @@ import {
 } from '../../functions/_browse-page.js';
 import { onRequestGet as notFoundPage } from '../../functions/404.js';
 import { readShareTags, SHARE_IMAGE } from '@civgraph/ui/templates/share.js';
-import { BROWSE_SITEMAP_TYPES, proniRecordUrl, sitemapIndexXml, urlsetXml } from '../../scripts/build/build-sitemap.mjs';
+import { BROWSE_SITEMAP_TYPES, proniRecordUrl, recordLastmod, sitemapIndexXml, urlsetXml } from '../../scripts/build/build-sitemap.mjs';
 
 const SHELL = readFileSync('site/browse/index.html', 'utf8');
 
@@ -392,6 +392,13 @@ check('types: the sitemap and the pages route the same types',
   check('sitemap: URLs are XML-escaped', xml.includes('<loc>https://civgraph.net/browse/sources/a&amp;b</loc>'));
   check('sitemap: urlset namespace', xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
   check('sitemap: index lists absolute sitemap URLs', sitemapIndexXml(['sitemaps/pages.xml']).includes('<loc>https://civgraph.net/sitemaps/pages.xml</loc>'));
+  // <lastmod> only from a date the record carries for its last change: a register entry's date.
+  const dated = urlsetXml(['https://civgraph.net/browse/persons/a-1', { loc: 'https://civgraph.net/browse/register-interests/r-1', lastmod: '2026-06-15' }, { loc: 'https://civgraph.net/browse/x', lastmod: null }]);
+  check('sitemap: a URL with a known date carries <lastmod>', dated.includes('<url><loc>https://civgraph.net/browse/register-interests/r-1</loc><lastmod>2026-06-15</lastmod></url>'));
+  check('sitemap: a URL without one has none', dated.includes('<url><loc>https://civgraph.net/browse/persons/a-1</loc></url>') && dated.includes('<url><loc>https://civgraph.net/browse/x</loc></url>'));
+  check('sitemap: a register entry’s lastmod is its register date', recordLastmod('register-interests', { slug: 'r', date: '2012-10-10' }) === '2012-10-10');
+  check('sitemap: no lastmod for an undated or malformed register date', ['undated', '2012-10', '2012-02-30', '', undefined].every((date) => recordLastmod('register-interests', { slug: 'r', date }) === null));
+  check('sitemap: no lastmod for types whose date is not when the page changed', ['elections', 'maps', 'sources', 'persons', 'places'].every((type) => recordLastmod(type, { slug: 'x', date: '2020-01-01' }) === null));
   check('sitemap: PRONI references keep their slashes as path segments', proniRecordUrl('D/1234/A B') === 'https://civgraph.net/proni/D/1234/A%20B');
 }
 

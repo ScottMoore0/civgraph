@@ -83,6 +83,8 @@ test('layer aliases: both suffix spellings and renamed prefixes, never shadowing
   assert.deepEqual(layerAliasRows(['a-vector-test', 'b-vector', 'c-alias-test', 'd-raster-test']).map((r) => `${r.alias}>${r.layer_id}`),
     ['a-vector>a-vector-test', 'b-vector-test>b-vector', 'c-alias>c-alias-test', 'd-raster>d-raster-test']);
   assert.deepEqual(layerAliasRows(['x-vector', 'x-vector-test']), [], 'two live spellings: no alias for either');
+  assert.deepEqual(layerAliasRows(['lgd-1984-raster-image']).map((r) => `${r.alias}>${r.layer_id}`), ['lgd-1984-raster-image-test>lgd-1984-raster-image'],
+    'the image overlays renamed 29 Nov 2026 keep their old ids as aliases');
   assert.ok(layerAliasRows(['local-authorities-1920-vector-test']).some((r) => r.alias === 'roi-local-authorities-1920-vector' && r.layer_id === 'local-authorities-1920-vector-test'));
   assert.equal(layerKind('a-vector-test'), 'vector');
   assert.equal(layerKind('a-alias'), 'alias');

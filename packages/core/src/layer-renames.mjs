@@ -4,6 +4,8 @@
  *   <mapId>-vector-test   ->  <mapId>-vector
  *   <mapId>-raster-test   ->  <mapId>-raster
  *   <mapId>-alias-test    ->  <mapId>-alias
+ *   <id>-raster-image-test -> <id>-raster-image   (29 Nov 2026: the 70 scanned-map overlays
+ *                                                  the first rename missed; launch decision D6)
  *
  *   data/maps/test/pmtiles/generated/<mapId>-vector-test.pmtiles
  *                         ->  data/maps/pmtiles/<mapId>-vector.pmtiles
@@ -18,6 +20,9 @@ export const LAYER_ID_SUFFIXES = [
   ['-vector-test', '-vector'],
   ['-raster-test', '-raster'],
   ['-alias-test', '-alias'],
+  // The scanned-map image overlays (sourceType image, e.g. wards-1984-wards85-antrim-1-raster-image)
+  // kept "-test" until 29 Nov 2026. Their images are not PMTiles, so no R2 key moves with them.
+  ['-raster-image-test', '-raster-image'],
 ];
 
 export const OLD_PMTILES_PREFIX = 'data/maps/test/pmtiles/generated/';
@@ -62,6 +67,28 @@ export function legacyLayerId(id) {
     if (value.endsWith(to) && value.length > to.length) return value.slice(0, -to.length) + from;
   }
   return value;
+}
+
+/**
+ * A feature id (or a slug that ends in one) numbered under an old layer id, with the layer id's
+ * new spelling: tailte-centres-of-population-vector-test-1557 -> ...-vector-1557. A feature index
+ * built before the rename numbered its features `<layer id>-<n>`, and Browse place slugs end in
+ * that id (abbey-tailte-centres-of-population-vector-test-1557 until 29 Nov 2026; launch decision
+ * D6). The feature ids themselves stay as they are (the map's feature search and links use them);
+ * only the public slug drops the "-test", and the old slug answers 301 to the new one
+ * (entity-slug-aliases.js). Anything else is returned unchanged.
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function renameNumberedFeatureId(value) {
+  const text = String(value ?? '');
+  const number = /-(\d+)$/.exec(text);
+  if (!number) return text;
+  const head = text.slice(0, number.index);
+  for (const [from, to] of LAYER_ID_SUFFIXES) {
+    if (head.endsWith(from) && head.length > from.length) return `${head.slice(0, -from.length)}${to}${number[0]}`;
+  }
+  return text;
 }
 
 /**
