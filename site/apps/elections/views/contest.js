@@ -26,6 +26,8 @@ import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { referendumContestHtml } from './referendum.js';
 import { contestChangeFrame, mountContestChange } from './seat-change.js';
 import { votesWentHtml } from './transfers.js';
+import { LINKS_TEXT, literatureFor, volumeFor } from '../lib/links-out.js';
+import { literature, resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 
 /** @type {Record<string, string>} */
 const KIND_NOTE = {
@@ -124,9 +126,15 @@ export async function render(root, route, ctx) {
     // el-stv: in quotas, as the bars are, never as a percentage.
     rows: quota.map((r) => [r.name, r.total, r.ratio]),
   }) : '';
+  // Benchmark improvement 9: the official result volume and the candidates' literature, linked (lib/links-out.js).
+  const volume = volumeFor(resultVolumes, detail.key);
+  const leaflets = literatureFor(literature, detail.key, String(c['name'] || c['constituency'] || ''), sheet.rows);
+  const linksOut = (volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}</span></p>` : '')
+    + (leaflets.length ? `<h3>${esc(LINKS_TEXT.literatureHeading)}</h3><p class="el-muted">${esc(LINKS_TEXT.literatureLead)}</p><ul class="el-literature">${leaflets.map((l) => `<li>${esc(l.row.name)}: <a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a> <span class="el-muted">${esc(l.archive)}</span></li>`).join('')}</ul>` : '');
   const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
       ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}
+      ${linksOut}
       <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
     </section>`;
   // A referendum's area has options, not candidates or seats (views/referendum.js).

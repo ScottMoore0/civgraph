@@ -230,3 +230,18 @@ test('records: closest last seats at the final count, ranked lists, careers; eve
   for (const l of RECORD_LISTS) assert.ok(Array.isArray(t[l.key]), l.key);
   for (const [k, v] of Object.entries(RECORDS_TEXT)) assert.ok(en.has(v), `RECORDS_TEXT.${k}: ${v}`);
 });
+
+test('links out: the official result volume of an election, and a candidacy\'s leaflet where a held source links it (I-5)', async () => {
+  const { LINKS_TEXT, literatureFor, volumeFor } = await import('../../site/apps/elections/lib/links-out.js');
+  const { literature: links } = await import('../../site/pkg/registries/src/browser/election-context-facts.mjs');
+  const v = volumeFor(resultVolumes, 'dail-eireann__1997-06-06');
+  assert.match(String(v?.url), /^https:\/\/opac\.oireachtas\.ie\//);
+  assert.equal(volumeFor(resultVolumes, 'dail-eireann__2024-11-29'), null);
+  const rows = [{ name: 'Eoin O Coigligh', personId: '103250' }, { name: 'Frank Aiken', personId: null }];
+  const found = literatureFor(links, 'dail-eireann__1943-06-22', 'LOUTH', rows);
+  assert.equal(found.length, 1);
+  assert.match(String(found[0]?.url), /^https:\/\/irishelectionliterature\.com\//);
+  assert.equal(found[0]?.archive, 'Irish Election Literature');
+  assert.deepEqual(literatureFor(links, 'dail-eireann__1943-06-22', 'Dublin North', rows), []);
+  for (const [k, val] of Object.entries(LINKS_TEXT)) assert.ok(en.has(val), `LINKS_TEXT.${k}: ${val}`);
+});

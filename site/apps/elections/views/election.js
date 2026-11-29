@@ -20,6 +20,8 @@ import { electionStvHtml, wireElectionStv } from './stv-election.js';
 import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
+import { LINKS_TEXT, volumeFor } from '../lib/links-out.js';
+import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
@@ -124,6 +126,8 @@ export async function render(root, route, ctx) {
 
   // el-stv: an STV election's party-to-party transfers and closest last seats, read on demand (views/stv-election.js).
   const stvTransfers = isStv(detail.votingSystem) && !referendum && withVotes > 0;
+  // Benchmark improvement 9: the official result volume, where a held source links it (lib/links-out.js).
+  const volume = volumeFor(resultVolumes, key);
   const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>${r.note ? ` <span class="el-muted">${esc(r.note)}</span>` : ''}</li>`).join('');
 
   // O10: Northern Ireland's council results 1921-67 are under review (lib/limits.js).
@@ -174,6 +178,7 @@ export async function render(root, route, ctx) {
     ${embedOfferSection({ election: electionSlug(key), title: detail.title })}
     <section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
       <p>Each contest page lists the sources of its own figures. For the election as a whole:</p>
+      ${volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}. ${esc(LINKS_TEXT.volumeNote)}</span></p>` : ''}
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
     </section>`;
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.

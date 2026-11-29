@@ -1067,72 +1067,72 @@ export default {
  ],
  "resultVolumes": {
   "dail-eireann__1954-05-18": {
-   "title": "15thDail_May1954_ByeElections14thDail_1951_1954",
+   "title": "General election to the 15th Dáil, May 1954, and the by-elections to the 14th Dáil (1951–1954): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/15thDail_May1954_ByeElections14thDail_1951_1954.pdf"
   },
   "dail-eireann__1957-03-05": {
-   "title": "16thDail_March1957_ByeElections15thDail_1954_1957",
+   "title": "General election to the 16th Dáil, March 1957, and the by-elections to the 15th Dáil (1954–1957): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/16thDail_March1957_ByeElections15thDail_1954_1957.pdf"
   },
   "dail-eireann__1961-10-04": {
-   "title": "17thDail_October1961_ByeElections16th",
+   "title": "General election to the 17th Dáil, October 1961, and the by-elections to the 16th Dáil: results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/17thDail_October1961_ByeElections16th.pdf"
   },
   "dail-eireann__1965-04-07": {
-   "title": "18thDail_April1965_ByeElections17th_1961_1965",
+   "title": "General election to the 18th Dáil, April 1965, and the by-elections to the 17th Dáil (1961–1965): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/18thDail_April1965_ByeElections17th_1961_1965.pdf"
   },
   "dail-eireann__1969-06-18": {
-   "title": "19thDail_June1969_ByeElections18th_1965_1969",
+   "title": "General election to the 19th Dáil, June 1969, and the by-elections to the 18th Dáil (1965–1969): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/19thDail_June1969_ByeElections18th_1965_1969.pdf"
   },
   "dail-eireann__1973-02-28": {
-   "title": "20thDail_February1973_ByeElections19th_1969_1973",
+   "title": "General election to the 20th Dáil, February 1973, and the by-elections to the 19th Dáil (1969–1973): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf"
   },
   "dail-eireann__1977-06-16": {
-   "title": "21stDail_June1977_ByeElections20th_1973_1977",
+   "title": "General election to the 21st Dáil, June 1977, and the by-elections to the 20th Dáil (1973–1977): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/21stDail_June1977_ByeElections20th_1973_1977.pdf"
   },
   "dail-eireann__1981-06-11": {
-   "title": "22ndDail_June1981_ByeElections21st_1977_1981",
+   "title": "General election to the 22nd Dáil, June 1981, and the by-elections to the 21st Dáil (1977–1981): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/22ndDail_June1981_ByeElections21st_1977_1981.pdf"
   },
   "dail-eireann__1982-02-18": {
-   "title": "23rdDail_Feb1982_NoByeElections",
+   "title": "General election to the 23rd Dáil, February 1982: results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/23rdDail_Feb1982_NoByeElections.pdf"
   },
   "dail-eireann__1982-11-24": {
-   "title": "24thDail_Nov1982_ByeElections23rd",
+   "title": "General election to the 24th Dáil, November 1982, and the by-elections to the 23rd Dáil: results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/24thDail_Nov1982_ByeElections23rd.pdf"
   },
   "dail-eireann__1987-02-17": {
-   "title": "25thDail_February1987_ByeElections24th_1982_1987",
+   "title": "General election to the 25th Dáil, February 1987, and the by-elections to the 24th Dáil (1982–1987): results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/25thDail_February1987_ByeElections24th_1982_1987.pdf"
   },
   "dail-eireann__1989-06-15": {
-   "title": "26thDail_June1989",
+   "title": "General election to the 26th Dáil, June 1989: results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/26thDail_June1989.pdf"
   },
   "dail-eireann__1992-11-25": {
-   "title": "27thDail_November1992",
+   "title": "General election to the 27th Dáil, November 1992: results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/27thDail_November1992.pdf"
   },
   "dail-eireann__1997-06-06": {
-   "title": "28thDail_June1997",
+   "title": "General election to the 28th Dáil, June 1997: results and transfer of votes",
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf"
   }
