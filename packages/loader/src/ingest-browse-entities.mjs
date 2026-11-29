@@ -76,7 +76,7 @@ export const LINK_CAP = 50_000;
 /** A detail is cut to stay under this many bytes (D1's row limit is 2 MB). */
 export const MAX_DETAIL_BYTES = 200_000;
 /** The relations of browse_links, in the order a target's links are numbered. */
-export const LINK_RELATIONS = Object.freeze(['elected', 'candidate', 'election', 'constituency', 'body', 'register-entry', 'office-holder', 'source', 'map']);
+export const LINK_RELATIONS = Object.freeze(['elected', 'candidate', 'election', 'constituency', 'body', 'register-entry', 'office-holder', 'source', 'map', 'place']);
 
 const CAPS = Object.freeze({ contests: 300, representatives: 300, sameName: 50, constituencies: 500, sources: 300, maps: 500, placeSameName: 20, parties: 12 });
 
@@ -594,6 +594,7 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
       slug: p.slug, title: p.title, kind: p.kind, aliases: p.aliases, mapSlug: p.map?.slug || null, mapTitle: p.map?.title || null,
       layerId: p.layerId, featureId: p.featureId, center: p.center, sameName,
     };
+    if (p.map) links.add('maps', p.map.slug, 'place', { fromType: 'places', fromSlug: p.slug, fromLabel: p.title, year: null });
     entities.push({
       type: 'places', slug: p.slug, title: p.title, yearFrom: null, yearTo: null,
       card: { slug: p.slug, title: p.title, kind: p.kind, mapSlug: detail.mapSlug, center: p.center },

@@ -252,6 +252,11 @@ test("places: one map's features for each of the catalogue's place series, the p
   });
 });
 
+test("a map's places link to it, every one", () => {
+  assert.deepEqual(linksOf(db, 'maps', 'counties-map'), ['place places:antrim-1', 'place places:antrim-3', 'place places:down-2']);
+  assert.deepEqual(linksOf(db, 'maps', 'townlands-local'), ['place places:ballymore-t9']);
+});
+
 test('register entries and offices link to the persons they name', () => {
   assert.deepEqual(linksOf(db, 'persons', 'alice-able-p1'), ['register-entry register-interests:reg-1 2001', 'office-holder offices:speaker 1996']);
 });

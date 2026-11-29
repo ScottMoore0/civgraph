@@ -21,6 +21,7 @@ export const RELATION_LABELS = Object.freeze(/** @type {Record<string, string>} 
   map: 'Maps',
   constituency: 'Constituencies',
   body: 'Bodies',
+  place: 'Places',
 }));
 
 /**
