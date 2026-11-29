@@ -281,3 +281,18 @@ test('fix 9: the map and the swingometer list only bodies where they mean someth
     { slug: 'belfast-county-borough-council-aldermen', tools: stats({ maxContests: 15, aldermen: true }) }]);
   assert.deepEqual([...(allowed || [])], ['dail-eireann']);
 });
+
+// ------------------------------------------------------------------ 10. sources, strongest first
+
+test('fix 10: a contest lists its sources strongest first: official, book, then results websites', async () => {
+  const { strongestFirst } = await import('../../site/apps/elections/lib/source-words.js');
+  const list = [
+    { url: 'https://electionsireland.org/x', kind: null, checked: 0 },
+    { url: 'https://example.org/wiki', kind: 'web', checked: 1 },
+    { url: 'https://www.oireachtas.ie/book', kind: 'official', checked: 0 },
+    { url: 'book', kind: 'book', checked: 1 },
+    { url: 'ark-unchecked', kind: 'results-compilation', checked: 0 },
+    { url: 'ark-checked', kind: 'results-compilation', checked: 1 },
+  ];
+  assert.deepEqual(strongestFirst(list).map((c) => c.url), ['https://www.oireachtas.ie/book', 'book', 'ark-checked', 'ark-unchecked', 'https://example.org/wiki', 'https://electionsireland.org/x']);
+});

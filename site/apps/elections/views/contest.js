@@ -20,7 +20,7 @@ import { personAppUrl } from '../lib/place-urls.js';
 import { mountContestNav } from './contest-nav.js';
 import { STV_VIEW_TEXT, ntLabelHtml, ntNoteHtml, stvParts, wireStepper } from './stv-contest.js';
 import { ORDER_TEXT, countEvents, countLabel, fill, orderText, quotaFraction, wordText } from '../lib/stv.js';
-import { SOURCE_WORDS, sourceWords, sourcesLead } from '../lib/source-words.js';
+import { SOURCE_WORDS, sourceWords, sourcesLead, strongestFirst } from '../lib/source-words.js';
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
@@ -127,7 +127,8 @@ export async function render(root, route, ctx) {
   // el-stv: what each count did, the stepper, the transfers and the whole count as a flow (views/stv-contest.js).
   const stvp = stv ? stvParts(sheet, route.query, `${electionSlug(detail.key)}-${cslug}-transfers`) : null;
   const quota = stv && sheet.quota && (sheet.kind === 'stages' || sheet.kind === 'single' || sheet.kind === 'order') ? quotaProgress(sheet) : [];
-  const citations = (cites.citations || []).map((c) => ({ ...c, checked: c.checked === 1, check: c.checkNote ?? null }));
+  // Strongest first: an official return before a book, a book before a results website (fix 10).
+  const citations = strongestFirst((cites.citations || []).map((c) => ({ ...c, checked: c.checked === 1, check: c.checkNote ?? null })));
   const quotaData = quota.length ? chartData({
     id: 'quota', caption: CHART_TEXT.quotaProgress, file: `${electionSlug(detail.key)}-${cslug}-quota`,
     columns: [{ label: CHART_TEXT.candidate }, { label: CHART_TEXT.votes, num: true, format: fmtInt }, { label: STV_VIEW_TEXT.quotas, num: true, format: (v) => (v === null || v === undefined ? '' : quotaFraction(Number(v))), csv: (v) => (v === null || v === undefined ? '' : Number(Number(v).toFixed(4))) }],

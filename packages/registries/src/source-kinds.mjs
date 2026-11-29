@@ -29,12 +29,16 @@ export function sourceKindIds(registry) {
 }
 
 /**
- * The browser's slice: kind id -> its label (empty for a kind shown without one).
+ * The browser's slice: kind id -> its label (empty for a kind shown without one), and kind id ->
+ * its strength (1 strongest: the order a contest's sources are listed in).
  * @param {SourceKindsRegistry} registry
- * @returns {{ labels: Record<string, string> }}
+ * @returns {{ labels: Record<string, string>, strength: Record<string, number> }}
  */
 export function browserSourceKinds(registry) {
-  return { labels: Object.fromEntries(registry.kinds.map((kind) => [kind.id, kind.label])) };
+  return {
+    labels: Object.fromEntries(registry.kinds.map((kind) => [kind.id, kind.label])),
+    strength: Object.fromEntries(registry.kinds.map((kind) => [kind.id, kind.strength])),
+  };
 }
 
 /**

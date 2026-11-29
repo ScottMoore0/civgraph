@@ -12,5 +12,7 @@ export interface SourceKindsRegistry {
     meaning: string;
     /** What a contest's Sources panel calls the kind; empty shows no kind. */
     label: string;
+    /** Its place in a contest's sources, strongest first (1 an official return). */
+    strength: number;
   }[];
 }

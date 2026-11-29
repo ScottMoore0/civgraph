@@ -122,4 +122,10 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
     for (const single of ['Mayor of Limerick', 'President of Ireland']) expect(bodies).not.toContain(single);
     expect(bodies.some((b) => /aldermen/.test(b))).toBe(false);
   });
+
+  test('fix 10: a contest lists its strongest source first (a book before a results compilation)', async ({ page }) => {
+    await page.goto('/elections/northern-ireland-forum-for-political-dialogue-1996-05-30/north-antrim/');
+    const first = page.locator('ol.el-cites li').first();
+    await expect(first).toContainText('Northern Ireland: A Political Directory', { timeout: 20000 });
+  });
 });
