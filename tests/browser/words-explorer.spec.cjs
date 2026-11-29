@@ -135,13 +135,27 @@ test.describe('Words in parliament', () => {
     await page.goto(PAGE);
     await expect(page.locator('#empty')).toBeVisible();
     await page.getByRole('button', { name: 'gaeilge (in Irish)' }).click();
-    await expect(page).toHaveURL(/lang=ga/);
-    await expect(page.locator('input[name="lang"][value="ga"]')).toBeChecked();
+    await expect(page).toHaveURL(/speech=ga/);
+    expect(new URL(page.url()).searchParams.get('lang')).toBe(null);
+    await expect(page.locator('input[name="speech"][value="ga"]')).toBeChecked();
     await expect(page.locator('#status')).toContainText('(in Irish)');
     await expect(page.locator('#panels svg path.ln').first()).toBeVisible();
     // The same word in the English counts is a different lookup, not the Irish one.
-    await page.check('input[name="lang"][value="en"]', { force: true });
-    await expect(page).not.toHaveURL(/lang=ga/);
+    await page.check('input[name="speech"][value="en"]', { force: true });
+    await expect(page).not.toHaveURL(/speech=ga/);
+  });
+
+  test('an old ?lang=ga link still opens the Irish counts, at the new address', async ({ page }) => {
+    await routeWords(page);
+    await page.goto(PAGE + '?q=gaeilge&lang=ga');
+    await expect(page.locator('input[name="speech"][value="ga"]')).toBeChecked();
+    await expect(page.locator('#status')).toContainText('(in Irish)');
+    await expect(page).toHaveURL(/[?&]speech=ga/);
+    const url = new URL(page.url());
+    expect(url.searchParams.get('lang')).toBe(null);
+    expect(url.searchParams.get('q')).toBe('gaeilge');
+    // The interface stays English: the old link never switched it.
+    expect(await page.evaluate(() => Boolean(document.querySelector('script[data-i18n-runtime]')))).toBe(false);
   });
 
   test('says why a term is missing, and offers a retry when loading fails', async ({ page }) => {
@@ -226,13 +240,25 @@ test.describe('Words in parliament', () => {
       await expect(page.locator('#parties thead')).toContainText('Sciar na n-úsáidí');
       await expect(page.locator('#parties a[href="/browse/#/parties/fianna-fail"]')).toHaveText('Fianna Fáil');
       await expect(page.locator('#parties a[href="/browse/#/parties/fianna-fail"]')).toHaveAttribute('translate', 'no');
-      // The ?lang= of this page is the counts' language: the Irish interface leaves the counts English.
-      await expect(page.locator('input[name="lang"][value="en"]')).toBeChecked();
-      expect(new URL(page.url()).searchParams.get('lang')).toBe(null);
+      // ?lang= is the interface language only: the Irish interface leaves the counts English.
+      await expect(page.locator('input[name="speech"][value="en"]')).toBeChecked();
+      expect(new URL(page.url()).searchParams.get('speech')).toBe(null);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
     });
   }
+
+  test('with the Irish preview, ?lang=ga is the interface language only, and stays in the address', async ({ page }) => {
+    await routeWords(page);
+    await irishPreview(page);
+    await page.goto(PAGE + '?q=housing&lang=ga');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ga');
+    await expect(page.locator('#panels svg').first()).toBeVisible();
+    await expect(page.locator('input[name="speech"][value="en"]')).toBeChecked();
+    await page.check('input[name="speech"][value="ga"]', { force: true });
+    await expect(page).toHaveURL(/speech=ga/);
+    expect(new URL(page.url()).searchParams.get('lang')).toBe('ga');
+  });
 
   for (const theme of ['light', 'dark']) {
     test(`no serious accessibility failures (${theme})`, async ({ page }) => {

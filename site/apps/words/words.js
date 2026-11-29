@@ -8,11 +8,13 @@
  * labels folded to Civgraph's party records, built by scripts/build/words-parties.mjs).
  *
  * ?data=<origin> points the page at another copy of the bucket, as on the Census Explorer.
+ * ?speech=ga counts Irish-language speech; ?lang= is only the interface language (url-state.js).
  *
  * An ES module (its imports are versioned by the import map in apps/words/index.html).
  */
 import { SITE } from '../../pkg/config/src/config.js';
 import { TOOLTIP } from './state-machines.js';
+import { readSpeech, speechParts } from './url-state.js';
 import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
 
 (function () {
@@ -276,6 +278,10 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
   function defaults() {
     return { q: [], b: BODIES.map(function (b) { return b.code; }), split: 'none', pb: 'dail', lang: 'en', sm: 0, from: null, to: null, t: 0, sort: 'uses', sb: '', cb: 'dail' };
   }
+  /** Whether the interface-language runtime is on this page (then ?lang= is the interface's). */
+  function interfaceRuntime() {
+    return Boolean(/** @type {{ civgraphI18n?: unknown }} */ (window).civgraphI18n || document.querySelector('script[data-i18n-runtime]'));
+  }
   function readUrl() {
     var p = new URLSearchParams(location.search);
     var s = defaults();
@@ -284,7 +290,7 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
     var split = p.get('split'); if (split === 'none' || split === 'body' || split === 'party') s.split = split;
     var pb = p.get('pb'); if (pb !== null && BODY[pb]) s.pb = pb;
     var cb = p.get('cb'); if (cb !== null && BODY[cb]) s.cb = cb; else s.cb = s.pb;
-    if (p.get('lang') === 'ga') s.lang = 'ga';
+    s.lang = readSpeech(p, interfaceRuntime()).speech;
     var sm = Number(p.get('sm')); if ([1, 2, 3, 5].indexOf(sm) >= 0) s.sm = sm;
     var f = Number(p.get('from')); if (f >= 1800 && f <= 2100) s.from = f;
     var t = Number(p.get('to')); if (t >= 1800 && t <= 2100) s.to = t;
@@ -299,13 +305,14 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
   function urlFor(s) {
     /** @type {string[]} */
     var parts = [];
-    var keep = new URLSearchParams(location.search).get('data');
+    var now = new URLSearchParams(location.search);
+    var keep = now.get('data');
     if (s.q.length) parts.push('q=' + enc(s.q.join(',')));
     if (s.b.length !== BODIES.length) parts.push('b=' + s.b.join(','));
     if (s.split !== 'none') parts.push('split=' + s.split);
     if (s.split === 'party' && s.pb !== 'dail') parts.push('pb=' + s.pb);
     if (s.cb !== 'dail') parts.push('cb=' + s.cb);
-    if (s.lang !== 'en') parts.push('lang=' + s.lang);
+    Array.prototype.push.apply(parts, speechParts(s.lang, now, interfaceRuntime()));
     if (s.sm) parts.push('sm=' + s.sm);
     if (s.from) parts.push('from=' + s.from);
     if (s.to) parts.push('to=' + s.to);
@@ -883,7 +890,7 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
     $('pb').addEventListener('change', /** @this {HTMLSelectElement} */ function () { S.pb = this.value; S.cb = this.value; changed(); });
     $('cmpBody').addEventListener('change', /** @this {HTMLSelectElement} */ function () { S.cb = this.value; writeUrl(false); renderParties(); });
     $('sm').addEventListener('change', /** @this {HTMLSelectElement} */ function () { S.sm = Number(this.value); changed(); });
-    document.querySelectorAll('input[name="lang"]').forEach(function (r) {
+    document.querySelectorAll('input[name="speech"]').forEach(function (r) {
       r.addEventListener('change', /** @this {HTMLInputElement} */ function () { if (this.checked) { S.lang = this.value; run(false); } });
     });
     /** @type {Array<'from' | 'to'>} */ (['from', 'to']).forEach(function (id) {
@@ -914,7 +921,7 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
     BODIES.forEach(function (b) { $('b-' + b.code).checked = S.b.indexOf(b.code) >= 0; });
     $('split').value = S.split; $('pb').value = S.pb; $('pbField').hidden = S.split !== 'party';
     $('cmpBody').value = S.cb; $('sm').value = String(S.sm);
-    /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('input[name="lang"]')).forEach(function (r) { r.checked = r.value === S.lang; });
+    /** @type {NodeListOf<HTMLInputElement>} */ (document.querySelectorAll('input[name="speech"]')).forEach(function (r) { r.checked = r.value === S.lang; });
     var yr = META ? years() : [1803, 2026];
     $('from').value = String(S.from || ''); $('to').value = String(S.to || '');
     $('from').placeholder = String(yr[0]); $('to').placeholder = String(yr[1]);
@@ -1067,10 +1074,9 @@ import { siteNumber, yearSpan } from '../../pkg/core/src/format.js';
       });
     window.addEventListener('popstate', function () { S = readUrl(); run(false); }, { signal: pageLifetime.signal });
     // The interface language changed (the language runtime, preview only). The charts' SVG is
-    // drawn in it, so they are drawn again. The runtime also writes the interface language in
-    // the address as ?lang=, which on this page is the counts' language: the page's own address
-    // is put back, and the interface language stays chosen in the browser.
-    document.addEventListener('civgraph:langchange', function () { writeUrl(false); if (META) render(); }, { signal: pageLifetime.signal });
+    // drawn in it, so they are drawn again. The runtime writes the interface language in the
+    // address as ?lang=, which the page keeps (its counts' language is ?speech=).
+    document.addEventListener('civgraph:langchange', function () { if (META) render(); }, { signal: pageLifetime.signal });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
