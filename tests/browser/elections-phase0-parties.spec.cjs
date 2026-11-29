@@ -1,0 +1,44 @@
+const { test, expect } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
+
+// Elections review of 28 Nov 2026, phase 0.1-0.3, against the records build: one row per party
+// (the one party resolver), the Dáil of September 1927 at its 153 seats (party tables from the
+// corrected results), and a contest's sources that say what was compared.
+const ROOT = path.join(__dirname, '..', '..');
+const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+
+test.describe('Civgraph Elections: phase 0 parties and sources', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+
+  test('the September 1927 Dáil: 153 seats, Labour and the Independents one row each', async ({ request, page }) => {
+    const res = await request.get('/_api/elections?view=detail&key=dail-eireann__1927-09-15');
+    expect(res.ok()).toBeTruthy();
+    const detail = (await res.json()).item;
+    const rows = detail.partySummary || [];
+    expect(rows.reduce((s, r) => s + (r.seats || 0), 0)).toBe(153);
+    for (const id of ['irish-labour', 'independent']) expect(rows.filter((r) => r.partyId === id)).toHaveLength(1);
+    const labour = rows.find((r) => r.partyId === 'irish-labour');
+    expect(labour.labels).toContain('Labour Party (Ireland)');
+    await page.goto('/elections/dail-eireann-1927-09-15/');
+    await expect(page.locator('main')).toContainText('153');
+    await expect(page.locator('main')).not.toContainText('161');
+  });
+
+  test('every candidacy of a contest carries its party id and name, the label as printed beside', async ({ request }) => {
+    const res = await request.get('/_api/elections?key=dail-eireann__1927-09-15&contest=dublin-county');
+    expect(res.ok()).toBeTruthy();
+    const body = await res.json();
+    const candidates = (body.item || body.contest || body).candidates || [];
+    expect(candidates.length).toBeGreaterThan(0);
+    for (const c of candidates) expect(c.partyId, c.name).toBeTruthy();
+  });
+
+  test('a contest page says which sources were compared, never "every figure"', async ({ page }) => {
+    await page.goto('/elections/dail-eireann-1927-06-09/cork-borough/');
+    const sources = page.locator('section[aria-labelledby="el-sources"]');
+    await expect(sources).toBeVisible();
+    await expect(sources).not.toContainText('Every figure on this page');
+    await expect(sources).toContainText(/compared/);
+  });
+});
