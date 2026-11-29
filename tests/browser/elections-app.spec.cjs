@@ -674,3 +674,28 @@ test.describe('Civgraph Elections: places, people and parties', () => {
     await shot(page, '21-person');
   });
 });
+
+// The place lookup and the open data page (owner decisions O-B and O-A, 29 Nov 2026). The test
+// server has no public bucket bound, so the lookup says it is not available and the data page that
+// the downloads are not published; the pages, the form and the address are what is checked here
+// (the answers themselves: tests/unit/place-lookup.test.mjs and api-v1-contracts.test.mjs).
+test.describe('Civgraph Elections: place lookup and open data', () => {
+  test('the lookup keeps only a postcode sector in the address, and asks no other host', async ({ page }) => {
+    const others = thirdParty(page);
+    await page.goto('/elections/lookup/');
+    await expect(page.locator('h1')).toHaveText('Look up a place');
+    await expect(page.locator('.cg-tabs__bar a[data-tab="lookup"]')).toHaveAttribute('aria-current', 'page');
+    await page.fill('#el-lookup-q', 'BT9 5AB');
+    await page.press('#el-lookup-q', 'Enter');
+    await expect(page).toHaveURL(/\/elections\/lookup\/\?q=BT9\+5$/);
+    await expect(page.locator('#el-lookup-q')).toHaveValue('BT9 5');
+    expect(others()).toEqual([]);
+  });
+
+  test('the data page names the licence or says the downloads are not out, and lists the API', async ({ page }) => {
+    await page.goto('/elections/data/');
+    await expect(page.locator('h1')).toHaveText('Data and API');
+    await expect(page.locator('section[aria-labelledby="el-data-api"] a[href="/api/v1/elections?view=open-data"]')).toBeVisible({ timeout: 30000 });
+    await expect(page.locator('main')).toContainText(/Creative Commons Attribution 4\.0|The downloads are not published yet\./);
+  });
+});

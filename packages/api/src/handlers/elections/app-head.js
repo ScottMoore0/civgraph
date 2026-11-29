@@ -113,14 +113,15 @@ export async function serveElectionsShell(context) {
 export async function lookupPage(context, url, bound) {
   const bucket = blobStore(context.env, 'MAPS_BUCKET');
   const asked = url.searchParams.has('q') || url.searchParams.has('place');
-  if (!bound || !bucket) return { body: lookupHtml(null, { unavailable: asked }), place: null };
+  const query = lookupQuery(url.searchParams.get('q') || '');
+  if (!bound || !bucket) return { body: lookupHtml(null, { unavailable: asked, query }), place: null };
   try {
     const answer = asked ? await lookupAnswer(fromD1(bound), bucket, { q: url.searchParams.get('q'), place: url.searchParams.get('place') }) : null;
-    if (asked && !answer) return { body: lookupHtml(null, { unavailable: true }), place: null };
+    if (asked && !answer) return { body: lookupHtml(null, { unavailable: true, query }), place: null };
     return { body: lookupHtml(answer), place: answer?.place?.name || null };
   } catch (error) {
     reportError(context.env, 'elections-lookup-page', error);
-    return { body: lookupHtml(null, { unavailable: true }), place: null };
+    return { body: lookupHtml(null, { unavailable: true, query }), place: null };
   }
 }
 

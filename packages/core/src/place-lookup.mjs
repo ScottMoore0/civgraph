@@ -243,11 +243,12 @@ const pctText = (share) => (share >= 0.995 ? '100%' : share < 0.01 ? '<1%' : `${
 /**
  * The lookup's page body: the form, then the choice of places, or the place's contests by body.
  * @param {LookupAnswer | null} answer  null: nothing asked yet
- * @param {{ base?: string, unavailable?: boolean }} [opts]  base: the app's path prefix (/elections)
+ * @param {{ base?: string, unavailable?: boolean, query?: string }} [opts]  base: the app's path prefix
+ *   (/elections); query: what was asked, for the form when there is no answer
  * @returns {string}
  */
-export function lookupHtml(answer, { base = '/elections', unavailable = false } = {}) {
-  const q = answer?.query || '';
+export function lookupHtml(answer, { base = '/elections', unavailable = false, query = '' } = {}) {
+  const q = answer?.query || query;
   const form = html`<form class="el-lookup-form" method="get" action="${base}/lookup/" role="search">
     <label for="el-lookup-q">${LOOKUP_TEXT.label}</label>
     <input id="el-lookup-q" name="q" type="search" value="${q}" autocomplete="off" spellcheck="false" maxlength="80" required>

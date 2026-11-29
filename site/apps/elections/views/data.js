@@ -85,7 +85,9 @@ export async function render(root, route, ctx) {
   try {
     index = await openDataIndex();
   } catch (err) {
-    if (/** @type {{ status?: number }} */ (err)?.status !== 404) throw err;
+    // Not uploaded (404) or no bucket bound (503): the page says the downloads are not out.
+    const status = /** @type {{ status?: number }} */ (err)?.status;
+    if (status !== 404 && status !== 503) throw err;
   }
   if (ctx.stale()) return DATA_PAGE.title;
   if (!index) {

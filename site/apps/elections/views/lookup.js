@@ -20,12 +20,14 @@ export async function render(root, route, ctx) {
     try {
       answer = /** @type {import('../../../pkg/core/src/place-lookup.mjs').LookupAnswer} */ (/** @type {unknown} */ (await placeLookup({ q: lookupQuery(q), place })));
     } catch (err) {
-      if (/** @type {{ status?: number }} */ (err)?.status !== 404) throw err;
+      // No lookup files on the bucket (404) or no bucket bound (503): the page says so.
+      const status = /** @type {{ status?: number }} */ (err)?.status;
+      if (status !== 404 && status !== 503) throw err;
       unavailable = true;
     }
     if (ctx.stale()) return LOOKUP_TEXT.title;
   }
-  root.innerHTML = lookupHtml(answer, { unavailable });
+  root.innerHTML = lookupHtml(answer, { unavailable, query: lookupQuery(q) });
   const form = root.querySelector('form.el-lookup-form');
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
