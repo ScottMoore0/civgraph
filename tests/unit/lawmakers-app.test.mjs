@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawmakers/config.js';
 import {
-  chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, searchAsks, searchPath, searchQuery, speechIdOf,
+  chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf,
 } from '../../site/apps/lawmakers/route.js';
 import { divisionOutcome, findTerms, memberSummary, paging, highlightTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
 import {
@@ -41,6 +41,16 @@ test('routes: home, chamber, search and speech, from either base; anything else 
   assert.equal(parseRoute('/lawmakers/seanad/speeches/2020-01-21/x').view, 'missing');
   assert.equal(parseRoute('/lawmakers/westminster/').view, 'missing');
   assert.equal(speechIdOf('seanad', '2020-1-1', 'spk_1'), null);
+  assert.deepEqual(parseRoute('/lawmakers/dail/speeches/1919-04-10/spk_22a'), { view: 'speech', chamber: 'dail', id: 'dail/1919-04-10/spk_22a' });
+  assert.equal(speechIdOf('dail', '1919-04-10', 'spk_22ab'), null);
+});
+
+test('robots: a speech search is never indexed or followed; the other pages carry no robots tag', () => {
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/speeches', '?q=neutrality')), 'noindex, nofollow');
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/speeches')), 'noindex, nofollow');
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/speeches/2020-01-21/spk_4')), '');
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/')), '');
+  assert.equal(robotsFor(parseRoute('/lawmakers/')), '');
 });
 
 test('search state: parse and serialise round-trip, defaults left out', () => {

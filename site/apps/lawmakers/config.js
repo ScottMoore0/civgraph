@@ -72,10 +72,10 @@ export const LEGISLATURES = Object.freeze([
   {
     id: 'dail', name: 'Dáil Éireann', theName: 'Dáil Éireann', short: 'Dáil', jurisdiction: 'Ireland', years: '1919–2026', scope: '',
     lede: 'The lower house of the Oireachtas, from the First Dáil of January 1919.',
-    words: 'dail', votes: 'dail', speeches: null, personsBody: 'Dáil Éireann', electionsBody: 'dail-eireann',
+    words: 'dail', votes: 'dail', speeches: 'dail', personsBody: 'Dáil Éireann', electionsBody: 'dail-eireann',
     textLicence: 'oireachtas',
     holdings: [
-      { what: 'Official Report of debates, full text', span: '1919–2026', rights: 'oireachtas', note: '8,886 sitting days in 26,415 Oireachtas debate transcripts (both houses), mirrored on data.civgraph.net. Speech search comes next, after the Seanad pilot.' },
+      { what: 'Official Report of debates, searchable', span: '1919–2026', rights: 'oireachtas', href: '/lawmakers/dail/speeches', note: '4,511,098 speeches on 8,886 sitting days, searchable by word, speaker, party and year. The 26,415 Oireachtas debate transcripts (both houses) are mirrored on data.civgraph.net.' },
       { what: 'Word and phrase counts', span: '1919–2026', rights: 'oireachtas', note: '565.6 million spoken words, by year, party and speaker.', href: '/apps/words/?b=dail' },
       { what: 'Divisions (votes)', span: '1922–2026', rights: 'oireachtas', note: '10,021 divisions with how each member voted.' },
       { what: 'Members', span: '1918–2026', rights: 'oireachtas', note: 'Every member Civgraph’s register of people holds, with their elections.' },
@@ -87,7 +87,7 @@ export const LEGISLATURES = Object.freeze([
     words: 'seanad', votes: 'seanad', speeches: 'seanad', personsBody: 'Seanad Éireann', electionsBody: 'seanad-eireann',
     textLicence: 'oireachtas',
     holdings: [
-      { what: 'Official Report of debates, searchable', span: '1922–2026', rights: 'oireachtas', href: '/lawmakers/seanad/speeches', note: '958,034 speeches on 5,185 sitting days, searchable by word, speaker, party and year (the speech search pilot).' },
+      { what: 'Official Report of debates, searchable', span: '1922–2026', rights: 'oireachtas', href: '/lawmakers/seanad/speeches', note: '958,034 speeches on 5,185 sitting days, searchable by word, speaker, party and year.' },
       { what: 'Word and phrase counts', span: '1922–2026', rights: 'oireachtas', note: '183.8 million spoken words, by year, party and speaker.', href: '/apps/words/?b=seanad' },
       { what: 'Divisions (votes)', span: '1923–2026', rights: 'oireachtas', note: '4,893 divisions with how each senator voted.' },
       { what: 'Members', span: '1922–2026', rights: 'oireachtas', note: 'Senators in Civgraph’s register of people. 308 Seanad-only speakers are known only by their Oireachtas member code so far.' },
@@ -125,14 +125,14 @@ export const LEGISLATURES = Object.freeze([
   {
     id: 'commons', name: 'House of Commons', theName: 'the House of Commons', short: 'Commons', jurisdiction: 'United Kingdom', years: '1801–2026', scope: 'Members for Irish seats to 1922 and Northern Ireland seats since',
     lede: 'The House of Commons at Westminster, for the members it held for Irish seats from the Union of 1801 and for Northern Ireland seats since 1922.',
-    words: 'commons', votes: 'commons', speeches: null, personsBody: 'House of Commons of the United Kingdom', electionsBody: 'house-of-commons-of-the-united-kingdom',
+    words: 'commons', votes: 'commons', speeches: 'commons', personsBody: 'House of Commons of the United Kingdom', electionsBody: 'house-of-commons-of-the-united-kingdom',
     textLicence: 'opl',
     holdings: [
+      { what: 'Hansard speeches, searchable', span: '1803–2026', rights: 'opl', href: '/lawmakers/commons/speeches', note: '216,217 speeches by members for Irish and Northern Ireland seats on 17,496 sitting days, searchable by word, speaker, party and year.' },
       { what: 'Word and phrase counts', span: '1803–2026', rights: 'opl', note: '46.2 million words spoken by Irish and Northern Ireland members. Before 1919 a lower bound: 167 Hansard volumes are missing and only speeches clearly by an Irish member are counted.', href: '/apps/words/?b=commons' },
       { what: 'Divisions (votes)', span: '1811–2026', rights: 'opl', note: '30,181 divisions, with the votes of the members for Irish and Northern Ireland seats.' },
       { what: 'Members', span: '1801–2026', rights: 'opl', note: 'Members for Irish and Northern Ireland seats in Civgraph’s register of people.' },
     ],
-    gaps: ['Speech search over Hansard (Open Parliament Licence) follows the Dáil.'],
   },
   {
     id: 'lords', name: 'House of Lords', theName: 'the House of Lords', short: 'Lords', jurisdiction: 'United Kingdom', years: '1999–2026', scope: '36 peers linked to Northern Ireland',

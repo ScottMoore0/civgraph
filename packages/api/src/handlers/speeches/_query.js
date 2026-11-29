@@ -50,9 +50,10 @@ export const creditFor = (body) => (body === 'commons' ? CREDITS.parliament : CR
 /**
  * page and maxPage: rows per page; countCap: the total is counted up to this; sectionRows: the most
  * speeches a debate section answers; rankWindow: relevance ranks the most recent matches, this many
- * (queries/speeches.js byRelevance); offsets stop at countCap.
+ * (queries/speeches.js byRelevance); offsets stop at countCap; queryChars and terms cap what one search may ask of the
+ * index (the characters read from q, and the words and phrases kept from them, exclusions included).
  */
-export const LIMITS = Object.freeze({ page: 20, maxPage: 50, countCap: 10000, sectionRows: 400, queryChars: 300, rankWindow: 20000 });
+export const LIMITS = Object.freeze({ page: 20, maxPage: 50, countCap: 10000, sectionRows: 400, queryChars: 300, terms: 12, rankWindow: 20000 });
 
 /** @typedef {'relevance' | 'newest' | 'oldest'} SpeechSort */
 /**
@@ -131,10 +132,12 @@ export function buildMatch({ q, speaker, party, lang }) {
   const negatives = [];
   const re = /(-)?"([^"]+)"|(-)?(\S+)/g;
   let m;
+  let kept = 0;
   while ((m = re.exec(q || '')) !== null) {
     const neg = Boolean(m[1] || m[3]);
     const term = cleanTerm(m[2] ?? m[4] ?? '');
     if (!term) continue;
+    if (m[4] !== 'OR' && ++kept > LIMITS.terms) break;
     // OR between two words is the FTS operator, kept as it is.
     if (!neg && m[4] === 'OR') { if (parts.length && parts[parts.length - 1] !== 'OR') parts.push('OR'); continue; }
     // a bare word written with a trailing * (of three letters or more) matches as a prefix
@@ -163,12 +166,13 @@ export function buildMatch({ q, speaker, party, lang }) {
 
 /**
  * A speech id as the database holds it (seanad/2020-01-21/spk_4, or …#ga for its Irish half), or
- * null when the text is not one.
+ * null when the text is not one. A letter after the number (dail/1919-04-10/spk_22a) is an id the build gave a speech
+ * the source left without one (build-speeches-db.py, fill_missing_ids).
  * @param {unknown} id
  */
 export function speechId(id) {
   const s = String(id ?? '');
-  return /^(seanad|dail|commons)\/\d{4}-\d{2}-\d{2}\/spk_\d{1,6}(#ga)?$/.test(s) ? s : null;
+  return /^(seanad|dail|commons)\/\d{4}-\d{2}-\d{2}\/spk_\d{1,6}[a-z]?(#ga)?$/.test(s) ? s : null;
 }
 
 /**
@@ -198,6 +202,6 @@ export const personUrl = (personId) => {
 
 /** The speech's address in the Lawmakers app. @param {string} id */
 export function speechPath(id) {
-  const m = /^([a-z]+)\/(\d{4}-\d{2}-\d{2})\/(spk_\d+)(#ga)?$/.exec(id);
+  const m = /^([a-z]+)\/(\d{4}-\d{2}-\d{2})\/(spk_\d+[a-z]?)(#ga)?$/.exec(id);
   return m ? `/lawmakers/${m[1]}/speeches/${m[2]}/${m[3]}${m[4] ? '-ga' : ''}` : null;
 }
