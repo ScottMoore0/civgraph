@@ -1,6 +1,6 @@
 /**
  * Words in parliament: the counts' language in the address (pure; tested in
- * tests/unit/words-url-state.test.mjs).
+ * words-url-state.test.mjs).
  *
  * The page counts English and Irish speech apart. Its own parameter for that is ?speech=ga.
  * ?lang= is the site's interface language (site/assets/i18n/i18n.js) and means nothing else

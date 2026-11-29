@@ -1,9 +1,9 @@
 /**
  * On a phone a record page's long sections start folded, the key section open (owner, 29 Nov
  * 2026): FOLD_ON_PHONES (packages/ui/src/templates/components/record.js), run here against a
- * stand-in page. The browser spec (tests/browser/browse-record-pages.spec.cjs) runs it in a real one.
+ * stand-in page. The browser spec (browse-record-pages.spec.cjs) runs it in a real one.
  *
- *   node --test tests/unit/record-fold.test.mjs
+ *   node --test record-fold.test.mjs
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -2,7 +2,7 @@
  * Payers' and donors' postal addresses are taken out of register-of-interests entries (owner,
  * 29 Nov 2026), the rest of each entry kept: packages/core/src/register-addresses.mjs.
  *
- *   node --test tests/unit/register-addresses.test.mjs
+ *   node --test register-addresses.test.mjs
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';

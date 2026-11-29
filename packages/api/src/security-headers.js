@@ -6,7 +6,7 @@
  * pages, /proni, /qub, /libraries, /id, /404 and the API) went without them: no HSTS, no
  * framing rule and no CSP (launch-readiness audit, 29 Nov 2026). Permissions-Policy joined both
  * the same day. The values are the `/*`
- * block's; tests/unit/security-headers.test.mjs holds the two equal.
+ * block's; security-headers.test.mjs holds the two equal.
  */
 
 /** @type {Readonly<Record<string, string>>} */

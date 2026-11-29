@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 169340,
+ "idHighWater": 169457,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9943,7 +9943,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169280
+    169397
    ]
   },
   {
@@ -12342,7 +12342,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169326
+    169443
    ]
   },
   {
@@ -25227,7 +25227,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169328
+    169445
    ]
   },
   {
@@ -43164,7 +43164,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169329
+    169446
    ]
   },
   {
@@ -60492,7 +60492,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169296
+    169413
    ]
   },
   {
@@ -62440,10 +62440,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169235,
-    169254,
-    169299,
-    169300
+    169352,
+    169371,
+    169416,
+    169417
    ]
   },
   {
@@ -62755,10 +62755,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169264,
-    169265,
-    169282,
-    169334
+    169381,
+    169382,
+    169399,
+    169451
    ]
   },
   {
@@ -63456,10 +63456,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169241,
-    169242,
-    169308,
-    169309
+    169358,
+    169359,
+    169425,
+    169426
    ]
   },
   {
@@ -63496,10 +63496,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169243,
-    169259,
-    169271,
-    169310
+    169360,
+    169376,
+    169388,
+    169427
    ]
   },
   {
@@ -63973,8 +63973,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169248,
-    169327
+    169365,
+    169444
    ]
   },
   {
@@ -64135,11 +64135,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169249,
-    169266,
-    169336,
-    169337,
-    169338
+    169366,
+    169383,
+    169453,
+    169454,
+    169455
    ]
   },
   {
@@ -64933,10 +64933,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169226,
-    169233,
-    169291,
-    169292
+    169343,
+    169350,
+    169408,
+    169409
    ]
   },
   {
@@ -65853,12 +65853,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169263,
-    169281,
-    169330,
-    169331,
-    169332,
-    169333
+    169380,
+    169398,
+    169447,
+    169448,
+    169449,
+    169450
    ]
   },
   {
@@ -70287,9 +70287,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169227,
-    169228,
-    169256
+    169344,
+    169345,
+    169373
    ]
   },
   {
@@ -70327,11 +70327,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169238,
-    169257,
-    169258,
-    169270,
-    169305
+    169355,
+    169374,
+    169375,
+    169387,
+    169422
    ]
   },
   {
@@ -70368,10 +70368,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169224,
-    169229,
-    169317,
-    169318
+    169341,
+    169346,
+    169434,
+    169435
    ]
   },
   {
@@ -72525,11 +72525,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169225,
-    169283,
-    169284,
-    169285,
-    169339
+    169342,
+    169400,
+    169401,
+    169402,
+    169456
    ]
   },
   {
@@ -75726,12 +75726,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169230,
-    169260,
-    169276,
-    169277,
-    169319,
-    169320
+    169347,
+    169377,
+    169393,
+    169394,
+    169436,
+    169437
    ]
   },
   {
@@ -75769,11 +75769,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169231,
-    169246,
-    169261,
-    169321,
-    169322
+    169348,
+    169363,
+    169378,
+    169438,
+    169439
    ]
   },
   {
@@ -75813,13 +75813,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169247,
-    169262,
-    169278,
-    169279,
-    169323,
-    169324,
-    169325
+    169364,
+    169379,
+    169395,
+    169396,
+    169440,
+    169441,
+    169442
    ]
   },
   {
@@ -83750,12 +83750,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169234,
-    169251,
-    169252,
-    169253,
-    169294,
-    169295
+    169351,
+    169368,
+    169369,
+    169370,
+    169411,
+    169412
    ]
   },
   {
@@ -83921,11 +83921,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169236,
-    169237,
-    169255,
-    169303,
-    169304
+    169353,
+    169354,
+    169372,
+    169420,
+    169421
    ]
   },
   {
@@ -83961,9 +83961,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169239,
-    169306,
-    169307
+    169356,
+    169423,
+    169424
    ]
   },
   {
@@ -84002,12 +84002,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169244,
-    169245,
-    169273,
-    169274,
-    169275,
-    169316
+    169361,
+    169362,
+    169390,
+    169391,
+    169392,
+    169433
    ]
   },
   {
@@ -121597,10 +121597,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169287,
-    169288,
-    169289,
-    169290
+    169404,
+    169405,
+    169406,
+    169407
    ]
   },
   {
@@ -121635,8 +121635,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169268,
-    169293
+    169385,
+    169410
    ]
   },
   {
@@ -126929,10 +126929,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169312,
-    169313,
-    169314,
-    169315
+    169429,
+    169430,
+    169431,
+    169432
    ]
   },
   {
@@ -147261,7 +147261,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    169250
+    169367
    ]
   },
   {
@@ -167280,7 +167280,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169298
+    169415
    ]
   },
   {
@@ -170855,7 +170855,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169297
+    169414
    ]
   },
   {
@@ -207644,8 +207644,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169301,
-    169302
+    169418,
+    169419
    ]
   },
   {
@@ -207679,7 +207679,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169311
+    169428
    ]
   },
   {
@@ -270345,7 +270345,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169335
+    169452
    ]
   },
   {
@@ -328467,7 +328467,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    169267
+    169384
    ]
   },
   {
@@ -363305,7 +363305,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    169232
+    169349
    ]
   },
   {
@@ -511784,7 +511784,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    169240
+    169357
    ]
   },
   {
@@ -513137,7 +513137,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169286
+    169403
    ]
   },
   {
@@ -515300,7 +515300,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    169269
+    169386
    ]
   },
   {
@@ -563457,7 +563457,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    169272
+    169389
    ]
   },
   {
@@ -578055,7 +578055,7 @@
     "henry kenny"
    ],
    "mergedFrom": [
-    169340
+    169457
    ]
   },
   {

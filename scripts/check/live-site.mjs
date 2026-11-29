@@ -14,7 +14,7 @@
  *
  *   node scripts/check/live-site.mjs [--delay 400] [--links 600] [--json tmp/live-site.json]
  *
- * Exit 1 when a check fails. The pure parts are tested in tests/unit/live-site.test.mjs.
+ * Exit 1 when a check fails. The pure parts are tested in live-site.test.mjs.
  */
 import { writeFileSync } from 'node:fs';
 import { SITE } from '@civgraph/config/config.js';

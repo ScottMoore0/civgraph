@@ -2,7 +2,7 @@
  * System accounts are not publishers (owner, 29 Nov 2026): packages/core/src/publisher-accounts.mjs,
  * read against the two publisher registries.
  *
- *   node --test tests/unit/publisher-accounts.test.mjs
+ *   node --test publisher-accounts.test.mjs
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
