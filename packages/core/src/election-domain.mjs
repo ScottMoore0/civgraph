@@ -2,6 +2,7 @@ import statuses from '../../registries/src/browser/statuses.mjs';
 import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
 import { isUnopposedCandidate, isWinnersOnlyRecord, WINNERS_ONLY } from './unopposed.mjs';
 import { contestStages, electionOrder } from './stv-stages.mjs';
+import { seatsWonBy, seatsWonByAll } from './election-seat-sums.mjs';
 
 export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, isWinnersOnlyRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE, WINNERS_ONLY } from './unopposed.mjs';
 
@@ -371,6 +372,17 @@ export function statusKind(status) {
  */
 export function candidateDisplayName(row = {}, fallback = '') {
   return fixText(row['candidateName'] || row['name'] || [row['Firstname'], row['Surname']].filter(Boolean).join(' ') || fallback);
+}
+
+/**
+ * True for the 1996 Forum's regional top-up pool: its list votes are the constituency votes
+ * summed, so a party table counts its seats only.
+ * @param {{ forum?: unknown } | null | undefined} result
+ * @returns {boolean}
+ */
+export function isRegionalListPool(result) {
+  const forum = /** @type {{ totals?: { is_regional_listing?: unknown } } | null | undefined} */ (result?.forum);
+  return forum?.totals?.is_regional_listing === true;
 }
 
 /**
@@ -1088,10 +1100,11 @@ function completeElectedCandidateSet(candidates = [], seatsTotal = null) {
   const seats = parseNumber(seatsTotal);
   if (!seats || seats <= 0 || !Array.isArray(candidates) || !candidates.length) return candidates;
   const explicit = candidates.filter((candidate) => candidate.elected);
-  if (explicit.length >= seats) return candidates;
+  const explicitSeats = seatsWonByAll(explicit);
+  if (explicitSeats >= seats) return candidates;
 
   const explicitIds = new Set(explicit.map((candidate) => candidate.id || `${candidate.name}|${candidate.party}`));
-  const needed = seats - explicit.length;
+  const needed = seats - explicitSeats;
   const inferred = candidates
     .filter((candidate) => {
       const id = candidate.id || `${candidate.name}|${candidate.party}`;
@@ -1587,7 +1600,8 @@ export function summarizeResult(raw, fallbackConstituency) {
   const electedByParty = countBy(elected, (candidate) => candidate.party || NO_LABEL);
   const topElectedParty = topCount(electedByParty);
   const winnerParty = topElectedParty?.key || leading?.party || null;
-  const winnerName = elected.length === 1 ? /** @type {{ name: string }} */ (elected[0]).name : elected.length ? `${elected.length} elected` : leading?.name || null;
+  const electedSeats = seatsWonByAll(elected);
+  const winnerName = electedSeats === 1 ? /** @type {{ name: string }} */ (elected[0]).name : electedSeats ? `${electedSeats} elected` : leading?.name || null;
   const leadingPct = leading && totalVotes ? round((numberOrZero(leading.firstPrefs) / totalVotes) * 100, 2) : null;
   const quota = parseNumber(info['Quota'] ?? raw?.meta?.['quota'] ?? raw?.['quota']);
   const countNumbers = unique(candidates.flatMap((candidate) => (candidate.counts || []).map((count) => count.count))).sort((a, b) => a - b);
@@ -1603,7 +1617,7 @@ export function summarizeResult(raw, fallbackConstituency) {
     turnoutPct,
     majority,
     majorityPct,
-    seatsWon: elected.length || topElectedParty?.count || null,
+    seatsWon: electedSeats || topElectedParty?.count || null,
     seatsTotal: seatsTotal || null,
     quota: quota || null,
     electorate: electorate || null,
@@ -1651,7 +1665,7 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
   const candidates = /** @type {Array<{ elected?: unknown, firstPrefs?: unknown } | null | undefined>} */ (Array.isArray(result?.candidates) ? result.candidates : []);
   if (!candidates.length) return 'contested';
   if (isWinnersOnlyRecord(result)) return 'contested';
-  const elected = candidates.filter((candidate) => candidate?.elected).length;
+  const elected = seatsWonByAll(candidates);
   const seatsTotal = parseNumber(result?.seatsTotal) || parseNumber(result?.seatsWon);
   const hasAnyVotes = candidates.some((candidate) => /** @type {number} */ (parseNumber(candidate?.firstPrefs)) > 1);
   if (seatsTotal && elected >= seatsTotal && candidates.length <= seatsTotal && !hasAnyVotes) return 'uncontested';
@@ -1668,9 +1682,10 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
  * counts, so a table can say "as printed" where they differ from the party's name.
  *
  * Seats are the candidates the results mark elected, and nobody else: a contest whose sources
- * name fewer winners than seats is short, never topped up with the best-placed losers (Elections
- * review of 28 Nov 2026: the 1996 Forum read 110 seats for the 68 members its files name). So the
- * seats of the rows always add up to the elected candidacies.
+ * name fewer winners than seats is short, never topped up with the best-placed losers. So the
+ * seats of the rows always add up to the elected candidacies. A party list (the 1996 Forum)
+ * counts the members it returned (seatsWonBy). The Forum's regional top-up pool adds its seats
+ * but not its votes or lists: its votes are the constituency votes again.
  * @param {ContestResult[]} [results]
  * @returns {PartySummaryRow[]}
  */
@@ -1689,9 +1704,10 @@ export function buildPartySummary(results = []) {
     return row;
   };
   for (const result of results) {
+    const regionalPool = isRegionalListPool(result);
     for (const candidate of result.candidates || []) {
-      if (candidate.elected) rowOf(candidate).seats += 1;
-      if (candidate.autoReturnedCeannComhairle) continue;
+      if (candidate.elected) rowOf(candidate).seats += seatsWonBy(candidate);
+      if (candidate.autoReturnedCeannComhairle || regionalPool) continue;
       const row = rowOf(candidate);
       row.stood += 1;
       // An unopposed return counts as a seat (above) and a candidate, never as votes.

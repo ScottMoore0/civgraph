@@ -2,7 +2,7 @@
 // (election-domain buildPartySummary): seats are the candidates marked elected, grouped by party id.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seatSumIssues } from '@civgraph/core/election-seat-sums.mjs';
+import { seatSumIssues, seatsWonBy } from '@civgraph/core/election-seat-sums.mjs';
 import { buildPartySummary } from '@civgraph/core/election-domain.mjs';
 
 const cand = (/** @type {string} */ party, /** @type {string} */ partyId, /** @type {boolean} */ elected, votes = 100) => ({ name: `${party} ${votes}`, party, partyId, partyName: partyId === 'irish-labour' ? 'Irish Labour' : party, elected, firstPrefs: votes });
@@ -44,9 +44,28 @@ test('the gate catches a party listed twice, by id or by name', () => {
 });
 
 test('a contest naming fewer winners than seats is reported short, not failed; missing ids are counted', () => {
-  const forum = seatSumIssues({ key: 'f', partySummary: [{ party: 'X', partyId: 'x', seats: 3 }],
+  const short = seatSumIssues({ key: 'f', partySummary: [{ party: 'X', partyId: 'x', seats: 3 }],
     contests: [{ name: 'A', seats: 5, candidates: [{ elected: true, partyId: 'x' }, { elected: true, partyId: 'x' }, { elected: true }] }] });
-  assert.equal(forum.ok, true);
-  assert.deepEqual(forum.short, [{ name: 'A', seats: 5, elected: 3 }]);
-  assert.equal(forum.missingPartyIds, 1);
+  assert.equal(short.ok, true);
+  assert.deepEqual(short.short, [{ name: 'A', seats: 5, elected: 3 }]);
+  assert.equal(short.missingPartyIds, 1);
+});
+
+test('a party list (1996 Forum) counts the members it returned; the regional pool adds seats, not votes', () => {
+  assert.equal(seatsWonBy({ elected: true, seats: 2 }), 2);
+  assert.equal(seatsWonBy({ elected: true }), 1);
+  assert.equal(seatsWonBy({ elected: false, seats: 2 }), 0);
+  const list = (/** @type {string} */ party, /** @type {number} */ seats, /** @type {number} */ votes) => ({ name: `${party} list`, party, partyId: party.toLowerCase(), partyName: party, elected: seats > 0, seats, firstPrefs: votes });
+  const results = /** @type {any[]} */ ([
+    { constituency: 'Belfast East', seatsTotal: 5, candidates: [list('DUP', 2, 11270), list('UUP', 2, 8608), list('Alliance', 1, 7130), list('PUP', 0, 3802)] },
+    { constituency: 'Northern Ireland', seatsTotal: 2, forum: { totals: { is_regional_listing: true } }, candidates: [list('DUP', 1, 11270), list('UUP', 1, 8608), list('Alliance', 0, 7130), list('PUP', 0, 3802)] },
+  ]);
+  const rows = buildPartySummary(results);
+  const dup = rows.find((r) => r.partyId === 'dup');
+  assert.deepEqual([dup?.seats, dup?.votes, dup?.stood], [3, 11270, 1]);
+  assert.equal(rows.reduce((s, r) => s + r.seats, 0), 7);
+  const report = seatSumIssues({ key: 'forum', partySummary: rows,
+    contests: results.map((r) => ({ name: r.constituency, seats: r.seatsTotal, candidates: r.candidates })) });
+  assert.equal(report.ok, true);
+  assert.deepEqual([report.seats, report.elected, report.partySeats, report.short.length], [7, 7, 7, 0]);
 });

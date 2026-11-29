@@ -9,6 +9,7 @@ import {
   partyColour,
   summarizeResult
 } from './election-domain.mjs';
+import { seatsWonBy } from './election-seat-sums.mjs';
 
 /**
  * An election as the map app holds it: a manifest entry, a loaded bundle, or the stand-in the
@@ -241,7 +242,7 @@ export function buildLocalPartySummary(results = []) {
       const row = /** @type {LocalPartyRow} */ (byParty.get(key)); // set above
       row.stood += 1;
       row.firstPrefs += Number(candidate.firstPrefs ?? candidate.votes ?? 0) || 0;
-      if (candidate.elected) row.seats += 1;
+      row.seats += seatsWonBy(candidate);
     }
     for (const row of byParty.values()) {
       row.share = validPoll ? row.firstPrefs / validPoll * 100 : null;
@@ -283,7 +284,7 @@ export function buildCouncilSummary(results = []) {
     for (const candidate of result.candidates || []) {
       const party = candidate.party || NO_LABEL;
       row.partyVotes.set(party, (row.partyVotes.get(party) || 0) + (Number(candidate.firstPrefs ?? candidate.votes ?? 0) || 0));
-      if (candidate.elected) row.partySeats.set(party, (row.partySeats.get(party) || 0) + 1);
+      if (candidate.elected) row.partySeats.set(party, (row.partySeats.get(party) || 0) + seatsWonBy(candidate));
     }
   }
   return [...councils.values()].map((row) => {
