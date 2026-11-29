@@ -104,6 +104,8 @@
               "kind": { "enum": ["founded", "split", "renamed", "dissolved", "note"] },
               "date": { "$ref": "#/$defs/date" }, "precision": { "$ref": "#/$defs/precision" },
               "text": { "type": "string", "minLength": 1 }, "basis": { "type": "string" }, "note": { "type": "string" },
+              "name": { "type": "string", "minLength": 2, "description": "A renamed event: the name the party took (the id stays)." },
+              "formerName": { "type": "string", "minLength": 2, "description": "A renamed event: the name the party had before." },
               "related": { "type": "array", "items": { "type": "object", "required": ["party", "relation"], "additionalProperties": false, "properties": { "party": { "$ref": "#/$defs/id" }, "relation": { "type": "string", "minLength": 1 } } } },
               "citations": { "type": "array", "items": { "type": "object" } }
             }

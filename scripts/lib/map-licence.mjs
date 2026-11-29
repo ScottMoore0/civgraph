@@ -15,9 +15,32 @@
  *
  * The Licence page's sections are the source ledger's rights values (build-licence-page.mjs
  * RIGHTS), with ids "rights-<value in lower case>".
+ *
+ * A map that records no licence takes one from its providers' standing licences, or its source
+ * map's (scripts/lib/provider-licences.mjs, data/database/provider-licences.json; owner decision
+ * D1, 29 Nov 2026) when the caller passes a resolver: `licenceBasis` says which ('own', 'derived'
+ * or 'standing'), and a standing licence links to its row of the Licence page's table
+ * ("standing-<entry id>").
  */
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { licenceRights } from '@civgraph/core/licence-rights.mjs';
 import { RIGHTS } from '../build/build-licence-page.mjs';
+import { licenceResolver } from './provider-licences.mjs';
+
+/** The table of standing licences by provider (owner decision D1, 29 Nov 2026). */
+export const STANDING_LICENCES = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'database', 'provider-licences.json');
+
+/**
+ * The standing-licence resolver for a catalogue's maps, over the table on disk.
+ * @param {import('./provider-licences.mjs').LicensableMap[]} maps  every map of data/database/maps.json
+ * @param {string} [file]
+ */
+export function catalogueLicenceResolver(maps, file = STANDING_LICENCES) {
+  const table = JSON.parse(readFileSync(file, 'utf8'));
+  return licenceResolver(table, new Map(maps.map((m) => [String(m.id), m])));
+}
 
 // Which licence a text names is the core package's (also read by the map image export).
 export { licenceRights };
@@ -78,19 +101,27 @@ export function licenceDisplay(raw, url) {
  * @typedef {{
  *   licence?: unknown, license?: unknown, licenceUrl?: unknown, licenseUrl?: unknown,
  *   licenceNote?: unknown, licenseNote?: unknown, attribution?: unknown, sourceCredits?: unknown
- * }} MapRightsFields
+ * } & import('./provider-licences.mjs').LicensableMap} MapRightsFields
  */
 
 /**
  * The licence, attribution and source credits of one catalogue map, each null or empty when the
  * map records none.
  * @param {MapRightsFields} map
- * @returns {{ licence: { name: string, url?: string, page: string } | null, licenceNote: string | null, attribution: string | null, sourceCredits: string[] }}
+ * @param {((map: MapRightsFields) => import('./provider-licences.mjs').LicenceResolution) | null} [resolve]
+ *   the standing-licence resolver (provider-licences.mjs licenceResolver); without it only the
+ *   map's own licence is read
+ * @returns {{ licence: { name: string, url?: string, page: string } | null, licenceBasis: import('./provider-licences.mjs').LicenceBasis | null, licenceNote: string | null, attribution: string | null, sourceCredits: string[] }}
  */
-export function mapRights(map) {
+export function mapRights(map, resolve = null) {
   const credits = Array.isArray(map.sourceCredits) ? map.sourceCredits : [map.sourceCredits];
+  const own = licenceDisplay(map.licence ?? map.license, map.licenceUrl ?? map.licenseUrl);
+  const resolved = !own && resolve ? resolve(map) : null;
+  const inherited = resolved?.licence ? licenceDisplay(resolved.licence) : null;
+  if (inherited && resolved?.licence && resolved.entries.length === 1) inherited.page = `${LICENCE_PAGE}#standing-${resolved.entries[0]}`;
   return {
-    licence: licenceDisplay(map.licence ?? map.license, map.licenceUrl ?? map.licenseUrl),
+    licence: own || inherited,
+    licenceBasis: own ? 'own' : inherited && resolved?.licence ? resolved.basis : null,
     licenceNote: clean(map.licenceNote ?? map.licenseNote) || null,
     attribution: clean(map.attribution) || null,
     sourceCredits: [...new Set(credits.map(clean).filter(Boolean))],

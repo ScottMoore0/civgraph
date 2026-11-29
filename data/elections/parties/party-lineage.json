@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Cited founding, split, rename and succession events for parties, shown on the Browse party profiles (scripts/build-party-profiles.mjs). Facts and citations only. Each event belongs to the party whose profile shows it; `related` links the other parties it involves. An event whose date rests on standard references rather than the cited source says so in `basis`. These are display facts: they relabel no candidacy and merge no party. The research behind the 2026-11-01 entries is a pass through the Irish Republican Digital Archive (archive.org collection irish-republican-digital-archive).",
+  "description": "Cited founding, split, rename and succession events for parties, shown on the Browse party profiles (scripts/build-party-profiles.mjs). Facts and citations only. Each event belongs to the party whose profile shows it; `related` links the other parties it involves. A `renamed` event records the name the party took (`name`) and the one it had (`formerName`): a rename keeps the party's id (README). An event whose date rests on standard references rather than the cited source says so in `basis`. These are display facts: they relabel no candidacy and merge no party. The research behind the 2026-11-01 entries is a pass through the Irish Republican Digital Archive (archive.org collection irish-republican-digital-archive).",
   "sources": {
     "irda": "Irish Republican Digital Archive (archive.org collection irish-republican-digital-archive), research pass 2026-11-01",
     "walker1992": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1918-92 (Royal Irish Academy, 1992)",
@@ -149,6 +149,8 @@
       "party": "workers-party",
       "kind": "renamed",
       "date": "1977-01",
+      "formerName": "Sinn Féin",
+      "name": "Sinn Féin The Workers' Party",
       "precision": "month",
       "text": "Renamed Sinn Féin The Workers' Party at the Ard Fheis in the Mansion House, Dublin, 21-23 January 1977. The registered name changed on 21 February 1977, so Sinn Féin The Workers' Party was on the ballot at the June 1977 Dáil election.",
       "citations": [
@@ -173,6 +175,8 @@
       "party": "workers-party",
       "kind": "renamed",
       "date": "1982-04-25",
+      "formerName": "Sinn Féin The Workers' Party",
+      "name": "Workers' Party",
       "precision": "day",
       "text": "Sinn Féin The Workers' Party changed its name to the Workers' Party on 25 April 1982, North and South. The registered name changed on 30 September 1982, so the May 1982 Dublin West by-election ballot still read Sinn Féin The Workers' Party.",
       "citations": [

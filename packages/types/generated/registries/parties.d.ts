@@ -86,6 +86,10 @@ export interface PartiesRegistry {
       text: string;
       basis?: string;
       note?: string;
+      /** A renamed event: the name the party took (the id stays). */
+      name?: string;
+      /** A renamed event: the name the party had before. */
+      formerName?: string;
       related?: {
         party: Id;
         relation: string;

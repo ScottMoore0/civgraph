@@ -19,7 +19,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SITE } from '@civgraph/config/node';
-import { mapRights } from '../lib/map-licence.mjs';
+import { catalogueLicenceResolver, mapRights } from '../lib/map-licence.mjs';
 
 const CATALOGUE = 'data/database/maps.json';
 const OUT = path.join('tmp', 'records', 'map-licences');
@@ -39,10 +39,12 @@ const text = (value) => (typeof value === 'string' ? value.replace(/\s+/g, ' ').
  * The note for one map file.
  * @param {CatalogueMap} map
  * @param {string} title  the map's name, or the variant's
+ * @param {Parameters<typeof mapRights>[1]} [resolve]  the standing-licence resolver, for a map with
+ *   no licence of its own (scripts/lib/map-licence.mjs catalogueLicenceResolver)
  * @returns {string}
  */
-export function licenceNote(map, title) {
-  const rights = mapRights(map);
+export function licenceNote(map, title, resolve = null) {
+  const rights = mapRights(map, resolve);
   const providers = (Array.isArray(map.provider) ? map.provider : []).map(text).filter(Boolean);
   const page = `${SITE.origin}/browse/maps/${encodeURIComponent(text(map.slug) || map.id)}`;
   const lines = [`${title}`, `Civgraph map: ${page}`, ''];
@@ -69,11 +71,12 @@ export function licenceNote(map, title) {
 export function licenceNotes(maps) {
   /** @type {Map<string, string>} */
   const notes = new Map();
+  const resolve = catalogueLicenceResolver(maps);
   const add = (/** @type {unknown} */ url, /** @type {CatalogueMap} */ map, /** @type {string} */ title) => {
     const href = text(url);
     if (!BUCKET.test(href)) return;
     const key = `${decodeURIComponent(href.replace(BUCKET, '').split(/[?#]/)[0] || '')}.LICENCE.txt`;
-    if (!notes.has(key)) notes.set(key, licenceNote(map, title));
+    if (!notes.has(key)) notes.set(key, licenceNote(map, title, resolve));
   };
   for (const map of maps) {
     if (map.hidden === true) continue;

@@ -29,6 +29,7 @@ import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { electionBody, jurisdictionLabel } from '@civgraph/registries/election-bodies.mjs';
 import path from 'node:path';
 import { loadRecords, otherSubject } from './records.mjs';
+import { catalogueLicenceResolver, mapRights } from '../../lib/map-licence.mjs';
 import { formatDatesInText, formatDisplayDate } from '@civgraph/core/date-format.mjs';
 import { cutNote } from '@civgraph/core/text-cut.mjs';
 import { combinedDerivedFromLines, derivedFromLines, rowCreditGroups } from '@civgraph/core/credits.mjs';
@@ -230,7 +231,13 @@ const statusOf = (/** @type {MapRecord} */ m) => (m.placeholder ? 'placeholder'
   : m.origin === 'data' && !(m.csv && drawable.has(m.geography)) ? 'placeholder'
     : m.incomplete ? 'incomplete' : 'ready');
 const providers = (/** @type {MapRecord} */ m) => (Array.isArray(m.provider) ? m.provider : m.provider ? [m.provider] : []).map(String);
-const licenceOf = (/** @type {MapRecord} */ m) => m.licence || m.license || '';
+// A map with no licence of its own takes its source map's, or its providers' standing licence
+// (data/database/provider-licences.json; owner decision D1, 29 Nov 2026), by its usual name.
+const resolveLicence = catalogueLicenceResolver(read('data/database/maps.json').maps || []);
+const licenceOf = (/** @type {MapRecord} */ m) => m.licence || m.license
+  || (m.origin === 'maps' ? mapRights(/** @type {import('../../lib/map-licence.mjs').MapRightsFields} */ (m), resolveLicence).licence?.name || '' : '')
+  // A census statistic records its licence with its source (data-entries.json source.licence).
+  || (m.origin === 'data' ? String(/** @type {{ source?: { licence?: { short?: unknown } } }} */ (m).source?.licence?.short || '') : '');
 
 // A part is named by what sets it apart from its parent: "NI LiDAR 1 m — Ballycastle (2010)" -> "Ballycastle (2010)".
 /**

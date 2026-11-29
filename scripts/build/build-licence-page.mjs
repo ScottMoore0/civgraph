@@ -9,7 +9,12 @@
  *   ...generated...
  *   <!-- /licence:sources -->
  *
- * which this fills from data/database/source-ledger.json: one block per rights value (the
+ * which this fills from data/database/source-ledger.json, and a second region,
+ *
+ *   <!-- licence:standing --> ... <!-- /licence:standing -->
+ *
+ * the standing licences by publisher (data/database/provider-licences.json; owner decision D1),
+ * which a map with no licence of its own takes. The ledger region: one block per rights value (the
  * ledger's OPEN_RIGHTS enum), in the order of RIGHTS below, each naming the licence, what it
  * lets a reader do, how to credit it, and the ledger's sources under it. The ledger lists only
  * sources whose content Civgraph may make public, so everything it names may be listed here.
@@ -28,6 +33,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 export const LEDGER = path.join(ROOT, 'data', 'database', 'source-ledger.json');
 export const PAGE = path.join(ROOT, 'site', 'pages', 'licence.html');
 export const REGION = /(<!-- licence:sources -->)[\s\S]*?(<!-- \/licence:sources -->)/;
+/** The standing licences by publisher (data/database/provider-licences.json; owner decision D1, 29 Nov 2026). */
+export const STANDING = path.join(ROOT, 'data', 'database', 'provider-licences.json');
+export const STANDING_REGION = /(<!-- licence:standing -->)[\s\S]*?(<!-- \/licence:standing -->)/;
 
 /**
  * Wording for each rights value, in page order. `credit` is the attribution line a reuser
@@ -133,24 +141,64 @@ export function renderSources(ledger) {
   return lines.join('\n');
 }
 
+/** The usual name of a licence folded, so "OGL-3.0" and "Open Government Licence v3.0" agree. @param {string} name */
+function licenceKind(name) {
+  const f = name.toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[\s-]+/g, ' ').trim();
+  if (/^(ogl|open government licence)( v?3(\.0)?)?$/.test(f)) return 'ogl';
+  if (/^(cc by sa|creative commons attribution sharealike)( 4(\.0)?)?$/.test(f)) return 'cc by sa';
+  if (/^(cc by|creative commons attribution)( 4(\.0)?)?$/.test(f)) return 'cc by';
+  return f;
+}
+
 /**
- * The page with its region replaced.
+ * The standing licences region's inner HTML: one row per table entry, with the publishers it
+ * covers, its licence, what it applies to and the publisher's own licence statement it was checked
+ * against. Each row's id is "standing-<entry id>", where a Browse map page's licence link points.
+ * @param {import('../lib/provider-licences.mjs').StandingTable} table
+ */
+export function renderStanding(table) {
+  const rows = (table.providers || []).map((entry) => {
+    const terms = Object.entries(RIGHTS).find(([key, w]) => [key, w.title].some((n) => licenceKind(n) === licenceKind(entry.licence)))?.[1].url;
+    const licence = terms ? `<a href="${esc(terms)}" rel="noopener noreferrer" target="_blank">${esc(entry.licence)}</a>` : esc(entry.licence);
+    const cites = (entry.citations || []).map((c) => (c.url ? `<a href="${esc(c.url)}" rel="noopener noreferrer" target="_blank">${esc(c.label)}</a>` : esc(c.label))).join('; ');
+    return `<tr id="standing-${esc(entry.id)}"><th scope="row">${esc(entry.names.join(', '))}</th><td>${licence}</td><td>${esc(entry.appliesTo || '')}</td><td>${cites}${entry.checked ? ` (checked ${esc(entry.checked)})` : ''}</td></tr>`;
+  });
+  return [
+    '<h3 id="standing-licences">Standing licences by publisher</h3>',
+    `<p>A map that records no licence of its own is under its publisher's standing licence below, where the map comes from that publisher's open data; a later edition of a map is under the licence of the map it was made from. A map whose sources are under different licences names none until it is reviewed. As of ${esc(table.asOf || '')}.</p>`,
+    '<div class="table-scroll" tabindex="0" role="region" aria-labelledby="standing-licences"><table>',
+    '<thead><tr><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Applies to</th><th scope="col">The publisher\'s licence statement</th></tr></thead>',
+    `<tbody>${rows.join('')}</tbody>`,
+    '</table></div>',
+  ].join('\n');
+}
+
+/**
+ * The page with its regions replaced.
  * @param {string} page
  * @param {Parameters<typeof renderSources>[0]} ledger
+ * @param {Parameters<typeof renderStanding>[0] | null} [standing]  the standing licences, for the
+ *   <!-- licence:standing --> region (left as it is without them)
  */
-export function stamp(page, ledger) {
+export function stamp(page, ledger, standing = null) {
   if (!REGION.test(page)) throw new Error('site/pages/licence.html has no <!-- licence:sources --> ... <!-- /licence:sources --> region');
   const eol = page.includes('\r\n') ? '\r\n' : '\n';
-  return page.replace(REGION, (/** @type {string} */ _, /** @type {string} */ open, /** @type {string} */ close) => `${open}\n${renderSources(ledger)}\n${close}`.replace(/\n/g, eol));
+  let out = page.replace(REGION, (/** @type {string} */ _, /** @type {string} */ open, /** @type {string} */ close) => `${open}\n${renderSources(ledger)}\n${close}`.replace(/\n/g, eol));
+  if (standing) {
+    if (!STANDING_REGION.test(out)) throw new Error('site/pages/licence.html has no <!-- licence:standing --> ... <!-- /licence:standing --> region');
+    out = out.replace(STANDING_REGION, (/** @type {string} */ _, /** @type {string} */ open, /** @type {string} */ close) => `${open}\n${renderStanding(standing)}\n${close}`.replace(/\n/g, eol));
+  }
+  return out;
 }
 
 function main() {
   const check = process.argv.includes('--check');
   if (!existsSync(PAGE)) { console.error('FAIL: site/pages/licence.html does not exist'); process.exit(1); }
   const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
+  const standing = JSON.parse(readFileSync(STANDING, 'utf8'));
   const before = readFileSync(PAGE, 'utf8');
   let after;
-  try { after = stamp(before, ledger); } catch (error) { console.error(`FAIL: ${/** @type {Error} */ (error).message}`); process.exit(1); }
+  try { after = stamp(before, ledger, standing); } catch (error) { console.error(`FAIL: ${/** @type {Error} */ (error).message}`); process.exit(1); }
   if (check) {
     if (after !== before) {
       console.error('FAIL: site/pages/licence.html does not match the source ledger; run npm run build:licence-page');

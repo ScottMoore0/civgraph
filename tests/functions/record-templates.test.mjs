@@ -720,6 +720,7 @@ const PROFILE = {
     { date: '1970-01-11', kind: 'split', text: 'Sinn Féin split at its Ard Fheis of January 1970.', related: [{ slug: 'workers-party', title: 'Workers Party', relation: 'split into' }], citations: [{ title: 'Irish Press, 12 January 1970', url: 'https://example.org/ip-1970' }] },
     { date: '1950', kind: 'note', text: 'In 1950 a candidate stood for Sinn Féin as a Republican.', citations: [{ title: 'A note’s source, p. 1' }] },
     { date: '1908-02-21', kind: 'first-contest', text: '1908 North Leitrim by-election', electionKey: 'house-of-commons-of-the-united-kingdom__1908-02-21' },
+    { date: '1982-04-25', kind: 'renamed', text: 'An account of the rename.', formerName: 'Sinn Féin & Co', name: "Workers' Party", citations: [{ title: 'CAIN chronology 1982' }] },
   ],
   relations: [{ relation: 'successor', slug: 'workers-party', title: 'Workers Party', label: 'split into' }],
   officers: [
@@ -749,7 +750,10 @@ test('party profile: founded, ideology, history, leaders merged, lineage, bodies
   assert.ok(!history.includes('>Note<'), 'no Note column or label');
   assert.ok(history.includes('<td data-label="Event">Split</td><td data-label="Election or party"><a href="/browse/parties/workers-party">Workers Party</a></td><td data-label="Source"><sup class="cg-ref">'));
   assert.ok(!body.includes('A note’s source'), 'a left-out note is not cited');
-  assert.equal((history.match(/<tr>/g) || []).length - 1, 3, 'founded, first contest, split');
+  assert.equal((history.match(/<tr>/g) || []).length - 1, 4, 'founded, first contest, split, rename');
+  // A rename keeps the id: its fact is the names it records, escaped, with its reference.
+  assert.ok(history.includes('<td data-label="Event">Renamed</td><td data-label="Election or party">Sinn Féin &amp; Co → Workers&#39; Party</td><td data-label="Source"><sup class="cg-ref">'), 'rename names');
+  assert.ok(!body.includes('An account of the rename'));
   assert.ok(body.includes('<a href="/browse/elections/house-of-commons-of-the-united-kingdom-1908-02-21">1908 North Leitrim by-election</a>'));
   // The timeline is facts: the event's label, never the build's sentence.
   assert.ok(body.includes('<td data-label="Event">First contest on record</td>'));

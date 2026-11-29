@@ -70,7 +70,7 @@ const NOTABLE_LIMIT = 15;
 /**
  * A cited event of party-lineage.json.
  * @typedef {{ party: string, kind?: string, date?: string, precision?: string, basis?: unknown, text?: string, note?: string,
- *   related?: RelatedParty[], citations?: unknown[] }} LineageEvent
+ *   name?: string, formerName?: string, related?: RelatedParty[], citations?: unknown[] }} LineageEvent
  */
 /** @typedef {{ events?: LineageEvent[], sources?: { irda?: string } }} LineageFile */
 /** @typedef {{ date: string, precision?: string }} WdDate */
@@ -100,7 +100,9 @@ const NOTABLE_LIMIT = 15;
 /**
  * A dated item of a party's timeline.
  * @typedef {{ date?: string | undefined, precision?: string | undefined, kind?: string | undefined, text?: string | undefined, source?: string, basis?: unknown, note?: string | undefined, related?: RelatedParty[] | undefined,
- *   persons?: unknown[], citations?: unknown[] | undefined, electionKey?: string | undefined }} TimelineItem
+ *   persons?: unknown[], citations?: unknown[] | undefined, electionKey?: string | undefined,
+ *   name?: string | undefined, formerName?: string | undefined }} TimelineItem
+ * (name and formerName: a rename's new and old names, the party keeping its id.)
  */
 /** @typedef {{ relation?: string, slug?: string, title?: string, label?: string, qid?: string, source?: string }} Relation */
 
@@ -391,7 +393,8 @@ function main() {
         Object.assign(/** @type {TimelineItem} */ (timeline[0]), { text: event.text, related: event.related, note: event.note });
         continue;
       }
-      timeline.push({ date: event.date, precision: event.precision, kind: event.kind, text: event.text, basis: event.basis, note: event.note, related: event.related, source: 'lineage', citations: event.citations });
+      timeline.push(compact({ date: event.date, precision: event.precision, kind: event.kind, text: event.text, basis: event.basis, note: event.note, related: event.related,
+        name: event.name, formerName: event.formerName, source: 'lineage', citations: event.citations }));
     }
     if (dissolved) timeline.push({ date: dissolved.date, precision: dissolved.precision, kind: 'dissolved', text: 'Dissolved.', source: dissolved.source, citations: dissolved.citations });
     // Cited events from the facts model (party-events.json). One the timeline already holds
@@ -401,6 +404,8 @@ function main() {
       const same = timeline.find((t) => t.kind === event.type && t.date && (String(t.date).startsWith(event.date) || event.date.startsWith(String(t.date))));
       if (same) {
         same.citations = uniqueCitations([.../** @type {{ title?: string, url?: string }[]} */ (same.citations || []), ...citations]);
+        // A rename's names, where only this event records them.
+        if (event.name && !same.name) Object.assign(same, compact({ name: event.name, formerName: event.formerName }));
         continue;
       }
       timeline.push(compact({
@@ -408,6 +413,7 @@ function main() {
         text: event.note ? `${EVENT_TEXT[event.type] || 'Event.'} ${event.note}` : (EVENT_TEXT[event.type] || 'Event.'),
         related: (event.relatedParties || []).map((r) => ({ party: r.partyId, relation: r.relation })),
         persons: (event.persons || []).map((p) => ({ ...personRef(p.personId), role: p.role })),
+        name: event.name, formerName: event.formerName,
         source: 'party-events', citations
       }));
     }

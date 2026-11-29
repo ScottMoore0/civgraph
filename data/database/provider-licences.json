@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-11-29",
+  "about": "Standing licences by provider (owner decision D1, 29 Nov 2026). The licence a provider publishes its open data under, applied at build time to a map in data/database/maps.json that records no licence of its own (scripts/lib/provider-licences.mjs). A map's own licence always wins; a map that is a derived edition (cloneOf) takes its source map's licence; a map whose providers or credited sources resolve to different licences, or include a provider not listed here, gets none and is listed for the owner. `sourceHosts`: the entry applies only when the map's references or downloads link to one of these hosts (or a subdomain), because the licence covers what the body publishes as open data there, not everything it makes. Each public body's licence was checked against its own published licence statement, cited in `citations`; Browse map pages, the catalogue and the Licence page read this file.",
+  "providers": [
+    {
+      "id": "tailte-eireann",
+      "names": ["Tailte Éireann"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie", "data-osi.opendata.arcgis.com", "opendata.arcgis.com", "hub.arcgis.com"],
+      "appliesTo": "Tailte Éireann (Ordnance Survey Ireland) open data",
+      "citations": [
+        { "label": "Tailte Éireann, Open Data", "url": "https://tailte.ie/services/open-data/", "says": "Data released by Tailte Éireann is free to use with Tailte Éireann attributed as the content creator; a standard Creative Commons licence applies." },
+        { "label": "Tailte Éireann, Surveying Open Data Portal, dataset licence statement (e.g. Constituency Boundaries Ungeneralised 2023)", "url": "https://data-osi.opendata.arcgis.com/datasets/osi::constituency-boundaries-ungeneralised-national-electoral-boundaries-2023/about", "says": "Tailte Éireann content published as open data is licensed under CC BY 4.0." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "osni",
+      "names": ["OSNI", "Land & Property Services (OSNI)", "Land & Property Services"],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk", "spatialni.gov.uk", "osni-spatialni.opendata.arcgis.com", "osni-spatialni.hub.arcgis.com", "www.data.gov.uk"],
+      "appliesTo": "OSNI Open Data published by Land & Property Services on OpenDataNI (other OSNI mapping is licensed separately)",
+      "citations": [
+        { "label": "nidirect, Open data", "url": "https://www.nidirect.gov.uk/articles/open-data", "says": "All data published on the OpenDataNI portal falls under the Open Government Licence." },
+        { "label": "OpenDataNI, Terms and conditions", "url": "https://www.opendatani.gov.uk/terms-and-conditions", "says": "Each dataset's licence is stated in its record; the Open Government Licence applies unless noted otherwise." },
+        { "label": "OpenDataNI dataset records of the OSNI datasets these maps cite (licence field: UK Open Government Licence)", "url": "https://www.opendatani.gov.uk/", "says": "66 of the 68 cited OSNI dataset records name the UK Open Government Licence; two (Largescale Boundaries: Wards 1993, Local Government Districts 1993) say 'License not specified'." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "daera",
+      "names": ["DAERA", "NIEA"],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk", "opendata-daerani.hub.arcgis.com"],
+      "appliesTo": "Department of Agriculture, Environment and Rural Affairs (with the Northern Ireland Environment Agency) open data on OpenDataNI",
+      "citations": [
+        { "label": "DAERA, Crown copyright", "url": "https://www.daera-ni.gov.uk/crown-copyright", "says": "Information on the site may be re-used under the Open Government Licence v3; OSNI mapping is exempt." },
+        { "label": "nidirect, Open data", "url": "https://www.nidirect.gov.uk/articles/open-data", "says": "All data published on the OpenDataNI portal falls under the Open Government Licence." },
+        { "label": "OpenDataNI dataset records of the DAERA and NIEA datasets these maps cite", "url": "https://www.opendatani.gov.uk/", "says": "40 of the 42 cited records name the UK Open Government Licence; two are no longer on the portal." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "opendatani",
+      "names": [
+        "Department for Infrastructure - Roads",
+        "Department for Infrastructure - Walking and Cycling Branch",
+        "Department for the Economy - Minerals and Petroleum Branch",
+        "Department for Communities - Historic Environment Division",
+        "Department of Health (NI)",
+        "GSNI",
+        "NI Water",
+        "Police Service of Northern Ireland",
+        "Translink",
+        "Ulster Wildlife"
+      ],
+      "licence": "Open Government Licence v3.0",
+      "sourceHosts": ["opendatani.gov.uk"],
+      "appliesTo": "Other Northern Ireland open data published on OpenDataNI",
+      "citations": [
+        { "label": "nidirect, Open data", "url": "https://www.nidirect.gov.uk/articles/open-data", "says": "All data published on the OpenDataNI portal falls under the Open Government Licence." },
+        { "label": "OpenDataNI, Terms and conditions", "url": "https://www.opendatani.gov.uk/terms-and-conditions", "says": "Each dataset's licence is stated in its record; the Open Government Licence applies unless noted otherwise." },
+        { "label": "OpenDataNI dataset records of the datasets these maps cite", "url": "https://www.opendatani.gov.uk/", "says": "59 of the 60 cited records name the UK Open Government Licence; one (GSNI mineral resources) is no longer on the portal." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "dublin-councils",
+      "names": ["Dublin City Council", "Dún Laoghaire-Rathdown County Council", "Fingal County Council", "South Dublin County Council"],
+      "licence": "CC BY 4.0",
+      "sourceHosts": ["data.gov.ie"],
+      "appliesTo": "The Dublin councils' open data on data.gov.ie",
+      "citations": [
+        { "label": "data.gov.ie, Open Data Licence", "url": "https://data.gov.ie/pages/opendatalicence", "says": "Data and metadata linked to data.gov.ie carry the Creative Commons Attribution licence at a minimum; a public body may choose CC0 instead." },
+        { "label": "data.gov.ie, Dún Laoghaire-Rathdown County Council datasets", "url": "https://data.gov.ie/organization/dun-laoghaire-rathdown-county-council", "says": "113 of 113 datasets CC BY 4.0." },
+        { "label": "data.gov.ie, Dublin City Council datasets", "url": "https://data.gov.ie/organization/dublin-city-council", "says": "158 of 159 datasets CC BY 4.0; the other (SCATS Detector Volume data, Feb to April 2018, not used here) is 'Other (Open)'." },
+        { "label": "data.gov.ie, Fingal County Council datasets", "url": "https://data.gov.ie/organization/fingal-county-council", "says": "417 of 420 datasets CC BY 4.0; three CC0 (none used here)." },
+        { "label": "data.gov.ie, South Dublin County Council datasets", "url": "https://data.gov.ie/organization/south-dublin-county-council", "says": "233 of 238 datasets CC BY 4.0; five CC0 (none used here)." }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "paddy-matthews",
+      "names": ["Paddy Matthews"],
+      "licence": "CC BY 4.0",
+      "appliesTo": "Maps drawn by Paddy Matthews",
+      "citations": [
+        { "label": "The owner's statement of the licence, 29 November 2026 (decision D1)" }
+      ],
+      "checked": "2026-11-29"
+    },
+    {
+      "id": "scott-moore",
+      "names": ["Scott Moore"],
+      "licence": "CC BY-SA 4.0",
+      "appliesTo": "Maps made by Scott Moore",
+      "citations": [
+        { "label": "The owner's statement of the licence, 29 November 2026 (decision D1)" }
+      ],
+      "checked": "2026-11-29"
+    }
+  ]
+}

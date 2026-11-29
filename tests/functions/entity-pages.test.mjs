@@ -16,6 +16,7 @@ import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { browsePageHandler } from '../../functions/_browse-page.js';
+import { ENTITY_SLUG_ALIASES, resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
 import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mjs';
@@ -287,6 +288,23 @@ test('a missing slug is a 404; a slug in capitals finds its record', async () =>
     assert.ok((await res.text()).includes('id="browseHero"'), `${type}: the Browse shell says not found`);
   }
   assert.equal((await get('bodies', 'DAIL-EIREANN')).status, 200);
+});
+
+test('a retired entity slug answers 301 to the page it became, with or without server-rendered pages', async () => {
+  for (const env of [ON, OFF]) {
+    for (const slug of ['opendatani', 'OpenDataNI', 'opendatani/']) {
+      const res = await get('publishers', `${slug}?x=1`, env);
+      assert.equal(res.status, 301, slug);
+      assert.equal(res.headers.get('Location'), 'https://civgraph.net/browse/publishers/open-data-ni?x=1');
+    }
+  }
+  // The same slug under another type is not an alias.
+  assert.equal((await get('places', 'opendatani')).status, 404);
+  assert.equal(resolveEntitySlugAlias('publishers', 'open-data-ni'), 'open-data-ni');
+  for (const [type, from, to] of ENTITY_SLUG_ALIASES) {
+    assert.equal(resolveEntitySlugAlias(type, from), to);
+    assert.notEqual(from, to);
+  }
 });
 
 test('a database without browse_entities, or with it empty, serves the generic head, never a 404', async () => {

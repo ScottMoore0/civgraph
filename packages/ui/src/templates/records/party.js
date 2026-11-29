@@ -204,6 +204,8 @@ export function partyBody(record, { canonical, links } = {}) {
         e.date ? dateText(e.date) : '',
         fact.label,
         join([
+          // A rename's names: the party keeps its id, so they are names, not links.
+          ...(fact.name ? [fact.name.from ? `${fact.name.from} → ${fact.name.to}` : fact.name.to] : []),
           ...(fact.election ? [link(recordPagePath('elections', slugify(fact.election.key)), fact.election.title)] : []),
           ...fact.related.map((r) => (r.slug ? link(recordPagePath('parties', r.slug), r.title) : r.title)),
         ], ' · '),

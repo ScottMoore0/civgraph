@@ -3682,6 +3682,7 @@ function renderPartyHistoryPanel(item, profile) {
           <time datetime="${escapeAttr(event.date || '')}">${escapeHtml(formatDate(event.date))}</time>
           <div>
             <p>${escapeHtml(fact.label)}${fact.election ? `: ${electionRecordLink(fact.election.key, fact.election.title)}` : ''}${citationLinks(event.citations)}</p>
+            ${fact.name ? `<p class="browse-party-timeline__related">${escapeHtml(fact.name.from ? `${fact.name.from} → ${fact.name.to}` : fact.name.to)}</p>` : ''}
             ${fact.related.length ? `<p class="browse-party-timeline__related">${fact.related.map((row) => partyRecordLink(row.slug, row.title)).join(' · ')}</p>` : ''}
           </div>
         </li>`).join('')}
