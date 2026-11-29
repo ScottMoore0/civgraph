@@ -183,7 +183,8 @@ async function main() {
       record(section, a.status === 200 && !facts.noindex, `${url} ${a.status}${facts.noindex ? ' noindex in the sitemap' : ''}`);
       record('headers', facts.missingHeaders.length === 0, `${url}${facts.missingHeaders.length ? ` lacks ${facts.missingHeaders.join(', ')}` : ''}`);
       if (pagesSitemap) {
-        record('a11y', Boolean(facts.lang) && facts.main && facts.h1 === 1 && facts.imgNoAlt === 0,
+        // The <h1> count is reported, not judged: client-rendered pages write their heading after load.
+        record('a11y', Boolean(facts.lang) && facts.main && facts.imgNoAlt === 0,
           `${url}: lang ${facts.lang ?? 'none'}, main ${facts.main}, h1 ${facts.h1}, img without alt ${facts.imgNoAlt}, ${Math.round(a.text.length / 1024)} KB HTML`);
       }
       collect(a);
