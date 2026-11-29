@@ -107,7 +107,7 @@ test('fix 3: the failure panel says the site was updated after a deploy, and off
 // ------------------------------------------------------------------ 2. "On the map"
 
 test('fix 2: an election layer id in the map\'s form or the accent-folded one names the election', async () => {
-  const { electionLayerId, isElectionLayerId } = await import('../../packages/map/src/election/layer-id.mjs');
+  const { electionLayerId, isElectionLayerId } = await import('@civgraph/map/election/layer-id.mjs');
   const dail = { body: 'Dáil Éireann', date: '2024-11-29' };
   assert.equal(electionLayerId(dail), 'election-dil-ireann-2024-11-29', 'the map writes what it always wrote');
   assert.ok(isElectionLayerId(dail, 'election-dil-ireann-2024-11-29'));

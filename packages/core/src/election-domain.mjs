@@ -356,7 +356,8 @@ export function partyColour(value, fallback = NEUTRAL_PARTY_COLOUR) {
  * @returns {string}
  */
 export function partyColourForId(partyId) {
-  return (partyId && PARTY_COLOURS_BY_ID.get(String(partyId))) || '';
+  if (partyId === null || partyId === undefined || partyId === '') return '';
+  return PARTY_COLOURS_BY_ID.get(String(partyId)) || '';
 }
 
 /**

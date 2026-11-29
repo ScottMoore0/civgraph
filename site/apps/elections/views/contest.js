@@ -224,7 +224,7 @@ export function outcome(r, order = true, sheet = null) {
   // The count whose column passes the votes on, as its header says (O4, fix 7); an order-only
   // sheet has no such column and keeps the count the source gives.
   const shownAt = sheet?.kind === 'stages' ? exclusionShownAt(r.excludedAt, sheet.stages) : r.excludedAt;
-  if (r.excludedAt) return `<span data-outcome="excluded">${esc(order ? fill(text.excludedBadge, { count: shownAt, total }) : 'Excluded')}</span>`;
+  if (r.excludedAt) return `<span data-outcome="excluded">${esc(order ? fill(text.excludedBadge, { count: shownAt ?? r.excludedAt, total }) : 'Excluded')}</span>`;
   // A source's "Excluded" with no stage to it is a candidate left over when the seats were filled.
   const kind = statusKind(r.status);
   return esc(!r.status || kind === 'not-elected' || kind === 'excluded' ? 'Not elected' : r.status);
