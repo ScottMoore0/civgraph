@@ -11,7 +11,7 @@
 import * as api from './api.js';
 import { APP_NAME, legislature } from './config.js';
 import { ROUTE, RESULTS } from './state-machines.js';
-import { chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery } from './route.js';
+import { chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery } from './route.js';
 import { highlightTerms, termsFrom } from './lib.js';
 import { escapeHtml } from '../../pkg/core/src/html.js';
 import {
@@ -136,7 +136,7 @@ async function showSearch(l, s, signal) {
   const formState = () => {
     const f = new FormData(form);
     const g = (/** @type {string} */ k) => String(f.get(k) || '').trim();
-    return parseSearch(`?${new URLSearchParams({ q: g('q'), speaker: g('speaker'), party: g('party'), lang: g('lang'), from: g('from'), to: g('to'), sort: g('sort') })}`);
+    return parseSearch(`?${new URLSearchParams({ q: g('q'), speaker: g('speaker'), party: g('party'), speech: g('speech'), from: g('from'), to: g('to'), sort: g('sort') })}`);
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); void navigate(searchPath(l.id, formState()), { replace: false, keepScroll: true }); }, { signal });
   form.addEventListener('change', (e) => {
@@ -183,7 +183,7 @@ async function showSearch(l, s, signal) {
 /** @param {Legislature} l @param {string} id @param {AbortSignal} signal */
 async function showSpeech(l, id, signal) {
   if (!l.speeches) { root.innerHTML = String(missingPage(location.pathname)); return null; }
-  const s = parseSearch(location.search);
+  const s = parseSearch(location.search, interfaceRuntime());
   const answer = await api.speech(l.speeches, id, signal);
   if (signal.aborted) return '';
   root.innerHTML = String(speechPage(l, answer, highlightTerms(s.q), searchPath(l.id, s)));
@@ -208,13 +208,23 @@ function setRobots(content) {
   tag.content = content;
 }
 
+/** Whether the site's interface-language runtime (preview only) is on this page: ?lang= is then its. */
+function interfaceRuntime() {
+  return Boolean(/** @type {{ civgraphI18n?: unknown }} */ (window).civgraphI18n || document.querySelector('script[data-i18n-runtime]'));
+}
+
 /** @param {{ keepScroll?: boolean }} [opts] */
 async function render({ keepScroll = false } = {}) {
   view.abort();
   const mine = new AbortController();
   view = mine;
   routeRun.to('loading');
-  const route = parseRoute(location.pathname, location.search);
+  const runtime = interfaceRuntime();
+  const route = parseRoute(location.pathname, location.search, runtime);
+  // An old link's ?lang= for the speeches' language: the address becomes ?speech= (route.js).
+  if ((route.view === 'search' || route.view === 'speech') && legacySearch(location.search, runtime)) {
+    history.replaceState(null, '', `${location.pathname}${searchQuery(parseSearch(location.search))}${location.hash}`);
+  }
   setRobots(robotsFor(route));
   root.setAttribute('aria-busy', 'true');
   try {

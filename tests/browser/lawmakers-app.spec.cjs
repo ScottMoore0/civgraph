@@ -114,6 +114,19 @@ test.describe('Lawmakers', () => {
     await expect(page).toHaveURL(/sort=relevance/);
   });
 
+  test('the speeches\' language is ?speech= in the address (the API keeps lang=); an old ?lang= link is read and rewritten', async ({ page }) => {
+    const seen = await routeApi(page);
+    await page.goto('/lawmakers/seanad/speeches?q=neutrality');
+    await page.selectOption('select[name="speech"]', 'ga');
+    await expect(page).toHaveURL(/\/lawmakers\/seanad\/speeches\?q=neutrality&speech=ga$/);
+    await expect.poll(() => seen.some((u) => u.startsWith('/_api/speeches/search') && u.includes('lang=ga'))).toBe(true);
+    // A link written before 29 Nov 2026: ?lang=ga meant the speeches' language.
+    await page.goto('/lawmakers/seanad/speeches?q=neutrality&lang=ga');
+    await expect(page).toHaveURL(/\/lawmakers\/seanad\/speeches\?q=neutrality&speech=ga$/);
+    await expect(page.locator('select[name="speech"]')).toHaveValue('ga');
+    await expect(page.locator('.lm-result')).toHaveCount(20);
+  });
+
   test('a speech in its debate, marked, with the way back and the Official Report', async ({ page }) => {
     await routeApi(page);
     await page.goto('/lawmakers/seanad/speeches?q=neutrality');

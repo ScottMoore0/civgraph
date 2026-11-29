@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawmakers/config.js';
 import {
-  chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf,
+  chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf,
 } from '../../site/apps/lawmakers/route.js';
 import { divisionOutcome, findTerms, memberSummary, paging, highlightTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
 import {
@@ -34,9 +34,9 @@ test('routes: home, chamber, search and speech, from either base; anything else 
   assert.deepEqual(parseRoute('/apps/lawmakers/index.html'), { view: 'home' });
   assert.deepEqual(parseRoute('/lawmakers/seanad/', '?year=1990'), { view: 'chamber', chamber: 'seanad', year: '1990' });
   assert.deepEqual(parseRoute('/lawmakers/dail', '?year=19x'), { view: 'chamber', chamber: 'dail', year: '' });
-  const s = parseRoute('/lawmakers/seanad/speeches', '?q=home+rule&speaker=p1&lang=ga&from=1922&sort=relevance');
+  const s = parseRoute('/lawmakers/seanad/speeches', '?q=home+rule&speaker=p1&speech=ga&from=1922&sort=relevance');
   assert.equal(s.view, 'search');
-  assert.deepEqual(/** @type {any} */ (s).search, { q: 'home rule', speaker: 'p1', party: '', lang: 'ga', from: '1922', to: '', sort: 'relevance' });
+  assert.deepEqual(/** @type {any} */ (s).search, { q: 'home rule', speaker: 'p1', party: '', speech: 'ga', from: '1922', to: '', sort: 'relevance' });
   assert.deepEqual(parseRoute('/lawmakers/seanad/speeches/2020-01-21/spk_4-ga'), { view: 'speech', chamber: 'seanad', id: 'seanad/2020-01-21/spk_4#ga' });
   assert.equal(parseRoute('/lawmakers/seanad/speeches/2020-01-21/x').view, 'missing');
   assert.equal(parseRoute('/lawmakers/westminster/').view, 'missing');
@@ -66,6 +66,33 @@ test('search state: parse and serialise round-trip, defaults left out', () => {
   assert.ok(!isAppHref('/apps/words/?b=dail', 'https://civgraph.net'));
   assert.ok(!isAppHref('https://example.org/lawmakers/', 'https://civgraph.net'));
   assert.equal(searchUrl('seanad', s, 40), '/_api/speeches/search?body=seanad&q=neutrality&party=Fianna+F%C3%A1il&to=2000&sort=oldest&limit=20&offset=40');
+  // The API keeps its own name for the speeches' language (lang): the page's ?speech= maps onto it.
+  assert.equal(searchUrl('dail', { ...emptySearch(), q: 'x', speech: 'ga' }, 0), '/_api/speeches/search?body=dail&q=x&lang=ga&limit=20&offset=0');
+});
+
+test("the speeches' language is ?speech=; ?lang= is the interface language, and an old ?lang= link is read and rewritten", () => {
+  // The page's own parameter, round-tripped.
+  const ga = { ...emptySearch(), q: 'teanga', speech: /** @type {const} */ ('ga') };
+  assert.equal(searchQuery(ga), '?q=teanga&speech=ga');
+  assert.deepEqual(parseSearch(searchQuery(ga)), ga);
+  assert.equal(parseSearch('?speech=fr').speech, '');
+  // An old link (before 29 Nov 2026), runtime off: ?lang=ga is the speeches' language, and the
+  // address is rewritten to the new form, without the old ?lang=.
+  assert.equal(parseSearch('?q=teanga&lang=ga').speech, 'ga');
+  assert.equal(parseSearch('?lang=en').speech, 'en');
+  assert.equal(legacySearch('?q=teanga&lang=ga'), true);
+  assert.equal(searchQuery(parseSearch('?q=teanga&lang=ga&sort=oldest')), '?q=teanga&speech=ga&sort=oldest');
+  const old = parseRoute('/lawmakers/dail/speeches', '?q=teanga&lang=ga');
+  assert.equal(/** @type {any} */ (old).search.speech, 'ga');
+  // ?speech= wins over ?lang=, and an address with ?speech= is not an old one.
+  assert.equal(parseSearch('?speech=en&lang=ga').speech, 'en');
+  assert.equal(legacySearch('?speech=en&lang=ga'), false);
+  assert.equal(legacySearch('?q=teanga'), false);
+  // With the interface-language runtime on, ?lang= is the interface's: never the speeches'.
+  assert.equal(parseSearch('?q=teanga&lang=ga', true).speech, '');
+  assert.equal(legacySearch('?q=teanga&lang=ga', true), false);
+  assert.equal(/** @type {any} */ (parseRoute('/lawmakers/dail/speeches', '?lang=ga', true)).search.speech, '');
+  assert.equal(parseSearch('?lang=ga&speech=ga', true).speech, 'ga');
 });
 
 test('terms: one per general election day, newest first, the last one sitting', () => {

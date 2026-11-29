@@ -4,17 +4,28 @@
  *
  *   /lawmakers/                                     the legislatures
  *   /lawmakers/<chamber>/                           a chamber's page (?year= narrows its divisions)
- *   /lawmakers/<chamber>/speeches?q=&speaker=&party=&lang=&from=&to=&sort=   its speech search
+ *   /lawmakers/<chamber>/speeches?q=&speaker=&party=&speech=&from=&to=&sort=   its speech search
  *   /lawmakers/<chamber>/speeches/<date>/spk_<n>[letter][-ga]                a speech in its debate
  *
  * The app is served at /lawmakers/ (a site/_redirects rewrite to /apps/lawmakers/) and answers at
  * /apps/lawmakers/ too, so both prefixes route.
+ *
+ * The speeches' language is ?speech=en or ?speech=ga. ?lang= is the site's interface language
+ * (the i18n runtime) and means nothing else here, as in the Words app (its url-state.js). Links
+ * written before 29 November 2026 carried the speeches' language as ?lang=: the app still reads
+ * that old form while the interface-language runtime is off, and rewrites the address to
+ * ?speech= (legacySearch). With the runtime on, ?lang= is the interface's.
  */
 import { BASES, legislature } from './config.js';
 
+/** The speech search's parameter for the speeches' language. */
+export const SPEECH_PARAM = 'speech';
+/** The site's interface-language parameter, which old links of the search used for the speeches. */
+export const INTERFACE_PARAM = 'lang';
+
 /**
  * The speech search's state, as its address carries it. Defaults are left out of the address.
- * @typedef {{ q: string, speaker: string, party: string, lang: '' | 'en' | 'ga', from: string, to: string,
+ * @typedef {{ q: string, speaker: string, party: string, speech: '' | 'en' | 'ga', from: string, to: string,
  *   sort: 'newest' | 'oldest' | 'relevance' }} SearchState
  */
 /**
@@ -24,22 +35,43 @@ import { BASES, legislature } from './config.js';
  */
 
 /** @returns {SearchState} */
-export const emptySearch = () => ({ q: '', speaker: '', party: '', lang: '', from: '', to: '', sort: 'newest' });
+export const emptySearch = () => ({ q: '', speaker: '', party: '', speech: '', from: '', to: '', sort: 'newest' });
 
 /** @param {string | null} v */
 const yearText = (v) => (/^\d{4}$/.test(String(v ?? '')) ? String(v) : '');
 
-/** A search state from a query string. @param {string} search location.search @returns {SearchState} */
-export function parseSearch(search) {
+/** @param {string} v @returns {'' | 'en' | 'ga'} */
+const speechLanguage = (v) => (v === 'en' || v === 'ga' ? v : '');
+
+/**
+ * A search state from a query string.
+ * @param {string} search location.search
+ * @param {boolean} [interfaceRuntime] whether the interface-language runtime is on the page: without
+ *   it, an old link's ?lang= (no ?speech=) is read as the speeches' language
+ * @returns {SearchState}
+ */
+export function parseSearch(search, interfaceRuntime = false) {
   const p = new URLSearchParams(search);
   const g = (/** @type {string} */ k) => (p.get(k) || '').trim();
-  const lang = g('lang');
+  const speech = p.has(SPEECH_PARAM) || interfaceRuntime ? g(SPEECH_PARAM) : g(INTERFACE_PARAM);
   const sort = g('sort');
   return {
     q: g('q').slice(0, 300), speaker: g('speaker').slice(0, 200), party: g('party').slice(0, 120),
-    lang: lang === 'en' || lang === 'ga' ? lang : '', from: yearText(g('from')), to: yearText(g('to')),
+    speech: speechLanguage(speech), from: yearText(g('from')), to: yearText(g('to')),
     sort: sort === 'oldest' || sort === 'relevance' ? sort : 'newest',
   };
+}
+
+/**
+ * Whether an address is an old link of the search, written with ?lang= for the speeches' language
+ * (no ?speech=, and the interface-language runtime off): the app then rewrites it to
+ * searchQuery(parseSearch(search)), which drops the old ?lang=.
+ * @param {string} search location.search
+ * @param {boolean} [interfaceRuntime]
+ */
+export function legacySearch(search, interfaceRuntime = false) {
+  const p = new URLSearchParams(search);
+  return !interfaceRuntime && !p.has(SPEECH_PARAM) && p.has(INTERFACE_PARAM);
 }
 
 /** The query string of a search ('' or '?…'), defaults left out. @param {SearchState} s */
@@ -48,7 +80,7 @@ export function searchQuery(s) {
   if (s.q) p.set('q', s.q);
   if (s.speaker) p.set('speaker', s.speaker);
   if (s.party) p.set('party', s.party);
-  if (s.lang) p.set('lang', s.lang);
+  if (s.speech) p.set(SPEECH_PARAM, s.speech);
   if (s.from) p.set('from', s.from);
   if (s.to) p.set('to', s.to);
   if (s.sort !== 'newest') p.set('sort', s.sort);
@@ -63,9 +95,10 @@ export const searchAsks = (s) => Boolean(s.q.trim() || s.speaker || s.party);
  * Read an address.
  * @param {string} pathname
  * @param {string} [search]
+ * @param {boolean} [interfaceRuntime] whether the interface-language runtime is on (parseSearch)
  * @returns {Route}
  */
-export function parseRoute(pathname, search = '') {
+export function parseRoute(pathname, search = '', interfaceRuntime = false) {
   let rest = String(pathname || '/');
   for (const base of BASES) {
     if (rest === base || rest.startsWith(`${base}/`)) { rest = rest.slice(base.length); break; }
@@ -76,7 +109,7 @@ export function parseRoute(pathname, search = '') {
   const chamber = /** @type {string} */ (parts[0]);
   if (!legislature(chamber)) return { view: 'missing', path: pathname };
   if (parts.length === 1) return { view: 'chamber', chamber, year: yearText(new URLSearchParams(search).get('year')) };
-  if (parts[1] === 'speeches' && parts.length === 2) return { view: 'search', chamber, search: parseSearch(search) };
+  if (parts[1] === 'speeches' && parts.length === 2) return { view: 'search', chamber, search: parseSearch(search, interfaceRuntime) };
   if (parts[1] === 'speeches' && parts.length === 4) {
     const id = speechIdOf(chamber, /** @type {string} */ (parts[2]), /** @type {string} */ (parts[3]));
     if (id) return { view: 'speech', chamber, id };
