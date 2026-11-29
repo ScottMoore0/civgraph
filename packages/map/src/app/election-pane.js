@@ -9,6 +9,7 @@
 import { parseLayerOrder } from './layer-order.mjs';
 import uiController from '../ui-controller.js';
 import { unionFlatBbox } from '../renderer/utils.js';
+import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 
 /**
  * The pane's own state, set on first use, and the warm-up latch: a flag field Test2App's
@@ -313,7 +314,9 @@ export class ElectionPaneMethods {
       /** @type {import('./map-app').MapApp['electionModulePromise']} */
       this.electionModulePromise = import('../../app/election-manager.js');
     }
-    const { Test2ElectionManager } = await this.electionModulePromise;
+    // The trends chart's rules are a lazy sheet (packages/map/app/election-trends.css), loaded with
+    // the manager's code so its first render is styled.
+    const [{ Test2ElectionManager }] = await Promise.all([this.electionModulePromise, loadLazyStylesheet('election-trends')]);
     if (!this.elections) {
       /** @type {import('./map-app').ElectionsView | null} */
       this.elections = new Test2ElectionManager({

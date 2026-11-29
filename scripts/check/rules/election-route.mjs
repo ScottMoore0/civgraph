@@ -133,6 +133,8 @@ const roiPaletteHas = (party, colour) => roiPalette.some((row) => row.party === 
 const labelsSource = dotted(readFileSync('packages/map/src/renderer/labels.js', 'utf8'));
 const featureRepairsSource = dotted(readFileSync('packages/map/src/renderer/feature-property-repairs.js', 'utf8'));
 const test2Css = readFileSync('packages/map/app/test2.css', 'utf8');
+// The trends chart's rules are a lazy sheet beside it, loaded with the election manager (packages/map/src/lazy-stylesheet.mjs).
+const electionTrendsCss = readFileSync('packages/map/app/election-trends.css', 'utf8');
 const mainCss = readFileSync('site/assets/css/main.css', 'utf8');
 const packageJsonSource = readFileSync('package.json', 'utf8');
 /** @type {{ rows?: PortPlanRow[] }} */
@@ -720,8 +722,8 @@ assert(
     && electionManagerSource.includes('hydrateTrendsPanel')
     && electionManagerSource.includes('test2ElectionTrendsScope')
     && electionManagerSource.includes('electionTrendFamily')
-    && test2Css.includes('.test2-election-trends')
-    && test2Css.includes('.trend-marker'),
+    && electionTrendsCss.includes('.test2-election-trends')
+    && electionTrendsCss.includes('.trend-marker'),
   '/test2 election panes must expose a lazy Trends tab with chart styling and same-family/all-family controls'
 );
 assert(

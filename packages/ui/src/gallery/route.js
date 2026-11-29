@@ -204,6 +204,13 @@ const SAMPLE_PRONI_RECORD = {
 const MAP_SHEETS = ['assets/css/main.css', 'app/src/test2.css'];
 
 /**
+ * The map's lazy stylesheets (packages/map/src/lazy-stylesheet.mjs), which the page loads with the
+ * view's code and the gallery as files beside test2.css: the trends chart's and the Transfers view's.
+ */
+const MAP_TRENDS_SHEETS = [...MAP_SHEETS, 'app/src/election-trends.css'];
+const MAP_TRANSFERS_SHEETS = [...MAP_SHEETS, 'app/src/stv-transfers.css'];
+
+/**
  * The frame's stand-ins for what surrounds a map component on its page (`frameStyle`, rules for the
  * frame's #specimen, the element the component sits in): the map, which the legend and the changes
  * list float over by its corners; a phone's screen height, which the election pane is clamped to a
@@ -373,12 +380,12 @@ export const APP_SPECIMENS = [
   },
   {
     id: 'map-trends', title: 'Map: party shares over time', app: 'map', source: 'packages/map/src/views/election-trend-chart.mjs', functions: ['buildTrendChartModel', 'layoutTrendChart', 'renderTrendChartSvg', 'trendLegendHtml'],
-    stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
+    stylesheets: MAP_TRENDS_SHEETS, frameClass: 'election-pane__content',
     render: mapTrendMarkup,
   },
   {
     id: 'map-transfers', title: 'Map: an STV count, stage by stage (transfers)', app: 'map', source: 'packages/map/src/views/stv-transfers-svg.mjs', functions: ['transfersShellHtml', 'renderTransfersBarsSvg', 'renderTransfersFlowSvg', 'layoutTransfersBars', 'layoutTransfersFlow'],
-    stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
+    stylesheets: MAP_TRANSFERS_SHEETS, frameClass: 'election-pane__content',
     render: mapTransfersMarkup,
   },
   {

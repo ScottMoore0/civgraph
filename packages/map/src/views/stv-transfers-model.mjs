@@ -83,7 +83,7 @@ import electionBodies from '../../../registries/src/browser/election-bodies.mjs'
  */
 
 /** Every phrase the transfers view writes: a pattern each, keyed in the i18n string files (R10). */
-export const TRANSFERS_TEXT = Object.freeze({
+export const TRANSFERS_TEXT = Object.freeze({ // arch-ok R6: elected and excluded here are phrase keys of the view's text (R10 patterns), not status values
   stageN: 'Stage {n}',
   countN: 'Count {n}',
   seatN: 'Seat {n}',
@@ -217,6 +217,7 @@ function emptyModel(base) {
 
 /** @param {Partial<TransferStage> & { index: number, number: number, kind: TransferStageKind }} fields @returns {TransferStage} */
 function stageRecord(fields) {
+  // arch-ok R6: elected and excluded are a stage record's own fields (the candidates elected and excluded at it), not status values
   return {
     surpluses: [], exclusions: [], unknown: [], gains: [], distributed: 0, received: 0, nonTransferable: 0, ntRecorded: false,
     elected: [], excluded: [], deferred: [], threshold: null, divisorUsed: null, ...fields,
