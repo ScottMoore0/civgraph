@@ -4,7 +4,7 @@
  * (lib/party.js), drawn with sample data into the gallery's frame for them, which has the app's stylesheet.
  * Nothing on the app's pages loads this module.
  */
-import { hbars, parliamentArc, quotaBars, seatBar, transferFlow } from './lib/charts.js';
+import { hbars, parliamentArc, quotaBars, seatBar, transferFlow, trendLines } from './lib/charts.js';
 import { partyChip } from './lib/party.js';
 import { chartData } from './lib/chart-data.js';
 import { methodNote } from './lib/methods.js';
@@ -41,6 +41,10 @@ const DRAW = {
     return `<figure class="cg-chart">${quotaBars(rows, quota)}<figcaption>Progress to the quota</figcaption></figure>`
       + `<figure class="cg-chart">${transferFlow(flow)}<figcaption>A count's transfers</figcaption></figure>`;
   },
+  'elections-trend': (sample) => `<figure class="cg-chart">${trendLines([
+    { label: 'Party one', colour: sample.partyOne, line: [['2026-01-10', 30], ['2026-03-01', 28], ['2026-05-20', 31]], dots: [['2026-01-10', 30], ['2026-02-02', 27], ['2026-03-01', 29], ['2026-05-20', 32]] },
+    { label: 'Party two', colour: sample.partyTwo, line: [['2026-01-10', 18], ['2026-03-01', 21], ['2026-05-20', 20]], dots: [['2026-01-10', 18], ['2026-03-01', 22], ['2026-05-20', 19]] },
+  ], { title: 'Sample shares over time' })}<figcaption>Lines over time, with dots</figcaption></figure>`,
   'elections-chips': (sample) => `<p>${partyChip('Party one', sample.partyOne)} ${partyChip('Party two', sample.partyTwo)} ${partyChip('Independent', null)}</p>`,
   'elections-chart-data': (sample) => {
     const { one, two, three } = parties(sample);

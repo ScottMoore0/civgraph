@@ -35,9 +35,12 @@ const VIEWS = {
   control: () => import('./views/control.js'),
   area: () => import('./views/area.js'),
   person: () => import('./views/person.js'),
+  // Not public (owner, 29 Nov 2026): no tab links them, and the server answers 404 for their pages
+  // and data unless their switches are on (packages/api/src/handlers/elections-preview/switch.js).
+  polls: () => import('./views/polls.js'),
 };
 /** @type {Record<string, string>} */
-const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', area: 'home', person: 'home' };
+const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', area: 'home', person: 'home', polls: '', live: '' };
 
 const root = /** @type {HTMLElement} */ (document.getElementById('el-view'));
 

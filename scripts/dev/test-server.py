@@ -128,7 +128,7 @@ def _api_file(path, query):
 _LOCAL_API = os.path.join(REPO, 'packages', 'loader', 'src', 'local-api.mjs')
 _RECORDS_DB = _RECORDS['RECORDS_DB']
 # The same routes as RECORD_API_ROUTES in packages/loader/src/local-api.mjs.
-_API_ROUTE = re.compile(r'^/_api/(elections|find|graph|lists|parties|persons|register-interests|sources|stats|votes)/?$')
+_API_ROUTE = re.compile(r'^/_api/(elections|find|graph|lists|parties|persons|register-interests|sources|stats|votes|elections-preview/polls|elections-preview/live|contributions/live-count)/?$')
 _api_port = None
 _RECORD_PAGE = re.compile(r'^/browse/([^/]+)/')
 
@@ -167,7 +167,7 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass  # the suite's own reporter is the signal; per-request lines drown it
 
-    def _records_api(self, head):
+    def _records_api(self, head, post=False):
         path = self.path.split('?', 1)[0]
         # A record's page and an entity type's list are answered by their Function too (the local
         # API runs functions/browse/<type>/), so they are server-rendered here as in production.
@@ -181,13 +181,18 @@ class Handler(SimpleHTTPRequestHandler):
                 return False
             self.send_error(404)
             return True
-        headers = {h: self.headers[h] for h in ('Accept', 'If-None-Match') if self.headers.get(h)}
+        headers = {h: self.headers[h] for h in ('Accept', 'If-None-Match', 'Content-Type') if self.headers.get(h)}
         # The page's own host, so a record page's redirect (a retired slug's 301) stays on this server.
         if self.headers.get('Host'):
             headers['X-Forwarded-Host'] = self.headers['Host']
         conn = http.client.HTTPConnection('127.0.0.1', _api_port, timeout=60)
         try:
-            conn.request('GET', self.path, headers=headers)
+            if post:
+                # Only the election-night entry form posts (packages/loader/src/local-api.mjs PREVIEW_ROUTES).
+                length = int(self.headers.get('Content-Length') or 0)
+                conn.request('POST', self.path, body=self.rfile.read(length), headers=headers)
+            else:
+                conn.request('GET', self.path, headers=headers)
             upstream = conn.getresponse()
             body = upstream.read()
             # Not a page type the local API knows (its plain 404): the static shell, as before.
@@ -208,6 +213,10 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self._records_api(False):
             super().do_GET()
+
+    def do_POST(self):
+        if not self._records_api(False, post=True):
+            self.send_error(405)
 
     def do_HEAD(self):
         if not self._records_api(True):

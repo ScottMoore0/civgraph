@@ -286,3 +286,60 @@ export const STV_TRANSFERS = defineMachine({
     failed: ['loading'],
   },
 });
+
+/**
+ * Polls (owner decision O-C, 29 Nov 2026; views/polls.js). The seat projection's simulations: run
+ * in batches after the page draws; a new choice (swing, election) re-renders the view and starts
+ * a new run, and the old one, disposed with its view, settles nothing.
+ */
+export const PROJECTION_RUN = defineMachine({
+  name: 'elections projection run',
+  initial: 'idle',
+  transitions: {
+    idle: ['running', 'not-applicable'],
+    running: ['done', 'failed'],
+    done: [],
+    failed: [],
+    'not-applicable': [],
+  },
+});
+
+/** The projection's swing: proportional or uniform (views/polls.js). */
+export const POLL_SWING = defineToggle('elections poll swing', ['proportional', 'uniform']);
+
+/**
+ * Election night (owner decision O-D, 29 Nov 2026; lib/live.js, views/live.js). One contest's count
+ * as the night goes on: not started until its first count is in; counting while counts arrive;
+ * declared once every seat is filled. A declared contest can be reopened by the operator (a
+ * recount, a correction); a frozen election takes no more counts.
+ */
+export const LIVE_CONTEST = defineMachine({
+  name: 'elections live contest',
+  initial: 'not-started',
+  transitions: {
+    'not-started': ['counting', 'declared'],
+    counting: ['counting', 'declared'],
+    declared: ['counting'],
+  },
+});
+
+/**
+ * Election night: the election as a whole. Open from the operator's set-up until the operator
+ * freezes it (every contest declared, or the night over); frozen is final: the archive takes over.
+ */
+export const LIVE_ELECTION = defineMachine({
+  name: 'elections live election',
+  initial: 'open',
+  transitions: { open: ['frozen'], frozen: [] },
+});
+
+/**
+ * Election night's dry run (views/live.js ?replay=): an archived count replayed declaration by
+ * declaration. Playing and paused alternate; finished once every contest is replayed, and a
+ * restart plays it again.
+ */
+export const LIVE_REPLAY = defineMachine({
+  name: 'elections live replay',
+  initial: 'paused',
+  transitions: { paused: ['playing', 'finished'], playing: ['paused', 'finished'], finished: ['playing'] },
+});

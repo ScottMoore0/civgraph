@@ -146,7 +146,8 @@
         "//": "Endpoints that are not the records API v1 serves, with why.",
         "auth": "sign-in status for contributors (Cloudflare Access), not a public answer",
         "contributions": "contributors' submissions and their schema, behind sign-in",
-        "rum": "the real-user-monitoring beacon, POST only"
+        "rum": "the real-user-monitoring beacon, POST only",
+        "elections-preview": "unreleased Elections features behind switches that are off in production (owner, 29 Nov 2026); not in v1 until made public, when each gets its contract"
       },
       "modifiers": {
         "*": [

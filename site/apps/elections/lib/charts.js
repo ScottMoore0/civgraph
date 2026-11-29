@@ -155,3 +155,38 @@ export function quotaBars(rows, quota) {
     format: (v) => `${fmtInt(v)} (${inQuotas(v, quota)})`,
   });
 }
+
+/**
+ * Lines over time (the polls page's average) with dots (the polls): each series a colour, its
+ * line's points and its dots as [ISO date, value]. The y axis runs from 0 to the largest value,
+ * rounded up to 10; the x axis from the first date to the last.
+ * @param {Array<{ label: string, colour?: string | undefined, line: Array<[string, number]>, dots?: Array<[string, number]> }>} series
+ * @param {{ title?: string, dateLabel?: (iso: string) => string }} [opts]
+ */
+export function trendLines(series, opts = {}) {
+  const dates = series.flatMap((s) => [...s.line, ...(s.dots || [])].map(([d]) => d)).sort();
+  if (!dates.length) return '';
+  const t = (/** @type {string} */ d) => Date.parse(`${d}T00:00:00Z`);
+  const t0 = t(/** @type {string} */ (dates[0]));
+  const t1 = Math.max(t(/** @type {string} */ (dates.at(-1))), t0 + 86400000);
+  const top = Math.max(10, Math.ceil(Math.max(...series.flatMap((s) => [...s.line, ...(s.dots || [])].map(([, v]) => v))) / 10) * 10);
+  const W = 560;
+  const H = 240;
+  const L = 34;
+  const R = 8;
+  const T = 8;
+  const B = 22;
+  const x = (/** @type {string} */ d) => L + ((W - L - R) * (t(d) - t0)) / (t1 - t0);
+  const y = (/** @type {number} */ v) => T + (H - T - B) * (1 - v / top);
+  const grid = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10).map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="currentColor" stroke-opacity="0.15"/><text x="${L - 4}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor">${v}</text>`).join('');
+  const label = opts.dateLabel || ((/** @type {string} */ d) => d);
+  const axis = `<text x="${L}" y="${H - 6}" font-size="10" fill="currentColor">${esc(label(/** @type {string} */ (dates[0])))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="10" fill="currentColor">${esc(label(/** @type {string} */ (dates.at(-1))))}</text>`;
+  const marks = series.map((s) => {
+    const colour = esc(partyColour(s.colour));
+    const dots = (s.dots || []).map(([d, v]) => `<circle cx="${x(d).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2" fill="${colour}" fill-opacity="0.45"><title>${esc(s.label)}: ${v}</title></circle>`).join('');
+    const path = s.line.length > 1 ? `<polyline fill="none" stroke="${colour}" stroke-width="2" points="${s.line.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"><title>${esc(s.label)}</title></polyline>` : '';
+    return `<g>${dots}${path}</g>`;
+  }).join('');
+  const title = opts.title || 'Trend';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-trend"><title>${esc(title)}</title>${grid}${axis}${marks}</svg>`;
+}

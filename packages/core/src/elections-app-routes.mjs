@@ -16,9 +16,12 @@
  *   /elections/byelections/ control/          the by-election tracker, council control
  *   /elections/area/<contest-slug>/[?body=]  every contest held under one name
  *   /elections/person/<person-slug>/         a person's candidacies across bodies
+ *   /elections/polls/                        polls and projections        } not public (owner, 29 Nov
+ *   /elections/live/[<contest>/|operator/]   election night (live counts) } 2026): 404 unless switched on
+ *                                            (packages/api/src/handlers/elections-preview/switch.js)
  */
 export const BASES = ['/elections', '/apps/elections'];
-export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control'];
+export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'polls'];
 
 /**
  * A parsed app URL: the view and its path parts, and the query (each tool's state).
@@ -42,6 +45,7 @@ export function parseElectionsRoute(pathname, search = '') {
   if (parts[0] === 'body' && parts[1]) return { view: 'body', body: parts[1], query };
   if (parts[0] === 'area' && parts[1]) return { view: 'area', area: parts[1], query };
   if (parts[0] === 'person' && parts[1]) return { view: 'person', person: parts[1], query };
+  if (parts[0] === 'live') return parts[1] ? { view: 'live', contest: parts[1], query } : { view: 'live', query };
   if (parts.length === 1) return { view: 'election', election: /** @type {string} */ (parts[0]), query };
   return { view: 'contest', election: /** @type {string} */ (parts[0]), contest: /** @type {string} */ (parts[1]), query };
 }
@@ -62,7 +66,11 @@ export const TOOL_TITLES = Object.freeze({
   methods: 'How the figures are worked out',
   byelections: 'By-elections and vacancies',
   control: 'Council control',
+  polls: 'Polls and projections',
 });
+
+/** The election-night page's title (/elections/live/). */
+export const LIVE_TITLE = 'Election night';
 
 /** The document title of a view's title: "<title> - Civgraph Elections", or the app's name. @param {string | null | undefined} title */
 export const documentTitle = (title) => (title ? `${title} - ${APP_NAME}` : APP_NAME);
@@ -85,6 +93,7 @@ export const contestTitle = (contest, election) => `${contest} – ${election}`;
  */
 export function routeTitle(route, names) {
   if (Object.hasOwn(TOOL_TITLES, route.view)) return TOOL_TITLES[/** @type {keyof typeof TOOL_TITLES} */ (route.view)];
+  if (route.view === 'live') return LIVE_TITLE;
   if (route.view === 'election') return names.election || null;
   if (route.view === 'contest') return names.contest && names.election ? contestTitle(names.contest, names.election) : (names.election || null);
   if (route.view === 'body') return names.body || null;

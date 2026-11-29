@@ -106,6 +106,7 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
   MAPS_BUCKET: /* @__PURE__ */ Object.freeze({ kind: 'r2', name: 'boundaries-data', environments: ['production'], purpose: 'the public data bucket (data.civgraph.net)' }),
   CIVGRAPH_SUBMISSIONS: /* @__PURE__ */ Object.freeze({ kind: 'r2', environments: [], optional: true, purpose: 'an alternative contribution store; not bound' }),
   CIVGRAPH_QUARANTINE: /* @__PURE__ */ Object.freeze({ kind: 'r2', environments: [], optional: true, purpose: 'private intake quarantine bucket; deliberately not bound' }),
+  ELECTIONS_LIVE: /* @__PURE__ */ Object.freeze({ kind: 'kv', environments: [], optional: true, purpose: "election-night counts as declared (the Elections app's live mode); not bound until the owner approves (29 Nov 2026)" }),
   ASSETS: /* @__PURE__ */ Object.freeze({ kind: 'assets', environments: ['production', 'preview'], builtin: true, purpose: 'the Pages static assets' }),
 });
 
@@ -126,6 +127,11 @@ export const RUNTIME_VARS = /* @__PURE__ */ Object.freeze({
   // 'none' (or any list without the type) serves the Browse shell with the record's head instead.
   CIVGRAPH_SSR_RECORDS: { flag: true, default: 'all', purpose: "record types rendered on the server (comma list, 'all' or 'none'; unset = all)" },
   CIVGRAPH_SSR_PREVIEW: { flag: true, purpose: 'allow ?ssr=1 previews of server-rendered record pages' },
+  // The Elections app's unreleased features (owner, 29 Nov 2026: "Build it, but do not put it
+  // public"). Unset or anything but '1' answers 404 at their pages and routes; not set in production.
+  CIVGRAPH_ELECTIONS_POLLS: { flag: true, purpose: "'1' turns on the Elections app's polls and projections (/elections/polls/); unset in production" },
+  CIVGRAPH_ELECTIONS_LIVE: { flag: true, purpose: "'1' turns on the Elections app's election-night mode (/elections/live/); unset in production" },
+  CIVGRAPH_LIVE_OPERATORS: { secret: true, purpose: 'who may enter election-night counts, besides the contribution admins (email addresses; fail-closed when unset)' },
 });
 
 /** Names only. A tool that prints the configuration says whether these are set, never what to. */

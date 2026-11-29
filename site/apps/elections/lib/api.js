@@ -154,3 +154,17 @@ export const personCandidacies = (/** @type {string} */ slug) => /** @type {Prom
 export const partyList = () => getRoute('parties', {}).then((j) => /** @type {PartiesListAnswer} */ (j).items || []);
 /** Every name a party is known by, folded, to its slug (about 40 KB). @returns {Promise<Record<string, string>>} */
 export const partyNames = () => getRoute('parties', { view: 'names' }).then((j) => /** @type {PartyNamesAnswer} */ (j).items || {});
+
+// ------------------------------------------------------------------ unreleased features
+// (owner, 29 Nov 2026: "Build it, but do not put it public"). Each route answers 404 unless its
+// server-side switch is on (packages/api/src/handlers/elections-preview/switch.js), and the view
+// then shows "Not found". Not cached: the live counts change on the night.
+
+/** GET a preview route's JSON, never cached. @param {string} url */
+async function previewJson(url) {
+  const res = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+  if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
+  return res.json();
+}
+/** The polls of one jurisdiction, with their sources and its base election. @returns {Promise<import('./polls.js').PollsAnswer>} */
+export const previewPolls = (/** @type {string} */ j) => /** @type {Promise<import('./polls.js').PollsAnswer>} */ (previewJson(`/_api/elections-preview/polls?j=${encodeURIComponent(j)}`));
