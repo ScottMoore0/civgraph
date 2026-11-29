@@ -1767,7 +1767,10 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             elif expect is not None:
                 lvl = expect
             elif k == 'total' or re.search(r'TOTAL|OTAL', lab) or RE_DIST_TOTAL.search(lab) or RE_TOTAL_SC.match(lab):
-                lvl = 'ded' if not (re.search(r'\bD\s*\.\s*(?:TOTAL|Total)', lab) or RE_DIST_TOTAL.search(lab)) else 'district'
+                # (a D.E.D.'s own total with its stops misread stays one: 'D.E:D. Torat', Queen's 1901 p.29)
+                dist = (re.search(r'\bD\s*\.\s*(?:TOTAL|Total)', lab) or RE_DIST_TOTAL.search(lab)) and \
+                    not re.search(r'D\s*[.:,;]?\s*E\s*[.:,;]?\s*D', lab)
+                lvl = 'district' if dist else 'ded'
             if lvl is not None:
                 if lvl == 'union':
                     close_union()
