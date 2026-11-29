@@ -19,6 +19,7 @@ import { transfersOpen } from '../lib/stv.js';
 import { electionStvHtml, wireElectionStv } from './stv-election.js';
 import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
+import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -145,6 +146,7 @@ export async function render(root, route, ctx) {
     ${voteNote}${losersNote}
     <div class="el-grid">
       ${seatChart ? `<figure class="cg-chart el-seatchart">${seatChart}<figcaption>Seats won${prevDetail ? ' (the table gives the change since the previous election)' : ''}.</figcaption>${seatData}</figure>` : ''}
+      ${prevDetail && !referendum ? seatChangeFigure(rows, { title: prevDetail.title, file }) : ''}
       ${shareChart ? `<figure class="cg-chart">${shareChart}<figcaption>Share of the vote${withVotes < results.length ? ' in contests with a poll' : ''}. ${methodLink('shares')}</figcaption>${shareData}</figure>` : ''}
     </div>
     <section aria-labelledby="el-parties"><h2 id="el-parties">${referendum ? 'Result' : 'Parties'}</h2>
@@ -157,6 +159,8 @@ export async function render(root, route, ctx) {
       ${prevDetail && votes && !prevVotes ? '<p class="el-muted">No vote change is given: the previous election has no recorded votes.</p>' : ''}
       ${referendum ? '' : methodNote('party-labels', [METHOD_NOTE.partyGrouped])}${prevDetail ? methodNote('change', [METHOD_NOTE.changeSince]) : ''}
     </section>
+    ${referendum ? '' : designationHtml(detail, prevDetail)}
+    ${prevDetail && !referendum ? seatChangesFrame() : ''}
     <section aria-labelledby="el-contests"><h2 id="el-contests">Contests</h2>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-contests">
         <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Seats</th><th scope="col">Result</th><th scope="col" class="num">Valid poll</th><th scope="col" class="num">Turnout</th><th scope="col" class="num">${isStv(detail.votingSystem) ? 'Quota' : 'Majority'}</th></tr></thead>
@@ -173,6 +177,7 @@ export async function render(root, route, ctx) {
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.
   mountOtherSystems(root, detail, ctx);
   mountEmbedOffer(root, ctx);
+  if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);
   return detail.title;
 }

@@ -1,0 +1,52 @@
+const { test, expect } = require('./helpers/no-tile-network.cjs');
+const fs = require('fs');
+const path = require('path');
+
+// The Elections app's benchmark improvements (approved 29 Nov 2026; tmp/reviews/elections-benchmark-2026-11-29.md
+// §4a), against the local records build (no outside network). Skipped without the records build.
+const ROOT = path.join(__dirname, '..', '..');
+const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const ASSEMBLY_2022 = '/elections/northern-ireland-assembly-2022-05-05/';
+const COMMONS_2024 = '/elections/house-of-commons-of-the-united-kingdom-2024-07-04/';
+
+test.describe('Civgraph Elections: benchmark improvements', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+
+  test('I-1 an election: the ± seats bar, the designation blocks with their basis, and the seats that changed hands', async ({ page }) => {
+    await page.goto(ASSEMBLY_2022);
+    await expect(page.locator('[data-seat-change] svg')).toBeVisible();
+    await expect(page.locator('[data-seat-change] svg')).toHaveAttribute('aria-label', /Change in seats by party since/);
+    const blocks = page.locator('[data-designations] tbody tr');
+    await expect(blocks.filter({ has: page.locator('th', { hasText: 'Unionist' }) }).locator('td').first()).toHaveText('37');
+    await expect(blocks.filter({ has: page.locator('th', { hasText: 'Nationalist' }) }).locator('td').first()).toHaveText('35');
+    await expect(blocks.filter({ has: page.locator('th', { hasText: 'Other' }) }).locator('td').first()).toHaveText('18');
+    await expect(page.locator('[data-designations] .el-basis a')).toHaveAttribute('href', /legislation\.gov\.uk/);
+    const hands = page.locator('[data-seat-hands]');
+    await expect(hands).toBeVisible();
+    await expect(hands).toContainText('Each contest whose seats by party differ');
+    await expect(hands.locator('li').first()).toBeVisible();
+    // Each changed contest links to its page.
+    await expect(hands.locator('li a').first()).toHaveAttribute('href', /\/elections\/northern-ireland-assembly-2022-05-05\//);
+  });
+
+  test('I-1 a change of boundaries: seats against the notional result, labelled; none before 1998 for designations', async ({ page }) => {
+    await page.goto(COMMONS_2024);
+    const hands = page.locator('[data-seat-hands]');
+    await expect(hands).toContainText('notional result');
+    await expect(page.locator('[data-designations]')).toHaveCount(0);
+    await page.goto('/elections/northern-ireland-assembly-1982-10-20/');
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('[data-designations]')).toHaveCount(0);
+  });
+
+  test('I-1 a contest: each party\'s share against the same contest last time, or the notional figure', async ({ page }) => {
+    await page.goto(`${ASSEMBLY_2022}belfast-east/`);
+    const change = page.locator('[data-contest-change]');
+    await expect(change).toBeVisible();
+    await expect(change.locator('table tbody tr').first()).toBeVisible();
+    await expect(change).toContainText('against the same contest at');
+    await page.goto(`${COMMONS_2024}belfast-south-and-mid-down/`);
+    await expect(page.locator('[data-contest-change] table[data-notional]')).toBeVisible();
+    await expect(page.locator('[data-contest-change]')).toContainText('an estimate');
+  });
+});

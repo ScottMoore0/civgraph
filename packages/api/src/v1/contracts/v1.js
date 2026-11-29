@@ -89,7 +89,7 @@ const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, 
 /** An election's Browse detail item, at the fields its pages read. */
 const ELECTION_DETAIL = obj({
   key: str, slug: str, title: str, body: str, bodySlug: str, date: str, year: num, contestType: str,
-  kind: str, votingSystem: str, contestStatus: str, previousKey: str, layerId: str, interactiveUrl: str,
+  kind: str, votingSystem: str, contestStatus: str, previousKey: str, layerId: str, sourceMapId: str, interactiveUrl: str,
   partySummary: arr(PARTY_SUMMARY_ROW),
   totals: obj({ seats: num, validPoll: num, constituencies: num }),
   resultEntries: arr(obj({ key: str, title: str, resultName: str, resultKind: str })),

@@ -47,6 +47,8 @@
  *                        groups), site/apps/elections/views/home.js (the home page's groups and the
  *                        elections also listed on a body's page, at /pkg/); placed by body-groups.mjs;
  *                        and the grouped entries, packages/map/src/election-groups.mjs
+ *   election-context.json site/apps/elections (lib/seat-change.js, lib/body-story.js, the election and
+ *                        contest pages): designations, governments, result volumes and leaflet links, at /pkg/
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -60,6 +62,7 @@ import { browserColours } from '../colours.mjs';
 import { browserCatalogueKinds } from '../catalogue-kinds.mjs';
 import { browserSourceKinds } from '../source-kinds.mjs';
 import { browserProviders } from '../providers.mjs';
+import { browserElectionContext } from '../election-context.mjs';
 
 /** @typedef {import('../statuses.mjs').StatusMachineFields} StatusMachineFields */
 
@@ -157,7 +160,9 @@ export function browserSlices(root = REPO_ROOT) {
     'election-types.json': browserElectionTypes(electionTypes),
     'catalogue-kinds.json': browserCatalogueKinds(loadRegistry('catalogue-kinds', { root })),
     'providers.json': browserProviders(loadRegistry('providers', { root })),
-    'source-kinds.json': browserSourceKinds(loadRegistry('source-kinds', { root }))
+    'source-kinds.json': browserSourceKinds(loadRegistry('source-kinds', { root })),
+    // The Elections app's facts beside the results: designations, governments, result volumes, leaflets.
+    'election-context.json': browserElectionContext(loadRegistry('election-context', { root }))
   };
 }
 

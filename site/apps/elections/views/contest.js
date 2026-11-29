@@ -24,6 +24,7 @@ import { SOURCE_WORDS, sourceWords, sourcesLead } from '../lib/source-words.js';
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { referendumContestHtml } from './referendum.js';
+import { contestChangeFrame, mountContestChange } from './seat-change.js';
 
 /** @type {Record<string, string>} */
 const KIND_NOTE = {
@@ -149,6 +150,7 @@ export async function render(root, route, ctx) {
     <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
+    ${contestChangeFrame()}
     ${areaContextSection()}
     ${embedOfferSection({ election: electionSlug(detail.key), contest: cslug, title })}
     ${sources}`;
@@ -156,6 +158,8 @@ export async function render(root, route, ctx) {
   const feature = /** @type {{ layerId?: string | null, featureName?: string | null } | null} */ (result.feature);
   mountAreaContext(root, { layerId: feature?.layerId || detail.layerId, area: feature?.featureName || String(c['name'] || c['constituency'] || ''), date: detail.date }, ctx, { linkFor: contestLinker(detail.key, detail.resultEntries || []) });
   mountEmbedOffer(root, ctx);
+  // Benchmark improvement 1: each party's share against the previous general election (views/seat-change.js).
+  void mountContestChange(root, { detail, name: String(c['name'] || c['constituency'] || ''), rows: sheet.rows, stv }, ctx);
   // Arrows to the contests before and after this one under the same name (el-places).
   void mountContestNav(root, { electionKey: detail.key, contestSlug: cslug, seq: Number(c['seq']), name: String(c['name'] || c['constituency']), bodySlug: detail.bodySlug, stale: ctx.stale });
   if (stvp) wireStepper(root, sheet, stvp.events, route.query, ctx);
