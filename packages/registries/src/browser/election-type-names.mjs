@@ -2,6 +2,7 @@
 // (site/apps/elections/lib/format.js, site/browse/browse.js): a page reaches a package module through a
 // site/pkg/ shim, which is `export *` and so carries no default export (tests/unit/served-pkg.test.mjs).
 import electionTypes from './election-types.mjs';
+import { countWordOf } from '../election-types.mjs';
 
 /** Voting system id -> the system in words (the Elections app's systemName). @type {Readonly<Record<string, string>>} */
 export const votingSystemNames = electionTypes.votingSystemNames;
@@ -14,16 +15,18 @@ export const countWords = electionTypes.countWords;
 
 /**
  * The word a body's STV count sheets use for one round of the count: 'count' (Ireland) or 'stage'
- * (Northern Ireland), from the registry's countWords (packages/registries/src/election-types.mjs countWordOf).
+ * (Northern Ireland), from the registry's countWords (packages/registries/src/election-types.mjs
+ * countWordOf): a contest the registry names (the university seats of the House of Commons
+ * 1918-45) takes its own word.
  * @param {unknown} bodySlug  an election's bodySlug
+ * @param {unknown} [contestName]  the contest's name (its constituency)
  * @returns {'stage' | 'count'}
  */
-export function countWordFor(bodySlug) {
-  if (countWords.count.includes(String(bodySlug ?? ''))) return 'count';
-  return countWords.default === 'count' ? 'count' : 'stage';
+export function countWordFor(bodySlug, contestName) {
+  return countWordOf(electionTypes, bodySlug, contestName);
 }
 
-/** @typedef {{ bodySlug?: unknown, votingSystem?: unknown }} CountContest */
+/** @typedef {{ bodySlug?: unknown, votingSystem?: unknown, contest?: unknown }} CountContest */
 
 /**
  * The first rule whose fields all match a contest (its body, voting system and count word): the
@@ -33,7 +36,7 @@ export function countWordFor(bodySlug) {
  * @returns {R | null}
  */
 function firstRule(rules, contest) {
-  const word = countWordFor(contest.bodySlug);
+  const word = countWordFor(contest.bodySlug, contest.contest);
   return rules.find((rule) => (!rule.body || rule.body === String(contest.bodySlug ?? ''))
     && (!rule.votingSystem || rule.votingSystem === String(contest.votingSystem ?? ''))
     && (!rule.word || rule.word === word)) || null;

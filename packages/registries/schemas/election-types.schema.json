@@ -52,7 +52,19 @@
       "properties": {
         "about": { "type": "string", "minLength": 1 },
         "default": { "enum": ["stage", "count"] },
-        "count": { "type": "array", "description": "The bodies (an election bundle’s bodySlug) whose count sheets say count.", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }, "uniqueItems": true }
+        "count": { "type": "array", "description": "The bodies (an election bundle’s bodySlug) whose count sheets say count.", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }, "uniqueItems": true },
+        "contests": {
+          "type": "object",
+          "description": "Contests whose word is their own, not their body's (the university seats of the House of Commons 1918–45): in the bodies listed, a contest named under count says count and one named under stage says stage. Names match ignoring case, accents and punctuation.",
+          "required": ["about", "bodies"],
+          "additionalProperties": false,
+          "properties": {
+            "about": { "type": "string", "minLength": 1 },
+            "bodies": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }, "uniqueItems": true },
+            "count": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+            "stage": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }
+          }
+        }
       }
     },
     "nonTransferableNotes": {

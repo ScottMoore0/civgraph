@@ -25,7 +25,21 @@ export default {
    "ireland-european",
    "ireland-president",
    "limerick-mayor"
-  ]
+  ],
+  "contests": {
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom",
+    "dail-eireann"
+   ],
+   "count": [
+    "Dublin University",
+    "National University of Ireland"
+   ],
+   "stage": [
+    "Queen's University Belfast",
+    "Queen's University of Belfast"
+   ]
+  }
  },
  "nonTransferableNotes": [
   {

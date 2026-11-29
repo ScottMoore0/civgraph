@@ -108,13 +108,15 @@ export function closestSeatsHtml(closest) {
  * @param {string} key  the election key
  * @param {Map<string, string[]>} slugsByName  views/election.js contestSlugs (a fresh copy: it is consumed)
  * @param {unknown} contestStatus  the election's contest status
+ * @param {unknown} [bodySlug]  the election's body (with each contest's name, its count word)
  */
-export function bundleSheets(results, key, slugsByName, contestStatus) {
+export function bundleSheets(results, key, slugsByName, contestStatus, bodySlug = '') {
   return results.map((r) => {
     const name = String(r['constituency'] || '');
     const slug = slugsByName.get(name)?.shift() || null;
     const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (r['candidates'] || []), {
       quota: r['quota'], validPoll: r['validPoll'] ?? r['totalVotes'], seatsTotal: r['seatsTotal'], nonTransferable: r['nonTransferable'], contestStatus: r['contestStatus'] || contestStatus,
+      bodySlug, name, votingSystem: r['votingSystem'],
     });
     return { sheet, name, href: slug ? appUrl.contest(key, slug) : null };
   });
@@ -141,7 +143,7 @@ export function wireElectionStv(root, detail, slugsByName, ctx) {
     try {
       const bundle = await electionBundle(detail.key);
       if (ctx.stale()) return;
-      const contests = bundleSheets(/** @type {Array<Record<string, unknown>>} */ (bundle.results || []), detail.key, slugsByName, detail.contestStatus);
+      const contests = bundleSheets(/** @type {Array<Record<string, unknown>>} */ (bundle.results || []), detail.key, slugsByName, detail.contestStatus, detail.bodySlug);
       body.innerHTML = partyTransfersHtml(partyTransfers(contests.map((c) => c.sheet))) + closestSeatsHtml(closestSeats(contests, 10));
       run.to('shown');
     } catch {

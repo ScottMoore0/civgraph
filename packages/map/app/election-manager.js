@@ -3951,7 +3951,7 @@ export class Test2ElectionManager {
     if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
     // The body's word for one round of the count ("Stage" in Northern Ireland, "Count" in Ireland),
     // and each candidate's stages by the shared rules (owner, 28 Nov 2026; src/election/count-words.mjs).
-    const countWord = countWordOfElection(/** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {}));
+    const countWord = countWordOfElection(/** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {}), /** @type {{ constituency?: unknown }} */ (result).constituency);
     const words = COUNT_WORDS_TEXT[countWord];
     /** @param {unknown} count */
     const stageColumn = (count) => words.column.replace('{count}', formatNumber(count));

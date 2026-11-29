@@ -22,7 +22,7 @@ import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddre
 import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
 import { renderMapLicenceBlock } from './map-licence.js';
 import {
-  NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, contestOutcome, countFigures, electedOrders, groupElectionSources, headerRows, stageOutcomes, isCompiledInReference, mergeInterestCategories,
+  NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, contestOutcome, countFigures, roundHeading, electedOrders, groupElectionSources, headerRows, stageOutcomes, isCompiledInReference, mergeInterestCategories,
   orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText,
 } from './record-model.js';
 
@@ -5270,10 +5270,12 @@ async function renderContestResultPanel(item) {
   const valid = uncontested ? 0 : Number(constituency.validPoll || constituency.totalVotes) || sorted.reduce((sum, candidate) => sum + firstPrefs(candidate), 0);
   // The stage of each STV outcome by the shared rules, in the body's word (record-model.js stageOutcomes).
   const bodySlug = item['bodySlug'] || String(item['parentElectionKey'] || '').split('__')[0];
-  const staged = stv ? stageOutcomes(sorted, { quota: constituency.quota, bodySlug, countNumbers: constituency.countNumbers }) : [];
+  // The contest's own word where the registry names it (the university seats, 1918-45).
+  const contestName = item['constituency'] || item['resultName'] || constituency.constituency || '';
+  const staged = stv ? stageOutcomes(sorted, { quota: constituency.quota, bodySlug, contest: contestName, countNumbers: constituency.countNumbers }) : [];
   const orderDerived = stv && electedOrders(sorted, { quota: constituency.quota }).some((o) => o.order !== null && o.derived);
   // The Seanad panels value each paper at 1,000: votes by default, the printed values on the switch.
-  const { paperValue } = countFigures({ bodySlug, votingSystem: constituency.votingSystem });
+  const { paperValue } = countFigures({ bodySlug, votingSystem: constituency.votingSystem, contest: contestName });
   /** @param {number} n */
   const votesOrValues = (n) => (paperValue > 1
     ? `<span class="browse-as-votes">${formatNumber(Math.round((n / paperValue) * 100) / 100)}</span><span class="browse-as-values">${formatNumber(n)}</span>`
@@ -5371,7 +5373,8 @@ async function renderAreaResultsPanel(item) {
   // Linked by the person's own slug where the answer has it, as contestPersonLink.
   const personCell = (/** @type {BrowseItem} */ c) => (c?.['personId'] ? `<a href="#/persons/${encodeURIComponent(personRecordKey({ personSlug: c['personSlug'], personId: c['personId'] }))}" data-browse-link>${swatch(c)}</a>` : swatch(c));
   const numCounts = Math.max(1, Number(data.numCounts) || 1);
-  const ntKey = countFigures({ bodySlug: String(item['key'] || item['id'] || '').split('__')[0], votingSystem: data.votingSystem || item['votingSystem'] }).ntNote;
+  const areaBody = String(item['key'] || item['id'] || '').split('__')[0];
+  const ntKey = countFigures({ bodySlug: areaBody, votingSystem: data.votingSystem || item['votingSystem'] }).ntNote;
   const ntNoteText = ntKey ? NT_NOTE_TEXT[/** @type {keyof typeof NT_NOTE_TEXT} */ (ntKey)] : '';
   const pct = (/** @type {unknown} */ value) => (Number.isFinite(Number(value)) && value !== null ? `${Number(value).toFixed(2)}%` : '');
   const head = candidates.map((/** @type {BrowseItem} */ c) => `<th scope="col" class="browse-num">${personCell(c)}</th>`).join('');
@@ -5386,7 +5389,8 @@ async function renderAreaResultsPanel(item) {
   }).join('');
   const countTables = numCounts > 1 ? areas.map((/** @type {BrowseItem} */ area) => {
     const own = normalizeArray(area['candidates']);
-    const countHead = Array.from({ length: numCounts }, (_, i) => `<th scope="col" class="browse-num">Count ${i + 1}</th>`).join('');
+    const word = roundHeading({ bodySlug: areaBody, contest: area['name'] });
+    const countHead = Array.from({ length: numCounts }, (_, i) => `<th scope="col" class="browse-num">${word} ${i + 1}</th>`).join('');
     const candidateRows = own.map((/** @type {BrowseItem} */ c) => `<tr><th scope="row">${personCell(byId.get(String(c['id'])) || { name: c['id'] })}</th>${normalizeArray(c['counts']).map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`).join('');
     const nt = normalizeArray(area['nonTransferable']);
     const ntRow = nt.some((/** @type {unknown} */ v) => v !== null && v !== undefined)

@@ -95,13 +95,15 @@ export function countFiguresAsVotes(result, candidates, value) {
 const fill = (pattern, values) => pattern.replace(/\{(\w+)\}/g, (all, k) => (values[k] === undefined ? all : String(values[k])));
 
 /**
- * The word an election's count says: its body's (bodySlug, else the body part of its key).
+ * The word an election's count says: its body's (bodySlug, else the body part of its key), or the
+ * contest's own where the registry names it (the university seats of 1918-45; core contestCountWord).
  * @param {{ bodySlug?: unknown, key?: unknown } | null | undefined} election
+ * @param {unknown} [contestName]  the contest's name, when one contest is shown
  * @returns {CountWord}
  */
-export function countWordOfElection(election) {
+export function countWordOfElection(election, contestName) {
   const slug = election?.bodySlug || String(election?.key || '').split('__')[0];
-  return countWordFor(slug);
+  return countWordFor(slug, contestName);
 }
 
 /**

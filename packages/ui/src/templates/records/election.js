@@ -9,8 +9,8 @@
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll, isUncontestedResult, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
-import { countWordFor, votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
-import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
+import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
   backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, recordHeader, recordLayout, recordSection,
   refList, refMarks,
@@ -242,9 +242,9 @@ export function electionBody(page, { canonical, links } = {}) {
       elected: elected(c.elected), excluded: c.excluded === 1, electedAt: c.electedAt ?? null, excludedAt: c.excludedAt ?? null,
       electedOrder: c.electedOrder ?? null, electedOrderBasis: c.electedOrderBasis ?? null, counts: countsByOrd.get(c.ord) || [],
     }));
-    const staged = stv ? stageOutcomes(staging, { quota: contest.quota, bodySlug }) : [];
+    const staged = stv ? stageOutcomes(staging, { quota: contest.quota, bodySlug, contest: name }) : [];
     const orderDerived = stv && electedOrders(staging, { quota: contest.quota }).some((o) => o.order !== null && o.derived);
-    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem });
+    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem, contest: name });
     /** A figure of the infobox: the votes, with the printed values beside them on a valued count. @param {number} n */
     const infoFigure = (n) => (paperValue > 1 ? `${numberText(Math.round((n / paperValue) * 100) / 100)} (${numberText(n)} as printed)` : numberText(n));
     const constituency = page.constituency
@@ -290,8 +290,8 @@ export function electionBody(page, { canonical, links } = {}) {
     });
     const candidatesBody = html`${valuesSwitch(paperValue)}${candidateTable}${orderDerived ? html`<p class="cg-record-section__note" data-order-note>${ORDER_OUTCOME_TEXT.derived}</p>` : ''}`;
     const byOrd = new Map(candidates.map((c) => [c.ord, c]));
-    // A round of the count in the body's word: Stage (Northern Ireland) or Count (the registry's countWords).
-    const roundWord = countWordFor(bodySlug) === 'stage' ? 'Stage' : 'Count';
+    // A round of the count in the contest's word: Stage (Northern Ireland) or Count (core contest-outcomes roundHeading).
+    const roundWord = roundHeading({ bodySlug, contest: name });
     const countTable = grid.counts > 1 ? dataTable({
       label: 'Count by count',
       cards: true,

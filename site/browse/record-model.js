@@ -104,7 +104,7 @@ export function contestOutcome(row) {
 }
 
 export {
-  STAGE_OUTCOME_TEXT, stageOutcomes, ORDER_OUTCOME_TEXT, electedOrders, countFigures, NT_NOTE_TEXT,
+  STAGE_OUTCOME_TEXT, stageOutcomes, ORDER_OUTCOME_TEXT, electedOrders, countFigures, NT_NOTE_TEXT, contestCountWord, roundHeading,
 } from '../pkg/core/src/contest-outcomes.mjs';
 
 /**

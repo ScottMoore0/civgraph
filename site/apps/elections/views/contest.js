@@ -45,7 +45,7 @@ export async function render(root, route, ctx) {
   const stv = isStv(detail.votingSystem);
   const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), {
     quota: c['quota'], validPoll: c['validPoll'] ?? c['totalVotes'], seatsTotal: c['seatsTotal'], nonTransferable: c['nonTransferable'],
-    contestStatus: c['contestStatus'] || detail.contestStatus, bodySlug: detail.bodySlug,
+    contestStatus: c['contestStatus'] || detail.contestStatus, bodySlug: detail.bodySlug, name: c['constituency'] ?? c['name'],
     votingSystem: c['votingSystem'] || detail.votingSystem, showValues: route.query.get('values') === '1',
   });
   const valid = sheet.validPoll;

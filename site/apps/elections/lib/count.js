@@ -14,7 +14,8 @@
  */
 import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
 import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.mjs';
-import { countWordFor, nonTransferableNoteFor, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { nonTransferableNoteFor, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { contestCountWord } from '../../../pkg/core/src/contest-outcomes.mjs';
 import { num } from './format.js';
 
 /**
@@ -40,10 +41,10 @@ import { num } from './format.js';
  * from the count where unambiguous: electedOrderBasis); the note the non-transferable row carries
  * (`ntNote`); and where a ballot paper is worth more than one vote in the printed figures (the
  * Seanad panels, 1,000), the figures as votes, the value divided out, unless `showValues`.
- * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown, votingSystem?: unknown, showValues?: boolean }} contest  the contest row as the API gives it, the election's body and the contest's system
+ * @param {{ quota?: unknown, validPoll?: unknown, seatsTotal?: unknown, nonTransferable?: unknown, contestStatus?: unknown, bodySlug?: unknown, votingSystem?: unknown, name?: unknown, showValues?: boolean }} contest  the contest row as the API gives it, the election's body, the contest's name (its count word: core contestCountWord) and the contest's system
  */
 export function countSheet(candidates, contest = {}) {
-  const paper = paperValueFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem });
+  const paper = paperValueFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name });
   const scale = paper > 1 && !contest.showValues ? paper : 1;
   /** @param {number | null} v */
   const scaled = (v) => (v === null || scale === 1 ? v : v / scale);
@@ -143,8 +144,8 @@ export function countSheet(candidates, contest = {}) {
     validPoll: scaled(num(contest.validPoll)) ?? (votes ? rows.reduce((s, r) => s + (r.firstPrefs || 0), 0) : null),
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
-    word: countWordFor(contest.bodySlug),
-    ntNote: nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem }),
+    word: contestCountWord({ bodySlug: /** @type {string} */ (contest.bodySlug ?? ''), contest: /** @type {string} */ (contest.name ?? '') }),
+    ntNote: nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name }),
     // A ballot paper's value in the printed figures, and whether the figures shown are those values.
     paper,
     showsValues: paper > 1 && !!contest.showValues,

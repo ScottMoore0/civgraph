@@ -37,6 +37,13 @@ export interface ElectionTypesRegistry {
     default: "stage" | "count";
     /** The bodies (an election bundle’s bodySlug) whose count sheets say count. */
     count: string[];
+    /** Contests whose word is their own, not their body's (the university seats of the House of Commons 1918–45): in the bodies listed, a contest named under count says count and one named under stage says stage. Names match ignoring case, accents and punctuation. */
+    contests?: {
+      about: string;
+      bodies: string[];
+      count?: string[];
+      stage?: string[];
+    };
   };
   /** Which note a count sheet's non-transferable row carries: the first rule whose fields all match the contest. */
   nonTransferableNotes?: {
