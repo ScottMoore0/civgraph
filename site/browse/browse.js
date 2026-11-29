@@ -1825,7 +1825,7 @@ function renderPortalSection(section) {
           <div class="browse-portal-column">
             <h3>${escapeHtml(column.heading)}</h3>
             <ul>
-              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${href.startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}
+              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${String(href).startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}
             </ul>
           </div>
         `).join('')}
