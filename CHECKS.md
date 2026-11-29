@@ -161,6 +161,9 @@ These run only when someone names them. They are not part of any gate.
   `check:test2`), `catalogue:check`, `records:verify` (local),
   `monitor:test2:cdn` (network), `lint:strict`, `test:browser` (the whole Playwright
   directory) and `check:intake` (an alias of four tier 1 steps).
+- **Launch readiness (29 Nov 2026).** `audit:live` (`scripts/check/live-site.mjs`) reads the live
+  site, one request at a time, for the live checks of `docs/launch-readiness.md`: pages, records,
+  listing and noindex, error pages, API, headers and links. Network; never part of a gate.
 - **Civgraph Elections (not public yet, 11 Nov 2026).** `build:elections-app` (the private pivot
   extracts) and `audit:elections-app` (docs/tasks/elections-app-data-audit.md) read the local
   records build; `test:browser:elections` (`tests/browser/elections-app.spec.cjs`) drives every

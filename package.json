@@ -188,6 +188,7 @@
     "check:contributions": "node tests/functions/contribution-schema.test.mjs && node tests/functions/contribution-flow.test.mjs && node tests/functions/access-jwt.test.mjs",
     "check:method-guards": "node tests/functions/method-guards.test.mjs",
     "check:browse-cache": "node scripts/check/rules/browse-cache-tokens.mjs --check",
+    "audit:live": "node scripts/check/live-site.mjs",
     "check:sitemap": "node scripts/build/build-sitemap.mjs --check",
     "test:browse-pages": "node tests/functions/browse-pages.test.mjs",
     "check:app-shell-cache": "node scripts/check/rules/app-shell-cache-tokens.mjs",
