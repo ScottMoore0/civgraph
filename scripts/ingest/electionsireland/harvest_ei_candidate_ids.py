@@ -178,6 +178,7 @@ def assign(page_candidates, file_candidates):
     for index, entry in enumerate(page_candidates):
         by_key[matchkey(entry['name'])].append(index)
 
+    file_key_count = collections.Counter(matchkey(c.get('name')) for c in file_candidates)
     assignments = {}
     how = {}
     used = set()
@@ -186,6 +187,15 @@ def assign(page_candidates, file_candidates):
         hits = [i for i in by_key.get(key, []) if i not in used]
         if len(hits) == 1:
             used.add(hits[0])
+            assignments[index] = page_candidates[hits[0]]['id']
+            how[index] = 'name'
+        # A page that lists one person twice under one link (the 1992 Dublin West page
+        # names Brian Lenihan, ID=2517, in the result table and again below it) is one
+        # person, not two. Taken only when every hit carries the same id and the file
+        # holds that name once: two rows of one name in the file stay ambiguous.
+        elif len(hits) > 1 and len({page_candidates[i]['id'] for i in hits}) == 1 \
+                and file_key_count[key] == 1:
+            used.update(hits)
             assignments[index] = page_candidates[hits[0]]['id']
             how[index] = 'name'
 
@@ -471,6 +481,104 @@ def harvest_relatives(client, ids=None, refresh=False, delay=1.2):
     print('wrote ' + RELATIVES)
 
 
+RESULT_LINK = re.compile(r'result\.cfm\?election=([^&"\'>]+)&(?:amp;)?cons=(\d+)', re.I)
+
+
+def write_source(path, data):
+    """Write a constituency file back in its own layout: the indent it was written with (some
+    files use one space, most two) and LF line ends, so a run's diff is only what changed."""
+    indent = 2
+    with open(path, encoding='utf-8') as fh:
+        fh.readline()
+        second = fh.readline()
+    if second.strip():
+        indent = max(1, len(second) - len(second.lstrip(' ')))
+    with open(path, 'w', encoding='utf-8', newline='\n') as fh:
+        json.dump(data, fh, ensure_ascii=False, indent=indent)
+        fh.write('\n')
+
+
+def contest_of(url):
+    """(election code, constituency number) of a result.cfm url, lower-cased."""
+    found = RESULT_LINK.search(re.sub(r'\s+', '', url or ''))
+    return (found.group(1).lower(), found.group(2)) if found else None
+
+
+def contests_on_candidate_page(html):
+    """Every (election, cons) a candidate page links its results to. The links wrap their
+    parameters over several lines, so whitespace is dropped before reading them."""
+    return {(m.group(1).lower(), m.group(2)) for m in RESULT_LINK.finditer(re.sub(r'\s+', '', html or ''))}
+
+
+def harvest_from_candidate_pages(client, files, delay=1.2, dry_run=False, refresh=False):
+    """Ids for the rows of contests whose result page ElectionsIreland serves cut short.
+
+    Some result pages end part-way through the candidate table, every time they are asked
+    for (1922 Dublin South stops after its first candidate, 1999 Castlebar before it), so
+    the matching pass finds no link for most of their rows. The candidate pages are whole,
+    and each lists the contests its person stood in. For an id-less row, every id that
+    the same name carries elsewhere in the body (rows and page rosters) is a candidate;
+    its page is read, and the id is taken only when exactly one candidate's page lists
+    this contest, no other row of the file has that name, and no other row already holds
+    the id. Rows are marked 'candidate-page' in the counts."""
+    pool = collections.defaultdict(set)   # matchkey(name) -> ids
+    for _, path in files:
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        for candidate in data.get('candidates') or []:
+            if candidate.get('ei_candidate_id'):
+                pool[matchkey(candidate.get('name'))].add(int(candidate['ei_candidate_id']))
+        for entry in data.get('ei_candidates') or []:
+            pool[matchkey(entry.get('name'))].add(int(entry['id']))
+
+    stats = collections.Counter()
+    for body, path in files:
+        with open(path, encoding='utf-8') as fh:
+            data = json.load(fh)
+        contest = contest_of(str(data.get('source_url') or ''))
+        candidates = data.get('candidates') or []
+        open_rows = [i for i, c in enumerate(candidates) if not c.get('ei_candidate_id')]
+        if not contest or not open_rows:
+            continue
+        page_html, _ = fetch(client, data['source_url'], refresh=refresh, delay=delay)
+        if page_html and len(parse_candidate_ids(page_html)) >= len(candidates):
+            continue  # a whole page: the matching pass decides these rows
+        held = {int(c['ei_candidate_id']) for c in candidates if c.get('ei_candidate_id')}
+        keys = collections.Counter(matchkey(c.get('name')) for c in candidates)
+        changed = False
+        for index in open_rows:
+            name = candidates[index].get('name')
+            key = matchkey(name)
+            if keys[key] > 1:
+                stats['rows:same-name-in-file'] += 1
+                continue
+            ids = set(pool.get(key, set()))
+            if not ids:
+                ids = {i for k, v in pool.items() if names_compatible(name, ' '.join(k.split())) for i in v}
+            ids -= held
+            if not ids:
+                stats['rows:no-candidate-id'] += 1
+                continue
+            listed = []
+            for number in sorted(ids):
+                html, _ = fetch(client, 'https://electionsireland.org/candidate.cfm?ID=%d' % number, delay=delay)
+                if html and contest in contests_on_candidate_page(html):
+                    listed.append(number)
+            if len(listed) != 1:
+                stats['rows:%s' % ('no-page-lists-it' if not listed else 'two-pages-list-it')] += 1
+                continue
+            candidates[index]['ei_candidate_id'] = listed[0]
+            held.add(listed[0])
+            changed = True
+            stats['rows:candidate-page'] += 1
+            print('  %s %s: %s -> ei:%d' % (body, os.path.relpath(path, ELECTIONS), name, listed[0]), flush=True)
+        if changed and not dry_run:
+            write_source(path, data)
+            stats['files:written'] += 1
+    for key in sorted(stats):
+        print('%-28s %d' % (key, stats[key]))
+
+
 def source_files(bodies=None):
     out = []
     for path in sorted(glob.glob(os.path.join(ELECTIONS, '*', '*', '*.json'))):
@@ -502,6 +610,9 @@ def main():
                              'With no ids: every source id that shares a name with another.')
     parser.add_argument('--byelections', action='store_true',
                         help="also recover source urls for by-elections, which carry none.")
+    parser.add_argument('--candidate-pages', action='store_true',
+                        help='for contests whose result page is served cut short, take ids from the '
+                             'candidate pages that list the contest, then stop.')
     args = parser.parse_args()
 
     bodies = set(args.body) if args.body and not args.all else None
@@ -512,6 +623,9 @@ def main():
         return
     if args.relatives is not None:
         harvest_relatives(client, ids=args.relatives, refresh=args.refresh, delay=args.delay)
+        return
+    if args.candidate_pages:
+        harvest_from_candidate_pages(client, files, delay=args.delay, dry_run=args.dry_run)
         return
     byelections = byelection_index(client, refresh=args.refresh, delay=args.delay)         if args.byelections else {}
     if args.byelections:
@@ -608,9 +722,7 @@ def main():
                 changed = True
 
         if changed and not args.dry_run:
-            with open(path, 'w', encoding='utf-8') as fh:
-                json.dump(data, fh, ensure_ascii=False, indent=2)
-                fh.write('\n')
+            write_source(path, data)
             stats['files:written'] += 1
 
         if fetched % 100 == 0:
