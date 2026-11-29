@@ -103,3 +103,18 @@ test('fix 3: the failure panel says the site was updated after a deploy, and off
   assert.match(html, /<button type="button" class="cg-button" data-reload>Reload the page<\/button>/);
   assert.ok(failureHtml(new Error('HTTP 500 <b>'), esc).includes('HTTP 500 &lt;b&gt;'), 'any other error is shown, escaped');
 });
+
+// ------------------------------------------------------------------ 2. "On the map"
+
+test('fix 2: an election layer id in the map\'s form or the accent-folded one names the election', async () => {
+  const { electionLayerId, isElectionLayerId } = await import('../../packages/map/src/election/layer-id.mjs');
+  const dail = { body: 'Dáil Éireann', date: '2024-11-29' };
+  assert.equal(electionLayerId(dail), 'election-dil-ireann-2024-11-29', 'the map writes what it always wrote');
+  assert.ok(isElectionLayerId(dail, 'election-dil-ireann-2024-11-29'));
+  assert.ok(isElectionLayerId(dail, 'election-dail-eireann-2024-11-29'), 'Browse and the records link with this');
+  assert.ok(!isElectionLayerId(dail, 'election-dail-eireann-2020-02-08'));
+  const ni = { body: 'Northern Ireland Assembly', date: '2022-05-05' };
+  assert.equal(electionLayerId(ni), 'election-northern-ireland-assembly-2022-05-05');
+  assert.ok(isElectionLayerId(ni, 'election-northern-ireland-assembly-2022-05-05'));
+  assert.equal(electionLayerId({ body: '', date: '2022-05-05' }), '');
+});

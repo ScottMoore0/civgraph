@@ -1,0 +1,47 @@
+const { test, expect } = require('./helpers/no-tile-network.cjs');
+const fs = require('fs');
+const path = require('path');
+
+// The live bugs of the Elections benchmark review of 29 Nov 2026 (stream w33-elections-bugs).
+// Like elections-app.spec.cjs, it needs the records build (or CIVGRAPH_RECORDS_DB, a copy of one).
+const ROOT = path.join(__dirname, '..', '..');
+const RECORDS = fs.existsSync(process.env.CIVGRAPH_RECORDS_DB || path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const MISSING = /asks for (something|things) not found here/;
+
+/** The map page's messages (the "not found here" notice is one). */
+const notices = (page) => page.evaluate(() => [...document.querySelectorAll('[role=status],[role=alert]')].map((e) => e.textContent || '').join(' | '));
+
+test.describe('Civgraph Elections: benchmark fixes', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+
+  for (const [name, layer, title] of [
+    ['2024 Dáil (the accent-folded id Browse and the records write)', 'election-dail-eireann-2024-11-29', /2024 Irish general election/],
+    ['2024 Dáil (the id the map writes)', 'election-dil-ireann-2024-11-29', /2024 Irish general election/],
+    ['2022 Assembly', 'election-northern-ireland-assembly-2022-05-05', /2022 Northern Ireland Assembly election/],
+  ]) {
+    test(`fix 2: "on the map" opens the ${name} on a fresh load`, async ({ page }) => {
+      await page.goto(`/maps/#layers=${layer}`);
+      await expect(page).toHaveTitle(title, { timeout: 20000 });
+      expect(await notices(page)).not.toMatch(MISSING);
+    });
+  }
+
+  test('fix 2: changing only the address after # opens the election', async ({ page }) => {
+    await page.goto('/maps/#layers=election-northern-ireland-assembly-2022-05-05');
+    await expect(page).toHaveTitle(/2022 Northern Ireland Assembly election/, { timeout: 20000 });
+    await page.evaluate(() => { location.hash = 'layers=election-dail-eireann-2024-11-29'; });
+    await expect(page).toHaveTitle(/2024 Irish general election/, { timeout: 20000 });
+    expect(await notices(page)).not.toMatch(MISSING);
+  });
+
+  test('fix 2: the 2024 Dáil and 2022 Assembly pages link to an election the map opens', async ({ page }) => {
+    for (const slug of ['dail-eireann-2024-11-29', 'northern-ireland-assembly-2022-05-05']) {
+      await page.goto(`/elections/${slug}/`);
+      const href = await page.locator('a', { hasText: 'on the map' }).first().getAttribute('href');
+      expect(href).toMatch(/^\/maps\/#layers=election-/);
+      await page.goto(String(href));
+      await expect(page).not.toHaveTitle(/^Civgraph - Maps/, { timeout: 20000 });
+      expect(await notices(page)).not.toMatch(MISSING);
+    }
+  });
+});

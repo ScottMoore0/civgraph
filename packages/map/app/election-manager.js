@@ -138,6 +138,7 @@ import {
   listedElections
 } from '../src/election/grouped-years.mjs';
 import { GroupedYearMethods } from '../src/election/grouped-year-methods.js';
+import { electionLayerId, isElectionLayerId } from '../src/election/layer-id.mjs';
 import { ElectionGroupMethods } from '../src/election/election-group-methods.js';
 import { TransfersSvgMethods } from '../src/election/transfers-svg-methods.js';
 import { transfersEngine } from '../src/election/transfers-engine.mjs';
@@ -5964,14 +5965,15 @@ export class Test2ElectionManager {
 
   /** @param {{ body?: unknown, date?: unknown } | null} [entry] */
   getCanonicalLayerId(entry = this.activeEntry) {
-    if (!entry?.body || !entry?.date) return '';
-    return `election-${mainElectionSlug(entry.body)}-${entry.date}`;
+    return electionLayerId(entry);
   }
 
   /** @param {unknown} layerId */
   findEntryByCanonicalLayerId(layerId) {
     if (!layerId) return null;
-    const found = (this.catalogue?.elections || []).find((entry) => this.getCanonicalLayerId(entry) === layerId);
+    // The map's own form (election-dil-ireann-...) or the accent-folded one Browse, the records
+    // and the Elections app link with (election-dail-eireann-...): election/layer-id.mjs.
+    const found = (this.catalogue?.elections || []).find((entry) => isElectionLayerId(entry, layerId));
     if (found) return found;
     // election-northern-ireland-local-elections-1911: a pre-1921 year by its earlier name.
     const year = groupedYearForLayerId(layerId);
@@ -5986,16 +5988,6 @@ export class Test2ElectionManager {
 
 // Opening a grouped year (packages/map/src/election/grouped-year-methods.js).
 installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods]);
-
-/** @param {unknown} value */
-function mainElectionSlug(value) {
-  return String(value || '')
-    .toLowerCase()
-    .trim()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/[\s]+/g, '-')
-    .replace(/-+/g, '-');
-}
 
 /**
  * A by-election is compared with the last result in its own area, not with the whole general
