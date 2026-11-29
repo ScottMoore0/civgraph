@@ -4,7 +4,7 @@ import path from 'node:path';
 import { resolveApprovedPublicationSources } from '../lib/approved-publication-index.mjs';
 import { normalizeFiles, normalizeLinks } from '../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../lib/source-availability.mjs';
-import { mapRights } from '../lib/map-licence.mjs';
+import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../lib/map-licence.mjs';
 import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
 import { personSlug, placeNameKey } from '@civgraph/core/format.js';
@@ -650,6 +650,9 @@ function main() {
  * @param {Set<string>} thumbnailIds
  */
 function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, thumbnailIds) {
+  // A map with no licence of its own takes its source map's, or its providers' standing licence
+  // (data/database/provider-licences.json; owner decision D1, 29 Nov 2026).
+  const resolveLicence = catalogueLicenceResolver(mapsData.maps || []);
   const mapRecords = (mapsData.maps || []).filter((map) => !map.hidden).map((map) => {
     /** @type {RawCategory} */
     const category = categoriesById.get(map.category) || {};
@@ -665,7 +668,7 @@ function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, 
     const title = mapDisplayTitle(map, mapClassInfoById.get(map.id), rawTitle);
     // The licence, the attribution it asks for and the sources' credits, shown in the map
     // page's "Licence and sources" block (scripts/lib/map-licence.mjs; citations review, 24 Nov 2026).
-    const rights = mapRights(map);
+    const rights = mapRights(map, resolveLicence);
     return compactObject({
       id: map.id,
       slug: map.slug || slugify(map.id || title),
@@ -683,6 +686,7 @@ function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, 
       provider: normalizeArray(map.provider || map.providers),
       credits: normalizeArray(map.credits || map.credit || map.sourceCredit),
       licence: rights.licence,
+      licenceBasis: rights.licenceBasis,
       licenceNote: rights.licenceNote,
       attribution: rights.attribution,
       sourceCredits: rights.sourceCredits,
@@ -742,6 +746,9 @@ function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, 
       loadable: Boolean(entry.mapId || entry.layerId || entry.sourceMapId || (entry.geography && entry.csv)),
       geography: entry.geography || null,
       license: licence?.short || licence?.name || null,
+      // The statistic's own licence, shown in the page's "Licence and sources" block as a map's is.
+      licence: licenceDisplay(licence?.short || licence?.name, licence?.url),
+      licenceBasis: licence?.short || licence?.name ? 'own' : null,
       thumbnail: thumbnailForCandidates(thumbnailIds, [entry.layerId, entry.mapId, entry.sourceMapId, entry.geography, id], entry.name || entry.title || id, 'table'),
       sourceFiles: normalizeFiles([entry.files, entry.file, entry.sourceFile, csvUrl].filter(Boolean)),
       references: [

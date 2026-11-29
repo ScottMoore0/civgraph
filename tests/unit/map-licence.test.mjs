@@ -55,7 +55,7 @@ test('mapRights reads both spellings of each key, and the attribution and source
     licence: 'CC-BY-4.0', licenceUrl: CC_BY_URL, licenceNote: ' Built for  Civgraph. ',
     attribution: 'Contains Tailte Éireann data.', sourceCredits: ['Tailte Éireann', 'OSNI', 'Tailte Éireann', ''],
   }), {
-    licence: { name: 'CC BY 4.0', url: CC_BY_URL, page: '/pages/licence#rights-cc-by-4.0' },
+    licence: { name: 'CC BY 4.0', url: CC_BY_URL, page: '/pages/licence#rights-cc-by-4.0' }, licenceBasis: 'own',
     licenceNote: 'Built for Civgraph.',
     attribution: 'Contains Tailte Éireann data.',
     sourceCredits: ['Tailte Éireann', 'OSNI'],
@@ -64,7 +64,7 @@ test('mapRights reads both spellings of each key, and the attribution and source
     { name: 'Open Government Licence v3.0', url: OGL_URL, page: '/pages/licence#rights-ogl-3.0' });
   assert.equal(mapRights({ license: 'x', licenseNote: 'n' }).licenceNote, 'n');
   assert.deepEqual(mapRights({ sourceCredits: 'One body' }).sourceCredits, ['One body']);
-  assert.deepEqual(mapRights({}), { licence: null, licenceNote: null, attribution: null, sourceCredits: [] });
+  assert.deepEqual(mapRights({}), { licence: null, licenceBasis: null, licenceNote: null, attribution: null, sourceCredits: [] });
 });
 
 test('every licence in the catalogue is shown, and the common ones link a Licence page section', () => {
