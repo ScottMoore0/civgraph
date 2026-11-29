@@ -285,7 +285,7 @@ def label_text(t):
 # before the cell is read. Left to the totals and the hand checks: bare ascender letters
 # ('b 3,385', a figure's height), daggers (in a shaded cell a figure and its shading make one
 # tall blot like a dagger), and cells cut too high or too low or of another type size.
-MARKS_VERSION = 3                          # bumped with each change to the filter: cells read before are read again
+MARKS_VERSION = 4                          # bumped with each change to the filter: cells read before are read again
 CELL_H_PX, CELL_U_PX = 32, 32 / 1.5        # cell height; nominal figure height (grid TOP_U + BOT_U)
 TOP_FRAC = 1.2 / 1.5                       # the baseline's place in the cell (grid TOP_U / (TOP_U + BOT_U))
 SHADED_SPECKS = 12                         # specks (ink of under 8 px) that make a cell shaded
@@ -457,7 +457,13 @@ def strip_marks(img):
     if not drop:
         return img
     out = np.array(img, copy=True)
-    out[np.isin(lab, [ids[i] for i in drop])] = 255
+    # with the grey edge of each stroke (anti-aliasing): a faint outline left behind is read as
+    # a figure ('(d)' alone had been read 7 and '(a) .' 4)
+    import cv2
+    mask = np.isin(lab, [ids[i] for i in drop]).astype(np.uint8)
+    mask = cv2.dilate(mask, np.ones((3, 3), np.uint8), iterations=2).astype(bool)
+    keep = np.isin(lab, [ids[i] for i in range(len(ids)) if i not in drop])
+    out[mask & ~keep & (out >= 140) | np.isin(lab, [ids[i] for i in drop])] = 255
     return out
 
 
