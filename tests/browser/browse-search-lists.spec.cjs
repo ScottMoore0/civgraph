@@ -130,12 +130,13 @@ test("a person's page leads with the career; the votes are folded with a summary
 });
 
 test("a register entry's text is repaired and its sources listed once", async ({ page }) => {
-  await page.goto(`${BASE}/browse/register-interests/ni-register-record-6c7f3e8ee96a1444`);
-  const interests = page.locator('.browse-register-interests-panel');
+  // The server-rendered page (Browse review phase 2): interests in their section, references once.
+  await page.goto(`${BASE}/browse/register-interests/ni-register-record-6c7f3e8ee96a1444`, { timeout: 120_000 });
+  const interests = page.locator('#interests');
   await expect(interests).toContainText('£9,600', { timeout: 20_000 });
   await expect(interests).not.toContainText('&eacute;');
   await expect(interests).not.toContainText(/Unremunerated interests/);
-  const sources = await page.locator('.browse-sources-panel li').allTextContents();
+  const sources = await page.locator('.cg-reflist li').allTextContents();
   expect(new Set(sources).size).toBe(sources.length);
 });
 
