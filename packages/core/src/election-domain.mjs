@@ -173,6 +173,10 @@ const DEFAULT_PARTY_COLOURS = new Map(/** @type {Array<[string, string]>} */ (pa
 // each other or carry none (no label, Unity, the Ulster Popular Unionist Party).
 const REGISTRY_COLOUR_KEYS = new Set(partyPalettes.electionsRegistryWins);
 
+// The election palette by party id (the parties registry's `electionsById`, joined with the rows
+// above resolved to their ids: packages/registries/src/party-resolver.mjs electionColoursById).
+const PARTY_COLOURS_BY_ID = new Map(/** @type {Array<[string, string]>} */ (partyPalettes.electionsById));
+
 /** The colour of a party with none of its own, or of no party (the build's fallback slate). */
 export const NEUTRAL_PARTY_COLOUR = partyPalettes.neutral;
 
@@ -344,6 +348,33 @@ export function normalizeParty(value) {
  */
 export function partyColour(value, fallback = NEUTRAL_PARTY_COLOUR) {
   return DEFAULT_PARTY_COLOURS.get(normalizeName(value)) || fallback;
+}
+
+/**
+ * The colour of a party by its id (the party resolver's), or '' when the registry has none.
+ * @param {unknown} partyId
+ * @returns {string}
+ */
+export function partyColourForId(partyId) {
+  return (partyId && PARTY_COLOURS_BY_ID.get(String(partyId))) || '';
+}
+
+/**
+ * The colour a party-summary row is drawn in: by its party id, else by its name, else by a label
+ * as printed (the palettes); failing those, the colour its candidates' result files give most
+ * often, a placeholder grey aside; else the neutral colour. Keyed by id first because the records
+ * name a party as the registry does ("Democratic Unionist Party"), which the name-keyed palette
+ * ("dup") does not hold (Elections benchmark of 29 Nov 2026, fix 1).
+ * @param {{ partyId?: unknown, party?: unknown, labels?: unknown[] }} row
+ * @param {Map<string, number>} [candidateColours] colour -> candidates drawn in it
+ * @returns {string}
+ */
+export function summaryPartyColour(row, candidateColours) {
+  const byName = [row.party, ...(row.labels || [])].map((name) => DEFAULT_PARTY_COLOURS.get(normalizeName(name))).find(Boolean);
+  const fromFiles = [...(candidateColours || new Map())]
+    .filter(([colour]) => /^#[0-9a-f]{6}$/i.test(colour) && !isNeutralGrey(colour))
+    .sort((a, b) => b[1] - a[1])[0]?.[0];
+  return partyColourForId(row.partyId) || byName || (fromFiles ? fromFiles.toLowerCase() : '') || NEUTRAL_PARTY_COLOUR;
 }
 
 // What a candidate's Status means (RG-01), in the order tried: the statuses registry's
@@ -1677,13 +1708,15 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
 export function buildPartySummary(results = []) {
   /** @type {Map<string, Omit<PartySummaryRow, 'share'>>} */
   const rows = new Map();
+  /** @type {Map<Omit<PartySummaryRow, 'share'>, Map<string, number>>} a row's candidates' file colours */
+  const fileColours = new Map();
   let totalVotes = 0;
   const rowOf = (/** @type {ResultCandidate} */ candidate) => {
     // A member with no label is counted as such, never as the winning party of the contest.
     const label = candidate.party || NO_LABEL;
     const party = candidate.partyName || label;
     const key = candidate.partyId ? `id:${candidate.partyId}` : (normalizeName(label) || label);
-    if (!rows.has(key)) rows.set(key, { party, ...(candidate.partyId ? { partyId: candidate.partyId, labels: [] } : {}), seats: 0, stood: 0, votes: 0, colour: partyColour(party) });
+    if (!rows.has(key)) rows.set(key, { party, ...(candidate.partyId ? { partyId: candidate.partyId, labels: [] } : {}), seats: 0, stood: 0, votes: 0, colour: '' });
     const row = /** @type {Omit<PartySummaryRow, 'share'>} */ (rows.get(key));
     if (row.labels && candidate.party && !row.labels.includes(candidate.party)) row.labels.push(candidate.party);
     return row;
@@ -1694,6 +1727,11 @@ export function buildPartySummary(results = []) {
       if (candidate.autoReturnedCeannComhairle) continue;
       const row = rowOf(candidate);
       row.stood += 1;
+      if (candidate.colour) {
+        const seen = fileColours.get(row) || new Map();
+        seen.set(String(candidate.colour), (seen.get(String(candidate.colour)) || 0) + 1);
+        fileColours.set(row, seen);
+      }
       // An unopposed return counts as a seat (above) and a candidate, never as votes.
       if (isUnopposedCandidate(candidate)) {
         if (candidate.elected !== false) row.unopposedSeats = (row.unopposedSeats || 0) + 1;
@@ -1705,7 +1743,7 @@ export function buildPartySummary(results = []) {
     }
   }
   return [...rows.values()]
-    .map((row) => ({ ...row, ...(row.labels ? { labels: [...row.labels].sort() } : {}), share: partyShare(row, totalVotes) }))
+    .map((row) => ({ ...row, ...(row.labels ? { labels: [...row.labels].sort() } : {}), colour: summaryPartyColour(row, fileColours.get(row)), share: partyShare(row, totalVotes) }))
     .sort((a, b) => b.seats - a.seats || b.votes - a.votes || a.party.localeCompare(b.party));
 }
 

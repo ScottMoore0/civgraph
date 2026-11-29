@@ -52,6 +52,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadRegistry, REPO_ROOT } from '../index.mjs';
+import { electionColoursById } from '../party-resolver.mjs';
 import { bodySlugsWithFlag, catalogueBodyAliases, catalogueCouncilNames, niLocalGroupSlugs } from '../councils.mjs';
 import { typesWithBehaviour } from '../layers.mjs';
 import { browserElectionBodies, catalogueShelves } from '../election-bodies.mjs';
@@ -113,6 +114,8 @@ export function browserSlices(root = REPO_ROOT) {
     'party-palettes.json': {
       elections: parties.palettes.elections.map(({ party, colour }) => [party, colour]),
       electionsRegistryWins: parties.palettes.elections.filter((row) => row.registryWins).map(({ party }) => party),
+      // [party id, colour]: the election palette by party id (party-resolver.mjs electionColoursById).
+      electionsById: electionColoursById(/** @type {Parameters<typeof electionColoursById>[0]} */ (/** @type {unknown} */ (parties))),
       mapLocal: parties.palettes.mapLocal.map(({ party, colour }) => [party, colour]),
       mapRoi: parties.palettes.mapRoi.map(({ party, colour }) => [party, colour]),
       viewer: parties.palettes.viewer.map(({ party, colour }) => [party, colour]),

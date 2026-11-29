@@ -188,11 +188,12 @@
     "palettes": {
       "type": "object",
       "description": "The party colour palettes the code draws with (data/registries/parties/palettes.json): each an ordered list keyed by the party name as its reader folds it.",
-      "required": ["description", "elections", "mapLocal", "mapRoi", "viewer", "neutral", "placeholders"],
+      "required": ["description", "elections", "electionsById", "mapLocal", "mapRoi", "viewer", "neutral", "placeholders"],
       "additionalProperties": false,
       "properties": {
         "description": { "type": "string", "minLength": 1 },
         "elections": { "$ref": "#/$defs/palette" },
+        "electionsById": { "$ref": "#/$defs/palette", "description": "Keyed by party id (packages/registries/src/party-resolver.mjs), not by name: the colour of a party no `elections` row names. The browser slice joins it with the `elections` rows resolved to their ids; a row here wins." },
         "mapLocal": { "$ref": "#/$defs/palette" },
         "mapRoi": { "$ref": "#/$defs/palette" },
         "viewer": { "$ref": "#/$defs/palette", "description": "The STV count viewer's table (site/app/election-viewer-package/js/stages2.js getPartyColour): each party as the table wrote it, which the viewer folds with its own normalisePartyKey; where two rows fold alike the later row's colour wins." },

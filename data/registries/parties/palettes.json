@@ -1,5 +1,5 @@
 {
- "description": "The party colour palettes, by the palette a reader draws with: `elections` is the election domain's (packages/core/src/election-domain.mjs: partyColour, resolvePartyColour; a row marked registryWins is drawn in its colour here even where the result file has a colour of its own, the pre-1922 parties whose file colours are unreliable and three later ones); `mapLocal` and `mapRoi` are the map app's election palettes (packages/map/src/election/palette.mjs: the local and general one, and the Republic of Ireland's). `viewer` is the STV count viewer's table (site/app/election-viewer-package/js/stages2.js, a classic script the map app hands it to as globalThis.civgraphViewerColours): its party labels as the table wrote them, folded by the viewer's own normalisePartyKey (wave10-colours, 12 Nov 2026). `neutral` is the colour of a party with none of its own and `placeholders` the greys that, like it, mean no colour (election-domain.mjs NEUTRAL_PARTY_COLOUR, isPlaceholderPartyColour). Each is an ordered list keyed by the party name as normalizeName folds it; where a name is listed twice the later row's colour wins. Moved out of the code unchanged (12 Nov 2026, architecture rule R6); `note` keeps the reasons the code's comments gave. The pre-1922 rows (registryWins) follow Wikipedia's party colours (Module:Political party); where that colour is near-white or plain grey it would read as no data on the map, so a darker shade of the same hue (or the successor party's colour) is used, as the row's note says. The browser slice (packages/registries/src/browser/party-palettes.json) carries the colours alone.",
+ "description": "The party colour palettes, by the palette a reader draws with: `elections` is the election domain's (packages/core/src/election-domain.mjs: partyColour, resolvePartyColour; a row marked registryWins is drawn in its colour here even where the result file has a colour of its own, the pre-1922 parties whose file colours are unreliable and three later ones); `electionsById` is keyed by party id (the party resolver's, packages/registries/src/party-resolver.mjs): the colour of a party the `elections` rows do not name by any of its names, which the browser slice joins with the `elections` rows resolved to their ids, so that a party is drawn in its colour whatever name the records give it (Elections benchmark of 29 Nov 2026, fix 1). `mapLocal` and `mapRoi` are the map app's election palettes (packages/map/src/election/palette.mjs: the local and general one, and the Republic of Ireland's). `viewer` is the STV count viewer's table (site/app/election-viewer-package/js/stages2.js, a classic script the map app hands it to as globalThis.civgraphViewerColours): its party labels as the table wrote them, folded by the viewer's own normalisePartyKey (wave10-colours, 12 Nov 2026). `neutral` is the colour of a party with none of its own and `placeholders` the greys that, like it, mean no colour (election-domain.mjs NEUTRAL_PARTY_COLOUR, isPlaceholderPartyColour). Each is an ordered list keyed by the party name as normalizeName folds it; where a name is listed twice the later row's colour wins. Moved out of the code unchanged (12 Nov 2026, architecture rule R6); `note` keeps the reasons the code's comments gave. The pre-1922 rows (registryWins) follow Wikipedia's party colours (Module:Political party); where that colour is near-white or plain grey it would read as no data on the map, so a darker shade of the same hue (or the successor party's colour) is used, as the row's note says. The browser slice (packages/registries/src/browser/party-palettes.json) carries the colours alone.",
  "elections": [
   {"party": "alliance", "colour": "#f6cb2f"},
   {"party": "aontu", "colour": "#44532a"},
@@ -125,6 +125,31 @@
   {"party": "irish citizen association", "colour": "#2e7d6b"},
   {"party": "independent citizens association", "colour": "#7f8c8d"},
   {"party": "no label", "colour": "#d4d4d4", "note": "Nothing printed and nothing inferred: a neutral grey of its own, lighter than Independent's.", "registryWins": true}
+ ],
+ "electionsById": [
+  {"party": "vanguard-unionist-progressive-party", "colour": "#ff8c00", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "pup", "colour": "#2b45a2", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "workers-party", "colour": "#930c1a", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "iip", "colour": "#05ae34", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "ukup", "colour": "#660066", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "uuup", "colour": "#48a5ee", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "unionist-party-of-northern-ireland", "colour": "#fc6c22", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "united-unionist-coalition", "colour": "#660066", "note": "The result files carry only a placeholder grey: the colour of the UK Unionist Party, whose 1998 Assembly members formed it."},
+  {"party": "ulster-democratic-party", "colour": "#39b5aa", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "ni-womens-coalition", "colour": "#eac640", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "protestant-unionist", "colour": "#d46a4c", "note": "The result files carry a placeholder grey: the colour of its successor, the DUP."},
+  {"party": "newtownabbey-ratepayers", "colour": "#a0785a", "note": "The result files carry only a placeholder grey: the ratepayers' associations' colour."},
+  {"party": "ukip", "colour": "#6d3177", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "loyalist-coalition", "colour": "#ffd700", "note": "The result files carry only a placeholder grey: the Loyalist colour."},
+  {"party": "united-loyalist-coalition", "colour": "#ffd700", "note": "The result files carry only a placeholder grey: the Loyalist colour."},
+  {"party": "anti-h-block", "colour": "#008800", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "people-s-democracy", "colour": "#57b845", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "irsp", "colour": "#ff0000", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "labour-coalition", "colour": "#eb0eb0", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "independent-other", "colour": "#dcdcdc", "note": "The independents' colour, as its result files have it."},
+  {"party": "labour-87", "colour": "#5cce0c", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "ni21", "colour": "#008080", "note": "The result files' Party_Colour for its candidates (most used)."},
+  {"party": "cross-community-labour-alternative", "colour": "#cd5c5c", "note": "The result files' Party_Colour for its candidates (most used)."}
  ],
  "mapLocal": [
   {"party": "alliance", "colour": "#f6cb2f"},
