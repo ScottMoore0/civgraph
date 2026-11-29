@@ -46,7 +46,7 @@ export function votesWentHtml(events, sheet) {
 /** The modelled party table's frame (folded; read when opened). */
 export function modelTransfersFrame() {
   return `<section aria-labelledby="el-model-transfers" data-model-transfers><h2 id="el-model-transfers">${esc(T.modelHeading)}</h2>
-    <details class="el-stv-load"><summary>${esc(T.modelHeading)}</summary><div class="el-model-body" aria-live="polite"></div></details></section>`;
+    <details class="el-model-load"><summary>${esc(T.modelHeading)}</summary><div class="el-model-body" aria-live="polite"></div></details></section>`;
 }
 
 /**

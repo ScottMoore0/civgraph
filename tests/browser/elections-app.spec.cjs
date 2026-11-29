@@ -575,9 +575,10 @@ test.describe('Civgraph Elections: chart data, methods, checked dates', () => {
     const context = await browser.newContext({ viewport: { width: 375, height: 812 } });
     const page = await context.newPage();
     await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
-    await expect(page.locator('details.el-chart-data summary')).toHaveCount(2);
+    // Seats, shares and (benchmark improvement 1) the change in seats since the previous election.
+    await expect(page.locator('details.el-chart-data summary')).toHaveCount(3);
     for (const summary of await page.locator('details.el-chart-data summary').all()) await summary.click();
-    await expect(page.locator('details.el-chart-data[open]')).toHaveCount(2);
+    await expect(page.locator('details.el-chart-data[open]')).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
     await page.goto('/elections/methods/');
     await expect(page.locator('h1')).toBeVisible();
