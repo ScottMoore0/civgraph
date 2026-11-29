@@ -51,6 +51,8 @@ const BROWSE = BROWSE_DIR;
 const OUT_DIR = path.join(BROWSE, 'party-profiles');
 const CHECK = process.argv.includes('--check');
 const NOTABLE_LIMIT = 15;
+/** party-events.json's contest event types, as the timeline's contest kinds. @type {Record<string, string>} */
+const CONTEST_KINDS = { 'first-contested': 'first-contest', 'last-contested': 'last-contest' };
 
 /**
  * compact's result: a field that is null, undefined, '' or an empty array is dropped, so only a
@@ -372,7 +374,8 @@ function main() {
      */
     /** @type {CitedEvent[]} */
     const cited = [
-      ...factEvents.map((e) => ({ ...e, party: e.partyId, kind: e.type, from: /** @type {'party-events'} */ ('party-events') })),
+      // A cited first or last contest is the timeline's contest row (first-contested: first-contest).
+      ...factEvents.map((e) => ({ ...e, party: e.partyId, kind: CONTEST_KINDS[e.type] || e.type, from: /** @type {'party-events'} */ ('party-events') })),
       ...events.map((e) => ({ ...e, from: /** @type {'lineage'} */ ('lineage') }))
     ];
     /** @type {(e: CitedEvent) => RelatedParty[]} */
@@ -476,6 +479,14 @@ function main() {
     const lastElection = bodyList.flatMap((b) => /** @type {ElectionRow[]} */ (b.elections)).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
     if (firstElection?.date) timeline.push({ date: firstElection.date, precision: 'day', kind: 'first-contest', electionKey: firstElection.key, electionTitle: firstElection.title, source: 'elections' });
     if (lastElection?.date && lastElection.key !== firstElection?.key) timeline.push({ date: lastElection.date, precision: 'day', kind: 'last-contest', electionKey: lastElection.key, electionTitle: lastElection.title, source: 'elections' });
+    // A cited event of that contest (UKUP: McCartney elected on 15 June 1995 as an independent "UK
+    // Unionist") is the contest row's name and references, not a second row.
+    for (const cited of timeline.filter((t) => t.source === 'party-events' && (t.kind === 'first-contest' || t.kind === 'last-contest'))) {
+      const row = timeline.find((t) => t.source === 'elections' && t.kind === cited.kind && t.date === cited.date);
+      if (!row) continue;
+      Object.assign(row, compact({ name: cited.name, citations: cited.citations }));
+      timeline.splice(timeline.indexOf(cited), 1);
+    }
     timeline.sort((a, b) => String(a.date).localeCompare(String(b.date)));
     for (const item of [...timeline, ...linksOnly]) {
       if (item.related) item.related = item.related.map((r) => {
