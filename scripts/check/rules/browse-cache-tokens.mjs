@@ -61,6 +61,8 @@ const HTML_FILES = [
   'site/apps/elections/index.html',
   // The Independent QUB Catalogue's app modules and import map (27 Nov 2026, local only).
   'site/apps/qub-catalogue/index.html',
+  // The Irish University Libraries Search (28 Nov 2026): its entry script, stylesheets and import map.
+  'site/apps/library-search/index.html',
   // Lawmakers (28 Nov 2026): its entry script and stylesheet, and its import map.
   'site/apps/lawmakers/index.html',
 ];

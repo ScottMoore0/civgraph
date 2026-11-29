@@ -1,7 +1,8 @@
 /**
- * The two search apps stand on their own (owner, 28 Nov 2026): the Independent PRONI Search
+ * The search apps stand on their own (owner, 28 Nov 2026): the Independent PRONI Search
  * (/apps/proni-search/, served at /proni) and the Independent QUB Library Search
- * (/apps/qub-catalogue/, served at /qub). For each, at a phone width and a desktop width, with
+ * (/apps/qub-catalogue/, served at /qub), and the Irish University Libraries Search
+ * (/apps/library-search/, served at /libraries; 28 Nov 2026). For each, at a phone width and a desktop width, with
  * the reader's preference light and then dark (the system's prefers-color-scheme AND the site's
  * saved theme both dark), it checks that
  *   - the page is light: <html data-theme="light"> and the page background the light one;
@@ -24,6 +25,8 @@ const json = (body) => ({ status: 200, contentType: 'application/json', body: JS
 const APPS = [
   { name: 'proni', url: '/apps/proni-search/' },
   { name: 'qub', url: '/apps/qub-catalogue/' },
+  // The Irish University Libraries Search (28 Nov 2026), on the same shared search app.
+  { name: 'libraries', url: '/apps/library-search/' },
 ];
 const SIZES = [{ width: 375, height: 812 }, { width: 1280, height: 900 }];
 
@@ -34,6 +37,8 @@ async function stubApis(page) {
   await page.route('**/_api/proni/node**', (route) => route.fulfill(json({ roots: [], count: 0 })));
   await page.route('**/_api/qub/search?**', (route) => route.fulfill(json({ query: '', scope: 'in', tags: [], results: [], count: 0, total: 0, totalCapped: false })));
   await page.route('**/_api/qub/record', (route) => route.fulfill(json({ total: 10, inScope: 5, outOfScope: 5, credit: 'Credit', tags: [] })));
+  await page.route('**/_api/libraries/search?**', (route) => route.fulfill(json({ query: '', tags: [], libraries: [], results: [], count: 0, total: 0, totalCapped: false, libraryCounts: [] })));
+  await page.route('**/_api/libraries/record', (route) => route.fulfill(json({ records: 0, works: 0, multiHeld: 0, libraries: [], tags: [] })));
 }
 
 for (const app of APPS) {

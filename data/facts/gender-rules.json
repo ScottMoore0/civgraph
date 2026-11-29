@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "description": "The rules the Browse build reads a person's gender by, other than the registers in wikidata-person-facts.json and official-gender.json (owner, 28 Nov 2026). `statutes`: a candidacy in an election whose key matches `electionKey` (and, where given, whose title matches `electionTitle` and not `notTitle`), held before `before`, was by a man, because the law barred women from standing; the rule and its citations are the source. `titles`: the gender a style printed before the name in a return says (\"Mrs. J. Glasgow\"), read from the candidacy's own name; the same words read the prefix NI Assembly members are listed with. `reviewNames`: given names used ONLY to hold a printed title back for checking where the same record also stands under a given name of the other gender (a husband and wife under one record); never a source of any value. Read by scripts/lib/person-gender.mjs.",
+  "statutes": [
+    {
+      "id": "house-of-commons-before-1918",
+      "value": "male",
+      "electionKey": "^house-of-commons-of-the-united-kingdom__",
+      "before": "1918-11-21",
+      "rule": "Women could not be elected to the House of Commons until the Parliament (Qualification of Women) Act 1918 (8 & 9 Geo. 5 c. 47), Royal Assent 21 November 1918",
+      "citations": [
+        { "title": "Parliament (Qualification of Women) Act 1918 (8 & 9 Geo. 5 c. 47)", "url": "https://www.legislation.gov.uk/ukpga/Geo5/8-9/47" }
+      ]
+    },
+    {
+      "id": "irish-county-and-borough-councils-before-1911",
+      "value": "male",
+      "electionKey": "^[a-z0-9-]+__",
+      "electionTitle": "\\b(County Council|County Borough Council|Borough Council|Corporation)\\b",
+      "notTitle": "\\b(Urban District|Rural District|Town Commissioners|Poor Law|Guardians)\\b",
+      "before": "1911-12-16",
+      "rule": "Women could not be elected to a county or borough council in Ireland until the Local Authorities (Ireland) (Qualification of Women) Act 1911 (1 & 2 Geo. 5 c. 35), Royal Assent 16 December 1911; under the Local Government (Ireland) Act 1898 they could sit on district councils only",
+      "citations": [
+        { "title": "Local Authorities (Ireland) (Qualification of Women) Act 1911 (1 & 2 Geo. 5 c. 35)", "url": "https://www.legislation.gov.uk/ukpga/Geo5/1-2/35" },
+        { "title": "Local Government (Ireland) Act 1898 (61 & 62 Vict. c. 37)", "url": "https://www.irishstatutebook.ie/eli/1898/act/37" },
+        { "title": "HC Deb 8 March 1898, Women and Irish Local Government (the Chief Secretary: women may sit on district councils, not county councils)", "url": "https://api.parliament.uk/historic-hansard/commons/1898/mar/08/women-and-irish-local-government" }
+      ]
+    }
+  ],
+  "titles": {
+    "female": ["Mrs", "Miss", "Ms", "Lady", "Dame", "Madam", "Madame"],
+    "male": ["Mr", "Sir", "Lord"]
+  },
+  "reviewNames": {
+    "male": ["Adam", "Albert", "Alexander", "Alfred", "Andrew", "Anthony", "Archibald", "Arthur", "Bernard", "Brian", "Charles", "Christopher", "Daniel", "David", "Denis", "Dennis", "Desmond", "Donald", "Edward", "Eugene", "Francis", "Frank", "Frederick", "Gareth", "George", "Gerald", "Gerard", "Harold", "Harry", "Henry", "Herbert", "Hugh", "James", "Jeremiah", "John", "Joseph", "Kevin", "Laurence", "Lawrence", "Martin", "Matthew", "Michael", "Neil", "Owen", "Patrick", "Paul", "Peter", "Philip", "Richard", "Robert", "Roger", "Ronald", "Samuel", "Sean", "Seán", "Seamus", "Séamus", "Stephen", "Terence", "Thomas", "Timothy", "Walter", "William"],
+    "female": ["Agnes", "Alice", "Ann", "Anna", "Anne", "Annie", "Bridget", "Brigid", "Catherine", "Charlotte", "Dorothy", "Eileen", "Eleanor", "Elizabeth", "Ellen", "Emily", "Emma", "Florence", "Frances", "Grace", "Hannah", "Helen", "Isabella", "Jane", "Janet", "Jean", "Jennifer", "Joan", "Josephine", "Julia", "Kathleen", "Lilian", "Louisa", "Margaret", "Maria", "Martha", "Mary", "Maud", "Maureen", "Nora", "Norah", "Patricia", "Rose", "Ruth", "Sarah", "Sheila", "Susan", "Teresa", "Winifred"]
+  }
+}

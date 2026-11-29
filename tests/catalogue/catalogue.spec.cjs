@@ -842,8 +842,8 @@ for (const group of GROUPED) {
     const tabs = page.locator('#electionPaneContent [data-election-group-member]');
     await expect(tabs).toHaveText(group.members.map((m) => m.label));
     await expect(tabs.first()).toHaveAttribute('aria-pressed', 'true');
-    // The legend has a section a member.
-    await expect(page.locator('#test2MapLegend .test2-map-legend__heading--member')).toHaveText(group.members.map((m) => m.label));
+    // The party strip above the timeline has a group a member.
+    await expect(page.locator('#electionPartyStrip .test2-party-strip__group-label')).toHaveText(group.members.map((m) => m.label));
     // Another tab shows that member's results; the address says which.
     await tabs.nth(1).click();
     await expect.poll(async () => (await groupState(page))?.shown).toBe(group.members[1].election);
@@ -1814,3 +1814,43 @@ test('N65 "Show N to be added" sits to the right of "+N more", on the strip\'s o
     expect(Math.abs(t.y - m.y)).toBeLessThan(4);
   }
 });
+
+for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['phone', { width: 375, height: 812 }]]) {
+  test(`N71 a closed row's credit line is compact, keeps the people it was derived from, and opens to the full credit (${name})`, async ({ page }) => {
+    // The owner's report (28 Nov 2026): the NUTS Regions row ran four makers' derived-from sentences
+    // into one long line. Closed, a row names its makers and the people its maps were derived from
+    // (the owner's rule of 27 Nov 2026); the opened row keeps the full credit.
+    await page.setViewportSize(viewport);
+    if (name === 'phone') {
+      await page.addInitScript((ids) => {
+        const KEY = 'civgraph.catalogueNext.v2';
+        if (!sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, JSON.stringify({ opened: ids }));
+      }, SHELF_IDS);
+      await page.goto('/maps/');
+      await page.getByRole('button', { name: 'Open the catalogue' }).click({ timeout: 45000 });
+      await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
+    } else await open(page);
+    // At most two lines: the credit line's own box, or on a narrow pane the facts it runs on from.
+    const lines = (r) => r.locator('.cn-row__facts').evaluate((facts) => {
+      const box = getComputedStyle(facts).display === 'contents' ? /** @type {HTMLElement} */ (facts.querySelector('.cn-row__credit')) : facts;
+      return Math.round(box.getBoundingClientRect().height / parseFloat(getComputedStyle(box).lineHeight));
+    });
+    const nuts = row(page, 'census-nuts-2-regions');
+    await nuts.scrollIntoViewIfNeeded();
+    const credit = nuts.locator('.cn-row__credit');
+    await expect(credit).toContainText('TÉ, OSNI, CSO');
+    await expect(credit).not.toContainText('derived from');
+    expect((await credit.textContent()).length).toBeLessThan(40);
+    expect(await lines(nuts)).toBeLessThanOrEqual(2);
+    await expect(credit).toHaveAttribute('title', /Eurostat's NUTS codes and names/);
+    await nuts.locator('[data-cn-expand]').click();
+    await expect(nuts.locator('.cn-row__credit')).toContainText("TÉ, OSNI; derived from the council boundaries of Tailte Éireann and the district boundaries of OSNI, with Eurostat's NUTS codes and names");
+    // A row of maps derived from a person's maps keeps that person, and XrysD's own edition.
+    const admin = row(page, 'local-government-administrative-areas');
+    await admin.scrollIntoViewIfNeeded();
+    await expect(admin.locator('.cn-row__credit')).toContainText('Moore; derived from Paddy Matthews · XrysD (1966 edition)');
+    expect(await lines(admin)).toBeLessThanOrEqual(2);
+    await admin.locator('[data-cn-expand]').click();
+    await expect(admin.locator('.cn-row__credit')).toContainText("Moore; derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore");
+  });
+}

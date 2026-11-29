@@ -1,0 +1,147 @@
+#!columns en ¦ ga ¦ sco
+# The Words in Parliament app (/apps/words/: site/apps/words/index.html and words.js). Added 28 Nov 2026.
+# Format: English ¦ Irish ¦ Ulster-Scots. ALL DRAFTS (data/i18n/README.md): every Irish line here
+# was written without a fluent speaker and needs review (data/i18n/review/strings-ga.tsv lists them);
+# no Ulster-Scots is drafted yet, so those lines stay English.
+# Data stays as it is: the searched words, speakers' and parties' names (marked translate="no" in
+# the page), the chambers' own names (Dáil Éireann, Seanad Éireann) and the sources and licences.
+# The "How this is counted" list and the source notes are left in English for now
+# (data/i18n/review/untranslated-ui-triage.tsv, prose). The CSV download is a data format and is
+# never translated.
+# {n} and {k} are numbers, {year} and {year2} years, {years} a year or a span; {size} is a word
+# count written short ("1.2M", "12k"), {name} and {chamber} a chamber's or a chart's name, {term}
+# and {terms} searched words in quotation marks, {error} an error message.
+
+# Page
+Words in parliament ¦ Focail sa pharlaimint ¦
+Words in parliament - Civgraph ¦ Focail sa pharlaimint - Civgraph ¦
+How often a word or phrase was used in the Dáil, the Seanad and the Northern Ireland Assembly, and by Irish and Northern Ireland members at Westminster, from 1803 to 2026: year by year, by chamber, by party and by speaker. Counts come from the official reports of about 855 million spoken words. ¦ Cé chomh minic a úsáideadh focal nó frása sa Dáil, sa Seanad agus i dTionól Thuaisceart Éireann, agus ag comhaltaí Éireannacha agus ó Thuaisceart Éireann i Westminster, ó 1803 go 2026: bliain ar bhliain, de réir tí, de réir páirtí agus de réir cainteora. Tagann na comhairimh ó na tuairiscí oifigiúla ar thart ar 855 milliún focal a labhraíodh. ¦
+
+# The chambers
+Commons ¦ Teach na dTeachtaí ¦
+Lords ¦ Teach na dTiarnaí ¦
+House of Commons (Irish and NI members) ¦ Teach na dTeachtaí (comhaltaí Éireannacha agus ó TÉ) ¦
+House of Lords (NI-linked peers) ¦ Teach na dTiarnaí (piaraí a bhfuil nasc acu le TÉ) ¦
+UK Parliament ¦ Parlaimint na Ríochta Aontaithe ¦
+
+# Searching
+Words or two-word phrases, separated by commas ¦ Focail nó frásaí dhá fhocal, scartha le camóga ¦
+e.g. partition, home rule ¦ m.sh. partition, home rule ¦
+Suggested terms ¦ Téarmaí molta ¦
+uses ¦ úsáid ¦
+Up to seven terms. Single words and two-word phrases only; capitals and accents as typed are folded to lower case. ¦ Suas le seacht dtéarma. Focail aonair agus frásaí dhá fhocal amháin; déantar cás íochtair de cheannlitreacha agus d’aicinn mar a chlóscríobhtar iad. ¦
+Type a word or phrase above, or try one of these: ¦ Clóscríobh focal nó frása thuas, nó bain triail as ceann díobh seo: ¦
+by party ¦ de réir páirtí ¦
+(in Irish) ¦ (i nGaeilge) ¦
+
+# The controls
+Chambers ¦ Tithe ¦
+Lines ¦ Línte ¦
+One per term ¦ Ceann in aghaidh an téarma ¦
+By chamber ¦ De réir tí ¦
+By party ¦ De réir páirtí ¦
+Parties in ¦ Páirtithe i ¦
+English ¦ Béarla ¦
+Smoothing ¦ Slíomadh ¦
+None ¦ Dada ¦
+3 years ¦ 3 bliana ¦
+5 years ¦ 5 bliana ¦
+7 years ¦ 7 mbliana ¦
+11 years ¦ 11 bliain ¦
+From year ¦ Ón mbliain ¦
+To year ¦ Go dtí an bhliain ¦
+to ¦ go ¦
+Term ¦ Téarma ¦
+Order by ¦ Ordaigh de réir ¦
+Uses ¦ Úsáidí ¦
+Uses per 10,000 words ¦ Úsáidí in aghaidh 10,000 focal ¦
+All selected ¦ Gach ceann roghnaithe ¦
+
+# Status and notices
+Loading the word totals… ¦ Iomláin na bhfocal á lódáil… ¦
+Loading {name}… ¦ {name} á lódáil… ¦
+Loading… ¦ Á lódáil… ¦
+{term}: {n} uses ¦ {term}: {n} úsáid ¦
+Not in the counts: ¦ Níl siad sna comhairimh: ¦
+only single words and two-word phrases are counted. ¦ ní chomhairtear ach focail aonair agus frásaí dhá fhocal. ¦
+two-word phrases are kept only if used at least 100 times, and not if both words are stop words. ¦ ní choinnítear frása dhá fhocal ach amháin má úsáideadh é 100 uair ar a laghad, agus ní choinnítear é más focail stad an dá fhocal. ¦
+two-word phrases are kept only if used at least 100 times in Irish, and not if both words are stop words. ¦ ní choinnítear frása dhá fhocal ach amháin má úsáideadh é 100 uair ar a laghad i nGaeilge, agus ní choinnítear é más focail stad an dá fhocal. ¦
+words are kept only if used at least 10 times, and stop words such as “the” are not counted. ¦ ní choinnítear focal ach amháin má úsáideadh é 10 n-uaire ar a laghad, agus ní chomhairtear focail stad ar nós “the”. ¦
+words are kept only if used at least 10 times in Irish, and stop words such as “the” are not counted. ¦ ní choinnítear focal ach amháin má úsáideadh é 10 n-uaire ar a laghad i nGaeilge, agus ní chomhairtear focail stad ar nós “the”. ¦
+Could not load the counts for {terms} ({error}). ¦ Níorbh fhéidir na comhairimh do {terms} a lódáil ({error}). ¦
+Only the first {n} terms are shown. ¦ Ní thaispeántar ach an chéad {n} téarma. ¦
+The word counts could not be loaded ({error}). ¦ Níorbh fhéidir comhairimh na bhfocal a lódáil ({error}). ¦
+
+# The charts
+Uses per million words, by year ¦ Úsáidí in aghaidh an mhilliúin focal, de réir bliana ¦
+Uses per million words ¦ Úsáidí in aghaidh an mhilliúin focal ¦
+uses per million words ¦ úsáidí in aghaidh an mhilliúin focal ¦
+All the chambers selected, pooled: ¦ Na tithe roghnaithe go léir, curtha le chéile: ¦
+One chart per term, a line per chamber. ¦ Cairt amháin in aghaidh an téarma, líne amháin in aghaidh an tí. ¦
+One chart per term, a line for each of the seven parties with the most words in the {name} over these years; the rest are Other parties. ¦ Cairt amháin in aghaidh an téarma, líne do gach ceann de na seacht bpáirtí ba mhó focal in {name} sna blianta seo; is iad na cinn eile Páirtithe eile. ¦
+Irish-language paragraphs only. ¦ Ailt Ghaeilge amháin. ¦
+Hover over a chart, or focus it and use the arrow keys, to read the figures for a year. ¦ Cuir an pointeoir ar chairt, nó dírigh uirthi agus úsáid na saigheadeochracha, chun figiúirí bliana a léamh. ¦
+Chart. Use the left and right arrow keys to read values by year. ¦ Cairt. Úsáid na saigheadeochracha clé agus deas chun na luachanna a léamh de réir bliana. ¦
+{name}. Use the left and right arrow keys to read values by year. ¦ {name}. Úsáid na saigheadeochracha clé agus deas chun na luachanna a léamh de réir bliana. ¦
+{name}: uses per million words, {year} to {year2}. ¦ {name}: úsáidí in aghaidh an mhilliúin focal, {year} go {year2}. ¦
+Uses per million words, {year} to {year2}. ¦ Úsáidí in aghaidh an mhilliúin focal, {year} go {year2}. ¦
+{name}, highest {n} in {year} ¦ {name}, an ráta is airde {n} in {year} ¦
+{name}, no uses ¦ {name}, gan úsáid ar bith ¦
+Other parties ¦ Páirtithe eile ¦
+No party recorded ¦ Gan páirtí taifeadta ¦
+{n} per million ¦ {n} in aghaidh an mhilliúin ¦
+{n} per million, {k} uses ¦ {n} in aghaidh an mhilliúin, {k} úsáid ¦
+no words in scope ¦ gan focal laistigh den raon ¦
+{n} uses in {size} words ¦ {n} úsáid i {size} focal ¦
+{n} uses in {size} words (that year) ¦ {n} úsáid i {size} focal (an bhliain sin) ¦
+{n} uses in {size} words, low volume ¦ {n} úsáid i {size} focal, líon íseal ¦
+{n} uses in {size} words (that year), low volume ¦ {n} úsáid i {size} focal (an bhliain sin), líon íseal ¦
+Dotted: fewer than 100,000 words spoken that year in scope. ¦ Poncaithe: níos lú ná 100,000 focal a labhraíodh an bhliain sin laistigh den raon. ¦
+Gaps: no sittings or no members in scope. ¦ Bearnaí: gan suí ná comhaltaí laistigh den raon. ¦
+Smoothed over {n} years. ¦ Slíomtha thar {n} bliain. ¦
+No chamber selected has words in this language. ¦ Níl focail sa teanga seo ag aon teach roghnaithe. ¦
+Table of the plotted figures ¦ Tábla na bhfigiúirí breactha ¦
+Plotted figures ¦ Na figiúirí breactha ¦
+Plotted figures, {name} ¦ Na figiúirí breactha, {name} ¦
+Uses per million words by year, with the number of uses in brackets ¦ Úsáidí in aghaidh an mhilliúin focal de réir bliana, le líon na n-úsáidí idir lúibíní ¦
+Download the plotted figures (CSV) ¦ Íoslódáil na figiúirí breactha (CSV) ¦
+Copy link to this view ¦ Cóipeáil nasc chuig an amharc seo ¦
+Link copied. ¦ Cóipeáladh an nasc. ¦
+
+# Who said it most
+Who said it most ¦ Cé is mó a dúirt é ¦
+The thirty speakers who used the term most, across all the chambers, for those with at least 5,000 words on record. Rates are uses per 10,000 of the speaker's own words in that chamber; the rate column ranks only speakers with 20,000 words or more. ¦ Na tríocha cainteoir is mó a d’úsáid an téarma, sna tithe go léir, as na cainteoirí a bhfuil 5,000 focal ar a laghad acu ar taifead. Is é an ráta líon na n-úsáidí in aghaidh 10,000 d’fhocail an chainteora féin sa teach sin; ní rangaíonn colún an ráta ach cainteoirí a bhfuil 20,000 focal nó níos mó acu. ¦
+Loading speakers… ¦ Na cainteoirí á lódáil… ¦
+Speaker ¦ Cainteoir ¦
+Per 10,000 words ¦ In aghaidh 10,000 focal ¦
+Distinctive words ¦ Focail shainiúla ¦
+Their words ¦ Focail an chainteora ¦
+Words this speaker used more than colleagues ¦ Focail a d’úsáid an cainteoir seo níos minice ná comhghleacaithe ¦
+Top speakers for {term} ¦ Na cainteoirí is mó do {term} ¦
+None of the top thirty speakers for {term} sat in the chambers selected. ¦ Níor shuigh aon duine de na tríocha cainteoir is mó do {term} sna tithe roghnaithe. ¦
+{n} speaker with fewer than 20,000 words left out of this order. ¦ {n} chainteoir le níos lú ná 20,000 focal fágtha as an ord seo. ¦
+{n} speakers with fewer than 20,000 words left out of this order. ¦ {n} cainteoir le níos lú ná 20,000 focal fágtha as an ord seo. ¦
+Party as most often recorded for the speaker in that chamber. * fewer than 20,000 words on record, so the rate is unreliable. ¦ An páirtí is minice a taifeadadh don chainteoir sa teach sin. * níos lú ná 20,000 focal ar taifead, mar sin níl an ráta iontaofa. ¦
+No distinctive words recorded for this speaker. ¦ Níor taifeadadh aon fhocail shainiúla don chainteoir seo. ¦
+Words and phrases {name} used more often than the {chamber} as a whole (times as often). Select one to search it. ¦ Focail agus frásaí a d’úsáid {name} níos minice ná {chamber} ina iomláine (an líon uaireanta níos minice). Roghnaigh ceann acu chun é a chuardach. ¦
+Could not load this speaker’s words. ¦ Níorbh fhéidir focail an chainteora seo a lódáil. ¦
+
+# Which parties said it
+Which parties said it ¦ Cé na páirtithe a dúirt é ¦
+For one term and chamber over the years shown: each party's share of the uses against its members' share of all the words spoken. A ratio above 1 means the party's members used the term more than their share of the debate would predict. ¦ Do théarma amháin agus teach amháin sna blianta a thaispeántar: sciar gach páirtí de na húsáidí i gcomparáid le sciar a chomhaltaí de na focail go léir a labhraíodh. Ciallaíonn cóimheas os cionn 1 gur úsáid comhaltaí an pháirtí an téarma níos mó ná mar a thuarfadh a sciar den díospóireacht. ¦
+Share of uses ¦ Sciar na n-úsáidí ¦
+Share of words ¦ Sciar na bhfocal ¦
+Ratio ¦ Cóimheas ¦
+Other parties ({n}) ¦ Páirtithe eile ({n}) ¦
+Party shares of {term} in the {name}, {years} ¦ Sciar na bpáirtithe de {term} in {name}, {years} ¦
+{term} in the {name}, {years}: {n} uses in {size} words. ¦ {term} in {name}, {years}: {n} úsáid i {size} focal. ¦
+Ratio not shown for parties with under 0.2% of the words. ¦ Ní thaispeántar an cóimheas do pháirtithe a bhfuil níos lú ná 0.2% de na focail acu. ¦
+The {name} has no words on record in {years}. ¦ Níl focal ar bith ar taifead ag {name} in {years}. ¦
+The {name} has no Irish-language words on record in {years}. ¦ Níl focal Gaeilge ar bith ar taifead ag {name} in {years}. ¦
+No uses of {term} in the {name} in {years}. ¦ Níor úsáideadh {term} in {name} in {years}. ¦
+
+# How this is counted, and the sources (the list and the notes are prose, left in English)
+How this is counted ¦ Conas a chomhairtear é seo ¦
+Sources and licences ¦ Foinsí agus ceadúnais ¦
+These are counts of words: no debate text is reproduced here. ¦ Comhairimh focal iad seo: ní atáirgtear aon téacs díospóireachta anseo. ¦
+Members and parties ¦ Comhaltaí agus páirtithe ¦

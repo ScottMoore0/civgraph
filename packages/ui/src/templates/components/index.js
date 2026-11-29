@@ -80,6 +80,21 @@ export function badges(items) {
 }
 
 /**
+ * A person's portrait with its credit line: "Photo: <author>, <licence>, via Wikimedia Commons",
+ * the licence linked to its text and Commons to the file's page. `view` is portraitView() of
+ * packages/core/src/portrait.mjs; the image loads lazily inside a fixed 3:4 frame.
+ * @param {import('../../../../core/src/portrait.mjs').PortraitView | null | undefined} view
+ * @param {{ className?: string }} [options]
+ */
+export function portrait(view, { className = '' } = {}) {
+  if (!view) return '';
+  const licence = view.licenceUrl ? link(view.licenceUrl, view.licence, { rel: 'license noopener' }) : html`${view.licence}`;
+  return html`<figure${attrs({ class: `cg-portrait ${className}`.trim() })}><span class="cg-portrait__frame"><img${attrs({
+    src: view.src, width: String(view.width), height: String(view.height), alt: view.alt, loading: 'lazy', decoding: 'async',
+  })}></span><figcaption class="cg-portrait__credit"><span>Photo:</span> ${view.author ? html`${view.author}, ` : ''}${licence}, <span>via</span> ${link(view.source, 'Wikimedia Commons')}</figcaption></figure>`;
+}
+
+/**
  * A party name with its swatch. The colour is data from the palette module; only a plain
  * hex colour is written into the style attribute.
  * @param {Interpolation} name

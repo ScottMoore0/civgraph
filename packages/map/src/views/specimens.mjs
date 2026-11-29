@@ -52,6 +52,61 @@ export const LEGEND_SAMPLE = {
 };
 
 /**
+ * The party strip (packages/map/src/views/party-strip-view.mjs partyStripHtml): seats won by party at
+ * a Dáil election, eleven chips, so it scrolls sideways at phone width, with the seat-dot note and
+ * the SVG download.
+ * @type {import('./party-strip-view.mjs').PartyStripModel}
+ */
+export const PARTY_STRIP_SAMPLE = {
+  groups: [{
+    label: null,
+    count: 'seats',
+    items: [
+      { party: 'fianna fail', abbreviation: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail'), count: 48 },
+      { party: 'sinn fein', abbreviation: 'SF', name: 'Sinn Féin', colour: roi('sinn fein'), count: 39 },
+      { party: 'fine gael', abbreviation: 'FG', name: 'Fine Gael', colour: roi('fine gael'), count: 38 },
+      { party: 'independent', abbreviation: 'Ind', name: 'Independent', colour: MAP_COLOURS.partyGrey, count: 16 },
+      { party: 'labour', abbreviation: 'Lab', name: 'Labour Party', colour: roi('labour'), count: 11 },
+      { party: 'social democrats', abbreviation: 'SD', name: 'Social Democrats', colour: roi('social democrats'), count: 11 },
+      { party: 'independent ireland', abbreviation: 'II', name: 'Independent Ireland', colour: roi('independent ireland'), count: 4 },
+      { party: 'aontu', abbreviation: 'Aon', name: 'Aontú', colour: roi('aontu'), count: 2 },
+      { party: 'people before profit', abbreviation: 'PBP', name: 'People Before Profit–Solidarity', colour: roi('people before profit'), count: 3 },
+      { party: 'green party', abbreviation: 'GP', name: 'Green Party', colour: roi('green party'), count: 1 },
+      { party: 'ceann comhairle', abbreviation: 'CC', name: 'Ceann Comhairle', colour: MAP_COLOURS.partyGrey, count: 1 },
+    ],
+  }],
+  seatDots: true,
+  bars: false,
+  electionMapId: 'election-dil-ireann-2024-11-29',
+};
+
+/**
+ * The constituency hover card (packages/map/src/views/election-hover-card.mjs constituencyCardHtml): a
+ * five-seat STV contest, its winners, turnout, quota and largest first-preference shares.
+ * @type {import('./election-hover-card.mjs').ConstituencyCard}
+ */
+export const HOVER_CARD_SAMPLE = {
+  title: 'Longford Westmeath',
+  subtitle: '5 seats',
+  winners: [
+    { name: 'Joe Flaherty', party: { label: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail') } },
+    { name: 'Peter Burke', party: { label: 'FG', name: 'Fine Gael', colour: roi('fine gael') } },
+    { name: 'Micheál Carrigy', party: { label: 'FG', name: 'Fine Gael', colour: roi('fine gael') } },
+    { name: 'Sorca Clarke', party: { label: 'SF', name: 'Sinn Féin', colour: roi('sinn fein') } },
+    { name: 'Kevin Boxer Moran', party: { label: 'Ind', name: 'Independent', colour: MAP_COLOURS.partyGrey } },
+  ],
+  turnout: 61.2,
+  majority: null,
+  quota: 12345,
+  shares: [
+    { party: { label: 'FG', name: 'Fine Gael', colour: roi('fine gael') }, pct: 29.8 },
+    { party: { label: 'FF', name: 'Fianna Fáil', colour: roi('fianna fail') }, pct: 22.4 },
+    { party: { label: 'Ind', name: 'Independent', colour: MAP_COLOURS.partyGrey }, pct: 18.5 },
+    { party: { label: 'SF', name: 'Sinn Féin', colour: roi('sinn fein') }, pct: 14.1 },
+  ],
+};
+
+/**
  * The election results tables (packages/map/src/views/election-renderer.mjs renderElectionSummaryFromViewModel):
  * a two-constituency STV election. `RESULTS_SAMPLE` draws the party table; with `selectedResult`
  * set to one of its results and `view` 'counts', the count table of that constituency.
@@ -145,3 +200,44 @@ export const TIMELINE_CHANGES_SAMPLE = {
   ],
   note: 'The 1977 review moved several ward boundaries.',
 };
+
+/**
+ * The SVG transfers view (packages/map/src/views/stv-transfers-model.mjs buildTransfersModel, then
+ * stv-transfers-layout.mjs and stv-transfers-svg.mjs): a made-up three-seat Northern Ireland count
+ * in the payload's own shape (one row a candidate a stage), with fractional transfer values, a
+ * surplus at stage 2 and an exclusion at stage 3.
+ */
+export const TRANSFERS_SAMPLE = (() => {
+  // The legend sample's parties (its items name them as the map does), by palette key.
+  const partyName = (/** @type {string} */ key) => (LEGEND_SAMPLE.election?.items ?? []).find((item) => item.party === key)?.name || 'Independent';
+  const keys = (LEGEND_SAMPLE.election?.items ?? []).slice(0, 4).map((item) => item.party);
+  /** @type {Array<[string, number[]]>} name and total at each stage; the first four stand for the legend's first four parties */
+  const people = [
+    ['Áine Byrne', [3100, 2501, 2501]],
+    ['Ciarán Walsh', [2300, 2500.5, 2800.5]],
+    ['Deirdre Kelly', [2100, 2250.25, 2650.25]],
+    ['Eoin Doyle', [1500, 1600, 1950]],
+    ['Fionn Ryan', [1000, 1120.75, 0]],
+  ];
+  const nt = [0, 27.5, 98.25];
+  const rows = people.flatMap(([name, totals], i) => totals.map((total, k) => ({
+    Candidate_Id: String(i + 1), Count_Number: String(k + 1), candidateName: name, Party_Name: partyName(keys[i] || ''),
+    Party_Colour: keys[i] ? roi(/** @type {string} */ (keys[i])) : MAP_COLOURS.partyGrey,
+    Total_Votes: total.toFixed(2), Transfers: (k ? total - /** @type {number} */ (totals[k - 1]) : 0).toFixed(2),
+    Status: i < 3 ? 'Elected' : i === 4 ? 'Excluded' : '',
+  })));
+  const ntRows = nt.map((total, k) => ({
+    Candidate_Id: 'nontransferable', Count_Number: String(k + 1), candidateName: 'Non-transferable', Party_Name: 'Non-transferable',
+    Total_Votes: total.toFixed(2), Transfers: (k ? total - /** @type {number} */ (nt[k - 1]) : 0).toFixed(2), Status: '',
+  }));
+  return {
+    constituency: 'Northborough',
+    bodySlug: 'northern-ireland-assembly',
+    payload: {
+      Constituency: {
+        countInfo: { Constituency_Name: 'Northborough', Number_Of_Seats: '3', Quota: '2501', Valid_Poll: '10000', Total_Poll: '10120', Total_Electorate: '16500' },
+        countGroup: [...rows, ...ntRows],
+      },
+    },
+  };
+})();

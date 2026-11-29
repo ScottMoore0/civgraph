@@ -30,7 +30,7 @@ import { icon, SHELF_LOOK, SHELF_ICON_IN, BOOK_CATEGORY_ICONS, MERGED_SHELVES, F
 import catalogueKinds from '../../../registries/src/browser/catalogue-kinds.mjs';
 import { esc, yearOf, mapDate, shortProvider, inkOn } from './util.js';
 import { formatDisplayDate } from '../../../core/src/date-format.mjs';
-import { creditLine, derivedFromLines } from '../../../core/src/credits.mjs';
+import { compactRowCreditLine, creditLine, derivedFromLines } from '../../../core/src/credits.mjs';
 import { cdnUrl } from '../cdn-url.js';
 import { openMenu, closeMenu } from './menu.js';
 import { loadAuth, loginHref, openEditDialog, suggestEditOffered } from './edit.js';
@@ -45,7 +45,7 @@ import { defineFlagFields, setHidden } from '../state-helpers.mjs';
 import { forgetTypedPhrase, isLanguagePhrase, languageOptionsShown, revealLanguageOptions, typedLanguagePhrase } from './lang-reveal.js';
 import { siteNumber } from '../../../core/src/format.js';
 import { catalogueTrail, comparable, detailHolders, mapTitle, ownDescription, partLabel, passesProviders, providerCounts, rowCitation, rowMapCount, rowProviderIds } from './row-model.mjs';
-import { PROVIDERS } from './util.js';
+import { PEOPLE, PROVIDERS } from './util.js';
 import { nextProviderOrder, providerOrderOf } from './filter-model.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
 
@@ -802,14 +802,17 @@ export class CatalogueNext {
   }
 
   /** What a map is, in one form everywhere (hover, rows): "date · provider · count", the date
-   * left out when there is none. */
-  /** @param {string} id @param {{ date?: boolean, short?: boolean }} [options] */
-  mapSummary(id, { date = true, short = false } = {}) {
+   * left out when there is none. `compact`: the credit as a collapsed row shows it, keeping the
+   * people it was derived from but not the derived-from sentences (credits.mjs compactRowCreditLine). */
+  /** @param {string} id @param {{ date?: boolean, short?: boolean, compact?: boolean }} [options] */
+  mapSummary(id, { date = true, short = false, compact = false } = {}) {
     const r = this.rec(id);
     const m = this.full(id);
-    const names = (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean).map((p) => (short ? shortProvider(p) : p));
+    const raw = (r.provider?.length ? r.provider : [m?.provider || []].flat()).filter(Boolean);
+    const shown = (/** @type {string} */ p) => (short ? shortProvider(p) : p);
     // A layer built from other people's maps says so after its provider (packages/core/src/credits.mjs).
-    const providers = creditLine(names, r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits));
+    const derived = r.derivedFrom?.length ? r.derivedFrom : derivedFromLines(m?.sourceCredits);
+    const providers = compact ? compactRowCreditLine({ provider: raw, derivedFrom: derived }, { name: shown, people: PEOPLE }) : creditLine(raw.map(shown), derived);
     let count = '';
     const n = r.features || (m && this.ui.getMapFeatureCount ? this.ui.getMapFeatureCount(m) : null);
     // Number.isFinite has passed the count used.

@@ -37,6 +37,7 @@ import { layerRenderer } from './layer-kinds/index.mjs';
 import { hillshadeSource, tilePyramidsOf } from './layer-kinds/terrain.mjs';
 import { INDEXED_TILES_PROTOCOL, loadIndexedTile, registerTilePyramid, unregisterTilePyramids } from './indexed-tiles.mjs';
 import { MAP_COLOURS } from '../views/colours.mjs';
+import { outlineFromFragments } from './selection-outline.mjs';
 
 /** @typedef {import('maplibre-gl').Map} MapLibreMap */
 /** @typedef {import('maplibre-gl').LngLat} LngLat */
@@ -149,7 +150,7 @@ import { MAP_COLOURS } from '../views/colours.mjs';
  * }} LayerRecord
  */
 
-/** The hovered or selected feature (this.hovered, this.selected). @typedef {{ layerId: string, sourceId?: string | undefined, sourceLayer?: string | undefined, id: FeatureId, generated?: boolean, properties?: Record<string, unknown> }} FeatureSelection */
+/** The hovered or selected feature (this.hovered, this.selected); `outlineSize`, a polygon's outline's points drawn so far (refreshSelectionOutline). @typedef {{ layerId: string, sourceId?: string | undefined, sourceLayer?: string | undefined, id: FeatureId, generated?: boolean, properties?: Record<string, unknown>, outlineSize?: number }} FeatureSelection */
 
 /** One timing or event the controller records (getMetrics). @typedef {{ event?: string, [key: string]: unknown }} ControllerMetric */
 
@@ -157,6 +158,7 @@ import { MAP_COLOURS } from '../views/colours.mjs';
  * What the controller tells its owner (packages/map/app/maplibre-main-adapter.js).
  * @typedef {{
  *   onSelection?: (selection: { layer: ControllerLayer, feature: FeatureLike } | null) => void,
+ *   onHover?: (hover: { layer: ControllerLayer, feature: FeatureLike | null | undefined, id: FeatureId } | null) => void,
  *   onChange?: (controller: TestMapLibreController) => void,
  *   onMetric?: (metric: ControllerMetric) => void,
  *   onFallback?: (metric: ControllerMetric) => void,
@@ -214,6 +216,15 @@ const APPROXIMATE_GAP_COLOR = MAP_COLOURS.approximateGap;
 
 const INTERACTION_FILL_COLOR = MAP_COLOURS.interactionFill;
 const INTERACTION_STROKE_COLOR = MAP_COLOURS.interactionStroke;
+// The casing under a polygon's hover and selection outline: dark on a light base map, white on a
+// dark one (syncLabelsToBasemapTone), so the orange reads on every party colour.
+const INTERACTION_HALO_COLOR = MAP_COLOURS.interactionHalo;
+const INTERACTION_HALO_ON_DARK = MAP_COLOURS.interactionHaloOnDark;
+/** The outline's widths by zoom: the selection's, and the hover's, thinner (map UI review, 28 Nov 2026). */
+const SELECTED_STROKE_WIDTH = /** @type {import('maplibre-gl').ExpressionSpecification} */ (['interpolate', ['linear'], ['zoom'], 5, 2.5, 10, 3.5, 14, 4.5]);
+const SELECTED_HALO_WIDTH = /** @type {import('maplibre-gl').ExpressionSpecification} */ (['interpolate', ['linear'], ['zoom'], 5, 5, 10, 6.5, 14, 8]);
+const HOVER_STROKE_WIDTH = /** @type {import('maplibre-gl').ExpressionSpecification} */ (['interpolate', ['linear'], ['zoom'], 5, 1.5, 10, 2, 14, 2.5]);
+const HOVER_HALO_WIDTH = /** @type {import('maplibre-gl').ExpressionSpecification} */ (['interpolate', ['linear'], ['zoom'], 5, 3.5, 10, 4, 14, 4.5]);
 const DEFAULT_VECTOR_FILL_OPACITY = 0;
 // Pitch (degrees) the camera tilts to when a 3D terrain layer is loaded from a
 // near-flat view. A top-down (pitch 0) view of draped terrain is visually
@@ -226,6 +237,14 @@ const TERRAIN_AUTOTILT_THRESHOLD = 10;
 // registry's vectorTiles types, and 'vector' (MapLibre's own name for a vector tile source).
 /** @type {Set<string | undefined>} */
 const TILED_VECTOR_SOURCE_TYPES = new Set([...layerTypes.behaviour.vectorTiles, 'vector']);
+
+/**
+ * A layer drawn as areas (neither points nor lines): its hover and selection are outlines.
+ * @param {{ geometryType?: string | undefined }} layer
+ */
+function isPolygonLayer(layer) {
+  return layer.geometryType !== 'point' && layer.geometryType !== 'line';
+}
 // How each layer type is treated: the behaviour flags of the layer-types registry
 // (data/registries/layer-types.json; registries/browser/layer-types.json), as source-type sets.
 // threeD: terrain or a point cloud (3D gesture handlers, terrain); rasterSource: drawn from raster
@@ -556,6 +575,7 @@ export class TestMapLibreController {
     });
     this.map.on('idle', () => {
       if (!this.directGestureActive) this.notifyChange();
+      this.refreshSelectionOutline();
     });
     this.map.fitBounds(IRELAND_BOUNDS, { padding: 28, duration: 0 });
   }
@@ -1511,7 +1531,7 @@ export class TestMapLibreController {
    * @param {{ sourceId: string, fillId: string, lineId: string, hoverId: string, selectedFillId: string, selectedId: string }} ids
    */
   addGeometryLayers(layer, ids) {
-    const { sourceId, fillId, lineId, hoverId, selectedFillId, selectedId } = ids;
+    const { sourceId, fillId, lineId, hoverId, selectedId } = ids;
     if (layer.geometryType !== 'line' && layer.geometryType !== 'point') {
       // A 'source-layer' of undefined (a GeoJSON source) is none: MapLibre skips a property set to undefined.
       this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ ({
@@ -1572,19 +1592,10 @@ export class TestMapLibreController {
           'line-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.95, 0]
         }
       }));
-    } else {
-      this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ ({
-        id: hoverId,
-        type: 'fill',
-        source: sourceId,
-        'source-layer': layer.sourceLayer,
-        paint: {
-          'fill-color': INTERACTION_FILL_COLOR,
-          'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.42, 0],
-          'fill-antialias': false
-        }
-      }));
     }
+    // A polygon's hover and selection are outlines drawn from the interaction overlay
+    // (addInteractionOverlayLayers), not fills: an orange fill over a party colour made a new
+    // colour, so a selected area could read as another party (map UI review, 28 Nov 2026).
 
     if (layer.geometryType === 'point') {
       this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ ({
@@ -1603,20 +1614,7 @@ export class TestMapLibreController {
       return;
     }
 
-    if (layer.geometryType !== 'line') {
-      this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ ({
-        id: selectedFillId,
-        type: 'fill',
-        source: sourceId,
-        'source-layer': layer.sourceLayer,
-        paint: {
-          'fill-color': INTERACTION_FILL_COLOR,
-          'fill-opacity': ['case', ['boolean', ['feature-state', 'selected'], false], 0.42, 0],
-          'fill-antialias': false
-        }
-      }));
-      return;
-    }
+    if (layer.geometryType !== 'line') return;
     this.map.addLayer(/** @type {import('maplibre-gl').AddLayerObject} */ ({
       id: selectedId,
       type: 'line',
@@ -1759,20 +1757,6 @@ export class TestMapLibreController {
       });
       layerIds.push(id);
     };
-    const addFillLayer = (/** @type {string} */ id, /** @type {string} */ source) => {
-      this.map.addLayer({
-        id,
-        type: 'fill',
-        source,
-        paint: {
-          'fill-color': INTERACTION_FILL_COLOR,
-          'fill-opacity': 0.42,
-          'fill-antialias': false
-        }
-      });
-      layerIds.push(id);
-    };
-
     if (layer.geometryType === 'point') {
       addPointLayer(`${layer.id}-fallback-hover`, hoverSourceId, 7);
       addPointLayer(`${layer.id}-fallback-selected`, selectedSourceId, 8);
@@ -1780,12 +1764,30 @@ export class TestMapLibreController {
       addLineLayer(`${layer.id}-fallback-hover`, hoverSourceId, 3);
       addLineLayer(`${layer.id}-fallback-selected`, selectedSourceId, 3);
     } else {
-      // Polygon vector-tile features are clipped at tile boundaries. Drawing
-      // interaction strokes from those fragments exposes internal tile seams,
-      // so polygon interaction uses fill + DOM-label state unless full
-      // unclipped outline geometry is available.
-      addFillLayer(`${layer.id}-fallback-hover-fill`, hoverSourceId);
-      addFillLayer(`${layer.id}-fallback-selected-fill`, selectedSourceId);
+      // Polygon vector-tile features are clipped at tile boundaries, so a stroke of the clicked
+      // fragment draws the tile seams across the area. The overlay holds the polygon's whole
+      // outline instead, assembled from its fragments with the seams cut away
+      // (selection-outline.mjs outlineFromFragments): one casing and one orange line, no fill.
+      const halo = this.basemapTone === 'dark' ? INTERACTION_HALO_ON_DARK : INTERACTION_HALO_COLOR;
+      const addOutline = (/** @type {string} */ id, /** @type {string} */ source, /** @type {boolean} */ selected) => {
+        this.map.addLayer({
+          id: `${id}-casing`,
+          type: 'line',
+          source,
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': halo, 'line-width': selected ? SELECTED_HALO_WIDTH : HOVER_HALO_WIDTH, 'line-opacity': selected ? 0.85 : 0.7 }
+        });
+        this.map.addLayer({
+          id: `${id}-line`,
+          type: 'line',
+          source,
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': INTERACTION_STROKE_COLOR, 'line-width': selected ? SELECTED_STROKE_WIDTH : HOVER_STROKE_WIDTH, 'line-opacity': 1 }
+        });
+        layerIds.push(`${id}-casing`, `${id}-line`);
+      };
+      addOutline(`${layer.id}-fallback-hover`, hoverSourceId, false);
+      addOutline(`${layer.id}-fallback-selected`, selectedSourceId, true);
     }
     return { layerIds, sourceIds };
   }
@@ -2610,6 +2612,60 @@ export class TestMapLibreController {
     this.setDomLabelHover(previous?.layerId, previous?.id, false);
     this.hovered = null;
     if (resetCursor) this.setMapCursor('');
+    if (previous) this.options.onHover?.(null);
+  }
+
+  /**
+   * A polygon's outline for the interaction overlay: every fragment of the feature in the loaded
+   * tiles, cut to its own tile so the seams fall away (selection-outline.mjs). A feature with no
+   * id of its own (generated) is outlined from the fragment that was hit.
+   * @param {ControllerLayer} layer
+   * @param {FeatureLike} feature
+   * @param {FeatureId} id
+   * @param {boolean} generated
+   * @returns {{ type: 'MultiLineString', coordinates: number[][][] }}
+   */
+  polygonOutline(layer, feature, id, generated) {
+    const record = this.layers.get(layer.id);
+    /** @type {FeatureLike[]} */
+    let fragments = [];
+    if (!generated && record?.sourceId) {
+      const target = String(id);
+      try {
+        // A promoted id is a property: filter on it in the query. Otherwise every loaded feature
+        // is read and matched by its identity.
+        const options = layer.promoteId
+          ? { sourceLayer: layer.sourceLayer, filter: /** @type {FilterSpecification} */ (['==', ['get', layer.promoteId], id]) }
+          : { sourceLayer: layer.sourceLayer };
+        fragments = /** @type {FeatureLike[]} */ (this.map.querySourceFeatures(record.sourceId, /** @type {import('maplibre-gl').QuerySourceFeatureOptions} */ (options)))
+          .filter((fragment) => String(this.readFeatureIdentity(layer, fragment).id) === target);
+      } catch { /* the hit fragment below */ }
+    }
+    if (!fragments.length) fragments = [feature];
+    const tileOf = (/** @type {FeatureLike} */ f) => /** @type {{ _z?: number, _x?: number, _y?: number }} */ (/** @type {unknown} */ (f));
+    return {
+      type: 'MultiLineString',
+      coordinates: outlineFromFragments(fragments.map((f) => ({ geometry: f.geometry, z: tileOf(f)._z, x: tileOf(f)._x, y: tileOf(f)._y })))
+    };
+  }
+
+  /**
+   * Draw the selected polygon's outline again once more of its tiles have loaded (a pan or zoom
+   * after the click), so the outline stays whole: on the map's idle, and only when it grew.
+   */
+  refreshSelectionOutline() {
+    const selected = this.selected;
+    if (!selected) return;
+    const layer = this.layers.get(selected.layerId)?.config;
+    if (!layer || !isPolygonLayer(layer)) return;
+    const source = /** @type {import('maplibre-gl').GeoJSONSource | undefined} */ (this.map.getSource(`${selected.layerId}-fallback-selected-source`));
+    if (!source?.setData) return;
+    const outline = this.polygonOutline(layer, /** @type {FeatureLike} */ ({ geometry: null, properties: selected.properties || {} }), /** @type {FeatureId} */ (selected.id), Boolean(selected.generated));
+    if (selected.generated || !outline.coordinates.length) return;
+    const size = outline.coordinates.reduce((sum, line) => sum + line.length, 0);
+    if (size === selected.outlineSize) return;
+    selected.outlineSize = size;
+    source.setData({ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: outline, properties: { ...(selected.properties || {}) } }] });
   }
 
   /**
@@ -2641,12 +2697,17 @@ export class TestMapLibreController {
         this.map.setFeatureState({ source: /** @type {LayerRecord} */ (record).sourceId, sourceLayer: layer.sourceLayer, id }, { hover: true });
       } catch {}
     }
-    if (highlightViaOverlay) {
+    // A polygon is outlined, thinly, from its whole outline (polygonOutline); a point or a line is
+    // drawn as it is.
+    if (isPolygonLayer(layer)) {
+      this.setInteractionOverlay(layer.id, 'hover', { ...feature, geometry: this.polygonOutline(layer, /** @type {FeatureLike} a feature with an id */ (feature), id, generated) });
+    } else if (highlightViaOverlay) {
       this.setInteractionOverlay(layer.id, 'hover', feature);
     } else {
       this.clearInteractionOverlay(layer.id, 'hover');
     }
     this.setMapCursor('pointer');
+    this.options.onHover?.({ layer, feature, id });
   }
 
   /**
@@ -2696,7 +2757,10 @@ export class TestMapLibreController {
         this.map.setFeatureState({ source: record.sourceId, sourceLayer: layer.sourceLayer, id }, { selected: true });
       } catch {}
     }
-    if (highlightViaOverlay) {
+    if (isPolygonLayer(layer)) {
+      // The whole outline, seams cut away; kept whole as more tiles load (refreshSelectionOutline).
+      this.setInteractionOverlay(layer.id, 'selected', { ...normalizedFeature, geometry: this.polygonOutline(layer, feature, id, generated) });
+    } else if (highlightViaOverlay) {
       this.setInteractionOverlay(layer.id, 'selected', normalizedFeature);
     } else {
       this.clearInteractionOverlay(layer.id, 'selected');
@@ -2989,6 +3053,14 @@ export class TestMapLibreController {
     const tone = this.basemap?.tone || 'light';
     if (tone === this.basemapTone) return;
     this.basemapTone = tone;
+    // The outline's casing contrasts with the base map too.
+    const halo = tone === 'dark' ? INTERACTION_HALO_ON_DARK : INTERACTION_HALO_COLOR;
+    for (const layerId of this.layers.keys()) {
+      for (const state of ['hover', 'selected']) {
+        const casing = `${layerId}-fallback-${state}-casing`;
+        if (this.map.getLayer(casing)) this.map.setPaintProperty(casing, 'line-color', halo);
+      }
+    }
     for (const layerId of this.layers.keys()) this.clearDomLabels(layerId);
     this.scheduleAllDomLabelRefresh();
   }

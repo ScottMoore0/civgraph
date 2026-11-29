@@ -15,6 +15,9 @@ import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntr
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../lib/person-name-artefacts.mjs';
 import { referenceOffices, referenceRelatives } from '../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../lib/wikidata-persons.mjs';
+import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../lib/person-gender.mjs';
+import { recordPortrait } from '../lib/person-portraits.mjs';
+import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../lib/person-address-ledger.mjs';
 import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
@@ -2452,6 +2455,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             parties: new Map(),
             constituencies: new Map(),
             genders: new Map(),
+            // Every candidacy as the return printed it, for the person's gender (person-gender.mjs).
+            genderRows: [],
             // Names a person stood under. A person is many-to-many with names, so this
             // is a list, not a field: see data/elections/persons/name_registry.json.
             names: new Map(),
@@ -2482,6 +2487,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
         person.parties.set(party || NO_LABEL, (person.parties.get(party || NO_LABEL) || 0) + 1);
         if (constituency) person.constituencies.set(constituency, (person.constituencies.get(constituency) || 0) + 1);
         if (gender) person.genders.set(gender, (person.genders.get(gender) || 0) + 1);
+        person.genderRows.push(compactObject({ key: context.key, title: context.title, date: context.date, constituency, name, gender }));
         if (electionBody) person.bodies.set(electionBody, (person.bodies.get(electionBody) || 0) + 1);
         person.totals.stood += 1;
         person.totals.elected += candidate.elected || candidate.counted_as_elected || candidate.outcome === 'Elected' || candidate.status === 'Elected' ? 1 : 0;
@@ -2533,6 +2539,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       parties: new Map(),
       constituencies: new Map(),
       genders: new Map(),
+      genderRows: [],
       names: new Map(),
       elections: [],
       sourceKeys: new Set([`person:${personId}`]),
@@ -2623,6 +2630,24 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   // the official ids give none. It links the item only; dates still come from the ids' items.
   const wikidataPersonsDoc = loadWikidataPersons();
   let withCrosswalkQid = 0;
+  // Facts of the linked Wikidata items (data/facts/wikidata-person-facts.json: sex or gender, the
+  // Dictionary of Irish Biography id, official ids, and the id check: redirects followed here,
+  // deleted and not-human items read as giving nothing), the registers' own gender values
+  // (official-gender.json) and the rules of law and print (gender-rules.json). None of these is
+  // under data/elections/, so refreshing them never re-stamps person ids. (scripts/lib/person-gender.mjs)
+  const wikidataFacts = readJson('data/facts/wikidata-person-facts.json', { items: {} });
+  const officialGender = readJson('data/facts/official-gender.json', {});
+  const genderRules = readJson('data/facts/gender-rules.json', {});
+  let redirectsFollowed = 0;
+  let withDib = 0;
+  /** @type {Record<string, number>} */
+  const genderBySource = {};
+  /** @type {{ id: string, name: string, values: string[], sources: string[] }[]} */
+  const genderConflicts = [];
+  /** @type {{ id: string, name: string, reasons: string[] }[]} */
+  const genderHeldBack = [];
+  /** @type {{ id: string, name: string, qid: string, reason: string }[]} */
+  const suspiciousItems = [];
   // Dates from published reference works (Boylan's Dictionary of Irish Biography), cited by
   // page, for people neither History of Parliament nor Wikidata dates.
   const referenceDates = readJson('data/elections/persons/reference-dates.json', { sources: {}, people: {} });
@@ -2661,10 +2686,18 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     }
     // One Wikidata item, or none: two would mean the record holds two people's ids.
     // (or, when the ids give none, the Wikidata crosswalk's item, without its dates).
-    const { qid, fromCrosswalk } = personWikidata(qids, wikidataPersonsDoc, personId);
+    const { qid: heldQid, fromCrosswalk } = personWikidata(qids, wikidataPersonsDoc, personId);
     if (fromCrosswalk) withCrosswalkQid += 1;
+    // An item Wikidata has merged into another is linked as the item it became.
+    const qid = resolveQid(heldQid, wikidataFacts);
+    if (qid && qid !== heldQid) redirectsFollowed += 1;
     if (qid) out.push({ source: 'Wikidata', label: 'Wikidata', url: `https://www.wikidata.org/wiki/${qid}`, licence: 'CC0 1.0' });
-    return { profiles: out, qid, life: qid && !fromCrosswalk ? crosswalkDoc.people?.[qid] || null : null };
+    // The person's entry in the Dictionary of Irish Biography, as the item names it (P6829).
+    const factsQid = usableQid(heldQid, wikidataFacts);
+    const dib = dibProfiles(factsQid, wikidataFacts).map(({ doi, ...profile }) => profile);
+    if (dib.length) withDib += 1;
+    out.push(...dib);
+    return { profiles: out, qid, heldQid, factsQid, life: heldQid && !fromCrosswalk ? crosswalkDoc.people?.[heldQid] || null : null };
   };
   // Offices held and family relations from the same reference work, cited by page
   // (scripts/lib/reference-person-facts.mjs). Seats Civgraph's election results show are
@@ -2688,6 +2721,12 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   let withOffices = 0;
   let withRelatives = 0;
   let withNotes = 0;
+  // Portraits from Wikimedia Commons (data/portraits/person-portraits.json, fetched by
+  // scripts/ingest/wikipedia/fetch-person-portraits.mjs): the stored copy and its credit, for a
+  // person whose item is still the record's; a living person's only while PORTRAITS.showLiving.
+  const portraitsDoc = readJson('data/portraits/person-portraits.json', { persons: {} });
+  const portraitOptions = { showLiving: PORTRAITS.showLiving, pageWidth: PORTRAITS.widths.page, listWidth: PORTRAITS.widths.list };
+  let withPortrait = 0;
   // The references Wikidata gives for those dates (scripts/ingest/facts/fetch-wikidata-life-references.mjs, data/facts/: not a person-registry input):
   // a date is cited to the work Wikidata names ("Dictionary of Irish Biography (via Wikidata)"), or
   // said to be imported from Wikipedia, or to have no reference (owner, 28 Nov 2026).
@@ -2773,8 +2812,41 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       citations: (a.citations || []).map(shortCitation)
     });
   });
-  const details = Object.fromEntries([...byId.values()].map(({ sourceKeys, officialIds, registeredLife, ...person }) => {
+  /**
+   * The person's gender from every source that names it, with the sources (person-gender.mjs);
+   * nothing when they disagree (listed for the owner) or there are none. A record whose career is
+   * implausibly long is probably several people, so the law and the printed titles, which speak
+   * of one candidacy, are not carried to it.
+   * @param {{ id: string | number, name?: string, title?: string, officialIds?: Set<string>, genderRows?: import('../lib/person-gender.mjs').Candidacy[] }} person
+   * @param {{ factsQid?: string | null }} official
+   * @param {boolean} implausible
+   */
+  const personGender = (person, official, implausible) => {
+    const ids = (/** @type {string} */ system) => [...(person.officialIds || [])].filter((id) => id.startsWith(`${system}:`)).map((id) => id.slice(system.length + 1));
+    const item = official.factsQid ? wikidataFacts.items?.[official.factsQid] || {} : {};
+    const rows = person.genderRows || [];
+    const printed = implausible ? { evidence: [], heldBack: [] } : printedTitleGender(rows, genderRules);
+    const evidence = [
+      ...wikidataGender(official.factsQid || null, wikidataFacts),
+      ...ukParliamentGender([...ids('ukparliament'), ...(item.ukparliament || [])], officialGender),
+      ...niAssemblyGender([...ids('niassembly'), ...(item.niassembly || [])], officialGender, genderRules),
+      ...democracyClubGender([...ids('democracyclub'), ...(item.democracyclub || [])], officialGender),
+      ...officialResultsGender(rows),
+      ...printed.evidence,
+      ...(implausible ? [] : statuteGender(rows, genderRules)),
+    ];
+    const resolution = resolveGender(evidence, printed.heldBack);
+    const name = String(person.name || person.title || '');
+    if (resolution.conflict) genderConflicts.push({ id: String(person.id), name, values: resolution.conflict, sources: evidence.map((e) => `${e.value}: ${e.citation}`) });
+    if (resolution.heldBack.length) genderHeldBack.push({ id: String(person.id), name, reasons: resolution.heldBack });
+    if (resolution.value) for (const kind of new Set(evidence.map((e) => e.kind))) genderBySource[kind] = (genderBySource[kind] || 0) + 1;
+    return genderFields(resolution);
+  };
+  const details = Object.fromEntries([...byId.values()].map(({ sourceKeys, officialIds, registeredLife, genderRows, ...person }) => {
     const official = officialProfiles(officialIds, person.id);
+    if (official.heldQid && !official.factsQid) {
+      suspiciousItems.push({ id: String(person.id), name: String(person.name || ''), qid: official.heldQid, reason: wikidataFacts.missing?.[official.heldQid] ? 'deleted on Wikidata' : 'not an instance of human on Wikidata' });
+    }
     if (official.profiles.length) withOfficial += 1;
     /** @type {{ page: HopPage, strong: boolean }[]} */
     const reached = [];
@@ -2811,6 +2883,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const honours = personHonours(person.id);
     const relatives = referenceRelatives(referenceRelationDoc, person.id, relativeLookup, missingRelatives);
     const formalNames = formalNamesOf(person.id);
+    const gender = personGender({ ...person, officialIds, genderRows }, official, careerGapYears >= 40);
     // A note the crosswalk holds on this person (who the record is, why a date differs), shown
     // on the person's page only.
     const notes = personNotes(wikidataPersonsDoc, person.id);
@@ -2830,7 +2903,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       // "Eamon de Valera, also stood as Eamon de Valera" on 14 records.
       alsoStoodAs: [...new Set(names.slice(1).map((n) => n.name))]
         .filter((n) => n && n !== person.name),
-      gender: genders[0]?.name || null,
+      gender: null,
       // An implausible career is almost certainly several people under one name.
       //
       // audit_person_ids flags 163 of these. "Austin Stack" carries candidacies from 1918
@@ -2890,14 +2963,25 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(relatives.length ? { relatives } : {}),
       ...(formalNames.length ? { formalNames, knownAliases: formalNames.map((entry) => entry.name) } : {}),
       ...(notes.length ? { notes } : {}),
+      ...gender,
     };
-    return [detail.slug, detail];
+    const portrait = recordPortrait(portraitsDoc.persons?.[String(person.id)], detail, portraitOptions);
+    if (portrait) withPortrait += 1;
+    return [detail.slug, portrait ? { ...detail, portrait } : detail];
   }));
   console.log(`- persons: ${withOfficial} record(s) link to an official or Wikidata record of the person`
     + ` (${withCrosswalkQid} through the Wikidata crosswalk)`);
   console.log(`- persons: ${withOffices} record(s) list offices and ${withRelatives} list relatives from a reference work`);
   console.log(`- persons: ${withNotes} record(s) carry a note of their own (identity or dates)`);
+  console.log(`- persons: ${withPortrait} record(s) carry a portrait${PORTRAITS.showLiving ? '' : ' (living persons not shown: PORTRAITS.showLiving is off)'}`);
   console.log(`- persons: Wikidata dates cited: ${lifeCitationCounts.works} to a work or URL Wikidata names, ${lifeCitationCounts.imported} imported from a Wikimedia project only, ${lifeCitationCounts.unreferenced} with no reference, ${lifeCitationCounts.plain} with no statement on file`);
+  const withGender = Object.values(details).filter((d) => d.gender).length;
+  console.log(`- persons: gender on ${withGender} record(s) (by source: ${Object.entries(genderBySource).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}); `
+    + `${genderConflicts.length} left without because their sources disagree, ${genderHeldBack.length} printed title(s) held back for checking`);
+  console.log(`- persons: ${withDib} record(s) link their Dictionary of Irish Biography entry; ${redirectsFollowed} Wikidata redirect(s) followed; ${suspiciousItems.length} record(s) linked to an item that is deleted or not a person`);
+  // For the owner, never published: tmp/ is not part of the site.
+  mkdirSync(path.join(ROOT, 'tmp', 'reviews'), { recursive: true });
+  writeFileSync(path.join(ROOT, 'tmp', 'reviews', 'person-gender-review.json'), `${JSON.stringify({ generatedAt: GENERATED_AT, conflicts: genderConflicts, heldBack: genderHeldBack, suspiciousItems }, null, 1)}\n`);
   const staleReferenceIds = [...new Set([...Object.keys(referenceOfficeDoc.people || {}), ...Object.keys(referenceRelationDoc.people || {}), ...missingRelatives])]
     .filter((id) => !byId.has(id));
   if (staleReferenceIds.length) {

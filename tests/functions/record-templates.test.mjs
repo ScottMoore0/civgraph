@@ -728,3 +728,21 @@ test('loadPartyProfile and loadPersonVotes read their rows; a missing row is nul
   assert.equal(await loadPersonVotes(d1, '424242'), null);
   assert.equal(await loadPersonVotes(d1, 'not-a-number'), null);
 });
+
+test('person: the gender a source gives, cited, and the portrait with its credit, in the infobox', () => {
+  const record = {
+    name: 'Sample Person', slug: 'sample-person-1', gender: 'F',
+    genderCitations: [{ label: 'Dictionary of Irish Biography', url: 'https://www.dib.ie/biography/sample' }],
+    portrait: {
+      file: '0123456789abcdef.jpg', width: 330, height: 440, listWidth: 120, listHeight: 160, author: 'A Photographer',
+      licence: 'CC BY 3.0', licenceUrl: 'https://creativecommons.org/licenses/by/3.0', source: 'https://commons.wikimedia.org/wiki/File:Sample.jpg',
+    },
+  };
+  const body = String(personBody(record, {}).body);
+  const box = body.slice(body.indexOf('<aside class="cg-infobox"'), body.indexOf('</aside>'));
+  assert.match(box, /<dt>Gender<\/dt><dd>Female<sup class="cg-ref"><a href="#ref-\d+">/);
+  assert.match(box, /<figure class="cg-portrait"[\s\S]*0123456789abcdef\.jpg[\s\S]*A Photographer/);
+  assert.match(body, /Dictionary of Irish Biography/);
+  const none = String(personBody({ name: 'No Gender', slug: 'x-2' }, {}).body);
+  assert.ok(!none.includes('<dt>Gender</dt>') && !none.includes('cg-portrait'));
+});

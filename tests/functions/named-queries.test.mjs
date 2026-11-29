@@ -57,6 +57,9 @@ const BUILDER_SAMPLES = {
   'qub.QUB.countMatched': [[[]], [['q.year <= ?']]],
   'qub.QUB.countFiltered': [[['q.year >= ?']]],
   'qub.QUB.exportPage': [[true, []], [false, ['q.year >= ?']], [false, []]],
+  'libraries.LIBRARIES.searchMatched': [[[], 'bm25(lib_work_fts, 10.0, 4.0, 3.0, 1.0, 0.0)', 'ASC'], [['q.year >= ?', 'q.format IN (?, ?)'], 'q.sort_title', 'DESC']],
+  'libraries.LIBRARIES.countMatched': [[[]], [['q.year <= ?']]],
+  'libraries.LIBRARIES.exportPage': [[[]], [['q.year >= ?']]],
   'cards.SHARDS.page': [['person_cards'], ['sources'], ['register_entries']],
   'maps.MAPS.headParts': [['catalogue_parts'], ['layer_parts']],
   'maps.MAPS.headOrds': [['catalogue_parts'], ['layer_parts']],
@@ -102,6 +105,10 @@ const DATABASES = {
            CREATE TABLE qub_stats (key TEXT PRIMARY KEY, n INTEGER NOT NULL);
            CREATE VIRTUAL TABLE qub_fts USING fts5(title, author, subjects, notes, facets, content='qub', content_rowid='rowid', prefix='2 3', tokenize='unicode61 remove_diacritics 2');`,
 };
+
+// The Irish University Libraries Search (LIBRARY_DB, not bound yet): the schema files scripts/records/library/build_app_db.py builds from.
+DATABASES.libraries = ['library-schema.sql', 'library-fts.sql']
+  .map((f) => readFileSync(path.join(REPO_ROOT, 'scripts', 'records', 'library', f), 'utf8')).join('\n');
 
 /** Builders that return a clause, not a statement: prepared inside this statement. */
 const FRAGMENTS = {

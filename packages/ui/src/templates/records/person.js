@@ -12,13 +12,15 @@
  * and the references.
  */
 import { html, join } from '@civgraph/core/html.js';
-import { dateText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
+import { dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { lifeCitationText } from '@civgraph/core/life-dates.mjs';
 import {
-  backlinks, createRefs, dataTable, infobox, link, notice, recordHeader, recordLayout, recordSection, refList, refMarks,
+  backlinks, createRefs, dataTable, infobox, link, notice, portrait, recordHeader, recordLayout, recordSection, refList, refMarks,
   statements, timeline,
 } from '../components/index.js';
+import { PORTRAITS, SITE } from '@civgraph/config';
+import { portraitView } from '@civgraph/core/portrait.mjs';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { citationItem } from './election.js';
@@ -65,6 +67,9 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  * @property {string} [died]
  * @property {string} [bornSource]
  * @property {string} [diedSource]
+ * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
+ * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
+ * @property {unknown} [portrait]  Civgraph's copy of a Wikimedia Commons portrait, with its credit (packages/core/src/portrait.mjs)
  * @property {import('@civgraph/core/life-dates.mjs').LifeDateCitation} [bornCitation]  the reference Wikidata gives for a Wikidata date
  * @property {import('@civgraph/core/life-dates.mjs').LifeDateCitation} [diedCitation]
  * @property {NamedCount[]} [parties]
@@ -278,11 +283,16 @@ export function personBody(record, { canonical, links } = {}) {
     actions: record.interactiveUrl ? [{ href: record.interactiveUrl, label: 'Open on the map', primary: true }] : [],
   });
 
+  // A portrait only where the build gave the record one (Commons file, licence, author), with its credit.
+  const picture = portraitView(record.portrait, String(name || ''), { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page });
+  const genderRefs = (record.genderCitations || []).map((g) => refs.cite({ label: g.label, url: g.url, licence: g.licence }));
   const box = infobox({
     title: 'Person',
+    media: picture ? portrait(picture) : undefined,
     rows: [
       { label: 'Born', value: record.born ? dateText(record.born) : '', refs: bornRefs },
       { label: 'Died', value: record.died ? dateText(record.died) : '', refs: diedRefs },
+      { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
       { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
       { label: 'Seats won', value: join(seats.map((s) => html`${s.constituency} <span class="cg-muted">(${[s.body, runsText(s.runs)].filter(Boolean).join(', ')})</span>`), html`<br>`) },
       {
