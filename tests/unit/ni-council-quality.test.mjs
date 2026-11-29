@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { citationParts, citedDates, initialsOf, initialsOnlyFindings, pageKeys, pollDateFindings, rankContests, surnameKey } from '../../scripts/check/rules/ni-council-quality.mjs';
+import { citationParts, citedDates, initialsOf, initialsOnlyFindings, pageKeys, pollDateFindings, rankContests, surnameKey, unexplainedSeatCount } from '../../scripts/check/rules/ni-council-quality.mjs';
 
 test('surname keys fold M\', Mac and Mc together and drop punctuation', () => {
   assert.equal(surnameKey("M'Neilly"), 'mcneilly');
@@ -106,4 +106,13 @@ test('rankContests: odds combine per contest; a contest an earlier fixer passed 
   assert.deepEqual(after.map((r) => r.area), ['Glen', 'Castle', 'Scrabo']);
   assert.equal(after[2].prior, 'confirmed-ok');
   assert.deepEqual(after[0].reasons, ['OMIT']);
+});
+
+test('unexplainedSeatCount: a shortfall recorded as Seats_Unfilled is explained', () => {
+  assert.equal(unexplainedSeatCount(9, 9, {}), false);
+  assert.equal(unexplainedSeatCount(7, 9, {}), true);
+  assert.equal(unexplainedSeatCount(7, 9, { Seats_Unfilled: '2' }), false);
+  assert.equal(unexplainedSeatCount(7, 9, { Seats_Unfilled: '1' }), true);
+  assert.equal(unexplainedSeatCount(10, 9, { Seats_Unfilled: '' }), true);
+  assert.equal(unexplainedSeatCount(3, 0, {}), false);
 });
