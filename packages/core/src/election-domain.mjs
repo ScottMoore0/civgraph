@@ -6,6 +6,7 @@ export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, 
 
 /** @typedef {import('../../types/index.js').Candidacy} Candidacy */
 /** @typedef {import('../../types/index.js').Contest} Contest */
+/** @typedef {Pick<Candidacy, 'displayName' | 'nameAsPrinted' | 'nameParts' | 'nameChanges' | 'nameFillEvidence'>} PrintedNameEntry */
 
 /**
  * A row as a source writes it: a count row of a results file (the source CSVs' PascalCase:
@@ -457,6 +458,35 @@ function printedLabelEntry(row = {}) {
 /** @typedef {{ partyAsPrinted?: string, ballotDescription?: string, partyInferred?: true, partyBasis?: string }} PrintedLabelEntry */
 
 /**
+ * The cleaned name of a count row, where the manifest build has cleaned it (Name_Display, the
+ * pre-1973 NI councils; packages/core/src/printed-names.mjs): the display name where it differs
+ * from `name`, the name as printed, the parts, each change
+ * and the evidence of a filled forename. Nothing for a row the build did not clean.
+ * @param {SourceRow} row
+ * @param {string} name  the candidacy's name (the name the person ids are keyed on)
+ * @returns {PrintedNameEntry}
+ */
+export function printedNameEntry(row, name) {
+  const display = typeof row['Name_Display'] === 'string' ? fixText(row['Name_Display']) : '';
+  if (!display) return {};
+  /** @type {PrintedNameEntry} */
+  const out = {};
+  if (display !== name) out.displayName = display;
+  // The verbatim form (where none was filed, the name as typed from the source), on every cleaned
+  // candidacy: a person's page compares it with the person's name, which may be another
+  // candidacy's ("Mrs. J. Glasgow" on John Glasgow's page).
+  const printed = fixText(row['Name_As_Printed'] || '') || name;
+  if (printed) out.nameAsPrinted = printed;
+  const parts = /** @type {Candidacy['nameParts']} */ (row['Name_Parts']);
+  if (parts) out.nameParts = parts;
+  const changes = /** @type {Candidacy['nameChanges']} */ (row['Name_Changes']);
+  if (Array.isArray(changes) && changes.length) out.nameChanges = changes;
+  const evidence = /** @type {Candidacy['nameFillEvidence']} */ (row['Name_Fill_Evidence']);
+  if (Array.isArray(evidence) && evidence.length) out.nameFillEvidence = evidence;
+  return out;
+}
+
+/**
  * `{ sourcePersonId }` when the source names the person, otherwise nothing at all.
  * @param {SourceRow} row
  * @returns {{ sourcePersonId?: string }}
@@ -519,6 +549,7 @@ export function summarizeCandidateRows(rows = []) {
       // The Seanad sub-panel the candidate stood on (Oireachtas or Nominating Bodies), where a
       // source gives it (Sub_Panel, scripts/lib/candidate-sub-panels.mjs).
       subPanel: fixText(row['Sub_Panel'] || ''),
+      ...printedNameEntry(row, name),
       counts: []
     };
     const countNo = parseNumber(row['Count_Number']) || 1;

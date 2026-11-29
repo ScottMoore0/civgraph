@@ -23,6 +23,8 @@ import { citationItem } from './election.js';
  * @property {string} [constituency]
  * @property {string} [party]
  * @property {string} [partyAsPrinted]
+ * @property {string} [candidateName]  the candidacy's own cleaned name (the pre-1973 NI councils)
+ * @property {string} [nameAsPrinted]  the candidacy's name as the source printed it, where it differs
  * @property {string} [status]
  * @property {boolean} [elected]
  * @property {number | null} [firstPrefs]
@@ -83,6 +85,17 @@ export function candidacyLinks(row) {
   return { election, contest: place ? `${election}-${place}` : '' };
 }
 
+/**
+ * A candidacy's name as printed, where it differs from the name the person's page shows; '' else.
+ * @param {Pick<PersonCandidacy, 'nameAsPrinted'> | null | undefined} row
+ * @param {string | undefined} shown  the person's name on the page
+ * @returns {string}
+ */
+export function candidacyPrintedName(row, shown) {
+  const printed = String(row?.nameAsPrinted || '').trim();
+  return printed && printed !== shown ? printed : '';
+}
+
 /** @param {PersonRecord} record */
 function candidacyRows(record) {
   return (record.elections || []).map((row) => {
@@ -90,6 +103,10 @@ function candidacyRows(record) {
     const party = row.partyAsPrinted && row.partyAsPrinted !== row.party
       ? html`${row.party || ''} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
       : row.party || '';
+    // The name as printed, where it differs from the name the page shows (the pre-1973 NI
+    // councils' returns: "Wm. Jas. M'Clenahan", "Mrs. J. Glasgow").
+    const printed = candidacyPrintedName(row, record.name);
+    const place = links.contest && row.constituency ? link(links.contest, row.constituency) : row.constituency || '';
     const noPoll = candidateReturnWithoutPoll(row);
     const result = row.elected
       ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${row.status || 'Elected'}`
@@ -99,7 +116,7 @@ function candidacyRows(record) {
       cells: [
         row.date ? dateText(row.date) : row.year || '',
         links.election ? link(links.election, row.title || row.key) : row.title || '',
-        links.contest && row.constituency ? link(links.contest, row.constituency) : row.constituency || '',
+        printed ? html`${place} <span class="cg-muted">(as printed: ${printed})</span>` : place,
         party,
         // Returned without a poll: "Unopposed", never 0 votes and 0% (QA H4).
         noPoll ? (noPoll === 'unopposed' ? 'Unopposed' : 'Returned automatically') : numberText(row.firstPrefs),

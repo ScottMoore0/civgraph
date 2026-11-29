@@ -3960,9 +3960,9 @@ function renderRelatedPanel(type, item) {
       row['key'] ? `<a href="#/elections/${encodeURIComponent(electionSlug(row['key']))}" data-browse-link>${escapeHtml(row['title'])}</a>` : escapeHtml(row['title']),
       (row['party'] && row['party'] !== NO_LABEL ? partyLinkHtml(row['party']) : noLabelHtml()) + partyInferredHtml(row),
       escapeHtml(printedLabelText(row)),
-      row['key'] && row['constituency']
+      (row['key'] && row['constituency']
         ? `<a href="#/elections/${encodeURIComponent(contestSlug(row['key'], row['constituency']))}" data-browse-link>${escapeHtml(row['constituency'])}</a>`
-        : escapeHtml(row['constituency'] || ''),
+        : escapeHtml(row['constituency'] || '')) + printedNameHtml(row['nameAsPrinted'], item['name']),
       escapeHtml(contestOutcome(row)),
       ...(withVotes ? [Number(row['firstPrefs']) > 0 ? formatNumber(row['firstPrefs']) : candidateReturnWithoutPoll(row) === 'unopposed' ? 'Unopposed' : '&ndash;'] : []),
       ...(withShare ? [row['share'] !== null && row['share'] !== undefined && row['share'] !== '' ? `${Number(row['share']).toFixed(1)}%` : '&ndash;'] : []),
@@ -5096,7 +5096,10 @@ function contestIsStv(constituency, item) {
  * @param {BrowseItem} candidate
  */
 function contestPersonLink(candidate) {
-  const name = escapeHtml(candidate['name'] || '');
+  // The cleaned name where the build made one (the pre-1973 NI councils' printed names), with
+  // the name as printed beside it where that differs.
+  const shown = String(candidate['displayName'] || candidate['name'] || '');
+  const name = escapeHtml(shown) + printedNameHtml(candidate['nameAsPrinted'], shown);
   // The person's own slug (the API reads it from person_cards), so the link is the page itself,
   // not the id's 301 to it. Without one (an older answer, a static bundle) the id: the persons
   // endpoint finds a record by id as well as by slug, so it cannot miss when a candidacy's
@@ -5104,6 +5107,17 @@ function contestPersonLink(candidate) {
   const key = personRecordKey({ personSlug: candidate['personSlug'], personId: candidate['personId'] ?? candidate['person_id'] });
   if (!key) return name;
   return `<a href="#/persons/${encodeURIComponent(key)}" data-browse-link>${name}</a>`;
+}
+
+/**
+ * " (as printed: Wm. Scott)", muted, where a name as printed differs from the name shown; '' else.
+ * @param {unknown} printed
+ * @param {unknown} shown
+ * @returns {string}
+ */
+function printedNameHtml(printed, shown) {
+  const text = String(printed || '').trim();
+  return text && text !== String(shown || '').trim() ? ` <span class="browse-muted">(as printed: ${escapeHtml(text)})</span>` : '';
 }
 
 /**

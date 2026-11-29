@@ -110,7 +110,10 @@ ${badges([election.kind, election.votingSystem].filter(Boolean))}
     const rows = candidates.map((c) => ({
       className: elected(c.elected) ? 'cg-elected' : null,
       cells: [
-        personLink(c),
+        // The name as printed where it differs from the name shown (the pre-1973 NI councils).
+        c.nameAsPrinted && c.nameAsPrinted !== c.name
+          ? html`${personLink(c)} <span class="cg-muted">(as printed: ${c.nameAsPrinted})</span>`
+          : personLink(c),
         partyChip(c.party || '', c.colour),
         c.partyAsPrinted && c.partyAsPrinted !== c.party ? c.partyAsPrinted : '',
         votesCell(c),

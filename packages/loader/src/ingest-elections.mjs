@@ -217,7 +217,9 @@ export function ingestElections(db, { bundleDir, manifestFile, summaryDir }) {
             ord,
             candidate_id: txt(cand.id),
             person_id: txt(cand.personId),
-            name: txt(cand.name),
+            // The cleaned name where the build made one (the pre-1973 NI councils' printed names,
+            // packages/core/src/printed-names.mjs); the name the person ids are keyed on stays in meta.
+            name: txt(cand.displayName ?? cand.name),
             name_as_printed: txt(cand.nameAsPrinted ?? printed?.['Name_As_Printed'] ?? null),
             party_as_printed: txt(cand.partyAsPrinted ?? printed?.['Party_As_Printed'] ?? null),
             party_label: txt(cand.party),

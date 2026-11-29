@@ -27,6 +27,7 @@ import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
+import { cleanedWithFill } from '@civgraph/core/printed-names.mjs';
 import { areaCandidateColours, areaCountSheet, areaFeatureNames, areaResultsFirst, areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
 
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceRow} SourceRow */
@@ -767,6 +768,42 @@ function applyBallotDescriptions(resultPath, rawResult) {
   for (const candidate of rawResult.candidates || []) {
     const text = byName.get(normalizeName(candidate.name || ''));
     if (text) candidate['ballotDescription'] = text;
+  }
+  return rawResult;
+}
+
+// The cleaned names of the pre-1973 Northern Ireland council candidates (owner approval of 28 Nov
+// 2026): the printer's conventions read by the table (data/elections/ni-local/name-abbreviations.json)
+// and the forenames the same person's other candidacies write out (forename-fills.json, written by
+// scripts/ingest/ni-local/build-forename-fills.mjs), by packages/core/src/printed-names.mjs. Each
+// count row gains Name_Display, Name_Parts, Name_Changes and (for a fill) Name_Fill_Evidence; the
+// candidacy carries them as displayName, nameParts, nameChanges and nameFillEvidence. candidateName
+// and Name_As_Printed are untouched: the person ids are keyed on the one, and the other is verbatim.
+const NAME_TABLE = path.join(ROOT, 'data', 'elections', 'ni-local', 'name-abbreviations.json');
+const FORENAME_FILLS = path.join(ROOT, 'data', 'elections', 'ni-local', 'forename-fills.json');
+const nameTable = existsSync(NAME_TABLE) ? readJson(NAME_TABLE) : null;
+/** @type {Map<string, Record<string, import('@civgraph/core/printed-names.mjs').ForenameFill>>} */
+const forenameFillIndex = new Map(Object.entries(existsSync(FORENAME_FILLS) ? readJson(FORENAME_FILLS).fills || {} : {}));
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {{ bodySlug: string }} entry
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+function applyPrintedNames(entry, resultPath, rawResult) {
+  if (!nameTable || !resultPath || !rawResult || !PRE1973_COUNCIL_BODY_SLUGS.has(entry.bodySlug)) return rawResult;
+  const fills = forenameFillIndex.get(slash(path.relative(ROOT, resultPath))) || {};
+  for (const row of rawResult.Constituency?.countGroup || []) {
+    const name = ElectionDomain.candidateDisplayName(row);
+    if (!name || name === 'Non-transferable') continue;
+    const fill = fills[name];
+    const cleaned = cleanedWithFill(name, nameTable, fill);
+    row['Name_Display'] = cleaned.display;
+    row['Name_Parts'] = cleaned.parts;
+    if (cleaned.changes.length) row['Name_Changes'] = cleaned.changes;
+    if (fill?.evidence?.length && cleaned.parts.first === fill.first) row['Name_Fill_Evidence'] = fill.evidence;
   }
   return rawResult;
 }
@@ -2303,8 +2340,8 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
     const rawResult = resultPath ? fillReplacedImport(resultPath, readJson(resultPath)) : null;
     const officialRawResult = enrichDailResultWithOfficialData(entry, rawResult, constituency);
     const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
-    const enrichedRawResult = applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
-      repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name))));
+    const enrichedRawResult = applyPrintedNames(entry, resultPath, applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
+      repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))));
     if (officialRawResult) rawEntries.push({ constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
     const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
     // A cause supplied by an overlay (Wikipedia's by-election lists) counts as the file's own.
@@ -2379,8 +2416,8 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
       const constituency = file.replace(/\.json$/, '');
       const officialRawResult = enrichDailResultWithOfficialData(entry, rawResult, constituency);
       const wikiEnrichedRawResult = enrichDailResultWithWikipediaCounts(entry, resultPath, officialRawResult, constituency);
-      const enrichedRawResult = applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
-        repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name))));
+      const enrichedRawResult = applyPrintedNames(entry, resultPath, applyPartyLabelInterpretations(resultPath, applyBallotDescriptions(resultPath, applySubPanels(subPanels, resultPath && slash(path.relative(ROOT, resultPath)), applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath,
+        repairShiftedUnopposedRows(applyNiLocalValidPollCorrection(key, constituency, wikiEnrichedRawResult)))), (name) => normalizeName(name)))));
       rawEntries.push({ constituency, raw: rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) });
       const result = ElectionDomain.summarizeResult(enrichedRawResult, constituency);
       applyLifespanEvidence(entry, result);

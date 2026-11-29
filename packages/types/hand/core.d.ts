@@ -47,6 +47,17 @@ export interface Candidacy {
   personId?: string | null;
   name?: string;
   nameAsPrinted?: string | null;
+  /**
+   * The cleaned name to show where it differs from `name` (the name the person ids are keyed
+   * on): the pre-1973 NI councils' printed names read by packages/core/src/printed-names.mjs.
+   */
+  displayName?: string;
+  /** The cleaned name's parts (title, first, middle, last, suffix, honours). */
+  nameParts?: { title: string; first: string; middle: string; last: string; suffix: string; honours: string };
+  /** Each change the cleaning made: the rule's id, what it read and what it wrote. */
+  nameChanges?: Array<{ rule: string; from: string; to: string }>;
+  /** The contests that supplied a filled forename. */
+  nameFillEvidence?: Array<{ sourceFile: string; name: string; year: number; ward: string }>;
   partyAsPrinted?: string | null;
   /** The party label as the source prints it. */
   party?: string | null;
