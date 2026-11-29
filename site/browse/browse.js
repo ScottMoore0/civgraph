@@ -12,7 +12,7 @@ import { SITE } from '../pkg/config/src/config.js';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
-import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
+import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
 import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddress, parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
 import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
@@ -846,8 +846,14 @@ function applyRoute() {
   // An old or hand-written #/<type>/<slug> address of a record with a page of its own becomes
   // that page's path, in place (no reload, no extra history entry): a shared /browse/#/... link
   // keeps working, and what the reader then copies is the address that previews as the record.
+  // Since phase 2 the record's page is the server's, so the address is loaded rather than rendered here.
   if (RECORD_LINK.test(location.hash)) {
-    history.replaceState(history.state, '', addressForRoute(location.hash));
+    const next = addressForRoute(location.hash);
+    if (next.split('?')[0] !== location.pathname) {
+      location.replace(next);
+      return;
+    }
+    history.replaceState(history.state, '', next);
   }
   // Leaving a path-style record page through an in-app #/ link: show the address as the
   // ordinary /browse/#/... one, so it does not read as the record it left. Same document, no
@@ -1059,6 +1065,12 @@ function addressForRoute(route) {
   return `${pathRouteParts() ? SHELL_PATH : `${location.pathname}${location.search}`}#/${raw}`;
 }
 
+/** Whether an address is a record's own page. @param {string} address */
+function isRecordPath(address) {
+  const match = /^\/browse\/([^/?#]+)\/[^?#]/.exec(address);
+  return Boolean(match && PATH_ROUTE_TYPES.has(/** @type {string} */ (match[1])));
+}
+
 /** A record's own page: /browse/<type>/<slug>[?query]. @param {string} type @param {string} slug @param {string} [query] */
 function recordAddress(type, slug, query = '') {
   return `/browse/${type}/${encodeURIComponent(slug)}${query ? `?${query}` : ''}`;
@@ -1073,6 +1085,13 @@ function recordAddress(type, slug, query = '') {
  */
 function navigateTo(route, { replace = false } = {}) {
   const next = addressForRoute(route);
+  // A record's page is rendered by the server (Browse review phase 2): go there, unless it is the
+  // page already shown (whose shell is this app, when server rendering is off).
+  if (isRecordPath(next) && next.split('?')[0] !== location.pathname) {
+    if (replace) location.replace(next);
+    else location.assign(next);
+    return;
+  }
   if (next !== currentAddress()) {
     if (replace) history.replaceState(history.state, '', next);
     else history.pushState(null, '', next);
@@ -1083,7 +1102,10 @@ function navigateTo(route, { replace = false } = {}) {
 // In-app record links are written as #/<type>/<slug> all over this file; the ones whose type has
 // a page get that page's path as their href, so "Copy link address", a middle-click and a new tab
 // give the shareable address too. A click is still handled in the app (the click handler).
-const RECORD_LINK = /^#\/(?:elections|maps|offices|parties|people|persons|register-interests|sources)\/./;
+const RECORD_LINK = new RegExp(`^#/(?:people|${PAGE_TYPE_IDS.join('|')})/.`);
+// The page types Browse has no list of its own for (constituencies, bodies, publishers, places): their
+// records are server-rendered pages with a server-rendered list (/browse/<type>/), reached from search.
+const ENTITY_TYPES = PAGE_TYPES.filter((type) => type.entity);
 /** @param {ParentNode} root */
 function shareableRecordLinks(root) {
   for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (root.querySelectorAll('a[data-browse-link][href^="#/"]'))) {
@@ -1428,12 +1450,15 @@ function newViewSignal() {
 
 /** What a kind of record is called on the search page and in the typeahead. @param {string} type */
 function kindLabel(type) {
-  return ENTITY_CONFIG[type]?.singular || type;
+  return ENTITY_CONFIG[type]?.singular || ENTITY_TYPES.find((t) => t.id === type)?.singular || type;
 }
 
 /** The types the search page offers, in the site's order. */
 function searchTypes() {
-  return sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label }));
+  return [
+    ...sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label })),
+    ...ENTITY_TYPES.map((type) => ({ type: type.id, label: /** @type {string} */ (type.crumb) })),
+  ];
 }
 
 const SEARCH_PAGE_SIZE = 20;
