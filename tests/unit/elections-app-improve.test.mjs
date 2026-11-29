@@ -136,3 +136,33 @@ test('charts: stacked columns and a line, each with a title and the figures in <
 test('every new word is keyed for translation (data/i18n/strings/elections.txt)', () => {
   for (const [k, v] of Object.entries(SEAT_CHANGE_TEXT)) assert.ok(en.has(v), `SEAT_CHANGE_TEXT.${k}: ${v}`);
 });
+
+test('transfers: where each candidate\'s votes went, from a count sheet (Dáil style, columns stop)', async () => {
+  const { countSheet } = await import('../../site/apps/elections/lib/count.js');
+  const { countEvents } = await import('../../site/apps/elections/lib/stv.js');
+  const { votesWent, modelShares, TRANSFER_TEXT } = await import('../../site/apps/elections/lib/transfers.js');
+  const c = (/** @type {string} */ name, /** @type {string} */ party, /** @type {Array<number | null>} */ totals, elected = false) => ({
+    name, party, colour: '', elected: elected ? 1 : 0, firstPrefs: totals[0],
+    counts: totals.map((t, i) => ({ count: i + 1, total: t })).filter((k) => k.total !== null),
+  });
+  // 3 candidates, 1 seat, quota 51: C excluded at count 1, its 20 votes go 12 to A, 6 to B, 2 non-transferable.
+  const sheet = countSheet([c('A', 'P', [45, 57], true), c('B', 'Q', [35, 41]), c('C', 'P', [20, null])], { quota: 51, seatsTotal: 1, validPoll: 100, votingSystem: 'stv-gregory' });
+  const { went, pooled } = votesWent(countEvents(sheet));
+  assert.equal(pooled.length, 0);
+  assert.equal(went.length, 1);
+  const w = /** @type {(typeof went)[number]} */ (went[0]);
+  assert.equal(w.kind, 'exclusion');
+  assert.equal(w.donor.name, 'C');
+  assert.equal(w.distributed, 20);
+  assert.deepEqual(w.to.map((t) => [t.name, t.amount, t.share]), [['A', 12, 60], ['B', 6, 30]]);
+  assert.deepEqual(w.parties.map((p) => [p.party, p.amount]), [['P', 12], ['Q', 6]]);
+  assert.equal(w.nonTransferable, 2);
+  assert.equal(w.ntDerived, true);
+  for (const [k, v] of Object.entries(TRANSFER_TEXT)) assert.ok(en.has(v), `TRANSFER_TEXT.${k}: ${v}`);
+  // The model's weights as shares of a row; the own-party weight named as the donor.
+  const m = modelShares({ dup: { '@same': 3, uup: 1, '@nt': 1 }, '*': { '@nt': 1 } }, { same: '@same', none: '@nt', any: '*' });
+  assert.deepEqual(m.donors, ['dup']);
+  assert.deepEqual(m.recipients, ['dup', 'uup']);
+  assert.deepEqual([...(m.rows[0]?.shares || [])], [['dup', 60], ['uup', 20], ['@nt', 20]]);
+  assert.deepEqual(modelShares(null, { same: '@same', none: '@nt', any: '*' }).rows, []);
+});

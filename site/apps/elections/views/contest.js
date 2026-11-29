@@ -25,6 +25,7 @@ import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { referendumContestHtml } from './referendum.js';
 import { contestChangeFrame, mountContestChange } from './seat-change.js';
+import { votesWentHtml } from './transfers.js';
 
 /** @type {Record<string, string>} */
 const KIND_NOTE = {
@@ -150,6 +151,7 @@ export async function render(root, route, ctx) {
     <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
+    ${stvp ? votesWentHtml(stvp.events, sheet) : ''}
     ${contestChangeFrame()}
     ${areaContextSection()}
     ${embedOfferSection({ election: electionSlug(detail.key), contest: cslug, title })}

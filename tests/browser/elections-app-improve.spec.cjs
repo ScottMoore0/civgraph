@@ -6,6 +6,7 @@ const path = require('path');
 // §4a), against the local records build (no outside network). Skipped without the records build.
 const ROOT = path.join(__dirname, '..', '..');
 const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const EXTRACTS = fs.existsSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'));
 const ASSEMBLY_2022 = '/elections/northern-ireland-assembly-2022-05-05/';
 const COMMONS_2024 = '/elections/house-of-commons-of-the-united-kingdom-2024-07-04/';
 
@@ -49,4 +50,28 @@ test.describe('Civgraph Elections: benchmark improvements', () => {
     await expect(page.locator('[data-contest-change] table[data-notional]')).toBeVisible();
     await expect(page.locator('[data-contest-change]')).toContainText('an estimate');
   });
+
+  test('I-2 a contest: where each candidate\'s votes went, by candidate and by party; pooled counts said so', async ({ page }) => {
+    await page.goto(`${ASSEMBLY_2022}belfast-east/`);
+    const went = page.locator('[data-votes-went]');
+    await expect(went).toBeVisible();
+    await expect(went.locator('details.el-went').first()).toHaveAttribute('open', '');
+    await expect(went.locator('details.el-went summary').first()).toContainText("Naomi Long's surplus");
+    await expect(went.locator('details.el-went').first().locator('tbody tr').first()).toBeVisible();
+    // Closed entries open by their summary, with no script needed (native details).
+    const second = went.locator('details.el-went').nth(1);
+    await second.locator('summary').click();
+    await expect(second.locator('table')).toBeVisible();
+  });
+
+  test('I-2 an election: the modelled transfers between parties, labelled as modelled, read when opened', async ({ page }) => {
+    test.skip(!EXTRACTS, 'needs the extracts (npm run build:elections-app)');
+    await page.goto(ASSEMBLY_2022);
+    const model = page.locator('[data-model-transfers]');
+    await expect(model).toBeVisible();
+    await model.locator('summary').click();
+    await expect(model.locator('table[data-modelled] tbody tr').first()).toBeVisible();
+    await expect(model).toContainText('derived, not counted');
+  });
 });
+

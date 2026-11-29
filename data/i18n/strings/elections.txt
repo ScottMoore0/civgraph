@@ -728,3 +728,19 @@ parliamentary constituencies ¦ ¦
 @elections.seat_change.designation_caption Seats by designation ¦ ¦
 @elections.seat_change.designation_not_known Not designated by party ¦ ¦
 @elections.seat_change.basis Basis ¦ ¦
+
+# Transfer analysis (benchmark improvement 2, approved 29 Nov 2026; lib/transfers.js). {name} a candidate, {n} a number, {count} a count's name (Count 3, Stage 3), {names} a list.
+@elections.transfers.went_heading Where each candidate's votes went ¦ ¦
+@elections.transfers.went_lead Each count that passed on one candidate's votes: who received them, and the share of the votes passed on. ¦ ¦
+@elections.transfers.went_none No count of this contest passed on one candidate's votes alone, so no candidate's transfers can be followed. ¦ ¦
+@elections.transfers.surplus {name}'s surplus of {n} votes, at {count} ¦ ¦
+@elections.transfers.exclusion {name}'s {n} votes on exclusion, at {count} ¦ ¦
+@elections.transfers.pooled {names}: passed on together at {count}, so where each one's votes went is not known. ¦ ¦
+@elections.transfers.by_party By party ¦ ¦
+@elections.transfers.derived worked out from the totals ¦ ¦
+@elections.transfers.model_heading Transfers between parties, as modelled ¦ ¦
+@elections.transfers.model_lead The transfer model's estimate of how each party's votes would split if every party were still in the count: fitted to this election's counts and drawn towards the body's other elections (derived, not counted). The table above is what the counts show. ¦ ¦
+@elections.transfers.model_none The transfer model has no weights for this election. ¦ ¦
+@elections.transfers.model_caption Modelled transfers between parties: each row a party's votes, the share each party (or no one) would receive. ¦ ¦
+@elections.transfers.own_party Own party ¦ ¦
+@elections.transfers.not_transferred Not transferred ¦ ¦

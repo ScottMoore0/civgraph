@@ -19,6 +19,7 @@ import { transfersOpen } from '../lib/stv.js';
 import { electionStvHtml, wireElectionStv } from './stv-election.js';
 import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
+import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
@@ -168,6 +169,7 @@ export async function render(root, route, ctx) {
       </table></div>
     </section>
     ${stvTransfers ? electionStvHtml(transfersOpen(route.query)) : ''}
+    ${stvTransfers ? modelTransfersFrame() : ''}
     ${referendum ? '' : otherSystemsSection(detail.votingSystem, results)}
     ${embedOfferSection({ election: electionSlug(key), title: detail.title })}
     <section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
@@ -178,6 +180,7 @@ export async function render(root, route, ctx) {
   mountOtherSystems(root, detail, ctx);
   mountEmbedOffer(root, ctx);
   if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
+  if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);
   return detail.title;
 }
