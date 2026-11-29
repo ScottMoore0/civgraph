@@ -327,57 +327,72 @@ test.describe('hover cards', () => {
 });
 
 test.describe('the transfers animation fits its pane', () => {
+  // The Transfers tab draws with the SVG transfers view (packages/map/src/stv-transfers.mjs), the
+  // default engine since 29 Nov 2026; stv-transfers.spec.cjs keeps the classic one on ?transfers=legacy.
   const CARLOW_KILKENNY = '#layers=election-dil-ireann-2024-11-29&lng=-7.2&lat=52.6&zoom=8&electionBody=D%C3%A1il+%C3%89ireann&electionDate=2024-11-29&electionView=animation&electionSelected=carlow+kilkenny';
   /** Rows drawn, sizes, and whether anything runs past the pane. */
   const state = (page) => page.evaluate(() => {
     const content = document.getElementById('electionPaneContent').getBoundingClientRect();
-    const container = document.getElementById('electionAnimationContainer');
-    const stage = document.getElementById('animation');
-    const labels = [...stage.querySelectorAll(':scope > .candidateLabel:not(.static-info-label)')];
-    const bars = [...stage.querySelectorAll(':scope > [id^="candidate"]')];
-    const fonts = [...stage.querySelectorAll(':scope > .candidateLabel, :scope > [id^="candidate"], :scope > .pctLabel')]
-      .filter((el) => getComputedStyle(el).display !== 'none').map((el) => parseFloat(getComputedStyle(el).fontSize) * (container.getBoundingClientRect().width / (container.offsetWidth || 1)));
-    const right = Math.max(...[...stage.querySelectorAll(':scope > .candidateLabel, :scope > [id^="candidate"]')].map((el) => el.getBoundingClientRect().right));
-    // Each label sits on its own bar.
-    const aligned = labels.every((label) => {
-      const bar = document.getElementById(label.id.replace('cname', 'candidate'));
-      return !bar || Math.abs(label.getBoundingClientRect().top - bar.getBoundingClientRect().top) <= 2;
-    });
-    return { labels: labels.length, bars: bars.length, minFont: Math.min(...fonts), overflowRight: right - content.right, aligned, clip: getComputedStyle(container).overflowY, compact: container.classList.contains('ev-compact'), k: Number(getComputedStyle(container).getPropertyValue('--ev-k')) || 1, pageOverflow: document.documentElement.scrollWidth - window.innerWidth };
+    const stage = document.querySelector('.stv-transfers__stage');
+    const svg = stage.querySelector(':scope > svg');
+    const rows = [...svg.querySelectorAll('.stv-transfers__row')];
+    // The text as drawn: its computed size times the drawing's scale on screen.
+    const scale = svg.getBoundingClientRect().width / (Number(svg.getAttribute('width')) || 1);
+    const fonts = [...svg.querySelectorAll('text')]
+      .filter((el) => getComputedStyle(el).display !== 'none').map((el) => parseFloat(getComputedStyle(el).fontSize) * scale);
+    const right = Math.max(svg.getBoundingClientRect().right, ...rows.map((el) => el.getBoundingClientRect().right));
+    return {
+      rows: rows.length,
+      width: Number(svg.getAttribute('width')),
+      stageWidth: stage.clientWidth,
+      minFont: Math.min(...fonts),
+      overflowRight: right - content.right,
+      // Nothing is cut off: the stage holds the whole drawing, sideways and down.
+      clippedX: stage.scrollWidth - stage.clientWidth,
+      clippedY: stage.scrollHeight - stage.clientHeight,
+      compact: svg.classList.contains('stv-transfers__svg--compact'),
+      pageOverflow: document.documentElement.scrollWidth - window.innerWidth,
+    };
   });
-  const ready = (page) => page.waitForFunction(() => document.querySelectorAll('#animation > .candidateLabel').length > 10, null, { timeout: 60000 }).then(() => page.waitForTimeout(800));
+  const ready = (page) => page.waitForFunction(() => document.querySelectorAll('.stv-transfers__stage > svg .stv-transfers__row').length > 10, null, { timeout: 60000 }).then(() => page.waitForTimeout(800));
 
   for (const [name, size] of [['desktop', { width: 1280, height: 800 }], ['tablet', { width: 820, height: 1180 }], ['phone', { width: 375, height: 812 }]]) {
     test(`${name}: every candidate drawn, nothing past the pane, no text under 11px, nothing clipped`, async ({ page }) => {
       await page.setViewportSize(size);
       await boot(page, CARLOW_KILKENNY);
       await ready(page);
+      await expect(page.locator('#electionAnimationContainer')).toBeHidden();
       const s = await state(page);
-      expect(s.labels).toBeGreaterThanOrEqual(13);
-      expect(s.aligned).toBe(true);
+      // Thirteen or more candidates, and the non-transferable pile.
+      expect(s.rows).toBeGreaterThanOrEqual(14);
+      expect(s.width).toBeLessThanOrEqual(s.stageWidth);
       expect(s.overflowRight).toBeLessThanOrEqual(2);
       expect(s.minFont).toBeGreaterThanOrEqual(10.9);
-      expect(s.clip).not.toBe('hidden');
+      expect(s.clippedX).toBeLessThanOrEqual(1);
+      expect(s.clippedY).toBeLessThanOrEqual(1);
       expect(s.pageOverflow).toBeLessThanOrEqual(0);
       // Compact where the pane is narrower than 480px (a phone; a portrait tablet's pane beside the catalogue).
       if (size.width < 480) expect(s.compact).toBe(true);
       if (size.width >= 1280) expect(s.compact).toBe(false);
       // The last candidate can be scrolled to and read.
-      const last = page.locator('#animation > .candidateLabel:not(.static-info-label)').last();
+      const last = page.locator('.stv-transfers__stage > svg .stv-transfers__row').last();
       await last.scrollIntoViewIfNeeded();
       await expect(last).toBeInViewport();
-      // Maximised, the animation is laid out again for the room: every candidate on screen at once
+      // Maximised, the drawing is laid out again for the room: every candidate on screen at once
       // where it fits (a desktop and a tablet do here).
       await page.locator('#electionPaneMaximise').click();
-      await expect.poll(async () => (await state(page)).k, { timeout: 10000 }).toBeGreaterThanOrEqual(s.k);
+      await expect.poll(async () => (await state(page)).width, { timeout: 10000 }).toBeGreaterThanOrEqual(s.width);
       if (size.width >= 768) {
         await page.locator('#electionPaneContent').evaluate((el) => { el.scrollTop = 0; });
+        await page.locator('.stv-transfers__stage').scrollIntoViewIfNeeded();
         await expect.poll(() => page.evaluate(() => {
           const pane = document.getElementById('electionPaneContent').getBoundingClientRect();
-          return [...document.querySelectorAll('#animation > .candidateLabel:not(.static-info-label)')].every((l) => l.getBoundingClientRect().bottom <= pane.bottom + 1);
+          return [...document.querySelectorAll('.stv-transfers__stage > svg .stv-transfers__row')].every((row) => row.getBoundingClientRect().bottom <= pane.bottom + 1);
         }), { timeout: 10000 }).toBe(true);
       }
-      expect((await state(page)).overflowRight).toBeLessThanOrEqual(2);
+      const after = await state(page);
+      expect(after.overflowRight).toBeLessThanOrEqual(2);
+      expect(after.width).toBeLessThanOrEqual(after.stageWidth);
     });
   }
 
@@ -385,9 +400,12 @@ test.describe('the transfers animation fits its pane', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await boot(page, CARLOW_KILKENNY);
     await ready(page);
-    const before = await page.locator('#animation').evaluate((el) => el.offsetWidth);
+    const before = (await state(page)).width;
     await page.setViewportSize({ width: 812, height: 375 });
-    await expect.poll(() => page.locator('#animation').evaluate((el) => el.offsetWidth), { timeout: 10000 }).toBeGreaterThan(before + 30);
-    expect((await state(page)).overflowRight).toBeLessThanOrEqual(2);
+    await expect.poll(async () => (await state(page)).width, { timeout: 10000 }).toBeGreaterThan(before + 30);
+    const s = await state(page);
+    expect(s.overflowRight).toBeLessThanOrEqual(2);
+    expect(s.width).toBeLessThanOrEqual(s.stageWidth);
+    expect(s.minFont).toBeGreaterThanOrEqual(10.9);
   });
 });
