@@ -452,6 +452,8 @@ function middleInitials(middle) {
  * @property {FillKind} kind
  * @property {string} [first]       the forename to fill (kind 'fill')
  * @property {string} [middle]      a held middle abbreviation written out (kind 'fill', a reviewed decision)
+ * @property {string} [initialIs]   the later forename the printed initial stands for, `first` being a forename
+ *                                  the print left out (kind 'fill', a reviewed newspaper decision)
  * @property {string} reason        why (a rule id)
  * @property {FillEvidence[]} evidence
  */
@@ -533,7 +535,9 @@ export function decideForenameFill(target, pool) {
  * @property {'resolved' | 'kept'} decision
  * @property {string} [first]          the forename (resolved only)
  * @property {string} [middle]         the written-out middle name a held abbreviation stands for (resolved only)
- * @property {string} rule             reviewed-same-ward-record, reviewed-same-person, reviewed-newspaper, kept-woman-title, kept-as-printed
+ * @property {string} [initialIs]      with `first`: the printed initial is this second forename, and `first` is a forename the
+ *                                     print left out ("C. Patterson" is Irvine Charles Patterson); reviewed-newspaper only
+ * @property {string} rule            reviewed-same-ward-record, reviewed-same-person, reviewed-newspaper, kept-woman-title, kept-as-printed
  * @property {'high' | 'medium'} confidence
  * @property {FillEvidence[]} [evidence] the Civgraph contests that write the forename out
  * @property {ReviewCitation[]} [citations]
@@ -571,6 +575,15 @@ export function reviewedFillDecision(cleaned, decision) {
     return fitsMiddle ? { kind: 'fill', middle: decision.middle, reason: decision.rule, evidence } : { kind: 'review', reason: 'invalid-decision', evidence: [] };
   }
   const first = decision.first || '';
+  if (decision.initialIs !== undefined) {
+    // The man went by a forename the print left out: the printed initial is his second forename.
+    const fitsBefore = decision.decision === 'resolved' && decision.rule === 'reviewed-newspaper'
+      && forenameMissing(cleaned) && !cleaned.female && INITIAL.test(cleaned.parts.first)
+      && isWrittenOut(first) && isWrittenOut(decision.initialIs)
+      && forenameConsistent(cleaned.parts.first, decision.initialIs) && (decision.citations || []).length > 0;
+    return fitsBefore ? { kind: 'fill', first, initialIs: decision.initialIs, reason: decision.rule, evidence }
+      : { kind: 'review', reason: 'invalid-decision', evidence: [] };
+  }
   const fits = decision.decision === 'resolved' && REVIEW_RULES.resolved.includes(decision.rule)
     && forenameMissing(cleaned) && !cleaned.female && isWrittenOut(first)
     && forenameConsistent(cleaned.parts.first, first) && cited;
@@ -579,8 +592,19 @@ export function reviewedFillDecision(cleaned, decision) {
 
 /**
  * A forename fill as data/elections/ni-local/forename-fills.json records it.
- * @typedef {{ first?: string, middle?: string, rule: string, personId?: number | null, evidence?: FillEvidence[] }} ForenameFill
+ * @typedef {{ first?: string, middle?: string, initialIs?: string, rule: string, personId?: number | null, evidence?: FillEvidence[] }} ForenameFill
  */
+
+/**
+ * What a fill writes in place of the printed form: the forename, the middle name, or the left-out
+ * forename and the initial written out ("Irvine Charles"). The change a fill records carries it as `to`.
+ * @param {ForenameFill} fill
+ * @returns {string}
+ */
+export function fillText(fill) {
+  if (fill.initialIs) return `${fill.first} ${fill.initialIs}`;
+  return fill.first || fill.middle || '';
+}
 
 /**
  * The cleaned name of a candidacy with its recorded forename fill, if it still applies (the
@@ -597,6 +621,13 @@ export function cleanedWithFill(name, table, fill) {
     const held = heldMiddle(cleaned);
     if (!held || !forenameConsistent(held.token, fill.middle)) return cleaned;
     return withMiddleName(cleaned, held.token, fill.middle, table, { rule: fill.rule, from: held.token, to: fill.middle });
+  }
+  if (fill?.first && fill.initialIs) {
+    // "C. Patterson" -> "Irvine Charles Patterson": the left-out forename first, the initial written out after it.
+    if (!forenameMissing(cleaned) || !INITIAL.test(cleaned.parts.first) || !forenameConsistent(cleaned.parts.first, fill.initialIs)) return cleaned;
+    const middle = [fill.initialIs, cleaned.parts.middle].filter(Boolean).join(' ');
+    return withForename({ ...cleaned, parts: { ...cleaned.parts, middle } }, fill.first, table,
+      { rule: fill.rule, from: cleaned.parts.first, to: fillText(fill) });
   }
   if (!fill?.first || !forenameMissing(cleaned) || !forenameConsistent(cleaned.parts.first, fill.first)) return cleaned;
   return withForename(cleaned, fill.first, table, { rule: fill.rule, from: cleaned.parts.first, to: fill.first });
