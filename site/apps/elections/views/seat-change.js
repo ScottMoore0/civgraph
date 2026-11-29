@@ -127,11 +127,14 @@ export async function mountSeatChanges(root, o, ctx) {
         basis = { previous: notionalWinners(bundleVotes(/** @type {{ results?: Array<Record<string, unknown>> }} */ (bundle)), weights).seats, notional: true };
       }
     }
-  } catch { basis = null; }
+  } catch {
+    // A failed read shows nothing rather than a wrong reason.
+    return;
+  }
   if (ctx.stale()) return;
   section.hidden = false;
   const previous = o.prevDetail.title;
-  if (!basis) { body.innerHTML = `<p class="el-muted">${esc(T.handsBoundaries)}</p>`; return; }
+  if (!basis) { body.innerHTML = `<p class="el-muted">${esc(now && then ? T.handsBoundaries : T.handsUnknown)}</p>`; return; }
   const ch = seatChanges(o.results, basis.previous, party);
   const names = new Map([...o.slugsByName].map(([n, s]) => [n, [...s]]));
   const list = ch.changes.map((c) => {
@@ -190,7 +193,7 @@ export async function mountContestChange(root, o, ctx) {
         const area = votes.get(foldArea(o.name));
         if (area) { before = new Map([...area].map(([p, v]) => [p, { votes: v }])); notional = true; }
       }
-      if (!before) html = `<p class="el-muted">${esc(T.contestBoundaries)}</p>`;
+      if (!before) html = `<p class="el-muted">${esc(mapNow && mapThen ? T.contestBoundaries : T.contestUnknown)}</p>`;
     }
     if (before) {
       const rows = shareChanges(now, before);

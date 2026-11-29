@@ -20,6 +20,8 @@ export const SEAT_CHANGE_TEXT = Object.freeze({
   handsLeadNotional: 'Each contest whose result differs from the notional result of {previous} on the same boundaries (an estimate: the old votes carried onto the new boundaries).',
   handsNone: 'No contest changed hands: every seat went to the same party as at {previous}.',
   handsBoundaries: 'The boundaries changed at this election, and Civgraph holds no notional result for the change, so seats are compared only in total.',
+  handsUnknown: 'Civgraph holds no boundary map for one of the two elections, so it cannot say the contests are the same areas: seats are compared only in total.',
+  contestUnknown: 'Civgraph holds no boundary map for one of the two elections, so it cannot say this is the same area: no change is given.',
   handsUnmatched: 'Not compared (no contest of the same name before): {names}.',
   gain: '{party} gain from {from}',
   gainNotional: '{party} gain from {from} (notional)',
