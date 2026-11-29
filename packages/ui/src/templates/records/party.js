@@ -15,7 +15,7 @@ import {
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
-import { leadingYear } from './page-facts.js';
+import { leadingYear, partyEventFacts } from './page-facts.js';
 
 /**
  * The party_cards.detail fields this page reads (details/parties/<slug>.json `item`; every one
@@ -33,7 +33,7 @@ import { leadingYear } from './page-facts.js';
  * @property {number} [elected]     older builds' name for seats
  * @typedef {{ title?: string, url?: string }} ProfileCitation
  * @typedef {{ date?: string, precision?: string, citations?: ProfileCitation[] }} ProfileDate
- * @typedef {{ date?: string, kind?: string, text?: string, electionKey?: string, citations?: ProfileCitation[] }} ProfileEvent
+ * @typedef {{ date?: string, kind?: string, text?: string, electionKey?: string, related?: { slug?: string, title?: string, relation?: string }[], citations?: ProfileCitation[] }} ProfileEvent
  * @typedef {{ relation?: string, slug?: string, title?: string, label?: string, qid?: string }} ProfileRelation
  * @typedef {{ office?: string, officeSlug?: string, personSlug?: string, name?: string, start?: string, end?: string,
  *   held?: string, citations?: ProfileCitation[] }} ProfileOfficer
@@ -188,12 +188,21 @@ export function partyBody(record, { canonical, links } = {}) {
     body: dataTable({
       label: 'History',
       cards: true,
-      columns: [{ label: 'Date', rowHeader: true }, { label: 'Event' }, { label: 'Source' }],
-      rows: timeline.map((e) => [
-        e.date ? dateText(e.date) : '',
-        e.electionKey ? link(recordPagePath('elections', slugify(e.electionKey)), e.text || e.electionKey) : e.text || '',
-        refMarks(citeAll(refs, e.citations)),
-      ]),
+      // Facts, not the build's sentences: the event's label, what it links to, and a cited note's own text.
+      columns: [{ label: 'Date', rowHeader: true }, { label: 'Event' }, { label: 'Election or party' }, { label: 'Note' }, { label: 'Source' }],
+      rows: timeline.map((e) => {
+        const fact = partyEventFacts(e);
+        return [
+          e.date ? dateText(e.date) : '',
+          fact.label,
+          join([
+            ...(fact.election ? [link(recordPagePath('elections', slugify(fact.election.key)), fact.election.title)] : []),
+            ...fact.related.map((r) => (r.slug ? link(recordPagePath('parties', r.slug), r.title) : r.title)),
+          ], ' · '),
+          fact.detail,
+          refMarks(citeAll(refs, e.citations)),
+        ];
+      }),
     }),
   });
 

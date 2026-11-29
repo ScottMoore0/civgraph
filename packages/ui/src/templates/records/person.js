@@ -230,7 +230,8 @@ export function votesSection(votes) {
     title: 'Votes in divisions',
     count: votes.total,
     open: false,
-    body: html`${terms}${latest}<p>${link(`/_api/votes?person=${encodeURIComponent(votes.personId)}`, `All votes: ${numberText(votes.total)}`)}</p>`,
+    // No link to the whole list: it is JSON from the API, and a page of a person's votes is a follow-up.
+    body: html`${terms}${latest}`,
   });
 }
 

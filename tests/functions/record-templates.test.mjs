@@ -667,6 +667,9 @@ test('party profile: founded, ideology, history, leaders merged, lineage, bodies
   assert.deepEqual(sectionIds(body), ['history', 'leaders', 'lineage', 'bodies', 'results-by-election', 'members']);
   assert.ok(body.includes('Sinn Féin split at its Ard Fheis of January 1970.'));
   assert.ok(body.includes('<a href="/browse/elections/house-of-commons-of-the-united-kingdom-1908-02-21">1908 North Leitrim by-election</a>'));
+  // The timeline is facts: the event's label, never the build's sentence.
+  assert.ok(body.includes('<td data-label="Event">First contest on record</td>'));
+  assert.ok(body.includes('<td data-label="Event">Founded</td>') && !body.includes('Founded.'));
   const leaders = body.slice(body.indexOf('id="leaders"'), body.indexOf('id="lineage"'));
   assert.equal((leaders.match(/<tr>/g) || []).length - 1, 2, 'Adams is one row: the officer and the Wikidata leader');
   assert.ok(leaders.includes('<a href="/browse/offices/sinn-fein-president">President, Sinn Féin</a>'));
@@ -707,7 +710,7 @@ test('person: votes in divisions, folded, by term and the latest, each linked to
   assert.ok(body.includes('data-label="Divisions held in period">665</td>'));
   assert.ok(body.includes('<a href="/browse/#/divisions/oireachtas%3Adail%2F32%2F2019-12-03%2Fvote_152">Confidence in the Minister</a>'));
   assert.ok(body.includes('data-label="Vote">Aye</td>'));
-  assert.ok(body.includes('<a href="/_api/votes?person=27771">All votes: 2</a>'));
+  assert.ok(!body.includes('/_api/votes'), 'no public link to the JSON of the API');
   assert.ok(!render(personBody(PERSON)).includes('id="votes"'), 'no votes, no section');
 });
 

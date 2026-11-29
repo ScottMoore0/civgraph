@@ -115,18 +115,23 @@ test('the Maps list is a table with years, and a year range filters it', async (
 });
 
 test("a person's page leads with the career; the votes are folded with a summary", async ({ page }) => {
-  await page.goto(`${BASE}/browse/persons/gerry-adams-27771`);
-  const contests = page.getByRole('heading', { name: 'Contests', level: 2 });
-  await expect(contests).toBeVisible({ timeout: 20_000 });
-  const votes = page.locator('details.browse-collapsible', { has: page.getByRole('heading', { name: 'Votes in divisions' }) });
+  // The server-rendered page (Browse review phase 2): sections in the phase-0 order, votes folded.
+  await page.goto(`${BASE}/browse/persons/gerry-adams-27771`, { timeout: 120_000 });
+  await expect(page.locator('#career h2')).toContainText('Electoral career', { timeout: 20_000 });
+  const votes = page.locator('details#votes');
   await expect(votes).toHaveCount(1);
   await expect(votes).not.toHaveAttribute('open', '');
-  const order = await page.evaluate(() => [...document.querySelectorAll('#browseResults h2')].map((h) => h.textContent?.trim()));
-  expect(order.indexOf('Contests')).toBeLessThan(order.indexOf('Votes in divisions'));
-  await expect(page.locator('.browse-reader-facts')).not.toContainText(/^Name/);
-  await expect(page.locator('.browse-reader-facts')).toContainText('Dáil Éireann');
-  // The rail says which section the page is in.
-  await expect(page.locator('#browseGroups [aria-current="page"]')).toContainText('Persons');
+  await expect(votes.locator('summary h2')).toContainText('Votes in divisions');
+  const order = await page.evaluate(() => [...document.querySelectorAll('details.cg-record-section')].map((d) => d.id));
+  expect(order.indexOf('career')).toBe(0);
+  expect(order.indexOf('career')).toBeLessThan(order.indexOf('votes'));
+  // The infobox holds the facts once, with no Name row; the person sat in the Dail.
+  const infobox = page.locator('aside.cg-infobox');
+  await expect(infobox).not.toContainText(/^Name/);
+  await expect(infobox).toContainText('Dáil Éireann');
+  // The breadcrumb says which section the page is in.
+  await expect(page.locator('nav.cg-section-nav [aria-current="page"]')).toHaveText('Gerry Adams');
+  await expect(page.locator('nav.cg-section-nav')).toContainText('People');
 });
 
 test("a register entry's text is repaired and its sources listed once", async ({ page }) => {
