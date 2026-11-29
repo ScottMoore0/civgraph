@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { onRequest, SECURITY_HEADERS, withSecurityHeaders } from '../../packages/api/src/security-headers.js';
+import { onRequest, SECURITY_HEADERS, withSecurityHeaders } from '@civgraph/api/security-headers.js';
 
 /** The headers of site/_headers' /* block. */
 function siteWideBlock() {
