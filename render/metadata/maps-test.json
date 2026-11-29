@@ -120739,11 +120739,11 @@
       "maxzoom": 12,
       "bounds": [
         [
-          52.32571,
-          -9.4017822
+          52.3256501,
+          -9.4023014
         ],
         [
-          54.4834043,
+          54.4843802,
           -6.6941167
         ]
       ],
@@ -120815,14 +120815,11 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-low.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-low.fgb (GSI_Groundwater_Flooding_Low_Probability_20K_IE26_ITM) with the GDAL PMTiles driver.",
       "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
+        "pipeline": "build-test-pmtiles",
         "sourceFile": "render/source-cache/vector-intake/gsi-groundwater-flooding-low.fgb",
-        "bytes": 1974843,
-        "files": 366,
-        "pbfFiles": 365,
-        "maxTileBytes": 67110
+        "bytes": 35827216
       },
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/gsi-groundwater-flooding-low-vector-test.pmtiles",
       "tilesFallback": "/render/tiles/generated/gsi-groundwater-flooding-low/{z}/{x}/{y}.pbf",
@@ -120830,14 +120827,15 @@
         "preferred": true,
         "localPath": "render/pmtiles/generated/gsi-groundwater-flooding-low-vector-test.pmtiles",
         "url": "/render/pmtiles/generated/gsi-groundwater-flooding-low-vector-test.pmtiles",
-        "bytes": 979625,
+        "bytes": 1049365,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-11-29T21:51:55.505Z",
         "fallback": "/render/tiles/generated/gsi-groundwater-flooding-low/{z}/{x}/{y}.pbf",
         "serving": "cdn",
         "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/gsi-groundwater-flooding-low-vector-test.pmtiles",
         "r2Key": "data/maps/test/pmtiles/generated/gsi-groundwater-flooding-low-vector-test.pmtiles",
         "localUrl": "/render/pmtiles/generated/gsi-groundwater-flooding-low-vector-test.pmtiles",
+        "sourceSha256": "37053c1dd1e9a1063b78da432d95800d91cd045c474c3062da91afd1d5347199",
         "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
       }
     },
@@ -120865,12 +120863,12 @@
       "maxzoom": 12,
       "bounds": [
         [
-          52.32571,
-          -9.4017822
+          52.325666,
+          -9.402242
         ],
         [
-          54.4834043,
-          -6.6941167
+          54.484236,
+          -6.694117
         ]
       ],
       "style": {
@@ -120941,14 +120939,11 @@
         ]
       },
       "status": "converted",
-      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-medium.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-medium.fgb (GSI_Groundwater_Flooding_Medium_Probability_20K_IE26_ITM) with the GDAL PMTiles driver.",
       "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
+        "pipeline": "build-test-pmtiles",
         "sourceFile": "render/source-cache/vector-intake/gsi-groundwater-flooding-medium.fgb",
-        "bytes": 1975947,
-        "files": 366,
-        "pbfFiles": 365,
-        "maxTileBytes": 67113
+        "bytes": 34732024
       },
       "tileUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/gsi-groundwater-flooding-medium-vector-test.pmtiles",
       "tilesFallback": "/render/tiles/generated/gsi-groundwater-flooding-medium/{z}/{x}/{y}.pbf",
@@ -120956,14 +120951,15 @@
         "preferred": true,
         "localPath": "render/pmtiles/generated/gsi-groundwater-flooding-medium-vector-test.pmtiles",
         "url": "/render/pmtiles/generated/gsi-groundwater-flooding-medium-vector-test.pmtiles",
-        "bytes": 980943,
+        "bytes": 1036593,
         "maxGithubBytes": 99614720,
-        "generatedAt": "2026-05-29T23:46:15.302Z",
+        "generatedAt": "2026-11-29T21:51:55.505Z",
         "fallback": "/render/tiles/generated/gsi-groundwater-flooding-medium/{z}/{x}/{y}.pbf",
         "serving": "cdn",
         "cdnUrl": "https://data.civgraph.net/data/maps/test/pmtiles/generated/gsi-groundwater-flooding-medium-vector-test.pmtiles",
         "r2Key": "data/maps/test/pmtiles/generated/gsi-groundwater-flooding-medium-vector-test.pmtiles",
         "localUrl": "/render/pmtiles/generated/gsi-groundwater-flooding-medium-vector-test.pmtiles",
+        "sourceSha256": "f07ae761668aa040f701a6f7e4a525affa579246db0febe6733fc5ab7ee1257c",
         "byteRangeVerifiedAt": "2026-08-04T22:09:20.884Z"
       }
     },
