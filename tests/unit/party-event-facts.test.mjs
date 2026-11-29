@@ -9,7 +9,7 @@ import { PARTY_EVENT_LABELS, partyEventFacts, partyTimelineFacts } from '@civgra
 
 test('the build\'s contest sentences become a label and a linked election', () => {
   const fact = partyEventFacts({ kind: 'first-contest', date: '1908-02-21', text: "First contest in Civgraph's records: 1908 North Leitrim by-election.", electionKey: 'house-of-commons-of-the-united-kingdom__1908-02-21' });
-  assert.deepEqual(fact, { label: 'First contest on record', election: { key: 'house-of-commons-of-the-united-kingdom__1908-02-21', title: '1908 North Leitrim by-election' }, related: [] });
+  assert.deepEqual(fact, { label: 'First contest on record', election: { key: 'house-of-commons-of-the-united-kingdom__1908-02-21', title: '1908 North Leitrim by-election' }, related: [], name: null });
   assert.equal(partyEventFacts({ kind: 'last-contest', date: '2024', text: 'Latest contest in Civgraph’s records: 2024 UK general election.', electionKey: 'k' })?.election?.title, '2024 UK general election');
 });
 
@@ -19,7 +19,7 @@ test("an event's text is never a fact: the label, the links and nothing else", (
     text: "Sinn Féin split at its Ard Fheis of January 1970. The majority (Official, 'Gardiner Place') kept the leadership …",
     related: [{ slug: 'workers-party', title: "Workers' Party", relation: 'split into' }, { relation: 'no title' }],
   });
-  assert.deepEqual(split, { label: 'Split', election: null, related: [{ slug: 'workers-party', title: "Workers' Party" }] });
+  assert.deepEqual(split, { label: 'Split', election: null, related: [{ slug: 'workers-party', title: "Workers' Party" }], name: null });
   assert.equal(JSON.stringify(partyEventFacts({ kind: 'founded', date: '1971-09-30', text: 'Ian Paisley and Desmond Boal announced the new party.' })).includes('Paisley'), false);
   assert.equal(partyEventFacts({ kind: 'dissolved', date: '1978-02-25', text: 'Dissolved.' })?.label, 'Dissolved');
 });
@@ -43,4 +43,25 @@ test('an event that is only text, or has no date, is left out of the timeline', 
 test('every kind the build writes has a label, and a note has none', () => {
   for (const kind of ['founded', 'first-contest', 'last-contest', 'split', 'split-from', 'renamed', 'merged-into', 're-formed', 'began-organising-in-ni', 'dissolved']) assert.ok(PARTY_EVENT_LABELS[kind], kind);
   assert.equal(PARTY_EVENT_LABELS['note'], undefined);
+});
+
+test("a rename keeps the party's id, so its fact is the names it records", () => {
+  const renamed = partyEventFacts({ kind: 'renamed', date: '1982-04-25', text: "Sinn Féin The Workers' Party changed its name …", formerName: "Sinn Féin The Workers' Party", name: "Workers' Party" });
+  assert.deepEqual(renamed?.name, { from: "Sinn Féin The Workers' Party", to: "Workers' Party" });
+  assert.equal(JSON.stringify(renamed).includes('changed its name'), false, 'still no text');
+  assert.deepEqual(partyEventFacts({ kind: 'renamed', date: '1989-12', name: 'Ulster Democratic Party' })?.name, { from: null, to: 'Ulster Democratic Party' });
+  assert.equal(partyEventFacts({ kind: 'renamed', date: '1975' })?.name, null, 'a rename with no name recorded shows its label alone');
+  assert.equal(partyEventFacts({ kind: 'founded', date: '1975', name: 'X' })?.name, null, 'only a rename carries names');
+});
+
+test('the renames of the party data record their names, and keep their ids', async () => {
+  const { readFileSync } = await import('node:fs');
+  const events = JSON.parse(readFileSync('data/elections/parties/party-events.json', 'utf8')).events;
+  const lineage = JSON.parse(readFileSync('data/elections/parties/party-lineage.json', 'utf8')).events;
+  const named = [...events.filter((e) => e.type === 'renamed'), ...lineage.filter((e) => e.kind === 'renamed')].filter((e) => e.name);
+  const byParty = Object.fromEntries(named.map((e) => [`${e.partyId || e.party} ${e.date}`, [e.formerName || null, e.name]]));
+  assert.deepEqual(byParty['workers-party 1977-01'], ['Sinn Féin', "Sinn Féin The Workers' Party"]);
+  assert.deepEqual(byParty['workers-party 1982-04-25'], ["Sinn Féin The Workers' Party", "Workers' Party"]);
+  assert.deepEqual(byParty['uuup 1977-04-26'], ['United Ulster Unionist Movement', 'United Ulster Unionist Party']);
+  for (const e of named) assert.ok((e.citations || []).length, `${e.id || e.party}: a name change keeps its references`);
 });

@@ -24,6 +24,10 @@ export interface PartyEventsDocument {
       personId: string;
       role: "founder" | "leader";
     }>;
+    /** A renamed event: the name the party took. The id stays (party README: renaming changes name, never id). */
+    name?: string;
+    /** A renamed event: the name the party had before. */
+    formerName?: string;
     note?: string;
     citations: import('./citation.js').CitationDocument[];
   }>;

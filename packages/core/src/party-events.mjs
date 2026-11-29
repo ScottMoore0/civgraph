@@ -5,7 +5,9 @@
  * contest in Civgraph's records: …"), and not the accounts the lineage research stored with its
  * events (the 1970 Sinn Féin split, a founding's circumstances, a rename's details), which are
  * text, not facts. An event that is only text (a note, or a kind with no label) has no fact to
- * show and is left out (partyTimelineFacts).
+ * show and is left out (partyTimelineFacts). A rename keeps the party's id (the party registry's
+ * rule), so its fact is the names: the name it took (`name`) and the one it had (`formerName`),
+ * as the event records them with its references.
  *
  * Pure, no imports: the server-rendered party page (packages/ui) and Browse's client page (served
  * at /pkg/core/src/) both use it.
@@ -32,9 +34,11 @@ export const PARTY_EVENT_LABELS = Object.freeze({
 const RECORDS_EVENT_TEXT = /^(?:First|Latest) contest in Civgraph['’]s records: (.+?)\.?$/;
 
 /**
- * @typedef {{ kind?: string, date?: string, text?: string, electionKey?: string,
+ * @typedef {{ kind?: string, date?: string, text?: string, electionKey?: string, name?: string, formerName?: string,
  *   related?: { slug?: string, title?: string, relation?: string }[], citations?: unknown[] }} PartyEvent
- * @typedef {{ label: string, election: { key: string, title: string } | null, related: { slug?: string, title: string }[] }} PartyEventFact
+ * @typedef {{ label: string, election: { key: string, title: string } | null, related: { slug?: string, title: string }[],
+ *   name: { from: string | null, to: string } | null }} PartyEventFact
+ *   (name: a rename's names, the old one when recorded)
  */
 
 /**
@@ -56,6 +60,9 @@ export function partyEventFacts(event) {
     label,
     election,
     related: (event?.related || []).filter((r) => r && r.title).map((r) => ({ ...(r.slug ? { slug: r.slug } : {}), title: String(r.title) })),
+    name: event?.kind === 'renamed' && String(event.name || '').trim()
+      ? { from: String(event.formerName || '').trim() || null, to: String(event.name).trim() }
+      : null,
   };
 }
 
