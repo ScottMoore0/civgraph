@@ -68,7 +68,7 @@ function walk(db, visit, filter = {}) {
   const elections = /** @type {any[]} */ (db.prepare(
     'SELECT key, slug, body_slug, body, display_title, contest_type, kind, voting_system, contest_status, date, year, previous_key, placeholder, layer_id FROM r_elections ORDER BY body_slug, date, key',
   ).all());
-  const contestsOf = db.prepare('SELECT seq, name, slug, seats_total, electorate, quota, turnout_pct, meta FROM contests WHERE election_key = ? ORDER BY seq');
+  const contestsOf = db.prepare('SELECT seq, name, slug, seats_total, electorate, quota, turnout_pct, source_file, meta FROM contests WHERE election_key = ? ORDER BY seq');
   const candsOf = db.prepare('SELECT contest_seq, ord, person_id, name, party_label, party_id, first_prefs, final_votes, elected, excluded, status, gender, meta FROM candidacies WHERE election_key = ? ORDER BY contest_seq, ord');
   const provOf = db.prepare('SELECT contest_seq, status FROM contest_provenance WHERE election_key = ?');
   for (const el of elections) {
@@ -494,4 +494,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
 }
 
-export { audit, auditMarkdown, checkExtracts, extractRows, extracts };
+export { audit, auditMarkdown, checkExtracts, extractRows, extracts, labelMap, walk };

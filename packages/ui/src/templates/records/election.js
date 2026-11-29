@@ -207,6 +207,26 @@ function reviewNote(page) {
   return electionUnderReview(slug, page.election.date) ? html`<p class="cg-notice cg-notice--warning" data-limit="review">${UNDER_REVIEW_TEXT.note}</p>` : '';
 }
 
+/**
+ * The open data section of an election's page (owner decision O-A, 29 Nov 2026): where its
+ * results are downloaded under CC BY 4.0 (the Elections app's data page, which lists its files)
+ * and read through the API. Referendums are not in the release.
+ * @param {ElectionPage['election']} election
+ */
+export function openDataSection(election) {
+  if (!election.key || election.kind === 'referendum') return '';
+  const key = encodeURIComponent(election.key);
+  return recordSection({
+    id: 'data',
+    title: 'Data',
+    body: html`<ul class="cg-list">
+      <li>${link(`/elections/data/?key=${key}`, 'Download these results (CSV and JSON, CC BY 4.0)')}</li>
+      <li>${link(`/api/v1/elections?view=open-data&key=${key}`, 'The same results from the API')}</li>
+      <li>${link('/elections/data/', 'Every election: downloads and API')}</li>
+    </ul>`,
+  });
+}
+
 /** A neighbour as prevNext's link. @param {{ slug?: string, title?: string | null, date?: string | null } | null | undefined} n */
 const navLink = (n) => (n?.slug ? { href: recordPagePath('elections', n.slug), label: n.title || (n.date ? dateText(n.date) : n.slug) } : null);
 
@@ -420,7 +440,7 @@ export function electionBody(page, { canonical, links } = {}) {
     body = recordLayout({
       header,
       infobox: box,
-      main: [reviewNote(page), description, result, constituencies, areaResults(election), sources.section],
+      main: [reviewNote(page), description, result, constituencies, areaResults(election), sources.section, openDataSection(election)],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
     jsonLd = {

@@ -78,6 +78,9 @@ const CONTEST = obj({ constituency: object, feature: either('object', 'null'), c
 
 // The Elections app's reads (11 Nov 2026 arch audit P5): the fields it relies on are promised.
 const strOrNull = either('string', 'null');
+// A place of the place lookup (owner O-B, 29 Nov 2026): its id, name, kind and where it is.
+const LOOKUP_PLACE = obj({ id: str, name: str, kind: str, county: str, ed: str, district: str });
+const LOOKUP = obj({ schemaVersion: num, query: str, matches: arr(LOOKUP_PLACE), place: { anyOf: [LOOKUP_PLACE, { type: 'null' }] }, contests: arr(obj({ key: str, slug: strOrNull, title: str, body: str, bodySlug: str, date: str, seq: num, contest: str, contestSlug: strOrNull, share: num, winners: arr(obj({ name: str, party: strOrNull, personSlug: strOrNull })) }, ['key', 'title', 'body', 'date', 'seq', 'contest', 'share', 'winners'])) }, ['schemaVersion', 'query', 'matches', 'place', 'contests']);
 const numOrNull = either('number', 'null');
 /** One row of the elections index (a body's, or all): the election columns of the records. */
 const ELECTION_ROW = obj({
@@ -212,6 +215,17 @@ export const CONTRACTS = Object.freeze({
         obj({ schemaVersion: num, areas: arr(AREA_ROW) })),
       v('area-history', { view: 'area-history' }, 'Every contest held under one contest slug (slug=), any body, oldest first: its election, boundary map and candidates. A slug is a name, not a fixed area: bodies and redrawn boundaries can share one',
         obj({ schemaVersion: num, slug: str, name: str, contests: arr(AREA_CONTEST) })),
+      // The open data release (owner decision O-A, 29 Nov 2026): CC BY 4.0, on the public bucket.
+      v('open-data-election', { view: 'open-data', key: '*' }, 'One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election)',
+        obj({ schemaVersion: num, licence: obj({ id: str, url: str, credit: str }), election: obj({ key: str, title: str, body: str, date: str }, ['key', 'title', 'date']), withheld: arr(obj({ contest: str, reason: str })), contests: arr(obj({ contest: str, contest_seq: num, sources: arr(), candidates: arr() }, ['contest', 'contest_seq', 'candidates'])) })),
+      v('open-data', { view: 'open-data' }, 'The CC BY 4.0 open data release: licence, attribution, the sources left out, totals, the bulk files and every election with its CSV and JSON file names (relative to baseUrl)',
+        obj({ schemaVersion: num, licence: obj({ id: str, name: str, url: str, credit: str }), attribution: obj({ credits: arr(str), statements: arr(str) }), excludedSources: arr(obj({ name: str, licence: strOrNull, why: str }, ['name', 'why'])), baseUrl: str, totals: dict(num), bulk: arr(obj({ path: str, bytes: num, sha256: str, rows: num }, ['path', 'bytes', 'sha256'])),
+          elections: arr(obj({ key: str, slug: strOrNull, title: str, body: str, bodySlug: str, date: str, contests: num, withheld: num, candidacies: num, files: dict(str) }, ['key', 'title', 'body', 'bodySlug', 'date', 'contests', 'withheld', 'files'])) })),
+      // The place lookup (owner decision O-B, 29 Nov 2026).
+      v('lookup-place', { view: 'lookup', place: '*' }, 'The place lookup for one place by its id (place=, as the matches give it): every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected',
+        LOOKUP),
+      v('lookup', { view: 'lookup' }, 'The place lookup: the places a Northern Ireland postcode district or sector, or a Republic townland or electoral division name finds (q=), and for one place (the only match) every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected',
+        LOOKUP),
       v('index-of-body', { key: '', body: '*' }, 'One body\'s elections, by date then key', obj({ elections: arr(ELECTION_ROW), count: num })),
       v('index', { key: '' }, 'Every election, by date then key', obj({ elections: arr(ELECTION_ROW), count: num })),
       v('contest-by-slug', { key: '*', contest: '*' }, 'One contest found by its Browse slug: candidates and counts', CONTEST),

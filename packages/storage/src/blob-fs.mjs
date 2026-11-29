@@ -101,3 +101,24 @@ export function fsBlobStore(dir) {
     },
   });
 }
+
+/**
+ * A stand-in for an R2 bucket binding over a folder on disk (get, put and list, as the R2 API
+ * shapes them, which is what fromR2 in blob-bindings.js calls): local servers bind it as
+ * MAPS_BUCKET so the Functions that read the public bucket can be tried against files built here
+ * (packages/loader/src/local-api.mjs, CIVGRAPH_LOCAL_BUCKET). Reads only; put is refused.
+ * @param {string} dir
+ */
+export function r2FromDir(dir) {
+  const store = fsBlobStore(dir);
+  return {
+    /** @param {string} key */
+    async get(key) {
+      const text = await store.text(key).catch(() => null);
+      if (text === null) return null;
+      return { body: text, size: Buffer.byteLength(text), httpEtag: null, httpMetadata: {}, text: async () => text, json: async () => JSON.parse(text) };
+    },
+    async put() { throw new Error('r2FromDir: read-only'); },
+    async list() { return { objects: [], delimitedPrefixes: [], truncated: false }; },
+  };
+}

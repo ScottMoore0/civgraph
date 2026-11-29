@@ -26,7 +26,8 @@ import * as apiRoute from '@civgraph/api/v1/route.js';
 import { PREFIX, ROUTES, indexDocument, openApi } from '@civgraph/api/v1/v1.js';
 import { CONTRACTS, variantFor } from '@civgraph/api/v1/contracts/v1.js';
 import { incompatibilities, validate } from '@civgraph/api/v1/json-schema.js';
-import { REPO_ROOT, loadConfig } from '@civgraph/config/node';
+import { ELECTION_DATA, REPO_ROOT, loadConfig } from '@civgraph/config/node';
+import { shardFile, shardOf } from '@civgraph/core/place-lookup.mjs';
 import { recordsMini, recordsMiniHeader } from '../records/fixtures/records-mini.mjs';
 import { fileText, schemaFileName, schemaFiles } from '@civgraph/api/v1/schema-files.js';
 
@@ -484,6 +485,16 @@ async function recordsCases(env) {
       if (expect) assert.equal(status, 200, `${key}${query} -> ${status}`);
       if (variant) answered.add(`${key}.${variant}`);
     }
+    // The open data release and the place lookup read the public bucket (owner O-A and O-B, 29 Nov 2026).
+    const feature = await one('SELECT layer_id AS layer, feature_id AS fid FROM contest_features WHERE matched = 1 ORDER BY election_key, contest_seq LIMIT 1');
+    const bucketEnv = { ...env, MAPS_BUCKET: r2Stub(electionDataFiles(contest.k, feature)) };
+    for (const [query, expect] of [['?view=open-data', 'open-data'], [`?view=open-data&key=${k}`, 'open-data-election'], ['?view=lookup&q=BT9%205AB', 'lookup'], ['?view=lookup&q=Ballymacward', 'lookup'], ['?view=lookup', 'lookup'], ['?view=lookup&place=pc-BT9-5', 'lookup-place']]) {
+      installCaches();
+      resetDatasetMemo();
+      const { status, variant } = await conforms(`${PREFIX}/elections${query}`, bucketEnv, expect);
+      assert.equal(status, 200, `elections${query} -> ${status}`);
+      if (variant) answered.add(`elections.${variant}`);
+    }
     // error answers of each envelope
     for (const url of ['/elections?key=no-such-election', '/elections?view=nonsense', '/elections?view=areas&key=no-such-election', '/elections?view=area-history&slug=no-such-place', '/elections?view=area-history','/persons?slug=no-such-person', '/catalogue?id=no-such-map',
       '/catalogue?view=nonsense', '/layers/no-such-layer-vector', '/graph', '/votes', '/sources?slug=no-such-source', '/lists?type=nonsense']) {
@@ -494,6 +505,47 @@ async function recordsCases(env) {
     }
   }
   return answered;
+}
+
+/** An R2 binding over files in memory (get, text, json: what the blob store calls). @param {Record<string, string>} files */
+function r2Stub(files) {
+  return {
+    async get(key) {
+      const v = files[key];
+      return v === undefined ? null : { body: v, size: v.length, httpEtag: '"e"', httpMetadata: {}, text: async () => v, json: async () => JSON.parse(v) };
+    },
+    async put() {},
+    async list() { return { objects: [], delimitedPrefixes: [], truncated: false }; },
+  };
+}
+
+/**
+ * The open data release and the place lookup's files for one election and one boundary feature,
+ * in the shapes scripts/build/elections-app/open-data.mjs and place_lookup.py write.
+ * @param {string} key @param {{ layer: string, fid: string } | null} feature
+ */
+function electionDataFiles(key, feature) {
+  const O = ELECTION_DATA.openData;
+  const L = ELECTION_DATA.lookup;
+  const json = `elections/${key}.json`;
+  const sector = 'pc-BT9-5';
+  return {
+    [`${O}index.json`]: JSON.stringify({
+      schemaVersion: 1, title: 'x', licence: { id: 'CC-BY-4.0', name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', credit: 'Civgraph' },
+      attribution: { credits: [], statements: [] }, excludedSources: [], baseUrl: 'https://data.civgraph.net/x/', api: '/api/v1/elections?view=open-data',
+      totals: { elections: 1 }, bulk: [{ path: 'README.txt', bytes: 1, sha256: 'a' }],
+      elections: [{ key, slug: null, title: 'An election', body: 'A body', bodySlug: 'a-body', date: '2000-01-01', contests: 1, withheld: 0, candidacies: 1, files: { json } }],
+      files: [{ path: json, bytes: 1, sha256: 'a' }],
+    }),
+    [`${O}${json}`]: JSON.stringify({
+      schemaVersion: 1, licence: { id: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/', credit: 'Civgraph' },
+      election: { key, title: 'An election', body: 'A body', date: '2000-01-01' }, withheld: [],
+      contests: [{ contest: 'An area', contest_seq: 0, sources: [], candidates: [{ candidate: 'A Candidate', counts: [] }] }],
+    }),
+    [`${L}index.json`]: JSON.stringify({ schemaVersion: 1, shards: 256, layers: [{ layerIds: [feature?.layer || 'no-layer'] }], credits: {} }),
+    [`${L}places/${shardFile(shardOf(sector, 256))}`]: JSON.stringify({ places: { [sector]: { name: 'BT9 5', kind: 'postcode-sector', county: '', ed: '', district: 'BT9', parts: [[0, String(feature?.fid ?? '0'), 1000]] } } }),
+    [`${L}names/ba.json`]: JSON.stringify({ entries: [['tl-a-1', 'Ballymacward', 'townland', 'Cork', '', ''], ['tl-b-2', 'Ballymacward', 'townland', 'Galway', '', '']] }),
+  };
 }
 
 /** The records routes: every route whose answers come from ELECTIONS_DB. */

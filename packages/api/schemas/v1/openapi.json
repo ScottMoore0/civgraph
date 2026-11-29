@@ -15,7 +15,7 @@
       "get": {
         "operationId": "elections",
         "summary": "Elections, contests, candidates and counts",
-        "description": "The answer of /_api/elections, which stays as an alias. Variants: record (view=record); manifest (view=manifest); summary (view=summary); provenance (view=provenance); areas (view=areas); list (view=list); detail (view=detail); contests (view=contests); citations-person (view=citations, person=…); citations-contest (view=citations, constituency=…); citations-contest-by-name (view=citations, constituencyName=…); citations (view=citations); area-index (view=area-index); area-history (view=area-history); index-of-body (no key, body=…); index (no key); contest-by-slug (key=…, contest=…); contest-by-name (key=…, constituencyName=…); contest (key=…, constituency=…); bundle (key=…, format=bundle); election (key=…).",
+        "description": "The answer of /_api/elections, which stays as an alias. Variants: record (view=record); manifest (view=manifest); summary (view=summary); provenance (view=provenance); areas (view=areas); list (view=list); detail (view=detail); contests (view=contests); citations-person (view=citations, person=…); citations-contest (view=citations, constituency=…); citations-contest-by-name (view=citations, constituencyName=…); citations (view=citations); area-index (view=area-index); area-history (view=area-history); open-data-election (view=open-data, key=…); open-data (view=open-data); lookup-place (view=lookup, place=…); lookup (view=lookup); index-of-body (no key, body=…); index (no key); contest-by-slug (key=…, contest=…); contest-by-name (key=…, constituencyName=…); contest (key=…, constituency=…); bundle (key=…, format=bundle); election (key=…).",
         "parameters": [
           {
             "name": "body",
@@ -123,6 +123,14 @@
           },
           {
             "name": "person",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "place",
             "in": "query",
             "required": false,
             "schema": {
@@ -1494,6 +1502,631 @@
                         "schemaVersion",
                         "slug",
                         "name",
+                        "contests"
+                      ]
+                    },
+                    {
+                      "title": "open-data-election (view=open-data, key=…)",
+                      "description": "One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election)",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "licence": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string"
+                            },
+                            "credit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "url",
+                            "credit"
+                          ]
+                        },
+                        "election": {
+                          "type": "object",
+                          "properties": {
+                            "key": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "body": {
+                              "type": "string"
+                            },
+                            "date": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "key",
+                            "title",
+                            "date"
+                          ]
+                        },
+                        "withheld": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "contest": {
+                                "type": "string"
+                              },
+                              "reason": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "contest",
+                              "reason"
+                            ]
+                          }
+                        },
+                        "contests": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "contest": {
+                                "type": "string"
+                              },
+                              "contest_seq": {
+                                "type": "number"
+                              },
+                              "sources": {
+                                "type": "array"
+                              },
+                              "candidates": {
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "contest",
+                              "contest_seq",
+                              "candidates"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "licence",
+                        "election",
+                        "withheld",
+                        "contests"
+                      ]
+                    },
+                    {
+                      "title": "open-data (view=open-data)",
+                      "description": "The CC BY 4.0 open data release: licence, attribution, the sources left out, totals, the bulk files and every election with its CSV and JSON file names (relative to baseUrl)",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "licence": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "url": {
+                              "type": "string"
+                            },
+                            "credit": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "url",
+                            "credit"
+                          ]
+                        },
+                        "attribution": {
+                          "type": "object",
+                          "properties": {
+                            "credits": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "statements": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": [
+                            "credits",
+                            "statements"
+                          ]
+                        },
+                        "excludedSources": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string"
+                              },
+                              "licence": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "why": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "why"
+                            ]
+                          }
+                        },
+                        "baseUrl": {
+                          "type": "string"
+                        },
+                        "totals": {
+                          "type": "object",
+                          "additionalProperties": {
+                            "type": "number"
+                          }
+                        },
+                        "bulk": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string"
+                              },
+                              "bytes": {
+                                "type": "number"
+                              },
+                              "sha256": {
+                                "type": "string"
+                              },
+                              "rows": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "path",
+                              "bytes",
+                              "sha256"
+                            ]
+                          }
+                        },
+                        "elections": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "bodySlug": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "contests": {
+                                "type": "number"
+                              },
+                              "withheld": {
+                                "type": "number"
+                              },
+                              "candidacies": {
+                                "type": "number"
+                              },
+                              "files": {
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "body",
+                              "bodySlug",
+                              "date",
+                              "contests",
+                              "withheld",
+                              "files"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "licence",
+                        "attribution",
+                        "excludedSources",
+                        "baseUrl",
+                        "totals",
+                        "bulk",
+                        "elections"
+                      ]
+                    },
+                    {
+                      "title": "lookup-place (view=lookup, place=…)",
+                      "description": "The place lookup for one place by its id (place=, as the matches give it): every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "matches": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "county": {
+                                "type": "string"
+                              },
+                              "ed": {
+                                "type": "string"
+                              },
+                              "district": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "kind",
+                              "county",
+                              "ed",
+                              "district"
+                            ]
+                          }
+                        },
+                        "place": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "type": "string"
+                                },
+                                "county": {
+                                  "type": "string"
+                                },
+                                "ed": {
+                                  "type": "string"
+                                },
+                                "district": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "kind",
+                                "county",
+                                "ed",
+                                "district"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "contests": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "bodySlug": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "seq": {
+                                "type": "number"
+                              },
+                              "contest": {
+                                "type": "string"
+                              },
+                              "contestSlug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "share": {
+                                "type": "number"
+                              },
+                              "winners": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "party": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "personSlug": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "party",
+                                    "personSlug"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "body",
+                              "date",
+                              "seq",
+                              "contest",
+                              "share",
+                              "winners"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "query",
+                        "matches",
+                        "place",
+                        "contests"
+                      ]
+                    },
+                    {
+                      "title": "lookup (view=lookup)",
+                      "description": "The place lookup: the places a Northern Ireland postcode district or sector, or a Republic townland or electoral division name finds (q=), and for one place (the only match) every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected",
+                      "type": "object",
+                      "properties": {
+                        "schemaVersion": {
+                          "type": "number"
+                        },
+                        "query": {
+                          "type": "string"
+                        },
+                        "matches": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "county": {
+                                "type": "string"
+                              },
+                              "ed": {
+                                "type": "string"
+                              },
+                              "district": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "kind",
+                              "county",
+                              "ed",
+                              "district"
+                            ]
+                          }
+                        },
+                        "place": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "kind": {
+                                  "type": "string"
+                                },
+                                "county": {
+                                  "type": "string"
+                                },
+                                "ed": {
+                                  "type": "string"
+                                },
+                                "district": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "kind",
+                                "county",
+                                "ed",
+                                "district"
+                              ]
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "contests": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "bodySlug": {
+                                "type": "string"
+                              },
+                              "date": {
+                                "type": "string"
+                              },
+                              "seq": {
+                                "type": "number"
+                              },
+                              "contest": {
+                                "type": "string"
+                              },
+                              "contestSlug": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "share": {
+                                "type": "number"
+                              },
+                              "winners": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "party": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "personSlug": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "party",
+                                    "personSlug"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "key",
+                              "title",
+                              "body",
+                              "date",
+                              "seq",
+                              "contest",
+                              "share",
+                              "winners"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "schemaVersion",
+                        "query",
+                        "matches",
+                        "place",
                         "contests"
                       ]
                     },

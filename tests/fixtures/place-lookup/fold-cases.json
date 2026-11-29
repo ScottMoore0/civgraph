@@ -1,0 +1,53 @@
+{
+ "about": "place-lookup.mjs foldPlaceName and place_lookup.py fold_place_name give each input its folded value (the Python build checks these at start; tests/unit/place-lookup.test.mjs checks the JavaScript).",
+ "cases": [
+  {
+   "input": "Ballymacward",
+   "folded": "ballymacward"
+  },
+  {
+   "input": "BALLYMACWARD",
+   "folded": "ballymacward"
+  },
+  {
+   "input": "St. John’s Point",
+   "folded": "saint johns point"
+  },
+  {
+   "input": "Ráth Caola",
+   "folded": "rath caola"
+  },
+  {
+   "input": "Kill & Glebe",
+   "folded": "kill and glebe"
+  },
+  {
+   "input": "O’Brien's Bridge",
+   "folded": "obriens bridge"
+  },
+  {
+   "input": "Saint Johnstown",
+   "folded": "saint johnstown"
+  },
+  {
+   "input": "Coonogue (ED)",
+   "folded": "coonogue ed"
+  },
+  {
+   "input": "  Dún   Laoghaire-Rathdown ",
+   "folded": "dun laoghaire rathdown"
+  },
+  {
+   "input": "Mullagh St Mary",
+   "folded": "mullagh saint mary"
+  },
+  {
+   "input": "BT9 5",
+   "folded": "bt9 5"
+  },
+  {
+   "input": "`Lisnagat",
+   "folded": "lisnagat"
+  }
+ ]
+}

@@ -176,3 +176,21 @@ export const personCandidacies = (/** @type {string} */ slug) => /** @type {Prom
 export const partyList = () => getRoute('parties', {}).then((j) => /** @type {PartiesListAnswer} */ (j).items || []);
 /** Every name a party is known by, folded, to its slug (about 40 KB). @returns {Promise<Record<string, string>>} */
 export const partyNames = () => getRoute('parties', { view: 'names' }).then((j) => /** @type {PartyNamesAnswer} */ (j).items || {});
+
+// ------------------------------------------------------------------ open data and the place lookup
+// (owner decisions O-A and O-B, 29 Nov 2026): the release's index and the place lookup, from the
+// same records API (the files themselves are on the public bucket, config.js OPEN_DATA_PREFIX).
+
+/**
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsOpenDataAnswer} OpenDataIndex
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsLookupAnswer} LookupAnswer
+ */
+/** The open data release: licence, attribution, bulk files and every election's files (relative to baseUrl). @returns {Promise<OpenDataIndex>} */
+export const openDataIndex = () => /** @type {Promise<OpenDataIndex>} */ (getJson({ view: 'open-data' }));
+/**
+ * The place lookup: the places a postcode district or sector, townland or ED name finds, and the
+ * contests of the one place shown (q is already reduced to a sector by core lookupQuery).
+ * @param {{ q?: string, place?: string }} ask
+ * @returns {Promise<LookupAnswer>}
+ */
+export const placeLookup = (ask) => /** @type {Promise<LookupAnswer>} */ (getJson({ view: 'lookup', q: ask.q, place: ask.place }));

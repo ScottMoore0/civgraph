@@ -47,6 +47,7 @@ export async function render(root, route, ctx) {
       <p class="cg-notice cg-notice--warning el-preview">Preview: this app is not yet public. Figures come from the same records as Browse.</p>
     </header>
     ${searchFormHtml()}
+    <p class="el-home-links"><a href="/elections/lookup/">Look up a place: postcode, townland or electoral division</a> · <a href="/elections/data/">Data and API</a></p>
     <section aria-labelledby="el-recent"><h2 id="el-recent">${esc(HOME_TEXT.recent)}</h2>
       <ul class="el-cards">${recent.map((e) => `<li><a class="cg-card" href="${appUrl.election(e.key)}"><span class="cg-card__title">${esc(e.displayTitle)}</span><span class="cg-card__meta">${esc(fmtDate(e.date))} · ${esc(e.body)}</span></a></li>`).join('')}</ul>
     </section>

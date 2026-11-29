@@ -32,7 +32,7 @@
  * No DOM at the top level: scripts/build/elections-app/vendor.mjs and the unit tests import it (the
  * /pkg/ import resolves to site/pkg/, a re-export of the package, in Node).
  */
-import { SITE } from '../../pkg/config/src/config.js';
+import { ELECTION_DATA, SITE } from '../../pkg/config/src/config.js';
 
 export const DUCKDB_VERSION = '1.29.0';
 export const MAPLIBRE_VERSION = '5.24.0';
@@ -42,6 +42,13 @@ export const PMTILES_VERSION = '4.5.0';
 export const DATA_ORIGIN = SITE.dataOrigin;
 /** The app's key prefix in that bucket (data/database/r2-publication-allowlist.json must cover it before an upload). */
 export const R2_PREFIX = 'data/elections-app/v1/';
+
+/**
+ * The open election data (owner decision O-A, 29 Nov 2026): CC BY 4.0 downloads, one CSV and JSON
+ * per election and the bulk files, with index.json (scripts/build/elections-app/open-data.mjs).
+ * Uploaded only with the owner's approval; /api/v1/elections?view=open-data reads index.json here.
+ */
+export const OPEN_DATA_PREFIX = ELECTION_DATA.openData;
 
 /** The self-hosted libraries, served by Pages (src/libs/ is served at /src/libs/). */
 export const VENDOR = Object.freeze({

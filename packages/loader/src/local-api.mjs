@@ -29,8 +29,10 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { RECORDS_DB, REPO_ROOT } from './paths.mjs';
+import { buildVar } from '@civgraph/config/node';
 import { toD1 } from '@civgraph/storage/store.js';
 import { openSqlite } from '@civgraph/storage/node';
+import { r2FromDir } from '@civgraph/storage/blob-fs.mjs';
 
 /** The /_api/ routes whose Functions read only the records database (binding ELECTIONS_DB). */
 export const RECORD_API_ROUTES = ['elections', 'find', 'graph', 'lists', 'parties', 'persons', 'register-interests', 'sources', 'stats', 'votes'];
@@ -120,7 +122,10 @@ export async function answerRecordApi(url, { method = 'GET', headers = {}, dbFil
   if (method !== 'GET' && method !== 'HEAD') {
     return new Response(JSON.stringify({ error: 'method not allowed' }), { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
-  if (!envs.has(dbFile)) envs.set(dbFile, { ELECTIONS_DB: toD1(openSqlite(dbFile, { readOnly: true })) });
+  // CIVGRAPH_LOCAL_BUCKET: a folder standing in for the public bucket (MAPS_BUCKET), for the views
+  // that read it (the open data release, the place lookup); unset, they answer 503 as without R2.
+  const bucketDir = buildVar('CIVGRAPH_LOCAL_BUCKET');
+  if (!envs.has(dbFile)) envs.set(dbFile, { ELECTIONS_DB: toD1(openSqlite(dbFile, { readOnly: true })), ...(bucketDir ? { MAPS_BUCKET: r2FromDir(bucketDir) } : {}) });
   const mod = route ? await functionModule(route) : await pageModule(/** @type {string} */ (pageType));
   const handler = /** @type {RecordHandler} */ (mod.onRequestGet || mod.onRequest);
   /** @type {Promise<unknown>[]} */

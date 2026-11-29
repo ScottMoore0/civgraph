@@ -31,13 +31,15 @@ const VIEWS = {
   swing: () => import('./views/swing.js'),
   notional: () => import('./views/notional.js'),
   methods: () => import('./views/methods.js'),
+  data: () => import('./views/data.js'),
+  lookup: () => import('./views/lookup.js'),
   byelections: () => import('./views/byelections.js'),
   control: () => import('./views/control.js'),
   area: () => import('./views/area.js'),
   person: () => import('./views/person.js'),
 };
 /** @type {Record<string, string>} */
-const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', area: 'home', person: 'home' };
+const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', data: 'data', lookup: 'lookup', area: 'home', person: 'home' };
 
 const root = /** @type {HTMLElement} */ (document.getElementById('el-view'));
 
