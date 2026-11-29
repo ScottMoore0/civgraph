@@ -77,3 +77,25 @@ export function partyFromParam(rows, param) {
     || rows.find((r) => (r.labels || []).some((l) => String(l).toLowerCase() === want));
   return hit ? hit.party : null;
 }
+
+/** @param {unknown} v  a key as a party id is spelled: accents dropped, lower case, runs of other characters one hyphen */
+export const idLike = (v) => String(v || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/**
+ * A party's value in a page address (`d.<party>` on the swingometer, `t.<party>` on the notional
+ * page). The address is written with the party's id (`d.alliance`), and one written before party
+ * ids, with the party's label or name (`d.Alliance`, `d.Sinn Féin`), still reads (R13).
+ * @param {URLSearchParams} query
+ * @param {string} prefix  'd.' or 't.'
+ * @param {string} name  the party's name
+ * @param {string} id  the party's id
+ * @returns {string | null}
+ */
+export function partyParam(query, prefix, name, id) {
+  for (const [key, value] of query) {
+    if (!key.startsWith(prefix)) continue;
+    const k = key.slice(prefix.length);
+    if (k === id || idLike(k) === id || k.toLowerCase() === name.toLowerCase()) return value;
+  }
+  return null;
+}
