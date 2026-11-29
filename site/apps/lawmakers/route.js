@@ -94,6 +94,14 @@ export function speechIdOf(chamber, date, spk) {
   return `${chamber}/${date}/${m[1]}${m[2] ? '#ga' : ''}`;
 }
 
+/**
+ * What a page tells search engines: a speech search's results are one page per query, so they are not indexed or followed
+ * (site/_headers says the same for the address, and site/robots.txt keeps crawlers off searches with a query); every
+ * other page may be. '' means no robots tag.
+ * @param {Route} route
+ */
+export const robotsFor = (route) => (route.view === 'search' ? 'noindex, nofollow' : '');
+
 /** A chamber's page. @param {string} chamber @param {string} [year] its divisions' year */
 export const chamberPath = (chamber, year = '') => `/lawmakers/${chamber}/${year ? `?year=${year}` : ''}`;
 

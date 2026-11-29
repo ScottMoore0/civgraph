@@ -50,9 +50,10 @@ export const creditFor = (body) => (body === 'commons' ? CREDITS.parliament : CR
 /**
  * page and maxPage: rows per page; countCap: the total is counted up to this; sectionRows: the most
  * speeches a debate section answers; rankWindow: relevance ranks the most recent matches, this many
- * (queries/speeches.js byRelevance); offsets stop at countCap.
+ * (queries/speeches.js byRelevance); offsets stop at countCap; queryChars and terms cap what one search may ask of the
+ * index (the characters read from q, and the words and phrases kept from them, exclusions included).
  */
-export const LIMITS = Object.freeze({ page: 20, maxPage: 50, countCap: 10000, sectionRows: 400, queryChars: 300, rankWindow: 20000 });
+export const LIMITS = Object.freeze({ page: 20, maxPage: 50, countCap: 10000, sectionRows: 400, queryChars: 300, terms: 12, rankWindow: 20000 });
 
 /** @typedef {'relevance' | 'newest' | 'oldest'} SpeechSort */
 /**
@@ -131,10 +132,12 @@ export function buildMatch({ q, speaker, party, lang }) {
   const negatives = [];
   const re = /(-)?"([^"]+)"|(-)?(\S+)/g;
   let m;
+  let kept = 0;
   while ((m = re.exec(q || '')) !== null) {
     const neg = Boolean(m[1] || m[3]);
     const term = cleanTerm(m[2] ?? m[4] ?? '');
     if (!term) continue;
+    if (m[4] !== 'OR' && ++kept > LIMITS.terms) break;
     // OR between two words is the FTS operator, kept as it is.
     if (!neg && m[4] === 'OR') { if (parts.length && parts[parts.length - 1] !== 'OR') parts.push('OR'); continue; }
     // a bare word written with a trailing * (of three letters or more) matches as a prefix

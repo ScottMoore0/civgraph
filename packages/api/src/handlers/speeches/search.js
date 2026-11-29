@@ -14,6 +14,7 @@ import { fromD1 } from '@civgraph/storage/d1.js';
 import { reportError } from '../_error.js';
 import { SPEECHES } from '../../queries/speeches.js';
 import { buildMatch, creditFor, LIMITS, parseSnippet, personUrl, readParams, SPEECH_DATABASES, speechPath } from './_query.js';
+import { edgeCached, SPEECH_HEADERS } from './_edge.js';
 
 /** @typedef {import('@civgraph/types').ApiV1.SpeechesSearchResultsAnswer} SpeechesSearchResultsAnswer */
 /**
@@ -23,7 +24,8 @@ import { buildMatch, creditFor, LIMITS, parseSnippet, personUrl, readParams, SPE
  *   sourceUrl: string | null, snippet?: string | null }} SpeechRow
  */
 
-export const JSON_HEADERS = Object.freeze({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=300' });
+/** The handlers' own headers; edgeCached (_edge.js) sets Cache-Control by the status. */
+export const JSON_HEADERS = Object.freeze({ ...SPEECH_HEADERS, 'Cache-Control': 'no-store' });
 
 /**
  * One row of an answer.
@@ -60,7 +62,10 @@ export function searchPlan(p) {
 }
 
 /** @param {import('../../types.js').ApiContext} context */
-export async function onRequestGet(context) {
+export const onRequestGet = (context) => edgeCached(context, 'search', () => answer(context));
+
+/** The search's answer from D1. @param {import('../../types.js').ApiContext} context */
+export async function answer(context) {
   const p = readParams(new URL(context.request.url).searchParams);
   const json = (/** @type {unknown} */ body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
   if (!p.body) return json({ error: `give body: one of ${Object.keys(SPEECH_DATABASES).join(', ')}` }, 400);

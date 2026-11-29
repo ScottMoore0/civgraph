@@ -4,9 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawmakers/config.js';
 import {
-  chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, searchAsks, searchPath, searchQuery, speechIdOf,
+  chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf,
 } from '../../site/apps/lawmakers/route.js';
-import { divisionOutcome, findTerms, memberSummary, paging, searchTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
+import { divisionOutcome, findTerms, memberSummary, paging, markTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, resultHtml, searchPage, speechPage, statusText, termsHtml,
 } from '../../site/apps/lawmakers/views.js';
@@ -43,6 +43,14 @@ test('routes: home, chamber, search and speech, from either base; anything else 
   assert.equal(speechIdOf('seanad', '2020-1-1', 'spk_1'), null);
 });
 
+test('robots: a speech search is never indexed or followed; the other pages carry no robots tag', () => {
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/speeches', '?q=neutrality')), 'noindex, nofollow');
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/speeches')), 'noindex, nofollow');
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/speeches/2020-01-21/spk_4')), '');
+  assert.equal(robotsFor(parseRoute('/lawmakers/seanad/')), '');
+  assert.equal(robotsFor(parseRoute('/lawmakers/')), '');
+});
+
 test('search state: parse and serialise round-trip, defaults left out', () => {
   const s = { ...emptySearch(), q: 'neutrality', party: 'Fianna Fáil', to: '2000', sort: /** @type {const} */ ('oldest') };
   assert.deepEqual(parseSearch(searchQuery(s)), s);
@@ -72,7 +80,7 @@ test('terms: one per general election day, newest first, the last one sitting', 
 test('snippets and marked words', () => {
   assert.deepEqual(snippetRuns('a b c', [[2, 3]]), [{ text: 'a ', mark: false }, { text: 'b', mark: true }, { text: ' c', mark: false }]);
   assert.deepEqual(snippetRuns('abc', [[5, 9], [1, 1]]), [{ text: 'abc', mark: false }]);
-  assert.deepEqual(searchTerms('"home rule" OR partition -nato x hous*'), ['home rule', 'partition', 'hous']);
+  assert.deepEqual(markTerms('"home rule" OR partition -nato x hous*'), ['home rule', 'partition', 'hous']);
   assert.deepEqual(findTerms('Dáil and dail, dailies', ['dail']), [[0, 4], [9, 13]]);
   assert.deepEqual(findTerms('Home Rule now', ['home rule']), [[0, 9]]);
   assert.deepEqual(findTerms('', ['x']), []);

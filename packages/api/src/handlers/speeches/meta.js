@@ -9,11 +9,15 @@ import { reportError } from '../_error.js';
 import { SPEECHES } from '../../queries/speeches.js';
 import { creditFor, personUrl, SPEECH_DATABASES, speechBody } from './_query.js';
 import { JSON_HEADERS } from './search.js';
+import { edgeCached } from './_edge.js';
 
 /** @typedef {{ key: string, name: string, personId: string | null, party: string | null, speeches: number, words: number, first: string, last: string }} SpeakerRow */
 
 /** @param {import('../../types.js').ApiContext} context */
-export async function onRequestGet(context) {
+export const onRequestGet = (context) => edgeCached(context, 'meta', () => answer(context));
+
+/** The answer from D1. @param {import('../../types.js').ApiContext} context */
+export async function answer(context) {
   const url = new URL(context.request.url);
   const json = (/** @type {unknown} */ body, status = 200) => new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
   const body = speechBody(url.searchParams.get('body'));

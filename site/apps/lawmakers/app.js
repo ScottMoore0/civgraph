@@ -11,8 +11,8 @@
 import * as api from './api.js';
 import { APP_NAME, legislature } from './config.js';
 import { ROUTE, RESULTS } from './state-machines.js';
-import { chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, searchAsks, searchPath, searchQuery } from './route.js';
-import { searchTerms, termsFrom } from './lib.js';
+import { chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery } from './route.js';
+import { markTerms, termsFrom } from './lib.js';
 import { escapeHtml } from '../../pkg/core/src/html.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, missingPage, resultHtml, searchPage, speechPage, statusText, termsHtml,
@@ -186,7 +186,7 @@ async function showSpeech(l, id, signal) {
   const s = parseSearch(location.search);
   const answer = await api.speech(l.speeches, id, signal);
   if (signal.aborted) return '';
-  root.innerHTML = String(speechPage(l, answer, searchTerms(s.q), searchPath(l.id, s)));
+  root.innerHTML = String(speechPage(l, answer, markTerms(s.q), searchPath(l.id, s)));
   const mine = /** @type {HTMLElement | null} */ (root.querySelector('.lm-speech--this'));
   mine?.scrollIntoView({ block: 'center' });
   mine?.focus({ preventScroll: true });
@@ -195,6 +195,19 @@ async function showSpeech(l, id, signal) {
 
 /* ============================== routing ============================== */
 
+/** The page's robots tag, from robotsFor: set, changed or removed. @param {string} content */
+function setRobots(content) {
+  let tag = /** @type {HTMLMetaElement | null} */ (document.head.querySelector('meta[name="robots"][data-lawmakers]'));
+  if (!content) { tag?.remove(); return; }
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.name = 'robots';
+    tag.dataset['lawmakers'] = '';
+    document.head.append(tag);
+  }
+  tag.content = content;
+}
+
 /** @param {{ keepScroll?: boolean }} [opts] */
 async function render({ keepScroll = false } = {}) {
   view.abort();
@@ -202,6 +215,7 @@ async function render({ keepScroll = false } = {}) {
   view = mine;
   routeRun.to('loading');
   const route = parseRoute(location.pathname, location.search);
+  setRobots(robotsFor(route));
   root.setAttribute('aria-busy', 'true');
   try {
     /** @type {string | null} */

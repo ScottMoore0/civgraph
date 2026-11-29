@@ -4,6 +4,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+# The Lawmakers speech search: its API, and its result pages (one per query; not indexed either).
+Disallow: /_api/speeches/
+Disallow: /lawmakers/*/speeches?
 
 # Every public page and Browse record, written by scripts/build/build-sitemap.mjs.
 Sitemap: https://civgraph.net/sitemap.xml

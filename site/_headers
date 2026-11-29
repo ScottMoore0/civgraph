@@ -38,6 +38,13 @@
 /apps/elections/*
   X-Robots-Tag: noindex, nofollow
 
+# Lawmakers speech search (owner, 28 Nov 2026): a search's results are one page per query, never indexed or
+# followed (the app sets the same robots tag, and robots.txt keeps crawlers off searches with a query). The speeches
+# API answers from Functions, which _headers does not reach: its handlers send X-Robots-Tag themselves
+# (packages/api/src/handlers/speeches/_edge.js).
+/lawmakers/:chamber/speeches
+  X-Robots-Tag: noindex, nofollow
+
 # The election viewer's standalone demo: a developer page, not part of the site.
 /data/elections-source/demo.html
   X-Robots-Tag: noindex, nofollow

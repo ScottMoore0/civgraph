@@ -60,11 +60,12 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
     purpose: 'the Independent QUB Catalogue (records within Civgraph scope) with its FTS5 index; bound in production (owner, 27 Nov 2026)',
   }),
   // The Lawmakers app's speech search: one database per chamber (FTS5, so kept apart from the records,
-  // as PRONI's and QUB's), built by scripts/records/speeches/build-speeches-db.py. Not bound anywhere yet:
-  // the owner approves each database before it is created (LANDING.md of w27-lawmakers).
+  // as PRONI's and QUB's), built by scripts/records/speeches/build-speeches-db.py and loaded by
+  // load-speeches-d1.mjs (owner approval of 28 Nov 2026). A chamber is bound once its database is fully
+  // loaded; until then its endpoints answer 503.
   SPEECHES_SEANAD_DB: /* @__PURE__ */ Object.freeze({
-    kind: 'd1', name: 'civgraph-speeches-seanad', environments: [], optional: true,
-    purpose: 'the Seanad debates 1922-2026 with their FTS5 index (Lawmakers speech search); not bound yet',
+    kind: 'd1', name: 'civgraph-speeches-seanad', environments: ['production'], optional: true,
+    purpose: 'the Seanad debates 1922-2026 with their FTS5 index (Lawmakers speech search); bound in production (owner, 28 Nov 2026)',
   }),
   SPEECHES_DAIL_DB: /* @__PURE__ */ Object.freeze({
     kind: 'd1', name: 'civgraph-speeches-dail', environments: [], optional: true,

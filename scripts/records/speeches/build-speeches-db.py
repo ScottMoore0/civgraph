@@ -107,6 +107,41 @@ def speaker_key(person_id, ext_id, name, body):
     return f"name:{body}:{(name or '').strip()}"
 
 
+# The chambers whose records carry the Oireachtas speech ids (<body>/<date>/spk_<n>, the n its place in the sitting) and an
+# oireachtas.ie debate address ending in the section's number. Hansard's records (Commons, Lords) carry the publishers' own
+# ids (historic Hansard's volume-and-column ids, TheyWorkForYou's date-column-paragraph ids, a few blank), which neither the
+# API's speech ids nor the app's addresses read, so for those chambers the build gives each speech the same kind of id:
+# <body>/<date>/spk_<n>, n its place among that day's speeches in the records' own order (each file is in document order),
+# and numbers the day's debates (a new section where the debate's page or title changes). An id is stable for the same
+# input records.
+OIREACHTAS_IDS = ("dail", "seanad")
+
+
+def hansard_section_key(row):
+    """What tells one Hansard debate from the next on a day: its page (the address without its #fragment; an archive's
+    volume file is no debate, so then only the title) and its title."""
+    url = (row["source_url"] or "").split("#", 1)[0]
+    if url.endswith(".zip"):
+        url = ""
+    return (url, row["debate_title"] or "")
+
+
+def number_hansard(body, rows):
+    """Give a year's Hansard rows (date order, the records' own order within a day) their ids, sections and order."""
+    day, n, section, last_key = None, 0, 0, None
+    for r in rows:
+        if r["date"] != day:
+            day, n, section, last_key = r["date"], 0, 0, None
+        n += 1
+        key = hansard_section_key(r)
+        if key != last_key:
+            section += 1
+            last_key = key
+        r["speech_id"] = f"{body}/{r['date']}/spk_{n}"
+        r["section"] = section
+        r["ord"] = n
+
+
 def allowed(body, row):
     """The rights rule (module docstring): no NI Assembly text before the open data, never the Stormont sample."""
     if body == "nia":
@@ -153,15 +188,25 @@ def main():
     parties = {}
     years = {}
     first_date, last_date, total_words = None, None, 0
+    by_year = defaultdict(list)
     for year, path in files:
-        table = pq.ParquetFile(path).read(columns=READ)
-        rows = table.to_pylist()
-        rows = [r for r in rows if r["text"] and allowed(a.body, r)]
-        refused += len(table) - len(rows)
-        for r in rows:
-            r["section"] = section_of(r["source_url"])
-            r["ord"] = order_of(r["speech_id"])
-        rows.sort(key=lambda r: (r["date"], r["section"] or 0, r["ord"], r["lang"] != "en", r["speech_id"]))
+        by_year[year].append(path)
+    for year in sorted(by_year):
+        # every file of the year together (Hansard has one per series), so rowid order stays date order across them
+        rows = []
+        for path in sorted(by_year[year]):
+            table = pq.ParquetFile(path).read(columns=READ)
+            kept = [r for r in table.to_pylist() if r["text"] and allowed(a.body, r)]
+            refused += len(table) - len(kept)
+            rows.extend(kept)
+        if a.body in OIREACHTAS_IDS:
+            for r in rows:
+                r["section"] = section_of(r["source_url"])
+                r["ord"] = order_of(r["speech_id"])
+            rows.sort(key=lambda r: (r["date"], r["section"] or 0, r["ord"], r["lang"] != "en", r["speech_id"]))
+        else:
+            rows.sort(key=lambda r: r["date"])  # stable: each day keeps the records' own order
+            number_hansard(a.body, rows)
         batch = []
         for r in rows:
             rowid += 1
@@ -206,7 +251,8 @@ def main():
                     [(y, v["speeches"], v["words"], v["first"], v["last"]) for y, v in sorted(years.items())])
     stats = {"body": a.body, "first": first_date or "", "last": last_date or "", "speeches": str(rowid), "words": str(total_words),
              "speakers": str(len(speakers)), "parties": str(len(parties)), "refused": str(refused),
-             "built": time.strftime("%Y-%m-%d"), "source": "Words in parliament speech records (Oireachtas Open Data debate XML)"}
+             "built": time.strftime("%Y-%m-%d"), "source": "Words in parliament speech records ("
+             + ("Oireachtas Open Data debate XML)" if a.body in OIREACHTAS_IDS else "Hansard: historic Hansard and TheyWorkForYou)")}
     out.executemany("INSERT INTO speech_stats VALUES (?,?)", list(stats.items()))
     out.commit()
     print(f"rows done ({time.time() - t0:.0f}s); indexes…", flush=True)
