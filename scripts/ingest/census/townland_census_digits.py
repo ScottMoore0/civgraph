@@ -285,7 +285,7 @@ def label_text(t):
 # before the cell is read. Left to the totals and the hand checks: bare ascender letters
 # ('b 3,385', a figure's height), daggers (in a shaded cell a figure and its shading make one
 # tall blot like a dagger), and cells cut too high or too low or of another type size.
-MARKS_VERSION = 2                          # bumped with each change to the filter: cells read before are read again
+MARKS_VERSION = 3                          # bumped with each change to the filter: cells read before are read again
 CELL_H_PX, CELL_U_PX = 32, 32 / 1.5        # cell height; nominal figure height (grid TOP_U + BOT_U)
 TOP_FRAC = 1.2 / 1.5                       # the baseline's place in the cell (grid TOP_U / (TOP_U + BOT_U))
 SHADED_SPECKS = 12                         # specks (ink of under 8 px) that make a cell shaded
@@ -417,9 +417,12 @@ def mark_components(comps, ink=None):
                 continue
         drop |= {i for i, c in enumerate(comps) if c[0] + c[2] / 2 < cut}
         break
-    if drop:
-        # a tall piece left before the first figure is the rest of the mark ('(f)349': 'f)' in one
-        # piece); figure-high pieces there may be a broken first figure and stay
+    opened = [i for i in drop if kinds.get(i) == 'bracket']
+    if len(opened) % 2 == 1:
+        # an opening bracket whose closing one was not found: it printed into the letter before it
+        # ('(f)349': 'f)' in one tall piece), which is left before the first figure; figure-high
+        # pieces there may be a broken first figure and stay, and a closed bracket ('(c)3,978')
+        # leaves nothing of the mark behind (a tall '3,' with its comma is a figure)
         first = min((comps[j][0] for j in digit if j not in drop), default=None)
         if first is not None:
             drop |= {i for i, c in enumerate(comps) if i not in digit and c[0] + c[2] <= first + 1 and
@@ -431,7 +434,11 @@ def mark_components(comps, ink=None):
     # after the figures: only a bracket (the next column's bracketed mark, or a piece of a
     # rule) cut into this cell; letters there are too like the pieces of a broken last figure
     d1 = max(comps[j][0] + comps[j][2] for j in kept)
-    trail = [i for i in kinds if i not in drop and kinds[i] == 'bracket' and comps[i][0] >= d1 + 1]
+    # (clear of the last figure and standing above the figures' tops: a 1 with a speck under it is
+    # as tall and thin, Fermanagh 1851 p.13 '11')
+    top = min(comps[j][1] for j in kept)
+    trail = [i for i in kinds if i not in drop and kinds[i] == 'bracket' and comps[i][0] >= d1 + 0.3 * u
+             and comps[i][1] <= top - 2]
     if trail:
         cut = min(comps[i][0] for i in trail)
         drop |= {i for i, c in enumerate(comps) if c[0] + c[2] / 2 > cut}

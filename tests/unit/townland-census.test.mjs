@@ -447,6 +447,10 @@ cases = {
   'letter': [(42, 11, 10, 15, 85)] + fig,
   # '(f)349' (Antrim 1901 p.14): the italic f and the closing bracket print as one piece
   'merged': [(38, 4, 7, 27, 85), (46, 4, 22, 28, 215), (70, 5, 13, 21, 149), (84, 5, 14, 22, 140), (98, 5, 14, 22, 177)],
+  # '(c)3,978' (Galway 1891 p.42): both brackets found, the '3,' (one tall piece with its comma) stays
+  'closed': [(39, 5, 8, 25, 75), (71, 5, 17, 26, 163), (60, 6, 9, 25, 83), (89, 6, 12, 21, 123), (102, 6, 11, 22, 104), (114, 6, 12, 21, 139), (48, 11, 11, 15, 79)],
+  # '11' with a speck under the second 1 (Fermanagh 1851 p.13): no trailing bracket
+  'speck11': [(86, 3, 10, 21, 69), (100, 3, 9, 25, 79)],
   # a raised glyph alone before the figures is left (a raised piece of a broken first figure
   # looks the same); a bracketed superscript goes with its brackets ('(a1) 25')
   'super': [(44, 6, 6, 9, 30)] + fig,
@@ -455,7 +459,7 @@ cases = {
   'alone': [(14, 6, 7, 26, 69), (40, 6, 6, 26, 65), (23, 13, 13, 14, 94)],
   # after the figures only a bracket or a piece of a rule is cut away (the next column's mark):
   # a letter there is too like a piece of a broken last figure
-  'trailing': fig[:-1] + [(119, 2, 5, 28, 60)],
+  'trailing': fig[:-1] + [(121, 2, 5, 28, 60)],
   'trailing_letter': fig[:-1] + [(118, 11, 9, 13, 60)],
   # '(b) .' (Waterford 1891 p.28): the bracketed mark goes, the dot (no figure) stays
   'bracketed_dot': [(30, 3, 8, 27, 87), (38, 5, 13, 20, 106), (56, 5, 6, 25, 62), (100, 22, 5, 5, 25)],
@@ -493,6 +497,8 @@ print(json.dumps(res))`);
   assert.deepEqual(out.bracketed, [0, 1, 2]);
   assert.deepEqual(out.letter, [0]);
   assert.deepEqual(out.merged, [0, 1]);
+  assert.deepEqual(out.closed, [0, 2, 6]);
+  assert.deepEqual(out.speck11, []);
   assert.deepEqual(out.super, []);
   assert.deepEqual(out.bracketed_super, [0, 1, 2, 3]);
   assert.deepEqual(out.alone, [0, 1, 2]);
