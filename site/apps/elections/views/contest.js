@@ -10,7 +10,7 @@ import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName,
 } from '../lib/format.js';
 import { NOTE, contestLimits, limitHtml, underReviewLimit, votesMissingNote, winnersOnly } from '../lib/limits.js';
-import { asPrintedHtml, partyChip } from '../lib/party.js';
+import { asPrintedHtml, nameAsPrintedHtml, partyChip } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 import { checkedFact, comparedOn } from '../lib/checked.js';
@@ -191,7 +191,8 @@ export const VALUES_TEXT = Object.freeze({
 function personLink(r) {
   // The person's career in the app (el-places), which links on to their Browse page.
   const url = personAppUrl(r);
-  return url ? `<a href="${esc(url)}">${esc(r.name)}</a>` : esc(r.name);
+  // The name as printed beside it where it differs (decision O5), as Browse shows it.
+  return (url ? `<a href="${esc(url)}">${esc(r.name)}</a>` : esc(r.name)) + nameAsPrintedHtml(r.name, r.nameAsPrinted, esc);
 }
 
 /**

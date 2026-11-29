@@ -6,7 +6,7 @@
 import { personCandidacies, personRecord, personSearch } from '../lib/api.js';
 import { careerRows, careerSummary, namesakes } from '../lib/career.js';
 import { appUrl, esc, fmtDate, fmtInt, fmtPct } from '../lib/format.js';
-import { partyChip } from '../lib/party.js';
+import { nameAsPrintedHtml, partyChip } from '../lib/party.js';
 import { areaUrl, personAppUrl, personBrowseUrl } from '../lib/place-urls.js';
 import { TEXT, fill } from '../lib/places-text.js';
 import { yearSpan } from '../../../pkg/core/src/format.js';
@@ -45,7 +45,9 @@ export async function render(root, route) {
         <thead><tr><th scope="col">${esc(TEXT.colElection)}</th><th scope="col">${esc(TEXT.colContest)}</th><th scope="col">${esc(TEXT.colParty)}</th><th scope="col" class="num">${esc(TEXT.colVotes)}</th><th scope="col" class="num">${esc(TEXT.colShare)}</th><th scope="col">${esc(TEXT.colOutcome)}</th></tr></thead>
         <tbody>${rows.map((r) => `<tr${r.outcome !== 'not-elected' ? ' class="cg-elected"' : ''}>`
           + `<th scope="row">${r.contestSlug ? `<a href="${appUrl.contest(r.electionKey, r.contestSlug)}">${esc(r.electionTitle)}</a>` : `<a href="${appUrl.election(r.electionKey)}">${esc(r.electionTitle)}</a>`}<br><span class="el-muted">${esc(fmtDate(r.date))}</span></th>`
-          + `<td>${r.contestSlug ? `<a href="${areaUrl(r.contestSlug, null)}">${esc(r.contest)}</a>` : esc(r.contest)}</td>`
+          // The name as printed where it differs from the person's name (decision O5), after the
+          // place, as Browse's person page shows it.
+          + `<td>${r.contestSlug ? `<a href="${areaUrl(r.contestSlug, null)}">${esc(r.contest)}</a>` : esc(r.contest)}${nameAsPrintedHtml(person.title, r.nameAsPrinted, esc)}</td>`
           + `<td>${partyChip(r.party, r.colour)}</td><td class="num">${fmtInt(r.votes)}</td><td class="num">${fmtPct(r.share)}</td>`
           + `<td>${r.outcome === 'not-elected' ? esc(outcomeText(r.outcome)) : `<span class="cg-badge cg-badge--success">${esc(outcomeText(r.outcome))}</span>`}</td></tr>`).join('')}</tbody>
       </table></div>

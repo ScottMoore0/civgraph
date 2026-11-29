@@ -163,6 +163,12 @@
               "contestSlug": {
                 "type": "string"
               },
+              "nameAsPrinted": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "party": {
                 "type": [
                   "string",

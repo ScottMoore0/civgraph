@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { NOTE, seatEstimatesShown, seatsHiddenLimit } from '../../site/apps/elections/lib/limits.js';
 import { bodySummaries, fitsTool, pickerBodies, toolBodySlugs } from '../../site/apps/elections/lib/body-list.js';
-import { PARTY_TEXT, asPrintedHtml, partyKey, rowLabelsAsPrinted } from '../../site/apps/elections/lib/party.js';
+import { NAME_TEXT, PARTY_TEXT, asPrintedHtml, nameAsPrintedHtml, partyKey, rowLabelsAsPrinted } from '../../site/apps/elections/lib/party.js';
 import { NO_PARTY_IDS as SEAT_NO_PARTY_IDS, seatParty } from '../../site/apps/elections/lib/most-seats.js';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { CHART_TEXT } from '../../site/apps/elections/lib/chart-data.js';
@@ -157,6 +157,24 @@ test('O3: tables match parties by id and show the label as printed where it diff
   assert.equal(rows.length, 1);
   assert.equal(rows[0]?.seatChange, -9);
   assert.equal(rows[0]?.isNew, false);
+});
+
+test('O5: a candidate shown by the cleaned name, the name as printed beside it where it differs (as Browse)', () => {
+  const sheet = countSheet([
+    { id: 1, name: "Wm. Jas. M'Clenahan", displayName: 'William James McClenahan', nameAsPrinted: "Wm. Jas. M'Clenahan", party: 'U', firstPrefs: 10, elected: 1, counts: [] },
+    { id: 2, name: 'John Glasgow', nameAsPrinted: 'John Glasgow', party: 'Lab', firstPrefs: 5, counts: [] },
+    { id: 3, name: 'Ann Bell', party: 'Lab', firstPrefs: 4, counts: [] },
+  ]);
+  const byId = new Map(sheet.rows.map((r) => [r.id, r]));
+  assert.equal(byId.get('1')?.name, 'William James McClenahan');
+  assert.equal(byId.get('1')?.nameAsPrinted, "Wm. Jas. M'Clenahan");
+  assert.equal(byId.get('3')?.nameAsPrinted, null);
+  const html = (/** @type {import('../../site/apps/elections/lib/count.js').SheetRow | undefined} */ r) => nameAsPrintedHtml(r?.name, r?.nameAsPrinted, esc);
+  assert.equal(html(byId.get('1')), ` <span class="el-muted el-as-printed">(as printed: Wm. Jas. M'Clenahan)</span>`);
+  assert.equal(html(byId.get('2')), '', 'the same name: nothing beside it');
+  assert.equal(html(byId.get('3')), '');
+  assert.equal(nameAsPrintedHtml('A', '<b>', esc), ' <span class="el-muted el-as-printed">(as printed: &lt;b>)</span>', 'escaped');
+  assert.ok(en.has(NAME_TEXT.asPrinted), 'keyed (R10)');
 });
 
 test('O3: counts and seats read the merged party, the label kept as printed', () => {

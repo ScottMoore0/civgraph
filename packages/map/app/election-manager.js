@@ -146,7 +146,7 @@ import { ELECTION_LOAD } from '../src/election/load-state.mjs';
 import { createFlag, createState, defineFlagFields, setHidden } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
-import { candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from '../src/election/pane-figures.mjs';
+import { candidateNameDisplay, candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from '../src/election/pane-figures.mjs';
 import { menuViewport, placeColumnMenu } from '../src/column-menu-placement.mjs';
 import { partyStripGroup } from '../src/views/party-strip-view.mjs';
 import { planAnimationFit } from '../src/election/animation-fit.mjs';
@@ -1973,7 +1973,7 @@ export class Test2ElectionManager {
               return `
                 <tr class="${candidate.elected ? 'election-row--elected test2-election-table__elected' : ''}">
                   <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
-                  <td>${this.renderElectionEntityButton('candidate', this.candidateEntityKey(candidate), candidate.name || candidate['candidate'] || '', 'election-cell-wrap')}</td>
+                  <td>${this.candidateNameCell(candidate, this.candidateEntityKey(candidate))}</td>
                   <td${this.partyCellAttrs(this.mainPanePartyColour(candidate.party, candidate.colour))}>${this.renderElectionEntityButton('party', candidate.party, this.partyLabel(candidate.party), 'election-cell-wrap')}${this.ballotDescriptionHtml(candidate)}</td>
                   ${this.printedLabelCell(candidate)}
                   <td class="election-num">${noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : valueWithChange(formatNumber(firstPrefs), candidateDelta.deltas?.firstPrefs ?? null)}</td>
@@ -2071,7 +2071,7 @@ export class Test2ElectionManager {
                 return `
                   <tr class="${statusKind === 'elected' ? 'election-row--elected test2-election-table__elected' : ''}">
                     <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
-                    <td>${this.renderElectionEntityButton('candidate', this.candidateEntityKey({ ...candidate, name: row.name || candidate.name, party: row.party || candidate.party }), escapeHtml(row.name), 'election-cell-wrap')}</td>
+                    <td>${this.candidateNameCell(candidate, this.candidateEntityKey({ ...candidate, name: row.name || candidate.name, party: row.party || candidate.party }))}</td>
                     <td${this.partyCellAttrs(row.colour)}>${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}${this.ballotDescriptionHtml(candidate)}</td>
                     ${this.printedLabelCell(candidate)}
                     <td class="election-num">${unopposed ? 'Unopposed' : notRecorded ? '<span class="election-delta--none" title="No votes are recorded for this contest in the sources">Not recorded</span>' : this.valueWithPartyAndCandidateChange(formatNumber(votes), partyVoteDelta, candidateVoteDelta, 'count')}</td>
@@ -2452,6 +2452,19 @@ export class Test2ElectionManager {
     if (kind === 'party' && (!String(key || '').trim() || key === NO_LABEL)) return `<span class="${extraClass}">${labelHtml}</span>`;
     const safeKind = escapeHtml(kind);
     return `<button type="button" class="election-entity-link ${extraClass}" data-election-entity="${safeKind}" data-election-entity-kind="${safeKind}" data-election-entity-key="${escapeHtml(key || '')}">${labelHtml}</button>`;
+  }
+
+  /**
+   * A candidate's name in a results table, opening the candidate: the cleaned name where the
+   * records build made one, with the name as printed beside it where that differs (decision O5),
+   * as Browse and the Elections app show it.
+   * @param {ResultCandidate} candidate
+   * @param {string} key  the candidate's entity key (candidateEntityKey)
+   */
+  candidateNameCell(candidate, key) {
+    const { name, asPrinted } = candidateNameDisplay(candidate);
+    const button = this.renderElectionEntityButton('candidate', key, escapeHtml(name), 'election-cell-wrap');
+    return asPrinted ? `${button} <span class="election-label-as-printed">(as printed: ${escapeHtml(asPrinted)})</span>` : button;
   }
 
   /**

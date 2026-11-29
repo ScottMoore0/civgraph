@@ -4,7 +4,7 @@
   "language": "English",
   "bcp47": "en-GB",
   "role": "source and fallback for every key",
-  "keys": 3677
+  "keys": 3678
  },
  "strings": {
   "app.seats": "% seats",
@@ -2018,6 +2018,7 @@
   "elections.limits.losers_marker": "losing candidates not on file",
   "elections.limits.transfers": "Seats are shared out by quotas of first preferences: the transfers that decide many seats under this system are left out.",
   "elections.party.as_printed": "as printed: {label}",
+  "elections.name.as_printed": "(as printed: {name})",
   "elections.limits.seats_hidden": "Seat estimates are not shown for STV elections until transfers are modelled.",
   "elections.limits.seats_hidden_untested": "Seat estimates are not shown for this election: the transfer model is used only for bodies where, run again on the counts on record, it gives fewer seats to the wrong party than quotas of first preferences do.",
   "elections.limits.transfers_modelled": "Seats are estimated by counting each contest again, with each party's transfers shared out as that party's transfers went in the counts on record: an estimate, not a forecast.",

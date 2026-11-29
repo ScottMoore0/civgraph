@@ -41,4 +41,15 @@ test.describe('Civgraph Elections: phase 0 parties and sources', () => {
     await expect(sources).not.toContainText('Every figure on this page');
     await expect(sources).toContainText(/compared/);
   });
+
+  // Decision O5 (29 Nov 2026, w33-app-followups): the cleaned name, the name as printed beside it
+  // where it differs, as Browse shows it; on the contest page and the person's career.
+  test('a candidate is shown by the cleaned name, with the name as printed beside it (O5)', async ({ page }) => {
+    await page.goto('/elections/antrim-county-council-1920-06-03/antrim-area/');
+    const row = page.locator('main tbody tr', { has: page.locator('th', { hasText: 'George McManus' }) }).first();
+    await expect(row).toContainText("(as printed: George M'Manus)", { timeout: 30000 });
+    await expect(page.locator('main')).not.toContainText('(as printed: George McManus)');
+    await page.goto('/elections/person/144308/');
+    await expect(page.locator('.el-career')).toContainText("(as printed: George M'Manus)", { timeout: 30000 });
+  });
 });
