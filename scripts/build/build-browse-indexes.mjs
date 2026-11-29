@@ -25,7 +25,7 @@ import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { BROWSE_DIR, ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
-import { publisherIndex, recordWithoutAccounts } from '@civgraph/core/publisher-accounts.mjs';
+import { accountNames, publisherIndex, recordWithoutAccounts } from '@civgraph/core/publisher-accounts.mjs';
 import { registerEntryWithoutAddresses } from '@civgraph/core/register-addresses.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { electionBody, fillYear } from '@civgraph/registries/election-bodies.mjs';
@@ -455,8 +455,9 @@ function main() {
   // System accounts are not publishers (owner, 29 Nov 2026): out of the provider lists and the
   // texts Browse shows, before anything reads them (lists, facets, pages, the graph).
   const publishers = browsePublisherIndex();
-  sources.forEach((source, i) => { sources[i] = recordWithoutAccounts(source, publishers); });
-  maps.forEach((map, i) => { maps[i] = recordWithoutAccounts(map, publishers); });
+  const accounts = accountNames([...sources, ...maps], publishers);
+  sources.forEach((source, i) => { sources[i] = recordWithoutAccounts(source, publishers, accounts); });
+  maps.forEach((map, i) => { maps[i] = recordWithoutAccounts(map, publishers, accounts); });
   const rawMapsById = new Map((mapsData.maps || []).map((map) => [map.id, map]));
   const rawDataEntriesById = new Map(normalizeArray(dataEntriesData.dataEntries || dataEntriesData.entries).map((entry) => [entry.id || entry.slug || slugify(entry.name || entry.title), entry]));
   const rawElectionsByKey = new Map(normalizeArray(electionManifest.elections).map((entry) => [entry.key, entry]));

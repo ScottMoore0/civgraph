@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
-import { displayPublishers, isSystemAccount, publisherIndex, recordWithoutAccounts, runTogetherKey, withoutNames } from '@civgraph/core/publisher-accounts.mjs';
+import { accountNames, displayPublishers, isSystemAccount, publisherIndex, recordWithoutAccounts, runTogetherKey, withoutNames } from '@civgraph/core/publisher-accounts.mjs';
 
 /** The names the rule caught in the sources and maps of 29 Nov 2026 (the landing note lists them). */
 const ACCOUNTS = [
@@ -70,4 +70,14 @@ test("an account's name leaves the texts Browse shows with the record", () => {
   assert.deepEqual(record.provider, ['NPWS_Ireland', 'NPWS'], 'the input is not changed');
   const plain = { provider: ['NPWS'], title: 'x' };
   assert.equal(recordWithoutAccounts(plain, index), plain, 'a record with no account is the same object');
+});
+
+test("another record's account named in a merged record's text goes too", () => {
+  const index = publisherIndex([{ name: 'Electoral Office for Northern Ireland' }]);
+  const records = [{ provider: ['EONI standalone'] }, { provider: ['Electoral Office for Northern Ireland'] }, { provider: 'SpatialNIAdmin' }];
+  const accounts = accountNames(records, index);
+  assert.deepEqual(accounts, ['EONI standalone', 'SpatialNIAdmin']);
+  const merged = { provider: ['Electoral Office for Northern Ireland'], description: '1 related source row is staged; provider: EONI standalone; formats: GEOJSON.' };
+  assert.equal(recordWithoutAccounts(merged, index, accounts).description, '1 related source row is staged; formats: GEOJSON.');
+  assert.equal(recordWithoutAccounts(records[1], index, accounts), records[1]);
 });

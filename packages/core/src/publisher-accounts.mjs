@@ -135,26 +135,55 @@ export function withoutNames(text, names) {
 /**
  * A source's or map's record with its system-account publishers taken out of what Browse shows:
  * its provider list (displayPublishers), and the account names in its subtitle, description,
- * citations and keywords (withoutNames). Returns a new object; the input is not changed. A record
- * with no account publisher comes back as it is (the same object).
+ * citations and keywords (withoutNames), and those of `accounts` too (the accounts of every
+ * record: a merged record's text can name another's). Returns a new object; the input is not
+ * changed. A record with nothing to take out comes back as it is (the same object).
  * @template {PublishedRecord} T
  * @param {T} record
  * @param {PublisherIndex} index
+ * @param {readonly string[]} [accounts]  further account names to take out of its texts (accountNames)
  * @returns {T}
  */
-export function recordWithoutAccounts(record, index) {
+export function recordWithoutAccounts(record, index, accounts = []) {
   if (!record || typeof record !== 'object') return record;
-  const raw = (Array.isArray(record.provider) ? record.provider : [record.provider]).filter((n) => typeof n === 'string' && n.trim() !== '');
+  const raw = providerNames(record.provider);
   const shown = displayPublishers(raw, index);
-  const dropped = /** @type {string[]} */ (raw).map((n) => n.trim()).filter((n) => !shown.includes(n) && !index.known.has(n) && isSystemAccount(n));
-  const trimmedOnly = !dropped.length && shown.length === raw.length && shown.every((n, i) => n === raw[i]);
-  if (trimmedOnly) return record;
+  const dropped = raw.map((n) => n.trim()).filter((n) => !shown.includes(n) && !index.known.has(n) && isSystemAccount(n));
+  const names = [...new Set([...dropped, ...accounts])];
+  const providerSame = shown.length === raw.length && shown.every((n, i) => n === raw[i]);
   /** @type {Record<string, unknown>} */
-  const out = { ...record, provider: Array.isArray(record.provider) || shown.length !== 1 ? shown : shown[0] };
-  if (!dropped.length) return /** @type {T} */ (out);
+  const out = providerSame ? { ...record } : { ...record, provider: Array.isArray(record.provider) || shown.length !== 1 ? shown : shown[0] };
+  let changed = !providerSame;
   for (const key of ['subtitle', 'description', 'shortCitation', 'fullCitation']) {
-    if (typeof out[key] === 'string') out[key] = withoutNames(/** @type {string} */ (out[key]), dropped);
+    if (typeof out[key] !== 'string' || !names.length) continue;
+    const text = withoutNames(/** @type {string} */ (out[key]), names);
+    if (text !== out[key]) { out[key] = text; changed = true; }
   }
-  if (Array.isArray(out['keywords'])) out['keywords'] = out['keywords'].filter((k) => !(typeof k === 'string' && dropped.includes(k.trim())));
-  return /** @type {T} */ (out);
+  if (Array.isArray(out['keywords']) && names.length) {
+    const kept = out['keywords'].filter((k) => !(typeof k === 'string' && names.includes(k.trim())));
+    if (kept.length !== out['keywords'].length) { out['keywords'] = kept; changed = true; }
+  }
+  return changed ? /** @type {T} */ (out) : record;
+}
+
+/** @param {unknown} provider  a record's provider field */
+const providerNames = (provider) => /** @type {string[]} */ ((Array.isArray(provider) ? provider : [provider]).filter((n) => typeof n === 'string' && n.trim() !== ''));
+
+/**
+ * The system accounts among the publishers of a set of records: every provider name that is
+ * dropped from display (displayPublishers), once each.
+ * @param {Iterable<PublishedRecord>} records
+ * @param {PublisherIndex} index
+ * @returns {string[]}
+ */
+export function accountNames(records, index) {
+  /** @type {Set<string>} */
+  const out = new Set();
+  for (const r of records) {
+    for (const n of providerNames(r?.provider)) {
+      const name = n.trim();
+      if (!index.known.has(name) && isSystemAccount(name)) out.add(name);
+    }
+  }
+  return [...out].sort();
 }
