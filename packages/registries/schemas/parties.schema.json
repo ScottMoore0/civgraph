@@ -151,7 +151,8 @@
         "description": { "type": "string" },
         "folds": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "$ref": "#/$defs/reasonedList" } },
         "neverFold": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
-        "retiredSlugs": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "type": "object", "required": ["reason", "slugs"], "additionalProperties": false, "properties": { "reason": { "type": "string" }, "slugs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } } } } }
+        "retiredSlugs": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "type": "object", "required": ["reason", "slugs"], "additionalProperties": false, "properties": { "reason": { "type": "string" }, "slugs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" } } } } },
+        "merges": { "type": "object", "propertyNames": { "$ref": "#/$defs/id" }, "additionalProperties": { "type": "object", "required": ["reason", "labels"], "additionalProperties": false, "properties": { "reason": { "type": "string" }, "name": { "type": "string", "minLength": 1 }, "labels": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } } } } }
       }
     },
     "labelInterpretations": {

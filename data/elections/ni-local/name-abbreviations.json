@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "description": "The printer's conventions in the names of pre-1973 Northern Ireland council candidates, and how the cleaned name reads them (owner approval of 28 Nov 2026; decision O5: the name as printed keeps its titles, the cleaned name is split into title, first, middle and last). packages/core/src/printed-names.mjs applies this table to the cleaned name only: Name_As_Printed is never changed, and candidateName, the name the person ids are keyed on, is left as it is. Every change a rule makes is recorded on the candidacy (nameChanges: the rule's id, what it read and what it wrote). An abbreviation with more than one standard reading is held for review and never expanded by rule; the same person's written-out forename may settle it (data/elections/ni-local/forename-fills.json).",
+  "forenames": [
+    { "abbr": "Wm.", "forms": ["Wm.", "Wm"], "expansion": "William", "rule": "abbr-wm", "examples": ["Wm. Scott", "Wm Charles Seyers", "Wm. Jas. M'Clenahan"] },
+    { "abbr": "Jas.", "forms": ["Jas.", "Jas"], "expansion": "James", "rule": "abbr-jas", "examples": ["Wm. Jas. M'Clenahan", "Jas Irwin"] },
+    { "abbr": "Thos.", "forms": ["Thos.", "Thos"], "expansion": "Thomas", "rule": "abbr-thos", "examples": ["Thos. Magee"] },
+    { "abbr": "Robt.", "forms": ["Robt.", "Robt", "Rbt."], "expansion": "Robert", "rule": "abbr-robt", "examples": ["Robt. Jas. Beggs", "Rbt. Stewart"] },
+    { "abbr": "Saml.", "forms": ["Saml.", "Saml"], "expansion": "Samuel", "rule": "abbr-saml", "examples": ["Saml. Brennan", "Saml William Allworthy"] },
+    { "abbr": "Jno.", "forms": ["Jno.", "Jno"], "expansion": "John", "rule": "abbr-jno", "examples": [] },
+    { "abbr": "Geo.", "forms": ["Geo.", "Geo"], "expansion": "George", "rule": "abbr-geo", "examples": ["Geo. Willis", "Geo Murdoch Donaldson"] },
+    { "abbr": "Chas.", "forms": ["Chas.", "Chas"], "expansion": "Charles", "rule": "abbr-chas", "examples": ["Chas. Burrowes"] },
+    { "abbr": "Jos.", "forms": ["Jos.", "Jos"], "expansion": "Joseph", "rule": "abbr-jos", "examples": ["Jos. A. Hardy", "Jos M'Kenna"] },
+    { "abbr": "Edwd.", "forms": ["Edwd.", "Edwd", "Edw."], "expansion": "Edward", "rule": "abbr-edwd", "examples": [] },
+    { "abbr": "Hy.", "forms": ["Hy.", "Hen."], "expansion": "Henry", "rule": "abbr-hy", "examples": [] },
+    { "abbr": "Alexr.", "forms": ["Alexr.", "Alexr"], "expansion": "Alexander", "rule": "abbr-alexr", "examples": [] },
+    { "abbr": "Danl.", "forms": ["Danl.", "Danl"], "expansion": "Daniel", "rule": "abbr-danl", "examples": [] },
+    { "abbr": "Richd.", "forms": ["Richd.", "Richd"], "expansion": "Richard", "rule": "abbr-richd", "examples": [] },
+    { "abbr": "Patk.", "forms": ["Patk.", "Patk"], "expansion": "Patrick", "rule": "abbr-patk", "examples": ["Patk. J. Campbell"] },
+    { "abbr": "Archd.", "forms": ["Archd.", "Archd"], "expansion": "Archibald", "rule": "abbr-archd", "examples": ["Archd. McErvel McFarlane"] },
+    { "abbr": "Michl.", "forms": ["Michl.", "Michl"], "expansion": "Michael", "rule": "abbr-michl", "examples": ["Michl. Fox"] },
+    { "abbr": "Fredk.", "forms": ["Fredk.", "Fredk"], "expansion": "Frederick", "rule": "abbr-fredk", "examples": ["Fredk. J. McKinney"] },
+    { "abbr": "Benj.", "forms": ["Benj."], "expansion": "Benjamin", "rule": "abbr-benj", "examples": [] },
+    { "abbr": "Nathl.", "forms": ["Nathl."], "expansion": "Nathaniel", "rule": "abbr-nathl", "examples": [] }
+  ],
+  "ambiguous": [
+    { "abbr": "Alex.", "options": ["Alexander", "Alexis"], "why": "the owner's example: Alexander or Alexis", "examples": ["Alex. M'Connell"] },
+    { "abbr": "Fras.", "options": ["Francis", "Frances"], "why": "a man's or a woman's name", "examples": ["Fras. A. Clarke"] },
+    { "abbr": "Pat.", "options": ["Patrick", "Patricia"], "why": "a man's or a woman's name", "examples": [] },
+    { "abbr": "Ed.", "options": ["Edward", "Edmund", "Edwin"], "why": "more than one forename begins so", "examples": ["Ed. J. Molloy"] },
+    { "abbr": "Fl.", "options": ["Felix", "Florence"], "why": "more than one forename reads so", "examples": ["Fl. McKinley"] },
+    { "abbr": "Con.", "options": ["Cornelius", "Constantine", "Conor"], "why": "more than one forename begins so", "examples": ["Con. Askin"] },
+    { "abbr": "Fred.", "options": ["Frederick", "Frederic"], "why": "spelt either way", "examples": ["Fred. J. Brice"] },
+    { "abbr": "Matt.", "options": ["Matthew", "Matthias"], "why": "more than one forename begins so", "examples": ["Matt. Workman"] },
+    { "abbr": "Des.", "options": ["Desmond"], "why": "not a standard contraction", "examples": ["Des. J. McCreesh"] },
+    { "abbr": "Ch.", "options": ["Charles", "Christopher"], "why": "more than one forename begins so", "examples": ["William Ch. Seyers"] },
+    { "abbr": "Steph.", "options": ["Stephen", "Stephenson"], "why": "more than one forename begins so", "examples": [] }
+  ],
+  "turnedComma": {
+    "rule": "turned-comma-mc",
+    "marks": ["'", "’", "‘", "`"],
+    "why": "M' at the start of a name is the printer's turned comma for a raised c: M'Kittrick is McKittrick. It holds for an initial too (M'C. is McC.).",
+    "examples": ["James M'Guill", "John M'C. M'Connell"]
+  },
+  "replacementApostrophe": {
+    "rule": "replacement-apostrophe",
+    "why": "A Unicode replacement character between O or M and a capital stands for a lost apostrophe in the transcription (O�Neill is O'Neill).",
+    "examples": ["Henry O�H. O�Neill"]
+  },
+  "capitals": { "rule": "capitals", "why": "A surname set in capitals is written in the usual case.", "examples": ["W. C. BICKERSTAFF"] },
+  "joinedInitials": { "rule": "joined-initials", "why": "Initials run together (W.J.) are spaced as the others are (W. J.).", "examples": ["W.J. Chambers", "T.A. Forbes"] },
+  "initialStop": { "rule": "initial-stop", "why": "A bare initial (J Smith) takes its full stop.", "examples": [] },
+  "titles": [
+    { "forms": ["Mr.", "Mr"], "title": "Mr.", "shown": false },
+    { "forms": ["Mrs.", "Mrs"], "title": "Mrs.", "shown": true, "female": true },
+    { "forms": ["Miss"], "title": "Miss", "shown": true, "female": true },
+    { "forms": ["Lady"], "title": "Lady", "shown": true, "female": true },
+    { "forms": ["Dr.", "Dr"], "title": "Dr.", "shown": true },
+    { "forms": ["Rev.", "Revd."], "title": "Rev.", "shown": true },
+    { "forms": ["Very Rev."], "title": "Very Rev.", "shown": true },
+    { "forms": ["Sir"], "title": "Sir", "shown": true },
+    { "forms": ["Hon."], "title": "Hon.", "shown": true },
+    { "forms": ["Senator"], "title": "Senator", "shown": true },
+    { "forms": ["Capt.", "Captain"], "title": "Capt.", "shown": true },
+    { "forms": ["Maj.", "Major"], "title": "Major", "shown": true },
+    { "forms": ["Col.", "Colonel"], "title": "Col.", "shown": true },
+    { "forms": ["Lt.-Col.", "Lieut.-Col.", "Lieut-Col.", "Lt. Col.", "Lieut.-Colonel", "Lt.-Colonel"], "title": "Lt.-Col.", "shown": true },
+    { "forms": ["Major-Gen.", "Major-General"], "title": "Major-Gen.", "shown": true },
+    { "forms": ["Lt.-Cmdr."], "title": "Lt.-Cmdr.", "shown": true },
+    { "forms": ["Lt.", "Lieut."], "title": "Lt.", "shown": true }
+  ],
+  "peerages": ["Marquis of", "Marquess of", "Earl of", "Duke of", "Viscount", "Lord", "Baron"],
+  "honours": ["J.P.", "M.P.", "D.L.", "M.C.", "O.B.E.", "M.B.E.", "C.B.E.", "K.B.E.", "M.A.", "B.A.", "LL.D.", "M.D.", "M.C.C.", "C.C.", "D.S.O."],
+  "suffixes": [
+    { "forms": ["jun.", "junr.", "Jun.", "Junr.", "Jnr.", "Jnr", "jnr.", "Junior", "junior", "(Junior)", "Jr.", "Jr"], "suffix": "Jnr" },
+    { "forms": ["sen.", "senr.", "Sen.", "Senr.", "Snr.", "Snr", "snr.", "Senior", "senior", "(Senior)", "Sr.", "Sr"], "suffix": "Snr" }
+  ],
+  "particles": ["de", "la", "le", "du", "van", "von"]
+}

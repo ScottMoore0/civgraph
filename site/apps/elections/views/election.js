@@ -10,7 +10,7 @@ import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName,
 } from '../lib/format.js';
 import { NOTE, counted, limitHtml, summaryLosersMissing } from '../lib/limits.js';
-import { partyChip } from '../lib/party.js';
+import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 import { embedOfferSection, mountEmbedOffer } from './embed-offer.js';
@@ -22,15 +22,16 @@ import { renderReferendum } from './referendum.js';
 
 /**
  * The party table rows with change against the previous election.
- * @param {Array<{ party: string, seats: number, stood: number, votes: number, share?: number | null, colour: string }>} parties
- * @param {Array<{ party: string, seats: number, share?: number | null, colour?: string }> | null} previous
+ * Rows are matched by party id where the records carry one (lib/party.js partyKey), else by name.
+ * @param {Array<{ party: string, partyId?: string | null, labels?: string[], seats: number, stood: number, votes: number, share?: number | null, colour: string }>} parties
+ * @param {Array<{ party: string, partyId?: string | null, seats: number, share?: number | null, colour?: string }> | null} previous
  * @param {{ votes: boolean, prevVotes: boolean }} has
  * @returns {Array<{ party: string, seats: number, stood: number, votes: number, share?: number | null, colour: string, seatChange: number | null, shareChange: number | null, isNew: boolean, gone?: boolean }>}
  */
 export function partyRows(parties, previous, has) {
-  const prev = new Map((previous || []).map((p) => [p.party, p]));
+  const prev = new Map((previous || []).map((p) => [partyKey(p), p]));
   const rows = parties.map((p) => {
-    const q = prev.get(p.party);
+    const q = prev.get(partyKey(p));
     return {
       ...p,
       seatChange: previous ? (num(p.seats) || 0) - (num(q?.seats) || 0) : null,
@@ -39,7 +40,7 @@ export function partyRows(parties, previous, has) {
     };
   });
   // Parties that stood last time and not now: shown with their losses.
-  const gone = previous ? previous.filter((q) => !parties.some((p) => p.party === q.party) && (num(q.seats) || 0) > 0)
+  const gone = previous ? previous.filter((q) => !parties.some((p) => partyKey(p) === partyKey(q)) && (num(q.seats) || 0) > 0)
     .map((q) => ({ party: q.party, seats: 0, stood: 0, votes: 0, share: 0, colour: q.colour || '', seatChange: -(num(q.seats) || 0), shareChange: has.votes && has.prevVotes ? -(num(q.share) || 0) : null, isNew: false, gone: true })) : [];
   return [...rows, ...gone].sort((a, b) => (b.seats || 0) - (a.seats || 0) || (b.votes || 0) - (a.votes || 0));
 }
@@ -146,7 +147,7 @@ export async function render(root, route, ctx) {
     <section aria-labelledby="el-parties"><h2 id="el-parties">${referendum ? 'Result' : 'Parties'}</h2>
       <div class="cg-table-wrap"><table class="cg-table el-parties">
         <thead><tr><th scope="col">Party</th><th scope="col" class="num">Seats</th>${prevDetail ? '<th scope="col" class="num">±</th>' : ''}<th scope="col" class="num">Candidates</th>${votes ? '<th scope="col" class="num">Votes</th><th scope="col" class="num">Share</th>' : ''}${votes && prevVotes ? '<th scope="col" class="num">± pts</th>' : ''}</tr></thead>
-        <tbody>${rows.map((p) => `<tr${p.gone ? ' class="el-gone"' : ''}><th scope="row">${partyChip(p.party, p.colour)}${p.isNew ? ' <span class="cg-badge">new</span>' : ''}${p.gone ? ' <span class="el-muted">(did not stand)</span>' : ''}</th>`
+        <tbody>${rows.map((p) => `<tr${p.gone ? ' class="el-gone"' : ''}><th scope="row">${partyChip(p.party, p.colour)}${asPrintedHtml(p.party, rowLabelsAsPrinted(p), esc)}${p.isNew ? ' <span class="cg-badge">new</span>' : ''}${p.gone ? ' <span class="el-muted">(did not stand)</span>' : ''}</th>`
           + `<td class="num">${fmtInt(p.seats)}</td>${prevDetail ? `<td class="num ${deltaClass(p.seatChange)}">${fmtDelta(p.seatChange)}</td>` : ''}<td class="num">${p.gone ? '' : fmtInt(p.stood)}</td>`
           + `${votes ? `<td class="num">${p.gone ? '' : fmtInt(p.votes)}</td><td class="num">${p.gone ? '' : fmtPct(p.share)}</td>` : ''}${votes && prevVotes ? `<td class="num ${deltaClass(p.shareChange)}">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`).join('')}</tbody>
       </table></div>

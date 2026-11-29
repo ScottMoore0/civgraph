@@ -17,9 +17,14 @@
  *                                              --exit-with-stdin exits when its stdin closes
  *                                              (the parent server has gone)
  *
+ * A record's own page (/browse/<type>/<slug>, and an entity type's list /browse/<type>/) is
+ * answered the same way, by its Function (functions/browse/<type>/), with ASSETS reading the
+ * site's own files (the Browse shell, the grouped years' JSON) and CIVGRAPH_SSR_RECORDS /
+ * CIVGRAPH_SSR_PREVIEW taken from this process's environment (unset: the configured default).
+ *
  * Nothing is proxied and nothing is written: the database is opened read-only.
  */
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -36,6 +41,47 @@ const ROUTE = new RegExp(`^/_api/(${RECORD_API_ROUTES.join('|')})/?$`);
  * @typedef {(context: { request: Request, env: object, params: object, waitUntil: (p: Promise<unknown>) => void,
  *   next: () => Promise<Response> }) => Response | Promise<Response>} RecordHandler
  */
+
+const RECORD_PAGE = /^\/browse\/([a-z-]+)\//;
+
+/** A page type's Function file (functions/browse/<type>/), the one the deployment routes. @param {string} type */
+const pageFunctionFile = (type) => path.join(REPO_ROOT, 'functions', 'browse', type, '[[path]].js');
+
+/**
+ * The page type whose Function answers this path (a record's page or an entity list), or null.
+ * @param {string} pathname
+ */
+export function recordPageRoute(pathname) {
+  const match = RECORD_PAGE.exec(String(pathname || ''));
+  return match && existsSync(pageFunctionFile(/** @type {string} */ (match[1]))) ? /** @type {string} */ (match[1]) : null;
+}
+
+/**
+ * The site's own file for a URL, as Pages' ASSETS serves it: /browse/ is site/browse/index.html.
+ * @param {Request} request
+ */
+async function siteAsset(request) {
+  const { pathname } = new URL(request.url);
+  const rel = decodeURIComponent(pathname).replace(/^\/+/, '');
+  for (const file of [path.join(REPO_ROOT, 'site', rel, rel.endsWith('/') || !rel ? 'index.html' : ''), path.join(REPO_ROOT, rel)]) {
+    if (file && existsSync(file) && !file.endsWith(path.sep)) {
+      try {
+        const body = readFileSync(file);
+        return new Response(body, { status: 200, headers: { 'Content-Type': file.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/json' } });
+      } catch { /* a directory */ }
+    }
+  }
+  return new Response('not found', { status: 404 });
+}
+
+/** @param {string} type */
+async function pageModule(type) {
+  const key = `page:${type}`;
+  if (!modules.has(key)) {
+    modules.set(key, import(pathToFileURL(pageFunctionFile(type)).href));
+  }
+  return /** @type {Promise<{ onRequestGet?: RecordHandler, onRequest?: RecordHandler }>} */ (modules.get(key));
+}
 
 /**
  * The route name for a pathname (/_api/parties -> 'parties'), or null.
@@ -69,18 +115,25 @@ async function functionModule(route) {
 export async function answerRecordApi(url, { method = 'GET', headers = {}, dbFile = RECORDS_DB } = {}) {
   const requestUrl = new URL(url, 'http://127.0.0.1');
   const route = recordApiRoute(requestUrl.pathname);
-  if (!route || !existsSync(dbFile)) return null;
+  const pageType = route ? null : recordPageRoute(requestUrl.pathname);
+  if ((!route && !pageType) || !existsSync(dbFile)) return null;
   if (method !== 'GET' && method !== 'HEAD') {
     return new Response(JSON.stringify({ error: 'method not allowed' }), { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
   if (!envs.has(dbFile)) envs.set(dbFile, { ELECTIONS_DB: toD1(openSqlite(dbFile, { readOnly: true })) });
-  const mod = await functionModule(route);
+  const mod = route ? await functionModule(route) : await pageModule(/** @type {string} */ (pageType));
   const handler = /** @type {RecordHandler} */ (mod.onRequestGet || mod.onRequest);
   /** @type {Promise<unknown>[]} */
   const pending = [];
   const context = {
     request: new Request(requestUrl.toString(), { method: 'GET', headers }),
-    env: /** @type {{ ELECTIONS_DB: ReturnType<typeof toD1> }} */ (envs.get(dbFile)),
+    env: pageType
+      ? {
+        .../** @type {{ ELECTIONS_DB: ReturnType<typeof toD1> }} */ (envs.get(dbFile)),
+        ASSETS: { fetch: siteAsset },
+        ...Object.fromEntries(['CIVGRAPH_SSR_RECORDS', 'CIVGRAPH_SSR_PREVIEW'].filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]])),
+      }
+      : /** @type {{ ELECTIONS_DB: ReturnType<typeof toD1> }} */ (envs.get(dbFile)),
     params: {},
     waitUntil: (/** @type {Promise<unknown>} */ p) => pending.push(p),
     next: async () => new Response('not found', { status: 404 }),
@@ -114,7 +167,9 @@ async function serve(port, exitWithStdin) {
       /** @type {Record<string, string>} */
       const headers = {};
       for (const h of /** @type {const} */ (['accept', 'if-none-match'])) if (req.headers[h]) headers[h] = /** @type {string} */ (req.headers[h]);
-      const response = await answerRecordApi(/** @type {string} */ (req.url), { method: req.method, headers });
+      // The page's own origin (the test server passes it on), so a redirect's Location is on it.
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || '127.0.0.1');
+      const response = await answerRecordApi(new URL(/** @type {string} */ (req.url), `http://${host}`), { method: req.method, headers });
       if (!response) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('not found');

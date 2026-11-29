@@ -10,8 +10,10 @@
  * - stage-by-stage counts are candidacies' meta.counts arrays; a contest "has stages" when any
  *   candidate has more than one count with a total;
  * - "No party recorded" is the explicit no-label marker; an empty label is the same;
- * - party ids (candidacies.party_id) are never filled: the party is the label, folded through
- *   party_label_map (lowercased label -> party slug).
+ * - the party of a candidacy is its party id (candidacies.party_id, the one party resolver of the
+ *   records build, with the party's name in the candidacy's meta as `partyName`) when the records
+ *   carry one; a build without party ids folds the label through party_label_map (lowercased
+ *   label -> party slug), as before (partyOf).
  */
 
 export const NO_PARTY = 'No party recorded';
@@ -58,6 +60,30 @@ export const hasPartyLabel = (label) => !!label && String(label).trim() !== '' &
  */
 export const foldLabel = (/** @type {unknown} */ label) => String(label || '').replace(/\s+/g, ' ').trim()
   .normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/** The party ids of a candidacy with no party: the records' sentinels for a blank label and "No party recorded". */
+export const NO_PARTY_IDS = Object.freeze(['no-label', 'no-party-recorded']);
+
+/**
+ * A candidacy's party: its key (the party id, else the label folded through party_label_map),
+ * the merged party's name (the records' `partyName`, else the label), and the label as printed
+ * when it differs from that name. Null key and name for no party.
+ * @param {{ party_id?: string | null, party_label?: string | null, meta?: any }} c
+ * @param {Map<string, string>} [labelMap]
+ * @returns {{ key: string | null, name: string | null, asPrinted: string | null }}
+ */
+export function partyOf(c, labelMap = new Map()) {
+  const label = hasPartyLabel(c.party_label) ? String(c.party_label).trim() : null;
+  const id = c.party_id ? String(c.party_id) : (c.meta?.partyId ? String(c.meta.partyId) : null);
+  if (id && NO_PARTY_IDS.includes(id)) return { key: null, name: null, asPrinted: null };
+  if (id) {
+    const name = c.meta?.partyName ? String(c.meta.partyName) : label;
+    const printed = c.meta?.partyAsPrinted ? String(c.meta.partyAsPrinted) : label;
+    return { key: id, name: name || id, asPrinted: printed && name && foldLabel(printed) !== foldLabel(name) ? printed : null };
+  }
+  if (!label) return { key: null, name: null, asPrinted: null };
+  return { key: labelMap.get(foldLabel(label)) || null, name: label, asPrinted: null };
+}
 
 /**
  * The stages (count numbers) a candidacy's counts carry with a total.
@@ -215,6 +241,9 @@ export const EXTRACT_COLUMNS = Object.freeze([
   'outcome', 'unopposed',
   // measures
   'votes', 'share', 'final_votes', 'transfers_received', 'seats', 'stages', 'electorate', 'turnout_pct', 'quota', 'valid_poll',
+  // added 28 Nov 2026 (owner O3): the merged party's name (the records' party resolver), the
+  // label as printed staying in `party`; last, so the earlier columns keep their places
+  'party_name',
 ]);
 
 /**
@@ -254,6 +283,7 @@ export function transfersReceived(meta) {
 export function extractRow(el, contest, c, opts = {}) {
   const labelMap = opts.labelMap || new Map();
   const party = hasPartyLabel(c.party_label) ? String(c.party_label) : NO_PARTY;
+  const resolved = partyOf(c, labelMap);
   const valid = num(contest.meta?.validPoll) ?? num(contest.meta?.totalVotes);
   const votes = votesOf(c);
   const share = votes !== null && valid ? Math.round((10000 * votes) / valid) / 100 : null;
@@ -275,7 +305,7 @@ export function extractRow(el, contest, c, opts = {}) {
     candidate: c.name || '',
     person_id: c.person_id || null,
     party,
-    party_slug: labelMap.get(foldLabel(party)) || null,
+    party_slug: resolved.key,
     gender: c.gender === 'M' || c.gender === 'F' ? c.gender : null,
     incumbent: c.person_id && opts.incumbents ? opts.incumbents.has(String(c.person_id)) : null,
     outcome: outcomeOf(c),
@@ -290,7 +320,44 @@ export function extractRow(el, contest, c, opts = {}) {
     turnout_pct: num(contest.turnout_pct),
     quota: num(contest.quota),
     valid_poll: valid,
+    party_name: resolved.name || NO_PARTY,
   };
+}
+
+/**
+ * What one body's extract rows say about the tools that can use them (index.json `tools`): its
+ * general elections, those with votes for most of their contests, the most contests and the most
+ * seats (members returned) one general election had, and whether any of its elections is drawn on
+ * a map layer. Pure.
+ * @param {ReadonlyArray<{ election_key: string, kind?: string | null, contest_seq: number, votes?: number | null, unopposed?: boolean, seats?: number | null }>} rows
+ * @param {ReadonlySet<string>} [layered]  the body's election keys that have a map layer
+ * @returns {{ generalElections: number, votedElections: number, maxContests: number, maxSeats: number, mapped: boolean }}
+ */
+export function bodyToolStats(rows, layered = new Set()) {
+  /** @type {Map<string, { contests: Set<number>, voted: Set<number>, seats: number }>} */
+  const byElection = new Map();
+  let mapped = false;
+  for (const r of rows) {
+    if (layered.has(r.election_key)) mapped = true;
+    if (r.kind === 'by-election') continue;
+    const e = byElection.get(r.election_key) || { contests: new Set(), voted: new Set(), seats: 0 };
+    e.contests.add(r.contest_seq);
+    e.seats += Number(r.seats) || 0;
+    if (!r.unopposed && isNum(r.votes) && Number(r.votes) > 0) e.voted.add(r.contest_seq);
+    byElection.set(r.election_key, e);
+  }
+  let votedElections = 0;
+  let maxContests = 0;
+  let maxSeats = 0;
+  for (const e of byElection.values()) {
+    maxContests = Math.max(maxContests, e.contests.size);
+    maxSeats = Math.max(maxSeats, e.seats);
+    // Votes for at least half of its contests (and two of them, where it had two or more): an
+    // election mostly returned unopposed, or whose votes are mostly not recorded, has no swing to
+    // measure.
+    if (e.voted.size >= Math.min(2, e.contests.size) && e.voted.size > 0 && 2 * e.voted.size >= e.contests.size) votedElections += 1;
+  }
+  return { generalElections: byElection.size, votedElections, maxContests, maxSeats, mapped };
 }
 
 /**

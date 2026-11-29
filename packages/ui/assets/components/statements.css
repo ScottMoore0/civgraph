@@ -1,0 +1,76 @@
+/* Statements: property groups, each value with its qualifiers, reference marks and rank. */
+.cg-statements {
+  margin: 0 0 var(--space-8);
+}
+
+.cg-statement {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--border);
+}
+
+.cg-statement__property {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.cg-statement ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cg-statement__value {
+  position: relative;
+  margin: 0 0 var(--space-2);
+  padding-left: var(--space-4);
+}
+
+/* The preferred value is marked with a bar and set bold; a deprecated one is struck through.
+   A visually hidden word reads each out. */
+.cg-statement__value--preferred::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2em;
+  bottom: 0.2em;
+  width: 3px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.cg-statement__value--preferred .cg-statement__text {
+  font-weight: var(--weight-semibold);
+}
+
+.cg-statement__value--deprecated .cg-statement__text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.cg-statement__qualifiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.cg-statement__qualifiers div {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.cg-statement__qualifiers dt::after {
+  content: ':';
+}
+
+.cg-statement__qualifiers dd {
+  margin: 0;
+}
+
+.cg-statements__more > summary {
+  cursor: pointer;
+  padding: var(--space-2) 0;
+  color: var(--link);
+}

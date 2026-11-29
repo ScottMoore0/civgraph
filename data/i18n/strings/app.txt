@@ -650,6 +650,38 @@ Reset the colour of {name} ¦ ¦
 Description: {name} ¦ Cur síos: {name} ¦
 Animation adapted from ¦ Beochan curtha in oiriúint ó ¦
 (ODI Belfast at NICVA), ¦ (ODI Béal Feirste ag NICVA), ¦
+# The election pane's figures and sources (review of 28 Nov 2026, phase 0)
+{party} hold ¦ ¦
+{party} gain from {from} ¦ ¦
+Winners not recorded for {missing} of {seats} seats ¦ ¦
+Sources ({n}) ¦ ¦
+Sources for this election ({n}) ¦ ¦
+As printed ¦ ¦
+not checked against these figures ¦ ¦
+cited for {n} contests ¦ ¦
+# A count's rounds in each body's word, and whose votes each passes on (owner, 28 Nov 2026; src/election/count-words.mjs)
+Stage {count} ¦ ¦
+Count {count} ¦ ¦
+Elected Stage {count} ¦ ¦
+Elected Count {count} ¦ ¦
+Excluded Stage {count}/{total} ¦ ¦
+Excluded Count {count}/{total} ¦ ¦
+Exclusion of {names} ¦ ¦
+Transfer of {name}'s surplus ¦ ¦
+Transfer of the surpluses of {names} (combined in the source) ¦ ¦
+Transfer of {name}'s surplus and exclusion of {others} (combined in the source) ¦ ¦
+Transfer of the surpluses of {names} and exclusion of {others} (combined in the source) ¦ ¦
+# The non-transferable row's note, the order of election and the Seanad panels' values in the By Count table (owner, 28 Nov 2026)
+Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places. ¦ ¦
+Non-transferable papers not effective: papers with no further preference for a candidate still in the count. ¦ ¦
+Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet. ¦ ¦
+{n}st elected ¦ ¦
+{n}nd elected ¦ ¦
+{n}rd elected ¦ ¦
+{n}th elected ¦ ¦
+order derived from the count ¦ ¦
+Show values ({n} per vote) ¦ ¦
+
 
 # The party strip above the timeline (packages/map/src/views/party-strip-view.mjs, 28 Nov 2026)
 Election key: parties ¦ ¦
@@ -674,9 +706,7 @@ Count {n} ¦ ¦
 Stage {n} of {m} ¦ ¦
 Count {n} of {m} ¦ ¦
 Seat {n} of {m} ¦ ¦
-Transfer of {name}'s surplus ¦ ¦
 Transfer of the surpluses of {names} ¦ ¦
-Exclusion of {names} ¦ ¦
 Not recorded whose votes were transferred ¦ ¦
 No votes transferred ¦ ¦
 {name}: {votes} ÷ {d} ¦ ¦

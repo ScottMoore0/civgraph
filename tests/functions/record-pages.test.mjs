@@ -163,8 +163,16 @@ async function get(type, pathAndQuery, env = {}, headers = {}) {
 
 const ON = { CIVGRAPH_SSR_RECORDS: 'persons,sources,register-interests' };
 
-test('without a flag the live route is unchanged: the Browse shell with the record head', async () => {
-  const res = await get('persons', PERSON.slug);
+const OFF = { CIVGRAPH_SSR_RECORDS: 'none' };
+
+test('without a flag every record page is server-rendered (the default since Browse phase 2)', async () => {
+  const body = await (await get('persons', PERSON.slug)).text();
+  assert.ok(body.includes('cg-record-header'));
+  assert.ok(!body.includes('id="browseHero"'));
+});
+
+test('with the flag set to none the route is as before: the Browse shell with the record head', async () => {
+  const res = await get('persons', PERSON.slug, OFF);
   assert.equal(res.status, 200);
   const body = await res.text();
   assert.ok(body.includes('id="browseHero"'), 'the Browse app shell');
@@ -173,7 +181,7 @@ test('without a flag the live route is unchanged: the Browse shell with the reco
 });
 
 test('?ssr=1 is ignored unless previews are enabled', async () => {
-  const body = await (await get('persons', `${PERSON.slug}?ssr=1`)).text();
+  const body = await (await get('persons', `${PERSON.slug}?ssr=1`, OFF)).text();
   assert.ok(body.includes('id="browseHero"'));
 });
 
@@ -199,10 +207,11 @@ test('with the flag each type renders completely on the server', async () => {
 test('the person page carries the candidacies, links and escaped data', async () => {
   const body = await (await get('persons', PERSON.slug, ON)).text();
   assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2016-02-26">2016 Irish general election</a>'));
-  assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2016-02-26-louth">Louth</a>'));
+  // The contest is reached from its result; the constituency cell links only to a constituency page.
+  assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2016-02-26-louth">'));
   assert.ok(body.includes('href="/browse/elections/northern-ireland-forum-for-political-dialogue-1996-05-30-regional-list"'));
   assert.ok(body.includes('(printed: Provisional Sinn Féin)'));
-  assert.ok(body.includes('<td class="cg-num">10,661</td><td class="cg-num">15.8%</td>'));
+  assert.ok(body.includes('<td class="cg-num" data-label="Votes">10,661</td><td class="cg-num" data-label="%">15.8%</td>'));
   assert.ok(body.includes('Example &lt;Relative&gt;'));
   assert.ok(!body.includes('href="javascript:'), 'unsafe URLs never reach an href');
   assert.ok(body.includes('"birthDate":"1948-10-06"'));
@@ -230,7 +239,7 @@ test('a person slug whose id was retired or whose name changed redirects through
 });
 
 test('a preview is noindex and uncached', async () => {
-  const res = await get('sources', `${SOURCE.slug}?ssr=1`, { CIVGRAPH_SSR_PREVIEW: '1' });
+  const res = await get('sources', `${SOURCE.slug}?ssr=1`, { ...OFF, CIVGRAPH_SSR_PREVIEW: '1' });
   assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
   assert.ok((await res.text()).includes('<meta name="robots" content="noindex">'));
 });
@@ -261,12 +270,15 @@ test('a matching If-None-Match gets a 304', async () => {
 
 test('ssrMode reads the flags', () => {
   const url = new URL('https://civgraph.net/browse/persons/x?ssr=1');
-  assert.deepEqual(ssrMode({}, 'persons', url), { ssr: false, preview: false });
+  // Unset is the configured default, 'all' (Browse review phase 2); 'none' turns it off.
+  for (const type of ['persons', 'sources', 'elections', 'parties', 'maps', 'offices', 'constituencies', 'bodies', 'publishers', 'places']) {
+    assert.deepEqual(ssrMode({}, type, url), { ssr: true, preview: false }, type);
+  }
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'none' }, 'persons', url), { ssr: false, preview: false });
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'sources' }, 'persons', url), { ssr: false, preview: false });
   assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'all' }, 'sources', url), { ssr: true, preview: false });
-  // Elections and parties have templates since phase 2 (records tables); maps do not yet.
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'all' }, 'elections', url), { ssr: true, preview: false });
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'all' }, 'maps', url), { ssr: false, preview: false });
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url), { ssr: true, preview: true });
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'none', CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url), { ssr: true, preview: true });
+  assert.deepEqual(ssrMode({}, 'proni', url), { ssr: false, preview: false }, 'a type with no template');
 });
 
 test('candidacy links follow the election and contest slug rules', () => {

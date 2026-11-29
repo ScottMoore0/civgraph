@@ -20,7 +20,22 @@ export const SOURCE_WORDS = Object.freeze({
   untitled: 'Untitled source',
   archivedCopy: 'archived copy',
   deadOriginal: 'original link, no longer available',
+  leadAllChecked: 'Each source below was compared with the figures on this page, for what it says it covers.',
+  leadSomeChecked: 'Sources marked checked were compared with the figures on this page, for what each says it covers. The others are named for this contest but were not compared.',
+  leadNoneChecked: 'These sources are named for this contest. None has yet been compared with the figures on this page.',
 });
+
+/**
+ * The sentence above a contest's sources: what was compared, never "every figure" (Elections
+ * review of 28 Nov 2026, C3: a contest counted as checked on one source's valid poll).
+ * @param {ReadonlyArray<{ checked?: boolean }>} citations
+ * @returns {string}
+ */
+export function sourcesLead(citations) {
+  const checked = citations.filter((c) => c.checked).length;
+  if (checked && checked === citations.length) return SOURCE_WORDS.leadAllChecked;
+  return checked ? SOURCE_WORDS.leadSomeChecked : SOURCE_WORDS.leadNoneChecked;
+}
 
 /** Scope code -> words; a code not listed is not shown. @type {Readonly<Record<string, string>>} */
 const SCOPE_WORDS = Object.freeze({

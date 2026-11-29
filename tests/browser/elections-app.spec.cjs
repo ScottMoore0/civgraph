@@ -98,9 +98,10 @@ test.describe('Civgraph Elections', () => {
   test('contest: full count sheet, transfers, quota, sources with what they cover', async ({ page }) => {
     await page.goto('/elections/northern-ireland-assembly-2022-05-05/belfast-east/');
     await expect(page.locator('h2#el-result')).toHaveText('Count sheet');
-    await expect(page.locator('table.el-sheet thead th', { hasText: /^Count \d+$/ })).toHaveCount(11);
+    // Belfast East is a Northern Ireland contest: each stage's header says "Stage" and what it did (owner, 28 Nov 2026).
+    await expect(page.locator('table.el-sheet thead th.el-stage-head', { hasText: /^Stage \d+ / })).toHaveCount(11);
     await expect(page.locator('table.el-sheet tbody tr.cg-elected')).toHaveCount(5);
-    await expect(page.locator('.el-count-labels li').nth(1)).toContainText("distribution of Naomi Long's surplus");
+    await expect(page.locator('.el-count-labels li').nth(1)).toContainText("Transfer of Naomi Long's surplus");
     await expect(page.locator('#el-quota')).toBeVisible();
     await expect(page.locator('ol.el-cites li').first()).toContainText('covers');
     await expect(page.locator('ol.el-cites .el-check').first()).toBeVisible();
@@ -210,27 +211,55 @@ test.describe('Civgraph Elections', () => {
       await shot(page, '12-pivot-notes');
     });
 
-    test('swingometer: moving a party changes the projected seats', async ({ page }) => {
+    test('swingometer: moving a party changes the projected seats (first past the post)', async ({ page }) => {
       test.setTimeout(90000);
       const others = thirdParty(page);
-      await page.goto('/elections/swing/?e=northern-ireland-assembly-2022-05-05&d.Alliance=8');
+      await page.goto('/elections/swing/?e=house-of-commons-of-the-united-kingdom-2019-12-12&d.Alliance=8');
       await expect(page.locator('#sw-seats table')).toBeVisible({ timeout: 60000 });
       await expect(page.locator('.el-estimate')).toContainText('estimates');
-      // EL2: the transfers caveat sits with the seat estimate, not in the notice above.
-      await expect(page.locator('#sw-chart figcaption [data-limit="transfers"]')).toContainText('transfers');
-      await expect(page.locator('.el-estimate')).not.toContainText('transfers');
+      await expect(page.locator('[data-limit="seats-hidden"]')).toHaveCount(0);
+      await expect(page.locator('#sw-chart figcaption [data-limit="transfers"]')).toHaveCount(0);
       const alliance = page.locator('#sw-seats tbody tr', { hasText: 'Alliance' });
       await expect(alliance.locator('td').nth(2)).toHaveText(/^\+\d+$/);
       expect(others()).toEqual([]);
       await shot(page, '08-swing');
     });
 
+    test('swingometer: an STV election moves the shares and shows no seat estimate (owner O2)', async ({ page }) => {
+      test.setTimeout(90000);
+      await page.goto('/elections/swing/?e=northern-ireland-assembly-2022-05-05&d.Alliance=8');
+      await expect(page.locator('[data-limit="seats-hidden"]')).toContainText('Seat estimates are not shown for STV elections until transfers are modelled.', { timeout: 60000 });
+      await expect(page.locator('#sw-seats')).toHaveCount(0);
+      await expect(page.locator('#sw-chart')).toHaveCount(0);
+      await expect(page.locator('#sw-contests')).toHaveCount(0);
+      // The shares still move.
+      await expect(page.locator('[data-new="Alliance"]')).toHaveText(/\d/);
+      // D1: the Body picker lists only bodies a swing means something for.
+      const bodies = await page.locator('#sw-body option').evaluateAll((os) => os.map((o) => o.value));
+      expect(bodies).toContain('northern-ireland-assembly');
+      for (const no of ['uup-leadership', 'fianna-fail-leadership', 'ireland-president', 'limerick-mayor', 'seanad-eireann']) expect(bodies).not.toContain(no);
+      await shot(page, '08b-swing-stv');
+    });
+
+    test('notional results: an STV election shows votes and shares, no seat estimate (owner O2)', async ({ page }) => {
+      test.setTimeout(90000);
+      await page.goto('/elections/notional/?e=northern-ireland-assembly-2022-05-05');
+      await expect(page.locator('.el-estimate')).toContainText('Estimates', { timeout: 60000 });
+      await expect(page.locator('[data-limit="seats-hidden"]')).toContainText('not shown for STV elections');
+      await expect(page.locator('#el-view')).toContainText('Belfast South and Mid Down');
+      await expect(page.locator('#nt-chart')).toHaveCount(0);
+      await expect(page.locator('input[data-target]')).toHaveCount(0);
+      await expect(page.locator('#el-view')).not.toContainText('Notional seats');
+      await shot(page, '09b-notional-stv');
+    });
+
     test('notional results: every figure labelled an estimate, projection hook works', async ({ page }) => {
       test.setTimeout(90000);
       const others = thirdParty(page);
-      await page.goto('/elections/notional/?e=northern-ireland-assembly-2022-05-05');
+      await page.goto('/elections/notional/?e=house-of-commons-of-the-united-kingdom-2019-12-12');
       await expect(page.locator('.el-estimate')).toContainText('Estimates', { timeout: 60000 });
       await expect(page.locator('#el-view')).toContainText('Belfast South and Mid Down');
+      await expect(page.locator('[data-limit="seats-hidden"]')).toHaveCount(0);
       await page.fill('input[data-target="Alliance"]', '25');
       await expect(page.locator('[data-proj="Alliance"]')).toHaveText(/\d+ \(/);
       if (await online(page.request, TILES)) {
@@ -260,9 +289,10 @@ test.describe('Civgraph Elections', () => {
     test.setTimeout(180000);
     await page.goto('/elections/map/?e=northern-ireland-assembly-2022-05-05&mode=winner');
     await expect(page.locator('#mp-status')).toHaveAttribute('data-state', 'drawn', { timeout: 60000 });
-    // East Antrim 2022: DUP 2, Alliance 2. Never "Alliance most seats".
-    await expect(page.locator('#mp-legend')).toContainText('Tie: Alliance, DUP');
-    await expect(page.locator('#mp-table tr', { hasText: 'East Antrim' })).toContainText('Tie: Alliance, DUP, 2 seats each');
+    // East Antrim 2022: DUP 2, Alliance 2. Never "Alliance most seats". Parties by their merged
+    // names (the one party resolver, owner O3, 28 Nov 2026).
+    await expect(page.locator('#mp-legend')).toContainText('Tie: Alliance Party of Northern Ireland, Democratic Unionist Party');
+    await expect(page.locator('#mp-table tr', { hasText: 'East Antrim' })).toContainText('Tie: Alliance Party of Northern Ireland, Democratic Unionist Party, 2 seats each');
     for (const mode of ['margin', 'spoilt', 'topper', 'turnout']) {
       await page.selectOption('#mp-mode', mode);
       await expect(page).toHaveURL(new RegExp(`mode=${mode}`));
@@ -305,7 +335,8 @@ test.describe('Civgraph Elections', () => {
     await page.goto('/elections/map/?e=northern-ireland-assembly-2022-05-05&mode=swing&party=DUP&vs=northern-ireland-assembly-2003-11-26');
     await expect(page.locator('.cg-notice--warning')).toContainText('was fought on other boundaries');
     await expect(page.locator('#mp-status')).toHaveAttribute('data-state', 'drawn', { timeout: 60000 });
-    await expect(page.locator('#mp-legend')).toContainText("DUP's share");
+    // party=DUP, an address from before party ids, still opens the DUP under its merged name.
+    await expect(page.locator('#mp-legend')).toContainText("Democratic Unionist Party's share");
   });
 
   test('maps: fits a phone, its list scrolls in its own box', async ({ page, request }) => {
@@ -333,13 +364,13 @@ test.describe('Civgraph Elections', () => {
       test.skip(!EXTRACTS || !WASM, 'needs the pivot extracts and DuckDB');
       test.setTimeout(180000);
       await page.goto('/elections/swing/?e=northern-ireland-assembly-2022-05-05');
-      await expect(page.locator('#sw-seats table')).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('table.el-swing-parties')).toBeVisible({ timeout: 60000 });
       for (let i = 0; i < 3; i += 1) {
         await page.click('.cg-tabs__bar a[data-tab="home"]');
         await expect(page.locator('#el-view')).toHaveAttribute('data-route', 'rendered');
         expect(await rootListeners(page, 'input')).toBe(0);
         await page.click('.cg-tabs__bar a[data-tab="swing"]');
-        await expect(page.locator('#sw-seats table')).toBeVisible({ timeout: 60000 });
+        await expect(page.locator('table.el-swing-parties')).toBeVisible({ timeout: 60000 });
         expect(await rootListeners(page, 'input')).toBe(1);
       }
       // One slider move writes the URL once (a leaked listener would write it again).

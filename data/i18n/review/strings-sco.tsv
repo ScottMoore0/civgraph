@@ -631,6 +631,33 @@ app.reset_the_colour_of_name	app	Reset the colour of {name}		UNTRANSLATED - Engl
 app.description_name	app	Description: {name}		UNTRANSLATED - English shown
 app.animation_adapted_from	app	Animation adapted from		UNTRANSLATED - English shown
 app.odi_belfast_at_nicva	app	(ODI Belfast at NICVA),		UNTRANSLATED - English shown
+app.party_hold	app	{party} hold		UNTRANSLATED - English shown
+app.party_gain_from_from	app	{party} gain from {from}		UNTRANSLATED - English shown
+app.winners_not_recorded_for_missing_of_seats_seats	app	Winners not recorded for {missing} of {seats} seats		UNTRANSLATED - English shown
+app.sources_n	app	Sources ({n})		UNTRANSLATED - English shown
+app.sources_for_this_election_n	app	Sources for this election ({n})		UNTRANSLATED - English shown
+app.not_checked_against_these_figures	app	not checked against these figures		UNTRANSLATED - English shown
+app.cited_for_n_contests	app	cited for {n} contests		UNTRANSLATED - English shown
+app.stage_count	app	Stage {count}		UNTRANSLATED - English shown
+app.count_count	app	Count {count}		UNTRANSLATED - English shown
+app.elected_stage_count	app	Elected Stage {count}		UNTRANSLATED - English shown
+app.elected_count_count	app	Elected Count {count}		UNTRANSLATED - English shown
+app.excluded_stage_count_total	app	Excluded Stage {count}/{total}		UNTRANSLATED - English shown
+app.excluded_count_count_total	app	Excluded Count {count}/{total}		UNTRANSLATED - English shown
+app.exclusion_of_names	app	Exclusion of {names}		UNTRANSLATED - English shown
+app.transfer_of_name_s_surplus	app	Transfer of {name}'s surplus		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names_combined_in_the_sourc	app	Transfer of the surpluses of {names} (combined in the source)		UNTRANSLATED - English shown
+app.transfer_of_name_s_surplus_and_exclusion_of_others_combi	app	Transfer of {name}'s surplus and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+app.transfer_of_the_surpluses_of_names_and_exclusion_of_othe	app	Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+app.papers_with_no_further_usable_preference_plus_the_votes_	app	Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.		UNTRANSLATED - English shown
+app.non_transferable_papers_not_effective_papers_with_no_fur	app	Non-transferable papers not effective: papers with no further preference for a candidate still in the count.		UNTRANSLATED - English shown
+app.papers_with_no_further_usable_preference_the_value_lost_	app	Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.		UNTRANSLATED - English shown
+app.nst_elected	app	{n}st elected		UNTRANSLATED - English shown
+app.nnd_elected	app	{n}nd elected		UNTRANSLATED - English shown
+app.nrd_elected	app	{n}rd elected		UNTRANSLATED - English shown
+app.nth_elected	app	{n}th elected		UNTRANSLATED - English shown
+app.order_derived_from_the_count	app	order derived from the count		UNTRANSLATED - English shown
+app.show_values_n_per_vote	app	Show values ({n} per vote)		UNTRANSLATED - English shown
 app.election_key_parties	app	Election key: parties		UNTRANSLATED - English shown
 app.constituencies_won	app	Constituencies won		UNTRANSLATED - English shown
 app.constituencies_led	app	Constituencies led		UNTRANSLATED - English shown
@@ -648,9 +675,7 @@ app.count_n	app	Count {n}		UNTRANSLATED - English shown
 app.stage_n_of_m	app	Stage {n} of {m}		UNTRANSLATED - English shown
 app.count_n_of_m	app	Count {n} of {m}		UNTRANSLATED - English shown
 app.seat_n_of_m	app	Seat {n} of {m}		UNTRANSLATED - English shown
-app.transfer_of_name_s_surplus	app	Transfer of {name}'s surplus		UNTRANSLATED - English shown
 app.transfer_of_the_surpluses_of_names	app	Transfer of the surpluses of {names}		UNTRANSLATED - English shown
-app.exclusion_of_names	app	Exclusion of {names}		UNTRANSLATED - English shown
 app.not_recorded_whose_votes_were_transferred	app	Not recorded whose votes were transferred		UNTRANSLATED - English shown
 app.no_votes_transferred	app	No votes transferred		UNTRANSLATED - English shown
 app.name_votes_d	app	{name}: {votes} ÷ {d}		UNTRANSLATED - English shown
@@ -1187,6 +1212,146 @@ browse.sources_see_the_sources_panel	browse	Sources: see the Sources panel		UNTR
 browse.not_elected_elected_in_a_constituency	browse	Not elected (elected in a constituency)		UNTRANSLATED - English shown
 browse.filter_the_elections	browse	Filter the elections		UNTRANSLATED - English shown
 browse.filter_the_maps	browse	Filter the maps		UNTRANSLATED - English shown
+browse.also_known_as	browse	Also known as		UNTRANSLATED - English shown
+browse.identifiers	browse	Identifiers		UNTRANSLATED - English shown
+browse.references	browse	References		UNTRANSLATED - English shown
+browse.show_all	browse	Show all		UNTRANSLATED - English shown
+browse.show_all_n_statements	browse	Show all {n} statements		UNTRANSLATED - English shown
+browse.n_in_all	browse	{n} in all		UNTRANSLATED - English shown
+browse.what_links_here	browse	What links here		UNTRANSLATED - English shown
+browse.preferred	browse	preferred		UNTRANSLATED - English shown
+browse.deprecated	browse	deprecated		UNTRANSLATED - English shown
+browse.publishers	browse	Publishers		UNTRANSLATED - English shown
+browse.place	browse	Place		UNTRANSLATED - English shown
+browse.in_use	browse	In use		UNTRANSLATED - English shown
+browse.boundary_versions	browse	Boundary versions		UNTRANSLATED - English shown
+browse.representatives	browse	Representatives		UNTRANSLATED - English shown
+browse.elections_held_here	browse	Elections held here		UNTRANSLATED - English shown
+browse.same_name_in_other_bodies	browse	Same name in other bodies		UNTRANSLATED - English shown
+browse.separate_constituencies_not_merged	browse	Separate constituencies: not merged		UNTRANSLATED - English shown
+browse.voting_system	browse	Voting system		UNTRANSLATED - English shown
+browse.terms	browse	Terms		UNTRANSLATED - English shown
+browse.largest_parties	browse	Largest parties		UNTRANSLATED - English shown
+browse.full_name	browse	Full name		UNTRANSLATED - English shown
+browse.providers_registry	browse	Providers registry		UNTRANSLATED - English shown
+browse.feature_id	browse	Feature id		UNTRANSLATED - English shown
+browse.centre	browse	Centre		UNTRANSLATED - English shown
+browse.open_on_map	browse	Open on map		UNTRANSLATED - English shown
+browse.same_name_elsewhere	browse	Same name elsewhere		UNTRANSLATED - English shown
+browse.separate_places_not_merged	browse	Separate places: not merged		UNTRANSLATED - English shown
+browse.pages	browse	Pages		UNTRANSLATED - English shown
+browse.referendum_result	browse	Referendum result		UNTRANSLATED - English shown
+browse.overall_results	browse	Overall results		UNTRANSLATED - English shown
+browse.register_of_interests	browse	Register of interests		UNTRANSLATED - English shown
+browse.council_elections	browse	Council elections		UNTRANSLATED - English shown
+browse.n_source	browse	{n} source		UNTRANSLATED - English shown
+browse.n_sources	browse	{n} sources		UNTRANSLATED - English shown
+browse.n_candidacy	browse	{n} candidacy		UNTRANSLATED - English shown
+browse.n_candidacies	browse	{n} candidacies		UNTRANSLATED - English shown
+browse.n_interest	browse	{n} interest		UNTRANSLATED - English shown
+browse.n_interests	browse	{n} interests		UNTRANSLATED - English shown
+browse.n_election_with_party_results	browse	{n} election with party results		UNTRANSLATED - English shown
+browse.n_elections_with_party_results	browse	{n} elections with party results		UNTRANSLATED - English shown
+browse.elected_n	browse	elected {n}		UNTRANSLATED - English shown
+browse.electorate_n	browse	electorate {n}		UNTRANSLATED - English shown
+browse.turnout_n	browse	turnout {n}		UNTRANSLATED - English shown
+browse.quota_n	browse	quota {n}		UNTRANSLATED - English shown
+browse.elected_names	browse	Elected: {names}		UNTRANSLATED - English shown
+browse.majority_names	browse	Majority: {names}		UNTRANSLATED - English shown
+browse.from_to_of_total	browse	{from}–{to} of {total}		UNTRANSLATED - English shown
+browse.n_list	browse	{n}: {list}		UNTRANSLATED - English shown
+browse.address	browse	Address		UNTRANSLATED - English shown
+browse.also_catalogued_as	browse	Also catalogued as		UNTRANSLATED - English shown
+browse.approximation	browse	Approximation		UNTRANSLATED - English shown
+browse.archived_copy_f834ac	browse	Archived copy		UNTRANSLATED - English shown
+browse.at_its_publisher	browse	At its publisher		UNTRANSLATED - English shown
+browse.categories_declared	browse	Categories declared		UNTRANSLATED - English shown
+browse.cited_by	browse	Cited by		UNTRANSLATED - English shown
+browse.constituencies_drawn_on_this_map	browse	Constituencies drawn on this map		UNTRANSLATED - English shown
+browse.contests_in_this_constituency	browse	Contests in this constituency		UNTRANSLATED - English shown
+browse.coverage	browse	Coverage		UNTRANSLATED - English shown
+browse.dataset_page	browse	Dataset page		UNTRANSLATED - English shown
+browse.elections_contested	browse	Elections contested		UNTRANSLATED - English shown
+browse.elections_of_this_body	browse	Elections of this body		UNTRANSLATED - English shown
+browse.electoral_career	browse	Electoral career		UNTRANSLATED - English shown
+browse.electoral_system	browse	Electoral system		UNTRANSLATED - English shown
+browse.filed_under	browse	Filed under		UNTRANSLATED - English shown
+browse.from_the_catalogue_record	browse	From the catalogue record		UNTRANSLATED - English shown
+browse.internet_archive	browse	Internet Archive		UNTRANSLATED - English shown
+browse.labels_and_spellings	browse	Labels and spellings		UNTRANSLATED - English shown
+browse.links	browse	Links		UNTRANSLATED - English shown
+browse.member_type	browse	Member type		UNTRANSLATED - English shown
+browse.next_contest	browse	Next contest		UNTRANSLATED - English shown
+browse.none_returned_unopposed	browse	None: returned unopposed		UNTRANSLATED - English shown
+browse.on_ballot_papers	browse	On ballot papers		UNTRANSLATED - English shown
+browse.open_in_the_map_app	browse	Open in the map app		UNTRANSLATED - English shown
+browse.open_on_the_map	browse	Open on the map		UNTRANSLATED - English shown
+browse.part_of	browse	Part of		UNTRANSLATED - English shown
+browse.party_membership	browse	Party membership		UNTRANSLATED - English shown
+browse.previous_contest	browse	Previous contest		UNTRANSLATED - English shown
+browse.register_entry	browse	Register entry		UNTRANSLATED - English shown
+browse.registered_interests_959726	browse	Registered interests		UNTRANSLATED - English shown
+browse.related_records	browse	Related records		UNTRANSLATED - English shown
+browse.relatives	browse	Relatives		UNTRANSLATED - English shown
+browse.result_by_party	browse	Result by party		UNTRANSLATED - English shown
+browse.seats_in_the_commons	browse	Seats in the Commons		UNTRANSLATED - English shown
+browse.sources_of_the_results	browse	Sources of the results		UNTRANSLATED - English shown
+browse.this_record_may_combine_more_than_one_person	browse	This record may combine more than one person		UNTRANSLATED - English shown
+browse.this_seat_over_time	browse	This seat over time		UNTRANSLATED - English shown
+browse.years_active	browse	Years active		UNTRANSLATED - English shown
+browse.candidacies_f1dae9	browse	candidacies		UNTRANSLATED - English shown
+browse.candidacy_in_election	browse	candidacy in election		UNTRANSLATED - English shown
+browse.date_of_birth	browse	date of birth		UNTRANSLATED - English shown
+browse.date_of_death	browse	date of death		UNTRANSLATED - English shown
+browse.end_time	browse	end time		UNTRANSLATED - English shown
+browse.member_of_political_party_or_label	browse	member of political party or label		UNTRANSLATED - English shown
+browse.officeholder	browse	officeholder		UNTRANSLATED - English shown
+browse.position_held	browse	position held		UNTRANSLATED - English shown
+browse.result	browse	result		UNTRANSLATED - English shown
+browse.start_time	browse	start time		UNTRANSLATED - English shown
+browse.terms_ce620d	browse	terms		UNTRANSLATED - English shown
+browse.votes	browse	votes		UNTRANSLATED - English shown
+browse.count_n	browse	Count {n}		UNTRANSLATED - English shown
+browse.by_name	browse	By {name}		UNTRANSLATED - English shown
+browse.n_stood	browse	{n} stood		UNTRANSLATED - English shown
+browse.n_pages	browse	{n} pages		UNTRANSLATED - English shown
+browse.contests_citing_a_source	browse	Contests citing a source		UNTRANSLATED - English shown
+browse.name_formal_name	browse	{name} (formal name)		UNTRANSLATED - English shown
+browse.name_on_ballot_papers	browse	{name} (on ballot papers)		UNTRANSLATED - English shown
+browse.all_publishers	browse	All publishers		UNTRANSLATED - English shown
+browse.places_and_institutions	browse	Places and institutions		UNTRANSLATED - English shown
+browse.townlands_baronies_and_settlements	browse	Townlands, baronies and settlements		UNTRANSLATED - English shown
+browse.elected_here	browse	Elected here		UNTRANSLATED - English shown
+browse.splits_and_mergers	browse	Splits and mergers		UNTRANSLATED - English shown
+browse.results_by_election	browse	Results by election		UNTRANSLATED - English shown
+browse.notable_members	browse	Notable members		UNTRANSLATED - English shown
+browse.alignment	browse	Alignment		UNTRANSLATED - English shown
+browse.event	browse	Event		UNTRANSLATED - English shown
+browse.votes_by_term	browse	Votes by term		UNTRANSLATED - English shown
+browse.latest_votes	browse	Latest votes		UNTRANSLATED - English shown
+browse.voted	browse	Voted		UNTRANSLATED - English shown
+browse.against_party	browse	Against party		UNTRANSLATED - English shown
+browse.divisions_held_in_period	browse	Divisions held in period		UNTRANSLATED - English shown
+browse.all_votes_n	browse	All votes: {n}		UNTRANSLATED - English shown
+browse.inception	browse	inception		UNTRANSLATED - English shown
+browse.dissolved_ead0c6	browse	dissolved		UNTRANSLATED - English shown
+browse.political_ideology	browse	political ideology		UNTRANSLATED - English shown
+browse.political_alignment	browse	political alignment		UNTRANSLATED - English shown
+browse.leader_b25f59	browse	leader		UNTRANSLATED - English shown
+browse.office_e64274	browse	office		UNTRANSLATED - English shown
+browse.wikidata_qid_retrieved_date	browse	Wikidata {qid}, retrieved {date}		UNTRANSLATED - English shown
+browse.first_contest_on_record	browse	First contest on record		UNTRANSLATED - English shown
+browse.latest_contest_on_record	browse	Latest contest on record		UNTRANSLATED - English shown
+browse.split	browse	Split		UNTRANSLATED - English shown
+browse.formed_by_a_split	browse	Formed by a split		UNTRANSLATED - English shown
+browse.merged_into_another_party	browse	Merged into another party		UNTRANSLATED - English shown
+browse.re_formed	browse	Re-formed		UNTRANSLATED - English shown
+browse.began_organising_in_northern_ireland	browse	Began organising in Northern Ireland		UNTRANSLATED - English shown
+browse.election_or_party	browse	Election or party		UNTRANSLATED - English shown
+browse.papers_with_no_further_usable_preference_plus_the_votes_	browse	Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.		UNTRANSLATED - English shown
+browse.non_transferable_papers_not_effective_papers_with_no_fur	browse	Non-transferable papers not effective: papers with no further preference for a candidate still in the count.		UNTRANSLATED - English shown
+browse.papers_with_no_further_usable_preference_the_value_lost_	browse	Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.		UNTRANSLATED - English shown
+browse.the_order_of_election_is_derived_from_the_count_the_stag	browse	The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none.		UNTRANSLATED - English shown
 browse.gender	browse	Gender		UNTRANSLATED - English shown
 browse.female	browse	Female		UNTRANSLATED - English shown
 browse.male	browse	Male		UNTRANSLATED - English shown
@@ -1823,6 +1988,8 @@ elections.limits.no_majority	elections	No majority can be given without the runn
 elections.limits.votes_not_recorded	elections	not recorded		UNTRANSLATED - English shown
 elections.limits.losers_marker	elections	losing candidates not on file		UNTRANSLATED - English shown
 elections.limits.transfers	elections	Seats are shared out by quotas of first preferences: the transfers that decide many seats under this system are left out.		UNTRANSLATED - English shown
+elections.party.as_printed	elections	as printed: {label}		UNTRANSLATED - English shown
+elections.limits.seats_hidden	elections	Seat estimates are not shown for STV elections until transfers are modelled.		UNTRANSLATED - English shown
 elections.limits.gender_never_inferred	elections	The rest are shown as not recorded: gender is never inferred from a name.		UNTRANSLATED - English shown
 elections.limits.incumbency_derived	elections	Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since.		UNTRANSLATED - English shown
 elections.limits.party_as_printed	elections	Party is the label on the ballot paper as recorded.		UNTRANSLATED - English shown
@@ -1849,6 +2016,8 @@ elections.tables.projected	elections	Projected seats		UNTRANSLATED - English sho
 elections.tables.notional_seats	elections	Notional seats by party (estimate)		UNTRANSLATED - English shown
 elections.tables.notional_winners	elections	Notional seats by new constituency (estimate)		UNTRANSLATED - English shown
 elections.tables.new_constituency	elections	New constituency		UNTRANSLATED - English shown
+elections.tables.notional_largest	elections	Largest notional share by new constituency (estimate)		UNTRANSLATED - English shown
+elections.tables.largest_share	elections	Largest share		UNTRANSLATED - English shown
 elections.tables.notional	elections	Notional seats		UNTRANSLATED - English shown
 elections.tables.transfers_at	elections	Transfers at count {n}		UNTRANSLATED - English shown
 elections.tables.seats_of	elections	{name}: seats won by party		UNTRANSLATED - English shown
@@ -1861,7 +2030,7 @@ elections.checked.compared	elections	Compared on		UNTRANSLATED - English shown
 elections.methods.page_title	elections	How the figures are worked out		UNTRANSLATED - English shown
 elections.methods.page_lead	elections	Most figures in this app are read from the sources each contest cites. These are the ones Civgraph works out, and exactly how. Each such figure links here from where it is shown.		UNTRANSLATED - English shown
 elections.methods.note_change_since	elections	Change is against this body's previous general election.		UNTRANSLATED - English shown
-elections.methods.note_party_grouped	elections	Ballot labels that differ only in spelling are counted as one party.		UNTRANSLATED - English shown
+elections.methods.note_party_grouped	elections	The labels of one party are counted as that party; a label that differs from the party's name is shown beside it as printed.		UNTRANSLATED - English shown
 elections.methods.note_turnout_derived	elections	Worked out from the total poll and the electorate.		UNTRANSLATED - English shown
 elections.methods.note_valid_derived	elections	The source gives no valid poll: the candidates' votes added up stand for it.		UNTRANSLATED - English shown
 elections.methods.note_majority_derived	elections	Worked out from the candidates' votes.		UNTRANSLATED - English shown
@@ -1902,8 +2071,8 @@ elections.methods.majority_p2	elections	Under the single transferable vote a con
 elections.methods.party_labels_title	elections	Party labels		UNTRANSLATED - English shown
 elections.methods.party_labels_link	elections	How party labels are grouped		UNTRANSLATED - English shown
 elections.methods.party_labels_p1	elections	Candidates stand under the label printed on the ballot paper, and the records keep that label as printed.		UNTRANSLATED - English shown
-elections.methods.party_labels_p2	elections	An election's party table groups the labels. Labels that differ only in capital letters, accents, punctuation, '&' for 'and', or a note in brackets count as one party, shown under the first spelling met. At Dáil elections a few older spellings are read as the current name (Sinn Fein as Sinn Féin, Fianna Fail as Fianna Fáil, Labour as Irish Labour, People Before Profit as PBP), and a candidate with no label counts as Independent.		UNTRANSLATED - English shown
-elections.methods.party_labels_p3	elections	The pivot tables' Party joins the labels that belong to one party on file under its most used label; a label that belongs to no party on file stays as printed. The pivot tables' Party (ballot label), the share and change maps, the swingometer and the notional results do not group labels: each label as printed is a party of its own there, so one party can appear under several spellings. A candidacy with no label reads No party recorded.		UNTRANSLATED - English shown
+elections.methods.party_labels_p2	elections	An election's party table counts each party once. Every candidacy's label is read as a party on file: another spelling of the party, its other name or an earlier one (Official Sinn Féin, Sinn Féin The Workers' Party and the Republican Clubs, for one, are the Workers' Party), so its labels count as that party, under the party's name. Where a candidate's label differs from the party's name, it is shown beside it as printed. A label that belongs to no party on file is a party of its own, shown as printed.		UNTRANSLATED - English shown
+elections.methods.party_labels_p3	elections	The pivot tables' Party, the swingometer and the notional results count parties the same way. The pivot tables' Party (ballot label) keeps each label as printed, so one party can appear there under several spellings. A candidacy with no label reads No party recorded.		UNTRANSLATED - English shown
 elections.methods.incumbency_title	elections	Incumbency		UNTRANSLATED - English shown
 elections.methods.incumbency_link	elections	How incumbency is worked out		UNTRANSLATED - English shown
 elections.methods.incumbency_p1	elections	Incumbency is worked out, not taken from a source. A candidate counts as an incumbent when the same person, by Civgraph's person link, was elected to the same body at its previous general election or at a by-election since. Someone elected then who left the body before this election still counts.		UNTRANSLATED - English shown
@@ -1912,6 +2081,7 @@ elections.methods.seat_estimates_title	elections	Seat estimates from first prefe
 elections.methods.seat_estimates_link	elections	How seats are estimated		UNTRANSLATED - English shown
 elections.methods.seat_estimates_p1	elections	The swingometer and the notional results estimate seats from vote shares alone. A contest with one seat goes to the party with the largest share. In a contest with several seats, each party gets a seat for every whole quota of 100 ÷ (seats + 1) per cent in its share, and any seats left go to the largest remainders.		UNTRANSLATED - English shown
 elections.methods.seat_estimates_p2	elections	A party's candidates are pooled, so the estimate is of the party's seats, not of who would win them. Under the single transferable vote the real count transfers votes, which often decides the last seats. Transfers are not modelled, so these estimates can differ from the seats actually won. The notional results show the estimates as they are; the swingometer applies only their change to the seats actually won (below).		UNTRANSLATED - English shown
+elections.methods.seat_estimates_p3	elections	Seat estimates are not shown for elections counted by the single transferable vote (the Dáil, the Assembly, councils since 1973 and others) until a model that transfers votes is built and tested against the seats actually won: quotas of first preferences alone gave, for example, four seats to a party that won one. Their swingometer and notional pages show the votes and shares only. First past the post elections keep their estimates.		UNTRANSLATED - English shown
 elections.methods.swingometer_title	elections	The swingometer		UNTRANSLATED - English shown
 elections.methods.swingometer_link	elections	How the swingometer works		UNTRANSLATED - English shown
 elections.methods.swingometer_p1	elections	The swingometer starts from a base election's votes by contest and party (first preferences under the single transferable vote). Moving a party's slider adds that many points to its share in every contest: a uniform swing. A share cannot fall below zero, and each contest's shares are then scaled to add up to 100. Seats are then estimated as above.		UNTRANSLATED - English shown
@@ -2272,18 +2442,40 @@ elections.places.col_outcome	elections	Outcome		UNTRANSLATED - English shown
 elections.places.elected	elections	Elected		UNTRANSLATED - English shown
 elections.places.not_elected	elections	Not elected		UNTRANSLATED - English shown
 elections.places.returned_unopposed	elections	Returned unopposed		UNTRANSLATED - English shown
-elections.stv.count.label_first	elections	Count {count}: first preferences		UNTRANSLATED - English shown
-elections.stv.count.label_surplus	elections	Count {count}: distribution of {name}'s surplus ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_surpluses	elections	Count {count}: distribution of the surpluses of {names} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_exclusion	elections	Count {count}: exclusion of {name} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_exclusions	elections	Count {count}: exclusion of {names} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_mixed	elections	Count {count}: distribution of the surplus of {names} and exclusion of {others} ({n})		UNTRANSLATED - English shown
-elections.stv.count.label_unrecorded	elections	Count {count}: what was distributed is not recorded		UNTRANSLATED - English shown
-elections.stv.count.label_quiet	elections	Count {count}: no votes moved		UNTRANSLATED - English shown
-elections.stv.count.label_order_elected	elections	Count {count}: {names} elected		UNTRANSLATED - English shown
-elections.stv.count.label_order_excluded	elections	Count {count}: exclusion of {names}		UNTRANSLATED - English shown
-elections.stv.count.label_order_both	elections	Count {count}: exclusion of {others}; {names} elected		UNTRANSLATED - English shown
-elections.stv.count.label_order_none	elections	Count {count}: not recorded		UNTRANSLATED - English shown
+elections.stv.count_word.column	elections	Count {count}		UNTRANSLATED - English shown
+elections.stv.count_word.first	elections	Count {count} First preferences		UNTRANSLATED - English shown
+elections.stv.count_word.surplus	elections	Count {count} Transfer of {name}'s surplus		UNTRANSLATED - English shown
+elections.stv.count_word.surpluses	elections	Count {count} Transfer of the surpluses of {names} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.count_word.exclusion	elections	Count {count} Exclusion of {names}		UNTRANSLATED - English shown
+elections.stv.count_word.mixed	elections	Count {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.count_word.mixed_many	elections	Count {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.count_word.unrecorded	elections	Count {count} What was passed on is not recorded		UNTRANSLATED - English shown
+elections.stv.count_word.quiet	elections	Count {count} No votes moved		UNTRANSLATED - English shown
+elections.stv.count_word.order_elected	elections	Count {count} {names} elected		UNTRANSLATED - English shown
+elections.stv.count_word.order_excluded	elections	Count {count} {names} excluded		UNTRANSLATED - English shown
+elections.stv.count_word.order_both	elections	Count {count} {others} excluded; {names} elected		UNTRANSLATED - English shown
+elections.stv.count_word.order_none	elections	Count {count} Not recorded		UNTRANSLATED - English shown
+elections.stv.count_word.elected	elections	Elected Count {count}		UNTRANSLATED - English shown
+elections.stv.count_word.excluded	elections	Excluded Count {count}/{total}		UNTRANSLATED - English shown
+elections.stv.count_word.position	elections	Count {count} of {total}		UNTRANSLATED - English shown
+elections.stv.count_word.last	elections	This was the last count.		UNTRANSLATED - English shown
+elections.stv.stage_word.column	elections	Stage {count}		UNTRANSLATED - English shown
+elections.stv.stage_word.first	elections	Stage {count} First preferences		UNTRANSLATED - English shown
+elections.stv.stage_word.surplus	elections	Stage {count} Transfer of {name}'s surplus		UNTRANSLATED - English shown
+elections.stv.stage_word.surpluses	elections	Stage {count} Transfer of the surpluses of {names} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.stage_word.exclusion	elections	Stage {count} Exclusion of {names}		UNTRANSLATED - English shown
+elections.stv.stage_word.mixed	elections	Stage {count} Transfer of {name}'s surplus and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.stage_word.mixed_many	elections	Stage {count} Transfer of the surpluses of {names} and exclusion of {others} (combined in the source)		UNTRANSLATED - English shown
+elections.stv.stage_word.unrecorded	elections	Stage {count} What was passed on is not recorded		UNTRANSLATED - English shown
+elections.stv.stage_word.quiet	elections	Stage {count} No votes moved		UNTRANSLATED - English shown
+elections.stv.stage_word.order_elected	elections	Stage {count} {names} elected		UNTRANSLATED - English shown
+elections.stv.stage_word.order_excluded	elections	Stage {count} {names} excluded		UNTRANSLATED - English shown
+elections.stv.stage_word.order_both	elections	Stage {count} {others} excluded; {names} elected		UNTRANSLATED - English shown
+elections.stv.stage_word.order_none	elections	Stage {count} Not recorded		UNTRANSLATED - English shown
+elections.stv.stage_word.elected	elections	Elected Stage {count}		UNTRANSLATED - English shown
+elections.stv.stage_word.excluded	elections	Excluded Stage {count}/{total}		UNTRANSLATED - English shown
+elections.stv.stage_word.position	elections	Stage {count} of {total}		UNTRANSLATED - English shown
+elections.stv.stage_word.last	elections	This was the last stage.		UNTRANSLATED - English shown
 elections.stv.count.first_counted	elections	The first preferences were counted.		UNTRANSLATED - English shown
 elections.stv.count.quota_is	elections	The quota is {n} votes.		UNTRANSLATED - English shown
 elections.stv.count.reached	elections	{name} reached the quota and was elected.		UNTRANSLATED - English shown
@@ -2293,8 +2485,8 @@ elections.stv.count.declared_elected	elections	{name} was declared elected.		UNT
 elections.stv.count.elected_plain	elections	{name} was elected.		UNTRANSLATED - English shown
 elections.stv.count.surplus_one	elections	{name} had {n} votes more than the quota, and these were passed on to the next preferences marked.		UNTRANSLATED - English shown
 elections.stv.count.surplus_many	elections	The surpluses of {names}, {n} votes in all, were passed on to the next preferences marked.		UNTRANSLATED - English shown
-elections.stv.count.exclusion_one	elections	{name} was excluded, and their {n} votes were passed on to the next preferences marked.		UNTRANSLATED - English shown
-elections.stv.count.exclusion_many	elections	{names} were excluded together, and their {n} votes were passed on to the next preferences marked.		UNTRANSLATED - English shown
+elections.stv.count.exclusion_one	elections	{name}'s {n} votes were passed on to the next preferences marked.		UNTRANSLATED - English shown
+elections.stv.count.exclusion_many	elections	The {n} votes of {names}, excluded together, were passed on to the next preferences marked.		UNTRANSLATED - English shown
 elections.stv.count.pooled	elections	The source gives each candidate's gain, not whose votes it came from, so the votes passed on at this count are shown as one pool.		UNTRANSLATED - English shown
 elections.stv.count.unrecorded	elections	The source does not say whose votes were passed on at this count.		UNTRANSLATED - English shown
 elections.stv.count.unknown_mover	elections	The source does not say why {name}'s total fell by {n} at this count.		UNTRANSLATED - English shown
@@ -2303,7 +2495,6 @@ elections.stv.count.nt_recorded	elections	{n} votes could not be passed on, beca
 elections.stv.count.nt_derived	elections	{n} votes did not pass to any candidate (worked out from the totals).		UNTRANSLATED - English shown
 elections.stv.count.excluded_only	elections	{name} was excluded.		UNTRANSLATED - English shown
 elections.stv.count.quiet	elections	No votes moved at this count.		UNTRANSLATED - English shown
-elections.stv.count.last_count	elections	This was the last count.		UNTRANSLATED - English shown
 elections.stv.count.order_only	elections	The source gives the count at which each candidate was elected or excluded, but not the votes moved, so no transfers are shown.		UNTRANSLATED - English shown
 elections.stv.count.droop	elections	The quota is {n} votes: the valid poll of {total} divided by {k} (the {m} seats plus one), rounded down, plus one. This is the Droop quota.		UNTRANSLATED - English shown
 elections.stv.count.droop_differs	elections	The source gives a quota of {n} votes. The Droop formula on the valid poll here gives {k}, so the count may have used another rule or another valid poll.		UNTRANSLATED - English shown
@@ -2338,7 +2529,6 @@ elections.stv.contest.first	elections	First count		UNTRANSLATED - English shown
 elections.stv.contest.prev	elections	Previous count		UNTRANSLATED - English shown
 elections.stv.contest.next	elections	Next count		UNTRANSLATED - English shown
 elections.stv.contest.last	elections	Last count		UNTRANSLATED - English shown
-elections.stv.contest.position	elections	Count {count} of {total}		UNTRANSLATED - English shown
 elections.stv.contest.link_here	elections	Link to this count		UNTRANSLATED - English shown
 elections.stv.contest.stepper_caption	elections	Each candidate at the count shown, whether elected, excluded or still in the count: the change since the count before, the votes held, and how far they are towards the quota.		UNTRANSLATED - English shown
 elections.stv.contest.matrix	elections	Transfers between candidates		UNTRANSLATED - English shown
@@ -2386,7 +2576,7 @@ elections.swing.base	elections	The swing starts from the seats each party won at
 elections.swing.base_stv	elections	The estimate shares out each contest's seats by quotas of first preferences, without transfers.		UNTRANSLATED - English shown
 elections.swing.result_link	elections	The full result is on the election page.		UNTRANSLATED - English shown
 elections.pivot.party	elections	Party		UNTRANSLATED - English shown
-elections.limits.party_folded	elections	Party joins the different ballot labels of one party under its most used label; a label that belongs to no party on file is shown as printed.		UNTRANSLATED - English shown
+elections.limits.party_folded	elections	Party counts the labels of one party under the party's name; a label that belongs to no party on file is shown as printed.		UNTRANSLATED - English shown
 elections.a11y.loaded	elections	Loaded {title}.		UNTRANSLATED - English shown
 elections.a11y.table	elections	Table		UNTRANSLATED - English shown
 elections.a11y.diagram	elections	Diagram		UNTRANSLATED - English shown
@@ -2400,6 +2590,9 @@ elections.sources.not_checked	elections	not checked		UNTRANSLATED - English show
 elections.sources.untitled	elections	Untitled source		UNTRANSLATED - English shown
 elections.sources.archived_copy	elections	archived copy		UNTRANSLATED - English shown
 elections.sources.dead_original	elections	original link, no longer available		UNTRANSLATED - English shown
+elections.sources.lead_all_checked	elections	Each source below was compared with the figures on this page, for what it says it covers.		UNTRANSLATED - English shown
+elections.sources.lead_some_checked	elections	Sources marked checked were compared with the figures on this page, for what each says it covers. The others are named for this contest but were not compared.		UNTRANSLATED - English shown
+elections.sources.lead_none_checked	elections	These sources are named for this contest. None has yet been compared with the figures on this page.		UNTRANSLATED - English shown
 elections.referendum.referendum	elections	Referendum		UNTRANSLATED - English shown
 elections.referendum.proposal	elections	The proposal		UNTRANSLATED - English shown
 elections.referendum.electorate	elections	Electorate		UNTRANSLATED - English shown
@@ -2425,6 +2618,18 @@ elections.referendum.areas_note	elections	The result in each counting area, with
 elections.referendum.option_votes	elections	{option} votes		UNTRANSLATED - English shown
 elections.referendum.option_share	elections	{option} %		UNTRANSLATED - English shown
 elections.referendum.sources_note	elections	Each area's page lists the sources of its own figures. For the referendum as a whole:		UNTRANSLATED - English shown
+elections.stv.nt_note.ni	elections	Papers with no further usable preference, plus the votes lost by rounding fractional transfer values down to two decimal places.		UNTRANSLATED - English shown
+elections.stv.nt_note.irish	elections	Non-transferable papers not effective: papers with no further preference for a candidate still in the count.		UNTRANSLATED - English shown
+elections.stv.nt_note.seanad_panels	elections	Papers with no further usable preference. The value lost by disregarding fractions is recorded separately on the result sheet.		UNTRANSLATED - English shown
+elections.stv.order.st	elections	{n}st elected		UNTRANSLATED - English shown
+elections.stv.order.nd	elections	{n}nd elected		UNTRANSLATED - English shown
+elections.stv.order.rd	elections	{n}rd elected		UNTRANSLATED - English shown
+elections.stv.order.th	elections	{n}th elected		UNTRANSLATED - English shown
+elections.stv.order.derived	elections	The order of election is derived from the count: the stage each candidate reached the quota, then the larger total. Candidates level at one stage have none.		UNTRANSLATED - English shown
+elections.stv.order.derived_short	elections	order derived from the count		UNTRANSLATED - English shown
+elections.stv.values.show	elections	Show values ({n} per vote)		UNTRANSLATED - English shown
+elections.stv.values.votes	elections	Figures are votes: the printed values divided by {n}.		UNTRANSLATED - English shown
+elections.stv.values.values	elections	Figures are the printed values: {n} for each vote.		UNTRANSLATED - English shown
 general.january	general	January		UNTRANSLATED - English shown
 general.february	general	February		UNTRANSLATED - English shown
 general.march	general	March		UNTRANSLATED - English shown
@@ -2959,8 +3164,16 @@ patterns.copy_the_name	patterns	Copy the {name}:		UNTRANSLATED - English shown
 patterns.council_maps_n	patterns	Council maps · {n}		UNTRANSLATED - English shown
 patterns.county_name	patterns	County {name}		UNTRANSLATED - English shown
 patterns.discard_and_edit_name	patterns	Discard and edit {name}		UNTRANSLATED - English shown
-patterns.elected_count_n	patterns	Elected (count {n})		UNTRANSLATED - English shown
-patterns.excluded_count_n	patterns	Excluded (count {n})		UNTRANSLATED - English shown
+patterns.elected_stage_n	patterns	Elected Stage {n}		UNTRANSLATED - English shown
+patterns.elected_count_n	patterns	Elected Count {n}		UNTRANSLATED - English shown
+patterns.excluded_stage_n_total	patterns	Excluded Stage {n}/{total}		UNTRANSLATED - English shown
+patterns.excluded_count_n_total	patterns	Excluded Count {n}/{total}		UNTRANSLATED - English shown
+patterns.show_values_n_per_vote	patterns	Show values ({n} per vote)		UNTRANSLATED - English shown
+patterns.n_k_as_printed	patterns	{n} ({k} as printed)		UNTRANSLATED - English shown
+patterns.nst_elected	patterns	{n}st elected		UNTRANSLATED - English shown
+patterns.nnd_elected	patterns	{n}nd elected		UNTRANSLATED - English shown
+patterns.nrd_elected	patterns	{n}rd elected		UNTRANSLATED - English shown
+patterns.nth_elected	patterns	{n}th elected		UNTRANSLATED - English shown
 patterns.fade_from_name_to_name2	patterns	Fade from {name} to {name2}		UNTRANSLATED - English shown
 patterns.hide_the_extra_maps_of_name	patterns	Hide the extra maps of {name}		UNTRANSLATED - English shown
 patterns.legend_name	patterns	Legend: {name}		UNTRANSLATED - English shown

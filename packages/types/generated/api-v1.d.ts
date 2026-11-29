@@ -139,6 +139,8 @@ export interface ElectionsDetailAnswer {
       colour: string;
       share?: number | null;
       unopposedSeats?: number;
+      partyId?: string;
+      labels?: string[];
       [key: string]: unknown;
     }>;
     totals?: {

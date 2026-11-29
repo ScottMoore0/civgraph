@@ -151,6 +151,13 @@ export interface PartiesRegistry {
         slugs: Id[];
       };
     };
+    merges?: {
+      [key: string]: {
+        reason: string;
+        name?: string;
+        labels: string[];
+      };
+    };
   };
   labelInterpretations: {
     description: string;

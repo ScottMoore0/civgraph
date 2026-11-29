@@ -112,7 +112,9 @@ test('the gallery draws the map components with the views renderers, from views/
     assert.ok(s.render, s.id);
     assert.match(String(s.render()), expect[s.id], s.id);
     assert.ok(s.source.startsWith('packages/map/src/views/'), s.id);
-    assert.deepEqual(s.stylesheets, ['assets/css/main.css', 'app/src/test2.css'], s.id);
+    // The trends chart and the Transfers view add their lazy sheets (packages/map/src/lazy-stylesheet.mjs).
+    const lazy = { 'map-trends': ['app/src/election-trends.css'], 'map-transfers': ['app/src/stv-transfers.css'] }[s.id] || [];
+    assert.deepEqual(s.stylesheets, ['assets/css/main.css', 'app/src/test2.css', ...lazy], s.id);
   }
   // Every frame style is rules for the frame's own #specimen, nothing global.
   for (const s of map.filter((x) => x.frameStyle)) {

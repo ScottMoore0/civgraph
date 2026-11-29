@@ -20,10 +20,12 @@ const open = () => new DatabaseSync(DB, { readOnly: true });
 // count by a handful do not fail it; growth never does). graph_statements holds the
 // statements-by-subject view the record pages read, not every statement of the graph.
 // party_cards: 612 since main's batch 4c folded 97 occupation and misspelt labels into their
-// parties (709 -> 612 Browse entries); office_cards: the facts model's 164 office pages.
+// parties (709 -> 612 Browse entries), 583 since the one party resolver's merges (Elections review
+// of 28 Nov 2026: 41 labels such as "Labour Party (Ireland)" and "Ir Lab" listed under their party,
+// their old addresses kept as previousSlugs); office_cards: the facts model's 164 office pages.
 const FLOORS = {
   r_elections: 1829, contests: 13360, candidacies: 67397, r_counts: 269457, person_cards: 31473,
-  sources: 38800, register_entries: 5064, party_cards: 612, office_cards: 164, graph_entities: 272863, graph_statements: 900000,
+  sources: 38800, register_entries: 5064, party_cards: 583, office_cards: 164, graph_entities: 272863, graph_statements: 900000,
 };
 
 test('row counts are at least the 2026-11-06 figures', { skip: !built && 'no records build' }, () => {

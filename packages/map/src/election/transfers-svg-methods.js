@@ -8,6 +8,8 @@
  * installed on its prototype by installMethods: `this` is the manager.
  */
 
+import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
+
 /** @typedef {import('./election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('./election-manager').BundleResult} BundleResult */
 /** @typedef {HTMLElement & { __stvTransfers?: import('../stv-transfers.mjs').TransfersController }} TransfersMount */
@@ -29,7 +31,8 @@ export class TransfersSvgMethods {
       if (status) status.textContent = 'The transfer animation could not be loaded. Reopen the constituency to try again.';
       return;
     }
-    const { mountStvTransfers } = await import('../stv-transfers.mjs');
+    // The view's rules are a lazy sheet (packages/map/app/stv-transfers.css), loaded with its code.
+    const [{ mountStvTransfers }] = await Promise.all([import('../stv-transfers.mjs'), loadLazyStylesheet('stv-transfers')]);
     // The pane was redrawn while the code loaded: this run is stale.
     if (!ready.isConnected) return;
     /** @type {TransfersMount | null} */

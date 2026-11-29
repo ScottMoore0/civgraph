@@ -38,6 +38,7 @@ const SERVED = [
   'pkg/core/src/link-health.mjs',
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
+  'pkg/core/src/stv-stages.mjs',
   'pkg/core/src/unopposed.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
@@ -64,6 +65,8 @@ const SERVED = [
   'pkg/ui/search-app/url-state.js',
   'pkg/ui/src/page-types.mjs',
   'pkg/ui/src/templates/components/index.js',
+  'pkg/ui/src/templates/components/parts.js',
+  'pkg/ui/src/templates/components/record.js',
   'pkg/ui/src/templates/proni/record-view.js',
 ];
 

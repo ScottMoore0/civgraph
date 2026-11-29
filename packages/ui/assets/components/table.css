@@ -97,3 +97,63 @@
 .cg-elected-mark {
   color: var(--positive);
 }
+
+/* Cards (dataTable cards: true): below 600 px each row is a card, each cell labelled by its
+   column from data-label, so a record table never scrolls sideways. */
+@media (max-width: 37.5rem) {
+  .cg-table--cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .cg-table--cards,
+  .cg-table--cards caption,
+  .cg-table--cards tbody,
+  .cg-table--cards tr {
+    display: block;
+  }
+
+  .cg-table--cards tbody tr {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--table-rule);
+  }
+
+  .cg-table--cards tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .cg-table--cards tbody th,
+  .cg-table--cards td {
+    display: grid;
+    grid-template-columns: minmax(6rem, 40%) minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    border-bottom: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .cg-table--cards [data-label]::before {
+    content: attr(data-label);
+    font-weight: var(--weight-semibold);
+    color: var(--text-muted);
+  }
+
+  .cg-table--cards .cg-num {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .cg-table--cards td:empty {
+    display: none;
+  }
+
+  .cg-table--cards.cg-table--sticky-first th:first-child,
+  .cg-table--cards.cg-table--sticky-first td:first-child {
+    position: static;
+  }
+}

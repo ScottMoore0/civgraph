@@ -122,7 +122,9 @@ export const RUNTIME_VARS = /* @__PURE__ */ Object.freeze({
   CIVGRAPH_DEV_AUTH_EMAIL: { secret: true, purpose: 'local auth bypass identity; must stay unset in production' },
   CIVGRAPH_TEST_TRUST_EMAIL_HEADER: { secret: true, purpose: 'tests only; must stay unset in production' },
   CIVGRAPH_VERBOSE_ERRORS: { flag: true, purpose: 'return error detail to the caller (local debugging only)' },
-  CIVGRAPH_SSR_RECORDS: { flag: true, purpose: 'record types rendered on the server (comma list)' },
+  // Unset means `default`: every record page is server-rendered (Browse review phase 2, 28 Nov 2026);
+  // 'none' (or any list without the type) serves the Browse shell with the record's head instead.
+  CIVGRAPH_SSR_RECORDS: { flag: true, default: 'all', purpose: "record types rendered on the server (comma list, 'all' or 'none'; unset = all)" },
   CIVGRAPH_SSR_PREVIEW: { flag: true, purpose: 'allow ?ssr=1 previews of server-rendered record pages' },
 });
 

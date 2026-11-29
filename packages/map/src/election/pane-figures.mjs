@@ -1,0 +1,140 @@
+/**
+ * The figures the map's election results pane prints, decided once and pure (review of
+ * 28 Nov 2026, A10 to A13): a share is a share only of a known, positive whole; a total no
+ * source records is unknown, not 0; party control is a gain or a hold only when both winners
+ * are known; and seats whose winners the data does not name are stated as a shortfall, never
+ * handed to the best-placed losers.
+ *
+ * Unknown is `null` here; the pane prints it as a dash with a "not recorded" title.
+ */
+
+/**
+ * A finite, positive number, else null: a total of 0 from sums over missing fields is unknown.
+ * @param {unknown} value
+ * @returns {number | null}
+ */
+export function knownTotal(value) {
+  if (value === null || value === undefined || value === '') return null;
+  const n = Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/**
+ * value as a percentage of whole, or null when either is unknown (never 0 or 100 for unknown).
+ * @param {unknown} value
+ * @param {unknown} whole
+ * @returns {number | null}
+ */
+export function shareOf(value, whole) {
+  const w = knownTotal(whole);
+  if (w === null || value === null || value === undefined || value === '') return null;
+  const v = Number(value);
+  return Number.isFinite(v) ? (v / w) * 100 : null;
+}
+
+/**
+ * The turnout figures of an overall or constituency table, each null when not recorded.
+ * "No vote" needs both the electorate and the poll; the electorate is 100% of itself only when
+ * it is known.
+ * @param {{ electorate?: unknown, totalPoll?: unknown, validPoll?: unknown, spoiled?: unknown }} totals
+ */
+export function turnoutFigures({ electorate, totalPoll, validPoll, spoiled }) {
+  const e = knownTotal(electorate);
+  const poll = knownTotal(totalPoll);
+  const valid = knownTotal(validPoll);
+  const spoilt = spoiled === null || spoiled === undefined || spoiled === '' || !Number.isFinite(Number(spoiled)) ? null : Number(spoiled);
+  const didNotVote = e !== null && poll !== null ? Math.max(0, e - poll) : null;
+  return {
+    electorate: e,
+    totalPoll: poll,
+    validPoll: valid,
+    spoiled: spoilt,
+    didNotVote,
+    turnoutPct: shareOf(poll, e),
+    validPct: shareOf(valid, e),
+    spoiledPct: spoilt === null ? null : shareOf(spoilt, e),
+    didNotVotePct: shareOf(didNotVote, e),
+    electoratePct: e === null ? null : 100
+  };
+}
+
+/**
+ * The change from previous to current, or null when either side is unknown.
+ * @param {number | null | undefined} current
+ * @param {number | null | undefined} previous
+ * @returns {number | null}
+ */
+export function knownChange(current, previous) {
+  if (current === null || current === undefined || previous === null || previous === undefined) return null;
+  if (!Number.isFinite(current) || !Number.isFinite(previous)) return null;
+  return current - previous;
+}
+
+/**
+ * The party-control line under a constituency's party table: a hold or a gain, only when the
+ * winning party of both this and the previous result is known.
+ * @param {{ key?: string, party?: string } | null | undefined} current  the party with most seats now
+ * @param {{ key?: string, party?: string } | null | undefined} previous the same for the previous result
+ * @returns {{ kind: 'hold', party: string } | { kind: 'gain', party: string, from: string } | null}
+ */
+export function partyControlChange(current, previous) {
+  const now = String(current?.party ?? '').trim();
+  const before = String(previous?.party ?? '').trim();
+  if (!now || !before) return null;
+  const nowKey = String(current?.key ?? '').trim() || now;
+  const beforeKey = String(previous?.key ?? '').trim() || before;
+  return nowKey === beforeKey ? { kind: 'hold', party: now } : { kind: 'gain', party: now, from: before };
+}
+
+/**
+ * The party with the most seats in a contest's party rows, or null when none won a seat or two
+ * parties share the most.
+ * @template {{ seats?: number | null }} R
+ * @param {readonly R[] | null | undefined} rows
+ * @returns {R | null}
+ */
+export function seatLeader(rows) {
+  const seats = (/** @type {R | undefined} */ row) => Number(row?.seats) || 0;
+  const ranked = [...(rows || [])].filter((row) => seats(row) > 0).sort((a, b) => seats(b) - seats(a));
+  if (!ranked.length || (ranked.length > 1 && seats(ranked[1]) === seats(ranked[0]))) return null;
+  return ranked[0] ?? null;
+}
+
+/**
+ * Seats whose winners the data does not name: the contest's seats less the candidates marked
+ * elected (0 when the seat count is unknown or met).
+ * @param {unknown} seatsTotal
+ * @param {number} electedCount
+ * @returns {{ seats: number, named: number, missing: number }}
+ */
+export function seatShortfall(seatsTotal, electedCount) {
+  const seats = knownTotal(seatsTotal);
+  const named = Math.max(0, Number(electedCount) || 0);
+  if (seats === null) return { seats: named, named, missing: 0 };
+  return { seats, named, missing: Math.max(0, seats - named) };
+}
+
+/**
+ * The key a candidate's party is grouped by in a table: the canonical party id the records give
+ * each candidacy (partyId), else the label as the source gives it.
+ * @param {{ partyId?: unknown, party?: unknown }} candidate
+ * @returns {string}
+ */
+export function candidatePartyKey(candidate) {
+  const id = String(candidate?.partyId ?? '').trim();
+  return id || String(candidate?.party ?? '').trim();
+}
+
+/**
+ * The party a candidate is shown under, and the label as printed when that differs from it
+ * (owner, O3: the merged party, with the ballot's label beside it where it differs).
+ * @param {{ partyName?: unknown, party?: unknown, partyAsPrinted?: unknown }} candidate
+ * @returns {{ name: string, asPrinted: string | null }}
+ */
+export function candidatePartyDisplay(candidate) {
+  const label = String(candidate?.party ?? '').trim();
+  const name = String(candidate?.partyName ?? '').trim() || label;
+  const printed = String(candidate?.partyAsPrinted ?? '').trim() || label;
+  const fold = (/** @type {string} */ s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return { name, asPrinted: printed && fold(printed) !== fold(name) ? printed : null };
+}

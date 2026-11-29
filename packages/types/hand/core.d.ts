@@ -47,11 +47,30 @@ export interface Candidacy {
   personId?: string | null;
   name?: string;
   nameAsPrinted?: string | null;
+  /**
+   * The cleaned name to show where it differs from `name` (the name the person ids are keyed
+   * on): the pre-1973 NI councils' printed names read by packages/core/src/printed-names.mjs.
+   */
+  displayName?: string;
+  /** Each change the cleaning made: the rule's id, what it read and what it wrote. */
+  nameChanges?: Array<{ rule: string; from: string; to: string }>;
+  /** The contests that supplied a filled forename. */
+  nameFillEvidence?: Array<{ sourceFile: string; name: string; year: number; ward: string }>;
   partyAsPrinted?: string | null;
   /** The party label as the source prints it. */
   party?: string | null;
   partyLabelRule?: number | null;
+  /** The party the label is counted under (packages/registries/src/party-resolver.mjs): its Browse slug. */
   partyId?: string | null;
+  /** That party's name, which tables show; `party` stays the label as the source prints it. */
+  partyName?: string | null;
+  /**
+   * The cleaned name's title, first, middle, last and suffix, and its honours where a source
+   * printed some (packages/core/src/person-name-parts.mjs NameParts). A part that cannot be told
+   * is left out. The pre-1973 NI councils' candidacies take them from their cleaned name
+   * (packages/core/src/printed-names.mjs); every other candidacy from personNameParts().
+   */
+  nameParts?: { title?: string, first?: string, middle?: string, last?: string, suffix?: string, honours?: string };
   ballotDescription?: string | null;
   firstPrefs?: number | null;
   finalVotes?: number | null;

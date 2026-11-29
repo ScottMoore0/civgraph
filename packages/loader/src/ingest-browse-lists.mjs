@@ -9,6 +9,9 @@
  *   browse_list_rows     the Elections and Maps lists, a row an entry, with the columns their
  *                        filters, facets and sorts read (/_api/lists)
  *
+ * The search index also holds the types of browse_entities (constituencies, bodies, publishers,
+ * places; ingest-browse-entities.mjs, which runs first), from their cards.
+ *
  * Nothing here is written for a reader: the labels are the records' own, and `detail` joins
  * facts (body, parties, institution, category), never a sentence (the owner's rule).
  *
@@ -50,6 +53,21 @@ const names = (v) => (Array.isArray(v) ? v.map((x) => (x && typeof x === 'object
 const scaled = (n) => Math.round(Math.log2(1 + Math.max(0, n)) * 10);
 /** @param {unknown[]} parts */
 const facts = (parts) => parts.map((p) => String(p ?? '').trim()).filter(Boolean).join(' · ');
+
+/**
+ * The search document of each browse_entities type, from its card: other names it is found by,
+ * its line of facts, and how prominent the type is (a body before its constituencies, a
+ * constituency before a publisher, a place last: there are thousands of same-named places).
+ * A place is found by its own name only: its feature index's other names can be the areas it
+ * lies in (a county, a barony).
+ * @type {Record<string, { boost: number, aliases: (item: Card) => unknown[], detail: (item: Card) => unknown[] }>}
+ */
+const ENTITY_SEARCH = {
+  bodies: { boost: 80, aliases: (item) => [item['officialName']], detail: (item) => [item['jurisdiction']] },
+  constituencies: { boost: 45, aliases: (item) => (Array.isArray(item['names']) ? item['names'] : []), detail: (item) => [item['body']] },
+  publishers: { boost: 35, aliases: (item) => [item['short'], ...(Array.isArray(item['aliases']) ? item['aliases'] : [])], detail: (item) => [item['short'] !== item['title'] ? item['short'] : '', item['jurisdiction']] },
+  places: { boost: 10, aliases: () => [], detail: (item) => [item['kind']] },
+};
 
 /** An election list entry's kind, as browse.js electionKind reads it. @param {Card} item @param {Set<string>} kinds */
 function electionKind(item, kinds) {
@@ -214,6 +232,20 @@ export function ingestBrowseLists(db, { root = REPO_ROOT } = {}) {
       docs.push({
         type: 'register-interests', slug: row.slug, label: String(item['title'] || row.slug), aliases: [item['memberName']],
         detail: facts([item['constituency']]), yearFrom: year(item['date']), yearTo: year(item['date']), boost: 1,
+      });
+    }
+
+    // ---- the entity types (ingest-browse-entities.mjs), where the database has them
+    const hasEntities = db.prepare("SELECT 1 AS one FROM sqlite_master WHERE type = 'table' AND name = 'browse_entities'").get();
+    const entityRows = /** @type {{ type: string, slug: string, title: string, year_from: number | null, year_to: number | null, card: string }[]} */ (
+      hasEntities ? db.prepare('SELECT type, slug, title, year_from, year_to, card FROM browse_entities ORDER BY type, ord, slug').all() : []);
+    for (const row of entityRows) {
+      const item = parse(row.card) || {};
+      const shape = ENTITY_SEARCH[row.type];
+      if (!shape) continue;
+      docs.push({
+        type: row.type, slug: row.slug, label: row.title, aliases: shape.aliases(item), detail: facts(shape.detail(item)),
+        yearFrom: row.year_from, yearTo: row.year_to, boost: shape.boost,
       });
     }
 

@@ -60,6 +60,7 @@
         "properties": {
           "secret": { "const": true },
           "flag": { "const": true },
+          "default": { "type": "string", "description": "a flag's value when the deployment does not set it" },
           "purpose": { "$ref": "#/$defs/purpose" }
         },
         "oneOf": [

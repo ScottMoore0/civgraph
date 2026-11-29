@@ -764,6 +764,34 @@ export interface BrowseListRowsRow {
   row_hash_n: number;
 }
 
+/** Table `browse_entities` (group browse-entities; primary key type, slug; ordered by type, ord). */
+export interface BrowseEntitiesRow {
+  type: string;
+  slug: string;
+  title: string;
+  ord: number;
+  year_from: number | null;
+  year_to: number | null;
+  card: string;
+  detail: string;
+  row_hash: string;
+  row_hash_n: number;
+}
+
+/** Table `browse_links` (group browse-entities; primary key target_type, target_slug, ord; ordered by target_type, target_slug, ord). */
+export interface BrowseLinksRow {
+  target_type: string;
+  target_slug: string;
+  ord: number;
+  from_type: string;
+  from_slug: string;
+  from_label: string;
+  relation: string;
+  year: number | null;
+  row_hash: string;
+  row_hash_n: number;
+}
+
 export interface Tables {
   dataset: DatasetRow;
   documents: DocumentsRow;
@@ -825,6 +853,8 @@ export interface Tables {
   browse_search: BrowseSearchRow;
   browse_search_terms: BrowseSearchTermsRow;
   browse_list_rows: BrowseListRowsRow;
+  browse_entities: BrowseEntitiesRow;
+  browse_links: BrowseLinksRow;
 }
 
 export type TableName = keyof Tables;

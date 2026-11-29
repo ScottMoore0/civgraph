@@ -126,10 +126,11 @@ def _api_file(path, query):
 
 
 _LOCAL_API = os.path.join(REPO, 'packages', 'loader', 'src', 'local-api.mjs')
-_RECORDS_DB = os.path.join(REPO, 'tmp', 'records', 'civgraph-records.sqlite')
+_RECORDS_DB = _RECORDS['RECORDS_DB']
 # The same routes as RECORD_API_ROUTES in packages/loader/src/local-api.mjs.
 _API_ROUTE = re.compile(r'^/_api/(elections|find|graph|lists|parties|persons|register-interests|sources|stats|votes)/?$')
 _api_port = None
+_RECORD_PAGE = re.compile(r'^/browse/([^/]+)/')
 
 
 def start_records_api():
@@ -168,17 +169,30 @@ class Handler(SimpleHTTPRequestHandler):
 
     def _records_api(self, head):
         path = self.path.split('?', 1)[0]
-        if not _API_ROUTE.match(path):
+        # A record's page and an entity type's list are answered by their Function too (the local
+        # API runs functions/browse/<type>/), so they are server-rendered here as in production.
+        page = _RECORD_PAGE.match(unquote(path))
+        if page and os.path.isdir(os.path.join(REPO, 'site', 'browse', page.group(1))):
+            page = None
+        if not _API_ROUTE.match(path) and not page:
             return False
         if not _api_port:
+            if page:
+                return False
             self.send_error(404)
             return True
         headers = {h: self.headers[h] for h in ('Accept', 'If-None-Match') if self.headers.get(h)}
+        # The page's own host, so a record page's redirect (a retired slug's 301) stays on this server.
+        if self.headers.get('Host'):
+            headers['X-Forwarded-Host'] = self.headers['Host']
         conn = http.client.HTTPConnection('127.0.0.1', _api_port, timeout=60)
         try:
             conn.request('GET', self.path, headers=headers)
             upstream = conn.getresponse()
             body = upstream.read()
+            # Not a page type the local API knows (its plain 404): the static shell, as before.
+            if page and upstream.status == 404 and (upstream.getheader('Content-Type') or '').startswith('text/plain'):
+                return False
             self.send_response(upstream.status)
             for name, value in upstream.getheaders():
                 if name.lower() not in ('content-length', 'connection', 'transfer-encoding', 'date', 'keep-alive'):
