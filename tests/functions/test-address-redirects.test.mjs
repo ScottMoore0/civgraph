@@ -19,7 +19,7 @@ import { createDatabase, TableWriter, transaction } from '@civgraph/loader/db.mj
 import { layerAliasRows, MAP_SOURCES } from '@civgraph/loader/ingest-maps.mjs';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { renameLayerId, renameNumberedFeatureId } from '@civgraph/core/layer-renames.mjs';
-import { resolveLegacyLayerId } from '../../packages/map/src/app/url-compat.mjs';
+import { resolveLegacyLayerId } from '@civgraph/map/src/app/url-compat.mjs';
 import { toD1 } from '@civgraph/storage/store.js';
 import { openSqlite } from '@civgraph/storage/node';
 import { browsePageHandler } from '../../functions/_browse-page.js';
