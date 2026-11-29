@@ -71,6 +71,7 @@ import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
 import { notAPartyLabels } from '@civgraph/core/party-names.mjs';
 import { ELECTION_SOURCE_PREFIX, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
+import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { SITE, binding } from '@civgraph/config';
 import { asStore } from '@civgraph/storage/d1.js';
 import { CARDS } from '@civgraph/api/queries/cards.js';
@@ -691,6 +692,10 @@ export function browsePageHandler(type) {
     const slug = decodePath(url.pathname.slice(prefix.length)).replace(/\/+$/, '').trim();
     if (!slug && isEntityType(type)) return entityListResponse(context, url, type);
     if (!slug) return Response.redirect(`${url.origin}/browse/#/${type}`, 302);
+    // A retired entity slug (packages/core/src/entity-slug-aliases.js) answers 301 to the page it
+    // became: /browse/publishers/opendatani is /browse/publishers/open-data-ni.
+    const renamed = isEntityType(type) ? resolveEntitySlugAlias(type, slug) : slug;
+    if (renamed !== slug) return Response.redirect(`${url.origin}/browse/${type}/${encodeURIComponent(renamed)}${url.search}`, 301);
 
     const { ssr, preview } = ssrMode(context.env, type, url);
     /** @type {RecordHead | null | undefined} */
