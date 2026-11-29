@@ -101,7 +101,7 @@ test('phone: the compact rows fit 375px, and no text is smaller than 11px', asyn
 });
 
 test('reduced motion: nothing plays by itself and stepping draws without animating', async ({ browser }) => {
-  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1024, height: 900 }, storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:5050', localStorage: [{ name: 'civgraph.electionsApi', value: '0' }, { name: 'civgraph.basemap', value: 'osm-tiles' }] }] } });
+  const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1024, height: 900 }, storageState: { cookies: [], origins: [{ origin: new URL(test.info().project.use.baseURL || 'http://127.0.0.1:5050').origin, localStorage: [{ name: 'civgraph.electionsApi', value: '0' }, { name: 'civgraph.basemap', value: 'osm-tiles' }] }] } });
   const page = await context.newPage();
   await page.route(/tile\.openstreetmap|openfreemap|basemaps\.cartocdn|tile\.openstreetmap\.de/, (route) => route.fulfill({ status: 204, body: '' }));
   await openTransfers(page, TIPP_NORTH);
@@ -113,8 +113,14 @@ test('reduced motion: nothing plays by itself and stepping draws without animati
   await page.click('.stv-transfers [data-act="next"]');
   s = await state(page);
   expect(s.heading).toBe('Count 3 Exclusion of Justin Phelan, Liam Minehan');
-  const animations = await page.evaluate(() => document.querySelector('.stv-transfers')?.getAnimations({ subtree: true }).length);
-  expect(animations).toBe(0);
+  // Nothing moves for a visible time. The reduced-motion rule (packages/ui/assets/base.css) cuts
+  // every transition to 0.01ms rather than removing it, so pressing Next leaves two CSSTransitions
+  // of that length on the button (background-color, scrollbar-color) for a frame, which a busy
+  // machine counted once: not motion.
+  const animations = await page.evaluate(() => (document.querySelector('.stv-transfers')?.getAnimations({ subtree: true }) ?? [])
+    .filter((a) => !(Number(a.effect?.getComputedTiming().activeDuration) <= 1))
+    .map((a) => `${a.constructor.name} ${a.transitionProperty || a.animationName || ''} ${a.effect?.getComputedTiming().activeDuration}ms on ${a.effect?.target?.getAttribute?.('class') || a.effect?.target?.tagName}`));
+  expect(animations).toEqual([]);
   await context.close();
 });
 

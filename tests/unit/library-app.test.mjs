@@ -184,4 +184,21 @@ test('the palette: Civgraph\'s own tokens, and text passes WCAG AA on the surfac
     ['--qs-held', '--qs-panel'], ['--qs-on-band', '--qs-band'], ['--qs-band-muted', '--qs-band'], ['--qs-on-button', '--qs-button'], ['--qs-chip-ink', '--qs-chip']];
   for (const [ink, bg] of text) assert.ok(ratio(ink, bg) >= 4.5, `${ink} on ${bg}: ${ratio(ink, bg).toFixed(2)}:1`);
   for (const [line, bg] of [['--qs-input', '--qs-panel'], ['--qs-rule', '--qs-page']]) assert.ok(ratio(line, bg) >= 3, `${line} on ${bg}`);
+
+  // The dark theme (the gallery draws the components in it): a role the app's dark block sets,
+  // else its light one; a token's value in tokens.css's explicit dark block, else its only one.
+  const block = (/** @type {string} */ source) => {
+    const m = /:root\[data-theme="dark"\]\s*\{([^}]*)\}/.exec(source);
+    assert.ok(m, 'a dark block');
+    return /** @type {string} */ (m[1]);
+  };
+  const [darkCss, darkTokens] = [block(css), block(tokens)];
+  const darkRole = (/** @type {string} */ name) => new RegExp(`${name}:\\s*var\\((--[a-z0-9-]+)\\)`).exec(darkCss)?.[1] ?? role(name);
+  const darkHex = (/** @type {string} */ token) => new RegExp(`${token}:\\s*#([0-9a-f]{6});`).exec(darkTokens)?.[1] ?? hex(token);
+  const darkRatio = (/** @type {string} */ a, /** @type {string} */ b) => {
+    const [x, y] = [lum(darkHex(darkRole(a))), lum(darkHex(darkRole(b)))];
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  for (const [ink, bg] of text) assert.ok(darkRatio(ink, bg) >= 4.5, `dark: ${ink} on ${bg}: ${darkRatio(ink, bg).toFixed(2)}:1`);
+  for (const [line, bg] of [['--qs-input', '--qs-panel'], ['--qs-rule', '--qs-page']]) assert.ok(darkRatio(line, bg) >= 3, `dark: ${line} on ${bg}`);
 });

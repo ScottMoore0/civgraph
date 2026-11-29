@@ -45,6 +45,20 @@ const pageHeight = (page) => page.evaluate(() => {
   return Math.round(Math.max(...[...view.children].map((child) => child.getBoundingClientRect().bottom)) - top);
 });
 
+/**
+ * What a portrait adds to that height (w28-portraits, owner-approved 28 Nov 2026, landed after
+ * the measurements below): its frame and credit line reach below the heading's own lines (name,
+ * party and years, life dates), and the figures run under the credit (person-portraits.spec.cjs
+ * holds that layout). 0 without a portrait. The height ceilings are the redesign's, held without it.
+ */
+const portraitAdds = (page) => page.evaluate(() => {
+  const card = document.querySelector('#catalogueDetailView .catalogue-detail__card--portrait');
+  if (!card) return 0;
+  const bottom = (selector) => Math.max(0, ...[...card.querySelectorAll(selector)].map((el) => el.getBoundingClientRect().bottom));
+  return Math.max(0, Math.round(bottom('.catalogue-detail__portrait .cg-portrait__frame, .catalogue-detail__portrait .cg-portrait__credit')
+    - bottom('#catalogueDetailHeading, .catalogue-detail__date, .catalogue-detail__life')));
+});
+
 test.describe('person page, desktop', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
 
@@ -114,8 +128,8 @@ test.describe('person page, desktop', () => {
     await expect(lifeSource).toHaveText(/^Date of birth: /);
     await expect(lifeSource).not.toContainText('death');
 
-    // About half the height: 1,055px before.
-    expect(await pageHeight(page)).toBeLessThan(720);
+    // About half the height: 1,055px before (the portrait's own height apart).
+    expect(await pageHeight(page) - await portraitAdds(page)).toBeLessThan(720);
   });
 
   test('the history fits the pane without scrolling sideways, several parties and all', async ({ page }) => {
@@ -172,8 +186,8 @@ test.describe('person page, desktop', () => {
     test.setTimeout(120000);
     const history = await openPerson(page, 'gerry-adams-27771');
     expect(await history.locator('tbody tr').count()).toBe(15);
-    // 2,328px before.
-    expect(await pageHeight(page)).toBeLessThan(1000);
+    // 2,328px before (the portrait's own height apart).
+    expect(await pageHeight(page) - await portraitAdds(page)).toBeLessThan(1000);
     await history.locator('thead th[data-col="firstPref"]').click();
     await page.locator('.election-filter-menu [data-action="sort-desc"]').click();
     const shown = (await history.locator('tbody td[data-col="firstPref"]').allTextContents())
@@ -229,9 +243,15 @@ for (const theme of ['light', 'dark']) {
       // The party, with its colour, and the votes and share are on the card.
       for (const col of ['party', 'firstPref', 'firstPrefPct']) expect(await first.locator(`td[data-col="${col}"]`).evaluate((el) => el.getBoundingClientRect().width > 2), col).toBe(true);
       expect(await first.locator('td[data-col="party"]').evaluate((el) => getComputedStyle(el, '::before').backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
-      // The header cells, a line above the cards, open the menus.
+      // The header cells, a line above the cards, open the menus. With the header cell mid-screen
+      // the menu fits on neither side of it: it stays in view and never under the site header
+      // (its first rows had opened under the header).
+      await history.locator('thead th[data-col="date"]').evaluate((el) => el.scrollIntoView({ block: 'center' }));
       await history.locator('thead th[data-col="date"]').click();
       await expect(page.locator('.election-filter-menu [data-action="sort-desc"]')).toBeVisible();
+      const [menuBox, siteHeaderBox] = await Promise.all([page.locator('.election-filter-menu').boundingBox(), page.locator('header.app-header').boundingBox()]);
+      expect(menuBox && siteHeaderBox && menuBox.y >= siteHeaderBox.y + siteHeaderBox.height).toBe(true);
+      expect(menuBox && menuBox.y + menuBox.height).toBeLessThanOrEqual(812);
       await page.locator('.election-filter-menu [data-action="sort-desc"]').click();
       await expect(rows.first().locator('td[data-col="date"]')).toHaveText('26 Feb 2016');
       // 2,470px before.
