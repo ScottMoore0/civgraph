@@ -126,6 +126,7 @@ async function main() {
     /** @type {string[]} */
     const chain = [];
     let current = url;
+    let retried = false;
     for (let hop = 0; hop < 6; hop++) {
       await new Promise((resolve) => setTimeout(resolve, opts.delay));
       try {
@@ -135,13 +136,17 @@ async function main() {
         res.headers.forEach((value, name) => { headers[name] = value; });
         const location = res.headers.get('location');
         chain.push(`${res.status} ${current}`);
-        if (follow && res.status >= 300 && res.status < 400 && location) { await res.body?.cancel(); current = new URL(location, current).href; continue; }
-        const text = body ? await res.text() : (await res.body?.cancel(), '');
+        // Each body is read to the end (not cancelled), so the connection is reused cleanly.
+        const read = await res.text();
+        if (follow && res.status >= 300 && res.status < 400 && location) { current = new URL(location, current).href; continue; }
+        const text = body ? read : '';
         const answer = { url, status: res.status, location, headers, text, chain };
         log.push({ url, status: res.status, chain, headers });
         return answer;
       } catch (e) {
         const error = e instanceof Error ? String(/** @type {{ cause?: { code?: string } }} */ (e).cause?.code || e.message) : String(e);
+        // A network error is retried once, after a longer pause, before it counts.
+        if (!retried) { retried = true; hop--; await new Promise((resolve) => setTimeout(resolve, 5000)); continue; }
         log.push({ url, status: 0, chain, error });
         return { url, status: 0, location: null, headers: {}, text: '', chain, error };
       }
@@ -214,7 +219,7 @@ async function main() {
   for (const [link, from] of links) {
     if (checked++ >= opts.links) break;
     const a = await fetchOne(link, { body: false });
-    if (a.status !== 200) record('links', false, `${link} ${a.status} (on ${from})`);
+    if (a.status !== 200) record('links', false, `${link} ${a.status}${a.error ? ` ${a.error}` : ''} (on ${from})`);
   }
   record('links', true, `${Math.min(links.size, opts.links)} of ${links.size} links checked`);
 
