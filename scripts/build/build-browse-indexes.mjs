@@ -112,7 +112,8 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   partyAsPrinted?: string, Party_As_Printed?: string, ballotDescription?: string, Ballot_Description?: string,
  *   partyInferred?: boolean, Party_Inferred?: boolean, partyBasis?: string, Party_Basis?: string,
  *   dailAbbreviation?: string, partyAbbreviation?: string, Dail_Abbreviation?: string, Party_Abbreviation?: string,
- *   officialCandidateId?: string, Official_Candidate_Id?: string, officialStatus?: string, Official_Status?: string
+ *   officialCandidateId?: string, Official_Candidate_Id?: string, officialStatus?: string, Official_Status?: string,
+ *   displayName?: string, nameAsPrinted?: string, nameParts?: import('@civgraph/core/person-name-parts.mjs').NameParts
  * }} Candidate
  * @typedef {{
  *   constituency?: string, featureName?: string, matchName?: string, featureId?: string, matched?: boolean, localBody?: string, party?: string,
@@ -2326,6 +2327,10 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
         // and is MARKED instead: the record says what it is rather than implying a person.
         // See docs/review/PERSON-NAME-ARTEFACTS.md, "a modelling question, not a cleanup".
         const entryKind = artefactRule === 'candidate-list' ? 'candidate-list' : 'person';
+        // The cleaned name where the build made one (the pre-1973 NI councils' printed names,
+        // packages/core/src/printed-names.mjs) is the one shown; the slug keeps the name the
+        // person ids are keyed on, so no person's address changes.
+        const shownName = cleanText(candidate.displayName || '') || displayName;
         if (entryKind === 'candidate-list') candidateLists.add(displayName);
         const personId = cleanText(candidate.personId || candidate.person_id || candidate.personID || '') || `name:${slugify(name)}`;
         if (!byId.has(personId)) {
@@ -2334,8 +2339,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             slug: personSlug(personId, displayName),
             type: 'person',
             entryKind,
-            title: displayName,
-            name: displayName,
+            title: shownName,
+            name: shownName,
             parties: new Map(),
             constituencies: new Map(),
             genders: new Map(),
@@ -2386,6 +2391,11 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             // browse.js shows them in its "As printed" column when the reader asks for it. An
             // inferred label carries its flag and evidence in both views.
             partyAsPrinted: cleanText(candidate.partyAsPrinted || candidate.Party_As_Printed || '') || undefined,
+            // The candidacy's own cleaned name and its name as printed, where they differ from what
+            // is shown (the person page shows "as printed: ..." beside the contest).
+            // (Every candidacy has nameParts since Elections phase 0: only a cleaned one has a display name.)
+            candidateName: candidate.displayName ? shownName : undefined,
+            nameAsPrinted: cleanText(candidate.nameAsPrinted || '') || undefined,
             ballotDescription: cleanText(candidate.ballotDescription || candidate.Ballot_Description || '') || undefined,
             partyInferred: candidate.partyInferred === true || candidate.Party_Inferred === true || undefined,
             partyBasis: cleanText(candidate.partyBasis || candidate.Party_Basis || '') || undefined,

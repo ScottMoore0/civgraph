@@ -38,6 +38,8 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  * @property {string} [constituency]
  * @property {string} [party]
  * @property {string} [partyAsPrinted]
+ * @property {string} [candidateName]  the candidacy's own cleaned name (the pre-1973 NI councils)
+ * @property {string} [nameAsPrinted]  the candidacy's name as the source printed it, where it differs
  * @property {string} [status]
  * @property {boolean} [elected]
  * @property {number | null} [firstPrefs]
@@ -110,6 +112,17 @@ export function candidacyLinks(row) {
   let place = row.constituency ? slugify(row.constituency) : '';
   if (place === 'northern-ireland' && /^northern-ireland-forum/.test(row.key)) place = 'regional-list';
   return { election, contest: place ? `${election}-${place}` : '' };
+}
+
+/**
+ * A candidacy's name as printed, where it differs from the name the person's page shows; '' else.
+ * @param {Pick<PersonCandidacy, 'nameAsPrinted'> | null | undefined} row
+ * @param {string | undefined} shown  the person's name on the page
+ * @returns {string}
+ */
+export function candidacyPrintedName(row, shown) {
+  const printed = String(row?.nameAsPrinted || '').trim();
+  return printed && printed !== shown ? printed : '';
 }
 
 /**
@@ -315,13 +328,17 @@ export function personBody(record, { canonical, links } = {}) {
     const party = row.partyAsPrinted && row.partyAsPrinted !== row.party
       ? html`${row.party || ''} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
       : row.party || '';
+    // The name as printed, where it differs from the name the page shows (the pre-1973 NI
+    // councils' returns: "Wm. Jas. M'Clenahan", "Mrs. J. Glasgow").
+    const printed = candidacyPrintedName(row, name);
+    const place = seat && row.constituency ? link(seat, row.constituency) : row.constituency || '';
     return {
       className: row.elected ? 'cg-elected' : null,
       cells: [
         row.date ? dateText(row.date) : row.year || '',
         to.election ? link(to.election, row.title || row.key) : row.title || '',
         bodyNameOfKey(row.key, record.bodies),
-        seat && row.constituency ? link(seat, row.constituency) : row.constituency || '',
+        printed ? html`${place} <span class="cg-muted">(as printed: ${printed})</span>` : place,
         party,
         // Returned without a poll: "Unopposed", never 0 votes and 0% (QA H4).
         noPoll ? (noPoll === 'unopposed' ? 'Unopposed' : 'Returned automatically') : numberText(row.firstPrefs),

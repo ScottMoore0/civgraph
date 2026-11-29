@@ -21,7 +21,32 @@ const SUFFIXES = new Set(['jr', 'jnr', 'junior', 'sr', 'snr', 'senior', 'ii', 'i
 /** Words that belong to the surname that follows them. */
 const SURNAME_PREFIXES = new Set(['mac', 'mc', "o'", 'ó', 'o', 'ní', 'ni', 'nic', 'uí', 'ui', 'ua', 'mag', 'de', 'di', 'da', 'van', 'von', 'le', 'la', 'fitz', 'st', 'st.']);
 
-/** @typedef {{ title?: string, first?: string, middle?: string, last?: string, suffix?: string }} NameParts */
+/**
+ * The one shape of a candidacy's name parts. `honours` (post-nominals such as "J.P.") is given only
+ * by the pre-1973 NI councils' cleaning (printed-names.mjs), which sets them apart from the suffix.
+ * @typedef {{ title?: string, first?: string, middle?: string, last?: string, suffix?: string, honours?: string }} NameParts
+ */
+
+/** The parts in their order. */
+const PART_KEYS = /** @type {const} */ (['title', 'first', 'middle', 'last', 'suffix', 'honours']);
+
+/**
+ * Parts as another reader gives them, every part a string ('' where there is none), in the one
+ * shape: empty parts left out, nothing at all without a surname (a part that cannot be told is
+ * left out, as personNameParts leaves it).
+ * @param {Partial<Record<keyof NameParts, string>> | null | undefined} parts
+ * @returns {NameParts}
+ */
+export function compactNameParts(parts) {
+  /** @type {NameParts} */
+  const out = {};
+  if (!String(parts?.last || '').trim()) return out;
+  for (const key of PART_KEYS) {
+    const value = String(parts?.[key] || '').trim();
+    if (value) out[key] = value;
+  }
+  return out;
+}
 
 /** @param {string} word */
 const bare = (word) => word.toLowerCase().replace(/\./g, '').replace(/,$/, '');

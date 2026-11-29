@@ -66,6 +66,19 @@ function personLink(row) {
 }
 
 /**
+ * A candidate's linked name, with the name as printed beside it where that differs (the pre-1973
+ * NI councils' returns, whose cleaned name is shown: "Wm. Jas. M'Clenahan"), as the party's label
+ * as printed stands beside the party.
+ * @param {ElectionPageCandidate} c
+ */
+function candidateName(c) {
+  const printed = String(c.nameAsPrinted || '').trim();
+  return printed && printed !== c.name
+    ? html`${personLink(c)} <span class="cg-muted">(as printed: ${printed})</span>`
+    : personLink(c);
+}
+
+/**
  * A contest's `contestStatus` ('uncontested' for a ward with no poll), from its stored meta.
  * @param {ElectionPageContest} contest
  */
@@ -221,7 +234,7 @@ export function electionBody(page, { canonical, links } = {}) {
       rows: candidates.map((c) => ({
         className: elected(c.elected) ? 'cg-elected' : null,
         cells: [
-          personLink(c),
+          candidateName(c),
           partyChip(c.party || '', c.colour),
           c.partyAsPrinted && c.partyAsPrinted !== c.party ? c.partyAsPrinted : '',
           votesCell(c),
