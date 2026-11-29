@@ -63,7 +63,14 @@ export default definePlugin({
   // research scripts whose outputs stay outside the repository; run by hand with --out.
   research: ['probe-nisra-throttle.mjs', 'hist_census_1926.py', 'hist_census_ocr.py', 'hist_census_parse.py',
     'hist_census_religion.py', 'hist_census_crosswalk.py', 'hist_census_1971.py', 'hist_census_1981_towns.py',
-    'hist_census_1991_2011.py', 'hist_census_series.py', 'hist_census_stock_series.py', 'hist_census_stock_test.py'],
-  helpers: ['hist_census_lib.py', 'hist_census_paths.py'],
-  data: ['explorer/', 'hist-census-pages.json'],
+    'hist_census_1991_2011.py', 'hist_census_series.py', 'hist_census_stock_series.py', 'hist_census_stock_test.py',
+    // The townland census series 1841-1911 from the printed county volumes (private outputs, run by
+    // hand: the county drivers of the two reading passes, their reports and the hand-check sheets).
+    'townland_census_county.py', 'townland_census_pass2_county.py', 'townland_census_report.py',
+    'townland_census_pass2_report.py', 'townland_census_handcheck.py'],
+  helpers: ['hist_census_lib.py', 'hist_census_paths.py',
+    'townland_census_lib.py', 'townland_census_ocr.py', 'townland_census_parse.py', 'townland_census_pages.py',
+    'townland_census_volume.py', 'townland_census_glyphs.py', 'townland_census_grid.py', 'townland_census_digits.py',
+    'townland_census_pass2.py', 'townland_census_cross.py', 'townland_census_match.py', 'townland_census_series.py'],
+  data: ['explorer/', 'hist-census-pages.json', 'townland-census-layouts.json', 'townland-census-volumes.json'],
 });
