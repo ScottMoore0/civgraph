@@ -11,12 +11,13 @@ export interface PartyEventsDocument {
   schemaVersion: 1;
   description: string;
   events: Array<{
+    /** party:type:date, then :slug when the party has two events of one type on one date (the PUP renamed twice in 1979). */
     id: string;
     partyId: Slug;
     date: string;
     precision: "year" | "month" | "day";
     /** Exactly the event the sources record (owner, 29 Nov 2026): a party registered and later launched has both; an end that is a deregistration or a removal from a register is that, not 'dissolved'. earlier-founding: the founding of an earlier party the party counts as its own (one of the same name, or before a split and reunion). */
-    type: "founded" | "dissolved" | "renamed" | "merged-into" | "split-from" | "split" | "began-organising-in-ni" | "first-contested" | "last-contested" | "suspended" | "re-formed" | "registered" | "launched" | "convention" | "meeting" | "reunited" | "earlier-founding" | "named-in-legislation" | "deregistered-voluntarily" | "deregistered-statutorily" | "struck-off";
+    type: "founded" | "dissolved" | "renamed" | "merged-into" | "split-from" | "split" | "began-organising-in-ni" | "first-contested" | "last-contested" | "suspended" | "re-formed" | "registered" | "launched" | "convention" | "congress" | "meeting" | "reported-defunct" | "reunited" | "earlier-founding" | "named-in-legislation" | "deregistered-voluntarily" | "deregistered-statutorily" | "struck-off";
     /** The party's name at the event, when the event gives one: the name a rename took (the id stays: party README, renaming changes name, never id), the name it was founded under, the body a convention was of. A name, never an account. */
     name?: string;
     relatedParties?: {

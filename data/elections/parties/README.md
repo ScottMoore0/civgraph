@@ -122,9 +122,9 @@ appears after its dissolution is not thereby still alive. Without `status`, a nu
 
 `foundedPrecision` (`day` / `month` / `year`) exists so a party known only to a year can
 be recorded as `YYYY-01-01` with precision `year`, rather than inventing a false exact
-date. **PUP is the first to use it**: founded 1978 (as the Independent Unionist Group,
-renamed 1979; Elliott & Flackes p. 399), day unknown, stored as `1978-01-01` with precision
-`year`. The `01-01` is padding, not a claim — anything reading these
+date. **PUP was the first to use it**; it is now founded April 1977 (as the Independent
+Unionist Group, Belfast Telegraph 21 January 1980; Elliott & Flackes p. 399 give 1978), day
+unknown, stored as `1977-04-01` with precision `month`. The `01-01` is padding, not a claim — anything reading these
 dates must check `foundedPrecision` before treating one as exact.
 
 ## Current entries
@@ -137,7 +137,7 @@ dates must check `foundedPrecision` before treating one as exact.
 | SDLP | 1970-08-21 | active | — | 2,438 | 1973-05-30 | 2y 9m |
 | DUP | 1971-09-30 | active | — | 2,752 | 1973-05-30 | 1y 8m |
 | Vanguard | 1972-02-09 | dissolved | 1978-02-20 | 92 | 1973-05-30 | 1y 3m |
-| PUP | **1978** *(year only)* | unknown | — | 196 | 1981-05-20 | 3y 4m |
+| PUP | **1977-04** *(month only)* | unknown | — | 196 | 1981-05-20 | 4y 1m |
 | Vanguard (1982) | 1982-08-30 | dissolved | 1987-05-27 | 3 | 1982-10-20 | 0y 1m |
 | Ecology (NI) | 1981-05-20 | **dissolved** | 1990-02-12 | 13 | 1981-05-20 | 0y 0m |
 | Green (NI) | 1990-02-12 | active | — | 263 | 1990-05-17 | 0y 3m |
@@ -186,8 +186,8 @@ years before it dissolved; the UKUP's is 2007-03-07, eighteen months before. The
 A founding or end date shows exactly the event its source records, as a `party-events.json`
 event `type`: `launched`, `registered`, a `convention` (Sinn Féin, 28 November 1905, the
 National Council's), a founding by a split or a `reunited` merger; an end that is
-`deregistered-voluntarily`, `deregistered-statutorily` or `struck-off` the register, not
-`dissolved`. An event's optional `name` is the party's name then (PUP founded 1978 as the
+`deregistered-voluntarily`, `deregistered-statutorily`, `struck-off` the register or only
+`reported-defunct` by a date, not `dissolved`. An event's optional `name` is the party's name then (PUP founded 1978 as the
 Independent Unionist Group). A registry entity with `matchingWindowOnly: true` has founded
 and dissolved dates that only bound its candidacies (a contest year): they are kept for
 matching and never shown as a founding or dissolution.
@@ -249,7 +249,7 @@ Four checks:
    |---|---|---|---|---|---|
    | 1987-06-11 | Westminster, East Londonderry | Malcolm Samuel | `Green` | 1990-02-12 | 2y 8m |
    | 1989-06-15 | European, Northern Ireland | Malcolm Samuel | `Green` | 1990-02-12 | 8m |
-   | 1973-05-30 | Local, Ballymena Area C | Elizabeth Roulton | `PUP` | 1978 | ~5y |
+   | 1973-05-30 | Local, Ballymena Area C | Elizabeth Roulton | `PUP` | 1977-04 | ~4y |
 
    Samuel stood under the Ecology label before the Green Party was founded. (McCartney's
    1995 North Down candidacy was listed here until 29 Nov 2026: the UKUP's founding was then

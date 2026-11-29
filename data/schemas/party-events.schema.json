@@ -14,14 +14,14 @@
         "type": "object",
         "required": ["id", "partyId", "date", "precision", "type", "citations"],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z-]+:\\d{4}(-\\d{2}){0,2}$" },
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+:[a-z-]+:\\d{4}(-\\d{2}){0,2}(:[a-z0-9-]+)?$", "description": "party:type:date, then :slug when the party has two events of one type on one date (the PUP renamed twice in 1979)." },
           "partyId": { "$ref": "#/$defs/slug" },
           "date": { "type": "string", "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$" },
           "precision": { "enum": ["year", "month", "day"] },
           "type": {
             "enum": ["founded", "dissolved", "renamed", "merged-into", "split-from", "split", "began-organising-in-ni",
               "first-contested", "last-contested", "suspended", "re-formed", "registered",
-              "launched", "convention", "meeting", "reunited", "earlier-founding", "named-in-legislation",
+              "launched", "convention", "congress", "meeting", "reported-defunct", "reunited", "earlier-founding", "named-in-legislation",
               "deregistered-voluntarily", "deregistered-statutorily", "struck-off"],
             "description": "Exactly the event the sources record (owner, 29 Nov 2026): a party registered and later launched has both; an end that is a deregistration or a removal from a register is that, not 'dissolved'. earlier-founding: the founding of an earlier party the party counts as its own (one of the same name, or before a split and reunion)."
           },

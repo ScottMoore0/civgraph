@@ -295,18 +295,23 @@
       "aliases": [
         "PUP"
       ],
-      "founded": "1978-01-01",
-      "foundedPrecision": "year",
+      "founded": "1977-04-01",
+      "foundedPrecision": "month",
       "dissolved": null,
       "status": "unknown",
-      "source": "Elliott & Flackes (1999), p. 399 (research 2026-11-29; the earlier 1977, supplied 2026-07-26, had no source)",
+      "source": "Belfast Telegraph, 21 January 1980, p. 7 (BNA, checked 29 Nov 2026); Elliott & Flackes (1999), p. 399 (1978)",
       "confidence": "high",
       "provisional": false,
-      "notes": "Founded in 1978 as the Independent Unionist Group and renamed the Progressive Unionist Party in 1979 (Elliott & Flackes 1999, p. 399): one organisation, so one record, renamed, not a succession. Only the year is known, so the date is recorded as 1978-01-01 with foundedPrecision 'year'; the 01-01 is padding, not a claim about the day. No candidacy in Civgraph's data is printed as 'Independent Unionist Group' (checked 2026-11-29; Hugh Smyth stood as an Independent at the May 1977 council election, before the group). Status is 'unknown' rather than 'active': no dissolution date was supplied and none is inferred, though the party's most recent candidacy is 2023. Claims only the string 'PUP'; the ten 1938 Stormont candidacies labelled 'Progressive Unionist' are a different organisation, entity progressive-unionist-1938. One 1973 candidacy (Elizabeth Roulton, Ballymena Area C, 107 votes) falls five years before this founding and is reported as a contradiction.",
+      "notes": "Founded in April 1977 as the Independent Unionist Group (Belfast Telegraph, 21 January 1980, p. 7, 'UPUP and PUP', a retrospective), renamed the Progressive Unionist Group in 1979 (Belfast News-Letter, 4 June 1979, p. 5, still 'the small Independent Unionist Group'; 26 November 1979, p. 5, 'Progressive Unionist Group') and the Progressive Unionist Party in 1979 (Belfast Telegraph, 21 January 1980; Elliott & Flackes p. 399): one organisation, so one record. Sourced disagreement, kept here and not shown: Elliott & Flackes (1999), p. 399 give the founding as 1978, and the Belfast Telegraph of 2 August 1978, p. 11 calls it 'the newly-formed Independent Unionist Group'; the News-Letter of 8 May 1978, p. 3 and 9 June 1978, p. 2 report Hugh Smyth's Independent Unionist grouping on the Shankill. The News-Letter of 26 November 1979 still says 'Group', so the 'Party' came late in 1979 or the paper lagged. The 1977-04-01 is month-precise; the 01 is padding. No candidacy in Civgraph's data is printed as 'Independent Unionist Group' (checked 2026-11-29; Hugh Smyth stood as an Independent at the May 1977 council election). Status is 'unknown' rather than 'active': no dissolution date was supplied and none is inferred, though the party's most recent candidacy is 2023. Claims only the string 'PUP'; the ten 1938 Stormont candidacies labelled 'Progressive Unionist' are a different organisation, entity progressive-unionist-1938. One 1973 candidacy (Elizabeth Roulton, Ballymena Area C, 107 votes) falls four years before this founding and is reported as a contradiction.",
       "nameHistory": [
         {
           "name": "Independent Unionist Group",
-          "from": "1978",
+          "from": "1977-04",
+          "until": "1979"
+        },
+        {
+          "name": "Progressive Unionist Group",
+          "from": "1979",
           "until": "1979"
         },
         {
@@ -1431,9 +1436,9 @@
         "Ulster Popular Unionist Party"
       ],
       "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
+      "source": "The Scotsman, 18 January 1980, p. 11; Londonderry Sentinel, 23 April 1980, p. 21 (BNA, checked 29 Nov 2026); Elliott & Flackes (1999), pp. 306, 484",
+      "confidence": "medium",
+      "provisional": false,
       "observed": {
         "candidacies": 38,
         "years": [
@@ -1446,7 +1451,21 @@
           "northern-ireland-assembly": 2,
           "european-parliament": 1
         }
-      }
+      },
+      "founded": "1980-01-17",
+      "foundedPrecision": "day",
+      "notes": "James Kilfedder's party, launched on 17 January 1980 as the Ulster Progressive Unionist Party (The Scotsman, 18 January 1980, p. 11: launched the day before; Elliott & Flackes p. 484: January 1980), renamed the Ulster Popular Unionist Party by April 1980 (Londonderry Sentinel, 23 April 1980, p. 21; Elliott & Flackes p. 306: March 1980). Dissolution not recorded.",
+      "nameHistory": [
+        {
+          "name": "Ulster Progressive Unionist Party",
+          "from": "1980-01-17",
+          "until": "1980-03"
+        },
+        {
+          "name": "Ulster Popular Unionist Party",
+          "from": "1980-03"
+        }
+      ]
     },
     {
       "id": "ni-women-s-coalition",
@@ -2062,7 +2081,7 @@
         "United Ulster Unionist Movement"
       ],
       "status": "dissolved",
-      "source": "Elliott & Flackes (1999), p. 174; Wikipedia, \"United Ulster Unionist Party\"; CAIN Abstracts on Organisations, CAIN, Abstracts on Organisations 'U': United Ulster Unionist Movement; United Ulster Unionist Party",
+      "source": "Elliott & Flackes (1999), pp. 174, 219, 500; Belfast News-Letter, 11 May 1983, p. 3 and Mid-Ulster Mail, 7 October 1982, p. 6 (BNA, checked 29 Nov 2026); CAIN, Abstracts on Organisations 'U'",
       "confidence": "high",
       "provisional": false,
       "observed": {
@@ -2078,11 +2097,11 @@
       },
       "founded": "1975",
       "foundedPrecision": "year",
-      "dissolved": "1984",
-      "dissolvedPrecision": "year",
+      "dissolved": "1983-05-11",
+      "dissolvedPrecision": "day",
       "colour": "#ff8c00",
       "colourSource": "Wikipedia party colour data ({{party color|United Ulster Unionist Party}} = #ff8c00)",
-      "notes": "Formed by Ernest Baird's wing of Vanguard in 1975 as the United Ulster Unionist Movement; constituted as the United Ulster Unionist Party on 26 April 1977 to fight the council elections; wound up in 1984 (Elliott & Flackes 1999, p. 174: Baird led the UUUP 1977-84; year only). Sourced disagreement, kept here and not shown: CAIN, Abstracts on Organisations 'U' (https://cain.ulster.ac.uk/othelem/organ/uorgan.htm, accessed 2026-11-29) says the UUUP ceased to exist sometime in 1982 or 1983, and dates the UUUM to 1977. The month May 1984 (Wikipedia, unreferenced) is not used.",
+      "notes": "Formed by Ernest Baird's wing of Vanguard in 1975 as the United Ulster Unionist Movement; constituted as the United Ulster Unionist Party on 26 April 1977 to fight the council elections. It contested the October 1982 Assembly election (its manifesto: Mid-Ulster Mail, 7 October 1982, p. 6) and was 'the defunct United Ulster Unionist Party' by 11 May 1983 (Belfast News-Letter, 11 May 1983, p. 3): that report's date is the end shown, as reported defunct. This agrees with CAIN, Abstracts on Organisations 'U' (https://cain.ulster.ac.uk/othelem/organ/uorgan.htm, accessed 2026-11-29: ceased sometime in 1982 or 1983; it dates the UUUM to 1977). Sourced disagreement, kept here and not shown: Elliott & Flackes (1999), p. 174 have Baird leading the UUUP 1977-84, the source of the earlier 1984. The month May 1984 (Wikipedia, unreferenced) is not used.",
       "nameHistory": [
         {
           "name": "United Ulster Unionist Movement",
