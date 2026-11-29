@@ -72,7 +72,7 @@
 
   <!-- Modulepreload — start fetching the entry bundle before parser reaches
        the <script type=module> tag at the end of <body>. -->
-  <link rel="modulepreload" href="/app/build/app.bundle.js?v=b986f1940318" fetchpriority="high">
+  <link rel="modulepreload" href="/app/build/app.bundle.js?v=0cd5a72eb58c" fetchpriority="high">
   <style>
     @font-face {
       font-family: 'Inter';
@@ -126,7 +126,7 @@
        and is fetched alongside it. It was loaded after the first paint (media=print, then
        onload), and arriving it moved the catalogue, the map controls and the map itself: most
        of the page's layout shift, 0.27 on a desktop (QA 2026-11-11, M16). -->
-    <link rel="stylesheet" href="/build/main.css?v=9aa08b4c1c05">
+    <link rel="stylesheet" href="/build/main.css?v=a59e08c3ab85">
   <link rel="stylesheet" href="/app/build/app.bundle.css?v=2749902f9220">
 
   <!-- Election Viewer & Animation CSS (deferred — not needed for first paint) -->
@@ -743,7 +743,7 @@
        and animation code are loaded lazily by the /app module bundle. -->
 
   <!-- Application (bundled + minified) -->
-  <script type="module" src="/app/build/app.bundle.js?v=b986f1940318"></script>
+  <script type="module" src="/app/build/app.bundle.js?v=0cd5a72eb58c"></script>
 
   <!-- Service worker — repeat-visit cache + offline tolerance. Registered
        after window.load so it doesn't contend with critical resources.
