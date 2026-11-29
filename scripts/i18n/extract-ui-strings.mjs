@@ -232,6 +232,27 @@ export const TRIAGE_CLASSES = {
 export const TODO_CLASSES = ['interface', 'later'];
 
 /**
+ * The column line of a review list with classes. It is written with the word <TAB>, not a tab
+ * character, so a list is told apart from one from before the triage (no class column) by this line.
+ */
+export const LIST_HEADER = '# class<TAB>surface<TAB>files<TAB>text';
+
+/**
+ * A line every list written since 29 Nov 2026 carries: tests/unit/i18n-untranslated.test.mjs
+ * holds such a list's count still to key to the source's. An older list's count may be stale.
+ */
+export const CURRENT_MARK = '# Kept current: tests/unit/i18n-untranslated.test.mjs fails when its count still to key differs from the source.';
+
+/**
+ * Has this review list (its text) a class column? A list from before the triage has none.
+ * @param {string} text
+ * @returns {boolean}
+ */
+export function hasClassColumn(text) {
+  return text.split(/\r?\n/).some((line) => line === LIST_HEADER || line.startsWith('# class\t'));
+}
+
+/**
  * A string with every {placeholder} written {x}, as the scan writes a template's values.
  * @param {string} s
  * @returns {string}
@@ -296,8 +317,9 @@ export function reviewText(missing, classes) {
     `# in ${TRIAGE_FILE} (see its header).`,
     '# Templates are written with {x} for each value; one counts as keyed when en.json has a pattern',
     '# of the same shape (data/i18n/strings/patterns.txt).',
+    CURRENT_MARK,
     `# Counts: ${summary}.`,
-    '# class<TAB>surface<TAB>files<TAB>text',
+    LIST_HEADER,
     ...rows
   ];
   return `${lines.join('\n')}\n`;

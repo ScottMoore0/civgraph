@@ -138,12 +138,15 @@ LOGAINM_API_KEY=... node scripts/i18n/fetch-logainm.mjs        # Logainm API (ne
   - Irish: 1,828. The 305 keys added on 14 November 2026 from `review/untranslated-ui.txt` have
     no draft yet; they show in English and are listed as UNTRANSLATED in the review lists.
   - Ulster-Scots: 34, deliberately conservative. The rest falls back to English.
-- **Strings with no key** (`review/untranslated-ui.txt`): every one has a class from
-  `review/untranslated-ui-triage.tsv`. None is unclassified interface text; 92 are interface text
-  of map-app code being rewritten, to key once that lands (class `later`). The rest are data
-  values, long prose, code, and pieces of sentences built in code (`part`).
-  `tests/unit/i18n-untranslated.test.mjs` keeps the count still to key from growing: new
-  interface text is keyed in `strings/<surface>.txt`, or classed in the triage file.
+- **Strings with no key** (`review/untranslated-ui.txt`): on 29 November 2026, 57 are interface
+  text still to key (class `interface`; none `later`). The rest have a class from
+  `review/untranslated-ui-triage.tsv`: data values, long prose, code, and pieces of sentences
+  built in code (`part`). The list's header gives the counts.
+  `tests/unit/i18n-untranslated.test.mjs` holds the list's count still to key to the source's,
+  so the list cannot fall out of date, and keeps that count from growing: new interface text is
+  keyed in `strings/<surface>.txt`, or classed in the triage file. (Until 29 November the test
+  misread the list's column line and counted every line, so the list said 0 while 82 were
+  unkeyed.)
 - **Map names (`maps.json`):**
   - Irish: 639 of 1,104, composed from the glossary.
   - Layer names: 685 of 1,250.
