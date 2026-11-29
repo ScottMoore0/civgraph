@@ -377,11 +377,11 @@ export function candidateDisplayName(row = {}, fallback = '') {
 /**
  * True for the 1996 Forum's regional top-up pool: its list votes are the constituency votes
  * summed, so a party table counts its seats only.
- * @param {{ forum?: unknown } | null | undefined} result
+ * @param {unknown} result
  * @returns {boolean}
  */
 export function isRegionalListPool(result) {
-  const forum = /** @type {{ totals?: { is_regional_listing?: unknown } } | null | undefined} */ (result?.forum);
+  const forum = /** @type {{ forum?: { totals?: { is_regional_listing?: unknown } } | null } | null | undefined} */ (result)?.forum;
   return forum?.totals?.is_regional_listing === true;
 }
 

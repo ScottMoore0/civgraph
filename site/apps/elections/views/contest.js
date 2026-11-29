@@ -7,7 +7,7 @@ import { contestCitations, contestResult, electionDetail } from '../lib/api.js';
 import { quotaBars } from '../lib/charts.js';
 import { cellAt, countSheet, fptpMajority, quotaProgress } from '../lib/count.js';
 import {
-  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName,
+  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName, turnoutOf,
 } from '../lib/format.js';
 import { NOTE, contestLimits, limitHtml, underReviewLimit, votesMissingNote, winnersOnly } from '../lib/limits.js';
 import { asPrintedHtml, partyChip } from '../lib/party.js';
@@ -55,10 +55,12 @@ export async function render(root, route, ctx) {
   const limits = contestLimits(sheet, c);
   const votesNote = votesMissingNote(limits.votesMissing, fmtInt);
   const majority = !stv && !limits.losersMissing ? (num(c['majority']) ?? fptpMajority(sheet)) : null;
-  const turnout = num(c['turnoutPct']) ?? (num(c['totalPoll']) !== null && num(c['electorate']) ? (100 * Number(c['totalPoll'])) / Number(c['electorate']) : null);
+  // The source's turnout, else worked out from the total or the valid poll (lib/format.js turnoutOf).
+  const turnoutFigure = turnoutOf({ ...c, validPoll: num(c['validPoll']) ?? (limits.losersMissing || limits.votesMissing ? null : num(c['totalVotes'])) }, c['votingSystem'] || detail.votingSystem);
+  const turnout = turnoutFigure ? turnoutFigure.pct : null;
   // Figures this page works out, rather than reads: each says so beside it (lib/methods.js).
   const derived = {
-    turnout: turnout !== null && num(c['turnoutPct']) === null,
+    turnout: turnoutFigure !== null && turnoutFigure.basis !== 'source',
     majority: majority !== null && num(c['majority']) === null,
     valid: valid !== null && num(c['validPoll']) === null && num(c['totalVotes']) === null,
   };
@@ -74,7 +76,7 @@ export async function render(root, route, ctx) {
     sheet.kind !== 'unopposed' && num(c['totalPoll']) !== null ? ['Total poll', fmtInt(c['totalPoll'])] : null,
     sheet.kind !== 'unopposed' && num(c['spoiled']) !== null ? ['Spoiled ballots', fmtInt(c['spoiled'])] : null,
     sheet.kind !== 'unopposed' && valid !== null ? ['Valid poll', `${fmtInt(valid)}${how(derived.valid, 'shares', METHOD_NOTE.validDerived)}`] : null,
-    sheet.kind !== 'unopposed' && turnout !== null ? ['Turnout', `${fmtPct(turnout)}${how(derived.turnout, 'turnout', METHOD_NOTE.turnoutDerived)}`] : null,
+    sheet.kind !== 'unopposed' && turnout !== null ? ['Turnout', `${fmtPct(turnout)}${how(derived.turnout, 'turnout', turnoutFigure?.basis === 'valid-poll' ? METHOD_NOTE.turnoutFromValid : METHOD_NOTE.turnoutDerived)}`] : null,
     stv && sheet.quota !== null ? ['Quota', fmtInt(sheet.quota)] : null,
     majority !== null && sheet.kind !== 'unopposed' ? ['Majority', `${fmtInt(majority)}${valid ? ` (${fmtPct((100 * majority) / valid)})` : ''}${how(derived.majority, 'majority', METHOD_NOTE.majorityDerived)}`] : null,
   ].filter(Boolean);

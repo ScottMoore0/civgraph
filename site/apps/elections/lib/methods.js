@@ -68,7 +68,7 @@ export const METHODS = Object.freeze([
     title: 'Turnout',
     link: 'How turnout is worked out',
     paragraphs: [
-      "A contest's turnout is the figure its source gives. Where the source gives none but gives the total poll and the electorate, turnout is the total poll divided by the electorate, as a percentage, and the contest page says it was worked out. Where the source gives the turnout but not the total poll, the total poll is the electorate times the turnout, rounded to a whole vote.",
+      "A contest's turnout is the figure its source gives. Where the source gives none but gives the total poll and the electorate, turnout is the total poll divided by the electorate, as a percentage. Where it gives no total poll either, but a valid poll, and each ballot was one vote (a single seat, or the single transferable vote), turnout is the valid poll divided by the electorate: spoilt ballots are not in the valid poll, so the true turnout was a little higher. The contest page says which way a turnout was worked out. Where the source gives the turnout but not the total poll, the total poll is the electorate times the turnout, rounded to a whole vote.",
       "An election's turnout is the median of its contests' turnouts, with the lowest and the highest. Contests with no turnout on file, those returned unopposed among them, are left out. The pivot tables' average turnout is the plain mean of the contests' turnouts, each contest counted once.",
     ],
   },
@@ -159,6 +159,8 @@ export const METHOD_NOTE = Object.freeze({
   changeSince: "Change is against this body's previous general election.",
   partyGrouped: "The labels of one party are counted as that party; a label that differs from the party's name is shown beside it as printed.",
   turnoutDerived: 'Worked out from the total poll and the electorate.',
+  turnoutFromValid: 'Worked out from the valid poll and the electorate: spoilt ballots are not in the valid poll.',
+  turnoutSomeDerived: 'Where a source gives no turnout, it is worked out from the poll and the electorate.',
   validDerived: "The source gives no valid poll: the candidates' votes added up stand for it.",
   majorityDerived: "Worked out from the candidates' votes.",
   shareOfPolled: 'Shares are of the votes cast in contests with a poll.',
