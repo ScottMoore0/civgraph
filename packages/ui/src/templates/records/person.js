@@ -15,6 +15,7 @@ import { html, join } from '@civgraph/core/html.js';
 import { dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { lifeCitationText } from '@civgraph/core/life-dates.mjs';
+import { divisionVoteText } from '@civgraph/core/division-votes.mjs';
 import {
   backlinks, createRefs, dataTable, infobox, link, notice, portrait, recordHeader, recordLayout, recordSection, refList, refMarks,
   statements, timeline,
@@ -124,6 +125,21 @@ export function personResultsPath(slug, pageNumber = 1) {
 }
 
 /**
+ * A person's votes in the chamber, page by page (person-votes.js): page 1 of every chamber and year
+ * without a query; the filters and the page after it, in that order.
+ * @param {string} slug
+ * @param {{ chamber?: string, year?: number | null, page?: number }} [options]
+ */
+export function personVotesPath(slug, { chamber = '', year = null, page = 1 } = {}) {
+  const query = new URLSearchParams();
+  if (chamber) query.set('chamber', chamber);
+  if (year) query.set('year', String(year));
+  if (page > 1) query.set('page', String(page));
+  const search = query.toString();
+  return `${recordPagePath('persons', slug)}/votes${search ? `?${search}` : ''}`;
+}
+
+/**
  * A candidacy's name as printed, where it differs from the name the person's page shows; '' else.
  * @param {Pick<PersonCandidacy, 'nameAsPrinted'> | null | undefined} row
  * @param {string | undefined} shown  the person's name on the page
@@ -218,16 +234,24 @@ function contestRefs(refs, record, elections) {
   return out;
 }
 
-/** A vote as the votes table words it. */
-const VOTE_WORDS = Object.freeze(/** @type {Record<string, string>} */ ({ aye: 'Aye', no: 'No', abstain: 'Abstained' }));
+/**
+ * A vote as the latest-votes table words it: the chamber's word (Tá, Aye), with the English beside an Irish one.
+ * @param {string} body
+ * @param {string} vote
+ */
+function latestVoteText(body, vote) {
+  const v = divisionVoteText(body, vote);
+  return v.english ? html`<span><span lang="${v.lang}">${v.word}</span> (${v.english})</span>` : v.word;
+}
 
 /**
  * The person's votes in divisions, folded: by term (votes cast, aye, no, abstained, against their
  * party, the divisions held while they sat), then the latest votes, each linked to its division in
- * the Browse app, and the whole record as the votes answer.
+ * the Browse app, and a link to all of them, page by page (/browse/persons/<slug>/votes).
  * @param {PersonRecord['votes']} votes
+ * @param {string} [slug]  the person's slug, for the link to the votes page
  */
-export function votesSection(votes) {
+export function votesSection(votes, slug = '') {
   if (!votes?.total) return '';
   const span = (/** @type {{ first?: string, last?: string }} */ t) => [t.first ? dateText(t.first) : '', t.last ? dateText(t.last) : ''].filter(Boolean).join(' – ');
   const terms = dataTable({
@@ -248,7 +272,7 @@ export function votesSection(votes) {
     rows: votes.recent.map((v) => [
       v.date ? dateText(v.date) : '',
       v.divisionId ? link(`/browse/#/divisions/${encodeURIComponent(v.divisionId)}`, v.title || v.divisionId) : v.title,
-      VOTE_WORDS[v.vote] || v.vote,
+      latestVoteText(v.body, v.vote),
       v.result,
     ]),
   });
@@ -257,7 +281,8 @@ export function votesSection(votes) {
     title: 'Votes in divisions',
     count: votes.total,
     open: false,
-    // No link to the whole list: it is JSON from the API, and a page of a person's votes is a follow-up.
+    // Every vote, readable and paged (w33-division-votes), where the old link opened the votes answer's JSON.
+    note: slug ? link(personVotesPath(slug), 'Votes in the chamber') : '',
     body: html`${terms}${latest}`,
   });
 }
@@ -480,7 +505,7 @@ export function personBody(record, { canonical, links } = {}) {
     }) : '',
   });
 
-  const votes = votesSection(record.votes);
+  const votes = votesSection(record.votes, record.slug || '');
 
   // The sources of the results, one row a publisher (phase 0.7), with how many contests cite it.
   const groups = providerGroups((record.contestSources || []).flatMap((row) => {

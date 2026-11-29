@@ -65,8 +65,9 @@ import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
 import { NO_LINKS, loadRecordLinks } from '@civgraph/api/pages/links.js';
 import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
 import { loadPartyProfile } from '@civgraph/api/pages/party.js';
-import { RESULTS_PER_PAGE, loadPersonResults, loadPersonVotes } from '@civgraph/api/pages/person.js';
+import { RESULTS_PER_PAGE, VOTES_PER_PAGE, loadPersonDivisionVotes, loadPersonResults, loadPersonVotes } from '@civgraph/api/pages/person.js';
 import { renderPersonResultsPage } from '@civgraph/ui/templates/records/person-results.js';
+import { renderPersonVotesPage, votesFilterExists, votesQuery } from '@civgraph/ui/templates/records/person-votes.js';
 import { counted, entityFactLine, factLine, listPageNumber, pagerState, renderEntityListPage } from '@civgraph/ui/templates/records/entity-list.js';
 import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/grouped-year.js';
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
@@ -733,6 +734,59 @@ async function personResultsResponse(context, url, slug) {
   });
 }
 
+/**
+ * /browse/persons/<slug>/votes: a person's votes in divisions, server-rendered, one page of 50
+ * (?chamber=<body>&year=YYYY&page=N; packages/ui/src/templates/records/person-votes.js), always
+ * rendered here as the results page is. The person lookup, then one batch (the person's vote counts
+ * by body and year, the page's rows, the votes index). A person reached by another of their ids or
+ * an old slug is sent to the canonical address; a person who does not exist or has no votes, a
+ * malformed query, a chamber or year they did not vote in, or a page past the end is a 404; a
+ * database outage sends the reader to the person's page.
+ * @param {FunctionContext} context
+ * @param {URL} url
+ * @param {string} slug  the person's slug as asked
+ * @returns {Promise<Response>}
+ */
+async function personVotesResponse(context, url, slug) {
+  const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+  const wanted = votesQuery(url.searchParams);
+  if (wanted === null || !slug || slug.includes('/')) return notFound();
+  const personPage = () => Response.redirect(`${url.origin}/browse/persons/${encodeURIComponent(slug)}`, 302);
+  const db = binding(context.env, 'ELECTIONS_DB');
+  if (!db) return personPage();
+  /** @type {BrowseRecord | null | undefined} */
+  let record;
+  /** @type {Awaited<ReturnType<typeof loadPersonDivisionVotes>>} */
+  let votes;
+  try {
+    record = await lookupBrowseTableRecord(context.env, 'persons', slug);
+    if (record === null) return notFound();
+    if (!record) return personPage();
+    const head = recordMeta('persons', record);
+    if (head.slug && head.slug !== slug && head.slug.toLowerCase() !== slug.toLowerCase()) {
+      return Response.redirect(`${url.origin}/browse/persons/${encodeURIComponent(head.slug)}/votes${url.search}`, 301);
+    }
+    votes = await loadPersonDivisionVotes(/** @type {D1Database} */ (db), record.id ?? null, { page: wanted.page, ...wanted.filter });
+  } catch (error) {
+    reportError(context.env, 'browse-person-votes', error);
+    return personPage();
+  }
+  if (!votesFilterExists(votes.facets, wanted.filter) || !votes.rows.length) return notFound();
+  const head = recordMeta('persons', record);
+  return htmlResponse(context.request, renderPersonVotesPage({
+    person: { name: head.title, slug: head.slug || slug },
+    facets: votes.facets,
+    rows: votes.rows,
+    index: votes.index,
+    filter: wanted.filter,
+    page: wanted.page,
+    perPage: VOTES_PER_PAGE,
+  }), {
+    cacheControl: 'public, max-age=300',
+    datasetVersion: await datasetVersion(db),
+  });
+}
+
 /** The onRequestGet for /browse/<type>/*. */
 /**
  * @param {string} type  a BROWSE_PAGE_TYPES key
@@ -751,6 +805,8 @@ export function browsePageHandler(type) {
     if (renamed !== slug) return Response.redirect(`${url.origin}/browse/${type}/${encodeURIComponent(renamed)}${url.search}`, 301);
     // A person's election results, page by page.
     if (type === 'persons' && slug.endsWith('/results')) return personResultsResponse(context, url, slug.slice(0, -'/results'.length));
+    // A person's votes in the chamber, page by page.
+    if (type === 'persons' && slug.endsWith('/votes')) return personVotesResponse(context, url, slug.slice(0, -'/votes'.length));
 
     const { ssr, preview } = ssrMode(context.env, type, url);
     /** @type {RecordHead | null | undefined} */

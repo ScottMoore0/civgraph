@@ -4,7 +4,9 @@
  * The catalogue (data/database/maps.json) spells a licence several ways ("CC-BY-4.0", "CC BY 4.0",
  * "OGL v3.0", "Open Government Licence v3.0", "CC-BY-SA-4.0"); licenceRights reads any of them as
  * the source ledger's rights value. The Browse map page (scripts/lib/map-licence.mjs) and the map
- * image export (packages/map/app/map-image-export.js) both read licences through here. Pure.
+ * image export (packages/map/app/map-image-export.js) both read licences through here; a person's
+ * votes page reads the attribution statement a parliament's licence asks for (attributionStatement).
+ * Pure.
  */
 
 /**
@@ -64,4 +66,24 @@ export function imageLicence(licences) {
   if (rights.includes('CC-BY-SA')) return { rights: 'CC-BY-SA', ...IMAGE_LICENCES['CC-BY-SA'] };
   if (rights.some((r) => r === null)) return null;
   return { rights: 'CC-BY-4.0', ...IMAGE_LICENCES['CC-BY-4.0'] };
+}
+
+/** The Oireachtas's own licence for its open data, by its usual spellings. */
+const OIREACHTAS_PSI = /oireachtas\b.*\bpsi licen[cs]e/;
+
+/**
+ * The attribution statement a licence asks those who reuse its information to carry, or '' when
+ * the licence text names none of these: the Oireachtas (Open Data) PSI Licence, the Open
+ * Parliament Licence v3.0 and the Open Government Licence v3.0 each give their own wording.
+ * @param {string | null | undefined} text  the licence as recorded ("Oireachtas (Open Data) PSI Licence")
+ * @returns {string}
+ */
+export function attributionStatement(text) {
+  const folded = typeof text === 'string' ? fold(text) : '';
+  if (!folded) return '';
+  if (OIREACHTAS_PSI.test(folded)) return 'Contains Oireachtas information licensed under the Oireachtas (Open Data) PSI Licence.';
+  const rights = licenceRights(folded);
+  if (rights === 'OPL-3.0') return 'Contains Parliamentary information licensed under the Open Parliament Licence v3.0.';
+  if (rights === 'OGL-3.0') return 'Contains public sector information licensed under the Open Government Licence v3.0.';
+  return '';
 }
