@@ -1949,7 +1949,13 @@
         "2015",
         "ungeneralised"
       ],
-      "labelProperty": "SETTL_NAME"
+      "labelProperty": "SETTL_NAME",
+      "references": [
+        {
+          "label": "data.gov.ie — Settlements Ungeneralised - National Statistical Boundaries - 2015",
+          "url": "https://data.gov.ie/dataset/settlements-ungeneralised-national-statistical-boundaries-2015"
+        }
+      ]
     },
     {
       "id": "roi-legal-towns-and-cities",
@@ -2808,6 +2814,10 @@
           "label": "S.I. No. 157/2019 - County Of Kerry Local Electoral Areas And Municipal Districts (Amendment) Order 2019",
           "url": "https://www.irishstatutebook.ie/eli/2019/si/157/made/en/",
           "note": "Listed by Phelim Birch in his Local Electoral Areas spreadsheet (List tab, following census year 2022)."
+        },
+        {
+          "label": "data.gov.ie — Local Electoral Areas - National Statutory Boundaries - 2019",
+          "url": "https://data.gov.ie/dataset/local-electoral-areas-national-statutory-boundaries-2019"
         }
       ],
       "chunked": true,
@@ -3061,6 +3071,10 @@
           "label": "Local Electoral Area Boundary Committee No. 1 Report 2018 (chair Geraldine Tallon, 13 June 2018)",
           "url": "https://www.electoralcommission.ie/app/uploads/2026/07/local-electoral-area-boundary-committee-no1-report-2018.pdf",
           "note": "Recommended the local electoral areas and municipal districts of every county and city and county council outside Dublin, Cork City and Galway City, given effect by the Local Electoral Areas and Municipal Districts Orders made in December 2018 for the May 2019 local elections; signed 13 Jun 2018, published 18 Jul 2018. Copy held by Civgraph: https://data.civgraph.net/data/sources/ie-boundary-committee-reports/2018-lea/local-electoral-area-boundary-committee-no1-report-2018.pdf"
+        },
+        {
+          "label": "data.gov.ie — Municipal Districts - National Statutory Boundaries - 2019",
+          "url": "https://data.gov.ie/dataset/municipal-districts-national-statutory-boundaries-2019"
         }
       ],
       "chunked": true,
@@ -3230,7 +3244,13 @@
         "2014",
         "administrative areas"
       ],
-      "labelProperty": "ENGLISH"
+      "labelProperty": "ENGLISH",
+      "references": [
+        {
+          "label": "data.gov.ie — Administrative Areas Ungeneralised - National Statutory Boundaries - 2015",
+          "url": "https://data.gov.ie/dataset/administrative-areas-ungeneralised-national-statutory-boundaries-2015"
+        }
+      ]
     },
     {
       "id": "place-names-gazetteer",
@@ -3439,7 +3459,13 @@
         "2016"
       ],
       "date": 2016,
-      "featured": true
+      "featured": true,
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Northern Ireland River Segments",
+          "url": "https://admin.opendatani.gov.uk/dataset/https-www-daera-ni-gov-uk-sites-default-files-publications-doe-riversegmentgml-zip"
+        }
+      ]
     },
     {
       "id": "britain-ireland-seas",
@@ -3589,7 +3615,13 @@
         "DAERA"
       ],
       "date": 2016,
-      "featured": true
+      "featured": true,
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — River Basin Districts",
+          "url": "https://admin.opendatani.gov.uk/dataset/river-basin-districts1"
+        }
+      ]
     },
     {
       "id": "river-basins",
@@ -7077,6 +7109,10 @@
           "label": "Local Government Boundaries Commissioner (Northern Ireland) Order 1990 (S.I. 1990 No. 2149)",
           "url": "https://www.legislation.gov.uk/uksi/1990/2149",
           "note": "Made 31 Oct 1990, in force 1 Nov 1990. Amended section 50(1) of the Local Government Act (Northern Ireland) 1972 so that a Local Government Boundaries Commissioner was appointed in 1990 rather than 1992, and thereafter 10 to 15 years after each final report: the review whose provisional (3 Sep 1991) and final (June 1992) recommendations gave the 1993 districts and wards."
+        },
+        {
+          "label": "admin.opendatani.gov.uk — OSNI Open Data - Largescale Boundaries - Local Government Districts (1993)",
+          "url": "https://admin.opendatani.gov.uk/dataset/osni-open-data-largescale-boundaries-local-government-districts-1993"
         }
       ],
       "changeNote": "District boundaries altered by S.R. 1992 No. 303, in force 19 May 1993: Banbridge gained from Newry and Mourne (about 6 km2) and Craigavon (about 1 km2), and a small area passed from Banbridge to Lisburn. The other districts are unchanged."
@@ -24534,6 +24570,10 @@
           "label": "Electoral Divisions 2019 source notes",
           "url": "https://data.civgraph.net/data/maps/electoral-divisions/Electoral%20Divisions%202019.txt",
           "note": "Sidecar notes supplied in the Irish Digitised Boundaries archive."
+        },
+        {
+          "label": "data-osi.opendata.arcgis.com — Electoral Divisions - National Statutory Boundaries - 2019",
+          "url": "https://data-osi.opendata.arcgis.com/datasets/osi::electoral-divisions-national-statutory-boundaries-2019/about"
         }
       ],
       "bounds": [
@@ -31911,8 +31951,8 @@
       ],
       "references": [
         {
-          "label": "OSNI Open Data — Carriageway and Footway Surface Defects",
-          "url": "https://admin.opendatani.gov.uk/dataset/carriageway-and-footway-surface-defects"
+          "label": "admin.opendatani.gov.uk — Carriageway and Footway Surface Defects",
+          "url": "https://admin.opendatani.gov.uk/dataset/surface-defects"
         }
       ],
       "chunked": true,
@@ -34102,6 +34142,12 @@
       "keywords": [
         "physical-geography",
         "coastal flood boundary — extreme sea levels (2018)"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Coastal Flood Boundary Extreme Sea Levels (2018) - NI Extract",
+          "url": "https://admin.opendatani.gov.uk/dataset/coastal-flood-boundary-extreme-sea-levels-2018-ni-extract-irish-grid-projection"
+        }
       ]
     },
     {
@@ -34123,6 +34169,12 @@
       "keywords": [
         "historic",
         "listed buildings (ni)"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Listed Buildings Northern Ireland",
+          "url": "https://admin.opendatani.gov.uk/dataset/listed-buildings-northern-ireland"
+        }
       ]
     },
     {
@@ -34144,6 +34196,12 @@
       "keywords": [
         "historic",
         "sites and monuments record (ni)"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Northern Ireland Sites and Monuments Record",
+          "url": "https://admin.opendatani.gov.uk/dataset/northern-ireland-sites-and-monuments-record"
+        }
       ]
     },
     {
@@ -34190,6 +34248,12 @@
       "keywords": [
         "historic",
         "defence heritage sites (ni)"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Defence Heritage Sites Northern Ireland",
+          "url": "https://admin.opendatani.gov.uk/dataset/defence-heritage"
+        }
       ]
     },
     {
@@ -34211,6 +34275,12 @@
       "keywords": [
         "historic",
         "industrial heritage record"
+      ],
+      "references": [
+        {
+          "label": "admin.opendatani.gov.uk — Industrial Heritage Record",
+          "url": "https://admin.opendatani.gov.uk/dataset/industrial-heritage-record"
+        }
       ]
     },
     {
@@ -34232,6 +34302,12 @@
       "keywords": [
         "settlements",
         "built-up areas (ireland 1m)"
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Built Up Areas - National 1m Map Of Ireland",
+          "url": "https://data.gov.ie/dataset/built-up-areas-national-1m-map-of-ireland"
+        }
       ]
     },
     {
@@ -34253,6 +34329,12 @@
       "keywords": [
         "settlements",
         "built-up areas — points (ireland 250k)"
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Built Up Areas Points - National 250k Map of Ireland",
+          "url": "https://data.gov.ie/dataset/built-up-areas-points-national-250k-map-of-ireland1"
+        }
       ]
     },
     {
@@ -34297,6 +34379,12 @@
       "keywords": [
         "geology-geophysics",
         "bedrock boreholes 1:50,000 (roi)"
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Bedrock Boreholes 1:50,000 Ireland (ROI) ITM (Verified)",
+          "url": "https://data.gov.ie/dataset/bedrock-boreholes-150000-ireland-roi-itm"
+        }
       ]
     },
     {
@@ -34360,6 +34448,12 @@
       "keywords": [
         "geology-geophysics",
         "karst data (ireland — all-island)"
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Groundwater Karst Data Ireland (ROI/NI) ITM",
+          "url": "https://data.gov.ie/dataset/groundwater-karst-data-ireland-roini-itm"
+        }
       ]
     },
     {
@@ -34392,7 +34486,15 @@
           55.3600108,
           -6.0303749
         ]
-      ]
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — National Indicative Fluvial Mapping (NIFM) River Flood Extents - Current Scenario",
+          "url": "https://data.gov.ie/dataset/nifm-river-flood-extents-current-scenario"
+        }
+      ],
+      "licence": "CC BY-NC-ND 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
     },
     {
       "id": "opw-coastal-flood-extents-2021-current",
@@ -34424,7 +34526,15 @@
           55.3923926,
           -6.0000672
         ]
-      ]
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — National Coastal Flood Extents 2021 - Current Scenario",
+          "url": "https://data.gov.ie/dataset/national-coastal-flood-extents-2021-current-scenario"
+        }
+      ],
+      "licence": "CC BY-NC-ND 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
     },
     {
       "id": "opw-fsu-catchments-gauged",
@@ -34445,7 +34555,15 @@
       "keywords": [
         "physical-geography",
         "fsu catchment boundaries — gauged 2025"
-      ]
+      ],
+      "references": [
+        {
+          "label": "data.gov.ie — Flood Studies Update (FSU) Catchment Boundaries (gauged) 2025",
+          "url": "https://data.gov.ie/dataset/flood-studies-update-fsu-catchment-boundaries-gauged"
+        }
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "eoni-polling-stations",
@@ -35807,6 +35925,10 @@
         {
           "label": "data.gov.ie — Source",
           "url": "https://data.gov.ie/"
+        },
+        {
+          "label": "data.gov.ie — National Planning Applications",
+          "url": "https://data.gov.ie/dataset/national-planning-applications"
         }
       ],
       "labelProperty": "Development Address",
@@ -35819,7 +35941,9 @@
           55.3784293,
           -5.9938605
         ]
-      ]
+      ],
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "tii-national-road-network",
@@ -47379,6 +47503,10 @@
         {
           "label": "Peatlands Geoportal (QUB) — Authorised Waste Sites (NI)",
           "url": "https://peatlands-geoportal-queensub.hub.arcgis.com/"
+        },
+        {
+          "label": "admin.opendatani.gov.uk — NIEA - Authorised waste sites (treatment & storage)",
+          "url": "https://admin.opendatani.gov.uk/dataset/authorised-waste-sites-treatment-storage"
         }
       ],
       "labelProperty": "SiteName"
