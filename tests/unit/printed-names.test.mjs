@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   cleanPrintedName, cleanedNameParts, cleanedWithFill, decideForenameFill, forenameConsistent, forenameMissing,
-  surnameKey, turnedCommaToMc, FILL_MAX_YEARS,
+  heldMiddle, reviewedFillDecision, surnameKey, turnedCommaToMc, FILL_MAX_YEARS,
 } from '@civgraph/core/printed-names.mjs';
 import { compactNameParts, personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { printedNameEntry } from '@civgraph/core/election-domain.mjs';
@@ -14,6 +14,7 @@ import { candidacyPrintedName } from '@civgraph/ui/templates/records/person.js';
 
 const TABLE_FILE = 'data/elections/ni-local/name-abbreviations.json';
 const FILLS_FILE = 'data/elections/ni-local/forename-fills.json';
+const DECISIONS_FILE = 'data/elections/ni-local/name-review-decisions.json';
 const table = JSON.parse(readFileSync(TABLE_FILE, 'utf8'));
 const clean = (/** @type {string} */ name) => cleanPrintedName(name, table);
 
@@ -50,7 +51,7 @@ test('layer 1: standard contractions are expanded, in any forename position', ()
 });
 
 test('layer 1: an ambiguous abbreviation is held, never expanded', () => {
-  for (const name of ['Alex. M\'Connell', 'Fras. A. Clarke', 'Ed. J. Molloy', 'Fl. McKinley', 'Con. Askin']) {
+  for (const name of ['Matt. Workman', 'Fras. A. Clarke', 'Ed. J. Molloy', 'Fl. McKinley', 'Con. Askin']) {
     const cleaned = clean(name);
     assert.equal(cleaned.held.length, 1, name);
     assert.equal(cleaned.parts.first, name.split(' ')[0], name);
@@ -176,20 +177,81 @@ test('the committed fills: each is written out, agrees with the initial it fills
   const fills = JSON.parse(readFileSync(FILLS_FILE, 'utf8'));
   let n = 0;
   for (const [file, byName] of Object.entries(fills.fills)) {
-    assert.match(file, /^data\/elections-source\/data\/elections\/[a-z0-9-]+\/\d{4}-\d{2}-\d{2}\//);
+    assert.match(file, /^data\/elections-source\/data\/elections\/[a-z0-9-]+\/\d{4}(?:-\d{2}-\d{2})?\//);
     for (const [name, fill] of Object.entries(/** @type {Record<string, import('@civgraph/core/printed-names.mjs').ForenameFill>} */ (byName))) {
       n += 1;
       const cleaned = clean(name);
-      assert.ok(forenameMissing(cleaned) && !cleaned.female, `${file}: ${name}`);
-      assert.ok(forenameConsistent(cleaned.parts.first, fill.first), `${name} -> ${fill.first}`);
-      assert.ok(fill.evidence?.length, `${name}: evidence`);
+      if (fill.middle) {
+        // A reviewed middle-name fill: the held middle abbreviation, written out.
+        const held = heldMiddle(cleaned);
+        assert.ok(held && forenameConsistent(held.token, fill.middle) && !fill.first, `${name} -> ${fill.middle}`);
+        assert.ok(cleanedWithFill(name, table, fill).display.includes(fill.middle), name);
+      } else {
+        assert.ok(forenameMissing(cleaned) && !cleaned.female, `${file}: ${name}`);
+        assert.ok(forenameConsistent(cleaned.parts.first, fill.first || ''), `${name} -> ${fill.first}`);
+      }
+      // A reviewed newspaper fill may rest on its citations alone (they are in the decisions file).
+      if (fill.rule !== 'reviewed-newspaper') assert.ok(fill.evidence?.length, `${name}: evidence`);
       for (const e of fill.evidence || []) {
         assert.notEqual(e.sourceFile, file);
         assert.ok(Math.abs(e.year - Number(file.split('/')[5]?.slice(0, 4))) <= FILL_MAX_YEARS);
       }
     }
   }
-  assert.equal(n, fills.counts.filled);
+  assert.equal(n, fills.counts.filled + (fills.counts.reviewed || 0));
+});
+
+test('reviewed decisions: a resolved case is filled, a kept one stays as printed, one that no longer fits is refused', () => {
+  const evidence = [{ sourceFile: 'x/1933.json', name: 'Edward Clarke', year: 1933, ward: 'tempo' }];
+  const citations = [{ source: 'Belfast News-Letter (Irish Newspaper Archives)', date: '1924-05-08', page: 'p. 7', states: 'names John Smith as nominated' }];
+  const filled = reviewedFillDecision(clean('Ed. Clarke'), { decision: 'resolved', first: 'Edward', rule: 'reviewed-same-ward-record', confidence: 'high', evidence });
+  assert.deepEqual([filled.kind, filled.first, filled.reason], ['fill', 'Edward', 'reviewed-same-ward-record']);
+  assert.equal(reviewedFillDecision(clean('J. Smith'), { decision: 'resolved', first: 'John', rule: 'reviewed-newspaper', confidence: 'medium', citations }).kind, 'fill');
+  assert.equal(reviewedFillDecision(clean('Mrs. M. Beattie'), { decision: 'kept', rule: 'kept-woman-title', confidence: 'high' }).kind, 'none');
+  // A held middle abbreviation, written out from the same ward ("William Ch. Seyers": Charles).
+  const middle = reviewedFillDecision(clean('William Ch. Seyers'), { decision: 'resolved', middle: 'Charles', rule: 'reviewed-same-ward-record', confidence: 'high', evidence });
+  assert.deepEqual([middle.kind, middle.middle], ['fill', 'Charles']);
+  const seyers = cleanedWithFill('William Ch. Seyers', table, { middle: 'Charles', rule: 'reviewed-same-ward-record' });
+  assert.equal(seyers.display, 'William Charles Seyers');
+  assert.deepEqual([seyers.held, seyers.changes.at(-1)], [[], { rule: 'reviewed-same-ward-record', from: 'Ch.', to: 'Charles' }]);
+  assert.equal(reviewedFillDecision(clean('William Ch. Seyers'), { decision: 'resolved', middle: 'Christian', rule: 'reviewed-same-ward-record', confidence: 'high', evidence }).kind, 'fill');
+  assert.equal(reviewedFillDecision(clean('William Ch. Seyers'), { decision: 'resolved', middle: 'Robert', rule: 'reviewed-same-ward-record', confidence: 'high', evidence }).reason, 'invalid-decision');
+  assert.equal(reviewedFillDecision(clean('William Charles Seyers'), { decision: 'resolved', middle: 'Charles', rule: 'reviewed-same-ward-record', confidence: 'high', evidence }).reason, 'invalid-decision');
+  const refused = [
+    [clean('Mrs. M. Beattie'), { decision: 'resolved', first: 'Mary', rule: 'reviewed-newspaper', confidence: 'high', citations }],   // a woman's title
+    [clean('J. Smith'), { decision: 'resolved', first: 'William', rule: 'reviewed-newspaper', confidence: 'high', citations }],     // not the initial
+    [clean('John Smith'), { decision: 'resolved', first: 'John', rule: 'reviewed-newspaper', confidence: 'high', citations }],      // not missing
+    [clean('J. Smith'), { decision: 'resolved', first: 'John', rule: 'same-person-forename', confidence: 'high', citations }],     // not a reviewed rule
+    [clean('J. Smith'), { decision: 'resolved', first: 'John', rule: 'reviewed-newspaper', confidence: 'high' }],                  // no evidence at all
+    [clean('J. Smith'), { decision: 'kept', rule: 'kept-somehow', confidence: 'high' }],
+  ];
+  for (const [cleaned, d] of refused) {
+    assert.equal(reviewedFillDecision(cleaned, /** @type {import('@civgraph/core/printed-names.mjs').ReviewDecision} */ (d)).reason, 'invalid-decision', `${cleaned.name} ${d.first}`);
+  }
+});
+
+test('the committed review decisions: each cites its evidence, never fills a woman, and agrees with the initial', () => {
+  const file = JSON.parse(readFileSync(DECISIONS_FILE, 'utf8'));
+  let resolved = 0;
+  let kept = 0;
+  for (const [sourceFile, byName] of Object.entries(file.decisions)) {
+    assert.match(sourceFile, /^data\/elections-source\/data\/elections\/[a-z0-9-]+\/\d{4}(?:-\d{2}-\d{2})?\//);
+    for (const [name, d] of Object.entries(/** @type {Record<string, import('@civgraph/core/printed-names.mjs').ReviewDecision>} */ (byName))) {
+      assert.ok(['high', 'medium'].includes(d.confidence), `${name}: confidence`);
+      assert.ok((d.evidence || []).length + (d.citations || []).length > 0, `${name}: cites nothing`);
+      for (const c of d.citations || []) assert.ok(c.source && c.states, `${name}: citation`);
+      const cleaned = clean(name);
+      if (d.decision === 'resolved') {
+        resolved += 1;
+        assert.equal(reviewedFillDecision(cleaned, d).kind, 'fill', `${sourceFile}: ${name} -> ${d.first}`);
+      } else {
+        kept += 1;
+        assert.equal(reviewedFillDecision(cleaned, d).kind, 'none', `${sourceFile}: ${name}`);
+        if (cleaned.female) assert.equal(d.rule, 'kept-woman-title');
+      }
+    }
+  }
+  assert.deepEqual({ resolved, kept }, file.counts);
 });
 
 test('the bundle candidacy carries the cleaned name only where the build cleaned it', () => {

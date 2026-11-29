@@ -7,12 +7,14 @@
  *  1. cleanPrintedName(): the printer's conventions, by rule, from a table
  *     (data/elections/ni-local/name-abbreviations.json): standard contractions of forenames
  *     ("Wm." William), the turned comma ("M'Kittrick" McKittrick), titles, honours and the
- *     generational suffix apart. An abbreviation with more than one reading ("Alex.") is held,
+ *     generational suffix apart. An abbreviation with more than one reading ("Ed.") is held,
  *     never expanded by rule.
  *  2. decideForenameFill(): an initial-only or surname-only candidacy takes the forename the same
  *     person's other candidacies write out, under strict rules (same council and ward or division,
  *     within fifteen years, one forename only, no rival of the surname there), with the
  *     contests that supplied it as evidence.
+ *     A case it holds for review may be settled by a reviewed decision with its citations
+ *     (reviewedFillDecision(), data/elections/ni-local/name-review-decisions.json).
  *
  * Pure: the table and the rows are passed in. Neither layer touches the name as printed, nor the
  * name the person ids are keyed on: the result is a separate display name and its parts.
@@ -340,6 +342,41 @@ export function withForename(cleaned, first, table, change) {
 }
 
 /**
+ * The cleaned name with a held abbreviation among its middle names written out ("William Ch.
+ * Seyers" -> "William Charles Seyers"), its display rebuilt.
+ * @param {CleanedName} cleaned
+ * @param {string} token   the held abbreviation ("Ch.")
+ * @param {string} middle  the written-out name
+ * @param {AbbreviationTable} table
+ * @param {NameChange} change
+ * @returns {CleanedName}
+ */
+export function withMiddleName(cleaned, token, middle, table, change) {
+  const words = cleaned.parts.middle.split(' ');
+  const at = words.indexOf(token);
+  if (at < 0) return cleaned;
+  words[at] = middle;
+  const parts = { ...cleaned.parts, middle: words.join(' ') };
+  return {
+    ...cleaned,
+    parts,
+    display: displayOf(parts, shownTitlesOf(cleaned, table, Boolean(parts.first))),
+    changes: [...cleaned.changes, change],
+    held: cleaned.held.filter((h) => h.token !== token),
+  };
+}
+
+/**
+ * The held abbreviation among a cleaned name's middle names, if there is one.
+ * @param {CleanedName} cleaned
+ * @returns {HeldAbbreviation | undefined}
+ */
+export function heldMiddle(cleaned) {
+  const words = cleaned.parts.middle.split(' ');
+  return cleaned.held.find((h) => h.token !== cleaned.parts.first && words.includes(h.token));
+}
+
+/**
  * A forename written out in full: not an initial, not an abbreviation with a stop.
  * @param {string} word
  * @returns {boolean}
@@ -414,6 +451,7 @@ function middleInitials(middle) {
  * @typedef {object} FillDecision
  * @property {FillKind} kind
  * @property {string} [first]       the forename to fill (kind 'fill')
+ * @property {string} [middle]      a held middle abbreviation written out (kind 'fill', a reviewed decision)
  * @property {string} reason        why (a rule id)
  * @property {FillEvidence[]} evidence
  */
@@ -481,13 +519,73 @@ export function decideForenameFill(target, pool) {
 }
 
 /**
+ * One cited source a reviewed decision rests on, besides the contests in its evidence: a
+ * newspaper report, or the contest a written-out name came from, with what it states (paraphrased).
+ * @typedef {{ source: string, date?: string, page?: string, url?: string, states: string }} ReviewCitation
+ */
+
+/**
+ * A reviewed decision on a case the fills held for review
+ * (data/elections/ni-local/name-review-decisions.json, 29 Nov 2026 review): the forename the
+ * evidence settles ('resolved'), or the printed form kept ('kept': a woman's title, or the
+ * evidence shows the printed form is all there is).
+ * @typedef {object} ReviewDecision
+ * @property {'resolved' | 'kept'} decision
+ * @property {string} [first]          the forename (resolved only)
+ * @property {string} [middle]         the written-out middle name a held abbreviation stands for (resolved only)
+ * @property {string} rule             reviewed-same-ward-record, reviewed-same-person, reviewed-newspaper, kept-woman-title, kept-as-printed
+ * @property {'high' | 'medium'} confidence
+ * @property {FillEvidence[]} [evidence] the Civgraph contests that write the forename out
+ * @property {ReviewCitation[]} [citations]
+ * @property {string} [note]
+ */
+
+/** The rules a reviewed decision may name, by its kind. */
+export const REVIEW_RULES = Object.freeze({
+  resolved: Object.freeze(['reviewed-same-ward-record', 'reviewed-same-person', 'reviewed-newspaper']),
+  kept: Object.freeze(['kept-woman-title', 'kept-as-printed']),
+});
+
+/**
+ * A reviewed decision read against the candidacy it is for: a fill (kind 'fill', the decision's
+ * forename, its rule and evidence), the printed form kept (kind 'none'), or 'invalid' when the
+ * decision no longer fits the name (the forename is no longer missing, the forename disagrees
+ * with the initial, a woman's title would be filled, or the rule is not one of REVIEW_RULES).
+ * @param {CleanedName} cleaned  the candidacy's cleaned name (layer 1)
+ * @param {ReviewDecision} decision
+ * @returns {FillDecision}
+ */
+export function reviewedFillDecision(cleaned, decision) {
+  const evidence = decision.evidence || [];
+  if (decision.decision === 'kept') {
+    return REVIEW_RULES.kept.includes(decision.rule)
+      ? { kind: 'none', reason: decision.rule, evidence }
+      : { kind: 'review', reason: 'invalid-decision', evidence: [] };
+  }
+  const cited = evidence.length > 0 || (decision.citations || []).length > 0;
+  if (decision.middle !== undefined) {
+    // A held abbreviation among the middle names ("William Ch. Seyers"), its first forename present.
+    const held = heldMiddle(cleaned);
+    const fitsMiddle = decision.decision === 'resolved' && REVIEW_RULES.resolved.includes(decision.rule) && !decision.first
+      && Boolean(held) && !cleaned.female && isWrittenOut(decision.middle) && forenameConsistent(held?.token || '', decision.middle) && cited;
+    return fitsMiddle ? { kind: 'fill', middle: decision.middle, reason: decision.rule, evidence } : { kind: 'review', reason: 'invalid-decision', evidence: [] };
+  }
+  const first = decision.first || '';
+  const fits = decision.decision === 'resolved' && REVIEW_RULES.resolved.includes(decision.rule)
+    && forenameMissing(cleaned) && !cleaned.female && isWrittenOut(first)
+    && forenameConsistent(cleaned.parts.first, first) && cited;
+  return fits ? { kind: 'fill', first, reason: decision.rule, evidence } : { kind: 'review', reason: 'invalid-decision', evidence: [] };
+}
+
+/**
  * A forename fill as data/elections/ni-local/forename-fills.json records it.
- * @typedef {{ first: string, rule: string, personId?: number | null, evidence?: FillEvidence[] }} ForenameFill
+ * @typedef {{ first?: string, middle?: string, rule: string, personId?: number | null, evidence?: FillEvidence[] }} ForenameFill
  */
 
 /**
  * The cleaned name of a candidacy with its recorded forename fill, if it still applies (the
- * candidacy still lacks its forename, and the forename agrees with its initial).
+ * candidacy still lacks its forename, and the forename agrees with its initial; or, for a
+ * reviewed middle-name fill, the middle abbreviation is still held and agrees with the name).
  * @param {string} name
  * @param {AbbreviationTable} table
  * @param {ForenameFill | null | undefined} fill
@@ -495,6 +593,11 @@ export function decideForenameFill(target, pool) {
  */
 export function cleanedWithFill(name, table, fill) {
   const cleaned = cleanPrintedName(name, table);
+  if (fill?.middle) {
+    const held = heldMiddle(cleaned);
+    if (!held || !forenameConsistent(held.token, fill.middle)) return cleaned;
+    return withMiddleName(cleaned, held.token, fill.middle, table, { rule: fill.rule, from: held.token, to: fill.middle });
+  }
   if (!fill?.first || !forenameMissing(cleaned) || !forenameConsistent(cleaned.parts.first, fill.first)) return cleaned;
   return withForename(cleaned, fill.first, table, { rule: fill.rule, from: cleaned.parts.first, to: fill.first });
 }
