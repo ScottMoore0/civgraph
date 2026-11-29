@@ -103,7 +103,7 @@ function fixture(options = {}) {
     items: [{ id: 1, name: 'Antrim', aliases: ['Antrim', 'Aontroim'], center: [-6.2, 54.8] }, { id: 2, name: 'Down', aliases: ['Down'] }, { id: 3, name: 'Antrim', aliases: [] }],
   }));
   writeFileSync(path.join(dir, 'local-townlands-map-vector.json'), JSON.stringify({ items: [{ id: 'T9', name: 'Ballymore', aliases: ['Ballymore'] }] }));
-  writeFileSync(path.join(dir, 'provinces-1899-vector.json'), JSON.stringify({ items: [{ id: 'U', name: 'Ulster', aliases: ['Ulster', 'Cúige Uladh'] }] }));
+  writeFileSync(path.join(dir, 'provinces-1899-vector.json'), JSON.stringify({ items: [{ id: 'provinces-1899-vector-test-4', name: 'Ulster', aliases: ['Ulster', 'Cúige Uladh'] }] }));
   const catalogue = {
     subjects: [
       { id: 'counties', name: 'Counties & Provinces', series: ['counties-counties', 'counties-provinces'] },
@@ -245,7 +245,12 @@ test("places: one map's features for each of the catalogue's place series, the p
   assert.equal(townland.kind, 'Townlands');
   assert.equal(townland.mapSlug, 'townlands-local');
   assert.equal(townland.layerId, 'local-townlands-map-vector');
-  assert.deepEqual(detailOf(db, 'places', 'ulster-u').aliases, ['Cúige Uladh']);
+  // A feature numbered under its layer's old id keeps that id; its slug takes the new spelling
+  // (no "-test"), and the old slug is no record of its own (the page answers it with a 301).
+  const ulster = detailOf(db, 'places', 'ulster-provinces-1899-vector-4');
+  assert.deepEqual(ulster.aliases, ['Cúige Uladh']);
+  assert.equal(ulster.featureId, 'provinces-1899-vector-test-4');
+  assert.equal(detailOf(db, 'places', 'ulster-provinces-1899-vector-test-4'), null);
   const antrim = detailOf(db, 'places', 'antrim-1');
   assert.deepEqual(antrim, {
     slug: 'antrim-1', title: 'Antrim', kind: 'Counties & Provinces', aliases: ['Aontroim'], mapSlug: 'counties-map', mapTitle: 'Counties',

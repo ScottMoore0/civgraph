@@ -307,6 +307,32 @@ test('a retired entity slug answers 301 to the page it became, with or without s
   }
 });
 
+test('a place slug published with its layer id’s old "-test" spelling answers 301 to its new slug (launch decision D6)', async () => {
+  const sqlite = database();
+  const slug = 'abbey-tailte-centres-of-population-vector-1557';
+  const place = { ...PLACE, slug, title: 'Abbey', layerId: 'tailte-centres-of-population-vector', featureId: 'tailte-centres-of-population-vector-test-1557', sameName: [] };
+  transaction(sqlite, () => {
+    const rows = new TableWriter(sqlite, 'browse_entities');
+    rows.add({ type: 'places', slug, title: 'Abbey', ord: 1, year_from: null, year_to: null, card: JSON.stringify({ slug, title: 'Abbey' }), detail: JSON.stringify(place) });
+  });
+  const old = await get('places', 'abbey-tailte-centres-of-population-vector-test-1557?from=search', ON, sqlite);
+  assert.equal(old.status, 301);
+  assert.equal(old.headers.get('location'), `https://civgraph.net/browse/places/${slug}?from=search`);
+  const fresh = await get('places', slug, ON, sqlite);
+  assert.equal(fresh.status, 200);
+  assert.ok((await fresh.text()).includes('tailte-centres-of-population-vector-test-1557'), 'the feature id itself is unchanged');
+  // In any case, and with server-rendered pages off too (the alias is answered before any lookup).
+  const caps = await get('places', 'ABBEY-tailte-centres-of-population-vector-test-1557', OFF, sqlite);
+  assert.equal(caps.status, 301);
+  assert.equal(caps.headers.get('location'), `https://civgraph.net/browse/places/${slug}`);
+  assert.equal(resolveEntitySlugAlias('places', 'abbey-tailte-centres-of-population-vector-test-1557'), slug);
+  // Only places, and only that spelling: a real "test" in a slug is left alone.
+  assert.equal(resolveEntitySlugAlias('publishers', 'abbey-tailte-centres-of-population-vector-test-1557'), 'abbey-tailte-centres-of-population-vector-test-1557');
+  assert.equal(resolveEntitySlugAlias('places', 'kiltest-1011'), 'kiltest-1011');
+  assert.equal((await get('places', 'kiltest-1011', ON, sqlite)).status, 404);
+  assert.equal(await loadEntity(toD1(openSqlite(sqlite)), 'places', slug).then((r) => r?.slug), slug);
+});
+
 test('a database without browse_entities, or with it empty, serves the generic head, never a 404', async () => {
   for (const sqlite of [database({ dropTable: true }), database({ entities: false })]) {
     const res = await get('constituencies', CONSTITUENCY.slug, ON, sqlite);

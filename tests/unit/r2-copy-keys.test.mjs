@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { legacyLayerId, renameLayerId, renamePmtilesKey } from '@civgraph/core/layer-renames.mjs';
+import { legacyLayerId, renameLayerId, renameNumberedFeatureId, renamePmtilesKey } from '@civgraph/core/layer-renames.mjs';
 import { copyPairs, copySource, MAX_SINGLE_COPY_BYTES, planManifest, validateManifest, verifyPairs } from '../../scripts/publish/r2-copy-keys.mjs';
 import { s3BlobStore } from '@civgraph/storage/s3.mjs';
 
@@ -22,6 +22,20 @@ test('layer ids lose their -test suffix, and the rule reverses', () => {
   assert.equal(renameLayerId('-vector-test'), '-vector-test', 'a bare suffix is not an id');
   assert.equal(legacyLayerId('pc-2023-raster'), 'pc-2023-raster-test');
   assert.equal(legacyLayerId(renameLayerId('x-alias-test')), 'x-alias-test');
+  // The scanned-map image overlays, renamed 29 Nov 2026 (launch decision D6).
+  assert.equal(renameLayerId('wards-1984-wards85-antrim-1-raster-image-test'), 'wards-1984-wards85-antrim-1-raster-image');
+  assert.equal(legacyLayerId('lgd-1984-raster-image'), 'lgd-1984-raster-image-test');
+  assert.equal(renamePmtilesKey('data/maps/test/pmtiles/generated/lgd-1984-raster-image-test.pmtiles')?.to, 'data/maps/pmtiles/lgd-1984-raster-image.pmtiles');
+});
+
+test('a feature id numbered under an old layer id, or a slug ending in one, takes the new spelling; nothing else changes', () => {
+  assert.equal(renameNumberedFeatureId('tailte-centres-of-population-vector-test-0'), 'tailte-centres-of-population-vector-0');
+  assert.equal(renameNumberedFeatureId('abbey-tailte-centres-of-population-vector-test-1557'), 'abbey-tailte-centres-of-population-vector-1557');
+  assert.equal(renameNumberedFeatureId('x-raster-image-test-3'), 'x-raster-image-3');
+  assert.equal(renameNumberedFeatureId('pc-1885-ireland-raster-test-12'), 'pc-1885-ireland-raster-12');
+  for (const same of ['kiltest-1011', 'abbey-tailte-centres-of-population-vector-1557', 'a-vector-test', 'a-vector-test-1a', '-vector-test-2', 'ballymore-t9', '']) {
+    assert.equal(renameNumberedFeatureId(same), same, same);
+  }
 });
 
 test('PMTiles keys and CDN URLs map to the new prefix; anything else is not covered', () => {
