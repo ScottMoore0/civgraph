@@ -65,7 +65,8 @@ import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
 import { NO_LINKS, loadRecordLinks } from '@civgraph/api/pages/links.js';
 import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
 import { loadPartyProfile } from '@civgraph/api/pages/party.js';
-import { loadPersonVotes } from '@civgraph/api/pages/person.js';
+import { RESULTS_PER_PAGE, loadPersonResults, loadPersonVotes } from '@civgraph/api/pages/person.js';
+import { renderPersonResultsPage } from '@civgraph/ui/templates/records/person-results.js';
 import { counted, entityFactLine, factLine, listPageNumber, pagerState, renderEntityListPage } from '@civgraph/ui/templates/records/entity-list.js';
 import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/grouped-year.js';
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
@@ -680,6 +681,58 @@ async function entityListResponse(context, url, type) {
   });
 }
 
+/**
+ * /browse/persons/<slug>/results: a person's election results, server-rendered, one page of 50
+ * (?page=N; packages/ui/src/templates/records/person-results.js). Always rendered here, as the
+ * entity lists are: Browse has no other readable list of them. A person reached by another of
+ * their ids or an old slug is sent to the canonical address; a person who does not exist, a
+ * page number that is not one or a page past the end is a 404; a database outage sends the reader
+ * to the person's page.
+ * @param {FunctionContext} context
+ * @param {URL} url
+ * @param {string} slug  the person's slug as asked
+ * @returns {Promise<Response>}
+ */
+async function personResultsResponse(context, url, slug) {
+  const notFound = () => new Response('Not found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=60' } });
+  const wanted = listPageNumber(url.searchParams.get('page'));
+  if (wanted === null || !slug || slug.includes('/')) return notFound();
+  const personPage = () => Response.redirect(`${url.origin}/browse/persons/${encodeURIComponent(slug)}`, 302);
+  const db = binding(context.env, 'ELECTIONS_DB');
+  if (!db) return personPage();
+  /** @type {BrowseRecord | null | undefined} */
+  let record;
+  /** @type {Awaited<ReturnType<typeof loadPersonResults>>} */
+  let results;
+  try {
+    record = await lookupBrowseTableRecord(context.env, 'persons', slug);
+    if (record === null) return notFound();
+    if (!record) return personPage();
+    const head = recordMeta('persons', record);
+    if (head.slug && head.slug !== slug && head.slug.toLowerCase() !== slug.toLowerCase()) {
+      return Response.redirect(`${url.origin}/browse/persons/${encodeURIComponent(head.slug)}/results${url.search}`, 301);
+    }
+    results = await loadPersonResults(/** @type {D1Database} */ (db), record.id ?? null, wanted);
+  } catch (error) {
+    reportError(context.env, 'browse-person-results', error);
+    return personPage();
+  }
+  const state = pagerState(results.total, wanted, RESULTS_PER_PAGE);
+  if (state.page > state.pages) return notFound();
+  const head = recordMeta('persons', record);
+  const elections = /** @type {import('@civgraph/ui/templates/records/person-results.js').ResultsShare[]} */ (record.elections || []);
+  return htmlResponse(context.request, renderPersonResultsPage({
+    person: { name: head.title, slug: head.slug || slug, elections },
+    rows: results.rows,
+    total: results.total,
+    page: state.page,
+    perPage: RESULTS_PER_PAGE,
+  }), {
+    cacheControl: 'public, max-age=300',
+    datasetVersion: await datasetVersion(db),
+  });
+}
+
 /** The onRequestGet for /browse/<type>/*. */
 /**
  * @param {string} type  a BROWSE_PAGE_TYPES key
@@ -696,6 +749,8 @@ export function browsePageHandler(type) {
     // became: /browse/publishers/opendatani is /browse/publishers/open-data-ni.
     const renamed = isEntityType(type) ? resolveEntitySlugAlias(type, slug) : slug;
     if (renamed !== slug) return Response.redirect(`${url.origin}/browse/${type}/${encodeURIComponent(renamed)}${url.search}`, 301);
+    // A person's election results, page by page.
+    if (type === 'persons' && slug.endsWith('/results')) return personResultsResponse(context, url, slug.slice(0, -'/results'.length));
 
     const { ssr, preview } = ssrMode(context.env, type, url);
     /** @type {RecordHead | null | undefined} */

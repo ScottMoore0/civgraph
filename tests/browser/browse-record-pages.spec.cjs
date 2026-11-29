@@ -18,6 +18,7 @@ const { BASE } = require('./helpers/base-url.cjs');
 /** One record of each type, as the records build of 28 Nov 2026 holds them. */
 const PAGES = [
   ['person', '/browse/persons/gerry-adams-27771'],
+  ['person results', '/browse/persons/gerry-adams-27771/results'],
   ['election', '/browse/elections/dail-eireann-2016-02-26'],
   ['contest', '/browse/elections/dail-eireann-2016-02-26-louth'],
   ['party', '/browse/parties/sinn-fein'],
@@ -76,6 +77,22 @@ for (const [name, url] of PAGES) {
     }
   }
 }
+
+// A person's election results, page by page (w33-app-followups, 29 Nov 2026): linked from the
+// person's page, whole without JavaScript.
+test('a person page links to their election results, a table that needs no script', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/browse/persons/gerry-adams-27771`, { timeout: 120_000 });
+  await page.locator('#career a', { hasText: 'All election results, page by page' }).click();
+  await expect(page).toHaveURL(/\/browse\/persons\/gerry-adams-27771\/results$/);
+  await expect(page.locator('h1')).toHaveText('Gerry Adams: election results');
+  expect(await page.locator('main thead th').allTextContents()).toEqual(['Date', 'Election', 'Body', 'Area', 'Party as printed', 'Votes', '%', 'Stage', 'Result']);
+  await expect(page.locator('main tbody tr').first()).toContainText('1982 Northern Ireland Assembly election');
+  await expect(page.locator('main tbody tr').first()).toContainText('Elected Stage 1');
+  await expect(page.locator('main tbody tr', { hasText: 'Louth' }).first()).toContainText(/Elected/);
+  await context.close();
+});
 
 test('an old #/ address of a record opens its server-rendered page', async ({ page }) => {
   await page.goto(`${BASE}/browse/#/persons/gerry-adams-27771`, { timeout: 120_000 });

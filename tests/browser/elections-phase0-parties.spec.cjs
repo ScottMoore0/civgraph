@@ -51,5 +51,7 @@ test.describe('Civgraph Elections: phase 0 parties and sources', () => {
     await expect(page.locator('main')).not.toContainText('(as printed: George McManus)');
     await page.goto('/elections/person/144308/');
     await expect(page.locator('.el-career')).toContainText("(as printed: George M'Manus)", { timeout: 30000 });
+    // The person's results page (w33-app-followups): every result, page by page, on the server.
+    await expect(page.locator('main a', { hasText: 'All election results, page by page' })).toHaveAttribute('href', '/browse/persons/george-m-manus-144308/results');
   });
 });

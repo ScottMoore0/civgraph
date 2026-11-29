@@ -115,6 +115,15 @@ export function candidacyLinks(row) {
 }
 
 /**
+ * A person's election results, page by page (person-results.js): page 1 without a query.
+ * @param {string} slug
+ * @param {number} [pageNumber]
+ */
+export function personResultsPath(slug, pageNumber = 1) {
+  return `${recordPagePath('persons', slug)}/results${pageNumber > 1 ? `?page=${pageNumber}` : ''}`;
+}
+
+/**
  * A candidacy's name as printed, where it differs from the name the person's page shows; '' else.
  * @param {Pick<PersonCandidacy, 'nameAsPrinted'> | null | undefined} row
  * @param {string | undefined} shown  the person's name on the page
@@ -352,6 +361,8 @@ export function personBody(record, { canonical, links } = {}) {
     id: 'career',
     title: 'Electoral career',
     count: elections.length || null,
+    // Every result on a page of its own, with the stage and the party as printed (w33-app-followups).
+    note: elections.length && record.slug ? link(personResultsPath(record.slug), 'All election results, page by page') : '',
     body: html`${timeline({
       label: 'Contests',
       points: elections.map((row) => ({

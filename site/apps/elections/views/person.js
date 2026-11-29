@@ -7,7 +7,7 @@ import { personCandidacies, personRecord, personSearch } from '../lib/api.js';
 import { careerRows, careerSummary, namesakes } from '../lib/career.js';
 import { appUrl, esc, fmtDate, fmtInt, fmtPct } from '../lib/format.js';
 import { nameAsPrintedHtml, partyChip } from '../lib/party.js';
-import { areaUrl, personAppUrl, personBrowseUrl } from '../lib/place-urls.js';
+import { areaUrl, personAppUrl, personBrowseUrl, personResultsUrl } from '../lib/place-urls.js';
 import { TEXT, fill } from '../lib/places-text.js';
 import { yearSpan } from '../../../pkg/core/src/format.js';
 
@@ -38,7 +38,7 @@ export async function render(root, route) {
     <header class="el-head">
       <h1>${esc(person.title)}</h1>
       <p class="el-lead">${esc(fill(TEXT.personSummary, { stood: fmtInt(sum.stood), elected: fmtInt(sum.elected), years: yearSpan(sum.firstYear, sum.lastYear) }))}${sum.bodies.length ? ` · ${esc(sum.bodies.join(', '))}` : ''}</p>
-      <p class="el-muted"><a href="${esc(personBrowseUrl(person.slug))}">${esc(TEXT.personBrowse)}</a></p>
+      <p class="el-muted"><a href="${esc(personBrowseUrl(person.slug))}">${esc(TEXT.personBrowse)}</a> · <a href="${esc(personResultsUrl(person.slug))}">${esc(TEXT.personResults)}</a></p>
     </header>
     <section aria-labelledby="el-career"><h2 id="el-career">${esc(TEXT.personCareer)}</h2>
       <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="el-career"><table class="cg-table cg-table--compact el-career">

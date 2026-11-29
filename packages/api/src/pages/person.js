@@ -7,6 +7,7 @@
 import { parseJson } from '../handlers/_records.js';
 import { asStore } from '@civgraph/storage/d1.js';
 import { VOTES } from '../queries/votes.js';
+import { PERSONS } from '../queries/cards.js';
 
 /** How many of a person's most recent votes the page lists (the rest are in the votes answer). */
 export const RECENT_VOTES = 20;
@@ -54,4 +55,29 @@ export async function loadPersonVotes(source, personId, { recent = RECENT_VOTES 
   } catch {
     return null;
   }
+}
+
+/** How many of a person's candidacies a page of their election results lists (/browse/persons/<slug>/results). */
+export const RESULTS_PER_PAGE = 50;
+
+/**
+ * One page of a person's candidacies, oldest first, for their results page: how many there are in
+ * all, and the rows of page `pageNumber` (none past the end). Throws when the database cannot
+ * answer; the page handler then sends the reader to the person's page.
+ * @param {import('@civgraph/storage/store.js').RecordStore | D1Database} source
+ * @param {string | number | null | undefined} personId
+ * @param {number} pageNumber  from 1
+ * @param {{ perPage?: number }} [options]
+ * @returns {Promise<{ total: number, rows: import('@civgraph/ui/templates/records/person-results.js').PersonResultRow[] }>}
+ */
+export async function loadPersonResults(source, personId, pageNumber, { perPage = RESULTS_PER_PAGE } = {}) {
+  const id = String(personId ?? '').replace(/^person:/, '').trim();
+  if (!id) return { total: 0, rows: [] };
+  const store = asStore(source);
+  const count = await store.first(PERSONS.resultsTotal, [id]);
+  const total = Number(count?.['n']) || 0;
+  const offset = (Math.max(1, Math.floor(pageNumber)) - 1) * perPage;
+  if (!total || offset >= total) return { total, rows: [] };
+  const rows = /** @type {import('@civgraph/ui/templates/records/person-results.js').PersonResultRow[]} */ (await store.all(PERSONS.results, [id, perPage, offset]));
+  return { total, rows };
 }

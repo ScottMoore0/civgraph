@@ -165,11 +165,12 @@ const LIST_COLUMNS = {
  * The pager: "51–100 of 31,240" and the previous and next pages' links.
  * @param {string} type
  * @param {PagerState} state
+ * @param {(pageNumber: number) => string} [pathOf]  a page's address, for a list other than a type's (a person's results)
  */
-export function listPager(type, state) {
+export function listPager(type, state, pathOf = (n) => listPagePath(type, n)) {
   if (state.pages <= 1) return '';
   const status = state.from ? `${numberText(state.from)}–${numberText(state.to)} of ${numberText(state.total)}` : `${numberText(state.total)} in all`;
-  return html`<nav class="cg-pager" aria-label="Pages"><p class="cg-pager__status">${status}</p><p class="cg-pager__links">${state.previous ? html`<a${attrs({ href: listPagePath(type, state.previous), rel: 'prev' })}>Previous</a>` : ''} ${state.next ? html`<a${attrs({ href: listPagePath(type, state.next), rel: 'next' })}>Next</a>` : ''}</p></nav>`;
+  return html`<nav class="cg-pager" aria-label="Pages"><p class="cg-pager__status">${status}</p><p class="cg-pager__links">${state.previous ? html`<a${attrs({ href: pathOf(state.previous), rel: 'prev' })}>Previous</a>` : ''} ${state.next ? html`<a${attrs({ href: pathOf(state.next), rel: 'next' })}>Next</a>` : ''}</p></nav>`;
 }
 
 /**

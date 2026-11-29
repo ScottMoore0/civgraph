@@ -47,6 +47,25 @@ export const PERSONS = Object.freeze({
      WHERE c.person_id = ?1
      ORDER BY e.date, e.key, c.contest_seq, c.ord`,
   /**
+   * [personId, limit, offset] -> one page of a person's candidacies, oldest first, for their results
+   * page (/browse/persons/<slug>/results): each with its body, the party and name as printed, the
+   * stage the candidate was elected or excluded at, and how many stages the contest's count had.
+   */
+  results: `SELECT c.election_key AS electionKey, e.slug AS electionSlug, e.display_title AS electionTitle, e.date, e.body,
+       e.body_slug AS bodySlug, c.contest_seq AS contestSeq, k.name AS contest, k.slug AS contestSlug, c.name,
+       c.name_as_printed AS nameAsPrinted, c.party_label AS party, c.party_as_printed AS partyAsPrinted,
+       c.ballot_description AS ballotDescription, c.first_prefs AS firstPrefs, c.elected, c.elected_at AS electedAt,
+       c.excluded, c.excluded_at AS excludedAt, c.status, c.unopposed,
+       (SELECT MAX(r.count_number) FROM ${T.counts} r WHERE r.election_key = c.election_key AND r.contest_seq = c.contest_seq) AS stages
+     FROM candidacies c
+     JOIN ${T.elections} e ON e.key = c.election_key
+     JOIN contests k ON k.election_key = c.election_key AND k.seq = c.contest_seq
+     WHERE c.person_id = ?1
+     ORDER BY e.date, e.key, c.contest_seq, c.ord
+     LIMIT ?2 OFFSET ?3`,
+  /** [personId] -> { n }: how many candidacies a person has */
+  resultsTotal: 'SELECT COUNT(*) AS n FROM candidacies WHERE person_id = ?1',
+  /**
    * A filter clause for the People list: the person's card lists any of these party names (placeholders
    * such as ?3). Read through person_card_parties' (party, slug) key: one index range per name, then the
    * matching cards by slug, never a read of every card.
