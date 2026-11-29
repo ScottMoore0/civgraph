@@ -39,7 +39,7 @@ export const VIEW_TEXT = Object.freeze({
   mapLabel: 'Map of {election}: {key}',
   loading: 'Loading the map…',
   drawn: '{n} of {total} contests drawn.',
-  drawnSome: '{n} of {total} contests drawn (the rest have no matching map area).',
+  drawnSome: '{n} of {total} contests drawn. No boundary is held for: {names}.',
   failed: 'The map could not load: {error}',
   contest: 'Contest',
   closeSummary: '{n} of {total} contests had a margin under {limit}.',
@@ -125,7 +125,8 @@ export async function mapData(el, mode, opt = {}) {
   }
   const legend = filtering ? [...result.legend, { kind: /** @type {const} */ ('empty'), colours: [], label: MAP_TEXT.filteredOut }] : result.legend;
   const drawn = result.figures.filter((f) => f.feature).length;
-  return { colours, labels, patterns, images, legend, title: result.title, table, figures: result.figures, matched: drawn, total: result.figures.length };
+  const notDrawn = result.figures.filter((f) => !f.feature).map((f) => f.name);
+  return { colours, labels, patterns, images, legend, title: result.title, table, figures: result.figures, matched: drawn, total: result.figures.length, notDrawn };
 }
 
 /**
@@ -341,7 +342,7 @@ export async function render(root, route, ctx) {
     await idle(map, 15000, ctx.signal);
     if (ctx.stale()) return el.displayTitle;
     status.dataset['state'] = statusRun.to('drawn');
-    status.textContent = fill(data.matched < data.total ? VIEW_TEXT.drawnSome : VIEW_TEXT.drawn, { n: data.matched, total: data.total });
+    status.textContent = fill(data.matched < data.total ? VIEW_TEXT.drawnSome : VIEW_TEXT.drawn, { n: data.matched, total: data.total, names: data.notDrawn.join(', ') });
   } catch (err) {
     if (ctx.stale()) return el.displayTitle;
     status.dataset['state'] = statusRun.to('failed');

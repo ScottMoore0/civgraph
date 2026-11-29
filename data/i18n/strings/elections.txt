@@ -204,7 +204,7 @@
 @elections.map_view.map_label Map of {election}: {key} ¦ ¦
 @elections.map_view.loading Loading the map… ¦ ¦
 @elections.map_view.drawn {n} of {total} contests drawn. ¦ ¦
-@elections.map_view.drawn_some {n} of {total} contests drawn (the rest have no matching map area). ¦ ¦
+@elections.map_view.drawn_some {n} of {total} contests drawn. No boundary is held for: {names}. ¦ ¦
 @elections.map_view.failed The map could not load: {error} ¦ ¦
 @elections.map_view.close_summary {n} of {total} contests had a margin under {limit}. ¦ ¦
 @elections.map_view.close_none No contest had a margin under {limit}. ¦ ¦

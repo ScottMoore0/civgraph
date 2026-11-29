@@ -945,10 +945,11 @@ dailApprovedCandidateAliasIndex = buildDailApprovedCandidateAliasIndex(dailAppro
 
 /** @type {Map<string, Map<string, string | string[]>>} */
 const SOURCE_NAME_ALIASES = new Map([
-  // The 1929-72 Stormont seat for Antrim town is "Antrim Borough" in every result, but both
-  // constituency maps label it plain ANTRIM, so it was the one seat left uncoloured.
+  // The 1929-72 Stormont seat for Antrim town is "Antrim Borough" in every result, but the 1929
+  // constituency map labels it plain ANTRIM, so it was the one seat left uncoloured. Not for the
+  // 1969 map: it has no Antrim seat (redrawn in 1968, not in its file), and every Co. Antrim seat
+  // there carries ANTRIM as its county, so the alias drew Antrim Borough on Mid Antrim.
   ['stormont-1929', new Map([['ANTRIM', 'Antrim Borough']])],
-  ['stormont-1969', new Map([['ANTRIM', 'Antrim Borough']])],
   // Strabane Urban District's wards as its council results name them (strabane-urban-district-council).
   ['eds-ulster-1911', new Map([
     ['STRABANE NORTH URBAN', 'North Ward'],
