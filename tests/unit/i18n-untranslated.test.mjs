@@ -2,8 +2,8 @@
 // patterned in site/assets/i18n/en.json). data/i18n/review/untranslated-ui.txt lists every string
 // the interface source holds that en.json lacks, each with its class from
 // data/i18n/review/untranslated-ui-triage.tsv; "interface" (unclassified) and "later" lines are
-// still to key. The count of them, as the source stands now, may not exceed the committed list's,
-// and the committed list's may not exceed main's (or I18N_BASELINE_REF's). New interface text is
+// still to key. The committed list's count of them is the source's as it stands now (so the list
+// is never out of date), and may not exceed main's (or I18N_BASELINE_REF's). New interface text is
 // keyed in data/i18n/strings/<surface>.txt (then npm run i18n:build), or, if it is not interface
 // text, given its class in the triage file; then node scripts/i18n/extract-ui-strings.mjs
 // --missing --review rewrites the list.
@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  buildReview, isCode, looksLikeUi, parseTriage, placeholderShape, REVIEW_FILE, reviewText, TODO_CLASSES, todoCount, unkeyed, withoutGenerated
+  buildReview, CURRENT_MARK, hasClassColumn, isCode, LIST_HEADER, looksLikeUi, parseTriage, placeholderShape, REVIEW_FILE, reviewText, TODO_CLASSES, todoCount, unkeyed, withoutGenerated
 } from '../../scripts/i18n/extract-ui-strings.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -26,7 +26,7 @@ const committed = readFileSync(new URL(REVIEW_FILE, new URL('../../', import.met
  * @returns {number}
  */
 function committedTodo(text) {
-  if (text.includes('# class\t')) return todoCount(text);
+  if (hasClassColumn(text)) return todoCount(text);
   return text.split('\n').filter((line) => line && !line.startsWith('#')).length;
 }
 
@@ -82,6 +82,27 @@ test('the triage file is well formed, and its classes reach the list', () => {
   assert.deepEqual(TODO_CLASSES, ['interface', 'later']);
 });
 
+test('a list with classes is told by its column line, so its count is the lines still to key', () => {
+  const text = reviewText([
+    { text: 'Authors', surfaces: ['app'], files: ['x.js'], count: 1 },
+    { text: 'Phelim Birch', surfaces: ['app'], files: ['x.js'], count: 1 }
+  ], new Map([['Phelim Birch', 'data']]));
+  // The column line names the tab as <TAB>. A check that looked for a tab character took every
+  // list for one from before the triage and counted all its lines (437 on 29 Nov 2026, when 82
+  // were still to key), so the list could fall out of date and the check still pass.
+  assert.ok(text.split('\n').includes(LIST_HEADER));
+  assert.equal(hasClassColumn(text), true);
+  assert.equal(hasClassColumn('# an old list\nAuthors\nPhelim Birch\n'), false);
+  assert.equal(hasClassColumn('# class\tsurface\tfiles\ttext\r\n'), true);
+  assert.equal(todoCount(text), 1);
+});
+
+test('the committed list is current: it counts as many strings still to key as the source has', () => {
+  const now = todoCount(buildReview(ROOT).text);
+  const mine = committedTodo(committed);
+  assert.equal(mine, now, `${REVIEW_FILE} lists ${mine} strings still to key, the source has ${now}: node scripts/i18n/extract-ui-strings.mjs --missing --review`);
+});
+
 test('the triage file of the repository parses, and no line of it is stale', (t) => {
   const review = buildReview(ROOT);
   assert.deepEqual(review.problems, []);
@@ -99,6 +120,12 @@ test('interface text with no key only shrinks: the source against the committed 
   const base = baseList();
   if (!base) {
     t.diagnostic(`no ${REVIEW_FILE} on main or origin/main to compare with`);
+    return;
+  }
+  if (!base.text.includes(CURRENT_MARK)) {
+    // A list from before lists were held to the source may be stale (main's said 0 to key on
+    // 29 Nov 2026, when 82 were), so it gives no honest count to hold this one to.
+    t.diagnostic(`${base.ref}'s ${REVIEW_FILE} is from before lists were kept current; not compared`);
     return;
   }
   const theirs = committedTodo(base.text);
