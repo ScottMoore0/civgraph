@@ -62,6 +62,7 @@ export function apiExamples(key) {
   const k = encodeURIComponent(key || 'dail-eireann__2024-11-29');
   return [
     ['/api/v1/', DATA_PAGE.apiIndex],
+    // arch-ok R5: a link for readers to the OpenAPI document, not an answer this page reads
     ['/api/v1/openapi.json', DATA_PAGE.apiOpenapi],
     ['/api/v1/elections', DATA_PAGE.apiElections],
     [`/api/v1/elections?key=${k}&constituency=0`, DATA_PAGE.apiContest],

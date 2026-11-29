@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  byBody, contestsOf, foldPlaceName, layerParts, lookupHtml, lookupQuery, matchNames, nameKey, parsePostcode, placeContext,
+  byBody, contestsOf, foldPlaceName, layerParts, lookupHtml, lookupQuery, matchNames, nameKey, readPostcode, placeContext,
   postcodePlaceId, shardFile, shardOf,
 } from '@civgraph/core/place-lookup.mjs';
 import { lookupAnswer } from '@civgraph/api/handlers/elections/lookup.js';
@@ -20,12 +20,12 @@ test('names fold as the Python build folds them (the shared cases)', () => {
 });
 
 test('a postcode is read to its district and sector; the rest is dropped', () => {
-  assert.deepEqual(parsePostcode('bt9'), { district: 'BT9', sector: null });
-  assert.deepEqual(parsePostcode('BT9 5'), { district: 'BT9', sector: 'BT9 5' });
-  assert.deepEqual(parsePostcode('BT09 5AB'), { district: 'BT9', sector: 'BT9 5' });
-  assert.deepEqual(parsePostcode('bt95ab'), { district: 'BT9', sector: 'BT9 5' });
-  assert.deepEqual(parsePostcode('BT94'), { district: 'BT94', sector: null });
-  assert.equal(parsePostcode('Ballymacward'), null);
+  assert.deepEqual(readPostcode('bt9'), { district: 'BT9', sector: null });
+  assert.deepEqual(readPostcode('BT9 5'), { district: 'BT9', sector: 'BT9 5' });
+  assert.deepEqual(readPostcode('BT09 5AB'), { district: 'BT9', sector: 'BT9 5' });
+  assert.deepEqual(readPostcode('bt95ab'), { district: 'BT9', sector: 'BT9 5' });
+  assert.deepEqual(readPostcode('BT94'), { district: 'BT94', sector: null });
+  assert.equal(readPostcode('Ballymacward'), null);
   assert.equal(lookupQuery('BT9 5AB'), 'BT9 5', 'a full postcode never reaches the address bar or the request');
   assert.equal(lookupQuery('  Kill   Glebe '), 'Kill Glebe');
   assert.equal(postcodePlaceId('BT9 5'), 'pc-BT9-5');

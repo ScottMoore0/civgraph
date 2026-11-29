@@ -17,7 +17,7 @@
 import { ELECTION_DATA } from '@civgraph/config';
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
 import {
-  contestsOf, foldPlaceName, layerParts, lookupQuery, matchNames, nameKey, parsePostcode, postcodePlaceId, shardFile, shardOf,
+  contestsOf, foldPlaceName, layerParts, lookupQuery, matchNames, nameKey, readPostcode, postcodePlaceId, shardFile, shardOf,
 } from '@civgraph/core/place-lookup.mjs';
 import { ELECTIONS_API } from '../../queries/elections.js';
 
@@ -67,7 +67,7 @@ export async function lookupAnswer(db, bucket, ask) {
     const record = await placeRecord(bucket, index, wantId);
     if (record) chosen = { id: wantId, record };
   } else if (query) {
-    const pc = parsePostcode(query);
+    const pc = readPostcode(query);
     if (pc) {
       for (const code of [pc.sector, pc.district]) {
         if (!code) continue;

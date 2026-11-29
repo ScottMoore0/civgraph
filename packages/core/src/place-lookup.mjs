@@ -43,7 +43,7 @@ export function nameKey(folded) {
  * @param {unknown} value
  * @returns {{ district: string, sector: string | null } | null}
  */
-export function parsePostcode(value) {
+export function readPostcode(value) {
   const m = String(value ?? '').trim().toUpperCase().match(/^BT\s*(\d{1,2})(?:\s*(\d)(?:\s*[A-Z]{0,2})?)?$/);
   if (!m) return null;
   const district = `BT${Number(m[1])}`;
@@ -60,7 +60,7 @@ export const postcodePlaceId = (code) => `pc-${String(code).replace(/ /g, '-')}`
  * @returns {string}
  */
 export function lookupQuery(value) {
-  const pc = parsePostcode(value);
+  const pc = readPostcode(value);
   if (pc) return pc.sector || pc.district;
   return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, 80);
 }
