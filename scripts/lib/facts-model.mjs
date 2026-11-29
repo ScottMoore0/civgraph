@@ -143,6 +143,33 @@ export function formatFactDate(date) {
   return m[1];
 }
 
+/** The characters of a date each precision keeps. */
+const PRECISION_LENGTH = /** @type {const} */ ({ year: 4, month: 7, day: 10 });
+
+/**
+ * The citations a party's founding or dissolution date takes from the party's cited events
+ * (party-events.json, which name the event `type`, and party-lineage.json, which name it `kind`):
+ * those of every event of that kind (a founding by a split included) whose date is the fact's
+ * date to the fact's precision. An event less precise than the fact is no reference for it: a
+ * source giving only "April 1970" does not cite "21 April 1970". A fact's precision is the one
+ * recorded, or the date's own where that is coarser ("1984" recorded as day-precise is a year).
+ * @template {{ citations?: readonly unknown[] | null | undefined, type?: string | undefined, kind?: string | undefined, date?: string | null | undefined }} E
+ * @param {'founded' | 'dissolved'} fact
+ * @param {string | null | undefined} date  as stored; a year-precise date may be padded ("1977-01-01")
+ * @param {string | null | undefined} precision  year, month or day
+ * @param {readonly E[]} events
+ * @returns {unknown[]}
+ */
+export function datedFactCitations(fact, date, precision, events) {
+  const own = precisionOf(String(date || '').slice(0, 10));
+  if (!own) return [];
+  const stated = precision === 'year' || precision === 'month' || precision === 'day' ? precision : own;
+  const effective = PRECISION_LENGTH[stated] < PRECISION_LENGTH[own] ? stated : own;
+  const want = String(date).slice(0, PRECISION_LENGTH[effective]);
+  const kinds = fact === 'founded' ? ['founded', 'split-from'] : ['dissolved'];
+  return events.filter((e) => kinds.includes(String(e.type ?? e.kind)) && e.date === want).flatMap((e) => [...(e.citations || [])]);
+}
+
 /**
  * "1972-03 to 1974-01" as a reader's span: "March 1972 – January 1974", "from 1998", "until May
  * 1987". Where a source shows only that the person was in post by a date (startBy), and not when

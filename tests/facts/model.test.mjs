@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  browsePartySlugResolver, checkFactsModel, formatFactDate, formatSpan, indexFactsModel, loadFactsModel, notAfter, precisionOf, schemaErrors,
+  browsePartySlugResolver, checkFactsModel, datedFactCitations, formatFactDate, formatSpan, indexFactsModel, loadFactsModel, notAfter, precisionOf, schemaErrors,
 } from '../../scripts/lib/facts-model.mjs';
 
 const cite = { kind: 'book', title: 'Elliott and Flackes (1999), Dictionary, p. 469', publisher: 'Blackstaff Press', url: null, page: '469', citation: 'Elliott & Flackes (1999), p. 469' };
@@ -114,4 +114,23 @@ test('registry ids resolve to Browse party slugs through their labels', () => {
   assert.equal(resolve('uup'), 'uup');
   assert.equal(resolve('vanguard'), 'vanguard-unionist-progressive-party');
   assert.equal(resolve('ghost'), null);
+});
+
+test('a founding or dissolution date is cited only by events that give it to its precision', () => {
+  const a = { title: 'A' }; const b = { title: 'B' }; const c = { title: 'C' }; const d = { title: 'D' }; const e = { title: 'E' };
+  const events = [
+    { type: 'founded', date: '1970-04', citations: [a] },        // month only: no reference for a day
+    { type: 'founded', date: '1970-04-21', citations: [b] },     // party-events names the type
+    { kind: 'founded', date: '1970-04-21', citations: [c] },     // party-lineage names the kind
+    { type: 'renamed', date: '1970-04-21', citations: [d] },     // another kind of event
+    { type: 'split-from', date: '1975', citations: [e] },        // a founding by a split
+  ];
+  assert.deepEqual(datedFactCitations('founded', '1970-04-21', 'day', events), [b, c]);
+  assert.deepEqual(datedFactCitations('founded', '1970-04-21', 'month', events), [a]);
+  // a padded year-precise date, and a day-recorded date that is only a year
+  assert.deepEqual(datedFactCitations('founded', '1975-01-01', 'year', events), [e]);
+  assert.deepEqual(datedFactCitations('founded', '1975', 'day', events), [e]);
+  assert.deepEqual(datedFactCitations('dissolved', '1970-04-21', 'day', events), []);
+  assert.deepEqual(datedFactCitations('dissolved', '1984', 'day', [{ type: 'dissolved', date: '1984', citations: [a] }]), [a]);
+  assert.deepEqual(datedFactCitations('founded', '', 'day', events), []);
 });
