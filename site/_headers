@@ -219,12 +219,19 @@
 # NOT set: default-src/script-src. Adding those before the inline handlers are
 # removed would break the map on the first request, and a CSP that has to be
 # reverted teaches everyone to distrust the file.
+#
+#   Permissions-Policy      no camera, microphone, location, payment or USB: the site uses none.
+#
+# Pages applies this file to static files only. Answers from Functions (Browse record pages,
+# /proni, /qub, the API) get the same six headers from functions/_middleware.js
+# (packages/api/src/security-headers.js); a unit test keeps its values equal to this block.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 # The Elections result widget (/apps/elections/embed/), made to be framed. EMBEDDING IS OFF: only
 # this site's own pages may frame it ('self'). Pages applies matching rules in file order, so this
