@@ -135,14 +135,14 @@
         "UKUP",
         "UK Unionist Party"
       ],
-      "founded": "1996-04-20",
-      "foundedPrecision": "day",
+      "founded": "1995-01-01",
+      "foundedPrecision": "year",
       "dissolved": "2008-09-04",
       "status": "dissolved",
-      "source": "supplied by repository owner, 2026-07-26",
+      "source": "History of Parliament, Members after 1832 (formed 1995; registered 14 January 1999); ARK (UK Unionist Party at the 15 June 1995 North Down by-election); Electoral Commission PP107 (voluntarily deregistered 4 September 2008) (research 2026-11-29)",
       "confidence": "high",
       "provisional": false,
-      "notes": "'UK Unionist Party' is the same organisation under a second string, used only by the local-government dataset (22 candidacies, 1997-2005). Robert McCartney's 1995-06-15 North Down by-election candidacy carries the string 'UKUP' ten months before this founding date and is reported as a contradiction; the party was constituted after that by-election, so the label appears to have been applied retrospectively. Last candidacy is 2007-03-07, eighteen months before dissolution. The Northern Ireland Unionist Party split from the UKUP in 1999 and is recorded separately as niup, with splitFrom pointing here; note the two organisations wound up within six months of each other in 2008 (NIUP 10 March, UKUP 4 September)."
+      "notes": "Formed in 1995: the UK Unionist label was first used by Robert McCartney at the North Down by-election of 15 June 1995 (ARK; History of Parliament gives 'formed 1995'); recorded as 1995-01-01 with precision 'year'. The previous 1996-04-20 (Wikipedia, citing Sunday Life, 21 April 1996, p. 10) is a meeting: on Saturday 20 April 1996 McCartney, described as the 'Independent UK Unionist' MP, met prospective independent candidates for the 30 May 1996 Forum election (Sunday Life, checked in the BNA 29 Nov 2026); it is now a dated event. Named in the Northern Ireland (Entry to Negotiations, etc) Act 1996, Schedule 1 (29 April 1996); registered 14 January 1999 (PP107); voluntarily deregistered 4 September 2008, its end date. 'UK Unionist Party' is the same organisation under a second string, used only by the local-government dataset (22 candidacies, 1997-2005). Last candidacy is 2007-03-07. The Northern Ireland Unionist Party split from the UKUP in 1999 and is recorded separately as niup, with splitFrom pointing here."
     },
     {
       "id": "niup",
@@ -295,14 +295,25 @@
       "aliases": [
         "PUP"
       ],
-      "founded": "1977-01-01",
+      "founded": "1978-01-01",
       "foundedPrecision": "year",
       "dissolved": null,
       "status": "unknown",
-      "source": "supplied by repository owner, 2026-07-26 (year only)",
+      "source": "Elliott & Flackes (1999), p. 399 (research 2026-11-29; the earlier 1977, supplied 2026-07-26, had no source)",
       "confidence": "high",
       "provisional": false,
-      "notes": "Only the year is known, so the date is recorded as 1977-01-01 with foundedPrecision 'year'. That 01-01 is padding, NOT a claim about the day — the first entry in the registry to use this, and the reason the field exists. Status is 'unknown' rather than 'active': no dissolution date was supplied and none is inferred, though the party's most recent candidacy is 2023. Claims only the string 'PUP'; the ten 1938 Stormont candidacies labelled 'Progressive Unionist' are a different organisation, entity progressive-unionist-1938. One 1973 candidacy (Elizabeth Roulton, Ballymena Area C, 107 votes) falls four years before this founding and is reported as a contradiction."
+      "notes": "Founded in 1978 as the Independent Unionist Group and renamed the Progressive Unionist Party in 1979 (Elliott & Flackes 1999, p. 399): one organisation, so one record, renamed, not a succession. Only the year is known, so the date is recorded as 1978-01-01 with foundedPrecision 'year'; the 01-01 is padding, not a claim about the day. No candidacy in Civgraph's data is printed as 'Independent Unionist Group' (checked 2026-11-29; Hugh Smyth stood as an Independent at the May 1977 council election, before the group). Status is 'unknown' rather than 'active': no dissolution date was supplied and none is inferred, though the party's most recent candidacy is 2023. Claims only the string 'PUP'; the ten 1938 Stormont candidacies labelled 'Progressive Unionist' are a different organisation, entity progressive-unionist-1938. One 1973 candidacy (Elizabeth Roulton, Ballymena Area C, 107 votes) falls five years before this founding and is reported as a contradiction.",
+      "nameHistory": [
+        {
+          "name": "Independent Unionist Group",
+          "from": "1978",
+          "until": "1979"
+        },
+        {
+          "name": "Progressive Unionist Party",
+          "from": "1979"
+        }
+      ]
     },
     {
       "id": "ni21",
@@ -1688,7 +1699,7 @@
         "Communist Party of Ireland"
       ],
       "status": "active",
-      "source": "For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive, https://www.leftarchive.ie/document/2115/ ; Elliott and Flackes 1999, p. 4 (14 March 1970)",
+      "source": "For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive, https://www.leftarchive.ie/document/2115/ ; Elliott and Flackes 1999, pp. 4 and 210",
       "confidence": "high",
       "provisional": false,
       "observed": {
@@ -1707,7 +1718,7 @@
       },
       "founded": "1970-03-15",
       "foundedPrecision": "day",
-      "notes": "The present party, formed at a special congress in Belfast on 15 March 1970 by the merger of the Irish Workers' Party and the Communist Party of Northern Ireland (Elliott and Flackes give 14 March). Not the 1933 Communist Party of Ireland, which split in 1941; Wikidata's 1933 inception belongs to that predecessor. All its Civgraph candidacies are 1973 or later."
+      "notes": "The present party, reunited at a special congress in Belfast on 15 March 1970 by the merger of the Irish Workers' Party (irish-workers-party) and the Communist Party of Northern Ireland (communist-ni) (manifesto; Elliott and Flackes p. 210). Elliott and Flackes's chronology (p. 4) dates it 14 March 1970 (page image checked 2026-11-29); the congress's own manifesto gives 15 March, which is used. Elliott and Flackes (p. 210) date the party's original all-Ireland founding to 1933 (3-4 June 1933, per the party's own history) and its split during the Second World War into those two parties; the party's history also counts the Communist Party of Ireland of 1921 (the Socialist Party of Ireland renamed). Those earlier foundings are dated events (party-events.json), not this record's lifespan. All its Civgraph candidacies are 1973 or later."
     },
     {
       "id": "democratic-left",
@@ -2067,11 +2078,11 @@
       },
       "founded": "1975",
       "foundedPrecision": "year",
-      "dissolved": "1984-05",
-      "dissolvedPrecision": "month",
+      "dissolved": "1984",
+      "dissolvedPrecision": "year",
       "colour": "#ff8c00",
       "colourSource": "Wikipedia party colour data ({{party color|United Ulster Unionist Party}} = #ff8c00)",
-      "notes": "Formed by Ernest Baird's wing of Vanguard in 1975 as the United Ulster Unionist Movement; constituted as the United Ulster Unionist Party on 26 April 1977 to fight the council elections; wound up in 1984.",
+      "notes": "Formed by Ernest Baird's wing of Vanguard in 1975 as the United Ulster Unionist Movement; constituted as the United Ulster Unionist Party on 26 April 1977 to fight the council elections; wound up in 1984 (Elliott & Flackes 1999, p. 174: Baird led the UUUP 1977-84; year only). Sourced disagreement, kept here and not shown: CAIN, Abstracts on Organisations 'U' (https://cain.ulster.ac.uk/othelem/organ/uorgan.htm, accessed 2026-11-29) says the UUUP ceased to exist sometime in 1982 or 1983, and dates the UUUM to 1977. The month May 1984 (Wikipedia, unreferenced) is not used.",
       "nameHistory": [
         {
           "name": "United Ulster Unionist Movement",
@@ -2756,10 +2767,10 @@
       "aliases": [
         "Communist (NI)"
       ],
-      "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
+      "status": "dissolved",
+      "source": "Elliott & Flackes (1999), p. 210; For Unity and Socialism (1970), Irish Left Archive, https://www.leftarchive.ie/document/2115/ (research 2026-11-29)",
+      "confidence": "medium",
+      "provisional": false,
       "observed": {
         "candidacies": 6,
         "years": [
@@ -2769,7 +2780,11 @@
         "bodies": {
           "parliament-of-northern-ireland": 6
         }
-      }
+      },
+      "dissolved": "1970-03-15",
+      "dissolvedPrecision": "day",
+      "successor": "communist-party-of-ireland",
+      "notes": "The Communist Party of Northern Ireland, the northern part of the Communist Party of Ireland after its split during the Second World War (Elliott & Flackes p. 210); its candidates are printed 'Communist (NI)'. Merged with the Irish Workers' Party into the reunited Communist Party of Ireland at the special congress in Belfast on 15 March 1970, so its end and the CPI's founding are the same day. Founding date not recorded."
     },
     {
       "id": "national-league",
@@ -3670,10 +3685,10 @@
       "aliases": [
         "Irish Workers' Party"
       ],
-      "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
+      "status": "dissolved",
+      "source": "Elliott & Flackes (1999), p. 210; Irish Left Archive, Irish Workers' Party, https://www.leftarchive.ie/organisation/1195/ ; For Unity and Socialism (1970), https://www.leftarchive.ie/document/2115/ (research 2026-11-29)",
+      "confidence": "medium",
+      "provisional": false,
       "observed": {
         "candidacies": 2,
         "years": [
@@ -3683,7 +3698,11 @@
         "bodies": {
           "dail-eireann": 2
         }
-      }
+      },
+      "dissolved": "1970-03-15",
+      "dissolvedPrecision": "day",
+      "successor": "communist-party-of-ireland",
+      "notes": "The southern communist party after the Second World War split (Elliott & Flackes p. 210): the Irish Workers' League from 1948, the Irish Workers' Party from 1962 (Irish Left Archive). Merged with the Communist Party of Northern Ireland into the reunited Communist Party of Ireland at the special congress in Belfast on 15 March 1970. The Irish Workers' League (irish-workers-league, 1954) and the 1967 'Irish Workers' label (irish-workers) are separate records not yet joined to this one. Founding date not recorded."
     },
     {
       "id": "p-d",
@@ -5521,10 +5540,11 @@
       "founded": "1923-01-01",
       "dissolved": "1924-01-01",
       "status": "historical",
-      "notes": "Nominees of the Catholic workers expelled from the Belfast shipyards in 1920, Falls and Smithfield wards, January 1923 (Belfast News-Letter, 6 January 1923).",
+      "notes": "Nominees of the Catholic workers expelled from the Belfast shipyards in 1920, Falls and Smithfield wards, January 1923 (Belfast News-Letter, 6 January 1923). Its founded/dissolved dates are a candidacy-matching window around its contest, January 1923, and the year after, not founding or dissolution dates: no source dates either, so neither is shown as one (owner, 29 Nov 2026).",
       "source": "NI council election reports 1920-67 (Irish Newspaper Archives and British Newspaper Archive transcriptions); label interpretation data/elections/party-label-interpretations.json, 2026-11-06",
       "confidence": "medium",
-      "provisional": false
+      "provisional": false,
+      "matchingWindowOnly": true
     },
     {
       "id": "individual-traders-association",
@@ -5537,10 +5557,11 @@
       "founded": "1938-01-01",
       "dissolved": null,
       "status": "historical",
-      "notes": "The Northern Ireland Individual Traders and Anti-Monopolist Association, which nominated in eight Belfast wards in May 1938 (Belfast News-Letter, 9 and 17 May 1938).",
+      "notes": "The Northern Ireland Individual Traders and Anti-Monopolist Association, which nominated in eight Belfast wards in May 1938 (Belfast News-Letter, 9 and 17 May 1938). Its founded/dissolved dates are a candidacy-matching window around its contest year, 1938, not founding or dissolution dates: no source dates either, so neither is shown as one (owner, 29 Nov 2026).",
       "source": "NI council election reports 1920-67 (Irish Newspaper Archives and British Newspaper Archive transcriptions); label interpretation data/elections/party-label-interpretations.json, 2026-11-06",
       "confidence": "medium",
-      "provisional": false
+      "provisional": false,
+      "matchingWindowOnly": true
     },
     {
       "id": "derry-labour-party",
@@ -5553,10 +5574,11 @@
       "founded": null,
       "dissolved": "1949-12-31",
       "status": "historical",
-      "notes": "An anti-partition Labour group in Derry, separate from the NILP; stood with the Anti-Partitionists in the South Ward in 1946 and joined the Irish Labour Party in 1949 (Wikipedia: 1946 Londonderry Borough Council election; Stephen McGonagle).",
+      "notes": "An anti-partition Labour group in Derry, separate from the NILP; stood with the Anti-Partitionists in the South Ward in 1946 and joined the Irish Labour Party in 1949 (Wikipedia: 1946 Londonderry Borough Council election; Stephen McGonagle). Its founded/dissolved dates are a candidacy-matching window around the 1940s, after its 1946 contest, not founding or dissolution dates: no source dates either, so neither is shown as one (owner, 29 Nov 2026).",
       "source": "NI council election reports 1920-67 (Irish Newspaper Archives and British Newspaper Archive transcriptions); label interpretation data/elections/party-label-interpretations.json, 2026-11-06",
       "confidence": "medium",
-      "provisional": false
+      "provisional": false,
+      "matchingWindowOnly": true
     },
     {
       "id": "campaign-for-social-justice",
@@ -5665,10 +5687,11 @@
       "founded": "1938-01-01",
       "dissolved": null,
       "status": "historical",
-      "notes": "A local ticket in Carrickfergus, May 1938, against the Progressives.",
+      "notes": "A local ticket in Carrickfergus, May 1938, against the Progressives. Its founded/dissolved dates are a candidacy-matching window around its only contest year, 1938, not founding or dissolution dates: no source dates either, so neither is shown as one (owner, 29 Nov 2026).",
       "source": "NI council election reports 1920-67 (Irish Newspaper Archives and British Newspaper Archive transcriptions); label interpretation data/elections/party-label-interpretations.json, 2026-11-06",
       "confidence": "medium",
-      "provisional": false
+      "provisional": false,
+      "matchingWindowOnly": true
     },
     {
       "id": "unemployed-workers",
@@ -5792,13 +5815,13 @@
       ],
       "founded": "1971-09-19",
       "foundedPrecision": "day",
-      "dissolved": "1984",
+      "dissolved": "1985",
       "dissolvedPrecision": "year",
       "status": "dissolved",
-      "source": "Elliott & Flackes (1999), p. 186; Wikipedia, \"Aontacht Éireann\"",
+      "source": "Elliott & Flackes (1999), p. 186; Séan Ó Duibhir, History Ireland 30:4 (2022), https://historyireland.com/?p=32747",
       "confidence": "high",
       "provisional": false,
-      "notes": "A Republic party founded by Kevin Boland after the Arms Crisis; it contested no Northern Ireland election Civgraph holds.",
+      "notes": "A Republic party founded by Kevin Boland after the Arms Crisis; it contested no Northern Ireland election Civgraph holds. Its end date is the year it was struck off the Register of Political Parties, 1985 (Ó Duibhir, History Ireland 30:4, 2022), not a dissolution: the article finds no record of when, or whether, it formally dissolved. Wikipedia's 'formally wound up in 1984' (citing Barberis, McHugh and Tyldesley 2005, not read) is not used.",
       "colour": "#22FF00",
       "colourSource": "Wikipedia party colour data ({{party color|Aontacht Éireann}} = #22FF00); infobox has no colours"
     },

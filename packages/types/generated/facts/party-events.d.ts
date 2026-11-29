@@ -15,7 +15,10 @@ export interface PartyEventsDocument {
     partyId: Slug;
     date: string;
     precision: "year" | "month" | "day";
-    type: "founded" | "dissolved" | "renamed" | "merged-into" | "split-from" | "split" | "began-organising-in-ni" | "first-contested" | "last-contested" | "suspended" | "re-formed" | "registered";
+    /** Exactly the event the sources record (owner, 29 Nov 2026): a party registered and later launched has both; an end that is a deregistration or a removal from a register is that, not 'dissolved'. earlier-founding: the founding of an earlier party the party counts as its own (one of the same name, or before a split and reunion). */
+    type: "founded" | "dissolved" | "renamed" | "merged-into" | "split-from" | "split" | "began-organising-in-ni" | "first-contested" | "last-contested" | "suspended" | "re-formed" | "registered" | "launched" | "convention" | "meeting" | "reunited" | "earlier-founding" | "named-in-legislation" | "deregistered-voluntarily" | "deregistered-statutorily" | "struck-off";
+    /** The party's name at the event, when the event gives one: the name it was founded under, or took at a rename; the body a convention was of. A name, never an account. */
+    name?: string;
     relatedParties?: {
       partyId: Slug;
       relation: string;

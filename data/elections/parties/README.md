@@ -122,8 +122,9 @@ appears after its dissolution is not thereby still alive. Without `status`, a nu
 
 `foundedPrecision` (`day` / `month` / `year`) exists so a party known only to a year can
 be recorded as `YYYY-01-01` with precision `year`, rather than inventing a false exact
-date. **PUP is the first to use it**: founded 1977, day unknown, stored as `1977-01-01`
-with precision `year`. The `01-01` is padding, not a claim — anything reading these
+date. **PUP is the first to use it**: founded 1978 (as the Independent Unionist Group,
+renamed 1979; Elliott & Flackes p. 399), day unknown, stored as `1978-01-01` with precision
+`year`. The `01-01` is padding, not a claim — anything reading these
 dates must check `foundedPrecision` before treating one as exact.
 
 ## Current entries
@@ -136,11 +137,11 @@ dates must check `foundedPrecision` before treating one as exact.
 | SDLP | 1970-08-21 | active | — | 2,438 | 1973-05-30 | 2y 9m |
 | DUP | 1971-09-30 | active | — | 2,752 | 1973-05-30 | 1y 8m |
 | Vanguard | 1972-02-09 | dissolved | 1978-02-20 | 92 | 1973-05-30 | 1y 3m |
-| PUP | **1977** *(year only)* | unknown | — | 196 | 1981-05-20 | 4y 4m |
+| PUP | **1978** *(year only)* | unknown | — | 196 | 1981-05-20 | 3y 4m |
 | Vanguard (1982) | 1982-08-30 | dissolved | 1987-05-27 | 3 | 1982-10-20 | 0y 1m |
 | Ecology (NI) | 1981-05-20 | **dissolved** | 1990-02-12 | 13 | 1981-05-20 | 0y 0m |
 | Green (NI) | 1990-02-12 | active | — | 263 | 1990-05-17 | 0y 3m |
-| UKUP | 1996-04-20 | dissolved | 2008-09-04 | 74 | 1996-05-30 | 0y 1m |
+| UKUP | **1995** *(year only)* | dissolved | 2008-09-04 | 75 | 1995-06-15 | 0y 5m |
 | NIUP | 1999-01-15 | dissolved | 2008-03-10 | 12 | 2001-06-07 | 2y 4m |
 | PBP | 2005-10-21 | active | — | 108 | 2007-03-07 | 1y 4m |
 | TUV | 2007-12-07 | active | — | 264 | 2009-06-04 | 1y 6m |
@@ -179,6 +180,17 @@ story rather than two unrelated rows.
 Both also show why `status` matters. NIUP's last candidacy is 2003-11-26, more than four
 years before it dissolved; the UKUP's is 2007-03-07, eighteen months before. The derived
 `lastYear` would have reported those parties as ending in 2003 and 2007.
+
+## Dates that are what their source records (29 Nov 2026)
+
+A founding or end date shows exactly the event its source records, as a `party-events.json`
+event `type`: `launched`, `registered`, a `convention` (Sinn Féin, 28 November 1905, the
+National Council's), a founding by a split or a `reunited` merger; an end that is
+`deregistered-voluntarily`, `deregistered-statutorily` or `struck-off` the register, not
+`dissolved`. An event's optional `name` is the party's name then (PUP founded 1978 as the
+Independent Unionist Group). A registry entity with `matchingWindowOnly: true` has founded
+and dissolved dates that only bound its candidacies (a contest year): they are kept for
+matching and never shown as a founding or dissolution.
 
 ## Strings shared between two parties
 
@@ -237,11 +249,12 @@ Four checks:
    |---|---|---|---|---|---|
    | 1987-06-11 | Westminster, East Londonderry | Malcolm Samuel | `Green` | 1990-02-12 | 2y 8m |
    | 1989-06-15 | European, Northern Ireland | Malcolm Samuel | `Green` | 1990-02-12 | 8m |
-   | 1995-06-15 | Westminster by-el., North Down | Robert McCartney | `UKUP` | 1996-04-20 | 10m |
-   | 1973-05-30 | Local, Ballymena Area C | Elizabeth Roulton | `PUP` | 1977 | ~4y |
+   | 1973-05-30 | Local, Ballymena Area C | Elizabeth Roulton | `PUP` | 1978 | ~5y |
 
-   McCartney won North Down in 1995 before the UK Unionist Party existed; Samuel stood
-   under the Ecology label before the Green Party was founded. The compiler has applied
+   Samuel stood under the Ecology label before the Green Party was founded. (McCartney's
+   1995 North Down candidacy was listed here until 29 Nov 2026: the UKUP's founding was then
+   recorded as 1995, the year the UK Unionist label was first used, and its old 1996-04-20
+   turned out to be a meeting.) The compiler has applied
    the later party name backwards — the same behaviour visible in `Green / Ecology`, a
    merged label spanning two organisations.
 
