@@ -10,6 +10,8 @@ export const TEXT = Object.freeze({
   beTitle: 'By-elections and vacancies',
   beLead: 'Every by-election on file, in every body, with the council seats filled by co-option where the records hold them. Filter, sort and download the list: the address keeps the view.',
   body: 'Body',
+  bodiesGroup: 'Parliaments, assemblies and offices',
+  councilsGroup: 'Other councils',
   area: 'Area',
   winningParty: 'Winning party',
   defendingParty: 'Defending party',

@@ -46,9 +46,14 @@ const PATTERNS = Object.freeze({
 /** Every text and pattern, for the key test. */
 export const AREA_STRINGS = Object.freeze([...Object.values(AREA_TEXT), ...Object.values(PATTERNS), ...CONTEXT_TEXT, ...Object.values(SET_NAMES)]);
 
-/** The component's markup, empty until mounted. @param {string} [id] its heading's id */
+/**
+ * The component's markup, empty and hidden until mounted: it shows once there is something to
+ * say, and stays hidden where Civgraph holds no census for the boundaries (every contest in the
+ * Republic, D7 of the review of 28 Nov 2026; benchmark of 29 Nov 2026, fix 8).
+ * @param {string} [id] its heading's id
+ */
 export function areaContextSection(id = 'el-census') {
-  return `<section aria-labelledby="${esc(id)}" class="el-census" data-el-census><h2 id="${esc(id)}">${esc(AREA_TEXT.heading)}</h2><div data-el-census-body aria-live="polite"><p class="el-loading">${esc(AREA_TEXT.loading)}</p></div></section>`;
+  return `<section aria-labelledby="${esc(id)}" class="el-census" data-el-census hidden><h2 id="${esc(id)}">${esc(AREA_TEXT.heading)}</h2><div data-el-census-body aria-live="polite"><p class="el-loading">${esc(AREA_TEXT.loading)}</p></div></section>`;
 }
 
 /**
@@ -71,10 +76,12 @@ export async function mountAreaContext(root, where, ctx, opts = {}) {
     const c = areaContext(data, where);
     body.innerHTML = areaContextHtml(c, data, opts.linkFor);
     box.dataset['state'] = run.to(c.status);
+    box.hidden = c.status === 'not-held';
   } catch (err) {
     if (ctx.stale()) return run.state();
     body.innerHTML = `<p class="cg-notice cg-notice--danger">${esc(AREA_TEXT.failed)}</p>`;
     box.dataset['state'] = run.to('failed');
+    box.hidden = false;
     console.error(err);
   }
   return run.state();

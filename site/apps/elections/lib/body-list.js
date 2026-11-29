@@ -133,3 +133,25 @@ export function pickerBodies(index, allowed, current) {
   return /** @type {Array<[string, string]>} */ (all.filter(([s]) => !allowed || allowed.has(s) || s === current)
     .sort((x, y) => String(x[1]).localeCompare(String(y[1]))));
 }
+
+/**
+ * The home page's latest elections: the newest general election of each body in `groups` (the
+ * parliaments, assemblies and offices, and local government), one card a body, newest first. The
+ * list was the twelve newest general elections of any body, so the Seanad's panels, a mayor and
+ * a president filled it (D2 of the review of 28 Nov 2026; benchmark of 29 Nov 2026, fix 8).
+ * @param {readonly ElectionRow[]} all
+ * @param {(slug: string) => string} groupOf  a body's home-page group
+ * @param {readonly string[]} groups  the groups listed
+ * @param {number} [n]
+ * @returns {ElectionRow[]}
+ */
+export function latestPerBody(all, groupOf, groups, n = 12) {
+  /** @type {Map<string, ElectionRow>} */
+  const latest = new Map();
+  for (const e of all) {
+    if (e.kind === 'by-election' || e.contestType !== 'election' || !groups.includes(groupOf(String(e.bodySlug)))) continue;
+    const have = latest.get(String(e.bodySlug));
+    if (!have || String(e.date) > String(have.date)) latest.set(String(e.bodySlug), e);
+  }
+  return [...latest.values()].sort((a, b) => (String(a.date) < String(b.date) ? 1 : String(a.date) > String(b.date) ? -1 : 0)).slice(0, n);
+}

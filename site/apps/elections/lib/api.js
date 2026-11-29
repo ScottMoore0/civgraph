@@ -27,6 +27,28 @@ const API = '/_api/elections';
 /** @type {Map<string, Promise<unknown>>} */
 const cache = new Map();
 
+/**
+ * One spelling for one thing in the titles the app shows: the sources' "bye-election" (the
+ * Oireachtas spelling, kept in the records) reads "by-election", as Browse already shows it
+ * (D5 of the review of 28 Nov 2026; benchmark of 29 Nov 2026, fix 8). Every string under a key
+ * ending in "title" (displayTitle, electionTitle, title), at any depth; other fields are left
+ * alone. Pure: returns the value it was given, changed in place.
+ * @template T
+ * @param {T} value
+ * @returns {T}
+ */
+export function readerTitles(value) {
+  if (Array.isArray(value)) { for (const v of value) readerTitles(v); return value; }
+  if (value && typeof value === 'object') {
+    const o = /** @type {Record<string, unknown>} */ (value);
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string') { if (/title$/i.test(k) && /bye-election/i.test(v)) o[k] = v.replace(/\b([Bb])ye-election/g, '$1y-election'); }
+      else if (v && typeof v === 'object') readerTitles(v);
+    }
+  }
+  return value;
+}
+
 /** GET a JSON answer of the elections API, once per URL. */
 /** @param {Record<string, string | number | null | undefined>} params @returns {Promise<unknown>} */
 export function getJson(params) {
@@ -41,7 +63,7 @@ function fetchOnce(base, params) {
   if (!cache.has(url)) {
     cache.set(url, fetch(url, { headers: { Accept: 'application/json' } }).then(async (res) => {
       if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
-      return res.json();
+      return readerTitles(await res.json());
     }).catch((err) => { cache.delete(url); throw err; }));
   }
   return /** @type {Promise<unknown>} */ (cache.get(url));

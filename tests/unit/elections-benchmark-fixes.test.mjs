@@ -216,3 +216,48 @@ test('fix 7: an exclusion is badged at the count whose column passes the votes o
   assert.equal(fill(COUNT_WORD_TEXT.count.excludedBadge, { count: 2, total: 11 }), 'Excluded Count 2 of 11');
   assert.equal(fill(COUNT_WORD_TEXT.stage.excludedBadge, { count: 3, total: 6 }), 'Excluded Stage 3 of 6');
 });
+
+// ------------------------------------------------------------------ 8. the leftovers
+
+test('fix 8: titles read "by-election" in the app; other fields keep the source\'s spelling', async () => {
+  const { readerTitles } = await import('../../site/apps/elections/lib/api.js');
+  const answer = readerTitles({ elections: [{ displayTitle: '1923 Dublin South bye-election', note: 'a bye-election note' }], item: { title: '1927 Irish bye-elections', electionTitle: 'Bye-election' } });
+  assert.equal(answer.elections[0]?.displayTitle, '1923 Dublin South by-election');
+  assert.equal(answer.elections[0]?.note, 'a bye-election note');
+  assert.equal(answer.item.title, '1927 Irish by-elections');
+  assert.equal(answer.item.electionTitle, 'By-election');
+});
+
+test('fix 8: the census section starts hidden and stays hidden where nothing is held', async () => {
+  const { areaContextSection } = await import('../../site/apps/elections/views/area-context.js');
+  assert.match(areaContextSection(), /<section [^>]*data-el-census hidden>/);
+});
+
+test('fix 8: the by-elections Body filter lists bodies, then each body\'s councils, then the other councils', async () => {
+  const { bodyGroups, bodyOptions } = await import('../../site/apps/elections/lib/byelections.js');
+  const table = /** @type {any} */ ({
+    units: {
+      'dail-eireann': { name: 'Dáil Éireann', body: 'dail-eireann', bodyName: 'Dáil Éireann', council: false },
+      'ie-2014-carlow': { name: 'Carlow', body: 'ireland-local', bodyName: 'Local Authorities of Ireland', council: true },
+      'ni-1973-antrim': { name: 'Antrim', body: 'local-government', bodyName: 'Local Government Districts', council: true },
+      'armagh-county-council': { name: 'Armagh County Council', body: 'armagh-county-council', bodyName: 'Armagh County Council', council: true },
+    },
+    rows: ['dail-eireann', 'ie-2014-carlow', 'ni-1973-antrim', 'armagh-county-council', 'dail-eireann'].map((unit) => ({ unit })),
+  });
+  const groups = bodyGroups(bodyOptions(table));
+  assert.deepEqual(groups.map((g) => [g.group, g.options.map((o) => `${o.name} (${o.count})`)]), [
+    ['', ['Dáil Éireann (2)']],
+    ['Local Authorities of Ireland', ['Carlow (1)']],
+    ['Local Government Districts', ['Antrim (1)']],
+    ['councils', ['Armagh County Council (1)']],
+  ]);
+});
+
+test('fix 8: the home page lists the latest general election of each body, not twelve of a few', async () => {
+  const { latestPerBody } = await import('../../site/apps/elections/lib/body-list.js');
+  const e = (/** @type {string} */ bodySlug, /** @type {string} */ date, kind = 'general', contestType = 'election') => /** @type {any} */ ({ key: `${bodySlug}__${date}`, bodySlug, date, kind, contestType });
+  const all = [e('seanad-eireann', '2025-01-29'), e('seanad-eireann', '2025-01-30'), e('dail-eireann', '2024-11-29'), e('dail-eireann', '2020-02-08'),
+    e('dail-eireann', '2025-05-01', 'by-election'), e('ireland-referendum', '2024-03-08', 'general', 'referendum'), e('fianna-fail-leadership', '2025-06-01')];
+  const groupOf = (/** @type {string} */ s) => (/leadership/.test(s) ? 'Party contests' : 'Parliaments');
+  assert.deepEqual(latestPerBody(all, groupOf, ['Parliaments']).map((x) => x.key), ['seanad-eireann__2025-01-30', 'dail-eireann__2024-11-29']);
+});

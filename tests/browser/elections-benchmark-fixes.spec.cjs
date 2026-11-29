@@ -6,6 +6,7 @@ const path = require('path');
 // Like elections-app.spec.cjs, it needs the records build (or CIVGRAPH_RECORDS_DB, a copy of one).
 const ROOT = path.join(__dirname, '..', '..');
 const RECORDS = fs.existsSync(process.env.CIVGRAPH_RECORDS_DB || path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const EXTRACTS = fs.existsSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'));
 const MISSING = /asks for (something|things) not found here/;
 
 /** The map page's messages (the "not found here" notice is one). */
@@ -82,5 +83,22 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
     const count = Number(heads[at].match(/^Count (\d+)/)?.[1]);
     const outcome = sheet.locator('tbody tr', { hasText: 'Ian Smyth' }).locator('td').last();
     await expect(outcome).toHaveText(new RegExp(`^Excluded Count ${count} of ${heads.length}$`));
+  });
+
+  test('fix 8: no census section on a Republic contest; "by-election" in titles; the Body filter grouped', async ({ page }) => {
+    await page.goto('/elections/dail-eireann-2024-11-29/dublin-central/');
+    await expect(page.locator('[data-el-census]')).toHaveAttribute('data-state', 'not-held', { timeout: 20000 });
+    await expect(page.locator('[data-el-census]')).toBeHidden();
+    await page.goto('/elections/body/dail-eireann/');
+    await expect(page.locator('main')).toContainText('1923 Dublin South by-election', { timeout: 20000 });
+    await expect(page.locator('main')).not.toContainText('bye-election');
+    if (!EXTRACTS) return; // the by-election table is built with the pivot extracts
+    await page.goto('/elections/byelections/');
+    const body = page.locator('#be-body');
+    await expect(body).toBeVisible({ timeout: 20000 });
+    const groups = await body.locator('optgroup').evaluateAll((gs) => gs.map((g) => g.getAttribute('label')));
+    expect(groups[0]).toBe('Parliaments, assemblies and offices');
+    expect(groups).toContain('Other councils');
+    await expect(body.locator('optgroup').first().locator('option', { hasText: 'Dáil Éireann' })).toHaveCount(1);
   });
 });

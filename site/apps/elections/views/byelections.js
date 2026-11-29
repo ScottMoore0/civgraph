@@ -4,7 +4,7 @@
  * sorting, a summary line and a CSV of the filtered list. The state is in the address
  * (lib/byelections.js); a change of filter redraws the list in place, so focus stays where it was.
  */
-import { NONE, PAGE, byElectionsCsv, bodyOptions, filterRows, partyOptions, partyShare, queryFromState, sortRows, stateFromQuery, summarise, areaUrl } from '../lib/byelections.js';
+import { NONE, PAGE, byElectionsCsv, bodyGroups, bodyOptions, filterRows, partyOptions, partyShare, queryFromState, sortRows, stateFromQuery, summarise, areaUrl } from '../lib/byelections.js';
 import { TEXT, fill } from '../lib/bodies-text.js';
 import { appUrl, esc, fmtDate, fmtInt, fmtPct, personUrl } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
@@ -35,7 +35,7 @@ export async function render(root, route, ctx) {
 
   root.innerHTML = `${head}
     <form class="el-controls el-be-form" id="be-form" onsubmit="return false">
-      <label>${esc(TEXT.body)} <select id="be-body" name="be-body">${opt('', TEXT.any, !state.body)}${bodies.map((b) => opt(b.key, `${b.name} (${fmtInt(b.count)})`, b.key === state.body)).join('')}</select></label>
+      <label>${esc(TEXT.body)} <select id="be-body" name="be-body">${opt('', TEXT.any, !state.body)}${bodyGroups(bodies).map((g) => `<optgroup label="${esc(g.group === '' ? TEXT.bodiesGroup : g.group === 'councils' ? TEXT.councilsGroup : g.group)}">${g.options.map((b) => opt(b.key, `${b.name} (${fmtInt(b.count)})`, b.key === state.body)).join('')}</optgroup>`).join('')}</select></label>
       <label>${esc(TEXT.area)} <input id="be-area" name="be-area" type="search" value="${esc(state.area)}" autocomplete="off"></label>
       <label>${esc(TEXT.winningParty)} ${partySelect('be-win', state.win)}</label>
       <label>${esc(TEXT.defendingParty)} ${partySelect('be-def', state.def)}</label>

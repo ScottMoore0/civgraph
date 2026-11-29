@@ -201,16 +201,39 @@ export function partyOptions(table) {
 }
 
 /**
- * The bodies a filter can offer: each unit with by-elections, by name, with its count.
+ * The bodies a filter can offer: each unit with by-elections, by name, with its count, and the
+ * group it is listed under (the Body filter mixed "Antrim (3)", a district, with the Dáil, D4 of
+ * the review of 28 Nov 2026; benchmark of 29 Nov 2026, fix 8): '' for a parliament, assembly or
+ * office; the council's body ("Local Government Districts", "Local Authorities of Ireland") for
+ * a council of one; 'councils' for a council that is a body of its own (the councils before 1973).
  * @param {Table} table
- * @returns {Array<{ key: string, name: string, count: number }>}
+ * @returns {Array<{ key: string, name: string, count: number, group: string }>}
  */
 export function bodyOptions(table) {
   /** @type {Map<string, number>} */
   const counts = new Map();
   for (const r of table.rows) counts.set(r.unit, (counts.get(r.unit) || 0) + 1);
-  return [...counts.entries()].map(([key, count]) => ({ key, name: table.units[key]?.name || key, count }))
+  const groupOf = (/** @type {string} */ key) => {
+    const u = table.units[key];
+    if (!u?.council) return '';
+    return u.body && u.body !== key && u.bodyName ? u.bodyName : 'councils';
+  };
+  return [...counts.entries()].map(([key, count]) => ({ key, name: table.units[key]?.name || key, count, group: groupOf(key) }))
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * The Body filter's groups in the order shown: the parliaments, assemblies and offices first, the
+ * councils of each body next (by name), the councils that are bodies of their own last.
+ * @param {ReturnType<typeof bodyOptions>} options
+ * @returns {Array<{ group: string, options: ReturnType<typeof bodyOptions> }>}
+ */
+export function bodyGroups(options) {
+  /** @type {Map<string, ReturnType<typeof bodyOptions>>} */
+  const by = new Map();
+  for (const o of options) by.set(o.group, [...(by.get(o.group) || []), o]);
+  const rank = (/** @type {string} */ g) => (g === '' ? 0 : g === 'councils' ? 2 : 1);
+  return [...by.entries()].sort((a, b) => rank(a[0]) - rank(b[0]) || a[0].localeCompare(b[0])).map(([group, list]) => ({ group, options: list }));
 }
 
 /**
