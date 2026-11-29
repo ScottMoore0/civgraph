@@ -42,6 +42,7 @@ export function baseContests(rows, seatsOf) {
   /** @type {Map<string, BaseContest>} */
   const by = new Map();
   for (const r of rows) {
+    /** @type {BaseContest} */
     const c = by.get(r.area) || { area: r.area, seats: 0, votes: new Map(), won: new Map() };
     c.votes.set(r.party, (c.votes.get(r.party) || 0) + (Number(r.votes) || 0));
     if (r.candidate !== undefined) {

@@ -6,9 +6,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { APP_NAME, TOOL_TITLES, contestTitle, documentTitle, parseElectionsRoute as parseRoute, routeTitle } from '../../packages/core/src/elections-app-routes.mjs';
-import { ELECTIONS_APP_NOINDEX, routeNames, serveElectionsShell, withTitle } from '../../packages/api/src/handlers/elections/app-head.js';
-import { ELECTIONS_API, ELECTION_CARDS } from '../../packages/api/src/queries/elections.js';
+import { APP_NAME, TOOL_TITLES, contestTitle, documentTitle, parseElectionsRoute as parseRoute, routeTitle } from '@civgraph/core/elections-app-routes.mjs';
+import { ELECTIONS_APP_NOINDEX, routeNames, serveElectionsShell, withTitle } from '@civgraph/api/handlers/elections/app-head.js';
+import { ELECTIONS_API, ELECTION_CARDS } from '@civgraph/api/queries/elections.js';
 
 /** A record store answering the named queries from a table of answers. */
 const store = (/** @type {Map<string, (p: unknown[]) => Record<string, unknown> | null>} */ answers) => ({

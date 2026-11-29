@@ -194,7 +194,7 @@ test('projections: uniform swing and seat allocation (the projections hook)', as
 
 test('projections under STV: the transfer model counts candidates, and only where its body passed the test', async () => {
   const { baseContests, notionalCandidates, project, projectFromResult, stvModel } = await import('../../site/apps/elections/lib/project.js');
-  const { ANY_DONOR, NOT_TRANSFERRED, SAME } = await import('../../packages/core/src/stv-model.mjs');
+  const { ANY_DONOR, NOT_TRANSFERRED, SAME } = await import('@civgraph/core/stv-model.mjs');
   const weights = { [ANY_DONOR]: { [SAME]: 0.9, a: 0.8, [NOT_TRANSFERRED]: 0.1 } };
   const table = { schemaVersion: 1, bodies: { body: { backtest: { elections: 2, contests: 20, seats: 60, model: 3, firstPreferences: 6 }, shown: true }, weak: { backtest: { elections: 2, contests: 20, seats: 60, model: 9, firstPreferences: 6 }, shown: false } }, elections: { 'body__2022-05-05': weights, 'weak__2022-05-05': weights }, backtest: [] };
   assert.ok(stvModel(table, { key: 'body__2022-05-05', bodySlug: 'body' }));

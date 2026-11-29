@@ -7,7 +7,7 @@ import test from 'node:test';
 import {
   ANY_DONOR, NOT_TRANSFERRED, SAME, backtestContest, droopQuota, fitDonor, fitTransfers, quotaSeats, seatsByParty,
   seatsMisallocated, simulateStv, transferEvents, weightLookup,
-} from '../../packages/core/src/stv-model.mjs';
+} from '@civgraph/core/stv-model.mjs';
 
 const counts = (/** @type {Array<[number | null, number | null]>} */ rows) => rows.map(([total, transfers], i) => ({ count: i + 1, total, transfers }));
 

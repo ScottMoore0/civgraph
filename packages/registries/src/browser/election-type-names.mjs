@@ -2,7 +2,7 @@
 // (site/apps/elections/lib/format.js, site/browse/browse.js): a page reaches a package module through a
 // site/pkg/ shim, which is `export *` and so carries no default export (tests/unit/served-pkg.test.mjs).
 import electionTypes from './election-types.mjs';
-import { countWordOf, isPagesOnlyContest, pagesOnlyBodies } from '../election-types.mjs';
+import { countWordOf, isPagesOnlyContest, pagesOnlyBodies } from './count-rules.mjs';
 
 /** Voting system id -> the system in words (the Elections app's systemName). @type {Readonly<Record<string, string>>} */
 export const votingSystemNames = electionTypes.votingSystemNames;

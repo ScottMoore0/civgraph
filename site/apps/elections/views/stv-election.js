@@ -126,7 +126,7 @@ export function bundleSheets(results, key, slugsByName, contestStatus, bodySlug 
  * Wire the section: read the bundle the first time it is opened (or at once with ?transfers=1),
  * and keep ?transfers=1 in the URL while it is open.
  * @param {HTMLElement} root
- * @param {{ key: string, contestStatus?: unknown }} detail
+ * @param {{ key: string, contestStatus?: unknown, bodySlug?: string }} detail
  * @param {Map<string, string[]>} slugsByName
  * @param {{ signal: AbortSignal, stale: () => boolean }} ctx
  */

@@ -67,57 +67,12 @@ export function checkElectionTypes(registry) {
   return errors;
 }
 
-/** The word for one round of an STV count: 'stage' (Northern Ireland) or 'count' (Ireland). @typedef {'stage' | 'count'} CountWord */
+/** @typedef {import('./browser/count-rules.mjs').CountWord} CountWord */
 
-/** A contest name for matching: lower case, no accents, letters and digits only. @param {unknown} name */
-export const contestNameKey = (name) => String(name ?? '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
-
-/**
- * The word a contest names for itself (countWords.contests: the university seats of the House of
- * Commons 1918-45), or null when its own body's word stands.
- * @param {{ bodies: readonly string[], count?: readonly string[], stage?: readonly string[] } | undefined} rule
- * @param {unknown} bodySlug @param {unknown} contestName
- * @returns {CountWord | null}
- */
-export function contestCountWordOf(rule, bodySlug, contestName) {
-  if (!rule || !contestName || !rule.bodies.includes(String(bodySlug ?? ''))) return null;
-  const key = contestNameKey(contestName);
-  if ((rule.count || []).some((n) => contestNameKey(n) === key)) return 'count';
-  if ((rule.stage || []).some((n) => contestNameKey(n) === key)) return 'stage';
-  return null;
-}
-
-/**
- * The word a body's count sheets use for one round of an STV count (countWords): a contest's own
- * word where countWords.contests names it, else 'count' for a body listed under count, else the
- * default ('stage' when the registry has no countWords).
- * @param {{ countWords?: { default: string, count: readonly string[], contests?: { bodies: readonly string[], count?: readonly string[], stage?: readonly string[] } } }} registry
- *   the registry, or its browser slice
- * @param {unknown} bodySlug  an election bundle's bodySlug
- * @param {unknown} [contestName]  the contest's name (its constituency)
- * @returns {CountWord}
- */
-export function countWordOf(registry, bodySlug, contestName) {
-  const words = registry.countWords;
-  if (!words) return 'stage';
-  const own = contestCountWordOf(words.contests, bodySlug, contestName);
-  if (own) return own;
-  return words.count.includes(String(bodySlug ?? '')) || words.default === 'count' ? 'count' : 'stage';
-}
-
-/**
- * Whether a contest is shown on its own pages only, out of the Elections app's tools (pagesOnly:
- * the Seanad's vocational panels, owner O7, 29 Nov 2026).
- * @param {{ pagesOnly?: { rules: ReadonlyArray<{ body: string, contests: readonly string[] }> } }} registry
- * @param {unknown} bodySlug @param {unknown} contestName
- */
-export function isPagesOnlyContest(registry, bodySlug, contestName) {
-  const key = contestNameKey(contestName);
-  return (registry.pagesOnly?.rules || []).some((rule) => rule.body === String(bodySlug ?? '') && rule.contests.some((n) => contestNameKey(n) === key));
-}
-
-/** The bodies with contests out of the tools (pagesOnly). @param {{ pagesOnly?: { rules: ReadonlyArray<{ body: string }> } }} registry */
-export const pagesOnlyBodies = (registry) => [...new Set((registry.pagesOnly?.rules || []).map((r) => r.body))];
+// The contest rules (count words, pages-only contests) live in the browser slice's own module, so a
+// served page can import them; the registry's Node readers take them from here as before.
+export { contestCountWordOf, contestNameKey, countWordOf, isPagesOnlyContest, pagesOnlyBodies } from './browser/count-rules.mjs';
+import { countWordOf } from './browser/count-rules.mjs';
 
 /** A contest a count rule is matched against. @typedef {{ body?: unknown, votingSystem?: unknown, contest?: unknown }} CountContest */
 /** @typedef {'ni' | 'irish' | 'seanad-panels'} NonTransferableNote */

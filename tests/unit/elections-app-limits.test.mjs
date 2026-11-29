@@ -105,7 +105,7 @@ test('O6: a table by gender only where at least 95% of the selection has a recor
 });
 
 test('O10: Northern Ireland council results 1921-67 carry the under-review note, and nothing else does', async () => {
-  const { UNDER_REVIEW_TEXT } = await import('../../packages/registries/src/browser/election-group-lists.mjs');
+  const { UNDER_REVIEW_TEXT } = await import('@civgraph/registries/browser/election-group-lists.mjs');
   for (const [bodySlug, date] of [['antrim-county-council', '1924-06-05'], ['belfast-county-borough-council', '1921-01-20'], ['newry-urban-district-council', '1967-05-17'], ['gilford-town-commissioners', '1932-01-15']]) {
     assert.deepEqual(underReviewLimit({ bodySlug, date }), { id: 'review', sentences: [UNDER_REVIEW_TEXT.note] }, `${bodySlug} ${date}`);
   }
