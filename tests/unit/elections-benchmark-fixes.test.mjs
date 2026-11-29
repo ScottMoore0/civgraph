@@ -118,3 +118,42 @@ test('fix 2: an election layer id in the map\'s form or the accent-folded one na
   assert.ok(isElectionLayerId(ni, 'election-northern-ireland-assembly-2022-05-05'));
   assert.equal(electionLayerId({ body: '', date: '2022-05-05' }), '');
 });
+
+// ------------------------------------------------------------------ 4. one party, one name
+
+test('fix 4: the area page counts a candidacy under its party id and shows the registry name, the label as printed beside it', async () => {
+  const { contestModel, partyKeyFor } = await import('../../site/apps/elections/lib/area.js');
+  const cand = (/** @type {string} */ name, /** @type {string} */ party, /** @type {string | null} */ partyId, /** @type {string | null} */ partyName) => ({ name, party, partyId, partyName, elected: true, firstPrefs: 100 });
+  const m = contestModel(/** @type {any} */ ({ contestStatus: 'contested', seatsTotal: 3, candidates: [
+    cand('A', 'Non party/Independent', 'independent', 'Independent'),
+    cand('B', 'Non-party', 'independent', 'Independent'),
+    cand('C', 'Lab.', 'irish-labour', 'Irish Labour'),
+  ] }), partyKeyFor({}));
+  assert.deepEqual(m.candidates.map((c) => [c.party, c.printed, c.partyKey]), [
+    ['Independent', 'Non party/Independent', 'independent'], ['Independent', 'Non-party', 'independent'], ['Irish Labour', 'Lab.', 'irish-labour']]);
+  assert.deepEqual(m.parties.map((p) => [p.key, p.label, p.seats]).sort(), [['independent', 'Independent', 2], ['irish-labour', 'Irish Labour', 1]]);
+  // A record without party ids (an older build) keeps the label, as before.
+  const old = contestModel(/** @type {any} */ ({ contestStatus: 'contested', candidates: [{ name: 'D', party: 'DUP', elected: true }] }), partyKeyFor({ dup: 'dup' }));
+  assert.equal(old.candidates[0]?.party, 'DUP');
+});
+
+test('fix 4: a person\'s career names the party, with the label as printed where it differs', async () => {
+  const { careerRows } = await import('../../site/apps/elections/lib/career.js');
+  const { asPrintedHtml } = await import('../../site/apps/elections/lib/party.js');
+  const rows = careerRows(/** @type {any} */ ([
+    { date: '1970-04-16', electionKey: 'k1', contest: 'Bannside', party: 'Protestant Unionist', partyName: 'Protestant Unionist Party', elected: true },
+    { date: '1973-06-28', electionKey: 'k2', contest: 'North Antrim', party: 'DUP', partyName: 'Democratic Unionist Party', elected: true },
+    { date: '1975-05-01', electionKey: 'k3', contest: 'North Antrim', party: 'DUP', elected: true },
+  ]));
+  assert.deepEqual(rows.map((r) => r.party), ['Protestant Unionist Party', 'Democratic Unionist Party', 'DUP']);
+  assert.match(asPrintedHtml(rows[1]?.party, rows[1]?.printed, esc), /as printed: DUP/);
+});
+
+test('fix 4: the pivot\'s Party filter lists parties by id under their names; an old ballot-label filter still applies', async () => {
+  const { PARTY_LIST_SQL, stateFromQuery, queryFromState, whereSql } = await import('../../site/apps/elections/lib/pivot.js');
+  assert.match(PARTY_LIST_SQL, /SELECT party_slug AS p, first\(party_name ORDER BY n DESC, party_name\) AS name/);
+  const s = stateFromQuery(new URLSearchParams('f.pf=dup&f.pf=uup'));
+  assert.equal(whereSql(s), "WHERE party_slug IN ('dup', 'uup')");
+  assert.match(queryFromState(s), /f\.pf=dup&f\.pf=uup/);
+  assert.equal(whereSql(stateFromQuery(new URLSearchParams('f.party=DUP'))), "WHERE party IN ('DUP')");
+});

@@ -6,7 +6,7 @@
 import { personCandidacies, personRecord, personSearch } from '../lib/api.js';
 import { careerRows, careerSummary, namesakes } from '../lib/career.js';
 import { appUrl, esc, fmtDate, fmtInt, fmtPct } from '../lib/format.js';
-import { nameAsPrintedHtml, partyChip } from '../lib/party.js';
+import { asPrintedHtml, nameAsPrintedHtml, partyChip } from '../lib/party.js';
 import { areaUrl, personAppUrl, personBrowseUrl, personResultsUrl } from '../lib/place-urls.js';
 import { TEXT, fill } from '../lib/places-text.js';
 import { yearSpan } from '../../../pkg/core/src/format.js';
@@ -48,7 +48,7 @@ export async function render(root, route) {
           // The name as printed where it differs from the person's name (decision O5), after the
           // place, as Browse's person page shows it.
           + `<td>${r.contestSlug ? `<a href="${areaUrl(r.contestSlug, null)}">${esc(r.contest)}</a>` : esc(r.contest)}${nameAsPrintedHtml(person.title, r.nameAsPrinted, esc)}</td>`
-          + `<td>${partyChip(r.party, r.colour)}</td><td class="num">${fmtInt(r.votes)}</td><td class="num">${fmtPct(r.share)}</td>`
+          + `<td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.printed, esc)}</td><td class="num">${fmtInt(r.votes)}</td><td class="num">${fmtPct(r.share)}</td>`
           + `<td>${r.outcome === 'not-elected' ? esc(outcomeText(r.outcome)) : `<span class="cg-badge cg-badge--success">${esc(outcomeText(r.outcome))}</span>`}</td></tr>`).join('')}</tbody>
       </table></div>
     </section>

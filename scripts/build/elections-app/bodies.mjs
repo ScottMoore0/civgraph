@@ -189,8 +189,11 @@ export function bodiesTables(db) {
 
   const { rows, timelines } = buildTables(els, { coOptions });
 
-  // The parties the tables name: the registry's short name, else the label most used for it.
-  const partyNames = new Map(/** @type {Array<{ party_id: string, name: string | null, short_name: string | null }>} */ (/** @type {unknown} */ (db.prepare('SELECT party_id, name, short_name FROM parties').all())).map((p) => [p.party_id, p.short_name || p.name || p.party_id]));
+  // The parties the tables name: the name the records give the party (the party resolver's, as
+  // the election tables show it), else the registry's name, else the label most used for it. Not
+  // the registry's short name: 43 of them are cut at 24 characters ("Communist Party of Irela"
+  // for two parties), Elections benchmark of 29 Nov 2026, fix 4.
+  const partyNames = new Map(/** @type {Array<{ party_id: string, name: string | null }>} */ (/** @type {unknown} */ (db.prepare('SELECT party_id, name FROM parties').all())).map((p) => [p.party_id, p.name || p.party_id]));
   const top = (/** @type {Map<string, number> | undefined} */ m) => (m ? [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null : null);
   /** @type {Set<string>} */
   const used = new Set();
@@ -201,7 +204,7 @@ export function bodiesTables(db) {
     use(r.defending?.party);
   }
   for (const tl of timelines.values()) for (const e of tl) { for (const [p] of [...(e.seats || []), ...(e.composition || [])]) use(p); use(e.gain); use(e.loss); }
-  const parties = Object.fromEntries([...used].sort().map((p) => [p, { name: partyNames.get(p) || top(labelsSeen.get(p)) || p, colour: top(coloursSeen.get(p)) }]));
+  const parties = Object.fromEntries([...used].sort().map((p) => [p, { name: (p.startsWith('label:') ? null : top(labelsSeen.get(p))) || partyNames.get(p) || top(labelsSeen.get(p)) || p, colour: top(coloursSeen.get(p)) }]));
 
   const unitsJson = Object.fromEntries([...units.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([id, u]) => [id, { name: u.name, body: u.body, bodyName: u.bodyName, council: u.council }]));
 

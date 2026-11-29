@@ -122,6 +122,8 @@ const AREA_ROW = obj({ slug: str, name: str, bodySlug: str, body: str, contests:
 const AREA_CANDIDATE = obj({
   name: str, party: strOrNull, personId: strOrNull, personSlug: strOrNull, firstPrefs: numOrNull, elected: bool,
   unopposed: numOrNull, status: strOrNull, colour: strOrNull,
+  // The party the label is counted under (the records' party resolver): its id and the registry's name.
+  partyId: strOrNull, partyName: strOrNull,
 }, ['name', 'elected']);
 /** One contest of an area's history: its election, the contest, its boundary map and candidates. */
 const AREA_CONTEST = obj({
@@ -228,7 +230,8 @@ export const CONTRACTS = Object.freeze({
       v('facets', { facets: '1' }, 'The People filter options', obj({ facets: obj({ body: arr(), decade: arr(), elected: arr(), party: arr() }) })),
       v('candidacies', { slug: '*', view: 'candidacies' }, 'Every candidacy of one person, in date order',
         obj({ slug: str, personId: str, total: num, candidacies: arr(obj({ electionKey: str, electionSlug: str, date: str, contest: str, name: str, elected: bool,
-          electionTitle: str, body: str, contestSeq: num, contestSlug: str, nameAsPrinted: strOrNull, party: strOrNull, firstPrefs: numOrNull, status: strOrNull, unopposed: bool, colour: strOrNull }, ['electionKey', 'electionSlug', 'date', 'contest', 'name', 'elected'])) })),
+          electionTitle: str, body: str, contestSeq: num, contestSlug: str, nameAsPrinted: strOrNull, party: strOrNull, firstPrefs: numOrNull, status: strOrNull, unopposed: bool, colour: strOrNull,
+          partyAsPrinted: strOrNull, partyId: strOrNull, partyName: strOrNull }, ['electionKey', 'electionSlug', 'date', 'contest', 'name', 'elected'])) })),
       v('votes', { slug: '*', view: 'votes' }, 'One person\'s parliamentary votes', VOTES_PERSON),
       v('record', { slug: '*' }, 'One person', obj({ person: PERSON, record: PERSON })),
       v('list', {}, 'A page of people, searched (q), filtered and sorted', page('persons', PERSON)),

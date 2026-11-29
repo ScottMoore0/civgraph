@@ -44,4 +44,19 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
       expect(await notices(page)).not.toMatch(MISSING);
     }
   });
+
+  test('fix 4: the area members and a career name the party, the label as printed beside it', async ({ page }) => {
+    await page.goto('/elections/area/dublin-central/?body=dail-eireann');
+    await expect(page.locator('.el-member').first()).toBeVisible({ timeout: 20000 });
+    const chips = await page.locator('.el-member .cg-party').allTextContents();
+    expect(chips.length).toBeGreaterThan(0);
+    for (const label of ['Non party/Independent', 'Non-party']) expect(chips.map((c) => c.trim())).not.toContain(label);
+    await page.goto('/elections/person/ian-paisley-48601/');
+    const career = page.locator('table.el-career');
+    await expect(career).toBeVisible({ timeout: 20000 });
+    const parties = (await career.locator('.cg-party').allTextContents()).map((c) => c.trim());
+    expect(parties).toContain('Democratic Unionist Party');
+    expect(parties).not.toContain('DUP');
+    await expect(career).toContainText('as printed: DUP');
+  });
 });
