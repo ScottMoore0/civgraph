@@ -634,6 +634,13 @@ RE_CONT = re.compile(r'con\b|con\.|contin|[—–-]\s*c|ntinu|tinue[dc]|ontinu',
 RE_TLAND = re.compile(r"Town\s*l|T\s*[’'`]\s*la|\bTland\b|Townla|Towul|Towil", re.I)
 
 
+# a parish heading whose 'P.:' or 'PARISH:' was misread ('Macurratty Py:', 'Kiva Po:', 'KILCOLMANBANE
+# P,,', 'BALLYMASCANLAN Pan.', 'WARD PaRIsu!'), or any heading line ending in the heading's colon:
+# missed, it let a one-townland parish part (no total of its own) run on into the next parish's
+# Total (Down, Dublin, Kilkenny, Longford, Roscommon 1851; Louth, Dublin, Kilkenny 1891)
+RE_PARISH_MARK_LOOSE = re.compile(r'\bP\s*[yo]\s*[.:,;]|\bP\s*,\s*,|\bPa[nr]\s*\.|\bPa\s*R\s*I\s*s|:\s*[\W\d]{0,4}$')
+
+
 # a registrar's district total whose 'TOTAL' (small capitals) was misread: 'HAM D. Tora',
 # 'No, 2D. Torazt', 'TARBERT D. Tort', 'CLOGHEEN D. Torn', 'D. Toray' (King's, Cavan, Cork,
 # Donegal, Kerry, Louth, Queen's, Tipperary, Dublin 1901): read as a townland, it joined the
@@ -1567,7 +1574,7 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             if k == 'parish':
                 core = parish_core(lab)
                 name, sim = snap(core, parishes or [])
-                marked = RE_PARISH_MARK.search(lab)
+                marked = RE_PARISH_MARK.search(lab) or RE_PARISH_MARK_LOOSE.search(lab)
                 cont = RE_CONT.search(lab)
                 if parishes and sim < 0.6 and not marked and not (subtotal is not None and not towns and not members
                                                                   and not re.search(r'Town|TOWN', lab)):
