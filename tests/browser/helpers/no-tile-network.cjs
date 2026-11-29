@@ -139,4 +139,4 @@ const test = base.test.extend({
   }, { auto: true }]
 });
 
-module.exports = { test, expect: base.expect, guardTiles, TILE_LIKE_HOST };
+module.exports = { test, expect: base.expect, guardTiles, basemapHosts, TILE_LIKE_HOST };

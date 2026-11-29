@@ -10,7 +10,7 @@
  */
 import { electionBundle, electionDetail, electionIndex, must } from '../lib/api.js';
 import { appUrl, electionSlug, esc, fmtInt, fmtPct } from '../lib/format.js';
-import { areaMap, idle, layerRecord } from '../lib/maplibre.js';
+import { areaMap, idle, layerRecord, loadMapLibre } from '../lib/maplibre.js';
 import { MAP_PATTERNS, MAP_TEXT, NO_DATA, bundleAreas, closeContests, fill, isClose, modeFigures, sortRows, stripeImage } from '../lib/map-modes.js';
 import { mapStateQuery, parseMapState } from '../lib/map-state.js';
 import { partyFromParam } from '../lib/party.js';
@@ -173,6 +173,9 @@ const limitText = (under, unit) => (unit === 'pct' ? fill(VIEW_TEXT.limitPct, { 
  * @param {import('../app.js').ViewContext} ctx
  */
 export async function render(root, route, ctx) {
+  // The map's libraries start loading while the figures and the form are made (review D9); a
+  // failure here is met again, and reported, when the map is drawn.
+  loadMapLibre().catch(() => undefined);
   const index = (await electionIndex()).filter((e) => e.layerId && e.contestType === 'election');
   const st = parseMapState(route.query);
   const want = st.e || DEFAULT_ELECTION;
@@ -277,8 +280,9 @@ export async function render(root, route, ctx) {
         const data = await mapData(e, 'winner', { dark: darkPage() });
         if (ctx.stale()) break;
         holder.innerHTML = '';
-        // Each off-screen map is removed once drawn, or by the signal when the view is left.
-        const m = await areaMap(holder, layer, { colours: data.colours, patterns: data.patterns, images: data.images, interactive: false, preserve: true, signal: ctx.signal });
+        // Each off-screen map is removed once drawn, or by the signal when the view is left. No
+        // base map: a picture of the winners, drawn without waiting for base map tiles.
+        const m = await areaMap(holder, layer, { colours: data.colours, patterns: data.patterns, images: data.images, interactive: false, preserve: true, basemap: false, signal: ctx.signal });
         if (!m) break;
         try {
           await idle(m, 15000, ctx.signal);

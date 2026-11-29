@@ -4,8 +4,15 @@
  * 11 Nov 2026; jsDelivr before) and loaded only when a map view opens, and the map package's own
  * layers: each layer's record from /_api/layers/<id> (its PMTiles archive on data.civgraph.net,
  * source layer, label property and bounds).
+ *
+ * Under the areas, the base map /maps/ draws (review D9, w33-app-followups, 29 Nov 2026): the shared
+ * chain of packages/map/src/renderer/basemap.mjs (served at /pkg/), light in both themes, with its
+ * failover (OpenStreetMap's own tiles, then OpenStreetMap Germany, OpenFreeMap Bright, OpenFreeMap
+ * Positron), fetched by the reader's browser from those providers, never from Civgraph. Its credit is
+ * shown in full, never folded behind a button (the OpenStreetMap tile policy).
  */
-import { MAPLIBRE_VERSION, PMTILES_VERSION, VENDOR } from '../config.js';
+import { AREA_MAP, MAPLIBRE_VERSION, PMTILES_VERSION, VENDOR } from '../config.js';
+import { BasemapManager } from '../../../pkg/map/src/renderer/basemap.mjs';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 import { MAP_LIBRARIES } from '../state-machines.js';
 
@@ -96,8 +103,12 @@ export function boundsOf(rec) {
   return [[b[0][1], b[0][0]], [b[1][1], b[1][0]]];
 }
 
-/** The text colour of the theme (for outlines and labels). */
-const ink = () => getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || electionsAppColours.mapInk;
+/**
+ * The areas' outlines: the theme's text colour on a map with no base map; dark ink on one with a
+ * base map, which is light whatever the theme (owner, 27 Nov 2026).
+ * @param {boolean} withBasemap
+ */
+const ink = (withBasemap) => (withBasemap ? '' : getComputedStyle(document.documentElement).getPropertyValue('--text').trim()) || electionsAppColours.mapInk;
 
 /**
  * A map of one layer with its areas filled by a colour per feature label.
@@ -107,11 +118,13 @@ const ink = () => getComputedStyle(document.documentElement).getPropertyValue('-
  * MapLibre has loaded makes no map at all (null). Without a signal the caller removes it.
  * @param {HTMLElement} container
  * @param {LayerRecord} rec the layer record
- * @param {{ colours: Map<string, string>, labels?: Map<string, string>, interactive?: boolean, preserve?: boolean, signal?: AbortSignal,
+ * @param {{ colours: Map<string, string>, labels?: Map<string, string>, interactive?: boolean, preserve?: boolean, signal?: AbortSignal, basemap?: boolean,
  *   patterns?: Map<string, string>, images?: Map<string, { width: number, height: number, data: Uint8Array }> }} opts
  *   colours: feature label (upper case) -> colour; labels: feature label -> hover text (and tap text);
  *   patterns: feature label -> the id of an image in `images`, drawn over the fill (el-maps, 14 Nov
- *   2026: the results map's hatch for "no figure" and its stripes for a tie)
+ *   2026: the results map's hatch for "no figure" and its stripes for a tie);
+ *   basemap: false for none (the small multiples, drawn off screen and kept as pictures); the shared
+ *   base map chain otherwise
  * @returns {Promise<import('maplibre-gl').Map | null>} the map, or null when the signal aborted first
  */
 export async function areaMap(container, rec, opts) {
@@ -127,27 +140,40 @@ export async function areaMap(container, rec, opts) {
   const pattern = ['match', key];
   for (const [k, id] of patterned) pattern.push(k, id);
   pattern.push(patterned[0]?.[1] || '');
+  const withBasemap = opts.basemap !== false;
+  /** @type {BasemapManager | null} */
+  let basemap = null;
   const map = new maplibregl.Map({
     container,
     style: {
       version: 8,
       sources: { areas: { type: 'vector', url: `pmtiles://${tileUrlOf(rec)}`, ...(rec.promoteId ? { promoteId: rec.promoteId } : {}) } },
       layers: [
-        { id: 'fill', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'fill-color': opts.colours.size ? /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (fill)) : electionsAppColours.noFill, 'fill-opacity': 0.85 } },
+        { id: 'fill', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'fill-color': opts.colours.size ? /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (fill)) : electionsAppColours.noFill, 'fill-opacity': withBasemap ? AREA_MAP.fillOpacity : AREA_MAP.fillOpacityAlone } },
         ...(patterned.length ? [/** @type {import('maplibre-gl').LayerSpecification} */ ({
           id: 'pattern', type: 'fill', source: 'areas', 'source-layer': rec.sourceLayer,
           filter: /** @type {import('maplibre-gl').FilterSpecification} */ (/** @type {unknown} */ (['in', key, ['literal', patterned.map(([k]) => k)]])),
           paint: { 'fill-pattern': /** @type {import('maplibre-gl').ExpressionSpecification} */ (/** @type {unknown} */ (pattern)) },
         })] : []),
-        { id: 'line', type: 'line', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'line-color': ink(), 'line-width': 0.6, 'line-opacity': 0.6 } },
+        { id: 'line', type: 'line', source: 'areas', 'source-layer': rec.sourceLayer, paint: { 'line-color': ink(withBasemap), 'line-width': 0.6, 'line-opacity': 0.6 } },
       ],
     },
     bounds: boundsOf(rec),
     fitBoundsOptions: { padding: 12 },
     interactive: opts.interactive !== false,
-    attributionControl: { compact: true, customAttribution: 'Boundaries: Civgraph map layers (sources on each layer)' },
+    // In full at every width: the base map's providers require their credit to be visible.
+    attributionControl: { compact: !withBasemap, customAttribution: 'Boundaries: Civgraph map layers (sources on each layer)' },
     canvasContextAttributes: { preserveDrawingBuffer: !!opts.preserve },
+    // A vector base map's glyphs from its own server (BasemapManager.transformRequest).
+    transformRequest: (url, type) => basemap?.transformRequest(url, type),
   });
+  if (withBasemap) {
+    const manager = new BasemapManager(map);
+    basemap = manager;
+    // The base map goes under the areas once the style has loaded (it is inline: at once).
+    const draw = () => { if (!opts.signal?.aborted) void manager.useDefault(); };
+    if (map.isStyleLoaded()) draw(); else map.once('style.load', draw);
+  }
   // The pattern images, given to the map when a layer first asks for one (MapLibre's own hook).
   if (patterned.length) {
     map.on('styleimagemissing', (e) => {
@@ -170,7 +196,7 @@ export async function areaMap(container, rec, opts) {
     map.on('click', 'fill', show);
     map.on('mouseleave', 'fill', () => popup.remove());
   }
-  opts.signal?.addEventListener('abort', () => map.remove(), { once: true });
+  opts.signal?.addEventListener('abort', () => { basemap?.destroy(); map.remove(); }, { once: true });
   return map;
 }
 

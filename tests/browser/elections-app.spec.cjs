@@ -1,7 +1,8 @@
-const { test, expect } = require('./helpers/no-tile-network.cjs');
+const { test, expect, basemapHosts } = require('./helpers/no-tile-network.cjs');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { emptyPmtiles, fulfillBytes } = require('./helpers/layer-data-stand-ins.cjs');
 
 // Civgraph Elections (site/apps/elections/, 11 Nov 2026; not public yet). The test server
 // answers /_api/elections from the records build and serves /elections/* through the
@@ -38,7 +39,9 @@ function trackBytes(page) {
 
 /**
  * Every host other than this server and data.civgraph.net (the tiles) the page asks for anything:
- * none, since the libraries, DuckDB's WebAssembly and its parquet extension are self-hosted.
+ * none, since the libraries, DuckDB's WebAssembly and its parquet extension are self-hosted. The
+ * base map's providers (the maps' base map since 29 Nov 2026, review D9) are left out: the
+ * no-tile-network helper answers them, and the base map test below checks them.
  */
 function thirdParty(page) {
   const hosts = new Set();
@@ -48,7 +51,10 @@ function thirdParty(page) {
     const { protocol, host } = new URL(req.url());
     if (/^https?:$/.test(protocol) && host !== own && host !== 'data.civgraph.net') hosts.add(host);
   });
-  return () => [...hosts];
+  return async () => {
+    const base = await basemapHosts();
+    return [...hosts].filter((host) => !base.has(host));
+  };
 }
 
 async function shot(page, name) {
@@ -195,7 +201,7 @@ test.describe('Civgraph Elections', () => {
       const download = page.waitForEvent('download');
       await page.click('#pv-csv');
       expect((await download).suggestedFilename()).toMatch(/\.csv$/);
-      expect(others()).toEqual([]);
+      expect(await others()).toEqual([]);
       await shot(page, '05-pivot');
     });
 
@@ -225,7 +231,7 @@ test.describe('Civgraph Elections', () => {
       await expect(page.locator('#sw-chart figcaption [data-limit="transfers"]')).toHaveCount(0);
       const alliance = page.locator('#sw-seats tbody tr', { hasText: 'Alliance' });
       await expect(alliance.locator('td').nth(2)).toHaveText(/^\+\d+$/);
-      expect(others()).toEqual([]);
+      expect(await others()).toEqual([]);
       await shot(page, '08-swing');
     });
 
@@ -293,7 +299,7 @@ test.describe('Civgraph Elections', () => {
       if (await online(page.request, TILES)) {
         await expect(page.locator('#nt-map')).toHaveAttribute('data-ready', 'true', { timeout: 30000 });
       }
-      expect(others()).toEqual([]);
+      expect(await others()).toEqual([]);
       await shot(page, '09-notional');
     });
   });
@@ -306,9 +312,28 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('#mp-map canvas')).toBeVisible({ timeout: 60000 });
     await expect(page.locator('#mp-legend .cg-legend__item')).not.toHaveCount(0);
     await expect(page.locator('#mp-status')).toContainText('18 of 18 contests drawn', { timeout: 60000 });
-    expect(others()).toEqual([]);
+    expect(await others()).toEqual([]);
     await expect(page.locator('script[src*="cdn.jsdelivr.net"], link[href*="cdn.jsdelivr.net"]')).toHaveCount(0);
     await shot(page, '06-map');
+  });
+
+  // Review D9 (29 Nov 2026): the maps draw /maps/'s base map under the areas, light in both themes
+  // (owner, 27 Nov 2026), its credit in full. No network: the no-tile-network helper answers the
+  // base map's providers, and the layer's record and an empty PMTiles archive are stood in here.
+  test('maps: a light base map under the areas in both themes, its credit shown in full (D9)', async ({ page }) => {
+    test.setTimeout(90000);
+    const archive = 'https://data.civgraph.net/stand-in/areas.pmtiles';
+    await page.route('**/_api/layers/**', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ layer: { id: 'stand-in', name: 'Areas', cdnUrl: archive, sourceLayer: 'layer', labelProperty: 'name', bounds: [[54, -8], [55.3, -5.4]] } }) }));
+    await page.route(archive, (route) => fulfillBytes(route, emptyPmtiles()));
+    for (const colorScheme of /** @type {const} */ (['light', 'dark'])) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/elections/map/?e=northern-ireland-assembly-2022-05-05&mode=winner');
+      const map = page.locator('#mp-map');
+      await expect(map).toHaveAttribute('data-basemap', /^(osm-tiles|osm-de-tiles|openfreemap-bright|openfreemap-positron)$/, { timeout: 60000 });
+      await expect(map).toHaveAttribute('data-basemap-tone', 'light');
+      await expect(map.locator('.maplibregl-ctrl-attrib')).not.toHaveClass(/maplibregl-compact/);
+      await expect(map.locator('.maplibregl-ctrl-attrib')).toContainText('OpenStreetMap', { timeout: 30000 });
+    }
   });
 
   // The map's modes, key and close-contests filter (el-maps, 14 Nov 2026; lib/map-modes.js).

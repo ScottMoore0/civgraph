@@ -84,6 +84,13 @@ export function currentSources() {
 }
 
 /**
+ * The area maps (lib/maplibre.js): how opaque the areas' fill is over the base map, light enough
+ * for its place names to show through (review D9, 29 Nov 2026), and on a map drawn without one
+ * (the small multiples).
+ */
+export const AREA_MAP = Object.freeze({ fillOpacity: 0.7, fillOpacityAlone: 0.85 });
+
+/**
  * Embeds (el-context, 14 Nov 2026): whether the app offers the "Embed this" panel with its
  * copyable snippet. OFF until the owner approves the app going public. Switching embeds on is this
  * flag AND the frame-ancestors line of the /apps/elections/embed/* block in site/_headers (see
