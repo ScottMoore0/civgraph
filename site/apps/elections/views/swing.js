@@ -9,7 +9,7 @@ import { electionDetail, electionIndex, must } from '../lib/api.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtPct, isStv } from '../lib/format.js';
 import { limitHtml, seatEstimatesShown, seatsHiddenLimit, swingLimit } from '../lib/limits.js';
-import { partyChip, partyColour } from '../lib/party.js';
+import { idLike, partyChip, partyColour, partyParam } from '../lib/party.js';
 import { SWING_WORDS, baseContests, nationalShares, projectFromResult } from '../lib/project.js';
 import { SWING_EDITS, SWING_LIMIT, clampSwing } from '../state-machines.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
@@ -29,19 +29,24 @@ export async function render(root, route, ctx) {
   const detail = await electionDetail(el.key);
   const { queryBodies, extractsIndex } = await import('../lib/duck.js');
   const k = el.key.replace(/'/g, "''");
-  const rows = /** @type {Array<{ area: string, party: string, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
+  const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
     // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
-    `SELECT area, party_name AS party, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
+    `SELECT area, party_name AS party, min(party_slug) AS party_id, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
   ));
   if (ctx.stale()) return 'Swingometer';
   const contests = baseContests(rows);
   const base = nationalShares(contests);
   const colours = new Map((detail.partySummary || []).map((p) => [p.party, partyColour(p.colour)]));
   const parties = [...base].sort((a, b) => b[1] - a[1]).filter(([, s]) => s >= 0.5).map(([p]) => p);
+  // Each party's stable key, its id (the records' party resolver): the sliders' data-* attributes
+  // and the address use it, the tables its name.
+  const idOf = new Map(rows.map((r) => [r.party, r.party_id || idLike(r.party)]));
+  const keyOf = (/** @type {string} */ p) => idOf.get(p) || idLike(p);
+  const nameOf = new Map(parties.map((p) => [keyOf(p), p]));
   /** @type {Map<string, number>} */
   const deltas = new Map();
   // The URL and the sliders share one limit (SWING_LIMIT): a URL cannot ask for a value the slider cannot show.
-  for (const p of parties) { const v = clampSwing(q.get(`d.${p}`)); if (v !== null) deltas.set(p, v); }
+  for (const p of parties) { const v = clampSwing(partyParam(q, 'd.', p, keyOf(p))); if (v !== null) deltas.set(p, v); }
   /** EL-10: the base election, or edited. */
   const edits = SWING_EDITS.start(deltas.size ? 'edited' : 'base');
   // The seats actually won: the projection starts from the real result (lib/project.js projectFromResult).
@@ -68,8 +73,8 @@ export async function render(root, route, ctx) {
     <div class="el-grid">
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-swing-parties"><thead><tr><th scope="col">Party</th><th scope="col" class="num">Base share</th><th scope="col">Change (points)</th><th scope="col" class="num">New share</th></tr></thead>
         <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${fmtPct(base.get(p))}</td>
-          <td><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(p)}" aria-label="Change in ${esc(p)} share, points"> <output data-out="${esc(p)}">${fmtDelta(deltas.get(p) || 0, 1)}</output></td>
-          <td class="num" data-new="${esc(p)}"></td></tr>`).join('')}</tbody></table></div>
+          <td><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(keyOf(p))}" aria-label="Change in ${esc(p)} share, points"> <output data-out="${esc(keyOf(p))}">${fmtDelta(deltas.get(p) || 0, 1)}</output></td>
+          <td class="num" data-new="${esc(keyOf(p))}"></td></tr>`).join('')}</tbody></table></div>
       <div>${seatsShown ? '<figure class="cg-chart" id="sw-chart"></figure><div id="sw-seats"></div>' : (seatsHidden ? limitHtml(seatsHidden, esc, 'cg-notice el-seats-hidden', methodLink('seat-estimates')) : '')}</div>
     </div>
     ${seatsShown ? `<details><summary>Projected result in each contest</summary>${methodNote('swingometer', [METHOD_NOTE.uniformSwing])}<div id="sw-contests"></div></details>` : ''}`;
@@ -78,7 +83,7 @@ export async function render(root, route, ctx) {
   const drawShares = () => {
     const sum = parties.reduce((s, p) => s + Math.max(0, (base.get(p) || 0) + (deltas.get(p) || 0)), 0) + [...base].filter(([p]) => !parties.includes(p)).reduce((s, [, v]) => s + v, 0);
     for (const p of parties) {
-      const cell = root.querySelector(`[data-new="${CSS.escape(p)}"]`);
+      const cell = root.querySelector(`[data-new="${CSS.escape(keyOf(p))}"]`);
       if (cell) cell.textContent = fmtPct((100 * Math.max(0, (base.get(p) || 0) + (deltas.get(p) || 0))) / (sum || 1));
     }
   };
@@ -100,7 +105,7 @@ export async function render(root, route, ctx) {
   };
   const sync = () => {
     const u = new URLSearchParams({ e: electionSlug(el.key) });
-    for (const [p, v] of deltas) if (v) u.set(`d.${p}`, String(v));
+    for (const [p, v] of deltas) if (v) u.set(`d.${keyOf(p)}`, String(v));
     history.replaceState(null, '', `/elections/swing/?${u}`);
   };
   const listen = { signal: ctx.signal };
@@ -121,11 +126,11 @@ export async function render(root, route, ctx) {
   // would run two of these.
   root.addEventListener('input', (e) => {
     const t = /** @type {HTMLInputElement} */ (e.target);
-    const p = t.getAttribute('data-party');
+    const p = nameOf.get(t.getAttribute('data-party') || '');
     if (!p) return;
     edits.to('edited');
     deltas.set(p, /** @type {number} */ (clampSwing(t.value) ?? 0));
-    const out = root.querySelector(`[data-out="${CSS.escape(p)}"]`);
+    const out = root.querySelector(`[data-out="${CSS.escape(keyOf(p))}"]`);
     if (out) out.textContent = fmtDelta(Number(t.value), 1);
     sync();
     draw();

@@ -233,7 +233,10 @@ test.describe('Civgraph Elections', () => {
       await expect(page.locator('#sw-chart')).toHaveCount(0);
       await expect(page.locator('#sw-contests')).toHaveCount(0);
       // The shares still move.
-      await expect(page.locator('[data-new="Alliance"]')).toHaveText(/\d/);
+      // Keyed by party id (the records' party resolver); the address's d.Alliance, written before
+      // party ids, still moves the Alliance Party's share.
+      await expect(page.locator('[data-new="alliance"]')).toHaveText(/\d/);
+      await expect(page.locator('input[data-party="alliance"]')).toHaveValue('8');
       // D1: the Body picker lists only bodies a swing means something for.
       const bodies = await page.locator('#sw-body option').evaluateAll((os) => os.map((o) => o.value));
       expect(bodies).toContain('northern-ireland-assembly');
@@ -260,8 +263,9 @@ test.describe('Civgraph Elections', () => {
       await expect(page.locator('.el-estimate')).toContainText('Estimates', { timeout: 60000 });
       await expect(page.locator('#el-view')).toContainText('Belfast South and Mid Down');
       await expect(page.locator('[data-limit="seats-hidden"]')).toHaveCount(0);
-      await page.fill('input[data-target="Alliance"]', '25');
-      await expect(page.locator('[data-proj="Alliance"]')).toHaveText(/\d+ \(/);
+      await page.fill('input[data-target="alliance"]', '25');
+      await expect(page.locator('[data-proj="alliance"]')).toHaveText(/\d+ \(/);
+      await expect(page).toHaveURL(/t\.alliance=25/);
       if (await online(page.request, TILES)) {
         await expect(page.locator('#nt-map')).toHaveAttribute('data-ready', 'true', { timeout: 30000 });
       }

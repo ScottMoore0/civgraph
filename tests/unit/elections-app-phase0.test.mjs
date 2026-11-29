@@ -172,3 +172,14 @@ test('a party= address written before party ids still opens the party (party=DUP
   assert.equal(partyFromParam(rows, 'Nobody'), null);
   assert.equal(partyFromParam(rows, ''), null);
 });
+
+test('a swing or target address reads the party by id, or by the label or name it was written with', async () => {
+  const { partyParam, idLike } = await import('../../site/apps/elections/lib/party.js');
+  const q = new URLSearchParams('e=x&d.Alliance=8&d.sinn-fein=2&d.Democratic%20Unionist%20Party=-1&t.alliance=25');
+  assert.equal(partyParam(q, 'd.', 'Alliance Party of Northern Ireland', 'alliance'), '8');
+  assert.equal(partyParam(q, 'd.', 'Sinn Féin', 'sinn-fein'), '2');
+  assert.equal(partyParam(q, 'd.', 'Democratic Unionist Party', 'dup'), '-1');
+  assert.equal(partyParam(q, 'd.', 'Ulster Unionist Party', 'uup'), null);
+  assert.equal(partyParam(q, 't.', 'Alliance Party of Northern Ireland', 'alliance'), '25');
+  assert.equal(idLike('Sinn Féin'), 'sinn-fein');
+});

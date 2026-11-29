@@ -10,7 +10,7 @@
 import { electionDetail, electionIndex, must } from '../lib/api.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtInt, fmtPct, isStv } from '../lib/format.js';
-import { partyChip, partyColour } from '../lib/party.js';
+import { idLike, partyChip, partyColour, partyParam } from '../lib/party.js';
 import { areaMap, idle, layerRecord } from '../lib/maplibre.js';
 import { allocate, deltasFromTargets, nationalShares, project } from '../lib/project.js';
 import { NOTIONAL_METHOD } from '../state-machines.js';
@@ -70,9 +70,9 @@ export async function render(root, route, ctx) {
   const colours = new Map((detail.partySummary || []).map((p) => [p.party, partyColour(p.colour)]));
   const { queryBodies } = await import('../lib/duck.js');
   const k = el.key.replace(/'/g, "''");
-  const rows = /** @type {Array<{ area: string, party: string, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
+  const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
     // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
-    `SELECT area, party_name AS party, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
+    `SELECT area, party_name AS party, min(party_slug) AS party_id, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
   ));
   if (ctx.stale()) return 'Notional results';
   const seatsPerArea = Math.max(1, Math.round(rows.reduce((s, r) => s + (Number(r.seats) || 0), 0) / Math.max(1, new Set(rows.map((r) => r.area)).size)));
@@ -85,7 +85,11 @@ export async function render(root, route, ctx) {
   const parties = [...base].sort((a, b) => b[1] - a[1]).filter(([, s]) => s >= 0.5).map(([p]) => p);
   /** @type {Map<string, number>} */
   const targets = new Map();
-  for (const p of parties) { const v = Number(q.get(`t.${p}`)); if (q.get(`t.${p}`) && Number.isFinite(v)) targets.set(p, v); }
+  // Each party's stable key, its id (the records' party resolver), for the inputs and the address.
+  const idOf = new Map(rows.map((r) => [r.party, r.party_id || idLike(r.party)]));
+  const keyOf = (/** @type {string} */ p) => idOf.get(p) || idLike(p);
+  const nameOf = new Map(parties.map((p) => [keyOf(p), p]));
+  for (const p of parties) { const raw = partyParam(q, 't.', p, keyOf(p)); const v = Number(raw); if (raw && Number.isFinite(v)) targets.set(p, v); }
 
   const perArea = contests.map((c) => {
     const all = [...c.votes.values()].reduce((s, v) => s + v, 0);
@@ -123,7 +127,7 @@ export async function render(root, route, ctx) {
     ${seatsShown ? `<h2 id="nt-proj">Projection from shares you set</h2>
     <p class="el-muted">Type a share for any party (the others keep theirs) to project seats on the new boundaries by uniform swing from the notional result. No poll is built in.</p>
     <div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Party</th><th scope="col" class="num">Notional share</th><th scope="col">Your share (%)</th><th scope="col" class="num">Notional seats</th><th scope="col" class="num">Projected seats</th></tr></thead>
-      <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${fmtPct(base.get(p))}</td><td><input type="number" step="0.1" min="0" max="100" size="5" data-target="${esc(p)}" value="${targets.has(p) ? targets.get(p) : ''}" aria-label="Your share for ${esc(p)}"></td><td class="num">${notionalSeats.get(p) || 0}</td><td class="num" data-proj="${esc(p)}"></td></tr>`).join('')}</tbody></table></div>` : `<h2 id="nt-proj">Notional shares</h2>
+      <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${fmtPct(base.get(p))}</td><td><input type="number" step="0.1" min="0" max="100" size="5" data-target="${esc(keyOf(p))}" value="${targets.has(p) ? targets.get(p) : ''}" aria-label="Your share for ${esc(p)}"></td><td class="num">${notionalSeats.get(p) || 0}</td><td class="num" data-proj="${esc(keyOf(p))}"></td></tr>`).join('')}</tbody></table></div>` : `<h2 id="nt-proj">Notional shares</h2>
     <div class="cg-table-wrap"><table class="cg-table cg-table--compact"><thead><tr><th scope="col">Party</th><th scope="col" class="num">Notional share</th></tr></thead>
       <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${fmtPct(base.get(p))}</td></tr>`).join('')}</tbody></table></div>`}
     <h2>Method and sources</h2>
@@ -142,7 +146,7 @@ export async function render(root, route, ctx) {
     if (!seatsShown) return;
     const resP = project(contests, deltasFromTargets(base, targets));
     for (const p of parties) {
-      const cell = root.querySelector(`[data-proj="${CSS.escape(p)}"]`);
+      const cell = root.querySelector(`[data-proj="${CSS.escape(keyOf(p))}"]`);
       if (cell) cell.textContent = targets.size ? `${resP.seats.get(p) || 0} (${fmtDelta((resP.seats.get(p) || 0) - (notionalSeats.get(p) || 0))})` : '';
     }
   };
@@ -152,11 +156,11 @@ export async function render(root, route, ctx) {
   // would run two of these.
   root.addEventListener('input', (e) => {
     const t = /** @type {HTMLInputElement} */ (e.target);
-    const p = t.getAttribute('data-target');
+    const p = nameOf.get(t.getAttribute('data-target') || '');
     if (!p) return;
     if (t.value === '' || !Number.isFinite(Number(t.value))) targets.delete(p); else targets.set(p, Number(t.value));
     const u = new URLSearchParams({ e: electionSlug(el.key), method });
-    for (const [party, v] of targets) u.set(`t.${party}`, String(v));
+    for (const [party, v] of targets) u.set(`t.${keyOf(party)}`, String(v));
     history.replaceState(null, '', `/elections/notional/?${u}`);
     drawProjection();
   }, listen);
