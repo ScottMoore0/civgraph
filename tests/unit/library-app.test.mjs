@@ -1,7 +1,7 @@
 // The Irish University Libraries Search (28 Nov 2026): the request logic its endpoints share
 // (packages/api/src/handlers/libraries/_query.js, over QUB's), the app's URL state, its markup and its
 // state machines (site/apps/library-search/), and its palette. The endpoints themselves are
-// tests/functions' library-api.test.mjs.
+// the functions test library-api.test.mjs.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
