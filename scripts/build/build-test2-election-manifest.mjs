@@ -848,7 +848,7 @@ function applyPrintedNames(entry, resultPath, rawResult) {
     const parts = cleanedNameParts(cleaned);
     if (parts.last) row['Name_Parts'] = parts;
     if (cleaned.changes.length) row['Name_Changes'] = cleaned.changes;
-    if (fill?.evidence?.length && cleaned.parts.first === fill.first) row['Name_Fill_Evidence'] = fill.evidence;
+    if (fill?.evidence?.length && cleaned.changes.some((c) => c.rule === fill.rule && c.to === (fill.first || fill.middle))) row['Name_Fill_Evidence'] = fill.evidence;
   }
   return rawResult;
 }
