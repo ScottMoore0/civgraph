@@ -6,7 +6,7 @@
  */
 import { BASES } from '../../../pkg/core/src/elections-app-routes.mjs';
 
-export { BASES, TOOLS, parseRoute } from '../../../pkg/core/src/elections-app-routes.mjs';
+export { BASES, TOOLS, parseElectionsRoute as parseRoute } from '../../../pkg/core/src/elections-app-routes.mjs';
 
 /** @typedef {import('../../../pkg/core/src/elections-app-routes.mjs').Route} Route */
 

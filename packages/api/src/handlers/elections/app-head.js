@@ -8,7 +8,7 @@
  */
 import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
-import { documentTitle, parseRoute, routeTitle } from '@civgraph/core/elections-app-routes.mjs';
+import { documentTitle, parseElectionsRoute, routeTitle } from '@civgraph/core/elections-app-routes.mjs';
 import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
 import { CARDS } from '../../queries/cards.js';
@@ -71,7 +71,7 @@ export async function serveElectionsShell(context) {
   const shellUrl = new URL('/apps/elections/', url.origin);
   const asset = assets?.fetch ? await assets.fetch(new Request(shellUrl)) : await fetch(shellUrl);
   const html = await asset.text();
-  const route = parseRoute(url.pathname, url.search);
+  const route = parseElectionsRoute(url.pathname, url.search);
   /** @type {RouteNames} */
   let names = {};
   const bound = binding(context.env, 'ELECTIONS_DB');

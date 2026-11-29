@@ -30,7 +30,7 @@ export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods',
  * @param {string} [search]
  * @returns {Route}
  */
-export function parseRoute(pathname, search = '') {
+export function parseElectionsRoute(pathname, search = '') {
   const query = new URLSearchParams(search);
   let rest = String(pathname || '/');
   for (const base of BASES) {

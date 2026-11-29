@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { APP_NAME, TOOL_TITLES, contestTitle, documentTitle, parseRoute, routeTitle } from '../../packages/core/src/elections-app-routes.mjs';
+import { APP_NAME, TOOL_TITLES, contestTitle, documentTitle, parseElectionsRoute as parseRoute, routeTitle } from '../../packages/core/src/elections-app-routes.mjs';
 import { ELECTIONS_APP_NOINDEX, routeNames, serveElectionsShell, withTitle } from '../../packages/api/src/handlers/elections/app-head.js';
 import { ELECTIONS_API, ELECTION_CARDS } from '../../packages/api/src/queries/elections.js';
 
