@@ -5,7 +5,7 @@ holds (males + females = persons; inhabited + uninhabited + building = houses), 
 of townlands against the printed parish or district total, and normalising townland names for
 matching.
 
-Nothing here reads or writes files. Unit tests: tests/unit/townland-census.test.mjs.
+Nothing here reads or writes files. Unit tests: townland-census.test.mjs.
 """
 from __future__ import annotations
 
