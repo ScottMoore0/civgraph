@@ -8,6 +8,7 @@
  * Irish patronymic prefix (Mac, Mc, O', Ó, Ní, Nic, Uí, Ua, de, Fitz…) stays with the surname, and a
  * leading "de"/"van"/"von" joins it; a name in "Surname, First" form is turned round. Pure.
  */
+import { splitGenerationalSuffix } from './name-suffixes.mjs';
 
 /** Titles and ranks found in front of a name in the sources (compared without full stops, any case). */
 const TITLES = new Set([
@@ -16,14 +17,14 @@ const TITLES = new Set([
   'lieutenant', 'lt', 'general', 'gen', 'brigadier', 'commandant', 'comdt', 'admiral', 'commander', 'cdr', 'sergeant', 'sgt',
   'alderman', 'ald', 'councillor', 'cllr', 'senator', 'canon', 'father', 'fr', 'monsignor', 'msgr', 'the o', 'count', 'countess',
 ]);
-/** Suffixes after a name: generations and honours that are not part of it. */
-const SUFFIXES = new Set(['jr', 'jnr', 'junior', 'sr', 'snr', 'senior', 'ii', 'iii', 'iv', 'kc', 'qc', 'jp', 'mp', 'td', 'mla', 'mbe', 'obe', 'cbe', 'kbe']);
+/** Honours after a name that are not part of it (generations: packages/core/src/name-suffixes.mjs). */
+const HONOURS = new Set(['kc', 'qc', 'jp', 'mp', 'td', 'mla', 'mbe', 'obe', 'cbe', 'kbe']);
 /** Words that belong to the surname that follows them. */
 const SURNAME_PREFIXES = new Set(['mac', 'mc', "o'", 'ó', 'o', 'ní', 'ni', 'nic', 'uí', 'ui', 'ua', 'mag', 'de', 'di', 'da', 'van', 'von', 'le', 'la', 'fitz', 'st', 'st.']);
 
 /**
- * The one shape of a candidacy's name parts. `honours` (post-nominals such as "J.P.") is given only
- * by the pre-1973 NI councils' cleaning (printed-names.mjs), which sets them apart from the suffix.
+ * The one shape of a candidacy's name parts. `suffix` is a generation only ("Jnr", "Snr", "III": name-suffixes.mjs);
+ * `honours` holds post-nominals ("K.C.", "J.P.").
  * @typedef {{ title?: string, first?: string, middle?: string, last?: string, suffix?: string, honours?: string }} NameParts
  */
 
@@ -58,9 +59,12 @@ const bare = (word) => word.toLowerCase().replace(/\./g, '').replace(/,$/, '');
 export function personNameParts(value) {
   let text = String(value ?? '').replace(/\s+/g, ' ').trim();
   if (!text) return {};
+  // A generation at the end ("Ian Paisley Jr", "Connolly, John, Junior", "(Sr.)"), as its own part.
+  const generation = splitGenerationalSuffix(text);
+  text = generation.text;
   // "Surname, First Middle" (a list's order) reads as "First Middle Surname".
   const comma = /^([^,]+),\s*([^,]+)$/.exec(text);
-  if (comma && !SUFFIXES.has(bare(/** @type {string} */ (comma[2])))) text = `${comma[2]} ${comma[1]}`;
+  if (comma && !HONOURS.has(bare(/** @type {string} */ (comma[2])))) text = `${comma[2]} ${comma[1]}`;
   const words = text.split(' ');
   /** @type {NameParts} */
   const out = {};
@@ -74,9 +78,10 @@ export function personNameParts(value) {
   }
   if (titles.length) out.title = titles.join(' ');
   /** @type {string[]} */
-  const suffixes = [];
-  while (words.length > 1 && SUFFIXES.has(bare(/** @type {string} */ (words[words.length - 1])))) suffixes.unshift(/** @type {string} */ (words.pop()).replace(/,$/, ''));
-  if (suffixes.length) out.suffix = suffixes.join(' ');
+  const honours = [];
+  while (words.length > 1 && HONOURS.has(bare(/** @type {string} */ (words[words.length - 1])))) honours.unshift(/** @type {string} */ (words.pop()).replace(/,$/, ''));
+  if (generation.suffix) out.suffix = generation.suffix;
+  if (honours.length) out.honours = honours.join(' ');
   if (words.length && /,$/.test(/** @type {string} */ (words[words.length - 1]))) words[words.length - 1] = /** @type {string} */ (words[words.length - 1]).replace(/,$/, '');
   if (!words.length) return out;
   // The surname: the last word, with any prefixes before it.
