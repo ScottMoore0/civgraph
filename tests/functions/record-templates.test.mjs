@@ -531,6 +531,12 @@ test('map: preview, credit linked to its publisher page, licence, downloads, con
   assert.ok(multiHtml.includes('<dt>Licence</dt><dd>OSNI: <a href="/pages/licence#standing-osni">Open Government Licence v3.0</a>; Tailte Éireann: <a href="/pages/licence#standing-tailte-eireann">CC BY 4.0</a></dd>'), multiHtml);
   assert.ok(multiHtml.includes('<dt>Source licence</dt><dd>Paddy Matthews: <a href="/pages/licence#standing-paddy-matthews">CC BY 4.0</a></dd>'));
   assert.deepEqual(multi.jsonLd.license, ['Open Government Licence v3.0', 'CC BY 4.0']);
+  // A description is credited to whoever wrote it; a plain fact about the data has its own row
+  // (owner, 29 Nov 2026).
+  const credited = render(mapBody({ title: 'Place Names Gazetteer', description: 'Geographical index of 336 towns.', descriptionBy: 'OSNI', dataNote: '5 of the 93,754 defects have no location.' }));
+  assert.ok(credited.includes('<p class="cg-record-section__note">By OSNI</p>'), credited);
+  assert.ok(credited.includes('<dt>Data note</dt><dd>5 of the 93,754 defects have no location.</dd>'));
+  assert.ok(render(mapBody({ title: 'X', description: 'Text.' })).includes('<p class="cg-record-section__note">From the catalogue record</p>'));
   assert.equal(downloadName('https://x.org/a/PC%202008.fgb?x=1'), 'PC 2008.fgb');
   assert.equal(mapYears({ years: [1936, 1921] }), '1921–1936');
   assert.equal(mapFiles(record).length, 2);

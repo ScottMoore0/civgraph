@@ -62,7 +62,7 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   date?: string, year?: string | number, files?: unknown, file?: unknown, sourceFile?: unknown, data?: unknown, url?: string, source?: unknown }} RawMapVariant
  * @typedef {{
  *   id: string, slug?: string, name?: string, title?: string, label?: string, hidden?: boolean, placeholder?: boolean, featured?: boolean,
- *   category?: string, group?: string, scope?: string, description?: string, parentName?: string, cloneOf?: string, labelProperty?: string,
+ *   category?: string, group?: string, scope?: string, description?: string, descriptionBy?: string, dataNote?: string, parentName?: string, cloneOf?: string, labelProperty?: string,
  *   date?: string, year?: string | number, dateAdded?: string, dateEffective?: string, years?: unknown,
  *   geography?: string, region?: string, area?: string, country?: string,
  *   files?: object | null, file?: unknown, sourceFile?: unknown, data?: unknown, url?: string, source?: unknown, tiles?: unknown, pmtiles?: unknown, geojson?: unknown,
@@ -686,6 +686,10 @@ function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, 
       // The map's own description or none: its category's tagline is not a description of the
       // map, and the page shows the map's dates and area in its place (owner, 19 Nov 2026).
       description: cleanText(map.description || ''),
+      // Who wrote the description, credited under it ("Description: OSNI"; owner, 29 Nov 2026).
+      descriptionBy: map.description ? cleanText(map.descriptionBy || '') || undefined : undefined,
+      // A plain fact about the data, such as records the map cannot place (owner, 29 Nov 2026).
+      dataNote: cleanText(map.dataNote || '') || undefined,
       date: yearPrecisionDate(map.date || map.year || map.dateAdded || null, map),
       years: collectYears(map),
       provider: normalizeArray(map.provider || map.providers),

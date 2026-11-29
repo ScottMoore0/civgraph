@@ -46,7 +46,7 @@ import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-group
  *   date?: unknown, dateEffective?: unknown, dateKind?: string, dateNote?: unknown, geography?: string, bounds?: unknown,
  *   cloneOf?: string, parentId?: string, aliasOf?: string, variants?: { id: string }[], placeholder?: unknown, csv?: unknown,
  *   incomplete?: unknown, provider?: unknown, sourceCredits?: unknown, licence?: string, license?: string, featureUnit?: string, featureCount?: number,
- *   description?: unknown, changeNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
+ *   description?: unknown, changeNote?: unknown, dataNote?: unknown, boundaryOrders?: { divisions?: unknown, made?: unknown, purposes?: unknown }[],
  *   boundaryOrdersSource?: unknown, files?: { fgb?: unknown }, sourceDownloads?: unknown[], keywords?: string[],
  *   style?: { color?: string, fillColor?: string }
  * }} MapRecord
@@ -348,6 +348,8 @@ function addMap(id) {
   // The note on what changed since the edition before: whole up to NOTE_LIMIT characters, else
   // cut at the end of a sentence (Phelim Birch's review, #5: notes stopped mid-word at 300).
   if (m.changeNote) rec.note = cutNote(m.changeNote, NOTE_LIMIT);
+  // A plain fact about the data, such as records the map cannot place (owner, 29 Nov 2026), after it.
+  if (typeof m.dataNote === 'string' && m.dataNote.trim()) rec.note = rec.note ? `${rec.note} ${m.dataNote.trim()}` : m.dataNote.trim();
   // The orders a boundary edition follows, with the dates each took effect for each purpose
   // (registration, valuation, elections...), since an order rarely took effect on one day.
   if (m.boundaryOrders?.length) {
