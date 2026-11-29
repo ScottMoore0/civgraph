@@ -167,7 +167,9 @@ async function serve(port, exitWithStdin) {
       /** @type {Record<string, string>} */
       const headers = {};
       for (const h of /** @type {const} */ (['accept', 'if-none-match'])) if (req.headers[h]) headers[h] = /** @type {string} */ (req.headers[h]);
-      const response = await answerRecordApi(/** @type {string} */ (req.url), { method: req.method, headers });
+      // The page's own origin (the test server passes it on), so a redirect's Location is on it.
+      const host = String(req.headers['x-forwarded-host'] || req.headers.host || '127.0.0.1');
+      const response = await answerRecordApi(new URL(/** @type {string} */ (req.url), `http://${host}`), { method: req.method, headers });
       if (!response) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('not found');

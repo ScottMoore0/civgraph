@@ -182,6 +182,9 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(404)
             return True
         headers = {h: self.headers[h] for h in ('Accept', 'If-None-Match') if self.headers.get(h)}
+        # The page's own host, so a record page's redirect (a retired slug's 301) stays on this server.
+        if self.headers.get('Host'):
+            headers['X-Forwarded-Host'] = self.headers['Host']
         conn = http.client.HTTPConnection('127.0.0.1', _api_port, timeout=60)
         try:
             conn.request('GET', self.path, headers=headers)
