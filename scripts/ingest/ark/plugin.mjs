@@ -7,7 +7,7 @@ export default definePlugin({
   title: 'ARK Northern Ireland local government elections',
   kinds: ['elections'],
   personalData: { contains: true, handling: 'names-only', note: 'Candidate names and results only.' },
-  sources: [{ id: 'ark-elections', title: 'ARK Northern Ireland Elections: local government results spreadsheets', publisher: "ARK (Queen's University Belfast and Ulster University)", url: 'https://www.ark.ac.uk/elections/', rights: 'facts-with-citation' }],
+  sources: [{ id: 'ark-elections', title: 'ARK Northern Ireland Elections: local government results spreadsheets', publisher: "ARK (Queen's University Belfast and Ulster University)", url: 'https://www.ark.ac.uk/elections/', rights: 'owner-permission', note: 'Used with credit to ARK Northern Ireland Elections (Nicholas Whyte) (owner, 29 Nov 2026); every contest that uses it names it among its sources.' }],
   steps: {
     'election-json': {
       title: "Convert one year's ARK XLS files into data/elections-source local-government JSON (give YEAR [DATE] after --)",

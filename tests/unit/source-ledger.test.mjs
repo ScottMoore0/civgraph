@@ -36,11 +36,22 @@ test('bad enums and non-open rights fail', () => {
 
 test('privately tracked source ids fail', () => {
   assert.equal(privateIdMatch('irish-newspaper-archives'), 'irish-newspaper');
-  assert.equal(privateIdMatch('ark-elections'), 'ark');
+  assert.equal(privateIdMatch('irelandelection-results'), 'irelandelection');
+  // used with credit since the owner's decision of 29 Nov 2026, so no longer private
+  assert.equal(privateIdMatch('ark-northern-ireland-elections'), null);
+  assert.equal(privateIdMatch('electionsireland-org'), null);
   assert.equal(privateIdMatch('nisra-files'), null);
   assert.equal(privateIdMatch('market-data'), null);
   const errors = validateLedger(ledgerOf(entry({ id: 'how-ireland-voted-1989' })));
   assert.ok(errors.some((e) => e.includes('privately tracked')));
+});
+
+test('a used-with-credit entry needs the dated decision', () => {
+  const without = validateLedger(ledgerOf(entry({ rights: 'used-with-credit' })));
+  assert.ok(without.some((e) => e.includes('needs permission')), without.join('; '));
+  const withIt = validateLedger(ledgerOf(entry({ rights: 'used-with-credit',
+    permission: { decided: '2026-11-29', by: 'owner', terms: 'used with credit' } })));
+  assert.deepEqual(withIt, []);
 });
 
 test('local paths and private-material words fail', () => {
@@ -56,7 +67,7 @@ test('provenance tally counts covered citations and ignores private hosts and pr
   const ledger = ledgerOf(entry());
   const provenance = { contests: [{ sources: [
     { url: 'https://www.example.org/a', host: 'www.example.org' },
-    { url: 'https://electionsireland.org/x', host: 'electionsireland.org' },
+    { url: 'https://irelandelection.com/x', host: 'irelandelection.com' },
     { url: null, title: 'A printed book', publisher: 'Someone' },
     { url: 'https://uncovered.example.net/x', host: 'uncovered.example.net' },
   ] }] };

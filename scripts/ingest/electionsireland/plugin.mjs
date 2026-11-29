@@ -7,7 +7,7 @@ export default definePlugin({
   title: 'ElectionsIreland.org results and candidate ids',
   kinds: ['elections', 'persons'],
   personalData: { contains: true, handling: 'names-only', note: 'Candidate names, results and the site\'s candidate ids.' },
-  sources: [{ id: 'electionsireland', title: 'ElectionsIreland.org', publisher: 'ElectionsIreland.org', url: 'https://electionsireland.org/', rights: 'facts-with-citation', note: 'Fetched through Wayback Machine captures.' }],
+  sources: [{ id: 'electionsireland', title: 'ElectionsIreland.org', publisher: 'ElectionsIreland.org', url: 'https://electionsireland.org/', rights: 'owner-permission', note: 'Used with credit to ElectionsIreland.org (owner, 29 Nov 2026); every contest that uses it names it among its sources. Fetched through Wayback Machine captures.' }],
   steps: {
     'dail-recent': { title: 'Dail elections 2002-2024 into data/elections-source', argv: ['python', 'scripts/ingest/electionsireland/scrape_ei_dail.py'], network: true },
     'dail-old': { title: 'Dail elections 1918-1992 into data/elections-source', argv: ['python', 'scripts/ingest/electionsireland/scrape_ei_dail_old.py'], network: true },

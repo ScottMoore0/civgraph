@@ -6,14 +6,16 @@
  * The ledger is published (scripts/build/site.mjs copies data/database/ into dist/), so it may
  * list ONLY sources whose content Civgraph has the right to make public: open licences (OGL,
  * OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has
- * expired, the public domain, and the owner's own or contributed work (owner, 9 Nov 2026).
- * Sources held under any other terms (copyright books used for facts only, subscription or
+ * expired, the public domain, and the owner's own or contributed work (owner, 9 Nov 2026); and
+ * the results compilations the owner decided may be used with credit (rights 'used-with-credit',
+ * each with the date of that decision in `permission`: ARK Northern Ireland Elections and
+ * ElectionsIreland.org, owner, 29 Nov 2026). Sources held under any other terms (copyright books used for facts only, subscription or
  * permission-based archives, restricted, personal or unclear-rights material) are tracked in the
  * private holdings register and must not appear here, not even by name.
  *
  * Fails when:
  *   - the shape or an enum is wrong (category, rights, access, mirrored/extracted status, where);
- *   - an entry's rights are not in the open list;
+ *   - an entry's rights are not in the open list, or a 'used-with-credit' entry has no permission;
  *   - an entry's id matches a source that is tracked privately only;
  *   - any text in the ledger or docs/source-ledger.md holds a local/Windows path or a word from
  *     the private-material list;
@@ -45,7 +47,8 @@ const WARN_MIN = 100;
  *   url: string | null, category: string, rights: string, access: string,
  *   mirrored: { status: string, where: string[], approxSize: string | null, asOf: string | null },
  *   extracted: { status: string, what: string, counts: Record<string, number>, targets: string[] },
- *   match?: { hosts?: string[], titles?: string[] }
+ *   match?: { hosts?: string[], titles?: string[] },
+ *   permission?: { decided: string, by: string, terms: string }
  * }} LedgerSource
  */
 /**
@@ -60,9 +63,15 @@ const WARN_MIN = 100;
 
 export const CATEGORIES = ['elections', 'parliaments', 'gazettes', 'newspapers', 'census-statistics',
   'boundaries-maps', 'archives', 'open-data', 'geodata', 'books-catalogues', 'place-names', 'reference'];
-/** The only rights a public entry may carry. */
+/**
+ * The only rights a public entry may carry. 'used-with-credit' is not an open licence: it is a
+ * compilation the owner decided Civgraph may use with credit to its compiler, and its entry says
+ * when in `permission`.
+ */
 export const OPEN_RIGHTS = ['OGL-3.0', 'OPL-3.0', 'CC-BY-4.0', 'CC-BY-SA', 'CC0', 'ODbL', 'PSI-open',
-  'crown-copyright-expired', 'copyright-expired', 'public-domain', 'own-work', 'open-other'];
+  'crown-copyright-expired', 'copyright-expired', 'public-domain', 'own-work', 'open-other', 'used-with-credit'];
+/** Rights that need the owner's dated decision on the entry (`permission`). */
+export const CREDIT_RIGHTS = ['used-with-credit'];
 export const ACCESS = ['open', 'subscription-with-permission', 'login', 'physical-visit', 'lending-only'];
 export const MIRRORED = ['none', 'partial', 'complete', 'not-permitted'];
 export const WHERE = ['r2', 'internet-archive', 'd1', 'local'];
@@ -73,7 +82,7 @@ export const EXTRACTED = ['not-started', 'partial', 'complete', 'reference-only'
  * these as a whole hyphen-separated token (or the multi-token phrases) fails.
  */
 export const PRIVATE_ID_TOKENS = ['walker', 'gallagher', 'elliott', 'flackes', 'boylan', 'dib', 'hop',
-  'electionsireland', 'irelandelection', 'ark', 'bna', 'ina', 'inlibrary', 'lending', 'borrow', 'rhi',
+  'irelandelection', 'bna', 'ina', 'inlibrary', 'lending', 'borrow', 'rhi',
   'placenamesni', 'fusion', 'pointer', 'lps', 'ukds', 'nies', 'lucidtalk', 'polling', 'iphone',
   'whatsapp', 'qub', 'linen', 'chichester', 'newspapers', 'subscription', 'personal', 'private'];
 export const PRIVATE_ID_PHRASES = ['how-ireland-voted', 'history-of-parliament', 'irish-times',
@@ -94,7 +103,7 @@ export const FORBIDDEN_TEXT = [
   [/lucidtalk|\bpolling\b/i, 'polling'], [/\bnies\b/i, 'NIES'], [/passport|tenancy/i, 'personal document'],
   [/cookie|storage_state|session[_ -]?(file|state)/i, 'session file'],
   [/walker|gallagher|how ireland voted|elliott|flackes|boylan|dictionary of irish biography|dib\.ie/i, 'a facts-only book'],
-  [/history of parliament|historyofparliament|electionsireland|irelandelection|ark\.ac\.uk/i, 'a facts-only website'],
+  [/history of parliament|historyofparliament|irelandelection/i, 'a facts-only website'],
   [/british newspaper archive|irish newspaper archives|newspapers\.com|irish times|inlibrary|borrowable|linen hall/i, 'a permission-based or private source'],
 ];
 
@@ -103,7 +112,7 @@ export const FORBIDDEN_TEXT = [
  * subscription archives, unclear rights). Citations to them are not expected in the ledger.
  * Printed works with no URL are likewise private unless a ledger entry's titles match them.
  */
-export const PRIVATE_CITATION_HOSTS = ['electionsireland.org', 'irelandelection.com', 'ark.ac.uk',
+export const PRIVATE_CITATION_HOSTS = ['irelandelection.com',
   'historyofparliamentonline.org', 'britishnewspaperarchive.co.uk', 'britishnewspaperarchive.com',
   'irishnewsarchive.com', 'newspapers.com', 'electoralcalculus.co.uk', 'tcd.ie', 'politicsresources.net',
   'irishelectionliterature.wordpress.com', 'irishelectionliterature.com', 'psr.keele.ac.uk',
@@ -172,6 +181,13 @@ export function validateLedger(ledger) {
     if (s.url !== null && (typeof s.url !== 'string' || !/^https:\/\//.test(s.url))) errors.push(`${at}: url must be https:// or null`);
     if (!CATEGORIES.includes(s.category)) errors.push(`${at}: category "${s.category}" not in ${CATEGORIES.join('|')}`);
     if (!OPEN_RIGHTS.includes(s.rights)) errors.push(`${at}: rights "${s.rights}" is not an open-rights value (${OPEN_RIGHTS.join('|')}); non-open sources belong in the private register`);
+    if (CREDIT_RIGHTS.includes(s.rights)) {
+      const p = s.permission;
+      if (!isObj(p) || typeof p.decided !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(p.decided)
+        || typeof p.by !== 'string' || !p.by.trim() || typeof p.terms !== 'string' || !p.terms.trim()) {
+        errors.push(`${at}: rights "${s.rights}" needs permission { decided: YYYY-MM-DD, by, terms }`);
+      }
+    }
     if (!ACCESS.includes(s.access)) errors.push(`${at}: access "${s.access}" not in ${ACCESS.join('|')}`);
     if (typeof s.lastChecked === 'string' && !/^\d{4}-\d{2}-\d{2}$/.test(s.lastChecked)) errors.push(`${at}: lastChecked must be YYYY-MM-DD`);
     const m = s.mirrored;
@@ -290,7 +306,8 @@ export function renderMarkdown(ledger) {
       const mirrored = `${s.mirrored.status}${s.mirrored.where.length ? ` (${s.mirrored.where.join(', ')}${s.mirrored.approxSize ? `, ${s.mirrored.approxSize}` : ''})` : ''}`;
       const counts = Object.entries(s.extracted.counts).map(([k, v]) => `${k} ${v.toLocaleString('en-GB')}`).join(', ');
       const name = s.url ? `[${esc(s.name)}](${s.url})` : esc(s.name);
-      lines.push(`| ${name} | ${esc(s.rights)} | ${esc(mirrored)} | ${esc(s.extracted.status)}${counts ? ` (${esc(counts)})` : ''} | ${esc(s.remaining)} |`);
+      const rights = s.permission ? `${s.rights} (${s.permission.by}, ${s.permission.decided})` : s.rights;
+      lines.push(`| ${name} | ${esc(rights)} | ${esc(mirrored)} | ${esc(s.extracted.status)}${counts ? ` (${esc(counts)})` : ''} | ${esc(s.remaining)} |`);
     }
     lines.push('');
   }

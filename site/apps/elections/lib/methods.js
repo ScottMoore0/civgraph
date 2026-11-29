@@ -19,7 +19,7 @@ export const METHODS_URL = '/elections/methods/';
  * One derivation: its anchor on the methods page, its heading, the words of the link that points
  * to it from a figure, and its paragraphs.
  * @typedef {{ id: MethodId, title: string, link: string, paragraphs: string[] }} Method
- * @typedef {'shares' | 'losers' | 'change' | 'swing' | 'turnout' | 'majority' | 'party-labels' | 'incumbency' | 'seat-estimates' | 'swingometer' | 'notional' | 'checked'} MethodId
+ * @typedef {'shares' | 'losers' | 'change' | 'swing' | 'turnout' | 'majority' | 'party-labels' | 'incumbency' | 'seat-estimates' | 'swingometer' | 'notional' | 'checked' | 'credits'} MethodId
  */
 
 /** @type {ReadonlyArray<Method>} */
@@ -137,6 +137,15 @@ export const METHODS = Object.freeze([
     paragraphs: [
       "Where Civgraph fetched a source and compared it with a contest figure by figure, the source carries the day of that comparison. A contest page gives, beside its figures, the latest such day among the sources that agreed with every figure compared, and each source in its list gives its own day.",
       'A source that was compared but disagreed somewhere carries its day too, with what differed. Sources checked another way, such as a printed volume read page by page, carry no day.',
+    ],
+  },
+  {
+    id: 'credits',
+    title: 'Results compilations used with credit',
+    link: 'Results compilations used with credit',
+    paragraphs: [
+      'Results compiled by ARK Northern Ireland Elections (Nicholas Whyte, ark.ac.uk/elections) and by ElectionsIreland.org (Christopher Took and Seán Donnelly) are used with credit to them. Every contest that uses either names it among its sources, with the page each figure came from.',
+      'Where one of them disagrees with an official or printed source, the official or printed figure is kept, and the citation of the compilation says what differed.',
     ],
   },
 ]);
