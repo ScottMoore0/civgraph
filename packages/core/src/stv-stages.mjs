@@ -173,6 +173,22 @@ export function contestStages(candidates, { quota = null, lastStage = null } = {
   });
 }
 
+/**
+ * The stage an excluded candidate's badge gives (decision O4, Elections benchmark of 29 Nov 2026,
+ * fix 7): the stage that passes their votes on, the one whose header names them ("Count 2
+ * Exclusion of Ian Smyth"), so the badge and the column agree: the next of the contest's stages
+ * after the one at whose end they were lowest (excludedAt), or excludedAt itself when no stage
+ * follows. Null when not excluded.
+ * @param {number | null | undefined} excludedAt  the stage at whose end they were lowest
+ * @param {ReadonlyArray<number>} stages  the contest's stage numbers
+ * @returns {number | null}
+ */
+export function exclusionShownAt(excludedAt, stages) {
+  if (excludedAt === null || excludedAt === undefined || !Number.isFinite(excludedAt)) return null;
+  const next = [...stages].filter((s) => Number.isFinite(s) && s > excludedAt).sort((a, b) => a - b)[0];
+  return next ?? excludedAt;
+}
+
 /** @typedef {{ order: number | null, basis: 'source' | 'derived' | null }} ElectionOrder */
 
 /**

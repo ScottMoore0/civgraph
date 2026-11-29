@@ -132,19 +132,19 @@ test('the map pane: headers say whose votes a stage passes on, statuses give the
   const s = contestStages(API, { quota: 1001 });
   assert.deepEqual(s.map((x) => [x.electedAt, x.excludedAt, x.continuing]), [[1, null, false], [3, null, false], [null, null, true], [null, 2, false], [null, 2, false]]);
   assert.equal(statusText(/** @type {any} */ (s[0]), true, { word: 'stage', total: 4 }), 'Elected Stage 1');
-  assert.equal(statusText(/** @type {any} */ (s[3]), false, { word: 'stage', total: 4 }), 'Excluded Stage 2/4');
-  assert.equal(statusText(/** @type {any} */ (s[4]), false, { word: 'count', total: 4 }), 'Excluded Count 2/4');
+  assert.equal(statusText(/** @type {any} */ (s[3]), false, { word: 'stage', total: 4 }), 'Excluded Stage 3 of 4');
+  assert.equal(statusText(/** @type {any} */ (s[4]), false, { word: 'count', total: 4 }), 'Excluded Count 3 of 4');
   assert.equal(statusText(/** @type {any} */ (s[2]), false, { word: 'stage', total: 4 }), 'Not elected');
 });
 
 test('Browse: each STV outcome with its stage, in the body\'s word', async () => {
   const { stageOutcomes } = await import('../../site/browse/record-model.js');
   assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'northern-ireland-assembly' }),
-    ['Elected Stage 1 · 1st elected', 'Elected Stage 3 · 2nd elected', 'Not elected', 'Excluded Stage 2/4', 'Excluded Stage 2/4']);
-  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann' }).slice(3), ['Excluded Count 2/4', 'Excluded Count 2/4']);
+    ['Elected Stage 1 · 1st elected', 'Elected Stage 3 · 2nd elected', 'Not elected', 'Excluded Stage 3 of 4', 'Excluded Stage 3 of 4']);
+  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann' }).slice(3), ['Excluded Count 3 of 4', 'Excluded Count 3 of 4']);
   // The university seats of 1918 (filed with the First Dáil): Queen's says Stage, Dublin University Count.
-  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann', contest: "Queen's University Belfast" }).slice(3), ['Excluded Stage 2/4', 'Excluded Stage 2/4']);
-  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann', contest: 'Dublin University' }).slice(3), ['Excluded Count 2/4', 'Excluded Count 2/4']);
+  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann', contest: "Queen's University Belfast" }).slice(3), ['Excluded Stage 3 of 4', 'Excluded Stage 3 of 4']);
+  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann', contest: 'Dublin University' }).slice(3), ['Excluded Count 3 of 4', 'Excluded Count 3 of 4']);
 });
 
 test('a column that stops before the stage the source records: excluded at the last stage with votes', () => {

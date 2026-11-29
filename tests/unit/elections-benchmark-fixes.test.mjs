@@ -203,3 +203,16 @@ test('fix 6: a list contest shows each list\'s seats and members; a list with no
   assert.equal(countSheet(candidates, { ...body, votingSystem: 'party-list-dhondt' }).ntNote, null);
   assert.equal(countSheet([], { bodySlug: 'northern-ireland-assembly', votingSystem: 'stv-gregory', name: 'North Antrim' }).ntNote, 'ni');
 });
+
+// ------------------------------------------------------------------ 7. the exclusion count
+
+test('fix 7: an exclusion is badged at the count whose column passes the votes on, "N of M"', async () => {
+  const { exclusionShownAt } = await import('@civgraph/core/stv-stages.mjs');
+  assert.equal(exclusionShownAt(1, [1, 2, 3, 11]), 2, 'lowest after count 1: count 2 passes the votes on');
+  assert.equal(exclusionShownAt(3, [1, 2, 3, 5]), 5, 'the next count the sheet has');
+  assert.equal(exclusionShownAt(4, [1, 2, 3, 4]), 4, 'no count follows: the count itself');
+  assert.equal(exclusionShownAt(null, [1, 2]), null);
+  const { COUNT_WORD_TEXT, fill } = await import('../../site/apps/elections/lib/stv.js');
+  assert.equal(fill(COUNT_WORD_TEXT.count.excludedBadge, { count: 2, total: 11 }), 'Excluded Count 2 of 11');
+  assert.equal(fill(COUNT_WORD_TEXT.stage.excludedBadge, { count: 3, total: 6 }), 'Excluded Stage 3 of 6');
+});

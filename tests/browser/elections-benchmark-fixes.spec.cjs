@@ -71,4 +71,16 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
     await expect(page.locator('dl.cg-facts')).not.toContainText('Majority');
     await expect(page.locator('#el-nt-note')).toHaveCount(0);
   });
+
+  test('fix 7: the outcome of an excluded candidate gives the count whose column passes the votes on, "Count N of M"', async ({ page }) => {
+    await page.goto('/elections/dail-eireann-2024-11-29/dublin-central/');
+    const sheet = page.locator('table.el-sheet').first();
+    await expect(sheet).toBeVisible({ timeout: 20000 });
+    const heads = (await sheet.locator('thead th.el-stage-head').allTextContents()).map((h) => h.trim());
+    const at = heads.findIndex((h) => /Exclusion of .*Ian Smyth/.test(h));
+    expect(at).toBeGreaterThan(0);
+    const count = Number(heads[at].match(/^Count (\d+)/)?.[1]);
+    const outcome = sheet.locator('tbody tr', { hasText: 'Ian Smyth' }).locator('td').last();
+    await expect(outcome).toHaveText(new RegExp(`^Excluded Count ${count} of ${heads.length}$`));
+  });
 });

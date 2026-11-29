@@ -77,7 +77,7 @@ test('each count has plain sentences: what moved, who gained most, what could no
     'A had 199 votes more than the quota, and these were passed on to the next preferences marked.',
     'B gained the most, 150 votes.',
     '9 votes did not pass to any candidate (worked out from the totals).',
-    'D was excluded.',
+    'D had the fewest votes and is excluded: their votes are passed on at the next count.',
   ]);
   assert.deepEqual(countSentences(ev[2], sheet.quota), [
     "D's 100 votes were passed on to the next preferences marked.",
@@ -337,13 +337,13 @@ test('the count sheet by the owner\'s conventions: bulk exclusion, elected at th
   const ev = countEvents(ni);
   assert.equal(countLabel(ev[2], ni), 'Stage 3 Exclusion of D, E', 'one header names everyone excluded together');
   assert.equal(countLabel(ev[3], ni), "Stage 4 Transfer of A's surplus");
-  assert.equal(outcome(at('D'), true, ni), '<span data-outcome="excluded">Excluded Stage 2/4</span>');
+  assert.equal(outcome(at('D'), true, ni), '<span data-outcome="excluded">Excluded Stage 3 of 4</span>');
   assert.equal(outcome(at('A'), true, ni), '<span class="cg-badge cg-badge--success">Elected Stage 1</span> <span class="el-muted" data-elected-order>1st elected</span>');
   assert.equal(outcome(at('C'), true, ni), 'Not elected');
   // An Irish body says "Count".
   const ie = countSheet(BULK, { quota: 1001, validPoll: 2800, seatsTotal: 2, bodySlug: 'dail-eireann' });
   assert.equal(countLabel(countEvents(ie)[2], ie), 'Count 3 Exclusion of D, E');
-  assert.equal(outcome(/** @type {any} */ (ie.rows.find((r) => r.id === 'E')), true, ie), '<span data-outcome="excluded">Excluded Count 2/4</span>');
+  assert.equal(outcome(/** @type {any} */ (ie.rows.find((r) => r.id === 'E')), true, ie), '<span data-outcome="excluded">Excluded Count 3 of 4</span>');
   assert.equal(outcome(/** @type {any} */ (ie.rows.find((r) => r.id === 'B')), true, ie), '<span class="cg-badge cg-badge--success">Elected Count 3</span> <span class="el-muted" data-elected-order>2nd elected</span>');
   // A single exclusion of the Dáil style (the column stops): excluded at its last count with votes.
   const dail = dailSheet();

@@ -6,7 +6,8 @@ const path = require('path');
 // - a candidate (or several together, a bulk exclusion) is excluded at the stage at whose END they
 //   were lowest; the NEXT stage's header names everyone whose votes it passes on ("Count 3
 //   Exclusion of Liam Minehan, Justin Phelan", Tipperary North 2024, as the returning officer's
-//   sheet heads it); the badge reads "Excluded Stage #/#" (NI) or "Excluded Count #/#" (Ireland);
+//   sheet heads it); the badge gives the stage that passes the votes on, as its header (decision O4, 29 Nov 2026):
+//   "Excluded Stage 3 of 11" (NI) or "Excluded Count 3 of 11" (Ireland);
 // - elected at the stage the quota was reached (Joanne Bunting, Belfast East 2022: stage 1, though
 //   the NI feed records 3), "Elected Stage #" / "Elected Count #";
 // - a candidate still in the count when the seats were filled is "Not elected" (Brian Smyth,
@@ -15,7 +16,7 @@ const path = require('path');
 // Surfaces: the Elections app contest page, Browse's contest record and the map's By Count table.
 // Needs the records build (the local API); skipped without it.
 const ROOT = path.join(__dirname, '..', '..');
-const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const RECORDS = fs.existsSync(process.env.CIVGRAPH_RECORDS_DB || path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
 
 test.describe('STV count conventions', () => {
   test.skip(!RECORDS, 'needs the records build (npm run records:build)');
@@ -26,18 +27,18 @@ test.describe('STV count conventions', () => {
     await expect(sheet.locator('thead th.el-stage-head').nth(2)).toHaveText('Stage 3 Exclusion of Eoin MacNeill');
     await expect(sheet.locator('thead th.el-stage-head').nth(3)).toHaveText("Stage 4 Transfer of Joanne Bunting's surplus");
     const outcome = (name) => sheet.locator('tbody tr', { hasText: name }).locator('td').last();
-    await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 2/11');
+    await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 3 of 11');
     await expect(outcome('Joanne Bunting')).toHaveText(/^Elected Stage 1\b/);
     await expect(outcome('Brian Smyth')).toHaveText('Not elected');
   });
 
-  test('Elections app, Dáil: a bulk exclusion in one count header, the badge at the count they were lowest', async ({ page }) => {
+  test('Elections app, Dáil: a bulk exclusion in one count header, the badge at the count that passes their votes on', async ({ page }) => {
     await page.goto('/elections/dail-eireann-2024-11-29/tipperary-north/');
     const sheet = page.locator('table.el-sheet').first();
     await expect(sheet.locator('thead th.el-stage-head').nth(2)).toHaveText(/^Count 3 Exclusion of (Liam Minehan, Justin Phelan|Justin Phelan, Liam Minehan)$/);
     const outcome = (name) => sheet.locator('tbody tr', { hasText: name }).locator('td').last();
-    await expect(outcome('Liam Minehan')).toHaveText(/^Excluded Count 2\/\d+$/);
-    await expect(outcome('Justin Phelan')).toHaveText(/^Excluded Count 2\/\d+$/);
+    await expect(outcome('Liam Minehan')).toHaveText(/^Excluded Count 3 of \d+$/);
+    await expect(outcome('Justin Phelan')).toHaveText(/^Excluded Count 3 of \d+$/);
     await expect(outcome('Michael Lowry')).toHaveText(/^Elected Count 1\b/);
   });
 
@@ -47,7 +48,7 @@ test.describe('STV count conventions', () => {
     const table = page.locator('#candidates table');
     await table.waitFor({ timeout: 30000 });
     const outcome = (name) => table.locator('tbody tr', { hasText: name }).locator('td').last();
-    await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 2/11');
+    await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 3 of 11');
     // After the elected mark (hidden from a screen reader): the stage and the order of election.
     await expect(outcome('Joanne Bunting')).toHaveText(/^\W*Elected Stage 1 · 2nd elected$/);
     await expect(outcome('Brian Smyth')).toHaveText('Not elected');
@@ -69,7 +70,7 @@ test.describe('STV count conventions', () => {
     expect(joined.some((h) => /^Count \d+ ?Transfer of Lowry's surplus$/.test(h))).toBe(true);
     expect(joined.some((h) => /Stage/.test(h))).toBe(false);
     const status = (name) => table.locator('tbody tr', { hasText: name }).locator('td.election-col-status');
-    await expect(status('Liam Minehan')).toHaveText(/^Excluded Count 2\/\d+$/);
+    await expect(status('Liam Minehan')).toHaveText(/^Excluded Count 3 of \d+$/);
     await expect(status('Michael Lowry')).toHaveText(/^Elected Count 1(1st elected)?$/);
     await page.screenshot({ path: path.join(ROOT, 'tmp', 'scratch', 'stv-map-bycount.png') });
   });

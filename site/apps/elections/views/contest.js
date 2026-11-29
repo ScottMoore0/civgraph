@@ -23,6 +23,7 @@ import { ORDER_TEXT, countEvents, countLabel, fill, orderText, quotaFraction, wo
 import { SOURCE_WORDS, sourceWords, sourcesLead } from '../lib/source-words.js';
 import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
+import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
 import { referendumContestHtml } from './referendum.js';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
@@ -219,7 +220,10 @@ export function outcome(r, order = true, sheet = null) {
   const total = sheet?.kind === 'stages' ? sheet.stages.length : Math.max(r.electedAt || 0, r.excludedAt || 0, ...((sheet?.rows || []).map((x) => Math.max(x.electedAt || 0, x.excludedAt || 0))));
   const place = r.electedOrder ? ` <span class="el-muted" data-elected-order>${esc(orderText(r.electedOrder))}</span>` : '';
   if (r.elected) return `<span class="cg-badge cg-badge--success">${esc(order && r.electedAt ? fill(text.electedBadge, { count: r.electedAt }) : 'Elected')}</span>${place}`;
-  if (r.excludedAt) return `<span data-outcome="excluded">${esc(order ? fill(text.excludedBadge, { count: r.excludedAt, total }) : 'Excluded')}</span>`;
+  // The count whose column passes the votes on, as its header says (O4, fix 7); an order-only
+  // sheet has no such column and keeps the count the source gives.
+  const shownAt = sheet?.kind === 'stages' ? exclusionShownAt(r.excludedAt, sheet.stages) : r.excludedAt;
+  if (r.excludedAt) return `<span data-outcome="excluded">${esc(order ? fill(text.excludedBadge, { count: shownAt, total }) : 'Excluded')}</span>`;
   // A source's "Excluded" with no stage to it is a candidate left over when the seats were filled.
   const kind = statusKind(r.status);
   return esc(!r.status || kind === 'not-elected' || kind === 'excluded' ? 'Not elected' : r.status);
