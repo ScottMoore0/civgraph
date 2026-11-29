@@ -451,6 +451,12 @@ cases = {
   'closed': [(39, 5, 8, 25, 75), (71, 5, 17, 26, 163), (60, 6, 9, 25, 83), (89, 6, 12, 21, 123), (102, 6, 11, 22, 104), (114, 6, 12, 21, 139), (48, 11, 11, 15, 79)],
   # '11' with a speck under the second 1 (Fermanagh 1851 p.13): no trailing bracket
   'speck11': [(86, 3, 10, 21, 69), (100, 3, 9, 25, 79)],
+  # '48' of a light face (Leitrim 1911 p.45): the 4's stem is no bracket
+  'stem48': [(93, 6, 4, 21, 53), (103, 6, 12, 18, 64), (102, 20, 6, 7, 22)],
+  # '3,069' in pieces (Leitrim 1851 p.14): not judged
+  'pieces': [(50, 4, 6, 22, 59), (72, 5, 5, 21, 50), (80, 4, 7, 19, 47), (65, 6, 6, 20, 50), (101, 7, 6, 17, 40), (86, 12, 7, 14, 42)],
+  # '(c) 21' (Wicklow 1891 p.23): the bracket, the c inside it and the closing bracket all go
+  'inside': [(52, 7, 9, 25, 82), (73, 7, 10, 25, 87), (90, 7, 12, 20, 155), (104, 7, 11, 20, 111), (62, 12, 11, 15, 93)],
   # a raised glyph alone before the figures is left (a raised piece of a broken first figure
   # looks the same); a bracketed superscript goes with its brackets ('(a1) 25')
   'super': [(44, 6, 6, 9, 30)] + fig,
@@ -499,6 +505,9 @@ print(json.dumps(res))`);
   assert.deepEqual(out.merged, [0, 1]);
   assert.deepEqual(out.closed, [0, 2, 6]);
   assert.deepEqual(out.speck11, []);
+  assert.deepEqual(out.stem48, []);
+  assert.deepEqual(out.pieces, []);
+  assert.deepEqual(out.inside, [0, 1, 4]);
   assert.deepEqual(out.super, []);
   assert.deepEqual(out.bracketed_super, [0, 1, 2, 3]);
   assert.deepEqual(out.alone, [0, 1, 2]);

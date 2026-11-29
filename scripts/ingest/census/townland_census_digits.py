@@ -285,7 +285,7 @@ def label_text(t):
 # before the cell is read. Left to the totals and the hand checks: bare ascender letters
 # ('b 3,385', a figure's height), daggers (in a shaded cell a figure and its shading make one
 # tall blot like a dagger), and cells cut too high or too low or of another type size.
-MARKS_VERSION = 4                          # bumped with each change to the filter: cells read before are read again
+MARKS_VERSION = 5                          # bumped with each change to the filter: cells read before are read again
 CELL_H_PX, CELL_U_PX = 32, 32 / 1.5        # cell height; nominal figure height (grid TOP_U + BOT_U)
 TOP_FRAC = 1.2 / 1.5                       # the baseline's place in the cell (grid TOP_U / (TOP_U + BOT_U))
 SHADED_SPECKS = 12                         # specks (ink of under 8 px) that make a cell shaded
@@ -344,7 +344,10 @@ def mark_kinds(comps, ink=None):
         edge = not digit and (y <= 0 or bot >= H - 1)     # a bracket cut by the box ('(a)' alone)
         if y <= 0 and bot >= H - 1:
             continue                # a column rule through the whole box: the reader knows those
+        # (a bracket is a curved stroke, nearly twice as wide as it is thick: the stem of a
+        # broken 4 is not, Leitrim 1911 p.45 '48')
         if (h >= 1.1 * u or (edge and h >= 0.95 * u)) and 0.22 * u <= w <= 0.45 * u and a <= 0.17 * u * h and \
+                w >= 1.8 * a / h and \
                 (bot >= base + 0.12 * u or edge) and not stacked(i, 20):
             kinds[i] = 'bracket'
         elif 0.4 * u <= h <= 0.72 * u and abs(bot - base) <= 0.15 * u and a >= 0.1 * u * u and \
@@ -378,6 +381,11 @@ def mark_components(comps, ink=None):
             return [i for i, c in enumerate(comps) if c[0] >= x0 - 1 and c[0] + c[2] <= x1 + 1]
         return []
     if not kinds:
+        return []
+    # a figure broken into pieces (a light face, a faint scan) is no place to look for marks: more
+    # figure-high pieces that are neither figures nor brackets than whole figures ('3,069' in six
+    # pieces, Leitrim 1851 p.14)
+    if sum(1 for i, c in enumerate(comps) if c[3] >= 0.6 * u and i not in digit and kinds.get(i) != 'bracket') > len(digit):
         return []
     gap = 0.2 * u
 
@@ -425,8 +433,13 @@ def mark_components(comps, ink=None):
         # leaves nothing of the mark behind (a tall '3,' with its comma is a figure)
         first = min((comps[j][0] for j in digit if j not in drop), default=None)
         if first is not None:
-            drop |= {i for i, c in enumerate(comps) if i not in digit and c[0] + c[2] <= first + 1 and
-                     (c[3] > 1.17 * u or kinds.get(i) == 'bracket')}
+            tall = {i for i, c in enumerate(comps) if i not in digit and c[0] + c[2] <= first + 1 and
+                    (c[3] > 1.17 * u or kinds.get(i) == 'bracket')}
+            drop |= tall
+            if tall:
+                # and what stands inside it, before that closing piece ('(c) 26': the c)
+                close = max(comps[i][0] for i in tall)
+                drop |= {i for i, c in enumerate(comps) if i not in digit and c[0] + c[2] <= close + 1}
     kept = [j for j in digit if j not in drop]
     if not kept:
         # only a bracketed mark: whited out, so the cell reads as the rest of its ink ('.')
