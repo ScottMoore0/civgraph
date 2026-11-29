@@ -149,7 +149,9 @@ export function countSheet(candidates, contest = {}) {
     nonTransferable: ntByCount,
     seats: num(contest.seatsTotal),
     word: contestCountWord({ bodySlug: /** @type {string} */ (contest.bodySlug ?? ''), contest: /** @type {string} */ (contest.name ?? '') }),
-    ntNote: nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name }),
+    // Only a transferable vote has non-transferable papers: no note on a party-list
+    // contest (the 1996 Forum's lists carried the STV note, benchmark of 29 Nov 2026, fix 6).
+    ntNote: isListSystem(contest.votingSystem) ? null : nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name }),
     // A ballot paper's value in the printed figures, and whether the figures shown are those values.
     paper,
     showsValues: paper > 1 && !!contest.showValues,
@@ -218,4 +220,43 @@ export function fptpMajority(sheet) {
   const votes = /** @type {number[]} */ (sheet.rows.map((r) => r.firstPrefs).filter((v) => v !== null)).sort((a, b) => b - a);
   if (votes.length < 2 || sheet.seats !== 1) return null;
   return /** @type {number} */ (votes[0]) - /** @type {number} */ (votes[1]);
+}
+
+/** Whether a voting system elects party lists (the 1996 Forum's D'Hondt lists). @param {unknown} system */
+export const isListSystem = (system) => /^party-list/.test(String(system || ''));
+
+/**
+ * The lists of a party-list contest, most votes first: each list's votes, share, the seats it won
+ * and who took them (the Forum's list candidates the source marks elected, in list order, at most
+ * the list's seats). A list's seats are the records' `seats`, never its "elected" flag, which some
+ * lists that won nothing carry (benchmark of 29 Nov 2026, fix 6). Pure.
+ * @param {Array<Record<string, unknown>>} candidates  the contest's list rows ("DUP list")
+ * @param {{ rows?: Array<Record<string, unknown>> } | null | undefined} forum  the contest's list candidates
+ * @returns {Array<{ name: string, party: string, partyAsPrinted: string | null, colour: string, votes: number | null, share: number | null, seats: number, members: Array<{ name: string, personId: string | null }> }>}
+ */
+export function listContestRows(candidates, forum) {
+  const lists = (candidates || []).map((c) => ({ c, votes: num(c['firstPrefs']) ?? num(c['finalVotes']) }));
+  const valid = lists.reduce((s, l) => s + (l.votes || 0), 0);
+  /** @type {Map<string, Record<string, unknown>>} */
+  const byParty = new Map((forum?.rows || []).map((r) => [String(r['party'] || ''), r]));
+  return lists.map(({ c, votes }) => {
+    const seats = Math.max(0, num(c['seats']) ?? 0);
+    const label = String(c['party'] || '');
+    const listed = /** @type {Array<Record<string, unknown>>} */ (Array.isArray(byParty.get(label)?.['list_candidates']) ? byParty.get(label)?.['list_candidates'] : []);
+    const members = listed
+      .filter((m) => m['is_exact_outcome_elected'] === true || m['counted_as_elected'] === true)
+      .sort((x, y) => (num(x['rank']) ?? 99) - (num(y['rank']) ?? 99))
+      .slice(0, seats)
+      .map((m) => ({ name: String(m['name'] || ''), personId: m['person_id'] === null || m['person_id'] === undefined ? null : String(m['person_id']) }));
+    return {
+      name: String(c['name'] || label),
+      party: String(c['partyName'] || label || 'No party recorded'),
+      partyAsPrinted: c['partyName'] ? label || null : null,
+      colour: String(c['colour'] || ''),
+      votes,
+      share: votes !== null && valid ? (100 * votes) / valid : null,
+      seats,
+      members,
+    };
+  }).sort((x, y) => y.seats - x.seats || (y.votes ?? -1) - (x.votes ?? -1));
 }

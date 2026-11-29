@@ -59,4 +59,16 @@ test.describe('Civgraph Elections: benchmark fixes', () => {
     expect(parties).not.toContain('DUP');
     await expect(career).toContainText('as printed: DUP');
   });
+
+  test('fix 6: a 1996 Forum list contest shows seats and members per list, no majority and no STV note', async ({ page }) => {
+    await page.goto('/elections/northern-ireland-forum-for-political-dialogue-1996-05-30/north-antrim/');
+    const lists = page.locator('table.el-lists');
+    await expect(lists).toBeVisible({ timeout: 20000 });
+    const dup = lists.locator('tbody tr', { hasText: 'Democratic Unionist Party' });
+    await expect(dup).toContainText('Ian Paisley');
+    await expect(dup.locator('td').nth(2)).toHaveText('2');
+    await expect(lists.locator('tbody tr', { hasText: 'Sinn Féin' })).not.toHaveClass(/cg-elected/);
+    await expect(page.locator('dl.cg-facts')).not.toContainText('Majority');
+    await expect(page.locator('#el-nt-note')).toHaveCount(0);
+  });
 });

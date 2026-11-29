@@ -171,3 +171,35 @@ test('fix 5: the fifteen contests of 23 January 1986 are by-elections, not a gen
   assert.ok(!isElectionByElectionScope(general));
   assert.equal(canonicalElectionTitle(general), '1987 UK general election in Northern Ireland');
 });
+
+// ------------------------------------------------------------------ 6. the 1996 Forum's lists
+
+test('fix 6: a list contest shows each list\'s seats and members; a list with no seat is not elected, whatever its flag', async () => {
+  const { countSheet, listContestRows } = await import('../../site/apps/elections/lib/count.js');
+  const candidates = [
+    { name: 'Sinn Féin list', party: 'Sinn Féin', partyName: 'Sinn Féin', firstPrefs: 2579, elected: true, seats: 0 },
+    { name: 'DUP list', party: 'DUP', partyName: 'Democratic Unionist Party', firstPrefs: 16448, elected: true, seats: 2 },
+    { name: 'SDLP list', party: 'SDLP', partyName: 'Social Democratic and Labour Party', firstPrefs: 7185, elected: true, seats: 1 },
+  ];
+  const forum = { rows: [
+    { party: 'DUP', list_candidates: [
+      { rank: 2, name: 'Ian Paisley Jr', person_id: 58794, is_exact_outcome_elected: true },
+      { rank: 1, name: 'Ian Paisley', person_id: 48601, is_exact_outcome_elected: true },
+      { rank: 3, name: 'Gardiner Kane', person_id: 31603, is_exact_outcome_elected: false }] },
+    { party: 'SDLP', list_candidates: [{ rank: 1, name: 'Sean Farren', person_id: 39111, counted_as_elected: true }] },
+    { party: 'Sinn Féin', list_candidates: [{ rank: 1, name: 'James McCarry', person_id: 96132, is_exact_outcome_elected: false }] },
+  ] };
+  const rows = listContestRows(candidates, forum);
+  assert.deepEqual(rows.map((r) => [r.party, r.seats, r.members.map((m) => m.name)]), [
+    ['Democratic Unionist Party', 2, ['Ian Paisley', 'Ian Paisley Jr']],
+    ['Social Democratic and Labour Party', 1, ['Sean Farren']],
+    ['Sinn Féin', 0, []],
+  ]);
+  assert.equal(rows[0]?.members[0]?.personId, '48601');
+  assert.equal(rows[0]?.partyAsPrinted, 'DUP');
+  assert.equal(Math.round(Number(rows[0]?.share)), 63);
+  // No STV note on a list contest; an STV contest of the same body keeps its note.
+  const body = { bodySlug: 'northern-ireland-forum-for-political-dialogue', name: 'North Antrim' };
+  assert.equal(countSheet(candidates, { ...body, votingSystem: 'party-list-dhondt' }).ntNote, null);
+  assert.equal(countSheet([], { bodySlug: 'northern-ireland-assembly', votingSystem: 'stv-gregory', name: 'North Antrim' }).ntNote, 'ni');
+});
