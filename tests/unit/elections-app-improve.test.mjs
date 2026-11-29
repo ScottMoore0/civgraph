@@ -160,9 +160,73 @@ test('transfers: where each candidate\'s votes went, from a count sheet (Dáil s
   assert.equal(w.ntDerived, true);
   for (const [k, v] of Object.entries(TRANSFER_TEXT)) assert.ok(en.has(v), `TRANSFER_TEXT.${k}: ${v}`);
   // The model's weights as shares of a row; the own-party weight named as the donor.
-  const m = modelShares({ dup: { '@same': 3, uup: 1, '@nt': 1 }, '*': { '@nt': 1 } }, { same: '@same', none: '@nt', any: '*' });
+  const m = modelShares({ dup: { '@same': 3, uup: 1, '@nt': 1 }, '*': { '@nt': 1 } }, { same: '@same', none: '@nt', pooled: '*' });
   assert.deepEqual(m.donors, ['dup']);
   assert.deepEqual(m.recipients, ['dup', 'uup']);
   assert.deepEqual([...(m.rows[0]?.shares || [])], [['dup', 60], ['uup', 20], ['@nt', 20]]);
-  assert.deepEqual(modelShares(null, { same: '@same', none: '@nt', any: '*' }).rows, []);
+  assert.deepEqual(modelShares(null, { same: '@same', none: '@nt', pooled: '*' }).rows, []);
+});
+
+test('body story: seats by party at each general election, turnout, and the governments formed (I-3)', async () => {
+  const { bodyStories } = await import('../../scripts/build/elections-app/story-model.mjs');
+  const { BODY_STORY_TEXT, bodyGovernments, seatSeries, turnoutPoints } = await import('../../site/apps/elections/lib/body-story.js');
+  const e = (/** @type {string} */ date, /** @type {Array<[string, number]>} */ seats, kind = 'general') => ({
+    key: `dail-eireann__${date}`, bodySlug: 'dail-eireann', body: 'Dáil Éireann', title: `${date.slice(0, 4)} general election`, date, kind, contestType: 'election',
+    parties: seats.map(([partyId, n]) => ({ partyId, party: partyId.toUpperCase(), seats: n, colour: null })), seats: null, validPoll: 100,
+    contests: [{ electorate: 1000, totalPoll: 600, polled: true }, { electorate: 500, totalPoll: 400, polled: true }, { electorate: null, totalPoll: null, polled: false }],
+  });
+  const t = bodyStories([e('2020-02-08', [['ff', 38], ['sf', 37], ['fg', 35]]), e('2016-02-26', [['fg', 50], ['ff', 44]]), e('2021-07-08', [['fg', 1]], 'by-election')]);
+  const rows = t.bodies['dail-eireann']?.elections || [];
+  assert.deepEqual(rows.map((r) => r.date), ['2016-02-26', '2020-02-08']);
+  assert.equal(rows[1]?.seats, 110);
+  // Turnout: the total poll over the electorate of the contests with both (1,000 of 1,500).
+  assert.equal(rows[1]?.turnout, 66.67);
+  assert.equal(rows[1]?.turnoutContests, 2);
+  assert.deepEqual(t.parties['sf'], { name: 'SF', colour: null });
+  const { series, columns } = seatSeries(rows, t.parties, { keep: 2, others: BODY_STORY_TEXT.others });
+  assert.deepEqual(series.map((s) => s.key), ['fg', 'ff', '@others']);
+  assert.deepEqual(columns[1]?.parts.map((p) => p.value), [35, 38, 37]);
+  assert.deepEqual(turnoutPoints(rows).map((p) => p.value), [66.67, 66.67]);
+  const govs = bodyGovernments(governments, 'dail-eireann', rows);
+  const g2020 = govs.find((g) => g.appointed === '2020-06-27');
+  assert.equal(g2020?.head, 'Micheál Martin');
+  assert.equal(g2020?.after?.key, 'dail-eireann__2020-02-08');
+  assert.ok(govs.every((g) => g.citations.length > 0));
+  assert.ok(bodyGovernments(governments, 'northern-ireland-assembly', []).some((g) => g.head === 'Ian Paisley' && g.deputy === 'Martin McGuinness'));
+  for (const [k, v] of Object.entries(BODY_STORY_TEXT)) assert.ok(en.has(v), `BODY_STORY_TEXT.${k}: ${v}`);
+});
+
+test('records: closest last seats at the final count, ranked lists, careers; every list cites its contest (I-6)', async () => {
+  const { finalCountMargin, recordsTables } = await import('../../scripts/build/elections-app/story-model.mjs');
+  const { RECORDS_TEXT, RECORD_LISTS, ranks } = await import('../../site/apps/elections/lib/records.js');
+  assert.deepEqual(finalCountMargin([{ name: 'A', elected: true, total: 900 }, { name: 'B', elected: true, total: 700 }, { name: 'C', elected: false, total: 650 }]), { margin: 50, lastElected: 'B', runnerUp: 'C' });
+  // The runner-up's votes already passed on: no total at the final count, no margin; a tie or a seat from behind: none.
+  assert.equal(finalCountMargin([{ name: 'A', elected: true, total: 900 }, { name: 'C', elected: false, total: null }]), null);
+  assert.equal(finalCountMargin([{ name: 'A', elected: true, total: 600 }, { name: 'C', elected: false, total: 600 }]), null);
+  const c = (/** @type {Partial<import('../../scripts/build/elections-app/story-model.mjs').RecordContest>} */ o) => ({
+    election: 'x__2000-01-01', electionTitle: 'X', body: 'B', bodySlug: 'b', date: '2000-01-01', contest: 'C', contestSlug: 'c', system: 'stv-gregory', seats: 3,
+    quota: 1000, majority: null, validPoll: 4000, turnout: 60, candidates: 6, counts: 5, source: { title: 'S', url: null }, final: null, ...o,
+  });
+  const t = recordsTables([
+    c({ contest: 'A', quota: 5000, counts: 9, final: [{ name: 'P', elected: true, total: 1010 }, { name: 'Q', elected: false, total: 1000 }] }),
+    c({ contest: 'B', quota: 900, seats: 1 }),
+    c({ contest: 'D', system: 'fptp', seats: 1, majority: 3, turnout: 101 }),
+    c({ contest: 'E', pagesOnly: true, candidates: 99 }),
+  ], [
+    { personId: '1', personSlug: 'p-1', name: 'P', date: '1990-01-01', body: 'B', elected: true },
+    { personId: '1', personSlug: 'p-1', name: 'P', date: '2000-01-01', body: 'B', elected: true },
+    { personId: '2', personSlug: null, name: 'Q', date: '2000-01-01', body: 'B', elected: true },
+  ]);
+  assert.deepEqual(t.closestLastSeats.map((r) => [r.contest, r.value, r.note]), [['A', 10, 'P / Q']]);
+  assert.deepEqual(t.narrowestMajorities.map((r) => r.contest), ['D']);
+  // A one-seat STV contest's quota is no record; nor is a turnout over 100, nor a pages-only contest.
+  assert.ok(!t.largestQuotas.some((r) => r.contest === 'B'));
+  assert.ok(!t.highestTurnout.some((r) => r.contest === 'D'));
+  assert.ok(!t.mostCandidates.some((r) => r.contest === 'E'));
+  assert.equal(t.mostCounts[0]?.contest, 'A');
+  assert.ok(t.largestQuotas.every((r) => r.source));
+  assert.deepEqual(t.longestCareers.map((p) => [p.name, p.years, p.wins]), [['P', 10, 2]]);
+  assert.deepEqual(ranks([{ value: 1 }, { value: 1 }, { value: 3 }]), [1, 1, 3]);
+  for (const l of RECORD_LISTS) assert.ok(Array.isArray(t[l.key]), l.key);
+  for (const [k, v] of Object.entries(RECORDS_TEXT)) assert.ok(en.has(v), `RECORDS_TEXT.${k}: ${v}`);
 });

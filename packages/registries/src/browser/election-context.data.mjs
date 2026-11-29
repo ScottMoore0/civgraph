@@ -53,7 +53,7 @@ export default {
    "head": "W. T. Cosgrave",
    "headOffice": "President of the Executive Council",
    "parties": [
-    "sinn-fein-pro-treaty"
+    "pro-treaty-sinn-fein"
    ],
    "citations": [
     {

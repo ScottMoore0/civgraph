@@ -96,12 +96,12 @@ export function votesWent(events) {
  * weights are a choice model's (packages/core/src/stv-model.mjs): a share is what the party's
  * votes would give if every party were still in the count, which no real count is.
  * @param {Record<string, Record<string, number>> | null | undefined} weights  table.elections[key]
- * @param {{ same: string, none: string, any: string }} keys  the model's SAME, NOT_TRANSFERRED and ANY_DONOR keys
+ * @param {{ same: string, none: string, pooled: string }} keys  the model's SAME, NOT_TRANSFERRED and ANY_DONOR keys
  * @returns {{ donors: string[], recipients: string[], rows: Array<{ donor: string, shares: Map<string, number> }> }}
  */
 export function modelShares(weights, keys) {
   if (!weights) return { donors: [], recipients: [], rows: [] };
-  const donors = Object.keys(weights).filter((d) => d !== keys.any).sort();
+  const donors = Object.keys(weights).filter((d) => d !== keys.pooled).sort();
   const recipients = new Set();
   const rows = donors.map((donor) => {
     const w = /** @type {Record<string, number>} */ (weights[donor]);

@@ -5,7 +5,7 @@
  * tested); this module writes HTML and reads what each part needs. Words: SEAT_CHANGE_TEXT
  * (data/i18n/strings/elections.txt).
  */
-import { contestResult, electionBundle, electionDetail, electionSummary } from '../lib/api.js';
+import { appFile, contestResult, electionBundle, electionDetail, electionSummary } from '../lib/api.js';
 import { changeBars } from '../lib/charts.js';
 import { countSheet } from '../lib/count.js';
 import { esc, fmtDelta, fmtInt, fmtPct } from '../lib/format.js';
@@ -95,13 +95,8 @@ export function bundleVotes(bundle) {
   })));
 }
 
-/** @type {Map<string, Promise<{ weights: Record<string, Array<[string, string, number]>> }>>} */
-const weightFiles = new Map();
-/** A held pair's weights (site/apps/elections/notional/<pair>.json), once a page. @param {string} pair */
-function pairWeights(pair) {
-  if (!weightFiles.has(pair)) weightFiles.set(pair, fetch(`/apps/elections/notional/${pair}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }));
-  return /** @type {Promise<{ weights: Record<string, Array<[string, string, number]>> }>} */ (weightFiles.get(pair));
-}
+/** A held pair's weights (site/apps/elections/notional/<pair>.json), once a page (lib/api.js appFile). @param {string} pair */
+const pairWeights = (pair) => /** @type {Promise<{ weights: Record<string, Array<[string, string, number]>> }>} */ (appFile(`/apps/elections/notional/${pair}.json`));
 
 /**
  * Fill "seats changing hands": against the previous general election on the same boundaries,

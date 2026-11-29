@@ -86,6 +86,6 @@ export function wireModelTransfers(root, detail, ctx) {
     run.to('shown');
     const parties = new Map((detail.partySummary || []).filter((p) => p.partyId).map((p) => [String(p.partyId), { party: p.party, colour: p.colour }]));
     const weights = /** @type {Record<string, Record<string, number>> | undefined} */ (/** @type {{ elections?: Record<string, unknown> } | null} */ (table)?.elections?.[detail.key]);
-    body.innerHTML = modelTransfersHtml(modelShares(weights, { same: SAME, none: NOT_TRANSFERRED, any: ANY_DONOR }), parties);
+    body.innerHTML = modelTransfersHtml(modelShares(weights, { same: SAME, none: NOT_TRANSFERRED, pooled: ANY_DONOR }), parties);
   }, { signal: ctx.signal });
 }

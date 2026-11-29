@@ -14,11 +14,12 @@
  *   /elections/pivot/ map/ compare/ swing/ notional/   the tools (state in the query string)
  *   /elections/methods/                      how the worked-out figures are made
  *   /elections/byelections/ control/          the by-election tracker, council control
+ *   /elections/records/                      closest results and records (benchmark improvement 10)
  *   /elections/area/<contest-slug>/[?body=]  every contest held under one name
  *   /elections/person/<person-slug>/         a person's candidacies across bodies
  */
 export const BASES = ['/elections', '/apps/elections'];
-export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control'];
+export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'records'];
 
 /**
  * A parsed app URL: the view and its path parts, and the query (each tool's state).
@@ -62,6 +63,7 @@ export const TOOL_TITLES = Object.freeze({
   methods: 'How the figures are worked out',
   byelections: 'By-elections and vacancies',
   control: 'Council control',
+  records: 'Closest results and records',
 });
 
 /** The document title of a view's title: "<title> - Civgraph Elections", or the app's name. @param {string | null | undefined} title */

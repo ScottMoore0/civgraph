@@ -73,5 +73,48 @@ test.describe('Civgraph Elections: benchmark improvements', () => {
     await expect(model.locator('table[data-modelled] tbody tr').first()).toBeVisible();
     await expect(model).toContainText('derived, not counted');
   });
+
+  test('I-3 a body page: seats and turnout over time with their tables, and the governments formed, each sourced', async ({ page }) => {
+    test.skip(!EXTRACTS, 'needs the extracts (npm run build:elections-app)');
+    await page.goto('/elections/body/dail-eireann/');
+    const seats = page.locator('[data-story-seats]');
+    test.skip(!(await page.evaluate(async () => { const i = await (await fetch('/apps/elections/extracts/index.json')).json(); return Boolean(i.tables && i.tables.story); })), 'extracts built before the story table');
+    await expect(seats.locator('svg.el-columns')).toBeVisible();
+    await expect(seats.locator('.el-legend .cg-party').first()).toBeVisible();
+    await expect(page.locator('[data-story-turnout] svg.el-line')).toBeVisible();
+    const govs = page.locator('[data-story-governments] tbody tr');
+    await expect(govs.filter({ hasText: '32nd Government' })).toContainText('Micheál Martin');
+    await expect(govs.filter({ hasText: '32nd Government' }).locator('a[href*="wikipedia.org"]').first()).toBeVisible();
+    await expect(govs.filter({ hasText: '32nd Government' })).toContainText('2020 Irish general election');
+    // The list of every election still follows.
+    await expect(page.locator('ul.el-list li').first()).toBeVisible();
+  });
+
+  test('I-4 a contest on a phone: the header figures in two rows, and each candidate\'s party in the count a count at a time', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/elections/dail-eireann-2024-11-29/dublin-central/');
+    const tiles = page.locator('dl.el-stats > div:not(.el-stats__wide)');
+    await expect(tiles.first()).toBeVisible();
+    const tops = await tiles.evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().top)))]);
+    expect(tops.length).toBeLessThanOrEqual(2);
+    await expect(page.locator('.el-stacked .el-stack-count').first().locator('.el-party-line .cg-party').first()).toBeVisible();
+    // On a wide screen the same list reads as label and value, one a line.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    // display: contents: each label and value are the grid's own cells, as before.
+    await expect(tiles.first()).toHaveCSS('display', 'contents');
+  });
+
+  test('I-6 the records page: every list, each figure linked to its contest with its first source', async ({ page }) => {
+    test.skip(!EXTRACTS, 'needs the extracts (npm run build:elections-app)');
+    await page.goto('/elections/records/');
+    await expect(page.locator('h1')).toHaveText('Closest results and records');
+    await expect(page).toHaveTitle(/Closest results and records/);
+    test.skip(await page.locator('.cg-notice--warning').count() > 0, 'extracts built before the records table');
+    for (const key of ['closestLastSeats', 'narrowestMajorities', 'largestQuotas', 'smallestQuotas', 'mostCounts', 'mostCandidates', 'highestTurnout', 'lowestTurnout', 'longestCareers']) {
+      await expect(page.locator(`[data-record="${key}"] tbody tr`).first()).toBeVisible();
+    }
+    await expect(page.locator('[data-record="closestLastSeats"] tbody tr').first().locator('th a').first()).toHaveAttribute('href', /^\/elections\/[^/]+\/[^/]+\/$/);
+    await expect(page.locator('a[data-tab="records"]')).toHaveAttribute('aria-current', 'page');
+  });
 });
 

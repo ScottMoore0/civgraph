@@ -179,6 +179,7 @@ test('the upload sends the tables as immutable files named by content', { skip: 
   const tables = plan().filter((o) => new RegExp(`/(${names.join('|')})-[0-9a-f]{12}\.json$`).test(o.key));
   assert.equal(tables.length, names.length);
   assert.ok(tables.every((o) => o.cacheControl === CACHE.immutable && o.contentType.startsWith('application/json')));
-  // The STV transfer table (plan 1.1) joins them in extracts built since 29 Nov 2026.
-  assert.ok(['byelections,control', 'byelections,control,transfers'].includes(names.join(',')), names.join(','));
+  // The STV transfer table (plan 1.1) joins them in extracts built since 29 Nov 2026, and the body
+  // stories and records tables (benchmark improvements I-3, I-6) after that.
+  assert.ok(['byelections,control', 'byelections,control,transfers', 'byelections,control,records,story,transfers'].includes(names.join(',')), names.join(','));
 });
