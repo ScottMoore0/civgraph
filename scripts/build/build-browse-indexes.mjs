@@ -5,6 +5,7 @@ import { resolveApprovedPublicationSources } from '../lib/approved-publication-i
 import { normalizeFiles, normalizeLinks } from '../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../lib/source-availability.mjs';
 import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../lib/map-licence.mjs';
+import { publisherDescription } from '../lib/source-description.mjs';
 import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
 import { personSlug, placeNameKey } from '@civgraph/core/format.js';
@@ -451,6 +452,10 @@ function main() {
   const registerInterests = buildRegisterInterests(niRegisterInterestsData).map(registerEntryWithoutAddresses);
   const sources = buildSources(booksData, dataEntriesData, maps, parentElections, thumbnailIds, browseSourceInputs, sourceEnrichmentInputs);
   for (const source of sources) applySourceReaderLabels(source);
+  // A source page shows the publisher's own description, or Phelim Birch's, and never one the
+  // pipeline wrote (owner, 29 Nov 2026; scripts/lib/source-description.mjs says how they are told apart).
+  const catalogueMaps = new Map((mapsData.maps || []).map((map) => [String(map.id), map]));
+  for (const source of sources) source.description = publisherDescription(source, (id) => catalogueMaps.get(id));
   const sourceMerges = mergeDuplicateSources(sources);
   // System accounts are not publishers (owner, 29 Nov 2026): out of the provider lists and the
   // texts Browse shows, before anything reads them (lists, facets, pages, the graph).
