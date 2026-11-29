@@ -39,6 +39,7 @@ export const NOTE = Object.freeze({
   transfers: 'Seats are shared out by quotas of first preferences: the transfers that decide many seats under this system are left out.',
   seatsHidden: 'Seat estimates are not shown for STV elections until transfers are modelled.',
   genderNeverInferred: 'The rest are shown as not recorded: gender is never inferred from a name.',
+  genderBreakdownHidden: 'A table by gender is shown only where nearly every candidacy in the selection has a recorded gender.',
   incumbencyDerived: 'Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since.',
   partyAsPrinted: 'Party is the label on the ballot paper as recorded.',
   partyFolded: "Party counts the labels of one party under the party's name; a label that belongs to no party on file is shown as printed.",
@@ -180,6 +181,27 @@ export function pivotLimits(settings, counts, fmt) {
   const unopposed = Number(counts.unopposed) || 0;
   if (VOTE_MEASURES.has(settings.measure) && unopposed) out.push({ id: 'unopposed', sentences: [counted('unopposed', unopposed, fmt, total)] });
   return out;
+}
+
+/**
+ * Whether a breakdown by gender may be drawn for a selection (owner, 29 Nov 2026, O6): at least
+ * `minCoverage` of its candidacies have a recorded gender.
+ * @param {{ total: number, gender: number }} counts  the selection's candidacies, and those with a gender
+ * @param {number} minCoverage  config.js GENDER_BREAKDOWN.minCoverage
+ */
+export function genderBreakdownShown(counts, minCoverage) {
+  const total = Number(counts.total) || 0;
+  return total > 0 && (Number(counts.gender) || 0) / total >= minCoverage;
+}
+
+/**
+ * The note standing in place of a breakdown by gender the selection's coverage does not allow:
+ * how many candidacies have a recorded gender, and why no table is drawn.
+ * @param {{ total: number, gender: number }} counts @param {(v: number) => string} fmt
+ * @returns {Limit}
+ */
+export function genderHiddenLimit(counts, fmt) {
+  return { id: 'gender', sentences: [counted('genderRecorded', Number(counts.gender) || 0, fmt, Number(counts.total) || 0), NOTE.genderBreakdownHidden, NOTE.genderNeverInferred] };
 }
 
 /**

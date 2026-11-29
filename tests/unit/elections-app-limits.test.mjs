@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, limitHtml, pivotLimits, pivotLimitsSql, summaryLosersMissing,
+  COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql, summaryLosersMissing,
   swingLimit, votesMissingNote,
 } from '../../site/apps/elections/lib/limits.js';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
@@ -91,6 +91,17 @@ test('the pivot notes follow the table: a note only for a dimension, filter or m
   // The counts' SQL carries the table's own filters.
   assert.match(pivotLimitsSql("WHERE party IN ('DUP')"), /FROM rows WHERE party IN \('DUP'\)$/);
   assert.match(pivotLimitsSql(''), /party = 'No party recorded'/);
+});
+
+test('O6: a table by gender only where at least 95% of the selection has a recorded gender', async () => {
+  const { GENDER_BREAKDOWN } = await import('../../site/apps/elections/config.js');
+  assert.equal(GENDER_BREAKDOWN.minCoverage, 0.95);
+  assert.equal(genderBreakdownShown({ total: 1000, gender: 950 }, 0.95), true);
+  assert.equal(genderBreakdownShown({ total: 1000, gender: 949 }, 0.95), false);
+  assert.equal(genderBreakdownShown({ total: 0, gender: 0 }, 0.95), false, 'no rows, no table');
+  const hidden = genderHiddenLimit({ total: 1000, gender: 110 }, fmtInt);
+  assert.equal(hidden.id, 'gender');
+  assert.deepEqual(hidden.sentences, ['Gender is recorded for 110 of the 1,000 candidacies in this table.', NOTE.genderBreakdownHidden, NOTE.genderNeverInferred]);
 });
 
 test('a note is one span a sentence, escaped, with its limit named', () => {

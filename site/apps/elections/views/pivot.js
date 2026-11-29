@@ -6,7 +6,8 @@
 import { EXTRACTS, extractsIndex, queryBodies, DUCKDB_VERSION } from '../lib/duck.js';
 import { esc, fmtInt } from '../lib/format.js';
 import { latestRun } from '../lib/lifecycle.js';
-import { limitHtml, pivotLimits, pivotLimitsSql } from '../lib/limits.js';
+import { genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql } from '../lib/limits.js';
+import { GENDER_BREAKDOWN } from '../config.js';
 import {
   DIMENSIONS, FILTERS, MEASURES, OUTCOMES, pivotCsv, pivotSql, pivotTable, queryFromState, settingsOf, stateFromQuery, whereSql,
 } from '../lib/pivot.js';
@@ -137,6 +138,17 @@ export async function render(root, route, ctx) {
         /** @type {Promise<Array<{ total: number, gender: number, incumbent_unknown: number, no_party: number, unopposed: number }>>} */ (queryBodies(settings.bodies, pivotLimitsSql(whereSql(settings)))),
       ]);
       if (ctx.stale() || !runs.isLatest(token)) return;
+      // O6 (owner, 29 Nov 2026): a table by gender only where nearly every candidacy has one; the
+      // coverage figure stands in its place otherwise.
+      const counts = limitRows[0];
+      if ((settings.rows === 'gender' || settings.cols === 'gender') && counts && !genderBreakdownShown(counts, GENDER_BREAKDOWN.minCoverage)) {
+        shown = null;
+        out.innerHTML = limitHtml(genderHiddenLimit(counts, fmtInt), esc, 'cg-notice el-gender-hidden');
+        notes.innerHTML = '';
+        status.textContent = '';
+        setRun('shown');
+        return;
+      }
       const table = pivotTable(data, settings);
       shown = { table, settings };
       const m = MEASURES[settings.measure];
