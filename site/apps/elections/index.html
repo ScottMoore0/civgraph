@@ -77,7 +77,8 @@
 </header>
 <!-- /site:header -->
   <main id="main-content" class="el-main">
-    <nav class="cg-tabs__bar" aria-label="Elections app">
+    <button type="button" class="cg-button el-tools-toggle" aria-expanded="false" aria-controls="el-tools" hidden><span>Tools</span> <span class="el-tools-toggle__now" data-tools-now></span></button>
+    <nav class="cg-tabs__bar" id="el-tools" aria-label="Elections app">
       <a href="/elections/" data-tab="home">Elections</a>
       <a href="/elections/pivot/" data-tab="pivot">Pivot tables</a>
       <a href="/elections/map/" data-tab="map">Maps</a>

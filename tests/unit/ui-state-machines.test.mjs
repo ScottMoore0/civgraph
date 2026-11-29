@@ -52,6 +52,7 @@ const MACHINES = {
   'elections MAP_STATUS': elections.MAP_STATUS,
   'elections SWING_EDITS': elections.SWING_EDITS,
   'elections NOTIONAL_METHOD': elections.NOTIONAL_METHOD,
+  'elections TOOLS_MENU': elections.TOOLS_MENU,
   'elections EMBED': elections.EMBED,
   'elections CENSUS_CONTEXT': elections.CENSUS_CONTEXT,
   'elections OTHER_SYSTEMS': elections.OTHER_SYSTEMS,
@@ -232,6 +233,7 @@ test('Elections light machines (EL-04, 09, 10, 11, 14) and result sets (EL-12, 1
   elections.SWING_EDITS.assertPath(['edited', 'edited', 'base', 'edited']);
   assert.equal(elections.SWING_EDITS.can('base', 'base'), false);
   assert.deepEqual(elections.NOTIONAL_METHOD.states, ['population', 'areal']);
+  elections.TOOLS_MENU.assertPath(['open', 'closed', 'open']);
   elections.EMBED.assertPath(['failed']);
   assert.equal(elections.EMBED.can('shown', 'loading'), false);
   assert.deepEqual([...elections.SHEET_KINDS].sort(), ['none', 'order', 'single', 'stages', 'unopposed']);

@@ -211,6 +211,9 @@ export function clampSwing(/** @type {unknown} */ value) {
 /** EL-11 (light). How the notional results share out old areas: by residents or by land area. */
 export const NOTIONAL_METHOD = defineToggle('elections notional method', ['population', 'areal']);
 
+/** EL-19 (light). The tools menu on a phone (app.js): the tab bar folded behind its button, or shown. */
+export const TOOLS_MENU = defineToggle('elections tools menu', ['closed', 'open']);
+
 /**
  * EL-12 (light). What a contest's count sheet can show (lib/count.js countSheet):
  *   stages     real stage-by-stage totals: the full sheet, transfers and the flow diagram;

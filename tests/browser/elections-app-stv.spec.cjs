@@ -54,6 +54,10 @@ test.describe('Civgraph Elections: STV counts', () => {
 
   test('transfers between candidates and the whole count as a flow, with names, titles and a table', async ({ page }) => {
     await page.goto(CONTEST);
+    // Folded by default (plan 1.5, review D6): opened by their headings.
+    await expect(page.locator('#el-matrix')).not.toHaveAttribute('open', '');
+    await page.locator('#el-matrix > summary').click();
+    await page.locator('#el-sankey > summary').click();
     const matrix = page.locator('table.el-matrix');
     await expect(matrix.locator('tbody tr')).toHaveCount(10);
     await expect(matrix.locator('tbody tr').first()).toContainText("Naomi Long's surplus");
@@ -70,6 +74,7 @@ test.describe('Civgraph Elections: STV counts', () => {
     await expect(page.locator('.el-stacked .el-stack-count')).toHaveCount(11);
     await expect(page.locator('.el-stacked h3').nth(1)).toHaveText("Stage 2 Transfer of Naomi Long's surplus");
     await expect(page.locator('table.el-matrix')).toBeHidden();
+    await page.locator('#el-sankey > summary').click();
     const sizes = await page.evaluate(() => ({
       page: document.documentElement.scrollWidth,
       flow: document.querySelector('svg.el-sankey')?.getBoundingClientRect().width || 0,
