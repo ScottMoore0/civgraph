@@ -623,7 +623,9 @@ function renderSource(s) {
   const facts = s.facts.length ? `<ul class="status-facts">${s.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>` : '';
   const note = s.note ? `<p class="status-note">${esc(s.note)}</p>` : '';
   const when = s.snapshotTakenAt ? `<p class="status-when">Counts from outside the site taken ${esc(formatDisplayDate(s.snapshotTakenAt))}.</p>` : '';
-  const detail = s.detail ? `<div class="status-table-wrap"><table class="status-table">
+  // A table wider than a phone scrolls in its box: the box takes focus, so a keyboard can scroll it, and
+  // is named by the source's heading.
+  const detail = s.detail ? `<div class="status-table-wrap" tabindex="0" role="region" aria-labelledby="source-${esc(s.id)}"><table class="status-table">
 <thead><tr>${s.detail.columns.map((c, i) => `<th scope="col"${i ? ' class="num"' : ''}>${esc(c)}</th>`).join('')}</tr></thead>
 <tbody>${s.detail.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td class="num">${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('\n')}</tbody>
 </table></div>` : '';

@@ -13159,7 +13159,9 @@ if (typeof window !== 'undefined') {
 (function initThumbnailPreview() {
     const preview = document.createElement('div');
     preview.className = 'thumbnail-preview';
-    preview.innerHTML = '<img>';
+    // A larger copy of a thumbnail already on the page, which has its own text: decoration.
+    preview.setAttribute('aria-hidden', 'true');
+    preview.innerHTML = '<img alt="">';
     document.body.appendChild(preview);
     // The preview's own image, just written.
     const previewImg = /** @type {HTMLImageElement} */ (preview.querySelector('img'));
