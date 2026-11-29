@@ -36,7 +36,9 @@ test('MLC-02 the John Boyds of Seacon, Killagan, Ballynure and Clonelly, and the
   assert.equal(holder('James Boyd|Independent'), 143372);
   assert.equal(holder('12554802'), 104090);
   assert.deepEqual(byId.get(104090).sourceIds, ['12554802']);
-  assert.equal(holder('J. Boyd|UUP'), 145911);
+  // The Kircubbin J. Boyd (U.) of 1946 is James Boyd, J.P., the North Down Rural member for Kircubbin (w32-ni-person-merges,
+  // owner approved 29 Nov 2026; w31 proposal pair 793): 145911 now redirects to 144057.
+  assert.equal(holder('J. Boyd|UUP'), 144057);
 });
 
 test('MLC-03 Patrick McKenna the TD is not the Monaghan councillor of 1979-91', () => {
