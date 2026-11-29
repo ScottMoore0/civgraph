@@ -29,14 +29,15 @@ import { RECORD_PAGE_QUERIES } from '../queries/record-pages.js';
  * @typedef {Omit<ElectionPageRow, 'meta'> & { meta: ElectionPageMeta }} ElectionPageElection
  *   the election, its meta parsed (loader markers dropped)
  * @typedef {Pick<ContestsRow, 'seq' | 'name' | 'slug' | 'electorate' | 'quota' | 'meta'> & { seatsTotal: ContestsRow['seats_total'], turnoutPct: ContestsRow['turnout_pct'], sourceFile: ContestsRow['source_file'] }} ElectionPageContest
- * @typedef {Pick<CandidaciesRow, 'ord' | 'name' | 'colour' | 'elected' | 'status'> & { personId: CandidaciesRow['person_id'], personSlug?: string | null, party: CandidaciesRow['party_label'], partyAsPrinted: CandidaciesRow['party_as_printed'], nameAsPrinted?: CandidaciesRow['name_as_printed'], firstPrefs: CandidaciesRow['first_prefs'], finalVotes: CandidaciesRow['final_votes'] }} ElectionPageCandidate
+ * @typedef {Pick<CandidaciesRow, 'ord' | 'name' | 'colour' | 'elected' | 'status'> & { personId: CandidaciesRow['person_id'], personSlug?: string | null, party: CandidaciesRow['party_label'], partyAsPrinted: CandidaciesRow['party_as_printed'], nameAsPrinted?: CandidaciesRow['name_as_printed'], firstPrefs: CandidaciesRow['first_prefs'], finalVotes: CandidaciesRow['final_votes'], electedAt?: CandidaciesRow['elected_at'], excluded?: CandidaciesRow['excluded'], excludedAt?: CandidaciesRow['excluded_at'], electedOrder?: number | null, electedOrderBasis?: string | null }} ElectionPageCandidate
+ *   electedOrder and its basis are the build's (candidacies.meta): the order of election, 'source' or 'derived'
  * @typedef {Pick<CitationsRow, 'title' | 'publisher' | 'url'> & { host?: CitationsRow['host'], kind?: CitationsRow['kind'] }} ElectionPageCitation
  * @typedef {ElectionPageCitation & { contests: number }} ElectionPageSource  an election's source, with how many of its contests cite it
  * @typedef {Pick<ContestsRow, 'seq' | 'name' | 'slug' | 'electorate'> & { seatsTotal: ContestsRow['seats_total'], turnoutPct?: ContestsRow['turnout_pct'], winnerParty: ContestsRow['winner_party'], winnerName: ContestsRow['winner_name'] }} ElectionPageContestItem
  * @typedef {{ seq: number, name: string, personId: string | null, personSlug: string | null, party: string | null, colour: string | null }} ElectionPageElected
  *   someone the election returned, by contest
  * @typedef {{ slug: string, title: string | null, date: string | null }} ElectionPageNeighbour  an election of the same body and kind
- * @typedef {{ ord: number, countNumber: number, totalVotes: number | null }} ElectionPageCount  one candidate's total at one count
+ * @typedef {{ ord: number, countNumber: number, totalVotes: number | null, transfers?: number | null }} ElectionPageCount  one candidate's total (and transfer) at one count
  * @typedef {{ slug?: string, title?: string, date?: string | null }} ConstituencyContestRef  one of a constituency record's contests
  * @typedef {{ slug: string, title: string, previous: ConstituencyContestRef | null, next: ConstituencyContestRef | null }} ElectionPageConstituency
  *   the contest's constituency page, with the contests before and after this one there

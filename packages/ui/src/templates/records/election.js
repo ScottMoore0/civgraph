@@ -9,7 +9,8 @@
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll, isUncontestedResult, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
-import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { countWordFor, votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
   backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, recordHeader, recordLayout, recordSection,
   refList, refMarks,
@@ -49,11 +50,33 @@ export function citationItem(c, note) {
 /** What the votes column says for a seat returned without a poll (never "0"). */
 const NO_POLL_LABELS = { unopposed: 'Unopposed', 'auto-returned': 'Returned automatically' };
 
-/** @param {ElectionPageCandidate} c */
-function votesCell(c) {
+/**
+ * A count's figure where a ballot paper is worth more than one (the Seanad panels, 1,000 a paper:
+ * core countFigures): the votes, and the values as printed beside them, which the page's switch
+ * shows instead (owner, 28 Nov 2026; CSS only, so the votes stand without it). Elsewhere the figure.
+ * @param {number} n @param {number} paperValue
+ * @returns {import('@civgraph/core/html.js').SafeHtml | string}
+ */
+export function votesOrValues(n, paperValue) {
+  if (!(paperValue > 1)) return numberText(n);
+  return html`<span class="cg-as-votes">${numberText(Math.round((n / paperValue) * 100) / 100)}</span><span class="cg-as-values">${numberText(n)}</span>`;
+}
+
+/** @param {ElectionPageCandidate} c @param {number} [paperValue] */
+function votesCell(c, paperValue = 1) {
   const noPoll = candidateReturnWithoutPoll(c);
   if (noPoll) return NO_POLL_LABELS[noPoll];
-  return c.firstPrefs === null ? '' : numberText(c.firstPrefs);
+  return c.firstPrefs === null ? '' : votesOrValues(Number(c.firstPrefs), paperValue);
+}
+
+/**
+ * The switch between a contest's votes and its printed values: a checkbox the stylesheet reads
+ * (components/table.css, :has), so it needs no script.
+ * @param {number} paperValue
+ */
+function valuesSwitch(paperValue) {
+  if (!(paperValue > 1)) return '';
+  return html`<p class="cg-values-switch"><label class="cg-toggle"><input type="checkbox" data-paper-values> ${`Show values (${numberText(paperValue)} per vote)`}</label></p>`;
 }
 
 /**
@@ -202,6 +225,28 @@ export function electionBody(page, { canonical, links } = {}) {
     const uncontested = isUncontestedResult({ contestStatus: contestStatusOf(contest), candidates });
     const poll = sharePoll(candidates, { seats: contest.seatsTotal, votingSystem: election.votingSystem, polled: !uncontested });
     const grid = countGrid(candidates, page.counts);
+    // STV: each candidate's outcome with its stage, in the body's word, and the order of election,
+    // by the shared rules (core contest-outcomes.mjs, as Browse's client page). The candidates'
+    // count figures by their candidacy.
+    const bodySlug = String(election.meta.bodySlug || '');
+    const stv = votingSystemsWithTransfers.includes(String(election.votingSystem || '')) || (Number(contest.quota) > 0 && grid.counts > 1);
+    /** @type {Map<number, { count: number, total: number | null, transfers: number | null }[]>} */
+    const countsByOrd = new Map();
+    for (const k of page.counts || []) {
+      const list = countsByOrd.get(k.ord) || [];
+      list.push({ count: Number(k.countNumber), total: k.totalVotes ?? null, transfers: k.transfers ?? null });
+      countsByOrd.set(k.ord, list);
+    }
+    // arch-ok R6: the field names of the stage rules' input (core stv-stages contestStages), not status values
+    const staging = candidates.map((c) => ({
+      elected: elected(c.elected), excluded: c.excluded === 1, electedAt: c.electedAt ?? null, excludedAt: c.excludedAt ?? null,
+      electedOrder: c.electedOrder ?? null, electedOrderBasis: c.electedOrderBasis ?? null, counts: countsByOrd.get(c.ord) || [],
+    }));
+    const staged = stv ? stageOutcomes(staging, { quota: contest.quota, bodySlug }) : [];
+    const orderDerived = stv && electedOrders(staging, { quota: contest.quota }).some((o) => o.order !== null && o.derived);
+    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem });
+    /** A figure of the infobox: the votes, with the printed values beside them on a valued count. @param {number} n */
+    const infoFigure = (n) => (paperValue > 1 ? `${numberText(Math.round((n / paperValue) * 100) / 100)} (${numberText(n)} as printed)` : numberText(n));
     const constituency = page.constituency
       || (linkedSlugs(links, 'constituencies')[0] ? { slug: /** @type {string} */ (linkedSlugs(links, 'constituencies')[0]), title: name, previous: null, next: null } : null);
     const sources = sourcesSection(refs, page.citations.map((c) => ({ ...c, contests: 1 })), 1);
@@ -217,8 +262,8 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Constituency', value: constituency ? link(recordPagePath('constituencies', constituency.slug), constituency.title) : '' },
         { label: 'Seats', value: contest.seatsTotal ? numberText(contest.seatsTotal) : '' },
         { label: 'Electorate', value: contest.electorate ? numberText(contest.electorate) : '', refs: sources.first },
-        { label: 'Valid poll', value: poll ? numberText(poll) : '', refs: sources.first },
-        { label: 'Quota', value: contest.quota ? numberText(contest.quota) : '' },
+        { label: 'Valid poll', value: poll ? infoFigure(poll) : '', refs: sources.first },
+        { label: 'Quota', value: contest.quota ? infoFigure(Number(contest.quota)) : '' },
         { label: 'Counts', value: grid.counts > 1 ? numberText(grid.counts) : '' },
         { label: 'Turnout', value: !uncontested && contest.turnoutPct ? percentText(contest.turnoutPct) : '' },
         { label: 'Poll', value: uncontested ? 'None: returned unopposed' : '' },
@@ -231,24 +276,27 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Candidate', rowHeader: true }, { label: 'Party' }, { label: 'As printed' }, { label: 'Votes', num: true },
         ...(poll ? [{ label: '%', num: true }] : []), { label: 'Result' },
       ],
-      rows: candidates.map((c) => ({
+      rows: candidates.map((c, i) => ({
         className: elected(c.elected) ? 'cg-elected' : null,
         cells: [
           candidateName(c),
           partyChip(c.party || '', c.colour),
           c.partyAsPrinted && c.partyAsPrinted !== c.party ? c.partyAsPrinted : '',
-          votesCell(c),
+          votesCell(c, paperValue),
           ...(poll ? [c.firstPrefs === null ? '' : percentText((Number(c.firstPrefs) / poll) * 100)] : []),
-          elected(c.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${c.status || 'Elected'}` : c.status || '',
+          elected(c.elected) ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${staged[i] || c.status || 'Elected'}` : staged[i] || c.status || '',
         ],
       })),
     });
+    const candidatesBody = html`${valuesSwitch(paperValue)}${candidateTable}${orderDerived ? html`<p class="cg-record-section__note" data-order-note>${ORDER_OUTCOME_TEXT.derived}</p>` : ''}`;
     const byOrd = new Map(candidates.map((c) => [c.ord, c]));
+    // A round of the count in the body's word: Stage (Northern Ireland) or Count (the registry's countWords).
+    const roundWord = countWordFor(bodySlug) === 'stage' ? 'Stage' : 'Count';
     const countTable = grid.counts > 1 ? dataTable({
       label: 'Count by count',
       cards: true,
-      columns: [{ label: 'Candidate', rowHeader: true }, ...Array.from({ length: grid.counts }, (_, i) => ({ label: `Count ${numberText(i + 1)}`, num: true }))],
-      rows: grid.rows.map((r) => [personLink(byOrd.get(r.ord) || {}), ...r.totals.map((t) => (t === null ? '' : numberText(t)))]),
+      columns: [{ label: 'Candidate', rowHeader: true }, ...Array.from({ length: grid.counts }, (_, i) => ({ label: `${roundWord} ${numberText(i + 1)}`, num: true }))],
+      rows: grid.rows.map((r) => [personLink(byOrd.get(r.ord) || {}), ...r.totals.map((t) => (t === null ? '' : votesOrValues(t, paperValue)))]),
     }) : '';
     const seat = constituency ? facts([
       { label: 'Constituency', value: link(recordPagePath('constituencies', constituency.slug), constituency.title) },
@@ -259,7 +307,7 @@ export function electionBody(page, { canonical, links } = {}) {
       header,
       infobox: box,
       main: [
-        recordSection({ id: 'candidates', title: 'Candidates', count: candidates.length || null, body: candidateTable }),
+        recordSection({ id: 'candidates', title: 'Candidates', count: candidates.length || null, body: candidateTable ? candidatesBody : '' }),
         recordSection({ id: 'counts', title: 'Count by count', count: grid.counts > 1 ? grid.counts : null, open: false, body: countTable }),
         recordSection({ id: 'seat', title: 'This seat over time', body: seat }),
         sources.section,
