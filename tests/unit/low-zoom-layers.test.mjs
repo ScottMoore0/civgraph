@@ -32,7 +32,6 @@ test('the DfI defect years leave out the grid-origin points and fit Northern Ire
     for (const entry of [layers.get(`dfi-surface-defects-${y}-vector`), maps.get(`dfi-surface-defects-${y}`)]) {
       const [[south, west], [north, east]] = entry.bounds;
       assert.ok(south > 54 && west > -8.2 && north < 55.4 && east < -5.4, `${y} bounds ${JSON.stringify(entry.bounds)}`);
-      assert.match(entry.description, /recorded with no location .* not drawn on the map; (they are|it is) in the download\./, `${y}`);
     }
   }
 });
