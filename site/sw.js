@@ -16,11 +16,29 @@ const VERSION = 'root-maplibre-sw-1fa969f65633';
 const STATIC_CACHE = `civgraph-root-maplibre-${VERSION}-static`;
 const RUNTIME_CACHE = `civgraph-root-maplibre-${VERSION}-runtime`;
 const CACHE_PREFIX = 'civgraph-root-maplibre-';
+const TILE_CACHE = `civgraph-root-maplibre-${VERSION}-tiles`;
 const MAX_RUNTIME_ENTRIES = 220;
 const MAX_STATIC_ENTRIES = 320;
 const QUOTA_CLEANUP_THRESHOLD = 0.75;
 
-const ALL_CACHES = [STATIC_CACHE, RUNTIME_CACHE];
+// Base map tiles (OpenStreetMap, tile.openstreetmap.org; OpenStreetMap Germany, tile.openstreetmap.de).
+// They come straight from those servers to the reader's browser, never through Civgraph's. The
+// OSMF tile usage policy (operations.osmfoundation.org/policies/tiles/) asks a client to honour
+// the tile servers' caching headers and to make no offline use of tile.openstreetmap.org. Until
+// 29 Nov 2026 this worker kept tiles cache-first with no expiry beyond the entry cap. Now a tile
+// is kept only while its own Cache-Control max-age (or, without one, its Expires) says it is
+// fresh, in a cache of its own holding at most MAX_TILE_ENTRIES; a tile past its time is fetched
+// again through the browser's HTTP cache, which revalidates it with the server's ETag or
+// Last-Modified, and an expired tile is never served offline. A tile whose headers cannot be read
+// (an opaque answer), or that says no-store or no-cache, or gives no lifetime at all, is not kept
+// here: the browser's own HTTP cache, which follows the headers itself, is left to handle it.
+// OpenFreeMap's vector tiles and styles (tiles.openfreemap.org) are not intercepted at all.
+const MAX_TILE_ENTRIES = 300;
+const TILE_TRIM_TO = 0.8;
+// The absolute time (ms) a kept tile stops being fresh, written on the stored copy.
+const TILE_EXPIRES_HEADER = 'x-civgraph-tile-expires';
+
+const ALL_CACHES = [STATIC_CACHE, RUNTIME_CACHE, TILE_CACHE];
 
 // The worker's lifecycle (state-machine catalogue MA-14, REFACTOR-PLAN section 11; full weight).
 // The browser runs it: this table only names the states this worker's global scope passes
@@ -179,7 +197,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isTileUrl(url)) {
-    event.respondWith(cacheFirstWithCap(request, STATIC_CACHE, MAX_STATIC_ENTRIES));
+    event.respondWith(tileWhileFresh(request));
     return;
   }
 
@@ -246,6 +264,88 @@ function isRuntimeJson(url) {
 function isTileUrl(url) {
   return url.hostname.endsWith('.tile.openstreetmap.org') || url.hostname === 'tile.openstreetmap.org'
     || url.hostname === 'tile.openstreetmap.de';
+}
+
+/**
+ * How long a base map tile may be kept, in seconds, from its answer's headers: Cache-Control
+ * max-age (less any Age), else Expires (less Date, or the time it was fetched); 0 when it must not
+ * be kept here (no-store, no-cache, max-age=0, an Expires in the past, or no lifetime given).
+ * Pure: the unit test reads it from this file.
+ */
+function tileLifetimeSeconds(headers, fetchedAt) {
+  const cacheControl = String(headers.get('cache-control') || '').toLowerCase();
+  if (/(?:^|[,\s])(?:no-store|no-cache)(?:$|[,\s=])/.test(cacheControl)) return 0;
+  const age = Math.max(0, Number(headers.get('age')) || 0);
+  const maxAge = /(?:^|[,\s])max-age\s*=\s*"?(\d+)/.exec(cacheControl);
+  if (maxAge) return Math.max(0, Number(maxAge[1]) - age);
+  const expires = Date.parse(String(headers.get('expires') || ''));
+  if (!Number.isFinite(expires)) return 0;
+  const date = Date.parse(String(headers.get('date') || ''));
+  return Math.max(0, Math.floor((expires - (Number.isFinite(date) ? date : fetchedAt)) / 1000));
+}
+
+/** Whether a kept tile is still fresh at `now` (ms); a copy without the stamp is not. */
+function tileIsFresh(response, now) {
+  const expires = Number(response?.headers?.get(TILE_EXPIRES_HEADER));
+  return Number.isFinite(expires) && expires > now;
+}
+
+/**
+ * A base map tile: the kept copy while it is fresh, else the network (through the browser's HTTP
+ * cache, which revalidates). The network's answer is kept while its headers allow; an expired
+ * copy is dropped, and never served when the network fails.
+ */
+async function tileWhileFresh(request) {
+  const cache = await caches.open(TILE_CACHE);
+  const cached = await cache.match(request, { ignoreSearch: false });
+  const now = Date.now();
+  if (cached && tileIsFresh(cached, now)) return cached;
+  let response;
+  try {
+    response = await fetch(request);
+  } catch {
+    if (cached) await cache.delete(request);
+    return offlineResponse(request);
+  }
+  try {
+    await keepTile(cache, request, response, now);
+  } catch {
+    // A failed write (quota) never fails the tile.
+  }
+  return response;
+}
+
+/** Keep a tile answer with its expiry stamped on, or drop the old copy when it may not be kept. */
+async function keepTile(cache, request, response, now) {
+  const lifetime = response && response.ok && response.type !== 'opaque' ? tileLifetimeSeconds(response.headers, now) : 0;
+  const contentLength = Number(response?.headers?.get('content-length') || 0);
+  // Re-inserted, not overwritten, so the cache's key order stays oldest-first for the trim.
+  await cache.delete(request);
+  if (!lifetime || contentLength > 2 * 1024 * 1024) return;
+  const headers = new Headers(response.headers);
+  headers.set(TILE_EXPIRES_HEADER, String(now + lifetime * 1000));
+  const body = await response.clone().blob();
+  await cache.put(request, new Response(body, { status: response.status, statusText: response.statusText, headers }));
+  await trimTileCache(cache, now);
+}
+
+/**
+ * At most MAX_TILE_ENTRIES kept tiles. Past the cap the cache is cut to TILE_TRIM_TO of it, so the
+ * scan runs once in many writes, not on each: expired tiles go first, then the oldest.
+ */
+async function trimTileCache(cache, now) {
+  const keys = await cache.keys();
+  if (keys.length <= MAX_TILE_ENTRIES) return;
+  const target = Math.floor(MAX_TILE_ENTRIES * TILE_TRIM_TO);
+  const expired = [];
+  for (const key of keys) {
+    const kept = await cache.match(key);
+    if (!kept || !tileIsFresh(kept, now)) expired.push(key);
+  }
+  await Promise.all(expired.map((key) => cache.delete(key)));
+  const left = keys.filter((key) => !expired.includes(key));
+  const over = left.length - target;
+  if (over > 0) await Promise.all(left.slice(0, over).map((key) => cache.delete(key)));
 }
 
 async function cacheFirstWithCap(request, cacheName, maxEntries) {
@@ -335,7 +435,7 @@ async function enforceCacheBudget(cache, maxEntries) {
 async function statusPayload() {
   const names = await caches.keys();
   const cacheEntries = {};
-  for (const name of names.filter((item) => item === STATIC_CACHE || item === RUNTIME_CACHE)) {
+  for (const name of names.filter((item) => ALL_CACHES.includes(item))) {
     cacheEntries[name] = (await caches.open(name).then((cache) => cache.keys())).length;
   }
   return {
@@ -347,7 +447,7 @@ async function statusPayload() {
 }
 
 async function clearCaches() {
-  await Promise.all([caches.delete(STATIC_CACHE), caches.delete(RUNTIME_CACHE)]);
+  await Promise.all(ALL_CACHES.map((name) => caches.delete(name)));
   return statusPayload();
 }
 
