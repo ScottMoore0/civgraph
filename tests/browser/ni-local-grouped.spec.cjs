@@ -1,4 +1,5 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
+const { emptyFlatGeobuf, emptyPmtiles, fulfillBytes } = require('./helpers/layer-data-stand-ins.cjs');
 
 /**
  * The pre-1973 Northern Ireland local elections, one entry a year (packages/map/app/ni-local-view.js):
@@ -207,4 +208,120 @@ test('at phone width the view menu folds and nothing overflows', async ({ page }
   expect(overflow.doc).toBeLessThanOrEqual(0);
   expect(overflow.controls).toBe(0);
   expect(overflow.pane).toBeLessThanOrEqual(1);
+});
+
+/**
+ * Every file of data.civgraph.net answered here: the PMTiles archives empty, a FlatGeobuf one small
+ * stand-in, anything else (labels) an empty collection; returns the URLs a real server answered.
+ * @param {import('@playwright/test').Page} page
+ */
+async function standInLayerData(page) {
+  const archive = emptyPmtiles({ vectorLayers: ['ded_1930_04_01'] });
+  const fgb = emptyFlatGeobuf({ ED_NAME: 'Stand-in' });
+  await page.route('https://data.civgraph.net/**', (route) => {
+    const url = route.request().url();
+    if (/\.pmtiles(\?|$)/.test(url)) return fulfillBytes(route, archive);
+    if (/\.fgb(\?|$)/.test(url)) return fulfillBytes(route, fgb);
+    return route.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' });
+  });
+  const network = [];
+  page.on('response', (response) => {
+    if (/^https:\/\/data\.civgraph\.net\//.test(response.url())) network.push(response.serverAddr().then((addr) => (addr ? response.url() : null), () => null));
+  });
+  return async () => (await Promise.all(network)).filter(Boolean);
+}
+
+/**
+ * MapLibre's `match` as the map evaluates it, for the expressions the view paints with (match,
+ * to-string, get, coalesce, concat), against a feature's properties.
+ * @param {unknown} expression
+ * @param {Record<string, unknown>} props
+ */
+function evaluate(expression, props) {
+  if (!Array.isArray(expression)) return expression;
+  const [op, ...args] = expression;
+  if (op === 'get') return props[args[0]] ?? null;
+  if (op === 'to-string') {
+    const value = evaluate(args[0], props);
+    return value === null || value === undefined ? '' : String(value);
+  }
+  if (op === 'coalesce') return args.map((arg) => evaluate(arg, props)).find((value) => value !== null && value !== undefined) ?? null;
+  if (op === 'concat') return args.map((arg) => evaluate(arg, props)).join('');
+  if (op === 'match') {
+    const input = evaluate(args[0], props);
+    for (let i = 1; i < args.length - 1; i += 2) {
+      if ((Array.isArray(args[i]) ? args[i] : [args[i]]).includes(input)) return evaluate(args[i + 1], props);
+    }
+    return evaluate(args[args.length - 1], props);
+  }
+  throw new Error(`unexpected operator ${op}`);
+}
+
+// The two Victoria wards of the 1930 DED map, both in Down, as its tiles carry them.
+const BELFAST_VICTORIA = { civ_fid: 213, ED_NAME: 'VICTORIA', COUNTY: 'DOWN', AdministrativeArea: 'Belfast County Borough' };
+const NEWTOWNARDS_VICTORIA = { civ_fid: 280, ED_NAME: 'VICTORIA', COUNTY: 'DOWN', AdministrativeArea: 'Newtownards Urban District', CED: 'Newtownards' };
+
+function paintState(page) {
+  return page.evaluate(() => {
+    const app = window.__civgraphTest2.app;
+    const view = app.elections?.niLocal || window.__civgraphTest2.elections.niLocal;
+    const map = app.mapController.map;
+    const sourceMapId = view.sourceMapId();
+    const testId = app.mapController.mainToTest?.get(sourceMapId) || sourceMapId;
+    const hatchId = `${testId}-election-hatch`;
+    return {
+      sourceMapId,
+      fill: map.getPaintProperty(`${testId}-fill`, 'fill-color'),
+      opacity: map.getPaintProperty(`${testId}-fill`, 'fill-opacity'),
+      line: map.getPaintProperty(`${testId}-line`, 'line-color'),
+      hatch: map.getLayer(hatchId) ? map.getFilter(hatchId) : null
+    };
+  });
+}
+
+test("same-named wards of two councils are told apart: Belfast's Victoria is coloured, Newtownards' is not (owner, 29 Nov 2026)", async ({ page }) => {
+  test.setTimeout(120000);
+  const realResponses = await standInLayerData(page);
+  await bootApp(page);
+  // 1926: Belfast polled, Victoria ward among its contests; Newtownards did not poll.
+  await openYear(page, 1926, { level: 'ded', show: 'seats', members: 'councillors' });
+  let paint = await paintState(page);
+  expect(paint.sourceMapId).toBe('ded-1930-04-01');
+  const unmatched = evaluate(paint.fill, { civ_fid: -1 });
+  expect(evaluate(paint.fill, BELFAST_VICTORIA)).not.toBe(unmatched);
+  expect(evaluate(paint.fill, NEWTOWNARDS_VICTORIA)).toBe(unmatched);
+  expect(evaluate(paint.opacity, NEWTOWNARDS_VICTORIA)).toBe(evaluate(paint.opacity, { civ_fid: -1 }));
+  expect(evaluate(paint.line, NEWTOWNARDS_VICTORIA)).toBe(evaluate(paint.line, { civ_fid: -1 }));
+
+  // A click on Newtownards' Victoria opens no Belfast results; Belfast's opens its own.
+  const panes = await page.evaluate(({ belfast, newtownards }) => {
+    const view = window.__civgraphTest2.elections.niLocal;
+    const mapId = view.sourceMapId();
+    const card = view.enrichFeature({ mapId, properties: newtownards });
+    view.showFeature({ mapId, properties: newtownards });
+    const newtownardsPane = document.getElementById('electionPaneContent')?.textContent || '';
+    view.showFeature({ mapId, properties: belfast });
+    const belfastPane = document.getElementById('electionPaneContent')?.textContent || '';
+    return { cardElection: card.properties?.Election || null, newtownardsPane, belfastPane, hash: decodeURIComponent(location.hash) };
+  }, { belfast: BELFAST_VICTORIA, newtownards: NEWTOWNARDS_VICTORIA });
+  expect(panes.cardElection).toBeNull();
+  expect(panes.newtownardsPane).toContain('No results for Victoria');
+  expect(panes.newtownardsPane).not.toContain('Belfast County Borough Council');
+  expect(panes.belfastPane).toContain('Belfast County Borough Council');
+  expect(panes.hash.replace(/\+/g, ' ')).toContain('electionArea=VICTORIA|DOWN|Belfast County Borough');
+
+  // 1946: both councils polled, each Victoria in its own results' colour (Belfast's contested,
+  // Newtownards' returned unopposed); 1924: Newtownards' held back, hatched on its own.
+  await openYear(page, 1946, { level: 'ded', show: 'votes', members: 'councillors' });
+  paint = await paintState(page);
+  expect(evaluate(paint.fill, BELFAST_VICTORIA)).not.toBe(evaluate(paint.fill, NEWTOWNARDS_VICTORIA));
+  await openYear(page, 1924, { level: 'ded', show: 'seats', members: 'councillors' });
+  paint = await paintState(page);
+  expect(evaluate(paint.fill, BELFAST_VICTORIA)).not.toBe(evaluate(paint.fill, NEWTOWNARDS_VICTORIA));
+  expect(paint.hatch).not.toBeNull();
+  const hatchMatch = paint.hatch[0] === 'all' ? paint.hatch[paint.hatch.length - 1] : paint.hatch;
+  expect(evaluate(hatchMatch, NEWTOWNARDS_VICTORIA)).toBe(true);
+  expect(evaluate(hatchMatch, BELFAST_VICTORIA)).toBe(false);
+
+  expect(await realResponses()).toEqual([]);
 });

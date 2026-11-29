@@ -90,6 +90,7 @@ import {
   withPartyDeltas as modelWithPartyDeltas
 } from '../src/election/results-model.mjs';
 import { sourceListHtml } from '../src/election/source-list.mjs';
+import { resultAreaKeys, resultForFeature, resultMatchExpression } from '../src/election/area-join.mjs';
 import {
   fetchCitations,
   fetchConstituencyDetail,
@@ -386,7 +387,7 @@ export class Test2ElectionManager {
     Object.assign(this, createElectionCaches());
     this.trendChart = null;
     // Keyed by layer id; a bundle without a layer id finds nothing.
-    /** @type {Map<string | undefined, Map<string, ElectionResult>>} */
+    /** @type {Map<string | undefined, BundleResult[]>} */
     this.resultsByLayer = new Map();
     this.seatCircleOverlay = null;
     /** @type {SeatCircleOverlayState} */
@@ -757,19 +758,13 @@ export class Test2ElectionManager {
   }
 
   /**
-   * The results by each name they answer to, the first result a name finds keeping it.
+   * The results a map's features are looked up among (findResultForFeature: by the feature's id,
+   * then by its own label, area-join.mjs).
    * @param {BundleResult[] | null | undefined} results
-   * @returns {Map<string, BundleResult>}
+   * @returns {BundleResult[]}
    */
   resultIndex(results) {
-    /** @type {Map<string, BundleResult>} */
-    const index = new Map();
-    for (const result of results || []) {
-      for (const key of resultKeys(result)) {
-        if (!index.has(key)) index.set(key, result);
-      }
-    }
-    return index;
+    return results || [];
   }
 
   /**
@@ -935,8 +930,10 @@ export class Test2ElectionManager {
     const localRowsByKey = new Map();
     for (const result of results) {
       const rows = rowsForResults([result]);
-      for (const key of resultKeys(result)) {
-        if (key) resultRowsByKey.set(key, rows);
+      // An area is followed by its own name within its council (area-join.mjs): Victoria in
+      // Belfast is not Victoria in Newtownards, nor the first area of County Down.
+      for (const key of resultAreaKeys(result, normalizeName)) {
+        if (!resultRowsByKey.has(key)) resultRowsByKey.set(key, rows);
       }
       const localBody = normalizeName(result.localBody || result['council'] || '');
       if (localBody) {
@@ -981,13 +978,10 @@ export class Test2ElectionManager {
     // count rows, which are the animation payload's.
     for (const mode of bundle.geographyModes || []) {
       if (mode?.dataKind !== 'area-results' || !Array.isArray(mode.results)) continue;
-      const areaResults = new Map();
       for (const result of mode.results) {
         if (!Array.isArray(result.countGroup)) result.countGroup = result.animationPayload?.Constituency?.countGroup || [];
-        for (const key of resultKeys(result)) {
-          if (!areaResults.has(key)) areaResults.set(key, result);
-        }
       }
+      const areaResults = this.resultIndex(mode.results);
       if (mode.layerId) this.resultsByLayer.set(mode.layerId, areaResults);
       if (mode.sourceMapId) this.resultsByLayer.set(mode.sourceMapId, areaResults);
     }
@@ -1036,7 +1030,10 @@ export class Test2ElectionManager {
   }
 
   /**
-   * @param {Map<string, ElectionResult> | null | undefined} layerResults
+   * The result of a clicked, hovered or exported feature: the one joined to its tiles' id, else
+   * the one whose own label it carries (area-join.mjs). A label two areas of the map share finds
+   * neither by name: Victoria in Newtownards is not Victoria in Belfast.
+   * @param {BundleResult[] | null | undefined} layerResults
    * @param {ElectionFeature | null | undefined} feature
    */
   findResultForFeature(layerResults, feature) {
@@ -1067,11 +1064,13 @@ export class Test2ElectionManager {
       }
     }
     if (!layerResults) return null;
-    for (const value of candidates) {
-      const result = layerResults.get(normalizeName(value));
-      if (result) return result;
-    }
-    return null;
+    return resultForFeature(layerResults, {
+      idProperty: electionIdProperty(styleLayer),
+      properties: feature.properties || null,
+      featureId: feature.id,
+      names: candidates,
+      normalize: normalizeName
+    });
   }
 
   applyActiveStyle() {
@@ -1192,20 +1191,16 @@ export class Test2ElectionManager {
    * @returns {F | unknown[]}
    */
   buildElectionMatchExpression(valueForResult, fallback, layer = this.activeBundle, results = this.activeBundle?.results || []) {
-    const labels = [];
-    const seen = new Set();
-    for (const result of results || []) {
-      if (!result.matched && !(this.isLocalGovernmentElection() && this.activeLocalMode === 'district')) continue;
-      for (const baseLabel of resultFeatureLabels(result)) {
-        for (const label of matchLabelWhitespaceVariants(baseLabel)) {
-          if (seen.has(label)) continue;
-          seen.add(label);
-          labels.push(label, valueForResult(result));
-        }
-      }
-    }
-    if (!labels.length) return fallback;
-    return ['match', ['to-string', this.buildElectionMatchInput(layer)], ...labels, fallback];
+    const councils = this.isLocalGovernmentElection() && this.activeLocalMode === 'district';
+    // Each result paints its own features: by their labels (never an alias, which is another
+    // property's value), or by their ids where another area of the map has the same label
+    // (area-join.mjs).
+    return resultMatchExpression(/** @type {BundleResult[]} */ (results || []), (result) => valueForResult(/** @type {ElectionResult} */ (result)), fallback, {
+      labelInput: this.buildElectionMatchInput(layer),
+      idProperty: electionIdProperty(layer),
+      labelVariants: matchLabelWhitespaceVariants,
+      include: (result) => councils || Boolean(/** @type {BundleResult} */ (result).matched)
+    });
   }
 
   /**
@@ -1236,6 +1231,8 @@ export class Test2ElectionManager {
       constituency: row.council,
       matchName: row.council,
       featureAliases: councilFeatureAliases(row.council),
+      // The council's other spellings are its own feature's possible labels.
+      paintNames: councilFeatureAliases(row.council),
       matched: true,
       winnerParty: row.leadingParty,
       leadingParty: row.leadingParty,
@@ -3235,7 +3232,7 @@ export class Test2ElectionManager {
   async hydrateTrendsPanel(selectedResult = null, includeAllTypes = false) {
     const chart = document.getElementById('test2ElectionTrendsChart');
     if (!chart || !this.activeEntry) return;
-    const selectedKeys = new Set(selectedResult ? resultKeys(selectedResult) : []);
+    const selectedKeys = new Set(selectedResult ? resultAreaKeys(selectedResult, normalizeName) : []);
     const selectedLocalBody = normalizeName(selectedResult?.localBody || selectedResult?.['council'] || '');
     const activeFamily = electionTrendFamily(this.activeEntry);
     const activeJurisdiction = electionTrendJurisdiction(this.activeEntry);
@@ -6063,22 +6060,13 @@ function matchLabelWhitespaceVariants(label) {
   return [base, `${base}\n`, `${base}\r\n`, `${base}\r`, `${base} `];
 }
 
-/** @param {BundleResult} result */
-function resultFeatureLabels(result) {
-  const labels = [];
-  for (const match of result.featureMatches || []) {
-    labels.push(match?.name, ...(match?.aliases || []));
-  }
-  labels.push(result.matchName, result.featureName, ...(result.featureNames || []), ...(result.featureAliases || []));
-  const seen = new Set();
-  return labels
-    .map((label) => String(label || '').trim())
-    .filter((label) => {
-      const key = normalizeName(label);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
+/**
+ * The property a map's tiles carry their feature id in (its promoteId).
+ * @param {ElectionStyleLayer | null | undefined} layer
+ * @returns {string | null}
+ */
+function electionIdProperty(layer) {
+  return layer?.promoteId || layer?.idProperty || null;
 }
 
 /** @param {ResultRow} [row] */

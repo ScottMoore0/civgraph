@@ -409,3 +409,60 @@ test.describe('the transfers animation fits its pane', () => {
     expect(s.minFont).toBeGreaterThanOrEqual(10.9);
   });
 });
+
+test.describe('same-named areas of one map (owner, 29 Nov 2026)', () => {
+  // MapLibre's match as the map evaluates it, for the expressions the election paints with.
+  const evaluate = (expression, props) => {
+    if (!Array.isArray(expression)) return expression;
+    const [op, ...args] = expression;
+    if (op === 'get') return props[args[0]] ?? null;
+    if (op === 'to-string') {
+      const value = evaluate(args[0], props);
+      return value === null || value === undefined ? '' : String(value);
+    }
+    if (op === 'match') {
+      const input = evaluate(args[0], props);
+      for (let i = 1; i < args.length - 1; i += 2) {
+        if ((Array.isArray(args[i]) ? args[i] : [args[i]]).includes(input)) return evaluate(args[i + 1], props);
+      }
+      return evaluate(args[args.length - 1], props);
+    }
+    throw new Error(`unexpected operator ${op}`);
+  };
+
+  test('2009 local elections: the two Athlone areas (Roscommon, Westmeath) each take their own result', async ({ page }) => {
+    const { emptyFlatGeobuf, emptyPmtiles, fulfillBytes } = require('./helpers/layer-data-stand-ins.cjs');
+    const archive = emptyPmtiles({ vectorLayers: ['roi_lea_2008'] });
+    const fgb = emptyFlatGeobuf({ LEA: 'Stand-in' });
+    await page.route('https://data.civgraph.net/**', (route) => {
+      const url = route.request().url();
+      if (/\.pmtiles(\?|$)/.test(url)) return fulfillBytes(route, archive);
+      if (/\.fgb(\?|$)/.test(url)) return fulfillBytes(route, fgb);
+      return route.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"type":"FeatureCollection","features":[]}' });
+    });
+    await boot(page, '#electionBody=Local+Authorities+of+Ireland&electionDate=2009-06-05');
+    const state = await page.evaluate(() => {
+      const app = window.__civgraphTest2.app;
+      const em = app.elections;
+      const sourceMapId = em.getActiveElectionStyleSourceMapId();
+      const testId = app.mapController.mainToTest?.get(sourceMapId) || sourceMapId;
+      const roscommon = em.activeBundle.results.find((r) => r.constituency === 'Athlone (Roscommon)');
+      const westmeath = em.activeBundle.results.find((r) => r.constituency === 'Athlone (Westmeath)');
+      const colour = (r) => em.colourForMode(em.activeMode, r);
+      const hover = (props) => em.findResultForFeature(em.resultsByLayer.get(em.activeBundle.layerId), { mapId: sourceMapId, properties: props })?.constituency || null;
+      return {
+        sourceMapId,
+        fill: app.mapController.map.getPaintProperty(`${testId}-fill`, 'fill-color'),
+        roscommon: colour(roscommon),
+        westmeath: colour(westmeath),
+        hoverRoscommon: hover({ LEA: 'Athlone', COUNTY: 'ROSCOMMON', LEA_ID: 6 }),
+        hoverWestmeath: hover({ LEA: 'Athlone', COUNTY: 'WESTMEATH', LEA_ID: 5 })
+      };
+    });
+    expect(state.sourceMapId).toBe('roi-lea-2008');
+    expect(evaluate(state.fill, { LEA: 'Athlone', LEA_ID: 6 })).toBe(state.roscommon);
+    expect(evaluate(state.fill, { LEA: 'Athlone', LEA_ID: 5 })).toBe(state.westmeath);
+    expect(state.hoverRoscommon).toBe('Athlone (Roscommon)');
+    expect(state.hoverWestmeath).toBe('Athlone (Westmeath)');
+  });
+});

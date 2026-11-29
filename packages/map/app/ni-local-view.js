@@ -21,25 +21,27 @@ import statuses from '../../registries/src/browser/statuses.mjs';
 import { summaryPollStatus } from '../../core/src/unopposed.mjs';
 import { siteNumber } from '../../core/src/format.js';
 import { MAP_COLOURS } from '../src/views/colours.mjs';
+import { areaStyleExpressions, itemByAddressKey, itemForFeature } from '../src/election/area-join.mjs';
 
 /** @typedef {import('../src/election/election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../src/election/election-manager').ElectionEntry} ElectionEntry */
 /** @typedef {import('../src/election/election-manager').ElectionFeature} ElectionFeature */
 /** @typedef {import('../src/views/legend-view.mjs').LegendModel} LegendModel */
 /**
- * One area of a level (a feature of its map): its key and label (the file's, or a clicked feature's property), the [round, contest] pairs held
+ * One area of a level (a feature of its map): its key and label (the file's, or a clicked feature's property), its tiles' feature id, the [round, contest] pairs held
  * there, the seats and votes by party, and the hatching when its results are missing or partial.
  * @typedef {{
- *   k: string, l?: unknown, n?: number, r?: Array<[number, number]>,
+ *   k: string, l?: unknown, id?: string, n?: number, r?: Array<[number, number]>,
  *   seats?: Record<string, number>, votes?: Record<string, number>, hatch?: boolean, why?: string
  * }} NiLocalItem
  */
 /**
- * A level of the year: whether it can be drawn (else why not), the boundary map and the property
- * its features are keyed by, the edition, results with no area here, and its areas.
+ * A level of the year: whether it can be drawn (else why not), the boundary map, the properties
+ * its features are keyed by and the one their tiles' id is in (areas are drawn and found by it), the
+ * edition, results with no area here, and its areas.
  * @typedef {{
  *   available?: boolean, reason?: string, sourceMapId?: string, layerId?: string, labelProperty?: string,
- *   keyProps?: string[], editionName?: string, unplaced?: Array<[number, number]>,
+ *   keyProps?: string[], idProperty?: string | null, editionName?: string, unplaced?: Array<[number, number]>,
  *   features?: { councillors?: NiLocalItem[], aldermen?: NiLocalItem[], [members: string]: NiLocalItem[] | undefined }
  * }} NiLocalLevel
  */
@@ -67,7 +69,8 @@ const ROUND_LABELS = statuses.roundSiteLabels;
 const MISSING_REASONS = statuses.missingReasons;
 const CONTEST_LABELS = statuses.contestLabels;
 
-const YEAR_FILE_VERSION = 'nl-1';
+// nl-2: areas carry their tiles' feature id, and same-keyed areas are told apart (29 Nov 2026).
+const YEAR_FILE_VERSION = 'nl-2';
 const PREF_KEY = 'civgraph.niLocal.view';
 const DEFAULT_LEVEL_ORDER = ['districts', 'ded', 'ced', 'counties', 'towns'];
 const SHOW_OPTIONS = [['votes', 'Votes'], ['seats', 'Seats']];
@@ -270,12 +273,13 @@ export class NiLocalGroupedView {
   }
 
   /**
+   * The area an address names (area-join.mjs: an address from before same-keyed areas were told
+   * apart names the first of them).
    * @param {unknown} key
    * @returns {NiLocalItem | null}
    */
   itemByKey(key) {
-    const wanted = String(key || '');
-    return this.items().find((item) => item.k === wanted || item.l === wanted) || null;
+    return itemByAddressKey(this.items(), key);
   }
 
   sourceMapId() {
@@ -469,20 +473,6 @@ export class NiLocalGroupedView {
     return this.manager.mainPanePartyColour(party);
   }
 
-  /** @param {NiLocalLevel | null} [info] */
-  matchInput(info = this.levelInfo()) {
-    if (Array.isArray(info?.keyProps) && info.keyProps.length > 1) {
-      /** @type {unknown[]} */
-      const parts = [];
-      info.keyProps.forEach((prop, index) => {
-        if (index) parts.push('|');
-        parts.push(['coalesce', ['to-string', ['get', prop]], '']);
-      });
-      return ['concat', ...parts];
-    }
-    return ['to-string', ['get', info?.labelProperty || 'name']];
-  }
-
   /**
    * How one feature is drawn: { colour, opacity, party, share, tie, kind }.
    * @param {NiLocalItem} item
@@ -517,36 +507,25 @@ export class NiLocalGroupedView {
     const info = this.levelInfo();
     const id = info?.sourceMapId;
     if (!id) return;
-    const input = this.matchInput(info);
-    const colours = [];
-    const opacities = [];
-    const strokes = [];
-    const hatched = [];
-    const seen = new Set();
-    for (const item of this.items()) {
-      if (!item.k || seen.has(item.k)) continue;
-      seen.add(item.k);
-      const style = this.styleFor(item);
-      colours.push(item.k, style.colour);
-      opacities.push(item.k, style.opacity);
-      strokes.push(item.k, STYLE.matchedStroke);
-      if (item.hatch) hatched.push(item.k);
-    }
-    /**
-     * @param {unknown[]} pairs
-     * @param {unknown} fallback
-     */
-    const match = (pairs, fallback) => (pairs.length ? ['match', input, ...pairs, fallback] : fallback);
+    // Each area is matched on its own feature (its tiles' id where the level has one): Victoria
+    // in Belfast and Victoria in Newtownards are two areas, not one name (area-join.mjs).
+    const paint = areaStyleExpressions(info, this.items(), (item) => this.styleFor(item), {
+      fill: STYLE.unmatchedFill,
+      opacity: STYLE.unmatchedFillOpacity,
+      stroke: STYLE.unmatchedStroke,
+      matchedStroke: STYLE.matchedStroke,
+      hatched: (item) => Boolean(item.hatch)
+    });
     this.mapController.applyElectionStyle?.(id, {
       mode: `ni-local-${this.show}`,
-      fillColorExpression: match(colours, STYLE.unmatchedFill),
-      fillOpacityExpression: match(opacities, STYLE.unmatchedFillOpacity),
-      lineColorExpression: match(strokes, STYLE.unmatchedStroke),
+      fillColorExpression: paint.fill,
+      fillOpacityExpression: paint.opacity,
+      lineColorExpression: paint.stroke,
       lineOpacity: STYLE.strokeOpacity,
       lineWidth: STYLE.strokeWidth,
       hideLabels: true
     });
-    this.mapController.setElectionHatch?.(id, hatched.length ? { matchInput: input, keys: hatched, theme: this.hatchTone() } : null);
+    this.mapController.setElectionHatch?.(id, paint.hatched.length ? { matchInput: paint.input, keys: paint.hatched, theme: this.hatchTone() } : null);
     this.app.updateMapLegend?.();
   }
 
@@ -903,7 +882,20 @@ export class NiLocalGroupedView {
 
   // ------------------------------------------------------------------ map clicks
 
-  /** @param {ElectionFeature | null | undefined} feature */
+  /**
+   * The area of a clicked or hovered feature: the item with its tiles' id (else its key), so a
+   * Newtownards ward opens its own results, never a same-named Belfast one's; null if it has none.
+   * @param {ElectionFeature | null | undefined} feature
+   * @returns {NiLocalItem | null}
+   */
+  itemForFeature(feature) {
+    return itemForFeature(this.levelInfo(), this.items(), feature?.properties, feature?.featureName ?? feature?.name);
+  }
+
+  /**
+   * The address key of a feature with no area in the year (its key properties, or its label).
+   * @param {ElectionFeature | null | undefined} feature
+   */
   featureKey(feature) {
     const info = this.levelInfo();
     const props = feature?.properties || {};
@@ -925,7 +917,7 @@ export class NiLocalGroupedView {
   showFeature(feature) {
     if (!this.active || !this.isOwnFeature(feature)) return false;
     const key = this.featureKey(feature);
-    const item = this.itemByKey(key) || { k: key, l: feature?.properties?.[/** @type {string} */ (this.levelInfo()?.labelProperty)] || key, n: 0 };
+    const item = this.itemForFeature(feature) || { k: key, l: feature?.properties?.[/** @type {string} */ (this.levelInfo()?.labelProperty)] || key, n: 0 };
     this.renderArea(item);
     return true;
   }
@@ -933,7 +925,7 @@ export class NiLocalGroupedView {
   /** @param {ElectionFeature} feature */
   enrichFeature(feature) {
     if (!this.active || !this.isOwnFeature(feature)) return feature;
-    const item = this.itemByKey(this.featureKey(feature));
+    const item = this.itemForFeature(feature);
     if (!item) return feature;
     const seats = Object.entries(item.seats || {}).sort((a, b) => b[1] - a[1]).map(([party, n]) => `${party} ${n}`).join(', ');
     const lead = leadingParty(item.votes);
