@@ -1854,3 +1854,97 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['pho
     await expect(admin.locator('.cn-row__credit')).toContainText("Moore; derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore");
   });
 }
+
+/* ------------------------------------------------------------------ Phelim Birch, 29 Nov 2026 */
+
+// A map named by its dataset's long title pushed the opened row's next button onto a line of its
+// own, and the map's tools onto another. The menu now shrinks and ends in an ellipsis, its title
+// gives the whole name, and the buttons keep their places, at every pane width and in both themes.
+const POLLING = 'elections-and-voting-polling-districts';
+const LONG_NAME = 'Polling Districts of the County Borough of Galway City Council OpenData Dataset Export 2019 (Version 3, Generalised 20 m)';
+/** The opened row's "Details for" header, measured: its lines, and anything past its edges or the page's. */
+const pickerFit = (r) => r.locator('.cn-picker').evaluate((el) => {
+  const box = (/** @type {Element} */ e) => e.getBoundingClientRect();
+  const mid = (/** @type {Element} */ e) => Math.round(box(e).top + box(e).height / 2);
+  const own = box(el);
+  const select = /** @type {HTMLSelectElement} */ (el.querySelector('select'));
+  const nav = [el.querySelector('[data-cn-step="prev"]'), select, el.querySelector('[data-cn-step="next"]')].map((e) => /** @type {Element} */ (e));
+  const acts = [...el.querySelectorAll('.cn-picker__acts > *')];
+  const all = [el.querySelector('.cn-picker__for'), ...nav, ...acts].map((e) => /** @type {Element} */ (e));
+  return {
+    navMids: nav.map(mid),
+    navInOrder: box(nav[0]).right <= box(select).left + 0.5 && box(select).right <= box(nav[2]).left + 0.5,
+    actsMids: acts.map(mid),
+    // Centres within a few pixels of each other share a line.
+    lines: all.map(mid).sort((a, b) => a - b).filter((m, i, a) => i === 0 || m - a[i - 1] > 6).length,
+    outside: all.filter((e) => box(e).left < own.left - 0.5 || box(e).right > own.right + 0.5).length,
+    overflow: el.scrollWidth - el.clientWidth,
+    pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    ellipsis: getComputedStyle(select).textOverflow,
+    narrower: box(select).width < own.width,
+  };
+});
+
+for (const [name, viewport] of [['desktop', { width: 1600, height: 900 }], ['phone', { width: 375, height: 812 }]]) {
+  test(`N72 a very long name in "Details for" ends in an ellipsis, its buttons beside it and nothing past the edge (${name})`, async ({ page }) => {
+    test.setTimeout(240000);
+    const target = catalogue.series.find((s) => s.id === POLLING).members[1].id;
+    // The catalogue as served, with one map given a very long name.
+    await page.route('**/_api/catalogue?view=pane-core*', async (route) => {
+      const response = await route.fetch();
+      const body = await response.json();
+      const rename = (o) => {
+        if (!o || typeof o !== 'object') return;
+        if (o.id === target && typeof o.label === 'string') o.label = LONG_NAME;
+        for (const v of Object.values(o)) rename(v);
+      };
+      rename(body);
+      await route.fulfill({ response, json: body });
+    });
+    await page.setViewportSize(viewport);
+    await page.addInitScript((ids) => {
+      const KEY = 'civgraph.catalogueNext.v2';
+      if (!sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, JSON.stringify({ opened: ids }));
+    }, SHELF_IDS);
+    // Desktop: a narrow, a middling and a wide pane (split.js keeps a share of the page); a phone: its one pane.
+    const widths = name === 'phone' ? [null] : [340, 480, 760];
+    for (const theme of ['light', 'dark']) {
+      for (const width of widths) {
+        await page.goto('/maps/');
+        await page.evaluate(([pct, t]) => {
+          if (pct) localStorage.setItem('civgraph.catalogueNext.split.v1', JSON.stringify({ manual: pct }));
+          localStorage.setItem('theme', t);
+        }, [width ? (width / viewport.width) * 100 : 0, theme]);
+        await page.reload();
+        if (name === 'phone') {
+          // The phone remembers that the catalogue was open after the first pass.
+          await expect(page.getByRole('button', { name: /^(Open the catalogue|Show map)$/ })).toBeVisible({ timeout: 45000 });
+          const openIt = page.getByRole('button', { name: 'Open the catalogue' });
+          if (await openIt.isVisible()) await openIt.click();
+        }
+        await expect(pane(page).locator('[data-cn-results]')).toBeVisible({ timeout: 45000 });
+        const r = row(page, POLLING);
+        await r.scrollIntoViewIfNeeded();
+        if ((await r.locator('[data-cn-expand]').getAttribute('aria-expanded')) !== 'true') await r.locator('[data-cn-expand]').click();
+        await picker(r).selectOption({ label: LONG_NAME });
+        await expect(picker(r)).toHaveAttribute('title', LONG_NAME);
+        // A screen reader reads the chosen option, whole.
+        expect(await chosenLabel(r)).toBe(LONG_NAME);
+        const fit = await pickerFit(r);
+        const label = `${theme} ${width ? `${width}px pane` : 'phone'}`;
+        // Previous, the menu and next on one line, in that order.
+        expect(Math.max(...fit.navMids) - Math.min(...fit.navMids), label).toBeLessThanOrEqual(3);
+        expect(fit.navInOrder, label).toBe(true);
+        // The tools on one line; "Details for", the menu and the tools on at most two lines.
+        expect(Math.max(...fit.actsMids) - Math.min(...fit.actsMids), label).toBeLessThanOrEqual(3);
+        expect(fit.lines, label).toBeLessThanOrEqual(2);
+        // Nothing past the header's edge or the page's, and the name shrinks with an ellipsis.
+        expect(fit.outside, label).toBe(0);
+        expect(fit.overflow, label).toBeLessThanOrEqual(0);
+        expect(fit.pageOverflow, label).toBeLessThanOrEqual(0);
+        expect(fit.ellipsis, label).toBe('ellipsis');
+        expect(fit.narrower, label).toBe(true);
+      }
+    }
+  });
+}

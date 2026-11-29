@@ -520,8 +520,11 @@ function pickerHtml(c, s, sel) {
   };
   const options = list.map((m) => `<option value="${esc(m.id)}"${m.id === chosen ? ' selected' : ''}>${esc(m.label)}</option>`).join('');
   const tools = c.rec(chosen).status === 'placeholder' ? '<span class="cn-badge cn-badge--todo">To be added</span>' : mapToolsHtml(c, chosen, label, { small: true });
+  // A long name shrinks to the space beside its buttons and ends in an ellipsis (styles.js); its
+  // title gives it whole, and a screen reader reads the chosen option whole (Phelim Birch, 29 Nov 2026).
   return `<div class="cn-picker">
-      <span class="cn-picker__label"><label class="cn-label" for="cn-pick-${esc(s.id)}">Details for</label>${step(prev, 'prev')}<select class="cn-picker__select" id="cn-pick-${esc(s.id)}" data-cn-pick-edition="${esc(s.id)}">${options}</select>${step(next, 'next')}</span>
+      <label class="cn-label cn-picker__for" for="cn-pick-${esc(s.id)}">Details for</label>
+      <span class="cn-picker__nav">${step(prev, 'prev')}<select class="cn-picker__select" id="cn-pick-${esc(s.id)}" data-cn-pick-edition="${esc(s.id)}" title="${esc(current.label)}">${options}</select>${step(next, 'next')}</span>
       <span class="cn-picker__acts">${tools}<button type="button" class="cn-iconbtn cn-iconbtn--sm cn-picker__more" data-cn-select="${esc(s.id)}|${esc(chosen)}" aria-expanded="${open}" aria-label="${esc(current.label)}: facts, versions and parts" title="Facts, versions and parts">${icon('chevron-down')}</button></span>
     </div>
     ${open ? `<div class="cn-ed">${editionHtml(c, s, sel)}</div>` : ''}`;
