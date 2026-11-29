@@ -125,14 +125,14 @@ export const LEGISLATURES = Object.freeze([
   {
     id: 'commons', name: 'House of Commons', theName: 'the House of Commons', short: 'Commons', jurisdiction: 'United Kingdom', years: '1801–2026', scope: 'Members for Irish seats to 1922 and Northern Ireland seats since',
     lede: 'The House of Commons at Westminster, for the members it held for Irish seats from the Union of 1801 and for Northern Ireland seats since 1922.',
-    words: 'commons', votes: 'commons', speeches: null, personsBody: 'House of Commons of the United Kingdom', electionsBody: 'house-of-commons-of-the-united-kingdom',
+    words: 'commons', votes: 'commons', speeches: 'commons', personsBody: 'House of Commons of the United Kingdom', electionsBody: 'house-of-commons-of-the-united-kingdom',
     textLicence: 'opl',
     holdings: [
+      { what: 'Hansard speeches, searchable', span: '1803–2026', rights: 'opl', href: '/lawmakers/commons/speeches', note: '216,217 speeches by members for Irish and Northern Ireland seats on 17,496 sitting days, searchable by word, speaker, party and year.' },
       { what: 'Word and phrase counts', span: '1803–2026', rights: 'opl', note: '46.2 million words spoken by Irish and Northern Ireland members. Before 1919 a lower bound: 167 Hansard volumes are missing and only speeches clearly by an Irish member are counted.', href: '/apps/words/?b=commons' },
       { what: 'Divisions (votes)', span: '1811–2026', rights: 'opl', note: '30,181 divisions, with the votes of the members for Irish and Northern Ireland seats.' },
       { what: 'Members', span: '1801–2026', rights: 'opl', note: 'Members for Irish and Northern Ireland seats in Civgraph’s register of people.' },
     ],
-    gaps: ['Speech search over Hansard (Open Parliament Licence) follows the Dáil.'],
   },
   {
     id: 'lords', name: 'House of Lords', theName: 'the House of Lords', short: 'Lords', jurisdiction: 'United Kingdom', years: '1999–2026', scope: '36 peers linked to Northern Ireland',

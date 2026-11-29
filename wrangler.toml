@@ -92,6 +92,11 @@ binding = "SPEECHES_SEANAD_DB"
 database_name = "civgraph-speeches-seanad"
 database_id = "fa77747b-fab4-46f0-ad2a-862aa2186d5b"
 
+[[d1_databases]]
+binding = "SPEECHES_COMMONS_DB"
+database_name = "civgraph-speeches-commons"
+database_id = "ced6fd24-b827-4422-81b1-21691ea152d5"
+
 # CATALOGUE_DB (civgraph-catalogue, d7ed9845-ba30-4925-956c-d6bde885cb30) was unbound in data
 # design phase 3: its two tables moved into civgraph-records (maps, catalogue_parts). The database
 # itself is kept, as last loaded, for the rollback window (PHASE3.md section 6).
