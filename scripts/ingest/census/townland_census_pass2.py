@@ -548,12 +548,17 @@ def yearish_row(r):
     return sum(1 for v in r['greedy'].values() if RE_YEARISH.match(v or '')) >= 2
 
 
-def wrapped(r, nx):
+def wrapped(r, nx, flush=None):
     """A name wrapped over two lines: its second line, beside the figures, is set in from the first
     ('Dristernan and' / 'Dredolt', 'Favor Royal' / 'Demesne', 'Mountjoy Forest,' / 'East Division':
     Tyrone 1891; King's and Antrim 1891 likewise), where a heading stands centred over names set
-    flush. r is a text row with no figures, nx the figures row just below it; never a total."""
+    flush. r is a text row with no figures, nx the figures row just below it; never a total.
+    flush: where the page's names start (the median of its figure rows' labels); the first line
+    must start there too (an 1851 parish heading stands at the margin, its names set in under it:
+    Waterford 1851 p.22 'Faithlegg P.' over 'Cheekpoint')."""
     x0, x1 = r.get('label_x', -1), nx.get('label_x', -1)
+    if flush is not None and x0 is not None and x0 >= 0 and abs(x0 - flush) > 0.5 * r['unit']:
+        return False
     letters = [ch for ch in r['label'] or '' if ch.isalpha()]
     if sum(ch.isupper() for ch in letters) > 0.6 * max(1, len(letters)):
         return False      # a heading in capitals ('CLONMANY D.' over its 'TOTAL': Donegal 1901 p.48)
@@ -583,6 +588,12 @@ def join_labels(rows):
             continue
         merged.append(r)
     rows = merged
+    import statistics
+    xs = defaultdict(list)
+    for r in rows:
+        if r['nfig'] > 0 and (r.get('label_x') or -1) >= 0:
+            xs[(r['page'], r['block'])].append(r['label_x'])
+    flush = {k: statistics.median(v) for k, v in xs.items() if len(v) >= 5}
     out = []
     i = 0
     while i < len(rows):
@@ -615,7 +626,7 @@ def join_labels(rows):
                 and re.search(r'[A-Za-z]{3}', r['label'])
                 and not P.RE_BARONY.search(r['label']) and not re.search(r'D\.\s*E\.\s*D|Union\b|\bB\s*\.\s*;|\bD\s*\.\s*$|:\s*$', r['label']) and not RE_PARISH_MARK.search(r['label'])
                 and not re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', r['label'])
-                and (bare or cont or ends or qual or wrapped(r, nx) or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
+                and (bare or cont or ends or qual or wrapped(r, nx, flush.get((r['page'], r['block']))) or re.match(r'\W*Towns?\b(?!\s*land)', nl))):   # 'Newtown Crommelin' / 'Town'
             nx['label'] = (r['label'].rstrip('-') + ('' if r['label'].rstrip().endswith('-') else ' ') + nx['label']).strip()
             nx['label_raw'] = r['label_raw'] + ' ' + nx['label_raw']
             nx['joined'] = True

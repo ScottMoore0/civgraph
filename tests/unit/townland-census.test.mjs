@@ -526,9 +526,10 @@ flush = {'label': 'Aghnahoo', 'label_x': 352, 'unit': u}
 heading = {'label': 'Killeen Parish', 'label_x': 520, 'unit': u}
 total = {'label': 'Total', 'label_x': 400, 'unit': u}
 caps = {'label': 'CLONMANY D', 'label_x': 353, 'unit': u}
-print(json.dumps([wrapped(text, second), wrapped(text, flush), wrapped(heading, flush), wrapped(text, total), wrapped(caps, second)]))`);
+margin = {'label': 'Faithlegg Pe', 'label_x': 320, 'unit': u}
+print(json.dumps([wrapped(text, second), wrapped(text, flush), wrapped(heading, flush), wrapped(text, total), wrapped(caps, second), wrapped(text, second, 352), wrapped(margin, second, 352)]))`);
   if (!out) return;
-  assert.deepEqual(out, [true, false, false, false, false]);
+  assert.deepEqual(out, [true, false, false, false, false, true, false]);
 });
 
 test('pass 2 review 29 Nov: a registrar\'s district total whose small-capital TOTAL was misread is no townland', (t) => {
