@@ -3,16 +3,18 @@
  * votes carried onto new boundaries by the weights of scripts/build/elections-app/notional_weights.py
  * (site/apps/elections/notional/<old>__<new>.json), with a projection from shares the reader
  * types (lib/project.js, the projections hook). Every figure here is an ESTIMATE and says so.
- * For an STV election no seats are estimated (owner, 28 Nov 2026, O2: lib/limits.js
- * seatEstimatesShown): the notional votes and shares are shown, the map is coloured by the largest
- * notional share, and a note stands where the seats would be.
+ * For an STV election the seats are estimated by the transfer model (lib/project.js stvModel)
+ * where its body's back-test beats quotas of first preferences, each new constituency counted with
+ * notional candidates (lib/project.js notionalCandidates); else no seats are estimated (owner,
+ * 28 Nov 2026, O2: lib/limits.js seatEstimatesShown): the notional votes and shares are shown, the
+ * map is coloured by the largest notional share, and a note stands where the seats would be.
  */
 import { electionDetail, electionIndex, must } from '../lib/api.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtInt, fmtPct, isStv } from '../lib/format.js';
 import { idLike, partyChip, partyColour, partyParam } from '../lib/party.js';
 import { areaMap, idle, layerRecord } from '../lib/maplibre.js';
-import { allocate, deltasFromTargets, nationalShares, project } from '../lib/project.js';
+import { allocate, deltasFromTargets, nationalShares, notionalCandidates, project, stvModel, stvSeats } from '../lib/project.js';
 import { NOTIONAL_METHOD } from '../state-machines.js';
 import { limitHtml, seatEstimatesShown, seatsHiddenLimit } from '../lib/limits.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
@@ -70,18 +72,22 @@ export async function render(root, route, ctx) {
   const colours = new Map((detail.partySummary || []).map((p) => [p.party, partyColour(p.colour)]));
   const { queryBodies } = await import('../lib/duck.js');
   const k = el.key.replace(/'/g, "''");
+  // One row per candidacy: the transfer model counts candidates (notionalCandidates).
   const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
     // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
-    `SELECT area, party_name AS party, min(party_slug) AS party_id, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
+    `SELECT area, party_name AS party, party_slug AS party_id, COALESCE(votes, 0) AS votes, seats FROM rows WHERE election_key = '${k}' ORDER BY contest_seq`,
   ));
+  const table = isStv(el.votingSystem) ? await (await import('../lib/tables.js')).transfersTable().catch(() => null) : null;
   if (ctx.stale()) return 'Notional results';
+  const model = isStv(el.votingSystem) ? stvModel(table, el) : null;
   const seatsPerArea = Math.max(1, Math.round(rows.reduce((s, r) => s + (Number(r.seats) || 0), 0) / Math.max(1, new Set(rows.map((r) => r.area)).size)));
   const { areas, unmatched } = notionalVotes(rows, W.weights[method]);
-  const contests = [...areas].map(([area, votes]) => ({ area, seats: seatsPerArea, votes }));
+  const candidatesOf = model ? notionalCandidates(rows, W.weights[method], fold) : new Map();
+  const contests = [...areas].map(([area, votes]) => ({ area, seats: seatsPerArea, votes, ...(model ? { candidates: candidatesOf.get(area) || [] } : {}) }));
   const base = nationalShares(contests);
   const stv = isStv(el.votingSystem);
-  const seatsShown = seatEstimatesShown(el.votingSystem);
-  const seatsHidden = seatsHiddenLimit(el.votingSystem);
+  const seatsShown = seatEstimatesShown(el.votingSystem, !!model);
+  const seatsHidden = seatsHiddenLimit(el.votingSystem, !!model, !!table);
   const parties = [...base].sort((a, b) => b[1] - a[1]).filter(([, s]) => s >= 0.5).map(([p]) => p);
   /** @type {Map<string, number>} */
   const targets = new Map();
@@ -95,7 +101,8 @@ export async function render(root, route, ctx) {
     const all = [...c.votes.values()].reduce((s, v) => s + v, 0);
     const shares = new Map([...c.votes].map(([p, v]) => [p, all ? (100 * v) / all : 0]));
     const top = [...shares].sort((x, y) => y[1] - x[1])[0]?.[0] ?? null;
-    return { area: c.area, all, shares, top, seats: seatsShown ? allocate(shares, c.seats) : new Map() };
+    const seats = !seatsShown ? new Map() : (model && c.candidates?.length ? stvSeats(/** @type {typeof c & { candidates: NonNullable<typeof c.candidates> }} */ (c), shares, model) : allocate(shares, c.seats));
+    return { area: c.area, all, shares, top, seats };
   }).sort((a, b) => a.area.localeCompare(b.area));
   /** @type {Map<string, number>} */
   const notionalSeats = new Map();
@@ -104,7 +111,7 @@ export async function render(root, route, ctx) {
   root.innerHTML = `
     <header class="el-head"><h1>Notional results</h1>
       <p class="el-lead">The <a href="${appUrl.election(el.key)}">${esc(el.displayTitle)}</a> as if it had been fought on the ${esc(W.new.label)}.</p></header>
-    <p class="cg-notice cg-notice--warning el-estimate"><strong>Estimates.</strong> Each old constituency's votes are shared out to the new ones ${method === 'population' ? 'by where its 2021 residents live' : 'by land area'}, so every figure on this page is an estimate${stv && seatsShown ? ', and multi-member seats are allocated by quotas of first preferences without transfers' : ''}. Not an official notional result. ${methodLink('notional')}</p>
+    <p class="cg-notice cg-notice--warning el-estimate"><strong>Estimates.</strong> Each old constituency's votes are shared out to the new ones ${method === 'population' ? 'by where its 2021 residents live' : 'by land area'}, so every figure on this page is an estimate${stv && seatsShown ? ", and each new constituency's seats come from counting it again with each party's transfers as they went in the counts on record" : ''}. Not an official notional result. ${methodLink('notional')}</p>
     <form class="el-controls" id="nt-form" onsubmit="return false">
       <label>Base election <select id="nt-e">${index.map((e) => `<option value="${esc(electionSlug(e.key))}"${e.key === el.key ? ' selected' : ''}>${esc(e.displayTitle)}</option>`).join('')}</select></label>
       <label>Method <select id="nt-method"><option value="population"${method === 'population' ? ' selected' : ''}>Population-weighted (2021 residents)</option><option value="areal"${method === 'areal' ? ' selected' : ''}>Area-weighted</option></select></label>
@@ -144,7 +151,7 @@ export async function render(root, route, ctx) {
 
   const drawProjection = () => {
     if (!seatsShown) return;
-    const resP = project(contests, deltasFromTargets(base, targets));
+    const resP = project(contests, deltasFromTargets(base, targets), model);
     for (const p of parties) {
       const cell = root.querySelector(`[data-proj="${CSS.escape(keyOf(p))}"]`);
       if (cell) cell.textContent = targets.size ? `${resP.seats.get(p) || 0} (${fmtDelta((resP.seats.get(p) || 0) - (notionalSeats.get(p) || 0))})` : '';

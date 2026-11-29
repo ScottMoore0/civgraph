@@ -102,12 +102,14 @@ export const METHODS = Object.freeze([
   },
   {
     id: 'seat-estimates',
-    title: 'Seat estimates from first preferences',
+    title: 'Seat estimates',
     link: 'How seats are estimated',
     paragraphs: [
-      'The swingometer and the notional results estimate seats from vote shares alone. A contest with one seat goes to the party with the largest share. In a contest with several seats, each party gets a seat for every whole quota of 100 ÷ (seats + 1) per cent in its share, and any seats left go to the largest remainders.',
-      "A party's candidates are pooled, so the estimate is of the party's seats, not of who would win them. Under the single transferable vote the real count transfers votes, which often decides the last seats. Transfers are not modelled, so these estimates can differ from the seats actually won. The notional results show the estimates as they are; the swingometer applies only their change to the seats actually won (below).",
-      'Seat estimates are not shown for elections counted by the single transferable vote (the Dáil, the Assembly, councils since 1973 and others) until a model that transfers votes is built and tested against the seats actually won: quotas of first preferences alone gave, for example, four seats to a party that won one. Their swingometer and notional pages show the votes and shares only. First past the post elections keep their estimates.',
+      "The swingometer and the notional results estimate seats from vote shares. Under first past the post a contest's seat goes to the party with the largest share.",
+      "Under the single transferable vote each contest is counted again, candidate by candidate. The quota is the valid votes ÷ (seats + 1), plus one, fractions dropped. A candidate at or over it is elected and their surplus passed on, the largest first; with no surplus left, the lowest candidate is excluded and all their votes passed on; when the candidates still in the count are no more than the seats left, they are elected. When a swing moves a party's vote, each of its candidates keeps their part of it.",
+      "A transfer is shared among the parties with candidates still in the count, the donor's own party among them, and the votes not transferred, by weights worked out from the counts on record: for each party, how its surpluses and exclusions went to each other party, to its own candidates and to no one. Each election's weights come from its own counts, drawn towards those of all the body's counts where its own are few; an election with no counts on record uses the body's. Within a party a transfer goes to its candidates in proportion to their votes.",
+      "The model is tested by counting again every contest on record whose candidates all have first preferences, using weights from the body's other elections only, and comparing the seats it gives with the seats won. It is used only for a body where it gives fewer seats to the wrong party, over at least ten contests, than quotas of first preferences do (a seat for each whole quota of 100 ÷ (seats + 1) per cent of the vote, the rest to the largest remainders). The table below gives the test's results.",
+      'These are estimates, not forecasts. The notional results show them as they are; the swingometer applies only their change to the seats actually won (below).',
     ],
   },
   {
@@ -180,10 +182,39 @@ export function methodNote(id, sentences = [], cls = 'el-muted el-method') {
   return `<p class="${cls}" data-method="${esc(id)}">${sentences.map((s) => `<span>${esc(s)}</span> `).join('')}${methodLink(id)}</p>`;
 }
 
+/** The words of the transfer model's test table on the methods page. */
+export const SEAT_TEST_TEXT = Object.freeze({
+  caption: 'The transfer model tested against the seats won, by body',
+  body: 'Body',
+  contests: 'Contests',
+  seats: 'Seats',
+  model: 'Seats to the wrong party: transfer model',
+  quotas: 'Seats to the wrong party: quotas of first preferences',
+  used: 'Used',
+  yes: 'yes',
+  no: 'no',
+  none: "The test results are not available here: they are built with the pivot tables' data.",
+});
+
+/**
+ * The rows of the transfer model's test table (the extracts' transfer table `bodies`): each body
+ * tested, with the seats each estimate gave to the wrong party, the most seats first.
+ * @param {{ bodies?: Record<string, { backtest: { contests: number, seats: number, model: number, firstPreferences: number }, shown: boolean }> } | null} table
+ * @param {(slug: string) => string} nameOf
+ * @returns {Array<{ slug: string, name: string, contests: number, seats: number, model: number, quotas: number, used: boolean }>}
+ */
+export function seatTestRows(table, nameOf) {
+  return Object.entries(table?.bodies || {})
+    .filter(([, b]) => b.backtest.contests > 0)
+    .map(([slug, b]) => ({ slug, name: nameOf(slug), contests: b.backtest.contests, seats: b.backtest.seats, model: b.backtest.model, quotas: b.backtest.firstPreferences, used: !!b.shown }))
+    .sort((a, b) => b.seats - a.seats || a.name.localeCompare(b.name));
+}
+
 /** Every fixed sentence of this module, for the key test. */
 export const METHOD_STRINGS = Object.freeze([
   ...METHODS.flatMap((m) => [m.title, m.link, ...m.paragraphs]),
   ...Object.values(METHOD_NOTE),
+  ...Object.values(SEAT_TEST_TEXT),
 ]);
 
 /** The pivot measures whose figures are worked out, and their methods. */

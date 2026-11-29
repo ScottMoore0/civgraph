@@ -91,7 +91,8 @@ export function contestCountWordOf(rule, bodySlug, contestName) {
  * The word a body's count sheets use for one round of an STV count (countWords): a contest's own
  * word where countWords.contests names it, else 'count' for a body listed under count, else the
  * default ('stage' when the registry has no countWords).
- * @param {Pick<ElectionTypesRegistry, 'countWords'>} registry
+ * @param {{ countWords?: { default: string, count: readonly string[], contests?: { bodies: readonly string[], count?: readonly string[], stage?: readonly string[] } } }} registry
+ *   the registry, or its browser slice
  * @param {unknown} bodySlug  an election bundle's bodySlug
  * @param {unknown} [contestName]  the contest's name (its constituency)
  * @returns {CountWord}
@@ -101,7 +102,7 @@ export function countWordOf(registry, bodySlug, contestName) {
   if (!words) return 'stage';
   const own = contestCountWordOf(words.contests, bodySlug, contestName);
   if (own) return own;
-  return words.count.includes(String(bodySlug ?? '')) ? 'count' : words.default;
+  return words.count.includes(String(bodySlug ?? '')) || words.default === 'count' ? 'count' : 'stage';
 }
 
 /**

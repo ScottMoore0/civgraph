@@ -2,15 +2,17 @@
  * Swingometer (/elections/swing/?e=<election>&d.<party>=<points>): uniform swing from a base
  * election's first preferences, with the seats it would give (lib/project.js). Reads the pivot
  * extracts. Every projected figure is an estimate and says so; no polling data is used.
- * For an STV election the seats are not estimated (owner, 28 Nov 2026, O2: lib/limits.js
- * seatEstimatesShown): the shares move, and a note stands where the seats would be.
+ * For an STV election the seats are estimated by the transfer model (lib/project.js stvModel, the
+ * extracts' transfer table) where its body's back-test beats quotas of first preferences; else they
+ * are not estimated (owner, 28 Nov 2026, O2: lib/limits.js seatEstimatesShown): the shares move,
+ * and a note stands where the seats would be.
  */
 import { electionDetail, electionIndex, must } from '../lib/api.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtPct, isStv } from '../lib/format.js';
 import { limitHtml, seatEstimatesShown, seatsHiddenLimit, swingLimit } from '../lib/limits.js';
 import { idLike, partyChip, partyColour, partyParam } from '../lib/party.js';
-import { SWING_WORDS, baseContests, nationalShares, projectFromResult } from '../lib/project.js';
+import { SWING_WORDS, baseContests, nationalShares, projectFromResult, stvModel } from '../lib/project.js';
 import { SWING_EDITS, SWING_LIMIT, clampSwing } from '../state-machines.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { pickerBodies, toolBodySlugs } from '../lib/body-list.js';
@@ -29,11 +31,15 @@ export async function render(root, route, ctx) {
   const detail = await electionDetail(el.key);
   const { queryBodies, extractsIndex } = await import('../lib/duck.js');
   const k = el.key.replace(/'/g, "''");
-  const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
+  // One row per candidacy: the transfer model counts candidates (baseContests sums them by party).
+  const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, candidate: string, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
     // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
-    `SELECT area, party_name AS party, min(party_slug) AS party_id, SUM(COALESCE(votes, 0)) AS votes, SUM(seats) AS seats FROM rows WHERE election_key = '${k}' GROUP BY area, party_name`,
+    `SELECT area, party_name AS party, party_slug AS party_id, candidate, COALESCE(votes, 0) AS votes, seats FROM rows WHERE election_key = '${k}' ORDER BY contest_seq`,
   ));
+  const stv = isStv(el.votingSystem);
+  const table = stv ? await (await import('../lib/tables.js')).transfersTable().catch(() => null) : null;
   if (ctx.stale()) return 'Swingometer';
+  const model = stv ? stvModel(table, el) : null;
   const contests = baseContests(rows);
   const base = nationalShares(contests);
   const colours = new Map((detail.partySummary || []).map((p) => [p.party, partyColour(p.colour)]));
@@ -50,13 +56,12 @@ export async function render(root, route, ctx) {
   /** EL-10: the base election, or edited. */
   const edits = SWING_EDITS.start(deltas.size ? 'edited' : 'base');
   // The seats actually won: the projection starts from the real result (lib/project.js projectFromResult).
-  const baseSeats = projectFromResult(contests, new Map()).seats;
-  const stv = isStv(el.votingSystem);
+  const baseSeats = projectFromResult(contests, new Map(), model).seats;
   // EL2: the seat estimate's own caveat, beside it, for a system whose count transfers votes
   // (the election-types registry's `transfers`; lib/limits.js).
-  const transfers = swingLimit(el.votingSystem);
-  const seatsShown = seatEstimatesShown(el.votingSystem);
-  const seatsHidden = seatsHiddenLimit(el.votingSystem);
+  const transfers = swingLimit(el.votingSystem, !!model);
+  const seatsShown = seatEstimatesShown(el.votingSystem, !!model);
+  const seatsHidden = seatsHiddenLimit(el.votingSystem, !!model, !!table);
   // Only the bodies a swing means something for (review D1: lib/body-list.js toolBodySlugs).
   const bodies = pickerBodies(index, toolBodySlugs('swing', (await extractsIndex())?.bodies), el.bodySlug);
 
@@ -90,7 +95,7 @@ export async function render(root, route, ctx) {
   const draw = () => {
     drawShares();
     if (!seatsShown) return;
-    const res = projectFromResult(contests, deltas);
+    const res = projectFromResult(contests, deltas, model);
     const total = [...res.seats.values()].reduce((s, n) => s + n, 0);
     const order = [...new Set([...parties, ...res.seats.keys()])].filter((p) => (res.seats.get(p) || 0) + (baseSeats.get(p) || 0) > 0);
     const chartParties = order.map((p) => ({ party: p, seats: res.seats.get(p) || 0, colour: colours.get(p) })).filter((p) => p.seats > 0).sort((a, b) => b.seats - a.seats);

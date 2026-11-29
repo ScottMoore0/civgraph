@@ -41,6 +41,8 @@ export const NOTE = Object.freeze({
   losersMarker: 'losing candidates not on file',
   transfers: 'Seats are shared out by quotas of first preferences: the transfers that decide many seats under this system are left out.',
   seatsHidden: 'Seat estimates are not shown for STV elections until transfers are modelled.',
+  seatsHiddenUntested: "Seat estimates are not shown for this election: the transfer model is used only for bodies where, run again on the counts on record, it gives fewer seats to the wrong party than quotas of first preferences do.",
+  transfersModelled: "Seats are estimated by counting each contest again, with each party's transfers shared out as that party's transfers went in the counts on record: an estimate, not a forecast.",
   genderNeverInferred: 'The rest are shown as not recorded: gender is never inferred from a name.',
   genderBreakdownHidden: 'A table by gender is shown only where nearly every candidacy in the selection has a recorded gender.',
   incumbencyDerived: 'Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since.',
@@ -128,20 +130,31 @@ export function summaryLosersMissing(row) {
   return summaryPollStatus(row) === 'polled' && candidates > 0 && seats > 0 && candidates <= seats;
 }
 
-/** The swingometer's caveat beside its seat estimate, for a system that transfers votes. @param {unknown} system @returns {Limit | null} */
-export const swingLimit = (system) => (countsTransfers(system) ? { id: 'transfers', sentences: [NOTE.transfers] } : null);
+/**
+ * The swingometer's caveat beside its seat estimate, for a system that transfers votes: how the
+ * transfer model estimates them, or, without the model, that transfers are left out.
+ * @param {unknown} system @param {boolean} [modelled]  the transfer model gives the seats (lib/project.js stvModel)
+ * @returns {Limit | null}
+ */
+export const swingLimit = (system, modelled = false) => (countsTransfers(system) ? { id: 'transfers', sentences: [modelled ? NOTE.transfersModelled : NOTE.transfers] } : null);
 
 /**
  * Whether the swingometer and the notional results show seat estimates for an election counted by
- * `system` (owner, 28 Nov 2026, O2): not for a system whose count transfers votes (STV, the
- * election-types registry's `transfers`), whose seats first preferences alone cannot estimate,
- * until a transfer-aware model exists. First past the post keeps its estimates.
- * @param {unknown} system
+ * `system`: always for a system with no transfers (first past the post); for STV (the
+ * election-types registry's `transfers`) only with the transfer model (owner, 28 Nov 2026, O2:
+ * quotas of first preferences alone are not shown; plan step 1.1: the model, where its body's
+ * back-test beats them).
+ * @param {unknown} system @param {boolean} [modelled]  lib/project.js stvModel gave a model
  */
-export const seatEstimatesShown = (system) => !countsTransfers(system);
+export const seatEstimatesShown = (system, modelled = false) => !countsTransfers(system) || modelled;
 
-/** The note that takes the place of the seat estimates (seatEstimatesShown false), or null. @param {unknown} system @returns {Limit | null} */
-export const seatsHiddenLimit = (system) => (seatEstimatesShown(system) ? null : { id: 'seats-hidden', sentences: [NOTE.seatsHidden] });
+/**
+ * The note that takes the place of the seat estimates (seatEstimatesShown false), or null:
+ * `untested` when the transfer table is there but the body's back-test does not support the model.
+ * @param {unknown} system @param {boolean} [modelled] @param {boolean} [untested]
+ * @returns {Limit | null}
+ */
+export const seatsHiddenLimit = (system, modelled = false, untested = false) => (seatEstimatesShown(system, modelled) ? null : { id: 'seats-hidden', sentences: [untested ? NOTE.seatsHiddenUntested : NOTE.seatsHidden] });
 
 /**
  * The SQL of the counts behind the pivot table's notes, over the same rows and filters as the

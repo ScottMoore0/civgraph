@@ -174,9 +174,11 @@ test('the upload sends the tables as immutable files named by content', { skip: 
   const manifest = JSON.parse(readFileSync(path.join(ROOT, 'site/apps/elections/extracts/manifest.json'), 'utf8'));
   if (!manifest.files.some((/** @type {any} */ f) => f.table)) return; // extracts built before the tables
   const { plan, CACHE } = await import('../../scripts/publish/elections-app-r2-upload.mjs');
-  const tables = plan().filter((o) => /\/(byelections|control)-[0-9a-f]{12}\.json$/.test(o.key));
-  assert.equal(tables.length, 2);
-  assert.ok(tables.every((o) => o.cacheControl === CACHE.immutable && o.contentType.startsWith('application/json')));
   const index = JSON.parse(readFileSync(path.join(ROOT, 'site/apps/elections/extracts/index.json'), 'utf8'));
-  assert.deepEqual(Object.keys(index.tables).sort(), ['byelections', 'control']);
+  const names = Object.keys(index.tables).sort();
+  const tables = plan().filter((o) => new RegExp(`/(${names.join('|')})-[0-9a-f]{12}\.json$`).test(o.key));
+  assert.equal(tables.length, names.length);
+  assert.ok(tables.every((o) => o.cacheControl === CACHE.immutable && o.contentType.startsWith('application/json')));
+  // The STV transfer table (plan 1.1) joins them in extracts built since 29 Nov 2026.
+  assert.ok(['byelections,control', 'byelections,control,transfers'].includes(names.join(',')), names.join(','));
 });

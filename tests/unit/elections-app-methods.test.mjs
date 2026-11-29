@@ -38,7 +38,12 @@ test('the words agree with the code that makes the figures', () => {
   assert.match(readFileSync(new URL('../../site/apps/elections/views/swing.js', import.meta.url), 'utf8'), /filter\(\(\[, s\]\) => s >= 0\.5\)/);
   assert.ok(sw.includes('at least 0.5%'));
   // Seat estimates: a quota of 100 / (seats + 1) per cent, then the largest remainders.
-  assert.ok(method('seat-estimates').paragraphs[0].includes('100 ÷ (seats + 1) per cent'));
+  assert.ok(method('seat-estimates').paragraphs.some((p) => p.includes('100 ÷ (seats + 1) per cent')));
+  // The transfer model's count: the Droop quota, and its use only where its test beats quotas over ten contests.
+  const seats = method('seat-estimates').paragraphs.join(' ');
+  assert.ok(seats.includes('the valid votes ÷ (seats + 1), plus one'));
+  assert.ok(seats.includes('at least ten contests'));
+  assert.match(readFileSync(new URL('../../scripts/build/elections-app/stv-transfers.mjs', import.meta.url), 'utf8'), /export const MIN_CONTESTS = 10;/);
   assert.deepEqual([...allocate(new Map([['A', 50], ['B', 30], ['C', 20]]), 3)].sort(), [['A', 2], ['B', 1]]);
   assert.deepEqual([...allocate(new Map([['A', 40], ['B', 35], ['C', 25]]), 2)].sort(), [['A', 1], ['B', 1]], 'B on the larger remainder');
   assert.deepEqual([...allocate(new Map([['A', 40], ['B', 60]]), 1)], [['B', 1]]);

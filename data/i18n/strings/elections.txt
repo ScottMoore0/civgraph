@@ -13,6 +13,8 @@
 @elections.limits.transfers Seats are shared out by quotas of first preferences: the transfers that decide many seats under this system are left out. ¦ ¦
 @elections.party.as_printed as printed: {label} ¦ ¦
 @elections.limits.seats_hidden Seat estimates are not shown for STV elections until transfers are modelled. ¦ ¦
+@elections.limits.seats_hidden_untested Seat estimates are not shown for this election: the transfer model is used only for bodies where, run again on the counts on record, it gives fewer seats to the wrong party than quotas of first preferences do. ¦ ¦
+@elections.limits.transfers_modelled Seats are estimated by counting each contest again, with each party's transfers shared out as that party's transfers went in the counts on record: an estimate, not a forecast. ¦ ¦
 @elections.limits.gender_never_inferred The rest are shown as not recorded: gender is never inferred from a name. ¦ ¦
 @elections.compare.pages_only The Seanad's vocational panels are shown on each election's own page only: this comparison leaves them out. ¦ ¦
 @elections.limits.under_review These results are under review: some candidates' names, and candidates missing from the lists, are being checked against the sources. ¦ ¦
@@ -106,11 +108,23 @@
 @elections.methods.incumbency_link How incumbency is worked out ¦ ¦
 @elections.methods.incumbency_p1 Incumbency is worked out, not taken from a source. A candidate counts as an incumbent when the same person, by Civgraph's person link, was elected to the same body at its previous general election or at a by-election since. Someone elected then who left the body before this election still counts. ¦ ¦
 @elections.methods.incumbency_p2 Incumbency is unknown for a candidacy with no person link, and for every candidacy at the first election of a body that Civgraph holds. ¦ ¦
-@elections.methods.seat_estimates_title Seat estimates from first preferences ¦ ¦
+@elections.methods.seat_estimates_title Seat estimates ¦ ¦
 @elections.methods.seat_estimates_link How seats are estimated ¦ ¦
-@elections.methods.seat_estimates_p1 The swingometer and the notional results estimate seats from vote shares alone. A contest with one seat goes to the party with the largest share. In a contest with several seats, each party gets a seat for every whole quota of 100 ÷ (seats + 1) per cent in its share, and any seats left go to the largest remainders. ¦ ¦
-@elections.methods.seat_estimates_p2 A party's candidates are pooled, so the estimate is of the party's seats, not of who would win them. Under the single transferable vote the real count transfers votes, which often decides the last seats. Transfers are not modelled, so these estimates can differ from the seats actually won. The notional results show the estimates as they are; the swingometer applies only their change to the seats actually won (below). ¦ ¦
-@elections.methods.seat_estimates_p3 Seat estimates are not shown for elections counted by the single transferable vote (the Dáil, the Assembly, councils since 1973 and others) until a model that transfers votes is built and tested against the seats actually won: quotas of first preferences alone gave, for example, four seats to a party that won one. Their swingometer and notional pages show the votes and shares only. First past the post elections keep their estimates. ¦ ¦
+@elections.methods.seat_estimates_p1 The swingometer and the notional results estimate seats from vote shares. Under first past the post a contest's seat goes to the party with the largest share. ¦ ¦
+@elections.methods.seat_estimates_p2 Under the single transferable vote each contest is counted again, candidate by candidate. The quota is the valid votes ÷ (seats + 1), plus one, fractions dropped. A candidate at or over it is elected and their surplus passed on, the largest first; with no surplus left, the lowest candidate is excluded and all their votes passed on; when the candidates still in the count are no more than the seats left, they are elected. When a swing moves a party's vote, each of its candidates keeps their part of it. ¦ ¦
+@elections.methods.seat_estimates_p3 A transfer is shared among the parties with candidates still in the count, the donor's own party among them, and the votes not transferred, by weights worked out from the counts on record: for each party, how its surpluses and exclusions went to each other party, to its own candidates and to no one. Each election's weights come from its own counts, drawn towards those of all the body's counts where its own are few; an election with no counts on record uses the body's. Within a party a transfer goes to its candidates in proportion to their votes. ¦ ¦
+@elections.methods.seat_estimates_p4 The model is tested by counting again every contest on record whose candidates all have first preferences, using weights from the body's other elections only, and comparing the seats it gives with the seats won. It is used only for a body where it gives fewer seats to the wrong party, over at least ten contests, than quotas of first preferences do (a seat for each whole quota of 100 ÷ (seats + 1) per cent of the vote, the rest to the largest remainders). The table below gives the test's results. ¦ ¦
+@elections.methods.seat_estimates_p5 These are estimates, not forecasts. The notional results show them as they are; the swingometer applies only their change to the seats actually won (below). ¦ ¦
+@elections.methods.seat_test_caption The transfer model tested against the seats won, by body ¦ ¦
+@elections.methods.seat_test_body Body ¦ ¦
+@elections.methods.seat_test_contests Contests ¦ ¦
+@elections.methods.seat_test_seats Seats ¦ ¦
+@elections.methods.seat_test_model Seats to the wrong party: transfer model ¦ ¦
+@elections.methods.seat_test_quotas Seats to the wrong party: quotas of first preferences ¦ ¦
+@elections.methods.seat_test_used Used ¦ ¦
+@elections.methods.seat_test_yes yes ¦ ¦
+@elections.methods.seat_test_no no ¦ ¦
+@elections.methods.seat_test_none The test results are not available here: they are built with the pivot tables' data. ¦ ¦
 @elections.methods.swingometer_title The swingometer ¦ ¦
 @elections.methods.swingometer_link How the swingometer works ¦ ¦
 @elections.methods.swingometer_p1 The swingometer starts from a base election's votes by contest and party (first preferences under the single transferable vote). Moving a party's slider adds that many points to its share in every contest: a uniform swing. A share cannot fall below zero, and each contest's shares are then scaled to add up to 100. Seats are then estimated as above. ¦ ¦
@@ -627,7 +641,7 @@ parliamentary constituencies ¦ ¦
 @elections.winner.tied_many tied, {n} seats each ¦ ¦
 @elections.swing.won Won ¦ ¦
 @elections.swing.base The swing starts from the seats each party won at this election. A seat moves only where the swing changes the estimate of a contest's result. ¦ ¦
-@elections.swing.base_stv The estimate shares out each contest's seats by quotas of first preferences, without transfers. ¦ ¦
+@elections.swing.base_stv The estimate counts each contest again, with each party's transfers shared out as that party's transfers went in the counts on record. ¦ ¦
 @elections.swing.result_link The full result is on the election page. ¦ ¦
 @elections.pivot.party Party ¦ ¦
 @elections.limits.party_folded Party counts the labels of one party under the party's name; a label that belongs to no party on file is shown as printed. ¦ ¦

@@ -41,6 +41,7 @@ const SERVED = [
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
   'pkg/core/src/register-addresses.mjs',
+  'pkg/core/src/stv-model.mjs',
   'pkg/core/src/stv-stages.mjs',
   'pkg/core/src/unopposed.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
