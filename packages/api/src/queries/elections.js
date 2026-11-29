@@ -160,7 +160,7 @@ export const ELECTIONS_API = Object.freeze({
   /** [contestSlug] -> the candidacies of every contest with that slug, in contest then ballot order */
   areaCandidates: `SELECT a.electionKey, a.seq, c.name, c.party_label AS party, c.person_id AS personId,
        (SELECT p.slug FROM person_cards p WHERE p.id = c.person_id ORDER BY p.ord LIMIT 1) AS personSlug,
-       c.first_prefs AS firstPrefs, c.elected, c.unopposed, c.status, c.colour
+       c.first_prefs AS firstPrefs, c.elected, c.unopposed, c.status, c.colour, json_extract(c.meta, '$.seats') AS seats
      FROM (SELECT k.election_key AS electionKey, k.seq, e.date FROM ${T.elections} e CROSS JOIN contests k ON k.election_key = e.key AND k.slug = ?1) AS a
      CROSS JOIN candidacies c ON c.election_key = a.electionKey AND c.contest_seq = a.seq
      ORDER BY a.date, a.electionKey, a.seq, c.ord`,

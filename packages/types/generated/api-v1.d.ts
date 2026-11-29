@@ -343,6 +343,7 @@ export interface ElectionsAreaHistoryAnswer {
       unopposed?: number | null;
       status?: string | null;
       colour?: string | null;
+      seats?: number | null;
       [key: string]: unknown;
     }>;
     [key: string]: unknown;

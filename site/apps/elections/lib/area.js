@@ -14,6 +14,7 @@
  */
 import { normalizeName } from '../../../pkg/core/src/election-domain.mjs';
 import { contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { seatsWonBy } from '../../../pkg/core/src/election-seat-sums.mjs';
 import { foldText } from './search.js';
 
 /** @typedef {import('./api.js').AreaContest} AreaContest */
@@ -106,6 +107,8 @@ export function contestModel(contest, partyKey) {
     colour: String(c.colour || ''),
     votes: numOrNull(c.firstPrefs),
     elected: c.elected === true,
+    // A party list (the 1996 Forum) returns as many members as its seats.
+    seatsWon: seatsWonBy({ elected: c.elected === true, seats: c.seats }),
   }));
   const poll = contestPollStatus({ contestStatus: contest.contestStatus, candidates: /** @type {Array<Record<string, unknown>>} */ (contest.candidates || []) });
   const seats = Number(contest.seatsTotal) || candidates.filter((c) => c.elected).length || 1;
@@ -117,7 +120,7 @@ export function contestModel(contest, partyKey) {
   for (const c of candidates) {
     const p = parties.get(c.partyKey) || { key: c.partyKey, label: c.party, colour: c.colour, votes: 0, seats: 0, share: null };
     p.votes += c.votes || 0;
-    if (c.elected) p.seats += 1;
+    p.seats += c.seatsWon;
     if (!p.label && c.party) p.label = c.party;
     parties.set(c.partyKey, p);
   }

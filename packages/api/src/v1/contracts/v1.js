@@ -122,6 +122,8 @@ const AREA_ROW = obj({ slug: str, name: str, bodySlug: str, body: str, contests:
 const AREA_CANDIDATE = obj({
   name: str, party: strOrNull, personId: strOrNull, personSlug: strOrNull, firstPrefs: numOrNull, elected: bool,
   unopposed: numOrNull, status: strOrNull, colour: strOrNull,
+  // Added 29 Nov 2026 (Elections plan 2.7): a party list's seats (the 1996 Forum's rows are lists).
+  seats: numOrNull,
 }, ['name', 'elected']);
 /** One contest of an area's history: its election, the contest, its boundary map and candidates. */
 const AREA_CONTEST = obj({
