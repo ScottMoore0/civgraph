@@ -100,3 +100,10 @@ export const EMBED = Object.freeze({ offered: false });
  * one seat (`minSeats`: not a leadership vote, a nomination, the presidency or a mayoralty).
  */
 export const TOOL_BODIES = Object.freeze({ minVotedElections: 2, minContests: 2, minSeats: 2 });
+
+/**
+ * A breakdown by gender (the pivot table's Gender rows or columns) is drawn only where at least
+ * this share of the candidacies in the selection have a recorded gender; below it the coverage
+ * figure stands in its place (owner, 29 Nov 2026, O6). Gender is never inferred from a name.
+ */
+export const GENDER_BREAKDOWN = Object.freeze({ minCoverage: 0.95 });

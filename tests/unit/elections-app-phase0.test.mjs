@@ -23,24 +23,28 @@ const en = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/ass
 
 // ------------------------------------------------------------------ O2: STV seat estimates hidden
 
-test('O2: no seat estimates for a system whose count transfers votes; first past the post keeps them', () => {
+test('O2 and plan 1.1: STV seat estimates only with the transfer model; first past the post keeps them', () => {
   assert.equal(seatEstimatesShown('stv-gregory'), false);
   assert.equal(seatEstimatesShown('stv-hare'), false);
+  assert.equal(seatEstimatesShown('stv-hare', true), true, 'with the transfer model');
   assert.equal(seatEstimatesShown('fptp'), true);
   assert.equal(seatEstimatesShown('block-vote'), true);
   assert.deepEqual(seatsHiddenLimit('stv-hare'), { id: 'seats-hidden', sentences: [NOTE.seatsHidden] });
+  assert.deepEqual(seatsHiddenLimit('stv-hare', false, true), { id: 'seats-hidden', sentences: [NOTE.seatsHiddenUntested] }, 'a body whose test did not beat quotas');
+  assert.equal(seatsHiddenLimit('stv-hare', true), null);
   assert.equal(seatsHiddenLimit('fptp'), null);
-  assert.ok(en.has(NOTE.seatsHidden), 'the note is keyed (R10)');
+  for (const s of [NOTE.seatsHidden, NOTE.seatsHiddenUntested, NOTE.transfersModelled]) assert.ok(en.has(s), `the note is keyed (R10): ${s.slice(0, 40)}`);
   const p = METHODS.find((m) => m.id === 'seat-estimates')?.paragraphs || [];
-  assert.ok(p.some((s) => /not shown for elections counted by the single transferable vote/.test(s)), 'the methods page says so');
+  assert.ok(p.some((s) => /It is used only for a body where it gives fewer seats to the wrong party/.test(s)), 'the methods page says when the model is used');
   for (const s of p) assert.ok(en.has(s), `methods paragraph keyed: ${s.slice(0, 40)}`);
 });
 
-test('O2: the swingometer and notional views ask the registry rule, and draw no seat chart for STV', () => {
+test('O2 and plan 1.1: the swingometer and notional views ask the registry rule and the transfer model', () => {
   for (const view of ['swing', 'notional']) {
     const src = readFileSync(new URL(`../../site/apps/elections/views/${view}.js`, import.meta.url), 'utf8');
-    assert.match(src, /seatEstimatesShown\(el\.votingSystem\)/, `${view} decides by the voting system`);
-    assert.match(src, /seatsHiddenLimit\(el\.votingSystem\)/, `${view} shows the note`);
+    assert.match(src, /seatEstimatesShown\(el\.votingSystem, !!model\)/, `${view} decides by the voting system and the model`);
+    assert.match(src, /seatsHiddenLimit\(el\.votingSystem, !!model, !!table\)/, `${view} shows the note`);
+    assert.match(src, /stvModel\(table, el\)/, `${view} takes the election's transfer model`);
   }
   for (const s of [CHART_TEXT.notionalLargest, CHART_TEXT.largestShare]) assert.ok(en.has(s), `keyed: ${s}`);
 });

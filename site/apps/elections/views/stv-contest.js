@@ -233,10 +233,11 @@ export function matrixHtml(sheet, events) {
       <tbody>${to.map((t) => `<tr><th scope="row">${esc(t.name)}</th><td class="num">${fmtInt(t.v)}</td><td class="num">${esc(share(t.v, m.distributed))}</td></tr>`).join('')}
       ${m.nonTransferable > 0 ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td class="num">${ntCell(m)}</td><td class="num">${esc(share(m.nonTransferable, m.distributed))}</td></tr>` : ''}</tbody></table></section>`;
   }).join('')}</div>`;
-  return `<section aria-labelledby="el-matrix-h" id="el-matrix"><h2 id="el-matrix-h">${esc(STV_VIEW_TEXT.matrix)}</h2>
+  // Folded by default (review D6: the sheet and the stepper first; the page was about twelve phone screens).
+  return `<details class="el-fold" id="el-matrix"><summary><h2 id="el-matrix-h">${esc(STV_VIEW_TEXT.matrix)}</h2></summary>
     <p class="el-muted">${esc(STV_VIEW_TEXT.matrixLead)}</p>
     ${anyPooled ? `<p class="el-muted">${esc(STV_VIEW_TEXT.matrixPooled)}</p>` : ''}${anyDerived ? `<p class="el-muted">${esc(STV_VIEW_TEXT.matrixDerived)}</p>` : ''}
-    ${table}${stacked}</section>`;
+    ${table}${stacked}</details>`;
 }
 
 /**
@@ -270,12 +271,12 @@ export function stvParts(sheet, query, file) {
     quotaSectionHtml(sheet),
     stepper ? stepperHtml(sheet, stepFromQuery(query, sheet.stages)) : '',
     stepper ? matrixHtml(sheet, events) : '',
-    sankey ? `<section aria-labelledby="el-sankey-h"><h2 id="el-sankey-h">${esc(STV_VIEW_TEXT.sankey)}</h2><p class="el-muted">${esc(STV_VIEW_TEXT.sankeyLead)}</p>
+    sankey ? `<details class="el-fold" id="el-sankey"><summary><h2 id="el-sankey-h">${esc(STV_VIEW_TEXT.sankey)}</h2></summary><p class="el-muted">${esc(STV_VIEW_TEXT.sankeyLead)}</p>
       <figure class="cg-chart el-sankey-fig"><div class="el-sankey-wrap" tabindex="0" role="region" aria-label="${esc(STV_VIEW_TEXT.sankeyRegion)}">${sankey}</div>${chartData({
         id: 'transfers', caption: STV_VIEW_TEXT.flowData, file: file || 'civgraph-transfers',
         columns: [{ label: STV_VIEW_TEXT.count, num: true }, { label: STV_VIEW_TEXT.whatEachDid }, { label: STV_VIEW_TEXT.from }, { label: STV_VIEW_TEXT.to }, { label: STV_VIEW_TEXT.votes, num: true, format: fmtInt }],
         rows: transferRows(events, sheet),
-      })}</figure></section>` : '',
+      })}</figure></details>` : '',
   ].join('');
   return { events, afterSheet: afterSheetHtml(sheet, events), sections };
 }

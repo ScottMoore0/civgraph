@@ -9,8 +9,9 @@
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll, isUncontestedResult, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
-import { countWordFor, votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
-import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
+import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
+import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
 import {
   backlinks, createRefs, dataTable, facts, infobox, link, partyChip, prevNext, recordHeader, recordLayout, recordSection,
   refList, refMarks,
@@ -196,6 +197,16 @@ function bodyValue(page, links) {
   return slug && linkedSlugs(links, 'bodies').includes(slug) ? link(recordPagePath('bodies', slug), name || slug) : name;
 }
 
+/**
+ * The under-review note of an election's pages (owner, 29 Nov 2026, O10: Northern Ireland's
+ * council results 1921-67, the election-bodies registry's underReview), or ''.
+ * @param {ElectionPage} page
+ */
+function reviewNote(page) {
+  const slug = page.election.meta?.bodySlug || page.card?.bodySlug || String(page.election.key || '').split('__')[0];
+  return electionUnderReview(slug, page.election.date) ? html`<p class="cg-notice cg-notice--warning" data-limit="review">${UNDER_REVIEW_TEXT.note}</p>` : '';
+}
+
 /** A neighbour as prevNext's link. @param {{ slug?: string, title?: string | null, date?: string | null } | null | undefined} n */
 const navLink = (n) => (n?.slug ? { href: recordPagePath('elections', n.slug), label: n.title || (n.date ? dateText(n.date) : n.slug) } : null);
 
@@ -242,9 +253,9 @@ export function electionBody(page, { canonical, links } = {}) {
       elected: elected(c.elected), excluded: c.excluded === 1, electedAt: c.electedAt ?? null, excludedAt: c.excludedAt ?? null,
       electedOrder: c.electedOrder ?? null, electedOrderBasis: c.electedOrderBasis ?? null, counts: countsByOrd.get(c.ord) || [],
     }));
-    const staged = stv ? stageOutcomes(staging, { quota: contest.quota, bodySlug }) : [];
+    const staged = stv ? stageOutcomes(staging, { quota: contest.quota, bodySlug, contest: name }) : [];
     const orderDerived = stv && electedOrders(staging, { quota: contest.quota }).some((o) => o.order !== null && o.derived);
-    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem });
+    const { paperValue } = countFigures({ bodySlug, votingSystem: election.votingSystem, contest: name });
     /** A figure of the infobox: the votes, with the printed values beside them on a valued count. @param {number} n */
     const infoFigure = (n) => (paperValue > 1 ? `${numberText(Math.round((n / paperValue) * 100) / 100)} (${numberText(n)} as printed)` : numberText(n));
     const constituency = page.constituency
@@ -290,8 +301,8 @@ export function electionBody(page, { canonical, links } = {}) {
     });
     const candidatesBody = html`${valuesSwitch(paperValue)}${candidateTable}${orderDerived ? html`<p class="cg-record-section__note" data-order-note>${ORDER_OUTCOME_TEXT.derived}</p>` : ''}`;
     const byOrd = new Map(candidates.map((c) => [c.ord, c]));
-    // A round of the count in the body's word: Stage (Northern Ireland) or Count (the registry's countWords).
-    const roundWord = countWordFor(bodySlug) === 'stage' ? 'Stage' : 'Count';
+    // A round of the count in the contest's word: Stage (Northern Ireland) or Count (core contest-outcomes roundHeading).
+    const roundWord = roundHeading({ bodySlug, contest: name });
     const countTable = grid.counts > 1 ? dataTable({
       label: 'Count by count',
       cards: true,
@@ -307,6 +318,7 @@ export function electionBody(page, { canonical, links } = {}) {
       header,
       infobox: box,
       main: [
+        reviewNote(page),
         recordSection({ id: 'candidates', title: 'Candidates', count: candidates.length || null, body: candidateTable ? candidatesBody : '' }),
         recordSection({ id: 'counts', title: 'Count by count', count: grid.counts > 1 ? grid.counts : null, open: false, body: countTable }),
         recordSection({ id: 'seat', title: 'This seat over time', body: seat }),
@@ -408,7 +420,7 @@ export function electionBody(page, { canonical, links } = {}) {
     body = recordLayout({
       header,
       infobox: box,
-      main: [description, result, constituencies, areaResults(election), sources.section],
+      main: [reviewNote(page), description, result, constituencies, areaResults(election), sources.section],
       after: [backlinks({ groups: backlinkGroups(links) }), refList(refs)],
     });
     jsonLd = {

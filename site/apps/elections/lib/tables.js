@@ -60,7 +60,7 @@ const cache = new Map();
 
 /**
  * One table, or null when the extracts (or this table) are not there.
- * @param {'byelections' | 'control'} name
+ * @param {'byelections' | 'control' | 'transfers'} name
  * @returns {Promise<unknown>}
  */
 function table(name) {
@@ -85,6 +85,15 @@ function table(name) {
 export const byElectionsTable = () => /** @type {Promise<ByElectionsTable | null>} */ (table('byelections'));
 /** Council control's table, or null. @returns {Promise<ControlTable | null>} */
 export const controlTable = () => /** @type {Promise<ControlTable | null>} */ (table('control'));
+
+/**
+ * The STV transfer table (scripts/build/elections-app/stv-transfers.mjs): each election's transfer
+ * weights by party, and each body's back-test of the seat model.
+ * @typedef {{ elections: number, contests: number, seats: number, model: number, firstPreferences: number }} Backtest
+ * @typedef {{ schemaVersion: number, bodies: Record<string, { backtest: Backtest, shown: boolean }>, elections: Record<string, import('../../../pkg/core/src/stv-model.mjs').TransferWeights>, backtest: Array<{ key: string, body: string, contests: number, seats: number, model: number, firstPreferences: number }> }} TransfersTable
+ */
+/** The STV transfer table, or null. @returns {Promise<TransfersTable | null>} */
+export const transfersTable = () => /** @type {Promise<TransfersTable | null>} */ (table('transfers'));
 
 /**
  * Save text as a file (the CSV downloads).

@@ -192,6 +192,33 @@ test('projections: uniform swing and seat allocation (the projections hook)', as
   assert.deepEqual(Object.fromEntries(deltasFromTargets(base, new Map([['A', 50]]))), { A: -5 });
 });
 
+test('projections under STV: the transfer model counts candidates, and only where its body passed the test', async () => {
+  const { baseContests, notionalCandidates, project, projectFromResult, stvModel } = await import('../../site/apps/elections/lib/project.js');
+  const { ANY_DONOR, NOT_TRANSFERRED, SAME } = await import('@civgraph/core/stv-model.mjs');
+  const weights = { [ANY_DONOR]: { [SAME]: 0.9, a: 0.8, [NOT_TRANSFERRED]: 0.1 } };
+  const table = { schemaVersion: 1, bodies: { body: { backtest: { elections: 2, contests: 20, seats: 60, model: 3, firstPreferences: 6 }, shown: true }, weak: { backtest: { elections: 2, contests: 20, seats: 60, model: 9, firstPreferences: 6 }, shown: false } }, elections: { 'body__2022-05-05': weights, 'weak__2022-05-05': weights }, backtest: [] };
+  assert.ok(stvModel(table, { key: 'body__2022-05-05', bodySlug: 'body' }));
+  assert.equal(stvModel(table, { key: 'weak__2022-05-05', bodySlug: 'weak' }), null, 'a body whose test did not beat quotas');
+  assert.equal(stvModel(table, { key: 'body__1998-06-25', bodySlug: 'body' }), null, 'no weights for the election');
+  assert.equal(stvModel(null, { key: 'body__2022-05-05', bodySlug: 'body' }), null, 'no table');
+  // One contest, three seats: a wins its second seat on transfers; quotas alone give it to c.
+  const rows = [['A', 'a', 2700, 1], ['A', 'a', 1300, 1], ['B', 'b', 2600, 1], ['C', 'c', 2000, 0], ['D', 'd', 1400, 0]]
+    .map(([party, id, votes, seats]) => ({ area: 'X', party: String(party), party_id: String(id), candidate: `${party}${votes}`, votes: Number(votes), seats: Number(seats) }));
+  const contests = baseContests(rows);
+  assert.equal(contests[0]?.candidates?.length, 5);
+  const model = stvModel(table, { key: 'body__2022-05-05', bodySlug: 'body' });
+  assert.deepEqual(Object.fromEntries(project(contests, new Map(), model).seats), { A: 2, B: 1 });
+  assert.deepEqual(Object.fromEntries(project(contests, new Map()).seats), { A: 1, B: 1, C: 1 });
+  // From the result: no swing, the seats won; a large swing to C moves a seat to it.
+  assert.deepEqual(Object.fromEntries(projectFromResult(contests, new Map(), model).seats), { A: 2, B: 1 });
+  assert.equal(projectFromResult(contests, new Map([['C', 15]]), model).seats.get('C'), 1);
+  // Notional candidates: each party's notional votes split as in the old area that gave it most.
+  const nc = notionalCandidates(rows, [['X', 'NEW', 0.5], ['X', 'OTHER', 0.5]], (s) => s.toUpperCase());
+  const got = /** @type {Array<{ party: string, votes: number }>} */ (nc.get('NEW'));
+  assert.equal(got.length, 5);
+  assert.deepEqual(got.filter((c) => c.party === 'A').map((c) => c.votes), [1350, 650]);
+});
+
 test('notional results: votes carried by weights onto new areas', async () => {
   const { notionalVotes, titleCase } = await import('../../site/apps/elections/views/notional.js');
   const { areas, unmatched } = notionalVotes(

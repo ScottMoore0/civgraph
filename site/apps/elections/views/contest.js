@@ -9,7 +9,7 @@ import { cellAt, countSheet, fptpMajority, quotaProgress } from '../lib/count.js
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName,
 } from '../lib/format.js';
-import { NOTE, contestLimits, limitHtml, votesMissingNote, winnersOnly } from '../lib/limits.js';
+import { NOTE, contestLimits, limitHtml, underReviewLimit, votesMissingNote, winnersOnly } from '../lib/limits.js';
 import { asPrintedHtml, partyChip } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -45,7 +45,7 @@ export async function render(root, route, ctx) {
   const stv = isStv(detail.votingSystem);
   const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), {
     quota: c['quota'], validPoll: c['validPoll'] ?? c['totalVotes'], seatsTotal: c['seatsTotal'], nonTransferable: c['nonTransferable'],
-    contestStatus: c['contestStatus'] || detail.contestStatus, bodySlug: detail.bodySlug,
+    contestStatus: c['contestStatus'] || detail.contestStatus, bodySlug: detail.bodySlug, name: c['constituency'] ?? c['name'],
     votingSystem: c['votingSystem'] || detail.votingSystem, showValues: route.query.get('values') === '1',
   });
   const valid = sheet.validPoll;
@@ -134,12 +134,15 @@ export async function render(root, route, ctx) {
     return title;
   }
 
+  // O10: Northern Ireland's council results 1921-67 are under review (lib/limits.js).
+  const review = underReviewLimit(detail);
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>
     <header class="el-head">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
       <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))}</p>
     </header>
+    ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts">${/** @type {string[][]} */ (facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}${checkedFact(citations)}</dl>
     ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}

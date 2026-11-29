@@ -18,21 +18,39 @@ export const STAGE_OUTCOME_TEXT = Object.freeze({
 });
 
 /**
+ * The word for one round of a contest's count (owner, 28 and 29 Nov 2026): "count" for an Irish
+ * body, "stage" for a Northern Ireland one, and the university seats of the House of Commons
+ * 1918-45 by their own (Dublin University and the National University of Ireland say count,
+ * Queen's University Belfast says stage, whichever body the contest is filed under): the
+ * election-types registry's countWords. Server pages, Browse, the Elections app and the map pane
+ * all ask here.
+ * @param {{ bodySlug?: Json, contest?: Json }} contest  the election's bodySlug and the contest's name
+ * @returns {'stage' | 'count'}
+ */
+export function contestCountWord({ bodySlug = '', contest = '' } = {}) {
+  return countWordFor(bodySlug, contest);
+}
+
+/** The heading of one round of a contest's count: "Stage" or "Count". @param {{ bodySlug?: Json, contest?: Json }} contest */
+export const roundHeading = (contest) => (contestCountWord(contest) === 'stage' ? 'Stage' : 'Count');
+
+/**
  * Each STV candidate's outcome with its stage, by the shared rules (packages/core/src/stv-stages.mjs):
  * "Elected Stage 1" (the stage they reached the quota), "Excluded Stage 2/6" (the stage at whose end
  * they were lowest, of the stages), "Not elected" for a candidate still in the count when the seats
  * were filled; "Count" for an Irish body, "Stage" for a Northern Ireland one. Null for a candidate
  * whose outcome has no stage (elected unopposed, or no stage known): the caller's own words stand.
+ * The word is the contest's (contestCountWord): pass its name as `contest`.
  * @param {Json[]} candidates  the contest's candidates (elected, excluded, electedAt, excludedAt, counts)
- * @param {{ quota?: Json, bodySlug?: Json, countNumbers?: Json }} contest
+ * @param {{ quota?: Json, bodySlug?: Json, contest?: Json, countNumbers?: Json }} contest
  * @returns {Array<string | null>}
  */
-export function stageOutcomes(candidates, { quota = null, bodySlug = '', countNumbers = null } = {}) {
+export function stageOutcomes(candidates, { quota = null, bodySlug = '', contest = '', countNumbers = null } = {}) {
   const stages = contestStages(candidates, { quota });
   const orders = electedOrders(candidates, { quota });
   const numbers = Array.isArray(countNumbers) && countNumbers.length ? countNumbers.map(Number) : candidates.flatMap((c) => (Array.isArray(c?.counts) ? c.counts : []).map((/** @type {Json} */ k) => Number(k?.count)));
   const total = Math.max(1, ...numbers.filter(Number.isFinite));
-  const text = STAGE_OUTCOME_TEXT[countWordFor(bodySlug)];
+  const text = STAGE_OUTCOME_TEXT[contestCountWord({ bodySlug, contest })];
   return candidates.map((c, i) => {
     const s = stages[i];
     if (!s) return null;
@@ -68,7 +86,7 @@ export function electedOrders(candidates, { quota = null } = {}) {
  * A contest's count figures as Browse shows them (owner, 28 Nov 2026): the value of one ballot
  * paper (the Seanad panels, 1,000: the figures show votes, with a switch to the printed values)
  * and the note on the non-transferable row by system.
- * @param {{ bodySlug?: Json, votingSystem?: Json }} contest
+ * @param {{ bodySlug?: Json, votingSystem?: Json, contest?: Json }} contest  `contest`: the contest's name
  */
 export function countFigures(contest) {
   return { paperValue: paperValueFor(contest), ntNote: nonTransferableNoteFor(contest) };

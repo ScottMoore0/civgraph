@@ -25,7 +25,21 @@ export default {
    "ireland-european",
    "ireland-president",
    "limerick-mayor"
-  ]
+  ],
+  "contests": {
+   "bodies": [
+    "house-of-commons-of-the-united-kingdom",
+    "dail-eireann"
+   ],
+   "count": [
+    "Dublin University",
+    "National University of Ireland"
+   ],
+   "stage": [
+    "Queen's University Belfast",
+    "Queen's University of Belfast"
+   ]
+  }
  },
  "nonTransferableNotes": [
   {
@@ -56,5 +70,19 @@ export default {
    "votingSystem": "stv-gregory",
    "value": 1000
   }
- ]
+ ],
+ "pagesOnly": {
+  "rules": [
+   {
+    "body": "seanad-eireann",
+    "contests": [
+     "Administrative Panel",
+     "Agricultural Panel",
+     "Cultural and Educational Panel",
+     "Industrial and Commercial Panel",
+     "Labour Panel"
+    ]
+   }
+  ]
+ }
 };

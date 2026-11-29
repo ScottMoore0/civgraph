@@ -130,6 +130,7 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 @media (max-width: 40rem) {
   .el-ctl-row { grid-template-columns: 2.75rem minmax(0, 1fr); }
   .el-ctl-text { grid-column: 2; }
+}
 /* el-stv (14 Nov 2026): readable STV counts (views/stv-contest.js, views/stv-election.js). */
 .el-stv-h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-lg); }
 .el-count-labels { margin: 0 0 var(--space-4); padding-left: var(--space-6); font-size: var(--text-sm); }
@@ -165,8 +166,7 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-wide-only { display: none; }
   .el-narrow-only { display: block; }
   .el-sheet-wrap:has(~ .el-stacked) { display: none; }
-
-
+}
 
 /* el-fixes (14 Nov 2026): phones and keyboards. */
 /* A scroll area in the tab order (lib/a11y.js) shows its focus. */
@@ -239,3 +239,18 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 .el-party-link { text-decoration: none; color: inherit; }
 .el-party-link:hover .cg-party, .el-party-link:focus-visible .cg-party { text-decoration: underline; }
 .cg-table-wrap[tabindex="0"]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* w30 (29 Nov 2026): the phone layout. The tools fold behind one button (app.js), and the count
+   sheet keeps its candidate column in view while the counts scroll sideways. */
+.el-tools-toggle { display: none; }
+@media (max-width: 36rem) {
+  .el-tools-toggle:not([hidden]) { display: inline-flex; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-3); }
+  .el-tools-toggle__now { font-weight: var(--weight-semibold); }
+  .el-tools-toggle:not([hidden]) + .cg-tabs__bar:not([data-open]) { display: none; }
+  .el-tools-toggle:not([hidden]) + .cg-tabs__bar[data-open] { flex-direction: column; }
+}
+/* The transfers table and the flow, folded under their headings (views/stv-contest.js). */
+.el-fold { margin: var(--space-6) 0 0; }
+.el-fold > summary { cursor: pointer; list-style-position: outside; }
+.el-fold > summary h2 { display: inline; margin: 0; }
+.el-fold[open] > summary { margin-bottom: var(--space-3); }

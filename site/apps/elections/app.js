@@ -6,10 +6,11 @@
  * Not public yet (owner, 11 Nov 2026): noindex, not linked from the site, not in a sitemap.
  */
 import { isAppHref, parseRoute } from './lib/route.js';
+import { APP_NAME, documentTitle } from '../../pkg/core/src/elections-app-routes.mjs';
 import { esc } from './lib/format.js';
 import { createViewScope } from './lib/lifecycle.js';
 import { announce, announcement, moveFocus, watchScrollAreas } from './lib/a11y.js';
-import { ROUTE } from './state-machines.js';
+import { ROUTE, TOOLS_MENU, settle } from './state-machines.js';
 
 /**
  * A view module: `render` draws into the root and returns the page title.
@@ -39,6 +40,26 @@ const VIEWS = {
 const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', area: 'home', person: 'home' };
 
 const root = /** @type {HTMLElement} */ (document.getElementById('el-view'));
+
+/**
+ * The tools menu on a phone: the tab bar folds behind a button naming the current view (the CSS
+ * shows the button only on a narrow screen; without this script the bar shows as before).
+ */
+const toolsButton = /** @type {HTMLButtonElement | null} */ (document.querySelector('.el-tools-toggle'));
+const toolsBar = document.getElementById('el-tools');
+const toolsMenu = TOOLS_MENU.start();
+/** @param {'open' | 'closed'} want */
+const setTools = (want) => {
+  settle(toolsMenu, want);
+  toolsButton?.setAttribute('aria-expanded', String(want === 'open'));
+  toolsBar?.toggleAttribute('data-open', want === 'open');
+};
+if (toolsButton && toolsBar) {
+  toolsButton.hidden = false;
+  // The shell's own button and bar live as long as the page: their listeners stay.
+  toolsButton.addEventListener('click', () => setTools(toolsMenu.state() === 'open' ? 'closed' : 'open'));
+  toolsBar.addEventListener('keydown', (e) => { if (e.key === 'Escape' && toolsMenu.state() === 'open') { setTools('closed'); toolsButton.focus(); } });
+}
 /** EL-01: the route's state (state-machines.js ROUTE). */
 const routeRun = ROUTE.start();
 /** The view on screen (or loading): leaving it disposes its listeners, maps and holders. */
@@ -66,28 +87,33 @@ async function render({ keepScroll = false } = {}) {
   root.dataset['route'] = 'loading';
   const route = parseRoute(location.pathname, location.search);
   for (const a of document.querySelectorAll('.cg-tabs__bar a')) {
-    if (a.getAttribute('data-tab') === TAB_OF[route.view]) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
+    if (a.getAttribute('data-tab') === TAB_OF[route.view]) {
+      a.setAttribute('aria-current', 'page');
+      const now = document.querySelector('[data-tools-now]');
+      if (now) now.textContent = a.textContent || '';
+    } else a.removeAttribute('aria-current');
   }
+  setTools('closed');
   root.setAttribute('aria-busy', 'true');
   try {
     const mod = await /** @type {() => Promise<ViewModule>} */ (VIEWS[route.view])();
     if (mine.stale()) return;
     const title = await mod.render(root, route, { signal: mine.signal, stale: mine.stale, onDispose: mine.onDispose, navigate });
     if (mine.stale()) return;
-    document.title = title ? `${title} - Civgraph Elections` : 'Civgraph Elections';
+    // The same title the server wrote for this address before any script ran (core elections-app-routes).
+    document.title = documentTitle(title);
     root.dataset['route'] = routeRun.to('rendered');
     // Party chips link to the party's Browse page (el-places, lib/party-links.js).
     import('./lib/party-links.js').then((m) => m.linkPartyChips(root, mine.stale)).catch(() => {});
     watchScrollAreas(root, mine.signal);
-    settle(title || 'Civgraph Elections');
+    settle(title || APP_NAME);
   } catch (err) {
     if (mine.stale()) return;
     const status = /** @type {{ status?: number } | null} */ (err)?.status;
     root.innerHTML = status === 404
       ? '<h1>Not found</h1><p>There is no election or contest at this address. <a href="/elections/">All elections</a>.</p>'
       : `<h1>Something went wrong</h1><p class="cg-notice cg-notice--danger">${esc(/** @type {Error} */ (err)?.message || err)}</p>`;
-    document.title = 'Civgraph Elections';
+    document.title = APP_NAME;
     root.dataset['route'] = routeRun.to(status === 404 ? 'not-found' : 'failed');
     settle(root.querySelector('h1')?.textContent || '');
     console.error(err);

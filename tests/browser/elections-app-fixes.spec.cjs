@@ -83,6 +83,28 @@ test.describe('Civgraph Elections: el-fixes', () => {
     for (const t of big) expect(t).toMatch(/^[+−]\d{1,3}(,\d{3})+(\.\d{2})?$/);
   });
 
+  test('on a phone the tools fold behind one button naming the current view (plan 1.5)', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/elections/methods/');
+    const button = page.locator('.el-tools-toggle');
+    await expect(button).toBeVisible();
+    await expect(button).toContainText('Methods');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#el-tools')).toBeHidden();
+    await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#el-tools a[data-tab="swing"]')).toBeVisible();
+    await page.locator('#el-tools a[data-tab="byelections"]').click();
+    await expect(page.locator('h1')).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(button).toContainText('By-elections');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    // On a wide screen the bar shows as before and the button does not.
+    await page.setViewportSize({ width: 1200, height: 800 });
+    await expect(button).toBeHidden();
+    await expect(page.locator('#el-tools')).toBeVisible();
+  });
+
   test('a route change is announced in a line and focus moves to the new h1; the view is not a live region', async ({ page }) => {
     await page.goto(`/elections/${NI_2022}/`);
     await expect(page.locator('#el-view')).not.toHaveAttribute('aria-live', /.+/);

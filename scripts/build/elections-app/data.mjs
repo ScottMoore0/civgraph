@@ -14,7 +14,8 @@
  *       with index.json (bodies, rows, file names: what the app reads) and manifest.json (every
  *       file's name, bytes and SHA-256, and a fingerprint of the rows each body was built from).
  *       Beside them, the by-election tracker's and council control's tables (bodies.mjs:
- *       byelections-<sha256:12>.json, control-<sha256:12>.json, named in index.json `tables`).
+ *       byelections-<sha256:12>.json, control-<sha256:12>.json) and the STV transfer table
+ *       (stv-transfers.mjs: transfers-<sha256:12>.json), named in index.json `tables`.
  *       Default DIR is site/apps/elections/extracts (gitignored, so never in dist/ or a commit;
  *       the local servers serve it). Production reads the R2 copy (site/apps/elections/config.js),
  *       uploaded only with the owner's approval by scripts/publish/elections-app-r2-upload.mjs.
@@ -35,6 +36,8 @@ import { fileURLToPath } from 'node:url';
 import { recordPaths } from '@civgraph/config/node';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { bodiesTables } from './bodies.mjs';
+import { transfersTable } from './stv-transfers.mjs';
+import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
 import {
   EXTRACT_COLUMNS, bodyToolStats, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
   tallyContest, tallyElection, toCsv,
@@ -216,6 +219,9 @@ function extractRows(db, bodies = []) {
     const before = sitting.get(el.body_slug) || null;
     const all = [];
     for (const c of contests) {
+      // The Seanad's vocational panels are on their own pages only, never in the tools (owner O7,
+      // 29 Nov 2026: the registry's pagesOnly); their members still count as sitting for incumbency.
+      if (pagesOnlyContest(el.body_slug, c.row.name)) { all.push(...c.cands); continue; }
       const f = contestFacts(c.row, c.meta, c.cands, { contestStatus: el.contest_status });
       for (const cand of c.cands) {
         b.rows.push(extractRow(el, c.row, cand, { labelMap: lm, incumbents: before || undefined, unopposed: f.unopposed, stages: f.stages }));
@@ -333,13 +339,14 @@ function extracts(db, outDir, o) {
 }
 
 /**
- * The tables of the by-election tracker and council control (bodies.mjs) as the files to write:
- * compact JSON, named by content. Throws when a table would publish a private-looking value.
+ * The tables of the by-election tracker and council control (bodies.mjs) and the STV transfer
+ * table (stv-transfers.mjs) as the files to write: compact JSON, named by content. Throws when a
+ * table would publish a private-looking value.
  * @param {import('@civgraph/storage/node').SqliteHandle} db
  * @returns {Array<{ table: string, file: string, text: string, sha: string, obj: unknown }>}
  */
 function tableFiles(db) {
-  const tables = bodiesTables(db);
+  const tables = { ...bodiesTables(db), transfers: transfersTable(db) };
   const problems = tableProblems(tables);
   if (problems.length) throw new Error(`the tables would publish what they must not:\n- ${problems.slice(0, 20).join('\n- ')}`);
   return Object.entries(tables).map(([table, obj]) => {

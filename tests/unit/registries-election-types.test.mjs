@@ -34,8 +34,8 @@ test('election-types: the voting systems are the ones an election body may name'
 });
 
 test('election-types: the readers show the words they showed before', () => {
-  assert.deepEqual(Object.keys(browserElectionTypes(registry)), ['votingSystemNames', 'electionKindLabels', 'votingSystemsWithTransfers', 'countWords', 'nonTransferableNotes', 'paperValues']);
-  assert.deepEqual({ ...browserElectionTypes(registry), nonTransferableNotes: undefined, paperValues: undefined }, { votingSystemNames, electionKindLabels, votingSystemsWithTransfers, countWords, nonTransferableNotes: undefined, paperValues: undefined });
+  assert.deepEqual(Object.keys(browserElectionTypes(registry)), ['votingSystemNames', 'electionKindLabels', 'votingSystemsWithTransfers', 'countWords', 'nonTransferableNotes', 'paperValues', 'pagesOnly']);
+  assert.deepEqual({ ...browserElectionTypes(registry), nonTransferableNotes: undefined, paperValues: undefined, pagesOnly: undefined }, { votingSystemNames, electionKindLabels, votingSystemsWithTransfers, countWords, nonTransferableNotes: undefined, paperValues: undefined, pagesOnly: undefined });
   // The systems whose count transfers votes (the swingometer's caveat, EL2 13 Nov 2026): the STV pair.
   assert.deepEqual(votingSystemsWithTransfers, ['stv-gregory', 'stv-hare']);
   const before = {
@@ -73,6 +73,35 @@ test('election-types: the word for one round of an STV count, by body (owner, 28
     assert.equal(countWordFor(body), 'stage', String(body));
   }
   assert.equal(countWordOf({}, 'dail-eireann'), 'stage', 'a registry without countWords says stage');
+});
+
+test('election-types: the Seanad panels are on their own pages only, out of the tools (owner O7, 29 Nov 2026)', async () => {
+  const { pagesOnlyContest, bodiesWithPagesOnlyContests } = await import('@civgraph/registries/browser/election-type-names.mjs');
+  for (const panel of ['Administrative Panel', 'Agricultural Panel', 'Cultural and Educational Panel', 'Industrial and Commercial Panel', 'Labour Panel', 'LABOUR PANEL']) {
+    assert.equal(pagesOnlyContest('seanad-eireann', panel), true, panel);
+  }
+  // The university seats stay in the tools, and so does every other body's contest.
+  for (const seat of ['National University of Ireland', 'University of Dublin', 'Irish Free State']) assert.equal(pagesOnlyContest('seanad-eireann', seat), false, seat);
+  assert.equal(pagesOnlyContest('dail-eireann', 'Labour Panel'), false);
+  assert.deepEqual(bodiesWithPagesOnlyContests, ['seanad-eireann']);
+});
+
+test('election-types: the university seats of 1918-45 take their own word, whichever body files them (owner, 29 Nov 2026)', () => {
+  // Dublin University and the National University: the Irish word; Queen's University Belfast: Northern Ireland's.
+  for (const body of ['house-of-commons-of-the-united-kingdom', 'dail-eireann']) {
+    for (const name of ['Dublin University', 'National University of Ireland', 'NATIONAL UNIVERSITY OF IRELAND']) {
+      assert.equal(countWordOf(registry, body, name), 'count', `${body} ${name}`);
+      assert.equal(countWordFor(body, name), 'count', `${body} ${name}`);
+    }
+    for (const name of ["Queen's University Belfast", "Queen's University of Belfast", 'Queens University Belfast']) {
+      assert.equal(countWordOf(registry, body, name), 'stage', `${body} ${name}`);
+      assert.equal(countWordFor(body, name), 'stage', `${body} ${name}`);
+    }
+  }
+  // Any other contest keeps its body's word; a body not listed ignores the names.
+  assert.equal(countWordFor('dail-eireann', 'Cork Borough'), 'count');
+  assert.equal(countWordFor('house-of-commons-of-the-united-kingdom', 'Belfast East'), 'stage');
+  assert.equal(countWordFor('parliament-of-northern-ireland', 'Dublin University'), 'stage');
 });
 
 test('election-types: the non-transferable note and the value of a paper, by body and system (owner, 28 Nov 2026)', () => {

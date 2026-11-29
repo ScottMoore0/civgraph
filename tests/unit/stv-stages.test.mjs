@@ -142,6 +142,9 @@ test('Browse: each STV outcome with its stage, in the body\'s word', async () =>
   assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'northern-ireland-assembly' }),
     ['Elected Stage 1 · 1st elected', 'Elected Stage 3 · 2nd elected', 'Not elected', 'Excluded Stage 2/4', 'Excluded Stage 2/4']);
   assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann' }).slice(3), ['Excluded Count 2/4', 'Excluded Count 2/4']);
+  // The university seats of 1918 (filed with the First Dáil): Queen's says Stage, Dublin University Count.
+  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann', contest: "Queen's University Belfast" }).slice(3), ['Excluded Stage 2/4', 'Excluded Stage 2/4']);
+  assert.deepEqual(stageOutcomes(API, { quota: 1001, bodySlug: 'dail-eireann', contest: 'Dublin University' }).slice(3), ['Excluded Count 2/4', 'Excluded Count 2/4']);
 });
 
 test('a column that stops before the stage the source records: excluded at the last stage with votes', () => {

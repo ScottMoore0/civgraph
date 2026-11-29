@@ -86,6 +86,12 @@ export const ELECTIONS_API = Object.freeze({
   contestBySlug: 'SELECT seq FROM contests WHERE election_key = ?1 AND slug = ?2 ORDER BY seq LIMIT 1',
   /** [key] -> { seq, name } */
   contestNames: 'SELECT seq, name FROM contests WHERE election_key = ?1 ORDER BY seq',
+  /** [key, contestSlug] -> { name }: a contest's name by its slug (the Elections app's page titles) */
+  contestNameBySlug: 'SELECT name FROM contests WHERE election_key = ?1 AND slug = ?2 ORDER BY seq LIMIT 1',
+  /** [bodySlug] -> { body }: a body's name */
+  bodyName: `SELECT body FROM ${T.elections} WHERE body_slug = ?1 AND body IS NOT NULL ORDER BY date DESC, key LIMIT 1`,
+  /** [contestSlug] -> { name }: an area page's name, its latest contest's (as area-history names it) */
+  areaName: `SELECT k.name FROM contests k JOIN ${T.elections} e ON e.key = k.election_key WHERE k.slug = ?1 ORDER BY e.date DESC, k.election_key DESC LIMIT 1`,
   /** [key, seq] -> the contest columns and meta */
   contest: `SELECT ${CONS_COLS}, meta FROM contests WHERE election_key = ?1 AND seq = ?2`,
   /** [key, seq] -> the candidacy columns, by first preferences */
@@ -175,6 +181,8 @@ export const ELECTION_CARDS = Object.freeze({
         WHERE c.entry_kind <> 'election' ORDER BY c.ord, c.slug`,
   /** [slug] -> { detail } */
   detail: 'SELECT detail FROM election_details WHERE slug = ?1',
+  /** [slug] -> { title, key }: an election's title and key (the Elections app's page titles) */
+  head: "SELECT json_extract(detail, '$.title') AS title, json_extract(detail, '$.key') AS key FROM election_details WHERE slug = ?1",
   /** [slug] -> { contests } */
   contests: 'SELECT contests FROM election_details WHERE slug = ?1',
   /** Filter clauses of the elections list, over placeholders such as ?1 */

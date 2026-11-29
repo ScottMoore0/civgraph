@@ -203,8 +203,12 @@ test.describe('Civgraph Elections', () => {
       test.setTimeout(90000);
       await page.goto('/elections/pivot/?body=dail-eireann&rows=gender&cols=none&measure=candidates');
       await expect(page.locator('#pv-status')).toHaveAttribute('data-state', 'shown', { timeout: 60000 });
-      await expect(page.locator('#pv-notes [data-limit="gender"]')).toContainText(/Gender is recorded for [\d,]+ of the [\d,]+ candidacies in this table\./);
-      await expect(page.locator('#pv-notes [data-limit="gender"]')).toContainText('never inferred');
+      // O6 (owner, 29 Nov 2026): the Dáil's gender coverage is far below 95%, so the coverage figure
+      // stands in place of the table.
+      await expect(page.locator('#pv-out [data-limit="gender"]')).toContainText(/Gender is recorded for [\d,]+ of the [\d,]+ candidacies in this table\./);
+      await expect(page.locator('#pv-out [data-limit="gender"]')).toContainText('nearly every candidacy');
+      await expect(page.locator('#pv-out [data-limit="gender"]')).toContainText('never inferred');
+      await expect(page.locator('#pv-out table')).toHaveCount(0);
       await page.selectOption('#pv-rows', 'incumbent');
       await expect(page.locator('#pv-notes [data-limit="incumbency"]')).toContainText('worked out, not taken from a source', { timeout: 60000 });
       await expect(page.locator('#pv-notes [data-limit="gender"]')).toHaveCount(0);
@@ -225,13 +229,21 @@ test.describe('Civgraph Elections', () => {
       await shot(page, '08-swing');
     });
 
-    test('swingometer: an STV election moves the shares and shows no seat estimate (owner O2)', async ({ page }) => {
+    test('swingometer: an STV election estimates seats with the transfer model (plan 1.1), starting from the seats won', async ({ page }) => {
       test.setTimeout(90000);
+      await page.goto('/elections/swing/?e=northern-ireland-assembly-2022-05-05');
+      await expect(page.locator('#sw-seats table')).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('[data-limit="seats-hidden"]')).toHaveCount(0);
+      await expect(page.locator('#sw-chart figcaption [data-limit="transfers"]')).toContainText('counting each contest again');
+      // No change: the seats won (Sinn Féin 27, Alliance 17, PBP 1).
+      for (const [party, n] of [['Sinn Féin', '27'], ['Alliance', '17'], ['People Before Profit', '1']]) {
+        const row = page.locator('#sw-seats tbody tr', { hasText: party });
+        await expect(row.locator('td').nth(0)).toHaveText(n);
+        await expect(row.locator('td').nth(1)).toHaveText(n);
+      }
       await page.goto('/elections/swing/?e=northern-ireland-assembly-2022-05-05&d.Alliance=8');
-      await expect(page.locator('[data-limit="seats-hidden"]')).toContainText('Seat estimates are not shown for STV elections until transfers are modelled.', { timeout: 60000 });
-      await expect(page.locator('#sw-seats')).toHaveCount(0);
-      await expect(page.locator('#sw-chart')).toHaveCount(0);
-      await expect(page.locator('#sw-contests')).toHaveCount(0);
+      await expect(page.locator('#sw-seats table')).toBeVisible({ timeout: 60000 });
+      await expect(page.locator('#sw-seats tbody tr', { hasText: 'Alliance' }).locator('td').nth(2)).toHaveText(/^\+\d+$/);
       // The shares still move.
       // Keyed by party id (the records' party resolver); the address's d.Alliance, written before
       // party ids, still moves the Alliance Party's share.
@@ -244,16 +256,28 @@ test.describe('Civgraph Elections', () => {
       await shot(page, '08b-swing-stv');
     });
 
-    test('notional results: an STV election shows votes and shares, no seat estimate (owner O2)', async ({ page }) => {
+    test('notional results: an STV election estimates seats with the transfer model (plan 1.1)', async ({ page }) => {
       test.setTimeout(90000);
       await page.goto('/elections/notional/?e=northern-ireland-assembly-2022-05-05');
       await expect(page.locator('.el-estimate')).toContainText('Estimates', { timeout: 60000 });
-      await expect(page.locator('[data-limit="seats-hidden"]')).toContainText('not shown for STV elections');
+      await expect(page.locator('.el-estimate')).toContainText('counting it again');
+      await expect(page.locator('[data-limit="seats-hidden"]')).toHaveCount(0);
       await expect(page.locator('#el-view')).toContainText('Belfast South and Mid Down');
-      await expect(page.locator('#nt-chart')).toHaveCount(0);
-      await expect(page.locator('input[data-target]')).toHaveCount(0);
-      await expect(page.locator('#el-view')).not.toContainText('Notional seats');
+      await expect(page.locator('#nt-chart')).toHaveCount(1);
+      // Quotas of first preferences alone gave TUV four seats; the count with transfers gives one.
+      await expect(page.locator('[data-chart-data="notional-seats"] tbody tr', { hasText: 'Traditional Unionist Voice' }).locator('td').last()).toHaveText('1');
       await shot(page, '09b-notional-stv');
+    });
+
+    test('methods: the transfer model\'s test by body, and the seats left hidden where it did not beat quotas', async ({ page }) => {
+      test.setTimeout(90000);
+      await page.goto('/elections/methods/#seat-estimates');
+      const table = page.locator('table.el-seat-test');
+      await expect(table).toBeVisible({ timeout: 60000 });
+      await expect(table.locator('tbody tr[data-body="northern-ireland-assembly"] td').last()).toHaveText('yes');
+      await expect(table.locator('tbody tr[data-body="seanad-eireann"] td').last()).toHaveText('no');
+      await page.goto('/elections/swing/?e=seanad-eireann-2020-03-30');
+      await expect(page.locator('[data-limit="seats-hidden"]')).toContainText('the transfer model is used only for bodies where', { timeout: 60000 });
     });
 
     test('notional results: every figure labelled an estimate, projection hook works', async ({ page }) => {
@@ -521,7 +545,8 @@ test.describe('Civgraph Elections: chart data, methods, checked dates', () => {
     await page.locator('#data-quota summary').click();
     await expect(page.locator('#data-quota thead th')).toHaveText(['Candidate', 'Votes', 'Quotas']);
     await expect(page.locator('#data-quota tbody tr')).toHaveCount(await page.locator('svg.el-hbars rect').count());
-    // Every transfer of the count, behind the whole-count flow (el-stv).
+    // Every transfer of the count, behind the whole-count flow (el-stv), folded since plan 1.5.
+    await page.locator('#el-sankey > summary').click();
     await page.locator('#data-transfers summary').click();
     await expect(page.locator('#data-transfers caption')).toHaveText('Every transfer of the count');
     // Belfast North 2019: compared with EONI's own results page (the latest checked day of its sources).

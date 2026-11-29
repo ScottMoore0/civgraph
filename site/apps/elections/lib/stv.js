@@ -19,6 +19,7 @@
  * language runtime matches each by its wording, so a sentence is one text node.
  */
 import { cellAt } from './count.js';
+import { droopQuota } from '../../../pkg/core/src/stv-model.mjs';
 import { fmtInt } from './format.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { electedStage, ordinalKey } from '../../../pkg/core/src/stv-stages.mjs';
@@ -387,13 +388,8 @@ export function orderLabels(sheet) {
   return out;
 }
 
-/**
- * The Droop quota: the valid poll divided by one more than the seats, rounded down, plus one.
- * @param {number} validPoll @param {number} seats
- */
-export function droopQuota(validPoll, seats) {
-  return Math.floor(validPoll / (seats + 1)) + 1;
-}
+/** The Droop quota: the valid poll divided by one more than the seats, rounded down, plus one (core stv-model). */
+export { droopQuota };
 
 /**
  * The quota's sentence: the formula with this contest's figures, and whether the source's quota

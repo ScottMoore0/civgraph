@@ -135,7 +135,17 @@
             "type": "object",
             "required": ["label", "match"],
             "additionalProperties": false,
-            "properties": { "label": { "type": "string", "minLength": 1 }, "match": { "$ref": "#/$defs/match" } }
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "match": { "$ref": "#/$defs/match" },
+              "underReview": {
+                "type": "object",
+                "description": "The group's elections dated from `from` to `to` carry a note on their pages that the results are under review.",
+                "required": ["from", "to", "why"],
+                "additionalProperties": false,
+                "properties": { "from": { "$ref": "#/$defs/date" }, "to": { "$ref": "#/$defs/date" }, "why": { "type": "string", "minLength": 1 } }
+              }
+            }
           }
         },
         "fallback": { "type": "string", "minLength": 1, "description": "The group of a value no group takes." },
