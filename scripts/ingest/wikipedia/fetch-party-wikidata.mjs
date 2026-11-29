@@ -25,6 +25,11 @@
  * ("Leader of <party>", "President of <party>", ...) or by P2388/P2389 links to the party.
  * A term wholly inside another holder's term on the same office is dropped and reported:
  * Wikidata lists some deputy leaders under the leader's office (Fianna Fáil, 1995-2002).
+ * Where no leader office is found, the chairpersons stated on the party item itself (P488,
+ * with their start and end qualifiers P580/P582) are listed instead, under the office label
+ * "chairperson" and with basis P488: many smaller parties are modelled only that way. Only a
+ * dated term (one with a start) is listed: an undated chairperson statement says neither when
+ * nor whether the person led the party.
  *
  * Politeness: one request at a time, a pause between requests and maxlag=5. Requests take their
  * headers from crawlHeaders() and carry no personal identifiers.
@@ -47,7 +52,7 @@ const PAUSE_MS = 400;
  * @typedef {{ id: string, time?: undefined, precision?: undefined } | { time: string, precision: number, id?: undefined }} ItemValue
  * @typedef {{ datavalue?: { value?: ItemValue } }} Snak
  * @typedef {{ snaks?: { P854?: { datavalue?: { value?: string } }[], P248?: Snak[] } }} Reference
- * @typedef {{ rank?: string, mainsnak?: Snak, references?: Reference[] }} Claim
+ * @typedef {{ rank?: string, mainsnak?: Snak, references?: Reference[], qualifiers?: Record<string, Snak[]> }} Claim
  * @typedef {{ value: string }} Text
  * @typedef {{ missing?: string, labels?: Record<string, Text>, aliases?: Record<string, Text[]>, descriptions?: Record<string, Text>, claims?: Record<string, Claim[]>, sitelinks?: Record<string, { title: string }> }} Entity
  * @typedef {{ date: string, precision: string }} WikidataTime
@@ -412,8 +417,16 @@ async function main() {
     }
   }
 
-  // 5. Labels of every item a profile names (ideologies, offices, predecessors, successors).
+  // 4b. Chairpersons stated on the party item (P488), with their terms (P580/P582).
+  /** @param {Entity | undefined} entity @returns {{ qid: string, start: WikidataTime | null, end: WikidataTime | null }[]} */
+  const statedChairs = (entity) => (entity?.claims?.['P488'] || [])
+    .filter((claim) => claim.rank !== 'deprecated' && claim.mainsnak?.datavalue?.value?.id)
+    // the filter above kept only claims with an item id
+    .map((claim) => ({ qid: /** @type {string} */ (claim.mainsnak?.datavalue?.value?.id), start: wikidataTime(claim.qualifiers?.['P580']?.[0]), end: wikidataTime(claim.qualifiers?.['P582']?.[0]) }));
+
+  // 5. Labels of every item a profile names (ideologies, offices, predecessors, successors, chairpersons).
   const referenced = new Set([...allOffices]);
+  for (const match of Object.values(matches)) for (const chair of statedChairs(matchedEntities[match.qid])) referenced.add(chair.qid);
   for (const match of Object.values(matches)) {
     const entity = matchedEntities[match.qid];
     for (const prop of ['P1142', 'P1387', 'P155', 'P156', 'P1365', 'P1366', 'P807', 'P749']) for (const id of claimIds(entity, prop)) referenced.add(id);
@@ -450,6 +463,12 @@ async function main() {
           && !(other.start.date === s && other.end?.date === e));
         if (inside) { droppedTerms.push({ slug, office, officeLabel: labelOf(office), ...term }); continue; }
         leaders.push({ ...term, office, officeLabel: labelOf(office) });
+      }
+    }
+    if (!leaders.length) {
+      for (const chair of statedChairs(entity)) {
+        const name = labelOf(chair.qid);
+        if (name && chair.start) leaders.push({ qid: chair.qid, name, start: chair.start, end: chair.end, office: undefined, officeLabel: 'chairperson', basis: 'P488' });
       }
     }
     leaders.sort((a, b) => String(a.start?.date || '').localeCompare(String(b.start?.date || '')));
