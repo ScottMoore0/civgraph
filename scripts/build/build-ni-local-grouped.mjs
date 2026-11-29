@@ -41,6 +41,7 @@ import {
   niLocalNameKey
 } from '@civgraph/map/ni-local-groups.mjs';
 import { printedLabelText } from '@civgraph/map/printed-labels.mjs';
+import { qualifiedAreaKeys } from '@civgraph/map/election/area-join.mjs';
 import { ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { councilType } from '@civgraph/registries/councils.mjs';
@@ -61,8 +62,8 @@ import { statusMachines } from '@civgraph/registries/status-machines.mjs';
  * }} StatusRow
  */
 /** A data/elections/round-completeness.json entry. @typedef {{ text?: string, complete?: boolean }} Completeness */
-/** A boundary layer's feature (data/elections/ni-local/layer-features.json). @typedef {{ label: string, key?: string, county?: string, district?: string }} LayerFeature */
-/** A boundary layer's features. @typedef {{ labelProperty?: string, keyProps?: unknown, features: LayerFeature[] }} Layer */
+/** A boundary layer's feature (data/elections/ni-local/layer-features.json): its label, key, tiles' id, county and district. @typedef {{ label: string, key?: string, id?: string, county?: string, district?: string }} LayerFeature */
+/** A boundary layer's features, and the property the tiles' feature id is in. @typedef {{ labelProperty?: string, keyProps?: unknown, idProperty?: string, features: LayerFeature[] }} Layer */
 /** A feature with the key a contest is matched on. @typedef {LayerFeature & { matchKey: string }} GroupedFeature */
 /** A feature and its index in the layer. @typedef {{ feature: GroupedFeature, fi: number }} FeatureRef */
 /** A maps.json record, as far as the build reads it. @typedef {{ id: string, date?: string, name?: string, placeholder?: boolean }} MapEntry */
@@ -103,7 +104,7 @@ import { statusMachines } from '@civgraph/registries/status-machines.mjs';
 /**
  * A feature's results in one view (see buildLevel).
  * @typedef {{
- *   k: string, l: string, n: number, seats?: Record<string, number>, votes?: Record<string, number>, c?: number,
+ *   k: string, l: string, id?: string, n: number, seats?: Record<string, number>, votes?: Record<string, number>, c?: number,
  *   r?: [number, number][], hatch?: number, why?: string
  * }} FeatureItem
  */
@@ -111,7 +112,7 @@ import { statusMachines } from '@civgraph/registries/status-machines.mjs';
  * One level of one year (see buildLevel).
  * @typedef {{
  *   available: boolean, reason: string | null, sourceMapId?: string, layerId?: string | null, labelProperty?: string | undefined,
- *   keyProps?: unknown, editionDate?: string, editionName?: string,
+ *   keyProps?: unknown, idProperty?: string | null, editionDate?: string, editionName?: string,
  *   features: { councillors: FeatureItem[], aldermen: FeatureItem[] }, unplaced: [number, number][]
  * }} GroupedLevel
  */
@@ -691,7 +692,10 @@ function buildLevel(level, { firstDate, rounds, missing, mapsById, renderBySourc
   }
   const layer = /** @type {Layer} */ (layerFeatures[edition.id]);
   const render = renderBySource.get(edition.id);
-  const features = layer.features.map((feature) => ({ ...feature, matchKey: feature.key || feature.label }));
+  // Each area's own key (VICTORIA|DOWN is a Belfast ward and a Newtownards one: told apart by
+  // district), and its tiles' id, which the map draws and finds it by.
+  const areaKeys = qualifiedAreaKeys(layer.features);
+  const features = layer.features.map((feature, fi) => ({ ...feature, matchKey: /** @type {string} */ (areaKeys[fi]) }));
 
   // contest placements: feature index -> [[roundIndex, contestIndex]]
   /** @type {Map<number, [number, number][]>} */
@@ -877,7 +881,7 @@ function buildLevel(level, { firstDate, rounds, missing, mapsById, renderBySourc
         if (contest.contested) contested = 1;
       }
       /** @type {FeatureItem} */
-      const item = { k: feature.matchKey, l: feature.label, n: refs.length };
+      const item = { k: feature.matchKey, l: feature.label, ...(layer.idProperty && feature.id ? { id: feature.id } : {}), n: refs.length };
       if (refs.length) {
         item.seats = seats;
         if (contested) item.votes = votes;
@@ -905,6 +909,7 @@ function buildLevel(level, { firstDate, rounds, missing, mapsById, renderBySourc
     layerId: render?.id || null,
     labelProperty: layer.labelProperty,
     keyProps: layer.keyProps || null,
+    idProperty: layer.idProperty || null,
     editionDate: edition.date,
     editionName: mapEntry.name || render?.name || edition.id,
     features: { councillors, aldermen },

@@ -184,6 +184,9 @@ export interface ElectionStyleLayer {
   sourceMapId?: string | undefined;
   labelProperty?: string | null | undefined;
   geometryType?: string | undefined;
+  /** The property the tiles' feature id is in (results whose label another area shares are joined by it). */
+  promoteId?: string | null | undefined;
+  idProperty?: string | null | undefined;
 }
 
 /** A feature the app asks the manager about (enrichFeature): the renderer's, with the map it is on. */
@@ -221,7 +224,14 @@ export interface AnimationPayload {
 export interface BundleResult extends ElectionResult {
   featureAliases?: string[];
   featureNames?: string[];
-  featureMatches?: Array<{ name?: string; aliases?: string[] } | null>;
+  featureMatches?: Array<{ id?: string | number | null; name?: string; aliases?: string[] } | null>;
+  /** The feature index ids of the result's features. */
+  featureId?: string | number | null;
+  featureIds?: Array<string | number>;
+  /** Another area of the map has this result's label: it is joined to its features by id (area-join.mjs). */
+  featureNameShared?: boolean;
+  /** Labels the result's own feature may carry beyond its matched name (a council's other spellings). */
+  paintNames?: string[];
   animationPayload?: AnimationPayload | null | undefined;
   recallPetition?: RecallPetitionFigures | null;
   /** 'council' or 'district': a council's results drawn as one (buildCouncilAggregateResult). */

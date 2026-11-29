@@ -10,6 +10,13 @@ one (the Ulster DED sets and the 1901/1911 districts), and otherwise from the co
 administrative-areas edition by largest overlap, so a DED with no result can be told apart: in a
 district that polled that year (hatched, result missing) or in one that did not (left plain).
 
+Each feature also carries its id: the value the map's tiles promote to the feature id (the render
+layer's promoteId in render/metadata/maps-test-index.json). A name and county do not tell every
+area apart (Victoria is a Belfast ward and a Newtownards one, both in Down), so the map colours,
+outlines and hatches areas by this id, never by name. A layer promoted on civ_fid carries the
+source file's row number there (the tiles were cut with FID AS civ_fid), so its id is the row
+number, not a civ_fid column the file may hold.
+
 The FlatGeobuf files are the converted layers' sources, cached locally (render/source-cache is not
 in git). The output is committed, so scripts/build/build-ni-local-grouped.mjs runs from a clean checkout.
 Needs geopandas.
@@ -20,6 +27,7 @@ import geopandas as gpd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 OUT = os.path.join(ROOT, 'data', 'elections', 'ni-local', 'layer-features.json')
+RENDER_INDEX = os.path.join(ROOT, 'render', 'metadata', 'maps-test-index.json')
 NI_COUNTIES = {'ANTRIM', 'ARMAGH', 'DOWN', 'FERMANAGH', 'LONDONDERRY', 'TYRONE'}
 
 # source file -> label property, how to read the county and the district.
@@ -66,6 +74,25 @@ def county_of(value, island=False):
     return None
 
 
+def render_id_props():
+    """Each source map's tile id property (its render layer's promoteId)."""
+    with open(RENDER_INDEX, encoding='utf-8') as fh:
+        layers = json.load(fh).get('layers') or []
+    return {layer.get('sourceMapId'): layer.get('promoteId') for layer in layers if layer.get('sourceMapId') and layer.get('promoteId')}
+
+
+def feature_id(row, idx, id_prop):
+    """The feature's tile id as a string: the row number for civ_fid, else the property's value."""
+    if id_prop == 'civ_fid':
+        return str(int(idx))
+    value = row.get(id_prop)
+    if value is None or str(value) == 'nan':
+        return ''
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return str(value)
+
+
 def clean(value):
     if value is None:
         return ''
@@ -88,9 +115,11 @@ def main():
             frames[source] = gpd.read_file(path).to_crs(29902)
         return frames[source]
 
+    id_props = render_id_props()
     out = {}
     for source, spec in LAYERS.items():
         df = read(source)
+        id_prop = id_props.get(source)
         district_col = spec.get('district')
         districts = None
         if spec.get('districtFrom'):
@@ -114,6 +143,10 @@ def main():
             if spec.get('county') and county is None:
                 continue  # outside Northern Ireland
             item = {'label': label}
+            if id_prop:
+                fid = feature_id(row, idx, id_prop)
+                if fid:
+                    item['id'] = fid
             if spec.get('keyProps'):
                 item['key'] = '|'.join(clean(row.get(prop)) for prop in spec['keyProps'])
             if county:
@@ -133,10 +166,20 @@ def main():
                 if county_of(r.get('county')):
                     ni_districts.add(clean(r.get(LAYERS[spec['districtFrom']]['label'])))
             features = [f for f in features if f.get('district') in ni_districts]
+        if id_prop and not all(f.get('id') for f in features):
+            # Some features carry no id (the source lacks the property for them, so the tiles
+            # do too): the layer is drawn by its keys, as before.
+            id_prop = None
+            for f in features:
+                f.pop('id', None)
         entry = {'labelProperty': spec['label'], 'features': sorted(features, key=lambda f: f['label'])}
+        if id_prop:
+            # The tiles' feature id: the map draws and finds each area by it.
+            entry['idProperty'] = id_prop
         if spec.get('keyProps'):
-            # Two features can share a label (CLIFTON is a Belfast ward and a Bangor DED): the map
-            # tells them apart by these properties joined with '|'.
+            # Two features can share a label (CLIFTON is a Belfast ward and a Bangor DED): these
+            # properties joined with '|' name the area in the address; two can share even those
+            # (VICTORIA|DOWN), which the build tells apart by district.
             entry['keyProps'] = spec['keyProps']
         out[source] = entry
         print(f'{source}: {len(features)} features')

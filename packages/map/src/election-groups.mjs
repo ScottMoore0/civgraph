@@ -186,34 +186,41 @@ export function inGroupTimelineSeries(entry, active, memberKeys) {
 /**
  * One fill (or line, or opacity) expression for a layer several members are drawn on: their
  * `match` pairs together, the first member's pair winning a label two members name. A member with
- * no match (nothing of it on the layer) adds nothing.
- * @param {unknown[]} expressions each a ['match', input, ...label, value, fallback] or a plain value
+ * no match (nothing of it on the layer) adds nothing. A member's expression may match on the
+ * features' ids first and fall back to their labels (area-join.mjs): the pairs are merged by what
+ * they match on, ids outside labels as each member has them.
+ * @param {unknown[]} expressions each a ['match', input, ...label, value, fallback] (whose fallback
+ *   may be another such match) or a plain value
  * @param {unknown} [fallback] what the layer shows where no member has a result: by default the
  *   first expression's own (every member's is the same where the layer is the same)
  * @returns {unknown}
  */
 export function mergeMatchExpressions(expressions, fallback = fallbackOf(expressions[0])) {
-  /** @type {unknown} */
-  let input = null;
-  /** @type {unknown[]} */
-  const pairs = [];
-  const seen = new Set();
+  /** @type {Map<string, { input: unknown, pairs: unknown[], seen: Set<string> }>} */
+  const byInput = new Map();
   for (const expression of expressions) {
-    if (!Array.isArray(expression) || expression[0] !== 'match' || expression.length < 5) continue;
-    input ??= expression[1];
-    for (let i = 2; i < expression.length - 1; i += 2) {
-      const label = JSON.stringify(expression[i]);
-      if (seen.has(label)) continue;
-      seen.add(label);
-      pairs.push(expression[i], expression[i + 1]);
+    let node = expression;
+    while (Array.isArray(node) && node[0] === 'match' && node.length >= 5) {
+      const inputKey = JSON.stringify(node[1]);
+      if (!byInput.has(inputKey)) byInput.set(inputKey, { input: node[1], pairs: [], seen: new Set() });
+      const group = /** @type {{ input: unknown, pairs: unknown[], seen: Set<string> }} */ (byInput.get(inputKey));
+      for (let i = 2; i < node.length - 1; i += 2) {
+        const label = JSON.stringify(node[i]);
+        if (group.seen.has(label)) continue;
+        group.seen.add(label);
+        group.pairs.push(node[i], node[i + 1]);
+      }
+      node = node[node.length - 1];
     }
   }
-  return pairs.length ? ['match', input, ...pairs, fallback] : fallback;
+  return [...byInput.values()].reduceRight((inner, group) => ['match', group.input, ...group.pairs, inner], fallback);
 }
 
-/** A match expression's fallback, or a plain value itself. @param {unknown} expression */
+/** A match expression's innermost fallback, or a plain value itself. @param {unknown} expression */
 function fallbackOf(expression) {
-  return Array.isArray(expression) && expression[0] === 'match' ? expression[expression.length - 1] : expression;
+  let node = expression;
+  while (Array.isArray(node) && node[0] === 'match') node = node[node.length - 1];
+  return node;
 }
 
 /**

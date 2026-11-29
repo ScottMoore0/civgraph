@@ -31,6 +31,7 @@ import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
 import { cleanedNameParts, cleanedWithFill, cleanPrintedName, fillText } from '@civgraph/core/printed-names.mjs';
 import { areaCandidateColours, areaCountSheet, areaFeatureNames, areaResultsFirst, areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
+import { markSharedFeatureNames } from '@civgraph/map/election/area-join.mjs';
 
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceRow} SourceRow */
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceConstituency} SourceConstituency */
@@ -2001,6 +2002,7 @@ async function buildReferendumGeographyModes(entry, bundle, layerBySource, featu
       anchor: match ? findAnchorForMatch(anchorIndex, match, { constituency: name }) : null
     });
   }
+  markSharedFeatureNames(turnoutResults, featureIndex?.items);
 
   const resultsMode = {
     id: 'results',
@@ -2115,6 +2117,7 @@ async function buildAreaResultsGeographyModes(entry, bundle, layerBySource, feat
     });
   }
   if (!results.length) return null;
+  markSharedFeatureNames(results, featureIndex.items);
   const stylingModes = AREA_RESULT_STYLE_MODES.filter((mode) => modeAvailable(mode, results));
   const nationalMode = {
     id: 'results',
@@ -2512,6 +2515,11 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
       });
     }
   }
+
+  // A result whose area's label another area of the map shares (Victoria in Belfast and in
+  // Newtownards) is joined to its area by id on the map, not by that label (area-join.mjs).
+  const sharedNames = markSharedFeatureNames(results, featureIndex?.items);
+  if (sharedNames) console.warn(`[test2 elections] ${key}: ${sharedNames} result(s) share their area's label with another area of ${geography?.sourceMapId}; joined by feature id`);
 
   // An election in which every return was unopposed (a president elected unopposed, or an
   // unopposed by-election) is itself uncontested.
