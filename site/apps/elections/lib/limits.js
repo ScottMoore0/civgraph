@@ -16,6 +16,8 @@
  *                  transfers votes (the election-types registry's `transfers`);
  *   seats-hidden   for such a system no seat estimate is shown at all (owner, 28 Nov 2026, O2:
  *                  until a transfer-aware model exists); the votes and shares still are;
+ *   review       an election whose results are under review (owner, 29 Nov 2026, O10: the
+ *                  election-bodies registry's underReview, Northern Ireland's councils 1921-67);
  *   gender, incumbency, party, unopposed
  *                  the pivot table's notes, from counts of the rows behind the table on screen.
  *
@@ -26,6 +28,7 @@
 import { NO_PARTY_RECORDED } from '../../../pkg/core/src/election-domain.mjs';
 import { votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { isWinnersOnlyRecord, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { UNDER_REVIEW_TEXT, electionUnderReview } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 
 /** Every fixed sentence a note can use (each a key of data/i18n/strings/elections.txt). */
 export const NOTE = Object.freeze({
@@ -69,7 +72,7 @@ export function counted(id, n, fmt, total) {
 
 /**
  * A data note: an id (the data-limit attribute, for tests and styling hooks) and its sentences.
- * @typedef {{ id: 'winners' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
+ * @typedef {{ id: 'winners' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
  */
 
 /** Whether a voting system's count transfers votes (registry `transfers`). @param {unknown} system */
@@ -182,6 +185,14 @@ export function pivotLimits(settings, counts, fmt) {
   if (VOTE_MEASURES.has(settings.measure) && unopposed) out.push({ id: 'unopposed', sentences: [counted('unopposed', unopposed, fmt, total)] });
   return out;
 }
+
+/**
+ * The under-review note of an election's pages (owner, 29 Nov 2026, O10: Northern Ireland's
+ * council results 1921-67, the election-bodies registry's underReview), or null.
+ * @param {{ bodySlug?: unknown, date?: unknown }} election
+ * @returns {Limit | null}
+ */
+export const underReviewLimit = (election) => (electionUnderReview(election.bodySlug, election.date) ? { id: 'review', sentences: [UNDER_REVIEW_TEXT.note] } : null);
 
 /**
  * Whether a breakdown by gender may be drawn for a selection (owner, 29 Nov 2026, O6): at least

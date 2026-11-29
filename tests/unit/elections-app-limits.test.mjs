@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql, summaryLosersMissing,
+  COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, underReviewLimit, pivotLimitsSql, summaryLosersMissing,
   swingLimit, votesMissingNote,
 } from '../../site/apps/elections/lib/limits.js';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
@@ -102,6 +102,18 @@ test('O6: a table by gender only where at least 95% of the selection has a recor
   const hidden = genderHiddenLimit({ total: 1000, gender: 110 }, fmtInt);
   assert.equal(hidden.id, 'gender');
   assert.deepEqual(hidden.sentences, ['Gender is recorded for 110 of the 1,000 candidacies in this table.', NOTE.genderBreakdownHidden, NOTE.genderNeverInferred]);
+});
+
+test('O10: Northern Ireland council results 1921-67 carry the under-review note, and nothing else does', async () => {
+  const { UNDER_REVIEW_TEXT } = await import('../../packages/registries/src/browser/election-group-lists.mjs');
+  for (const [bodySlug, date] of [['antrim-county-council', '1924-06-05'], ['belfast-county-borough-council', '1921-01-20'], ['newry-urban-district-council', '1967-05-17'], ['gilford-town-commissioners', '1932-01-15']]) {
+    assert.deepEqual(underReviewLimit({ bodySlug, date }), { id: 'review', sentences: [UNDER_REVIEW_TEXT.note] }, `${bodySlug} ${date}`);
+  }
+  for (const [bodySlug, date] of [['antrim-county-council', '1920-06-03'], ['belfast-county-borough-council', '1968-05-01'], ['local-government', '1973-05-30'], ['dail-eireann', '1927-09-15'], ['ireland-local', '1950-06-01'], ['antrim-county-council', '']]) {
+    assert.equal(underReviewLimit({ bodySlug, date }), null, `${bodySlug} ${date}`);
+  }
+  const english = new Set(Object.values(JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings));
+  assert.ok(english.has(UNDER_REVIEW_TEXT.note), 'the note is keyed (R10)');
 });
 
 test('a note is one span a sentence, escaped, with its limit named', () => {

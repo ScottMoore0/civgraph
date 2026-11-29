@@ -9,7 +9,7 @@ import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName,
 } from '../lib/format.js';
-import { NOTE, counted, limitHtml, summaryLosersMissing } from '../lib/limits.js';
+import { NOTE, counted, limitHtml, summaryLosersMissing, underReviewLimit } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -124,6 +124,8 @@ export async function render(root, route, ctx) {
   const stvTransfers = isStv(detail.votingSystem) && !referendum && withVotes > 0;
   const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>${r.note ? ` <span class="el-muted">${esc(r.note)}</span>` : ''}</li>`).join('');
 
+  // O10: Northern Ireland's council results 1921-67 are under review (lib/limits.js).
+  const review = underReviewLimit(detail);
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › ${esc(fmtDate(detail.date))}</nav>
     <header class="el-head">
@@ -131,6 +133,7 @@ export async function render(root, route, ctx) {
       <p class="el-lead">${[fmtDate(detail.date), referendum ? '' : detail.kind || '', systemName(detail.votingSystem)].filter(Boolean).map((t) => esc(t)).join(' · ')}</p>
       <p class="el-nav">${before ? `<a href="${appUrl.election(before.key)}">← ${esc(before.displayTitle)}</a>` : ''}${after ? `<a href="${appUrl.election(after.key)}">${esc(after.displayTitle)} →</a>` : ''}</p>
     </header>
+    ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts">
       <dt>Seats</dt><dd>${fmtInt(seats)}</dd>
       <dt>Contests</dt><dd>${fmtInt(results.length)}${unopposed ? ` (${unopposed} returned unopposed)` : ''}</dd>

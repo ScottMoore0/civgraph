@@ -76,6 +76,12 @@ export interface LabelledGroups {
   groups: {
     label: string;
     match: Match;
+    /** The group's elections dated from `from` to `to` carry a note on their pages that the results are under review. */
+    underReview?: {
+      from: Date;
+      to: Date;
+      why: string;
+    };
   }[];
   /** The group of a value no group takes. */
   fallback: string;

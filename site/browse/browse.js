@@ -11,6 +11,7 @@ import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
 import { PORTRAITS, SITE } from '../pkg/config/src/config.js';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
+import { UNDER_REVIEW_TEXT, electionUnderReview } from '../pkg/registries/src/browser/election-group-lists.mjs';
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
 import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 import { portraitView } from '../pkg/core/src/portrait.mjs';
@@ -2744,6 +2745,12 @@ function renderHeaderPanel(type, item, pinnedRows = []) {
   const completeness = type === 'elections' && item['completenessNote']
     ? `<p class="browse-note browse-completeness-note" role="note">${escapeHtml(item['completenessNote'])}</p>`
     : '';
+  // O10 (owner, 29 Nov 2026): Northern Ireland's council results 1921-67 are under review, on the
+  // election and on each of its results (the election-bodies registry's underReview).
+  const electionKey = String(item['parentElectionKey'] || item['key'] || item['id'] || '');
+  const review = type === 'elections' && electionUnderReview(item['bodySlug'] || electionKey.split('__')[0], item['date'] || electionKey.split('__')[1])
+    ? `<p class="browse-note browse-review-note" role="note" data-limit="review">${escapeHtml(UNDER_REVIEW_TEXT.note)}</p>`
+    : '';
   // A person's portrait, Civgraph's copy of a Wikimedia Commons file with its credit, beside the
   // facts (scripts/lib/person-portraits.mjs says who has one).
   const portraitShown = type === 'persons'
@@ -2753,7 +2760,7 @@ function renderHeaderPanel(type, item, pinnedRows = []) {
     <section class="browse-detail__panel browse-reader-summary${portraitShown ? ' browse-reader-summary--portrait' : ''}">
       <div class="browse-detail__body">
         ${portraitShown ? String(portrait(portraitShown, { className: 'browse-reader-summary__portrait' })) : ''}
-        ${completeness}
+        ${review}${completeness}
         ${lede ? `<p class="browse-reader-summary__lede">${escapeHtml(lede)}</p>` : ''}
         ${renderDefinitionRows(primary, 'browse-reader-facts')}
         ${renderBadges(item)}
