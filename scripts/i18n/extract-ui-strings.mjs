@@ -238,10 +238,10 @@ export const TODO_CLASSES = ['interface', 'later'];
 export const LIST_HEADER = '# class<TAB>surface<TAB>files<TAB>text';
 
 /**
- * A line every list written since 29 Nov 2026 carries: tests/unit/i18n-untranslated.test.mjs
+ * A line every list written since 29 Nov 2026 carries: i18n-untranslated.test.mjs
  * holds such a list's count still to key to the source's. An older list's count may be stale.
  */
-export const CURRENT_MARK = '# Kept current: tests/unit/i18n-untranslated.test.mjs fails when its count still to key differs from the source.';
+export const CURRENT_MARK = '# Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.';
 
 /**
  * Has this review list (its text) a class column? A list from before the triage has none.

@@ -74,7 +74,7 @@ Unlisted means: not on the Apps page, not in the sitemap, `noindex` (meta tag or
   it stays a draft (section 3).
 - [ ] **Accessibility statement** is approved and linked, or stays a draft.
 - [ ] **`/.well-known/security.txt`** answers as plain text with a current `Expires`.
-  Check: https://civgraph.net/.well-known/security.txt; `tests/unit/security-txt.test.mjs`.
+  Check: https://civgraph.net/.well-known/security.txt; `security-txt.test.mjs`.
 
 ## 5. Attribution and licences for every map and dataset
 
@@ -121,7 +121,7 @@ for, are kept outside this repository; this public checklist does not name them.
   `form-action 'self'`, `upgrade-insecure-requests`).
   Check: `npm run audit:live` (section "headers"); `site/_headers` (the `/*` block reaches
   static files only; `functions/_middleware.js` gives Function answers the same headers, and
-  `tests/unit/security-headers.test.mjs` keeps the two equal).
+  `security-headers.test.mjs` keeps the two equal).
 - [ ] **The live cache headers are the ones `site/_headers` sets** (the Cloudflare zone's
   Browser Cache TTL must not override them). Check: `curl -I https://civgraph.net/sw.js` shows
   `no-cache`.
@@ -154,9 +154,9 @@ for, are kept outside this repository; this public checklist does not name them.
 
 - [ ] **`/sw.js` revalidates on every load** (`Cache-Control: no-cache`) and a new version takes
   over at once (`skipWaiting` and `clients.claim`).
-  Check: `npm run check:app-shell-cache`; `tests/unit/service-worker-lifecycle.test.mjs`;
+  Check: `npm run check:app-shell-cache`; `service-worker-lifecycle.test.mjs`;
   live header via `npm run audit:live`.
-- [ ] **The retired workers are killed** (`/render/sw.js`, `/test/sw.js`, `/test2/sw.js`).
+- [ ] **The retired workers are killed** (the `sw.js` of the retired `/render`, `/test` and `/test2` apps).
   Check: `npm run test:browser:maps` (retired-service-worker spec).
 - [ ] **Cache tokens are current** after a landing. Check: `npm run check:browse-cache`,
   `npm run check:app-shell-cache`.
@@ -164,7 +164,7 @@ for, are kept outside this repository; this public checklist does not name them.
 ## 11. Phone layout
 
 - [ ] **No page scrolls sideways at 375 px**; the header menu works by touch and keyboard.
-  Check: `npm run test:browser:shell`, `tests/browser/home-mobile.spec.cjs`, the "fits a phone
+  Check: `npm run test:browser:shell`, `home-mobile.spec.cjs`, the "fits a phone
   screen" cases of each app's spec; spot-check the pages of section 1 at 375 px.
 
 ## 12. Accessibility basics
@@ -175,7 +175,7 @@ for, are kept outside this repository; this public checklist does not name them.
 - [ ] **Contrast:** WCAG AA in light and dark themes.
 - [ ] **Language:** `<html lang>` is set, and text in Irish carries `lang="ga"`.
   Check: `npm run audit:live` (section "pages": main, h1, alt, lang);
-  `tests/browser/contrast-audit.spec.cjs`, `tests/browser/accessible-names.spec.cjs` and the axe
+  `contrast-audit.spec.cjs`, `accessible-names.spec.cjs` and the axe
   cases in each app's spec (`npm run test:browser`).
 
 ## 13. Performance
@@ -183,7 +183,7 @@ for, are kept outside this repository; this public checklist does not name them.
 - [ ] **Shared CSS within budget** (240 KB, `scripts/build/shell-assets.mjs`) and the map app's
   entry CSS within budget (160 KB, "Entry CSS" in `npm run check:test2`).
 - [ ] **Cold load within budget.** Check: `npm run check:performance:test2:cold`.
-- [ ] **No layout shift on the main pages.** Check: `tests/browser/layout-shift.spec.cjs`.
+- [ ] **No layout shift on the main pages.** Check: `layout-shift.spec.cjs`.
 - [ ] **Page weight:** content pages under about 300 KB transferred before images; the map page's
   first load as measured by the cold-load check. Check: `npm run audit:live` prints each page's
   HTML size; the browser's network panel for the rest.
@@ -206,7 +206,7 @@ for, are kept outside this repository; this public checklist does not name them.
 - [ ] **`?lang=` means only the interface language on every page.** An app's own language
   setting has its own parameter (Words: `?speech=`; Lawmakers speech search: see the audit).
 - [ ] **The untranslated-strings list is current**: its count of strings still to key is the
-  source's. Check: `node --test tests/unit/i18n-untranslated.test.mjs` (part of `npm run test:unit`).
+  source's. Check: `node --test i18n-untranslated.test.mjs (part of `npm run test:unit`).
 - [ ] **Coverage** is reported: `npm run check:i18n` prints interface strings per language;
   `data/i18n/review/coverage.json`.
 

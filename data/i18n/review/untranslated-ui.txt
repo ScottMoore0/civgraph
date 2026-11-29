@@ -4,7 +4,7 @@
 # in data/i18n/review/untranslated-ui-triage.tsv (see its header).
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
-# Kept current: tests/unit/i18n-untranslated.test.mjs fails when its count still to key differs from the source.
+# Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
 # Counts: interface 57, data 229, prose 102, code 97, part 97, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.

@@ -142,7 +142,7 @@ LOGAINM_API_KEY=... node scripts/i18n/fetch-logainm.mjs        # Logainm API (ne
   text still to key (class `interface`; none `later`). The rest have a class from
   `review/untranslated-ui-triage.tsv`: data values, long prose, code, and pieces of sentences
   built in code (`part`). The list's header gives the counts.
-  `tests/unit/i18n-untranslated.test.mjs` holds the list's count still to key to the source's,
+  `i18n-untranslated.test.mjs` holds the list's count still to key to the source's,
   so the list cannot fall out of date, and keeps that count from growing: new interface text is
   keyed in `strings/<surface>.txt`, or classed in the triage file. (Until 29 November the test
   misread the list's column line and counted every line, so the list said 0 while 82 were
