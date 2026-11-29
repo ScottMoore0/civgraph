@@ -3,7 +3,7 @@
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
   "filled": 2039,
-  "reviewed": 1499
+  "reviewed": 1496
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -7922,19 +7922,6 @@
       "ward": "ballyclare"
      }
     ]
-   },
-   "W. H. Beggs": {
-    "first": "William",
-    "rule": "reviewed-same-ward-record",
-    "personId": 139666,
-    "evidence": [
-     {
-      "name": "William Beggs",
-      "year": 1952,
-      "ward": "ballyclare",
-      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1952-05-21/ballyclare.json"
-     }
-    ]
    }
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1946-09-18/ballyclare.json": {
@@ -8006,19 +7993,6 @@
       "name": "William Gillespie",
       "year": 1939,
       "ward": "ballyclare"
-     }
-    ]
-   },
-   "W. H. Beggs": {
-    "first": "William",
-    "rule": "reviewed-same-ward-record",
-    "personId": 139666,
-    "evidence": [
-     {
-      "name": "William Beggs",
-      "year": 1952,
-      "ward": "ballyclare",
-      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1952-05-21/ballyclare.json"
      }
     ]
    },
@@ -8698,23 +8672,10 @@
     ]
    },
    "J. Millar": {
-    "first": "James",
-    "rule": "reviewed-same-ward-record",
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
     "personId": 141268,
-    "evidence": [
-     {
-      "name": "James Black Millar",
-      "year": 1964,
-      "ward": "market",
-      "sourceFile": "data/elections-source/data/elections/ballymena-borough-council/1964-05-20/market-ward.json"
-     },
-     {
-      "name": "James Black Millar",
-      "year": 1967,
-      "ward": "market",
-      "sourceFile": "data/elections-source/data/elections/ballymena-borough-council/1967-05-17/market-ward.json"
-     }
-    ]
+    "evidence": []
    },
    "P. J. Burke": {
     "first": "Patrick",
@@ -23242,27 +23203,6 @@
     ]
    }
   },
-  "data/elections-source/data/elections/coleraine-borough-council/1936-05-15/coleraine.json": {
-   "W. Crofton Dalzell": {
-    "first": "William",
-    "rule": "reviewed-same-ward-record",
-    "personId": 142589,
-    "evidence": [
-     {
-      "name": "William Dalzell",
-      "year": 1926,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1926-01-15/coleraine.json"
-     },
-     {
-      "name": "William Dalzell",
-      "year": 1923,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1923-01-15/coleraine.json"
-     }
-    ]
-   }
-  },
   "data/elections-source/data/elections/coleraine-borough-council/1939-05-15/coleraine.json": {
    "A. D. Sutherland": {
     "first": "Alexander",
@@ -23855,31 +23795,6 @@
       "year": 1961,
       "ward": "coleraine",
       "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1961-05-17/coleraine.json"
-     }
-    ]
-   },
-   "Lt. Col. J. D. Christie": {
-    "first": "John",
-    "rule": "reviewed-same-ward-record",
-    "personId": 141734,
-    "evidence": [
-     {
-      "name": "John Christie",
-      "year": 1964,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1964-05-20/coleraine.json"
-     },
-     {
-      "name": "Jock Christie",
-      "year": 1961,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1961-05-17/coleraine.json"
-     },
-     {
-      "name": "John Christie",
-      "year": 1955,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1955-05-18/coleraine.json"
      }
     ]
    }
@@ -31556,29 +31471,10 @@
   },
   "data/elections-source/data/elections/dungannon-rural-district-council/1967-06-01/mountjoy.json": {
    "P. McGrath": {
-    "first": "Patrick",
-    "rule": "reviewed-same-ward-record",
+    "first": "Paul",
+    "rule": "reviewed-newspaper",
     "personId": 146634,
-    "evidence": [
-     {
-      "name": "Patrick McGrath",
-      "year": 1964,
-      "ward": "mountjoy",
-      "sourceFile": "data/elections-source/data/elections/dungannon-rural-district-council/1964-06-04/mountjoy.json"
-     },
-     {
-      "name": "Patrick McGrath",
-      "year": 1958,
-      "ward": "mountjoy",
-      "sourceFile": "data/elections-source/data/elections/dungannon-rural-district-council/1958-06-05/mountjoy.json"
-     },
-     {
-      "name": "Patrick M'Grath",
-      "year": 1955,
-      "ward": "mountjoy",
-      "sourceFile": "data/elections-source/data/elections/dungannon-rural-district-council/1955-06-02/mountjoy.json"
-     }
-    ]
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/dungannon-urban-district-council/1926-01-15/central-ward.json": {
@@ -32276,6 +32172,12 @@
      }
     ]
    },
+   "J. Walker": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139424,
+    "evidence": []
+   },
    "R. Newton": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -32528,6 +32430,12 @@
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/east-ward.json"
      }
     ]
+   },
+   "J. Walker": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139424,
+    "evidence": []
    },
    "K. H. Henry": {
     "first": "Knox",
@@ -34000,17 +33908,11 @@
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/south-ward.json": {
    "C. Patterson": {
-    "first": "Charles",
-    "rule": "reviewed-same-ward-record",
+    "first": "Irvine",
+    "initialIs": "Charles",
+    "rule": "reviewed-newspaper",
     "personId": 139268,
-    "evidence": [
-     {
-      "name": "Chas. E. Patterson",
-      "year": 1955,
-      "ward": "south",
-      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1955-05-18/south-ward.json"
-     }
-    ]
+    "evidence": []
    },
    "J. Glennie": {
     "first": "John",
@@ -48126,17 +48028,10 @@
   },
   "data/elections-source/data/elections/lurgan-rural-district-council/1949-06-02/brownlowsderry.json": {
    "J. McAlinden": {
-    "first": "John",
-    "rule": "reviewed-same-ward-record",
+    "first": "James",
+    "rule": "reviewed-newspaper",
     "personId": 135847,
-    "evidence": [
-     {
-      "name": "John M'Alinden",
-      "year": 1939,
-      "ward": "brownlowsderry",
-      "sourceFile": "data/elections-source/data/elections/lurgan-rural-district-council/1939-05-25/brownlowsderry.json"
-     }
-    ]
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/lurgan-rural-district-council/1949-06-02/carrowbrack.json": {
@@ -67250,19 +67145,6 @@
       "name": "Edward Caulfield",
       "year": 1946,
       "ward": "west ward"
-     }
-    ]
-   },
-   "J. Barry": {
-    "first": "James",
-    "rule": "reviewed-same-ward-record",
-    "personId": 141090,
-    "evidence": [
-     {
-      "name": "James Barry",
-      "year": 1964,
-      "ward": "west",
-      "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1964-05-20/west-ward.json"
      }
     ]
    },

@@ -116,7 +116,7 @@ for (const r of rows) {
   bySurname.set(k, list);
 }
 
-/** @type {Record<string, Record<string, { first?: string, middle?: string, rule: string, personId: number | null, evidence: import('@civgraph/core/printed-names.mjs').FillEvidence[] }>>} */
+/** @type {Record<string, Record<string, { first?: string, middle?: string, initialIs?: string, rule: string, personId: number | null, evidence: import('@civgraph/core/printed-names.mjs').FillEvidence[] }>>} */
 const fills = {};
 /** @type {string[][]} */
 const review = [];
@@ -148,7 +148,9 @@ for (const r of rows) {
     if (heldHere) counts.heldResolved += 1;
   } else if (settled?.kind === 'fill' && settled.first) {
     // A held case the review settled: the forename its citations give.
-    (fills[r.sourceFile] ||= {})[r.name] = { first: settled.first, rule: settled.reason, personId: r.personId, evidence: settled.evidence };
+    (fills[r.sourceFile] ||= {})[r.name] = settled.initialIs
+      ? { first: settled.first, initialIs: settled.initialIs, rule: settled.reason, personId: r.personId, evidence: settled.evidence }
+      : { first: settled.first, rule: settled.reason, personId: r.personId, evidence: settled.evidence };
     counts.reviewedFilled += 1;
     if (heldHere) counts.heldResolved += 1;
   } else if (settled?.kind === 'none') {

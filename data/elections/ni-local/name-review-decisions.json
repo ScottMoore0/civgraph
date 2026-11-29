@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Reviewed decisions on the pre-1973 Northern Ireland council candidates' names that the forename fills held for review (data/elections/ni-local/name-review.csv; review of 29 Nov 2026, owner-approved). Each decision is keyed by contest file and the name as read (candidateName). 'resolved': the forename the evidence settles, applied to the cleaned name only, by scripts/ingest/ni-local/build-forename-fills.mjs (reviewed-same-ward-record: a written-out forename of the surname in the same council and ward or division within fifteen years, under another person record, with no rival of the surname there; reviewed-same-person: the same person record writes it out, in the same council or one whose area takes in the place; reviewed-newspaper: a newspaper report of the time names the candidate in full). 'kept': the printed form stays (kept-woman-title: a woman's title is never filled; kept-as-printed: the evidence goes no further). Citations name the source, date and page and say what it states, paraphrased; nothing is quoted. The name as printed and candidateName are never changed, and no person id is changed: a resolution that would join two person records is listed for the owner, not made.",
  "counts": {
-  "resolved": 1499,
-  "kept": 135
+  "resolved": 1496,
+  "kept": 140
  },
  "decisions": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -6034,53 +6034,26 @@
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1937-10-15/ballyclare.json": {
    "W. H. Beggs": {
-    "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
-    "confidence": "medium",
-    "first": "William",
-    "evidence": [
-     {
-      "name": "William Beggs",
-      "year": 1952,
-      "ward": "ballyclare",
-      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1952-05-21/ballyclare.json"
-     }
-    ],
+    "decision": "kept",
+    "rule": "kept-as-printed",
+    "confidence": "high",
     "citations": [
      {
-      "source": "Civgraph contest ballyclare-urban-district-council/1952-05-21/ballyclare.json (from Belfast News-Letter, 22 May 1952, p. 5 (\"Urban Councils: Ballyclare\"))",
-      "states": "Ballyclare Urban District Council 1952, ballyclare: the return prints \"William Beggs\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=BNL19520522.1.5"
+      "source": "Civgraph contest ballyclare-urban-district-council/1946-09-18/ballyclare.json (from Larne Times, 19 September 1946, p. 6)",
+      "states": "W. Beggs (elected) and W. H. Beggs (not elected) both stood in 1946: two men; the written-out William Beggs (138888) is the W. Beggs of 1946-55, so his forename does not settle this one (w32-ni-fills-fix, owner approval of 29 Nov 2026: fill William withdrawn)"
      }
     ]
    }
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1946-09-18/ballyclare.json": {
    "W. H. Beggs": {
-    "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
+    "decision": "kept",
+    "rule": "kept-as-printed",
     "confidence": "high",
-    "first": "William",
-    "evidence": [
-     {
-      "name": "William Beggs",
-      "year": 1952,
-      "ward": "ballyclare",
-      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1952-05-21/ballyclare.json"
-     }
-    ],
     "citations": [
      {
-      "source": "Larne Times (British Newspaper Archive)",
-      "date": "1946-09-05",
-      "page": "p. 5",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001532/19460905/",
-      "states": "names William Beggs. William Hugh Beggs in its report touching ballyclare (1946)"
-     },
-     {
-      "source": "Civgraph contest ballyclare-urban-district-council/1952-05-21/ballyclare.json (from Belfast News-Letter, 22 May 1952, p. 5 (\"Urban Councils: Ballyclare\"))",
-      "states": "Ballyclare Urban District Council 1952, ballyclare: the return prints \"William Beggs\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=BNL19520522.1.5"
+      "source": "Civgraph contest ballyclare-urban-district-council/1946-09-18/ballyclare.json (from Larne Times, 19 September 1946, p. 6)",
+      "states": "W. Beggs (elected, 235) and W. H. Beggs (not elected, 207) both stood in this contest: two men; the written-out William Beggs (138888) is W. Beggs (w32-ni-fills-fix, owner approval of 29 Nov 2026: fill William withdrawn)"
      }
     ]
    },
@@ -6614,33 +6587,34 @@
   "data/elections-source/data/elections/ballymena-borough-council/1955-05-18/market-ward.json": {
    "J. Millar": {
     "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
-    "confidence": "medium",
-    "first": "James",
-    "evidence": [
-     {
-      "name": "James Black Millar",
-      "year": 1964,
-      "ward": "market",
-      "sourceFile": "data/elections-source/data/elections/ballymena-borough-council/1964-05-20/market-ward.json"
-     },
-     {
-      "name": "James Black Millar",
-      "year": 1967,
-      "ward": "market",
-      "sourceFile": "data/elections-source/data/elections/ballymena-borough-council/1967-05-17/market-ward.json"
-     }
-    ],
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Joseph",
     "citations": [
      {
-      "source": "Civgraph contest ballymena-borough-council/1964-05-20/market-ward.json (from Ballymena Observer, 28 May 1964, p. 4 (\"Borough of Ballymena: Notice of Result of Elections, 1964 (aldermen and councillors)\"))",
-      "states": "Ballymena Borough Council 1964, market: the return prints \"James Black Millar\"",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001426/19640528/041/0004"
+      "source": "Irish News (Irish Newspaper Archives)",
+      "date": "1955-05-06",
+      "page": "p. 1",
+      "url": "https://irishnewsarchive.com/?a=d&d=INW19550506.1.1",
+      "states": "says G. F. Mawhinney had contested a Market Ward by-election some months before and was beaten by Councillor Joseph Millar"
      },
      {
-      "source": "Civgraph contest ballymena-borough-council/1967-05-17/market-ward.json (from Ballymena Observer, 25 May 1967, p. 9 (\"Borough of Ballymena: Notice of Result of Elections, 1967\"))",
-      "states": "Ballymena Borough Council 1967, market: the return prints \"James Black Millar\"",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001426/19670525/172/0009"
+      "source": "Irish News (Irish Newspaper Archives)",
+      "date": "1955-05-05",
+      "page": "p. 5",
+      "url": "https://irishnewsarchive.com/?a=d&d=INW19550505.1.5",
+      "states": "says Mr. Mawhinney was beaten at the by-election by Councillor Millar"
+     },
+     {
+      "source": "Belfast News-Letter (Irish Newspaper Archives)",
+      "date": "1955-05-19",
+      "page": "p. 8",
+      "url": "https://irishnewsarchive.com/?a=d&d=BNL19550519.1.8",
+      "states": "gives the Market Ward result with J. Millar second, 863 votes, all the elected being former members"
+     },
+     {
+      "source": "Civgraph person record 148734",
+      "states": "James Black Millar, Market Ward 1964-67, is another man (w32-ni-fills-fix, owner approval of 29 Nov 2026: the earlier fill James rested on him)"
      }
     ]
    },
@@ -20849,34 +20823,13 @@
   },
   "data/elections-source/data/elections/coleraine-borough-council/1936-05-15/coleraine.json": {
    "W. Crofton Dalzell": {
-    "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
-    "confidence": "medium",
-    "first": "William",
-    "evidence": [
-     {
-      "name": "William Dalzell",
-      "year": 1926,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1926-01-15/coleraine.json"
-     },
-     {
-      "name": "William Dalzell",
-      "year": 1923,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1923-01-15/coleraine.json"
-     }
-    ],
+    "decision": "kept",
+    "rule": "kept-as-printed",
+    "confidence": "high",
     "citations": [
      {
-      "source": "Civgraph contest coleraine-borough-council/1926-01-15/coleraine.json (from Belfast News-Letter, 6 January 1926, p. 10 (\"Municipal elections\"))",
-      "states": "Coleraine Borough Council 1926, coleraine: the return prints \"William Dalzell\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=BNL19260106.1.10"
-     },
-     {
-      "source": "Civgraph contest coleraine-borough-council/1923-01-15/coleraine.json (from Belfast Telegraph, 6 January 1923, p. 6 (\"The urban elections: position summarised\"))",
-      "states": "Coleraine Borough Council 1923, coleraine: the return prints \"William Dalzell\"",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0002318/19230106/116/0006"
+      "source": "Civgraph contest coleraine-borough-council/1936-05-15/coleraine.json",
+      "states": "W. Crofton Dalzell and William Dalzell (139121) were both returned in this contest: two men, so William Dalzell's forename does not settle this one (w32-ni-fills-fix, owner approval of 29 Nov 2026: fill William withdrawn)"
      }
     ]
    }
@@ -21345,59 +21298,13 @@
     ]
    },
    "Lt. Col. J. D. Christie": {
-    "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
+    "decision": "kept",
+    "rule": "kept-as-printed",
     "confidence": "high",
-    "first": "John",
-    "evidence": [
-     {
-      "name": "John Christie",
-      "year": 1964,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1964-05-20/coleraine.json"
-     },
-     {
-      "name": "Jock Christie",
-      "year": 1961,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1961-05-17/coleraine.json"
-     },
-     {
-      "name": "John Christie",
-      "year": 1955,
-      "ward": "coleraine",
-      "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1955-05-18/coleraine.json"
-     }
-    ],
     "citations": [
      {
-      "source": "Belfast News-Letter (Irish Newspaper Archives)",
-      "date": "1967-05-04",
-      "page": "p. 7",
-      "url": "https://irishnewsarchive.com/?a=d&d=BNL19670504.1.7",
-      "states": "names John Christie in its report touching coleraine (1967)"
-     },
-     {
-      "source": "Belfast News-Letter (Irish Newspaper Archives)",
-      "date": "1967-05-04",
-      "page": "article 96",
-      "url": "https://irishnewsarchive.com/?a=d&d=BNL19670504.2.96",
-      "states": "names John Christie in its report touching coleraine (1967)"
-     },
-     {
-      "source": "Civgraph contest coleraine-borough-council/1964-05-20/coleraine.json (from Londonderry Sentinel, 13 May 1964, p. 14 (\"Too few candidates in Coleraine\"))",
-      "states": "Coleraine Borough Council 1964, coleraine: the return prints \"John Christie\"",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001480/19640513/155/0014"
-     },
-     {
-      "source": "Civgraph contest coleraine-borough-council/1961-05-17/coleraine.json (from Irish News, 19 May 1961, p. 6 (\"Urban Council results: Coleraine\"))",
-      "states": "Coleraine Borough Council 1961, coleraine: the return prints \"Jock Christie\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=INW19610519.1.6"
-     },
-     {
-      "source": "Civgraph contest coleraine-borough-council/1955-05-18/coleraine.json (from Londonderry Sentinel, 21 May 1955, p. 7 (\"Unionist successes at municipal elections\"))",
-      "states": "Coleraine Borough Council 1955, coleraine: the return prints \"John Christie\"",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001480/19550521/117/0007"
+      "source": "Civgraph contest coleraine-borough-council/1967-05-17/coleraine.json",
+      "states": "Lt. Col. J. D. Christie and J. Christie (John Christie, NI Labour, 1946-67, record 138858) were both elected in this contest: two men (w32-ni-fills-fix, owner approval of 29 Nov 2026: fill John withdrawn)"
      }
     ]
    },
@@ -25240,44 +25147,25 @@
   "data/elections-source/data/elections/dungannon-rural-district-council/1967-06-01/mountjoy.json": {
    "P. McGrath": {
     "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
+    "rule": "reviewed-newspaper",
     "confidence": "high",
-    "first": "Patrick",
-    "evidence": [
-     {
-      "name": "Patrick McGrath",
-      "year": 1964,
-      "ward": "mountjoy",
-      "sourceFile": "data/elections-source/data/elections/dungannon-rural-district-council/1964-06-04/mountjoy.json"
-     },
-     {
-      "name": "Patrick McGrath",
-      "year": 1958,
-      "ward": "mountjoy",
-      "sourceFile": "data/elections-source/data/elections/dungannon-rural-district-council/1958-06-05/mountjoy.json"
-     },
-     {
-      "name": "Patrick M'Grath",
-      "year": 1955,
-      "ward": "mountjoy",
-      "sourceFile": "data/elections-source/data/elections/dungannon-rural-district-council/1955-06-02/mountjoy.json"
-     }
-    ],
+    "first": "Paul",
     "citations": [
      {
-      "source": "Civgraph contest dungannon-rural-district-council/1964-06-04/mountjoy.json (from Irish News, 20 May 1964, p. 7 (\"County and rural council nominations: Dungannon\"))",
-      "states": "Dungannon Rural District Council 1964, mountjoy: the return prints \"Patrick McGrath\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=INW19640520.1.7"
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-15",
+      "page": "p. 8",
+      "states": "reports that at a meeting in Mountjoy Paul McGrath was selected unanimously for the division"
      },
      {
-      "source": "Civgraph contest dungannon-rural-district-council/1958-06-05/mountjoy.json (from Belfast News-Letter, 6 June 1958, p. 5 (\"Rural councils: results of polling\"))",
-      "states": "Dungannon Rural District Council 1958, mountjoy: the return prints \"Patrick McGrath\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=BNL19580606.1.5"
+      "source": "Belfast News-Letter (British Newspaper Archive)",
+      "date": "1967-05-17",
+      "page": "p. 7",
+      "states": "prints the Mountjoy nominee as P. M'Grath"
      },
      {
-      "source": "Civgraph contest dungannon-rural-district-council/1955-06-02/mountjoy.json (from Mid-Ulster Mail, 18 June 1955, p. 2 (\"Dungannon Rural Council Chairman\"))",
-      "states": "Dungannon Rural District Council 1955, mountjoy: the return prints \"Patrick M'Grath\"",
-      "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0002006/19550618/034/0002"
+      "source": "data/elections/persons/person_id_kept_apart.csv (w23-bna-split3, owner approval of 24 Nov 2026)",
+      "states": "the 1967 Mountjoy P. McGrath is Paul McGrath, kept apart from Patrick McGrath, the member of 1955-64 (w32-ni-fills-fix, owner approval of 29 Nov 2026: the earlier fill Patrick rested on the other man)"
      }
     ]
    }
@@ -25552,6 +25440,40 @@
     ]
    }
   },
+  "data/elections-source/data/elections/dungannon-urban-district-council/1949-05-18/east-ward.json": {
+   "J. Walker": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Belfast News-Letter (Irish Newspaper Archives)",
+      "date": "1949-05-05",
+      "page": "p. 3",
+      "url": "https://irishnewsarchive.com/?a=d&d=BNL19490505.1.3",
+      "states": "lists the seven East Ward nominees, J. Walker among them, and names C. Abernethy and Dr. Knox Henry as the only new members"
+     },
+     {
+      "source": "Strabane Chronicle (Irish Newspaper Archives)",
+      "date": "1942-11-21",
+      "page": "p. 1",
+      "url": "https://irishnewsarchive.com/?a=d&d=SBC19421121.1.1",
+      "states": "reports the Dungannon fire brigade under Mr. John Walker, U.D.C."
+     },
+     {
+      "source": "Mid-Ulster Mail (British Newspaper Archive)",
+      "date": "1952-11-29",
+      "page": "p. 2",
+      "states": "reports the death of John Walker, a member of Dungannon Urban Council for more than thirty years"
+     },
+     {
+      "source": "Civgraph contest dungannon-urban-district-council/1946-09-18/east-ward.json (from Belfast News-Letter, 19 September 1946, p. 3)",
+      "states": "prints the one East Ward Walker of 1946 as James Walker, a misprint for John: the 1946 man was an outgoing member in 1949 and is named John Walker in 1952 (w32-ni-fills-fix, owner approval of 29 Nov 2026)"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/dungannon-urban-district-council/1952-05-21/central-ward.json": {
    "Davis": {
     "decision": "resolved",
@@ -25647,6 +25569,34 @@
       "source": "Civgraph contest dungannon-urban-district-council/1949-05-18/east-ward.json (from Belfast News-Letter, 5 May 1949, p. 3 (\"Dungannon: nominations for Dungannon Urban Council\"))",
       "states": "Dungannon Urban District Council 1949, east: the return prints \"Knox Henry\"",
       "url": "https://irishnewsarchive.com/?a=d&d=BNL19490505.1.3"
+     }
+    ]
+   },
+   "J. Walker": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Belfast News-Letter (Irish Newspaper Archives)",
+      "date": "1952-05-02",
+      "page": "p. 4",
+      "url": "https://irishnewsarchive.com/?a=d&d=BNL19520502.1.4",
+      "states": "names the East Ward Unionist candidates, John Walker among them"
+     },
+     {
+      "source": "Belfast News-Letter (Irish Newspaper Archives)",
+      "date": "1952-05-08",
+      "page": "p. 6",
+      "url": "https://irishnewsarchive.com/?a=d&d=BNL19520508.1.6",
+      "states": "says all the outgoing members of Dungannon Urban Council were returned unopposed, and lists the East Ward members"
+     },
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1952-11-22",
+      "page": "p. 1",
+      "states": "reports that John Walker of Dungannon, chief officer of the fire unit, died answering a call"
      }
     ]
    }
@@ -27075,22 +27025,21 @@
   "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/south-ward.json": {
    "C. Patterson": {
     "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
-    "confidence": "medium",
-    "first": "Charles",
-    "evidence": [
-     {
-      "name": "Chas. E. Patterson",
-      "year": 1955,
-      "ward": "south",
-      "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1955-05-18/south-ward.json"
-     }
-    ],
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Irvine",
+    "initialIs": "Charles",
     "citations": [
      {
-      "source": "Civgraph contest enniskillen-borough-council/1955-05-18/south-ward.json (from Fermanagh Herald, 14 May 1955, p. 5 (\"The new Enniskillen Borough Council\"))",
-      "states": "Enniskillen Borough Council 1955, south: the return prints \"Chas. E. Patterson\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=FMH19550514.1.5"
+      "source": "Fermanagh Herald (Irish Newspaper Archives)",
+      "date": "1964-05-16",
+      "page": "p. 7",
+      "url": "https://irishnewsarchive.com/?a=d&d=FMH19640516.1.7",
+      "states": "names the South Ward Unionist candidates as Albert Elliott, John Glennie Thompson, Irvine Charles Patterson (outgoing) and James Baker, a new man"
+     },
+     {
+      "source": "Civgraph person record 140491",
+      "states": "Charles E. Patterson (Chas. E., 1955) is another man (w32-ni-fills-fix, owner approval of 29 Nov 2026: the earlier fill Charles took the printed initial for the forename; the C. is his second name)"
      }
     ]
    }
@@ -37028,21 +36977,19 @@
   "data/elections-source/data/elections/lurgan-rural-district-council/1949-06-02/brownlowsderry.json": {
    "J. McAlinden": {
     "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
-    "confidence": "medium",
-    "first": "John",
-    "evidence": [
-     {
-      "name": "John M'Alinden",
-      "year": 1939,
-      "ward": "brownlowsderry",
-      "sourceFile": "data/elections-source/data/elections/lurgan-rural-district-council/1939-05-25/brownlowsderry.json"
-     }
-    ],
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "James",
     "citations": [
      {
-      "source": "Civgraph contest lurgan-rural-district-council/1939-05-25/brownlowsderry.json (from Portadown Times, 28 April 1939, p. 3 (\"Co. Council Elections: Only Two Contests\")",
-      "states": "Lurgan Rural District Council 1939, brownlowsderry: the return prints \"John M'Alinden\""
+      "source": "Armagh Guardian (British Newspaper Archive)",
+      "date": "1949-04-22",
+      "page": "p. 2",
+      "states": "names the 1949 Brownlowsderry candidate James M'Alinden of Ballynamoney"
+     },
+     {
+      "source": "data/elections/persons/person_id_kept_apart.csv (w23-bna-split3, owner approval of 24 Nov 2026)",
+      "states": "the 1949 Brownlowsderry J. McAlinden is James, kept apart from John M'Alinden, the member of 1927-39 (w32-ni-fills-fix, owner approval of 29 Nov 2026: the earlier fill John rested on the other man)"
      }
     ]
    }
@@ -50069,23 +50016,13 @@
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1955-05-18/west-ward.json": {
    "J. Barry": {
-    "decision": "resolved",
-    "rule": "reviewed-same-ward-record",
-    "confidence": "medium",
-    "first": "James",
-    "evidence": [
-     {
-      "name": "James Barry",
-      "year": 1964,
-      "ward": "west",
-      "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1964-05-20/west-ward.json"
-     }
-    ],
+    "decision": "kept",
+    "rule": "kept-as-printed",
+    "confidence": "high",
     "citations": [
      {
-      "source": "Civgraph contest warrenpoint-urban-district-council/1964-05-20/west-ward.json (from Irish News, 22 May 1964, p. 7 (\"Borough and Urban Election Results: Warrenpoint West Ward\"))",
-      "states": "Warrenpoint Urban District Council 1964, west: the return prints \"James Barry\"",
-      "url": "https://irishnewsarchive.com/?a=d&d=INW19640522.1.7"
+      "source": "Civgraph contest warrenpoint-urban-district-council/1955-05-18/west-ward.json",
+      "states": "J. Barry (Independent) and M. J. Barry (Irish Labour) both stood in this contest: two men; the James Barry row of 1964 is declared Michael James Barry (label-blanked-identity-keys.csv, persons-14), so it does not settle this one (w32-ni-fills-fix, owner approval of 29 Nov 2026: fill James withdrawn)"
      }
     ]
    }

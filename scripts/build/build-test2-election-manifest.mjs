@@ -29,7 +29,7 @@ import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
-import { cleanedNameParts, cleanedWithFill, cleanPrintedName } from '@civgraph/core/printed-names.mjs';
+import { cleanedNameParts, cleanedWithFill, cleanPrintedName, fillText } from '@civgraph/core/printed-names.mjs';
 import { areaCandidateColours, areaCountSheet, areaFeatureNames, areaResultsFirst, areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
 
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceRow} SourceRow */
@@ -848,7 +848,7 @@ function applyPrintedNames(entry, resultPath, rawResult) {
     const parts = cleanedNameParts(cleaned);
     if (parts.last) row['Name_Parts'] = parts;
     if (cleaned.changes.length) row['Name_Changes'] = cleaned.changes;
-    if (fill?.evidence?.length && cleaned.changes.some((c) => c.rule === fill.rule && c.to === (fill.first || fill.middle))) row['Name_Fill_Evidence'] = fill.evidence;
+    if (fill?.evidence?.length && cleaned.changes.some((c) => c.rule === fill.rule && c.to === fillText(fill))) row['Name_Fill_Evidence'] = fill.evidence;
   }
   return rawResult;
 }

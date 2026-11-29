@@ -186,6 +186,11 @@ test('the committed fills: each is written out, agrees with the initial it fills
         const held = heldMiddle(cleaned);
         assert.ok(held && forenameConsistent(held.token, fill.middle) && !fill.first, `${name} -> ${fill.middle}`);
         assert.ok(cleanedWithFill(name, table, fill).display.includes(fill.middle), name);
+      } else if (fill.initialIs) {
+        // A forename the print left out: the initial is the second forename, written out after it.
+        assert.ok(forenameMissing(cleaned) && !cleaned.female && fill.rule === 'reviewed-newspaper', `${file}: ${name}`);
+        assert.ok(forenameConsistent(cleaned.parts.first, fill.initialIs), `${name} -> ${fill.first} ${fill.initialIs}`);
+        assert.equal(cleanedWithFill(name, table, fill).parts.first, fill.first, name);
       } else {
         assert.ok(forenameMissing(cleaned) && !cleaned.female, `${file}: ${name}`);
         assert.ok(forenameConsistent(cleaned.parts.first, fill.first || ''), `${name} -> ${fill.first}`);
@@ -228,6 +233,32 @@ test('reviewed decisions: a resolved case is filled, a kept one stays as printed
   for (const [cleaned, d] of refused) {
     assert.equal(reviewedFillDecision(cleaned, /** @type {import('@civgraph/core/printed-names.mjs').ReviewDecision} */ (d)).reason, 'invalid-decision', `${cleaned.name} ${d.first}`);
   }
+});
+
+test('reviewed decisions: a forename the print left out, the initial being the second forename ("C. Patterson": Irvine Charles)', () => {
+  const citations = [{ source: 'Fermanagh Herald (Irish Newspaper Archives)', date: '1964-05-16', page: 'p. 7', states: 'names the candidate Irvine Charles Patterson' }];
+  const evidence = [{ sourceFile: 'x/1955.json', name: 'Chas. E. Patterson', year: 1955, ward: 'south' }];
+  const ok = reviewedFillDecision(clean('C. Patterson'), { decision: 'resolved', first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-newspaper', confidence: 'high', citations });
+  assert.deepEqual([ok.kind, ok.first, ok.initialIs, ok.reason], ['fill', 'Irvine', 'Charles', 'reviewed-newspaper']);
+  const shown = cleanedWithFill('C. Patterson', table, { first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-newspaper' });
+  assert.equal(shown.display, 'Irvine Charles Patterson');
+  assert.deepEqual([shown.parts.first, shown.parts.middle], ['Irvine', 'Charles']);
+  assert.deepEqual(shown.changes.at(-1), { rule: 'reviewed-newspaper', from: 'C.', to: 'Irvine Charles' });
+  // A middle initial already printed stays after the written-out second forename.
+  assert.equal(cleanedWithFill('C. J. Patterson', table, { first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-newspaper' }).display, 'Irvine Charles J. Patterson');
+  // The fill no longer applies once the print is not an initial, or the initial disagrees.
+  assert.equal(cleanedWithFill('Charles Patterson', table, { first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-newspaper' }).display, 'Charles Patterson');
+  assert.equal(cleanedWithFill('D. Patterson', table, { first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-newspaper' }).display, 'D. Patterson');
+  const refused = [
+    { decision: 'resolved', first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-same-ward-record', confidence: 'high', evidence }, // newspaper only
+    { decision: 'resolved', first: 'Irvine', initialIs: 'Charles', rule: 'reviewed-newspaper', confidence: 'high' },                  // no citation
+    { decision: 'resolved', first: 'Irvine', initialIs: 'David', rule: 'reviewed-newspaper', confidence: 'high', citations },        // not the initial
+    { decision: 'resolved', first: 'I.', initialIs: 'Charles', rule: 'reviewed-newspaper', confidence: 'high', citations },          // not written out
+  ];
+  for (const d of refused) {
+    assert.equal(reviewedFillDecision(clean('C. Patterson'), /** @type {import('@civgraph/core/printed-names.mjs').ReviewDecision} */ (d)).reason, 'invalid-decision', JSON.stringify(d));
+  }
+  assert.equal(reviewedFillDecision(clean('Mrs. C. Patterson'), { decision: 'resolved', first: 'Irene', initialIs: 'Charlotte', rule: 'reviewed-newspaper', confidence: 'high', citations }).reason, 'invalid-decision');
 });
 
 test('the committed review decisions: each cites its evidence, never fills a woman, and agrees with the initial', () => {
