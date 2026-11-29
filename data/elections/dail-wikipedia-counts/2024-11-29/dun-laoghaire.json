@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dún Laoghaire (Dáil constituency)",
-  "pageId": 1530144,
-  "pageUrl": "https://en.wikipedia.org/wiki/D%C3%BAn_Laoghaire_(D%C3%A1il_constituency)",
-  "sectionTitle": "2024 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "34th Dáil General Election, 29 November 2024: Election Results",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2025/2025-04-02_34th-dail-general-election-results_en.pdf",
+  "sectionTitle": "Constituency of Dun Laoghaire, p. 49",
   "electionDate": "2024-11-29",
   "constituency": "Dun Laoghaire",
   "numCounts": 7,
-  "importedAt": "2026-06-08T12:08:01.515Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Jennifer Carroll MacNeill",
       "party": "Fine Gael",
-      "percentage": 21,
+      "percentage": 20.99,
       "counts": [
         11685,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        11134,
+        11134,
+        11134,
+        11134,
+        11134,
+        11134
       ],
       "electedAt": 1,
-      "lastCount": 1,
+      "lastCount": 7,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Cormac Devlin",
       "party": "Fianna Fáil",
-      "percentage": 15.9,
+      "percentage": 15.86,
       "counts": [
         8831,
         8947,
@@ -50,7 +50,7 @@
       "id": "3",
       "name": "Barry Ward",
       "party": "Fine Gael",
-      "percentage": 15,
+      "percentage": 14.98,
       "counts": [
         8337,
         8696,
@@ -67,14 +67,14 @@
     {
       "id": "4",
       "name": "Richard Boyd Barrett",
-      "party": "People Before Profit–Solidarity",
-      "percentage": 12.2,
+      "party": "Solidarity-PBP",
+      "percentage": 12.21,
       "counts": [
         6795,
         6809,
         6915,
         7242,
-        7717,
+        7713,
         8512,
         12130
       ],
@@ -86,7 +86,7 @@
       "id": "5",
       "name": "Shane O'Brien",
       "party": "Sinn Féin",
-      "percentage": 9,
+      "percentage": 8.97,
       "counts": [
         4995,
         4997,
@@ -103,8 +103,8 @@
     {
       "id": "6",
       "name": "Ossian Smyth",
-      "party": "Green Party (Ireland)",
-      "percentage": 7.7,
+      "party": "Green",
+      "percentage": 7.72,
       "counts": [
         4297,
         4320,
@@ -121,8 +121,8 @@
     {
       "id": "7",
       "name": "Hugo Mills",
-      "party": "Social Democrats (Ireland)",
-      "percentage": 7.5,
+      "party": "Social Democrats",
+      "percentage": 7.53,
       "counts": [
         4192,
         4204,
@@ -139,8 +139,8 @@
     {
       "id": "8",
       "name": "Martha Fanning",
-      "party": "Labour Party (Ireland)",
-      "percentage": 5.7,
+      "party": "Irish Labour",
+      "percentage": 5.69,
       "counts": [
         3169,
         3188,
@@ -158,7 +158,7 @@
       "id": "9",
       "name": "Mairéad Tóibín",
       "party": "Aontú",
-      "percentage": 4.2,
+      "percentage": 4.27,
       "counts": [
         2376,
         2380,
@@ -175,8 +175,8 @@
     {
       "id": "10",
       "name": "Cathy Lynch",
-      "party": "The Irish People (party)",
-      "percentage": 1.2,
+      "party": "The Irish People",
+      "percentage": 1.17,
       "counts": [
         649,
         650,
@@ -193,8 +193,8 @@
     {
       "id": "11",
       "name": "Michael O'Doherty",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.6,
+      "party": "Independent",
+      "percentage": 0.62,
       "counts": [
         343,
         344,
@@ -208,5 +208,6 @@
       "lastCount": 2,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

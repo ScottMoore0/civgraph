@@ -1,0 +1,2932 @@
+{
+ "schemaVersion": 1,
+ "about": "Each count sheet of the Oireachtas results volumes in dail-official-volumes.json against the Dail contest it is for (scripts/ingest/oireachtas/dail_official_counts.py). agree: first preferences and every count agree; counts-added: the counts are taken from the sheet (the records had none after the first); counts-replaced: the sheet's counts replace different ones; first-preferences-differ, unread, unmatched: nothing written.",
+ "batch": "dail-official-counts-2026-11-29",
+ "counts": {
+  "agree": 224,
+  "counts-added": 17,
+  "counts-replaced": 22,
+  "held-back": 1,
+  "unread": 5
+ },
+ "contests": [
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    16,
+    17
+   ],
+   "status": "unread",
+   "reason": "counts [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]: 24 rows for 21 candidates and the non-transferable papers"
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    26,
+    27
+   ],
+   "status": "unread",
+   "reason": "counts [7, 8, 9, 10, 11, 12, 13, 14]: 20 rows for 22 candidates and the non-transferable papers"
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    39
+   ],
+   "status": "unread",
+   "reason": "counts [1, 2, 3, 4, 5, 6, 7, 9] are not consecutive"
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    68,
+    69,
+    70
+   ],
+   "status": "unread",
+   "reason": "no total row on the first page"
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    77
+   ],
+   "status": "unread",
+   "reason": "counts [1, 2, 3, 4, 5]: 14 rows for 12 candidates and the non-transferable papers"
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    75
+   ],
+   "date": "1998-03-11",
+   "constituency": "Dublin North",
+   "file": "dail-eireann/1998-03-11/dublin-north.json",
+   "status": "counts-added",
+   "counts": 14
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    76
+   ],
+   "date": "1998-03-11",
+   "constituency": "Limerick East",
+   "file": "dail-eireann/1998-03-11/limerick-east.json",
+   "status": "counts-added",
+   "counts": 5
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    77
+   ],
+   "date": "1998-10-23",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/1998-10-23/cork-south-central.json",
+   "status": "counts-added",
+   "counts": 3
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    78
+   ],
+   "date": "1999-10-27",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/1999-10-27/dublin-south-central.json",
+   "status": "counts-added",
+   "counts": 8
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    79
+   ],
+   "date": "2000-06-22",
+   "constituency": "Tipperary South",
+   "file": "dail-eireann/2000-06-22/tipperary-south.json",
+   "status": "counts-added",
+   "counts": 3
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    80
+   ],
+   "date": "2001-06-30",
+   "constituency": "Tipperary South",
+   "file": "dail-eireann/2001-06-30/tipperary-south.json",
+   "status": "counts-added",
+   "counts": 3
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    9
+   ],
+   "date": "2002-05-17",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2002-05-17/carlow-kilkenny.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    10
+   ],
+   "date": "2002-05-17",
+   "constituency": "Cavan Monaghan",
+   "file": "dail-eireann/2002-05-17/cavan-monaghan.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    11
+   ],
+   "date": "2002-05-17",
+   "constituency": "Clare",
+   "file": "dail-eireann/2002-05-17/clare.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    12
+   ],
+   "date": "2002-05-17",
+   "constituency": "Cork East",
+   "file": "dail-eireann/2002-05-17/cork-east.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    13
+   ],
+   "date": "2002-05-17",
+   "constituency": "Cork North Central",
+   "file": "dail-eireann/2002-05-17/cork-north-central.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    14
+   ],
+   "date": "2002-05-17",
+   "constituency": "Cork North West",
+   "file": "dail-eireann/2002-05-17/cork-north-west.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    15
+   ],
+   "date": "2002-05-17",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/2002-05-17/cork-south-central.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    16
+   ],
+   "date": "2002-05-17",
+   "constituency": "Cork South West",
+   "file": "dail-eireann/2002-05-17/cork-south-west.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    17
+   ],
+   "date": "2002-05-17",
+   "constituency": "Donegal North East",
+   "file": "dail-eireann/2002-05-17/donegal-north-east.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    18
+   ],
+   "date": "2002-05-17",
+   "constituency": "Donegal South West",
+   "file": "dail-eireann/2002-05-17/donegal-south-west.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    19
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2002-05-17/dublin-central.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    20
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin Mid West",
+   "file": "dail-eireann/2002-05-17/dublin-mid-west.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    21
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin North",
+   "file": "dail-eireann/2002-05-17/dublin-north.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    22
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin North Central",
+   "file": "dail-eireann/2002-05-17/dublin-north-central.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    23
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin North East",
+   "file": "dail-eireann/2002-05-17/dublin-north-east.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    24
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin North West",
+   "file": "dail-eireann/2002-05-17/dublin-north-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    25
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin South",
+   "file": "dail-eireann/2002-05-17/dublin-south.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    26
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/2002-05-17/dublin-south-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    27
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin South East",
+   "file": "dail-eireann/2002-05-17/dublin-south-east.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    28
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2002-05-17/dublin-south-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    29
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2002-05-17/dublin-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    30
+   ],
+   "date": "2002-05-17",
+   "constituency": "Dun Laoghaire",
+   "file": "dail-eireann/2002-05-17/dun-laoghaire.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    31
+   ],
+   "date": "2002-05-17",
+   "constituency": "Galway East",
+   "file": "dail-eireann/2002-05-17/galway-east.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    32
+   ],
+   "date": "2002-05-17",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2002-05-17/galway-west.json",
+   "status": "agree",
+   "counts": 16
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    33
+   ],
+   "date": "2002-05-17",
+   "constituency": "Kerry North",
+   "file": "dail-eireann/2002-05-17/kerry-north.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    34
+   ],
+   "date": "2002-05-17",
+   "constituency": "Kerry South",
+   "file": "dail-eireann/2002-05-17/kerry-south.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    35
+   ],
+   "date": "2002-05-17",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2002-05-17/kildare-north.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    36
+   ],
+   "date": "2002-05-17",
+   "constituency": "Kildare South",
+   "file": "dail-eireann/2002-05-17/kildare-south.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    37
+   ],
+   "date": "2002-05-17",
+   "constituency": "Laoighis Offaly",
+   "file": "dail-eireann/2002-05-17/laoighis-offaly.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    38
+   ],
+   "date": "2002-05-17",
+   "constituency": "Limerick East",
+   "file": "dail-eireann/2002-05-17/limerick-east.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    39
+   ],
+   "date": "2002-05-17",
+   "constituency": "Limerick West",
+   "file": "dail-eireann/2002-05-17/limerick-west.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    40
+   ],
+   "date": "2002-05-17",
+   "constituency": "Longford Roscommon",
+   "file": "dail-eireann/2002-05-17/longford-roscommon.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    41
+   ],
+   "date": "2002-05-17",
+   "constituency": "Louth",
+   "file": "dail-eireann/2002-05-17/louth.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    42
+   ],
+   "date": "2002-05-17",
+   "constituency": "Mayo",
+   "file": "dail-eireann/2002-05-17/mayo.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    43
+   ],
+   "date": "2002-05-17",
+   "constituency": "Meath",
+   "file": "dail-eireann/2002-05-17/meath.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    44
+   ],
+   "date": "2002-05-17",
+   "constituency": "Sligo Leitrim",
+   "file": "dail-eireann/2002-05-17/sligo-leitrim.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    45
+   ],
+   "date": "2002-05-17",
+   "constituency": "Tipperary North",
+   "file": "dail-eireann/2002-05-17/tipperary-north.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    46
+   ],
+   "date": "2002-05-17",
+   "constituency": "Tipperary South",
+   "file": "dail-eireann/2002-05-17/tipperary-south.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    47
+   ],
+   "date": "2002-05-17",
+   "constituency": "Waterford",
+   "file": "dail-eireann/2002-05-17/waterford.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    48
+   ],
+   "date": "2002-05-17",
+   "constituency": "Westmeath",
+   "file": "dail-eireann/2002-05-17/westmeath.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    49
+   ],
+   "date": "2002-05-17",
+   "constituency": "Wexford",
+   "file": "dail-eireann/2002-05-17/wexford.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2002-07-21_dail-general-election-may-2002-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    50
+   ],
+   "date": "2002-05-17",
+   "constituency": "Wicklow",
+   "file": "dail-eireann/2002-05-17/wicklow.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2002-07-21_bye-elections-to-twenty-ninth-dail_en.pdf",
+   "pages": [
+    3
+   ],
+   "date": "2005-03-11",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2005-03-11/kildare-north.json",
+   "status": "counts-added",
+   "counts": 5
+  },
+  {
+   "volume": "2002-07-21_bye-elections-to-twenty-ninth-dail_en.pdf",
+   "pages": [
+    4
+   ],
+   "date": "2005-03-11",
+   "constituency": "Meath",
+   "file": "dail-eireann/2005-03-11/meath.json",
+   "status": "counts-added",
+   "counts": 4
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    9
+   ],
+   "date": "2007-05-24",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2007-05-24/carlow-kilkenny.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    10
+   ],
+   "date": "2007-05-24",
+   "constituency": "Cavan Monaghan",
+   "file": "dail-eireann/2007-05-24/cavan-monaghan.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    11
+   ],
+   "date": "2007-05-24",
+   "constituency": "Clare",
+   "file": "dail-eireann/2007-05-24/clare.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    12
+   ],
+   "date": "2007-05-24",
+   "constituency": "Cork East",
+   "file": "dail-eireann/2007-05-24/cork-east.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    13
+   ],
+   "date": "2007-05-24",
+   "constituency": "Cork North Central",
+   "file": "dail-eireann/2007-05-24/cork-north-central.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    14
+   ],
+   "date": "2007-05-24",
+   "constituency": "Cork North West",
+   "file": "dail-eireann/2007-05-24/cork-north-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    15
+   ],
+   "date": "2007-05-24",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/2007-05-24/cork-south-central.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    16
+   ],
+   "date": "2007-05-24",
+   "constituency": "Cork South West",
+   "file": "dail-eireann/2007-05-24/cork-south-west.json",
+   "status": "counts-replaced",
+   "counts": 4,
+   "differences": [
+    "Christy O'Sullivan count 2: - (sheet 10814)"
+   ]
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    17
+   ],
+   "date": "2007-05-24",
+   "constituency": "Donegal North East",
+   "file": "dail-eireann/2007-05-24/donegal-north-east.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    18
+   ],
+   "date": "2007-05-24",
+   "constituency": "Donegal South West",
+   "file": "dail-eireann/2007-05-24/donegal-south-west.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    19
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2007-05-24/dublin-central.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    20
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin Mid West",
+   "file": "dail-eireann/2007-05-24/dublin-mid-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    21
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin North",
+   "file": "dail-eireann/2007-05-24/dublin-north.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    22
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin North Central",
+   "file": "dail-eireann/2007-05-24/dublin-north-central.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    23
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin North East",
+   "file": "dail-eireann/2007-05-24/dublin-north-east.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    24
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin North West",
+   "file": "dail-eireann/2007-05-24/dublin-north-west.json",
+   "status": "counts-replaced",
+   "counts": 2,
+   "differences": [
+    "Pat Carey count 2: 7439 (sheet 7850)",
+    "Pat Carey count 3: 7850 (sheet -)",
+    "Dessie Ellis count 2: 5251 (sheet 5657)",
+    "Dessie Ellis count 3: 5657 (sheet -)",
+    "Roisin Shortall count 2: 6964 (sheet 9255)",
+    "Roisin Shortall count 3: 9255 (sheet -)",
+    "Dr Bill Tormey count 2: 3291 (sheet -)"
+   ]
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    25
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin South",
+   "file": "dail-eireann/2007-05-24/dublin-south.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    26
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/2007-05-24/dublin-south-central.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    27
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin South East",
+   "file": "dail-eireann/2007-05-24/dublin-south-east.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    28
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2007-05-24/dublin-south-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    29
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2007-05-24/dublin-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    30
+   ],
+   "date": "2007-05-24",
+   "constituency": "Dun Laoghaire",
+   "file": "dail-eireann/2007-05-24/dun-laoghaire.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    31
+   ],
+   "date": "2007-05-24",
+   "constituency": "Galway East",
+   "file": "dail-eireann/2007-05-24/galway-east.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    32
+   ],
+   "date": "2007-05-24",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2007-05-24/galway-west.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    33
+   ],
+   "date": "2007-05-24",
+   "constituency": "Kerry North",
+   "file": "dail-eireann/2007-05-24/kerry-north.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    34
+   ],
+   "date": "2007-05-24",
+   "constituency": "Kerry South",
+   "file": "dail-eireann/2007-05-24/kerry-south.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    35
+   ],
+   "date": "2007-05-24",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2007-05-24/kildare-north.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    36
+   ],
+   "date": "2007-05-24",
+   "constituency": "Kildare South",
+   "file": "dail-eireann/2007-05-24/kildare-south.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    37
+   ],
+   "date": "2007-05-24",
+   "constituency": "Laoighis Offaly",
+   "file": "dail-eireann/2007-05-24/laoighis-offaly.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    38
+   ],
+   "date": "2007-05-24",
+   "constituency": "Limerick East",
+   "file": "dail-eireann/2007-05-24/limerick-east.json",
+   "status": "counts-replaced",
+   "counts": 8,
+   "differences": [
+    "Patrick Moore count 3: - (sheet 38)",
+    "Patrick Moore count 4: - (sheet 38)"
+   ]
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    39
+   ],
+   "date": "2007-05-24",
+   "constituency": "Limerick West",
+   "file": "dail-eireann/2007-05-24/limerick-west.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    40
+   ],
+   "date": "2007-05-24",
+   "constituency": "Longford Westmeath",
+   "file": "dail-eireann/2007-05-24/longford-westmeath.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    41
+   ],
+   "date": "2007-05-24",
+   "constituency": "Louth",
+   "file": "dail-eireann/2007-05-24/louth.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    42
+   ],
+   "date": "2007-05-24",
+   "constituency": "Mayo",
+   "file": "dail-eireann/2007-05-24/mayo.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    43
+   ],
+   "date": "2007-05-24",
+   "constituency": "Meath East",
+   "file": "dail-eireann/2007-05-24/meath-east.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    44
+   ],
+   "date": "2007-05-24",
+   "constituency": "Meath West",
+   "file": "dail-eireann/2007-05-24/meath-west.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    45
+   ],
+   "date": "2007-05-24",
+   "constituency": "Roscommon Leitrim South",
+   "file": "dail-eireann/2007-05-24/roscommon-leitrim-south.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    46
+   ],
+   "date": "2007-05-24",
+   "constituency": "Sligo Leitrim North",
+   "file": "dail-eireann/2007-05-24/sligo-leitrim-north.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    47
+   ],
+   "date": "2007-05-24",
+   "constituency": "Tipperary North",
+   "file": "dail-eireann/2007-05-24/tipperary-north.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    48
+   ],
+   "date": "2007-05-24",
+   "constituency": "Tipperary South",
+   "file": "dail-eireann/2007-05-24/tipperary-south.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    49
+   ],
+   "date": "2007-05-24",
+   "constituency": "Waterford",
+   "file": "dail-eireann/2007-05-24/waterford.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    50
+   ],
+   "date": "2007-05-24",
+   "constituency": "Wexford",
+   "file": "dail-eireann/2007-05-24/wexford.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+   "pages": [
+    51
+   ],
+   "date": "2007-05-24",
+   "constituency": "Wicklow",
+   "file": "dail-eireann/2007-05-24/wicklow.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2009-06-05_bye-elections-to-the-30th-dail-constituency-of-dublin-central-5-june-2009_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2009-06-05",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2009-06-05/dublin-central.json",
+   "status": "counts-added",
+   "counts": 8
+  },
+  {
+   "volume": "2009-06-05_bye-elections-to-the-30th-dail-constituency-of-south-dublin-5-june-2009_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2009-06-05",
+   "constituency": "Dublin South",
+   "file": "dail-eireann/2009-06-05/dublin-south.json",
+   "status": "agree",
+   "counts": 1
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    8,
+    9
+   ],
+   "date": "2011-02-25",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2011-02-25/carlow-kilkenny.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    11
+   ],
+   "date": "2011-02-25",
+   "constituency": "Cavan Monaghan",
+   "file": "dail-eireann/2011-02-25/cavan-monaghan.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    12,
+    13
+   ],
+   "date": "2011-02-25",
+   "constituency": "Clare",
+   "file": "dail-eireann/2011-02-25/clare.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    15
+   ],
+   "date": "2011-02-25",
+   "constituency": "Cork East",
+   "file": "dail-eireann/2011-02-25/cork-east.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    16,
+    17
+   ],
+   "date": "2011-02-25",
+   "constituency": "Cork North Central",
+   "file": "dail-eireann/2011-02-25/cork-north-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    19
+   ],
+   "date": "2011-02-25",
+   "constituency": "Cork North West",
+   "file": "dail-eireann/2011-02-25/cork-north-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    20,
+    21
+   ],
+   "date": "2011-02-25",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/2011-02-25/cork-south-central.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    22
+   ],
+   "date": "2011-02-25",
+   "constituency": "Cork South West",
+   "file": "dail-eireann/2011-02-25/cork-south-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    23
+   ],
+   "date": "2011-02-25",
+   "constituency": "Donegal North East",
+   "file": "dail-eireann/2011-02-25/donegal-north-east.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    24
+   ],
+   "date": "2011-02-25",
+   "constituency": "Donegal South West",
+   "file": "dail-eireann/2011-02-25/donegal-south-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    25
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2011-02-25/dublin-central.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    26
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin Mid West",
+   "file": "dail-eireann/2011-02-25/dublin-mid-west.json",
+   "status": "counts-replaced",
+   "counts": 9,
+   "differences": [
+    "Colm McGrath count 2: 264 (sheet 269)",
+    "Colm McGrath count 3: - (sheet 319)",
+    "Jim McHale count 2: 269 (sheet 264)",
+    "Jim McHale count 3: 319 (sheet -)"
+   ]
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    27
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin North",
+   "file": "dail-eireann/2011-02-25/dublin-north.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    28
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin North Central",
+   "file": "dail-eireann/2011-02-25/dublin-north-central.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    29
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin North East",
+   "file": "dail-eireann/2011-02-25/dublin-north-east.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    30
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin North West",
+   "file": "dail-eireann/2011-02-25/dublin-north-west.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    31
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin South",
+   "file": "dail-eireann/2011-02-25/dublin-south.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    32,
+    33
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/2011-02-25/dublin-south-central.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    34
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin South East",
+   "file": "dail-eireann/2011-02-25/dublin-south-east.json",
+   "status": "counts-replaced",
+   "counts": 10,
+   "differences": [
+    "Paul Sommerville count 2: 2492 (sheet 2493)"
+   ]
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    35
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2011-02-25/dublin-south-west.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    36
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2011-02-25/dublin-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    37
+   ],
+   "date": "2011-02-25",
+   "constituency": "Dun Laoghaire",
+   "file": "dail-eireann/2011-02-25/dun-laoghaire.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    39
+   ],
+   "date": "2011-02-25",
+   "constituency": "Galway East",
+   "file": "dail-eireann/2011-02-25/galway-east.json",
+   "status": "counts-replaced",
+   "counts": 9,
+   "differences": [
+    "Paul Connaughton count 3: 7552 (sheet 7557)"
+   ]
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    40,
+    41
+   ],
+   "date": "2011-02-25",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2011-02-25/galway-west.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    42
+   ],
+   "date": "2011-02-25",
+   "constituency": "Kerry North Limerick West",
+   "file": "dail-eireann/2011-02-25/kerry-north-limerick-west.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    43
+   ],
+   "date": "2011-02-25",
+   "constituency": "Kerry South",
+   "file": "dail-eireann/2011-02-25/kerry-south.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    44
+   ],
+   "date": "2011-02-25",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2011-02-25/kildare-north.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    45
+   ],
+   "date": "2011-02-25",
+   "constituency": "Kildare South",
+   "file": "dail-eireann/2011-02-25/kildare-south.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    46,
+    47
+   ],
+   "date": "2011-02-25",
+   "constituency": "Laoighis Offaly",
+   "file": "dail-eireann/2011-02-25/laoighis-offaly.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    48
+   ],
+   "date": "2011-02-25",
+   "constituency": "Limerick",
+   "file": "dail-eireann/2011-02-25/limerick.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    49
+   ],
+   "date": "2011-02-25",
+   "constituency": "Limerick City",
+   "file": "dail-eireann/2011-02-25/limerick-city.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    51
+   ],
+   "date": "2011-02-25",
+   "constituency": "Longford Westmeath",
+   "file": "dail-eireann/2011-02-25/longford-westmeath.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    52,
+    53
+   ],
+   "date": "2011-02-25",
+   "constituency": "Louth",
+   "file": "dail-eireann/2011-02-25/louth.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    54
+   ],
+   "date": "2011-02-25",
+   "constituency": "Mayo",
+   "file": "dail-eireann/2011-02-25/mayo.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    55
+   ],
+   "date": "2011-02-25",
+   "constituency": "Meath East",
+   "file": "dail-eireann/2011-02-25/meath-east.json",
+   "status": "agree",
+   "counts": 4
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    56
+   ],
+   "date": "2011-02-25",
+   "constituency": "Meath West",
+   "file": "dail-eireann/2011-02-25/meath-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    57
+   ],
+   "date": "2011-02-25",
+   "constituency": "Roscommon Leitrim South",
+   "file": "dail-eireann/2011-02-25/roscommon-leitrim-south.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    58
+   ],
+   "date": "2011-02-25",
+   "constituency": "Sligo Leitrim North",
+   "file": "dail-eireann/2011-02-25/sligo-leitrim-north.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    59
+   ],
+   "date": "2011-02-25",
+   "constituency": "Tipperary North",
+   "file": "dail-eireann/2011-02-25/tipperary-north.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    60
+   ],
+   "date": "2011-02-25",
+   "constituency": "Tipperary South",
+   "file": "dail-eireann/2011-02-25/tipperary-south.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    61
+   ],
+   "date": "2011-02-25",
+   "constituency": "Waterford",
+   "file": "dail-eireann/2011-02-25/waterford.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    63
+   ],
+   "date": "2011-02-25",
+   "constituency": "Wexford",
+   "file": "dail-eireann/2011-02-25/wexford.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2011-05-23_dail-general-election-2011-results_en.pdf",
+   "pages": [
+    64,
+    65
+   ],
+   "date": "2011-02-25",
+   "constituency": "Wicklow",
+   "file": "dail-eireann/2011-02-25/wicklow.json",
+   "status": "agree",
+   "counts": 19
+  },
+  {
+   "volume": "2013-03-27_bye-election-to-the-31st-dail-which-was-held-on-27th-march-2013-constituency-of-meath-east_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2013-03-27",
+   "constituency": "Meath East",
+   "file": "dail-eireann/2013-03-27/meath-east.json",
+   "status": "counts-added",
+   "counts": 3
+  },
+  {
+   "volume": "2014-05-23_bye-election-to-the-31st-dail-which-was-held-on-23rd-may-2014-constituency-of-dublin-west_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2014-05-23",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2014-05-23/dublin-west.json",
+   "reason": "Its counts would come with the ElectionsIreland ids the page gives Paul Donnelly (ei:4433), Ruth Coppinger (ei:330), David McGuinness (ei:9711) and Roderic O'Gorman (ei:6154), which moves three candidacies to other person ids: held for the owner.",
+   "status": "held-back",
+   "counts": 6
+  },
+  {
+   "volume": "2014-05-23_bye-election-to-the-31st-dail-which-was-held-on-23rd-may-2014-constituency-of-longford-westmeath_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2014-05-23",
+   "constituency": "Longford Westmeath",
+   "file": "dail-eireann/2014-05-23/longford-westmeath.json",
+   "status": "counts-added",
+   "counts": 7
+  },
+  {
+   "volume": "2014-10-10_bye-election-to-the-31st-dail-which-was-held-on-10th-october-2014-constituency-of-dublin-south-west_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2014-10-10",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2014-10-10/dublin-south-west.json",
+   "status": "counts-added",
+   "counts": 8
+  },
+  {
+   "volume": "2014-10-10_bye-election-to-the-31st-dail-which-was-held-on-10th-october-2014-constituency-of-roscommon-south-leitrim_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2014-10-10",
+   "constituency": "Roscommon South Leitrim",
+   "file": "dail-eireann/2014-10-10/roscommon-south-leitrim.json",
+   "status": "counts-added",
+   "counts": 7
+  },
+  {
+   "volume": "2015-05-22_bye-election-to-the-31st-dail-which-was-held-on-22nd-may-2015-constituency-of-carlow-kilkenny_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2015-05-22",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2015-05-22/carlow-kilkenny.json",
+   "status": "counts-added",
+   "counts": 9
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2016-02-26/carlow-kilkenny.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Cavan Monaghan",
+   "file": "dail-eireann/2016-02-26/cavan-monaghan.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Clare",
+   "file": "dail-eireann/2016-02-26/clare.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Cork East",
+   "file": "dail-eireann/2016-02-26/cork-east.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Cork North Central",
+   "file": "dail-eireann/2016-02-26/cork-north-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Cork North West",
+   "file": "dail-eireann/2016-02-26/cork-north-west.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/2016-02-26/cork-south-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Cork South West",
+   "file": "dail-eireann/2016-02-26/cork-south-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Donegal",
+   "file": "dail-eireann/2016-02-26/donegal.json",
+   "status": "counts-replaced",
+   "counts": 13,
+   "differences": [
+    "Thomas Pringle count 11: 9462 (sheet 9642)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin Bay North",
+   "file": "dail-eireann/2016-02-26/dublin-bay-north.json",
+   "status": "counts-replaced",
+   "counts": 15,
+   "differences": [
+    "Cian O'Callaghan count 7: 4291 (sheet 4261)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin Bay South",
+   "file": "dail-eireann/2016-02-26/dublin-bay-south.json",
+   "status": "counts-replaced",
+   "counts": 8,
+   "differences": [
+    "Jim O'Callaghan count 6: 5989 (sheet 5969)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2016-02-26/dublin-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin Fingal",
+   "file": "dail-eireann/2016-02-26/dublin-fingal.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin Mid West",
+   "file": "dail-eireann/2016-02-26/dublin-mid-west.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin North West",
+   "file": "dail-eireann/2016-02-26/dublin-north-west.json",
+   "status": "counts-replaced",
+   "counts": 9,
+   "differences": [
+    "Andrew Keegan count 5: 2585 (sheet 2525)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin Rathdown",
+   "file": "dail-eireann/2016-02-26/dublin-rathdown.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/2016-02-26/dublin-south-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2016-02-26/dublin-south-west.json",
+   "status": "agree",
+   "counts": 16
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2016-02-26/dublin-west.json",
+   "status": "counts-replaced",
+   "counts": 5,
+   "differences": [
+    "Joan Burton count 3: 6668 (sheet 6690)",
+    "Ruth Coppinger count 3: 6690 (sheet 6668)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Dun Laoghaire",
+   "file": "dail-eireann/2016-02-26/dun-laoghaire.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Galway East",
+   "file": "dail-eireann/2016-02-26/galway-east.json",
+   "status": "counts-replaced",
+   "counts": 7,
+   "differences": [
+    "Anne Marie Roche count 2: 2968 (sheet 2966)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2016-02-26/galway-west.json",
+   "status": "counts-replaced",
+   "counts": 14,
+   "differences": [
+    "James Charity count 2: 1181 (sheet 1188)",
+    "Catherine Connolly count 13: 9824 (sheet 9842)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Kerry",
+   "file": "dail-eireann/2016-02-26/kerry.json",
+   "status": "counts-replaced",
+   "counts": 11,
+   "differences": [
+    "Brendan Griffin count 6: 10827 (sheet 10872)",
+    "Arthur J Spring count 9: 5887 (sheet 5877)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2016-02-26/kildare-north.json",
+   "status": "counts-replaced",
+   "counts": 9,
+   "differences": [
+    "Bernard J Durkan count 6: 6531 (sheet 6534)"
+   ]
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Kildare South",
+   "file": "dail-eireann/2016-02-26/kildare-south.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Laois",
+   "file": "dail-eireann/2016-02-26/laois.json",
+   "status": "agree",
+   "counts": 3
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Limerick",
+   "file": "dail-eireann/2016-02-26/limerick.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Limerick City",
+   "file": "dail-eireann/2016-02-26/limerick-city.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Longford Westmeath",
+   "file": "dail-eireann/2016-02-26/longford-westmeath.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Louth",
+   "file": "dail-eireann/2016-02-26/louth.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Mayo",
+   "file": "dail-eireann/2016-02-26/mayo.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Meath East",
+   "file": "dail-eireann/2016-02-26/meath-east.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Meath West",
+   "file": "dail-eireann/2016-02-26/meath-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Offaly",
+   "file": "dail-eireann/2016-02-26/offaly.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Roscommon Galway",
+   "file": "dail-eireann/2016-02-26/roscommon-galway.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Sligo Leitrim",
+   "file": "dail-eireann/2016-02-26/sligo-leitrim.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Tipperary",
+   "file": "dail-eireann/2016-02-26/tipperary.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Waterford",
+   "file": "dail-eireann/2016-02-26/waterford.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Wexford",
+   "file": "dail-eireann/2016-02-26/wexford.json",
+   "status": "agree",
+   "counts": 14
+  },
+  {
+   "volume": "2016-04-28_general-election-2016",
+   "pages": [],
+   "date": "2016-02-26",
+   "constituency": "Wicklow",
+   "file": "dail-eireann/2016-02-26/wicklow.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2020-02-08/carlow-kilkenny.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Cavan Monaghan",
+   "file": "dail-eireann/2020-02-08/cavan-monaghan.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Clare",
+   "file": "dail-eireann/2020-02-08/clare.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Cork East",
+   "file": "dail-eireann/2020-02-08/cork-east.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Cork North Central",
+   "file": "dail-eireann/2020-02-08/cork-north-central.json",
+   "status": "agree",
+   "counts": 14
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Cork North West",
+   "file": "dail-eireann/2020-02-08/cork-north-west.json",
+   "status": "agree",
+   "counts": 5
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/2020-02-08/cork-south-central.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Cork South West",
+   "file": "dail-eireann/2020-02-08/cork-south-west.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Donegal",
+   "file": "dail-eireann/2020-02-08/donegal.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin Bay North",
+   "file": "dail-eireann/2020-02-08/dublin-bay-north.json",
+   "status": "agree",
+   "counts": 14
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin Bay South",
+   "file": "dail-eireann/2020-02-08/dublin-bay-south.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2020-02-08/dublin-central.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin Fingal",
+   "file": "dail-eireann/2020-02-08/dublin-fingal.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin Mid West",
+   "file": "dail-eireann/2020-02-08/dublin-mid-west.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin North West",
+   "file": "dail-eireann/2020-02-08/dublin-north-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin Rathdown",
+   "file": "dail-eireann/2020-02-08/dublin-rathdown.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/2020-02-08/dublin-south-central.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2020-02-08/dublin-south-west.json",
+   "status": "counts-replaced",
+   "counts": 11,
+   "differences": [
+    "Colm Brophy count 5: 10642 (sheet 10641)",
+    "Francis Duffy count 5: 6111 (sheet 6112)",
+    "John Lahart count 5: 5901 (sheet 5900)",
+    "Charlie O'Connor count 5: 4123 (sheet 4124)"
+   ]
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2020-02-08/dublin-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Dun Laoghaire",
+   "file": "dail-eireann/2020-02-08/dun-laoghaire.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Galway East",
+   "file": "dail-eireann/2020-02-08/galway-east.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2020-02-08/galway-west.json",
+   "status": "counts-replaced",
+   "counts": 13,
+   "differences": [
+    "Eamon O Cuiv count 3: 8566 (sheet 8556)"
+   ]
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Kerry",
+   "file": "dail-eireann/2020-02-08/kerry.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2020-02-08/kildare-north.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Kildare South",
+   "file": "dail-eireann/2020-02-08/kildare-south.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Laois Offaly",
+   "file": "dail-eireann/2020-02-08/laois-offaly.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Limerick",
+   "file": "dail-eireann/2020-02-08/limerick.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Limerick City",
+   "file": "dail-eireann/2020-02-08/limerick-city.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Longford Westmeath",
+   "file": "dail-eireann/2020-02-08/longford-westmeath.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Louth",
+   "file": "dail-eireann/2020-02-08/louth.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Mayo",
+   "file": "dail-eireann/2020-02-08/mayo.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Meath East",
+   "file": "dail-eireann/2020-02-08/meath-east.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Meath West",
+   "file": "dail-eireann/2020-02-08/meath-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Roscommon Galway",
+   "file": "dail-eireann/2020-02-08/roscommon-galway.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Sligo Leitrim",
+   "file": "dail-eireann/2020-02-08/sligo-leitrim.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Tipperary",
+   "file": "dail-eireann/2020-02-08/tipperary.json",
+   "status": "agree",
+   "counts": 9
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Waterford",
+   "file": "dail-eireann/2020-02-08/waterford.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Wexford",
+   "file": "dail-eireann/2020-02-08/wexford.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2020-05-28_dail-general-election-2020",
+   "pages": [],
+   "date": "2020-02-08",
+   "constituency": "Wicklow",
+   "file": "dail-eireann/2020-02-08/wicklow.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2021-07-08_bye-election-to-the-33rd-dail-which-was-held-on-8th-july-2021-constituency-of-dublin-bay-south_en.pdf",
+   "pages": [
+    1
+   ],
+   "date": "2021-07-08",
+   "constituency": "Dublin Bay South",
+   "file": "dail-eireann/2021-07-08/dublin-bay-south.json",
+   "status": "counts-added",
+   "counts": 9,
+   "notes": [
+    "Ivana Bacik's total at the second count as 8,131; the transfers give 8,134"
+   ]
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    8,
+    9
+   ],
+   "date": "2024-11-29",
+   "constituency": "Carlow Kilkenny",
+   "file": "dail-eireann/2024-11-29/carlow-kilkenny.json",
+   "status": "agree",
+   "counts": 16
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    10,
+    11
+   ],
+   "date": "2024-11-29",
+   "constituency": "Cavan Monaghan",
+   "file": "dail-eireann/2024-11-29/cavan-monaghan.json",
+   "status": "agree",
+   "counts": 14
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    12,
+    13
+   ],
+   "date": "2024-11-29",
+   "constituency": "Clare",
+   "file": "dail-eireann/2024-11-29/clare.json",
+   "status": "agree",
+   "counts": 16
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    14,
+    15
+   ],
+   "date": "2024-11-29",
+   "constituency": "Cork East",
+   "file": "dail-eireann/2024-11-29/cork-east.json",
+   "status": "counts-replaced",
+   "counts": 12,
+   "differences": [
+    "William O'Leary count 2: 4685 (sheet 4686)"
+   ]
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    19
+   ],
+   "date": "2024-11-29",
+   "constituency": "Cork North West",
+   "file": "dail-eireann/2024-11-29/cork-north-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    20,
+    21
+   ],
+   "date": "2024-11-29",
+   "constituency": "Cork South Central",
+   "file": "dail-eireann/2024-11-29/cork-south-central.json",
+   "status": "agree",
+   "counts": 18
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    22,
+    23
+   ],
+   "date": "2024-11-29",
+   "constituency": "Cork South West",
+   "file": "dail-eireann/2024-11-29/cork-south-west.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    24,
+    25
+   ],
+   "date": "2024-11-29",
+   "constituency": "Donegal",
+   "file": "dail-eireann/2024-11-29/donegal.json",
+   "status": "agree",
+   "counts": 16
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    28,
+    29
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Bay South",
+   "file": "dail-eireann/2024-11-29/dublin-bay-south.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    30,
+    31
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2024-11-29/dublin-central.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    32,
+    33
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Fingal East",
+   "file": "dail-eireann/2024-11-29/dublin-fingal-east.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    35
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Fingal West",
+   "file": "dail-eireann/2024-11-29/dublin-fingal-west.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    36,
+    37
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Mid West",
+   "file": "dail-eireann/2024-11-29/dublin-mid-west.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    40,
+    41
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Rathdown",
+   "file": "dail-eireann/2024-11-29/dublin-rathdown.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    42,
+    43
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin South Central",
+   "file": "dail-eireann/2024-11-29/dublin-south-central.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    44,
+    45
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin South West",
+   "file": "dail-eireann/2024-11-29/dublin-south-west.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    46,
+    47
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin West",
+   "file": "dail-eireann/2024-11-29/dublin-west.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    49
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dun Laoghaire",
+   "file": "dail-eireann/2024-11-29/dun-laoghaire.json",
+   "status": "counts-replaced",
+   "counts": 7,
+   "differences": [
+    "Richard Boyd Barrett count 5: 7717 (sheet 7713)"
+   ]
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    50,
+    51
+   ],
+   "date": "2024-11-29",
+   "constituency": "Galway East",
+   "file": "dail-eireann/2024-11-29/galway-east.json",
+   "status": "counts-replaced",
+   "counts": 11,
+   "differences": [
+    "Paul Madden count 2: 612 (sheet 620)",
+    "David O'Reilly count 2: 620 (sheet 612)"
+   ]
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    52,
+    53
+   ],
+   "date": "2024-11-29",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2024-11-29/galway-west.json",
+   "status": "counts-replaced",
+   "counts": 16,
+   "differences": [
+    "Mike Cubbard count 2: 2219 (sheet 2223)"
+   ]
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    54,
+    55
+   ],
+   "date": "2024-11-29",
+   "constituency": "Kerry",
+   "file": "dail-eireann/2024-11-29/kerry.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    56,
+    57
+   ],
+   "date": "2024-11-29",
+   "constituency": "Kildare North",
+   "file": "dail-eireann/2024-11-29/kildare-north.json",
+   "status": "counts-replaced",
+   "counts": 12,
+   "differences": [
+    "Una O'Connor count 3: 2324 (sheet 2320)"
+   ]
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    58,
+    59
+   ],
+   "date": "2024-11-29",
+   "constituency": "Kildare South",
+   "file": "dail-eireann/2024-11-29/kildare-south.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    61
+   ],
+   "date": "2024-11-29",
+   "constituency": "Laois",
+   "file": "dail-eireann/2024-11-29/laois.json",
+   "status": "agree",
+   "counts": 8
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    64,
+    65
+   ],
+   "date": "2024-11-29",
+   "constituency": "Limerick",
+   "file": "dail-eireann/2024-11-29/limerick.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    62,
+    63
+   ],
+   "date": "2024-11-29",
+   "constituency": "Limerick City",
+   "file": "dail-eireann/2024-11-29/limerick-city.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    66,
+    67
+   ],
+   "date": "2024-11-29",
+   "constituency": "Longford Westmeath",
+   "file": "dail-eireann/2024-11-29/longford-westmeath.json",
+   "status": "agree",
+   "counts": 15
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    72,
+    73
+   ],
+   "date": "2024-11-29",
+   "constituency": "Mayo",
+   "file": "dail-eireann/2024-11-29/mayo.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    74,
+    75
+   ],
+   "date": "2024-11-29",
+   "constituency": "Meath East",
+   "file": "dail-eireann/2024-11-29/meath-east.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    78
+   ],
+   "date": "2024-11-29",
+   "constituency": "Offaly",
+   "file": "dail-eireann/2024-11-29/offaly.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    79
+   ],
+   "date": "2024-11-29",
+   "constituency": "Roscommon Galway",
+   "file": "dail-eireann/2024-11-29/roscommon-galway.json",
+   "status": "agree",
+   "counts": 7
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    80,
+    81
+   ],
+   "date": "2024-11-29",
+   "constituency": "Sligo Leitrim",
+   "file": "dail-eireann/2024-11-29/sligo-leitrim.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    82,
+    83
+   ],
+   "date": "2024-11-29",
+   "constituency": "Tipperary North",
+   "file": "dail-eireann/2024-11-29/tipperary-north.json",
+   "status": "agree",
+   "counts": 10
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    85
+   ],
+   "date": "2024-11-29",
+   "constituency": "Tipperary South",
+   "file": "dail-eireann/2024-11-29/tipperary-south.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    86,
+    87
+   ],
+   "date": "2024-11-29",
+   "constituency": "Waterford",
+   "file": "dail-eireann/2024-11-29/waterford.json",
+   "status": "agree",
+   "counts": 12
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    88,
+    89
+   ],
+   "date": "2024-11-29",
+   "constituency": "Wexford",
+   "file": "dail-eireann/2024-11-29/wexford.json",
+   "status": "agree",
+   "counts": 11
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    90,
+    91
+   ],
+   "date": "2024-11-29",
+   "constituency": "Wicklow",
+   "file": "dail-eireann/2024-11-29/wicklow.json",
+   "status": "agree",
+   "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    92
+   ],
+   "date": "2024-11-29",
+   "constituency": "Wicklow Wexford",
+   "file": "dail-eireann/2024-11-29/wicklow-wexford.json",
+   "status": "agree",
+   "counts": 6
+  },
+  {
+   "volume": "2026-07-10_bye-election-to-the-34th-dail-which-was-held-on-22nd-may-2026-constituency-of-dublin-central_en.pdf",
+   "pages": [
+    6,
+    7
+   ],
+   "date": "2026-05-22",
+   "constituency": "Dublin Central",
+   "file": "dail-eireann/2026-05-22/dublin-central.json",
+   "status": "counts-added",
+   "counts": 9
+  },
+  {
+   "volume": "2026-07-10_bye-election-to-the-34th-dail-which-was-held-on-22nd-may-2026-constituency-of-galway-west_en.pdf",
+   "pages": [
+    6,
+    7
+   ],
+   "date": "2026-05-22",
+   "constituency": "Galway West",
+   "file": "dail-eireann/2026-05-22/galway-west.json",
+   "status": "counts-added",
+   "counts": 11
+  }
+ ]
+}

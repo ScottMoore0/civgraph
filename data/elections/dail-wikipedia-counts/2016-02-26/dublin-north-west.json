@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dublin North-West",
-  "pageId": 1824917,
-  "pageUrl": "https://en.wikipedia.org/wiki/Dublin_North-West",
-  "sectionTitle": "2016 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "General Election 2016: count details, candidate details and constituency details (CSV)",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2016/2016-04-28_general-election-2016-count-details-csv_en.csv",
+  "sectionTitle": "Constituency of Dublin North West",
   "electionDate": "2016-02-26",
   "constituency": "Dublin North West",
   "numCounts": 9,
-  "importedAt": "2026-06-08T12:07:07.024Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
-      "name": "Róisín Shortall",
-      "party": "Social Democrats (Ireland)",
-      "percentage": 28.5,
+      "name": "Roisin Shortall",
+      "party": "Social Democrats",
+      "percentage": 28.48,
       "counts": [
         10540,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        9253,
+        9253,
+        9253,
+        9253,
+        9253,
+        9253,
+        9253,
+        9253
       ],
       "electedAt": 1,
-      "lastCount": 1,
+      "lastCount": 9,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Dessie Ellis",
       "party": "Sinn Féin",
-      "percentage": 20.5,
+      "percentage": 20.46,
       "counts": [
         7571,
         7724,
@@ -43,18 +43,18 @@
         8358,
         8924,
         11638,
-        null,
-        null
+        9253,
+        9253
       ],
       "electedAt": 7,
-      "lastCount": 7,
+      "lastCount": 9,
       "status": "Elected"
     },
     {
       "id": "3",
       "name": "Paul McAuliffe",
       "party": "Fianna Fáil",
-      "percentage": 12.8,
+      "percentage": 12.83,
       "counts": [
         4750,
         4962,
@@ -74,7 +74,7 @@
       "id": "4",
       "name": "Noel Rock",
       "party": "Fine Gael",
-      "percentage": 12.5,
+      "percentage": 12.54,
       "counts": [
         4642,
         4841,
@@ -93,8 +93,8 @@
     {
       "id": "5",
       "name": "John Lyons",
-      "party": "Labour Party (Ireland)",
-      "percentage": 7.4,
+      "party": "Irish Labour",
+      "percentage": 7.43,
       "counts": [
         2750,
         2956,
@@ -114,7 +114,7 @@
       "id": "6",
       "name": "Cathleen Carney Boud",
       "party": "Sinn Féin",
-      "percentage": 6.6,
+      "percentage": 6.58,
       "counts": [
         2437,
         2507,
@@ -133,14 +133,14 @@
     {
       "id": "7",
       "name": "Andrew Keegan",
-      "party": "Anti-Austerity Alliance–People Before Profit",
-      "percentage": 3.9,
+      "party": "PBP",
+      "percentage": 3.87,
       "counts": [
         1434,
         1603,
         1865,
         2067,
-        2585,
+        2525,
         null,
         null,
         null,
@@ -153,8 +153,8 @@
     {
       "id": "8",
       "name": "Bernie Hughes",
-      "party": "Independent politician (Ireland)",
-      "percentage": 3,
+      "party": "Independent",
+      "percentage": 3.03,
       "counts": [
         1120,
         1182,
@@ -173,8 +173,8 @@
     {
       "id": "9",
       "name": "Caroline Conroy",
-      "party": "Green Party (Ireland)",
-      "percentage": 2.5,
+      "party": "Green",
+      "percentage": 2.47,
       "counts": [
         915,
         1030,
@@ -193,8 +193,8 @@
     {
       "id": "10",
       "name": "Jimmy Dignam",
-      "party": "Workers' Party (Ireland)",
-      "percentage": 1.9,
+      "party": "Workers' Party",
+      "percentage": 1.87,
       "counts": [
         692,
         763,
@@ -214,7 +214,7 @@
       "id": "11",
       "name": "Cormac McKay",
       "party": "Direct Democracy Ireland",
-      "percentage": 0.4,
+      "percentage": 0.43,
       "counts": [
         158,
         188,
@@ -230,5 +230,6 @@
       "lastCount": 2,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

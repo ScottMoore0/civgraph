@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Limerick East (Dáil constituency)",
-  "pageId": 1816249,
-  "pageUrl": "https://en.wikipedia.org/wiki/Limerick_East_(D%C3%A1il_constituency)",
-  "sectionTitle": "2007 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "30th Dáil General Election, May 2007: Election Results and Transfer of Votes",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2007/2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+  "sectionTitle": "Constituency of Limerick East, p. 38",
   "electionDate": "2007-05-24",
   "constituency": "Limerick East",
   "numCounts": 8,
-  "importedAt": "2026-06-08T12:11:10.841Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Willie O'Dea",
       "party": "Fianna Fáil",
-      "percentage": 38.6,
+      "percentage": 38.65,
       "counts": [
         19082,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        8230,
+        8230,
+        8230,
+        8230,
+        8230,
+        8230,
+        8230
       ],
       "electedAt": 1,
-      "lastCount": 1,
+      "lastCount": 8,
       "status": "Elected"
     },
     {
@@ -37,22 +37,22 @@
       "counts": [
         7507,
         8484,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        8484,
+        8230,
+        8230,
+        8230,
+        8230,
+        8230
       ],
       "electedAt": 2,
-      "lastCount": 2,
+      "lastCount": 8,
       "status": "Elected"
     },
     {
       "id": "3",
       "name": "Jan O'Sullivan",
-      "party": "Labour Party (Ireland)",
-      "percentage": 10.3,
+      "party": "Irish Labour",
+      "percentage": 10.33,
       "counts": [
         5098,
         6236,
@@ -71,7 +71,7 @@
       "id": "4",
       "name": "Kieran O'Donnell",
       "party": "Fine Gael",
-      "percentage": 10.3,
+      "percentage": 10.32,
       "counts": [
         5094,
         5566,
@@ -90,26 +90,26 @@
       "id": "5",
       "name": "Peter Power",
       "party": "Fianna Fáil",
-      "percentage": 7.2,
+      "percentage": 7.23,
       "counts": [
         3569,
         8669,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        8230,
+        8230,
+        8230,
+        8230,
+        8230,
+        8230
       ],
       "electedAt": 2,
-      "lastCount": 2,
+      "lastCount": 8,
       "status": "Elected"
     },
     {
       "id": "6",
       "name": "Tim O'Malley",
       "party": "Progressive Democrats",
-      "percentage": 6.8,
+      "percentage": 6.79,
       "counts": [
         3354,
         4211,
@@ -128,7 +128,7 @@
       "id": "7",
       "name": "Maurice Quinlivan",
       "party": "Sinn Féin",
-      "percentage": 4.2,
+      "percentage": 4.21,
       "counts": [
         2081,
         2480,
@@ -147,7 +147,7 @@
       "id": "8",
       "name": "Noreen Ryan",
       "party": "Fianna Fáil",
-      "percentage": 2.8,
+      "percentage": 2.82,
       "counts": [
         1391,
         2943,
@@ -165,8 +165,8 @@
     {
       "id": "9",
       "name": "Trish Forde Brennan",
-      "party": "Green Party (Ireland)",
-      "percentage": 2.6,
+      "party": "Green",
+      "percentage": 2.62,
       "counts": [
         1296,
         1420,
@@ -184,8 +184,8 @@
     {
       "id": "10",
       "name": "John Devane",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.7,
+      "party": "Independent",
+      "percentage": 0.67,
       "counts": [
         330,
         457,
@@ -203,8 +203,8 @@
     {
       "id": "11",
       "name": "Cathal McCarthy",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.4,
+      "party": "Independent",
+      "percentage": 0.38,
       "counts": [
         188,
         232,
@@ -222,8 +222,8 @@
     {
       "id": "12",
       "name": "Denis Riordan",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.4,
+      "party": "Independent",
+      "percentage": 0.38,
       "counts": [
         186,
         207,
@@ -241,8 +241,8 @@
     {
       "id": "13",
       "name": "Conor O'Donoghue",
-      "party": "Christian Solidarity Party",
-      "percentage": 0.4,
+      "party": "Comhar Criostai / Christian Solidarity",
+      "percentage": 0.35,
       "counts": [
         171,
         202,
@@ -260,21 +260,22 @@
     {
       "id": "14",
       "name": "Patrick Moore",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.1,
+      "party": "Independent",
+      "percentage": 0.06,
       "counts": [
         28,
         38,
-        null,
-        null,
+        38,
+        38,
         null,
         null,
         null,
         null
       ],
       "electedAt": null,
-      "lastCount": 2,
+      "lastCount": 4,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

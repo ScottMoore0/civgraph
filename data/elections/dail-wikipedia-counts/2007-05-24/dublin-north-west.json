@@ -1,93 +1,87 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dublin North-West",
-  "pageId": 1824917,
-  "pageUrl": "https://en.wikipedia.org/wiki/Dublin_North-West",
-  "sectionTitle": "2007 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "30th Dáil General Election, May 2007: Election Results and Transfer of Votes",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2007/2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+  "sectionTitle": "Constituency of Dublin North West, p. 24",
   "electionDate": "2007-05-24",
   "constituency": "Dublin North West",
-  "numCounts": 3,
-  "importedAt": "2026-06-08T12:07:07.025Z",
+  "numCounts": 2,
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Noel Ahern",
       "party": "Fianna Fáil",
-      "percentage": 25.6,
+      "percentage": 25.56,
       "counts": [
         7913,
-        null,
-        null
+        7913
       ],
       "electedAt": 1,
-      "lastCount": 1,
+      "lastCount": 2,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Pat Carey",
       "party": "Fianna Fáil",
-      "percentage": 23.3,
+      "percentage": 23.29,
       "counts": [
         7211,
-        7439,
         7850
       ],
-      "electedAt": 3,
-      "lastCount": 3,
+      "electedAt": 2,
+      "lastCount": 2,
       "status": "Elected"
     },
     {
       "id": "3",
-      "name": "Róisín Shortall",
-      "party": "Labour Party (Ireland)",
+      "name": "Roisin Shortall",
+      "party": "Irish Labour",
       "percentage": 20.3,
       "counts": [
         6286,
-        6964,
         9255
       ],
-      "electedAt": 3,
-      "lastCount": 3,
+      "electedAt": 2,
+      "lastCount": 2,
       "status": "Elected"
     },
     {
       "id": "4",
       "name": "Dessie Ellis",
       "party": "Sinn Féin",
-      "percentage": 15.7,
+      "percentage": 15.74,
       "counts": [
         4873,
-        5251,
         5657
       ],
       "electedAt": null,
-      "lastCount": 3,
+      "lastCount": 2,
       "status": "Not Elected"
     },
     {
       "id": "5",
-      "name": "Bill Tormey",
+      "name": "Dr Bill Tormey",
       "party": "Fine Gael",
-      "percentage": 10,
+      "percentage": 9.96,
       "counts": [
         3083,
-        3291,
         null
       ],
       "electedAt": null,
-      "lastCount": 2,
+      "lastCount": 1,
       "status": "Excluded"
     },
     {
       "id": "6",
       "name": "Declan Fitzgerald",
-      "party": "Green Party (Ireland)",
-      "percentage": 2.7,
+      "party": "Green",
+      "percentage": 2.75,
       "counts": [
         853,
-        null,
         null
       ],
       "electedAt": null,
@@ -98,10 +92,9 @@
       "id": "7",
       "name": "John O'Neill",
       "party": "Irish Socialist Network",
-      "percentage": 1.6,
+      "percentage": 1.63,
       "counts": [
         505,
-        null,
         null
       ],
       "electedAt": null,
@@ -111,16 +104,16 @@
     {
       "id": "8",
       "name": "Owen Martin",
-      "party": "Workers' Party (Ireland)",
-      "percentage": 0.8,
+      "party": "Workers' Party",
+      "percentage": 0.78,
       "counts": [
         240,
-        null,
         null
       ],
       "electedAt": null,
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

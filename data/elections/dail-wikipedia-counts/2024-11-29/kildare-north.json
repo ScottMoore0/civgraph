@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Kildare North (Dáil constituency)",
-  "pageId": 1558795,
-  "pageUrl": "https://en.wikipedia.org/wiki/Kildare_North_(D%C3%A1il_constituency)",
-  "sectionTitle": "2024 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "34th Dáil General Election, 29 November 2024: Election Results",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2025/2025-04-02_34th-dail-general-election-results_en.pdf",
+  "sectionTitle": "Constituency of Kildare North, pp. 56-57",
   "electionDate": "2024-11-29",
   "constituency": "Kildare North",
   "numCounts": 12,
-  "importedAt": "2026-06-08T12:08:06.318Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "James Lawless",
       "party": "Fianna Fáil",
-      "percentage": 15.3,
+      "percentage": 15.32,
       "counts": [
         8734,
         8747,
@@ -24,20 +24,20 @@
         9117,
         9323,
         10007,
-        null,
-        null,
-        null,
-        null
+        9505,
+        9505,
+        9505,
+        9505
       ],
       "electedAt": 8,
-      "lastCount": 8,
+      "lastCount": 12,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Aidan Farrelly",
-      "party": "Social Democrats (Ireland)",
-      "percentage": 13.3,
+      "party": "Social Democrats",
+      "percentage": 13.35,
       "counts": [
         7611,
         7635,
@@ -49,18 +49,18 @@
         9338,
         9380,
         11118,
-        null,
-        null
+        9505,
+        9505
       ],
       "electedAt": 10,
-      "lastCount": 10,
+      "lastCount": 12,
       "status": "Elected"
     },
     {
       "id": "3",
       "name": "Réada Cronin",
       "party": "Sinn Féin",
-      "percentage": 11.9,
+      "percentage": 11.93,
       "counts": [
         6806,
         6843,
@@ -127,9 +127,9 @@
     },
     {
       "id": "6",
-      "name": "Bernard Durkan",
+      "name": "Bernard J Durkan",
       "party": "Fine Gael",
-      "percentage": 8.1,
+      "percentage": 8.12,
       "counts": [
         4632,
         4640,
@@ -151,8 +151,8 @@
     {
       "id": "7",
       "name": "Angela Feeney",
-      "party": "Labour Party (Ireland)",
-      "percentage": 5.8,
+      "party": "Irish Labour",
+      "percentage": 5.85,
       "counts": [
         3337,
         3358,
@@ -175,7 +175,7 @@
       "id": "8",
       "name": "Evie Sammon",
       "party": "Fine Gael",
-      "percentage": 5.4,
+      "percentage": 5.46,
       "counts": [
         3111,
         3117,
@@ -197,7 +197,7 @@
     {
       "id": "9",
       "name": "Bill Clear",
-      "party": "Independent politician (Ireland)",
+      "party": "Independent",
       "percentage": 5.1,
       "counts": [
         2906,
@@ -221,11 +221,11 @@
       "id": "10",
       "name": "Una O'Connor",
       "party": "Aontú",
-      "percentage": 3.8,
+      "percentage": 3.81,
       "counts": [
         2174,
         2283,
-        2324,
+        2320,
         2356,
         2973,
         3026,
@@ -242,9 +242,9 @@
     },
     {
       "id": "11",
-      "name": "Vincent P. Martin",
-      "party": "Green Party (Ireland)",
-      "percentage": 3.6,
+      "name": "Vincent P Martin",
+      "party": "Green",
+      "percentage": 3.61,
       "counts": [
         2059,
         2063,
@@ -290,7 +290,7 @@
       "id": "13",
       "name": "Caroline Hogan",
       "party": "Sinn Féin",
-      "percentage": 2.2,
+      "percentage": 2.18,
       "counts": [
         1244,
         1261,
@@ -312,8 +312,8 @@
     {
       "id": "14",
       "name": "Leah Whelan",
-      "party": "People Before Profit–Solidarity",
-      "percentage": 2,
+      "party": "Solidarity-PBP",
+      "percentage": 2.03,
       "counts": [
         1156,
         1175,
@@ -335,8 +335,8 @@
     {
       "id": "15",
       "name": "Avril Corcoran",
-      "party": "The Irish People (party)",
-      "percentage": 0.9,
+      "party": "The Irish People",
+      "percentage": 0.93,
       "counts": [
         533,
         null,
@@ -357,9 +357,9 @@
     },
     {
       "id": "16",
-      "name": "Sean Gill",
+      "name": "Seán Gill",
       "party": "Centre Party of Ireland",
-      "percentage": 0.1,
+      "percentage": 0.12,
       "counts": [
         67,
         null,
@@ -378,5 +378,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

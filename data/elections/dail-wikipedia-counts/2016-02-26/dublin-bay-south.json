@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dublin Bay South",
-  "pageId": 36426556,
-  "pageUrl": "https://en.wikipedia.org/wiki/Dublin_Bay_South",
-  "sectionTitle": "2016 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "General Election 2016: count details, candidate details and constituency details (CSV)",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2016/2016-04-28_general-election-2016-count-details-csv_en.csv",
+  "sectionTitle": "Constituency of Dublin Bay South",
   "electionDate": "2016-02-26",
   "constituency": "Dublin Bay South",
   "numCounts": 8,
-  "importedAt": "2026-06-08T12:07:01.377Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Eoghan Murphy",
       "party": "Fine Gael",
-      "percentage": 16.5,
+      "percentage": 16.54,
       "counts": [
         6567,
         6595,
@@ -23,10 +23,10 @@
         6873,
         7860,
         8023,
-        null
+        8023
       ],
       "electedAt": 7,
-      "lastCount": 7,
+      "lastCount": 8,
       "status": "Elected"
     },
     {
@@ -52,14 +52,14 @@
       "id": "3",
       "name": "Jim O'Callaghan",
       "party": "Fianna Fáil",
-      "percentage": 11.5,
+      "percentage": 11.52,
       "counts": [
         4575,
         4596,
         4674,
         4744,
         4949,
-        5989,
+        5969,
         6678,
         6921
       ],
@@ -70,8 +70,8 @@
     {
       "id": "4",
       "name": "Eamon Ryan",
-      "party": "Green Party (Ireland)",
-      "percentage": 11.4,
+      "party": "Green",
+      "percentage": 11.41,
       "counts": [
         4529,
         4631,
@@ -80,17 +80,17 @@
         6605,
         7560,
         8788,
-        null
+        7941
       ],
       "electedAt": 7,
-      "lastCount": 7,
+      "lastCount": 8,
       "status": "Elected"
     },
     {
       "id": "5",
       "name": "Lucinda Creighton",
       "party": "Renua",
-      "percentage": 10.7,
+      "percentage": 10.65,
       "counts": [
         4229,
         4252,
@@ -108,8 +108,8 @@
     {
       "id": "6",
       "name": "Kevin Humphreys",
-      "party": "Labour Party (Ireland)",
-      "percentage": 10.6,
+      "party": "Irish Labour",
+      "percentage": 10.59,
       "counts": [
         4205,
         4227,
@@ -128,7 +128,7 @@
       "id": "7",
       "name": "Chris Andrews",
       "party": "Sinn Féin",
-      "percentage": 9.5,
+      "percentage": 9.51,
       "counts": [
         3774,
         3796,
@@ -146,8 +146,8 @@
     {
       "id": "8",
       "name": "Glenna Lynch",
-      "party": "Social Democrats (Ireland)",
-      "percentage": 6.7,
+      "party": "Social Democrats",
+      "percentage": 6.68,
       "counts": [
         2652,
         2694,
@@ -165,8 +165,8 @@
     {
       "id": "9",
       "name": "Annette Mooney",
-      "party": "Anti-Austerity Alliance–People Before Profit",
-      "percentage": 4.4,
+      "party": "PBP",
+      "percentage": 4.35,
       "counts": [
         1728,
         1819,
@@ -184,8 +184,8 @@
     {
       "id": "10",
       "name": "Mannix Flynn",
-      "party": "Independent politician (Ireland)",
-      "percentage": 3.8,
+      "party": "Independent",
+      "percentage": 3.84,
       "counts": [
         1525,
         1648,
@@ -203,8 +203,8 @@
     {
       "id": "11",
       "name": "Alan MacStiofain",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.6,
+      "party": "Independent",
+      "percentage": 0.59,
       "counts": [
         235,
         null,
@@ -222,8 +222,8 @@
     {
       "id": "12",
       "name": "Eoin Tierney",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.4,
+      "party": "Independent",
+      "percentage": 0.38,
       "counts": [
         151,
         null,
@@ -240,9 +240,9 @@
     },
     {
       "id": "13",
-      "name": "William DJ Gorman",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.2,
+      "name": "William Gorman",
+      "party": "Independent",
+      "percentage": 0.24,
       "counts": [
         97,
         null,
@@ -260,8 +260,8 @@
     {
       "id": "14",
       "name": "John Keigher",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.1,
+      "party": "Independent",
+      "percentage": 0.09,
       "counts": [
         37,
         null,
@@ -276,5 +276,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }
