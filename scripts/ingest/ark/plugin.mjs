@@ -15,6 +15,6 @@ export default definePlugin({
       needs: ['_tmp_xls2rar_extract/xls/lgov'],
     },
   },
-  research: ['convert_old26_to_markdown.py'],
-  note: 'convert_old26_to_markdown.py turns the EONI SPN and agent documents into markdown under _tmp_gazette_markdown/ for reading; it writes nothing the site uses.',
+  research: ['convert_old26_to_markdown.py', 'compare_ark.py', 'ark_web_checks.py'],
+  note: 'compare_ark.py compares the ARK results, parsed per contest from a local copy of its pages and count spreadsheets, with the built records; ark_web_checks.py writes the web-check records (batch ark-2026-11-29) and a review list from its report. convert_old26_to_markdown.py turns the EONI SPN and agent documents into markdown under _tmp_gazette_markdown/ for reading; it writes nothing the site uses.',
 });

@@ -55,7 +55,8 @@
     "independent-alliance-seanad-2016-2026-11-14": "Seanad general election of 2016 (filed under 25 April 2016): the two candidates of the Independent Alliance, a grouping of independents that was not a registered party, are shown as Independent, as the grouping's D\u00e1il candidates of 2016 are, each contest's note naming the member of the grouping (the label itself is set by a rule in data/elections/party-label-interpretations.json; owner's decision, 14 November 2026).",
     "seanad-2025-handbook-2026-11-14": "Seanad 2025 contests checked against the Houses of the Oireachtas result sheets (the Seanad Returning Officer's counts, published in the 2025 election handbook): the stages where IrelandElection.com's count does not add up.",
     "seanad-2020-industrial-commercial-2026-11-15": "Seanad 2020 Industrial and Commercial Panel: the count as IrelandElection.com and Wikipedia print it, with one stage placed as the official count sheet of the Houses of the Oireachtas has it (Count 15 \"Elimination of Noone\", Count 16 \"Elimination of Griffin\").",
-    "w24-bna-joins-2026-11-27": "BNA probable joins of 25 Nov 2026 (owner approval of 27 Nov 2026): two party labels read from newspaper reports found while checking the joins of William Morrison (Limavady Urban) and Alexander McGowan (Londonderry North Ward)."
+    "w24-bna-joins-2026-11-27": "BNA probable joins of 25 Nov 2026 (owner approval of 27 Nov 2026): two party labels read from newspaper reports found while checking the joins of William Morrison (Limavady Urban) and Alexander McGowan (Londonderry North Ward).",
+    "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29)."
   },
   "records": [
     {
@@ -184360,9 +184361,31 @@
           "set": {
             "Candidate_Id": "T458632179-belfast"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "21949"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "12240"
         }
       ],
-      "internalNote": "Robert Ferris: candidate id T458632179 was shared with candidates of the same name in other councils (kept by Derry); given T458632179-belfast."
+      "internalNote": "Robert Ferris: candidate id T458632179 was shared with candidates of the same name in other councils (kept by Derry); given T458632179-belfast.",
+      "additionalSources": [
+        {
+          "title": "Local government election 1997: Belfast: Castle (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1997/lg97-BT-Castle.xls",
+          "accessed": "2026-10-27"
+        }
+      ],
+      "alsoBatches": [
+        "ark-fills-2026-11-29"
+      ],
+      "reason": "The electorate (21,949) and total poll (12,240) were missing; taken from ARK. (ARK Northern Ireland Elections, Nicholas Whyte)"
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -287690,9 +287713,15 @@
           "publisher": "Blackstaff Press",
           "url": null,
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Local government election 1977: Ballymena: Area B (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1977/lg77-BMA-Area-B.xls",
+          "accessed": "2026-10-27"
         }
       ],
-      "reason": "Returned unopposed. The four members printed 'D.U. U.U.U.C.' were DUP (UUUC) candidates, and Hugh Simpson and Thomas Smyth were UUP, not independents: ARK labels them DUP/UUUC and UUP, and Elliott and Flackes's 1977 table (p. 545) gives Ballymena 11 DUP and 4 UUP members, which these labels produce.",
+      "reason": "Returned unopposed. The four members printed 'D.U. U.U.U.C.' were DUP (UUUC) candidates, and Hugh Simpson and Thomas Smyth were UUP, not independents: ARK labels them DUP/UUUC and UUP, and Elliott and Flackes's 1977 table (p. 545) gives Ballymena 11 DUP and 4 UUP members, which these labels produce. The electorate (9,738) was missing; taken from ARK. (ARK Northern Ireland Elections, Nicholas Whyte)",
       "category": "party-labels",
       "operations": [
         {
@@ -287740,7 +287769,15 @@
           "set": {
             "Party_Name": "UUP"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "9738"
         }
+      ],
+      "alsoBatches": [
+        "ark-fills-2026-11-29"
       ]
     },
     {
@@ -287758,9 +287795,15 @@
           "publisher": "Blackstaff Press",
           "url": null,
           "accessed": "2026-11-06"
+        },
+        {
+          "title": "Local government election 1977: Larne: Area A (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1977/lg77-LAR-Area-A.xls",
+          "accessed": "2026-10-27"
         }
       ],
-      "reason": "Returned unopposed. Samuel Martin ('United Loy DUP') was the DUP (UUUC) candidate and Thomas Robinson ('Ul Un U.U.U.C.') the UUP (UUUC) one, as ARK labels them; with Martin, Larne has the three DUP members of Elliott and Flackes's 1977 table (p. 545).",
+      "reason": "Returned unopposed. Samuel Martin ('United Loy DUP') was the DUP (UUUC) candidate and Thomas Robinson ('Ul Un U.U.U.C.') the UUP (UUUC) one, as ARK labels them; with Martin, Larne has the three DUP members of Elliott and Flackes's 1977 table (p. 545). The electorate (5,279) was missing; taken from ARK. (ARK Northern Ireland Elections, Nicholas Whyte)",
       "category": "party-labels",
       "operations": [
         {
@@ -287778,7 +287821,15 @@
             "Party_Name": "UUP",
             "Party_As_Printed": "Ul Un U.U.U.C."
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "5279"
         }
+      ],
+      "alsoBatches": [
+        "ark-fills-2026-11-29"
       ]
     },
     {
@@ -352883,6 +352934,196 @@
           "set": {
             "Party_Name": "UUP",
             "Party_Colour": "#48A5EE"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1985-10-17/south-down.json",
+      "source": {
+        "title": "South Down 1973-1982",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/csd.htm",
+        "accessed": "2026-10-29"
+      },
+      "reason": "The quota (10,184) was missing; taken from ARK.",
+      "category": "quota",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "10184"
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/castle.json",
+      "source": {
+        "title": "Local government election 1985: Belfast: Castle (count spreadsheet)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/xls/lgov/1985/lg85-BT-Castle.xls",
+        "accessed": "2026-10-27"
+      },
+      "reason": "The total poll (13,391) was missing; taken from ARK.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "13391"
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/castle.json",
+      "source": {
+        "title": "Local government election 1989: Belfast: Castle (count spreadsheet)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/xls/lgov/1989/lg89-BT-Castle.xls",
+        "accessed": "2026-10-27"
+      },
+      "reason": "The total poll (12,326) was missing; taken from ARK.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "12326"
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/castle.json",
+      "source": {
+        "title": "Local government election 1993: Belfast: Castle (count spreadsheet)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-BT-Castle.xls",
+        "accessed": "2026-10-27"
+      },
+      "reason": "The total poll (12,331) was missing; taken from ARK.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "12331"
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/local-government/2005-05-05/castle.json",
+      "source": {
+        "title": "Local government election 2005: Belfast: Castle (count spreadsheet)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/xls/lgov/2005/lg05-BT-Castle.xls",
+        "accessed": "2026-10-27"
+      },
+      "reason": "The electorate (18,413) and total poll (11,167) were missing; taken from ARK.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "18413"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Poll",
+          "value": "11167"
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1931-10-27/belfast-east.json",
+      "source": {
+        "title": "East Belfast 1922-1949",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/eeb.htm",
+        "accessed": "2026-10-29"
+      },
+      "reason": "Filed as unopposed; ARK gives a contest: Herbert Dixon (Unionist) 28,431, John Campbell (NILP) 9,410, electorate 57,166. The Belfast Gazette names Dixon as returned, which agrees.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "57166"
+        },
+        {
+          "op": "candidate",
+          "name": "Herbert Dixon",
+          "set": {
+            "Candidate_First_Pref_Votes": "28431",
+            "Total_Votes": "28431.00"
+          }
+        },
+        {
+          "op": "addCandidate",
+          "row": {
+            "Candidate_First_Pref_Votes": "9410",
+            "Candidate_Id": "fix-john-campbell-1931",
+            "Constituency_Number": "",
+            "Count_Number": "1",
+            "Firstname": "John",
+            "Occurred_On_Count": "",
+            "Party_Colour": "",
+            "Party_Name": "NI Labour",
+            "Status": "",
+            "Surname": "Campbell",
+            "Total_Votes": "9410.00",
+            "Transfers": "0.00",
+            "candidateName": "John Campbell",
+            "id": 1
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1997-05-01/strangford.json",
+      "source": {
+        "title": "Westminster election 1997: Strangford (count spreadsheet)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/xls/wster/1997/wm97-Strangford.xls",
+        "accessed": "2026-10-27"
+      },
+      "reason": "The surname was imported as 'MuIIins' (capital I for l); ARK prints Mullins.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Sarah MuIIins",
+          "set": {
+            "Surname": "Mullins",
+            "candidateName": "Sarah Mullins"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "ark-fills-2026-11-29",
+      "sourceFile": "data/elections-source/data/elections/northern-ireland-assembly/1998-06-25/strangford.json",
+      "source": {
+        "title": "Assembly election 1998: Strangford (count spreadsheet)",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/xls/asby/1998/as98-Strangford.xls",
+        "accessed": "2026-10-27"
+      },
+      "reason": "The surname was imported as 'MuIIins' (capital I for l); ARK prints Mullins.",
+      "category": "names",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Sarah MuIIins",
+          "set": {
+            "Surname": "Mullins",
+            "candidateName": "Sarah Mullins"
           }
         }
       ]
