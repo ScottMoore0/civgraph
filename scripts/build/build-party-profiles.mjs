@@ -26,14 +26,15 @@
  *                                                            nomination contests) and their results
  *
  * Precedence for a date: the curated registry, then a cited lineage event, then Wikidata.
- * Every fact carries its source. Run after scripts/build/build-browse-indexes.mjs (npm run build:browse).
+ * Every fact carries its source; a registry date also carries the citations of the party's cited
+ * events (party-events.json, party-lineage.json) that give that date to its precision. Run after scripts/build/build-browse-indexes.mjs (npm run build:browse).
  *
  * Usage: node scripts/build/build-party-profiles.mjs [--check]
  */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR } from '@civgraph/loader/paths.mjs';
-import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
+import { browsePartySlugResolver, datedFactCitations, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { isPartyInternalBody } from '../lib/election-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { partyCharts } from '@civgraph/registries/election-bodies.mjs';
@@ -198,6 +199,8 @@ function main() {
     return p ? { personSlug: p.slug, name: p.name || p.title } : { name: `person ${id}` };
   };
   const shortCitation = (/** @type {{ title?: string, url?: string | null }} */ c) => compact({ title: c.title, url: c.url || undefined });
+  /** A citation list, each title and address once. @param {{ title?: string, url?: string }[]} list */
+  const uniqueCitations = (list) => list.filter((c, i) => list.findIndex((o) => o.title === c.title && o.url === c.url) === i);
   // The party's own ballots: bodies the elections index declares party-internal.
   const electionIndex = readJson('data/elections-source/data/elections_index.json', /** @type {{ bodies?: IndexBody[] }} */ ({ bodies: [] }));
   const internalBodies = (electionIndex.bodies || []).filter((b) => b.bodyType === 'party-internal');
@@ -349,11 +352,16 @@ function main() {
       });
     }).sort((a, b) => BODY_GROUPS.findIndex((g) => g.id === a.id) - BODY_GROUPS.findIndex((g) => g.id === b.id));
 
-    // Dates, each with its source.
+    // Dates, each with its source. A registry date is cited by the party's events that give it
+    // (Civgraph's own registry is where it was compiled, never a reference).
     const registryCitation = entry?.source ? { title: `Civgraph party registry (${entry.source})` } : null;
+    const factEvents = registryIds.flatMap((id) => factsIndex.eventsByParty.get(id) || []);
+    /** @type {(fact: 'founded' | 'dissolved', date: string, precision: string) => { title?: string, url?: string }[]} */
+    const eventCitations = (fact, date, precision) => uniqueCitations(datedFactCitations(fact, date, precision, [...factEvents, ...events])
+      .map((c) => shortCitation(/** @type {{ title?: string, url?: string | null }} */ (c))));
     /** @type {DateFact | null} */
     const founded = entry?.founded && entry.source
-      ? { date: entry.founded, precision: entry.foundedPrecision || 'day', source: 'registry', citations: [registryCitation] }
+      ? { date: entry.founded, precision: entry.foundedPrecision || 'day', source: 'registry', citations: [registryCitation, ...eventCitations('founded', entry.founded, entry.foundedPrecision || 'day')] }
       : (() => {
         const event = events.find((e) => e.kind === 'founded' && e.date);
         // the find kept an event with a date
@@ -363,7 +371,7 @@ function main() {
       })();
     /** @type {DateFact | null} */
     const dissolved = entry?.dissolved && entry.source
-      ? { date: entry.dissolved, precision: 'day', source: 'registry', citations: [registryCitation] }
+      ? { date: entry.dissolved, precision: 'day', source: 'registry', citations: [registryCitation, ...eventCitations('dissolved', entry.dissolved, 'day')] }
       : wd?.dissolved ? { date: wd.dissolved.date, precision: wd.dissolved.precision, source: 'wikidata', citations: [wikidataCitation(wd.qid, wd.label)] } : null;
     // No dissolution date is not proof a party still exists, so 'active' comes only from the registry.
     const status = entry?.status && entry.status !== 'unknown' && entry.source ? entry.status : dissolved ? 'dissolved' : undefined;
@@ -378,7 +386,8 @@ function main() {
     const timeline = [];
     if (founded) timeline.push({ date: founded.date, precision: founded.precision, kind: 'founded', text: 'Founded.', source: founded.source, basis: founded.basis, citations: founded.citations });
     for (const event of events) {
-      if (event.kind === 'founded' && founded?.source === 'lineage' && event.date === founded.date) {
+      // The founding event the infobox date already rests on is that timeline row, not a second one.
+      if (event.kind === 'founded' && (founded?.source === 'lineage' || founded?.source === 'registry') && event.date === founded.date) {
         Object.assign(/** @type {TimelineItem} */ (timeline[0]), { text: event.text, related: event.related, note: event.note });
         continue;
       }
@@ -387,12 +396,11 @@ function main() {
     if (dissolved) timeline.push({ date: dissolved.date, precision: dissolved.precision, kind: 'dissolved', text: 'Dissolved.', source: dissolved.source, citations: dissolved.citations });
     // Cited events from the facts model (party-events.json). One the timeline already holds
     // (the registry's founding day) gains the citation instead of appearing twice.
-    const factEvents = registryIds.flatMap((id) => factsIndex.eventsByParty.get(id) || []);
     for (const event of factEvents) {
       const citations = (event.citations || []).map(shortCitation);
       const same = timeline.find((t) => t.kind === event.type && t.date && (String(t.date).startsWith(event.date) || event.date.startsWith(String(t.date))));
       if (same) {
-        same.citations = [...(same.citations || []), ...citations];
+        same.citations = uniqueCitations([.../** @type {{ title?: string, url?: string }[]} */ (same.citations || []), ...citations]);
         continue;
       }
       timeline.push(compact({
