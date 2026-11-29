@@ -1,7 +1,7 @@
 // A contest's turnout and its basis (packages/core/src/turnout.mjs; Elections plan 2.11).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ballotIsOneVote, contestTurnout } from '../../packages/core/src/turnout.mjs';
+import { ballotIsOneVote, contestTurnout } from '@civgraph/core/turnout.mjs';
 
 test('the source figure, else the total poll, else the valid poll where a ballot is one vote', () => {
   assert.deepEqual(contestTurnout({ turnoutPct: 71.2, electorate: 1000, totalPoll: 650 }, { oneVote: true }), { pct: 71.2, basis: 'source' });
