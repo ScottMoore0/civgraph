@@ -33,6 +33,7 @@ const SERVED = [
   'pkg/core/src/contest-outcomes.mjs',
   'pkg/core/src/date-format.mjs',
   'pkg/core/src/election-domain.mjs',
+  'pkg/core/src/elections-app-routes.mjs',
   'pkg/core/src/format.js',
   'pkg/core/src/html.js',
   'pkg/core/src/life-dates.mjs',

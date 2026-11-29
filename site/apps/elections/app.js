@@ -6,6 +6,7 @@
  * Not public yet (owner, 11 Nov 2026): noindex, not linked from the site, not in a sitemap.
  */
 import { isAppHref, parseRoute } from './lib/route.js';
+import { APP_NAME, documentTitle } from '../../pkg/core/src/elections-app-routes.mjs';
 import { esc } from './lib/format.js';
 import { createViewScope } from './lib/lifecycle.js';
 import { announce, announcement, moveFocus, watchScrollAreas } from './lib/a11y.js';
@@ -75,19 +76,20 @@ async function render({ keepScroll = false } = {}) {
     if (mine.stale()) return;
     const title = await mod.render(root, route, { signal: mine.signal, stale: mine.stale, onDispose: mine.onDispose, navigate });
     if (mine.stale()) return;
-    document.title = title ? `${title} - Civgraph Elections` : 'Civgraph Elections';
+    // The same title the server wrote for this address before any script ran (core elections-app-routes).
+    document.title = documentTitle(title);
     root.dataset['route'] = routeRun.to('rendered');
     // Party chips link to the party's Browse page (el-places, lib/party-links.js).
     import('./lib/party-links.js').then((m) => m.linkPartyChips(root, mine.stale)).catch(() => {});
     watchScrollAreas(root, mine.signal);
-    settle(title || 'Civgraph Elections');
+    settle(title || APP_NAME);
   } catch (err) {
     if (mine.stale()) return;
     const status = /** @type {{ status?: number } | null} */ (err)?.status;
     root.innerHTML = status === 404
       ? '<h1>Not found</h1><p>There is no election or contest at this address. <a href="/elections/">All elections</a>.</p>'
       : `<h1>Something went wrong</h1><p class="cg-notice cg-notice--danger">${esc(/** @type {Error} */ (err)?.message || err)}</p>`;
-    document.title = 'Civgraph Elections';
+    document.title = APP_NAME;
     root.dataset['route'] = routeRun.to(status === 404 ? 'not-found' : 'failed');
     settle(root.querySelector('h1')?.textContent || '');
     console.error(err);

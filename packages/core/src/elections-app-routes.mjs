@@ -1,0 +1,94 @@
+/**
+ * The Elections app's routes and page titles, shared by the app (site/apps/elections/lib/route.js
+ * re-exports them, served at /pkg/) and the Pages Function that writes each route's <title>
+ * into the shell before any script runs (functions/elections/[[path]].js, plan step 1.3: page
+ * titles right without JavaScript). Pure: unit tests elections-app-lib and elections-app-head.
+ *
+ * The app is served at /elections/ and also answers at /apps/elections/ itself (the file's own
+ * address), so both prefixes route.
+ *
+ *   /elections/                              home: bodies and recent elections
+ *   /elections/body/<body-slug>/             one body's elections
+ *   /elections/<election-slug>/              an election overview
+ *   /elections/<election-slug>/<contest>/    a contest: count sheet, transfers, sources
+ *   /elections/pivot/ map/ compare/ swing/ notional/   the tools (state in the query string)
+ *   /elections/methods/                      how the worked-out figures are made
+ *   /elections/byelections/ control/          the by-election tracker, council control
+ *   /elections/area/<contest-slug>/[?body=]  every contest held under one name
+ *   /elections/person/<person-slug>/         a person's candidacies across bodies
+ */
+export const BASES = ['/elections', '/apps/elections'];
+export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control'];
+
+/**
+ * A parsed app URL: the view and its path parts, and the query (each tool's state).
+ * @typedef {{ view: string, election?: string, contest?: string, body?: string, area?: string, person?: string, query: URLSearchParams }} Route
+ */
+
+/**
+ * @param {string} pathname
+ * @param {string} [search]
+ * @returns {Route}
+ */
+export function parseRoute(pathname, search = '') {
+  const query = new URLSearchParams(search);
+  let rest = String(pathname || '/');
+  for (const base of BASES) {
+    if (rest === base || rest.startsWith(`${base}/`)) { rest = rest.slice(base.length); break; }
+  }
+  const parts = rest.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } }).filter((p) => p !== 'index.html');
+  if (!parts.length) return { view: 'home', query };
+  if (TOOLS.includes(/** @type {string} */ (parts[0]))) return { view: /** @type {string} */ (parts[0]), query };
+  if (parts[0] === 'body' && parts[1]) return { view: 'body', body: parts[1], query };
+  if (parts[0] === 'area' && parts[1]) return { view: 'area', area: parts[1], query };
+  if (parts[0] === 'person' && parts[1]) return { view: 'person', person: parts[1], query };
+  if (parts.length === 1) return { view: 'election', election: /** @type {string} */ (parts[0]), query };
+  return { view: 'contest', election: /** @type {string} */ (parts[0]), contest: /** @type {string} */ (parts[1]), query };
+}
+
+/** The app's name: the title of its home page, and the end of every other page's title. */
+export const APP_NAME = 'Civgraph Elections';
+
+/**
+ * Each tool's title as the page names it before any choice in the tool is read (the views keep
+ * these words, and add the election chosen where they have one).
+ */
+export const TOOL_TITLES = Object.freeze({
+  pivot: 'Pivot tables',
+  map: 'Results map',
+  compare: 'Compare elections',
+  swing: 'Swingometer',
+  notional: 'Notional results',
+  methods: 'How the figures are worked out',
+  byelections: 'By-elections and vacancies',
+  control: 'Council control',
+});
+
+/** The document title of a view's title: "<title> - Civgraph Elections", or the app's name. @param {string | null | undefined} title */
+export const documentTitle = (title) => (title ? `${title} - ${APP_NAME}` : APP_NAME);
+
+/** A contest page's title: "<contest> – <election>". @param {string} contest @param {string} election */
+export const contestTitle = (contest, election) => `${contest} – ${election}`;
+
+/**
+ * The names a route's title needs, looked up by the caller: the election's title, the contest's,
+ * the body's, the person's or the area's name. A name that cannot be found is null.
+ * @typedef {{ election?: string | null, contest?: string | null, body?: string | null, person?: string | null, area?: string | null }} RouteNames
+ */
+
+/**
+ * The title of a route's page, as the app's view names it once it has drawn (a tool's title
+ * before any choice is read); null for the home page, or when a name the title needs is missing
+ * (the app's name stands).
+ * @param {Route} route @param {RouteNames} names
+ * @returns {string | null}
+ */
+export function routeTitle(route, names) {
+  if (Object.hasOwn(TOOL_TITLES, route.view)) return TOOL_TITLES[/** @type {keyof typeof TOOL_TITLES} */ (route.view)];
+  if (route.view === 'election') return names.election || null;
+  if (route.view === 'contest') return names.contest && names.election ? contestTitle(names.contest, names.election) : (names.election || null);
+  if (route.view === 'body') return names.body || null;
+  if (route.view === 'person') return names.person || null;
+  if (route.view === 'area') return names.area || null;
+  return null;
+}
