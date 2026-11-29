@@ -631,6 +631,11 @@ def continues_ded(lab, raw):
     return bool(RE_TLAND.search(raw or lab or '')) and not RE_TOTAL.search(lab or '')
 
 
+# the 1901/1911 name column's own header lines ('District Electoral / Divisions, / Townlands, / and Towns.'),
+# read as figure rows when the header's years ('1881.', '1891.') or rules fall in the count columns
+RE_COLHEAD = re.compile(r'^\W*(?:and\s+Towns|Townlands|Divisions|District\s+Electoral|Electoral)\W*$', re.I)
+
+
 RE_BP = re.compile(r'\bB\s*\.\s*;|\bP\s*\.\s*\)|\(\s*[A-Z][a-z]+.*\bB\s*\.')
 
 
@@ -1675,6 +1680,8 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             # '—Con.' also misread at the end of a heading ('D.E.D.—Cow', 'D.E.D.—Cor')
             cont = bool(re.search(r'con\b|con\.|contin|ntinu|tinue[dc]|\bcont\W?d\b', raw, re.I)
                         or (k in ('union', 'district', 'ded') and re.search(r'[—–�-]\s*C[o0]\w{0,2}\.?\s*$', raw)))
+            if RE_COLHEAD.match(lab or ''):
+                continue      # the name column's header, not a row (Tyrone 1901 p.29 'and Towns' 1881 1891)
             if k in ('blank', 'text') and re.match(r'^\W*\d{1,3}\s*[.,]\s*[A-Z]', lab):
                 k = 'ded'
             if k in ('blank', 'text'):

@@ -424,3 +424,12 @@ print(json.dumps([continues_ded(l, l) for l in labels]))`);
   if (!out) return;
   assert.deepEqual(out, [true, true, true, false, false, false, false]);
 });
+
+test('pass 2 review 29 Nov: the 1901/1911 name column header lines are no rows', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import RE_COLHEAD
+labels = ['and Towns', 'Townlands,', 'Divisions,', 'District Electoral', 'and Towns.', 'Townland', 'Towns Park', 'Divisions Lower']
+print(json.dumps([bool(RE_COLHEAD.match(l)) for l in labels]))`);
+  if (!out) return;
+  assert.deepEqual(out, [true, true, true, true, true, false, false, false]);
+});
