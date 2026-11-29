@@ -20,6 +20,9 @@
  * @property {string} [table]      the D1 table its card rows are read from by slug
  * @property {string} [aliasTable] the D1 table of its retired slugs
  * @property {boolean} [ssr]       rendered on the server when the deployment turns it on (templates/records/index.js)
+ * @property {boolean} [entity]    an entity page (Browse phases 2 and 3, 28 Nov 2026): its record is a row of D1
+ *                                 browse_entities (type = id), read by slug, and /browse/<id>/ is its
+ *                                 server-rendered list (templates/records/entity-list.js), not a Browse hash list
  */
 
 /** In the order BROWSE_PAGE_TYPES has always listed them. @type {readonly PageType[]} */
@@ -30,9 +33,15 @@ export const PAGE_TYPES = Object.freeze([
   // From the records tables (data design phase 2): an election page is assembled from several
   // rows (packages/api/src/pages/election.js loadElectionPage), a party from party_cards.
   { id: 'elections', singular: 'Election', crumb: 'Elections', ssr: true },
-  { id: 'maps', singular: 'Map' },
+  { id: 'maps', singular: 'Map', crumb: 'Maps', ssr: true },
   { id: 'parties', singular: 'Party / label', crumb: 'Parties', ssr: true },
-  { id: 'offices', singular: 'Office' },
+  { id: 'offices', singular: 'Office', crumb: 'Offices', ssr: true },
+  // The entity pages (Browse phases 2 and 3): rows of browse_entities, built by
+  // packages/loader/src/ingest-browse-entities.mjs from the records tables and the registries.
+  { id: 'constituencies', singular: 'Constituency', crumb: 'Constituencies', entity: true, ssr: true },
+  { id: 'bodies', singular: 'Body', crumb: 'Bodies', entity: true, ssr: true },
+  { id: 'publishers', singular: 'Publisher', crumb: 'Publishers', entity: true, ssr: true },
+  { id: 'places', singular: 'Place', crumb: 'Places', entity: true, ssr: true },
 ].map((type) => Object.freeze(type)));
 
 /**
@@ -43,6 +52,9 @@ export const PAGE_TYPES = Object.freeze([
 export function pageType(id) {
   return PAGE_TYPES.find((type) => type.id === id) || null;
 }
+
+/** The entity page types' ids (`entity`), in registry order. */
+export const ENTITY_PAGE_TYPE_IDS = Object.freeze(PAGE_TYPES.filter((type) => type.entity).map((type) => type.id));
 
 /** The page types' ids, in registry order. */
 export const PAGE_TYPE_IDS = Object.freeze(PAGE_TYPES.map((type) => type.id));

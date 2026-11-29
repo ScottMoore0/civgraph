@@ -121,8 +121,8 @@ test('the server-rendered election page lists an election\'s areas', async () =>
   const { electionBody } = await import('@civgraph/ui/templates/records/election.js');
   const page = { kind: 'election', election: { key: 'k', slug: 'k', title: 'T', body: 'President of Ireland', date: '2011-10-27', kind: 'general', votingSystem: 'stv-hare', meta: { geographyModes: MODES } }, contests: [], sources: [] };
   const html = String(electionBody(page).body);
-  assert.match(html, /<h2 id="by-area">Results by constituency<\/h2>/);
-  assert.match(html, /<th scope="row">Clare<\/th><td>Michael D Higgins<\/td>/);
+  assert.match(html, /id="by-area"[^>]*><summary><h2>Results by constituency /);
+  assert.match(html, /<th scope="row" data-label="Constituency">Clare<\/th><td data-label="Led on first preferences">Michael D Higgins<\/td>/);
   const plain = String(electionBody({ ...page, election: { ...page.election, meta: {} } }).body);
   assert.doesNotMatch(plain, /by-area/);
 });

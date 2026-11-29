@@ -485,7 +485,8 @@ export function personBody(record, { canonical, links } = {}) {
         id: 'p-candidacy',
         values: elections.map((row) => ({
           value: candidacyLinks(row).contest ? link(candidacyLinks(row).contest, [row.constituency, row.title].filter(Boolean).join(', ')) : row.title || '',
-          qualifiers: [{ label: 'result', value: candidacyOutcome(row) }, { label: 'votes', value: numberText(row.firstPrefs) }],
+          // Returned without a poll: no votes to give (never "0", QA H4).
+          qualifiers: [{ label: 'result', value: candidacyOutcome(row) }, { label: 'votes', value: candidateReturnWithoutPoll(row) ? '' : numberText(row.firstPrefs) }],
           refs: byContest.get(contestId(row)),
         })),
       },

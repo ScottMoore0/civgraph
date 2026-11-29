@@ -5,7 +5,9 @@
  *   sitemaps/pages.xml                  the top-level public pages
  *   sitemaps/browse-<type>[-N].xml      every Browse record, at its path-style URL
  *                                       (/browse/<type>/<slug>, served with the record's
- *                                       own title by functions/browse/<type>/)
+ *                                       own title by functions/browse/<type>/); for an entity
+ *                                       type (constituencies, bodies, publishers, places) its
+ *                                       list page /browse/<type>/ too
  *   sitemaps/proni.xml                  the PRONI catalogue's top-level collections
  *
  * Record URLs are path-style because a hash route (/browse/#/persons/...) is never sent
@@ -17,7 +19,10 @@
  * committed: they are uploaded to R2. A local build has them; the Pages build, which runs
  * `npm run build` on a clean checkout, does not. So the record sitemaps are committed, and
  * a type whose index is absent keeps its committed file rather than being written empty:
- * a deploy can never shrink the sitemap to the top-level pages. The same holds for
+ * a deploy can never shrink the sitemap to the top-level pages. The entity types have no Browse
+ * index: their records are rows of the records build (browse_entities), read from the database
+ * recordPaths() names (CIVGRAPH_RECORDS_DB for a copy elsewhere), and a missing database or table
+ * keeps their committed files the same way. The same holds for
  * sitemaps/proni.xml: proni-roots.json is no longer built (data phase 4; the roots come from
  * /_api/proni/node), so it is rewritten only from a Browse tree that holds one.
  *
@@ -36,8 +41,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFile
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BROWSE_DIR, localPathForUrl } from '@civgraph/loader/paths.mjs';
-import { SITE as SITE_CONFIG } from '@civgraph/config/node';
-import { PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
+import { SITE as SITE_CONFIG, recordPaths } from '@civgraph/config/node';
+import { openSqlite } from '@civgraph/storage/node';
+import { BROWSE_ENTITIES } from '@civgraph/api/queries/browse-entities.js';
+import { ENTITY_PAGE_TYPE_IDS, PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
 import { livePages } from '@civgraph/ui/templates/info-pages.js';
 
 const SITE = SITE_CONFIG.origin;
@@ -150,6 +157,28 @@ function readBrowseItems(type) {
 
 /** @typedef {{ slug?: string, id?: string, key?: string, title?: string }} BrowseItem */
 
+/**
+ * An entity type's slugs from the records build (browse_entities, in its order), or null when the
+ * database or its table is absent or holds none of the type: the caller keeps the committed file.
+ * @param {string} type
+ * @returns {Promise<string[] | null>}
+ */
+export async function readEntitySlugs(type) {
+  const file = recordPaths().RECORDS_DB;
+  if (!existsSync(file)) return null;
+  const db = openSqlite(file, { readOnly: true });
+  try {
+    const total = Number(await db.value(BROWSE_ENTITIES.count, [type])) || 0;
+    if (!total) return null;
+    const rows = await db.all(BROWSE_ENTITIES.page, [type, total, 0]);
+    return rows.map((row) => String(row['slug']));
+  } catch {
+    return null;   // a build from before migration 0008
+  } finally {
+    await db.close();
+  }
+}
+
 function recordSlug(/** @type {BrowseItem} */ item) {
   return item.slug || slugify(item.id || item.key || item.title);
 }
@@ -206,10 +235,16 @@ function planGroup(prefix, urls) {
   return Object.fromEntries(files.map((file, i) => [file, urlsetXml(parts[i] || [])]));
 }
 
-function buildPlan() {
+async function buildPlan() {
   const groups = [];
   groups.push({ prefix: 'pages', files: planGroup('pages', TOP_LEVEL_PAGES.map((page) => `${SITE}${page}`)) });
   for (const type of BROWSE_SITEMAP_TYPES) {
+    if (ENTITY_PAGE_TYPE_IDS.includes(type)) {
+      const slugs = await readEntitySlugs(type);
+      const urls = slugs ? [`${SITE}/browse/${type}/`, ...slugs.map((slug) => browseRecordUrl(type, slug)).sort()] : null;
+      groups.push({ prefix: `browse-${type}`, files: planGroup(`browse-${type}`, urls) });
+      continue;
+    }
     const items = readBrowseItems(type);
     const urls = items
       ? items.map((item) => browseRecordUrl(type, recordSlug(item))).sort()
@@ -242,8 +277,8 @@ function validateUrlset(file, xml) {
   return problems.map((problem) => `${file}: ${problem}`);
 }
 
-function main() {
-  const groups = buildPlan();
+async function main() {
+  const groups = await buildPlan();
   const listed = [];
   const problems = [];
   let written = 0;
@@ -300,4 +335,4 @@ function main() {
     + (CHECK ? ' (checked)' : `; ${written} file(s) written, ${kept} kept from the last build`));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main();

@@ -3,7 +3,7 @@
  * value, a safe link and one citation's markup. Here so that neither module imports the other;
  * index.js re-exports link().
  */
-import { attrs, html } from '../../../../core/src/html.js';
+import { SafeHtml, attrs, html } from '../../../../core/src/html.js';
 import { safeUrl } from '../../../../core/src/format.js';
 
 /**
@@ -16,7 +16,9 @@ import { safeUrl } from '../../../../core/src/format.js';
  * @param {unknown} value
  */
 export const present = (value) => value !== null && value !== undefined && value !== '' && value !== false
-  && !(Array.isArray(value) && !value.length);
+  && !(Array.isArray(value) && !value.length)
+  // html`` that rendered nothing (a join of no items) is as empty as ''.
+  && !(value instanceof SafeHtml && value.value === '');
 
 /**
  * A link when the URL is safe, plain text otherwise.

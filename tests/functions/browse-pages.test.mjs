@@ -136,6 +136,9 @@ transaction(sqlite, () => {
     const [key, seq] = id.split('#');
     rows.forEach((row, i) => c.add({ election_key: key, contest_seq: Number(seq), ord: i, name: row.name, party_label: row.party, elected: row.elected, first_prefs: 1000 - i, meta: '{}' }));
   }
+  // An entity page (Browse phases 2 and 3): a constituency, from browse_entities.
+  const CORK = { slug: 'dail-eireann-cork-north-central', title: 'Cork North Central', body: { slug: 'dail-eireann', name: 'Dáil Éireann' }, seats: { min: 4, max: 5 }, firstYear: 1981, lastYear: 2024, contestCount: 14 };
+  new TableWriter(sqlite, 'browse_entities').add({ type: 'constituencies', slug: CORK.slug, title: CORK.title, ord: 0, year_from: 1981, year_to: 2024, card: JSON.stringify({ slug: CORK.slug, title: CORK.title, body: 'Dáil Éireann', bodySlug: 'dail-eireann', contestCount: 14 }), detail: JSON.stringify(CORK) });
 });
 
 function fakeDb({ fail = false } = {}) {
@@ -217,17 +220,19 @@ check('types: the sitemap and the pages route the same types',
   const person = await lookupBrowseRecord(env, 'persons', 'gerry-adams-27771');
   check('lookup: person by slug', person?.title === 'Gerry Adams' && person.slug === 'gerry-adams-27771');
   check('lookup: person description names parties and places', /Sinn Féin/.test(person?.description) && /Belfast West/.test(person?.description), person?.description);
+  // The owner's rule: a description is a line of facts, never a sentence the code writes.
+  check('lookup: person description is a fact line', person?.description === 'Person · Sinn Féin · 1983–2016 · Belfast West, Louth · 15 contests · elected 12', person?.description);
   check('lookup: absent person is null (404)', (await lookupBrowseRecord(env, 'persons', 'nobody-1')) === null);
   const unlabelled = await lookupBrowseRecord(env, 'persons', 'robert-william-shiels-146903');
-  check('lookup: "No label" is not named as a party', unlabelled?.description.startsWith('Robert William Shiels stood in 2 elections') && !/No label/.test(unlabelled.description), unlabelled?.description);
+  check('lookup: "No label" is not named as a party', unlabelled?.description === 'Person · 1949–1952 · Maghera · 2 contests · elected 2', unlabelled?.description);
   const movedSource = await lookupBrowseRecord(env, 'sources', 'election-source-bangor-urban-district-council-1920-01-15');
   check("lookup: an election's source follows the election's renamed slug (301)", movedSource?.slug === 'election-source-bangor-borough-council-1920-01-15', JSON.stringify(movedSource));
   check('lookup: an absent election source is null (404)', (await lookupBrowseRecord(env, 'sources', 'election-source-no-such-body-1900-01-01')) === null);
   const label = await lookupBrowseRecord(env, 'parties', 'unionist');
   check('lookup: a ballot-paper label says its candidacies, not "0 linked elections"',
-    label?.description === "Unionist: a party or ballot-paper label in Civgraph's election results, on 216 candidacies.", label?.description);
+    label?.description === 'Party / label · 216 candidacies', label?.description);
   const sf = await lookupBrowseRecord(env, 'parties', 'sinn-fein');
-  check('lookup: a party description has its years', /^Sinn Féin: a party or ballot-paper label in Civgraph's election results, 1918–2024\.$/.test(sf?.description), sf?.description);
+  check('lookup: a party description has its years', sf?.description === 'Party / label · 1918–2024', sf?.description);
   const party = await lookupBrowseRecord(env, 'parties', 'sinn-fein');
   check('lookup: party from D1 party_cards', party?.title === 'Sinn Féin' && party?.slug === 'sinn-fein', JSON.stringify(party));
   const retired = await lookupBrowseRecord(env, 'parties', 'sinn-fein-sinn-fein');
@@ -248,11 +253,11 @@ check('types: the sitemap and the pages route the same types',
   const contest = await lookupBrowseRecord(env, 'elections', 'dail-eireann-2024-11-29-cork-north-central');
   check('lookup: Dáil contest', contest?.title === 'Cork North Central – 2024 Irish general election', JSON.stringify(contest));
   check('lookup: contest description has the count summary and who was elected',
-    /electorate 103,250/.test(contest?.description) && /quota 9,846/.test(contest?.description) && /Elected: Pádraig O'Sullivan\./.test(contest?.description) && /29 November 2024/.test(contest?.description) && !/Mick Barry/.test(contest?.description),
+    contest?.description === "Constituency result · 2024 Irish general election · 29 November 2024 · 5 seats · electorate 103,250 · turnout 57.8% · quota 9,846 · Elected: Pádraig O'Sullivan",
     contest?.description);
 
   const seat = await lookupBrowseRecord(env, 'elections', 'house-of-commons-of-the-united-kingdom-2024-07-04-east-londonderry');
-  check('lookup: Westminster seat', seat?.title === 'East Londonderry – 2024 UK general election in Northern Ireland' && /Elected: Gregory Campbell\./.test(seat.description) && !/quota/.test(seat.description), JSON.stringify(seat));
+  check('lookup: Westminster seat', seat?.title === 'East Londonderry – 2024 UK general election in Northern Ireland' && / · Elected: Gregory Campbell$/.test(seat.description) && !/quota/.test(seat.description), JSON.stringify(seat));
 
   const overall = await lookupBrowseRecord(env, 'elections', 'dail-eireann-2024-11-29-overall-results');
   check('lookup: overall results', overall?.slug === 'dail-eireann-2024-11-29-overall-results');
@@ -262,12 +267,14 @@ check('types: the sitemap and the pages route the same types',
 
   const ref = await lookupBrowseRecord(env, 'elections', 'referendum-2001-06-07-nice-treaty-tipperary-north');
   check('lookup: a referendum contest has no seats or "Elected"',
-    ref?.description === 'Tipperary North result in the 2001 Nice Treaty referendum I (7 June 2001): electorate 56,278, turnout 33.9%. Majority: No. Votes for each option on Civgraph.', ref?.description);
+    ref?.description === 'Referendum result · 2001 Nice Treaty referendum I · 7 June 2001 · electorate 56,278 · turnout 33.9% · Majority: No', ref?.description);
   const refAll = await lookupBrowseRecord(env, 'elections', 'referendum-2001-06-07-nice-treaty-overall-results');
-  check("lookup: a referendum's overall results are by option, not party", /votes for each option\.$/.test(refAll?.description), refAll?.description);
+  check("lookup: a referendum's overall results are its facts", refAll?.description === 'Overall results · 2001 Nice Treaty referendum I · 7 June 2001', refAll?.description);
   const refElection = await lookupBrowseRecord(env, 'elections', 'referendum-2001-06-07-nice-treaty');
   check('lookup: a referendum names no candidates or parties', refElection && !/candidates|parties/.test(refElection.description), refElection?.description);
-  check('lookup: an election still names candidates and parties', /candidates and parties on Civgraph\.$/.test(election?.description), election?.description);
+  check('lookup: an election is described by its facts', election?.description === 'Election · Dáil Éireann · 29 November 2024 · 2 constituencies', election?.description);
+  check('lookup: no description is a composed sentence', ![person, unlabelled, label, sf, contest, seat, ref, refAll, refElection, election].some((head) => /on Civgraph|stood in|\.$/.test(head?.description || '')),
+    [person, contest, election].map((head) => head?.description).join(' | '));
 
   check('lookup: absent contest is null (404)', (await lookupBrowseRecord(env, 'elections', 'dail-eireann-2024-11-29-atlantis')) === null);
   check('lookup: absent election is null (404)', (await lookupBrowseRecord(env, 'elections', 'no-such-body-1900-01-01')) === null);
@@ -276,9 +283,16 @@ check('types: the sitemap and the pages route the same types',
   check('lookup: map from map_cards', map?.title === '1984 council wards');
   check("lookup: a map's full description stays as written", map?.description === 'Northern Ireland council wards, 1984.', map?.description);
   const ceds = await lookupBrowseRecord(env, 'maps', 'county-ed-1930-04-01');
-  check("lookup: a map's category tagline is led by its name", ceds?.description === 'County Electoral Divisions - 1 Apr 1930 map: Electoral ward boundaries.', ceds?.description);
+  check("lookup: a map's category tagline goes in its fact line, after its type", ceds?.description === 'Map · Electoral ward boundaries', ceds?.description);
   check('lookup: absent map is null (404)', (await lookupBrowseRecord(env, 'maps', 'some-map-id')) === null);
   check('lookup: no binding is unknown, not absent', (await lookupBrowseRecord({}, 'persons', 'gerry-adams-27771')) === undefined);
+
+  // The entity types (browse_entities): the same head, a fact line, 404 for an absent slug.
+  const cork = await lookupBrowseRecord(env, 'constituencies', 'dail-eireann-cork-north-central');
+  check('lookup: a constituency from browse_entities', cork?.title === 'Cork North Central' && cork.slug === 'dail-eireann-cork-north-central', JSON.stringify(cork));
+  check('lookup: a constituency is described by its facts', cork?.description === 'Constituency · Dáil Éireann · 1981–2024 · 4–5 seats · 14 contests', cork?.description);
+  check('lookup: an absent constituency is null (404)', (await lookupBrowseRecord(env, 'constituencies', 'dail-eireann-atlantis')) === null);
+  check('lookup: an entity type with no binding is unknown, not absent', (await lookupBrowseRecord({}, 'bodies', 'dail-eireann')) === undefined);
 }
 
 // --- the handler ---------------------------------------------------------------------
@@ -306,6 +320,13 @@ check('types: the sitemap and the pages route the same types',
 
   const bare = await get('persons', '/browse/persons/');
   check('page: no slug goes to the list', bare.status === 302 && bare.headers.get('Location') === 'https://civgraph.net/browse/#/persons', `${bare.status} ${bare.headers.get('Location')}`);
+  const entityList = await get('constituencies', '/browse/constituencies/');
+  const entityListHtml = await entityList.text();
+  check('page: an entity type with no slug is its server-rendered list', entityList.status === 200 && entityListHtml.includes('href="/browse/constituencies/dail-eireann-cork-north-central"') && titleOf(entityListHtml) === 'Constituencies – Civgraph', `${entityList.status} ${titleOf(entityListHtml)}`);
+  const entityPage = await get('constituencies', '/browse/constituencies/dail-eireann-cork-north-central');
+  const entityHtml = await entityPage.text();
+  check('page: an entity record has its title and fact-line description', entityPage.status === 200 && titleOf(entityHtml) === 'Cork North Central – Constituency – Civgraph' && descriptionOf(entityHtml) === 'Constituency · Dáil Éireann · 1981–2024 · 4–5 seats · 14 contests', `${entityPage.status} ${titleOf(entityHtml)} ${descriptionOf(entityHtml)}`);
+  check('page: an absent entity record answers 404', (await get('constituencies', '/browse/constituencies/nowhere')).status === 404);
 
   const encoded = await get('elections', '/browse/elections/dail-eireann__2024-11-29');
   check('page: an election by key redirects to its slug', encoded.status === 301 && encoded.headers.get('Location').endsWith('/browse/elections/dail-eireann-2024-11-29'), `${encoded.status} ${encoded.headers.get('Location')}`);
