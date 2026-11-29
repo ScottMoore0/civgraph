@@ -1,8 +1,8 @@
 /**
  * Named queries of the server-rendered record pages' loaders beyond their cards (Browse review
  * phase 2, 28 Nov 2026): an election's Browse card and its neighbours of the same body, its
- * contests with their electorates and turnouts and its elected members, a contest's counts, and a
- * register entry's full record. Every value reaches the database as a parameter.
+ * contests with their electorates and turnouts and its elected members, a contest's counts, a
+ * register entry's full record and a party's profile. Every value reaches the database as a parameter.
  */
 import { T } from './tables.js';
 import { PERSON_SLUG_COL } from './elections.js';
@@ -30,4 +30,6 @@ export const RECORD_PAGE_QUERIES = Object.freeze({
   contestCounts: `SELECT candidacy_ord AS ord, count_number AS countNumber, total_votes AS totalVotes FROM ${T.counts} WHERE election_key = ?1 AND contest_seq = ?2 ORDER BY count_number, candidacy_ord`,
   /** [slug] -> { detail }: a register entry's whole record (its interests and sources) */
   registerDetail: 'SELECT detail FROM register_entries WHERE slug = ?1 LIMIT 1',
+  /** [slug] -> { profile }: a party's profile (its history, leaders, lineage, seats and votes by body, sources) */
+  partyProfile: 'SELECT profile FROM party_cards WHERE slug = ?1',
 });

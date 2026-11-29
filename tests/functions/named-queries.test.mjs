@@ -303,6 +303,6 @@ test('the record pages\' own queries prepare on the tables the migrations write'
       try { db.prepare(sql); } catch (error) { failures.push(`${name}: ${error.message}`); }
     }
     assert.deepEqual(failures, []);
-    assert.deepEqual(Object.keys(RECORD_PAGE_QUERIES), ['electionCard', 'previousElection', 'nextElection', 'electionContests', 'electionElected', 'contestCounts', 'registerDetail']);
+    assert.deepEqual(Object.keys(RECORD_PAGE_QUERIES), ['electionCard', 'previousElection', 'nextElection', 'electionContests', 'electionElected', 'contestCounts', 'registerDetail', 'partyProfile']);
   } finally { db.close(); }
 });

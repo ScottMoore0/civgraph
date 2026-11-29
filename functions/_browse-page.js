@@ -64,6 +64,8 @@ import { loadElectionPage, loadPersonContestSources } from '@civgraph/api/pages/
 import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
 import { NO_LINKS, loadRecordLinks } from '@civgraph/api/pages/links.js';
 import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
+import { loadPartyProfile } from '@civgraph/api/pages/party.js';
+import { loadPersonVotes } from '@civgraph/api/pages/person.js';
 import { counted, entityFactLine, factLine, listPageNumber, pagerState, renderEntityListPage } from '@civgraph/ui/templates/records/entity-list.js';
 import { groupedYearHero, groupedYearKey } from '@civgraph/ui/templates/records/grouped-year.js';
 import { PAGE_TYPES } from '@civgraph/ui/page-types.mjs';
@@ -709,6 +711,12 @@ export function browsePageHandler(type) {
       } else if (ssr && type === 'parties') {
         record = binding(context.env, 'ELECTIONS_DB') ? await lookupPartyRecord(/** @type {D1Database} */ (binding(context.env, 'ELECTIONS_DB')), slug) : undefined;
         found = record ? recordMeta(type, record) : record;
+        // The party's profile (history, leaders, lineage, seats and votes by body) is its own column.
+        if (record) {
+          const party = /** @type {import('@civgraph/ui/templates/records/party.js').PartyRecord} */ (record);
+          party.profile = /** @type {import('@civgraph/ui/templates/records/party.js').PartyProfile | null} */ (
+            await loadPartyProfile(/** @type {D1Database} */ (binding(context.env, 'ELECTIONS_DB')), String(party.slug || found?.slug || slug)));
+        }
       } else if (ssr) {
         record = await lookupBrowseTableRecord(context.env, type, slug);
         found = record ? recordMeta(type, record) : record;
@@ -716,7 +724,13 @@ export function browsePageHandler(type) {
         const db = binding(context.env, 'ELECTIONS_DB');
         if (record && type === 'persons' && db) {
           const person = /** @type {PersonRecord} */ (record);
-          person.contestSources = await loadPersonContestSources(/** @type {D1Database} */ (db), person.id ?? null).catch(() => []);
+          const [contestSources, votes] = await Promise.all([
+            loadPersonContestSources(/** @type {D1Database} */ (db), person.id ?? null).catch(() => []),
+            loadPersonVotes(/** @type {D1Database} */ (db), person.id ?? null),
+          ]);
+          person.contestSources = contestSources;
+          // Their votes in divisions (vote_persons): the summary by term and the latest votes.
+          if (votes) person.votes = votes;
         }
         // A register entry's interests and sources are in its detail row, not its card.
         if (record && type === 'register-interests' && db) {

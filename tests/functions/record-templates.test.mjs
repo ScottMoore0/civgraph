@@ -14,7 +14,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { toHtmlString } from '@civgraph/core/html.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
-import { partyBody } from '@civgraph/ui/templates/records/party.js';
+import { partyBody, partyLeaders } from '@civgraph/ui/templates/records/party.js';
 import { catalogueDescription, sourceBody } from '@civgraph/ui/templates/records/source.js';
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';
 import { holdersByDate, officeBody } from '@civgraph/ui/templates/records/office.js';
@@ -25,6 +25,8 @@ import {
 } from '@civgraph/ui/templates/records/page-facts.js';
 import { loadElectionPage } from '@civgraph/api/pages/election.js';
 import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
+import { loadPartyProfile } from '@civgraph/api/pages/party.js';
+import { loadPersonVotes } from '@civgraph/api/pages/person.js';
 import { RECORD_PAGE_QUERIES } from '@civgraph/api/queries/record-pages.js';
 import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mjs';
 
@@ -627,4 +629,99 @@ test('loadRegisterInterestPage merges the full record over the card', async () =
   assert.equal(record.slug, 'r-1');
   assert.deepEqual(record.interests, [{ category: 'Gifts', interestText: 'None' }]);
   assert.deepEqual(await loadRegisterInterestPage(d1, { slug: 'nobody' }), { slug: 'nobody' });
+});
+
+// ------------------------------------------------------------------------------------ party profile, person votes
+
+const PROFILE = {
+  founded: { date: '1905-11-28', citations: [{ title: 'Civgraph party registry (supplied by repository owner, 2026-07-26)' }, { title: 'Irish Times, 29 November 1905', url: 'https://example.org/it-1905' }] },
+  status: 'active',
+  ideologies: [{ label: 'Irish republicanism', qid: 'Q517372' }],
+  alignment: [{ label: 'left-wing', qid: 'Q164597' }],
+  wikidata: { qid: 'Q76382', retrieved: '2026-11-01' },
+  timeline: [
+    { date: '1905-11-28', kind: 'founded', text: 'Founded.', citations: [{ title: 'Civgraph party registry' }] },
+    { date: '1970-01-11', kind: 'split', text: 'Sinn Féin split at its Ard Fheis of January 1970.', citations: [{ title: 'Irish Press, 12 January 1970', url: 'https://example.org/ip-1970' }] },
+    { date: '1908-02-21', kind: 'first-contest', text: '1908 North Leitrim by-election', electionKey: 'house-of-commons-of-the-united-kingdom__1908-02-21' },
+  ],
+  relations: [{ relation: 'successor', slug: 'workers-party', title: 'Workers Party', label: 'split into' }],
+  officers: [
+    { office: 'President, Sinn Féin', officeSlug: 'sinn-fein-president', personSlug: 'gerry-adams-27771', name: 'Gerry Adams', start: '1983', citations: [{ title: 'Elliott and Flackes, p. 145' }] },
+  ],
+  leaders: [
+    { name: 'Gerry Adams', personSlug: 'gerry-adams-27771', start: '1983-11-13', end: '2018-02-10', office: 'Leader of Sinn Féin' },
+    { name: 'Mary Lou McDonald', personSlug: 'mary-lou-mcdonald-100204', start: '2018-02-10', office: 'Leader of Sinn Féin' },
+  ],
+  bodies: [{ id: 'dail', label: 'Dáil Éireann', totals: { elections: 53, candidates: 809, seats: 379, votes: 3192103 }, series: [{ date: '2024-11-29', candidates: 71, seats: 39, votes: 418627, share: 19.0 }] }],
+  notableMembers: [{ slug: 'gerry-adams-27771', name: 'Gerry Adams', elected: 13, contests: 15, firstYear: 1982, lastYear: 2016, bodies: ['Dáil Éireann'] }],
+  sources: [{ title: 'Civgraph election records', use: 'contests' }, { title: 'Wikidata Q76382, Sinn Féin (CC0, retrieved 2026-11-01)', url: 'https://www.wikidata.org/wiki/Q76382' }],
+};
+
+test('party profile: founded, ideology, history, leaders merged, lineage, bodies, members; Civgraph’s own records never cited', () => {
+  const out = partyBody({ slug: 'sinn-fein', title: 'Sinn Féin', colour: '#326760', profile: PROFILE }, { canonical: CANONICAL });
+  const body = render(out);
+  const ld = anatomy(body, out.jsonLd, 'PoliticalParty');
+  assert.match(body, /<dt>Founded<\/dt><dd>28 November 1905<sup class="cg-ref"><a href="#ref-\d+">/);
+  assert.match(body, /<dt>Ideology<\/dt><dd>Irish republicanism<sup/);
+  assert.ok(body.includes('<dt>Wikidata</dt><dd><a href="https://www.wikidata.org/wiki/Q76382"'));
+  assert.deepEqual(sectionIds(body), ['history', 'leaders', 'lineage', 'bodies', 'results-by-election', 'members']);
+  assert.ok(body.includes('Sinn Féin split at its Ard Fheis of January 1970.'));
+  assert.ok(body.includes('<a href="/browse/elections/house-of-commons-of-the-united-kingdom-1908-02-21">1908 North Leitrim by-election</a>'));
+  const leaders = body.slice(body.indexOf('id="leaders"'), body.indexOf('id="lineage"'));
+  assert.equal((leaders.match(/<tr>/g) || []).length - 1, 2, 'Adams is one row: the officer and the Wikidata leader');
+  assert.ok(leaders.includes('<a href="/browse/offices/sinn-fein-president">President, Sinn Féin</a>'));
+  assert.ok(leaders.includes('data-label="To">10 February 2018</td>'), 'the end Wikidata gives');
+  assert.match(leaders, /data-label="Source">Wikidata<sup/);
+  assert.ok(body.includes('<a href="/browse/parties/workers-party">Workers Party</a>'));
+  assert.ok(body.includes('<details class="cg-record-section" id="results-by-election">'), 'the series is folded');
+  assert.ok(body.includes('<a href="/browse/persons/gerry-adams-27771">Gerry Adams</a>'));
+  const refs = body.slice(body.indexOf('id="references"'));
+  assert.ok(!/Civgraph (party registry|election records)/.test(refs), 'Civgraph’s own records are not references');
+  assert.ok(refs.includes('Irish Times, 29 November 1905') && refs.includes('Wikidata Q76382'));
+  for (const p of ['inception', 'political ideology', 'leader']) assert.ok(body.includes(`>${p}</h3>`), p);
+  assert.equal(ld.foundingDate, '1905-11-28');
+  assert.deepEqual(ld.sameAs, ['https://www.wikidata.org/wiki/Q76382']);
+  assert.deepEqual(partyLeaders(PROFILE).map((l) => [l.name, l.wikidata]), [['Gerry Adams', true], ['Mary Lou McDonald', true]]);
+  // A party with no profile renders as before.
+  assert.deepEqual(sectionIds(render(partyBody({ title: 'X', relatedElections: [{ key: 'a__2000', title: 'A' }] }))), ['elections']);
+});
+
+const VOTES_RECORD = {
+  terms: [{ body: 'dail', bodyLabel: 'Dáil Éireann', term: '2016-02-26', voted: 372, aye: 179, no: 186, abstain: 7, againstParty: 0, first: '2016-03-10', last: '2019-12-03', heldInPeriod: 665 }],
+  titles: ['Confidence in the Minister', 'Finance Bill 2019'],
+  columns: ['divisionId', 'date', 'body', 'titleIndex', 'vote', 'teller', 'result', 'partyMajority'],
+  divisions: [
+    ['oireachtas:dail/32/2019-12-03/vote_152', '2019-12-03', 'dail', 0, 'aye', 0, 'Lost', 'aye'],
+    ['oireachtas:dail/32/2019-10-24/vote_140', '2019-10-24', 'dail', 1, 'abstain', 0, 'Carried', 'no'],
+  ],
+};
+
+test('person: votes in divisions, folded, by term and the latest, each linked to its division', () => {
+  const votes = { personId: '27771', total: 2, terms: VOTES_RECORD.terms, recent: [
+    { divisionId: 'oireachtas:dail/32/2019-12-03/vote_152', date: '2019-12-03', body: 'dail', title: 'Confidence in the Minister', vote: 'aye', result: 'Lost', partyMajority: 'aye' },
+  ] };
+  const body = render(personBody({ ...PERSON, votes }, { links: PERSON_LINKS }));
+  assert.deepEqual(sectionIds(body), ['career', 'offices', 'relatives', 'register', 'votes', 'sources']);
+  assert.ok(body.includes('<details class="cg-record-section" id="votes">'), 'closed by default');
+  assert.ok(body.includes('data-label="Term">10 March 2016 – 3 December 2019</td>'));
+  assert.ok(body.includes('data-label="Divisions held in period">665</td>'));
+  assert.ok(body.includes('<a href="/browse/#/divisions/oireachtas%3Adail%2F32%2F2019-12-03%2Fvote_152">Confidence in the Minister</a>'));
+  assert.ok(body.includes('data-label="Vote">Aye</td>'));
+  assert.ok(body.includes('<a href="/_api/votes?person=27771">All votes: 2</a>'));
+  assert.ok(!render(personBody(PERSON)).includes('id="votes"'), 'no votes, no section');
+});
+
+test('loadPartyProfile and loadPersonVotes read their rows; a missing row is null', async () => {
+  transaction(sqlite, () => {
+    new TableWriter(sqlite, 'party_cards').add({ slug: 'sinn-fein', id: 'party:sinn-fein', title: 'Sinn Féin', ord: 0, card: '{}', detail: '{}', profile: JSON.stringify(PROFILE) });
+    new TableWriter(sqlite, 'vote_persons').add({ person_id: '27771', record: JSON.stringify(VOTES_RECORD) });
+  });
+  assert.equal((await loadPartyProfile(d1, 'sinn-fein'))?.['status'], 'active');
+  assert.equal(await loadPartyProfile(d1, 'nobody'), null);
+  const votes = await loadPersonVotes(d1, 'person:27771', { recent: 1 });
+  assert.equal(votes?.total, 2);
+  assert.deepEqual(votes?.recent, [{ divisionId: 'oireachtas:dail/32/2019-12-03/vote_152', date: '2019-12-03', body: 'dail', title: 'Confidence in the Minister', vote: 'aye', result: 'Lost', partyMajority: 'aye' }]);
+  assert.equal(votes?.terms[0]?.heldInPeriod, 665);
+  assert.equal(await loadPersonVotes(d1, '424242'), null);
+  assert.equal(await loadPersonVotes(d1, 'not-a-number'), null);
 });

@@ -87,6 +87,8 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  * @property {{ title?: string, heading?: string, url?: string, edition?: string }[]} [historyOfParliament]
  * @property {Array<{ electionKey: string, constituency?: string, citations: Array<{ title?: string | null, publisher?: string | null, url?: string | null, host?: string | null }> }>} [contestSources]
  *   the citations of each contest the person stood in (QA H5; the page loader adds them)
+ * @property {import('@civgraph/api/pages/person.js').PersonVotes | null} [votes]
+ *   their votes in divisions (vote_persons; the page loader adds them): by term, and the latest
  * @typedef {import('./links.js').RecordLinks} RecordLinks
  * @typedef {import('../components/index.js').Citation} Citation
  * @typedef {ReturnType<typeof createRefs>} Refs
@@ -187,6 +189,49 @@ function contestRefs(refs, record, elections) {
     if (list) out.set(id, list.map((c) => refs.cite(citationItem(c))));
   }
   return out;
+}
+
+/** A vote as the votes table words it. */
+const VOTE_WORDS = Object.freeze(/** @type {Record<string, string>} */ ({ aye: 'Aye', no: 'No', abstain: 'Abstained' }));
+
+/**
+ * The person's votes in divisions, folded: by term (votes cast, aye, no, abstained, against their
+ * party, the divisions held while they sat), then the latest votes, each linked to its division in
+ * the Browse app, and the whole record as the votes answer.
+ * @param {PersonRecord['votes']} votes
+ */
+export function votesSection(votes) {
+  if (!votes?.total) return '';
+  const span = (/** @type {{ first?: string, last?: string }} */ t) => [t.first ? dateText(t.first) : '', t.last ? dateText(t.last) : ''].filter(Boolean).join(' – ');
+  const terms = dataTable({
+    label: 'Votes by term',
+    caption: 'Votes by term',
+    cards: true,
+    columns: [
+      { label: 'Body', rowHeader: true }, { label: 'Term' }, { label: 'Voted', num: true }, { label: 'Aye', num: true }, { label: 'No', num: true },
+      { label: 'Abstained', num: true }, { label: 'Against party', num: true }, { label: 'Divisions held in period', num: true },
+    ],
+    rows: votes.terms.map((t) => [t.bodyLabel || t.body || '', span(t), numberText(t.voted), numberText(t.aye), numberText(t.no), numberText(t.abstain), numberText(t.againstParty), numberText(t.heldInPeriod)]),
+  });
+  const latest = dataTable({
+    label: 'Latest votes',
+    caption: 'Latest votes',
+    cards: true,
+    columns: [{ label: 'Date' }, { label: 'Division', rowHeader: true }, { label: 'Vote' }, { label: 'Result' }],
+    rows: votes.recent.map((v) => [
+      v.date ? dateText(v.date) : '',
+      v.divisionId ? link(`/browse/#/divisions/${encodeURIComponent(v.divisionId)}`, v.title || v.divisionId) : v.title,
+      VOTE_WORDS[v.vote] || v.vote,
+      v.result,
+    ]),
+  });
+  return recordSection({
+    id: 'votes',
+    title: 'Votes in divisions',
+    count: votes.total,
+    open: false,
+    body: html`${terms}${latest}<p>${link(`/_api/votes?person=${encodeURIComponent(votes.personId)}`, `All votes: ${numberText(votes.total)}`)}</p>`,
+  });
 }
 
 /** @param {PersonCandidacy} row */
@@ -396,6 +441,8 @@ export function personBody(record, { canonical, links } = {}) {
     }) : '',
   });
 
+  const votes = votesSection(record.votes);
+
   // The sources of the results, one row a publisher (phase 0.7), with how many contests cite it.
   const groups = providerGroups((record.contestSources || []).flatMap((row) => {
     const hosts = new Set();
@@ -499,7 +546,7 @@ export function personBody(record, { canonical, links } = {}) {
   const body = html`${recordLayout({
     header: html`${header}${review}${notes}`,
     infobox: box,
-    main: [career, offices, honours, membership, seatsHeld, relatives, register, sources],
+    main: [career, offices, honours, membership, seatsHeld, relatives, register, votes, sources],
     after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
   })}`;
 
