@@ -1,15 +1,30 @@
 /**
- * The server-rendered person page: /browse/persons/<slug>.
+ * The server-rendered person page: /browse/persons/<slug> (Browse review phase 2, C.3 and C.4).
  *
- * Reads only the browse_persons record (the JSON the Browse app renders from), so this page
- * and the client show the same facts. Everything is in the HTML; nothing needs JavaScript.
+ * Reads the browse_persons record (the JSON the Browse app renders from), the citations of the
+ * person's contests (the page loader adds them as contestSources) and the record's links (what
+ * links here, and the constituency pages it links to). Facts only: label: value rows, tables
+ * and lists, each fact's source numbered in the references at the foot. Everything is in the
+ * HTML; nothing needs JavaScript.
+ *
+ * The sections follow the phase-0 order of the client's page: the electoral career, the offices
+ * and other facts, the register of interests, the sources; then the statements, what links here
+ * and the references.
  */
-import { html } from '@civgraph/core/html.js';
-import { dateText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
-import { badges, citations, dataTable, facts, link, notice } from '../components/index.js';
+import { html, join } from '@civgraph/core/html.js';
+import { dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
-import { lifeDateNotes } from '@civgraph/core/life-dates.mjs';
+import { lifeCitationText } from '@civgraph/core/life-dates.mjs';
+import {
+  backlinks, createRefs, dataTable, infobox, link, notice, portrait, recordHeader, recordLayout, recordSection, refList, refMarks,
+  statements, timeline,
+} from '../components/index.js';
+import { PORTRAITS, SITE } from '@civgraph/config';
+import { portraitView } from '@civgraph/core/portrait.mjs';
+import { recordPagePath } from '../../page-types.mjs';
+import { backlinkGroups, linkedSlugs } from './links.js';
 import { citationItem } from './election.js';
+import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpans, profileIdentifier, profileIds, providerGroups, runsText, seatRuns, leadingYear } from './page-facts.js';
 
 /**
  * The browse_persons record fields this page reads (scripts/build/build-browse-indexes.mjs
@@ -29,13 +44,20 @@ import { citationItem } from './election.js';
  * @property {boolean} [elected]
  * @property {number | null} [firstPrefs]
  * @property {number | null} [share]
+ * @property {string} [interactiveUrl]
  * @typedef {{ kind?: string, text?: string }} PersonNote
+ * @typedef {{ title?: string, url?: string, page?: string }} FactCitation  a citation of the facts model
+ * @typedef {{ officeSlug?: string, office?: string, institution?: string, start?: string, end?: string, held?: string,
+ *   note?: string, began?: string, ended?: string, citations?: FactCitation[] }} PersonOffice  one of record.offices
+ * @typedef {{ kind?: string, title?: string, body?: string, start?: string, end?: string, held?: string, ended?: string,
+ *   note?: string, citations?: FactCitation[] }} PersonHonour
+ * @typedef {{ kind?: string, party?: string, partySlug?: string, start?: string, end?: string, span?: string,
+ *   startEvent?: string, endEvent?: string, citations?: FactCitation[] }} PersonAffiliation
  * @typedef {object} PersonRecord
  * @property {string} [name]
  * @property {string} [title]
  * @property {string} [slug]
  * @property {string} [id]            the person id (the card's id)
- * @property {string} [subtitle]
  * @property {{ stood?: number, elected?: number, firstPrefs?: number }} [totals]
  * @property {PersonCandidacy[]} [elections]
  * @property {string} [wikidata]
@@ -47,6 +69,9 @@ import { citationItem } from './election.js';
  * @property {string} [died]
  * @property {string} [bornSource]
  * @property {string} [diedSource]
+ * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
+ * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
+ * @property {unknown} [portrait]  Civgraph's copy of a Wikimedia Commons portrait, with its credit (packages/core/src/portrait.mjs)
  * @property {import('@civgraph/core/life-dates.mjs').LifeDateCitation} [bornCitation]  the reference Wikidata gives for a Wikidata date
  * @property {import('@civgraph/core/life-dates.mjs').LifeDateCitation} [diedCitation]
  * @property {NamedCount[]} [parties]
@@ -58,19 +83,23 @@ import { citationItem } from './election.js';
  * @property {string[]} [knownAliases]
  * @property {string[]} [alsoStoodAs]
  * @property {string | null} [interactiveUrl]
- * @property {{ office?: string, start?: string, end?: string, source?: string }[]} [officesHeld]
- * @property {{ constituency?: string, dates?: string, source?: string }[]} [seatsHeld]
+ * @property {PersonOffice[]} [offices]           offices from the facts model, each cited
+ * @property {PersonHonour[]} [honours]
+ * @property {PersonAffiliation[]} [affiliationTimeline]
+ * @property {{ office?: string, constituency?: string, start?: string, end?: string, source?: string }[]} [officesHeld]
+ *   offices from a reference work (Boylan's Dictionary of Irish Biography)
+ * @property {{ constituency?: string, dates?: string, source?: string }[]} [seatsHeld]  the History of Parliament's
  * @property {{ relation?: string, slug?: string, name?: string, source?: string }[]} [relatives]
  * @property {{ label?: string, source?: string, url?: string, licence?: string }[]} [officialProfiles]
  * @property {{ title?: string, heading?: string, url?: string, edition?: string }[]} [historyOfParliament]
  * @property {Array<{ electionKey: string, constituency?: string, citations: Array<{ title?: string | null, publisher?: string | null, url?: string | null, host?: string | null }> }>} [contestSources]
  *   the citations of each contest the person stood in (QA H5; the page loader adds them)
+ * @property {import('@civgraph/api/pages/person.js').PersonVotes | null} [votes]
+ *   their votes in divisions (vote_persons; the page loader adds them): by term, and the latest
+ * @typedef {import('./links.js').RecordLinks} RecordLinks
+ * @typedef {import('../components/index.js').Citation} Citation
+ * @typedef {ReturnType<typeof createRefs>} Refs
  */
-
-const counted = (/** @type {NamedCount[] | undefined} */ rows) => (rows || [])
-  .filter((row) => row?.name)
-  .map((row) => (row.count > 1 ? `${row.name} (${numberText(row.count)})` : row.name))
-  .join(', ');
 
 /**
  * The election page and the contest page a candidacy belongs to.
@@ -96,37 +125,6 @@ export function candidacyPrintedName(row, shown) {
   return printed && printed !== shown ? printed : '';
 }
 
-/** @param {PersonRecord} record */
-function candidacyRows(record) {
-  return (record.elections || []).map((row) => {
-    const links = candidacyLinks(row);
-    const party = row.partyAsPrinted && row.partyAsPrinted !== row.party
-      ? html`${row.party || ''} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
-      : row.party || '';
-    // The name as printed, where it differs from the name the page shows (the pre-1973 NI
-    // councils' returns: "Wm. Jas. M'Clenahan", "Mrs. J. Glasgow").
-    const printed = candidacyPrintedName(row, record.name);
-    const place = links.contest && row.constituency ? link(links.contest, row.constituency) : row.constituency || '';
-    const noPoll = candidateReturnWithoutPoll(row);
-    const result = row.elected
-      ? html`<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> ${row.status || 'Elected'}`
-      : row.status || '';
-    return {
-      className: row.elected ? 'cg-elected' : null,
-      cells: [
-        row.date ? dateText(row.date) : row.year || '',
-        links.election ? link(links.election, row.title || row.key) : row.title || '',
-        printed ? html`${place} <span class="cg-muted">(as printed: ${printed})</span>` : place,
-        party,
-        // Returned without a poll: "Unopposed", never 0 votes and 0% (QA H4).
-        noPoll ? (noPoll === 'unopposed' ? 'Unopposed' : 'Returned automatically') : numberText(row.firstPrefs),
-        noPoll ? '' : percentText(row.share),
-        result,
-      ],
-    };
-  });
-}
-
 /**
  * The heading of each kind of person note (keyed for translation in data/i18n/strings/browse.txt,
  * as the Browse person page uses the same words).
@@ -134,113 +132,453 @@ function candidacyRows(record) {
  */
 export const PERSON_NOTE_TITLES = Object.freeze({ identity: 'About this record', dates: 'About the dates' });
 
-/** @param {PersonRecord} record */
-function notesHtml(record) {
-  return (record.notes || []).filter((n) => n.text && PERSON_NOTE_TITLES[n.kind || '']).map((n) => notice({ title: PERSON_NOTE_TITLES[n.kind || ''], body: n.text }));
-}
-
-/** @param {PersonRecord} record */
-function sourceItems(record) {
-  /** @type {import('../components/index.js').Citation[]} */
-  const items = [];
-  for (const p of record.officialProfiles || []) items.push({ label: p.label || p.source, url: p.url, licence: p.licence });
-  for (const h of record.historyOfParliament || []) items.push({ label: [h.title, h.heading].filter(Boolean).join(': '), url: h.url, note: h.edition });
-  for (const f of record.formalNames || []) if (f.source) items.push({ label: f.source, url: f.url, note: `formal name ${f.name}` });
-  // Where the dates come from, a line for both when they share a source; a Wikidata date is cited
-  // to the work Wikidata names (packages/core/src/life-dates.mjs).
-  for (const note of lifeDateNotes(record)) {
-    const works = note.citation?.works || [];
-    const what = note.label.toLowerCase();
-    if (works.length) for (const work of works) items.push({ label: `${work.title} (via Wikidata)`, url: work.url, note: what });
-    else items.push({ label: note.text, url: note.citation?.importUrl || note.citation?.wikidata, note: what });
-  }
-  return items;
-}
-
 /**
- * The original sources of the person's results, contest by contest (QA H5): never Civgraph's
- * own index.
- * @param {PersonRecord} record
+ * A contest's result as the client's Contests table words it (record-model contestOutcome): a row
+ * the record marks not elected is not elected, whatever its status says.
+ * @param {Pick<PersonCandidacy, 'status' | 'elected'>} row
  */
-function contestSourcesHtml(record) {
-  const rows = record.contestSources || [];
-  if (!rows.length) return '';
-  const title = new Map((record.elections || []).map((e) => [e.key, e]));
-  return html`<h3>The results</h3>
-<ul class="cg-citation-groups">${rows.map((row) => {
-    const election = title.get(row.electionKey);
-    const links = candidacyLinks(row.constituency ? { key: row.electionKey, constituency: row.constituency } : { key: row.electionKey });
-    const label = `${election?.title || row.electionKey}${row.constituency ? `: ${row.constituency}` : ''}`;
-    return html`<li>${links.contest ? link(links.contest, label) : label}${citations(row.citations.map((c) => citationItem(c)))}</li>`;
-  })}</ul>
-<p class="cg-muted">Compiled in Civgraph\u2019s election records from the sources above.</p>`;
+export function candidacyOutcome(row) {
+  const status = String(row.status || '').trim();
+  const lower = status.toLowerCase();
+  if (row.elected === false && /elected at constituency/.test(lower)) return 'Not elected (elected in a constituency)';
+  const won = row.elected !== false && (/^elected|made quota|deemed elected/.test(lower) || (row.elected === true && !/^(not|excluded|eliminated)/.test(lower)));
+  if (won) {
+    if (lower === 'made quota') return 'Elected (reached the quota)';
+    if (/auto returned/.test(lower)) return 'Elected (returned unopposed)';
+    if (/unopposed/.test(lower)) return 'Elected unopposed';
+    if (/regional list/.test(lower)) return 'Elected (regional list)';
+    return 'Elected';
+  }
+  if (/^(excluded|eliminated)/.test(lower)) return 'Not elected (excluded)';
+  return status || row.elected === false ? 'Not elected' : '';
+}
+
+/** The words of a tenure's start and end, where the source says. */
+const TENURE_BEGAN = Object.freeze(/** @type {Record<string, string>} */ ({ elected: 'elected', appointed: 'appointed', 'co-opted': 'co-opted', acting: 'acting', 'by-succession': 'by succession' }));
+const TENURE_ENDED = Object.freeze(/** @type {Record<string, string>} */ ({ resigned: 'resigned', dismissed: 'dismissed', died: 'died in office', 'term-ended': 'term ended', defeated: 'defeated', 'office-abolished': 'office abolished' }));
+const AFFILIATION_KINDS = Object.freeze(/** @type {Record<string, string>} */ ({ party: 'party', independent: 'independent', group: 'group', whip: 'party whip' }));
+const HONOUR_KINDS = Object.freeze(/** @type {Record<string, string>} */ ({ peerage: 'Peerage', knighthood: 'Knighthood', 'privy-council': 'Privy Council', lieutenancy: 'Lieutenancy', 'other-honour': 'Honour', membership: 'Membership', appointment: 'Appointment' }));
+
+/**
+ * A fact's citations numbered on the page.
+ * @param {Refs} refs
+ * @param {readonly FactCitation[] | null | undefined} list
+ */
+const citeAll = (refs, list) => (list || []).map((c) => refs.cite({ label: c.title, url: c.url }));
+
+/** "1978 – 1983", else the start and end years. @param {{ held?: string, start?: string, end?: string }} row */
+const heldText = (row) => row.held || yearSpan(leadingYear(row.start), leadingYear(row.end)) || '';
+
+/**
+ * Where a life date comes from, as numbered references: the works Wikidata cites, else the
+ * Wikidata statement (or the work it was imported from), else the record's source text.
+ * @param {Refs} refs
+ * @param {PersonRecord} record
+ * @param {'born' | 'died'} field
+ */
+function lifeDateRefs(refs, record, field) {
+  if (!record[field]) return [];
+  const citation = record[field === 'born' ? 'bornCitation' : 'diedCitation'];
+  if (citation?.works?.length) return citation.works.map((w) => refs.cite({ label: `${w.title} (via Wikidata)`, url: w.url }));
+  if (citation) return [refs.cite({ label: lifeCitationText(citation), url: citation.importUrl || citation.wikidata })];
+  const text = String(record[field === 'born' ? 'bornSource' : 'diedSource'] || '').trim();
+  return text ? [refs.cite({ label: text })] : [];
 }
 
 /**
- * @param {PersonRecord} record  a browse_persons record
- * @param {{ canonical?: string }} [options]
+ * Each contest's sources, numbered in the order of the contests table (oldest first): a map from
+ * "electionKey|constituency" to its reference numbers.
+ * @param {Refs} refs
+ * @param {PersonRecord} record
+ * @param {readonly PersonCandidacy[]} elections  the contests, in the table's order
+ */
+function contestRefs(refs, record, elections) {
+  /** @type {Map<string, Array<{ title?: string | null, publisher?: string | null, url?: string | null, host?: string | null }>>} */
+  const byId = new Map();
+  for (const row of record.contestSources || []) {
+    const id = `${row.electionKey}|${slugify(row.constituency || '')}`;
+    byId.set(id, [...(byId.get(id) || []), ...row.citations]);
+  }
+  /** @type {Map<string, (number | null)[]>} */
+  const out = new Map();
+  const ids = [...new Set([...elections.map(contestId), ...byId.keys()])];
+  for (const id of ids) {
+    const list = byId.get(id);
+    if (list) out.set(id, list.map((c) => refs.cite(citationItem(c))));
+  }
+  return out;
+}
+
+/** A vote as the votes table words it. */
+const VOTE_WORDS = Object.freeze(/** @type {Record<string, string>} */ ({ aye: 'Aye', no: 'No', abstain: 'Abstained' }));
+
+/**
+ * The person's votes in divisions, folded: by term (votes cast, aye, no, abstained, against their
+ * party, the divisions held while they sat), then the latest votes, each linked to its division in
+ * the Browse app, and the whole record as the votes answer.
+ * @param {PersonRecord['votes']} votes
+ */
+export function votesSection(votes) {
+  if (!votes?.total) return '';
+  const span = (/** @type {{ first?: string, last?: string }} */ t) => [t.first ? dateText(t.first) : '', t.last ? dateText(t.last) : ''].filter(Boolean).join(' – ');
+  const terms = dataTable({
+    label: 'Votes by term',
+    caption: 'Votes by term',
+    cards: true,
+    columns: [
+      { label: 'Body', rowHeader: true }, { label: 'Term' }, { label: 'Voted', num: true }, { label: 'Aye', num: true }, { label: 'No', num: true },
+      { label: 'Abstained', num: true }, { label: 'Against party', num: true }, { label: 'Divisions held in period', num: true },
+    ],
+    rows: votes.terms.map((t) => [t.bodyLabel || t.body || '', span(t), numberText(t.voted), numberText(t.aye), numberText(t.no), numberText(t.abstain), numberText(t.againstParty), numberText(t.heldInPeriod)]),
+  });
+  const latest = dataTable({
+    label: 'Latest votes',
+    caption: 'Latest votes',
+    cards: true,
+    columns: [{ label: 'Date' }, { label: 'Division', rowHeader: true }, { label: 'Vote' }, { label: 'Result' }],
+    rows: votes.recent.map((v) => [
+      v.date ? dateText(v.date) : '',
+      v.divisionId ? link(`/browse/#/divisions/${encodeURIComponent(v.divisionId)}`, v.title || v.divisionId) : v.title,
+      VOTE_WORDS[v.vote] || v.vote,
+      v.result,
+    ]),
+  });
+  return recordSection({
+    id: 'votes',
+    title: 'Votes in divisions',
+    count: votes.total,
+    open: false,
+    // No link to the whole list: it is JSON from the API, and a page of a person's votes is a follow-up.
+    body: html`${terms}${latest}`,
+  });
+}
+
+/** @param {PersonCandidacy} row */
+const contestId = (row) => `${row.key}|${slugify(row.constituency || '')}`;
+
+/**
+ * @param {PersonRecord} record  a browse_persons record (with contestSources from the loader)
+ * @param {{ canonical?: string, links?: RecordLinks | null }} [options]
  * @returns {{ body: import('@civgraph/core/html.js').SafeHtml, jsonLd: object }}
  */
-export function personBody(record, { canonical } = {}) {
-  const name = record.name || record.title || record.slug;
-  const totals = record.totals || {};
-  const stood = Number(totals.stood) || (record.elections || []).length;
-  const elected = Number(totals.elected) || 0;
+export function personBody(record, { canonical, links } = {}) {
+  const name = record.name || record.title || record.slug || '';
+  const refs = createRefs();
+  const elections = oldestFirst(record.elections);
+  const constituencies = linkedSlugs(links, 'constituencies');
   const wikidataUrl = record.wikidata ? `https://www.wikidata.org/wiki/${encodeURIComponent(record.wikidata)}` : '';
 
-  const body = html`
-<header class="cg-record-header">
-<p class="cg-kicker">Person</p>
-<h1>${name}</h1>
-${record.subtitle ? html`<p class="cg-lede">${record.subtitle}</p>` : ''}
-${badges([
-    stood ? `${numberText(stood)} ${stood === 1 ? 'contest' : 'contests'}` : '',
-    elected ? { label: `elected ${numberText(elected)} ${elected === 1 ? 'time' : 'times'}`, tone: 'success' } : '',
-  ])}
-</header>
-${record.spanImplausible || record.reviewNote ? notice({ title: 'This record may combine more than one person', body: record.reviewNote || 'Its candidacies span longer than a career.', tone: 'warning' }) : ''}${notesHtml(record)}
-${facts([
-    { label: 'Born', value: record.born ? dateText(record.born) : '' },
-    { label: 'Died', value: record.died ? dateText(record.died) : '' },
-    { label: 'Parties', value: counted(record.parties) },
-    { label: 'Constituencies', value: counted(record.constituencies) },
-    { label: 'Bodies', value: (record.bodies || []).join(', ') },
-    { label: 'Years', value: yearSpan(record.firstYear, record.lastYear) },
-    { label: 'First preferences', value: totals.firstPrefs ? numberText(totals.firstPrefs) : '' },
-    { label: 'Formal names', value: (record.formalNames || []).map((f) => f.name).filter(Boolean).join('; ') },
-    { label: 'Also known as', value: (record.knownAliases || []).join('; ') },
-    { label: 'Also stood as', value: (record.alsoStoodAs || []).join('; ') },
-    { label: 'Wikidata', value: wikidataUrl ? link(wikidataUrl, record.wikidata) : '' },
-  ])}
-${record.interactiveUrl ? html`<p><a class="cg-button cg-button--primary" href="${record.interactiveUrl}">Open the latest election on the map</a></p>` : ''}
-${record.elections?.length ? html`<h2 id="candidacies">Candidacies</h2>
-${dataTable({
-    label: 'Candidacies',
-    className: 'cg-table--sticky-first',
-    columns: [
-      { label: 'Date', rowHeader: true }, { label: 'Election' }, { label: 'Constituency' }, { label: 'Party' },
-      { label: 'First preferences', num: true }, { label: 'Share', num: true }, { label: 'Result' },
-    ],
-    rows: candidacyRows(record),
-  })}` : ''}
-${record.officesHeld?.length ? html`<h2 id="offices">Offices held</h2>
-${dataTable({
-    label: 'Offices held',
-    columns: [{ label: 'Office', rowHeader: true }, { label: 'From' }, { label: 'To' }, { label: 'Source' }],
-    rows: record.officesHeld.map((o) => [o.office, o.start ? dateText(o.start) : '', o.end ? dateText(o.end) : '', o.source || '']),
-  })}` : ''}
-${record.seatsHeld?.length ? html`<h2 id="seats">Seats held</h2>
-${dataTable({
-    label: 'Seats held',
-    columns: [{ label: 'Constituency', rowHeader: true }, { label: 'Dates' }, { label: 'Source' }],
-    rows: record.seatsHeld.map((s) => [s.constituency, s.dates || '', s.source ? link(s.source, 'History of Parliament') : '']),
-  })}` : ''}
-${record.relatives?.length ? html`<h2 id="relatives">Relatives</h2>
-<ul>${record.relatives.map((r) => html`<li>${r.relation ? html`${r.relation}: ` : ''}${r.slug ? link(`/browse/persons/${encodeURIComponent(r.slug)}`, r.name || r.slug) : r.name}${r.source ? html` <span class="cg-muted">(${r.source})</span>` : ''}</li>`)}</ul>` : ''}
-${sourceItems(record).length || record.contestSources?.length ? html`<h2 id="sources">Sources</h2>
-${citations(sourceItems(record))}${contestSourcesHtml(record)}` : ''}
-`;
+  // References are numbered in reading order: the infobox, then the sections, then the statements.
+  const bornRefs = lifeDateRefs(refs, record, 'born');
+  const diedRefs = lifeDateRefs(refs, record, 'died');
+  const byContest = contestRefs(refs, record, elections);
+  const officeRefs = (record.offices || []).map((o) => citeAll(refs, o.citations));
+  const officeHeldRefs = (record.officesHeld || []).map((o) => (o.source ? [refs.cite({ label: o.source })] : []));
 
+  const stood = elections.length || Number(record.totals?.stood) || 0;
+  const won = elections.length ? elections.filter((row) => row.elected === true).length : Number(record.totals?.elected) || 0;
+  const parties = partySpans(elections);
+  const seats = seatRuns(elections, record.bodies);
+  const officeLabel = (/** @type {PersonOffice} */ o) => (o.officeSlug ? link(recordPagePath('offices', o.officeSlug), o.office || o.officeSlug) : o.office || '');
+
+  const header = recordHeader({
+    kicker: 'Person',
+    title: name,
+    aliases: [
+      ...(record.knownAliases || []),
+      ...(record.formalNames || []).map((f) => (f.name ? `${f.name} (formal name)` : '')),
+      ...(record.alsoStoodAs || []).map((n) => (n ? `${n} (on ballot papers)` : '')),
+    ].filter((n, i, all) => n && n !== name && all.indexOf(n) === i),
+    ids: [
+      ...(wikidataUrl ? [{ label: 'Wikidata', value: /** @type {string} */ (record.wikidata), href: wikidataUrl }] : []),
+      ...profileIds(record.officialProfiles, { wikidata: record.wikidata || null }),
+    ],
+    actions: record.interactiveUrl ? [{ href: record.interactiveUrl, label: 'Open on the map', primary: true }] : [],
+  });
+
+  // A portrait only where the build gave the record one (Commons file, licence, author), with its credit.
+  const picture = portraitView(record.portrait, String(name || ''), { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page });
+  const genderRefs = (record.genderCitations || []).map((g) => refs.cite({ label: g.label, url: g.url, licence: g.licence }));
+  const box = infobox({
+    title: 'Person',
+    media: picture ? portrait(picture) : undefined,
+    rows: [
+      { label: 'Born', value: record.born ? dateText(record.born) : '', refs: bornRefs },
+      { label: 'Died', value: record.died ? dateText(record.died) : '', refs: diedRefs },
+      { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
+      { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
+      { label: 'Seats won', value: join(seats.map((s) => html`${s.constituency} <span class="cg-muted">(${[s.body, runsText(s.runs)].filter(Boolean).join(', ')})</span>`), html`<br>`) },
+      {
+        label: 'Offices',
+        value: join([
+          ...(record.offices || []).map((o) => html`${officeLabel(o)}${heldText(o) ? html` <span class="cg-muted">(${heldText(o)})</span>` : ''}`),
+          ...(record.officesHeld || []).filter((o) => o.office).map((o) => html`${o.office}${heldText(o) ? html` <span class="cg-muted">(${heldText(o)})</span>` : ''}`),
+        ], html`<br>`),
+      },
+      { label: 'Years active', value: yearSpan(record.firstYear, record.lastYear) },
+      { label: 'Contests', value: stood ? `${numberText(stood)} stood · ${numberText(won)} elected` : '' },
+    ],
+  });
+
+  const contestRows = elections.map((row) => {
+    const to = candidacyLinks(row);
+    const seat = constituencyPath(row, constituencies);
+    const noPoll = candidateReturnWithoutPoll(row);
+    const outcome = candidacyOutcome(row);
+    const party = row.partyAsPrinted && row.partyAsPrinted !== row.party
+      ? html`${row.party || ''} <span class="cg-muted">(printed: ${row.partyAsPrinted})</span>`
+      : row.party || '';
+    // The name as printed, where it differs from the name the page shows (the pre-1973 NI
+    // councils' returns: "Wm. Jas. M'Clenahan", "Mrs. J. Glasgow").
+    const printed = candidacyPrintedName(row, name);
+    const place = seat && row.constituency ? link(seat, row.constituency) : row.constituency || '';
+    return {
+      className: row.elected ? 'cg-elected' : null,
+      cells: [
+        row.date ? dateText(row.date) : row.year || '',
+        to.election ? link(to.election, row.title || row.key) : row.title || '',
+        bodyNameOfKey(row.key, record.bodies),
+        printed ? html`${place} <span class="cg-muted">(as printed: ${printed})</span>` : place,
+        party,
+        // Returned without a poll: "Unopposed", never 0 votes and 0% (QA H4).
+        noPoll ? (noPoll === 'unopposed' ? 'Unopposed' : 'Returned automatically') : numberText(row.firstPrefs),
+        noPoll ? '' : percentText(row.share),
+        html`${to.contest ? link(to.contest, outcome || 'Result') : outcome}${row.elected ? html` <span class="cg-elected-mark" aria-hidden="true">&#10003;</span>` : ''}${refMarks(byContest.get(contestId(row)))}`,
+      ],
+    };
+  });
+
+  const career = recordSection({
+    id: 'career',
+    title: 'Electoral career',
+    count: elections.length || null,
+    body: html`${timeline({
+      label: 'Contests',
+      points: elections.map((row) => ({
+        year: leadingYear(row.date) ?? row.year ?? '',
+        label: row.constituency || row.title || '',
+        href: candidacyLinks(row).contest || null,
+        state: /** @type {'won' | 'lost'} */ (row.elected ? 'won' : 'lost'),
+      })),
+    })}${dataTable({
+      label: 'Contests',
+      cards: true,
+      className: 'cg-table--sticky-first',
+      columns: [
+        { label: 'Date', rowHeader: true }, { label: 'Election' }, { label: 'Body' }, { label: 'Constituency' }, { label: 'Party' },
+        { label: 'Votes', num: true }, { label: '%', num: true }, { label: 'Result' },
+      ],
+      rows: contestRows,
+    })}`,
+  });
+
+  const offices = recordSection({
+    id: 'offices',
+    title: 'Offices held',
+    count: (record.offices?.length || 0) + (record.officesHeld?.length || 0) || null,
+    body: dataTable({
+      label: 'Offices held',
+      cards: true,
+      columns: [{ label: 'Office', rowHeader: true }, { label: 'Institution' }, { label: 'Held' }, { label: 'Began / ended' }, { label: 'Source' }],
+      rows: [
+        ...(record.offices || []).map((o, i) => [
+          officeLabel(o),
+          o.institution || '',
+          html`${heldText(o)}${o.note ? html`<br><span class="cg-muted">${o.note}</span>` : ''}`,
+          [TENURE_BEGAN[o.began || ''] || o.began, TENURE_ENDED[o.ended || ''] || o.ended].filter(Boolean).join('; '),
+          refMarks(officeRefs[i]),
+        ]),
+        ...(record.officesHeld || []).map((o, i) => [[o.office, o.constituency].filter(Boolean).join(', '), '', heldText(o), '', refMarks(officeHeldRefs[i])]),
+      ],
+    }),
+  });
+
+  const honours = recordSection({
+    id: 'honours',
+    title: 'Honours and memberships',
+    count: record.honours?.length || null,
+    body: dataTable({
+      label: 'Honours and memberships',
+      cards: true,
+      columns: [{ label: 'Honour or seat', rowHeader: true }, { label: 'Body' }, { label: 'Held' }, { label: 'Kind' }, { label: 'Source' }],
+      rows: (record.honours || []).map((h) => [
+        h.title || '', h.body || '',
+        html`${heldText(h)}${h.note ? html`<br><span class="cg-muted">${h.note}</span>` : ''}`,
+        HONOUR_KINDS[h.kind || ''] || h.kind || '',
+        refMarks(citeAll(refs, h.citations)),
+      ]),
+    }),
+  });
+
+  const affiliationRefs = (record.affiliationTimeline || []).map((a) => citeAll(refs, a.citations));
+  const partyLink = (/** @type {PersonAffiliation} */ a) => (a.partySlug ? link(recordPagePath('parties', a.partySlug), a.party || a.partySlug) : a.party || '');
+  const membership = recordSection({
+    id: 'party-membership',
+    title: 'Party membership',
+    count: record.affiliationTimeline?.length || null,
+    body: dataTable({
+      label: 'Party membership',
+      cards: true,
+      columns: [{ label: 'Party', rowHeader: true }, { label: 'Kind' }, { label: 'From' }, { label: 'To' }, { label: 'Source' }],
+      rows: (record.affiliationTimeline || []).map((a, i) => [
+        partyLink(a), AFFILIATION_KINDS[a.kind || ''] || a.kind || '', a.start ? dateText(a.start) : '', a.end ? dateText(a.end) : '', refMarks(affiliationRefs[i]),
+      ]),
+    }),
+  });
+
+  const seatsHeld = recordSection({
+    id: 'seats',
+    title: 'Seats in the Commons',
+    count: record.seatsHeld?.length || null,
+    body: dataTable({
+      label: 'Seats in the Commons',
+      cards: true,
+      columns: [{ label: 'Constituency', rowHeader: true }, { label: 'Held' }, { label: 'Source' }],
+      rows: (record.seatsHeld || []).map((s) => [s.constituency || '', s.dates || '', refMarks([refs.cite({ label: 'History of Parliament', url: s.source })])]),
+    }),
+  });
+
+  const relatives = recordSection({
+    id: 'relatives',
+    title: 'Relatives',
+    count: record.relatives?.length || null,
+    body: record.relatives?.length ? dataTable({
+      label: 'Relatives',
+      cards: true,
+      columns: [{ label: 'Relation', rowHeader: true }, { label: 'Person' }, { label: 'Source' }],
+      rows: record.relatives.map((r) => [
+        r.relation ? r.relation.charAt(0).toUpperCase() + r.relation.slice(1) : '',
+        r.slug ? link(recordPagePath('persons', r.slug), r.name || r.slug) : r.name || '',
+        refMarks(r.source ? [refs.cite({ label: r.source })] : []),
+      ]),
+    }) : '',
+  });
+
+  // The register entries that name this person (browse_links 'register-entry'), newest first.
+  const registerGroup = (links?.incoming || []).find((g) => g.relation === 'register-entry');
+  const register = recordSection({
+    id: 'register',
+    title: 'Register of interests',
+    count: registerGroup?.n || null,
+    note: registerGroup && registerGroup.n > registerGroup.items.length ? `${numberText(registerGroup.items.length)} of ${numberText(registerGroup.n)}` : '',
+    body: registerGroup?.items.length ? dataTable({
+      label: 'Register of interests',
+      cards: true,
+      columns: [{ label: 'Year' }, { label: 'Entry', rowHeader: true }],
+      rows: registerGroup.items.map((item) => [item.year ? String(item.year) : '', link(recordPagePath(item.fromType, item.fromSlug), item.fromLabel)]),
+    }) : '',
+  });
+
+  const votes = votesSection(record.votes);
+
+  // The sources of the results, one row a publisher (phase 0.7), with how many contests cite it.
+  const groups = providerGroups((record.contestSources || []).flatMap((row) => {
+    const hosts = new Set();
+    return row.citations.filter((c) => {
+      const id = String(c.publisher || c.host || c.title || '').toLowerCase();
+      if (hosts.has(id)) return false;
+      hosts.add(id);
+      return true;
+    });
+  }), { total: elections.length || Infinity });
+  const cited = new Set((record.contestSources || []).filter((row) => row.citations.some((c) => !ownIndexSource(c))).map((row) => `${row.electionKey}|${slugify(row.constituency || '')}`)).size;
+  const profiles = (record.officialProfiles || []).filter((p) => /^https?:\/\//i.test(String(p.url || '')));
+  const sources = recordSection({
+    id: 'sources',
+    title: 'Sources',
+    count: groups.length + profiles.length + (record.historyOfParliament?.length || 0) || null,
+    body: html`${groups.length ? html`${dataTable({
+      label: 'Sources of the results',
+      caption: 'Sources of the results',
+      cards: true,
+      columns: [{ label: 'Publisher', rowHeader: true }, { label: 'Contests', num: true }],
+      rows: groups.map((g) => [g.provider, elections.length ? `${numberText(g.contests)} of ${numberText(elections.length)}` : numberText(g.contests)]),
+    })}${elections.length ? html`<p class="cg-muted">Contests citing a source: ${numberText(cited)} of ${numberText(elections.length)}</p>` : ''}` : ''}${dataTable({
+      label: 'Official records',
+      caption: 'Official records',
+      cards: true,
+      columns: [{ label: 'Source', rowHeader: true }, { label: 'Record' }, { label: 'Licence' }],
+      rows: profiles.map((p) => [p.source || '', link(p.url, p.label || p.url), p.licence || '']),
+    })}${dataTable({
+      label: 'History of Parliament',
+      caption: 'History of Parliament',
+      cards: true,
+      columns: [{ label: 'Volume', rowHeader: true }, { label: 'Biography' }],
+      rows: (record.historyOfParliament || []).map((h) => [[h.title, h.edition].filter(Boolean).join(', '), link(h.url, h.heading || h.url)]),
+    })}`,
+  });
+
+  const notes = (record.notes || []).filter((n) => n.text && PERSON_NOTE_TITLES[n.kind || ''])
+    .map((n) => notice({ title: PERSON_NOTE_TITLES[n.kind || ''], body: n.text || '' }));
+  const review = record.spanImplausible || record.reviewNote
+    ? notice({ title: 'This record may combine more than one person', body: record.reviewNote || 'Its candidacies span longer than a career.', tone: 'warning' })
+    : '';
+
+  const facts = statements({
+    groups: [
+      { property: 'date of birth', id: 'p-born', values: record.born ? [{ value: dateText(record.born), refs: bornRefs }] : [] },
+      { property: 'date of death', id: 'p-died', values: record.died ? [{ value: dateText(record.died), refs: diedRefs }] : [] },
+      {
+        property: 'member of political party or label',
+        id: 'p-party',
+        values: [
+          ...(record.affiliationTimeline || []).map((a, i) => ({
+            value: partyLink(a),
+            rank: /** @type {const} */ ('preferred'),
+            qualifiers: [{ label: 'start time', value: a.start ? dateText(a.start) : '' }, { label: 'end time', value: a.end ? dateText(a.end) : '' }],
+            refs: affiliationRefs[i],
+          })),
+          ...parties.map((p) => ({
+            value: p.party,
+            qualifiers: [
+              { label: 'start time', value: p.from ? String(p.from) : '' },
+              { label: 'end time', value: p.to ? String(p.to) : '' },
+              { label: 'candidacies', value: numberText(p.contests) },
+            ],
+            refs: [...(byContest.get(contestId(p.first)) || []), ...(byContest.get(contestId(p.last)) || [])],
+          })),
+        ],
+      },
+      {
+        property: 'position held',
+        id: 'p-office',
+        values: [
+          ...(record.offices || []).map((o, i) => ({
+            value: officeLabel(o),
+            qualifiers: [{ label: 'start time', value: o.start ? dateText(o.start) : '' }, { label: 'end time', value: o.end ? dateText(o.end) : '' }],
+            refs: officeRefs[i],
+          })),
+          ...(record.officesHeld || []).map((o, i) => ({
+            value: o.office || '',
+            qualifiers: [{ label: 'start time', value: o.start ? dateText(o.start) : '' }, { label: 'end time', value: o.end ? dateText(o.end) : '' }],
+            refs: officeHeldRefs[i],
+          })),
+        ],
+      },
+      {
+        property: 'candidacy in election',
+        id: 'p-candidacy',
+        values: elections.map((row) => ({
+          value: candidacyLinks(row).contest ? link(candidacyLinks(row).contest, [row.constituency, row.title].filter(Boolean).join(', ')) : row.title || '',
+          // Returned without a poll: no votes to give (never "0", QA H4).
+          qualifiers: [{ label: 'result', value: candidacyOutcome(row) }, { label: 'votes', value: candidateReturnWithoutPoll(row) ? '' : numberText(row.firstPrefs) }],
+          refs: byContest.get(contestId(row)),
+        })),
+      },
+    ],
+  });
+
+  // What links here, less what the sections above already list.
+  const elsewhere = links ? { ...links, incoming: links.incoming.filter((g) => !['register-entry', 'office-holder'].includes(g.relation)) } : null;
+
+  const body = html`${recordLayout({
+    header: html`${header}${review}${notes}`,
+    infobox: box,
+    main: [career, offices, honours, membership, seatsHeld, relatives, register, votes, sources],
+    after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
+  })}`;
+
+  const sameAs = [wikidataUrl, ...profiles.filter((p) => profileIdentifier(p.url)).map((p) => String(p.url))].filter((u, i, all) => u && all.indexOf(u) === i);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Person',
@@ -248,7 +586,8 @@ ${citations(sourceItems(record))}${contestSourcesHtml(record)}` : ''}
     ...(canonical ? { url: canonical } : {}),
     ...(record.born ? { birthDate: record.born } : {}),
     ...(record.died ? { deathDate: record.died } : {}),
-    ...(wikidataUrl ? { sameAs: [wikidataUrl] } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(parties.length ? { affiliation: parties.map((p) => ({ '@type': 'PoliticalParty', name: p.party })) } : {}),
   };
   return { body, jsonLd };
 }

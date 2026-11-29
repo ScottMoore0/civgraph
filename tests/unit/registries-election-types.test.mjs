@@ -9,8 +9,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
-import { browserElectionTypes, checkElectionTypes, electionKindIds, kindContestTypes, kindOfContestType, votingSystemIds } from '@civgraph/registries/election-types.mjs';
-import { electionKindLabels, votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
+import { browserElectionTypes, checkElectionTypes, countWordOf, electionKindIds, kindContestTypes, kindOfContestType, nonTransferableNoteOf, paperValueOf, votingSystemIds } from '@civgraph/registries/election-types.mjs';
+import { countWordFor, countWords, electionKindLabels, nonTransferableNoteFor, paperValueFor, votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { systemName } from '../../site/apps/elections/lib/format.js';
 
 const registry = loadRegistry('election-types');
@@ -34,7 +34,8 @@ test('election-types: the voting systems are the ones an election body may name'
 });
 
 test('election-types: the readers show the words they showed before', () => {
-  assert.deepEqual(browserElectionTypes(registry), { votingSystemNames, electionKindLabels, votingSystemsWithTransfers });
+  assert.deepEqual(Object.keys(browserElectionTypes(registry)), ['votingSystemNames', 'electionKindLabels', 'votingSystemsWithTransfers', 'countWords', 'nonTransferableNotes', 'paperValues']);
+  assert.deepEqual({ ...browserElectionTypes(registry), nonTransferableNotes: undefined, paperValues: undefined }, { votingSystemNames, electionKindLabels, votingSystemsWithTransfers, countWords, nonTransferableNotes: undefined, paperValues: undefined });
   // The systems whose count transfers votes (the swingometer's caveat, EL2 13 Nov 2026): the STV pair.
   assert.deepEqual(votingSystemsWithTransfers, ['stv-gregory', 'stv-hare']);
   const before = {
@@ -59,4 +60,35 @@ test('election-types: a recall petition is listed with the by-elections; a refer
   const twice = structuredClone(registry);
   twice.electionKinds.general.contestTypes = ['recall-petition'];
   assert.deepEqual(checkElectionTypes(twice), ['electionKinds: recall-petition is listed under general and by-election']);
+});
+
+test('election-types: the word for one round of an STV count, by body (owner, 28 Nov 2026)', () => {
+  // The Irish bodies say "Count"; the Northern Ireland bodies (and any body not listed) say "Stage".
+  for (const body of ['dail-eireann', 'seanad-eireann', 'ireland-local', 'ireland-european', 'ireland-president', 'limerick-mayor']) {
+    assert.equal(countWordOf(registry, body), 'count', body);
+    assert.equal(countWordFor(body), 'count', body);
+  }
+  for (const body of ['northern-ireland-assembly', 'local-government', 'european-parliament', 'northern-ireland-forum-for-political-dialogue', 'belfast-county-borough-council', '', null]) {
+    assert.equal(countWordOf(registry, body), 'stage', String(body));
+    assert.equal(countWordFor(body), 'stage', String(body));
+  }
+  assert.equal(countWordOf({}, 'dail-eireann'), 'stage', 'a registry without countWords says stage');
+});
+
+test('election-types: the non-transferable note and the value of a paper, by body and system (owner, 28 Nov 2026)', () => {
+  const cases = [
+    [{ body: 'northern-ireland-assembly', votingSystem: 'stv-gregory' }, 'ni', 1],
+    [{ body: 'local-government', votingSystem: 'stv-gregory' }, 'ni', 1],
+    [{ body: 'dail-eireann', votingSystem: 'stv-hare' }, 'irish', 1],
+    [{ body: 'ireland-local' }, 'irish', 1],
+    [{ body: 'seanad-eireann', votingSystem: 'stv-gregory' }, 'seanad-panels', 1000],
+    [{ body: 'seanad-eireann', votingSystem: 'stv-hare' }, 'irish', 1],
+  ];
+  for (const [contest, note, value] of cases) {
+    assert.equal(nonTransferableNoteOf(registry, contest), note, JSON.stringify(contest));
+    assert.equal(paperValueOf(registry, contest), value, JSON.stringify(contest));
+    const browser = { bodySlug: contest.body, votingSystem: contest.votingSystem };
+    assert.equal(nonTransferableNoteFor(browser), note, JSON.stringify(contest));
+    assert.equal(paperValueFor(browser), value, JSON.stringify(contest));
+  }
 });

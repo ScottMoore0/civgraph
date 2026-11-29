@@ -147,6 +147,14 @@
       "rights": "Election results: public records, compiled with their cited sources on the site. DuckDB-WASM and DuckDB: MIT licence (src/libs/elections-app-THIRD-PARTY-NOTICES.txt).",
       "unlisted": true,
       "unlistedReason": "The Elections app is not public yet (noindex, unlinked, out of the sitemaps): its files are on R2 for the app to read, but the public data index does not list or name them. The go-public change set (docs/tasks/elections-go-public.patch) clears this flag."
+    },
+    {
+      "prefix": "data/portraits/",
+      "rationale": "Portraits of persons on their Browse and map pages (owner-approved 28 Nov 2026): Civgraph's own copies of the Wikimedia Commons files their Wikidata items name (P18), at Commons' standard thumbnail widths, <width>/<file> (330 px for the person page, 120 px for lists), so readers' browsers never contact Wikimedia. Each is shown with a credit line naming its author and licence and linking the Commons file page. Living persons' portraits are not uploaded while PORTRAITS.showLiving (packages/config/src/config.js) is off. Added in the same change as the upload, which goes ahead only with the site owner's approval in chat.",
+      "evidence": "Fetched by scripts/ingest/wikipedia/fetch-person-portraits.mjs through the Commons API thumburl (standard widths only, two downloads at a time, the site's Wikimedia User-Agent); data/portraits/person-portraits.json lists every file with its licence, author, source page and fetched date. Only persons whose Wikidata item is confirmed (an official id, or the crosswalk at official or high confidence; never a record flagged for review on a weaker link). Uploaded with scripts/publish/r2-upload-tree.mjs (S3 endpoint).",
+      "rights": "Each file under its own free licence as Wikimedia Commons gives it (public domain, CC0, CC BY, CC BY-SA, OGL, attribution), credited on the page beside the image; GFDL-only, non-free and unrecognised-restriction files are not copied. Scaled by Wikimedia Commons; no other change.",
+      "unlisted": true,
+      "unlistedReason": "Page images, not a dataset: the person pages link each one beside its credit, and the public data index neither lists nor names them."
     }
   ]
 }

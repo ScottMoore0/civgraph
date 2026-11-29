@@ -26,6 +26,8 @@ import { bindHeaderMenuTrigger, headerMenuContents, paintHeaderMenuState } from 
 /** What a votes cell says for a seat returned without a poll (QA H4: never "0"). */
 const NO_POLL_LABELS = { unopposed: 'Unopposed', 'auto-returned': 'Returned automatically' };
 const NO_VOTES_CELL = '<span class="election-delta--none" title="No poll: returned unopposed">\u2013</span>';
+/** What a cell says for a figure no source records (review A10: never 0, 0.00% or 100.00%). */
+const NOT_RECORDED_CELL = '<span class="election-delta--none" title="Not recorded">–</span>';
 
 /**
  * The note under a seats-and-votes table, when some seat in it was returned unopposed.
@@ -40,6 +42,8 @@ import { partyAbbreviation, partyFullName, partyLabelHtml } from '../../core/src
 import { initPrintedLabels, printedLabelsToggleHtml, printedLabelText } from '../src/printed-labels.mjs';
 import { buildTrendChartModel, mountTrendChart } from '../src/election-trend-chart.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
+import { COUNT_WORDS_TEXT, countFiguresAsVotes, countWordOfElection, electedOrderText, nonTransferableNote, paperValueOfResult, statusText, transferOutLabel } from '../src/election/count-words.mjs';
+import { contestStages, electionOrder } from '../../core/src/stv-stages.mjs';
 import {
   colourForMode as paletteColourForMode,
   knownPartyColour as paletteKnownPartyColour,
@@ -85,7 +89,9 @@ import {
   withLocalPartyDeltas as modelWithLocalPartyDeltas,
   withPartyDeltas as modelWithPartyDeltas
 } from '../src/election/results-model.mjs';
+import { sourceListHtml } from '../src/election/source-list.mjs';
 import {
+  fetchCitations,
   fetchConstituencyDetail,
   fetchElectionManifest,
   fetchFeatureIndex,
@@ -110,10 +116,17 @@ import {
   LOCAL_MODE,
   normalizePanelView as modelNormalizePanelView,
   OVERLAY_MODE,
+  HOVER_CARD,
+  PANE_SIZE,
+  paneSizeAfter,
   restoredPanelView,
   selectedResultKey,
+  storedPaneSize,
   stylingModeFor
 } from '../src/election/panel-model.mjs';
+
+/** Where the results pane's size is kept for the session (setPaneSize). */
+const PANE_SIZE_STORAGE_KEY = 'civgraph:test2:electionPaneSize';
 import {
   addGroupedYears,
   findGroupedYear,
@@ -125,11 +138,18 @@ import {
 } from '../src/election/grouped-years.mjs';
 import { GroupedYearMethods } from '../src/election/grouped-year-methods.js';
 import { ElectionGroupMethods } from '../src/election/election-group-methods.js';
+import { TransfersSvgMethods } from '../src/election/transfers-svg-methods.js';
+import { transfersEngine } from '../src/election/transfers-engine.mjs';
 import { addElectionGroups, groupsByMember, inGroupTimelineSeries, withoutGroupMembers } from '../src/election-groups.mjs';
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
-import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
+import { createFlag, createState, defineFlagFields, setHidden } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
+import { candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from '../src/election/pane-figures.mjs';
+import { menuViewport, placeColumnMenu } from '../src/column-menu-placement.mjs';
+import { partyStripGroup } from '../src/views/party-strip-view.mjs';
+import { planAnimationFit } from '../src/election/animation-fit.mjs';
+import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../src/views/election-hover-card.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
 
 /** @typedef {import('../src/election/election-manager').ElectionManager} ElectionManager */
@@ -308,6 +328,19 @@ export class Test2ElectionManager {
     /** @type {string} */
     this.activeMode = 'winner';
     this.overlayMode = OVERLAY_MODE.check('circles');
+    /** The results pane's size (setPaneSize). @type {import('../src/election/panel-model.mjs').PaneSize} */
+    this.paneSizeState = PANE_SIZE.check('normal');
+    /** The contest the transfers animation shows, and the layout it is drawn at (fitAnimationToPane). @type {BundleResult | null} */
+    this.animationResult = null;
+    /** @type {import('../src/election/animation-fit.mjs').AnimationLayout} */
+    this.animationLayout = { scale: 1, compact: false, fitted: false };
+    /** The hover card's listeners are on (bindHoverCards). */
+    this.hoverCardsBound = false;
+    /** The card shown (panel-model.mjs HOVER_CARD), and what it shows, so a pointer moving over one area does not redraw it. @type {import('../src/election/panel-model.mjs').HoverCard} */
+    this.hoverCardKind = HOVER_CARD.check('none');
+    this.hoverCardKey = '';
+    /** The pointer over the map, in the container's coordinates. @type {{ x: number, y: number } | null} */
+    this.hoverPoint = null;
     /** @type {string} */
     this.activePanelView = 'party';
     /** @type {string | null} */
@@ -327,6 +360,8 @@ export class Test2ElectionManager {
     this.activeGeographyModeId = null;
     // The count table's detailed view (a flag: countDetailedView reads and sets it).
     this.countDetail = createFlag('election count detail');
+    // The Seanad panels' count figures as printed (1,000 a paper) rather than as votes (owner, 28 Nov 2026).
+    this.paperValues = createFlag('election count paper values');
     // The year of pre-1973 Northern Ireland council elections open, if any (grouped-year-methods.js makes it).
     /** @type {NiLocalGroupedView | undefined} */
     this.niLocal;
@@ -837,7 +872,9 @@ export class Test2ElectionManager {
     this.renderPanel(validSelected ? selectedResult : null, view);
     const entityKind = params.get('electionEntityKind');
     const entityKey = params.get('electionEntityKey');
-    if (validSelected && entityKind && entityKey) {
+    // An entity page clears the selection (renderEntityPanel), so its address names none: it is
+    // restored without one (review E9: it was restored only with a selected constituency).
+    if (entityKind && entityKey) {
       this.activeEntityReturnView = params.get('electionEntityReturnView') || view || 'party';
       this.renderEntityPanel(entityKind, entityKey, { updateURL: false });
     }
@@ -1260,6 +1297,32 @@ export class Test2ElectionManager {
   }
 
   /**
+   * Every source under the figures (review C4/E3): a contest's citations, or the election's
+   * distinct sources, from the same answer the Elections app reads. Filled when it arrives; a
+   * render that replaced the slot meanwhile keeps its own.
+   * @param {Element} content
+   * @param {BundleResult | null} selectedResult
+   */
+  fillSourceList(content, selectedResult) {
+    const slot = content.querySelector('[data-election-sources]');
+    const bundle = this.activeBundle;
+    const key = bundle?.key;
+    if (!slot || !key) return;
+    let seq = null;
+    if (selectedResult) {
+      const rows = bundle.results || [];
+      const keys = new Set(resultKeys(selectedResult));
+      const at = rows.indexOf(selectedResult) >= 0 ? rows.indexOf(selectedResult) : rows.findIndex((row) => resultKeys(row).some((rowKey) => keys.has(rowKey)));
+      if (at < 0) return;
+      seq = at;
+    }
+    fetchCitations(key, seq).then((list) => {
+      if (!slot.isConnected || this.activeBundle?.key !== key) return;
+      slot.innerHTML = sourceListHtml(/** @type {import('../src/election/source-list.mjs').PaneCitation[] | null} */ (list), { scope: selectedResult ? 'contest' : 'election' });
+    });
+  }
+
+  /**
    * @param {BundleResult | null} [selectedResult]
    * @param {string | null} [view]
    */
@@ -1291,6 +1354,7 @@ export class Test2ElectionManager {
     if (headerRight) {
       headerRight.innerHTML = this.mainPaneContract.renderHeaderRight(selectedResult, nextView);
     }
+    this.disposeTableControls(content);
     content.innerHTML = this.mainPaneContract.renderPanelContent(selectedResult, nextView);
     // A grouped entry: its members' tabs above the results of the one shown.
     if (this.activeGroup) {
@@ -1299,7 +1363,9 @@ export class Test2ElectionManager {
     }
     pane.classList.add('election-results-pane--open');
     document.body.classList.add('test2-election-open');
-    back?.addEventListener('click', () => this.renderPanel(null, 'party'));
+    // The Back button outlives each render: one handler, replaced, not one more per render (review E4).
+    if (back) back.onclick = () => this.renderPanel(null, 'party');
+    this.fillSourceList(content, selectedResult);
     pane.querySelector('#electionCloseBtn, #test2ElectionClose')?.addEventListener('click', () => this.unloadElection({ label: 'Closed the election' }));
     pane.querySelector('#test2ElectionMode')?.addEventListener('change', (event) => {
       this.activeMode = /** @type {HTMLSelectElement} */ (event.target).value;
@@ -1322,6 +1388,10 @@ export class Test2ElectionManager {
         this.renderElectionOverlay().catch((error) => console.warn('[test2 elections] Overlay refresh failed', error));
         this.app.updateURLState();
       });
+    });
+    pane.querySelector('[data-election-paper-values]')?.addEventListener('change', (event) => {
+      this.paperValues.set(/** @type {HTMLInputElement} */ (event.target).checked);
+      this.renderPanel(selectedResult, 'counts');
     });
     pane.querySelector('#test2ElectionCountDetail')?.addEventListener('click', () => {
       this.countDetailedView = !this.countDetailedView;
@@ -1530,7 +1600,6 @@ export class Test2ElectionManager {
     const totalSpoiled = Number.isFinite(Number(mainLikeTotals?.totalSpoiled))
       ? Number(/** @type {MainLikeTotals} */ (mainLikeTotals).totalSpoiled)
       : sumNumbers(results, 'spoiled');
-    const didNotVote = totalElectorate ? Math.max(0, totalElectorate - totalPoll) : 0;
     const previousResults = Array.isArray(options.previousResults) ? options.previousResults : null;
     const prevRows = Array.isArray(options.previousRows)
       ? options.previousRows
@@ -1568,29 +1637,25 @@ export class Test2ElectionManager {
       : previousResults
       ? sumNumbers(previousResults, 'spoiled')
       : (this.previousBundle?.results?.length ? sumNumbers(this.previousBundle.results, 'spoiled') : 0);
-    const prevDidNotVote = prevTotalElectorate ? Math.max(0, prevTotalElectorate - prevTotalPoll) : 0;
     /**
      * @param {number} value
      * @param {number} denominator
      */
-    const pct = (value, denominator) => denominator ? (value / denominator * 100) : 0;
-    const turnoutPct = pct(totalPoll, totalElectorate);
-    const validPct = pct(totalValid, totalElectorate);
-    const spoiledPct = pct(totalSpoiled, totalElectorate);
-    const didNotVotePct = pct(didNotVote, totalElectorate);
-    const prevTurnoutPct = pct(prevTotalPoll, prevTotalElectorate);
-    const prevValidPct = pct(prevTotalValid, prevTotalElectorate);
-    const prevSpoiledPct = pct(prevTotalSpoiled, prevTotalElectorate);
-    const prevDidNotVotePct = pct(prevDidNotVote, prevTotalElectorate);
-    const constituencyCount = Number(options.constituencyCount ?? this.activeBundle?.matchedCount ?? results.length ?? 0);
+    const pct = (value, denominator) => shareOf(value, denominator);
+    // Unknown totals stay unknown (review A10): no 0, 0.00% or 100.00% for a figure no source gives.
+    const now = turnoutFigures({ electorate: totalElectorate, totalPoll, validPoll: totalValid, spoiled: totalSpoiled });
+    const before = turnoutFigures({ electorate: prevTotalElectorate, totalPoll: prevTotalPoll, validPoll: prevTotalValid, spoiled: prevTotalSpoiled });
+    // The Valid row's Candidates cell is the candidates standing, as in the party rows above
+    // (review A13: it showed how many constituencies matched the map).
+    const candidateCount = orderedRows.reduce((sum, row) => sum + numberOrZero(row.stood), 0);
     // Totals change only against an election that has them: with none (a series' first
     // election) the change is "no previous result", not the whole figure.
     const hasPreviousTotals = prevRows.length > 0 || prevTotalValid > 0 || prevTotalElectorate > 0;
     /**
-     * @param {number} current
-     * @param {number} previous
+     * @param {number | null} current
+     * @param {number | null} previous
      */
-    const change = (current, previous) => (hasPreviousTotals ? current - previous : null);
+    const change = (current, previous) => (hasPreviousTotals ? knownChange(current, previous) : null);
     return `
       <div class="election-summary election-summary--niwide">
         <div class="election-party-wrapper election-party-wrapper--pane-sticky">
@@ -1615,7 +1680,7 @@ export class Test2ElectionManager {
               ${orderedRows.map((row, index) => {
                 const seatPct = pct(numberOrZero(row.seats), totalSeats);
                 const prevSeatPct = row.previous ? pct(numberOrZero(row.previous['seats']), prevTotalSeats) : null;
-                const votePct = Number.isFinite(Number(row.share)) ? Number(row.share) : pct(numberOrZero(row.votes), totalValid);
+                const votePct = row.share !== null && row.share !== undefined && Number.isFinite(Number(row.share)) ? Number(row.share) : pct(numberOrZero(row.votes), totalValid);
                 const prevVotePct = row.previous ? pct(numberOrZero(row.previous['votes']), prevTotalValid) : null;
                 // Every candidate returned unopposed: no votes and no share, not 0 and 0%.
                 const noPoll = partyHadNoPoll(row);
@@ -1625,17 +1690,17 @@ export class Test2ElectionManager {
                     <td${this.partyCellAttrs(this.mainPanePartyColour(row.party, row['colour']))}>${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}</td>
                     <td class="election-num">${valueWithChange(formatNumber(row.stood), row.deltas?.['stood'])}</td>
                     <td class="election-num">${valueWithChange(formatNumber(row.seats), row.deltas?.['seats'])}</td>
-                    <td class="election-num">${valueWithChange(formatFixedPercent(seatPct), prevSeatPct === null ? null : seatPct - prevSeatPct, 'percent')}</td>
+                    <td class="election-num">${seatPct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(seatPct), knownChange(seatPct, prevSeatPct), 'percent')}</td>
                     <td class="election-num">${noPoll ? NO_VOTES_CELL : valueWithChange(formatNumber(row.votes), row.deltas?.['votes'])}</td>
-                    <td class="election-num">${noPoll ? NO_VOTES_CELL : valueWithChange(formatFixedPercent(votePct), prevVotePct === null ? (row.deltas?.['share'] ?? null) : votePct - prevVotePct, 'percent')}</td>
+                    <td class="election-num">${noPoll ? NO_VOTES_CELL : votePct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(votePct), prevVotePct === null ? (row.deltas?.['share'] ?? null) : votePct - prevVotePct, 'percent')}</td>
                   </tr>
                 `;
               }).join('')}
-              ${this.renderMainParitySummaryRow('Valid', constituencyCount, totalSeats, '100.00%', false, totalValid, change(totalValid, prevTotalValid), validPct, change(validPct, prevValidPct))}
-              ${this.renderMainParitySummaryRow('Turnout', null, null, null, false, totalPoll, change(totalPoll, prevTotalPoll), turnoutPct, change(turnoutPct, prevTurnoutPct))}
-              ${this.renderMainParitySummaryRow('Spoiled', null, null, null, false, totalSpoiled, change(totalSpoiled, prevTotalSpoiled), spoiledPct, change(spoiledPct, prevSpoiledPct))}
-              ${this.renderMainParitySummaryRow('No vote', null, null, null, false, didNotVote, change(didNotVote, prevDidNotVote), didNotVotePct, change(didNotVotePct, prevDidNotVotePct))}
-              ${this.renderMainParitySummaryRow('Electorate', null, null, null, false, totalElectorate, change(totalElectorate, prevTotalElectorate), 100, false)}
+              ${this.renderMainParitySummaryRow('Valid', candidateCount || null, totalSeats || null, totalSeats > 0 ? formatFixedPercent(100) : null, false, now.validPoll, change(now.validPoll, before.validPoll), now.validPct, change(now.validPct, before.validPct))}
+              ${this.renderMainParitySummaryRow('Turnout', null, null, null, false, now.totalPoll, change(now.totalPoll, before.totalPoll), now.turnoutPct, change(now.turnoutPct, before.turnoutPct))}
+              ${this.renderMainParitySummaryRow('Spoiled', null, null, null, false, now.spoiled, change(now.spoiled, before.spoiled), now.spoiledPct, change(now.spoiledPct, before.spoiledPct))}
+              ${this.renderMainParitySummaryRow('No vote', null, null, null, false, now.didNotVote, change(now.didNotVote, before.didNotVote), now.didNotVotePct, change(now.didNotVotePct, before.didNotVotePct))}
+              ${this.renderMainParitySummaryRow('Electorate', null, null, null, false, now.electorate, change(now.electorate, before.electorate), now.electoratePct, false)}
             </tbody>
           </table>
         </div>
@@ -1935,10 +2000,10 @@ export class Test2ElectionManager {
     if (!candidates.length) return '<p class="election-no-data">No result table is available for this entry.</p>';
     const validPoll = numberOrZero(result.validPoll) || candidates.reduce((sum, candidate) => sum + numberOrZero(candidate.firstPrefs ?? candidate.votes ?? candidate.finalVotes ?? candidate['total']), 0);
     const currentPartyRows = this.buildMainStyleConstituencyPartyRows(result, candidates).rows || [];
-    const currentPartyByParty = new Map(currentPartyRows.map((row) => [normalizeName(row.party), row]));
+    const currentPartyByParty = new Map(currentPartyRows.map((row) => [row.key, row]));
     const previousResult = this.findPreviousSelectedResult(result);
     const previousPartyRows = previousResult ? (this.buildMainStyleConstituencyPartyRows(previousResult, previousResult.candidates || []).rows || []) : [];
-    const previousPartyByParty = new Map(previousPartyRows.map((row) => [normalizeName(row.party), row]));
+    const previousPartyByParty = new Map(previousPartyRows.map((row) => [row.key, row]));
     const hasPreviousElection = Boolean(previousResult);
     const isWestminster = this.isWestminsterElection();
     // No vote was polled: every candidate was returned unopposed. Showing 0 votes, and a
@@ -1958,9 +2023,11 @@ export class Test2ElectionManager {
         : (candidate.status || candidate['Status'] || (statusKind === 'elected' ? 'Elected' : 'Not elected'));
       const candidateVoteDelta = candidateDelta.deltas?.firstPrefs ?? null;
       const candidatePctDelta = candidateDelta.deltas?.firstPrefPct ?? null;
-      const currentParty = currentPartyByParty.get(normalizeName(candidate.party));
+      // The key buildMainStyleConstituencyPartyRows groups the candidate's party under.
+      const partyRowKey = normalizeName(candidate.partyId ? candidatePartyKey(candidate) : (normalizeParty(candidate.party) || NO_LABEL));
+      const currentParty = currentPartyByParty.get(partyRowKey);
       // A party that did not stand here last time has no previous result, so no change.
-      const previousParty = hasPreviousElection ? previousPartyByParty.get(normalizeName(candidate.party)) || null : null;
+      const previousParty = hasPreviousElection ? previousPartyByParty.get(partyRowKey) || null : null;
       const partyVoteDelta = currentParty && previousParty ? numberOrZero(currentParty.firstPrefs) - numberOrZero(previousParty.firstPrefs) : null;
       const partyPctDelta = currentParty && previousParty && currentParty.pct !== null && currentParty.pct !== undefined && previousParty.pct !== null && previousParty.pct !== undefined
         ? numberOrZero(currentParty.pct) - numberOrZero(previousParty.pct)
@@ -2100,18 +2167,18 @@ export class Test2ElectionManager {
     const current = this.buildMainStyleConstituencyPartyRows(result, candidates);
     const previousResult = this.findPreviousSelectedResult(result);
     const previous = this.buildMainStyleConstituencyPartyRows(previousResult, previousResult?.candidates || []);
-    const previousByParty = new Map(previous.rows.map((row) => [normalizeName(row.party), row]));
+    const previousByParty = new Map(previous.rows.map((row) => [row.key, row]));
     // No previous contest for this area (a series' first election), or a party that did not
     // stand in it: the changes are null -- shown as an en dash -- not the whole figure again.
     // A party that stood and won nothing keeps its real zero, so its gain still reads +N.
     const rows = current.rows.map((row) => {
-      const previousRow = previousResult ? previousByParty.get(normalizeName(row.party)) || null : null;
+      const previousRow = previousResult ? previousByParty.get(row.key) || null : null;
       return {
         ...row,
         stoodDelta: previousRow ? row.stood - numberOrZero(previousRow.stood) : null,
         electedDelta: previousRow ? row.seats - numberOrZero(previousRow.seats) : null,
         firstPrefsDelta: previousRow ? row.firstPrefs - numberOrZero(previousRow.firstPrefs) : null,
-        pctDelta: previousRow ? row.pct - numberOrZero(previousRow.pct) : null
+        pctDelta: previousRow ? knownChange(row.pct, previousRow.pct) : null
       };
     }).sort((a, b) => {
       if (numberOrZero(b.seats) !== numberOrZero(a.seats)) return numberOrZero(b.seats) - numberOrZero(a.seats);
@@ -2120,6 +2187,9 @@ export class Test2ElectionManager {
     });
     const maxSeats = Math.max(0, ...rows.map((row) => numberOrZero(row.seats)));
     const maxFirstPrefs = Math.max(0, ...rows.map((row) => numberOrZero(row.firstPrefs)));
+    // A contest returned without a poll, or whose votes no source gives, has no votes and no
+    // shares: not 0 and 0.00% (review A10).
+    const noPoll = contestPollStatus({ ...result, candidates, validPoll: current.validPoll }) !== 'polled';
     /**
      * @param {number | null} currentValue
      * @param {number | null} previousValue
@@ -2167,20 +2237,21 @@ export class Test2ElectionManager {
                   data-firstprefspctdelta="${row.pctDelta ?? ''}">
                   <td class="election-rank-col${isSeatWinner ? ' election-party-emphasis' : ''}">${escapeHtml(rankLabel(index))}</td>
                   <td class="election-colour-col"${this.colourTabStyle(this.mainPanePartyColour(row.party, row.colour))}></td>
-                  <td class="${isSeatWinner ? ' election-party-emphasis' : ''}">${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}</td>
+                  <td class="${isSeatWinner ? ' election-party-emphasis' : ''}">${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}${labelsAsPrintedHtml(row.labelsAsPrinted)}</td>
                   <td class="election-num">${valueWithChange(formatNumber(row.stood), row.stoodDelta)}</td>
                   <td class="election-num${isSeatWinner ? ' election-party-emphasis' : ''}">${valueWithChange(formatNumber(row.seats), row.electedDelta)}</td>
-                  <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${valueWithChange(formatNumber(row.firstPrefs), row.firstPrefsDelta)}</td>
-                  <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${valueWithChange(formatFixedPercent(row.pct), row.pctDelta, 'points')}</td>
+                  <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${noPoll ? NO_VOTES_CELL : valueWithChange(formatNumber(row.firstPrefs), row.firstPrefsDelta)}</td>
+                  <td class="election-num${isFirstPrefWinner ? ' election-party-emphasis' : ''}">${noPoll ? NO_VOTES_CELL : row.pct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(row.pct), row.pctDelta, 'points')}</td>
                 </tr>
               `;
             }).join('')}
-            ${previousResult ? '<tr class="election-table-note-row"><td class="election-rank-col">-</td><td></td><td colspan="5"><strong>No change in party control</strong></td></tr>' : ''}
+            ${partyControlNoteRow(current.rows, previousResult ? previous.rows : null)}
+            ${current.seatShortfall.missing > 0 ? `<tr class="election-table-note-row"><td class="election-rank-col">-</td><td></td><td colspan="5">${escapeHtml(seatShortfallText(current.seatShortfall))}</td></tr>` : ''}
             ${this.renderSelectedPartySummaryRow('Valid', current.totalStood, current.totalElected, current.validPoll, validDelta, current.validPct, knownDelta(current.validPct, previous.validPct))}
             ${shouldRenderSummary(current.totalPoll, previous.totalPoll) ? this.renderSelectedPartySummaryRow('Turnout', null, null, current.totalPoll, turnoutDelta, current.turnoutPct, knownDelta(current.turnoutPct, previous.turnoutPct)) : ''}
             ${shouldRenderSummary(current.spoiled, previous.spoiled) ? this.renderSelectedPartySummaryRow('Spoiled', null, null, current.spoiled, spoiledDelta, current.spoiledPct, knownDelta(current.spoiledPct, previous.spoiledPct)) : ''}
             ${shouldRenderSummary(current.didNotVote, previous.didNotVote) ? this.renderSelectedPartySummaryRow('No vote', null, null, current.didNotVote, didNotVoteDelta, current.didNotVotePct, knownDelta(current.didNotVotePct, previous.didNotVotePct)) : ''}
-            ${shouldRenderSummary(current.electorate, previous.electorate) ? this.renderSelectedPartySummaryRow('Electorate', null, null, current.electorate, electorateDelta, 100, false) : ''}
+            ${shouldRenderSummary(current.electorate, previous.electorate) ? this.renderSelectedPartySummaryRow('Electorate', null, null, current.electorate, electorateDelta, current.electorate ? 100 : null, false) : ''}
           </tbody>
         </table>
       </div>
@@ -2207,8 +2278,13 @@ export class Test2ElectionManager {
     const partyMap = new Map();
     const seenCandidates = new Set();
     const electedCandidates = new Set();
-    const candidateFinalById = new Map();
     const candidateMetaById = new Map();
+    // The canonical party each candidate stands for (partyId and partyName, from the records),
+    // by candidate id, so count rows group by party, not by each ballot's printed label.
+    /** @type {Map<string, ResultCandidate>} */
+    const candidateById = new Map();
+    (Array.isArray(result?.candidates) && result.candidates.length ? result.candidates : fallbackCandidates)
+      .forEach((candidate, index) => candidateById.set(String(candidate.id || candidate['candidateId'] || String(index + 1)), candidate));
     // The fallback carries the candidate's name because isMainStyleCandidateRow rejects a
     // row without one. Before it did, every fallback row was discarded and the party table
     // came up with only its summary lines -- which on the API path, where countGroup is
@@ -2224,53 +2300,52 @@ export class Test2ElectionManager {
     }));
     for (const row of rows) {
       if (!isMainStyleCandidateRow(row)) continue;
-      const party = normalizeParty(row.Party_Name) || NO_LABEL;
       const candidateId = String(row.Candidate_Id || '');
+      const candidate = candidateById.get(candidateId);
+      const label = normalizeParty(row.Party_Name) || NO_LABEL;
+      // Grouped by the canonical party when the records give one (owner, O3), shown by its
+      // name with the label as printed beside it where that differs; else by the label.
+      const display = candidate?.partyId ? candidatePartyDisplay(candidate) : null;
+      const party = display?.name || label;
+      const partyKey = normalizeName(candidate?.partyId ? candidatePartyKey(candidate) : label);
       const totalVotes = numberOrZero(row.Total_Votes);
       // parseInt reads its argument as a string.
       const countNumber = parseInt(/** @type {string} */ (row.Count_Number), 10) || 1;
-      if (!partyMap.has(party)) {
-        partyMap.set(party, {
+      if (!partyMap.has(partyKey)) {
+        partyMap.set(partyKey, {
+          key: partyKey,
           party,
-          colour: this.mainPanePartyColour(party, row.Party_Colour),
+          colour: this.mainPanePartyColour(label, row.Party_Colour),
           stood: 0,
           seats: 0,
           firstPrefs: 0,
-          pct: 0
+          pct: 0,
+          /** @type {string[]} */
+          labelsAsPrinted: []
         });
       }
-      if (!candidateMetaById.has(candidateId)) candidateMetaById.set(candidateId, { party, excluded: false });
+      const partyRow = partyMap.get(partyKey);
+      if (display?.asPrinted && !partyRow.labelsAsPrinted.includes(display.asPrinted)) partyRow.labelsAsPrinted.push(display.asPrinted);
+      if (!candidateMetaById.has(candidateId)) candidateMetaById.set(candidateId, { party: partyKey, excluded: false });
       if (countNumber === 1 && !seenCandidates.has(candidateId)) {
         seenCandidates.add(candidateId);
-        const totals = partyMap.get(party);
-        totals.firstPrefs += totalVotes;
-        totals.stood += 1;
-      }
-      if (!candidateFinalById.has(candidateId) || totalVotes > numberOrZero(candidateFinalById.get(candidateId)?.votes)) {
-        candidateFinalById.set(candidateId, { party, votes: totalVotes });
+        partyRow.firstPrefs += totalVotes;
+        partyRow.stood += 1;
       }
       /** @type {import('../src/election/results-model.mjs').SelectedPaneStatusKind} */
       const status = selectedPaneStatusKind(row.Status);
       if (status === 'excluded') candidateMetaById.get(candidateId).excluded = true;
       if (status === 'elected' && !electedCandidates.has(candidateId)) {
         electedCandidates.add(candidateId);
-        partyMap.get(party).seats += 1;
+        partyRow.seats += 1;
       }
     }
-    const seatCount = numberOrZero(countInfo['Number_Of_Seats'] ?? result?.seatsTotal ?? result?.seatsWon);
-    if (seatCount > 0 && electedCandidates.size < seatCount) {
-      [...candidateFinalById.entries()]
-        .filter(([candidateId]) => !electedCandidates.has(candidateId) && !candidateMetaById.get(candidateId)?.excluded)
-        .sort((a, b) => numberOrZero(b[1]?.votes) - numberOrZero(a[1]?.votes))
-        .slice(0, seatCount - electedCandidates.size)
-        .forEach(([candidateId, data]) => {
-          electedCandidates.add(candidateId);
-          if (partyMap.has(data.party)) partyMap.get(data.party).seats += 1;
-        });
-    }
+    // Seats whose winners the data does not name are stated, never handed to the best-placed
+    // candidates not marked elected (review A12: that invented winners).
+    const shortfall = seatShortfall(countInfo['Number_Of_Seats'] ?? result?.seatsTotal ?? result?.seatsWon, electedCandidates.size);
     const outputRows = [...partyMap.values()].map((row) => ({
       ...row,
-      pct: validPoll > 0 ? (row.firstPrefs / validPoll * 100) : 0
+      pct: validPoll > 0 ? (row.firstPrefs / validPoll * 100) : null
     }));
     const totalStood = outputRows.reduce((sum, row) => sum + numberOrZero(row.stood), 0);
     const totalElected = outputRows.reduce((sum, row) => sum + numberOrZero(row.seats), 0);
@@ -2283,11 +2358,12 @@ export class Test2ElectionManager {
       didNotVote,
       turnoutPct: electorate !== null && totalPoll !== null && electorate > 0 ? (totalPoll / electorate * 100) : null,
       // No electorate (null) is not above 0.
-      validPct: /** @type {number} */ (electorate) > 0 ? (validPoll / /** @type {number} */ (electorate) * 100) : 0,
+      validPct: shareOf(validPoll || null, electorate),
       spoiledPct: electorate !== null && spoiled !== null && electorate > 0 ? (spoiled / electorate * 100) : null,
       didNotVotePct: electorate !== null && didNotVote !== null && electorate > 0 ? (didNotVote / electorate * 100) : null,
       totalStood,
-      totalElected
+      totalElected,
+      seatShortfall: shortfall
     };
   }
 
@@ -2317,8 +2393,8 @@ export class Test2ElectionManager {
     return `<tr class="election-table-summary-row"><td class="election-rank-col">-</td><td></td><td><strong>${escapeHtml(label)}</strong></td>`
       + `<td class="election-num">${present(stoodValue) ? formatNumber(stoodValue) : '-'}</td>`
       + `<td class="election-num">${present(electedValue) ? formatNumber(electedValue) : '-'}</td>`
-      + `<td class="election-num election-cell-strong">${voteValue ? valueWithChange(formatNumber(voteValue), voteDelta) : '-'}</td>`
-      + `<td class="election-num election-cell-strong">${Number.isFinite(Number(pctValue)) ? valueWithChange(formatFixedPercent(pctValue), pctDelta, 'points') : '-'}</td></tr>`;
+      + `<td class="election-num election-cell-strong">${voteValue ? valueWithChange(formatNumber(voteValue), voteDelta) : NOT_RECORDED_CELL}</td>`
+      + `<td class="election-num election-cell-strong">${pctValue !== null && pctValue !== undefined && pctValue !== '' && Number.isFinite(Number(pctValue)) ? valueWithChange(formatFixedPercent(pctValue), pctDelta, 'points') : NOT_RECORDED_CELL}</td></tr>`;
   }
 
   // The party tables use a two-row header: group cells (Candidates / Seats / 1st
@@ -2512,6 +2588,15 @@ export class Test2ElectionManager {
     }
   }
 
+  /**
+   * Release the sort-and-filter controls of every table under root, before it is drawn over
+   * (setupSingleResultsTableControls listens for this; review E2).
+   * @param {Element | null | undefined} root
+   */
+  disposeTableControls(root) {
+    root?.querySelectorAll('table').forEach((table) => table.dispatchEvent(new CustomEvent('test2:dispose-table-controls')));
+  }
+
   /** @param {HTMLTableElement} table */
   setupSingleResultsTableControls(table) {
     if (!table || table.dataset['tableControlsReady'] === '1') return;
@@ -2530,6 +2615,14 @@ export class Test2ElectionManager {
       !row.classList.contains('election-table-summary-row') && !row.classList.contains('election-table-note-row')
     ));
     const fixedRows = originalRows.filter(({ row }) => !sortableRows.some((item) => item.row === row));
+    // Every listener this table's controls put on the document and window, released together
+    // when the table is drawn over (disposeTableControls) or found gone (review E2: two
+    // document listeners leaked per render and an open menu was left orphaned).
+    const controls = new AbortController();
+    const dispose = () => {
+      closeMenu();
+      controls.abort();
+    };
     /** @type {HTMLElement | null} */
     let activeMenu = null;
     /** @type {HTMLElement | null} */
@@ -2632,6 +2725,7 @@ export class Test2ElectionManager {
       if (activeMenuPositioner) {
         window.removeEventListener('resize', activeMenuPositioner);
         window.removeEventListener('scroll', activeMenuPositioner, true);
+        window.visualViewport?.removeEventListener('resize', activeMenuPositioner);
       }
       activeMenu = null;
       activeMenuBtn = null;
@@ -2639,78 +2733,42 @@ export class Test2ElectionManager {
     };
 
     /**
-     * @param {number} value
-     * @param {number} min
-     * @param {number} max
-     */
-    const clampToViewport = (value, min, max) => {
-      if (max < min) return min;
-      return Math.min(Math.max(value, min), max);
-    };
-
-    /**
+     * The menu under (or over) its header cell, inside the visible viewport: measured with its
+     * values listed, in viewport coordinates (position: fixed), and clamped (review E2). A
+     * header no longer on the page (the table was drawn again) closes the menu instead.
      * @param {HTMLElement | null} menu
      * @param {HTMLElement | null} anchorBtn
      */
     const positionElectionFilterMenu = (menu, anchorBtn) => {
       if (!menu || !anchorBtn) return;
+      if (!anchorBtn.isConnected) { closeMenu(); return; }
       const margin = 8;
-      const gap = 4;
-      const viewportWidth = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
-      const viewportHeight = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+      const viewport = menuViewport(window, document.documentElement);
       const headerRect = document.querySelector('.app-header')?.getBoundingClientRect?.();
-      const topBoundary = Math.max(
-        margin,
-        // A finite bottom means there is a header.
-        Number.isFinite(headerRect?.bottom) ? Math.ceil(/** @type {DOMRect} */ (headerRect).bottom) + margin : margin
-      );
-      const viewportMaxWidth = Math.max(160, viewportWidth - (margin * 2));
-      const viewportMaxHeight = Math.max(96, viewportHeight - topBoundary - margin);
-      const targetWidth = Math.min(248, viewportMaxWidth);
-      const anchorRect = anchorBtn.getBoundingClientRect();
-
-      menu.style.width = `${targetWidth}px`;
+      // A finite bottom means there is a header.
+      const topBoundary = Number.isFinite(headerRect?.bottom) ? Math.ceil(/** @type {DOMRect} */ (headerRect).bottom) + margin : margin;
+      const viewportMaxWidth = Math.max(160, viewport.width - (margin * 2));
+      menu.style.width = `${Math.min(248, viewportMaxWidth)}px`;
       menu.style.maxWidth = `${viewportMaxWidth}px`;
-      menu.style.maxHeight = `${viewportMaxHeight}px`;
+      menu.style.maxHeight = '';
       menu.style.overflow = 'hidden';
-
       const valuesHost = /** @type {HTMLElement | null} */ (menu.querySelector('[data-role="values"]'));
       if (valuesHost) valuesHost.style.maxHeight = '';
-
-      const measuredRect = menu.getBoundingClientRect();
-      const belowSpace = Math.max(0, viewportHeight - anchorRect.bottom - margin - gap);
-      const aboveSpace = Math.max(0, anchorRect.top - topBoundary - gap);
-      const measuredHeight = Math.min(measuredRect.height || viewportMaxHeight, viewportMaxHeight);
-      const openAbove = measuredHeight > belowSpace && aboveSpace > belowSpace;
-      const preferredAvailable = openAbove ? aboveSpace : belowSpace;
-      const availableHeight = Math.max(96, Math.min(viewportMaxHeight, preferredAvailable || viewportMaxHeight));
-      menu.style.maxHeight = `${availableHeight}px`;
-
+      const measured = menu.getBoundingClientRect();
+      const place = placeColumnMenu(anchorBtn.getBoundingClientRect(), { width: measured.width, height: measured.height }, viewport, { margin, topBoundary });
+      menu.style.maxHeight = `${place.maxHeight}px`;
       if (valuesHost) {
         const children = [...menu.children];
         const nonValuesHeight = children
           .filter((child) => child !== valuesHost)
           .reduce((sum, child) => sum + child.getBoundingClientRect().height, 0);
         const gapHeight = Math.max(0, children.length - 1) * 6;
-        valuesHost.style.maxHeight = `${Math.max(48, availableHeight - nonValuesHeight - gapHeight - 2)}px`;
+        valuesHost.style.maxHeight = `${Math.max(48, place.maxHeight - nonValuesHeight - gapHeight - 2)}px`;
       }
-
-      const finalRect = menu.getBoundingClientRect();
-      const left = clampToViewport(
-        anchorRect.right - finalRect.width,
-        margin,
-        viewportWidth - finalRect.width - margin
-      );
-      const preferredTop = openAbove
-        ? anchorRect.top - finalRect.height - gap
-        : anchorRect.bottom + gap;
-      const top = clampToViewport(
-        preferredTop,
-        topBoundary,
-        viewportHeight - finalRect.height - margin
-      );
-      menu.style.left = `${left}px`;
-      menu.style.top = `${top}px`;
+      const final = menu.getBoundingClientRect();
+      const placed = placeColumnMenu(anchorBtn.getBoundingClientRect(), { width: final.width, height: final.height }, viewport, { margin, topBoundary });
+      menu.style.left = `${placed.left}px`;
+      menu.style.top = `${placed.top}px`;
     };
 
     /** @param {number} colIdx @param {string} kind */
@@ -2793,8 +2851,9 @@ export class Test2ElectionManager {
       renderValues();
       positionElectionFilterMenu(menu, anchorBtn);
       activeMenuPositioner = () => positionElectionFilterMenu(menu, anchorBtn);
-      window.addEventListener('resize', activeMenuPositioner);
-      window.addEventListener('scroll', activeMenuPositioner, true);
+      window.addEventListener('resize', activeMenuPositioner, { signal: controls.signal });
+      window.addEventListener('scroll', activeMenuPositioner, { capture: true, signal: controls.signal });
+      window.visualViewport?.addEventListener('resize', activeMenuPositioner, { signal: controls.signal });
 
       const search = /** @type {HTMLInputElement | null} */ (menu.querySelector('.election-filter-menu__search'));
       search?.addEventListener('input', () => {
@@ -2844,6 +2903,8 @@ export class Test2ElectionManager {
 
     /** @param {MouseEvent} event */
     const handleDocumentClick = (event) => {
+      // The table was drawn over (a new render): its controls go, open menu and all.
+      if (!table.isConnected) { dispose(); return; }
       if (!activeMenu) return;
       if (activeMenu.contains(/** @type {Node | null} */ (event.target))) return;
       if (activeMenuBtn && activeMenuBtn.contains(/** @type {Node | null} */ (event.target))) return;
@@ -2851,10 +2912,11 @@ export class Test2ElectionManager {
     };
     /** @param {KeyboardEvent} event */
     const handleDocumentKeydown = (event) => {
+      if (!table.isConnected) { dispose(); return; }
       if (event.key === 'Escape') closeMenu();
     };
-    document.addEventListener('click', handleDocumentClick);
-    document.addEventListener('keydown', handleDocumentKeydown);
+    document.addEventListener('click', handleDocumentClick, { signal: controls.signal });
+    document.addEventListener('keydown', handleDocumentKeydown, { signal: controls.signal });
 
     headers.forEach((header, idx) => {
       const label = header.innerHTML;
@@ -2878,11 +2940,7 @@ export class Test2ElectionManager {
       header.appendChild(wrap);
     });
 
-    table.addEventListener('test2:dispose-table-controls', () => {
-      closeMenu();
-      document.removeEventListener('click', handleDocumentClick);
-      document.removeEventListener('keydown', handleDocumentKeydown);
-    }, { once: true });
+    table.addEventListener('test2:dispose-table-controls', dispose, { once: true, signal: controls.signal });
 
     applyState();
   }
@@ -2906,8 +2964,8 @@ export class Test2ElectionManager {
       + `<td class="election-num">${present(candidateValue) ? formatNumber(candidateValue) : '-'}</td>`
       + `<td class="election-num">${present(seatValue) ? formatNumber(seatValue) : '-'}</td>`
       + `<td class="election-num election-cell-strong">${seatPct ? valueWithChange(seatPct, seatPctDelta, 'percent') : '-'}</td>`
-      + `<td class="election-num election-cell-strong">${voteValue ? valueWithChange(formatNumber(voteValue), voteDelta) : '-'}</td>`
-      + `<td class="election-num election-cell-strong">${Number.isFinite(Number(pctValue)) ? valueWithChange(formatFixedPercent(pctValue), pctDelta, 'percent') : '-'}</td></tr>`;
+      + `<td class="election-num election-cell-strong">${voteValue ? valueWithChange(formatNumber(voteValue), voteDelta) : NOT_RECORDED_CELL}</td>`
+      + `<td class="election-num election-cell-strong">${present(pctValue) && pctValue !== '' && Number.isFinite(Number(pctValue)) ? valueWithChange(formatFixedPercent(pctValue), pctDelta, 'percent') : NOT_RECORDED_CELL}</td></tr>`;
   }
 
   renderMapDisplayControls() {
@@ -3727,7 +3785,7 @@ export class Test2ElectionManager {
             <tr>
               ${isLocal ? `<th data-leaf-col-idx="3">District</th><th data-leaf-col-idx="4">DEA</th>` : ''}
               ${isWestminster ? '' : `<th data-leaf-col-idx="${isLocal ? 5 : 4}">Outcome</th>
-              <th class="election-num election-col-status-count" data-leaf-col-idx="${isLocal ? 6 : 5}">Count</th>`}
+              <th class="election-num election-col-status-count" data-leaf-col-idx="${isLocal ? 6 : 5}">${escapeHtml(COUNT_WORDS_TEXT[countWordOfElection(/** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {}))].word)}</th>`}
               ${this.renderMainParityLeafTh('No.', leafStart, 'First preference votes, with change')}
               ${this.renderMainParityLeafTh('%', leafStart + 1, 'First preference vote share, with change')}
               ${this.renderMainParityLeafTh('%', leafStart + 2, `${widePercentLabel}, with change`)}
@@ -3832,28 +3890,30 @@ export class Test2ElectionManager {
   }
 
   /**
+   * A contest's counts as the count table numbers them: the source's count numbers, the counts
+   * that moved votes (a count that moved none is not a stage of its own), and the stage a source
+   * count is shown as ("Elected, Stage 3/7"). The count table and the seat-dot hover card
+   * (seatHoverCard) both read it, so "elected at count N" follows the table.
    * @param {BundleResult} result
-   * @param {StvCandidate[]} candidates
+   * @param {StvCandidate[]} [candidates]
    */
-  renderCountTable(result, candidates) {
+  countStages(result, candidates = /** @type {StvCandidate[]} */ (result.candidates || [])) {
     const sourceCountNumbers = result.countNumbers?.length
       ? result.countNumbers
       // The count numbers the candidates' rows carry.
       : /** @type {number[]} */ ([...new Set(candidates.flatMap((candidate) => (candidate.counts || []).map((count) => count['count'])))]).sort((a, b) => a - b);
     const rawCountNumbers = sourceCountNumbers;
-    if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
     const stvResult = isStvResult(result);
-    const countEvents = stvResult
+    const countEvents = !rawCountNumbers.length ? [] : stvResult
       ? inferCountTransferOutEvents(result, candidates, rawCountNumbers)
       : inferCountEvents(candidates, rawCountNumbers);
-    const transferContext = stvResult
+    const transferContext = stvResult && rawCountNumbers.length
       ? buildStvTransferContext(result, candidates, rawCountNumbers)
       : {
         nonTransferable: new Map((result.nonTransferable || []).map((row) => [Number(row['count']), row])),
         transferDenominators: new Map()
       };
     const nonTransferable = transferContext.nonTransferable;
-    const transferDenominators = transferContext.transferDenominators;
     const visibleCounts = rawCountNumbers.filter((count) => {
       const n = Number(count);
       if (n <= 1) return false;
@@ -3865,13 +3925,50 @@ export class Test2ElectionManager {
       if (hasCandidateTransfer) return true;
       return Math.abs(Number(nonTransferable.get(n)?.transfers) || 0) > 0.0001;
     });
-    const totalCountCount = visibleCounts.length + 1;
     /** @param {unknown} rawCount */
     const displayCountForRaw = (rawCount) => {
       const raw = Number(rawCount) || 1;
       if (raw <= 1) return 1;
       return 1 + visibleCounts.filter((count) => Number(count) <= raw).length;
     };
+    return { rawCountNumbers, stvResult, countEvents, transferContext, visibleCounts, totalCountCount: visibleCounts.length + 1, displayCountForRaw };
+  }
+
+  /**
+   * @param {BundleResult} result
+   * @param {StvCandidate[]} candidates
+   */
+  renderCountTable(result, candidates) {
+    // The Seanad panels value each paper at 1,000: shown as votes unless the reader asks for the values.
+    const election = /** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {});
+    const paperValue = paperValueOfResult(election, /** @type {{ votingSystem?: unknown }} */ (result));
+    const valuesSwitch = paperValue > 1
+      ? `<label class="election-values-switch"><input type="checkbox" data-election-paper-values${this.paperValues.on ? ' checked' : ''}> ${escapeHtml(COUNT_WORDS_TEXT.showValues.replace('{n}', formatNumber(paperValue)))}</label>`
+      : '';
+    if (paperValue > 1 && !this.paperValues.on) ({ result, candidates } = countFiguresAsVotes(result, candidates, paperValue));
+    const ntNote = nonTransferableNote(election, /** @type {{ votingSystem?: unknown }} */ (result));
+    const { rawCountNumbers, stvResult, countEvents, transferContext, visibleCounts, totalCountCount, displayCountForRaw } = this.countStages(result, candidates);
+    if (!rawCountNumbers.length) return '<p class="election-no-data">No count-by-count data is available for this entry.</p>';
+    // The body's word for one round of the count ("Stage" in Northern Ireland, "Count" in Ireland),
+    // and each candidate's stages by the shared rules (owner, 28 Nov 2026; src/election/count-words.mjs).
+    const countWord = countWordOfElection(/** @type {{ bodySlug?: unknown, key?: unknown }} */ (this.activeBundle || this.activeEntry || {}));
+    const words = COUNT_WORDS_TEXT[countWord];
+    /** @param {unknown} count */
+    const stageColumn = (count) => words.column.replace('{count}', formatNumber(count));
+    const stagesOf = new Map(stvResult
+      ? contestStages(candidates, { quota: result.quota ?? result.countInfo?.['Quota'] ?? null, lastStage: Number(rawCountNumbers[rawCountNumbers.length - 1]) || null }).map((stage, i) => [candidates[i], stage])
+      : []);
+    // The order of election (owner, 28 Nov 2026): the records' where they carry one, else derived
+    // from the count where unambiguous (core electionOrder), and then said to be derived.
+    const derivedOrders = stvResult && !candidates.some((c) => c['electedOrder'])
+      ? electionOrder(candidates.map((c) => ({ elected: c['elected'], electedAt: stagesOf.get(c)?.electedAt ?? null, counts: (c.counts || []).map((k) => ({ count: Number(k['count']), total: finiteNumber(k['total']), transfers: finiteNumber(k['transfers']) })) })), { quota: result.quota ?? null })
+      : [];
+    /** @type {Map<unknown, { order: number | null, derived: boolean }>} */
+    const orderOf = new Map(candidates.map((c, i) => [c, c['electedOrder']
+      ? { order: Number(c['electedOrder']), derived: c['electedOrderBasis'] === 'derived' }
+      : { order: derivedOrders[i]?.order ?? null, derived: true }]));
+    const nonTransferable = transferContext.nonTransferable;
+    const transferDenominators = transferContext.transferDenominators;
     const orderedCandidates = [...candidates].sort((a, b) => {
       if (!result['syntheticCountGroup']) {
         const elected = Number(Boolean(b['elected'])) - Number(Boolean(a['elected']));
@@ -3884,18 +3981,12 @@ export class Test2ElectionManager {
         || String(a['name'] || '').localeCompare(String(b['name'] || ''), undefined, { numeric: true, sensitivity: 'base' });
     });
     const validPoll = numberOrZero(result.validPoll);
-    const totalPoll = numberOrZero(result.totalPoll);
-    const electorate = numberOrZero(result.electorate);
-    const spoiled = numberOrZero(result.spoiled);
-    const didNotVote = Math.max(0, electorate - totalPoll);
+    // Each total is null when no source gives it (review A10): a dash, never 0 or 100%.
+    const now = turnoutFigures({ electorate: result.electorate, totalPoll: result.totalPoll, validPoll: result.validPoll, spoiled: result.spoiled });
     // The previous contest for this area, as the party table finds it (it carries the poll,
     // spoiled and electorate figures); else the bundle's own, slimmer link to it.
     const previousContest = this.findPreviousSelectedResult(result) || result['previous'] || null;
     const prev = /** @type {ResultRow} */ (previousContest || {});
-    /** @param {number} value */
-    const pctOfTurnout = (value) => totalPoll > 0 ? value / totalPoll * 100 : 0;
-    /** @param {number} value */
-    const pctOfElectorate = (value) => electorate > 0 ? value / electorate * 100 : 0;
     // A previous figure exists only where the area was contested before: with no previous
     // contest (a series' first election) every change is "no previous result", not the value.
     /** @param {unknown} value */
@@ -3906,12 +3997,12 @@ export class Test2ElectionManager {
     const prevSpoiled = previousFigure(prev['spoiled']);
     const prevTotalPoll = previousFigure(prev['totalPoll']);
     const prevElectorate = previousFigure(prev['electorate']);
-    const prevDidNotVote = prevElectorate !== null && prevTotalPoll !== null ? Math.max(0, prevElectorate - prevTotalPoll) : null;
+    const before = turnoutFigures({ electorate: prevElectorate, totalPoll: prevTotalPoll, validPoll: prevValidPoll, spoiled: prevSpoiled });
     /**
      * @param {string} label
-     * @param {number} value
+     * @param {number | null} value
      * @param {number | null} previousValue
-     * @param {number} pctValue
+     * @param {number | null} pctValue
      * @param {number | null} previousPctValue
      */
     const appendSummaryRow = (label, value, previousValue, pctValue, previousPctValue) => `
@@ -3922,13 +4013,14 @@ export class Test2ElectionManager {
         <td>-</td>
         <td class="election-col-printed"></td>
         <td>-</td>
-        <td class="election-num">${valueWithChange(formatFixedPercent(pctValue), this.countDetailedView ? (previousPctValue === null ? null : pctValue - previousPctValue) : false, 'percent')}</td>
-        <td class="election-num election-cell-strong">${valueWithChange(formatNumber(value), previousValue === null ? null : value - previousValue)}</td>
+        <td class="election-num">${pctValue === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(pctValue), this.countDetailedView ? knownChange(pctValue, previousPctValue) : false, 'percent')}</td>
+        <td class="election-num election-cell-strong">${value === null ? NOT_RECORDED_CELL : valueWithChange(formatNumber(value), knownChange(value, previousValue))}</td>
         ${visibleCounts.map(() => this.countDetailedView ? '<td class="election-num">-</td><td class="election-num">-</td><td class="election-num">-</td><td class="election-num">-</td>' : '<td class="election-num">-</td>').join('')}
       </tr>
     `;
     return `
       ${this.printedLabelsToggle()}
+      ${valuesSwitch}
       <div class="election-count-wrapper election-count-wrapper--pane-sticky" tabindex="0" role="region" aria-label="Count by count">
         <table class="election-count-table election-results-table--fixed${this.isLocalGovernmentElection() ? ' election-results-table--local' : ' election-results-table--nonlocal'}">
           <thead>
@@ -3945,8 +4037,8 @@ export class Test2ElectionManager {
                 const event = countEvents.find((item) => Number(item.count) === Number(count));
                 const base = this.countDetailedView ? 7 + (index * 4) : 7 + index;
                 return `
-                  <th class="election-num election-count-col" data-leaf-col-idx="${base}">${this.renderTwoLineHeader(this.countDetailedView ? `Stage ${formatNumber(count)}` : 'Stage', this.countDetailedView && event ? event.label : formatNumber(displayCountForRaw(count)))}</th>
-                  ${this.countDetailedView ? `<th class="election-num election-count-col" data-leaf-col-idx="${base + 1}">${this.renderTwoLineHeader(`Stage ${formatNumber(count)}`, '%')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 2}">${this.renderTwoLineHeader(`Stage ${formatNumber(count)}`, '+/- %')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 3}">${this.renderTwoLineHeader(`Stage ${formatNumber(count)}`, '+/-')}</th>` : ''}
+                  <th class="election-num election-count-col" data-leaf-col-idx="${base}">${this.renderTwoLineHeader(this.countDetailedView ? stageColumn(count) : words.word, this.countDetailedView && event ? event.label : formatNumber(displayCountForRaw(count)))}</th>
+                  ${this.countDetailedView ? `<th class="election-num election-count-col" data-leaf-col-idx="${base + 1}">${this.renderTwoLineHeader(stageColumn(count), '%')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 2}">${this.renderTwoLineHeader(stageColumn(count), '+/- %')}</th><th class="election-num election-count-col" data-leaf-col-idx="${base + 3}">${this.renderTwoLineHeader(stageColumn(count), '+/-')}</th>` : ''}
                 `;
               }).join('')}
             </tr>
@@ -3960,13 +4052,18 @@ export class Test2ElectionManager {
               const firstPrefs = result['syntheticCountGroup']
                 ? numberOrZero(syntheticFirstCount?.['firstPrefs'] ?? syntheticFirstCount?.['total'])
                 : numberOrZero(candidate['firstPrefs'] ?? candidate['votes']);
-              const firstPrefPct = validPoll > 0 ? firstPrefs / validPoll * 100 : 0;
+              const firstPrefPct = validPoll > 0 ? firstPrefs / validPoll * 100 : null;
               const terminalCount = candidate.electedAt || candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1];
-              const statusCount = candidate['elected']
-                ? `Elected<br>Stage ${displayCountForRaw(candidate.electedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
+              const stage = stagesOf.get(candidate);
+              const place = orderOf.get(candidate);
+              const placeHtml = place?.order ? `<br><span class="election-elected-order"${place.derived ? ` title="${escapeHtml(COUNT_WORDS_TEXT.orderDerived)}"` : ''}>${escapeHtml(electedOrderText(place.order))}</span>` : '';
+              const statusCount = stage
+                ? `${escapeHtml(statusText(stage, Boolean(candidate['elected']), { word: countWord, total: totalCountCount, display: displayCountForRaw }))}${placeHtml}`
+                : candidate['elected']
+                ? `Elected<br>${escapeHtml(words.word)} ${displayCountForRaw(candidate.electedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
                 : candidate['excluded']
-                ? `Excluded<br>Stage ${displayCountForRaw(candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
-                : `Not Elected<br>Stage ${displayCountForRaw(terminalCount)}/${totalCountCount}`;
+                ? `Excluded<br>${escapeHtml(words.word)} ${displayCountForRaw(candidate.excludedAt || candidate['finalCount'] || rawCountNumbers[rawCountNumbers.length - 1])}/${totalCountCount}`
+                : `Not Elected<br>${escapeHtml(words.word)} ${displayCountForRaw(terminalCount)}/${totalCountCount}`;
               return `
                 <tr class="election-count-row${candidate['elected'] ? ' election-count-row--elected' : ''}">
                   <td class="election-rank-col">${escapeHtml(rankLabel(index))}</td>
@@ -3975,7 +4072,7 @@ export class Test2ElectionManager {
                   <td class="election-col-party">${this.renderElectionEntityButton('party', candidate['party'], this.partyLabel(candidate['party'] || ''), 'election-cell-wrap election-cell-wrap--count-party')}${this.ballotDescriptionHtml(candidate)}</td>
                   ${this.printedLabelCell(candidate)}
                   <td class="election-col-status"><span class="election-cell-wrap election-cell-wrap--count-status">${statusCount}</span></td>
-                  <td class="election-num">${valueWithChange(formatFixedPercent(firstPrefPct), this.countDetailedView ? (result['syntheticCountGroup'] ? null : candidateDelta.deltas?.firstPrefPct ?? null) : false, 'percent')}</td>
+                  <td class="election-num">${firstPrefPct === null ? NOT_RECORDED_CELL : valueWithChange(formatFixedPercent(firstPrefPct), this.countDetailedView ? (result['syntheticCountGroup'] ? null : candidateDelta.deltas?.firstPrefPct ?? null) : false, 'percent')}</td>
                   <td class="election-num">${valueWithChange(formatNumber(firstPrefs), result['syntheticCountGroup'] ? null : candidateDelta.deltas?.firstPrefs ?? null)}</td>
                   ${visibleCounts.map((count) => {
                     const row = counts.get(Number(count));
@@ -3994,10 +4091,10 @@ export class Test2ElectionManager {
                     }
                     const value = displayRow['total'] ?? displayRow['firstPrefs'];
                     const transfer = Number(displayRow['transfers']);
-                    const votePct = validPoll > 0 ? Number(value) / validPoll * 100 : 0;
+                    const votePct = validPoll > 0 ? Number(value) / validPoll * 100 : null;
                     const transferDenominator = transferDenominators.get(Number(count));
                     if (!this.countDetailedView) return `<td class="election-num election-count-col">${formatNumber(value)}</td>`;
-                    return `<td class="election-num election-count-col">${formatNumber(value)}</td><td class="election-num election-count-col">${formatFixedPercent(votePct)}</td><td class="election-num election-count-col">${formatTransferShare(transfer, transferDenominator)}</td><td class="election-num election-count-col">${transfer ? formatMainDelta(transfer) : '-'}</td>`;
+                    return `<td class="election-num election-count-col">${formatNumber(value)}</td><td class="election-num election-count-col">${votePct === null ? NOT_RECORDED_CELL : formatFixedPercent(votePct)}</td><td class="election-num election-count-col">${formatTransferShare(transfer, transferDenominator)}</td><td class="election-num election-count-col">${transfer ? formatMainDelta(transfer) : '-'}</td>`;
                   }).join('')}
                 </tr>
               `;
@@ -4006,7 +4103,7 @@ export class Test2ElectionManager {
               <tr class="election-table-summary-row">
                 <td class="election-rank-col">-</td>
                 <td></td>
-                <td><strong>Non-<br>transferable</strong></td>
+                <td><strong>${ntNote ? `<span class="election-nt-tip" tabindex="0" data-tip="${escapeHtml(ntNote)}" aria-label="${escapeHtml(`Non-transferable: ${ntNote}`)}">Non-<br>transferable</span>` : 'Non-<br>transferable'}</strong></td>
                 <td>-</td>
                 <td class="election-col-printed"></td>
                 <td>-</td>
@@ -4022,11 +4119,11 @@ export class Test2ElectionManager {
                 }).join('')}
               </tr>
             ` : ''}
-            ${appendSummaryRow('Valid', validPoll, prevValidPoll, pctOfTurnout(validPoll), prevValidPoll === null ? null : pctOfTurnout(prevValidPoll))}
-            ${appendSummaryRow('Spoiled', spoiled, prevSpoiled, pctOfTurnout(spoiled), prevSpoiled === null ? null : pctOfTurnout(prevSpoiled))}
-            ${appendSummaryRow('Turnout', totalPoll, prevTotalPoll, pctOfElectorate(totalPoll), prevTotalPoll === null ? null : pctOfElectorate(prevTotalPoll))}
-            ${appendSummaryRow('No vote', didNotVote, prevDidNotVote, pctOfElectorate(didNotVote), prevDidNotVote === null ? null : pctOfElectorate(prevDidNotVote))}
-            ${appendSummaryRow('Electorate', electorate, prevElectorate, 100, prevElectorate === null ? null : 100)}
+            ${appendSummaryRow('Valid', now.validPoll, before.validPoll, shareOf(now.validPoll, now.totalPoll), shareOf(before.validPoll, before.totalPoll))}
+            ${appendSummaryRow('Spoiled', now.spoiled, before.spoiled, shareOf(now.spoiled, now.totalPoll), shareOf(before.spoiled, before.totalPoll))}
+            ${appendSummaryRow('Turnout', now.totalPoll, before.totalPoll, now.turnoutPct, before.turnoutPct)}
+            ${appendSummaryRow('No vote', now.didNotVote, before.didNotVote, now.didNotVotePct, before.didNotVotePct)}
+            ${appendSummaryRow('Electorate', now.electorate, before.electorate, now.electoratePct, before.electoratePct)}
           </tbody>
         </table>
       </div>
@@ -4142,78 +4239,183 @@ export class Test2ElectionManager {
   }
 
   /**
-   * Scale the transfer animation, as one block, to the width of the pane.
+   * Fit the transfers animation to its pane, in width AND height (map UI review 28 Nov 2026, item 4;
+   * the decision is animation-fit.mjs planAnimationFit, tested).
    *
-   * stages2.js fits its vote bars into the maxWidth it is given, then adds a fixed
-   * allowance for the status text ("Made Quota", transfer amounts), 40px of right padding,
-   * and draws every label at a fixed 24.98px. The stage therefore always came out wider
-   * than the pane, and the quota figure and the status column were cut off at the right
-   * edge. It records the size it used as `boundingBox` "so the controller can scale the
-   * animation to fit within the results pane", and nothing did.
+   * stages2.js draws fixed-size rows. It was scaled, as one block, to the pane's width only, never
+   * below 0.45 and never to its height, so a phone cut the right-hand columns off, a laptop's pane
+   * showed five candidates of thirteen, and the names came out 11px and the figures 9px. Now a fit
+   * of 0.6 or more is still a transform of the whole container (from the top-left, its unscaled space
+   * taken back with negative margins), which costs nothing and does not restart the count. Below
+   * that the engine lays the animation out again at the size it has, its rows, columns and fonts
+   * scaled (--ev-k), compact on a phone, never below the readable minimum, and what is still taller
+   * than the pane scrolls with it. The container no longer clips.
    *
-   * The whole container is scaled, not the stage alone. Scaling only the stage left the
-   * "Stages 1 2 3" row above it at full size, towering over rows drawn at half that, and
-   * would have done the same to the count and transfer tables stages2.js writes beneath
-   * it. The container is given its natural width, scaled from the top-left, and the
-   * layout space the unscaled box still occupies is taken back with negative margins so
-   * nothing below it is pushed down or sideways.
-   *
-   * Scaled down only, never up. Below MIN_SCALE the text stops being readable, so it stops
-   * shrinking there and the pane scrolls sideways instead. Refitted whenever the pane is
-   * resized, without restarting the animation.
+   * Refitted when the pane changes size (debounced): a transform again, or a new layout that picks
+   * the count up at the stage it had reached.
    */
   fitAnimationToPane() {
-    const MIN_SCALE = 0.45;
     const container = document.getElementById('electionAnimationContainer');
     const stage = document.getElementById('animation');
     const content = document.getElementById('electionPaneContent');
     if (!container || !stage || !content) return;
-    const topRow = container.querySelector('.ev-animation-top-row');
-    const apply = () => {
-      // Measure at natural size: undo any previous fit first.
-      container.style.transform = '';
-      container.style.transformOrigin = '';
-      container.style.width = '';
-      container.style.marginRight = '';
-      container.style.marginBottom = '';
-      stage.style.transform = '';
-      stage.style.marginRight = '';
-      stage.style.marginBottom = '';
-      const box = /** @type {{ width?: unknown } | null | undefined} */ (window.$?.(stage)?.data?.('boundingBox'));
-      const cs = getComputedStyle(container);
-      const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
-      const borderX = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
-      const stageWidth = Math.max((Number(box?.width) || 0) + 40, stage.offsetWidth || 0, stage.scrollWidth || 0);
-      const naturalWidth = Math.ceil(Math.max(stageWidth, topRow?.scrollWidth || 0) + padX + borderX);
-      if (!naturalWidth) return;
-      const contentRect = content.getBoundingClientRect();
-      const paddingRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
-      const available = Math.max(0, contentRect.right - paddingRight - container.getBoundingClientRect().left - 4);
-      const fitted = Math.min(1, available / naturalWidth);
-      if (fitted >= 1) return;
-      const scale = Math.max(MIN_SCALE, fitted);
-      container.style.width = `${naturalWidth}px`;
-      container.style.maxWidth = 'none';
-      const naturalHeight = container.offsetHeight;
-      container.style.transformOrigin = '0 0';
-      container.style.transform = `scale(${scale})`;
-      container.style.marginRight = `${-naturalWidth * (1 - scale)}px`;
-      container.style.marginBottom = `${-naturalHeight * (1 - scale)}px`;
-    };
-    apply();
+    // A layout is drawn, measured and drawn again at most a few times: each step is closer.
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const plan = planAnimationFit({ available: this.animationRoom(), natural: this.animationNaturalSize(), current: this.animationLayout });
+      if (plan.mode === 'css') {
+        this.scaleAnimation(plan.scale);
+        break;
+      }
+      if (plan.mode !== 'layout' || !this.layoutAnimation(plan.layout)) break;
+    }
     this.animationResizeObserver?.disconnect();
     if (typeof ResizeObserver === 'function') {
-      let frame = 0;
+      let timer = 0;
+      let last = `${content.clientWidth}x${content.clientHeight}`;
       this.animationResizeObserver = new ResizeObserver(() => {
-        cancelAnimationFrame(frame);
-        frame = requestAnimationFrame(apply);
+        const size = `${content.clientWidth}x${content.clientHeight}`;
+        if (size === last) return;
+        last = size;
+        // A drag of the splitter or a turn of the phone: once it settles.
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          if (!document.getElementById('animation')) return;
+          this.fitAnimationToPane();
+        }, 180);
       });
       this.animationResizeObserver.observe(content);
     }
   }
 
+  /** The room the animation has: the pane's content width, and its height below the animation's top. */
+  animationRoom() {
+    const container = document.getElementById('electionAnimationContainer');
+    const content = document.getElementById('electionPaneContent');
+    if (!container || !content || !content.clientWidth) return { width: 0, height: 0 };
+    const contentRect = content.getBoundingClientRect();
+    const style = getComputedStyle(content);
+    const box = container.getBoundingClientRect();
+    const cs = getComputedStyle(container);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const width = Math.floor(contentRect.right - (parseFloat(style.paddingRight) || 0) - box.left - chrome - 4);
+    const top = box.top - contentRect.top + content.scrollTop;
+    const height = Math.floor(content.clientHeight - top - (parseFloat(style.paddingBottom) || 0) - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - 4);
+    return { width: Math.max(0, width), height: Math.max(0, height) };
+  }
+
+  /** The animation's size as drawn, before any transform: the stage row and the bars, not the tables under them. */
+  animationNaturalSize() {
+    const container = document.getElementById('electionAnimationContainer');
+    const stage = document.getElementById('animation');
+    if (!container || !stage) return { width: 0, height: 0 };
+    this.scaleAnimation(1);
+    const topRow = /** @type {HTMLElement | null} */ (container.querySelector('.ev-animation-top-row'));
+    const box = /** @type {{ width?: unknown } | null | undefined} */ (window.$?.(stage)?.data?.('boundingBox'));
+    // The stage row counts only when it runs past its own box (a row of stage numbers too long to wrap).
+    const topRowWidth = topRow && topRow.scrollWidth > topRow.clientWidth + 1 ? topRow.scrollWidth : 0;
+    let right = Math.max(Number(box?.width) || 0, stage.offsetWidth || 0, topRowWidth);
+    // Text runs past its bar (overflow visible): the drawn right-hand edge of every row, the names,
+    // the bars with their figures and the quota's label (placed by a transform, so by its box).
+    // Transfer slices in flight are left out: they last a moment.
+    const left = stage.getBoundingClientRect().left;
+    for (const child of /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(':scope > .candidateLabel, :scope > .pctLabel, :scope > [id^="candidate"], :scope > .static-text-label, :scope > .static-info-bar, :scope > #quota-header-label'))) {
+      const textRight = child.getBoundingClientRect().left - left + Math.max(child.scrollWidth, child.offsetWidth);
+      right = Math.max(right, textRight);
+    }
+    const top = topRow ? topRow.offsetTop : stage.offsetTop;
+    const height = stage.offsetTop + stage.offsetHeight - top;
+    return { width: Math.ceil(right), height: Math.ceil(height) };
+  }
+
+  /**
+   * A transform of the drawn animation (1: none).
+   * @param {number} scale
+   */
+  scaleAnimation(scale) {
+    const container = document.getElementById('electionAnimationContainer');
+    if (!container) return;
+    container.style.transform = '';
+    container.style.transformOrigin = '';
+    container.style.width = '';
+    container.style.maxWidth = '';
+    container.style.marginRight = '';
+    container.style.marginBottom = '';
+    if (!(scale < 0.999)) return;
+    const naturalWidth = this.animationNaturalWidthWithChrome(container);
+    container.style.width = `${naturalWidth}px`;
+    container.style.maxWidth = 'none';
+    const naturalHeight = container.offsetHeight;
+    container.style.transformOrigin = '0 0';
+    container.style.transform = `scale(${scale})`;
+    container.style.marginRight = `${-naturalWidth * (1 - scale)}px`;
+    container.style.marginBottom = `${-naturalHeight * (1 - scale)}px`;
+  }
+
+  /** @param {HTMLElement} container the natural width with the container's own padding and border */
+  animationNaturalWidthWithChrome(container) {
+    const cs = getComputedStyle(container);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const stage = document.getElementById('animation');
+    const topRow = /** @type {HTMLElement | null} */ (container.querySelector('.ev-animation-top-row'));
+    const natural = this.animationNaturalSize();
+    return Math.ceil(Math.max(natural.width, stage?.offsetWidth || 0, topRow?.scrollWidth || 0) + chrome);
+  }
+
+  /**
+   * Draw the animation again at a layout (animation-fit.mjs), at the stage the count had reached.
+   * @param {import('../src/election/animation-fit.mjs').AnimationLayout} layout
+   * @returns {boolean} whether it was drawn
+   */
+  layoutAnimation(layout) {
+    const result = this.animationResult;
+    const container = document.getElementById('electionAnimationContainer');
+    if (!result?.animationPayload || !container || typeof window.animateStages !== 'function' || typeof window.$?.preloadElectionData !== 'function') return false;
+    const marked = [...document.querySelectorAll('#stageNumbers .stageNumber.active, #stageNumbers .stageNumber.completed')];
+    const stageReached = Math.max(1, ...marked.map((el) => Number(el.id.replace('stageNumber-', '')) || 1));
+    this.scaleAnimation(1);
+    this.resetAnimationStage();
+    const width = this.animationRoom().width;
+    this.animationLayout = { ...layout, width };
+    container.style.setProperty('--ev-k', String(layout.scale));
+    container.classList.toggle('ev-fit', layout.fitted);
+    container.classList.toggle('ev-compact', layout.compact);
+    try {
+      window.$.preloadElectionData(result.animationPayload);
+      window.animateStages({
+        date: this.activeBundle?.date,
+        electedBody: this.activeBundle?.body,
+        constituency: result.constituency,
+        maxWidth: width,
+        scale: layout.scale,
+        fit: layout.fitted,
+        compact: layout.compact
+      });
+    } catch (error) {
+      console.error('[test2 elections] Animation layout failed', error);
+      return false;
+    } finally {
+      window.$?.clearPreloadedData?.();
+    }
+    if (stageReached > 1) /** @type {HTMLElement | null} */ (document.getElementById(`stageNumber-${stageReached}`))?.click();
+    return true;
+  }
+
+  /**
+   * Clear the size the engine wrote on its stage last time: it measures its own scroll width to
+   * size the stage, so an old width would be measured as the new one.
+   */
+  resetAnimationStage() {
+    const stage = document.getElementById('animation');
+    if (!stage) return;
+    stage.style.width = '';
+    stage.style.height = '';
+    stage.style.paddingRight = '';
+  }
+
   /** @param {BundleResult} result */
   async runAnimation(result) {
+    // The SVG transfers view, behind its switch (?transfers=svg; renderer/config.js).
+    if (transfersEngine() === 'svg') return withMethods(this).runSvgTransfers(result);
     const container = document.getElementById('electionAnimationContainer');
     const status = document.getElementById('test2ElectionAnimationStatus');
     if (!container) return;
@@ -4236,21 +4438,29 @@ export class Test2ElectionManager {
     }
     container.style.display = 'block';
     if (status) status.textContent = '';
+    this.animationResult = result;
+    // The engine's own layout first, at the pane's width (no floor: a phone is narrower than 320px
+    // of room); fitAnimationToPane then transforms it or lays it out again.
+    this.animationLayout = { scale: 1, compact: false, fitted: false };
+    this.resetAnimationStage();
+    container.style.removeProperty('--ev-k');
+    container.classList.remove('ev-fit', 'ev-compact');
     try {
       window.$.preloadElectionData(result.animationPayload);
       window.animateStages({
         date: this.activeBundle?.date,
         electedBody: this.activeBundle?.body,
         constituency: result.constituency,
-        maxWidth: Math.max(320, (document.getElementById('electionPaneContent')?.clientWidth || 0) - 16)
+        maxWidth: Math.max(160, this.animationRoom().width)
       });
-      this.fitAnimationToPane();
     } catch (error) {
       console.error('[test2 elections] Animation failed', error);
       if (status) status.textContent = `Animation failed: ${/** @type {Error} */ (error).message}`;
+      return;
     } finally {
       window.$?.clearPreloadedData?.();
     }
+    this.fitAnimationToPane();
   }
 
   /**
@@ -4280,13 +4490,15 @@ export class Test2ElectionManager {
     // Names and ids are strings.
     title.textContent = /** @type {string} */ (entity.name || entity.id || 'Election entity');
     back?.classList.remove('hidden');
+    this.disposeTableControls(content);
     content.innerHTML = this.mainPaneContract.renderEntityPanel(kind, entity);
-    back?.addEventListener('click', () => {
+    // Replaces renderPanel's handler rather than adding a second (review E4).
+    if (back) back.onclick = () => {
       const returnView = this.activeEntityReturnView || 'party';
       this.setEntityPage(null);
       this.renderPanel(null, returnView);
       this.app.updateURLState();
-    });
+    };
     /** @type {NodeListOf<HTMLElement>} */ (content.querySelectorAll('[data-election-result-key]')).forEach((button) => {
       button.addEventListener('click', () => {
         const result = this.findResultByKey(button.dataset['electionResultKey']);
@@ -4481,6 +4693,59 @@ export class Test2ElectionManager {
     return model;
   }
 
+  /**
+   * The party strip above the timeline (party-strip-view.mjs): seats won by party, largest first,
+   * as the results pane's party table counts them, in the map's colours. An election whose results
+   * count no seats (a presidential election's areas) keeps what its legend counted. A grouped entry
+   * has a group a member, a council election in the NI council view its own seats.
+   * @param {string | null} [electionMapId] the map an SVG of this view can be downloaded of
+   * @returns {import('../src/views/party-strip-view.mjs').PartyStripModel | null}
+   */
+  partyStripModel(electionMapId = null) {
+    const legend = this.legendModel();
+    if (!legend) return null;
+    /** @type {import('../src/views/party-strip-view.mjs').PartyStripGroup[]} */
+    let groups;
+    if (this.niLocal?.active) {
+      const group = partyStripGroup({ seatRows: this.niLocal.partySummary().rows, legend, describe: (party) => this.partyStripDescribe(party, this.niLocal?.partyColour(party)) });
+      groups = group ? [group] : [];
+    } else if (this.activeGroup) {
+      groups = withMethods(this).groupPartyStripGroups();
+    } else {
+      const group = this.singlePartyStripGroup(legend);
+      groups = group ? [group] : [];
+    }
+    if (!groups.length) return null;
+    return { groups, seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
+  }
+
+  /**
+   * The open election's chips (a grouped entry's member's too).
+   * @param {import('../src/views/legend-view.mjs').LegendModel | null} [legend]
+   * @param {string | null} [label]
+   */
+  singlePartyStripGroup(legend = this.singleLegendModel(), label = null) {
+    if (!this.activeEntry || !this.activeBundle) return null;
+    // An election coloured by candidate (a presidential election's areas) has no seats to count.
+    const seatRows = this.isAreaResultsGeographyMode() ? [] : buildPartySummary(this.currentResults());
+    // A party's chip takes the colour its areas are drawn in, where the legend counted it.
+    const drawn = new Map((legend?.items || []).map((item) => [normalizeName(item.party || ''), item.colour]));
+    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party, drawn.get(normalizeName(party))) });
+  }
+
+  /**
+   * A party's short label, full name and map colour, for its chip.
+   * @param {string} party
+   * @param {string} [colour]
+   */
+  partyStripDescribe(party, colour) {
+    return {
+      abbreviation: party === NO_LABEL ? NO_LABEL : (partyAbbreviation(party) || party),
+      name: party === NO_LABEL ? NO_LABEL : (partyFullName(party) || party),
+      colour: colour || this.mainPanePartyColour(party)
+    };
+  }
+
   renderLegend() {
     this.app.updateMapLegend?.();
     if (this.niLocal?.active) return;
@@ -4518,7 +4783,7 @@ export class Test2ElectionManager {
   ensurePanel() {
     const pane = document.getElementById('electionResultsPane');
     if (!pane) return null;
-    if (!pane.querySelector('#electionPaneTitle') || !pane.querySelector('#electionPaneContent') || !pane.querySelector('#electionPaneHeaderRight') || !pane.querySelector('#electionPaneCollapse') || !pane.querySelector('#electionPanePeek')) {
+    if (!pane.querySelector('#electionPaneTitle') || !pane.querySelector('#electionPaneContent') || !pane.querySelector('#electionPaneHeaderRight') || !pane.querySelector('#electionPaneCollapse') || !pane.querySelector('#electionPaneMaximise') || !pane.querySelector('#electionPanePeek')) {
       pane.innerHTML = `
         <div class="test2-election-pane-resizer" data-election-pane-resize role="separator" aria-label="Resize election results pane" aria-orientation="horizontal" tabindex="0" title="Drag to resize election results"></div>
         <div class="election-pane__header">
@@ -4526,39 +4791,71 @@ export class Test2ElectionManager {
           <h3 id="electionPaneTitle" class="election-pane__title">Election results</h3>
           <div class="election-pane__header-right" id="electionPaneHeaderRight"></div>
           <div id="electionPanePeek" class="election-pane__peek" title="Show the election results"></div>
+          <button type="button" id="electionPaneMaximise" class="election-pane__collapse election-pane__maximise" aria-controls="electionPaneContent" aria-pressed="false"><svg class="election-pane__icon-grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg><svg class="election-pane__icon-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg></button>
           <button type="button" id="electionPaneCollapse" class="election-pane__collapse" aria-controls="electionPaneContent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
         <div id="electionPaneContent" class="election-pane__content"></div>
       `;
-      // The markup above holds both.
-      /** @type {Element} */ (pane.querySelector('#electionPaneCollapse')).addEventListener('click', () => this.setPaneCollapsed(!document.body.classList.contains('test2-election-collapsed')));
+      // The markup above holds them.
+      /** @type {Element} */ (pane.querySelector('#electionPaneCollapse')).addEventListener('click', () => this.setPaneSize(paneSizeAfter(this.paneSize(), 'minimise')));
+      /** @type {Element} */ (pane.querySelector('#electionPaneMaximise')).addEventListener('click', () => this.setPaneSize(paneSizeAfter(this.paneSize(), 'maximise')));
       // Not a button, so a drag that starts on it still moves the pane (setupElectionPaneResize).
       /** @type {Element} */ (pane.querySelector('#electionPanePeek')).addEventListener('click', () => {
-        if (document.body.classList.contains('test2-election-collapsed')) this.setPaneCollapsed(false);
+        if (this.paneSize() === 'minimised') this.setPaneSize('normal');
       });
-      this.setPaneCollapsed(this.readPaneCollapsed(), { refit: false });
+      this.setPaneSize(this.readPaneSize(), { refit: false, persist: false });
     }
     return pane;
   }
 
-  /** Fold the results down to their header so the election map takes the column, or open them
-   * again. Remembered for the next election and the next visit.
-   * @param {boolean} collapsed
-   * @param {{ refit?: boolean }} [options]
+  /**
+   * The results pane's size (panel-model.mjs PANE_SIZE): its own height, folded to its header bar,
+   * or the whole map column. @returns {import('../src/election/panel-model.mjs').PaneSize}
    */
-  setPaneCollapsed(collapsed, { refit = true } = {}) {
-    document.body.classList.toggle('test2-election-collapsed', Boolean(collapsed));
-    if (collapsed) this.renderPanePeek();
-    const button = document.getElementById('electionPaneCollapse');
-    if (button) {
-      const label = collapsed ? 'Show the election results' : 'Hide the election results to see more of the map';
-      button.setAttribute('aria-expanded', String(!collapsed));
-      button.setAttribute('aria-label', label);
-      button.title = label;
+  paneSize() {
+    return this.paneSizeState || 'normal';
+  }
+
+  /**
+   * Fold the results down to their header so the election map takes the column, give them the
+   * whole column (the map hidden, the timeline kept), or put them back at their own height.
+   * Remembered for the rest of the browser tab's session (sessionStorage).
+   * @param {import('../src/election/panel-model.mjs').PaneSize} size
+   * @param {{ refit?: boolean, persist?: boolean }} [options]
+   */
+  setPaneSize(size, { refit = true, persist = true } = {}) {
+    const next = PANE_SIZE.check(size);
+    const previous = this.paneSize();
+    this.paneSizeState = next;
+    document.body.classList.toggle('test2-election-collapsed', next === 'minimised');
+    document.body.classList.toggle('test2-election-maximised', next === 'maximised');
+    if (next === 'minimised') this.renderPanePeek();
+    const collapse = document.getElementById('electionPaneCollapse');
+    if (collapse) {
+      const label = next === 'minimised' ? 'Show the election results' : 'Hide the election results to see more of the map';
+      collapse.setAttribute('aria-expanded', String(next !== 'minimised'));
+      collapse.setAttribute('aria-label', label);
+      collapse.title = label;
     }
-    try { localStorage.setItem('civgraph:test2:electionPaneCollapsed', collapsed ? '1' : '0'); } catch { /* private mode */ }
-    if (refit && this.activeEntry?.sourceMapId) this.app.refitAfterElectionPane?.(this.electionFitLayerIds());
+    const maximise = document.getElementById('electionPaneMaximise');
+    if (maximise) {
+      const label = next === 'maximised' ? 'Restore the map and the results to their sizes' : 'Maximise the election results';
+      maximise.setAttribute('aria-pressed', String(next === 'maximised'));
+      maximise.setAttribute('aria-label', label);
+      maximise.title = label;
+    }
+    if (persist) {
+      try { sessionStorage.setItem(PANE_SIZE_STORAGE_KEY, next); } catch { /* private mode */ }
+    }
+    this.app.syncElectionPaneResizerAria?.();
+    // The map comes back from hiding at its own size, so it is measured again before any fit.
+    if (refit && next !== 'maximised' && previous !== next && this.activeEntry?.sourceMapId) this.app.refitAfterElectionPane?.(this.electionFitLayerIds());
     else requestAnimationFrame(() => this.app.mapController?.invalidateSize?.());
+  }
+
+  /** Fold the results to their header, or open them again (setPaneSize). @param {boolean} collapsed @param {{ refit?: boolean }} [options] */
+  setPaneCollapsed(collapsed, { refit = true } = {}) {
+    this.setPaneSize(collapsed ? 'minimised' : 'normal', { refit });
   }
 
   /** The folded bar's one line: seats by party, largest first. An election with no seats
@@ -4587,8 +4884,9 @@ export class Test2ElectionManager {
     peek.innerHTML = items.join('') || `<span>${escapeHtml(this.activeEntry?.displayTitle || 'Election results')}</span>`;
   }
 
-  readPaneCollapsed() {
-    try { return localStorage.getItem('civgraph:test2:electionPaneCollapsed') === '1'; } catch { return false; }
+  /** The size this session left the pane at (setPaneSize). @returns {import('../src/election/panel-model.mjs').PaneSize} */
+  readPaneSize() {
+    try { return storedPaneSize(sessionStorage.getItem(PANE_SIZE_STORAGE_KEY)); } catch { return 'normal'; }
   }
 
   /** @param {ElectionEntry} entry */
@@ -4618,10 +4916,173 @@ export class Test2ElectionManager {
     const pane = document.getElementById('electionResultsPane');
     pane?.classList.remove('election-results-pane--open');
     if (pane) pane.innerHTML = '';
-    document.body.classList.remove('test2-election-open', 'test2-election-collapsed');
+    document.body.classList.remove('test2-election-open', 'test2-election-collapsed', 'test2-election-maximised');
+    // The party strip keys the election, so it goes with it (legend.js updatePartyStrip).
+    this.app.updatePartyStrip?.(null);
+    this.hideHoverCard();
+  }
+
+  // ------------------------------------------------------------------ hover cards
+  // A pointer over a constituency, or over one seat dot, gets a summary card (views/election-hover-card.mjs;
+  // map UI review 28 Nov 2026, item 6). Touch screens have no hover: a tap opens the results, as before.
+
+  /** Whether this device hovers: a mouse or a trackpad, not a finger. */
+  canHoverCards() {
+    return typeof window.matchMedia !== 'function' || window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  }
+
+  /**
+   * Listen once for the feature under the pointer (the adapter's onFeatureHover) and for the pointer
+   * itself, which the area card follows. The map lives as long as the page, as does this manager.
+   */
+  bindHoverCards() {
+    if (this.hoverCardsBound) return;
+    const adapter = /** @type {{ onFeatureHover?: ((hover: { mapId: string, feature: ElectionFeature | null } | null) => void) | null }} */ (/** @type {unknown} */ (this.mapController));
+    const map = this.mapController?.map;
+    if (!adapter || !map) return;
+    this.hoverCardsBound = true;
+    adapter.onFeatureHover = (hover) => this.onAreaHover(hover);
+    map.on('mousemove', (/** @type {{ point: { x: number, y: number } }} */ event) => {
+      this.hoverPoint = { x: event.point.x, y: event.point.y };
+      if (this.hoverCardKind === 'area') this.positionHoverCard(this.hoverPoint);
+    });
+    map.on('movestart', () => this.hideHoverCard());
+    map.getContainer().addEventListener('mouseleave', () => this.hideHoverCard());
+  }
+
+  /**
+   * The feature under the pointer changed: the card of its contest, or none.
+   * @param {{ mapId: string, feature: ElectionFeature | null } | null} hover
+   */
+  onAreaHover(hover) {
+    // A seat dot's card wins while the pointer is on the dot (the area under it is hovered too).
+    if (this.hoverCardKind === 'seat') return;
+    if (!hover?.feature || !this.activeBundle || this.niLocal?.active || !this.canHoverCards()) {
+      if (this.hoverCardKind === 'area') this.hideHoverCard();
+      return;
+    }
+    const feature = /** @type {ElectionFeature} */ ({ ...hover.feature, mapId: hover.mapId });
+    const find = () => this.findResultForFeature(this.resultsByLayer.get(hover.mapId)
+      || this.resultsByLayer.get(this.activeBundle?.layerId || '')
+      || this.resultsByLayer.get(this.activeBundle?.sourceMapId || ''), feature);
+    // A grouped entry: the area is its own member's, read without switching the pane to it.
+    const member = this.activeGroup ? withMethods(this).groupMemberForFeature(feature) : null;
+    const result = member ? withMethods(this).withGroupMember(member, find) : find();
+    if (!result) {
+      if (this.hoverCardKind === 'area') this.hideHoverCard();
+      return;
+    }
+    this.showAreaHoverCard(result, { point: this.hoverPoint || null });
+  }
+
+  /** A party as a card shows it. @param {string} party */
+  hoverCardParty(party) {
+    return {
+      label: party ? (partyAbbreviation(party) || party) : '',
+      name: party ? (partyFullName(party) || party) : 'No party label',
+      colour: this.mainPanePartyColour(party)
+    };
+  }
+
+  /**
+   * Show a contest's card at the pointer, or beside an element (a focused seat group).
+   * @param {BundleResult} result
+   * @param {{ point?: { x: number, y: number } | null, anchor?: HTMLElement | null }} [where]
+   */
+  showAreaHoverCard(result, { point = null, anchor = null } = {}) {
+    if (!anchor && !this.canHoverCards()) return;
+    const key = `area:${normalizeName(result.matchName || result.constituency || '')}`;
+    const card = this.ensureHoverCard();
+    if (!card) return;
+    if (this.hoverCardKey !== key) {
+      const model = constituencyCardModel(result, { describe: (party) => this.hoverCardParty(party), stv: isStvResult(result), winners: this.seatCandidatesForResult(result) });
+      card.innerHTML = constituencyCardHtml(model);
+      this.hoverCardKey = key;
+    }
+    this.hoverCardKind = HOVER_CARD.check('area');
+    card.dataset['card'] = this.hoverCardKind;
+    setHidden(card, false);
+    this.positionHoverCard(anchor ? this.anchorPoint(anchor) : point);
+  }
+
+  /**
+   * Show one seat's card beside its dot.
+   * @param {ResultCandidate} seat
+   * @param {BundleResult} result
+   * @param {HTMLElement} dot
+   */
+  showSeatHoverCard(seat, result, dot) {
+    if (!this.canHoverCards()) return;
+    const card = this.ensureHoverCard();
+    if (!card) return;
+    const stv = isStvResult(result);
+    const stages = stv ? this.countStages(result) : null;
+    const model = seatCardModel(seat, result, {
+      describe: (party) => this.hoverCardParty(party),
+      stv,
+      stageOf: stages?.displayCountForRaw,
+      totalCounts: stages && stages.rawCountNumbers.length ? stages.totalCountCount : null
+    });
+    card.innerHTML = seatCardHtml(model);
+    this.hoverCardKey = `seat:${seat.name || ''}:${result.constituency || ''}`;
+    this.hoverCardKind = HOVER_CARD.check('seat');
+    card.dataset['card'] = this.hoverCardKind;
+    setHidden(card, false);
+    this.positionHoverCard(this.anchorPoint(dot));
+  }
+
+  /**
+   * Hide the card (only the given one, when one is named).
+   * @param {import('../src/election/panel-model.mjs').HoverCard} [kind]
+   */
+  hideHoverCard(kind) {
+    if (kind && this.hoverCardKind !== kind) return;
+    const card = document.getElementById('electionHoverCard');
+    if (card) setHidden(card, true);
+    this.hoverCardKind = HOVER_CARD.check('none');
+    this.hoverCardKey = '';
+  }
+
+  /** The card's element, in the map's container (it is drawn over the map, never takes the pointer). */
+  ensureHoverCard() {
+    const container = this.mapController?.map?.getContainer?.();
+    if (!container) return null;
+    let card = /** @type {HTMLElement | null} */ (container.querySelector('#electionHoverCard'));
+    if (!card) {
+      card = document.createElement('div');
+      card.id = 'electionHoverCard';
+      card.className = 'test2-hover-card';
+      card.setAttribute('role', 'tooltip');
+      setHidden(card, true);
+      container.appendChild(card);
+    }
+    return card;
+  }
+
+  /**
+   * An element's right-hand middle in the map container's coordinates, where its card goes.
+   * @param {HTMLElement} element
+   */
+  anchorPoint(element) {
+    const box = element.getBoundingClientRect();
+    const host = /** @type {HTMLElement} */ (this.mapController.map.getContainer()).getBoundingClientRect();
+    return { x: box.right - host.left - 6, y: box.top + box.height / 2 - host.top - 6 };
+  }
+
+  /**
+   * Keep the card beside the point and inside the map.
+   * @param {{ x: number, y: number } | null} point
+   */
+  positionHoverCard(point) {
+    const card = document.getElementById('electionHoverCard');
+    const container = this.mapController?.map?.getContainer?.();
+    if (!card || card.hidden || !container || !point) return;
+    const { left, top } = hoverCardPosition(point, { width: card.offsetWidth, height: card.offsetHeight }, { width: container.clientWidth, height: container.clientHeight });
+    card.style.transform = `translate(${left}px, ${top}px)`;
   }
 
   async renderElectionOverlay() {
+    this.bindHoverCards();
     this.removeElectionOverlays();
     if (!this.activeBundle || this.niLocal?.active) return;
     // Seat circles and vote bars are anchored to boundaries; a results-only election has none.
@@ -4685,7 +5146,9 @@ export class Test2ElectionManager {
       seatGroup.dataset['lng'] = String(center[0]);
       seatGroup.dataset['lat'] = String(center[1]);
       seatGroup.dataset['nonGeographic'] = result.syntheticNonGeographic ? 'true' : 'false';
-      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}`);
+      // The seats in words too, for a screen reader: what the dots show by colour.
+      const seatWords = seats.filter((seat) => seat.name || seat.party).map((seat) => [seat.name, seat.party ? `(${partyFullName(seat.party) || seat.party})` : ''].filter(Boolean).join(' ')).join(', ');
+      seatGroup.setAttribute('aria-label', `Show election result for ${result.constituency || result.matchName || 'selected constituency'}${seatWords ? `: ${seatWords}` : ''}`);
       seatGroup.style.width = `${groupWidth}px`;
       seatGroup.style.height = `${groupHeight}px`;
 
@@ -4718,11 +5181,16 @@ export class Test2ElectionManager {
         dot.style.width = `${SEAT_CIRCLE_SIZE}px`;
         dot.style.height = `${SEAT_CIRCLE_SIZE}px`;
         dot.style.background = seat.colour || this.mainPanePartyColour(seat.party || result.winnerParty || result.leadingParty);
-        dot.title = `${seat.name || 'Elected candidate'} (${seat.party || result.winnerParty || result.leadingParty || 'Unknown party'})`;
+        // A styled card on hover (seatHoverCard), not the browser's slow title.
+        dot.addEventListener('mouseenter', () => this.showSeatHoverCard(seat, result, dot));
+        dot.addEventListener('mouseleave', () => this.hideHoverCard('seat'));
         inner.appendChild(dot);
       });
 
       seatGroup.appendChild(inner);
+      // Keyboard focus shows the constituency's card, as hovering its area does.
+      seatGroup.addEventListener('focus', () => this.showAreaHoverCard(result, { anchor: seatGroup }));
+      seatGroup.addEventListener('blur', () => this.hideHoverCard());
       const activate = () => this.handleSeatCircleActivation(resultKey, aggregateType);
       seatGroup.addEventListener('click', activate);
       seatGroup.addEventListener('keydown', (event) => {
@@ -5507,7 +5975,7 @@ export class Test2ElectionManager {
 }
 
 // Opening a grouped year (packages/map/src/election/grouped-year-methods.js).
-installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods]);
+installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods]);
 
 /** @param {unknown} value */
 function mainElectionSlug(value) {
@@ -5838,6 +6306,36 @@ function formatSignedPercent(value) {
   return `${number > 0 ? '+' : ''}${number.toFixed(2).replace(/\.00$/, '')}%`;
 }
 
+/**
+ * The party-control line under a constituency's party table: a hold or a gain when the party
+ * with most seats is known now and last time; nothing otherwise (review A11: it always said
+ * "No change in party control").
+ * @param {Array<{ key?: string, party?: string, seats?: number }>} currentRows
+ * @param {Array<{ key?: string, party?: string, seats?: number }> | null} previousRows
+ */
+function partyControlNoteRow(currentRows, previousRows) {
+  if (!previousRows) return '';
+  const change = partyControlChange(seatLeader(currentRows), seatLeader(previousRows));
+  if (!change) return '';
+  const text = change.kind === 'hold' ? `${change.party} hold` : `${change.party} gain from ${change.from}`;
+  return `<tr class="election-table-note-row"><td class="election-rank-col">-</td><td></td><td colspan="5"><strong>${escapeHtml(text)}</strong></td></tr>`;
+}
+
+/** @param {{ seats: number, named: number, missing: number }} shortfall */
+function seatShortfallText(shortfall) {
+  return `Winners not recorded for ${shortfall.missing} of ${shortfall.seats} seats`;
+}
+
+/**
+ * The ballot labels a party row's candidates stood under, where they differ from the party's
+ * name (owner, O3: "as printed" beside the merged party).
+ * @param {string[] | undefined} labels
+ */
+function labelsAsPrintedHtml(labels) {
+  if (!labels?.length) return '';
+  return ` <span class="election-label-as-printed" title="As printed">(${escapeHtml(labels.join('; '))})</span>`;
+}
+
 /** @param {unknown} value */
 function formatFixedPercent(value) {
   const number = Number(value);
@@ -6033,12 +6531,11 @@ function inferCountTransferOutEvents(result = {}, candidates = [], countNumbers 
       if (classifyTransferOutEvent(candidate, row, result, count, normalizedCounts) === 'elected') elected.push(surname);
       else excluded.push(surname);
     }
-    const labels = [];
-    // Name first, outcome after: "Smyth, Jones elected" rather than "Election of Smyth,
-    // Jones". The name is what the reader scans a count header for.
-    if (elected.length) labels.push(`${uniqueNameList(elected)} elected`);
-    if (excluded.length) labels.push(`${uniqueNameList(excluded)} excluded`);
-    if (labels.length) events.push({ count: Number(count), label: labels.join('; ') });
+    // Whose votes the stage passes on (owner, 28 Nov 2026): "Exclusion of Smyth, Jones" (everyone
+    // excluded together in one header) or "Transfer of Long's surplus" -- a surplus is passed on by
+    // a candidate already elected, at the stage they reached the quota or earlier.
+    const label = transferOutLabel({ surpluses: uniqueNames(elected), exclusions: uniqueNames(excluded) });
+    if (label) events.push({ count: Number(count), label });
   }
   return events;
 }
@@ -6078,17 +6575,15 @@ function candidateEventSurname(name = '') {
   return last;
 }
 
-/** @param {unknown[]} [names] */
-function uniqueNameList(names = []) {
+/** The names once each, in order. @param {string[]} [names] @returns {string[]} */
+function uniqueNames(names = []) {
   const seen = new Set();
-  return names
-    .filter((name) => {
-      const key = normalizeName(name);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
-    .join(', ');
+  return names.filter((name) => {
+    const key = normalizeName(name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /** @param {BundleResult} [result] */

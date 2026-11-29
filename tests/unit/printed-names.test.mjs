@@ -2,9 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  cleanPrintedName, cleanedWithFill, decideForenameFill, forenameConsistent, forenameMissing,
+  cleanPrintedName, cleanedNameParts, cleanedWithFill, decideForenameFill, forenameConsistent, forenameMissing,
   surnameKey, turnedCommaToMc, FILL_MAX_YEARS,
 } from '@civgraph/core/printed-names.mjs';
+import { compactNameParts, personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { printedNameEntry } from '@civgraph/core/election-domain.mjs';
 import { candidacyPrintedName } from '@civgraph/ui/templates/records/person.js';
 
@@ -193,7 +194,7 @@ test('the committed fills: each is written out, agrees with the initial it fills
 
 test('the bundle candidacy carries the cleaned name only where the build cleaned it', () => {
   assert.deepEqual(printedNameEntry({ candidateName: 'Wm. Scott' }, 'Wm. Scott'), {});
-  const parts = { title: '', first: 'William', middle: '', last: 'Scott', suffix: '', honours: '' };
+  const parts = { first: 'William', last: 'Scott' };
   const entry = printedNameEntry({ candidateName: 'Wm. Scott', Name_As_Printed: '*Wm. Scott', Name_Display: 'William Scott', Name_Parts: parts,
     Name_Changes: [{ rule: 'abbr-wm', from: 'Wm.', to: 'William' }] }, 'Wm. Scott');
   assert.equal(entry.displayName, 'William Scott');
@@ -203,6 +204,25 @@ test('the bundle candidacy carries the cleaned name only where the build cleaned
   assert.equal(printedNameEntry({ Name_Display: 'William Scott' }, 'Wm. Scott').nameAsPrinted, 'Wm. Scott');
   // Unchanged: no display name, but the printed form all the same (a person's page compares it).
   assert.deepEqual(printedNameEntry({ Name_Display: 'Norman Armstrong', Name_As_Printed: 'Norman Armstrong' }, 'Norman Armstrong'), { nameAsPrinted: 'Norman Armstrong' });
+});
+
+test("one name model: the cleaned name's parts in the shape of person-name-parts (Elections phase 0)", () => {
+  // Empty parts left out, honours kept apart from the suffix; nothing without a surname.
+  assert.deepEqual(cleanedNameParts(clean("Wm. Jas. M'Clenahan, J.P.")), { first: 'William', middle: 'James', last: 'McClenahan', honours: 'J.P.' });
+  assert.deepEqual(cleanedNameParts(clean('Mrs. J. Glasgow')), { title: 'Mrs.', first: 'J.', last: 'Glasgow' });
+  assert.deepEqual(cleanedNameParts(clean('Thos. Scott, jun.')), { first: 'Thomas', last: 'Scott', suffix: 'Jnr' });
+  // A peer is not split by the cleaning, and no second reader guesses at him.
+  assert.deepEqual(cleanedNameParts(clean('The Earl of Belmore')), {});
+  // Every key the general reader can give, the cleaning gives in the same place.
+  const general = personNameParts('Major James Myles Jnr');
+  const cleaned = cleanedNameParts(clean('Major James Myles, jun.'));
+  for (const key of Object.keys(general)) assert.equal(typeof cleaned[/** @type {keyof typeof cleaned} */ (key)], 'string', key);
+  assert.deepEqual(compactNameParts({ title: '', first: 'John', middle: '', last: 'Glasgow', suffix: '', honours: '' }), { first: 'John', last: 'Glasgow' });
+  assert.deepEqual(compactNameParts({ title: 'Mr.', last: '' }), {});
+  // A filled forename is in the parts as well as the display name.
+  const filled = cleanedWithFill('J. Glasgow', table, { first: 'John', rule: 'same-person-forename' });
+  assert.equal(filled.display, 'John Glasgow');
+  assert.deepEqual(cleanedNameParts(filled), { first: 'John', last: 'Glasgow' });
 });
 
 test('the person page shows the name as printed only where it differs', () => {

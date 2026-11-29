@@ -67,16 +67,70 @@ export function checkElectionTypes(registry) {
   return errors;
 }
 
+/** The word for one round of an STV count: 'stage' (Northern Ireland) or 'count' (Ireland). @typedef {'stage' | 'count'} CountWord */
+
 /**
- * The browser's slice: each voting system's name (where it has one), each kind's list label, and the
- * voting systems whose count transfers votes (the swingometer's caveat beside its seat estimate).
+ * The word a body's count sheets use for one round of an STV count (countWords): 'count' for a body
+ * listed under count, else the default ('stage' when the registry has no countWords).
+ * @param {Pick<ElectionTypesRegistry, 'countWords'>} registry
+ * @param {unknown} bodySlug  an election bundle's bodySlug
+ * @returns {CountWord}
+ */
+export function countWordOf(registry, bodySlug) {
+  const words = registry.countWords;
+  if (!words) return 'stage';
+  return words.count.includes(String(bodySlug ?? '')) ? 'count' : words.default;
+}
+
+/** A contest a count rule is matched against. @typedef {{ body?: unknown, votingSystem?: unknown }} CountContest */
+/** @typedef {'ni' | 'irish' | 'seanad-panels'} NonTransferableNote */
+
+/**
+ * The first rule whose fields all match a contest (body, voting system and the body's count word).
+ * @template {{ body?: string, votingSystem?: string, word?: string }} R
+ * @param {readonly R[] | undefined} rules @param {CountContest} contest @param {CountWord} word
+ * @returns {R | null}
+ */
+export function matchCountRule(rules, contest, word) {
+  return (rules || []).find((rule) => (!rule.body || rule.body === String(contest.body ?? ''))
+    && (!rule.votingSystem || rule.votingSystem === String(contest.votingSystem ?? ''))
+    && (!rule.word || rule.word === word)) || null;
+}
+
+/**
+ * The note a contest's non-transferable row carries (nonTransferableNotes), or null.
+ * @param {Pick<ElectionTypesRegistry, 'countWords' | 'nonTransferableNotes'>} registry @param {CountContest} contest
+ * @returns {NonTransferableNote | null}
+ */
+export function nonTransferableNoteOf(registry, contest) {
+  return /** @type {NonTransferableNote | null} */ (matchCountRule(registry.nonTransferableNotes?.rules, contest, countWordOf(registry, contest.body))?.note ?? null);
+}
+
+/**
+ * The value of one ballot paper in a contest's printed count figures (paperValues): 1 unless a
+ * rule says otherwise (the Seanad panels, 1,000).
+ * @param {Pick<ElectionTypesRegistry, 'countWords' | 'paperValues'>} registry @param {CountContest} contest
+ * @returns {number}
+ */
+export function paperValueOf(registry, contest) {
+  return matchCountRule(registry.paperValues?.rules, contest, countWordOf(registry, contest.body))?.value ?? 1;
+}
+
+/**
+ * The browser's slice: each voting system's name (where it has one), each kind's list label, the
+ * voting systems whose count transfers votes (the swingometer's caveat beside its seat estimate),
+ * the count word by body (countWords: the default and the bodies that say count), and the rules
+ * for the non-transferable row's note and the value of a paper (nonTransferableNotes, paperValues).
  * @param {ElectionTypesRegistry} registry
- * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[] }}
+ * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[], countWords: { default: CountWord, count: string[] }, nonTransferableNotes: Array<{ body?: string, votingSystem?: string, word?: string, note: string }>, paperValues: Array<{ body?: string, votingSystem?: string, value: number }> }}
  */
 export function browserElectionTypes(registry) {
   return {
     votingSystemNames: Object.fromEntries(Object.entries(registry.votingSystems).filter(([, system]) => system.name).map(([id, system]) => [id, /** @type {string} */ (system.name)])),
     electionKindLabels: Object.fromEntries(Object.entries(registry.electionKinds).map(([id, kind]) => [id, kind.listLabel])),
     votingSystemsWithTransfers: Object.entries(registry.votingSystems).filter(([, system]) => system.transfers === true).map(([id]) => id),
+    countWords: { default: registry.countWords?.default ?? 'stage', count: [...(registry.countWords?.count ?? [])] },
+    nonTransferableNotes: (registry.nonTransferableNotes?.rules ?? []).map((rule) => ({ ...rule })),
+    paperValues: (registry.paperValues?.rules ?? []).map((rule) => ({ ...rule })),
   };
 }

@@ -7,10 +7,13 @@
  * shape (toD1) over a LOCAL SQLite file (openSqlite, read-only). No Cloudflare resource, no
  * network: the database is the private intake's build (scripts/records/qub/build-qub-db.py).
  *
- *   node scripts/dev/qub-server.mjs --db <qub-catalogue.sqlite> [--port 8796]
- *   (or QUB_DB_FILE=<path>)                                    prints "ready <port>" once listening
+ *   node scripts/dev/qub-server.mjs --db <qub-catalogue.sqlite> [--libraries-db <library-catalogue.sqlite>] [--port 8796]
+ *   (or QUB_DB_FILE=<path>, LIBRARY_DB_FILE=<path>)            prints "ready <port>" once listening
  *
  * Runs the app locally over a SQLite copy of the qub-catalogue database (bound in production since 27 Nov 2026).
+ * With --libraries-db it also answers the Irish University Libraries Search (/libraries, /_api/libraries/*,
+ * packages/api/src/handlers/libraries/) over the combined database scripts/records/library/build_app_db.py
+ * builds (28 Nov 2026); either database may be given alone.
  */
 import http from 'node:http';
 import { createReadStream, existsSync, statSync } from 'node:fs';
@@ -22,6 +25,10 @@ import { serveQub, SHELL_PATH } from '@civgraph/api/handlers/qub/page.js';
 import { onRequestGet as search } from '@civgraph/api/handlers/qub/search.js';
 import { onRequestGet as record } from '@civgraph/api/handlers/qub/record.js';
 import { onRequestGet as exportCsv } from '@civgraph/api/handlers/qub/export.js';
+import { serveLibraries } from '@civgraph/api/handlers/libraries/page.js';
+import { onRequestGet as librariesSearch } from '@civgraph/api/handlers/libraries/search.js';
+import { onRequestGet as librariesRecord } from '@civgraph/api/handlers/libraries/record.js';
+import { onRequestGet as librariesExport } from '@civgraph/api/handlers/libraries/export.js';
 import { sourceOf } from '../build/site.mjs';
 
 const args = process.argv.slice(2);
@@ -31,9 +38,11 @@ const opt = (/** @type {string} */ name, /** @type {string} */ fallback) => {
 };
 const PORT = Number(opt('--port', '8796'));
 const DB_FILE = opt('--db', process.env['QUB_DB_FILE'] || '');
+const LIBRARY_FILE = opt('--libraries-db', process.env['LIBRARY_DB_FILE'] || '');
 const ROOT = process.cwd();
-if (!DB_FILE || !existsSync(DB_FILE)) {
-  console.error('qub-server: give the catalogue database with --db <file> (scripts/records/qub/build-qub-db.py builds it)');
+if ((!DB_FILE || !existsSync(DB_FILE)) && (!LIBRARY_FILE || !existsSync(LIBRARY_FILE))) {
+  console.error('qub-server: give the QUB catalogue database with --db <file> (scripts/records/qub/build-qub-db.py builds it)'
+    + ' and/or the libraries database with --libraries-db <file> (scripts/records/library/build_app_db.py)');
   process.exit(2);
 }
 
@@ -59,10 +68,17 @@ const ASSETS = {
     return new Response(body, { headers: { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' } });
   },
 };
-const env = { QUB_DB: toD1(openSqlite(DB_FILE, { readOnly: true })), ASSETS, CIVGRAPH_VERBOSE_ERRORS: 'true' };
+const HAS_QUB = Boolean(DB_FILE && existsSync(DB_FILE));
+const HAS_LIBRARIES = Boolean(LIBRARY_FILE && existsSync(LIBRARY_FILE));
+const env = {
+  ASSETS, CIVGRAPH_VERBOSE_ERRORS: 'true',
+  ...(HAS_QUB ? { QUB_DB: toD1(openSqlite(DB_FILE, { readOnly: true })) } : {}),
+  ...(HAS_LIBRARIES ? { LIBRARY_DB: toD1(openSqlite(LIBRARY_FILE, { readOnly: true })) } : {}),
+};
 
 /** @type {Record<string, (context: any) => Promise<Response>>} */
-const API = { '/_api/qub/search': search, '/_api/qub/record': record, '/_api/qub/export': exportCsv };
+const API = { '/_api/qub/search': search, '/_api/qub/record': record, '/_api/qub/export': exportCsv,
+  '/_api/libraries/search': librariesSearch, '/_api/libraries/record': librariesRecord, '/_api/libraries/export': librariesExport };
 
 /** @param {http.ServerResponse} res @param {Response} response @param {string} method */
 async function send(res, response, method) {
@@ -88,7 +104,8 @@ const server = http.createServer(async (req, res) => {
     const handler = API[url.pathname];
     if (handler) return await send(res, await handler(context), method);
     if (url.pathname === '/qub' || url.pathname.startsWith('/qub/')) return await send(res, await serveQub(context), method);
-    if (url.pathname === '/' ) { res.writeHead(302, { location: '/qub' }).end(); return; }
+    if (url.pathname === '/libraries' || url.pathname.startsWith('/libraries/')) return await send(res, await serveLibraries(context), method);
+    if (url.pathname === '/' ) { res.writeHead(302, { location: HAS_QUB ? '/qub' : '/libraries' }).end(); return; }
     if (url.pathname === SHELL_PATH) { res.writeHead(302, { location: '/qub' }).end(); return; }
     return await send(res, await ASSETS.fetch(new Request(url)), method);
   } catch (error) {
@@ -96,4 +113,6 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, '127.0.0.1', () => { console.log(`ready ${PORT}  (Independent QUB Catalogue on http://localhost:${PORT}/qub, local database ${DB_FILE})`); });
+server.listen(PORT, '127.0.0.1', () => {
+  console.log(`ready ${PORT}  (local only: ${[HAS_QUB ? `/qub over ${DB_FILE}` : '', HAS_LIBRARIES ? `/libraries over ${LIBRARY_FILE}` : ''].filter(Boolean).join(', ')}; http://localhost:${PORT}/)`);
+});

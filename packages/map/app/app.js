@@ -98,6 +98,9 @@ class Test2App {
     // { kind, key, title, typeLabel }. In the address as page=kind:key (updateURLState).
     /** @type {MapApp['currentPage']} */
     this.currentPage = null;
+    // The page the address names while a restore is opening it (url-state.js restoreURLState).
+    /** @type {MapApp['pendingPage']} */
+    this.pendingPage = null;
     /** @type {string | null} */
     this.currentSourceMapId = null;
     this.baseMapId = 'osm-standard';

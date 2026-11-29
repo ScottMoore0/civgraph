@@ -26,6 +26,7 @@ export const IMPORT_MAP_PAGES = Object.freeze([
   'records/index.html',
   'apps/proni-search/index.html',
   'apps/qub-catalogue/index.html',
+  'apps/library-search/index.html',
   'apps/words/index.html',
   'apps/elections/index.html',
   'apps/lawmakers/index.html',

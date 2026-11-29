@@ -17,7 +17,7 @@ import { candidateReturnWithoutPoll } from '../../../pkg/core/src/unopposed.mjs'
 
 /**
  * A candidate as the rule reads it: an election bundle's or a contest answer's candidate.
- * @typedef {{ party?: string | null, elected?: boolean | number | null, status?: string | null, autoReturnedCeannComhairle?: boolean, unopposed?: boolean | number, firstPrefs?: number | null }} SeatCandidate
+ * @typedef {{ party?: string | null, partyName?: string | null, partyId?: string | null, elected?: boolean | number | null, status?: string | null, autoReturnedCeannComhairle?: boolean, unopposed?: boolean | number, firstPrefs?: number | null }} SeatCandidate
  */
 
 /** True when a candidate took a seat, at a poll or without one. @param {SeatCandidate} c */
@@ -25,8 +25,18 @@ export function tookSeat(c) {
   return c.elected === true || c.elected === 1 || candidateReturnWithoutPoll(/** @type {Record<string, unknown>} */ (c)) !== null;
 }
 
-/** A candidate's party for counting seats: the label, or "No party recorded". @param {SeatCandidate} c */
-export const seatParty = (c) => (c.party && String(c.party).trim() ? String(c.party) : NO_PARTY_RECORDED);
+/** The party ids the records' party resolver gives a candidacy with no party (a blank label, "No party recorded"). */
+export const NO_PARTY_IDS = Object.freeze(['no-label', 'no-party-recorded']);
+
+/**
+ * A candidate's party for counting seats: the merged party's name where the records' party
+ * resolver gives one (`partyName`, owner O3), else the label, or "No party recorded".
+ * @param {SeatCandidate} c
+ */
+export const seatParty = (c) => {
+  const name = c.partyName && String(c.partyName).trim() ? String(c.partyName) : (c.party && String(c.party).trim() ? String(c.party) : '');
+  return NO_PARTY_IDS.includes(String(c.partyId || '')) || !name ? NO_PARTY_RECORDED : name;
+};
 
 /**
  * Seats won per party in one contest, most seats first (then most first-preference votes, then

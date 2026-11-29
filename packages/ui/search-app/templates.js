@@ -67,13 +67,13 @@ export const copyButton = ({ cls, value, label, title, aria }) => `<button type=
 
 /**
  * The export bar: a button that downloads the current search's matches (enabled by the controller
- * when there is a search), a link to the whole catalogue, and a note.
- * @param {{ cls: string, buttonCls: string, resultsId: string, resultsLabel: string, allId: string, allLabel: string, allHref: string, note: string, noteId?: string }} b  labels are markup
+ * when there is a search), a link to the whole catalogue (when there is one file of it), and a note.
+ * @param {{ cls: string, buttonCls: string, resultsId: string, resultsLabel: string, allId?: string, allLabel?: string, allHref?: string, note: string, noteId?: string }} b  labels are markup
  */
 export const exportBar = (b) => `<div class="${b.cls}">
   <button type="button" id="${esc(b.resultsId)}" class="${b.buttonCls}" disabled>${b.resultsLabel}</button>
-  <a id="${esc(b.allId)}" class="${b.buttonCls}" href="${esc(b.allHref)}" target="_blank" rel="noopener">${b.allLabel}</a>
-  <span class="${b.cls}__note"${b.noteId ? ` id="${esc(b.noteId)}"` : ''}>${esc(b.note)}</span>
+  ${b.allHref ? `<a id="${esc(b.allId || '')}" class="${b.buttonCls}" href="${esc(b.allHref)}" target="_blank" rel="noopener">${b.allLabel || ''}</a>
+  ` : ''}<span class="${b.cls}__note"${b.noteId ? ` id="${esc(b.noteId)}"` : ''}>${esc(b.note)}</span>
 </div>`;
 
 /**

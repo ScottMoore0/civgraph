@@ -551,6 +551,36 @@ export const TABLES = [
     ],
     indexes: [['browse_list_rows_type_ord', ['type', 'ord']], ['browse_list_rows_type_date', ['type', 'date']], ['browse_list_rows_type_title', ['type', 'title']]],
   },
+
+  // ---------------------------------------------------------------- browse entities and links
+  // Browse phases 2 and 3 (owner-approved 28 Nov 2026; packages/loader/src/ingest-browse-entities.mjs).
+  // Built from the tables above, before the search index, which reads them.
+  {
+    // A Browse record of a type no other table holds: a constituency (one per election body and
+    // contest name), an election body, a publisher, a place. `card` is what a list or a search
+    // shows, `detail` the page (each kept under 200 KB, its long lists cut with their full count).
+    name: 'browse_entities', group: 'browse-entities', hashed: true, pk: ['type', 'slug'], order: 'type, ord', since: 8,
+    stableOrder: { sort: ['ord'], group: ['type'], identity: 'key' },
+    columns: [
+      c('type', T, true), c('slug', T, true), c('title', T, true), c('ord', I, true), c('year_from', I), c('year_to', I),
+      c('card', T, true), c('detail', T, true), ...HASH,
+    ],
+    indexes: [['browse_entities_type_ord', ['type', 'ord']]],
+  },
+  {
+    // What links here: a row a record that links to a target record of any type, by `relation`
+    // (candidate, elected, election, constituency, body, register-entry, office-holder, source,
+    // map, place), every one (a safety cap of 50,000 of a relation for a target), so a count is the true
+    // total; `ord` numbers a target's rows by relation, the most recent first. browse_links_from
+    // reads them the other way: the links a record's own page makes.
+    name: 'browse_links', group: 'browse-entities', hashed: true, pk: ['target_type', 'target_slug', 'ord'], order: 'target_type, target_slug, ord', since: 8,
+    stableOrder: { sort: ['ord'], group: ['target_type', 'target_slug'], identity: 'content' },
+    columns: [
+      c('target_type', T, true), c('target_slug', T, true), c('ord', I, true), c('from_type', T, true), c('from_slug', T, true),
+      c('from_label', T, true), c('relation', T, true), c('year', I), ...HASH,
+    ],
+    indexes: [['browse_links_from', ['from_type', 'from_slug', 'target_type']]],
+  },
 ];
 
 /** @type {Record<string, TableSpec>} */

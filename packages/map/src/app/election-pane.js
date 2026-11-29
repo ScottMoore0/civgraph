@@ -9,6 +9,7 @@
 import { parseLayerOrder } from './layer-order.mjs';
 import uiController from '../ui-controller.js';
 import { unionFlatBbox } from '../renderer/utils.js';
+import { loadLazyStylesheet } from '../lazy-stylesheet.mjs';
 
 /**
  * The pane's own state, set on first use, and the warm-up latch: a flag field Test2App's
@@ -18,6 +19,7 @@ import { unionFlatBbox } from '../renderer/utils.js';
  *   _electionPaneResizeReady?: boolean | undefined,
  *   _electionPaneHeight?: number | undefined,
  *   syncElectionPaneResizerAria?: (() => void) | undefined,
+ *   reclampElectionPaneHeight?: (() => void) | undefined,
  *   electionCatalogueWarmScheduled: boolean
  * }} ElectionPaneState
  */
@@ -112,7 +114,10 @@ export class ElectionPaneMethods {
       const timelineHeight = timeline && !timeline.classList.contains('hidden')
         ? timeline.getBoundingClientRect().height
         : 0;
-      return Math.max(minPaneHeight, window.innerHeight - header - mapMin - timelineHeight - 6);
+      // The party strip above the timeline (legend.js updatePartyStrip) comes out of the map too.
+      const strip = document.getElementById('electionPartyStrip');
+      const stripHeight = strip ? strip.getBoundingClientRect().height : 0;
+      return Math.max(minPaneHeight, window.innerHeight - header - mapMin - timelineHeight - stripHeight - 6);
     };
     const isPhoneLayout = () => Boolean(window.matchMedia?.('(max-width: 768px)')?.matches);
     /** @param {number} height */
@@ -177,6 +182,12 @@ export class ElectionPaneMethods {
       if (Number.isFinite(current)) setPaneHeight(current, { invalidate: true, persist: false });
     };
     window.addEventListener('resize', () => requestAnimationFrame(resizeSavedHeight), { passive: true, signal: this.lifecycle.signal });
+    // Something above the pane changed height (the party strip came or went): the limits move.
+    /** @type {() => void} */
+    this.reclampElectionPaneHeight = () => {
+      resizeSavedHeight();
+      /** @type {() => void} */ (this.syncElectionPaneResizerAria)();
+    };
     /** @param {Element} target what the event was on */
     const getResizeTarget = (target) => {
       const explicit = target.closest?.('[data-election-pane-resize]');
@@ -198,6 +209,9 @@ export class ElectionPaneMethods {
       // On a phone the folded bar opens with the finger once it moves, or to the default
       // height on a plain tap; a tap must not fold it straight back on release.
       let folded = phone && document.body.classList.contains('test2-election-collapsed');
+      // Folded or maximised (the header's buttons, ElectionManager.setPaneSize), a drag that moves
+      // gives the pane back its own height, then sets it.
+      let sized = !folded && Boolean(this.elections) && this.elections?.paneSize() !== 'normal';
       const startY = event.clientY;
       let moved = false;
       try {
@@ -217,6 +231,10 @@ export class ElectionPaneMethods {
         if (folded) {
           folded = false;
           this.elections?.setPaneCollapsed?.(false, { refit: false });
+        }
+        if (sized) {
+          sized = false;
+          this.elections?.setPaneSize('normal', { refit: false });
         }
         const nextHeight = setPaneHeight(window.innerHeight - moveEvent.clientY, { invalidate: false, persist: false });
         handle.setAttribute('aria-valuenow', String(nextHeight));
@@ -262,6 +280,10 @@ export class ElectionPaneMethods {
       if (!handle) return;
       const pane = document.getElementById('electionResultsPane');
       if (!pane?.classList.contains('election-results-pane--open')) return;
+      // The resizer's keys work from the pane's own height, not from the maximised column.
+      if (['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key) && this.elections?.paneSize() === 'maximised') {
+        this.elections.setPaneSize('normal', { refit: false });
+      }
       const current = pane.getBoundingClientRect().height || defaultPaneHeight();
       const step = event.shiftKey ? 50 : 20;
       if (event.key === 'ArrowUp') {
@@ -292,7 +314,9 @@ export class ElectionPaneMethods {
       /** @type {import('./map-app').MapApp['electionModulePromise']} */
       this.electionModulePromise = import('../../app/election-manager.js');
     }
-    const { Test2ElectionManager } = await this.electionModulePromise;
+    // The trends chart's rules are a lazy sheet (packages/map/app/election-trends.css), loaded with
+    // the manager's code so its first render is styled.
+    const [{ Test2ElectionManager }] = await Promise.all([this.electionModulePromise, loadLazyStylesheet('election-trends')]);
     if (!this.elections) {
       /** @type {import('./map-app').ElectionsView | null} */
       this.elections = new Test2ElectionManager({

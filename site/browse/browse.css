@@ -863,6 +863,24 @@ a:hover {
   gap: var(--space-4);
 }
 
+/* A person's portrait (cg-portrait) floats beside the facts, which narrow round it. */
+.browse-reader-summary--portrait .browse-detail__body {
+  display: flow-root;
+}
+
+.browse-reader-summary--portrait .browse-detail__body > * + * {
+  margin-top: var(--space-4);
+}
+
+.browse-reader-summary--portrait .browse-detail__body > .browse-reader-summary__portrait + * {
+  margin-top: 0;
+}
+
+.browse-reader-summary__portrait {
+  float: right;
+  margin: 0 0 var(--space-3) var(--space-4);
+}
+
 .browse-reader-summary__lede {
   max-width: 76rem;
   margin: 0;
@@ -3068,3 +3086,13 @@ p.browse-panel-note.browse-detail__body { margin: 0; padding-bottom: var(--space
     white-space: nowrap;
   }
 }
+
+/* Count figures (owner, 28 Nov 2026): the non-transferable row's note on hover and focus, and the
+   Seanad panels' switch between votes and the printed values (1,000 a paper). */
+.browse-nt-tip { position: relative; cursor: help; text-decoration: underline dotted; text-underline-offset: 2px; }
+.browse-nt-tip:hover::after,
+.browse-nt-tip:focus-visible::after { content: attr(data-tip); position: absolute; inset-inline-start: 0; top: 100%; z-index: 5; width: max-content; max-width: 18rem; margin-top: var(--space-1); padding: var(--space-2); background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-weight: var(--weight-normal); white-space: normal; text-align: start; }
+.browse-values-switch { display: inline-flex; gap: var(--space-2); align-items: center; }
+.browse-contest .browse-as-values { display: none; }
+.browse-contest:has([data-paper-values]:checked) .browse-as-values { display: inline; }
+.browse-contest:has([data-paper-values]:checked) .browse-as-votes { display: none; }

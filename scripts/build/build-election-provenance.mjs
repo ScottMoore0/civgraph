@@ -68,6 +68,22 @@ const LEGISLATION = path.join('data', 'elections', 'legislation-citations.json')
 // Links the link review found dead, each with the copy to show instead (scripts/build/build-dead-links.mjs):
 // a citation of one is marked urlDead and carries that copy as its archiveUrl.
 const DEAD_LINKS = path.join('data', 'database', 'dead-links.json');
+// The corrections found by checking contests against a named source (applySourceCheckedFixes in the
+// election manifest lays them over the imported files): each record's source, and its additional
+// sources, become citations of the contest it corrects (Elections review of 28 Nov 2026, C1). A
+// fill from a source (gap-fill: the import had no figures) is transcribed, not checked; any other
+// correction was made by checking the contest against the source, for what the category names.
+const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-checked-fixes.json');
+const CONTEST_PREFIX = 'data/elections-source/data/elections/';
+/** What a correction of each category checked, as its citation says it. */
+const CORRECTION_SUPPLIES = /** @type {Record<string, string>} */ ({
+  'gap-fill': 'candidates, votes and winners', winners: 'who was elected', winner: 'who was elected',
+  names: 'candidate names', 'candidate-name': 'candidate names', party: 'party labels', 'party-labels': 'party labels',
+  figures: 'figures', arithmetic: 'figures', votes: 'votes', 'first-preferences': 'first preferences',
+  electorate: 'electorate', quota: 'quota', stages: 'count stages', count: 'count stages',
+  'missing-candidates': 'missing candidates', 'auto-return': "the Ceann Comhairle's automatic return",
+  date: 'date', 'person-identity': 'candidate identity', 'source-check': 'figures', constituency: 'constituency',
+});
 const OUT = PROVENANCE_FILE;
 // Per-election shards for the browser. The whole document is 25 MB, far too much to fetch, so the app
 // loads only the election it is showing, keyed by the constituency name it already has.
@@ -569,6 +585,58 @@ function webCheckLayer() {
   return map;
 }
 
+/**
+ * correction: contest path -> the sources its source-checked corrections name.
+ * @returns {Map<string, Source[]>}
+ */
+function correctionsLayer() {
+  /** @type {Map<string, Source[]>} */
+  const map = new Map();
+  if (!existsSync(CORRECTIONS_FILE)) return map;
+  /** @typedef {{ title?: string, publisher?: string, url?: string, archiveUrl?: string, kind?: string, accessed?: string }} CorrectionSource */
+  const records = /** @type {{ records?: Array<{ sourceFile?: string, category?: string, source?: CorrectionSource, additionalSources?: CorrectionSource[] }> }} */ (readJson(CORRECTIONS_FILE)).records ?? [];
+  for (const r of records) {
+    if (!r.sourceFile || !r.source?.title) continue;
+    const file = r.sourceFile.startsWith(CONTEST_PREFIX) ? r.sourceFile.slice(CONTEST_PREFIX.length) : r.sourceFile;
+    const fill = r.category === 'gap-fill';
+    const supplies = CORRECTION_SUPPLIES[r.category || ''] || 'the corrected figures';
+    const list = map.get(file) ?? [];
+    [r.source, ...(r.additionalSources ?? [])].forEach((src, i) => {
+      if (!src?.title) return;
+      const main = i === 0;
+      /** @type {Source} */
+      const entry = {
+        title: src.title,
+        publisher: src.publisher ?? null,
+        url: src.url ?? null,
+        archiveUrl: src.archiveUrl ?? null,
+        host: hostOf(src.url),
+        kind: src.kind ?? null,
+        origin: 'correction',
+        basis: fill ? 'transcribed' : 'corrected',
+        scope: 'this contest',
+        checked: main && !fill,
+        check: !main ? `also consulted for the correction of the ${supplies}`
+          : fill ? `${supplies} taken from this source, where the import had none`
+            : `checked against this source, and corrected: ${supplies}`,
+        match: null,
+        document: null,
+        supplies: [supplies],
+        ...(src.accessed ? { accessed: src.accessed } : {}),
+      };
+      const same = list.findIndex((p) => (p.url && p.url === entry.url) || (!p.url && !entry.url && p.title === entry.title));
+      if (same < 0) list.push(entry);
+      else {
+        const prior = /** @type {Source} */ (list[same]);
+        prior.supplies = [...new Set([...(prior.supplies ?? []), supplies])];
+        if (entry.checked && !prior.checked) list[same] = { ...entry, supplies: prior.supplies };
+      }
+    });
+    map.set(file, list);
+  }
+  return map;
+}
+
 /** legislation: body__date -> the instrument ids it was held under, and the instruments by id. */
 function legislationLayer() {
   /** @type {Map<string, string[]>} */
@@ -597,6 +665,7 @@ function build() {
   const [bibliographyFor, bibStats] = bibliographyLayer();
   const [articleFor, articleStats] = wikipediaArticleLayer();
   const hop = hopLayer();
+  const corrections = correctionsLayer();
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
     /** @type {Source[]} */
@@ -636,6 +705,9 @@ function build() {
       });
     }
     for (const s of webChecked.get(c.file) ?? []) if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
+    for (const s of corrections.get(c.file) ?? []) {
+      if (!sources.some((p) => (p.url && p.url === s.url) || (!p.url && !s.url && p.title === s.title))) sources.push(s);
+    }
     sources.push(...(extra?.sources ?? []));
     // Printed citations last: they are the broadest claim, and anything fetched and compared
     // should sort above them.
@@ -651,7 +723,7 @@ function build() {
     }
     const checked = sources.some((s) => s.checked);
     const status = checked ? 'verified'
-      : sources.some((s) => s.origin === 'wikipedia-citation' || s.origin === 'bibliography' || s.origin === 'web-check') ? 'cited'
+      : sources.some((s) => s.origin === 'wikipedia-citation' || s.origin === 'bibliography' || s.origin === 'web-check' || s.origin === 'correction') ? 'cited'
         : sources.length ? 'recorded' : 'unsourced';
     // Anything checked outranks anything not.
     sources.sort((a, b) => Number(b.checked) - Number(a.checked));

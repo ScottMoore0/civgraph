@@ -4,21 +4,23 @@ import {
 // The packages' own escaping, slug and no-poll rules (packages/core, served at /pkg/ through
 // packages/served.json; the imports resolve to site/pkg/ in Node and tsc): Browse keeps no copy.
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { foldSearchText, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
+import { foldSearchText, genderLabel, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
-import { SITE } from '../pkg/config/src/config.js';
+import { PORTRAITS, SITE } from '../pkg/config/src/config.js';
 import { sourceKindLabels } from '../pkg/registries/src/browser/source-kind-labels.mjs';
 import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs';
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
-import { PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
+import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
+import { portraitView } from '../pkg/core/src/portrait.mjs';
+import { portrait } from '../pkg/ui/src/templates/components/index.js';
 import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
 import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddress, parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
 import { foundRecordHtml, listControlsHtml, listPagerHtml, listTableHtml, searchTabsHtml, suggestionsHtml } from './list-render.js';
 import { renderMapLicenceBlock } from './map-licence.js';
 import {
-  contestOutcome, groupElectionSources, headerRows, isCompiledInReference, mergeInterestCategories,
+  NT_NOTE_TEXT, ORDER_OUTCOME_TEXT, contestOutcome, countFigures, electedOrders, groupElectionSources, headerRows, stageOutcomes, isCompiledInReference, mergeInterestCategories,
   orderStatements, personElectedBodies, publicReferences, publicSubtitle, qualifierText, registerSources, repairText,
 } from './record-model.js';
 
@@ -846,8 +848,14 @@ function applyRoute() {
   // An old or hand-written #/<type>/<slug> address of a record with a page of its own becomes
   // that page's path, in place (no reload, no extra history entry): a shared /browse/#/... link
   // keeps working, and what the reader then copies is the address that previews as the record.
+  // Since phase 2 the record's page is the server's, so the address is loaded rather than rendered here.
   if (RECORD_LINK.test(location.hash)) {
-    history.replaceState(history.state, '', addressForRoute(location.hash));
+    const next = addressForRoute(location.hash);
+    if (next.split('?')[0] !== location.pathname) {
+      location.replace(next);
+      return;
+    }
+    history.replaceState(history.state, '', next);
   }
   // Leaving a path-style record page through an in-app #/ link: show the address as the
   // ordinary /browse/#/... one, so it does not read as the record it left. Same document, no
@@ -1059,6 +1067,12 @@ function addressForRoute(route) {
   return `${pathRouteParts() ? SHELL_PATH : `${location.pathname}${location.search}`}#/${raw}`;
 }
 
+/** Whether an address is a record's own page. @param {string} address */
+function isRecordPath(address) {
+  const match = /^\/browse\/([^/?#]+)\/[^?#]/.exec(address);
+  return Boolean(match && PATH_ROUTE_TYPES.has(/** @type {string} */ (match[1])));
+}
+
 /** A record's own page: /browse/<type>/<slug>[?query]. @param {string} type @param {string} slug @param {string} [query] */
 function recordAddress(type, slug, query = '') {
   return `/browse/${type}/${encodeURIComponent(slug)}${query ? `?${query}` : ''}`;
@@ -1073,6 +1087,13 @@ function recordAddress(type, slug, query = '') {
  */
 function navigateTo(route, { replace = false } = {}) {
   const next = addressForRoute(route);
+  // A record's page is rendered by the server (Browse review phase 2): go there, unless it is the
+  // page already shown (whose shell is this app, when server rendering is off).
+  if (isRecordPath(next) && next.split('?')[0] !== location.pathname) {
+    if (replace) location.replace(next);
+    else location.assign(next);
+    return;
+  }
   if (next !== currentAddress()) {
     if (replace) history.replaceState(history.state, '', next);
     else history.pushState(null, '', next);
@@ -1083,7 +1104,10 @@ function navigateTo(route, { replace = false } = {}) {
 // In-app record links are written as #/<type>/<slug> all over this file; the ones whose type has
 // a page get that page's path as their href, so "Copy link address", a middle-click and a new tab
 // give the shareable address too. A click is still handled in the app (the click handler).
-const RECORD_LINK = /^#\/(?:elections|maps|offices|parties|people|persons|register-interests|sources)\/./;
+const RECORD_LINK = new RegExp(`^#/(?:people|${PAGE_TYPE_IDS.join('|')})/.`);
+// The page types Browse has no list of its own for (constituencies, bodies, publishers, places): their
+// records are server-rendered pages with a server-rendered list (/browse/<type>/), reached from search.
+const ENTITY_TYPES = PAGE_TYPES.filter((type) => type.entity);
 /** @param {ParentNode} root */
 function shareableRecordLinks(root) {
   for (const link of /** @type {NodeListOf<HTMLAnchorElement>} */ (root.querySelectorAll('a[data-browse-link][href^="#/"]'))) {
@@ -1428,12 +1452,15 @@ function newViewSignal() {
 
 /** What a kind of record is called on the search page and in the typeahead. @param {string} type */
 function kindLabel(type) {
-  return ENTITY_CONFIG[type]?.singular || type;
+  return ENTITY_CONFIG[type]?.singular || ENTITY_TYPES.find((t) => t.id === type)?.singular || type;
 }
 
 /** The types the search page offers, in the site's order. */
 function searchTypes() {
-  return sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label }));
+  return [
+    ...sectionTypes().map((type) => ({ type, label: /** @type {EntityConfig} */ (ENTITY_CONFIG[type]).label })),
+    ...ENTITY_TYPES.map((type) => ({ type: type.id, label: /** @type {string} */ (type.crumb) })),
+  ];
 }
 
 const SEARCH_PAGE_SIZE = 20;
@@ -1703,7 +1730,9 @@ function allPortalSections() {
       columns: [
         { heading: 'By body', links: [['Dáil Éireann', elections({ 'f.body': 'Dáil Éireann' })], ['Westminster', elections({ 'f.body': 'House of Commons of the United Kingdom' })], ['Stormont', elections({ 'f.body': 'Parliament of Northern Ireland' })], ['NI Assembly', elections({ 'f.body': 'Northern Ireland Assembly' })], ['Referendums', elections({ 'f.kind': 'referendum' })]] },
         { heading: 'By decade', links: [['2020s', elections({ 'f.decade': '2020s' })], ['2010s', elections({ 'f.decade': '2010s' })], ['2000s', elections({ 'f.decade': '2000s' })], ['1990s', elections({ 'f.decade': '1990s' })], ['1920s', elections({ 'f.decade': '1920s' })]] },
-        { heading: 'Election data', links: [['General elections', elections({ 'f.kind': 'general', 'f.results': 'elections' })], ['By-elections', elections({ 'f.kind': 'by-election', 'f.results': 'elections' })], ['Constituency results', elections({ 'f.results': 'results' })], ['Parties and labels', '#/parties'], ['Candidates and representatives', '#/persons']] }
+        { heading: 'Election data', links: [['General elections', elections({ 'f.kind': 'general', 'f.results': 'elections' })], ['By-elections', elections({ 'f.kind': 'by-election', 'f.results': 'elections' })], ['Constituency results', elections({ 'f.results': 'results' })], ['Parties and labels', '#/parties'], ['Candidates and representatives', '#/persons']] },
+        // Server-rendered lists (Browse review phase 2): pages of their own, not app routes.
+        { heading: 'Places and institutions', links: [['Constituencies', '/browse/constituencies/'], ['Bodies', '/browse/bodies/']] }
       ]
     },
     {
@@ -1713,7 +1742,8 @@ function allPortalSections() {
       count: counts['featureGroups'],
       summary: 'Boundary and geography feature groups, with feature records loaded lazily by source map.',
       columns: [
-        { heading: 'Feature groups', links: [['Constituencies', portalLink('features', { q: 'constituencies' })], ['Wards', portalLink('features', { q: 'wards' })], ['Electoral divisions', portalLink('features', { q: 'electoral divisions' })], ['Civil parishes', portalLink('features', { q: 'civil parishes' })]] }
+        { heading: 'Feature groups', links: [['Constituencies', portalLink('features', { q: 'constituencies' })], ['Wards', portalLink('features', { q: 'wards' })], ['Electoral divisions', portalLink('features', { q: 'electoral divisions' })], ['Civil parishes', portalLink('features', { q: 'civil parishes' })]] },
+        { heading: 'Places', links: [['Townlands, baronies and settlements', '/browse/places/']] }
       ]
     },
     {
@@ -1765,7 +1795,7 @@ function allPortalSections() {
       summary: 'Books, tables, datasets, map source files, downloads, references, and provider records.',
       columns: [
         { heading: 'Source types', links: [['Books', portalLink('sources', { 'f.category': 'Books' })], ['Tables', portalLink('sources', { 'f.category': 'Tables' })], ['Map sources', portalLink('sources', { 'f.category': 'Map sources' })], ['Election sources', portalLink('sources', { 'f.category': 'Election sources' })]] },
-        { heading: 'Providers', links: [['OSNI', portalLink('sources', { q: 'osni' })], ['CSO', portalLink('sources', { q: 'cso' })], ['NISRA', portalLink('sources', { q: 'nisra' })], ['Open Data NI', portalLink('sources', { q: 'open data ni' })]] }
+        { heading: 'Providers', links: [['OSNI', portalLink('sources', { q: 'osni' })], ['CSO', portalLink('sources', { q: 'cso' })], ['NISRA', portalLink('sources', { q: 'nisra' })], ['Open Data NI', portalLink('sources', { q: 'open data ni' })], ['All publishers', '/browse/publishers/']] }
       ]
     },
     {
@@ -1797,7 +1827,7 @@ function renderPortalSection(section) {
           <div class="browse-portal-column">
             <h3>${escapeHtml(column.heading)}</h3>
             <ul>
-              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}" data-browse-link>${escapeHtml(label)}</a></li>`).join('')}
+              ${column.links.map(([label, href]) => `<li><a href="${escapeAttr(href)}"${String(href).startsWith('#') ? ' data-browse-link' : ''}>${escapeHtml(label)}</a></li>`).join('')}
             </ul>
           </div>
         `).join('')}
@@ -2712,9 +2742,15 @@ function renderHeaderPanel(type, item, pinnedRows = []) {
   const completeness = type === 'elections' && item['completenessNote']
     ? `<p class="browse-note browse-completeness-note" role="note">${escapeHtml(item['completenessNote'])}</p>`
     : '';
+  // A person's portrait, Civgraph's copy of a Wikimedia Commons file with its credit, beside the
+  // facts (scripts/lib/person-portraits.mjs says who has one).
+  const portraitShown = type === 'persons'
+    ? portraitView(item['portrait'], item['name'] || item['title'], { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page })
+    : null;
   return `
-    <section class="browse-detail__panel browse-reader-summary">
+    <section class="browse-detail__panel browse-reader-summary${portraitShown ? ' browse-reader-summary--portrait' : ''}">
       <div class="browse-detail__body">
+        ${portraitShown ? String(portrait(portraitShown, { className: 'browse-reader-summary__portrait' })) : ''}
         ${completeness}
         ${lede ? `<p class="browse-reader-summary__lede">${escapeHtml(lede)}</p>` : ''}
         ${renderDefinitionRows(primary, 'browse-reader-facts')}
@@ -2781,6 +2817,8 @@ function readerSummaryRows(type, item) {
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
       ['Born', formatDate(item['born'])],
       ['Died', formatDate(item['died'])],
+      // Only from a source, each cited below the record's tables (scripts/lib/person-gender.mjs).
+      ['Gender', genderLabel(item['gender']) || null],
       ['Years', yearSpan(item['firstYear'], item['lastYear'])],
       ['Parties', joinList(item['parties']?.slice(0, 5).map((/** @type {BrowseItem} */ party) => party['name']))],
       ['Elected to', joinList(personElectedBodies(item, slugify))],
@@ -4012,7 +4050,13 @@ function renderRelatedPanel(type, item) {
     // Where the dates of birth and death come from, whether or not the person has an official
     // record: a reference work's date (Boylan, Elliott & Flackes) is cited with its second sources.
     // "Date of birth: Dictionary of Irish Biography (via Wikidata)." (core's life-dates module).
-    + lifeDateNotes(item).map((note) => `<p class="browse-supporting-note">${lifeNoteHtml(note)}</p>`).join('');
+    + lifeDateNotes(item).map((note) => `<p class="browse-supporting-note">${lifeNoteHtml(note)}</p>`).join('')
+    // Where the gender comes from: each source, linked where it has a page.
+    + (normalizeArray(item['genderCitations']).length
+      ? `<p class="browse-supporting-note">Gender: ${normalizeArray(item['genderCitations']).map((/** @type {BrowseItem} */ c) => (c['url']
+        ? `<a href="${escapeAttr(c['url'])}" rel="noopener">${escapeHtml(c['label'] || c['url'])}</a>`
+        : escapeHtml(c['label'] || ''))).join('; ')}.</p>`
+      : '');
   }
   if (type === 'register-interests') return renderRegisterInterestRelated(item);
   if (type === 'maps') return renderMapVariants(item);
@@ -5227,16 +5271,26 @@ async function renderContestResultPanel(item) {
   // would read as nobody voting for them (QA H4, Falls 1946).
   const uncontested = contestWasUncontested(constituency, sorted);
   const valid = uncontested ? 0 : Number(constituency.validPoll || constituency.totalVotes) || sorted.reduce((sum, candidate) => sum + firstPrefs(candidate), 0);
+  // The stage of each STV outcome by the shared rules, in the body's word (record-model.js stageOutcomes).
+  const bodySlug = item['bodySlug'] || String(item['parentElectionKey'] || '').split('__')[0];
+  const staged = stv ? stageOutcomes(sorted, { quota: constituency.quota, bodySlug, countNumbers: constituency.countNumbers }) : [];
+  const orderDerived = stv && electedOrders(sorted, { quota: constituency.quota }).some((o) => o.order !== null && o.derived);
+  // The Seanad panels value each paper at 1,000: votes by default, the printed values on the switch.
+  const { paperValue } = countFigures({ bodySlug, votingSystem: constituency.votingSystem });
+  /** @param {number} n */
+  const votesOrValues = (n) => (paperValue > 1
+    ? `<span class="browse-as-votes">${formatNumber(Math.round((n / paperValue) * 100) / 100)}</span><span class="browse-as-values">${formatNumber(n)}</span>`
+    : formatNumber(n));
   const outcome = (/** @type {BrowseItem} */ candidate) => {
     if (candidate['elected'] && candidateReturnWithoutPoll(candidate) === 'unopposed') return 'Elected unopposed';
-    if (candidate['elected']) return stv && candidate['electedAt'] ? `Elected (count ${candidate['electedAt']})` : 'Elected';
-    if (stv && candidate['excluded'] && candidate['excludedAt']) return `Excluded (count ${candidate['excludedAt']})`;
-    return 'Not elected';
+    const withStage = staged[sorted.indexOf(candidate)];
+    if (withStage) return withStage;
+    return candidate['elected'] ? 'Elected' : 'Not elected';
   };
   const rows = sorted.map((candidate) => {
     const noPoll = candidateReturnWithoutPoll(candidate);
     const share = noPoll ? '&ndash;' : valid ? `${(firstPrefs(candidate) / valid * 100).toFixed(1)}%` : '';
-    const votes = noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : formatNumber(firstPrefs(candidate));
+    const votes = noPoll ? escapeHtml(NO_POLL_LABELS[noPoll]) : votesOrValues(firstPrefs(candidate));
     // Nothing printed and nothing inferred reads "No label", in grey, with no party page:
     // never "Independent", which is a label someone stood under.
     const party = !candidate.party || candidate.party === NO_LABEL
@@ -5262,9 +5316,9 @@ async function renderContestResultPanel(item) {
     ['Poll', uncontested ? 'No poll: returned unopposed' : ''],
     ['Total poll', !uncontested && constituency.totalPoll ? formatNumber(constituency.totalPoll) : ''],
     ['Invalid', constituency.spoiled ? formatNumber(constituency.spoiled) : ''],
-    ['Valid', valid ? formatNumber(valid) : ''],
+    ['Valid', valid ? (paperValue > 1 ? `${formatNumber(Math.round((valid / paperValue) * 100) / 100)} (${formatNumber(valid)} as printed)` : formatNumber(valid)) : ''],
     ['Turnout', !uncontested && Number.isFinite(turnout) && turnout > 0 ? `${turnout.toFixed(2)}%` : ''],
-    ['Quota', stv && constituency.quota ? formatNumber(constituency.quota) : ''],
+    ['Quota', stv && constituency.quota ? (paperValue > 1 ? `${formatNumber(Math.round((Number(constituency.quota) / paperValue) * 100) / 100)} (${formatNumber(constituency.quota)} as printed)` : formatNumber(constituency.quota)) : ''],
     ['Counts', stv && normalizeArray(constituency.countNumbers).length > 1 ? normalizeArray(constituency.countNumbers).length : '']
   ];
   const elected = sorted.filter((candidate) => candidate.elected).length;
@@ -5273,6 +5327,7 @@ async function renderContestResultPanel(item) {
       <h2>Result</h2>
       ${renderDefinitionRows(summaryRows, 'browse-reader-facts')}
       ${printedLabelsToggleHtml()}
+      ${paperValue > 1 ? `<label class="browse-values-switch"><input type="checkbox" data-paper-values> ${escapeHtml(`Show values (${formatNumber(paperValue)} per vote)`)}</label>` : ''}
       <div class="browse-table-wrap" tabindex="0" role="region" aria-label="${escapeAttr('Candidates')}">
         <table class="browse-table">
           <caption class="visually-hidden">Candidates in ${escapeHtml(item['resultName'] || item['constituency'] || '')}, ${escapeHtml(item['parentTitle'] || '')}: ${formatNumber(sorted.length)} standing, ${formatNumber(elected)} elected</caption>
@@ -5287,6 +5342,7 @@ async function renderContestResultPanel(item) {
           <tbody>${rows}</tbody>
         </table>
       </div>
+      ${orderDerived ? `<p class="browse-note" data-order-note>${escapeHtml(ORDER_OUTCOME_TEXT.derived)}</p>` : ''}
     </section>
   `;
 }
@@ -5318,6 +5374,8 @@ async function renderAreaResultsPanel(item) {
   // Linked by the person's own slug where the answer has it, as contestPersonLink.
   const personCell = (/** @type {BrowseItem} */ c) => (c?.['personId'] ? `<a href="#/persons/${encodeURIComponent(personRecordKey({ personSlug: c['personSlug'], personId: c['personId'] }))}" data-browse-link>${swatch(c)}</a>` : swatch(c));
   const numCounts = Math.max(1, Number(data.numCounts) || 1);
+  const ntKey = countFigures({ bodySlug: String(item['key'] || item['id'] || '').split('__')[0], votingSystem: data.votingSystem || item['votingSystem'] }).ntNote;
+  const ntNoteText = ntKey ? NT_NOTE_TEXT[/** @type {keyof typeof NT_NOTE_TEXT} */ (ntKey)] : '';
   const pct = (/** @type {unknown} */ value) => (Number.isFinite(Number(value)) && value !== null ? `${Number(value).toFixed(2)}%` : '');
   const head = candidates.map((/** @type {BrowseItem} */ c) => `<th scope="col" class="browse-num">${personCell(c)}</th>`).join('');
   const rows = areas.map((/** @type {BrowseItem} */ area) => {
@@ -5335,7 +5393,7 @@ async function renderAreaResultsPanel(item) {
     const candidateRows = own.map((/** @type {BrowseItem} */ c) => `<tr><th scope="row">${personCell(byId.get(String(c['id'])) || { name: c['id'] })}</th>${normalizeArray(c['counts']).map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`).join('');
     const nt = normalizeArray(area['nonTransferable']);
     const ntRow = nt.some((/** @type {unknown} */ v) => v !== null && v !== undefined)
-      ? `<tr><th scope="row">Non-transferable</th>${nt.map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`
+      ? `<tr><th scope="row">${ntNoteText ? `<span class="browse-nt-tip" tabindex="0" data-tip="${escapeAttr(ntNoteText)}" aria-label="${escapeAttr(`Non-transferable: ${ntNoteText}`)}">Non-transferable</span>` : 'Non-transferable'}</th>${nt.map((/** @type {unknown} */ v) => `<td class="browse-num">${v === null || v === undefined ? '' : formatNumber(v)}</td>`).join('')}</tr>`
       : '';
     const notes = normalizeArray(area['notes']).map((/** @type {string} */ n) => `<p class="browse-note">${escapeHtml(n)}</p>`).join('');
     return `

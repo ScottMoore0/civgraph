@@ -22,9 +22,9 @@
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API, BINDINGS, CACHE, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar } from './config.js';
+import { API, BINDINGS, CACHE, PORTRAITS, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar } from './config.js';
 
-export { API, BINDINGS, CACHE, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar };
+export { API, BINDINGS, CACHE, PORTRAITS, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar };
 
 /**
  * The Wikimedia projects, by registrable domain: a host is one of them when it is the domain or a
@@ -90,6 +90,7 @@ export const BUILD_VARS = Object.freeze({
   CIVGRAPH_PYTHON: { default: '', purpose: 'a Python with pypdf, for the register PDFs' },
   CIVGRAPH_WRANGLER_JS: { default: '', purpose: "wrangler's entry script, when it is not the project's" },
   CIVGRAPH_SITE_URL: { default: SITE.origin, purpose: 'the deployment verify-live checks' },
+  CIVGRAPH_PORTRAITS_DIR: { default: 'tmp/portraits', purpose: 'where the person-portrait fetch writes its thumbnails for the R2 upload (gitignored)' },
   WALKER_DIR: { default: '', purpose: 'the Walker results working folder' },
   HOP_ARCHIVE: { default: '', purpose: 'the local History of Parliament archive (archive.sqlite)' },
   R2_ACCOUNT_ID: { secret: true, purpose: 'R2 S3 endpoint account (.env.local)' },
@@ -114,7 +115,8 @@ export function recordPaths(env = process.env) {
     PROVENANCE_SHARD_DIR: at('election-provenance', 'render/metadata/election-provenance'),
     BROWSE_DIR: at('browse', 'data/browse'),
     GRAPH_DIR: at('graph', 'data/graph'),
-    RECORDS_DB: path.join(REPO_ROOT, 'tmp/records/civgraph-records.sqlite'),
+    // CIVGRAPH_RECORDS_DB (a copy of a build elsewhere, e.g. on another drive) or the build's own.
+    RECORDS_DB: path.resolve(REPO_ROOT, String(/** @type {{ CIVGRAPH_RECORDS_DB?: string }} */ (env).CIVGRAPH_RECORDS_DB || '').trim() || 'tmp/records/civgraph-records.sqlite'),
   };
 }
 

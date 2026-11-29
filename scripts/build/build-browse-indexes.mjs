@@ -15,6 +15,9 @@ import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntr
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../lib/person-name-artefacts.mjs';
 import { referenceOffices, referenceRelatives } from '../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../lib/wikidata-persons.mjs';
+import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../lib/person-gender.mjs';
+import { recordPortrait } from '../lib/person-portraits.mjs';
+import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../lib/person-address-ledger.mjs';
 import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
@@ -22,6 +25,7 @@ import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { BROWSE_DIR, ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { electionBody, fillYear } from '@civgraph/registries/election-bodies.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 
@@ -98,7 +102,7 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   loadable?: boolean, placeholder?: boolean, resultUrl?: string, anchorUrl?: string, references?: RawReferenceItem[], previousKey?: string
  * }} ManifestEntry
  * @typedef {{ party?: string, name?: string, seats?: number, elected?: number, stood?: number, votes?: number, firstPrefs?: number,
- *   share?: number, unopposedSeats?: number, colour?: string, color?: string }} PartyRow
+ *   share?: number, unopposedSeats?: number, colour?: string, color?: string, partyId?: string, labels?: string[] }} PartyRow
  * @typedef {{
  *   name?: string, candidate?: string, Candidate?: string, personId?: string | number, person_id?: string | number, personID?: string | number,
  *   sourcePersonId?: string, officialPersonIds?: (string | number)[], name_id?: string,
@@ -109,7 +113,7 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   partyInferred?: boolean, Party_Inferred?: boolean, partyBasis?: string, Party_Basis?: string,
  *   dailAbbreviation?: string, partyAbbreviation?: string, Dail_Abbreviation?: string, Party_Abbreviation?: string,
  *   officialCandidateId?: string, Official_Candidate_Id?: string, officialStatus?: string, Official_Status?: string,
- *   displayName?: string, nameAsPrinted?: string, nameParts?: object
+ *   displayName?: string, nameAsPrinted?: string, nameParts?: import('@civgraph/core/person-name-parts.mjs').NameParts
  * }} Candidate
  * @typedef {{
  *   constituency?: string, featureName?: string, matchName?: string, featureId?: string, matched?: boolean, localBody?: string, party?: string,
@@ -230,8 +234,8 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   occurrence_count?: number, file_count?: number, colour?: string, color?: string }} PartyIdRecord
  * @typedef {{ party_ids?: PartyIdRecord[], aliases?: Record<string, string> }} PartyIdsFile
  * @typedef {{ id: string, name?: string, shortName?: string, aliases?: (string | { string?: string } | null)[] }} RegistryParty
- * @typedef {{ target: string, reason: string, label: string, occurrences: number }} PartyFold
- * @typedef {Map<string, PartyFold> & { missing: string[], ambiguous: string[] }} PartyFolds
+ * @typedef {import('@civgraph/registries/party-resolver.mjs').PartyFold} PartyFold
+ * @typedef {import('@civgraph/registries/party-resolver.mjs').PartyFolds} PartyFolds
  */
 /**
  * The History of Parliament page a person's record cites (loadHopPages).
@@ -1160,6 +1164,9 @@ function readElectionDetails(elections) {
         availableStyleModes: normalizeArray(detail.availableStyleModes),
         partySummary: normalizeArray(detail.mainLikePartySummary || detail.partySummary).slice(0, 16).map((party) => compactObject({
           party: party.party,
+          // The party's id and the labels as printed it counts (the one party resolver).
+          partyId: party.partyId,
+          labels: party.labels?.length ? party.labels : undefined,
           seats: party.seats ?? party.elected,
           stood: party.stood,
           votes: party.votes ?? party.firstPrefs,
@@ -1948,7 +1955,11 @@ function buildParties(partyIds, electionDetails) {
     .map((alias) => (typeof alias === 'string' ? alias : alias?.string))
     .filter(Boolean);
   const partyIdOf = (/** @type {PartyIdRecord} */ party) => party.party_id || `party:${slugify(party.canonical_name)}`;
-  const folds = partyLabelFolds(partyIds.party_ids || [], registry, registryAliases, partyIdOf);
+  // The one party resolver (packages/registries/src/party-resolver.mjs), which the election
+  // manifest stamps every candidacy's partyId with: its folds and its names, so a party page
+  // counts exactly the candidacies that carry its id.
+  const resolver = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+  const folds = resolver.folds;
   for (const party of partyIds.party_ids || []) {
     const id = partyIdOf(party);
     // A misspelling of a party is merged into it below, not listed as a party of its own.
@@ -1977,9 +1988,6 @@ function buildParties(partyIds, electionDetails) {
       browseUrl: `/browse/parties/${encodeURIComponent(id.replace(/^party:/, ''))}`
     };
     byId.set(id, detail);
-    for (const name of [detail.canonicalName, ...detail.observedNames, ...detail.knownAliases]) {
-      if (name) aliasToId.set(normalizeName(name), id);
-    }
   }
 
   // Each folded label becomes one of its party's spellings: its candidacies are counted there,
@@ -1989,6 +1997,17 @@ function buildParties(partyIds, electionDetails) {
   for (const party of partyIds.party_ids || []) {
     const fold = folds.get(partyIdOf(party));
     if (!fold) continue;
+    // A merge (label-folds.json merges) may name a party that only the results carry, with no
+    // party-ids record: it gets its record here, under the name the merge gives it.
+    if (!byId.has(fold.target)) {
+      const name = resolver.nameOf(fold.target.replace(/^party:/, '')) || cleanText(party.canonical_name);
+      byId.set(fold.target, {
+        id: fold.target, slug: fold.target.replace(/^party:/, ''), type: 'party', title: name, canonicalName: name,
+        observedNames: [name], knownAliases: [], occurrenceCount: 0, fileCount: 0, relatedElections: [],
+        totals: { stood: 0, seats: 0, votes: 0 }, firstYear: null, lastYear: null, colour: cleanText(partyColour(name)),
+        browseUrl: `/browse/parties/${encodeURIComponent(fold.target.replace(/^party:/, ''))}`
+      });
+    }
     const target = byId.get(fold.target);
     const label = cleanText(party.canonical_name);
     const names = [label, ...normalizeArray(party.observed_names).map(cleanText), ...normalizeArray(party.known_aliases).map(cleanText)];
@@ -1997,8 +2016,8 @@ function buildParties(partyIds, electionDetails) {
     target.occurrenceCount += Number(party.occurrence_count) || 0;
     target.fileCount += Number(party.file_count) || 0;
     target.previousSlugs = [...new Set([...(target.previousSlugs || []), partyIdOf(party).replace(/^party:/, '')])];
-    for (const name of names) if (name) aliasToId.set(normalizeName(name), fold.target);
   }
+  for (const [key, id] of resolver.aliasToId) aliasToId.set(key, id);
 
   for (const [key, detail] of electionDetails) {
     for (const row of normalizeArray(detail.mainLikePartySummary || detail.partySummary)) {
@@ -2006,15 +2025,17 @@ function buildParties(partyIds, electionDetails) {
       // "No party recorded" (before 1832) and "No label" (nothing printed or inferred) are the
       // absence of a party, not one: no party page.
       if (!partyName || partyName === NO_PARTY_RECORDED || partyName === NO_LABEL) continue;
-      const id = aliasToId.get(normalizeName(partyName)) || `party:${slugify(partyName)}`;
+      // The row's party as the manifest resolved it, else its name through the same resolver.
+      const resolved = row.partyId ? { id: row.partyId, name: partyName } : resolver.resolve(partyName);
+      const id = `party:${resolved.id}`;
       if (!byId.has(id)) {
         byId.set(id, {
           id,
           slug: id.replace(/^party:/, ''),
           type: 'party',
-          title: partyName,
-          canonicalName: partyName,
-          observedNames: [partyName],
+          title: resolved.name,
+          canonicalName: resolved.name,
+          observedNames: [...new Set([resolved.name, partyName, ...normalizeArray(row.labels)])],
           knownAliases: [],
           occurrenceCount: 0,
           fileCount: 0,
@@ -2055,6 +2076,15 @@ function buildParties(partyIds, electionDetails) {
   // 2026-11-02, for one). The old address still opens the party, as a folded label's does.
   const retired = readJson('data/registries/parties/label-folds.json', { retiredSlugs: {} }).retiredSlugs || {};
   const claimed = new Set([...byId.values()].flatMap((party) => party.previousSlugs || []));
+  // A merged label that only the results carry (label-folds.json merges) had a page of its own:
+  // its address now opens its party.
+  for (const party of byId.values()) {
+    for (const oldSlug of resolver.mergedSlugsOf(party.slug)) {
+      if (byId.has(`party:${oldSlug}`) || claimed.has(oldSlug)) continue;
+      party.previousSlugs = [...new Set([...(party.previousSlugs || []), oldSlug])];
+      claimed.add(oldSlug);
+    }
+  }
   for (const [targetSlug, group] of Object.entries(retired)) {
     const target = byId.get(`party:${targetSlug}`);
     if (!target) {
@@ -2105,6 +2135,11 @@ function buildParties(partyIds, electionDetails) {
   // person's elections and a contest's candidates with it (one small file, not parties.json).
   /** @type {Record<string, string>} */
   const partyNames = {};
+  // The resolver's names first, so a label links to the party its candidacies are counted under.
+  for (const [key, id] of resolver.aliasToId) {
+    const slug = id.replace(/^party:/, '');
+    if (key && details[slug]) partyNames[key] = slug;
+  }
   for (const party of Object.values(details)) {
     for (const name of [party.title, party.canonicalName, party.shortName, ...party.observedNames, ...party.knownAliases]) {
       const key = normalizeName(name);
@@ -2113,154 +2148,6 @@ function buildParties(partyIds, electionDetails) {
   }
 
   return { parties: items, partyDetails: details, partyNames, folds };
-}
-
-/**
- * Which party-ids.json labels are another party under a different spelling.
- *
- * Three sources, in this order, each auditable:
- *   1. data/registries/parties/label-folds.json, a curated list: misspellings, the party's other
- *      name, a leader's name or a candidate's occupation in the party field.
- *   2. The curated party registry: a label that is exactly one of a registry party's aliases.
- *   3. Plain typing errors: a label that differs from an established party's name only by a
- *      letter or two in one or two words ("Demcratic Unionist", "Progrssive Unionist Party").
- *
- * Only a little-used label (fewer than ESTABLISHED appearances) is ever folded, never a party
- * in the registry, and never one on the curated neverFold list. The typo rule is strict on
- * purpose: words of five letters or more, the same first letter, at most one edit (two for
- * words of eight letters or more), the same number of words, and the label's word must not
- * itself be a word of another party's name ("Liberal" is not a misspelling of "Libertas").
- * A label that matches two parties is not folded. Every fold is reported by the caller.
- * @param {PartyIdRecord[]} parties
- * @param {Map<string, RegistryParty>} registry
- * @param {(entry: RegistryParty | undefined) => (string | undefined)[]} registryAliases
- * @param {(party: PartyIdRecord) => string} partyIdOf
- * @returns {PartyFolds}
- */
-function partyLabelFolds(parties, registry, registryAliases, partyIdOf) {
-  const ESTABLISHED = 50;
-  const curated = readJson('data/registries/parties/label-folds.json', { folds: {}, neverFold: [] });
-  const ids = new Set(parties.map(partyIdOf));
-  const byLabel = new Map(parties.map((party) => [cleanText(party.canonical_name), party]));
-  const never = new Set(normalizeArray(curated.neverFold).map(cleanText));
-  const isEstablished = (/** @type {PartyIdRecord} */ party) => registry.has(partyIdOf(party).replace(/^party:/, '')) || Number(party.occurrence_count) >= ESTABLISHED;
-  // missing and ambiguous are set before it is returned
-  const folds = /** @type {PartyFolds} */ (new Map());
-  const missing = [];
-  const ambiguous = [];
-  const add = (/** @type {PartyIdRecord} */ party, /** @type {string} */ target, /** @type {string} */ reason) => {
-    const sourceId = partyIdOf(party);
-    if (sourceId === target || !ids.has(target) || folds.has(sourceId)) return;
-    if (isEstablished(party) || never.has(cleanText(party.canonical_name))) return;
-    folds.set(sourceId, { target, reason, label: cleanText(party.canonical_name), occurrences: Number(party.occurrence_count) || 0 });
-  };
-
-  for (const [targetSlug, group] of Object.entries(curated.folds || {})) {
-    for (const label of normalizeArray(group.labels)) {
-      const party = byLabel.get(cleanText(label));
-      if (!party) missing.push(label);
-      else add(party, `party:${targetSlug}`, `curated: ${group.reason}`);
-    }
-  }
-
-  // Registry aliases, for registry parties that are also party-ids records (the registry and
-  // party-ids share ids for the main parties only).
-  const aliasTarget = new Map();
-  for (const [id, entry] of registry) {
-    if (!ids.has(`party:${id}`)) continue;
-    for (const alias of [entry.name, entry.shortName, ...registryAliases(entry)]) {
-      if (alias) aliasTarget.set(foldKey(alias), `party:${id}`);
-    }
-  }
-  for (const party of parties) {
-    const target = aliasTarget.get(foldKey(party.canonical_name));
-    if (target) add(party, target, 'a name of this party in the party registry');
-  }
-
-  const targets = [];
-  const vocabulary = new Set();
-  for (const party of parties) {
-    if (!isEstablished(party)) continue;
-    const entry = registry.get(partyIdOf(party).replace(/^party:/, ''));
-    for (const name of [party.canonical_name, entry?.name, ...normalizeArray(party.known_aliases)]) {
-      const key = foldKey(name);
-      if (key.length < 10) continue;
-      const words = key.split(' ');
-      targets.push({ id: partyIdOf(party), name: cleanText(name), words });
-      for (const word of words) vocabulary.add(word);
-    }
-  }
-  for (const party of parties) {
-    if (folds.has(partyIdOf(party)) || isEstablished(party)) continue;
-    const key = foldKey(party.canonical_name);
-    if (key.length < 10) continue;
-    const words = key.split(' ');
-    const matched = new Map();
-    for (const target of targets) {
-      if (isTypoOf(words, target.words, vocabulary)) matched.set(target.id, target.name);
-    }
-    if (matched.size === 1) {
-      const [[target, name]] = /** @type {[[string, string]]} */ ([...matched]);
-      add(party, target, `misspelling of "${name}"`);
-    } else if (matched.size > 1) {
-      ambiguous.push(`${party.canonical_name} (${[...matched.keys()].join(', ')})`);
-    }
-  }
-  folds.missing = missing;
-  folds.ambiguous = ambiguous;
-  return folds;
-}
-
-/**
- * A party name for comparison: no accents, case, punctuation or apostrophes.
- * @param {unknown} value
- */
-function foldKey(value) {
-  return cleanText(value)
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .replace(/['’]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
-/**
- * @param {string[]} words
- * @param {string[]} targetWords
- * @param {Set<string>} vocabulary
- */
-function isTypoOf(words, targetWords, vocabulary) {
-  if (words.length !== targetWords.length) return false;
-  let differing = 0;
-  for (let i = 0; i < words.length; i += 1) {
-    const word = /** @type {string} */ (words[i]);
-    const target = /** @type {string} */ (targetWords[i]);
-    if (word === target) continue;
-    if (word.length < 5 || target.length < 5 || word[0] !== target[0] || vocabulary.has(word)) return false;
-    if (editDistance(word, target) > (Math.min(word.length, target.length) >= 8 ? 2 : 1)) return false;
-    differing += 1;
-  }
-  return differing > 0 && differing <= 2;
-}
-
-/**
- * Optimal string alignment distance: insertions, deletions, substitutions and swaps of two neighbours.
- * @param {string} a
- * @param {string} b
- */
-function editDistance(a, b) {
-  const rows = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 1; j <= b.length; j += 1) /** @type {number[]} */ (rows[0])[j] = j;
-  for (let i = 1; i <= a.length; i += 1) {
-    for (let j = 1; j <= b.length; j += 1) {
-      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-      /** @type {number[]} */ (rows[i])[j] = Math.min(/** @type {number} */ (/** @type {number[]} */ (rows[i - 1])[j]) + 1, /** @type {number} */ (/** @type {number[]} */ (rows[i])[j - 1]) + 1, /** @type {number} */ (/** @type {number[]} */ (rows[i - 1])[j - 1]) + cost);
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) /** @type {number[]} */ (rows[i])[j] = Math.min(/** @type {number} */ (/** @type {number[]} */ (rows[i])[j]), /** @type {number} */ (/** @type {number[]} */ (rows[i - 2])[j - 2]) + 1);
-    }
-  }
-  return /** @type {number} */ (/** @type {number[]} */ (rows[a.length])[b.length]);
 }
 
 /**
@@ -2457,6 +2344,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             parties: new Map(),
             constituencies: new Map(),
             genders: new Map(),
+            // Every candidacy as the return printed it, for the person's gender (person-gender.mjs).
+            genderRows: [],
             // Names a person stood under. A person is many-to-many with names, so this
             // is a list, not a field: see data/elections/persons/name_registry.json.
             names: new Map(),
@@ -2487,6 +2376,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
         person.parties.set(party || NO_LABEL, (person.parties.get(party || NO_LABEL) || 0) + 1);
         if (constituency) person.constituencies.set(constituency, (person.constituencies.get(constituency) || 0) + 1);
         if (gender) person.genders.set(gender, (person.genders.get(gender) || 0) + 1);
+        person.genderRows.push(compactObject({ key: context.key, title: context.title, date: context.date, constituency, name, gender }));
         if (electionBody) person.bodies.set(electionBody, (person.bodies.get(electionBody) || 0) + 1);
         person.totals.stood += 1;
         person.totals.elected += candidate.elected || candidate.counted_as_elected || candidate.outcome === 'Elected' || candidate.status === 'Elected' ? 1 : 0;
@@ -2503,7 +2393,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             partyAsPrinted: cleanText(candidate.partyAsPrinted || candidate.Party_As_Printed || '') || undefined,
             // The candidacy's own cleaned name and its name as printed, where they differ from what
             // is shown (the person page shows "as printed: ..." beside the contest).
-            candidateName: candidate.displayName || candidate.nameParts ? shownName : undefined,
+            // (Every candidacy has nameParts since Elections phase 0: only a cleaned one has a display name.)
+            candidateName: candidate.displayName ? shownName : undefined,
             nameAsPrinted: cleanText(candidate.nameAsPrinted || '') || undefined,
             ballotDescription: cleanText(candidate.ballotDescription || candidate.Ballot_Description || '') || undefined,
             partyInferred: candidate.partyInferred === true || candidate.Party_Inferred === true || undefined,
@@ -2542,6 +2433,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       parties: new Map(),
       constituencies: new Map(),
       genders: new Map(),
+      genderRows: [],
       names: new Map(),
       elections: [],
       sourceKeys: new Set([`person:${personId}`]),
@@ -2632,6 +2524,24 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   // the official ids give none. It links the item only; dates still come from the ids' items.
   const wikidataPersonsDoc = loadWikidataPersons();
   let withCrosswalkQid = 0;
+  // Facts of the linked Wikidata items (data/facts/wikidata-person-facts.json: sex or gender, the
+  // Dictionary of Irish Biography id, official ids, and the id check: redirects followed here,
+  // deleted and not-human items read as giving nothing), the registers' own gender values
+  // (official-gender.json) and the rules of law and print (gender-rules.json). None of these is
+  // under data/elections/, so refreshing them never re-stamps person ids. (scripts/lib/person-gender.mjs)
+  const wikidataFacts = readJson('data/facts/wikidata-person-facts.json', { items: {} });
+  const officialGender = readJson('data/facts/official-gender.json', {});
+  const genderRules = readJson('data/facts/gender-rules.json', {});
+  let redirectsFollowed = 0;
+  let withDib = 0;
+  /** @type {Record<string, number>} */
+  const genderBySource = {};
+  /** @type {{ id: string, name: string, values: string[], sources: string[] }[]} */
+  const genderConflicts = [];
+  /** @type {{ id: string, name: string, reasons: string[] }[]} */
+  const genderHeldBack = [];
+  /** @type {{ id: string, name: string, qid: string, reason: string }[]} */
+  const suspiciousItems = [];
   // Dates from published reference works (Boylan's Dictionary of Irish Biography), cited by
   // page, for people neither History of Parliament nor Wikidata dates.
   const referenceDates = readJson('data/elections/persons/reference-dates.json', { sources: {}, people: {} });
@@ -2670,10 +2580,18 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     }
     // One Wikidata item, or none: two would mean the record holds two people's ids.
     // (or, when the ids give none, the Wikidata crosswalk's item, without its dates).
-    const { qid, fromCrosswalk } = personWikidata(qids, wikidataPersonsDoc, personId);
+    const { qid: heldQid, fromCrosswalk } = personWikidata(qids, wikidataPersonsDoc, personId);
     if (fromCrosswalk) withCrosswalkQid += 1;
+    // An item Wikidata has merged into another is linked as the item it became.
+    const qid = resolveQid(heldQid, wikidataFacts);
+    if (qid && qid !== heldQid) redirectsFollowed += 1;
     if (qid) out.push({ source: 'Wikidata', label: 'Wikidata', url: `https://www.wikidata.org/wiki/${qid}`, licence: 'CC0 1.0' });
-    return { profiles: out, qid, life: qid && !fromCrosswalk ? crosswalkDoc.people?.[qid] || null : null };
+    // The person's entry in the Dictionary of Irish Biography, as the item names it (P6829).
+    const factsQid = usableQid(heldQid, wikidataFacts);
+    const dib = dibProfiles(factsQid, wikidataFacts).map(({ doi, ...profile }) => profile);
+    if (dib.length) withDib += 1;
+    out.push(...dib);
+    return { profiles: out, qid, heldQid, factsQid, life: heldQid && !fromCrosswalk ? crosswalkDoc.people?.[heldQid] || null : null };
   };
   // Offices held and family relations from the same reference work, cited by page
   // (scripts/lib/reference-person-facts.mjs). Seats Civgraph's election results show are
@@ -2697,6 +2615,12 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   let withOffices = 0;
   let withRelatives = 0;
   let withNotes = 0;
+  // Portraits from Wikimedia Commons (data/portraits/person-portraits.json, fetched by
+  // scripts/ingest/wikipedia/fetch-person-portraits.mjs): the stored copy and its credit, for a
+  // person whose item is still the record's; a living person's only while PORTRAITS.showLiving.
+  const portraitsDoc = readJson('data/portraits/person-portraits.json', { persons: {} });
+  const portraitOptions = { showLiving: PORTRAITS.showLiving, pageWidth: PORTRAITS.widths.page, listWidth: PORTRAITS.widths.list };
+  let withPortrait = 0;
   // The references Wikidata gives for those dates (scripts/ingest/facts/fetch-wikidata-life-references.mjs, data/facts/: not a person-registry input):
   // a date is cited to the work Wikidata names ("Dictionary of Irish Biography (via Wikidata)"), or
   // said to be imported from Wikipedia, or to have no reference (owner, 28 Nov 2026).
@@ -2782,8 +2706,41 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       citations: (a.citations || []).map(shortCitation)
     });
   });
-  const details = Object.fromEntries([...byId.values()].map(({ sourceKeys, officialIds, registeredLife, ...person }) => {
+  /**
+   * The person's gender from every source that names it, with the sources (person-gender.mjs);
+   * nothing when they disagree (listed for the owner) or there are none. A record whose career is
+   * implausibly long is probably several people, so the law and the printed titles, which speak
+   * of one candidacy, are not carried to it.
+   * @param {{ id: string | number, name?: string, title?: string, officialIds?: Set<string>, genderRows?: import('../lib/person-gender.mjs').Candidacy[] }} person
+   * @param {{ factsQid?: string | null }} official
+   * @param {boolean} implausible
+   */
+  const personGender = (person, official, implausible) => {
+    const ids = (/** @type {string} */ system) => [...(person.officialIds || [])].filter((id) => id.startsWith(`${system}:`)).map((id) => id.slice(system.length + 1));
+    const item = official.factsQid ? wikidataFacts.items?.[official.factsQid] || {} : {};
+    const rows = person.genderRows || [];
+    const printed = implausible ? { evidence: [], heldBack: [] } : printedTitleGender(rows, genderRules);
+    const evidence = [
+      ...wikidataGender(official.factsQid || null, wikidataFacts),
+      ...ukParliamentGender([...ids('ukparliament'), ...(item.ukparliament || [])], officialGender),
+      ...niAssemblyGender([...ids('niassembly'), ...(item.niassembly || [])], officialGender, genderRules),
+      ...democracyClubGender([...ids('democracyclub'), ...(item.democracyclub || [])], officialGender),
+      ...officialResultsGender(rows),
+      ...printed.evidence,
+      ...(implausible ? [] : statuteGender(rows, genderRules)),
+    ];
+    const resolution = resolveGender(evidence, printed.heldBack);
+    const name = String(person.name || person.title || '');
+    if (resolution.conflict) genderConflicts.push({ id: String(person.id), name, values: resolution.conflict, sources: evidence.map((e) => `${e.value}: ${e.citation}`) });
+    if (resolution.heldBack.length) genderHeldBack.push({ id: String(person.id), name, reasons: resolution.heldBack });
+    if (resolution.value) for (const kind of new Set(evidence.map((e) => e.kind))) genderBySource[kind] = (genderBySource[kind] || 0) + 1;
+    return genderFields(resolution);
+  };
+  const details = Object.fromEntries([...byId.values()].map(({ sourceKeys, officialIds, registeredLife, genderRows, ...person }) => {
     const official = officialProfiles(officialIds, person.id);
+    if (official.heldQid && !official.factsQid) {
+      suspiciousItems.push({ id: String(person.id), name: String(person.name || ''), qid: official.heldQid, reason: wikidataFacts.missing?.[official.heldQid] ? 'deleted on Wikidata' : 'not an instance of human on Wikidata' });
+    }
     if (official.profiles.length) withOfficial += 1;
     /** @type {{ page: HopPage, strong: boolean }[]} */
     const reached = [];
@@ -2820,6 +2777,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const honours = personHonours(person.id);
     const relatives = referenceRelatives(referenceRelationDoc, person.id, relativeLookup, missingRelatives);
     const formalNames = formalNamesOf(person.id);
+    const gender = personGender({ ...person, officialIds, genderRows }, official, careerGapYears >= 40);
     // A note the crosswalk holds on this person (who the record is, why a date differs), shown
     // on the person's page only.
     const notes = personNotes(wikidataPersonsDoc, person.id);
@@ -2839,7 +2797,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       // "Eamon de Valera, also stood as Eamon de Valera" on 14 records.
       alsoStoodAs: [...new Set(names.slice(1).map((n) => n.name))]
         .filter((n) => n && n !== person.name),
-      gender: genders[0]?.name || null,
+      gender: null,
       // An implausible career is almost certainly several people under one name.
       //
       // audit_person_ids flags 163 of these. "Austin Stack" carries candidacies from 1918
@@ -2899,14 +2857,25 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(relatives.length ? { relatives } : {}),
       ...(formalNames.length ? { formalNames, knownAliases: formalNames.map((entry) => entry.name) } : {}),
       ...(notes.length ? { notes } : {}),
+      ...gender,
     };
-    return [detail.slug, detail];
+    const portrait = recordPortrait(portraitsDoc.persons?.[String(person.id)], detail, portraitOptions);
+    if (portrait) withPortrait += 1;
+    return [detail.slug, portrait ? { ...detail, portrait } : detail];
   }));
   console.log(`- persons: ${withOfficial} record(s) link to an official or Wikidata record of the person`
     + ` (${withCrosswalkQid} through the Wikidata crosswalk)`);
   console.log(`- persons: ${withOffices} record(s) list offices and ${withRelatives} list relatives from a reference work`);
   console.log(`- persons: ${withNotes} record(s) carry a note of their own (identity or dates)`);
+  console.log(`- persons: ${withPortrait} record(s) carry a portrait${PORTRAITS.showLiving ? '' : ' (living persons not shown: PORTRAITS.showLiving is off)'}`);
   console.log(`- persons: Wikidata dates cited: ${lifeCitationCounts.works} to a work or URL Wikidata names, ${lifeCitationCounts.imported} imported from a Wikimedia project only, ${lifeCitationCounts.unreferenced} with no reference, ${lifeCitationCounts.plain} with no statement on file`);
+  const withGender = Object.values(details).filter((d) => d.gender).length;
+  console.log(`- persons: gender on ${withGender} record(s) (by source: ${Object.entries(genderBySource).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k} ${n}`).join(', ')}); `
+    + `${genderConflicts.length} left without because their sources disagree, ${genderHeldBack.length} printed title(s) held back for checking`);
+  console.log(`- persons: ${withDib} record(s) link their Dictionary of Irish Biography entry; ${redirectsFollowed} Wikidata redirect(s) followed; ${suspiciousItems.length} record(s) linked to an item that is deleted or not a person`);
+  // For the owner, never published: tmp/ is not part of the site.
+  mkdirSync(path.join(ROOT, 'tmp', 'reviews'), { recursive: true });
+  writeFileSync(path.join(ROOT, 'tmp', 'reviews', 'person-gender-review.json'), `${JSON.stringify({ generatedAt: GENERATED_AT, conflicts: genderConflicts, heldBack: genderHeldBack, suspiciousItems }, null, 1)}\n`);
   const staleReferenceIds = [...new Set([...Object.keys(referenceOfficeDoc.people || {}), ...Object.keys(referenceRelationDoc.people || {}), ...missingRelatives])]
     .filter((id) => !byId.has(id));
   if (staleReferenceIds.length) {

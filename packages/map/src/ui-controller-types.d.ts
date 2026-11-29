@@ -526,6 +526,8 @@ export interface EntityDetail {
   /** Where Wikidata says a date comes from (packages/core/src/life-dates.mjs). */
   bornCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
   diedCitation?: import('../../core/src/life-dates.mjs').LifeDateCitation | null;
+  gender?: string | null;
+  genderSource?: string;
   firstYear?: string | number | null | undefined;
   lastYear?: string | number | null | undefined;
   stoodCount?: unknown;
@@ -533,6 +535,7 @@ export interface EntityDetail {
   firstPrefs?: unknown;
   relatedElectionCount?: unknown;
   officialProfiles?: Array<{ url: string; source?: string; label?: string }>;
+  portrait?: import('../../core/src/portrait.mjs').RecordPortrait | null;
   constituencyGroups?: EntityConstituencyGroup[];
   headlineCards?: Array<{ label: string; value: unknown; subtext?: string }>;
   metrics?: {

@@ -52,13 +52,21 @@ const viewerAssetVersions = Object.fromEntries(
   copyAnimationRuntimeAssets().map((target) => [`/${target.replace(/^site\//, '')}`, contentHash(target)])
 );
 
+// The lazy stylesheets, injected as __LAZY_STYLESHEETS__ (packages/map/src/lazy-stylesheet.mjs):
+// the rules of views whose code is a lazily loaded chunk, kept out of the entry CSS (its budget is
+// check:test2's "Entry CSS") and loaded with that code. Each is minified into chunks/ under a
+// content hash, like the JS chunks, so it can be served immutable (_headers /app/build/chunks/*).
+// Built before the bundle, which carries their URLs.
+const lazyStylesheets = await buildLazyStylesheets(['election-trends', 'stv-transfers']);
+
 const result = await esbuild.build({
   entryPoints: ['packages/map/app/boot.js'],
   bundle: true,
   minify: true,
   define: {
     __METADATA_INDEX_VERSION__: JSON.stringify(metadataIndexVersion),
-    __VIEWER_ASSET_VERSIONS__: JSON.stringify(viewerAssetVersions)
+    __VIEWER_ASSET_VERSIONS__: JSON.stringify(viewerAssetVersions),
+    __LAZY_STYLESHEETS__: JSON.stringify(lazyStylesheets)
   },
   // Keep inline @license banners that packages ship in their source. Only
   // maplibre-gl has one; the rest declare a licence but carry no comment, which
@@ -131,6 +139,34 @@ function outputFiles(dir) {
     else files.push(fullPath);
   }
   return files;
+}
+
+/**
+ * Minify each lazy stylesheet (packages/map/app/<name>.css) into chunks/<name>-<hash>.css.
+ * @param {string[]} names
+ * @returns {Promise<Record<string, string>>} each sheet's served URL by name
+ */
+async function buildLazyStylesheets(names) {
+  mkdirSync(`${BUILD_DIR}/chunks`, { recursive: true });
+  /** @type {Record<string, string>} */
+  const urls = {};
+  for (const name of names) {
+    const built = await esbuild.build({
+      entryPoints: [`packages/map/app/${name}.css`],
+      bundle: true,
+      minify: true,
+      write: false,
+      outdir: BUILD_DIR,
+      legalComments: 'eof',
+      logLevel: 'warning'
+    });
+    const css = built.outputFiles.map((file) => file.text).join('').replace(/[ \t]+$/gm, '');
+    const hash = createHash('sha256').update(css).digest('hex').slice(0, 12);
+    const file = `chunks/${name}-${hash}.css`;
+    writeFileSync(`${BUILD_DIR}/${file}`, css);
+    urls[name] = `${APP_BASE}/build/${file}`;
+  }
+  return urls;
 }
 
 function contentHash(/** @type {string} */ file) {

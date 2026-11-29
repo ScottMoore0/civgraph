@@ -187,6 +187,53 @@ test.describe('Words in parliament', () => {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+  // The interface language preview (site/assets/i18n/i18n.js): the flag a browser sets when the
+  // phrase is typed, and Irish chosen. The keys are data/i18n/strings/words.txt (drafts).
+  const irishPreview = async (page) => page.addInitScript(() => {
+    try { localStorage.setItem('civgraph.langPreview', '1'); localStorage.setItem('civgraph.lang', 'ga'); } catch (e) { /* */ }
+  });
+
+  test('English without the preview: no language runtime, the page as written', async ({ page }) => {
+    await routeWords(page);
+    await page.goto(PAGE + '?q=housing');
+    await expect(page.locator('#panels svg')).toBeVisible();
+    await expect(page.locator('h1')).toHaveText('Words in parliament');
+    await expect(page.locator('#chartHeading')).toHaveText('Uses per million words, by year');
+    expect(await page.evaluate(() => Boolean(document.querySelector('script[data-i18n-runtime]')))).toBe(false);
+    await expect(page.locator('#panels svg').first()).toHaveAttribute('aria-label', /^Uses per million words, \d{4} to \d{4}\. housing, highest /);
+  });
+
+  for (const width of [1280, 375]) {
+    test(`the Irish preview translates the interface and leaves the data (${width}px)`, async ({ page }) => {
+      await routeWords(page);
+      await irishPreview(page);
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(PAGE + '?q=housing,partition&split=party');
+      await expect(page.locator('html')).toHaveAttribute('lang', 'ga');
+      await expect(page.locator('h1')).toHaveText('Focail sa pharlaimint');
+      await expect(page.locator('#chartHeading')).toHaveText('Úsáidí in aghaidh an mhilliúin focal, de réir bliana');
+      await expect(page.locator('label[for="sm"]')).toHaveText('Slíomadh');
+      await expect(page.locator('#status')).toContainText('“housing”:');
+      await expect(page.locator('#status')).toContainText('úsáid');
+      // The charts: the HTML around them, and the SVG's summary, which the page translates itself.
+      const panel = page.locator('#panels figure').first();
+      await expect(panel.locator('.unit')).toHaveText('úsáidí in aghaidh an mhilliúin focal');
+      await expect(panel.locator('svg')).toHaveAttribute('aria-label', /^housing — Dáil: úsáidí in aghaidh an mhilliúin focal, \d{4} go \d{4}\. /);
+      await expect(page.locator('#chartIntro')).toContainText('Cairt amháin in aghaidh an téarma');
+      await expect(panel.locator('summary')).toHaveText('Tábla na bhfigiúirí breactha');
+      // The tables: headings in Irish, people and parties as they are.
+      await expect(page.locator('#speakers thead')).toContainText('Cainteoir');
+      await expect(page.locator('#parties thead')).toContainText('Sciar na n-úsáidí');
+      await expect(page.locator('#parties a[href="/browse/#/parties/fianna-fail"]')).toHaveText('Fianna Fáil');
+      await expect(page.locator('#parties a[href="/browse/#/parties/fianna-fail"]')).toHaveAttribute('translate', 'no');
+      // The ?lang= of this page is the counts' language: the Irish interface leaves the counts English.
+      await expect(page.locator('input[name="lang"][value="en"]')).toBeChecked();
+      expect(new URL(page.url()).searchParams.get('lang')).toBe(null);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
   for (const theme of ['light', 'dark']) {
     test(`no serious accessibility failures (${theme})`, async ({ page }) => {
       const AxeBuilder = require('@axe-core/playwright').default;

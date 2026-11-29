@@ -6,6 +6,9 @@
 
 var loop;
 var activeFinalStatusTimers = [];
+// The fitted layout's vote text (animateStages option `compact`): the running total and the status,
+// without the "+ transfer" column, so it fits beside a phone's bars.
+var compactTransferText = false;
 var NON_TRANSFERABLE_CANONICAL = 'nontransferable';
 
 // Utility: format number string with commas (e.g. "12345" ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ "12,345")
@@ -1152,6 +1155,9 @@ function buildTransferDisplayText(previousTotal, finalTotal, statusText, totalWi
             html += blank(3 + dw); // 3 for ' + ', dw for delta column
         }
     }
+    if (compactTransferText) {
+        html = padTo(safeFinal, 0);
+    }
     if (statusText) {
         html += ' <span style="font-family:Inter,sans-serif;">' + statusText + '</span>';
     }
@@ -1214,23 +1220,33 @@ function animateStages(selectionOrYear, constituencyFolder) {
     var speed = 1;
     var leftPadding = 10;
     var nameSpace = 200;
+    var layoutOptions = (typeof selectionOrYear === 'object' && selectionOrYear !== null) ? selectionOrYear : {};
     // Accept dynamic maxWidth from caller to fit the results pane
-    var maxWidth = (typeof selectionOrYear === 'object' && selectionOrYear !== null && selectionOrYear.maxWidth)
-        ? selectionOrYear.maxWidth : 0;
+    var maxWidth = layoutOptions.maxWidth ? layoutOptions.maxWidth : 0;
+    // The fitted layout (map UI review, 28 Nov 2026): the map app lays the animation out again at
+    // the size of its pane rather than shrinking a fixed layout with a CSS transform. `scale` sizes
+    // every row, column and font (the CSS reads it as --ev-k on the container); `fit` keeps the
+    // bars and their text inside maxWidth; `compact` (a phone) drops the percentage column and the
+    // "+ transfer" figures, which By Count lists.
+    var layoutScale = layoutOptions.scale > 0 ? Math.min(1, layoutOptions.scale) : 1;
+    var fitLayout = Boolean(layoutOptions.fit) && maxWidth > 0;
+    var compactLayout = fitLayout && Boolean(layoutOptions.compact);
+    compactTransferText = compactLayout;
     // Scale nameSpace down on narrow panes: use 35% of maxWidth, capped at 80-200px
     if (maxWidth > 0) {
-        nameSpace = Math.min(200, Math.max(80, Math.floor(maxWidth * 0.35)));
+        nameSpace = Math.min(Math.round(200 * layoutScale), Math.max(Math.round(80 * layoutScale), Math.floor(maxWidth * (compactLayout ? 0.42 : 0.35))));
         leftPadding = 5; // tighter padding on constrained panes
     }
-    var pctWidth = 110; // width of percentage column between names and bars
+    var pctWidth = compactLayout ? 0 : Math.round(110 * layoutScale); // width of percentage column between names and bars
     var startLeft = leftPadding + nameSpace + pctWidth;
     var rightMargin = maxWidth > 0 ? 5 : 10;
     var voteWidth = maxWidth > 0 ? Math.max(maxWidth - leftPadding - nameSpace - pctWidth - rightMargin, 60) : 400;
     var postPosition = leftPadding + nameSpace + pctWidth + voteWidth;
     var running = true;
     var earlyStage = true;
-    var topMargin = 50; // extra space above first candidate for quota header/bracket
-    var rowHeight = 35; // vertical spacing per candidate row (must accommodate font descenders)
+    var topMargin = Math.round(50 * layoutScale); // extra space above first candidate for quota header/bracket
+    var rowHeight = Math.max(14, Math.round(35 * layoutScale)); // vertical spacing per candidate row (must accommodate font descenders)
+    var barHeight = Math.round(25 * layoutScale);
 
     var useLegacyPath = true;
     var requestUrl;
@@ -2214,7 +2230,7 @@ function animateStages(selectionOrYear, constituencyFolder) {
             var measurer = document.createElement('span');
             measurer.style.cssText =
                 'position:absolute;visibility:hidden;white-space:nowrap;' +
-                'font-size:24.98px;font-weight:600;padding-left:8px;border-left:6px solid transparent;';
+                'font-size:' + (24.98 * layoutScale) + 'px;font-weight:600;padding-left:8px;border-left:6px solid transparent;';
             document.body.appendChild(measurer);
             var maxMeasured = 0;
             for (var m = 0; m < candidates.length; m++) {
@@ -2226,15 +2242,15 @@ function animateStages(selectionOrYear, constituencyFolder) {
 
             // Add a small buffer (10px) and cap at 70% of maxWidth
             var fitted = maxMeasured + 10;
-            var cap = maxWidth > 0 ? Math.floor(maxWidth * 0.70) : 300;
-            nameSpace = Math.max(80, Math.min(fitted, cap));
+            var cap = maxWidth > 0 ? Math.floor(maxWidth * (compactLayout ? 0.45 : fitLayout ? 0.4 : 0.70)) : 300;
+            nameSpace = Math.max(Math.round(80 * layoutScale), Math.min(fitted, cap));
             startLeft = leftPadding + nameSpace + pctWidth;
             voteWidth = maxWidth > 0 ? Math.max(maxWidth - leftPadding - nameSpace - pctWidth - rightMargin, 60) : 400;
             postPosition = leftPadding + nameSpace + pctWidth + voteWidth;
         })();
 
         // Recalculate qFactor so second-longest candidate bar fills voteWidth - 10px
-        var scaleVotes2 = secondMaxTotalVotes > 0 ? secondMaxTotalVotes : maxTotalVotes;
+        var scaleVotes2 = fitLayout ? maxTotalVotes : (secondMaxTotalVotes > 0 ? secondMaxTotalVotes : maxTotalVotes);
         if (scaleVotes2 > 0) {
             qFactor = (voteWidth - 10) / scaleVotes2;
         }
@@ -2249,7 +2265,7 @@ function animateStages(selectionOrYear, constituencyFolder) {
         $('.inline-quota').remove();
         var topRow = document.querySelector('.ev-animation-top-row');
         // Up to 15 stages, the stage numbers, pause/play and the quota share one line.
-        if (counts <= 15) {
+        if (counts <= 15 && !fitLayout) {
             if (topRow) topRow.setAttribute('data-inline-quota', 'true');
             topMargin = 5; // no quota header in animation area
         } else {
@@ -2270,7 +2286,8 @@ function animateStages(selectionOrYear, constituencyFolder) {
         bbExtraRows += 1; // Turnout row
         if (didNotVote !== null && didNotVote > 0) bbExtraRows += 3;
         bbExtraRows += 1; // Electorate row
-        var contentWidth = postPosition + rightMargin + 380;
+        // The fitted layout keeps its text inside maxWidth, so it needs no allowance for it.
+        var contentWidth = postPosition + rightMargin + (fitLayout ? 0 : 380);
         // After firstCount, measure the actual scrollWidth which includes
         // absolutely positioned children that may extend beyond the container
         var actualScroll = document.getElementById('animation');
@@ -2284,14 +2301,14 @@ function animateStages(selectionOrYear, constituencyFolder) {
             var vRight = allVoteDivs[vi].offsetLeft + allVoteDivs[vi].scrollWidth;
             if (vRight > contentWidth) contentWidth = vRight;
         }
-        contentWidth += 40; // right-edge safety margin to prevent clipping at pane boundary
+        if (!fitLayout) contentWidth += 40; // right-edge safety margin to prevent clipping at pane boundary
         $('#animation').data('boundingBox', {
             width: contentWidth,
-            height: topMargin + ((bbRows + bbExtraRows) * rowHeight) - (rowHeight - 25)
+            height: topMargin + ((bbRows + bbExtraRows) * rowHeight) - (rowHeight - barHeight)
         });
         // Set width so all absolutely-positioned text (status, transfer rects) is visible
         $('#animation').width(contentWidth);
-        $('#animation').css('padding-right', '40px');
+        $('#animation').css('padding-right', fitLayout ? '0' : '40px');
 
         var countNumber = 2;  //global loop variable
         var isPaused = false;
@@ -2337,7 +2354,7 @@ function animateStages(selectionOrYear, constituencyFolder) {
         extraRows += 1; // Turnout row
         if (didNotVote !== null && didNotVote > 0) extraRows += 3;
         extraRows += 1; // Electorate row
-        var totalAnimHeight = topMargin + (candidates.length + extraRows) * rowHeight - (rowHeight - 25);
+        var totalAnimHeight = topMargin + (candidates.length + extraRows) * rowHeight - (rowHeight - barHeight);
 
         $("#animation").height(totalAnimHeight);
         // Height: stop at the last real candidate (exclude Non-transferable)
@@ -2358,7 +2375,7 @@ function animateStages(selectionOrYear, constituencyFolder) {
         $('#quota-header-label, #quota-bracket').remove(); // remove any existing
         if (quotaValue !== null && quotaValue > 0 && quotaLinePosition !== null) {
             var quotaHeaderText = '<span style="font-family:Inter,sans-serif;">Quota </span>' + formatVoteNumber(quotaValue);
-            if (counts <= 15) {
+            if (counts <= 15 && !fitLayout) {
                 // Append to menuBar so it's on the same visual line as stage buttons
                 var quotaHeader = $('<div id="quota-header-label" style="' +
                     'position:absolute;top:50%;left:' + quotaLinePosition + 'px;' +
@@ -2386,7 +2403,7 @@ function animateStages(selectionOrYear, constituencyFolder) {
                 var quotaHeader = $('<div id="quota-header-label" style="' +
                     'position:absolute;top:5px;left:' + quotaLinePosition + 'px;' +
                     'transform:translateX(-100%);z-index:4;' +
-                    'color:#fff;font-weight:bold;font-size:24.98px;' +
+                    'color:#fff;font-weight:bold;font-size:' + (24.98 * layoutScale) + 'px;' +
                     'font-family:Source Code Pro,monospace;font-feature-settings:zero;' +
                     'text-shadow:3px 3px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,2px 2px 0 #000;' +
                     'white-space:nowrap;pointer-events:none;' +
@@ -2394,9 +2411,9 @@ function animateStages(selectionOrYear, constituencyFolder) {
                 quotaHeader.appendTo('#animation');
                 // Bracket line showing quota width
                 var bracketWidth = quotaLinePosition - startLeft;
-                if (bracketWidth > 0 && counts > 15) {
+                if (bracketWidth > 0 && (counts > 15 || fitLayout)) {
                     var bracket = $('<div id="quota-bracket" style="' +
-                        'position:absolute;top:37px;left:' + startLeft + 'px;' +
+                        'position:absolute;top:' + Math.round(37 * layoutScale) + 'px;left:' + startLeft + 'px;' +
                         'width:' + bracketWidth + 'px;height:0;' +
                         'border-top:2px solid #fff;border-left:2px solid #fff;border-right:2px solid #fff;' +
                         'pointer-events:none;' +
@@ -2571,7 +2588,9 @@ function animateStages(selectionOrYear, constituencyFolder) {
         if (didNotVote !== null && didNotVote > 0) {
             var dnvTop = topMargin + (staticBarRow * rowHeight);
             var dnvWidth = (didNotVote * qFactor) / 3;
-            var dnvHeight = 3 * 25;
+            // Fitted, the bar stops at the bars' edge rather than run past the pane.
+            if (fitLayout) dnvWidth = Math.min(dnvWidth, Math.max(0, postPosition - startLeft));
+            var dnvHeight = 3 * barHeight;
             var dnvLabel = $('<div class="candidateLabel static-info-label" style="' +
                 'top:' + dnvTop + 'px;left:' + leftPadding + 'px;width:' + nameSpace + 'px;' +
                 'line-height:' + dnvHeight + 'px;height:' + dnvHeight + 'px;' +

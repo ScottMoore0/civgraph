@@ -16,7 +16,12 @@
  *
  * Pure: the table and the rows are passed in. Neither layer touches the name as printed, nor the
  * name the person ids are keyed on: the result is a separate display name and its parts.
+ *
+ * The parts a candidacy carries (its nameParts) are this module's for these councils, in the one
+ * shape of packages/core/src/person-name-parts.mjs (cleanedNameParts): the general reader,
+ * personNameParts(), is not run over them a second time.
  */
+import { compactNameParts } from './person-name-parts.mjs';
 
 /**
  * @typedef {{ abbr: string, forms: string[], expansion: string, rule: string, examples?: string[] }} ForenameRule
@@ -302,6 +307,17 @@ function shownTitlesOf(cleaned, table, hasFirst) {
     rest = rest.slice(form.length).trim();
   }
   return out;
+}
+
+/**
+ * A cleaned name's parts as a candidacy carries them (person-name-parts.mjs NameParts): empty
+ * parts left out, and none at all for a name the cleaning could not split (a peer, an unknown
+ * tail), rather than a second reader's guess.
+ * @param {CleanedName} cleaned
+ * @returns {import('./person-name-parts.mjs').NameParts}
+ */
+export function cleanedNameParts(cleaned) {
+  return cleaned.parsed ? compactNameParts(cleaned.parts) : {};
 }
 
 /**

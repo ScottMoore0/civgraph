@@ -23,11 +23,13 @@ import { ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_REPORT } from '@civgra
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { manifestCouncilSets } from '@civgraph/registries/councils.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
+import { personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
 import { countNoun } from '@civgraph/core/format.js';
-import { cleanedWithFill } from '@civgraph/core/printed-names.mjs';
+import { cleanedNameParts, cleanedWithFill, cleanPrintedName } from '@civgraph/core/printed-names.mjs';
 import { areaCandidateColours, areaCountSheet, areaFeatureNames, areaResultsFirst, areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
 
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceRow} SourceRow */
@@ -616,6 +618,42 @@ function rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) {
 // anything no rule settles stay blank, which the site shows as "No label".
 // The file is part of the parties registry (data/registries/parties.json parts.labelInterpretations).
 const partyLabelInterpreter = createPartyLabelInterpreter(labelInterpretationRules(loadRegistry('parties')));
+// The one party resolver (Elections review of 28 Nov 2026, phase 0.1): every candidacy carries the
+// party it is counted under, however its label was printed.
+const PARTY_RESOLVER = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+
+/**
+ * Each candidate's partyId and partyName (party-resolver.mjs) and nameParts, in place; `party`
+ * stays the label as the source prints it. The body and date pick the registry's narrowed aliases ("Republican" is
+ * Sinn Féin in the Dáil of 1923-27).
+ *
+ * The parts are read by one rule set per candidacy: a pre-1973 NI council's are those of its
+ * cleaned name (printed-names.mjs: the contest's candidacies carry them from applyPrintedNames,
+ * fill and all; a summary row, which no fill is keyed to, takes the table's cleaning of its name),
+ * never a second reading by personNameParts; every other candidacy's are personNameParts' reading.
+ * @param {Array<{ candidates?: Array<Record<string, unknown>> }>} results
+ * @param {{ bodySlug?: string | null, bodyGroup?: string | null, date?: string | null }} entry
+ */
+function stampCandidateParties(results, entry) {
+  const context = { body: entry.bodySlug || null, bodyGroup: entry.bodyGroup || null, date: entry.date || null };
+  const printedNames = printedNamesApply(entry);
+  for (const result of results) {
+    for (const candidate of result.candidates || []) {
+      const party = PARTY_RESOLVER.resolve(candidate['party'], context);
+      candidate['partyId'] = party.id;
+      candidate['partyName'] = party.name;
+      // The cleaned name in its parts (owner decision O5); nameAsPrinted stays verbatim, titles and all.
+      if (printedNames) {
+        if (candidate['nameParts'] || !candidate['name'] || candidate['name'] === 'Non-transferable') continue;
+        const parts = cleanedNameParts(cleanPrintedName(String(candidate['name']), /** @type {NonNullable<typeof nameTable>} */ (nameTable)));
+        if (parts.last) candidate['nameParts'] = parts;
+        continue;
+      }
+      const parts = personNameParts(candidate['name']);
+      if (parts.last) candidate['nameParts'] = parts;
+    }
+  }
+}
 
 /**
  * @template {RawResult | null | undefined} R
@@ -786,6 +824,12 @@ const nameTable = existsSync(NAME_TABLE) ? readJson(NAME_TABLE) : null;
 const forenameFillIndex = new Map(Object.entries(existsSync(FORENAME_FILLS) ? readJson(FORENAME_FILLS).fills || {} : {}));
 
 /**
+ * Whether a body's candidates are named by the printed-names cleaning (the pre-1973 NI councils).
+ * @param {{ bodySlug?: string | null }} entry
+ */
+const printedNamesApply = (entry) => Boolean(nameTable && entry.bodySlug && PRE1973_COUNCIL_BODY_SLUGS.has(entry.bodySlug));
+
+/**
  * @template {RawResult | null | undefined} R
  * @param {{ bodySlug: string }} entry
  * @param {string | null | undefined} resultPath
@@ -793,7 +837,7 @@ const forenameFillIndex = new Map(Object.entries(existsSync(FORENAME_FILLS) ? re
  * @returns {R}
  */
 function applyPrintedNames(entry, resultPath, rawResult) {
-  if (!nameTable || !resultPath || !rawResult || !PRE1973_COUNCIL_BODY_SLUGS.has(entry.bodySlug)) return rawResult;
+  if (!resultPath || !rawResult || !printedNamesApply(entry)) return rawResult;
   const fills = forenameFillIndex.get(slash(path.relative(ROOT, resultPath))) || {};
   for (const row of rawResult.Constituency?.countGroup || []) {
     const name = ElectionDomain.candidateDisplayName(row);
@@ -801,7 +845,8 @@ function applyPrintedNames(entry, resultPath, rawResult) {
     const fill = fills[name];
     const cleaned = cleanedWithFill(name, nameTable, fill);
     row['Name_Display'] = cleaned.display;
-    row['Name_Parts'] = cleaned.parts;
+    const parts = cleanedNameParts(cleaned);
+    if (parts.last) row['Name_Parts'] = parts;
     if (cleaned.changes.length) row['Name_Changes'] = cleaned.changes;
     if (fill?.evidence?.length && cleaned.parts.first === fill.first) row['Name_Fill_Evidence'] = fill.evidence;
   }
@@ -1751,7 +1796,9 @@ function resolveElectionGeography(entry) {
     ]);
   }
   if (body === 'Northern Ireland Assembly') {
-    if (year >= 2007) return { sourceMapId: 'assembly-areas-2008' };
+    // The Assembly is elected in the Westminster constituencies. The 2008 order took effect at the
+    // 2010 general election, so the Assembly first used them in 2011; 2007 was on the 1995 seats.
+    if (year >= 2011) return { sourceMapId: 'assembly-areas-2008' };
     if (year >= 1998) return { sourceMapId: 'assembly-areas-1995' };
     if (year === 1982) return { sourceMapId: 'assembly-areas-1982' };
     return { sourceMapId: 'assembly-areas-1970' };
@@ -1773,7 +1820,10 @@ function resolveElectionGeography(entry) {
     if (date >= '2016-02-26') return { sourceMapId: 'dail-2013' };
     if (date >= '2011-02-25') return { sourceMapId: 'dail-2009' };
     if (date >= '2007-05-24') return { sourceMapId: 'dail-2005' };
-    if (date >= '1997-06-06') return { sourceMapId: 'dail-1998' };
+    // The Electoral (Amendment) Act 1995's constituencies were fought in 1997, the 1998 Act's in
+    // 2002 (as DAIL_SETS_BY_FIRST_USE below has it).
+    if (date >= '2002-05-17') return { sourceMapId: 'dail-1998' };
+    if (date >= '1997-06-06') return { sourceMapId: 'dail-1995' };
     if (date >= '1992-11-25') return { sourceMapId: 'dail-1990' };
     if (date >= '1987-02-17') return { sourceMapId: 'dail-1983' };
     if (date >= '1981-06-11') return { sourceMapId: 'dail-1980' };
@@ -2480,14 +2530,17 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
   // apply to them: otherwise the 2024 Laois candidate filed under Austin Stack's id would be
   // detached in the results and quietly re-attached through the summary.
   applyLifespanEvidence(entry, { candidates: mainLikeCandidateSummary.rows });
+  stampCandidateParties(results, entry);
+  stampCandidateParties([{ candidates: mainLikeCandidateSummary.rows }], entry);
   // A party's own ballots have no party summary: every candidate is of one party, and adding up
-  // the ballots of an exhaustive ballot would count one vote several times.
+  // the ballots of an exhaustive ballot would count one vote several times. Every other body,
+  // the Dáil included, is summed from the corrected results: the Dáil's table was summed from the
+  // raw scraper rows, before the source-checked fixes and the de-duplication, and gave September
+  // 1927 161 seats for a 153-seat Dáil (Elections review of 28 Nov 2026, A1).
   const partySummary = isPartyInternalBody(entry)
     ? []
-    : entry.bodySlug === 'dail-eireann'
-      ? mainLikePartySummary.rows
-      // Neither reads localBody, the one field whose type differs (null outside the councils).
-      : ElectionDomain.buildPartySummary(/** @type {ContestResult[]} */ (results));
+    // Neither reads localBody, the one field whose type differs (null outside the councils).
+    : ElectionDomain.buildPartySummary(/** @type {ContestResult[]} */ (results));
   const entityIndex = ElectionDomain.buildEntityIndex(/** @type {ContestResult[]} */ (results));
   return {
     schemaVersion: 1,
@@ -2527,7 +2580,8 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
     unmatchedConstituencies: unique(unmatched),
     availableStyleModes,
     partySummary,
-    mainLikePartySummary: mainLikePartySummary.rows,
+    // The map pane's overall table reads this: the corrected table, as every other view has it.
+    mainLikePartySummary: isPartyInternalBody(entry) ? mainLikePartySummary.rows : partySummary,
     mainLikeTotals: mainLikePartySummary.totals,
     mainLikeCandidateSummary: mainLikeCandidateSummary.rows,
     mainLikeCandidateTotals: mainLikeCandidateSummary.totals,

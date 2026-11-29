@@ -183,6 +183,7 @@ export interface ElectionsView extends Pick<ElectionManager,
   | 'isElectionLoaded'
   | 'lastSeatCircleRenderMs'
   | 'legendModel'
+  | 'partyStripModel'
   | 'load'
   | 'loadBundle'
   | 'loadElection'
@@ -191,6 +192,8 @@ export interface ElectionsView extends Pick<ElectionManager,
   | 'renderPanel'
   | 'restoreURLState'
   | 'setPaneCollapsed'
+  | 'setPaneSize'
+  | 'paneSize'
   | 'showFeatureResults'
   | 'unloadElection'
   | 'updateElectionTimeline'> {
@@ -233,6 +236,8 @@ export interface MapApp {
   searchQuery: string;
   /** The entity page shown, if one is (entity-bridge.js). */
   currentPage: { kind?: string; key?: string; title?: string; typeLabel?: string } | null;
+  /** The page the address names while a restore opens it (url-state.js), else null. */
+  pendingPage: { kind: string; key: string } | null;
   /** The catalogue's search worker (search.js) and its answers by request number. */
   searchWorker: Worker | null;
   searchWorkerReady: ReturnType<typeof import('../state-helpers.mjs').createFlag>;
@@ -426,6 +431,7 @@ export interface MapApp {
   updateEditionRoles(): void;
   /** legend.js */
   updateMapLegend(): void;
+  updatePartyStrip(model: import('../views/party-strip-view.mjs').PartyStripModel | null): void;
 }
 
 /**

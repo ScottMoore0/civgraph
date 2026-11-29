@@ -163,8 +163,16 @@ async function get(type, pathAndQuery, env = {}, headers = {}) {
 
 const ON = { CIVGRAPH_SSR_RECORDS: 'persons,sources,register-interests' };
 
-test('without a flag the live route is unchanged: the Browse shell with the record head', async () => {
-  const res = await get('persons', PERSON.slug);
+const OFF = { CIVGRAPH_SSR_RECORDS: 'none' };
+
+test('without a flag every record page is server-rendered (the default since Browse phase 2)', async () => {
+  const body = await (await get('persons', PERSON.slug)).text();
+  assert.ok(body.includes('cg-record-header'));
+  assert.ok(!body.includes('id="browseHero"'));
+});
+
+test('with the flag set to none the route is as before: the Browse shell with the record head', async () => {
+  const res = await get('persons', PERSON.slug, OFF);
   assert.equal(res.status, 200);
   const body = await res.text();
   assert.ok(body.includes('id="browseHero"'), 'the Browse app shell');
@@ -173,7 +181,7 @@ test('without a flag the live route is unchanged: the Browse shell with the reco
 });
 
 test('?ssr=1 is ignored unless previews are enabled', async () => {
-  const body = await (await get('persons', `${PERSON.slug}?ssr=1`)).text();
+  const body = await (await get('persons', `${PERSON.slug}?ssr=1`, OFF)).text();
   assert.ok(body.includes('id="browseHero"'));
 });
 
@@ -199,10 +207,11 @@ test('with the flag each type renders completely on the server', async () => {
 test('the person page carries the candidacies, links and escaped data', async () => {
   const body = await (await get('persons', PERSON.slug, ON)).text();
   assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2016-02-26">2016 Irish general election</a>'));
-  assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2016-02-26-louth">Louth</a>'));
+  // The contest is reached from its result; the constituency cell links only to a constituency page.
+  assert.ok(body.includes('<a href="/browse/elections/dail-eireann-2016-02-26-louth">'));
   assert.ok(body.includes('href="/browse/elections/northern-ireland-forum-for-political-dialogue-1996-05-30-regional-list"'));
   assert.ok(body.includes('(printed: Provisional Sinn Féin)'));
-  assert.ok(body.includes('<td class="cg-num">10,661</td><td class="cg-num">15.8%</td>'));
+  assert.ok(body.includes('<td class="cg-num" data-label="Votes">10,661</td><td class="cg-num" data-label="%">15.8%</td>'));
   assert.ok(body.includes('Example &lt;Relative&gt;'));
   assert.ok(!body.includes('href="javascript:'), 'unsafe URLs never reach an href');
   assert.ok(body.includes('"birthDate":"1948-10-06"'));
@@ -230,7 +239,7 @@ test('a person slug whose id was retired or whose name changed redirects through
 });
 
 test('a preview is noindex and uncached', async () => {
-  const res = await get('sources', `${SOURCE.slug}?ssr=1`, { CIVGRAPH_SSR_PREVIEW: '1' });
+  const res = await get('sources', `${SOURCE.slug}?ssr=1`, { ...OFF, CIVGRAPH_SSR_PREVIEW: '1' });
   assert.equal(res.headers.get('Cache-Control'), 'private, no-store');
   assert.ok((await res.text()).includes('<meta name="robots" content="noindex">'));
 });
@@ -261,12 +270,15 @@ test('a matching If-None-Match gets a 304', async () => {
 
 test('ssrMode reads the flags', () => {
   const url = new URL('https://civgraph.net/browse/persons/x?ssr=1');
-  assert.deepEqual(ssrMode({}, 'persons', url), { ssr: false, preview: false });
+  // Unset is the configured default, 'all' (Browse review phase 2); 'none' turns it off.
+  for (const type of ['persons', 'sources', 'elections', 'parties', 'maps', 'offices', 'constituencies', 'bodies', 'publishers', 'places']) {
+    assert.deepEqual(ssrMode({}, type, url), { ssr: true, preview: false }, type);
+  }
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'none' }, 'persons', url), { ssr: false, preview: false });
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'sources' }, 'persons', url), { ssr: false, preview: false });
   assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'all' }, 'sources', url), { ssr: true, preview: false });
-  // Elections and parties have templates since phase 2 (records tables); maps do not yet.
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'all' }, 'elections', url), { ssr: true, preview: false });
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'all' }, 'maps', url), { ssr: false, preview: false });
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url), { ssr: true, preview: true });
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'none', CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url), { ssr: true, preview: true });
+  assert.deepEqual(ssrMode({}, 'proni', url), { ssr: false, preview: false }, 'a type with no template');
 });
 
 test('candidacy links follow the election and contest slug rules', () => {
@@ -333,4 +345,18 @@ test('a person page shows the notes its record holds, each under its heading, an
   assert.match(withNotes, /<div class="cg-notice"><strong class="cg-notice__title">About this record<\/strong><p>Two official lists hold two people &lt;one man&gt;\.<\/p><\/div>/);
   assert.match(withNotes, /<strong class="cg-notice__title">About the dates<\/strong><p>Died January 1987, not 1976\.<\/p>/);
   assert.ok(!withNotes.includes('not shown'), 'a kind with no heading is not shown');
+});
+
+test('a person page shows a gender only with its sources, and the DIB entry as a reference link (28 Nov 2026)', () => {
+  assert.ok(!String(personBody(PERSON).body).includes('<dt>Gender</dt>'));
+  const body = String(personBody({
+    ...PERSON,
+    gender: 'F',
+    genderCitations: [{ label: 'Wikidata, Q1 (sex or gender, P21)', url: 'https://www.wikidata.org/wiki/Q1#P21', licence: 'CC0 1.0' }],
+    officialProfiles: [{ source: 'Dictionary of Irish Biography (Royal Irish Academy)', label: 'Dictionary of Irish Biography', url: 'https://doi.org/10.3318/dib.002493.v1', licence: 'CC BY 4.0' }],
+  }).body);
+  assert.match(body, /Gender[\s\S]{0,80}Female/);
+  assert.ok(body.includes('href="https://www.wikidata.org/wiki/Q1#P21"'));
+  assert.ok(body.includes('gender'));
+  assert.ok(body.includes('href="https://doi.org/10.3318/dib.002493.v1"'));
 });

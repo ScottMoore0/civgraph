@@ -269,14 +269,14 @@ test('FN-03: the dataset phases use the loader\'s names; only loading stops stor
 test('FN-L: the modes are closed sets', () => {
   const url = (q = '') => new URL(`https://civgraph.net/browse/persons/x${q}`);
   const seen = new Set([
-    ssrModeName({}, 'persons', url()),
+    ssrModeName({ CIVGRAPH_SSR_RECORDS: 'none' }, 'persons', url()),
     ssrModeName({ CIVGRAPH_SSR_RECORDS: 'persons' }, 'persons', url()),
-    ssrModeName({ CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url('?ssr=1')),
-    ssrModeName({ CIVGRAPH_SSR_RECORDS: 'all' }, 'maps', url()),
+    ssrModeName({ CIVGRAPH_SSR_RECORDS: 'none', CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url('?ssr=1')),
+    ssrModeName({}, 'persons', url()),
   ]);
   assert.deepEqual([...seen].sort(), [...SSR_MODES].sort());
   for (const mode of SSR_MODES) assert.ok(['legacy', 'ssr', 'ssr-preview'].includes(mode));
-  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url()), { ssr: false, preview: false }, 'no preview without ?ssr=1');
+  assert.deepEqual(ssrMode({ CIVGRAPH_SSR_RECORDS: 'none', CIVGRAPH_SSR_PREVIEW: '1' }, 'persons', url()), { ssr: false, preview: false }, 'no preview without ?ssr=1');
   assert.deepEqual([...FEATURE_ID_MODES], ['duplicate-aware', 'unique']);
   assert.deepEqual([...LAYER_VIEWS], ['full', 'index']);
   assert.deepEqual([...VERSION_STATUSES], ['stable', 'superseded', 'sunset']);

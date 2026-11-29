@@ -584,6 +584,15 @@
                                   },
                                   "unopposedSeats": {
                                     "type": "number"
+                                  },
+                                  "partyId": {
+                                    "type": "string"
+                                  },
+                                  "labels": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
                                   }
                                 },
                                 "required": [
@@ -2271,6 +2280,45 @@
                                   "name"
                                 ]
                               }
+                            },
+                            "portrait": {
+                              "type": "object",
+                              "properties": {
+                                "file": {
+                                  "type": "string"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                },
+                                "listWidth": {
+                                  "type": "number"
+                                },
+                                "listHeight": {
+                                  "type": "number"
+                                },
+                                "author": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "licenceUrl": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "file",
+                                "width",
+                                "height",
+                                "licence",
+                                "source"
+                              ]
                             }
                           },
                           "required": [
@@ -2402,6 +2450,45 @@
                                   "name"
                                 ]
                               }
+                            },
+                            "portrait": {
+                              "type": "object",
+                              "properties": {
+                                "file": {
+                                  "type": "string"
+                                },
+                                "width": {
+                                  "type": "number"
+                                },
+                                "height": {
+                                  "type": "number"
+                                },
+                                "listWidth": {
+                                  "type": "number"
+                                },
+                                "listHeight": {
+                                  "type": "number"
+                                },
+                                "author": {
+                                  "type": "string"
+                                },
+                                "licence": {
+                                  "type": "string"
+                                },
+                                "licenceUrl": {
+                                  "type": "string"
+                                },
+                                "source": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "file",
+                                "width",
+                                "height",
+                                "licence",
+                                "source"
+                              ]
                             }
                           },
                           "required": [
@@ -2546,6 +2633,45 @@
                                     "name"
                                   ]
                                 }
+                              },
+                              "portrait": {
+                                "type": "object",
+                                "properties": {
+                                  "file": {
+                                    "type": "string"
+                                  },
+                                  "width": {
+                                    "type": "number"
+                                  },
+                                  "height": {
+                                    "type": "number"
+                                  },
+                                  "listWidth": {
+                                    "type": "number"
+                                  },
+                                  "listHeight": {
+                                    "type": "number"
+                                  },
+                                  "author": {
+                                    "type": "string"
+                                  },
+                                  "licence": {
+                                    "type": "string"
+                                  },
+                                  "licenceUrl": {
+                                    "type": "string"
+                                  },
+                                  "source": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "file",
+                                  "width",
+                                  "height",
+                                  "licence",
+                                  "source"
+                                ]
                               }
                             },
                             "required": [
@@ -7473,6 +7599,898 @@
                   "type": "string"
                 },
                 "description": "The matches as CSV (at most 50,000 rows), streamed"
+              }
+            }
+          },
+          "301": {
+            "description": "A renamed record: Location gives its current address under this version"
+          },
+          "304": {
+            "description": "Not modified (If-None-Match matched the ETag)"
+          },
+          "4XX": {
+            "description": "A bad or unknown request",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "The data store is unavailable or failed",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/libraries/search": {
+      "get": {
+        "operationId": "librariesSearch",
+        "summary": "Irish university library catalogues (QUB, University of Galway, UL, DCU), within Civgraph scope: works with their Held by lists",
+        "description": "The answer of /_api/libraries/search, which stays as an alias. Variants: results (the default).",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lib",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dir",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "title": "results (the default)",
+                      "description": "A page of matching works (one more than limit), each with its Held by list, and on the first page the capped total and the count for each library",
+                      "type": "object",
+                      "properties": {
+                        "query": {
+                          "type": "string"
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "libraries": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "workKey": {
+                                "type": "string"
+                              },
+                              "library": {
+                                "type": "string"
+                              },
+                              "mmsId": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "author": {
+                                "type": "string"
+                              },
+                              "imprint": {
+                                "type": "string"
+                              },
+                              "year": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "format": {
+                                "type": "string"
+                              },
+                              "tags": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "holdingUrl": {
+                                "type": "string"
+                              },
+                              "heldBy": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "library": {
+                                      "type": "string"
+                                    },
+                                    "mmsId": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "holdingUrl": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "library",
+                                    "mmsId",
+                                    "url",
+                                    "holdingUrl"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "workKey",
+                              "library",
+                              "mmsId",
+                              "title",
+                              "author",
+                              "imprint",
+                              "year",
+                              "format",
+                              "tags",
+                              "url",
+                              "holdingUrl",
+                              "heldBy"
+                            ]
+                          }
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": [
+                            "integer",
+                            "null"
+                          ]
+                        },
+                        "totalCapped": {
+                          "type": "boolean"
+                        },
+                        "libraryCounts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "library": {
+                                "type": "string"
+                              },
+                              "n": {
+                                "type": "integer"
+                              },
+                              "capped": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "library",
+                              "n",
+                              "capped"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "query",
+                        "tags",
+                        "libraries",
+                        "results",
+                        "count",
+                        "libraryCounts"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "301": {
+            "description": "A renamed record: Location gives its current address under this version"
+          },
+          "304": {
+            "description": "Not modified (If-None-Match matched the ETag)"
+          },
+          "4XX": {
+            "description": "A bad or unknown request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "The data store is unavailable or failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/libraries/record": {
+      "get": {
+        "operationId": "librariesRecord",
+        "summary": "Irish university library catalogues: one library record with its Held by list, or the figures",
+        "description": "The answer of /_api/libraries/record, which stays as an alias. Variants: record (id=…); stats (the default).",
+        "parameters": [
+          {
+            "name": "lib",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "title": "record (id=…)",
+                      "description": "One library record as that library catalogued it, its Civgraph scope label, its link to the library’s own record, the credit, and every library holding the same work",
+                      "type": "object",
+                      "properties": {
+                        "item": {
+                          "type": "object",
+                          "properties": {
+                            "mmsId": {
+                              "type": "string"
+                            },
+                            "title": {
+                              "type": "string"
+                            },
+                            "author": {
+                              "type": "string"
+                            },
+                            "imprint": {
+                              "type": "string"
+                            },
+                            "year": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "dateText": {
+                              "type": "string"
+                            },
+                            "format": {
+                              "type": "string"
+                            },
+                            "language": {
+                              "type": "string"
+                            },
+                            "shelfMark": {
+                              "type": "string"
+                            },
+                            "subjects": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "inScope": {
+                              "type": "boolean"
+                            },
+                            "tags": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "scopeReason": {
+                              "type": "string"
+                            },
+                            "scopeMethod": {
+                              "type": "string"
+                            },
+                            "responsibility": {
+                              "type": "string"
+                            },
+                            "uniformTitle": {
+                              "type": "string"
+                            },
+                            "variantTitles": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "edition": {
+                              "type": "string"
+                            },
+                            "extent": {
+                              "type": "string"
+                            },
+                            "series": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "notes": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "contents": {
+                              "type": "string"
+                            },
+                            "summary": {
+                              "type": "string"
+                            },
+                            "contributors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "role": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "role"
+                                ]
+                              }
+                            },
+                            "isbn": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "issn": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "oclc": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "catalogingSource": {
+                              "type": "string"
+                            },
+                            "lcClass": {
+                              "type": "string"
+                            },
+                            "dewey": {
+                              "type": "string"
+                            },
+                            "govDocNumber": {
+                              "type": "string"
+                            },
+                            "places": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "holdings": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "library": {
+                                    "type": "string"
+                                  },
+                                  "location": {
+                                    "type": "string"
+                                  },
+                                  "callNumber": {
+                                    "type": "string"
+                                  },
+                                  "availability": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "library",
+                                  "location",
+                                  "callNumber",
+                                  "availability"
+                                ]
+                              }
+                            },
+                            "online": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "label": {
+                                    "type": "string"
+                                  },
+                                  "url": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "label",
+                                  "url"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "mmsId",
+                            "title",
+                            "author",
+                            "imprint",
+                            "year",
+                            "dateText",
+                            "format",
+                            "language",
+                            "shelfMark",
+                            "subjects",
+                            "inScope",
+                            "tags",
+                            "scopeReason",
+                            "scopeMethod",
+                            "responsibility",
+                            "uniformTitle",
+                            "variantTitles",
+                            "edition",
+                            "extent",
+                            "series",
+                            "notes",
+                            "contents",
+                            "summary",
+                            "contributors",
+                            "isbn",
+                            "issn",
+                            "oclc",
+                            "catalogingSource",
+                            "lcClass",
+                            "dewey",
+                            "govDocNumber",
+                            "places",
+                            "holdings",
+                            "online"
+                          ]
+                        },
+                        "library": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "short": {
+                              "type": "string"
+                            },
+                            "library": {
+                              "type": "string"
+                            },
+                            "catalogueUrl": {
+                              "type": "string"
+                            },
+                            "snapshot": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "short",
+                            "library",
+                            "catalogueUrl",
+                            "snapshot"
+                          ]
+                        },
+                        "holdingUrl": {
+                          "type": "string"
+                        },
+                        "credit": {
+                          "type": "string"
+                        },
+                        "sharedSource": {
+                          "type": "boolean"
+                        },
+                        "heldBy": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "library": {
+                                "type": "string"
+                              },
+                              "short": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "mmsId": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "imprint": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "holdingUrl": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "library",
+                              "short",
+                              "name",
+                              "mmsId",
+                              "title",
+                              "imprint",
+                              "url",
+                              "holdingUrl"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "item",
+                        "library",
+                        "holdingUrl",
+                        "credit",
+                        "sharedSource",
+                        "heldBy"
+                      ]
+                    },
+                    {
+                      "title": "stats (the default)",
+                      "description": "The figures, the libraries with their credits and counts, and the scope topics",
+                      "type": "object",
+                      "properties": {
+                        "records": {
+                          "type": "integer"
+                        },
+                        "works": {
+                          "type": "integer"
+                        },
+                        "multiHeld": {
+                          "type": "integer"
+                        },
+                        "libraries": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "short": {
+                                "type": "string"
+                              },
+                              "library": {
+                                "type": "string"
+                              },
+                              "catalogueUrl": {
+                                "type": "string"
+                              },
+                              "snapshot": {
+                                "type": "string"
+                              },
+                              "credit": {
+                                "type": "string"
+                              },
+                              "records": {
+                                "type": "integer"
+                              },
+                              "catalogueTotal": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ]
+                              },
+                              "works": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "short",
+                              "library",
+                              "catalogueUrl",
+                              "snapshot",
+                              "credit",
+                              "records",
+                              "catalogueTotal",
+                              "works"
+                            ]
+                          }
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "tag": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "count": {
+                                "type": "integer"
+                              }
+                            },
+                            "required": [
+                              "tag",
+                              "name",
+                              "count"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "records",
+                        "works",
+                        "multiHeld",
+                        "libraries",
+                        "tags"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "301": {
+            "description": "A renamed record: Location gives its current address under this version"
+          },
+          "304": {
+            "description": "Not modified (If-None-Match matched the ETag)"
+          },
+          "4XX": {
+            "description": "A bad or unknown request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "5XX": {
+            "description": "The data store is unavailable or failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/libraries/export": {
+      "get": {
+        "operationId": "librariesExport",
+        "summary": "Irish university library catalogues: matches as CSV (at most 50,000 rows)",
+        "description": "The answer of /_api/libraries/export, which stays as an alias. Variants: csv (the default).",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lib",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The matching works’ records as CSV (at most 50,000 rows), streamed"
               }
             }
           },

@@ -79,10 +79,11 @@ test('view=citations: a person gives the citations of each contest they stood in
 test('SSR election, contest and person pages list the original sources, with links, and no Civgraph index', async () => {
   const election = await loadElectionPage(d1(), { slug: 'belfast-county-borough-council-1946-09-18', electionKey: 'belfast-county-borough-council__1946-09-18' });
   const electionHtml = toHtmlString(electionBody(election, {}).body);
-  assert.match(electionHtml, /<h2 id="sources">Sources<\/h2>/);
+  assert.match(electionHtml, /id="sources"[^>]*><summary><h2>Sources /);
   assert.match(electionHtml, /Belfast News-Letter, 5 September 1946, p\. 5[^<]*<\/[^>]+> – Belfast News-Letter \(via the Irish Newspaper Archives\); 2 of 2 contests|Belfast News-Letter, 5 September 1946/);
   assert.match(electionHtml, /href="https:\/\/www\.thegazette\.co\.uk\/Belfast\/issue\/1404\/page\/300"/);
-  assert.match(electionHtml, /Compiled in Civgraph/);
+  // The server page numbers its references and composes no sentence about them (owner rule, Browse phase 2).
+  assert.match(electionHtml, /<section class="cg-reflist"/);
   assert.doesNotMatch(electionHtml, /Browse election index/);
 
   const contest = await loadElectionPage(d1(), { slug: 'belfast-county-borough-council-1946-09-18-falls', electionKey: 'belfast-county-borough-council__1946-09-18', contestSeq: 5 });
@@ -96,8 +97,9 @@ test('SSR election, contest and person pages list the original sources, with lin
 
   const contestSources = await loadPersonContestSources(d1(), '141958');
   const personHtml = toHtmlString(personBody({ name: 'Patrick B. Gregory', id: '141958', elections: [{ key: 'belfast-county-borough-council__1946-09-18', title: '1946 Belfast County Borough Council election', constituency: 'Falls' }], contestSources }, {}).body);
-  assert.match(personHtml, /<h2 id="sources">Sources<\/h2>/);
-  assert.match(personHtml, /href="\/browse\/elections\/belfast-county-borough-council-1946-09-18-falls">1946 Belfast County Borough Council election: Falls<\/a>/);
+  assert.match(personHtml, /id="sources"[^>]*><summary><h2>Sources /);
+  // Grouped by publisher, one row a publisher with how many of the person's contests it covers (Browse phase 0.7).
+  assert.match(personHtml, /data-label="Publisher">[^<]*Belfast News-Letter[\s\S]*?data-label="Contests">1 of 1</);
   assert.match(personHtml, /Belfast News-Letter, 5 September 1946/);
 });
 

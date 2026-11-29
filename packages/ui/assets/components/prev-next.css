@@ -1,0 +1,30 @@
+/* Previous and next: links to the neighbouring records of a series. */
+.cg-prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.cg-prev-next__link {
+  display: flex;
+  flex-direction: column;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.cg-prev-next__link--next {
+  margin-left: auto;
+  text-align: right;
+}
+
+.cg-prev-next__dir {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.cg-prev-next__label {
+  overflow-wrap: anywhere;
+}

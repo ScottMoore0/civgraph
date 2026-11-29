@@ -29,6 +29,24 @@ export const SITE = /* @__PURE__ */ Object.freeze({
 });
 
 /**
+ * Portraits of persons (owner-approved 28 Nov 2026): the Wikimedia Commons image a person's
+ * Wikidata item names (P18), copied at Commons' standard thumbnail widths to the public bucket
+ * under `prefix` and served from dataOrigin with a credit line beside it, never hotlinked.
+ * scripts/ingest/wikipedia/fetch-person-portraits.mjs fetches them; the Browse person record
+ * carries the one it shows (scripts/lib/person-portraits.mjs).
+ *
+ * `showLiving` says whether a person with no death date is shown with a portrait: on (the owner,
+ * 28 Nov 2026). Turning it off needs a records rebuild (the records drop living persons'
+ * portraits) and the files under the prefix removed; turning it on, the fetch and a rebuild.
+ */
+export const PORTRAITS = /* @__PURE__ */ Object.freeze({
+  showLiving: true,
+  prefix: 'data/portraits',
+  /** Commons standard widths (the API rounds a request up to one): the person page and lists. */
+  widths: /* @__PURE__ */ Object.freeze({ page: 330, list: 120 }),
+});
+
+/**
  * The public API. `/_api/*` is the original, unversioned surface and stays an alias for good;
  * `/api/v1/*` is the versioned one (functions/api/v1/[[path]].js), which delegates to the same
  * handlers. A breaking change to a contract makes a v2; v1 keeps answering.
@@ -58,6 +76,13 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
   QUB_DB: /* @__PURE__ */ Object.freeze({
     kind: 'd1', name: 'qub-catalogue', environments: ['production'], optional: true,
     purpose: 'the Independent QUB Catalogue (records within Civgraph scope) with its FTS5 index; bound in production (owner, 27 Nov 2026)',
+  }),
+  // The Irish University Libraries Search (/libraries): QUB, University of Galway, UL and DCU records within Civgraph
+  // scope, one search over works with "Held by" lists (FTS5, so kept apart as QUB's), built by
+  // scripts/records/library/build_app_db.py. Not bound anywhere yet: the owner approves the database (LANDING.md of w29-libraries).
+  LIBRARY_DB: /* @__PURE__ */ Object.freeze({
+    kind: 'd1', name: 'library-catalogue', environments: [], optional: true,
+    purpose: 'the combined Irish university libraries catalogue (records within Civgraph scope, clustered into works) with its FTS5 index; not bound yet',
   }),
   // The Lawmakers app's speech search: one database per chamber (FTS5, so kept apart from the records,
   // as PRONI's and QUB's), built by scripts/records/speeches/build-speeches-db.py. Not bound anywhere yet:
@@ -96,7 +121,9 @@ export const RUNTIME_VARS = /* @__PURE__ */ Object.freeze({
   CIVGRAPH_DEV_AUTH_EMAIL: { secret: true, purpose: 'local auth bypass identity; must stay unset in production' },
   CIVGRAPH_TEST_TRUST_EMAIL_HEADER: { secret: true, purpose: 'tests only; must stay unset in production' },
   CIVGRAPH_VERBOSE_ERRORS: { flag: true, purpose: 'return error detail to the caller (local debugging only)' },
-  CIVGRAPH_SSR_RECORDS: { flag: true, purpose: 'record types rendered on the server (comma list)' },
+  // Unset means `default`: every record page is server-rendered (Browse review phase 2, 28 Nov 2026);
+  // 'none' (or any list without the type) serves the Browse shell with the record's head instead.
+  CIVGRAPH_SSR_RECORDS: { flag: true, default: 'all', purpose: "record types rendered on the server (comma list, 'all' or 'none'; unset = all)" },
   CIVGRAPH_SSR_PREVIEW: { flag: true, purpose: 'allow ?ssr=1 previews of server-rendered record pages' },
 });
 

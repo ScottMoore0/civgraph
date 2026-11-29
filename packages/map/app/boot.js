@@ -5,6 +5,8 @@ import '../../ui/assets/components/button.css';
 // Long, narrow lists in side-by-side columns (cg-columns): a map's members and variants on its
 // Details page, and a person's election history on a very wide pane.
 import '../../ui/assets/components/columns.css';
+// A person's portrait with its credit line (cg-portrait), at the head of their page.
+import '../../ui/assets/components/portrait.css';
 
 const start = () => {
   if (window.__civgraphTest2BootStarted) return;

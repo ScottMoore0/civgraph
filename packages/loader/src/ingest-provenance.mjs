@@ -52,7 +52,10 @@ export function ingestProvenance(db, { provenanceFile, partDir, shardDir }) {
     const el = new TableWriter(db, 'election_legislation');
     (doc.contests || []).forEach((contest, ord) => {
       const match = contestByFile.get(contest.file);
-      if (!match) unmatched += 1;
+      // A source file the election manifest publishes no contest from (no candidates) has no page
+      // to cite on: left out, so it is not counted as an unsourced contest (Elections review of
+      // 28 Nov 2026, C2: 117 such rows).
+      if (!match) { unmatched += 1; return; }
       cp.add({
         source_file: contest.file,
         election_key: match?.['election_key'] ?? null,

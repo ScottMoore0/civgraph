@@ -16,22 +16,33 @@
  */
 import { escapeHtml, html, raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../templates/shell.js';
-import { badges, citations, dataTable, facts, link, notice, partyChip } from '../templates/components/index.js';
+import {
+  backlinks, badges, breadcrumbJsonLd, citations, createRefs, dataTable, facts, infobox, link, notice, partyChip, portrait, prevNext,
+  recordHeader, recordLayout, recordSection, refList, refMarks, statements, timeline,
+} from '../templates/components/index.js';
 import colours from '@civgraph/registries/browser/colours.mjs';
 import { siteNumber } from '@civgraph/core/format.js';
 import { recordHtml, refWidget } from '../templates/proni/record-view.js';
 // The map app's own renderers and their sample data: its pure drawing code (unit map-views), which ui
 // may import (config/boundaries.json); never the map app itself.
 import { legendBodyHtml, legendShellHtml, legendSummaryText } from '@civgraph/map/views/legend-view.mjs';
+import { partyStripHtml } from '@civgraph/map/views/party-strip-view.mjs';
+import { constituencyCardHtml } from '@civgraph/map/views/election-hover-card.mjs';
 import { renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
 import { buildTrendChartModel, layoutTrendChart, renderTrendChartSvg, trendLegendHtml } from '@civgraph/map/views/election-trend-chart.mjs';
 import { timelineChangesPanelHtml, timelineTicksHtml } from '@civgraph/map/views/timeline-view.mjs';
+import { buildTransfersModel } from '@civgraph/map/views/stv-transfers-model.mjs';
+import { layoutTransfersBars, layoutTransfersFlow, transfersFrame } from '@civgraph/map/views/stv-transfers-layout.mjs';
+import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersShellHtml } from '@civgraph/map/views/stv-transfers-svg.mjs';
 import {
-  LEGEND_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
+  HOVER_CARD_SAMPLE, LEGEND_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
 } from '@civgraph/map/views/specimens.mjs';
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
 const SAMPLE = colours.gallery.specimens;
+
+// The portrait specimen's picture: a grey silhouette, so the gallery loads nothing from the bucket.
+const PORTRAIT_SAMPLE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><circle cx="1.5" cy="1.4" r="0.7" fill-opacity="0.3"/><ellipse cx="1.5" cy="3.6" rx="1.3" ry="1.1" fill-opacity="0.3"/></svg>')}`;
 
 export const GALLERY_PATH = '/design-system/';
 export const ROBOTS = 'noindex, nofollow';
@@ -87,6 +98,15 @@ export const SPECIMENS = [
     })}`,
   },
   {
+    id: 'table-cards', title: 'Data table as cards on a phone', stylesheet: 'table.css', templates: ['dataTable'],
+    render: () => html`${dataTable({
+      caption: 'Cards below 600 px (cards: true): each row a card, each cell labelled by its column',
+      cards: true,
+      columns: [{ label: 'Date', rowHeader: true }, { label: 'Election' }, { label: 'Party' }, { label: 'Votes', num: true }],
+      rows: [['1 May 1999', link('#table-cards', 'Sample council election'), partyChip('Party one', SAMPLE.partyOne), '1,204'], ['3 May 2003', link('#table-cards', 'Sample assembly election'), partyChip('Party two', SAMPLE.partyTwo), '987']],
+    })}`,
+  },
+  {
     id: 'notice', title: 'Notices', stylesheet: 'notice.css', templates: ['notice'],
     render: () => html`${notice({ title: 'Coverage', body: 'An informational note about what this record holds.' })}${notice({ title: 'Partial', body: 'Some counts are missing.', tone: 'warning' })}${notice({ title: 'Checked', body: 'Cross-checked against two sources.', tone: 'success' })}${notice({ title: 'Unavailable', body: 'The database did not answer.', tone: 'danger' })}`,
   },
@@ -96,6 +116,14 @@ export const SPECIMENS = [
       { label: 'A printed source, p. 12', note: 'table 3' },
       { label: 'An online register', url: 'https://example.org/register', licence: 'OGL v3.0' },
     ])}</div>`,
+  },
+  {
+    // A sample photograph drawn inline (no request to the bucket), credited as a portrait is.
+    id: 'portrait', title: 'Portrait with credit line', stylesheet: 'portrait.css', templates: ['portrait'],
+    render: () => portrait({
+      src: PORTRAIT_SAMPLE, width: 330, height: 440, alt: 'Photo of a sample person', author: 'A photographer',
+      licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/Main_Page',
+    }),
   },
   {
     id: 'card', title: 'Cards and record header', stylesheet: 'card.css', templates: [],
@@ -159,7 +187,91 @@ export const SPECIMENS = [
     id: 'columns', title: 'Long list in columns', stylesheet: 'columns.css', templates: [],
     render: () => raw(`<ol class="cg-columns-list" style="--cg-columns-width: 10rem" aria-label="Sample wards">${Array.from({ length: 30 }, (_, i) => `<li>Ward ${i + 1}</li>`).join('')}</ol>`),
   },
+  ...recordSpecimens(),
 ];
+
+/**
+ * The record-page components (templates/components/record.js), one specimen a stylesheet, all
+ * on one made-up record whose references one createRefs() numbers.
+ */
+function recordSpecimens() {
+  const refs = createRefs();
+  const printed = refs.cite({ label: 'A printed source, p. 12', note: 'table 3' });
+  const register = refs.cite({ label: 'An online register', url: 'https://example.org/register', licence: 'OGL v3.0' });
+  refs.cite({ label: 'Compiled in Civgraph\u2019s election records' }); // its own index: never numbered
+  const box = () => infobox({
+    title: 'Sample person',
+    rows: [
+      { label: 'Born', value: '1921', refs: [printed] },
+      { label: 'Party', value: partyChip('Party one', SAMPLE.partyOne), refs: [register] },
+      { label: 'Constituency', value: link('#infobox', 'Sample constituency') },
+      { label: 'Left out because empty', value: '' },
+    ],
+  });
+  return [
+    {
+      id: 'record', title: 'Record page: header, folded section, layout', stylesheet: 'record.css',
+      templates: ['recordHeader', 'recordSection', 'recordLayout', 'breadcrumbJsonLd'],
+      render: () => html`${recordLayout({
+        header: recordHeader({
+          kicker: 'Person', title: 'Sample person', aliases: ['S. Person', 'Sample P. Person'],
+          ids: [{ label: 'Wikidata', value: 'Q0', href: 'https://example.org/Q0' }, { label: 'Civgraph', value: 'sample-person' }],
+          actions: [{ href: '#record', label: 'Open on map', primary: true }, { href: '#record', label: 'Download JSON' }],
+          badges: badges(['3 contests', { label: 'elected 2 times', tone: 'success' }]),
+        }),
+        infobox: box(),
+        main: html`${recordSection({ id: 'sample-candidacies', title: 'Candidacies', count: 3, body: html`<p>The body of a section: a table, a list.</p>` })}${recordSection({ id: 'sample-folded', title: 'Folded section', count: 12, open: false, note: 'A note on the section.', body: html`<p>Shown when opened.</p>` })}`,
+      })}<details class="cg-gallery__markup"><summary>Its breadcrumb as JSON-LD (breadcrumbJsonLd)</summary><pre><code>${JSON.stringify(breadcrumbJsonLd([{ href: '/browse/', label: 'Browse' }, { href: '/browse/persons/', label: 'People' }, { label: 'Sample person' }], 'https://example.org'), null, 2)}</code></pre></details>`,
+    },
+    {
+      id: 'infobox', title: 'Infobox', stylesheet: 'infobox.css', templates: ['infobox'],
+      render: box,
+    },
+    {
+      id: 'record-statements', title: 'Statements', stylesheet: 'statements.css', templates: ['statements'],
+      render: () => statements({
+        limit: 2,
+        groups: [
+          { property: 'Member of', values: [{ value: partyChip('Party one', SAMPLE.partyOne), qualifiers: [{ label: 'From', value: '1998' }, { label: 'To', value: '2016' }], refs: [register], rank: 'preferred' }, { value: partyChip('Party two', SAMPLE.partyTwo), qualifiers: [{ label: 'From', value: '1982' }] }] },
+          { property: 'Date of birth', values: [{ value: '1921', refs: [printed] }, { value: '1920', rank: 'deprecated', qualifiers: [{ label: 'Source', value: 'Sample source' }] }] },
+          { property: 'Stood in', values: [{ value: link('#statements', 'Sample constituency') }] },
+        ],
+      }),
+    },
+    {
+      id: 'reflist', title: 'References and reference marks', stylesheet: 'reflist.css', templates: ['createRefs', 'refMarks', 'refList'],
+      render: () => html`<p>A sample fact${refMarks([printed, register])}</p>${refList(refs)}`,
+    },
+    {
+      id: 'timeline', title: 'Timeline strip', stylesheet: 'timeline.css', templates: ['timeline'],
+      render: () => timeline({
+        label: 'Sample career',
+        points: [
+          { year: 1982, label: 'Lost', state: 'lost', href: '#timeline' },
+          { year: 1987, label: 'Won', state: 'won', href: '#timeline' },
+          { year: 1992, label: 'Held', state: 'held', href: '#timeline' },
+          { year: 1997, label: 'Boundary change', state: 'event' },
+          { year: 2001, label: 'Held', state: 'held', href: '#timeline' },
+          { year: 2005, label: 'Lost', state: 'lost', href: '#timeline' },
+        ],
+      }),
+    },
+    {
+      id: 'backlinks', title: 'What links here', stylesheet: 'backlinks.css', templates: ['backlinks'],
+      render: () => backlinks({
+        limit: 3,
+        groups: [
+          { label: 'Elections', total: 40, items: Array.from({ length: 5 }, (_, i) => ({ href: '#backlinks', label: `Sample election ${i + 1}`, detail: String(1973 + i * 4) })) },
+          { label: 'People', items: [{ href: '#backlinks', label: 'Sample person' }] },
+        ],
+      }),
+    },
+    {
+      id: 'prev-next', title: 'Previous and next', stylesheet: 'prev-next.css', templates: ['prevNext'],
+      render: () => prevNext({ label: 'Sample elections', previous: { href: '#prev-next', label: 'Sample election 1973' }, next: { href: '#prev-next', label: 'Sample election 1977' } }),
+    },
+  ];
+}
 
 /**
  * A PRONI record, made up: the shape /_api/proni/node answers.
@@ -188,6 +300,13 @@ const SAMPLE_PRONI_RECORD = {
 const MAP_SHEETS = ['assets/css/main.css', 'app/src/test2.css'];
 
 /**
+ * The map's lazy stylesheets (packages/map/src/lazy-stylesheet.mjs), which the page loads with the
+ * view's code and the gallery as files beside test2.css: the trends chart's and the Transfers view's.
+ */
+const MAP_TRENDS_SHEETS = [...MAP_SHEETS, 'app/src/election-trends.css'];
+const MAP_TRANSFERS_SHEETS = [...MAP_SHEETS, 'app/src/stv-transfers.css'];
+
+/**
  * The frame's stand-ins for what surrounds a map component on its page (`frameStyle`, rules for the
  * frame's #specimen, the element the component sits in): the map, which the legend and the changes
  * list float over by its corners; a phone's screen height, which the election pane is clamped to a
@@ -199,6 +318,7 @@ const MAP_FRAME = {
   /** @param {number} height px */
   overMap: (height) => `#specimen { position: relative; height: ${height}px; }`,
   phoneScreen: '@media (max-width: 640px) { #specimen { min-height: 812px; } }',
+  mapColumn: '#specimen { display: flex; flex-direction: column; }',
   timelineBar: '#specimen .timeline-track { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: 440px; padding-bottom: 17px; } #specimen .timeline-range { width: 100%; max-width: none; }',
 };
 
@@ -233,6 +353,23 @@ function mapTimelineChangesMarkup() {
 }
 
 /**
+ * The SVG transfers view as the browser half (packages/map/src/stv-transfers.mjs) mounts it, at rest:
+ * stage 2 of the sample count in the wide shape, its last stage in the compact (phone) shape, and the
+ * flow of the whole count.
+ */
+function mapTransfersMarkup() {
+  const model = buildTransfersModel(TRANSFERS_SAMPLE);
+  const name = TRANSFERS_SAMPLE.constituency;
+  const wide = layoutTransfersBars(model, { width: 560, height: 260 });
+  const compact = layoutTransfersBars(model, { width: 340, height: 300 });
+  const last = model.stages.length - 1;
+  const flow = layoutTransfersFlow(model, { width: 560, height: 260 });
+  return `<section class="stv-transfers" aria-label="Sample transfers">${transfersShellHtml(model, { name, index: 1, stageHtml: renderTransfersBarsSvg(model, wide, transfersFrame(model, wide, 1)) })}</section>`
+    + `<section class="stv-transfers" aria-label="Sample transfers, phone">${transfersShellHtml(model, { name, index: last, stageHtml: renderTransfersBarsSvg(model, compact, transfersFrame(model, compact, last)) })}</section>`
+    + `<div class="stv-transfers__stage" tabindex="0" role="group" aria-label="Sample transfer flow">${renderTransfersFlowSvg(model, flow)}</div>`;
+}
+
+/**
  * The apps' own components (REFACTOR-PLAN.md G-4), each drawn in a frame of its own that loads the
  * shell's token, base and component sheets and its app's stylesheet, so the app's rules apply as on
  * its pages (dark rules on :root included), while its element rules (the Elections app styles every
@@ -257,9 +394,9 @@ function mapTimelineChangesMarkup() {
  * count too wide for the pane, and the fix, a tab stop on the wrap, changes the app: requested in
  * LANDING rf10-gallery).
  *
- * Still to come: the STV count viewer (the map app's classic scripts under
- * site/app/election-viewer-package/, which build their SVG with DOM calls from page globals, the
- * map app's colours and its election data; a specimen needs its drawing as a module that takes them).
+ * The STV count viewer: the SVG transfers view (map-transfers, w29-transfers-svg) is drawn from
+ * views/stv-transfers-*.mjs; the classic scripts under site/app/election-viewer-package/, which it
+ * replaces behind a switch, build their drawing with DOM calls from page globals and have no specimen.
  */
 export const APP_SPECIMENS = [
   {
@@ -289,11 +426,19 @@ export const APP_SPECIMENS = [
   },
   {
     id: 'qub-results', title: 'QUB Library Search: filters and result cards', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['tagFilters', 'formatFilters', 'exportBarHtml', 'resultCard'],
-    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+    stylesheets: ['assets/ui/search-app.css', 'apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
   },
   {
     id: 'qub-record', title: 'QUB Library Search: a record page (sections, jump menu, pager)', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['recordPage', 'recordSections'],
-    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+    stylesheets: ['assets/ui/search-app.css', 'apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+  },
+  {
+    id: 'libraries-results', title: 'Irish University Libraries Search: filters (Held by) and result cards', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['libraryFilters', 'exportBarHtml', 'resultCard', 'heldByList'],
+    stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
+  },
+  {
+    id: 'libraries-record', title: 'Irish University Libraries Search: a record page (Held by, sections, pager)', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['recordPage', 'heldBySection'],
+    stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
   },
   {
     id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/browse.js', functions: ['renderPortalStat', 'renderListFilterControls'],
@@ -315,14 +460,29 @@ export const APP_SPECIMENS = [
     render: mapLegendMarkup,
   },
   {
+    id: 'map-party-strip', title: 'Map: the party strip above the timeline', app: 'map', source: 'packages/map/src/views/party-strip-view.mjs', functions: ['partyStripHtml'],
+    stylesheets: MAP_SHEETS, frameClass: 'pane--map', frameStyle: MAP_FRAME.mapColumn,
+    render: () => `<section id="electionPartyStrip" class="test2-party-strip" aria-label="Election key: parties">${partyStripHtml(PARTY_STRIP_SAMPLE)}</section>`,
+  },
+  {
+    id: 'map-hover-card', title: 'Map: the hover card of a constituency', app: 'map', source: 'packages/map/src/views/election-hover-card.mjs', functions: ['constituencyCardModel', 'constituencyCardHtml', 'seatCardModel', 'seatCardHtml'],
+    stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.overMap(320),
+    render: () => `<div class="test2-hover-card" role="tooltip" style="position:relative">${constituencyCardHtml(HOVER_CARD_SAMPLE)}</div>`,
+  },
+  {
     id: 'map-results', title: 'Map: election results by party', app: 'map', source: 'packages/map/src/views/election-renderer.mjs', functions: ['renderElectionSummaryFromViewModel'],
     stylesheets: MAP_SHEETS, frameClass: 'election-pane__content', frameStyle: MAP_FRAME.phoneScreen,
     render: () => renderElectionSummaryFromViewModel(RESULTS_SAMPLE),
   },
   {
     id: 'map-trends', title: 'Map: party shares over time', app: 'map', source: 'packages/map/src/views/election-trend-chart.mjs', functions: ['buildTrendChartModel', 'layoutTrendChart', 'renderTrendChartSvg', 'trendLegendHtml'],
-    stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
+    stylesheets: MAP_TRENDS_SHEETS, frameClass: 'election-pane__content',
     render: mapTrendMarkup,
+  },
+  {
+    id: 'map-transfers', title: 'Map: an STV count, stage by stage (transfers)', app: 'map', source: 'packages/map/src/views/stv-transfers-svg.mjs', functions: ['transfersShellHtml', 'renderTransfersBarsSvg', 'renderTransfersFlowSvg', 'layoutTransfersBars', 'layoutTransfersFlow'],
+    stylesheets: MAP_TRANSFERS_SHEETS, frameClass: 'election-pane__content',
+    render: mapTransfersMarkup,
   },
   {
     id: 'map-timeline', title: 'Map: the timeline\'s ticks and years', app: 'map', source: 'packages/map/src/views/timeline-view.mjs', functions: ['timelineTicksHtml'],

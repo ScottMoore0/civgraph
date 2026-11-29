@@ -55,6 +55,13 @@ export interface LatLngBoundsView {
 
 declare global {
   /**
+   * The lazy stylesheets' served URLs by name, each content-hashed (scripts/build/app-bundle.mjs
+   * defines it at build time; packages/map/src/lazy-stylesheet.mjs reads it). Undefined outside
+   * the bundle, as in the unit tests.
+   */
+  const __LAZY_STYLESHEETS__: Readonly<Record<string, string>> | undefined;
+
+  /**
    * Leaflet, when a page has loaded it (the retired Leaflet map did): feature-loader.js's
    * getBufferedBounds, which nothing on the MapLibre map calls, makes its bounds with it.
    */

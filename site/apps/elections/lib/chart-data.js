@@ -46,6 +46,8 @@ export const CHART_TEXT = Object.freeze({
   projected: 'Projected seats',
   notionalSeats: 'Notional seats by party (estimate)',
   notionalWinners: 'Notional seats by new constituency (estimate)',
+  notionalLargest: 'Largest notional share by new constituency (estimate)',
+  largestShare: 'Largest share',
   newConstituency: 'New constituency',
   notional: 'Notional seats',
   transfersAt: 'Transfers at count {n}',

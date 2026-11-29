@@ -6,11 +6,13 @@
 import { bodyElections, electionDetail, electionIndex, electionSummary, must } from '../lib/api.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtInt, fmtPct, summaryPollStatus } from '../lib/format.js';
-import { partyChip } from '../lib/party.js';
+import { partyChip, partyKey } from '../lib/party.js';
 import { contestWinner, winnerChanged, winnerText } from '../lib/winner.js';
 import { partyRows } from './election.js';
 import { CHART_TEXT, chartData, fill } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
+import { pickerBodies, toolBodySlugs } from '../lib/body-list.js';
+import { extractsIndex } from '../lib/duck.js';
 
 /** @param {import('../lib/api.js').ElectionDetail} d */
 const seatChart = (d) => {
@@ -44,22 +46,25 @@ export async function render(root, route, ctx) {
   const votesA = (aSum.results || []).some(polled);
   const votesB = (bSum.results || []).some(polled);
   const rows = partyRows(bDetail.partySummary || [], aDetail.partySummary || [], { votes: votesB, prevVotes: votesA });
-  const prev = new Map((aDetail.partySummary || []).map((p) => [p.party, p]));
+  const prev = new Map((aDetail.partySummary || []).map((p) => [partyKey(p), p]));
   const aBy = new Map((aSum.results || []).map((r) => [r.constituency, r]));
   const shared = (bSum.results || []).filter((r) => aBy.has(r.constituency));
   const sameLayer = a.layerId && a.layerId === b.layerId;
   const picker = (/** @type {string} */ id, /** @type {import('../lib/api.js').ElectionRow[]} */ list, /** @type {import('../lib/api.js').ElectionRow} */ sel) => `<select id="${id}">${list.map((e) => `<option value="${esc(electionSlug(e.key))}"${e.key === sel.key ? ' selected' : ''}>${esc(e.displayTitle)}</option>`).join('')}</select>`;
-  const bodies = [...new Map(index.map((e) => [e.bodySlug, e.body])).entries()].sort((x, y) => String(x[1]).localeCompare(String(y[1])));
+  // Only the bodies a comparison means something for (review D1: lib/body-list.js toolBodySlugs);
+  // each picker keeps its own election's body.
+  const allowed = toolBodySlugs('compare', (await extractsIndex())?.bodies);
+  const bodiesFor = (/** @type {string} */ current) => pickerBodies(index, allowed, current);
 
   root.innerHTML = `
     <header class="el-head"><h1>Compare elections</h1></header>
     <form class="el-controls" id="cmp-form" onsubmit="return false">
-      <label>Body <select id="cmp-body-a">${bodies.map(([s, n]) => `<option value="${esc(s)}"${s === a.bodySlug ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label>Body <select id="cmp-body-a">${bodiesFor(a.bodySlug).map(([s, n]) => `<option value="${esc(s)}"${s === a.bodySlug ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label>Earlier ${picker('cmp-a', aBody, a)}</label>
-      <label>Body <select id="cmp-body-b">${bodies.map(([s, n]) => `<option value="${esc(s)}"${s === b.bodySlug ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      <label>Body <select id="cmp-body-b">${bodiesFor(b.bodySlug).map(([s, n]) => `<option value="${esc(s)}"${s === b.bodySlug ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label>Later ${picker('cmp-b', bBody, b)}</label>
     </form>
-    ${a.bodySlug !== b.bodySlug ? `<p class="cg-notice cg-notice--warning">These are elections to different bodies: the parties are matched by their ballot labels only. ${methodLink('party-labels')}</p>` : ''}
+    ${a.bodySlug !== b.bodySlug ? `<p class="cg-notice cg-notice--warning">These are elections to different bodies: the parties are matched by party, not by seat. ${methodLink('party-labels')}</p>` : ''}
     <div class="el-grid">
       <figure class="cg-chart">${seatChart(aDetail)}<figcaption><a href="${appUrl.election(a.key)}">${esc(aDetail.title)}</a></figcaption>${seatData(aDetail, 'seats-earlier')}</figure>
       <figure class="cg-chart">${seatChart(bDetail)}<figcaption><a href="${appUrl.election(b.key)}">${esc(bDetail.title)}</a></figcaption>${seatData(bDetail, 'seats-later')}</figure>
@@ -67,7 +72,7 @@ export async function render(root, route, ctx) {
     <h2>Parties</h2>
     <div class="cg-table-wrap"><table class="cg-table cg-table--compact">
       <thead><tr><th scope="col">Party</th><th scope="col" class="num">Seats, earlier</th><th scope="col" class="num">Seats, later</th><th scope="col" class="num">±</th>${votesA && votesB ? '<th scope="col" class="num">Share, earlier</th><th scope="col" class="num">Share, later</th><th scope="col" class="num">± pts</th>' : ''}</tr></thead>
-      <tbody>${rows.map((p) => { const q = prev.get(p.party); return `<tr><th scope="row">${partyChip(p.party, p.colour)}</th><td class="num">${fmtInt(q?.seats ?? 0)}</td><td class="num">${fmtInt(p.seats)}</td><td class="num">${fmtDelta(p.seatChange)}</td>${votesA && votesB ? `<td class="num">${fmtPct(q?.share ?? 0)}</td><td class="num">${fmtPct(p.share)}</td><td class="num">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`; }).join('')}</tbody>
+      <tbody>${rows.map((p) => { const q = prev.get(partyKey(p)); return `<tr><th scope="row">${partyChip(p.party, p.colour)}</th><td class="num">${fmtInt(q?.seats ?? 0)}</td><td class="num">${fmtInt(p.seats)}</td><td class="num">${fmtDelta(p.seatChange)}</td>${votesA && votesB ? `<td class="num">${fmtPct(q?.share ?? 0)}</td><td class="num">${fmtPct(p.share)}</td><td class="num">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`; }).join('')}</tbody>
     </table></div>
     ${!(votesA && votesB) ? '<p class="el-muted">Vote shares are compared only when both elections have recorded votes.</p>' : ''}
     ${methodNote('change', [METHOD_NOTE.compareChange])}

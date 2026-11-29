@@ -1,10 +1,11 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
- * Browse record pages render from the records APIs (data design phase 2, stage F).
+ * Browse record pages render from the records (data design phase 2, stage F; since Browse review
+ * phase 2 on the server, by the record page's Function).
  *
- * Opens fixed records of every phase-2 type in the Browse app, waits for the record to render
- * and checks the panel has its content, that no request went to the retired graph files, and
+ * Opens fixed records of every phase-2 type at their old in-app #/ address, which now loads the
+ * record's server-rendered page, and checks the page has its content, that no request went to the retired graph files, and
  * that the page logged no errors. Needs Pages Functions and a local D1: run it against
  * `npm run dev:records` (wrangler pages dev on port 8788 with the records loaded by
  * `npm run records:deploy -- --local`):
@@ -34,25 +35,23 @@ for (const [type, slug, expected] of RECORDS) {
     page.on('console', (m) => { if (m.type() === 'error' && !/favicon|Failed to load resource/.test(m.text())) errors.push(m.text()); });
     page.on('request', (r) => { if (/\/data\/graph\/|election-contest-parents|\/votes\/(persons|divisions)\//.test(r.url())) retired.push(r.url()); });
     await page.goto(`${BASE}/browse/#/${type}/${encodeURIComponent(slug)}`, { waitUntil: 'domcontentloaded' });
-    const panel = page.locator('#browseResults');
-    await expect(panel).not.toHaveText(/Loading|could not be loaded|not found/i, { timeout: 30_000 });
+    await expect(page).toHaveURL(new RegExp(`/browse/${type}/[^#]+$`), { timeout: 60_000 });
+    await expect(page.locator('main h1')).toBeVisible({ timeout: 60_000 });
+    await expect(page.locator('main')).not.toContainText(/could not be loaded|not found/i);
     await expect(page.locator('main')).toContainText(expected, { timeout: 30_000 });
     expect(retired, 'no request to the retired graph or shard files').toEqual([]);
     expect(errors).toEqual([]);
   });
 }
 
-// A presidential election's page shows its results by area (view=areas): one row a constituency,
-// a column a candidate, and every count of each area folded beneath.
+// A presidential election's page shows its results by area (view=areas): one row a constituency.
 test('elections/ireland-president-2011-10-27 shows its results by constituency', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`${BASE}/browse/#/elections/ireland-president-2011-10-27`, { waitUntil: 'domcontentloaded' });
-  const panel = page.locator('.browse-area-results');
-  await expect(panel.locator('h2')).toHaveText('Results by constituency', { timeout: 30_000 });
-  await expect(panel.locator('table').first().locator('tbody tr')).toHaveCount(43);
-  await expect(panel.locator('table').first().locator('thead th')).toHaveCount(1 + 7 + 2);
-  await expect(panel.locator('details.browse-area-counts')).toHaveCount(43);
-  await expect(panel).toContainText('Michael D Higgins');
+  await page.goto(`${BASE}/browse/elections/ireland-president-2011-10-27`, { waitUntil: 'domcontentloaded', timeout: 120_000 });
+  const section = page.locator('#by-area');
+  await expect(section.locator('h2')).toContainText('Results by constituency', { timeout: 30_000 });
+  await expect(section.locator('table').first().locator('tbody tr')).toHaveCount(43);
+  await expect(section).toContainText('Michael D Higgins');
   expect(errors).toEqual([]);
 });

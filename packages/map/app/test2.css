@@ -56,7 +56,7 @@ body.app-shell .app-main {
   --timeline-row-height: 58px;
   /* 30% of the window by default (38% until 2026-10-18): at 1280x800 the results took the map
      from 736px tall to 374px, and elections looked small. The reader can drag it taller. */
-  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - 6px)));
+  --test2-election-pane-height: min(30vh, max(120px, calc(100vh - var(--header-height, 64px) - var(--map-min-height, 220px) - var(--timeline-row-height, 58px) - var(--party-strip-height, 0px) - 6px)));
 }
 
 .pane--map {
@@ -518,6 +518,47 @@ body.app-shell.test2-election-collapsed #electionResultsPane .test2-election-pan
   display: none;
 }
 
+/* The results maximised (the header's maximise button, ElectionManager.setPaneSize): the whole
+   map column under the site header, the map and the party strip hidden, the timeline kept to step
+   between elections. !important for the same reason as the folded bar's. Not while a phone shows
+   the catalogue instead of the map (its one-pane mode): the catalogue stays on top there. */
+body.app-shell.test2-election-open.test2-election-maximised:not([data-split-state="info-full"]) {
+  --test2-election-pane-height: calc(100dvh - var(--header-height, 64px) - var(--timeline-row-height, 58px)) !important;
+}
+
+body.app-shell.test2-election-open.test2-election-maximised:not([data-split-state="info-full"]) .pane--map {
+  min-height: 0;
+}
+
+body.app-shell.test2-election-maximised .pane--map > #map,
+body.app-shell.test2-election-maximised .pane--map > .test2-party-strip,
+body.app-shell.test2-election-maximised #electionResultsPane .test2-election-pane-resizer {
+  display: none;
+}
+
+/* The maximise button: arrows out, or in while pressed; it takes the push to the right that the
+   fold button had, the fold button sitting beside it. */
+.election-pane__maximise {
+  margin-left: auto;
+}
+
+.election-pane__maximise + .election-pane__collapse {
+  margin-left: 4px;
+}
+
+.election-pane__maximise .election-pane__icon-shrink,
+.election-pane__maximise[aria-pressed="true"] .election-pane__icon-grow {
+  display: none;
+}
+
+.election-pane__maximise[aria-pressed="true"] .election-pane__icon-shrink {
+  display: block;
+}
+
+.election-pane__maximise[aria-pressed="true"] {
+  border-color: var(--focus-ring);
+}
+
 .election-pane__collapse {
   flex-shrink: 0;
   display: inline-flex;
@@ -544,7 +585,7 @@ body.app-shell.test2-election-collapsed #electionResultsPane .test2-election-pan
   transition: transform 0.15s ease;
 }
 
-body.test2-election-collapsed .election-pane__collapse svg {
+body.test2-election-collapsed .election-pane__collapse:not(.election-pane__maximise) svg {
   transform: rotate(180deg);
 }
 
@@ -1227,19 +1268,6 @@ body.test2-election-pane-resizing * {
   text-underline-offset: 2px;
 }
 
-.test2-source-btn span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 700;
-  font-style: italic;
-}
-
 .test2-election-panel {
   position: static;
   width: 100%;
@@ -1257,34 +1285,6 @@ body.test2-election-pane-resizing * {
   display: none;
 }
 
-.test2-election-panel__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--color-border, var(--raw-d8e0ea));
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-}
-
-.test2-election-panel__header h3 {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.2;
-}
-
-.test2-election-panel__header p,
-.test2-election-panel__eyebrow {
-  margin: 0;
-  color: var(--color-text-muted, var(--raw-5f6b7c));
-  font-size: 12px;
-}
-
-.test2-election-panel__header button {
-  min-height: 32px;
-  padding: 4px 10px;
-}
-
 .test2-election-panel__mode {
   display: grid;
   gap: 4px;
@@ -1298,18 +1298,6 @@ body.test2-election-pane-resizing * {
   font-size: 12px;
   line-height: 1.45;
   color: var(--test2-muted, var(--raw-55606b));
-}
-
-.test2-election-panel__mode--inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  white-space: nowrap;
-}
-
-.test2-election-panel__mode--inline select {
-  max-width: 150px;
 }
 
 .flat-election-entry--loading {
@@ -1591,13 +1579,57 @@ body.test2-election-pane-resizing * {
   margin-bottom: 0;
 }
 
+/* Every source of the contest or election (review of 28 Nov 2026, C4): closed, at the end of
+   the source note's line, or beside the map display controls, so the results table keeps its
+   height in a short pane. */
+.test2-election-pane-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: flex-start;
+}
+
+.test2-election-sources {
+  margin: 8px 0 0;
+  color: var(--color-text-muted, var(--raw-5f6b7c));
+  font-size: 12px;
+}
+
+.test2-election-source-note .test2-election-sources {
+  display: inline;
+  margin: 0 0 0 4px;
+}
+
+.test2-election-source-note .test2-election-sources__heading {
+  display: inline;
+}
+
+.test2-election-sources__heading {
+  width: max-content;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.test2-election-sources__list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+/* A party row's ballot labels, where they differ from the party's name (owner, O3). */
+.election-label-as-printed {
+  color: var(--color-text-muted, var(--raw-5f6b7c));
+  font-size: 0.85em;
+}
+
 /* Links inside the note took the navy brand colour, 2.3:1 on the dark pane. */
-[data-theme="dark"] .test2-election-source-note a {
+[data-theme="dark"] .test2-election-source-note a,
+[data-theme="dark"] .test2-election-sources a {
   color: var(--raw-9ec5fe);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .test2-election-source-note a {
+  :root:not([data-theme="light"]) .test2-election-source-note a,
+  :root:not([data-theme="light"]) .test2-election-sources a {
     color: var(--raw-9ec5fe);
   }
 }
@@ -1740,360 +1772,8 @@ body.test2-election-pane-resizing * {
   white-space: nowrap;
 }
 
-.test2-election-trends {
-  --trend-surface: var(--color-surface, var(--raw-ffffff));
-  --trend-text: var(--color-text, var(--raw-111827));
-  --trend-muted: var(--color-text-muted, var(--raw-6b7280));
-  --trend-grid: var(--raw-0f172a-a090);
-  --trend-baseline: var(--raw-0f172a-a300);
-  --trend-crosshair: var(--raw-0f172a-a400);
-  --trend-hover: var(--raw-0f172a-a060);
-  display: grid;
-  gap: 6px;
-  padding: 10px 12px 6px;
-  border-radius: 6px;
-  background: var(--trend-surface);
-  color: var(--trend-text);
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-}
-
-.test2-election-trends__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 18px;
-  flex-wrap: wrap;
-}
-
-.test2-election-trends__header h3 {
-  margin: 0;
-  color: var(--trend-text);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-}
-
-.test2-election-trends__header p {
-  margin: 2px 0 0;
-  color: var(--trend-muted);
-  font-size: 12.5px;
-  line-height: 1.4;
-}
-
-.test2-election-trends__scope {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--trend-muted);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.test2-election-trends__scope input {
-  margin: 0;
-  accent-color: var(--color-accent, var(--raw-2563eb));
-}
-
-.test2-election-trends__chart {
-  min-width: 0;
-  max-width: 100%;
-}
-
-.test2-election-trends__loading,
-.test2-election-trends__chart > .election-no-data {
-  margin: 0;
-  padding: 18px 0;
-  color: var(--trend-muted);
-  font-size: 12.5px;
-}
-
-.trend-chart {
-  position: relative;
-  display: grid;
-  gap: 4px;
-}
-
-/* Compact key. Doubles as the touch-friendly party focus control. */
-.test2-election-trends__legend {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0 6px;
-  margin: 0 0 0 -4px;
-  font-size: 11.5px;
-  line-height: 1.25;
-}
-
-.test2-election-trends__legend-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin: 0;
-  padding: 2px 4px;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--trend-text);
-  font: inherit;
-  font-size: 11.5px;
-  cursor: pointer;
-  transition: opacity .15s ease, background-color .15s ease;
-}
-
-.test2-election-trends__legend-item:hover {
-  background: var(--trend-hover);
-}
-
-.test2-election-trends__legend-item:focus-visible {
-  outline: 2px solid var(--color-accent, var(--raw-2563eb));
-  outline-offset: 1px;
-}
-
-.test2-election-trends__legend-item[aria-pressed="true"] {
-  font-weight: 700;
-}
-
-.test2-election-trends__legend-swatch {
-  flex: 0 0 auto;
-  width: 14px;
-  height: 3px;
-  border-radius: 2px;
-}
-
-.trend-chart__stage {
-  position: relative;
-  min-width: 0;
-}
-
-.test2-election-trends__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  font-family: inherit;
-  touch-action: pan-y;
-  outline: none;
-  -webkit-user-select: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.test2-election-trends__svg:focus-visible {
-  outline: 2px solid var(--color-accent, var(--raw-2563eb));
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-.trend-grid {
-  stroke: var(--trend-grid);
-  stroke-width: 1;
-  shape-rendering: crispEdges;
-}
-
-.trend-grid--baseline {
-  stroke: var(--trend-baseline);
-}
-
-.trend-election-tick {
-  stroke: var(--trend-baseline);
-  stroke-width: 1;
-  shape-rendering: crispEdges;
-}
-
-.trend-axis {
-  fill: var(--trend-muted);
-  font-size: 11.5px;
-  font-variant-numeric: tabular-nums;
-}
-
-.trend-series {
-  transition: opacity .15s ease;
-}
-
-.trend-line {
-  fill: none;
-  stroke: var(--trend-colour, var(--raw-64748b));
-  stroke-width: 2.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke-width .15s ease;
-}
-
-.trend-hit {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 14;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  pointer-events: stroke;
-  cursor: pointer;
-}
-
-.trend-dot {
-  fill: var(--trend-colour, var(--raw-64748b));
-}
-
-.trend-gap {
-  fill: none;
-  stroke: var(--trend-colour, var(--raw-64748b));
-  stroke-width: 1.25;
-  stroke-dasharray: 2 4;
-  stroke-linecap: round;
-  opacity: .5;
-}
-
-.trend-marker {
-  fill: var(--trend-colour, var(--raw-64748b));
-  stroke: var(--trend-surface);
-  stroke-width: 1.5;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .12s ease;
-}
-
-.trend-marker.is-active,
-.trend-series.is-focused .trend-marker {
-  opacity: 1;
-}
-
-.trend-series.is-focused .trend-line {
-  stroke-width: 3;
-}
-
-.trend-chart[data-trend-focus] .trend-series:not(.is-focused) {
-  opacity: .16;
-}
-
-.trend-chart[data-trend-focus] .trend-label:not(.is-focused) {
-  opacity: .28;
-}
-
-.trend-chart[data-trend-focus] .test2-election-trends__legend-item:not(.is-focused) {
-  opacity: .45;
-}
-
-.trend-label {
-  cursor: pointer;
-  transition: opacity .15s ease;
-}
-
-.trend-label text {
-  fill: var(--trend-colour, var(--raw-64748b));
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  paint-order: stroke;
-  stroke: var(--trend-surface);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-.trend-label__value {
-  font-weight: 600;
-}
-
-.trend-label-leader {
-  stroke: var(--trend-colour, var(--raw-64748b));
-  stroke-width: 1;
-  opacity: .55;
-}
-
-.trend-crosshair {
-  display: none;
-  stroke: var(--trend-crosshair);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-  pointer-events: none;
-  shape-rendering: crispEdges;
-}
-
-.trend-crosshair.is-active {
-  display: block;
-}
-
-.trend-tooltip {
-  position: absolute;
-  z-index: 5;
-  min-width: 150px;
-  max-width: 250px;
-  padding: 7px 10px 8px;
-  border: 1px solid var(--color-border, var(--raw-d8e0ea));
-  border-radius: 6px;
-  background: var(--trend-surface);
-  color: var(--trend-text);
-  box-shadow: 0 4px 14px var(--raw-0f172a-a140);
-  font-size: 12px;
-  line-height: 1.35;
-  pointer-events: none;
-}
-
-.trend-tooltip__title {
-  font-weight: 700;
-}
-
-.trend-tooltip__subtitle {
-  color: var(--trend-muted);
-  font-size: 11px;
-}
-
-.trend-tooltip__table {
-  width: 100%;
-  margin-top: 4px;
-  border-collapse: collapse;
-}
-
-.trend-tooltip__table td {
-  padding: 1px 0;
-  white-space: nowrap;
-}
-
-.trend-tooltip__table tr.is-focused td {
-  font-weight: 700;
-}
-
-.trend-tooltip__value {
-  padding-left: 14px !important;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-}
-
-.trend-tooltip__swatch {
-  display: inline-block;
-  width: 10px;
-  height: 3px;
-  margin: 0 6px 3px 0;
-  border-radius: 2px;
-  vertical-align: middle;
-}
-
-.test2-election-trends__notes {
-  display: grid;
-  gap: 2px;
-}
-
-.test2-election-trends__note {
-  margin: 0;
-  color: var(--trend-muted);
-  font-size: 11px;
-  line-height: 1.4;
-}
-
-@media (max-width: 640px) {
-  .test2-election-trends {
-    padding: 10px 8px 6px;
-  }
-
-  .test2-election-trends__header h3 {
-    font-size: 14px;
-  }
-
-  .trend-tooltip {
-    max-width: 200px;
-  }
-}
+/* The trends chart and the SVG Transfers view have their own lazily loaded sheets,
+   election-trends.css and stv-transfers.css, beside this file. */
 
 @media (max-width: 1100px) {
   .test2-fptp-results-layout {
@@ -2116,7 +1796,6 @@ body.test2-election-pane-resizing * {
 [data-theme="dark"] .test2-election-table-wrap,
 [data-theme="dark"] .test2-election-source-note,
 [data-theme="dark"] .test2-election-coverage-notice,
-[data-theme="dark"] .test2-election-trends,
 [data-theme="dark"] .test2-election-animation-ready,
 [data-theme="dark"] .test2-fptp-vote-graphic.transfer-animation-preview {
   background: var(--color-surface, var(--raw-0f1419));
@@ -2132,18 +1811,6 @@ body.test2-election-pane-resizing * {
   background: var(--color-surface-elevated, var(--raw-1c2128));
   border-color: var(--color-border, var(--raw-3d444d));
   color: var(--color-text, var(--gray-50));
-}
-
-[data-theme="dark"] .test2-election-trends {
-  --trend-muted: var(--color-text-muted, var(--raw-a8b3c5));
-  --trend-grid: var(--raw-ffffff-a100);
-  --trend-baseline: var(--raw-ffffff-a320);
-  --trend-crosshair: var(--raw-ffffff-a450);
-  --trend-hover: var(--raw-ffffff-a080);
-}
-
-[data-theme="dark"] .trend-tooltip {
-  box-shadow: 0 4px 16px var(--raw-000000-a500);
 }
 
 [data-theme="dark"] .test2-election-table td,
@@ -2181,7 +1848,6 @@ body.test2-election-pane-resizing * {
   :root:not([data-theme="light"]) .test2-election-table-wrap,
   :root:not([data-theme="light"]) .test2-election-source-note,
   :root:not([data-theme="light"]) .test2-election-coverage-notice,
-  :root:not([data-theme="light"]) .test2-election-trends,
   :root:not([data-theme="light"]) .test2-election-animation-ready,
   :root:not([data-theme="light"]) .test2-fptp-vote-graphic.transfer-animation-preview {
     background: var(--color-surface, var(--raw-0f1419));
@@ -2199,18 +1865,6 @@ body.test2-election-pane-resizing * {
     color: var(--color-text, var(--gray-50));
   }
 
-  :root:not([data-theme="light"]) .test2-election-trends {
-    --trend-muted: var(--color-text-muted, var(--raw-a8b3c5));
-    --trend-grid: var(--raw-ffffff-a100);
-    --trend-baseline: var(--raw-ffffff-a320);
-    --trend-crosshair: var(--raw-ffffff-a450);
-    --trend-hover: var(--raw-ffffff-a080);
-  }
-
-  :root:not([data-theme="light"]) .trend-tooltip {
-    box-shadow: 0 4px 16px var(--raw-000000-a500);
-  }
-
   :root:not([data-theme="light"]) .test2-election-table td,
   :root:not([data-theme="light"]) .test2-source-panel__record + .test2-source-panel__record {
     border-color: var(--color-border, var(--raw-3d444d));
@@ -2225,16 +1879,6 @@ body.test2-election-pane-resizing * {
     background: var(--raw-92400e-a280);
     color: var(--raw-fed7aa);
   }
-}
-
-.test2-party-swatch {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-  border: 1px solid var(--raw-0f172a-a250);
-  border-radius: 999px;
-  vertical-align: -1px;
 }
 
 .test2-election-panel__mode select {
@@ -4630,10 +4274,336 @@ body.test2-election-collapsed .election-pane__peek {
   text-align: right;
 }
 
+/* The By Count table's non-transferable note on hover and focus, the order of election, and the
+   Seanad panels' values switch (owner, 28 Nov 2026). */
+.election-nt-tip { position: relative; cursor: help; text-decoration: underline dotted; text-underline-offset: 2px; }
+.election-nt-tip:hover::after,
+.election-nt-tip:focus-visible::after { content: attr(data-tip); position: absolute; inset-inline-start: 0; top: 100%; z-index: 5; width: max-content; max-width: 16rem; margin-top: var(--space-1); padding: var(--space-2); background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-weight: var(--weight-normal); white-space: normal; text-align: start; }
+.election-elected-order { color: var(--text-muted); font-size: var(--text-xs); }
+.election-values-switch { display: inline-flex; gap: var(--space-2); align-items: center; margin-block: var(--space-2); }
+
+/* A person's portrait (cg-portrait) in the heading card of their page: a third column beside
+   the name, party and years and the life dates; the figures and facts run full width below.
+   The fourth row takes the picture's extra height, so the heading lines keep their spacing.
+   In a wider pane the credit is one line across the card under the photograph (the figure's
+   frame and caption take grid cells of their own), so the card is no taller than it must be
+   and the headline figures keep their one line. */
+.catalogue-detail__card--portrait {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr;
+}
+
+.catalogue-detail__portrait {
+  --portrait-width: 6.5rem;
+  --portrait-width-small: 5rem;
+  grid-column: 3;
+  grid-row: 1 / span 4;
+  align-self: start;
+}
+
+@media (min-width: 601px) {
+  .catalogue-detail__card--portrait > .catalogue-detail__portrait {
+    display: contents;
+  }
+
+  .catalogue-detail__portrait > .cg-portrait__frame {
+    grid-column: 3;
+    grid-row: 1 / span 4;
+    align-self: start;
+    width: var(--portrait-width);
+  }
+
+  .catalogue-detail__portrait > .cg-portrait__credit {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    text-align: right;
+  }
+}
+
 /* The works a person's dates are cited to, and the Wikidata statement, read as links. */
 .catalogue-detail__note[data-life-source] a {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--table-rule, currentColor);
   text-underline-offset: 2px;
+}
+
+/* The party strip: an election's parties as chips just above the timeline slider, seats won,
+   largest first (packages/map/src/views/party-strip-view.mjs; owner-approved 28 Nov 2026). A row of
+   its own in the map column, like the slider, so it covers none of the map. One line: on a phone
+   it scrolls sideways. */
+.app-shell {
+  --party-strip-height: 0px;
+}
+
+body.test2-party-strip-open {
+  --party-strip-height: 36px;
+}
+
+.pane--map > .test2-party-strip {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--party-strip-height);
+  padding: 4px var(--space-3);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+
+.test2-party-strip__heading {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.test2-party-strip__dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.test2-party-strip__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.test2-party-strip__list {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+.test2-party-strip__list:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 1px;
+  border-radius: var(--radius-sm);
+}
+
+.test2-party-strip__chip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: var(--surface-raised);
+  white-space: nowrap;
+}
+
+.test2-party-strip__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  /* A pale party colour (Independent grey) still has an edge on a dark surface. */
+  box-shadow: inset 0 0 0 1px var(--border-input);
+}
+
+.test2-party-strip__label {
+  font-weight: 600;
+}
+
+.test2-party-strip__count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.test2-party-strip__group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding-left: 4px;
+}
+
+.test2-party-strip__group:not(:first-child) {
+  margin-left: 4px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+
+.test2-party-strip__group-label {
+  color: var(--text-muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.test2-party-strip__export {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.test2-party-strip__export:hover,
+.test2-party-strip__export:focus-visible {
+  border-color: var(--focus-ring);
+}
+
+@media (max-width: 768px) {
+  body.test2-party-strip-open {
+    --party-strip-height: 34px;
+  }
+
+  .pane--map > .test2-party-strip {
+    gap: 6px;
+    padding: 3px 8px;
+  }
+
+  /* The chips need the width: the heading's words stay as the list's name (aria-labelledby reads
+     hidden text), the download keeps its icon. */
+  .test2-party-strip__heading > span:not(.test2-party-strip__dots):not(.visually-hidden),
+  .test2-party-strip__export-text {
+    display: none;
+  }
+}
+
+/* The election hover cards: a constituency's summary under the pointer, a seat's beside its dot
+   (packages/map/src/views/election-hover-card.mjs; owner-approved 28 Nov 2026). Over the map, never
+   taking the pointer; placed by translate so moving it does not lay out the page. None on touch. */
+.test2-hover-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 8;
+  width: max-content;
+  min-width: 180px;
+  max-width: 280px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  font-size: 12.5px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.test2-hover-card p,
+.test2-hover-card ul,
+.test2-hover-card dl,
+.test2-hover-card dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.test2-hover-card__title,
+.test2-hover-card__winners li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.test2-hover-card__title {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.test2-hover-card__sub,
+.test2-hover-card__label,
+.test2-hover-card__hint,
+.test2-hover-card__party,
+.test2-hover-card dt {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+}
+
+.test2-hover-card .test2-hover-card__label,
+.test2-hover-card .test2-hover-card__hint,
+.test2-hover-card .test2-hover-card__elected,
+.test2-hover-card .test2-hover-card__facts {
+  margin-top: 6px;
+}
+
+.test2-hover-card__label,
+.test2-hover-card__elected,
+.test2-hover-card dd {
+  font-weight: 600;
+}
+
+.test2-hover-card__swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--border-input);
+}
+
+.test2-hover-card abbr {
+  text-decoration: none;
+}
+
+.test2-hover-card__facts,
+.test2-hover-card__facts div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+
+.test2-hover-card__facts div {
+  gap: 4px;
+}
+
+.test2-hover-card__shares li {
+  display: grid;
+  grid-template-columns: 3.5em 1fr 3.5em;
+  align-items: center;
+  gap: 6px;
+}
+
+.test2-hover-card__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.test2-hover-card__bar i {
+  display: block;
+  height: 100%;
+}
+
+.test2-hover-card__share,
+.test2-hover-card dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .test2-hover-card {
+    display: none !important;
+  }
 }

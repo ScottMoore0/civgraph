@@ -1,6 +1,7 @@
 import { compositeChildIds } from './map-relations.mjs';
 import { readStored, writeStored } from './storage-keys.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
+import { genderLabel } from '../../core/src/format.js';
 import { lifeDateNotes, lifeNoteHtml } from '../../core/src/life-dates.mjs';
 import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
 /**
@@ -24,6 +25,9 @@ import { partyFullName, partyLabelHtml } from '../../core/src/party-names.mjs';
 import { BODY_GROUP_ORDER, hasNumber, shortElectionLabels, yearRange } from './entity-detail-data.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { pageType, recordPagePath } from '../../ui/src/page-types.mjs';
+import { portraitView } from '../../core/src/portrait.mjs';
+import { portrait } from '../../ui/src/templates/components/index.js';
+import { PORTRAITS, SITE } from '../../config/src/config.js';
 import { createTableFlow, takeProxyAnchor } from '../../ui/src/columns.mjs';
 import { icon as catalogueIcon } from './catalogue/icons.js';
 import { BODY_COLOURS, MAP_COLOURS } from './views/colours.mjs';
@@ -9782,6 +9786,11 @@ class UIController {
             : (isParty
                 ? [entry.shortName && entry.shortName !== entry.name ? entry.shortName : '', 'Political party', years]
                 : [entry.subtitle || '', years]).map((part) => esc(part));
+        // A person's portrait and its credit, floated beside the heading (owner-approved 28 Nov 2026).
+        const portraitShown = isCandidate
+            ? portraitView(entry.portrait, entry.name, { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page })
+            : null;
+        const portraitHtml = portraitShown ? String(portrait(portraitShown, { className: 'catalogue-detail__portrait' })) : '';
         const lifeDates = isCandidate && (entry.born || entry.died)
             ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(formatDisplayDate(entry.born))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(formatDisplayDate(entry.died))}` : ''}</div>`
             : '';
@@ -9838,10 +9847,12 @@ class UIController {
             cardFactsHtml = `<dl class="catalogue-detail__facts catalogue-detail__facts--card">
                 ${(entry.parties?.length ?? 0) > 1 || !entry.latestParty ? fact((entry.parties?.length ?? 0) > 1 ? 'Parties' : 'Party', parties) : ''}
                 ${fact('Constituencies', constituencies ? `<ul class="catalogue-detail__inline-items" aria-label="Constituencies, those won in bold">${constituencies}</ul>` : '')}
+                ${fact('Gender', esc(genderLabel(entry.gender)))}
                 ${fact('Official records', profiles ? `<ul class="catalogue-detail__inline-items catalogue-detail__inline-items--links">${profiles}</ul>` : '')}
             </dl>`;
             footerHtml = `<footer class="catalogue-detail__footer">
                 ${lifeDateNotes(entry).map((note) => `<p class="catalogue-detail__note" data-life-source>${lifeNoteHtml(note)}</p>`).join('')}
+                ${entry.gender && entry.genderSource ? `<p class="catalogue-detail__note">Gender: ${esc(entry.genderSource)}.</p>` : ''}
                 <details class="catalogue-detail__technical">
                     <summary>Technical details</summary>
                     <dl class="catalogue-detail__facts catalogue-detail__facts--small">
@@ -10005,8 +10016,9 @@ class UIController {
             : '';
         detailView.setAttribute('aria-busy', 'false');
         detailView.innerHTML = `
-            <div class="catalogue-detail__card catalogue-detail__card--entity">
+            <div class="catalogue-detail__card catalogue-detail__card--entity${portraitHtml ? ' catalogue-detail__card--portrait' : ''}">
                 <div class="catalogue-detail__color" style="background-color: ${esc(entry.colour || MAP_COLOURS.swatch)}"></div>
+                ${portraitHtml}
                 <h2 class="catalogue-detail__name" id="catalogueDetailHeading" tabindex="-1">${esc(isCandidate ? (entry.name || entry.personId) : entry.name)}</h2>
                 <div class="catalogue-detail__date">${subtitleParts.filter(Boolean).join(' · ')}</div>
                 ${lifeDates}

@@ -59,7 +59,9 @@ const page = (/** @type {string} */ key, /** @type {JsonSchemaNode} */ item) => 
 // The Elections app's person page (14 Nov 2026) reads a candidacy's share and votes, the years and bodies, and relatives.
 const PERSON_ELECTION = obj({ key: str, title: str, date: str, constituency: str, party: str, elected: bool, firstPrefs: num, share: num, status: str }, ['key', 'constituency', 'elected']);
 const RELATIVE = obj({ relation: str, name: str, slug: str, personId: str, source: str }, ['relation', 'name']);
-const PERSON = obj({ id: str, slug: str, type: str, title: str, name: str, browseUrl: str, parties: arr(), elections: arr(PERSON_ELECTION), notes: arr(obj({ kind: str, text: str })), firstYear: num, lastYear: num, bodies: arr(str), relatives: arr(RELATIVE) }, ['id', 'slug', 'type', 'title', 'name', 'browseUrl']);
+// A person's portrait (28 Nov 2026): the stored copy of a Wikimedia Commons file and its credit (scripts/lib/person-portraits.mjs).
+const PORTRAIT = obj({ file: str, width: num, height: num, listWidth: num, listHeight: num, author: str, licence: str, licenceUrl: str, source: str }, ['file', 'width', 'height', 'licence', 'source']);
+const PERSON = obj({ id: str, slug: str, type: str, title: str, name: str, browseUrl: str, parties: arr(), elections: arr(PERSON_ELECTION), notes: arr(obj({ kind: str, text: str })), firstYear: num, lastYear: num, bodies: arr(str), relatives: arr(RELATIVE), portrait: PORTRAIT }, ['id', 'slug', 'type', 'title', 'name', 'browseUrl']);
 const PARTY = obj({ id: str, slug: str, type: str, title: str, colour: str, browseUrl: str, knownAliases: arr(str) }, ['id', 'slug', 'type', 'title', 'colour', 'browseUrl']);
 const SOURCE = obj({ id: str, slug: str, type: str, title: str, browseUrl: str });
 const REGISTER_ENTRY = obj({ id: str, slug: str, type: str, title: str, memberName: str });
@@ -83,7 +85,7 @@ const ELECTION_ROW = obj({
   kind: strOrNull, contestType: strOrNull, votingSystem: strOrNull, contestStatus: strOrNull, layerId: strOrNull,
 }, ['key', 'body', 'bodySlug', 'displayTitle', 'date', 'year']);
 /** A party's seats and votes in an election (buildPartySummary): share is absent, or null, where no vote was cast. */
-const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num }, ['party', 'seats', 'stood', 'votes', 'colour']);
+const PARTY_SUMMARY_ROW = obj({ party: str, seats: num, stood: num, votes: num, colour: str, share: numOrNull, unopposedSeats: num, partyId: str, labels: arr(str) }, ['party', 'seats', 'stood', 'votes', 'colour']);
 /** An election's Browse detail item, at the fields its pages read. */
 const ELECTION_DETAIL = obj({
   key: str, slug: str, title: str, body: str, bodySlug: str, date: str, year: num, contestType: str,
@@ -156,6 +158,13 @@ const QUB_ITEM = obj({
   lcClass: str, dewey: str, govDocNumber: str, places: arr(str),
   holdings: arr(obj({ library: str, location: str, callNumber: str, availability: str })), online: arr(obj({ label: str, url: str })),
 });
+
+// The combined Irish university libraries catalogue (28 Nov 2026; LIBRARY_DB not bound until the owner approves it).
+// A record is QUB_ITEM's shape: one library's record as it catalogued it.
+const LIB_HOLDER = obj({ library: str, mmsId: str, url: str, holdingUrl: str });
+const LIB_ROW = obj({ workKey: str, library: str, mmsId: str, title: str, author: str, imprint: str, year: either('integer', 'null'), format: str,
+  tags: arr(str), url: str, holdingUrl: str, heldBy: arr(LIB_HOLDER) });
+const LIB_LIBRARY = { id: str, name: str, short: str, library: str, catalogueUrl: str, snapshot: str };
 
 /**
  * @typedef {object} Variant
@@ -388,6 +397,31 @@ export const CONTRACTS = Object.freeze({
       v('record', { id: '*' }, 'One QUB catalogue record, its Civgraph scope label, its QUB catalogue link and the credit', obj({ item: QUB_ITEM, qubUrl: str, credit: str, sharedSource: bool })),
       v('stats', {}, 'The catalogue figures and the scope topics', obj({ total: int, inScope: int, outOfScope: int, tags: arr(obj({ tag: str, name: str, count: int })), credit: str })),
     ],
+  },
+  'libraries/search': {
+    errors: ERROR,
+    variants: [v('results', {}, 'A page of matching works (one more than limit), each with its Held by list, and on the first page the capped total and the count for each library', obj({
+      query: str, tags: arr(str), libraries: arr(str), results: arr(LIB_ROW), count: int, total: either('integer', 'null'), totalCapped: bool,
+      libraryCounts: arr(obj({ library: str, n: int, capped: bool })),
+    }, ['query', 'tags', 'libraries', 'results', 'count', 'libraryCounts']))],
+  },
+  'libraries/record': {
+    errors: ERROR,
+    variants: [
+      v('record', { id: '*' }, 'One library record as that library catalogued it, its Civgraph scope label, its link to the library’s own record, the credit, and every library holding the same work', obj({
+        item: QUB_ITEM, library: obj(LIB_LIBRARY), holdingUrl: str, credit: str, sharedSource: bool,
+        heldBy: arr(obj({ library: str, short: str, name: str, mmsId: str, title: str, imprint: str, url: str, holdingUrl: str })),
+      })),
+      v('stats', {}, 'The figures, the libraries with their credits and counts, and the scope topics', obj({
+        records: int, works: int, multiHeld: int,
+        libraries: arr(obj({ ...LIB_LIBRARY, credit: str, records: int, catalogueTotal: either('integer', 'null'), works: int })),
+        tags: arr(obj({ tag: str, name: str, count: int })),
+      })),
+    ],
+  },
+  'libraries/export': {
+    errors: null,
+    variants: [{ name: 'csv', when: {}, summary: 'The matching works’ records as CSV (at most 50,000 rows), streamed', contentType: 'text/csv' }],
   },
   'speeches/search': {
     errors: ERROR,

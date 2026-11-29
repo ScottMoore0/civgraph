@@ -18,7 +18,8 @@ const planFor = (paths, { full = false, manifestArgs } = {}) => {
 };
 
 const PERSON_FIXTURES = [
-  ['data/elections-source/dail/2024/dublin-bay-north.json'],
+  ['data/elections-source/data/elections/dail-eireann/2024-11-29/dublin-bay-north.json'],
+  ['data/elections-source/data/elections_index.json'],
   ['data/elections/persons/person_id_merges.csv'],
   ['data/elections/persons/person_registry.json', 'site/index.html'],
   ['scripts/ingest/persons/apply_person_ids_v2.py'],
@@ -45,6 +46,23 @@ test('every plan that re-stamps person ids passes --withhold-unmappable', () => 
   assert.equal(manifestArgsWithWithhold('--a'), `--a ${WITHHOLD}`);
 });
 
+test('the election source\'s code (its css/ and js/, the STV animation engine), README and demo never re-stamp person ids (28 Nov 2026)', () => {
+  for (const paths of [
+    ['data/elections-source/js/stages2.js'],
+    ['data/elections-source/js/election_viewer.js', 'data/elections-source/js/animation_preview.js'],
+    ['data/elections-source/css/stages.css', 'data/elections-source/css/election-viewer.css'],
+    ['data/elections-source/README.md', 'data/elections-source/demo.html'],
+  ]) {
+    for (const manifestArgs of [undefined, WITHHOLD]) {
+      const { persons, plan } = planFor(paths, { manifestArgs });
+      assert.equal(persons, false, paths.join());
+      assert.equal(plan.filter((s) => s.id === 'persons' || s.args.some((a) => /rebuild-person-ids|persons:rebuild/.test(a))).length, 0, paths.join());
+    }
+  }
+  // The source's data beside them still does.
+  assert.equal(planFor(['data/elections-source/js/stages2.js', 'data/elections-source/data/party-ids.json']).persons, true);
+});
+
 test('the script never runs the person-id step any other way', () => {
   const src = readFileSync(path.join(ROOT, 'scripts', 'build', 'rebuild-changed.mjs'), 'utf8');
   assert.equal(src.match(/rebuild-person-ids\.sh'/g)?.length, 1, 'one call site, the planned step');
@@ -61,6 +79,18 @@ test('a ledger or other build output never re-stamps person ids (the 13 Nov 2026
   const { persons, mode } = planFor(['data/elections/published-graph-ids.json', 'data/database/maps.json']);
   assert.equal(mode, 'data');
   assert.equal(persons, false);
+});
+
+test('the person gender and DIB facts and their fetchers are a records input, never a person-id re-stamp (28 Nov 2026)', () => {
+  for (const paths of [
+    ['data/facts/wikidata-person-facts.json', 'data/facts/official-gender.json', 'data/facts/gender-rules.json'],
+    ['scripts/ingest/facts/fetch-wikidata-person-facts.mjs', 'scripts/ingest/facts/fetch-official-gender.mjs', 'scripts/ingest/facts/polite-fetch.mjs'],
+    ['scripts/lib/person-gender.mjs'],
+  ]) {
+    const { persons, plan } = planFor(paths);
+    assert.equal(persons, false, paths.join());
+    assert.equal(plan.filter((s) => s.args.some((a) => /rebuild-person-ids|persons:rebuild/.test(a))).length, 0, paths.join());
+  }
 });
 
 test('the Wikidata life-date references and their fetcher are a records input, never a person-id re-stamp (28 Nov 2026)', () => {
@@ -87,7 +117,7 @@ test('the plan follows the class of what changed', () => {
 });
 
 test('the data chain runs each step after what it reads', () => {
-  const { plan } = planFor(['data/elections-source/dail/2024/x.json']);
+  const { plan } = planFor(['data/elections-source/data/elections/dail-eireann/2024-11-29/x.json']);
   const ids = plan.map((s) => s.id);
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [

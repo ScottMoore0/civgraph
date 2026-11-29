@@ -14,6 +14,8 @@
  *   votes          a polled contest where some candidates have no vote figure;
  *   transfers      a seat estimate from first preferences for a voting system whose count
  *                  transfers votes (the election-types registry's `transfers`);
+ *   seats-hidden   for such a system no seat estimate is shown at all (owner, 28 Nov 2026, O2:
+ *                  until a transfer-aware model exists); the votes and shares still are;
  *   gender, incumbency, party, unopposed
  *                  the pivot table's notes, from counts of the rows behind the table on screen.
  *
@@ -35,10 +37,11 @@ export const NOTE = Object.freeze({
   votesNotRecorded: 'not recorded',
   losersMarker: 'losing candidates not on file',
   transfers: 'Seats are shared out by quotas of first preferences: the transfers that decide many seats under this system are left out.',
+  seatsHidden: 'Seat estimates are not shown for STV elections until transfers are modelled.',
   genderNeverInferred: 'The rest are shown as not recorded: gender is never inferred from a name.',
   incumbencyDerived: 'Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since.',
   partyAsPrinted: 'Party is the label on the ballot paper as recorded.',
-  partyFolded: 'Party joins the different ballot labels of one party under its most used label; a label that belongs to no party on file is shown as printed.',
+  partyFolded: "Party counts the labels of one party under the party's name; a label that belongs to no party on file is shown as printed.",
 });
 
 /** Sentences with a count in them ({n} of {total}): the singular and the plural wording. */
@@ -65,7 +68,7 @@ export function counted(id, n, fmt, total) {
 
 /**
  * A data note: an id (the data-limit attribute, for tests and styling hooks) and its sentences.
- * @typedef {{ id: 'winners' | 'losers' | 'votes' | 'transfers' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
+ * @typedef {{ id: 'winners' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
  */
 
 /** Whether a voting system's count transfers votes (registry `transfers`). @param {unknown} system */
@@ -123,6 +126,18 @@ export function summaryLosersMissing(row) {
 
 /** The swingometer's caveat beside its seat estimate, for a system that transfers votes. @param {unknown} system @returns {Limit | null} */
 export const swingLimit = (system) => (countsTransfers(system) ? { id: 'transfers', sentences: [NOTE.transfers] } : null);
+
+/**
+ * Whether the swingometer and the notional results show seat estimates for an election counted by
+ * `system` (owner, 28 Nov 2026, O2): not for a system whose count transfers votes (STV, the
+ * election-types registry's `transfers`), whose seats first preferences alone cannot estimate,
+ * until a transfer-aware model exists. First past the post keeps its estimates.
+ * @param {unknown} system
+ */
+export const seatEstimatesShown = (system) => !countsTransfers(system);
+
+/** The note that takes the place of the seat estimates (seatEstimatesShown false), or null. @param {unknown} system @returns {Limit | null} */
+export const seatsHiddenLimit = (system) => (seatEstimatesShown(system) ? null : { id: 'seats-hidden', sentences: [NOTE.seatsHidden] });
 
 /**
  * The SQL of the counts behind the pivot table's notes, over the same rows and filters as the

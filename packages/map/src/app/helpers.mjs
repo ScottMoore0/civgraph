@@ -221,3 +221,19 @@ export async function mapWithConcurrency(items, limit, fn) {
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
   return results;
 }
+
+/**
+ * Whether marking an opened election in the catalogue list may put the list back in front of
+ * the reader. Never while a page is in the pane (a party's, person's, constituency's or a map's
+ * details), or while the address names a page still being restored: the election in the same
+ * address loads first, and putting the list back then swapped a shared page=person link for
+ * the catalogue and dropped its search (review 28 Nov 2026, E1). Asked when the mark is
+ * scheduled and again each time it runs, since the page may open in between.
+ * @param {{ currentPage?: object | null, currentDetailMapId?: string | null, pendingPage?: object | null, detailViewOpen?: boolean }} state
+ * @returns {boolean}
+ */
+export function catalogueListMayTakeOver({ currentPage = null, currentDetailMapId = null, pendingPage = null, detailViewOpen = false }) {
+  if (pendingPage) return false;
+  if ((currentPage || currentDetailMapId) && detailViewOpen) return false;
+  return true;
+}
