@@ -520,3 +520,14 @@ print(json.dumps([wrapped(text, second), wrapped(text, flush), wrapped(heading, 
   if (!out) return;
   assert.deepEqual(out, [true, false, false, false]);
 });
+
+test('pass 2 review 29 Nov: a registrar\'s district total whose small-capital TOTAL was misread is no townland', (t) => {
+  const out = py(t, `
+from townland_census_pass2 import RE_DIST_TOTAL, RE_TOTAL_SC
+dist = ['HAM D. Tora', 'No, 2D. Torazt', 'TARBERT D. Tort', 'CLOGHEEN D. Torn', 'D. Toray', 'Ballyduff', 'Tonagh']
+alone = ['TovaL', 'Tovar', 'TorvaL', 'TorTaL', 'Tora', 'Toar', 'Toman', 'Noman', 'YoTAL', 'Tora Townland', 'Toome', 'Tom', 'Torr']
+print(json.dumps([[bool(RE_DIST_TOTAL.search(l)) for l in dist], [bool(RE_TOTAL_SC.match(l)) for l in alone]]))`);
+  if (!out) return;
+  assert.deepEqual(out[0], [true, true, true, true, true, false, false]);
+  assert.deepEqual(out[1], [true, true, true, true, true, true, true, true, true, false, false, false, false]);
+});

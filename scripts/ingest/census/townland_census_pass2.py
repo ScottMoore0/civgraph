@@ -634,6 +634,16 @@ RE_CONT = re.compile(r'con\b|con\.|contin|[—–-]\s*c|ntinu|tinue[dc]|ontinu',
 RE_TLAND = re.compile(r"Town\s*l|T\s*[’'`]\s*la|\bTland\b|Townla|Towul|Towil", re.I)
 
 
+# a registrar's district total whose 'TOTAL' (small capitals) was misread: 'HAM D. Tora',
+# 'No, 2D. Torazt', 'TARBERT D. Tort', 'CLOGHEEN D. Torn', 'D. Toray' (King's, Cavan, Cork,
+# Donegal, Kerry, Louth, Queen's, Tipperary, Dublin 1901): read as a townland, it joined the
+# D.E.D. before it and put that D.E.D. off by exactly its own figures
+RE_DIST_TOTAL = re.compile(r'(?<![A-Za-z])D\s*\.\s*T\s*[oO0]\s*[a-zA-Z]{1,4}\b')
+# the same 'TOTAL' standing alone, its district named on the line above: 'TovaL', 'Tovar', 'TorvaL',
+# 'TorTaL', 'Tora', 'Toar', 'Toman', 'Noman', 'YoTAL' (the whole label, nothing else of a name)
+RE_TOTAL_SC = re.compile(r'^\W*[TYN]\s*[oO0]\s*(?:[rvRV]\s*[vV]?\s*[aA]\s*[lLrRnNtTzZyY]?|[rR]\s*[tT]\s*[aA]\s*[lL]|[aA]\s*[rR]|[mM]\s*[aA]\s*[nN]|T\s*A\s*L)\W*$')
+
+
 def continues_ded(lab, raw):
     """A figures row under a D.E.D. heading whose label names a townland is that D.E.D.'s first row on
     a new page, the heading being the same D.E.D. carried over with its '—Continued' misread or read
@@ -1740,8 +1750,8 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 expect = None
             elif expect is not None:
                 lvl = expect
-            elif k == 'total' or re.search(r'TOTAL|OTAL', lab):
-                lvl = 'ded' if not re.search(r'\bD\s*\.\s*(?:TOTAL|Total)', lab) else 'district'
+            elif k == 'total' or re.search(r'TOTAL|OTAL', lab) or RE_DIST_TOTAL.search(lab) or RE_TOTAL_SC.match(lab):
+                lvl = 'ded' if not (re.search(r'\bD\s*\.\s*(?:TOTAL|Total)', lab) or RE_DIST_TOTAL.search(lab)) else 'district'
             if lvl is not None:
                 if lvl == 'union':
                     close_union()
