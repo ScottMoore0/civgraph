@@ -8,9 +8,19 @@
  * intentionally outside the deployable Pages tree by default; upload/sync those
  * assets to R2/CDN, then provide the public base path to the manifest builder.
  *
+ * A map config/spatial-index-sources.json lists has one spatial-index entry per unit (the
+ * features sharing its id field, a shared name qualified: "CENTRAL (LARNE)"), so its features are
+ * matched to entries by that id, from the source FlatGeobuf the config names, and a unit in
+ * several parts is drawn whole.
+ *
  * Examples:
  *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --map counties-ireland --limit 3
  *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --all --output D:/civgraph-feature-thumbnails
+ *   node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs --map wards-1993 --root ../other-checkout
+ *
+ * --root names the checkout whose map mirror (data/maps/, not in the repository) holds the
+ * FlatGeobuf sources (default: this one). --registry, when the file exists, keeps the maps it
+ * lists that this run did not render.
  */
 
 import fs from 'node:fs';
@@ -18,10 +28,12 @@ import path from 'node:path';
 import { createCanvas } from 'canvas';
 import { deserialize } from 'flatgeobuf/lib/mjs/geojson.js';
 import { SITE } from '@civgraph/config/node';
+import { groupUnits } from '../spatial-index.mjs';
 
 const ROOT = process.cwd();
 const MAPS_PATH = path.join(ROOT, 'data/database/maps.json');
 const SPATIAL_INDEX_PATH = path.join(ROOT, 'data/database/spatial-index.json');
+const SPATIAL_SOURCES_PATH = path.join(ROOT, 'config/spatial-index-sources.json');
 const DEFAULT_OUTPUT_ROOT = path.join(ROOT, 'tmp/feature-thumbnails-rendered');
 const WIDTH = 128;
 const HEIGHT = 128;
@@ -43,6 +55,7 @@ const BLANK_GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
  * @property {string} output      absolute
  * @property {string} format      'png' or 'webp'
  * @property {string} registry    absolute
+ * @property {string} root        absolute: the checkout whose data/maps/ holds the sources
  * @property {boolean} [help]
  *
  * One map of maps.json, as far as this reads it.
@@ -60,9 +73,12 @@ const BLANK_GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
  * @property {string} [lineColor]
  *
  * One feature of spatial-index.json, as far as this reads it (the rest is kept as it is).
- * @typedef {{ mapId?: string, name?: string, bbox?: Bbox }} SpatialFeature
+ * @typedef {{ mapId?: string, name?: string, bbox?: Bbox, id?: string }} SpatialFeature
  * @typedef {SpatialFeature & { __thumbnailSpatialKey: string }} SpatialEntry
  * @typedef {Map<string, Map<string, SpatialEntry[]>>} SpatialLookup   map id -> name key -> features
+ *
+ * A map of config/spatial-index-sources.json, as far as this reads it.
+ * @typedef {{ mapId: string, source: string, idField: string, nameField: string }} UnitSource
  *
  * A path to draw: a ring or line, or a point.
  * @typedef {{ points?: Position[], close?: boolean, point?: Position }} DrawPath
@@ -87,6 +103,8 @@ const BLANK_GIF = Buffer.from('R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='
  * @typedef {object} RenderContext
  * @property {Map<string, MapRecord>} mapById
  * @property {SpatialLookup} spatialLookup
+ * @property {Map<string, UnitSource>} unitSources   by map id
+ * @property {string} mirrorRoot
  * @property {string} outputRoot
  * @property {OutputMime} mime
  * @property {string} extension
@@ -107,7 +125,8 @@ function parseArgs(argv) {
     limit: Infinity,
     output: process.env['FEATURE_THUMBNAIL_RENDERED_ROOT'] || DEFAULT_OUTPUT_ROOT,
     format: process.env['FEATURE_THUMBNAIL_FORMAT'] || 'png',
-    registry: null
+    registry: null,
+    root: ROOT
   };
   for (let index = 0; index < argv.length; index += 1) {
     const arg = /** @type {string} index is within argv */ (argv[index]);
@@ -134,6 +153,10 @@ function parseArgs(argv) {
       args.registry = argv[++index] || null;
     } else if (arg.startsWith('--registry=')) {
       args.registry = arg.slice('--registry='.length) || null;
+    } else if (arg === '--root') {
+      args.root = argv[++index] || args.root;
+    } else if (arg.startsWith('--root=')) {
+      args.root = arg.slice('--root='.length) || args.root;
     } else if (arg === '--help' || arg === '-h') {
       args.help = true;
     } else {
@@ -141,13 +164,14 @@ function parseArgs(argv) {
     }
   }
   args.output = path.resolve(ROOT, args.output);
+  args.root = path.resolve(ROOT, args.root);
   const registry = args.registry ? path.resolve(ROOT, args.registry) : path.join(args.output, '_rendered-assets-registry.json');
   args.format = normaliseExtension(args.format, 'png');
   return Object.assign(args, { registry });
 }
 
 function printHelp() {
-  console.log(`Usage: node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs [--map id[,id]] [--all] [--limit n] [--output dir] [--format png|webp] [--force]\n\nRendered assets are local/CDN artifacts and are not meant to be committed to Pages.`);
+  console.log(`Usage: node packages/maps-pipeline/src/thumbnails/feature-thumbnails.mjs [--map id[,id]] [--all] [--limit n] [--output dir] [--format png|webp] [--force] [--root checkout] [--registry file]\n\nRendered assets are local/CDN artifacts and are not meant to be committed to Pages.`);
 }
 
 /** @param {string} filePath @returns {unknown} */
@@ -258,35 +282,36 @@ function mapColour(map) {
   return normaliseColour(map?.style?.fillColor || map?.style?.color || map?.color || map?.stroke || map?.lineColor, '#3388ff');
 }
 
-/** @param {string | undefined} sourcePath @returns {string | null} */
-function localiseFgbPath(sourcePath) {
+/** @param {string | undefined} sourcePath @param {string} mirrorRoot @returns {string | null} */
+function localiseFgbPath(sourcePath, mirrorRoot) {
   if (!sourcePath) return null;
   const value = String(sourcePath);
   if (/^https?:\/\//i.test(value)) {
     try {
       const url = new URL(value);
       if (url.hostname !== 'data.civgraph.net') return null;
-      return path.join(ROOT, decodeURIComponent(url.pathname.replace(/^\/+/, '')));
+      return path.join(mirrorRoot, decodeURIComponent(url.pathname.replace(/^\/+/, '')));
     } catch {
       return null;
     }
   }
-  return path.isAbsolute(value) ? value : path.join(ROOT, value.replace(/^\/+/, ''));
+  return path.isAbsolute(value) ? value : path.join(mirrorRoot, value.replace(/^\/+/, ''));
 }
 
 /**
  * @param {MapRecord} map
  * @param {Map<string, MapRecord>} mapById
+ * @param {string} mirrorRoot
  * @returns {{ path: string, quality: string } | null}
  */
-function resolveSourceFile(map, mapById) {
+function resolveSourceFile(map, mapById, mirrorRoot) {
   let sourcePath = map?.files?.fgb;
   if (!sourcePath && map?.cloneOf) {
     const sourceMap = mapById.get(String(map.cloneOf));
     sourcePath = sourceMap?.files?.fgb;
   }
   const candidates = [];
-  const localPath = localiseFgbPath(sourcePath);
+  const localPath = localiseFgbPath(sourcePath, mirrorRoot);
   if (localPath) {
     candidates.push({ path: localPath, quality: 'full' });
     candidates.push({ path: localPath.replace(/\.fgb$/i, '-lod1.fgb'), quality: 'lod1' });
@@ -312,6 +337,16 @@ function computeBbox(geometry) {
   }
   if (![minX, minY, maxX, maxY].every(Number.isFinite)) return null;
   return [minX, minY, maxX, maxY];
+}
+
+/** @param {(Bbox | null)[]} boxes @returns {Bbox | null} */
+function unionBbox(boxes) {
+  const real = boxes.filter((box) => box !== null);
+  if (!real.length) return null;
+  return [
+    Math.min(...real.map((box) => box[0])), Math.min(...real.map((box) => box[1])),
+    Math.max(...real.map((box) => box[2])), Math.max(...real.map((box) => box[3]))
+  ];
 }
 
 /** @param {Geometry | null | undefined} geometry @returns {[number, number][]} */
@@ -379,12 +414,13 @@ function expandedBbox(bbox) {
 }
 
 /**
- * @param {Geometry} geometry
+ * @param {Geometry | Geometry[]} geometries   one feature, or the parts of one unit
  * @param {string} colour
  * @returns {Canvas | Buffer}   the blank GIF when the geometry has no extent
  */
-function renderFeatureThumbnail(geometry, colour) {
-  const bbox = expandedBbox(computeBbox(geometry));
+function renderFeatureThumbnail(geometries, colour) {
+  const parts = Array.isArray(geometries) ? geometries : [geometries];
+  const bbox = expandedBbox(unionBbox(parts.map(computeBbox)));
   if (!bbox) return BLANK_GIF;
   const [minX, minY, maxX, maxY] = bbox;
   const geoW = maxX - minX;
@@ -404,11 +440,11 @@ function renderFeatureThumbnail(geometry, colour) {
   ctx.lineWidth = 1;
   ctx.strokeRect(0.5, 0.5, WIDTH - 1, HEIGHT - 1);
 
-  const paths = collectPaths(geometry);
+  const paths = parts.flatMap(collectPaths);
   const stroke = normaliseColour(colour, '#3388ff');
   ctx.fillStyle = hexToRgba(stroke, 0.24);
   ctx.strokeStyle = stroke;
-  ctx.lineWidth = geometry?.type?.includes('Line') ? 2.4 : 1.6;
+  ctx.lineWidth = parts.some((geometry) => geometry?.type?.includes('Line')) ? 2.4 : 1.6;
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
@@ -565,8 +601,10 @@ function applyLabelCleanup(map, name) {
  * @returns {Promise<MapResult>}
  */
 async function renderMap(map, context) {
-  const { mapById, spatialLookup, outputRoot, mime, extension, force, limitState } = context;
-  const source = resolveSourceFile(map, mapById);
+  const { mapById, spatialLookup, unitSources, mirrorRoot, outputRoot, mime, extension, force, limitState } = context;
+  const unitSource = unitSources.get(map.id);
+  if (unitSource) return renderUnitMap(map, unitSource, context);
+  const source = resolveSourceFile(map, mapById, mirrorRoot);
   const targetFeatureCount = spatialFeatureCount(spatialLookup, map.id);
   /** @type {MapResult} */
   const result = {
@@ -634,6 +672,76 @@ async function renderMap(map, context) {
 }
 
 /**
+ * A map of config/spatial-index-sources.json: its source's features grouped into units by the id
+ * field (packages/maps-pipeline/src/spatial-index.mjs, as the index build groups them), each
+ * unit matched to its spatial-index entry by id and drawn whole under the entry's name and box.
+ * @param {MapRecord} map
+ * @param {UnitSource} unitSource
+ * @param {RenderContext} context
+ * @returns {Promise<MapResult>}
+ */
+async function renderUnitMap(map, unitSource, context) {
+  const { spatialLookup, mirrorRoot, outputRoot, mime, extension, force, limitState } = context;
+  const sourcePath = path.join(mirrorRoot, unitSource.source);
+  /** @type {SpatialEntry[]} */
+  const entries = Array.from(spatialLookup.get(map.id)?.values() || []).flat();
+  /** @type {MapResult} */
+  const result = {
+    mapId: map.id,
+    name: map.name || map.id,
+    source: unitSource.source,
+    sourceQuality: 'units',
+    targetFeatureCount: entries.length,
+    generated: 0,
+    existing: 0,
+    skipped: 0,
+    unmatched: 0,
+    errors: []
+  };
+  if (!entries.length) {
+    result.errors.push('No searchable spatial-index features found.');
+    return result;
+  }
+  if (!fs.existsSync(sourcePath)) {
+    result.unmatched = entries.length;
+    result.errors.push(`No local FlatGeobuf source found (${unitSource.source}; --root names the checkout that has data/maps/).`);
+    return result;
+  }
+  /** @type {Map<string, SpatialEntry>} */
+  const entryById = new Map();
+  for (const entry of entries) if (entry.id) entryById.set(String(entry.id), entry);
+  /** @type {import('../spatial-index.mjs').FeatureLike[]} */
+  const features = [];
+  for await (const feature of deserialize(new Uint8Array(fs.readFileSync(sourcePath)))) features.push(feature);
+  const mapOutputDir = path.join(outputRoot, safePathSegment(map.id));
+  fs.mkdirSync(mapOutputDir, { recursive: true });
+  const colour = mapColour(map);
+  let matched = 0;
+  for (const unit of groupUnits(features, unitSource)) {
+    if (limitState.remaining <= 0) break;
+    const entry = entryById.get(unit.id);
+    if (!entry?.name) {
+      result.skipped += 1;
+      continue;
+    }
+    matched += 1;
+    const thumbnailId = thumbnailIdFor(map.id, normaliseName(entry.name), entry.bbox || unit.bbox);
+    const outPath = path.join(mapOutputDir, `${thumbnailId}.${extension}`);
+    if (!force && fs.existsSync(outPath)) {
+      result.existing += 1;
+      limitState.remaining -= 1;
+      continue;
+    }
+    const geometries = /** @type {Geometry[]} a FlatGeobuf feature's geometry is GeoJSON */ (/** @type {unknown} */ (unit.geometries));
+    fs.writeFileSync(outPath, encodeCanvas(renderFeatureThumbnail(geometries, colour), mime));
+    result.generated += 1;
+    limitState.remaining -= 1;
+  }
+  result.unmatched = Math.max(0, entries.length - matched);
+  return result;
+}
+
+/**
  * @param {Args} args
  * @param {MapRecord[]} maps
  * @param {SpatialLookup} spatialLookup
@@ -663,12 +771,16 @@ async function main() {
   const maps = mapsDb.maps || [];
   const mapById = new Map(maps.map((map) => [String(map.id), map]));
   const spatialLookup = buildSpatialLookup(spatial);
+  const unitSourceList = /** @type {{ maps?: UnitSource[] }} */ (readJson(SPATIAL_SOURCES_PATH)).maps || [];
+  const unitSources = new Map(unitSourceList.map((source) => [source.mapId, source]));
   const selectedMaps = selectMaps(args, maps, spatialLookup);
   fs.mkdirSync(args.output, { recursive: true });
   /** @type {RenderContext} */
   const context = {
     mapById,
     spatialLookup,
+    unitSources,
+    mirrorRoot: args.root,
     outputRoot: args.output,
     mime,
     extension,
@@ -701,13 +813,17 @@ async function main() {
     console.log(`${map.id}: generated=${result.generated} existing=${result.existing} skipped=${result.skipped} unmatched=${result.unmatched}${result.errors.length ? ` errors=${result.errors.join('; ')}` : ''}`);
   }
 
+  // An existing registry keeps the maps this run did not render, in their order.
+  const previous = fs.existsSync(args.registry)
+    ? /** @type {{ maps?: Record<string, { renderedAssetIds: string[], renderedAssetExtension: string }> }} */ (readJson(args.registry))
+    : null;
   const registry = {
     schemaVersion: 1,
     generated: report.generated,
     publicBase: process.env['FEATURE_THUMBNAIL_PUBLIC_BASE'] || `${SITE.dataOrigin}/data/thumbnails/features`,
     extension,
     /** @type {Record<string, { renderedAssetIds: string[], renderedAssetExtension: string }>} */
-    maps: {}
+    maps: { ...(previous?.maps || {}) }
   };
   for (const mapResult of report.maps) {
     const dir = path.join(args.output, safePathSegment(mapResult.mapId));

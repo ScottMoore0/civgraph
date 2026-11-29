@@ -1,6 +1,6 @@
 /**
- * Which engine draws a contest's Transfers tab: the classic ElectionsNI viewer (stages2.js, the
- * default) or the SVG transfers view (packages/map/src/stv-transfers.mjs). The default is the map
+ * Which engine draws a contest's Transfers tab: the classic ElectionsNI viewer (stages2.js) or
+ * the SVG transfers view (packages/map/src/stv-transfers.mjs, the default). The default is the map
  * app's config (renderer/config.js TRANSFERS_ENGINE_DEFAULT); a session can choose either with
  * ?transfers=svg or ?transfers=legacy, and a browser keeps a choice in localStorage
  * 'civgraph.transfersEngine' ('svg' or 'legacy'). Kept apart from the view so checking the switch

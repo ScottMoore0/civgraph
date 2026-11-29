@@ -758,15 +758,18 @@ test('selected Dail 2024 Cork North-Central pane uses constituency source values
     const result = manager.activeBundle.results.find((row) => row.constituency === 'Cork North Central');
     manager.renderPanel(result, 'animation');
   });
-  await page.waitForSelector('#electionAnimationContainer', { state: 'attached' });
+  // The Transfers tab draws with the SVG transfers view, the default engine since 29 Nov 2026.
   await page.waitForFunction(() => {
     const status = document.getElementById('test2ElectionAnimationStatus')?.textContent?.trim() || '';
-    const container = document.getElementById('electionAnimationContainer');
-    return status !== 'Loading transfer animation...' || container?.style.display === 'block';
-  });
+    return Boolean(document.querySelector('#electionPaneContent .stv-transfers .stv-transfers__stage > svg'))
+      || (status !== '' && status !== 'Loading transfer animation...');
+  }, null, { timeout: 30000 });
   const transferState = await page.evaluate(() => ({
     status: document.getElementById('test2ElectionAnimationStatus')?.textContent?.trim() || '',
-    visible: document.getElementById('electionAnimationContainer')?.style.display !== 'none',
+    visible: Boolean(document.querySelector('#electionPaneContent .stv-transfers .stv-transfers__stage > svg')?.getBoundingClientRect().width),
+    // Each candidate's first count as the view's table gives it (name, then the count's total).
+    firstCount: Object.fromEntries([...document.querySelectorAll('#electionPaneContent .stv-transfers table tbody tr')]
+      .map((row) => [row.querySelector('th')?.textContent.replace(/\s*\([^()]*\)$/, '').trim(), row.querySelector('td')?.textContent.trim()])),
     transferRows: window.__civgraphTest2.app.elections.activeBundle.results
       .find((row) => row.constituency === 'Cork North Central')
       ?.animationPayload?.Constituency?.countGroup
@@ -783,6 +786,8 @@ test('selected Dail 2024 Cork North-Central pane uses constituency source values
   expect(transferState.status).not.toContain('could not load');
   expect(transferState.status).not.toContain('not available');
   expect(transferState.visible).toBe(true);
+  // The view draws the constituency's source values: its first count is the count sheet's.
+  expect(transferState.firstCount).toMatchObject(firstPrefByCandidate);
   expect(transferState.transferRows).toBeGreaterThan(0);
   expect(transferState.wikipediaRows).toBeGreaterThan(0);
   expect(transferState.nonZeroTransfers).toBeGreaterThan(0);
