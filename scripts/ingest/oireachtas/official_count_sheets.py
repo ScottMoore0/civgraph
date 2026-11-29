@@ -27,6 +27,7 @@ ORDINALS = {
     'twentieth': 20, 'twenty-first': 21, 'twenty-second': 22, 'twenty-third': 23, 'twenty-fourth': 24,
     'twenty-fifth': 25, 'twenty-sixth': 26, 'twenty-seventh': 27, 'twenty-eighth': 28, 'twenty-ninth': 29,
     'thirtieth': 30,
+    'eight': 8,  # the 2024 volume's Dublin North West sheet prints "Eight Count"
 }
 NUMBER = re.compile(r'^\d{1,3}(?:,\d{3})*$|^\d+$')
 MINUS = '-–−'  # hyphen, en dash, minus sign
@@ -231,6 +232,22 @@ def read_pdf_volume(path):
     return [x for x in (_sheet(s) for s in sheets) if not x.get('notSheet')]
 
 
+def _by_candidates_in(part, table, n):
+    """A later page's rows where the lines of dashes of candidates out of the count cannot be told
+    apart: the rows with figures, in order, are the candidates still in at the last count read; the
+    others are out. None when the numbers differ."""
+    last = table[max(table)]
+    still_in = [i for i in range(n) if last[i] is not None]
+    figures = [r for r in part if r['transfers'] or any(v is not None for v in r['totals'].values())]
+    if len(figures) not in (len(still_in), len(still_in) + 1):
+        return None
+    blank = {'transfers': {}, 'totals': {c: None for c in part[0]['totals']}, 'text': ''}
+    rows = [blank] * n
+    for i, r in zip(still_in, figures):
+        rows[i] = r
+    return rows
+
+
 def _total_of(row):
     """The value a total row prints in every column (the first may be blank), else None."""
     vals = [v for v in row['totals'].values() if v is not None]
@@ -274,9 +291,14 @@ def _sheet(s):
         if 1 in cols:
             part = body
         # The candidates, then (where its lines are not printed as transfers) the non-transferable row.
-        if len(part) not in (n, n + 1):
+        if len(part) not in (n, n + 1) and 1 not in cols and table:
+            part = _by_candidates_in(part, table, n - len(returned))
+            if part is None:
+                return {**out, 'error': f'counts {sorted(cols)}: the rows do not match the candidates still in the count'}
+        elif len(part) not in (n, n + 1):
             return {**out, 'error': f'counts {sorted(cols)}: {len(part)} rows for {n} candidates and the non-transferable papers'}
-        part = [r for i, r in enumerate(part[:n]) if i not in returned]
+        else:
+            part = [r for i, r in enumerate(part[:n]) if i not in returned]
         for c in cols:
             table[c] = [r['totals'][c] for r in part]
             transfers[c] = [r['transfers'].get(c) for r in part]

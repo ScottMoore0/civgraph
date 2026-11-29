@@ -3,39 +3,13 @@
  "about": "Each count sheet of the Oireachtas results volumes in dail-official-volumes.json against the Dail contest it is for (scripts/ingest/oireachtas/dail_official_counts.py). agree: first preferences and every count agree; counts-added: the counts are taken from the sheet (the records had none after the first); counts-replaced: the sheet's counts replace different ones; first-preferences-differ, unread, unmatched: nothing written.",
  "batch": "dail-official-counts-2026-11-29",
  "counts": {
-  "agree": 224,
+  "agree": 227,
   "counts-added": 17,
   "counts-replaced": 22,
   "held-back": 1,
-  "unread": 5
+  "unread": 2
  },
  "contests": [
-  {
-   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
-   "pages": [
-    16,
-    17
-   ],
-   "status": "unread",
-   "reason": "counts [8, 9, 10, 11, 12, 13, 14, 15, 16, 17]: 24 rows for 21 candidates and the non-transferable papers"
-  },
-  {
-   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
-   "pages": [
-    26,
-    27
-   ],
-   "status": "unread",
-   "reason": "counts [7, 8, 9, 10, 11, 12, 13, 14]: 20 rows for 22 candidates and the non-transferable papers"
-  },
-  {
-   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
-   "pages": [
-    39
-   ],
-   "status": "unread",
-   "reason": "counts [1, 2, 3, 4, 5, 6, 7, 9] are not consecutive"
-  },
   {
    "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
    "pages": [
@@ -2494,6 +2468,18 @@
   {
    "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
    "pages": [
+    16,
+    17
+   ],
+   "date": "2024-11-29",
+   "constituency": "Cork North Central",
+   "file": "dail-eireann/2024-11-29/cork-north-central.json",
+   "status": "agree",
+   "counts": 17
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
     19
    ],
    "date": "2024-11-29",
@@ -2537,6 +2523,18 @@
    "file": "dail-eireann/2024-11-29/donegal.json",
    "status": "agree",
    "counts": 16
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    26,
+    27
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin Bay North",
+   "file": "dail-eireann/2024-11-29/dublin-bay-north.json",
+   "status": "agree",
+   "counts": 14
   },
   {
    "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
@@ -2596,6 +2594,17 @@
    "file": "dail-eireann/2024-11-29/dublin-mid-west.json",
    "status": "agree",
    "counts": 13
+  },
+  {
+   "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
+   "pages": [
+    39
+   ],
+   "date": "2024-11-29",
+   "constituency": "Dublin North West",
+   "file": "dail-eireann/2024-11-29/dublin-north-west.json",
+   "status": "agree",
+   "counts": 9
   },
   {
    "volume": "2025-04-02_34th-dail-general-election-results_en.pdf",
