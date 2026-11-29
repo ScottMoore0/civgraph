@@ -1,7 +1,8 @@
 import { compositeChildIds } from './map-relations.mjs';
-import { catalogueV2Requested } from './data-service.js';
 import { readStored, writeStored } from './storage-keys.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
+import { genderLabel } from '../../core/src/format.js';
+import { lifeDateNotes, lifeNoteHtml } from '../../core/src/life-dates.mjs';
 import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
 /**
  * NI Boundaries - UI Controller
@@ -11,7 +12,8 @@ import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
 import dataService, { resolveMapDownloadUrl } from './data-service.js';
 import featureLoader from './feature-loader.js';
 import { formatElectionDate, shortBodyName, renderElectionConstituencyFeatureLink } from './election-utils.js';
-import { chronologicalColumnKind, columnSortActions, columnValueLabel, columnValueMatches, compareColumnValues } from './table-column-menu.mjs';
+import { chronologicalColumnKind, columnMenuHtml, columnValueLabel, columnValueMatches, compareColumnValues } from './table-column-menu.mjs';
+import { bindHeaderMenuTrigger, headerMenuContents, paintHeaderMenuState } from './table-header-menu.mjs';
 import { cdnUrl } from './cdn-url.js';
 import { catalogueNextRequested, initialCatalogueRoute } from './catalogue/flag.js';
 import { installSplit } from './catalogue/split.js';
@@ -23,6 +25,9 @@ import { partyFullName, partyLabelHtml } from '../../core/src/party-names.mjs';
 import { BODY_GROUP_ORDER, hasNumber, shortElectionLabels, yearRange } from './entity-detail-data.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { pageType, recordPagePath } from '../../ui/src/page-types.mjs';
+import { portraitView } from '../../core/src/portrait.mjs';
+import { portrait } from '../../ui/src/templates/components/index.js';
+import { PORTRAITS, SITE } from '../../config/src/config.js';
 import { createTableFlow, takeProxyAnchor } from '../../ui/src/columns.mjs';
 import { icon as catalogueIcon } from './catalogue/icons.js';
 import { BODY_COLOURS, MAP_COLOURS } from './views/colours.mjs';
@@ -59,8 +64,6 @@ import { BODY_COLOURS, MAP_COLOURS } from './views/colours.mjs';
 /** @typedef {import('./ui-controller-types.d.ts').FlatCard} FlatCard */
 /** @typedef {import('./ui-controller-types.d.ts').FlatTocMerge} FlatTocMerge */
 /** @typedef {import('./ui-controller-types.d.ts').FlatTocGroup} FlatTocGroup */
-/** @typedef {import('./ui-controller-types.d.ts').MapsV2Document} MapsV2Document */
-/** @typedef {import('./ui-controller-types.d.ts').MapsV2Entry} MapsV2Entry */
 /** @typedef {import('./ui-controller-types.d.ts').DownloadDropdown} DownloadDropdown */
 /** @typedef {import('./ui-controller-types.d.ts').MapVariantView} MapVariantView */
 /** @typedef {import('./ui-controller-types.d.ts').InfoFeature} InfoFeature */
@@ -68,7 +71,6 @@ import { BODY_COLOURS, MAP_COLOURS } from './views/colours.mjs';
 /** @typedef {import('./ui-controller-types.d.ts').EntityRow} EntityRow */
 /** @typedef {import('./ui-controller-types.d.ts').EntityColumn} EntityColumn */
 /** @typedef {import('./ui-controller-types.d.ts').EntityColumns} EntityColumns */
-/** @typedef {import('./ui-controller-types.d.ts').EntityHeaderCell} EntityHeaderCell */
 /** @typedef {import('./ui-controller-types.d.ts').EntityTableSpec} EntityTableSpec */
 /** @typedef {import('./ui-controller-types.d.ts').EntityTablePersist} EntityTablePersist */
 /** @typedef {import('./ui-controller-types.d.ts').EntityDetail} EntityDetail */
@@ -1377,26 +1379,9 @@ class UIController {
                 const options = getUniqueValues(key, kind);
                 const current = state.filters.get(key);
                 const selected = new Set(current instanceof Set ? current : options);
-                const sortItems = columnSortActions(kind)
-                    .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
-
                 const menu = document.createElement('div');
                 menu.className = 'election-filter-menu';
-                menu.innerHTML = `
-                    ${sortItems}
-                    <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
-                    <div class="election-filter-menu__divider"></div>
-                    <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
-                    <div class="election-filter-menu__row">
-                        <button type="button" class="election-filter-menu__mini" data-action="select-all">Select All</button>
-                        <button type="button" class="election-filter-menu__mini" data-action="deselect-all">Deselect All</button>
-                    </div>
-                    <div class="election-filter-menu__values" data-role="values"></div>
-                    <div class="election-filter-menu__row election-filter-menu__row--footer">
-                        <button type="button" class="election-filter-menu__mini" data-action="clear-filter">Clear Filter</button>
-                        <button type="button" class="election-filter-menu__mini election-filter-menu__mini--primary" data-action="apply">Apply</button>
-                    </div>
-                `;
+                menu.innerHTML = columnMenuHtml(kind);
                 document.body.appendChild(menu);
                 state.activeMenu = menu;
                 state.activeMenuBtn = anchorBtn;
@@ -4779,7 +4764,8 @@ class UIController {
             // ── Roads, Transport & Public Safety ──
             { id: 'flat-railways', name: 'Railways', years: '', extent: 'Northern Ireland', mapIds: ['railways-network'] },
             { id: 'flat-transport-lines', name: 'Transport Lines (Roads and Railways)', years: '', extent: 'Northern Ireland', mapIds: ['transport-lines-road-rail'] },
-            { id: 'flat-dfi-pothole', name: 'NI DfI Pothole Enquiries (2014-2021)', years: '2014-2021', extent: 'Northern Ireland',
+            // DfI's years run April to March: each file is a financial year (read from the data, 28 Nov 2026).
+            { id: 'flat-dfi-pothole', name: 'NI DfI Pothole Enquiries (2014/15-2021/22)', years: '2014/15-2021/22', extent: 'Northern Ireland',
               mapIds: [
                   'dfi-pothole-enquiries-2014', 'dfi-pothole-enquiries-2015',
                   'dfi-pothole-enquiries-2016', 'dfi-pothole-enquiries-2017',
@@ -4787,7 +4773,7 @@ class UIController {
                   'dfi-pothole-enquiries-2020', 'dfi-pothole-enquiries-2021',
                   'roads-pothole-enquiries'
               ] },
-            { id: 'flat-dfi-surface', name: 'NI DfI Road Surface Defects (2008-2021)', years: '2008-2021', extent: 'Northern Ireland',
+            { id: 'flat-dfi-surface', name: 'NI DfI Road Surface Defects (2008/09-2021/22)', years: '2008/09-2021/22', extent: 'Northern Ireland',
               mapIds: [
                   'dfi-surface-defects-2008', 'dfi-surface-defects-2010', 'dfi-surface-defects-2011',
                   'dfi-surface-defects-2012', 'dfi-surface-defects-2013', 'dfi-surface-defects-2014',
@@ -5248,16 +5234,6 @@ class UIController {
         const activeSectionTab = this._activeSectionTab || 'flat-section-elections';
         /** @param {string} key */
         const current = (key) => (activeSectionTab === key ? ' aria-current="true"' : '');
-        // Is the reorganised catalogue being previewed? The document has to carry entries as
-        // well, so a stale or missing maps-v2.json falls back to the hand-authored arrays.
-        //
-        // Declared HERE, above `tocHtml`, and not beside `tocMerges` where it used to sit:
-        // the opening table tag interpolates it, so a declaration further down put the whole
-        // of renderFlatView in its temporal dead zone. Live for a day as
-        // "Cannot access 'm' before initialization" -- the catalogue pane rendered blank
-        // while the map itself was fine.
-        const catalogueV2 = catalogueV2Requested() && Array.isArray(dataService.maps?.entries)
-            && dataService.maps.entries.length > 0;
         let tocHtml = `
             <nav class="catalogue-flat__sections" aria-label="Catalogue sections">
                 <a href="#flat-section-elections" class="catalogue-flat__toc-toplink catalogue-flat__section-tab" data-catalogue-target="flat-section-elections" data-catalogue-section="elections"${current('flat-section-elections')}>${SECTION_ICONS.elections}<span>Elections</span></a>
@@ -5266,7 +5242,7 @@ class UIController {
                 <button type="button" class="catalogue-flat__toc-toplink catalogue-flat__toc-toplink--tab catalogue-flat__section-tab" data-tab-target="tables"${current('tables')}>${SECTION_ICONS.tables}<span>Tables</span></button>
             </nav>
             <div class="catalogue-flat__toc">
-                <table class="catalogue-flat__toc-table${catalogueV2 ? ' catalogue-flat__toc-table--v2' : ''}">
+                <table class="catalogue-flat__toc-table">
                     <tbody>`;
 
         // Elections heading + horizontal row of decade buttons in place of the
@@ -5341,9 +5317,6 @@ class UIController {
                 thumbMapId: 'dobih-v18-4'
             }
         ];
-        // Entry derivation has already merged what these rules merge by hand, so applying
-        // them again would collapse entries that are deliberately distinct.
-        if (catalogueV2) tocMerges.length = 0;
         const mergedIdSet = new Set(tocMerges.flatMap(m => m.mergedIds));
         // Top-level merges (no inHeading) get rendered during the main
         // c1Cards iteration; heading-scoped merges defer to the heading loop.
@@ -5496,98 +5469,7 @@ class UIController {
                 ]
             }
         ];
-        // ---- reorganised catalogue (?catalogue=v2) ----------------------------------
-        // The document carries shelves, subjects and entries; the pane stops authoring them.
-        // c1Cards becomes a projection of `entries` and the shelf list is derived from
-        // `shelves`, both keyed on id rather than on a display string.
-        let tocGroupsActive = tocGroups;
-        if (catalogueV2) {
-            // catalogueV2 held that the document is maps-v2.json's, with its entries.
-            const doc = /** @type {MapsV2Document} */ (dataService.maps);
-            const subjectById = new Map((doc.subjects || []).map(s => [s.id, s]));
-            /** @type {Map<string, MapsV2Entry[]>} */
-            const entriesBySubject = new Map();
-            for (const entry of doc.entries) {
-                if (!entriesBySubject.has(entry.subject)) entriesBySubject.set(entry.subject, []);
-                /** @type {MapsV2Entry[]} */ (entriesBySubject.get(entry.subject)).push(entry);
-            }
-            // One card per entry. The years and extent shown on a card are derived from its
-            // maps rather than restated, so they cannot drift from what the entry holds.
-            /** @param {MapsV2Entry} entry @returns {FlatCard} */
-            const cardForEntry = (entry) => {
-                const maps = entry.mapIds.map(id => mapById.get(id)).filter(Boolean);
-                const years = maps.map(m => this.getYear(m?.date)).filter(Boolean).sort();
-                return {
-                    id: entry.id,
-                    name: entry.name,
-                    years: years.length ? (years[0] === years[years.length - 1] ? String(years[0]) : years[0] + '-' + years[years.length - 1]) : '',
-                    // The contents already has a scope column; v2 fills it with the derived
-                    // jurisdiction code rather than leaving it blank.
-                    extent: entry.scope || '',
-                    mapIds: entry.mapIds,
-                    thumbMapId: entry.mapIds[0] || null,
-                    subjectId: entry.subject,
-                    scope: entry.scope || null,
-                    sortYear: entry.year || null
-                };
-            };
-            /** @type {FlatCard[]} */
-            const projected = [];
-            for (const shelf of doc.shelves || []) {
-                for (const subjectId of shelf.subjects || []) {
-                    /** @type {Record<string, number>} */
-                    const SCOPE_RANK = { IRE: 0, ROI: 1, NI: 2 };
-                    /** @param {MapsV2Entry} e */
-                    const rank = e => (e.scope && SCOPE_RANK[e.scope] !== undefined ? /** @type {number} */ (SCOPE_RANK[e.scope]) : 3);
-                    const ordered = [...(entriesBySubject.get(subjectId) || [])].sort((a, b) =>
-                        rank(a) - rank(b)
-                        || (b.year || 0) - (a.year || 0)
-                        || String(a.name).localeCompare(String(b.name)));
-                    for (const entry of ordered) projected.push(cardForEntry(entry));
-                }
-            }
-            // A shelf is a heading whose members are subjects; a subject's entries sit under
-            // it. The pane renders one level of heading, so the subject name is the heading
-            // and the shelf is announced above its first subject.
-            tocGroupsActive = [];
-            for (const shelf of doc.shelves || []) {
-                for (const subjectId of shelf.subjects || []) {
-                    const subject = subjectById.get(subjectId);
-                    if (!subject) continue;
-                    /** @type {Record<string, number>} */
-                    const SCOPE_RANK = { IRE: 0, ROI: 1, NI: 2 };
-                    /** @param {MapsV2Entry} e */
-                    const rank = e => (e.scope && SCOPE_RANK[e.scope] !== undefined ? /** @type {number} */ (SCOPE_RANK[e.scope]) : 3);
-                    const ordered = [...(entriesBySubject.get(subjectId) || [])].sort((a, b) =>
-                        rank(a) - rank(b)
-                        || (b.year || 0) - (a.year || 0)
-                        || String(a.name).localeCompare(String(b.name)));
-                    const memberIds = ordered.map(e => e.id);
-                    if (!memberIds.length) continue;
-                    tocGroupsActive.push({
-                        heading: subject.name,
-                        shelf: shelf.name,
-                        kind: subject.kind,
-                        memberIds
-                    });
-                }
-            }
-            // 4. Assert rather than hope. Both bugs this structure has already produced --
-            // a card belonging to no section, and a section naming a card that does not
-            // exist -- are silent in the renderer and loud here.
-            const cardIds = new Set(projected.map(c => c.id));
-            // Every v2 group (pushed just above) carries its member ids.
-            const placed = new Set(tocGroupsActive.flatMap(g => /** @type {string[]} */ (g.memberIds)));
-            const homeless = projected.filter(c => !placed.has(c.id));
-            const dangling = [...placed].filter(id => !cardIds.has(id));
-            if (homeless.length || dangling.length) {
-                console.error('[catalogue v2] ' + homeless.length + ' entr(ies) on no shelf, '
-                    + dangling.length + ' shelf member(s) naming no entry',
-                    { homeless: homeless.slice(0, 5).map(c => c.id), dangling: dangling.slice(0, 5) });
-            }
-            c1Cards.length = 0;
-            c1Cards.push(...projected);
-        }
+        const tocGroupsActive = tocGroups;
 
         const mapSectionButtonsHtml = tocGroupsActive.map(group => {
             const sectionKey = mapSectionKeyForHeading(group.heading);
@@ -5660,8 +5542,8 @@ class UIController {
                             </span>
                         </a>
                     </td>
-                    <td class="catalogue-flat__toc-when">${this.escapeHtml(card.years || '')}${card.scope ? `<span class="catalogue-flat__toc-scope">${this.escapeHtml(card.scope)}</span>` : ''}</td>
-                    <td>${this.escapeHtml(card.scope ? '' : (card.extent || ''))}</td>
+                    <td class="catalogue-flat__toc-when">${this.escapeHtml(card.years || '')}</td>
+                    <td>${this.escapeHtml(card.extent || '')}</td>
                 </tr>`;
             renderedCards.add(card.id);
         };
@@ -8994,47 +8876,35 @@ class UIController {
         this._settleDetailView(detailView, viewState, options);
     }
 
-    /** @param {EntityColumns} columns */
-    _buildEntityGroupedHeaderMarkup(columns) {
-        const headerRows = Array.isArray(columns.headerRows) ? columns.headerRows : [];
-        return headerRows.map((row, rowIndex) => `
-            <tr class="catalogue-detail__entity-header-row catalogue-detail__entity-header-row--${rowIndex + 1}${rowIndex === headerRows.length - 1 ? ' catalogue-detail__entity-header-row--leaf' : ''}">
-                ${row.map((cell) => {
-                    const classes = [];
-                    if (cell.align === 'num') classes.push('catalogue-detail__entity-num');
-                    if (cell.leafIndex !== undefined && cell.leafIndex !== null) classes.push('catalogue-detail__entity-header-leaf');
-                    const attrs = [
-                        cell.colspan ? `colspan="${Number(cell.colspan)}"` : '',
-                        cell.rowspan ? `rowspan="${Number(cell.rowspan)}"` : '',
-                        cell.leafIndex !== undefined && cell.leafIndex !== null ? `data-leaf-col-idx="${Number(cell.leafIndex)}"` : '',
-                        cell.leafIndex !== undefined && cell.leafIndex !== null ? `data-leaf-label="${this.escapeHtml(cell.label || '')}"` : ''
-                    ].filter(Boolean).join(' ');
-                    return `<th class="${classes.join(' ')}" ${attrs}>${this.escapeHtml(cell.label || '')}</th>`;
-                }).join('')}
-            </tr>
-        `).join('');
+    /**
+     * A cell's classes for its column: a number column's alignment, a date column's monospaced
+     * figures (owner, 28 Nov 2026), and the column's own class.
+     * @param {EntityColumn} column
+     */
+    _entityCellClass(column) {
+        return [column.align === 'num' ? 'catalogue-detail__entity-num' : '', column.kind === 'date' ? 'catalogue-detail__entity-date' : '', column.cellClass || '']
+            .filter(Boolean).join(' ');
     }
 
     /**
      * A table's markup, its rows still to come. options.cards: on a phone (600px or less) each row
-     * is drawn as a card (main.css, catalogue-detail__entity-table--cards), still one table.
+     * is drawn as a card (main.css, catalogue-detail__entity-table--cards), still one table. The
+     * table is drawn as the election pane draws its results tables (test2.css), each header cell
+     * the trigger of its column's sort-and-filter menu (_initEntityDataTable).
      * @param {string} tableId @param {EntityColumns} columns @param {{ caption?: string | undefined, cards?: boolean | undefined }} [options]
      */
     _buildEntityTableMarkup(tableId, columns, options = {}) {
         const isHistoryTable = String(tableId || '').includes('history-table');
-        const isGroupedHeaderTable = Array.isArray(columns.headerRows) && columns.headerRows.length > 0;
-        const headerMarkup = isGroupedHeaderTable
-            ? this._buildEntityGroupedHeaderMarkup(columns)
-            : `
+        const headerMarkup = `
                         <tr>
                             ${columns.map((column, idx) => `
-                                <th scope="col" class="${column.align === 'num' ? 'catalogue-detail__entity-num' : ''}" data-leaf-col-idx="${idx}">${this.escapeHtml(column.label)}</th>
+                                <th scope="col" class="${this._entityCellClass(column)}" data-leaf-col-idx="${idx}" data-col="${this.escapeHtml(column.key)}"${column.fullLabel ? ` data-accessible-name="${this.escapeHtml(column.fullLabel)}"` : ''}>${this.escapeHtml(column.label)}</th>
                             `).join('')}
                         </tr>
                     `;
         return `
             <div class="catalogue-detail__table-wrap${isHistoryTable ? ' catalogue-detail__table-wrap--history' : ''}">
-                <table class="catalogue-detail__entity-table${isGroupedHeaderTable ? ' catalogue-detail__entity-table--grouped' : ''}${options.cards && !isGroupedHeaderTable ? ' catalogue-detail__entity-table--cards' : ''}" data-entity-table-id="${this.escapeHtml(tableId)}">
+                <table class="catalogue-detail__entity-table${options.cards ? ' catalogue-detail__entity-table--cards' : ''}" data-entity-table-id="${this.escapeHtml(tableId)}">
                     ${options.caption ? `<caption class="visually-hidden">${this.escapeHtml(options.caption)}</caption>` : ''}
                     <thead>
                         ${headerMarkup}
@@ -9056,7 +8926,7 @@ class UIController {
             return `
                 <tr class="${this.escapeHtml(rowClassName || '')}">
                     ${columns.map((column) => `
-                        <td class="${column.align === 'num' ? 'catalogue-detail__entity-num' : ''}" data-col="${this.escapeHtml(column.key)}" data-label="${this.escapeHtml(column.label)}">
+                        <td class="${this._entityCellClass(column)}" data-col="${this.escapeHtml(column.key)}" data-label="${this.escapeHtml(column.label)}"${column.cellStyle ? ` style="${this.escapeHtml(column.cellStyle(row))}"` : ''}>
                             ${column.render ? column.render(row) : this.escapeHtml(this.formatDisplayValue(column.getValue ? column.getValue(row) : row[column.key]))}
                         </td>
                     `).join('')}
@@ -9145,9 +9015,13 @@ class UIController {
                 document.removeEventListener('click', state.documentClickHandler);
                 state.documentClickHandler = null;
             }
+            menuAbort?.abort();
+            menuAbort = null;
             state.activeMenu = null;
             state.activeMenuBtn = null;
         };
+        /** The open menu's listeners: Escape closes it; a scroll or resize moves it with its header, as in the election pane. @type {AbortController | null} */
+        let menuAbort = null;
 
         const renderRows = () => {
             // A long table shows its first rows and a button for the rest, rather than building
@@ -9171,15 +9045,11 @@ class UIController {
                 (wrap?.closest('.cg-columns') || wrap)?.after(button);
             }
             headers.forEach((th, idx) => {
-                const btn = /** @type {ViewElement | null} */ (th.querySelector('[data-table-filter-sort-btn]'));
-                if (!btn) return;
-                const column = /** @type {import("./ui-controller-types.js").EntityColumn} */ (columns[idx]);
+                const column = columns[idx];
+                if (!column) return;
                 const filtered = state.filters.has(column.key) && (state.filters.get(column.key)?.size ?? 0) > 0;
                 const sorted = state.sort.key === column.key && state.sort.dir !== 'default';
-                btn.classList.toggle('election-th-btn--active', filtered || sorted);
-                if (sorted && state.sort.dir === 'asc') btn.innerHTML = '&#8593;';
-                else if (sorted && state.sort.dir === 'desc') btn.innerHTML = '&#8595;';
-                else btn.innerHTML = '&#8645;';
+                paintHeaderMenuState(/** @type {HTMLElement} */ (th), { sortDir: sorted ? state.sort.dir : null, filtered });
             });
             flow?.update();
         };
@@ -9219,48 +9089,29 @@ class UIController {
                 .sort((a, b) => compareColumnValues(kind, a, b));
             const current = state.filters.get(column.key);
             const selected = new Set(current instanceof Set ? current : optionsList);
-            const sortItems = columnSortActions(kind)
-                .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
-
             const menu = document.createElement('div');
             menu.className = 'election-filter-menu';
-            menu.innerHTML = `
-                ${sortItems}
-                <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
-                <div class="election-filter-menu__divider"></div>
-                <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
-                <div class="election-filter-menu__row">
-                    <button type="button" class="election-filter-menu__mini" data-action="select-all">Select All</button>
-                    <button type="button" class="election-filter-menu__mini" data-action="deselect-all">Deselect All</button>
-                </div>
-                <div class="election-filter-menu__values" data-role="values"></div>
-                <div class="election-filter-menu__row election-filter-menu__row--footer">
-                    <button type="button" class="election-filter-menu__mini" data-action="clear-filter">Clear Filter</button>
-                    <button type="button" class="election-filter-menu__mini election-filter-menu__mini--primary" data-action="apply">Apply</button>
-                </div>
-            `;
+            menu.innerHTML = columnMenuHtml(kind);
             document.body.appendChild(menu);
             state.activeMenu = menu;
             state.activeMenuBtn = anchorBtn;
             anchorBtn.classList.add('election-th-btn--open');
 
-            const rect = anchorBtn.getBoundingClientRect();
-            const menuWidth = 248;
-            const margin = 8;
-            const scrollX = window.scrollX || window.pageXOffset || 0;
-            const scrollY = window.scrollY || window.pageYOffset || 0;
-            const preferredLeft = scrollX + rect.right - menuWidth;
-            const maxLeft = scrollX + window.innerWidth - menuWidth - margin;
-            menu.style.left = `${Math.max(scrollX + margin, Math.min(preferredLeft, maxLeft))}px`;
-
-            const menuHeight = menu.offsetHeight || 320;
-            const belowTop = scrollY + rect.bottom + 4;
-            const aboveTop = scrollY + rect.top - menuHeight - 4;
-            const viewportBottom = scrollY + window.innerHeight - margin;
-            const viewportTop = scrollY + margin;
-            const fitsBelow = belowTop + menuHeight <= viewportBottom;
-            const fitsAbove = aboveTop >= viewportTop;
-            menu.style.top = `${(fitsBelow || !fitsAbove) ? belowTop : aboveTop}px`;
+            // The menu is fixed to the viewport, by the header that opened it, and follows it when
+            // the pane scrolls or the window resizes.
+            const place = () => {
+                const rect = anchorBtn.getBoundingClientRect();
+                const menuWidth = 248;
+                const margin = 8;
+                menu.style.left = `${Math.max(margin, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - margin))}px`;
+                const menuHeight = menu.offsetHeight || 320;
+                const belowTop = rect.bottom + 4;
+                const aboveTop = rect.top - menuHeight - 4;
+                const fitsBelow = belowTop + menuHeight <= window.innerHeight - margin;
+                const fitsAbove = aboveTop >= margin;
+                menu.style.top = `${(fitsBelow || !fitsAbove) ? belowTop : aboveTop}px`;
+            };
+            place();
 
             // The menu's own markup, just written.
             const valuesHost = /** @type {HTMLElement} */ (menu.querySelector('[data-role="values"]'));
@@ -9329,42 +9180,32 @@ class UIController {
                 closeMenu();
             };
             document.addEventListener('click', state.documentClickHandler);
+            menuAbort = new AbortController();
+            const menuSignal = menuAbort.signal;
+            document.addEventListener('keydown', (event) => {
+                if (event.key !== 'Escape') return;
+                const anchor = state.activeMenuBtn;
+                closeMenu();
+                anchor?.focus();
+            }, { signal: menuSignal });
+            window.addEventListener('scroll', (event) => {
+                if (!menu.contains(/** @type {Node | null} */ (event.target))) place();
+            }, { capture: true, signal: menuSignal });
+            window.addEventListener('resize', place, { signal: menuSignal });
         };
 
+        // The whole header cell opens its column's menu, as in the election pane (owner, 28 Nov
+        // 2026); a click on its copy in another block of a flowed table opens the menu there.
         /** @type {ViewElement[]} */ (headers).forEach((th, idx) => {
-            const leafIndex = Number(th.dataset['leafColIdx']);
-            const column = columns[Number.isFinite(leafIndex) ? leafIndex : idx];
+            const column = columns[idx];
             if (!column) return;
-            const leafLabel = th.dataset['leafLabel'] || column.label;
-            th.innerHTML = '';
-            const wrap = document.createElement('div');
-            wrap.className = 'election-th-controls';
-            const labelSpan = document.createElement('span');
-            labelSpan.className = 'election-th-label';
-            labelSpan.textContent = leafLabel;
-            wrap.appendChild(labelSpan);
-
-            const actions = document.createElement('span');
-            actions.className = 'election-th-actions';
-            const menuBtn = document.createElement('button');
-            menuBtn.type = 'button';
-            menuBtn.className = 'election-th-btn';
-            menuBtn.setAttribute('data-table-filter-sort-btn', '1');
-            menuBtn.setAttribute('aria-label', `Sort or filter by ${leafLabel}`);
-            menuBtn.setAttribute('title', `Sort or filter by ${leafLabel}`);
-            menuBtn.innerHTML = '&#8645;';
-            menuBtn.addEventListener('click', (event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                // A click on the copy of this button in another block of a flowed table opens
-                // the menu by that copy.
-                const anchor = takeProxyAnchor(menuBtn) || menuBtn;
+            const label = th.textContent?.trim() || column.label;
+            th.replaceChildren(headerMenuContents(this.escapeHtml(label)));
+            bindHeaderMenuTrigger(th, () => {
+                const anchor = takeProxyAnchor(th) || th;
                 if (state.activeMenu && state.activeMenuBtn === anchor) closeMenu();
                 else openMenuForColumn(column, anchor);
-            });
-            actions.appendChild(menuBtn);
-            wrap.appendChild(actions);
-            th.appendChild(wrap);
+            }, { name: column.fullLabel || label, ...(options.signal ? { signal: options.signal } : {}) });
         });
 
         applyState();
@@ -9780,13 +9621,13 @@ class UIController {
         /** @type {EntityColumn} */
         const election = { key: 'electionDisplayName', label: 'Election', kind: 'text', getValue: (row) => row.electionDisplayName, render: (row) => r.renderElectionLink(row, row.electionDisplayName, kind !== 'lgd') };
         /** @type {EntityColumn} */
-        const leading = { key: 'winnerParty', label: 'Leading party (votes)', kind: 'text', getValue: (row) => row.winnerParty, render: (row) => r.renderLeadingParty(row) };
+        const leading = { key: 'winnerParty', label: 'Leading', fullLabel: 'Leading party (votes)', kind: 'text', getValue: (row) => row.winnerParty, render: (row) => r.renderLeadingParty(row) };
         /** @type {EntityColumn} */
-        const votes = { key: 'winnerVotes', label: 'Party votes', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['winnerVotes'], render: (row) => fmt(row['winnerVotes']) };
+        const votes = { key: 'winnerVotes', label: 'Votes', fullLabel: 'Leading party votes', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['winnerVotes'], render: (row) => fmt(row['winnerVotes']) };
         /** @type {EntityColumn} */
-        const share = { key: 'winnerPct', label: 'Party share', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['winnerPct'], render: (row) => pct(row['winnerPct']) };
+        const share = { key: 'winnerPct', label: '%', fullLabel: 'Leading party share (%)', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['winnerPct'], render: (row) => pct(row['winnerPct']) };
         /** @type {EntityColumn} */
-        const valid = { key: 'validVotes', label: 'Valid poll', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['validVotes'], render: (row) => fmt(row['validVotes']) };
+        const valid = { key: 'validVotes', label: 'Poll', fullLabel: 'Valid poll', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['validVotes'], render: (row) => fmt(row['validVotes']) };
         /** @type {EntityColumn} */
         const seats = { key: 'seats', label: 'Seats', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['seats'], render: (row) => fmt(row['seats']) };
         /** @type {EntityColumn} */
@@ -9945,6 +9786,11 @@ class UIController {
             : (isParty
                 ? [entry.shortName && entry.shortName !== entry.name ? entry.shortName : '', 'Political party', years]
                 : [entry.subtitle || '', years]).map((part) => esc(part));
+        // A person's portrait and its credit, floated beside the heading (owner-approved 28 Nov 2026).
+        const portraitShown = isCandidate
+            ? portraitView(entry.portrait, entry.name, { dataOrigin: SITE.dataOrigin, prefix: PORTRAITS.prefix, width: PORTRAITS.widths.page })
+            : null;
+        const portraitHtml = portraitShown ? String(portrait(portraitShown, { className: 'catalogue-detail__portrait' })) : '';
         const lifeDates = isCandidate && (entry.born || entry.died)
             ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(formatDisplayDate(entry.born))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(formatDisplayDate(entry.died))}` : ''}</div>`
             : '';
@@ -10001,10 +9847,12 @@ class UIController {
             cardFactsHtml = `<dl class="catalogue-detail__facts catalogue-detail__facts--card">
                 ${(entry.parties?.length ?? 0) > 1 || !entry.latestParty ? fact((entry.parties?.length ?? 0) > 1 ? 'Parties' : 'Party', parties) : ''}
                 ${fact('Constituencies', constituencies ? `<ul class="catalogue-detail__inline-items" aria-label="Constituencies, those won in bold">${constituencies}</ul>` : '')}
+                ${fact('Gender', esc(genderLabel(entry.gender)))}
                 ${fact('Official records', profiles ? `<ul class="catalogue-detail__inline-items catalogue-detail__inline-items--links">${profiles}</ul>` : '')}
             </dl>`;
             footerHtml = `<footer class="catalogue-detail__footer">
-                ${entry.lifeSource ? `<p class="catalogue-detail__note">Born and died: ${esc(entry.lifeSource)}.</p>` : ''}
+                ${lifeDateNotes(entry).map((note) => `<p class="catalogue-detail__note" data-life-source>${lifeNoteHtml(note)}</p>`).join('')}
+                ${entry.gender && entry.genderSource ? `<p class="catalogue-detail__note">Gender: ${esc(entry.genderSource)}.</p>` : ''}
                 <details class="catalogue-detail__technical">
                     <summary>Technical details</summary>
                     <dl class="catalogue-detail__facts catalogue-detail__facts--small">
@@ -10036,24 +9884,13 @@ class UIController {
         /** @param {string} title @param {string} tableId @param {string} [html] */
         const tableSection = (title, tableId, html) => this._entityTableSection(title, tableId, html);
         /**
-         * Votes and share in one column, "1,574 · 2.5%" (owner, 28 Nov 2026); sorted and filtered
-         * by the votes.
-         * @param {string} votesKey @param {string} shareKey @returns {EntityColumn}
+         * Votes and share, each a column of its own that sorts and filters (owner, 28 Nov 2026:
+         * "Shouldn't votes and % be two separate columns?").
+         * @param {string} key @returns {EntityColumn}
          */
-        const votesAndShare = (votesKey, shareKey) => ({
-            key: votesKey,
-            label: 'Votes · %',
-            kind: 'numeric',
-            align: 'num',
-            optional: true,
-            getValue: (row) => row[votesKey],
-            render: (row) => {
-                const votes = hasNumber(row[votesKey]) ? fmt(row[votesKey]) : '';
-                const share = hasNumber(row[shareKey]) ? pct(row[shareKey]) : '';
-                if (!votes && !share) return dash;
-                return `${votes || dash}${share ? ` <span class="catalogue-detail__muted">· ${share}</span>` : ''}`;
-            }
-        });
+        const votesColumn = (key) => ({ key, label: 'Votes', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row[key], render: (row) => fmt(row[key]) });
+        /** @param {string} key @returns {EntityColumn} */
+        const shareColumn = (key) => ({ key, label: '%', fullLabel: 'Share (%)', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row[key], render: (row) => pct(row[key]) });
         /**
          * The Election column with shorter names (owner, 28 Nov 2026): the Date column has the
          * year and the Constituency column the place, so "1983 UK general election in Northern
@@ -10100,7 +9937,8 @@ class UIController {
                 { key: 'totalSeats', label: 'Of', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['totalSeats'], render: (row) => fmt(row['totalSeats']) },
                 { key: 'seatPct', label: '% seats', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['seatPct'], render: (row) => pct(row['seatPct']) },
                 { key: 'constituenciesContested', label: 'Constituencies', kind: 'numeric', align: 'num', optional: true, getValue: (row) => row['constituenciesContested'], render: (row) => fmt(row['constituenciesContested']) },
-                votesAndShare('firstPrefs', 'validVotePct'),
+                votesColumn('firstPrefs'),
+                shareColumn('validVotePct'),
                 delta('firstPrefsDelta', '± votes'),
                 delta('validVotePctDelta', '± share', 1, '%')
             ];
@@ -10127,9 +9965,6 @@ class UIController {
                 const title = [row.statusSource && row.statusSource !== row.status ? `As the source puts it: ${row.statusSource}.` : '', detail].filter(Boolean).join(' ');
                 return `<span${title ? ` title="${esc(title)}"` : ''}>${esc(row.status || dash)}</span>${detail ? `<span class="visually-hidden">: ${esc(detail)}</span>` : ''}`;
             };
-            // One party all along is the heading's; several are named in the Constituency cell
-            // ("DUP · North Antrim"), not a column of their own, so the table fits a 564px pane.
-            const oneParty = new Set(appearances.map((row) => row.party || '')).size <= 1;
             /** @type {EntityColumn[]} */
             const candidateHistoryColumns = [
                 { key: 'date', label: 'Date', kind: 'date', getValue: (row) => row.date, render: (row) => esc(formatElectionDate(row.date || '')) },
@@ -10140,15 +9975,26 @@ class UIController {
                     kind: 'text',
                     getValue: (row) => row.constituency,
                     render: (row) => {
-                        const party = oneParty ? '' : `${row.party ? r.renderPartyLink(row.party) : 'Independent'} <span class="catalogue-detail__muted">·</span> `;
                         const label = row.constituency || dash;
-                        if (!row.constituency || !row.body || !row.date || row.constituency === 'Northern Ireland') return party + esc(label);
+                        if (!row.constituency || !row.body || !row.date || row.constituency === 'Northern Ireland') return esc(label);
                         // Whole, on one line where it fits (a narrow column cut "Longford Westmeath" in two).
-                        return party + renderElectionConstituencyFeatureLink(row.body, row.date, row.constituency, row.constituency, 'election-cell-wrap election-cell-wrap--full', row.electionType === 'Local' ? 'dea' : 'constituency');
+                        return renderElectionConstituencyFeatureLink(row.body, row.date, row.constituency, row.constituency, 'election-cell-wrap election-cell-wrap--full', row.electionType === 'Local' ? 'dea' : 'constituency');
                     }
                 },
+                // The party at that contest, its colour a tab down the cell's edge as in the results
+                // pane, its short name with the full one as its title (owner, 28 Nov 2026).
+                {
+                    key: 'party',
+                    label: 'Party',
+                    kind: 'text',
+                    cellClass: 'election-party-cell',
+                    cellStyle: (row) => `--party-colour:${row.partyColour || MAP_COLOURS.swatch}`,
+                    getValue: (row) => (row.party ? partyFullName(row.party) : 'Independent'),
+                    render: (row) => (row.party ? r.renderPartyLink(row.party) : partyLabelHtml('Independent', esc))
+                },
                 { key: 'status', label: 'Result', kind: 'text', getValue: (row) => row.status || null, render: resultHtml },
-                votesAndShare('firstPref', 'firstPrefPct')
+                votesColumn('firstPref'),
+                shareColumn('firstPrefPct')
             ];
             sectionsHtml += tableSection(`Election history (${appearances.length})`, 'catalogue-candidate-history-table');
             tables.push({ tableId: 'catalogue-candidate-history-table', columns: candidateHistoryColumns, rows: appearances, caption: `${entry.name}: elections stood in`, rowClassNameFn: byElectionRow, groupBy: (row) => row.bodyGroup, cards: true, flow: true });
@@ -10170,8 +10016,9 @@ class UIController {
             : '';
         detailView.setAttribute('aria-busy', 'false');
         detailView.innerHTML = `
-            <div class="catalogue-detail__card catalogue-detail__card--entity">
+            <div class="catalogue-detail__card catalogue-detail__card--entity${portraitHtml ? ' catalogue-detail__card--portrait' : ''}">
                 <div class="catalogue-detail__color" style="background-color: ${esc(entry.colour || MAP_COLOURS.swatch)}"></div>
+                ${portraitHtml}
                 <h2 class="catalogue-detail__name" id="catalogueDetailHeading" tabindex="-1">${esc(isCandidate ? (entry.name || entry.personId) : entry.name)}</h2>
                 <div class="catalogue-detail__date">${subtitleParts.filter(Boolean).join(' · ')}</div>
                 ${lifeDates}

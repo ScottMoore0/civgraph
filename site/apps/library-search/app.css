@@ -1,0 +1,48 @@
+/* Irish University Libraries Search: Civgraph's own neutral look (not QUB's, owner's brief 28 Nov
+   2026), on the library search apps' shared layout (assets/ui/search-app.css, loaded before this one).
+   A light blue-grey page, Civgraph's navy search band and return bar, results on white panels, navy
+   links, Civgraph green for the holding lines and the thin rule under the title. The app stands alone
+   as /qub does: no site header or footer, a "Return to the main Civgraph site" bar, the site's skip
+   links, and always light (<!-- site:head theme="light" --> pins <html data-theme="light">). This file
+   only sets the shared layout's --qs-* roles from assets/ui/tokens.css (rule R9) and lays out the few
+   parts the combined app adds (the "Held by" list, the library counts, the sources page). */
+:root {
+  --qs-font: var(--font-sans);
+  --qs-page: var(--surface-sunken);
+  --qs-band: var(--color-primary);
+  --qs-panel: var(--surface);
+  --qs-chip: var(--color-primary-50);
+  --qs-button: var(--color-primary-light);
+  --qs-button-hover: var(--color-primary);
+  --qs-stripe: var(--surface-raised);
+  --qs-ink: var(--text);
+  --qs-muted: var(--text-muted);
+  --qs-link: var(--color-primary-light);
+  --qs-held: var(--positive);
+  --qs-on-band: var(--text-inverse);
+  --qs-on-button: var(--text-inverse);
+  --qs-chip-ink: var(--color-primary);
+  --qs-band-muted: var(--gray-300);
+  --qs-line: var(--border);
+  --qs-rule: var(--color-accent-dark);
+  --qs-input: var(--border-input);
+  --qs-shadow: var(--table-rule);
+}
+
+body[data-app="libraries"] { margin: 0; background: var(--qs-page); }
+.qs-title { font-family: var(--font-display); }
+.qs-independent a { white-space: nowrap; }
+
+/* a card: whose record it shows, and the libraries that hold the title */
+.qs-card__from { margin: var(--space-1) 0 0; color: var(--qs-muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.qs-card__foot { justify-content: flex-start; }
+.qs-heldby__list { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
+.qs-heldby__list a { font-weight: 600; }
+
+/* the library tick boxes' counts */
+.qs-count { color: var(--qs-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the sources page */
+#viewSources { max-width: 76rem; margin: 0 auto; padding: var(--space-5) var(--space-4) 0; }
+.qs-sources > p { max-width: 62rem; }
+.qs-source { margin-top: var(--space-5); }

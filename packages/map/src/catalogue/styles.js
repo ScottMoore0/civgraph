@@ -37,9 +37,11 @@ export const CATALOGUE_CSS = `
 .cn-empty { padding: 18px 8px; color: var(--cn-muted); }
 
 /* Section bar: the current pane's, reused (.catalogue-flat__sections); counts and Tables added. */
-.cn-tabs.catalogue-flat__sections { margin: 8px 0 6px; display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; }
-/* Four sections with counts: on a narrow pane they wrap to two rows rather than squeeze a label. */
-.cn-tabs .cn-tab { flex: 1 1 auto; white-space: nowrap; justify-content: center; }
+/* The five sections and the filter button share one line at every width (owner, 28 Nov 2026): side
+   by side with their counts on a pane over 660px, icon over name below that, names smaller below 330px;
+   the counts go below 430px. Only a pane narrower still scrolls the row, the filter pinned at its end. */
+.cn-tabs.catalogue-flat__sections { margin: 8px 0 6px; display: flex; flex-wrap: nowrap; gap: 4px; overflow: visible; }
+.cn-tabs .cn-tab { flex: 1 1 auto; white-space: nowrap; justify-content: center; gap: 5px; padding: 6px 7px; }
 .cn-tab .cn-tab__count { font-weight: 500; opacity: .75; font-variant-numeric: tabular-nums; }
 @container (max-width: 430px) { .cn-tab .cn-tab__count { display: none; } }
 /* The filter button, right of Elections (owner, 28 Nov 2026): square, a tab's look; a ring while the
@@ -50,16 +52,21 @@ export const CATALOGUE_CSS = `
 .cn-filter-btn__count { position: absolute; top: -5px; right: -5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
   display: inline-grid; place-items: center; background: var(--cn-link); color: var(--cn-surface); font-size: 10.5px; font-weight: 800; line-height: 1;
   box-shadow: 0 0 0 2px var(--cn-raised); font-variant-numeric: tabular-nums; }
-/* A phone: all five sections on one row, icon over the section's name. A pane too narrow even for that
-   scrolls the row sideways rather than squeeze a label. */
-@container (max-width: 520px) {
-  .cn-tabs.catalogue-flat__sections { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 3px; margin: 4px 0; padding: 3px; }
+/* A phone or a narrow pane: all five sections on one row, icon over the section's name. A pane too
+   narrow even for that scrolls the row sideways rather than squeeze a label. */
+@container (max-width: 660px) {
+  .cn-tabs.catalogue-flat__sections { overflow-x: auto; scrollbar-width: none; gap: 3px; margin: 4px 0; padding: 3px; }
   .cn-tabs.catalogue-flat__sections::-webkit-scrollbar { display: none; }
   .cn-tabs .cn-tab.catalogue-flat__section-tab { flex: 1 0 auto; flex-direction: column; gap: 3px; min-height: 42px; padding: 4px 3px; font-size: 11px; }
   /* The row scrolls sideways when it must: the filter button stays at its right end, in view. */
   .cn-tabs .cn-filter-btn { position: sticky; right: 0; z-index: 1; width: 36px; min-height: 42px; }
   /* The scrolling row would clip a count above the button: it sits inside it instead. */
   .cn-filter-btn__count { top: 2px; right: 2px; }
+}
+@container (max-width: 330px) {
+  .cn-tabs.catalogue-flat__sections { gap: 2px; padding: 2px; }
+  .cn-tabs .cn-tab.catalogue-flat__section-tab { padding: 4px 1px; font-size: 10px; }
+  .cn-tabs .cn-filter-btn { width: 32px; }
 }
 
 /* Filters: a box under the tabs, shown by the filter button and then held there while the list
@@ -150,6 +157,10 @@ export const CATALOGUE_CSS = `
 .cn-row__text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-width: 0; }
 .cn-row__name { font-weight: 700; font-size: 14px; line-height: 1.3; }
 .cn-row__credit { flex-basis: 100%; color: var(--cn-muted); font-size: 12px; line-height: 1.3; }
+/* The facts are laid out as the name's siblings; a closed row's credit line stops at two lines,
+   its full text in its tooltip and in the opened row (owner's report, 28 Nov 2026). */
+.cn-row__facts { display: contents; }
+.cn-row:not(.cn-row--open) .cn-row__credit { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .cn-row__meta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--cn-muted); font-size: 12.5px; line-height: 1.3; }
 .cn-row__dot { color: var(--cn-muted); }
 /* The facts ("TÉ, OSNI, Matthews · 61,334 Townlands · 4 council maps") wrap word by word, as a
@@ -354,6 +365,11 @@ export const CATALOGUE_CSS = `
 .cn-place details[open] .cn-place__chev { transform: rotate(180deg); }
 .cn-place__thumb { display: inline-flex; width: 34px; height: 34px; flex: none; border-radius: 6px; overflow: hidden; background: #eef2f6; align-items: center; justify-content: center; }
 .cn-place__thumb img, .cn-place__thumb svg { width: 100%; height: 100%; object-fit: contain; }
+/* A point's pin (place-model.mjs) on the same light box in both themes: its map's colour, edged dark
+   so a pale colour still shows; an icon's size, not the box's, so it never reads as a shape. */
+.cn-place__thumb.cn-place__thumb--pin svg { width: 22px; height: 22px; fill: var(--pin, var(--gray-500)); stroke: var(--gray-700); stroke-width: 1.5; }
+.cn-place__thumb--pin circle { fill: var(--gray-50); }
+.cn-place__thumb > .cn-icon { width: 20px; height: 20px; color: var(--gray-600); }
 .cn-place__list { padding: 4px 0 6px 12px; }
 .cn-place__item { display: flex; align-items: center; gap: 10px; min-height: 40px; }
 .cn-place__map { flex: 1; min-width: 0; text-align: left; overflow-wrap: anywhere; }
@@ -464,6 +480,9 @@ a.cn-iconbtn { text-decoration: none; }
   .cn-row__meta > .cn-row__dot { margin: 0 4px; }
   .cn-row__credit::before { content: " · "; }
   .cn-row__meta:empty + .cn-row__credit::before { content: none; }
+  /* Here the facts run on after the scope and years, so the two lines are theirs together. */
+  .cn-row:not(.cn-row--open) .cn-row__facts { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .cn-row:not(.cn-row--open) .cn-row__credit { display: inline; }
 }
 /* Larger targets for fingers, whatever the width. */
 @media (pointer: coarse) {

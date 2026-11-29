@@ -15,7 +15,7 @@
  *
  *   npx playwright test --config config/playwright.config.cjs tests/browser/site-shell.spec.cjs
  */
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 const path = require('path');
 
 const PAGES = [

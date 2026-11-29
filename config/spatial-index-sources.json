@@ -1,0 +1,97 @@
+{
+  "//": "The maps scripts/build/build-spatial-index.mjs rebuilds in the spatial index (data/database/spatial-index/), one entry per unit: the features sharing idField, named by nameField, a name two units share qualified by the area holding each (qualifier.areas, a FlatGeobuf, by its nameField) or by a field of its own (qualifier.field). Sources are paths in the map mirror (data/maps/, gitignored: --root names the checkout that has it). Maps not listed keep the entries the lost May 2026 tool wrote (28 Nov 2026: one entry per name, so features sharing a name were lost; the build's --report lists them).",
+  "maps": [
+    {
+      "mapId": "wards-1993",
+      "source": "data/maps/local-government/Wards_1993.fgb",
+      "idField": "WARD93_ID",
+      "nameField": "NAME",
+      "qualifier": {
+        "areas": "data/maps/local-government/LGD_1993.fgb",
+        "nameField": "LGDNAME"
+      }
+    },
+    {
+      "mapId": "wards-2012",
+      "source": "data/maps/local-government/Wards_2012.fgb",
+      "idField": "WardCode",
+      "nameField": "WARDNAME",
+      "qualifier": {
+        "areas": "data/maps/local-government/LGD_2012.fgb",
+        "nameField": "LGDNAME"
+      }
+    },
+    {
+      "mapId": "eds-connacht-2022",
+      "source": "data/maps/electoral-divisions/2022_CSO_EDs_Connacht.fgb",
+      "idField": "ED_ID_STR",
+      "nameField": "ED_ENGLISH",
+      "qualifier": {
+        "field": "COUNTY_ENGLISH"
+      }
+    },
+    {
+      "mapId": "eds-leinster-2022",
+      "source": "data/maps/electoral-divisions/2022_CSO_EDs_Leinster.fgb",
+      "idField": "ED_ID_STR",
+      "nameField": "ED_ENGLISH",
+      "qualifier": {
+        "field": "COUNTY_ENGLISH"
+      }
+    },
+    {
+      "mapId": "eds-munster-2022",
+      "source": "data/maps/electoral-divisions/2022_CSO_EDs_Munster.fgb",
+      "idField": "ED_ID_STR",
+      "nameField": "ED_ENGLISH",
+      "qualifier": {
+        "field": "COUNTY_ENGLISH"
+      }
+    },
+    {
+      "mapId": "eds-ulster-2022",
+      "source": "data/maps/electoral-divisions/2022_CSO_EDs_Ulster.fgb",
+      "idField": "ED_ID_STR",
+      "nameField": "ED_ENGLISH",
+      "qualifier": {
+        "field": "COUNTY_ENGLISH"
+      }
+    },
+    {
+      "mapId": "eds-connacht-2006",
+      "source": "data/maps/electoral-divisions/2006_CSO_EDs_Connacht.fgb",
+      "idField": "CSOED",
+      "nameField": "EDNAME",
+      "qualifier": {
+        "field": "COUNTYNAME"
+      }
+    },
+    {
+      "mapId": "eds-leinster-2006",
+      "source": "data/maps/electoral-divisions/2006_CSO_EDs_Leinster.fgb",
+      "idField": "CSOED",
+      "nameField": "EDNAME",
+      "qualifier": {
+        "field": "COUNTYNAME"
+      }
+    },
+    {
+      "mapId": "eds-munster-2006",
+      "source": "data/maps/electoral-divisions/2006_CSO_EDs_Munster.fgb",
+      "idField": "CSOED",
+      "nameField": "EDNAME",
+      "qualifier": {
+        "field": "COUNTYNAME"
+      }
+    },
+    {
+      "mapId": "eds-ulster-2006",
+      "source": "data/maps/electoral-divisions/2006_CSO_EDs_Ulster.fgb",
+      "idField": "CSOED",
+      "nameField": "EDNAME",
+      "qualifier": {
+        "field": "COUNTYNAME"
+      }
+    }
+  ]
+}

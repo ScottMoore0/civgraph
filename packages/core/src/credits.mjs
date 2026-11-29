@@ -151,3 +151,67 @@ export function rowCreditLine(row, { name = (p) => p } = {}) {
     .filter(Boolean)
     .join(' · ');
 }
+
+const LETTER = /[\p{L}\p{N}]/u;
+
+/**
+ * The people a row's derived-from lines name, each once, in the order the lines name them. A
+ * name counts only as a whole name: "Paddy Matthews" in "Paddy Matthews' maps", not in "Paddy
+ * Matthewson".
+ * @param {readonly string[]} lines  derived-from lines
+ * @param {readonly string[]} people  the people's names as the lines write them (the providers registry's people)
+ * @returns {string[]}
+ */
+export function peopleNamed(lines, people) {
+  /** @type {{ person: string, at: number }[]} */
+  const found = [];
+  const text = lines.join('\n');
+  for (const person of new Set(people.map((p) => String(p || '').trim()).filter(Boolean))) {
+    for (let at = text.indexOf(person); at >= 0; at = text.indexOf(person, at + 1)) {
+      const before = text[at - 1] || '';
+      const after = text[at + person.length] || '';
+      if (!LETTER.test(before) && !LETTER.test(after)) { found.push({ person, at }); break; }
+    }
+  }
+  return found.sort((a, b) => a.at - b.at).map((f) => f.person);
+}
+
+/** @param {readonly string[]} names */
+const listed = (names) => (names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+
+/**
+ * A row's credit as its collapsed row shows it: short enough for a line or two, where
+ * rowCreditLine, which the opened row, the citation and the Details page keep, can run to several
+ * sentences (the NUTS Regions row's four makers and their derived-from lines; owner's report,
+ * 28 Nov 2026). The rule:
+ * - a derived-from line that names a person (Paddy Matthews, Phelim Birch) is kept as the people it
+ *   names, with its group's providers and its one map's label, so the people whose maps a row was
+ *   derived from stay in view on the row (the owner's rule of 27 Nov 2026): "Moore; derived from
+ *   Paddy Matthews · XrysD (1966 edition)". A group's own providers are not said again in its
+ *   phrase ("assembled by Scott Moore" in a line of Scott Moore's maps);
+ * - a derived-from line that names only bodies (TÉ, CSO, OSNI, Eurostat) is left to the opened row;
+ *   a row with no person to credit is its providers, each once, in the row's order: "TÉ, OSNI, CSO".
+ * @param {{ provider?: readonly string[] | undefined, derivedFrom?: readonly string[] | undefined, credits?: readonly RowCreditGroup[] | undefined }} row
+ * @param {{ name?: (provider: string) => string | null | undefined, people?: readonly string[] }} [options]
+ *   how a provider is shown (full or short name); the people's names, as derived-from lines write them
+ * @returns {string}
+ */
+export function compactRowCreditLine(row, { name = (p) => p, people = [] } = {}) {
+  const groups = row.credits?.length ? row.credits : [{ provider: [...(row.provider || [])], derivedFrom: [...(row.derivedFrom || [])] }];
+  const said = groups.map((g) => {
+    const own = new Set(g.provider.map((p) => String(p || '').trim()));
+    const lines = derivedFromLines(g.derivedFrom);
+    const named = peopleNamed(lines, people).filter((p) => !own.has(p));
+    // The phrase keeps the line's own word: a map assembled from a person's maps says so.
+    const verb = /^assembled/i.test(lines.find((l) => named.some((p) => l.includes(p))) || '') ? 'Assembled from' : 'Derived from';
+    return { ...g, phrase: named.length ? `${verb} ${listed(named)}` : '' };
+  });
+  if (!said.some((g) => g.phrase)) return creditLine(groups.flatMap((g) => g.provider).map(name), []);
+  const lines = said
+    .map((g) => {
+      const line = creditLine(g.provider.map(name), g.phrase ? [g.phrase] : []);
+      return line && g.label ? `${line} (${g.label})` : line;
+    })
+    .filter(Boolean);
+  return [...new Set(lines)].join(' · ');
+}

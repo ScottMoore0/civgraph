@@ -12,7 +12,7 @@
  *  - a table needs this module, so that each block has its own header row: createTableFlow()
  *    moves the rows into one table per block, each with a copy of the header and a caption that
  *    says which rows it holds ("rows 31 to 60 of 87"). The first table keeps the real header;
- *    a click on a copy's button is passed to the real one (takeProxyAnchor() tells the real
+ *    a click on a copy's button (or on a header cell marked data-table-menu-trigger) is passed to the real one (takeProxyAnchor() tells the real
  *    button's handler where the click came from), so sorting and filtering work from any block.
  *    After the rows are rewritten (a sort, a filter) the caller calls update() and the new rows
  *    are flowed again.
@@ -59,6 +59,9 @@ export function planColumns(input) {
   for (let start = 0; start < count; start += perColumn) slices.push([start, Math.min(count, start + perColumn)]);
   return { columns, perColumn, slices };
 }
+
+/** What in a header row is a control a copy passes on: a button, or a header cell that is one. */
+const TRIGGERS = 'button, [data-table-menu-trigger]';
 
 /** The copy of a header button that last passed a click to it, keyed by the real button. */
 const proxyAnchors = new WeakMap();
@@ -166,7 +169,9 @@ export function createTableFlow(block, options) {
     const total = rows.length;
     const [firstSlice] = plan.slices;
     if (caption && firstSlice) caption.textContent = `${captionText} (${rowsLabel(firstSlice[0] + 1, firstSlice[1], total)})`;
-    const realButtons = [...(table.tHead?.querySelectorAll('button') || [])];
+    // A header's controls: its buttons, and a header cell that is itself the trigger
+    // (data-table-menu-trigger, the map app's sortable tables).
+    const realButtons = [...(table.tHead?.querySelectorAll(TRIGGERS) || [])];
     for (const [start, end] of plan.slices.slice(1)) {
       const part = /** @type {HTMLElement} */ (block.cloneNode(false));
       part.removeAttribute('id');
@@ -182,15 +187,22 @@ export function createTableFlow(block, options) {
       if (table.tHead) {
         const head = /** @type {HTMLTableSectionElement} */ (table.tHead.cloneNode(true));
         head.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        head.querySelectorAll('button').forEach((button, index) => {
-          const real = realButtons[index];
+        head.querySelectorAll(TRIGGERS).forEach((button, index) => {
+          const real = /** @type {HTMLElement | undefined} */ (realButtons[index]);
           if (!real) return;
-          button.addEventListener('click', (event) => {
+          const pass = (/** @type {Event} */ event) => {
             event.preventDefault();
             event.stopPropagation();
             proxyAnchors.set(real, /** @type {HTMLElement} */ (button));
             real.click();
-          });
+          };
+          button.addEventListener('click', pass);
+          // A header cell is not a button: Enter and Space are passed on as a click.
+          if (button.tagName !== 'BUTTON') {
+            button.addEventListener('keydown', (event) => {
+              if (/** @type {KeyboardEvent} */ (event).key === 'Enter' || /** @type {KeyboardEvent} */ (event).key === ' ') pass(event);
+            });
+          }
         });
         copy.appendChild(head);
       }

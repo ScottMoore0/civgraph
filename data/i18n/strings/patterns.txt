@@ -248,3 +248,26 @@ Changes since {date}: {n} steps, {k} changes. ¦ ¦
 Changes since {date}: {n} steps, 1 change. ¦ ¦
 Changes since {date}: {n} steps, no boundary changes. ¦ ¦
 {date}: The first edition of this series: there is nothing earlier to compare it with. ¦ ¦
+Photo of {name} ¦ ¦
+
+# The party strip's chips (packages/map/src/views/party-strip-view.mjs partyChipText)
+{name}: {n} seats ¦ ¦
+{name}: {n} seat ¦ ¦
+{name}: {n} constituencies won ¦ ¦
+{name}: {n} constituency won ¦ ¦
+{name}: {n} constituencies led ¦ ¦
+{name}: {n} constituency led ¦ ¦
+{name}: {n} areas won ¦ ¦
+{name}: {n} area won ¦ ¦
+{name}: {n} areas led ¦ ¦
+{name}: {n} area led ¦ ¦
+{name}: {n} councils won ¦ ¦
+{name}: {n} council won ¦ ¦
+{name}: {n} councils led ¦ ¦
+{name}: {n} council led ¦ ¦
+
+# The election hover cards (packages/map/src/views/election-hover-card.mjs)
+Elected ({n}) ¦ ¦
+Elected at count {n} ¦ ¦
+Elected at count {n} of {k} ¦ ¦
+Show election result for {name}: {names} ¦ ¦

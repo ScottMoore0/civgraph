@@ -67,7 +67,9 @@ export const APP = [
 // Election source and the person registry: a change re-stamps person ids. data/elections/ni-local/
 // is the grouped-years snapshot (calendar, boundary features), and the two ledgers are outputs.
 export const ELECTION_DATA = [
-  /^data\/elections-source\//,
+  // Only the source's data: its css/ and js/ (the STV animation engine), README and demo are code,
+  // and must not re-stamp person ids (28 Nov 2026: a Transfers fix to its js/ did).
+  /^data\/elections-source\/data\//,
   /^data\/elections\/(?!ni-local\/|published-graph-ids\.json$|persons\/published-person-addresses\.json$)/,
   /^scripts\/ingest\/persons\//,
 ];

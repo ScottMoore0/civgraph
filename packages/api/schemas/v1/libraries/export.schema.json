@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:civgraph:api:v1:libraries:export",
+  "title": "/api/v1/libraries/export",
+  "description": "Irish university library catalogues: matches as CSV (at most 50,000 rows). The answer of /_api/libraries/export, which stays as an alias.",
+  "x-civgraph-route": {
+    "legacy": "/_api/libraries/export",
+    "parameters": [
+      "q",
+      "tag",
+      "format",
+      "lib",
+      "from",
+      "to"
+    ]
+  },
+  "x-civgraph-variants": [
+    {
+      "name": "csv",
+      "when": {},
+      "summary": "The matching works’ records as CSV (at most 50,000 rows), streamed",
+      "contentType": "text/csv"
+    }
+  ],
+  "type": "string",
+  "$defs": {}
+}

@@ -334,3 +334,17 @@ test('a person page shows the notes its record holds, each under its heading, an
   assert.match(withNotes, /<strong class="cg-notice__title">About the dates<\/strong><p>Died January 1987, not 1976\.<\/p>/);
   assert.ok(!withNotes.includes('not shown'), 'a kind with no heading is not shown');
 });
+
+test('a person page shows a gender only with its sources, and the DIB entry as a reference link (28 Nov 2026)', () => {
+  assert.ok(!String(personBody(PERSON).body).includes('<dt>Gender</dt>'));
+  const body = String(personBody({
+    ...PERSON,
+    gender: 'F',
+    genderCitations: [{ label: 'Wikidata, Q1 (sex or gender, P21)', url: 'https://www.wikidata.org/wiki/Q1#P21', licence: 'CC0 1.0' }],
+    officialProfiles: [{ source: 'Dictionary of Irish Biography (Royal Irish Academy)', label: 'Dictionary of Irish Biography', url: 'https://doi.org/10.3318/dib.002493.v1', licence: 'CC BY 4.0' }],
+  }).body);
+  assert.match(body, /Gender[\s\S]{0,80}Female/);
+  assert.ok(body.includes('href="https://www.wikidata.org/wiki/Q1#P21"'));
+  assert.ok(body.includes('gender'));
+  assert.ok(body.includes('href="https://doi.org/10.3318/dib.002493.v1"'));
+});

@@ -43,8 +43,9 @@ test('llms.txt lists exactly the v1 routes', () => {
   const top = [...routesLine.matchAll(/`\/(?:api\/v1\/)?([a-z-]+)`/g)].map((m) => /** @type {string} */ (m[1]));
   const proni = (/under `\/api\/v1\/proni\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `proni/${s.slice(1, -1)}`) ?? [];
   const qub = (/under `\/api\/v1\/qub\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `qub/${s.slice(1, -1)}`) ?? [];
+  const libraries = (/under `\/api\/v1\/libraries\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `libraries/${s.slice(1, -1)}`) ?? [];
   const speeches = (/under `\/api\/v1\/speeches\/` \(([^)]*)\)/.exec(routesLine)?.[1] ?? '').match(/`([a-z]+)`/g)?.map((s) => `speeches/${s.slice(1, -1)}`) ?? [];
-  assert.deepEqual([...top, ...proni, ...qub, ...speeches].sort(), Object.keys(ROUTES).sort());
+  assert.deepEqual([...top, ...proni, ...qub, ...libraries, ...speeches].sort(), Object.keys(ROUTES).sort());
 });
 
 test('/api/v1/ and /api/v1/openapi.json answer JSON, as the page and llms.txt say', async () => {

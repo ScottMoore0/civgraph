@@ -9,10 +9,12 @@ import assert from 'node:assert/strict';
 import {
   chronologicalColumnKind,
   columnDateValue,
+  columnMenuHtml,
   columnSortActions,
   columnValueLabel,
   columnValueMatches,
-  compareColumnValues
+  compareColumnValues,
+  headerMenuState
 } from '@civgraph/map/table-column-menu.mjs';
 
 test('a date or year column offers newest to oldest first, then oldest to newest', () => {
@@ -83,4 +85,21 @@ test('a column is a date or year column from its values and header', () => {
   assert.equal(chronologicalColumnKind(['Peter Burke', 'Sorca Clarke'], 'Name'), null);
   assert.equal(chronologicalColumnKind(['10,864', '8,868'], '1st pref'), null);
   assert.equal(chronologicalColumnKind([], 'Date'), null);
+});
+
+// One menu and one header state for every sortable table: the election pane's, the left pane's
+// person, party and area tables, a layer's feature table (owner, 28 Nov 2026).
+test('the menu markup is the same for every table, its sort items by kind', () => {
+  const html = columnMenuHtml('date');
+  assert.match(html, /data-action="sort-desc">Sort Newest to Oldest<\/button>\s*<button[^>]*data-action="sort-asc">Sort Oldest to Newest/);
+  for (const action of ['reset-sort', 'select-all', 'deselect-all', 'clear-filter', 'apply']) assert.match(html, new RegExp(`data-action="${action}"`));
+  assert.match(html, /data-role="values"/);
+  assert.match(columnMenuHtml('numeric'), /Sort Smallest to Largest/);
+});
+
+test('a header shows an arrow for its sort, a dot for a filter, and says so', () => {
+  assert.deepEqual(headerMenuState('asc', false), { glyph: '↑', state: 'sorted ascending', ariaSort: 'ascending', active: true });
+  assert.deepEqual(headerMenuState('desc', true), { glyph: '↓', state: 'sorted descending', ariaSort: 'descending', active: true });
+  assert.deepEqual(headerMenuState(null, true), { glyph: '•', state: 'filtered', ariaSort: null, active: true });
+  assert.deepEqual(headerMenuState('default', false), { glyph: '', state: '', ariaSort: null, active: false });
 });

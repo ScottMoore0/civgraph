@@ -20,6 +20,8 @@ export default definePlugin({
     referendums: { title: 'Per-constituency results of the Irish constitutional referendums', argv: ['python', `${WP}/scrape_wiki_referendums.py`], network: true },
     'party-colours': { title: 'Party colours from the Wikipedia colour modules', argv: ['python', `${WP}/extract-wikipedia-party-colours.py`], network: true },
     'party-wikidata': { title: 'Match the parties to Wikidata and keep the profile facts', argv: ['node', `${WP}/fetch-party-wikidata.mjs`], network: true },
+    // Owner-approved 28 Nov 2026: Commons portraits of confirmed persons, thumbnails for the R2 upload.
+    'person-portraits': { title: 'Fetch person portraits (Wikidata P18) from Wikimedia Commons with their licence and credit', argv: ['node', `${WP}/fetch-person-portraits.mjs`], network: true },
     'dail-counts': { title: 'Dail count sheets from Wikipedia into data/elections/dail-wikipedia-counts', argv: ['node', `${WP}/import-dail-wikipedia-counts.mjs`], network: true },
     categories: { title: 'Harvest every page under a set of Wikipedia categories', argv: ['python', `${WP}/harvest_wikipedia_categories.py`], network: true },
     'cited-sources': { title: 'Extract and fetch the sources the harvested articles cite', argv: ['python', `${WP}/harvest_wikipedia_cited_sources.py`], network: true },

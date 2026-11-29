@@ -313,9 +313,39 @@ export function shortElectionLabel(title, date) {
     const lead = new RegExp(`^(?:[A-Z][a-z]+ )?${year} `);
     short = short.replace(lead, '');
   }
-  short = short.replace(/ in Northern Ireland$/, '');
+  short = compactElectionName(short.replace(/ in Northern Ireland$/, ''));
   if (!short) return text;
   return short.charAt(0).toUpperCase() + short.slice(1);
+}
+
+/** A council's kind as the short name writes it: "Armagh RDC". */
+const COUNCIL_KINDS = /** @type {const} */ ([
+  ['Rural District', 'RDC'], ['Urban District', 'UDC'], ['County Borough', 'CBC'], ['County', 'CC'], ['Borough', 'BC']
+]);
+
+/**
+ * Shorter still, so a person's history fits the pane with its Party, Votes and share columns
+ * (owner, 28 Nov 2026): the word "election" goes where the column heading says it ("UK general
+ * election in Ireland" is "UK general", "Seanad election" "Seanad"), "Northern Ireland" is "NI",
+ * a council's kind its initials ("Armagh Rural District Council election" is "Armagh RDC") and
+ * "(administrative counties)" "(counties)". A name that is something else ("Dublin West
+ * by-election 2014") is left alone.
+ * @param {string} name a short name, its year already dropped
+ * @returns {string}
+ */
+export function compactElectionName(name) {
+  let text = String(name || '').trim();
+  const council = /^(.+?) (Rural District|Urban District|County Borough|County|Borough) Council (aldermanic )?election$/.exec(text);
+  if (council) {
+    const kind = COUNCIL_KINDS.find(([long]) => long === council[2])?.[1] || '';
+    return `${council[1]} ${kind}${council[3] ? ' (aldermen)' : ''}`;
+  }
+  text = text.replace(/^Northern Ireland /, 'NI ')
+    .replace(/ \(administrative counties\)$/, ' (counties)')
+    .replace(/ in the Republic of Ireland$/, '');
+  // "... election", "... elections", "... election in Ireland", with any bracketed note after.
+  const m = /^(.+?) elections?(?: in Ireland)?((?: \([^)]*\))?)$/.exec(text);
+  return m ? `${m[1]}${m[2]}` : text;
 }
 
 /**

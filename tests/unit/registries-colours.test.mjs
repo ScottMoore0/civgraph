@@ -18,7 +18,7 @@ import { browserColours, checkColours } from '@civgraph/registries/colours.mjs';
 import { PALETTE_SLICES } from '@civgraph/registries/browser/build.mjs';
 import colours from '@civgraph/registries/browser/colours.mjs';
 import partyPalettes from '@civgraph/registries/browser/party-palettes.mjs';
-import { CENSUS_RAMPS, EXPORT_COLOURS, MAP_COLOURS, NUMERIC_SCALE, VIEWER_COLOURS } from '@civgraph/map/views/colours.mjs';
+import { CENSUS_RAMPS, EXPORT_COLOURS, MAP_COLOURS, NUMERIC_SCALE, TRANSFERS_COLOURS, VIEWER_COLOURS } from '@civgraph/map/views/colours.mjs';
 import { inkOn as electionsInkOn } from '../../site/apps/elections/lib/format.js';
 import { diverging, sequential } from '../../site/apps/elections/lib/scales.js';
 import { inkOn as catalogueInkOn } from '@civgraph/map/catalogue/util.js';
@@ -41,12 +41,13 @@ test('colours: the registry passes its schema and checks, and the checks catch a
 test('colours: the browser slice is the registry by palette and role, and a palette slice C8 allows', () => {
   assert.deepEqual(colours, browserColours(loadRegistry('colours')));
   assert.ok(PALETTE_SLICES.includes('colours.json') && PALETTE_SLICES.includes('party-palettes.json'));
-  assert.deepEqual(Object.keys(colours), ['map', 'mapExport', 'ramps', 'catalogue', 'electionsApp', 'browse', 'gallery', 'viewer', 'areaResults']);
+  assert.deepEqual(Object.keys(colours), ['map', 'mapExport', 'ramps', 'catalogue', 'electionsApp', 'browse', 'gallery', 'viewer', 'areaResults', 'transfers']);
 });
 
 test('colours: the map app reads its palettes through the registry slice, value for value', () => {
   assert.deepEqual({ ...MAP_COLOURS }, colours.map);
   assert.deepEqual({ ...EXPORT_COLOURS }, colours.mapExport);
+  assert.deepEqual({ ...TRANSFERS_COLOURS }, colours.transfers);
   assert.deepEqual([...NUMERIC_SCALE], colours.ramps.electionNumeric);
   assert.deepEqual(CENSUS_RAMPS, colours.ramps.census);
   // Spot values, exactly as the code spelled them (case included).

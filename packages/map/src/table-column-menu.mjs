@@ -136,3 +136,45 @@ export function compareColumnValues(kind, a, b) {
   }
   return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
 }
+
+/**
+ * The column menu's markup, the same in every sortable table: the two sort items for the
+ * column's kind, Reset Sort, a search box over the values, the value list (filled by the
+ * caller) and Clear Filter / Apply.
+ * @param {TableColumnKind | string | null | undefined} kind
+ * @returns {string}
+ */
+export function columnMenuHtml(kind) {
+  const sortItems = columnSortActions(kind)
+    .map((item) => `<button type="button" class="election-filter-menu__action" data-action="${item.action}">${item.label}</button>`).join('');
+  return `
+    ${sortItems}
+    <button type="button" class="election-filter-menu__action" data-action="reset-sort">Reset Sort</button>
+    <div class="election-filter-menu__divider"></div>
+    <input type="search" class="election-filter-menu__search" placeholder="Search values..." aria-label="Search values">
+    <div class="election-filter-menu__row">
+      <button type="button" class="election-filter-menu__mini" data-action="select-all">Select All</button>
+      <button type="button" class="election-filter-menu__mini" data-action="deselect-all">Deselect All</button>
+    </div>
+    <div class="election-filter-menu__values" data-role="values"></div>
+    <div class="election-filter-menu__row election-filter-menu__row--footer">
+      <button type="button" class="election-filter-menu__mini" data-action="clear-filter">Clear Filter</button>
+      <button type="button" class="election-filter-menu__mini election-filter-menu__mini--primary" data-action="apply">Apply</button>
+    </div>
+  `;
+}
+
+/**
+ * What a sortable header shows and says for its column's state: the indicator glyph (an arrow
+ * for the sort, a dot for a filter, nothing when untouched), the state read after its name, and
+ * its aria-sort.
+ * @param {string | null | undefined} sortDir 'asc', 'desc', or anything else for unsorted
+ * @param {boolean} filtered
+ * @returns {{ glyph: string, state: string, ariaSort: 'ascending' | 'descending' | null, active: boolean }}
+ */
+export function headerMenuState(sortDir, filtered) {
+  if (sortDir === 'asc') return { glyph: '↑', state: 'sorted ascending', ariaSort: 'ascending', active: true };
+  if (sortDir === 'desc') return { glyph: '↓', state: 'sorted descending', ariaSort: 'descending', active: true };
+  if (filtered) return { glyph: '•', state: 'filtered', ariaSort: null, active: true };
+  return { glyph: '', state: '', ariaSort: null, active: false };
+}

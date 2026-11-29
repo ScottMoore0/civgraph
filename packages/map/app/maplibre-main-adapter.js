@@ -277,6 +277,8 @@ export class Test2MapLibreMainAdapter {
     this.addressMarker = null;
     /** @type {((features: AdapterFeature[]) => void) | null} */
     this.onFeatureClick = null;
+    /** Told the feature under the pointer as it changes, null when none (set by the election manager). @type {((hover: { mapId: string, feature: import('../src/renderer/map-controller.js').FeatureLike | null } | null) => void) | null} */
+    this.onFeatureHover = null;
     this.resizeFrame = 0;
     /** @type {{ width: number, height: number } | null} */
     this.lastResizeSize = null;
@@ -286,6 +288,8 @@ export class Test2MapLibreMainAdapter {
   init(container = this.container) {
     this.renderer = new TestMapLibreController(container, {
       onSelection: (selection) => this.handleSelection(selection),
+      // The feature under the pointer, by its map's id: the election hover card's cue (ElectionManager.onAreaHover).
+      onHover: (hover) => this.onFeatureHover?.(hover ? { mapId: this.testToMain.get(hover.layer.id) || hover.layer.id, feature: hover.feature || null } : null),
       shouldSuppressLayerInteraction: (event) => this.isTimelineChangeEventAtPoint(event),
       onChange: () => this.options.onChange?.(this),
       onMetric: (metric) => this.options.onMetric?.(metric),
@@ -1501,7 +1505,9 @@ export class Test2MapLibreMainAdapter {
       if (existing?.geometry) state.featureGeometry.set(id, existing.geometry);
       state.featureProperties.set(id, properties);
     }
-    this.highlightFeature(mainId, id, { properties });
+    // The feature found on the map, by its own id: a search result may name it by another (its
+    // spatial-index id, a ward's WARD93_ID), which the map's feature state does not know.
+    this.highlightFeature(mainId, /** @type {string | number | null | undefined} */ (existing?.id) ?? id, { properties });
     return {
       state,
       feature: {
@@ -2007,7 +2013,7 @@ export class Test2MapLibreMainAdapter {
     if (!record) return [];
     return (record.layerIds || []).filter((id) => {
       if (!this.map.getLayer(id)) return false;
-      if (/-((hover)|(hover-line)|(selected)|(selected-fill)|(label)|(raster))$/.test(id)) return false;
+      if (/-((hover)|(hover-line)|(selected)|(selected-fill)|(label)|(raster))$/.test(id) || /-fallback-(hover|selected)/.test(id)) return false;
       if (options.includeHidden) return true;
       return this.map.getLayoutProperty(id, 'visibility') !== 'none';
     });
@@ -2027,9 +2033,12 @@ export class Test2MapLibreMainAdapter {
     const targetId = normalizeFeatureId(featureId);
     const targetName = normalizeSearchValue(featureName);
     const features = this.map.queryRenderedFeatures({ layers: queryLayers });
+    const spatialId = record?.config?.spatialIdProperty;
     for (const feature of features) {
       const normalized = this.normalizeRenderedFeature(feature, mainId, state, record);
       if (normalizeFeatureId(normalized.id) === targetId) return normalized;
+      // A search result or link that names the feature by its spatial-index id (a ward's WARD93_ID).
+      if (spatialId && targetId && normalizeFeatureId(normalized[spatialId]) === targetId) return normalized;
       if (targetName && normalizeSearchValue(normalized.featureName) === targetName) return normalized;
     }
     return null;
@@ -2229,7 +2238,8 @@ function buildFeatureFilter(layer, ids, state = null) {
   if (!stringValues.length) return noVisibleFeatureFilter();
   /** @type {unknown[]} */
   const clauses = [];
-  for (const property of [layer?.promoteId, 'id'].filter(Boolean)) {
+  // spatialIdProperty: the id a search result names (a ward's WARD93_ID), shown with all its parts.
+  for (const property of [...new Set([layer?.promoteId, layer?.spatialIdProperty, 'id'].filter(Boolean))]) {
     clauses.push(['in', ['to-string', ['get', property]], ['literal', stringValues]]);
   }
   for (const property of featureNameProperties(layer)) {

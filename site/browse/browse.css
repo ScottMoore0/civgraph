@@ -863,6 +863,24 @@ a:hover {
   gap: var(--space-4);
 }
 
+/* A person's portrait (cg-portrait) floats beside the facts, which narrow round it. */
+.browse-reader-summary--portrait .browse-detail__body {
+  display: flow-root;
+}
+
+.browse-reader-summary--portrait .browse-detail__body > * + * {
+  margin-top: var(--space-4);
+}
+
+.browse-reader-summary--portrait .browse-detail__body > .browse-reader-summary__portrait + * {
+  margin-top: 0;
+}
+
+.browse-reader-summary__portrait {
+  float: right;
+  margin: 0 0 var(--space-3) var(--space-4);
+}
+
 .browse-reader-summary__lede {
   max-width: 76rem;
   margin: 0;

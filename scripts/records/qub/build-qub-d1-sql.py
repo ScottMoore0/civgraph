@@ -11,7 +11,10 @@ Files:
   0003-fts.sql           the FTS5 index (external content, as PRONI's) and its rebuild from qub
   load.ps1               the wrangler commands in order (not run)
 """
-import argparse, os, sqlite3, sys
+import argparse, os, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "library"))
+import d1_sql  # noqa: E402
 
 SCHEMA = """CREATE TABLE IF NOT EXISTS qub (mms_id TEXT NOT NULL, title TEXT, author TEXT, imprint TEXT, year INTEGER, date_text TEXT,
   format TEXT, language TEXT, shelf TEXT, subjects TEXT, notes TEXT, facets TEXT, scope INTEGER NOT NULL, tags TEXT, scope_reason TEXT,
@@ -27,15 +30,6 @@ INSERT INTO qub_fts(qub_fts) VALUES('rebuild');
 """
 COLS = ["rowid", "mms_id", "title", "author", "imprint", "year", "date_text", "format", "language", "shelf", "subjects", "notes",
         "facets", "scope", "tags", "scope_reason", "scope_method", "detail"]
-MAX_STATEMENT = 90_000  # bytes; D1 refuses a statement over 100 KB
-
-
-def lit(v):
-    if v is None:
-        return "NULL"
-    if isinstance(v, (int, float)):
-        return str(v)
-    return "'" + str(v).replace("'", "''") + "'"
 
 
 def main():
@@ -45,57 +39,10 @@ def main():
     ap.add_argument("--rows-per-file", type=int, default=4000)
     ap.add_argument("--database-name", default="qub-catalogue")
     a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
-    db = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
-    files = []
-
-    def write(name, text):
-        with open(os.path.join(a.out, name), "w", encoding="utf-8", newline="\n") as f:
-            f.write(text)
-        files.append(name)
-
-    write("0000-schema.sql", SCHEMA)
-    part, rows, n = 1, [], 0
-    head = f"INSERT INTO qub ({', '.join(COLS)}) VALUES\n"
-
-    def flush():
-        nonlocal part, rows
-        if not rows:
-            return
-        out, stmt, size = [], [], len(head)
-        for r in rows:
-            if stmt and size + len(r) + 2 > MAX_STATEMENT:
-                out.append(head + ",\n".join(stmt) + ";\n")
-                stmt, size = [], len(head)
-            stmt.append(r)
-            size += len(r) + 2
-        if stmt:
-            out.append(head + ",\n".join(stmt) + ";\n")
-        write(f"0001-data-{part:03d}.sql", "".join(out))
-        part += 1
-        rows = []
-
-    for r in db.execute(f"SELECT {', '.join(COLS)} FROM qub ORDER BY rowid"):
-        value = "(" + ", ".join(lit(v) for v in r) + ")"
-        if len(head) + len(value) > MAX_STATEMENT:
-            raise SystemExit(f"row {r[1]} alone is over the statement limit")
-        rows.append(value)
-        n += 1
-        if len(rows) >= a.rows_per_file:
-            flush()
-    flush()
-    stats = db.execute("SELECT key, n FROM qub_stats ORDER BY key").fetchall()
-    write("0002-stats.sql", "".join(f"INSERT OR REPLACE INTO qub_stats (key, n) VALUES ({lit(k)}, {v});\n" for k, v in stats))
-    write("0003-fts.sql", FTS)
-    load = [f"# Load the Independent QUB Catalogue into D1 database '{a.database_name}' (owner approval first).",
-            f"# npx wrangler d1 create {a.database_name}    # then add the [[d1_databases]] binding QUB_DB to wrangler.toml",
-            "$ErrorActionPreference = 'Stop'"]
-    load += [f"npx wrangler d1 execute {a.database_name} --remote --file \"{name}\"" for name in files]
-    load += [f"npx wrangler d1 execute {a.database_name} --remote --command \"SELECT COUNT(*) AS n FROM qub\"   # expect {n}"]
-    with open(os.path.join(a.out, "load.ps1"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(load) + "\n")
-    size = sum(os.path.getsize(os.path.join(a.out, x)) for x in files)
-    print(f"done: {n} rows in {len(files)} files, {size / 1e6:.1f} MB; load order in {os.path.join(a.out, 'load.ps1')}")
+    # Since 28 Nov 2026 the writer is scripts/records/library/d1_sql.py (it also writes the combined libraries
+    # catalogue); given QUB's schema it writes the same files as before.
+    d1_sql.write(a.db, a.out, schema=SCHEMA, fts=FTS, tables=[("qub", COLS)], stats_table="qub_stats", count_table="qub",
+                 database_name=a.database_name, title="Independent QUB Catalogue", binding="QUB_DB", rows_per_file=a.rows_per_file)
 
 
 if __name__ == "__main__":

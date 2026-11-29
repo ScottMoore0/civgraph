@@ -16,22 +16,30 @@
  */
 import { escapeHtml, html, raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../templates/shell.js';
-import { badges, citations, dataTable, facts, link, notice, partyChip } from '../templates/components/index.js';
+import { badges, citations, dataTable, facts, link, notice, partyChip, portrait } from '../templates/components/index.js';
 import colours from '@civgraph/registries/browser/colours.mjs';
 import { siteNumber } from '@civgraph/core/format.js';
 import { recordHtml, refWidget } from '../templates/proni/record-view.js';
 // The map app's own renderers and their sample data: its pure drawing code (unit map-views), which ui
 // may import (config/boundaries.json); never the map app itself.
 import { legendBodyHtml, legendShellHtml, legendSummaryText } from '@civgraph/map/views/legend-view.mjs';
+import { partyStripHtml } from '@civgraph/map/views/party-strip-view.mjs';
+import { constituencyCardHtml } from '@civgraph/map/views/election-hover-card.mjs';
 import { renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
 import { buildTrendChartModel, layoutTrendChart, renderTrendChartSvg, trendLegendHtml } from '@civgraph/map/views/election-trend-chart.mjs';
 import { timelineChangesPanelHtml, timelineTicksHtml } from '@civgraph/map/views/timeline-view.mjs';
+import { buildTransfersModel } from '@civgraph/map/views/stv-transfers-model.mjs';
+import { layoutTransfersBars, layoutTransfersFlow, transfersFrame } from '@civgraph/map/views/stv-transfers-layout.mjs';
+import { renderTransfersBarsSvg, renderTransfersFlowSvg, transfersShellHtml } from '@civgraph/map/views/stv-transfers-svg.mjs';
 import {
-  LEGEND_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
+  HOVER_CARD_SAMPLE, LEGEND_SAMPLE, PARTY_STRIP_SAMPLE, RESULTS_SAMPLE, TIMELINE_CHANGES_SAMPLE, TIMELINE_ITEMS_SAMPLE, TRANSFERS_SAMPLE, TREND_POINTS_SAMPLE, timelineSampleYear,
 } from '@civgraph/map/views/specimens.mjs';
 
 // The specimens' sample party colours: the colours registry's gallery.specimens (data/registries/colours.json).
 const SAMPLE = colours.gallery.specimens;
+
+// The portrait specimen's picture: a grey silhouette, so the gallery loads nothing from the bucket.
+const PORTRAIT_SAMPLE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3 4"><circle cx="1.5" cy="1.4" r="0.7" fill-opacity="0.3"/><ellipse cx="1.5" cy="3.6" rx="1.3" ry="1.1" fill-opacity="0.3"/></svg>')}`;
 
 export const GALLERY_PATH = '/design-system/';
 export const ROBOTS = 'noindex, nofollow';
@@ -96,6 +104,14 @@ export const SPECIMENS = [
       { label: 'A printed source, p. 12', note: 'table 3' },
       { label: 'An online register', url: 'https://example.org/register', licence: 'OGL v3.0' },
     ])}</div>`,
+  },
+  {
+    // A sample photograph drawn inline (no request to the bucket), credited as a portrait is.
+    id: 'portrait', title: 'Portrait with credit line', stylesheet: 'portrait.css', templates: ['portrait'],
+    render: () => portrait({
+      src: PORTRAIT_SAMPLE, width: 330, height: 440, alt: 'Photo of a sample person', author: 'A photographer',
+      licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0', source: 'https://commons.wikimedia.org/wiki/Main_Page',
+    }),
   },
   {
     id: 'card', title: 'Cards and record header', stylesheet: 'card.css', templates: [],
@@ -199,6 +215,7 @@ const MAP_FRAME = {
   /** @param {number} height px */
   overMap: (height) => `#specimen { position: relative; height: ${height}px; }`,
   phoneScreen: '@media (max-width: 640px) { #specimen { min-height: 812px; } }',
+  mapColumn: '#specimen { display: flex; flex-direction: column; }',
   timelineBar: '#specimen .timeline-track { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: 440px; padding-bottom: 17px; } #specimen .timeline-range { width: 100%; max-width: none; }',
 };
 
@@ -233,6 +250,23 @@ function mapTimelineChangesMarkup() {
 }
 
 /**
+ * The SVG transfers view as the browser half (packages/map/src/stv-transfers.mjs) mounts it, at rest:
+ * stage 2 of the sample count in the wide shape, its last stage in the compact (phone) shape, and the
+ * flow of the whole count.
+ */
+function mapTransfersMarkup() {
+  const model = buildTransfersModel(TRANSFERS_SAMPLE);
+  const name = TRANSFERS_SAMPLE.constituency;
+  const wide = layoutTransfersBars(model, { width: 560, height: 260 });
+  const compact = layoutTransfersBars(model, { width: 340, height: 300 });
+  const last = model.stages.length - 1;
+  const flow = layoutTransfersFlow(model, { width: 560, height: 260 });
+  return `<section class="stv-transfers" aria-label="Sample transfers">${transfersShellHtml(model, { name, index: 1, stageHtml: renderTransfersBarsSvg(model, wide, transfersFrame(model, wide, 1)) })}</section>`
+    + `<section class="stv-transfers" aria-label="Sample transfers, phone">${transfersShellHtml(model, { name, index: last, stageHtml: renderTransfersBarsSvg(model, compact, transfersFrame(model, compact, last)) })}</section>`
+    + `<div class="stv-transfers__stage" tabindex="0" role="group" aria-label="Sample transfer flow">${renderTransfersFlowSvg(model, flow)}</div>`;
+}
+
+/**
  * The apps' own components (REFACTOR-PLAN.md G-4), each drawn in a frame of its own that loads the
  * shell's token, base and component sheets and its app's stylesheet, so the app's rules apply as on
  * its pages (dark rules on :root included), while its element rules (the Elections app styles every
@@ -257,9 +291,9 @@ function mapTimelineChangesMarkup() {
  * count too wide for the pane, and the fix, a tab stop on the wrap, changes the app: requested in
  * LANDING rf10-gallery).
  *
- * Still to come: the STV count viewer (the map app's classic scripts under
- * site/app/election-viewer-package/, which build their SVG with DOM calls from page globals, the
- * map app's colours and its election data; a specimen needs its drawing as a module that takes them).
+ * The STV count viewer: the SVG transfers view (map-transfers, w29-transfers-svg) is drawn from
+ * views/stv-transfers-*.mjs; the classic scripts under site/app/election-viewer-package/, which it
+ * replaces behind a switch, build their drawing with DOM calls from page globals and have no specimen.
  */
 export const APP_SPECIMENS = [
   {
@@ -289,11 +323,19 @@ export const APP_SPECIMENS = [
   },
   {
     id: 'qub-results', title: 'QUB Library Search: filters and result cards', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['tagFilters', 'formatFilters', 'exportBarHtml', 'resultCard'],
-    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+    stylesheets: ['assets/ui/search-app.css', 'apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
   },
   {
     id: 'qub-record', title: 'QUB Library Search: a record page (sections, jump menu, pager)', app: 'qub', source: 'site/apps/qub-catalogue/views.js', functions: ['recordPage', 'recordSections'],
-    stylesheets: ['apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+    stylesheets: ['assets/ui/search-app.css', 'apps/qub-catalogue/app.css'], bodyAttributes: { 'data-app': 'qub' }, frameClass: 'qs-main', module: 'apps/qub-catalogue/gallery-specimens.js',
+  },
+  {
+    id: 'libraries-results', title: 'Irish University Libraries Search: filters (Held by) and result cards', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['libraryFilters', 'exportBarHtml', 'resultCard', 'heldByList'],
+    stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
+  },
+  {
+    id: 'libraries-record', title: 'Irish University Libraries Search: a record page (Held by, sections, pager)', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['recordPage', 'heldBySection'],
+    stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
   },
   {
     id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/browse.js', functions: ['renderPortalStat', 'renderListFilterControls'],
@@ -315,6 +357,16 @@ export const APP_SPECIMENS = [
     render: mapLegendMarkup,
   },
   {
+    id: 'map-party-strip', title: 'Map: the party strip above the timeline', app: 'map', source: 'packages/map/src/views/party-strip-view.mjs', functions: ['partyStripHtml'],
+    stylesheets: MAP_SHEETS, frameClass: 'pane--map', frameStyle: MAP_FRAME.mapColumn,
+    render: () => `<section id="electionPartyStrip" class="test2-party-strip" aria-label="Election key: parties">${partyStripHtml(PARTY_STRIP_SAMPLE)}</section>`,
+  },
+  {
+    id: 'map-hover-card', title: 'Map: the hover card of a constituency', app: 'map', source: 'packages/map/src/views/election-hover-card.mjs', functions: ['constituencyCardModel', 'constituencyCardHtml', 'seatCardModel', 'seatCardHtml'],
+    stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.overMap(320),
+    render: () => `<div class="test2-hover-card" role="tooltip" style="position:relative">${constituencyCardHtml(HOVER_CARD_SAMPLE)}</div>`,
+  },
+  {
     id: 'map-results', title: 'Map: election results by party', app: 'map', source: 'packages/map/src/views/election-renderer.mjs', functions: ['renderElectionSummaryFromViewModel'],
     stylesheets: MAP_SHEETS, frameClass: 'election-pane__content', frameStyle: MAP_FRAME.phoneScreen,
     render: () => renderElectionSummaryFromViewModel(RESULTS_SAMPLE),
@@ -323,6 +375,11 @@ export const APP_SPECIMENS = [
     id: 'map-trends', title: 'Map: party shares over time', app: 'map', source: 'packages/map/src/views/election-trend-chart.mjs', functions: ['buildTrendChartModel', 'layoutTrendChart', 'renderTrendChartSvg', 'trendLegendHtml'],
     stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
     render: mapTrendMarkup,
+  },
+  {
+    id: 'map-transfers', title: 'Map: an STV count, stage by stage (transfers)', app: 'map', source: 'packages/map/src/views/stv-transfers-svg.mjs', functions: ['transfersShellHtml', 'renderTransfersBarsSvg', 'renderTransfersFlowSvg', 'layoutTransfersBars', 'layoutTransfersFlow'],
+    stylesheets: MAP_SHEETS, frameClass: 'election-pane__content',
+    render: mapTransfersMarkup,
   },
   {
     id: 'map-timeline', title: 'Map: the timeline\'s ticks and years', app: 'map', source: 'packages/map/src/views/timeline-view.mjs', functions: ['timelineTicksHtml'],

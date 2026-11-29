@@ -3,7 +3,7 @@
 // fixture (page.route), so the spec runs the same with or without a records build or a speech
 // database. Each view has a case (rule R12): the legislatures, a chamber, the speech search and a
 // speech in its debate; plus a phone width.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 const CREDIT = { credit: 'Contains Oireachtas information licensed under the Oireachtas (Open Data) PSI Licence.', licence: 'Oireachtas (Open Data) PSI Licence', licenceUrl: 'https://www.oireachtas.ie/en/open-data/license/' };
 const RESULT = (n, date) => ({

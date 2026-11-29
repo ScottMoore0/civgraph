@@ -97,12 +97,23 @@ test('body groups and list labels', () => {
 });
 
 test('an election\'s short name drops what the Date and Constituency columns say', () => {
-  assert.equal(shortElectionLabel('1983 UK general election in Northern Ireland', '1983-06-09'), 'UK general election');
-  assert.equal(shortElectionLabel('February 1974 UK general election in Northern Ireland', '1974-02-28'), 'UK general election');
-  assert.equal(shortElectionLabel('2009 Irish local elections (administrative counties)', '2009-06-05'), 'Irish local elections (administrative counties)');
-  assert.equal(shortElectionLabel('1982 Northern Ireland Assembly election', '1982-10-20'), 'Northern Ireland Assembly election');
+  // Shorter still since the Party, Votes and % columns joined the table (owner, 28 Nov 2026):
+  // "election" goes, "Northern Ireland" is "NI", a council's kind its initials.
+  assert.equal(shortElectionLabel('1983 UK general election in Northern Ireland', '1983-06-09'), 'UK general');
+  assert.equal(shortElectionLabel('February 1974 UK general election in Northern Ireland', '1974-02-28'), 'UK general');
+  assert.equal(shortElectionLabel('2009 Irish local elections (administrative counties)', '2009-06-05'), 'Irish local (counties)');
+  assert.equal(shortElectionLabel('1982 Northern Ireland Assembly election', '1982-10-20'), 'NI Assembly');
+  assert.equal(shortElectionLabel('2024 Irish general election', '2024-11-29'), 'Irish general');
+  assert.equal(shortElectionLabel('2020 Seanad election', '2020-03-30'), 'Seanad');
+  assert.equal(shortElectionLabel('1918 UK general election in Ireland', '1918-12-14'), 'UK general');
+  assert.equal(shortElectionLabel('2019 European election in the Republic of Ireland', '2019-05-24'), 'European');
+  assert.equal(shortElectionLabel('1967 Armagh Rural District Council election', '1967-05-01'), 'Armagh RDC');
+  assert.equal(shortElectionLabel('1952 Portrush Urban District Council election', '1952-05-01'), 'Portrush UDC');
+  assert.equal(shortElectionLabel('1958 Belfast County Borough Council aldermanic election', '1958-05-01'), 'Belfast CBC (aldermen)');
+  assert.equal(shortElectionLabel('1946 Tyrone County Council election', '1946-06-01'), 'Tyrone CC');
+  assert.equal(shortElectionLabel('2011 Irish by-elections', '2011-10-27'), 'Irish by-elections');
   // A year that is not the row's stays, and a name with no year is left alone.
-  assert.equal(shortElectionLabel('1918 UK general election in Ireland (First Dáil)', '1919-01-21'), '1918 UK general election in Ireland (First Dáil)');
+  assert.equal(shortElectionLabel('1918 UK general election in Ireland (First Dáil)', '1919-01-21'), '1918 UK general (First Dáil)');
   assert.equal(shortElectionLabel('Dublin West by-election 2014', '2014-05-23'), 'Dublin West by-election 2014');
   assert.equal(shortElectionLabel('', '2014-05-23'), '');
 });
@@ -118,7 +129,7 @@ test('two different elections of one day that would read alike keep their full n
   assert.deepEqual(rows.map(label), [
     '1984 European election in Northern Ireland',
     '1984 European election',
-    'Northern Ireland Forum election',
-    'Northern Ireland Forum election'
+    'NI Forum',
+    'NI Forum'
   ]);
 });

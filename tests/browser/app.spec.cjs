@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 const AxeBuilder = require('@axe-core/playwright').default;
 const fs = require('fs');
 const path = require('path');
@@ -2894,13 +2894,14 @@ test('MapLibre controls handle opacity, labels, feature details, and active laye
       color: labelStyle.color,
       decoration: labelStyle.textDecorationLine,
       textShadow: labelStyle.textShadow,
-      fillColor: app.mapController.map.getPaintProperty('civil-parishes-vector-hover', 'fill-color'),
+      // A polygon's hover is a thin orange outline over a casing, from the overlay of its whole
+      // outline, never a fill (map UI review, 28 Nov 2026).
+      hoverFillLayerExists: Boolean(app.mapController.map.getLayer('civil-parishes-vector-hover')),
       baseFillAntialias: app.mapController.map.getPaintProperty('civil-parishes-vector-fill', 'fill-antialias'),
-      hoverFillAntialias: app.mapController.map.getPaintProperty('civil-parishes-vector-hover', 'fill-antialias'),
-      hoverLineLayerExists: Boolean(app.mapController.map.getLayer('civil-parishes-vector-hover-line')),
-      fallbackHoverCount: app.mapController.map.queryRenderedFeatures({
-        layers: ['civil-parishes-vector-fallback-hover-fill'].filter((layerId) => app.mapController.map.getLayer(layerId))
-      }).length,
+      outlineColor: app.mapController.map.getPaintProperty('civil-parishes-vector-fallback-hover-line', 'line-color'),
+      casingExists: Boolean(app.mapController.map.getLayer('civil-parishes-vector-fallback-hover-casing')),
+      outlineGeometry: app.mapController.map.getSource('civil-parishes-vector-fallback-hover-source')?._data?.geojson?.features?.[0]?.geometry?.type
+        || app.mapController.map.getSource('civil-parishes-vector-fallback-hover-source')?._data?.features?.[0]?.geometry?.type,
       featureHover: app.mapController.map.getFeatureState({
         source: 'civil-parishes-vector-source',
         sourceLayer: app.metadataService.getLayer('civil-parishes-vector').sourceLayer,
@@ -2912,11 +2913,11 @@ test('MapLibre controls handle opacity, labels, feature details, and active laye
   expect(hoverState.decoration).toContain('underline');
   expect(hoverState.textShadow).toContain('rgb(255, 255, 255)');
   expect(hoverState.textShadow).not.toContain('255, 122, 26');
-  expect(hoverState.fillColor).toBe('#FDBA74');
+  expect(hoverState.hoverFillLayerExists).toBe(false);
   expect(hoverState.baseFillAntialias).toBe(false);
-  expect(hoverState.hoverFillAntialias).toBe(false);
-  expect(hoverState.hoverLineLayerExists).toBe(false);
-  expect(hoverState.fallbackHoverCount).toBe(0);
+  expect(hoverState.outlineColor).toBe('#FF7A1A');
+  expect(hoverState.casingExists).toBe(true);
+  expect(hoverState.outlineGeometry).toBe('MultiLineString');
   expect(hoverState.featureHover).toBe(true);
 
   await firstLabel.click();
@@ -2932,13 +2933,12 @@ test('MapLibre controls handle opacity, labels, feature details, and active laye
     return {
       labelColor: labelStyle.color,
       labelDecoration: labelStyle.textDecorationLine,
-      fillColor: app.mapController.map.getPaintProperty('civil-parishes-vector-selected-fill', 'fill-color'),
-      fillOpacity: app.mapController.map.getPaintProperty('civil-parishes-vector-selected-fill', 'fill-opacity'),
-      selectedFillAntialias: app.mapController.map.getPaintProperty('civil-parishes-vector-selected-fill', 'fill-antialias'),
-      selectedLineLayerExists: Boolean(app.mapController.map.getLayer('civil-parishes-vector-selected')),
-      fallbackSelectedCount: app.mapController.map.queryRenderedFeatures({
-        layers: ['civil-parishes-vector-fallback-selected-fill'].filter((layerId) => app.mapController.map.getLayer(layerId))
-      }).length,
+      selectedFillLayerExists: Boolean(app.mapController.map.getLayer('civil-parishes-vector-selected-fill')),
+      outlineColor: app.mapController.map.getPaintProperty('civil-parishes-vector-fallback-selected-line', 'line-color'),
+      outlineWidth: app.mapController.map.getPaintProperty('civil-parishes-vector-fallback-selected-line', 'line-width'),
+      hoverWidth: app.mapController.map.getPaintProperty('civil-parishes-vector-fallback-hover-line', 'line-width'),
+      casingColor: app.mapController.map.getPaintProperty('civil-parishes-vector-fallback-selected-casing', 'line-color'),
+      outlineDrawn: app.mapController.map.queryRenderedFeatures({ layers: ['civil-parishes-vector-fallback-selected-line'] }).length,
       featureSelected: app.mapController.map.getFeatureState({
         source: 'civil-parishes-vector-source',
         sourceLayer: app.metadataService.getLayer('civil-parishes-vector').sourceLayer,
@@ -2948,11 +2948,14 @@ test('MapLibre controls handle opacity, labels, feature details, and active laye
   });
   expect(selectedStyle.labelColor).toBe('rgb(255, 122, 26)');
   expect(selectedStyle.labelDecoration).toContain('underline');
-  expect(selectedStyle.fillColor).toBe('#FDBA74');
-  expect(selectedStyle.fillOpacity).toEqual(['case', ['boolean', ['feature-state', 'selected'], false], 0.42, 0]);
-  expect(selectedStyle.selectedFillAntialias).toBe(false);
-  expect(selectedStyle.selectedLineLayerExists).toBe(false);
-  expect(selectedStyle.fallbackSelectedCount).toBe(0);
+  // The selection: an orange outline over a dark casing on the light base map, no fill.
+  expect(selectedStyle.selectedFillLayerExists).toBe(false);
+  expect(selectedStyle.outlineColor).toBe('#FF7A1A');
+  expect(selectedStyle.casingColor).toBe('#1f2937');
+  expect(selectedStyle.outlineDrawn).toBeGreaterThan(0);
+  // The hover's outline is thinner than the selection's at every zoom stop.
+  const widths = (expr) => expr.slice(3).filter((_, i) => i % 2 === 1);
+  widths(selectedStyle.hoverWidth).forEach((w, i) => expect(w).toBeLessThan(widths(selectedStyle.outlineWidth)[i]));
   expect(selectedStyle.featureSelected).toBe(true);
   const featureCardPosition = await page.evaluate(() => {
     const mapPane = document.querySelector('.pane--map').getBoundingClientRect();

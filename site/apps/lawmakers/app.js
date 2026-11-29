@@ -12,7 +12,7 @@ import * as api from './api.js';
 import { APP_NAME, legislature } from './config.js';
 import { ROUTE, RESULTS } from './state-machines.js';
 import { chamberPath, emptySearch, isAppHref, parseRoute, parseSearch, searchAsks, searchPath, searchQuery } from './route.js';
-import { searchTerms, termsFrom } from './lib.js';
+import { highlightTerms, termsFrom } from './lib.js';
 import { escapeHtml } from '../../pkg/core/src/html.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, missingPage, resultHtml, searchPage, speechPage, statusText, termsHtml,
@@ -186,7 +186,7 @@ async function showSpeech(l, id, signal) {
   const s = parseSearch(location.search);
   const answer = await api.speech(l.speeches, id, signal);
   if (signal.aborted) return '';
-  root.innerHTML = String(speechPage(l, answer, searchTerms(s.q), searchPath(l.id, s)));
+  root.innerHTML = String(speechPage(l, answer, highlightTerms(s.q), searchPath(l.id, s)));
   const mine = /** @type {HTMLElement | null} */ (root.querySelector('.lm-speech--this'));
   mine?.scrollIntoView({ block: 'center' });
   mine?.focus({ preventScroll: true });

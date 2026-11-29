@@ -183,6 +183,7 @@ export interface ElectionsView extends Pick<ElectionManager,
   | 'isElectionLoaded'
   | 'lastSeatCircleRenderMs'
   | 'legendModel'
+  | 'partyStripModel'
   | 'load'
   | 'loadBundle'
   | 'loadElection'
@@ -191,6 +192,8 @@ export interface ElectionsView extends Pick<ElectionManager,
   | 'renderPanel'
   | 'restoreURLState'
   | 'setPaneCollapsed'
+  | 'setPaneSize'
+  | 'paneSize'
   | 'showFeatureResults'
   | 'unloadElection'
   | 'updateElectionTimeline'> {
@@ -428,6 +431,7 @@ export interface MapApp {
   updateEditionRoles(): void;
   /** legend.js */
   updateMapLegend(): void;
+  updatePartyStrip(model: import('../views/party-strip-view.mjs').PartyStripModel | null): void;
 }
 
 /**

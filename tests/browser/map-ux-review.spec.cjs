@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./helpers/no-tile-network.cjs');
 
 /**
  * The map-app fixes from the UI/UX review of 2026-10-30 (docs/review/UX-REVIEW-2026-10-30.md),
@@ -175,18 +175,20 @@ test.describe('keyboard and screen readers', () => {
     await page.keyboard.press('Enter');
   });
 
-  test('an open election: resizer values, a labelled seat overlay, a loaded announcement and a legend that names FF and SF', async ({ page }) => {
+  test('an open election: resizer values, a labelled seat overlay, a loaded announcement and a party strip that names FF and SF', async ({ page }) => {
     await boot(page);
     await openElectionFromSearch(page, 'Dáil 2020');
     await expect(page.locator('#announcer')).toHaveText('2020 Irish general election loaded');
     const resizer = page.locator('[data-election-pane-resize]');
     for (const attr of ['aria-valuenow', 'aria-valuemin', 'aria-valuemax']) await expect(resizer).toHaveAttribute(attr, /^\d+$/);
     await expect(page.locator('#test2-election-seat-overlay')).toHaveAttribute('role', 'group');
-    const legend = page.locator('#test2MapLegend');
-    await expect(legend).toBeVisible();
-    await expect(legend).toContainText('Fianna Fáil (FF)');
-    await expect(legend).toContainText('Sinn Féin (SF)');
-    await expect(legend).toContainText('One dot per seat');
+    // The parties are a strip of chips above the timeline (28 Nov 2026), not a box over the map.
+    const strip = page.locator('#electionPartyStrip');
+    await expect(strip).toBeVisible();
+    await expect(strip.locator('[data-party]').filter({ hasText: 'Fianna Fáil' })).toHaveAttribute('title', /^Fianna Fáil: \d+ seats$/);
+    await expect(strip).toContainText('Sinn Féin: ');
+    await expect(strip).toContainText('One dot per seat');
+    await expect(page.locator('#test2MapLegend')).toHaveCount(0);
   });
 });
 

@@ -1,6 +1,6 @@
 r"""Civgraph scope rules for an Alma library catalogue (PRIVATE intake). Pure functions over one parsed record.
 
-Moved 28 Nov 2026 from the QUB labelling (D:\civgraph-intake\qub-app\scripts, owner-approved scope of 27 Nov 2026)
+Moved 28 Nov 2026 from the QUB labelling (the qub-app intake folder on the D: drive, owner-approved scope of 27 Nov 2026)
 and parameterised by institution: only QUB's own shelf classes (JZN/JZP official publications, DA943 pamphlet volumes,
 DA991/DA996) are institution-specific; configure(profile) sets them. With QUB's profile (the default) labels are unchanged.
 
