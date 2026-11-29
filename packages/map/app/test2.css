@@ -2524,14 +2524,16 @@ body.test2-election-pane-resizing * {
    the first column stay in view, a date column (its header too) reads in monospaced figures
    (owner, 28 Nov 2026), a figure on one line,
    and on a phone (main.css, catalogue-detail__entity-table--cards) each row is a card, its party
-   colour a small swatch before the party. */
-.catalogue-detail__entity-table {
+   colour a small swatch before the party. The election pane's tables carry the
+   catalogue-detail__entity-table class too, so these rules name the left pane's wrapper, in
+   :where() to keep their weight: the pane's party cells keep their own padding. */
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
 }
 
-.catalogue-detail__entity-table th {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table th {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -2540,28 +2542,28 @@ body.test2-election-pane-resizing * {
   white-space: nowrap;
 }
 
-.catalogue-detail__entity-table :is(th, td):first-child {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table :is(th, td):first-child {
   position: sticky;
   left: 0;
   z-index: 1;
 }
 
-.catalogue-detail__entity-table th:first-child {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table th:first-child {
   z-index: 3;
 }
 
-.catalogue-detail__entity-table td {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table td {
   vertical-align: middle;
 }
 
 /* The pane's row height, a little less space between columns: a person's seven columns and an
    area's eight fit a 564px pane. */
-.catalogue-detail__entity-table :is(th, td) {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table :is(th, td) {
   padding-left: 6px;
   padding-right: 6px;
 }
 
-.catalogue-detail__entity-table :is(.catalogue-detail__entity-date, .catalogue-detail__entity-num) {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table :is(.catalogue-detail__entity-date, .catalogue-detail__entity-num) {
   white-space: nowrap;
 }
 
@@ -2571,12 +2573,12 @@ body.test2-election-pane-resizing * {
   font-variant-numeric: tabular-nums;
 }
 
-.catalogue-detail__entity-table td.election-party-cell {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table td.election-party-cell {
   padding-left: 10px;
   white-space: nowrap;
 }
 
-.catalogue-detail__entity-table td[data-col="electionDisplayName"] {
+:where(.catalogue-detail__table-wrap) .catalogue-detail__entity-table td[data-col="electionDisplayName"] {
   min-width: 5.5rem;
 }
 

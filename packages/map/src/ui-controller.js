@@ -9098,18 +9098,26 @@ class UIController {
             anchorBtn.classList.add('election-th-btn--open');
 
             // The menu is fixed to the viewport, by the header that opened it, and follows it when
-            // the pane scrolls or the window resizes.
+            // the pane scrolls or the window resizes. The site header stands above it, so the menu
+            // never goes under the header; where it fits on neither side of its header cell, it is
+            // kept in view between the site header and the window's foot (its first rows had
+            // opened under the header on a phone).
             const place = () => {
                 const rect = anchorBtn.getBoundingClientRect();
                 const menuWidth = 248;
                 const margin = 8;
+                const siteHeader = document.querySelector('header.app-header');
+                const topBound = Math.max(margin, (siteHeader ? siteHeader.getBoundingClientRect().bottom : 0) + margin);
                 menu.style.left = `${Math.max(margin, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - margin))}px`;
                 const menuHeight = menu.offsetHeight || 320;
                 const belowTop = rect.bottom + 4;
                 const aboveTop = rect.top - menuHeight - 4;
                 const fitsBelow = belowTop + menuHeight <= window.innerHeight - margin;
-                const fitsAbove = aboveTop >= margin;
-                menu.style.top = `${(fitsBelow || !fitsAbove) ? belowTop : aboveTop}px`;
+                const fitsAbove = aboveTop >= topBound;
+                const top = fitsBelow ? belowTop
+                    : fitsAbove ? aboveTop
+                        : Math.max(topBound, Math.min(belowTop, window.innerHeight - margin - menuHeight));
+                menu.style.top = `${top}px`;
             };
             place();
 
@@ -9133,6 +9141,8 @@ class UIController {
                     });
             };
             renderValues();
+            // Again at the menu's full height, now its values are in.
+            place();
 
             const search = /** @type {HTMLInputElement | null} */ (menu.querySelector('.election-filter-menu__search'));
             search?.addEventListener('input', () => renderValues(search.value || ''));

@@ -28,6 +28,19 @@
   --qs-input: var(--border-input);
   --qs-shadow: var(--table-rule);
 }
+/* The dark theme's roles. The app's pages are always light, but its components are drawn in the
+   dark theme too (the component gallery; an in-app toggle later, as /qub keeps): the two roles
+   whose light tokens have no dark value take dark surfaces, so text keeps WCAG AA there. */
+:root[data-theme="dark"] {
+  --qs-chip: var(--surface-sunken);
+  --qs-band-muted: var(--gray-700);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --qs-chip: var(--surface-sunken);
+    --qs-band-muted: var(--gray-700);
+  }
+}
 
 body[data-app="libraries"] { margin: 0; background: var(--qs-page); }
 .qs-title { font-family: var(--font-display); }
