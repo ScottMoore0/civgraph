@@ -10,6 +10,7 @@
  */
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { registerEntryWithoutAddresses } from '@civgraph/core/register-addresses.mjs';
 import { ENTITIES, searchText } from './browse-columns.mjs';
 import { TableWriter, int, readJson, transaction, txt } from './db.mjs';
 import { localPathForUrl, recordPaths } from './paths.mjs';
@@ -191,8 +192,11 @@ export function ingestBrowse(db, { browseDir, paths = recordPaths() }) {
       }
       const w = new TableWriter(db, 'register_entries');
       items.forEach((item, ord) => {
+        // The full record comes from the register's own files: payers' and donors' postal
+        // addresses are taken out here (owner, 29 Nov 2026), as the Browse build did for the card.
         const detail = details.get(String(item.id));
-        w.add({ ...cardColumns(ENTITIES['register-interests'], item), ord, card: JSON.stringify(item), detail: detail ? JSON.stringify(detail) : null });
+        const card = registerEntryWithoutAddresses(item);
+        w.add({ ...cardColumns(ENTITIES['register-interests'], card), ord, card: JSON.stringify(card), detail: detail ? JSON.stringify(registerEntryWithoutAddresses(detail)) : null });
       });
       out['register_entries'] = w.finish();
       new TableWriter(db, 'register_entries_facets').add({ id: 1, facets: JSON.stringify(facetOptions(ENTITIES['register-interests'], items)) });

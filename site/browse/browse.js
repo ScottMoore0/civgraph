@@ -14,6 +14,8 @@ import { browseColours } from '../pkg/registries/src/browser/colour-palettes.mjs
 import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
 import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 import { portraitView } from '../pkg/core/src/portrait.mjs';
+import { withoutPayerAddresses } from '../pkg/core/src/register-addresses.mjs';
+import { partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
 import { portrait } from '../pkg/ui/src/templates/components/index.js';
 import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
 import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddress, parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
@@ -2941,7 +2943,7 @@ function renderInterestEntry(interest, index) {
         </div>
         <span class="browse-interest-entry__status">${interest['isNone'] ? 'Nil' : 'Declared'}</span>
       </header>
-      ${renderInterestText(interest['interestText'] || interest['interestSummary'] || '')}
+      ${renderInterestText(withoutPayerAddresses(interest['interestText'] || interest['interestSummary'] || '', interest['category']))}
     </article>
   `;
 }
@@ -3662,18 +3664,18 @@ function renderPartyHistoryPanel(item, profile) {
       profile['wikidata']?.qid ? `<a href="https://www.wikidata.org/wiki/${escapeAttr(profile['wikidata'].qid)}" rel="noopener" target="_blank">Wikidata ${escapeHtml(profile['wikidata'].qid)}</a>` : ''
     ].filter(Boolean).join(' · ')]
   ].filter(([, value]) => value);
-  const timeline = normalizeArray(profile['timeline']);
+  // Dated facts only (owner, 29 Nov 2026): the date, the event's label, the election or parties it
+  // links and its references; no event's text, and an event that is only text is left out.
+  const timeline = partyTimelineFacts(normalizeArray(profile['timeline']));
   const timelineHtml = timeline.length ? `
     <h3>Timeline</h3>
     <ol class="browse-party-timeline">
-      ${timeline.map((event) => `
-        <li class="browse-party-timeline__item browse-party-timeline__item--${escapeAttr(event.kind || 'note')}">
+      ${timeline.map(({ event, fact }) => `
+        <li class="browse-party-timeline__item browse-party-timeline__item--${escapeAttr(event.kind || '')}">
           <time datetime="${escapeAttr(event.date || '')}">${escapeHtml(formatDate(event.date))}</time>
           <div>
-            <p>${event.electionKey ? escapeHtml(event.text).replace(/: (.*)\.$/, (_match, title) => `: ${electionRecordLink(event.electionKey, unescapeText(title))}.`) : escapeHtml(event.text)}${citationLinks(event.citations)}</p>
-            ${normalizeArray(event.related).length ? `<p class="browse-party-timeline__related">${event.related.map((/** @type {BrowseItem} */ row) => `${escapeHtml(row['relation'])}: ${partyRecordLink(row['slug'], row['title'])}`).join(' · ')}</p>` : ''}
-            ${event.basis ? `<p class="browse-party-timeline__basis">${escapeHtml(event.basis)}</p>` : ''}
-            ${event.note ? `<p class="browse-party-timeline__basis">${escapeHtml(event.note)}</p>` : ''}
+            <p>${escapeHtml(fact.label)}${fact.election ? `: ${electionRecordLink(fact.election.key, fact.election.title)}` : ''}${citationLinks(event.citations)}</p>
+            ${fact.related.length ? `<p class="browse-party-timeline__related">${fact.related.map((row) => partyRecordLink(row.slug, row.title)).join(' · ')}</p>` : ''}
           </div>
         </li>`).join('')}
     </ol>` : '';
@@ -3690,12 +3692,6 @@ function renderPartyHistoryPanel(item, profile) {
       </div>
     </section>
   `;
-}
-
-// escapeHtml output is matched above to link a contest title; undo it before re-escaping.
-/** @param {string} value */
-function unescapeText(value) {
-  return String(value).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
 /** @param {BrowseItem} profile */
@@ -3952,7 +3948,8 @@ function renderPartyMembersPanel(profile) {
  */
 function renderPartySourcesPanel(profile) {
   const sources = normalizeArray(profile['sources']);
-  const eventCitations = normalizeArray(profile['timeline']).flatMap((event) => normalizeArray(event.citations).map((citation) => ({ ...citation, date: event.date })));
+  // the documents of the events the timeline shows (partyTimelineFacts)
+  const eventCitations = partyTimelineFacts(normalizeArray(profile['timeline'])).flatMap(({ event }) => normalizeArray(event.citations).map((citation) => ({ ...citation, date: event.date })));
   const seen = new Set();
   const documents = eventCitations.filter((citation) => {
     const key = citation.url || citation.title;

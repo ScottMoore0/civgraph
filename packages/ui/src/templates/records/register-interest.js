@@ -5,10 +5,12 @@
  * and sources; its card the summary only, and then the page lists the categories.
  *
  * The member links to their person page; the interests are listed one a category, in the
- * register's own category order, each text divided into the register's fields; the sources are
+ * register's own category order, each text divided into the register's fields, with payers' and
+ * donors' postal addresses taken out (packages/core/src/register-addresses.mjs); the sources are
  * listed once, numbered, at the foot (phase 0.10). Facts only: no sentence is made.
  */
 import { html } from '@civgraph/core/html.js';
+import { withoutPayerAddresses } from '@civgraph/core/register-addresses.mjs';
 import { dateText, numberText } from '@civgraph/core/format.js';
 import { backlinks, createRefs, infobox, link, recordHeader, recordLayout, recordSection, refList, refMarks } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
@@ -100,7 +102,8 @@ export function registerInterestBody(record, { canonical, links } = {}) {
 
   const entries = interests.length
     ? html`${interests.map((interest, i) => {
-      const parsed = interestFields(interest.interestText || '');
+      // Payers' and donors' postal addresses are not shown (owner, 29 Nov 2026).
+      const parsed = interestFields(withoutPayerAddresses(interest.interestText || '', interest.category));
       return html`<article id="interest-${i + 1}"><h3>${repairedText(interest.category || 'Registered interest')} <span class="cg-muted">${interest.isNone ? 'Nil' : 'Declared'}</span>${marks(interest.sourceRefs)}</h3>${parsed.leading ? html`<p>${parsed.leading}</p>` : ''}${parsed.fields.length ? html`<dl class="cg-facts">${parsed.fields.map(([label, value]) => html`<dt>${label}</dt><dd>${value}</dd>`)}</dl>` : ''}</article>`;
     })}`
     : (record.categories?.length ? html`<ul>${record.categories.map((c) => html`<li>${repairedText(c)}</li>`)}</ul>` : '');

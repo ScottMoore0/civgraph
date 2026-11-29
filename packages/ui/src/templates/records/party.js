@@ -15,7 +15,7 @@ import {
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
-import { leadingYear, partyEventFacts } from './page-facts.js';
+import { leadingYear, partyTimelineFacts } from './page-facts.js';
 
 /**
  * The party_cards.detail fields this page reads (details/parties/<slug>.json `item`; every one
@@ -180,7 +180,9 @@ export function partyBody(record, { canonical, links } = {}) {
     ],
   });
 
-  const timeline = (profile?.timeline || []).filter((e) => e.text || e.kind);
+  // Dated facts only (owner, 29 Nov 2026): the date, the event's label, what it links to and its
+  // references; no event's text, and an event that is only text is left out (partyTimelineFacts).
+  const timeline = partyTimelineFacts(profile?.timeline);
   const history = recordSection({
     id: 'history',
     title: 'History',
@@ -188,21 +190,16 @@ export function partyBody(record, { canonical, links } = {}) {
     body: dataTable({
       label: 'History',
       cards: true,
-      // Facts, not the build's sentences: the event's label, what it links to, and a cited note's own text.
-      columns: [{ label: 'Date', rowHeader: true }, { label: 'Event' }, { label: 'Election or party' }, { label: 'Note' }, { label: 'Source' }],
-      rows: timeline.map((e) => {
-        const fact = partyEventFacts(e);
-        return [
-          e.date ? dateText(e.date) : '',
-          fact.label,
-          join([
-            ...(fact.election ? [link(recordPagePath('elections', slugify(fact.election.key)), fact.election.title)] : []),
-            ...fact.related.map((r) => (r.slug ? link(recordPagePath('parties', r.slug), r.title) : r.title)),
-          ], ' · '),
-          fact.detail,
-          refMarks(citeAll(refs, e.citations)),
-        ];
-      }),
+      columns: [{ label: 'Date', rowHeader: true }, { label: 'Event' }, { label: 'Election or party' }, { label: 'Source' }],
+      rows: timeline.map(({ event: e, fact }) => [
+        e.date ? dateText(e.date) : '',
+        fact.label,
+        join([
+          ...(fact.election ? [link(recordPagePath('elections', slugify(fact.election.key)), fact.election.title)] : []),
+          ...fact.related.map((r) => (r.slug ? link(recordPagePath('parties', r.slug), r.title) : r.title)),
+        ], ' · '),
+        refMarks(citeAll(refs, e.citations)),
+      ]),
     }),
   });
 

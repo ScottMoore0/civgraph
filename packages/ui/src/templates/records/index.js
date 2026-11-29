@@ -17,9 +17,9 @@
  *       additionally honour ?ssr=1 on a type that is off, as a noindex, uncached preview.
  */
 import { RUNTIME_VARS, SITE, runtimeVar } from '@civgraph/config';
-import { toHtmlString } from '@civgraph/core/html.js';
+import { raw, toHtmlString } from '@civgraph/core/html.js';
 import { page, sectionNav } from '../shell.js';
-import { breadcrumbJsonLd } from '../components/index.js';
+import { FOLD_ON_PHONES, breadcrumbJsonLd } from '../components/index.js';
 import { bodyBody } from './body.js';
 import { constituencyBody } from './constituency.js';
 import { electionBody } from './election.js';
@@ -128,7 +128,7 @@ export function ssrMode(env, type, url) {
 
 /**
  * The whole page as a string: the breadcrumbs, the body's previous/next links when it gives them,
- * and the body; its JSON-LD is the body's own followed by the breadcrumbs' BreadcrumbList.
+ * the body and the script that folds its long sections on a phone; its JSON-LD is the body's own followed by the breadcrumbs' BreadcrumbList.
  * @param {object} p
  * @param {string} p.type        a server-rendered page type (SSR_RECORD_TYPES)
  * @param {object} p.record      the record JSON of that type
@@ -157,6 +157,7 @@ export function renderRecordPage({ type, record, meta, pageTitle, canonical, pre
     section: 'browse',
     robots: preview ? 'noindex' : undefined,
     jsonLd: [jsonLd, breadcrumbJsonLd(items, SITE.origin)],
-    body: [sectionNav({ items }), prevNext || '', body],
+    // On a phone the long sections start folded (FOLD_ON_PHONES, after the content it folds).
+    body: [sectionNav({ items }), prevNext || '', body, raw(FOLD_ON_PHONES)],
   }));
 }

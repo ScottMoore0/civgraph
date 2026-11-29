@@ -8,7 +8,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { TABLE, createTableSql } from '@civgraph/schema';
-import { ingestBrowseEntities, isAccountHandle } from '@civgraph/loader/ingest-browse-entities.mjs';
+import { ingestBrowseEntities } from '@civgraph/loader/ingest-browse-entities.mjs';
 import { ingestBrowseLists } from '@civgraph/loader/ingest-browse-lists.mjs';
 
 const TABLES = ['r_elections', 'contests', 'candidacies', 'contest_features', 'person_cards', 'map_cards', 'sources', 'register_entries', 'office_cards', 'layers',
@@ -86,7 +86,7 @@ function fixture(options = {}) {
   const source = (/** @type {string} */ slug, /** @type {Record<string, unknown>} */ card) => insert('sources', { slug, card: JSON.stringify(card) });
   source('s-cso-1', { title: 'Census tables', date: '2020', category: 'Census', provider: ['CSO'] });
   source('s-cso-2', { title: 'More census tables', date: '2021-03-01', category: 'Census', provider: ['Central Statistics Office'] });
-  source('s-handle', { title: 'A layer', date: '1500', category: 'Peatland', provider: ['Megan.Ryan_DAERANI', 'Some Local Society'] });
+  source('s-handle', { title: 'A layer', date: '1500', category: 'Peatland', provider: ['Megan.Ryan_DAERANI', 'SpatialNIAdmin', 'Local source staging', 'Some Local Society'] });
   source('s-election', { id: 'election-source:test-parliament__1990-01-01', type: 'election-source', title: '1990 general election', date: '1990-01-01', provider: ['Test Parliament'] });
   for (let i = 0; i < 305; i += 1) source(`s-society-${i}`, { title: `Minutes ${i}`, date: String(1700 + i), category: 'Minutes', provider: ['Some Local Society'] });
   insert('register_entries', { slug: 'reg-1', card: JSON.stringify({ title: 'Alice Able - 2001-02-03', date: '2001-02-03', personSlug: 'alice-able-p1' }) });
@@ -201,9 +201,10 @@ test('publishers: resolved through the registries, an alias kept, handles and el
   assert.deepEqual(cso.sources.map((/** @type {{ slug: string }} */ s) => s.slug), ['s-cso-2', 's-cso-1']);
   assert.deepEqual(cso.categories, [{ name: 'Census', count: 2 }]);
   assert.deepEqual(detailOf(db, 'publishers', 'osni').maps, [{ slug: 'map-a-slug', title: 'Constituencies 1990' }, { slug: 'map-b', title: 'Constituencies 1995' }]);
-  assert.equal(isAccountHandle('Megan.Ryan_DAERANI'), true);
-  assert.equal(isAccountHandle('ScottMoore0'), true);
-  assert.equal(isAccountHandle('Some Local Society'), false);
+  // System accounts (a login, an administrator account, a staging placeholder) are no publishers.
+  for (const name of ['Megan.Ryan_DAERANI', 'ScottMoore0', 'SpatialNIAdmin', 'Local source staging']) {
+    assert.ok(!slugs.some((slug) => detailOf(db, 'publishers', slug).aliases.includes(name)), name);
+  }
 });
 
 test("a page's long list is cut with its full count; its links are all kept, the most recent first", () => {

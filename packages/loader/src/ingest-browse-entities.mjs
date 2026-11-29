@@ -20,8 +20,8 @@
  *   publishers      the publishers of sources and maps: a provider string resolved through the
  *                   providers registry and the attribution registry (data/database/providers.json)
  *                   becomes that entry; an unresolved one is its own publisher, never merged by
- *                   guesswork. A personal account handle and an election source's body are not
- *                   publishers.
+ *                   guesswork. A system account (isSystemAccount) and an election source's body
+ *                   are not publishers.
  *   places          the features of one map of each of the catalogue's place series (the series
  *                   of PLACE_SUBJECTS), from its layer's feature index: the primary map (the
  *                   first member), else the first other member, then local map, with an index.
@@ -33,6 +33,7 @@
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { foldSearchText, slugify } from '@civgraph/core/format.js';
+import { isSystemAccount, runTogetherKey } from '@civgraph/core/publisher-accounts.mjs';
 import { electionBody, electionScope } from '@civgraph/registries/election-bodies.mjs';
 import { councilForBodySlug } from '@civgraph/registries/councils.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
@@ -126,13 +127,6 @@ const commonest = (values) => {
  * @param {ElectionRow} e
  */
 const isReferendum = (e) => !e.kind && /referendum/i.test(`${e.key} ${e.body || ''}`);
-
-/**
- * A personal account handle given as a provider (an uploader's login, not a publisher): one word
- * with a dot, an underscore or a digit, e.g. "Megan.Ryan_DAERANI".
- * @param {string} s
- */
-export const isAccountHandle = (s) => !/\s/.test(s) && /[._\d]/.test(s);
 
 /**
  * Cuts the named arrays of a detail, in turn, until its JSON is under MAX_DETAIL_BYTES; each
@@ -462,10 +456,16 @@ export function ingestBrowseEntities(db, { root = REPO_ROOT, catalogue, featureI
    */
   /** @type {Map<string, PublisherAcc>} */
   const publishers = new Map();
+  // A system account (a portal login, an administrator account, words run together, a staging
+  // placeholder: packages/core/src/publisher-accounts.mjs) is no publisher, unless run together
+  // it spells a registered one ("OpenDataNI").
+  /** @type {Map<string, Publisher>} */
+  const byRunTogether = new Map();
+  for (const [name, entry] of resolved) if (!byRunTogether.has(runTogetherKey(name))) byRunTogether.set(runTogetherKey(name), entry);
   /** @param {string} name */
   const publisherOf = (name) => {
-    const known = resolved.get(name);
-    if (!known && isAccountHandle(name)) return null;
+    const known = resolved.get(name) || (isSystemAccount(name) ? byRunTogether.get(runTogetherKey(name)) : undefined);
+    if (!known && isSystemAccount(name)) return null;
     const base = known || { slug: slugify(name), title: name, short: null, jurisdiction: null, registryId: null, attributionId: null };
     let acc = publishers.get(base.slug);
     if (!acc) { acc = { ...base, aliases: new Set(), sources: [], maps: [], categories: new Map() }; publishers.set(base.slug, acc); }

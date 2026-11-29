@@ -429,6 +429,19 @@ test('register entry: member linked, interests in the register’s order with th
   assert.ok(card.includes('Categories declared') && card.includes('<li>Gifts</li>'));
 });
 
+test('register entry: a payer’s postal address is never shown; the rest of the entry is', () => {
+  const body = render(registerInterestBody({
+    title: 'X - House of Commons - 2026-06-15',
+    interests: [{
+      category: 'Employment and earnings - Ongoing paid employment',
+      interestText: 'Summary: Agreement - £2,500.00 Regularity Of Payment: Yearly Payer Name: A and B Payer Public Address: 5 Some Park, Clabby, BT75 0LT Published Date: 18 March 2024',
+    }],
+  }));
+  assert.ok(body.includes('<dt>Payer Name</dt><dd>A and B</dd>'));
+  assert.ok(body.includes('<dt>Published Date</dt><dd>18 March 2024</dd>'));
+  assert.ok(!body.includes('Payer Public Address') && !body.includes('Some Park') && !body.includes('BT75'));
+});
+
 // ------------------------------------------------------------------------------------ office, map
 
 test('office: infobox, holders oldest first linked to persons and cited, other names', () => {
@@ -691,7 +704,8 @@ const PROFILE = {
   wikidata: { qid: 'Q76382', retrieved: '2026-11-01' },
   timeline: [
     { date: '1905-11-28', kind: 'founded', text: 'Founded.', citations: [{ title: 'Civgraph party registry' }] },
-    { date: '1970-01-11', kind: 'split', text: 'Sinn Féin split at its Ard Fheis of January 1970.', citations: [{ title: 'Irish Press, 12 January 1970', url: 'https://example.org/ip-1970' }] },
+    { date: '1970-01-11', kind: 'split', text: 'Sinn Féin split at its Ard Fheis of January 1970.', related: [{ slug: 'workers-party', title: 'Workers Party', relation: 'split into' }], citations: [{ title: 'Irish Press, 12 January 1970', url: 'https://example.org/ip-1970' }] },
+    { date: '1950', kind: 'note', text: 'In 1950 a candidate stood for Sinn Féin as a Republican.', citations: [{ title: 'A note’s source, p. 1' }] },
     { date: '1908-02-21', kind: 'first-contest', text: '1908 North Leitrim by-election', electionKey: 'house-of-commons-of-the-united-kingdom__1908-02-21' },
   ],
   relations: [{ relation: 'successor', slug: 'workers-party', title: 'Workers Party', label: 'split into' }],
@@ -715,7 +729,14 @@ test('party profile: founded, ideology, history, leaders merged, lineage, bodies
   assert.match(body, /<dt>Ideology<\/dt><dd>Irish republicanism<sup/);
   assert.ok(body.includes('<dt>Wikidata</dt><dd><a href="https://www.wikidata.org/wiki/Q76382"'));
   assert.deepEqual(sectionIds(body), ['history', 'leaders', 'lineage', 'bodies', 'results-by-election', 'members']);
-  assert.ok(body.includes('Sinn Féin split at its Ard Fheis of January 1970.'));
+  // Dated facts only (owner, 29 Nov 2026): the split is its date, label, party and reference; no
+  // event's text, and a note (only text) is left out with its reference.
+  const history = body.slice(body.indexOf('id="history"'), body.indexOf('id="leaders"'));
+  assert.ok(!body.includes('Ard Fheis') && !body.includes('In 1950'), 'no research note text');
+  assert.ok(!history.includes('>Note<'), 'no Note column or label');
+  assert.ok(history.includes('<td data-label="Event">Split</td><td data-label="Election or party"><a href="/browse/parties/workers-party">Workers Party</a></td><td data-label="Source"><sup class="cg-ref">'));
+  assert.ok(!body.includes('A note’s source'), 'a left-out note is not cited');
+  assert.equal((history.match(/<tr>/g) || []).length - 1, 3, 'founded, first contest, split');
   assert.ok(body.includes('<a href="/browse/elections/house-of-commons-of-the-united-kingdom-1908-02-21">1908 North Leitrim by-election</a>'));
   // The timeline is facts: the event's label, never the build's sentence.
   assert.ok(body.includes('<td data-label="Event">First contest on record</td>'));

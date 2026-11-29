@@ -474,47 +474,5 @@ export function cardReferences(references, cited = []) {
   return out;
 }
 
-/**
- * The label of each kind of party event (keyed for translation in data/i18n/strings/browse.txt).
- * A party's timeline is shown as facts: a date, one of these labels, and what it links to. The
- * build's stock sentences ("Founded.", "First contest in Civgraph's records: ...") are never shown.
- * @type {Readonly<Record<string, string>>}
- */
-export const PARTY_EVENT_LABELS = Object.freeze({
-  founded: 'Founded',
-  'first-contest': 'First contest on record',
-  'last-contest': 'Latest contest on record',
-  split: 'Split',
-  'split-from': 'Formed by a split',
-  renamed: 'Renamed',
-  'merged-into': 'Merged into another party',
-  're-formed': 'Re-formed',
-  'began-organising-in-ni': 'Began organising in Northern Ireland',
-  dissolved: 'Dissolved',
-  note: 'Note',
-});
-
-/** The sentences the build writes for an event, which a page never shows as text. */
-const STOCK_EVENT_TEXT = /^(?:Founded|Dissolved|Re-formed|Formed by a split|Merged into another party|Began organising in Northern Ireland)\.\s*/;
-const RECORDS_EVENT_TEXT = /^(?:First|Latest) contest in Civgraph['’]s records: (.+?)\.?$/;
-
-/**
- * One party timeline event as facts.
- * @param {{ kind?: string, text?: string, electionKey?: string, related?: { slug?: string, title?: string, relation?: string }[] }} event
- * @returns {{ label: string, election: { key: string, title: string } | null, related: { slug?: string, title: string }[], detail: string }}
- *   detail is the event's own text when it is more than the build's stock sentence (a cited note
- *   or account from the lineage research), else ''
- */
-export function partyEventFacts(event) {
-  const text = String(event?.text || '').trim();
-  const records = RECORDS_EVENT_TEXT.exec(text);
-  // An election's event names the election: the title in the build's sentence, or the text itself.
-  const election = event?.electionKey ? { key: String(event.electionKey), title: records?.[1] || text || String(event.electionKey) } : null;
-  const detail = election ? '' : text.replace(STOCK_EVENT_TEXT, '').trim();
-  return {
-    label: PARTY_EVENT_LABELS[String(event?.kind || '')] || PARTY_EVENT_LABELS['note'] || 'Note',
-    election,
-    related: (event?.related || []).filter((r) => r && r.title).map((r) => ({ ...(r.slug ? { slug: r.slug } : {}), title: String(r.title) })),
-    detail,
-  };
-}
+// A party's timeline as dated facts: the one module for both pages (packages/core/src/party-events.mjs).
+export { PARTY_EVENT_LABELS, partyEventFacts, partyTimelineFacts } from '@civgraph/core/party-events.mjs';
