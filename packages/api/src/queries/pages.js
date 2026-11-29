@@ -24,8 +24,14 @@ export const ELECTION_PAGES = Object.freeze({
   election: `SELECT key, slug, display_title AS title, body, date, kind, voting_system AS votingSystem, meta FROM ${T.elections} WHERE key = ?1`,
   /** [key, seq] -> the contest page's contest row */
   contest: 'SELECT seq, name, slug, seats_total AS seatsTotal, electorate, quota, turnout_pct AS turnoutPct, source_file AS sourceFile, meta FROM contests WHERE election_key = ?1 AND seq = ?2',
-  /** [key, seq] -> the contest page's candidates */
-  candidates: `SELECT ord, name, person_id AS personId, ${PERSON_SLUG_COL}, party_label AS party, party_as_printed AS partyAsPrinted, name_as_printed AS nameAsPrinted, colour, first_prefs AS firstPrefs, final_votes AS finalVotes, elected, status FROM candidacies WHERE election_key = ?1 AND contest_seq = ?2 ORDER BY first_prefs DESC, ord`,
+  /**
+   * [key, seq] -> the contest page's candidates, with the stages each was elected or excluded at
+   * and the order of election the build recorded (its meta), which the page's STV outcomes read
+   * (core contest-outcomes.mjs)
+   */
+  candidates: `SELECT ord, name, person_id AS personId, ${PERSON_SLUG_COL}, party_label AS party, party_as_printed AS partyAsPrinted, name_as_printed AS nameAsPrinted, colour, first_prefs AS firstPrefs, final_votes AS finalVotes, elected, status, `
+    + "elected_at AS electedAt, excluded, excluded_at AS excludedAt, json_extract(meta, '$.electedOrder') AS electedOrder, json_extract(meta, '$.electedOrderBasis') AS electedOrderBasis "
+    + 'FROM candidacies WHERE election_key = ?1 AND contest_seq = ?2 ORDER BY first_prefs DESC, ord',
   /** [sourceFile] -> { title, publisher, url, host, kind }: a contest's own citations (elections.js OWN_CITATION) */
   citations: "SELECT title, publisher, url, host, kind FROM citations ci WHERE subject_type = 'contest' AND subject_key = ?1 AND " + OWN_CITATION + ' ORDER BY ord',
   /** [key] -> the election page's contest list */

@@ -306,6 +306,56 @@ test('contest: no share where a voter has several votes; a contest returned unop
   assert.ok(!unopposed.includes('<dt>Turnout</dt>'));
 });
 
+/** An STV contest of two seats with real count figures: elected at stages 1 and 3, one excluded, one continuing. */
+const STAGED_PAGE = {
+  ...CONTEST_PAGE,
+  election: { ...ELECTION, votingSystem: 'stv-gregory', meta: { bodySlug: 'northern-ireland-assembly' } },
+  contest: { ...CONTEST_PAGE.contest, quota: 300 },
+  candidates: [
+    { ...CONTEST_PAGE.candidates[0], ord: 0, firstPrefs: 400, elected: 1, electedAt: 1, excluded: 0, excludedAt: null },
+    { ...CONTEST_PAGE.candidates[1], ord: 1, firstPrefs: 250, elected: 1, electedAt: 3, excluded: 0, excludedAt: null },
+    { ...CONTEST_PAGE.candidates[2], ord: 3, firstPrefs: 200, elected: 0, electedAt: null, excluded: 0, excludedAt: null, status: '' },
+    { ...CONTEST_PAGE.candidates[2], ord: 2, name: 'Mary Kelly', firstPrefs: 150, elected: 0, electedAt: null, excluded: 1, excludedAt: 2 },
+  ],
+  counts: [
+    { ord: 0, countNumber: 1, totalVotes: 400 }, { ord: 1, countNumber: 1, totalVotes: 250 }, { ord: 3, countNumber: 1, totalVotes: 200 }, { ord: 2, countNumber: 1, totalVotes: 150 },
+    { ord: 0, countNumber: 2, totalVotes: 300, transfers: -100 }, { ord: 1, countNumber: 2, totalVotes: 280, transfers: 30 }, { ord: 3, countNumber: 2, totalVotes: 220, transfers: 20 }, { ord: 2, countNumber: 2, totalVotes: 150, transfers: 0 },
+    { ord: 0, countNumber: 3, totalVotes: 300 }, { ord: 1, countNumber: 3, totalVotes: 330, transfers: 50 }, { ord: 3, countNumber: 3, totalVotes: 290, transfers: 70 }, { ord: 2, countNumber: 3, totalVotes: 0, transfers: -150 },
+  ],
+};
+
+test('contest: an STV outcome gives its stage in the body’s word and the order of election (core contest-outcomes)', () => {
+  const body = render(electionBody(STAGED_PAGE));
+  const result = (/** @type {string} */ name) => {
+    const row = body.slice(body.indexOf(name));
+    return (row.slice(0, row.indexOf('</tr>')).match(/data-label="Result">(.*?)<\/td>/) || [])[1];
+  };
+  assert.equal(result('W T Cosgrave'), '<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> Elected Stage 1 · 1st elected');
+  assert.equal(result('Seán French'), '<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> Elected Stage 3 · 2nd elected');
+  assert.equal(result('Mary Kelly'), 'Excluded Stage 2/3');
+  assert.equal(result('John Horgan'), 'Not elected');
+  assert.ok(body.includes('data-order-note>The order of election is derived from the count'), 'the derived order is noted');
+  assert.ok(body.includes('data-label="Stage 2">280</td>'), 'the rounds are stages for a Northern Ireland body');
+  // An Irish body counts: the same contest says Count.
+  const irish = render(electionBody({ ...STAGED_PAGE, election: { ...STAGED_PAGE.election, meta: { bodySlug: 'dail-eireann' } } }));
+  assert.ok(irish.includes('Excluded Count 2/3') && irish.includes('data-label="Count 2">280</td>'));
+  // The order as the source prints it: no note.
+  const printed = render(electionBody({ ...STAGED_PAGE, candidates: STAGED_PAGE.candidates.map((c) => ({ ...c, electedOrder: c.elected ? 2 - c.ord : null, electedOrderBasis: c.elected ? 'source' : null })) }));
+  assert.ok(printed.includes('Elected Stage 3 · 1st elected') && !printed.includes('data-order-note'));
+});
+
+test('contest: a Seanad panel shows votes, with its printed values behind a switch that needs no script', () => {
+  const seanad = { ...STAGED_PAGE, election: { ...STAGED_PAGE.election, meta: { bodySlug: 'seanad-eireann' } }, contest: { ...STAGED_PAGE.contest, quota: 300500 } };
+  seanad.candidates = seanad.candidates.map((c) => ({ ...c, firstPrefs: Number(c.firstPrefs) * 1000 }));
+  const body = render(electionBody(seanad));
+  assert.ok(body.includes('<label class="cg-toggle"><input type="checkbox" data-paper-values> Show values (1,000 per vote)</label>'));
+  assert.ok(body.includes('<span class="cg-as-votes">400</span><span class="cg-as-values">400,000</span>'));
+  assert.ok(body.includes('<dt>Quota</dt><dd>300.5 (300,500 as printed)</dd>'));
+  // One vote a paper (the Dáil): figures as they are, no switch.
+  const dail = render(electionBody({ ...STAGED_PAGE, election: { ...STAGED_PAGE.election, meta: { bodySlug: 'dail-eireann' } } }));
+  assert.ok(!dail.includes('data-paper-values') && !dail.includes('cg-as-votes'));
+});
+
 // ------------------------------------------------------------------------------------ party, source, register
 
 test('party: header with its names, infobox with the colour, elections and spellings', () => {

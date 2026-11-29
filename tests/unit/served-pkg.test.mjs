@@ -30,6 +30,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const SERVED = [
   'pkg/config/src/config.js',
   'pkg/core/src/apportionment.mjs',
+  'pkg/core/src/contest-outcomes.mjs',
   'pkg/core/src/date-format.mjs',
   'pkg/core/src/election-domain.mjs',
   'pkg/core/src/format.js',

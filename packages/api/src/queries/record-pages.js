@@ -26,8 +26,8 @@ export const RECORD_PAGE_QUERIES = Object.freeze({
   electionContests: 'SELECT seq, name, slug, seats_total AS seatsTotal, electorate, turnout_pct AS turnoutPct, winner_party AS winnerParty, winner_name AS winnerName FROM contests WHERE election_key = ?1 ORDER BY seq',
   /** [key] -> { seq, name, personId, personSlug, party, colour }: everyone the election returned, by contest */
   electionElected: `SELECT contest_seq AS seq, name, person_id AS personId, ${PERSON_SLUG_COL}, party_label AS party, colour FROM candidacies WHERE election_key = ?1 AND elected = 1 ORDER BY contest_seq, ord`,
-  /** [key, seq] -> { ord, countNumber, totalVotes }: a contest's count-by-count totals, by candidacy */
-  contestCounts: `SELECT candidacy_ord AS ord, count_number AS countNumber, total_votes AS totalVotes FROM ${T.counts} WHERE election_key = ?1 AND contest_seq = ?2 ORDER BY count_number, candidacy_ord`,
+  /** [key, seq] -> { ord, countNumber, totalVotes, transfers }: a contest's count-by-count totals, by candidacy */
+  contestCounts: `SELECT candidacy_ord AS ord, count_number AS countNumber, total_votes AS totalVotes, transfers FROM ${T.counts} WHERE election_key = ?1 AND contest_seq = ?2 ORDER BY count_number, candidacy_ord`,
   /** [slug] -> { detail }: a register entry's whole record (its interests and sources) */
   registerDetail: 'SELECT detail FROM register_entries WHERE slug = ?1 LIMIT 1',
   /** [slug] -> { profile }: a party's profile (its history, leaders, lineage, seats and votes by body, sources) */

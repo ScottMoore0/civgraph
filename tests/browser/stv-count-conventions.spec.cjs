@@ -42,13 +42,18 @@ test.describe('STV count conventions', () => {
   });
 
   test('Browse contest record: the outcome gives the stage in the body\'s word', async ({ page }) => {
+    // The server-rendered contest page (Browse phase 2), its Candidates table.
     await page.goto('/browse/elections/northern-ireland-assembly-2022-05-05-belfast-east');
-    const table = page.locator('.browse-contest table.browse-table');
+    const table = page.locator('#candidates table');
     await table.waitFor({ timeout: 30000 });
     const outcome = (name) => table.locator('tbody tr', { hasText: name }).locator('td').last();
     await expect(outcome('Eoin MacNeill')).toHaveText('Excluded Stage 2/11');
-    await expect(outcome('Joanne Bunting')).toHaveText(/^Elected Stage 1\b/);
+    // After the elected mark (hidden from a screen reader): the stage and the order of election.
+    await expect(outcome('Joanne Bunting')).toHaveText(/^\W*Elected Stage 1 · 2nd elected$/);
     await expect(outcome('Brian Smyth')).toHaveText('Not elected');
+    await expect(page.locator('#candidates [data-order-note]')).toContainText('derived from the count');
+    // The count table's rounds in the body's word.
+    await expect(page.locator('#counts thead th').nth(1)).toHaveText('Stage 1');
   });
 
   test('map By Count: headers say whose votes a count passes on; statuses give the count', async ({ page }) => {
@@ -108,15 +113,18 @@ test.describe('STV count figures', () => {
   });
 
   test('Browse, a Seanad panel: votes by default, the printed values on the switch', async ({ page }) => {
+    // The server-rendered contest page: the switch is a checkbox the stylesheet reads, no script.
     await page.goto('/browse/elections/seanad-eireann-2020-03-30-administrative-panel');
-    const table = page.locator('.browse-contest table.browse-table');
+    const table = page.locator('#candidates table');
     await table.waitFor({ timeout: 30000 });
     const daly = table.locator('tbody tr', { hasText: 'Mark Daly' });
-    await expect(daly.locator('.browse-as-votes')).toHaveText('167');
-    await expect(daly.locator('.browse-as-values')).toBeHidden();
-    await page.locator('[data-paper-values]').check();
-    await expect(daly.locator('.browse-as-values')).toHaveText('167,000');
-    await expect(daly.locator('.browse-as-votes')).toBeHidden();
+    await expect(daly.locator('.cg-as-votes')).toHaveText('167');
+    await expect(daly.locator('.cg-as-values')).toBeHidden();
+    await expect(daly.locator('td').last()).toHaveText(/Elected Count 1 · 1st elected$/);
+    await expect(page.locator('.cg-infobox')).toContainText('141.75 (141,751 as printed)');
+    await page.getByLabel('Show values (1,000 per vote)').check();
+    await expect(daly.locator('.cg-as-values')).toHaveText('167,000');
+    await expect(daly.locator('.cg-as-votes')).toBeHidden();
   });
 
   test('map By Count: the non-transferable note on focus and the order of election', async ({ page }) => {

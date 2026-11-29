@@ -117,10 +117,13 @@ test.describe('Civgraph Elections: el-fixes', () => {
         await page.goto(url);
         await expect(page.locator('h1')).toBeVisible();
         await page.waitForTimeout(1500);
-        const boxes = await page.evaluate(() => [...document.querySelectorAll('#el-view .cg-table-wrap, #el-view figure.cg-chart, #el-view .el-pivot-wrap')]
+        // The page's boxes, once it has drawn one that scrolls (a busy machine took longer than
+        // the wait above to draw the referendum's charts, and found none).
+        const scrolling = () => page.evaluate(() => [...document.querySelectorAll('#el-view .cg-table-wrap, #el-view figure.cg-chart, #el-view .el-pivot-wrap')]
           .filter((b) => b.getClientRects().length && (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1))
           .map((b) => ({ tab: b.getAttribute('tabindex'), role: b.getAttribute('role'), name: b.getAttribute('aria-label') || b.getAttribute('aria-labelledby') || '' })));
-        expect(boxes.length, url).toBeGreaterThan(0);
+        await expect.poll(async () => (await scrolling()).length, { message: url, timeout: 15000 }).toBeGreaterThan(0);
+        const boxes = await scrolling();
         for (const b of boxes) expect(b, url).toMatchObject({ tab: '0', role: 'region', name: expect.stringMatching(/\S/) });
         const smallest = await page.evaluate(() => Math.min(99, ...[...document.querySelectorAll('#el-view svg.el-flow text, #el-view svg.el-hbars text')].filter((t) => t.getClientRects().length).map((t) => {
           const svg = /** @type {SVGSVGElement} */ (t.ownerSVGElement);

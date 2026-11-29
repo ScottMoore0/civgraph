@@ -157,3 +157,22 @@
     position: static;
   }
 }
+
+/* A count's figures where a ballot paper is worth more than one (the Seanad panels, 1,000 a
+   paper): the votes, and the values as printed, which the page's switch (a checkbox marked
+   data-paper-values) shows instead. CSS alone, so without :has the votes stand. */
+.cg-as-values {
+  display: none;
+}
+
+:root:has([data-paper-values]:checked) .cg-as-values {
+  display: inline;
+}
+
+:root:has([data-paper-values]:checked) .cg-as-votes {
+  display: none;
+}
+
+.cg-values-switch {
+  margin: 0 0 var(--space-2);
+}
