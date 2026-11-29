@@ -157,3 +157,17 @@ test('fix 4: the pivot\'s Party filter lists parties by id under their names; an
   assert.match(queryFromState(s), /f\.pf=dup&f\.pf=uup/);
   assert.equal(whereSql(stateFromQuery(new URLSearchParams('f.party=DUP'))), "WHERE party IN ('DUP')");
 });
+
+// ------------------------------------------------------------------ 5. the 1986 by-elections
+
+test('fix 5: the fifteen contests of 23 January 1986 are by-elections, not a general election', async () => {
+  const { canonicalElectionTitle, isElectionByElectionScope } = await import('../../scripts/lib/election-names.mjs');
+  const seats = ['East Antrim', 'East Belfast', 'East Londonderry', 'Fermanagh and South Tyrone', 'Lagan Valley', 'Mid Ulster', 'Newry and Armagh',
+    'North Antrim', 'North Belfast', 'North Down', 'South Antrim', 'South Belfast', 'South Down', 'Strangford', 'Upper Bann'];
+  const scope = { body: 'House of Commons of the United Kingdom', bodySlug: 'house-of-commons-of-the-united-kingdom', date: '1986-01-23', constituencies: seats };
+  assert.ok(isElectionByElectionScope(scope));
+  assert.equal(canonicalElectionTitle(scope), '1986 Northern Ireland by-elections');
+  const general = { ...scope, date: '1987-06-11', constituencies: [...seats, 'Foyle', 'West Belfast'] };
+  assert.ok(!isElectionByElectionScope(general));
+  assert.equal(canonicalElectionTitle(general), '1987 UK general election in Northern Ireland');
+});
