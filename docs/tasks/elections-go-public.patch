@@ -73,7 +73,7 @@ index 24704d4b80..54ec98a181 100644
    "data/nisra-files/",
    "data/nisra-portal/",
 diff --git a/packages/api/src/handlers/elections/app-head.js b/packages/api/src/handlers/elections/app-head.js
-index 2589540797..c4214c9940 100644
+index c38457402b..8af1b9fc66 100644
 --- a/packages/api/src/handlers/elections/app-head.js
 +++ b/packages/api/src/handlers/elections/app-head.js
 @@ -17,8 +17,8 @@ import { reportError } from '../_error.js';
@@ -113,7 +113,7 @@ index 7f708c6477..59359f0eb0 100644
    '/proni',
    '/qub',
 diff --git a/site/_headers b/site/_headers
-index 99c0dd587f..b205d9592d 100644
+index 6249651ab1..20f3d390eb 100644
 --- a/site/_headers
 +++ b/site/_headers
 @@ -27,17 +27,10 @@
@@ -185,7 +185,7 @@ index 3f95d6cc6c..f00a81f5a9 100644
  /** @param {string} href @param {{ replace?: boolean, keepScroll?: boolean }} [opts] */
  export function navigate(href, { replace = false, keepScroll = false } = {}) {
 diff --git a/site/apps/elections/index.html b/site/apps/elections/index.html
-index 1fcc0f8721..db01200974 100644
+index e52deb531b..208af67735 100644
 --- a/site/apps/elections/index.html
 +++ b/site/apps/elections/index.html
 @@ -3,10 +3,26 @@
@@ -268,7 +268,7 @@ index 814bcef0af..fe3ef55fa5 100644
    <url><loc>https://civgraph.net/proni</loc></url>
    <url><loc>https://civgraph.net/qub</loc></url>
 diff --git a/tests/browser/elections-app.spec.cjs b/tests/browser/elections-app.spec.cjs
-index a929fb9f16..3adce8df74 100644
+index 5ed40308eb..1debeee460 100644
 --- a/tests/browser/elections-app.spec.cjs
 +++ b/tests/browser/elections-app.spec.cjs
 @@ -58,10 +58,11 @@ async function shot(page, name) {
@@ -300,7 +300,7 @@ index a929fb9f16..3adce8df74 100644
    });
  
 diff --git a/tests/unit/elections-app-head.test.mjs b/tests/unit/elections-app-head.test.mjs
-index c9453af350..105ea74e0d 100644
+index 9449b3bbd3..da92133652 100644
 --- a/tests/unit/elections-app-head.test.mjs
 +++ b/tests/unit/elections-app-head.test.mjs
 @@ -63,15 +63,15 @@ test('the shell gets the title, escaped, in <title> and the share tags; nothing
@@ -323,7 +323,7 @@ index c9453af350..105ea74e0d 100644
    const home = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/dail-eireann-1927-09-15/'), env, waitUntil: () => {} }));
    assert.equal(await home.text(), '<title>Civgraph Elections</title>');
 diff --git a/tests/unit/elections-app-lib.test.mjs b/tests/unit/elections-app-lib.test.mjs
-index 46e52f48b4..629210d93f 100644
+index a436bb994b..4103f85cb2 100644
 --- a/tests/unit/elections-app-lib.test.mjs
 +++ b/tests/unit/elections-app-lib.test.mjs
 @@ -242,14 +242,17 @@ test('the committed notional weights sum to one for every old area', async () =>
@@ -373,11 +373,11 @@ index 15b4a3b52a..69dd320ecb 100644
  
  test('upload plan: every key under the prefix, the WebAssembly typed, immutable files first, manifest then index.json last', async (t) => {
 diff --git a/tests/unit/share-meta.test.mjs b/tests/unit/share-meta.test.mjs
-index bf0426f3e1..06a316ef30 100644
+index 7e480670b6..f38a83cebd 100644
 --- a/tests/unit/share-meta.test.mjs
 +++ b/tests/unit/share-meta.test.mjs
-@@ -63,6 +63,7 @@ const STATIC_PAGES = [
-   ['site/pages/census-explorer.html', 'https://civgraph.net/pages/census-explorer'],
+@@ -65,6 +65,7 @@ const STATIC_PAGES = [
+   ['site/pages/licence.html', 'https://civgraph.net/pages/licence'],
    ['site/apps/index.html', 'https://civgraph.net/apps/'],
    ['site/apps/words/index.html', 'https://civgraph.net/apps/words/'],
 +  ['site/apps/elections/index.html', 'https://civgraph.net/elections/', ELECTIONS_SHARE_IMAGE],
