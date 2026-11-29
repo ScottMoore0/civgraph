@@ -21,8 +21,10 @@
 - **Hosts.** `https://www.civgraph.net/maps/?x=1` answers 301 to `https://civgraph.net/maps/?x=1`,
   and `http://` answers 301 to `https://` (the www failure of the 11 November QA is fixed).
 - **Every page answers.** All 16 addresses of the pages sitemap and all 36 sampled records answer
-  200; the 13 sitemaps answer 200 (139,416 addresses in all).
-- **Links.** Of the 1,786 links found, the only non-200 answers are the Irish University Libraries
+  200; the 13 sitemaps answer 200 (137,432 addresses in all).
+- **Links.** `npm run audit:live` checked all 1,758 links on the sitemap pages and sampled records:
+  every one answers 200 (after redirects). The first crawl, which also read the unlisted app
+  shells (1,786 links), found only three non-200 answers: the Irish University Libraries
   shell's two links to `/libraries` (404 by design while its database is not bound; the shell is
   noindex and unlisted) and the `preconnect` hint to `https://data.civgraph.net` (an origin, not a
   page; the audit script now leaves resource hints out). The full list is in the audit script's
