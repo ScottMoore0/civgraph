@@ -4,7 +4,7 @@
 // placed inside the visible viewport (E2), a canonical party groups its labels (O3), and the
 // catalogue list never takes over from a page the address is opening (E1).
 //
-//   node --test tests/unit/election-pane-figures.test.mjs
+//   node --test election-pane-figures.test.mjs
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {

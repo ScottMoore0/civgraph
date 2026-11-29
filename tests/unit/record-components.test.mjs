@@ -11,7 +11,7 @@
  *   their structure; breadcrumbJsonLd makes absolute URLs;
  * - dataTable without cards is byte-identical to its markup before the option existed.
  *
- *   node --test tests/unit/record-components.test.mjs
+ *   node --test record-components.test.mjs
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
