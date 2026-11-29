@@ -3,8 +3,8 @@
  * Load a Lawmakers speech database's SQL files (build-speeches-d1-sql.py) into its D1 database, file by file, resumably.
  * For an owner-approved load only (LANDING.md): it writes to the named remote database and to nothing else.
  *
- *   node scripts/records/speeches/load-speeches-d1.mjs --dir E:/civgraph-parliament/search/d1-seanad
- *       [--database civgraph-speeches-seanad] [--log E:/civgraph-parliament/search/load-seanad.log]
+ *   node scripts/records/speeches/load-speeches-d1.mjs --dir <search-build>/d1-seanad
+ *       [--database civgraph-speeches-seanad] [--log <search-build>/load-seanad.log]
  *       [--max-row-writes 40000000] [--estimate] [--cwd <checkout whose wrangler login and config to use>]
  *
  *   --estimate         print the rows the load would write (from manifest.json) and stop; touches nothing remote
