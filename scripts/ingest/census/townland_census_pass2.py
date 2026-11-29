@@ -554,6 +554,9 @@ def wrapped(r, nx):
     Tyrone 1891; King's and Antrim 1891 likewise), where a heading stands centred over names set
     flush. r is a text row with no figures, nx the figures row just below it; never a total."""
     x0, x1 = r.get('label_x', -1), nx.get('label_x', -1)
+    letters = [ch for ch in r['label'] or '' if ch.isalpha()]
+    if sum(ch.isupper() for ch in letters) > 0.6 * max(1, len(letters)):
+        return False      # a heading in capitals ('CLONMANY D.' over its 'TOTAL': Donegal 1901 p.48)
     return (x0 is not None and x1 is not None and x0 >= 0 and x1 >= 0
             and 0.8 * r['unit'] <= x1 - x0 <= 3.5 * r['unit']
             and not RE_TOTAL.search(nx['label'] or '') and not RE_TOTAL.search(r['label'] or ''))

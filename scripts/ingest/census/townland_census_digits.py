@@ -366,14 +366,16 @@ def mark_components(comps, ink=None):
     if not digit and any(0.75 * U <= c[3] <= 1.17 * U and c[2] >= 0.3 * U for c in comps):
         return []
     if not digit:
-        # no figure printed: a cell holding only a bracketed mark ('(a)', '(c)') reads as none
+        # no figure printed: a bracketed mark ('(a)', '(c)') is whited out; a dot beside it (none)
+        # stays, so the cell reads as the dot it prints ('(a) .', Donegal 1911 p.42)
         big = [i for i, c in enumerate(comps) if c[4] >= 30]
         br = sorted((i for i in big if kinds.get(i) == 'bracket'), key=lambda i: comps[i][0])
         rest = [i for i in big if i not in br]
         if len(br) == 2 and 1 <= len(rest) <= 2 and comps[br[1]][0] - comps[br[0]][0] <= 2.6 * U and \
                 all(comps[i][3] <= 1.05 * U and comps[i][2] <= 0.9 * U for i in rest) and \
                 all(comps[br[0]][0] < comps[i][0] and comps[i][0] + comps[i][2] <= comps[br[1]][0] + 1 for i in rest):
-            return list(range(len(comps)))
+            x0, x1 = comps[br[0]][0], comps[br[1]][0] + comps[br[1]][2]
+            return [i for i, c in enumerate(comps) if c[0] >= x0 - 1 and c[0] + c[2] <= x1 + 1]
         return []
     if not kinds:
         return []

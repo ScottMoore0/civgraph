@@ -459,6 +459,8 @@ cases = {
   'trailing_letter': fig[:-1] + [(118, 11, 9, 13, 60)],
   # '(b) .' (Waterford 1891 p.28): the bracketed mark goes, the dot (no figure) stays
   'bracketed_dot': [(30, 3, 8, 27, 87), (38, 5, 13, 20, 106), (56, 5, 6, 25, 62), (100, 22, 5, 5, 25)],
+  # '(a) .' (Donegal 1911 p.42): the mark goes, the dot (none) stays
+  'alone_dot': [(35, 4, 6, 27, 71), (60, 5, 7, 26, 82), (43, 11, 14, 15, 105), (86, 21, 6, 5, 21)],
   # plain figures, and '11' (two thin ones) are never touched
   'plain': fig,
   'eleven': [(89, 5, 9, 21, 93), (104, 5, 9, 21, 93)],
@@ -494,6 +496,7 @@ print(json.dumps(res))`);
   assert.deepEqual(out.super, []);
   assert.deepEqual(out.bracketed_super, [0, 1, 2, 3]);
   assert.deepEqual(out.alone, [0, 1, 2]);
+  assert.deepEqual(out.alone_dot, [0, 1, 2]);
   assert.deepEqual(out.trailing, [4]);
   assert.deepEqual(out.trailing_letter, []);
   assert.deepEqual(out.bracketed_dot, [0, 1, 2]);
@@ -516,9 +519,10 @@ second = {'label': 'Dredolt', 'label_x': 387, 'unit': u}
 flush = {'label': 'Aghnahoo', 'label_x': 352, 'unit': u}
 heading = {'label': 'Killeen Parish', 'label_x': 520, 'unit': u}
 total = {'label': 'Total', 'label_x': 400, 'unit': u}
-print(json.dumps([wrapped(text, second), wrapped(text, flush), wrapped(heading, flush), wrapped(text, total)]))`);
+caps = {'label': 'CLONMANY D', 'label_x': 353, 'unit': u}
+print(json.dumps([wrapped(text, second), wrapped(text, flush), wrapped(heading, flush), wrapped(text, total), wrapped(caps, second)]))`);
   if (!out) return;
-  assert.deepEqual(out, [true, false, false, false]);
+  assert.deepEqual(out, [true, false, false, false, false]);
 });
 
 test('pass 2 review 29 Nov: a registrar\'s district total whose small-capital TOTAL was misread is no townland', (t) => {
