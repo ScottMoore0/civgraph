@@ -539,10 +539,10 @@ print(json.dumps([[bool(RE_DIST_TOTAL.search(l)) for l in dist], [bool(RE_TOTAL_
 test('pass 2 review 29 Nov: a parish heading whose P.: or PARISH: was misread is still a heading', (t) => {
   const out = py(t, `
 from townland_census_pass2 import RE_PARISH_MARK_LOOSE as R
-heads = ['Macurratty Py:', 'Kiva Po:', 'KILCOLMANBANE P,,', 'BALLYMASCANLAN Pan.', 'WanD PaRIsu!', 'Terrarovenr Py:', 'part of :']
-names = ['Ballycreen,', 'Pollwitch', 'Parkmore', 'Pound Park', 'Moneypoint', 'Kilcolman']
+heads = ['Macurratty Py:', 'Kiva Po:', 'KILCOLMANBANE P,,', 'BALLYMASCANLAN Pan.', 'WanD PaRIsu!', 'Terrarovenr Py:']
+names = ['Ballycreen,', 'Pollwitch', 'Parkmore', 'Pound Park', 'Moneypoint', 'Kilcolman', 'Islands in Strangford Lough:']
 print(json.dumps([[bool(R.search(l)) for l in heads], [bool(R.search(l)) for l in names]]))`);
   if (!out) return;
-  assert.deepEqual(out[0], [true, true, true, true, true, true, true]);
-  assert.deepEqual(out[1], [false, false, false, false, false, false]);
+  assert.deepEqual(out[0], [true, true, true, true, true, true]);
+  assert.deepEqual(out[1], [false, false, false, false, false, false, false]);
 });

@@ -638,10 +638,10 @@ RE_TLAND = re.compile(r"Town\s*l|T\s*[’'`]\s*la|\bTland\b|Townla|Towul|Towil",
 
 
 # a parish heading whose 'P.:' or 'PARISH:' was misread ('Macurratty Py:', 'Kiva Po:', 'KILCOLMANBANE
-# P,,', 'BALLYMASCANLAN Pan.', 'WARD PaRIsu!'), or any heading line ending in the heading's colon:
-# missed, it let a one-townland parish part (no total of its own) run on into the next parish's
+# P,,', 'BALLYMASCANLAN Pan.', 'WARD PaRIsu!'; a line merely ending in a colon is not enough:
+# 'Islands in Strangford Lough:', Down 1891 p.39, heads islands within the parish): missed, it let a one-townland parish part (no total of its own) run on into the next parish's
 # Total (Down, Dublin, Kilkenny, Longford, Roscommon 1851; Louth, Dublin, Kilkenny 1891)
-RE_PARISH_MARK_LOOSE = re.compile(r'\bP\s*[yo]\s*[.:,;]|\bP\s*,\s*,|\bPa[nr]\s*\.|\bPa\s*R\s*I\s*s|:\s*[\W\d]{0,4}$')
+RE_PARISH_MARK_LOOSE = re.compile(r'\bP\s*[yo]\s*[.:,;]|\bP\s*,\s*,|\bPa[nr]\s*\.|\bPa\s*R\s*I\s*s')
 
 
 # a registrar's district total whose 'TOTAL' (small capitals) was misread: 'HAM D. Tora',
