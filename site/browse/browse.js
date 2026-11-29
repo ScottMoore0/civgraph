@@ -4265,7 +4265,6 @@ function renderMapVariants(item) {
           <tbody>${rows}</tbody>
         </table>
       </div>
-      ${orderDerived ? `<p class="browse-note" data-order-note>${escapeHtml(ORDER_OUTCOME_TEXT.derived)}</p>` : ''}
     </section>
   `;
 }
@@ -5287,6 +5286,7 @@ async function renderContestResultPanel(item) {
           <tbody>${rows}</tbody>
         </table>
       </div>
+      ${orderDerived ? `<p class="browse-note" data-order-note>${escapeHtml(ORDER_OUTCOME_TEXT.derived)}</p>` : ''}
     </section>
   `;
 }
