@@ -266,6 +266,8 @@ export interface Entity {
   foundedNote?: string;
   dissolved?: string | null;
   dissolvedPrecision?: Precision;
+  /** founded/dissolved are only the window that matches the label's candidacies, not dates any source gives: kept for matching, never shown as a founding or dissolution (owner, 29 Nov 2026). */
+  matchingWindowOnly?: true;
   status?: Status;
   source?: string | null;
   confidence?: Confidence;

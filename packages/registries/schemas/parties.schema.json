@@ -252,6 +252,7 @@
         "aliases": { "type": "array", "items": { "$ref": "#/$defs/alias" } },
         "founded": { "type": ["string", "null"] }, "foundedPrecision": { "$ref": "#/$defs/precision" }, "foundedNote": { "type": "string" },
         "dissolved": { "type": ["string", "null"] }, "dissolvedPrecision": { "$ref": "#/$defs/precision" },
+        "matchingWindowOnly": { "const": true, "description": "founded/dissolved are only the window that matches the label's candidacies, not dates any source gives: kept for matching, never shown as a founding or dissolution (owner, 29 Nov 2026)." },
         "status": { "$ref": "#/$defs/status" }, "source": { "type": ["string", "null"] }, "confidence": { "$ref": "#/$defs/confidence" },
         "provisional": { "type": "boolean" }, "notes": { "type": ["string", "null"] },
         "splitFrom": { "$ref": "#/$defs/id" }, "successor": { "$ref": "#/$defs/id" }, "predecessor": { "$ref": "#/$defs/id" },

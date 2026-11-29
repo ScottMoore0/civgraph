@@ -16,7 +16,7 @@ import { SHORT_MONTHS } from '../pkg/core/src/date-format.mjs';
 import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';
 import { portraitView } from '../pkg/core/src/portrait.mjs';
 import { withoutPayerAddresses } from '../pkg/core/src/register-addresses.mjs';
-import { partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
+import { partyDateQualifier, partyDateValue, partyTimelineFacts } from '../pkg/core/src/party-events.mjs';
 import { portrait } from '../pkg/ui/src/templates/components/index.js';
 import { findRecords, listCsvAddress, listPage, suggestRecords } from './browse-api.js';
 import { LIST_VIEWS, changeList, listAddressParams, listApiQuery, parseListAddress, parseSearchAddress, searchRoute, suggestionGroups } from './list-view.js';
@@ -3637,8 +3637,18 @@ function renderPartyProfilePanels(item, profile) {
 function partySummarySentence(item, profile) {
   const title = escapeHtml(profile['title'] || item['title']);
   const parts = [];
-  if (profile['founded']?.date) parts.push(`${title} was founded ${/^\d{4}(-\d{2})?$/.test(profile['founded'].date) ? 'in' : 'on'} ${escapeHtml(formatDate(profile['founded'].date))}${citationLinks(profile['founded'].citations)}`);
-  if (profile['dissolved']?.date) parts.push(`dissolved ${/^\d{4}(-\d{2})?$/.test(profile['dissolved'].date) ? 'in' : 'on'} ${escapeHtml(formatDate(profile['dissolved'].date))}${citationLinks(profile['dissolved'].citations)}`);
+  // A date as far as its precision goes, with what its source records: "founded on 7 December
+  // 2007 (launched)"; an end that is no dissolution is named for what it is ("voluntarily
+  // deregistered on 4 September 2008").
+  const inOrOn = (/** @type {BrowseItem} */ d) => (/^\d{4}(-\d{2})?$/.test(partyDateValue(d)) ? 'in' : 'on');
+  const dateWords = (/** @type {BrowseItem} */ d) => escapeHtml(formatDate(partyDateValue(d)));
+  const founded = profile['founded'];
+  const dissolved = profile['dissolved'];
+  const foundedWhat = founded ? partyDateQualifier(founded) : '';
+  const endWhat = dissolved ? partyDateQualifier({ kind: dissolved['kind'] }) : '';
+  if (founded?.date) parts.push(`${title} was founded ${inOrOn(founded)} ${dateWords(founded)}${foundedWhat ? ` (${escapeHtml(foundedWhat)})` : ''}${citationLinks(founded['citations'])}`);
+  if (dissolved?.date && endWhat) parts.push(`${escapeHtml(endWhat)} ${inOrOn(dissolved)} ${dateWords(dissolved)}${citationLinks(dissolved['citations'])}`);
+  else if (dissolved?.date) parts.push(`dissolved ${inOrOn(dissolved)} ${dateWords(dissolved)}${citationLinks(dissolved['citations'])}`);
   const bodies = normalizeArray(profile['bodies']);
   const elections = bodies.reduce((total, body) => total + (body.totals?.elections || 0), 0);
   const seats = bodies.reduce((total, body) => total + (body.totals?.seats || 0), 0);
@@ -3648,6 +3658,16 @@ function partySummarySentence(item, profile) {
       + `${seats ? ` and won ${countText(seats, 'seat')}` : ''}.`;
   }
   return lead.trim();
+}
+
+/**
+ * A party's founding, registration or end date: as far as its precision goes, what its source
+ * records (partyDateQualifier), where the date comes from and its references.
+ * @param {BrowseItem} d
+ */
+function partyDateFact(d) {
+  const what = partyDateQualifier(d);
+  return `${escapeHtml(formatDate(partyDateValue(d)))}${what ? ` <small>(${escapeHtml(what)})</small>` : ''}${PARTY_SOURCE_LABELS[d['source']] ? ` <small class="browse-party-source">${escapeHtml(PARTY_SOURCE_LABELS[d['source']])}</small>` : ''}${citationLinks(d['citations'])}`;
 }
 
 /** @param {BrowseItem} item @param {BrowseItem} profile */
@@ -3660,9 +3680,10 @@ function renderPartyHistoryPanel(item, profile) {
       <span class="browse-chip">${partyRecordLink(row.slug, row.title)}${row.label ? ` <small>(${escapeHtml(row.label)})</small>` : ''}${!row.slug && row.qid ? ` <a href="https://www.wikidata.org/wiki/${escapeAttr(row.qid)}" rel="noopener" target="_blank" aria-label="${escapeAttr(row.title)} on Wikidata"><small>Wikidata</small></a>` : ''}</span>`).join('')}</div>`;
   }).join('');
   const facts = [
-    ['Founded', profile['founded']?.date ? `${escapeHtml(formatDate(profile['founded'].date))} <small class="browse-party-source">${escapeHtml(PARTY_SOURCE_LABELS[profile['founded'].source] || '')}</small>${citationLinks(profile['founded'].citations)}${profile['founded'].basis ? `<br><small>${escapeHtml(profile['founded'].basis)}</small>` : ''}` : ''],
+    ['Founded', profile['founded']?.date ? partyDateFact(profile['founded']) : ''],
+    ['Registered', profile['registered']?.date ? partyDateFact(profile['registered']) : ''],
     ['Other founding date recorded', normalizeArray(profile['otherFoundingDates']).map((row) => `${escapeHtml(formatDate(row.date))} <small class="browse-party-source">${escapeHtml(PARTY_SOURCE_LABELS[row.source] || '')}</small>${citationLinks(row.citations)}`).join('; ')],
-    ['Dissolved', profile['dissolved']?.date ? `${escapeHtml(formatDate(profile['dissolved'].date))} <small class="browse-party-source">${escapeHtml(PARTY_SOURCE_LABELS[profile['dissolved'].source] || '')}</small>${citationLinks(profile['dissolved'].citations)}` : ''],
+    ['Dissolved', profile['dissolved']?.date ? partyDateFact(profile['dissolved']) : ''],
     ['Status', profile['status'] ? escapeHtml(profile['status'].charAt(0).toUpperCase() + profile['status'].slice(1)) : ''],
     ['Ideology', normalizeArray(profile['ideologies']).length ? `${profile['ideologies'].map((/** @type {BrowseItem} */ row) => escapeHtml(row['label'])).join(', ')} <small class="browse-party-source">Wikidata</small>` : ''],
     ['Political position', normalizeArray(profile['alignment']).length ? `${profile['alignment'].map((/** @type {BrowseItem} */ row) => escapeHtml(row['label'])).join(', ')} <small class="browse-party-source">Wikidata</small>` : ''],
@@ -3679,7 +3700,7 @@ function renderPartyHistoryPanel(item, profile) {
     <ol class="browse-party-timeline">
       ${timeline.map(({ event, fact }) => `
         <li class="browse-party-timeline__item browse-party-timeline__item--${escapeAttr(event.kind || '')}">
-          <time datetime="${escapeAttr(event.date || '')}">${escapeHtml(formatDate(event.date))}</time>
+          <time datetime="${escapeAttr(partyDateValue(event))}">${escapeHtml(formatDate(partyDateValue(event)))}</time>
           <div>
             <p>${escapeHtml(fact.label)}${fact.election ? `: ${electionRecordLink(fact.election.key, fact.election.title)}` : ''}${citationLinks(event.citations)}</p>
             ${fact.name ? `<p class="browse-party-timeline__related">${escapeHtml(fact.name.from ? `${fact.name.from} → ${fact.name.to}` : fact.name.to)}</p>` : ''}

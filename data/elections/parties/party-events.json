@@ -74,16 +74,17 @@
    ]
   },
   {
-   "id": "aontacht-eireann:dissolved:1984",
+   "id": "aontacht-eireann:struck-off:1985",
    "partyId": "aontacht-eireann",
-   "date": "1984",
+   "date": "1985",
    "precision": "year",
-   "type": "dissolved",
+   "type": "struck-off",
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Aontacht Éireann\" (citation of last resort; it cites Barberis, McHugh and Tyldesley, Encyclopedia of British and Irish Political Organizations, 2005)",
-     "url": "https://en.wikipedia.org/wiki/Aontacht_%C3%89ireann",
+     "kind": "academic",
+     "title": "Séan Ó Duibhir, \"Aontacht Éireann (1971–1976): the 'conscience of Fianna Fáil'\", History Ireland 30:4 (July/August 2022)",
+     "publisher": "History Ireland",
+     "url": "https://historyireland.com/?p=32747",
      "accessed": "2026-11-29"
     }
    ]
@@ -172,22 +173,101 @@
    ]
   },
   {
-   "id": "communist-party-of-ireland:re-formed:1970",
+   "id": "communist-party-of-ireland:earlier-founding:1921",
    "partyId": "communist-party-of-ireland",
-   "date": "1970",
+   "date": "1921",
    "precision": "year",
-   "type": "re-formed",
+   "type": "earlier-founding",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, \"A history of the communist movement in Ireland\"",
+     "publisher": "Communist Party of Ireland",
+     "url": "https://www.communistpartyofireland.ie/pairti.html",
+     "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "communist-party-of-ireland:earlier-founding:1933-06",
+   "partyId": "communist-party-of-ireland",
+   "date": "1933-06",
+   "precision": "month",
+   "type": "earlier-founding",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "210",
+     "citation": "Elliott & Flackes (1999), p. 210"
+    },
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, \"A history of the communist movement in Ireland\"",
+     "publisher": "Communist Party of Ireland",
+     "url": "https://www.communistpartyofireland.ie/pairti.html",
+     "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "communist-party-of-ireland:congress:1970-03-14",
+   "partyId": "communist-party-of-ireland",
+   "date": "1970-03-14",
+   "precision": "day",
+   "type": "congress",
+   "name": "Communist Party of Northern Ireland",
+   "citations": [
+    {
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 13 March 1970, p. 1, \"Significance\" (British Newspaper Archive)",
+     "publisher": "Belfast Telegraph",
+     "url": null,
+     "page": "1"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 16 March 1970, p. 5, \"'Take over shipyard'\" (British Newspaper Archive)",
+     "publisher": "Belfast News-Letter",
+     "url": null,
+     "page": "5"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Chronology, p. 4",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "4",
+     "citation": "Elliott & Flackes (1999), p. 4"
+    }
+   ]
+  },
+  {
+   "id": "communist-party-of-ireland:reunited:1970-03-15",
+   "partyId": "communist-party-of-ireland",
+   "date": "1970-03-15",
+   "precision": "day",
+   "type": "reunited",
    "relatedParties": [
     {
      "partyId": "communist-ni",
-     "relation": "formed by merger of"
+     "relation": "merger of"
     },
     {
      "partyId": "irish-workers-party",
-     "relation": "formed by merger of"
+     "relation": "merger of"
     }
    ],
    "citations": [
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/document/2115/",
+     "accessed": "2026-11-29"
+    },
     {
      "kind": "book",
      "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
@@ -598,11 +678,27 @@
    ]
   },
   {
-   "id": "ni21:founded:2013-06-06",
+   "id": "ni21:registered:2013-06-05",
+   "partyId": "ni21",
+   "date": "2013-06-05",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "The Electoral Commission, Register of political parties (Northern Ireland register), NI21, PP2090: registered 5 June 2013",
+     "publisher": "The Electoral Commission",
+     "url": "https://search.electoralcommission.org.uk/English/Registrations/PP2090",
+     "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "ni21:launched:2013-06-06",
    "partyId": "ni21",
    "date": "2013-06-06",
    "precision": "day",
-   "type": "founded",
+   "type": "launched",
    "citations": [
     {
      "kind": "newspaper",
@@ -614,12 +710,11 @@
    ]
   },
   {
-   "id": "ni21:dissolved:2016-11-03",
+   "id": "ni21:deregistered-statutorily:2016-11-03",
    "partyId": "ni21",
    "date": "2016-11-03",
    "precision": "day",
-   "type": "dissolved",
-   "note": "Statutorily deregistered from the Northern Ireland register of political parties.",
+   "type": "deregistered-statutorily",
    "citations": [
     {
      "kind": "official",
@@ -780,11 +875,12 @@
    ]
   },
   {
-   "id": "pup:founded:1978",
+   "id": "pup:founded:1977-04",
    "partyId": "pup",
-   "date": "1978",
-   "precision": "year",
+   "date": "1977-04",
+   "precision": "month",
    "type": "founded",
+   "name": "Independent Unionist Group",
    "persons": [
     {
      "personId": "77039",
@@ -793,13 +889,43 @@
    ],
    "citations": [
     {
-     "kind": "book",
-     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 399",
-     "publisher": "Blackstaff Press",
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 21 January 1980, p. 7, \"UPUP and PUP\" (British Newspaper Archive)",
+     "publisher": "Belfast Telegraph",
      "url": null,
-     "page": "399",
-     "citation": "Elliott & Flackes (1999), p. 399",
-     "fact": "dE-0005"
+     "page": "7"
+    }
+   ]
+  },
+  {
+   "id": "pup:renamed:1979:progressive-unionist-group",
+   "partyId": "pup",
+   "date": "1979",
+   "precision": "year",
+   "type": "renamed",
+   "formerName": "Independent Unionist Group",
+   "name": "Progressive Unionist Group",
+   "citations": [
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 4 June 1979, p. 5 (British Newspaper Archive)",
+     "publisher": "Belfast News-Letter",
+     "url": null,
+     "page": "5"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 26 November 1979, p. 5 (British Newspaper Archive)",
+     "publisher": "Belfast News-Letter",
+     "url": null,
+     "page": "5"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 21 January 1980, p. 7, \"UPUP and PUP\" (British Newspaper Archive)",
+     "publisher": "Belfast Telegraph",
+     "url": null,
+     "page": "7"
     }
    ]
   },
@@ -809,7 +935,7 @@
    "date": "1979",
    "precision": "year",
    "type": "renamed",
-   "formerName": "Independent Unionist Group",
+   "formerName": "Progressive Unionist Group",
    "name": "Progressive Unionist Party",
    "citations": [
     {
@@ -820,6 +946,13 @@
      "page": "399",
      "citation": "Elliott & Flackes (1999), p. 399",
      "fact": "dE-0005"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 21 January 1980, p. 7, \"UPUP and PUP\" (British Newspaper Archive)",
+     "publisher": "Belfast Telegraph",
+     "url": null,
+     "page": "7"
     }
    ]
   },
@@ -952,12 +1085,11 @@
    ]
   },
   {
-   "id": "sinn-fein:founded:1905-11-28",
+   "id": "sinn-fein:convention:1905-11-28",
    "partyId": "sinn-fein",
    "date": "1905-11-28",
    "precision": "day",
-   "type": "founded",
-   "note": "First annual convention of the National Council, Rotunda, Dublin.",
+   "type": "convention",
    "citations": [
     {
      "kind": "web",
@@ -973,14 +1105,38 @@
      "url": "https://www.encyclopedia.com/international/encyclopedias-almanacs-transcripts-and-maps/resolutions-adopted-public-meeting",
      "accessed": "2026-11-29"
     }
+   ],
+   "name": "National Council"
+  },
+  {
+   "id": "tuv:registered:2007-10-10",
+   "partyId": "tuv",
+   "date": "2007-10-10",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "The Electoral Commission, Register of political parties (Northern Ireland register), Traditional Unionist Voice - TUV, PP680: registered 10 October 2007",
+     "publisher": "The Electoral Commission",
+     "url": "https://search.electoralcommission.org.uk/English/Registrations/PP680",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "official",
+     "title": "UK Parliament, Election results: Traditional Unionist Voice, registrations (PP680, 10 October 2007, Northern Ireland)",
+     "publisher": "UK Parliament",
+     "url": "https://electionresults.parliament.uk/political-parties/69/registrations",
+     "accessed": "2026-11-29"
+    }
    ]
   },
   {
-   "id": "tuv:founded:2007-12-07",
+   "id": "tuv:launched:2007-12-07",
    "partyId": "tuv",
    "date": "2007-12-07",
    "precision": "day",
-   "type": "founded",
+   "type": "launched",
    "citations": [
     {
      "kind": "newspaper",
@@ -999,9 +1155,9 @@
    ]
   },
   {
-   "id": "ukup:founded:1996",
+   "id": "ukup:founded:1995",
    "partyId": "ukup",
-   "date": "1996",
+   "date": "1995",
    "precision": "year",
    "type": "founded",
    "persons": [
@@ -1011,6 +1167,20 @@
     }
    ],
    "citations": [
+    {
+     "kind": "web",
+     "title": "History of Parliament, Members after 1832, party: UK Unionist Party (formed 1995; registered 14 January 1999; Electoral Commission PP107 (NI); CC BY 4.0)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://membersafter1832.historyofparliamentonline.org/parties/21",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "web",
+     "title": "ARK, North Down Westminster by-election, 15 June 1995 (Robert McCartney, UK Unionist Party)",
+     "publisher": "ARK",
+     "url": "https://www.ark.ac.uk/elections/bnd.htm",
+     "accessed": "2026-11-29"
+    },
     {
      "kind": "book",
      "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 498",
@@ -1023,16 +1193,57 @@
    ]
   },
   {
-   "id": "ukup:founded:1996-04-20",
+   "id": "ukup:first-contested:1995-06-15",
+   "partyId": "ukup",
+   "date": "1995-06-15",
+   "precision": "day",
+   "type": "first-contested",
+   "name": "Independent UK Unionist",
+   "citations": [
+    {
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 8 June 1995, p. 19, \"Election facts\" (Robert McCartney, UK unionist) (British Newspaper Archive)",
+     "publisher": "Belfast Telegraph",
+     "url": null,
+     "page": "19"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Irish Independent, 12 June 1995, p. 14 (running as an independent UK Unionist) (British Newspaper Archive)",
+     "publisher": "Irish Independent",
+     "url": null,
+     "page": "14"
+    }
+   ]
+  },
+  {
+   "id": "ukup:meeting:1996-04-20",
    "partyId": "ukup",
    "date": "1996-04-20",
    "precision": "day",
-   "type": "founded",
+   "type": "meeting",
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"UK Unionist Party\" (citation of last resort; it cites Alan Murray, \"Parties draw battle lines for election\", Sunday Life, 21 April 1996, p. 10)",
-     "url": "https://en.wikipedia.org/wiki/UK_Unionist_Party",
+     "kind": "newspaper",
+     "title": "Alan Murray, \"Parties draw battle lines for election\", Sunday Life, 21 April 1996, p. 10 (British Newspaper Archive)",
+     "publisher": "Sunday Life",
+     "url": null,
+     "page": "10"
+    }
+   ]
+  },
+  {
+   "id": "ukup:named-in-legislation:1996-04-29",
+   "partyId": "ukup",
+   "date": "1996-04-29",
+   "precision": "day",
+   "type": "named-in-legislation",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Northern Ireland (Entry to Negotiations, etc) Act 1996 (c. 11), Schedule 1, as enacted (Royal Assent 29 April 1996): UK Unionist Party - Robert McCartney",
+     "publisher": "legislation.gov.uk",
+     "url": "https://www.legislation.gov.uk/ukpga/1996/11/schedule/1/enacted",
      "accessed": "2026-11-29"
     }
    ]
@@ -1056,12 +1267,27 @@
    ]
   },
   {
-   "id": "ukup:dissolved:2008-09-04",
+   "id": "ukup:registered:1999-01-14",
+   "partyId": "ukup",
+   "date": "1999-01-14",
+   "precision": "day",
+   "type": "registered",
+   "citations": [
+    {
+     "kind": "web",
+     "title": "History of Parliament, Members after 1832, party: UK Unionist Party (formed 1995; registered 14 January 1999; Electoral Commission PP107 (NI); CC BY 4.0)",
+     "publisher": "History of Parliament Trust",
+     "url": "https://membersafter1832.historyofparliamentonline.org/parties/21",
+     "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "ukup:deregistered-voluntarily:2008-09-04",
    "partyId": "ukup",
    "date": "2008-09-04",
    "precision": "day",
-   "type": "dissolved",
-   "note": "Voluntarily deregistered from the Northern Ireland register of political parties.",
+   "type": "deregistered-voluntarily",
    "citations": [
     {
      "kind": "official",
@@ -1161,19 +1387,26 @@
    ]
   },
   {
-   "id": "ulster-popular-unionist-party:founded:1979",
+   "id": "ulster-popular-unionist-party:launched:1980-01-17",
    "partyId": "ulster-popular-unionist-party",
-   "date": "1980-01",
-   "precision": "month",
-   "type": "founded",
+   "date": "1980-01-17",
+   "precision": "day",
+   "type": "launched",
+   "name": "Ulster Progressive Unionist Party",
    "persons": [
     {
      "personId": "97535",
      "role": "founder"
     }
    ],
-   "note": "Founded as the Ulster Progressive Unionist Party.",
    "citations": [
+    {
+     "kind": "newspaper",
+     "title": "The Scotsman, 18 January 1980, p. 11 (launched the day before) (British Newspaper Archive)",
+     "publisher": "The Scotsman",
+     "url": null,
+     "page": "11"
+    },
     {
      "kind": "book",
      "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 484",
@@ -1211,6 +1444,13 @@
      "page": "484",
      "citation": "Elliott & Flackes (1999), p. 484",
      "fact": "dF-0069"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Londonderry Sentinel, 23 April 1980, p. 21 (the name amended to the Ulster Popular Unionist Party) (British Newspaper Archive)",
+     "publisher": "Londonderry Sentinel",
+     "url": null,
+     "page": "21"
     }
    ]
   },
@@ -1493,25 +1733,8 @@
      "url": "https://en.wikipedia.org/wiki/United_Ulster_Unionist_Party",
      "accessed": "2026-11-07"
     }
-   ]
-  },
-  {
-   "id": "uuup:founded:1977",
-   "partyId": "uuup",
-   "date": "1977",
-   "precision": "year",
-   "type": "founded",
-   "citations": [
-    {
-     "kind": "book",
-     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 500",
-     "publisher": "Blackstaff Press",
-     "url": null,
-     "page": "500",
-     "citation": "Elliott & Flackes (1999), p. 500",
-     "fact": "dF-0123"
-    }
-   ]
+   ],
+   "name": "United Ulster Unionist Movement"
   },
   {
    "id": "uuup:renamed:1977-04-26",
@@ -1543,23 +1766,31 @@
      "title": "CAIN Abstracts on Organisations, CAIN, Abstracts on Organisations 'U': United Ulster Unionist Movement; United Ulster Unionist Party",
      "url": "https://cain.ulster.ac.uk/othelem/organ/uorgan.htm",
      "accessed": "2026-11-07"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 500",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "500",
+     "citation": "Elliott & Flackes (1999), p. 500",
+     "fact": "dF-0123"
     }
    ]
   },
   {
-   "id": "uuup:dissolved:1984",
+   "id": "uuup:reported-defunct:1983-05-11",
    "partyId": "uuup",
-   "date": "1984",
-   "precision": "year",
-   "type": "dissolved",
+   "date": "1983-05-11",
+   "precision": "day",
+   "type": "reported-defunct",
    "citations": [
     {
-     "kind": "book",
-     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 174",
-     "publisher": "Blackstaff Press",
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 11 May 1983, p. 3 (\"the defunct United Ulster Unionist Party\") (British Newspaper Archive)",
+     "publisher": "Belfast News-Letter",
      "url": null,
-     "page": "174",
-     "citation": "Elliott & Flackes (1999), p. 174"
+     "page": "3"
     }
    ]
   },
@@ -1671,6 +1902,108 @@
      "page": "502",
      "citation": "Elliott & Flackes (1999), p. 502",
      "fact": "dF-0146"
+    }
+   ]
+  },
+  {
+   "id": "communist-ni:merged-into:1970-03-15",
+   "partyId": "communist-ni",
+   "date": "1970-03-15",
+   "precision": "day",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "communist-party-of-ireland",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/document/2115/",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "210",
+     "citation": "Elliott & Flackes (1999), p. 210"
+    }
+   ]
+  },
+  {
+   "id": "irish-workers-party:merged-into:1970-03-15",
+   "partyId": "irish-workers-party",
+   "date": "1970-03-15",
+   "precision": "day",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "communist-party-of-ireland",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/document/2115/",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "web",
+     "title": "Irish Left Archive, Irish Workers' Party (organisation page: Irish Workers' League 1948-1962, then Irish Workers' Party; merged with the Communist Party of Northern Ireland in 1970)",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/organisation/1195/",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "210",
+     "citation": "Elliott & Flackes (1999), p. 210"
+    }
+   ]
+  },
+  {
+   "id": "workers-party:split-from:1970-01-11",
+   "partyId": "workers-party",
+   "date": "1970-01-11",
+   "precision": "day",
+   "type": "split-from",
+   "name": "Official Sinn Féin",
+   "relatedParties": [
+    {
+     "partyId": "sinn-fein",
+     "relation": "split from"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "The 1970 Sinn Féin Ard Fheis: an analysis (booklet), p. 13",
+     "url": "https://archive.org/details/irda-booklet-the-1970-sinn-fein-ard-fheis-an-analysis",
+     "page": "13"
+    },
+    {
+     "kind": "web",
+     "title": "CAIN, Abstracts on Organisations 'W': Workers Party",
+     "publisher": "CAIN",
+     "url": "https://cain.ulster.ac.uk/othelem/organ/worgan.htm"
+    },
+    {
+     "kind": "web",
+     "title": "CAIN, chronology 1970, Sunday 11 January 1970",
+     "publisher": "CAIN",
+     "url": "https://cain.ulster.ac.uk/othelem/chron/ch70.htm",
+     "accessed": "2026-11-29"
     }
    ]
   }

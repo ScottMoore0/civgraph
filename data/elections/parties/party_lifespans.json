@@ -86,14 +86,14 @@
       "id": "ukup",
       "name": "United Kingdom Unionist Party",
       "shortName": "UKUP",
-      "founded": "1996-04-20",
-      "foundedPrecision": "day",
+      "founded": "1995-01-01",
+      "foundedPrecision": "year",
       "dissolved": "2008-09-04",
       "status": "dissolved",
       "partyStrings": ["UKUP", "UK Unionist Party"],
-      "source": "supplied by repository owner, 2026-07-26",
+      "source": "History of Parliament, Members after 1832 (formed 1995); ARK (UK Unionist Party at the 15 June 1995 North Down by-election); Electoral Commission PP107 (voluntarily deregistered 4 September 2008) (research 2026-11-29)",
       "confidence": "high",
-      "notes": "'UK Unionist Party' is the same organisation under a second string, used only by the local-government dataset (22 candidacies, 1997-2005). Robert McCartney's 1995-06-15 North Down by-election candidacy carries the string 'UKUP' ten months before this founding date and is reported as a contradiction; the party was constituted after that by-election, so the label appears to have been applied retrospectively. Last candidacy is 2007-03-07, eighteen months before dissolution. The Northern Ireland Unionist Party split from the UKUP in 1999 and is recorded separately as niup, with splitFrom pointing here; note the two organisations wound up within six months of each other in 2008 (NIUP 10 March, UKUP 4 September)."
+      "notes": "'UK Unionist Party' is the same organisation under a second string, used only by the local-government dataset (22 candidacies, 1997-2005). Formed in 1995: the label was first used by Robert McCartney at the North Down by-election of 15 June 1995, whose candidacy now falls inside this window; the previous 1996-04-20 was a meeting of prospective Forum candidates (Sunday Life, 21 April 1996, p. 10), not a founding. The end date is the voluntary deregistration. Last candidacy is 2007-03-07, eighteen months before dissolution. The Northern Ireland Unionist Party split from the UKUP in 1999 and is recorded separately as niup, with splitFrom pointing here; note the two organisations wound up within six months of each other in 2008 (NIUP 10 March, UKUP 4 September)."
     },
     {
       "id": "niup",
@@ -199,14 +199,14 @@
       "id": "pup",
       "name": "Progressive Unionist Party",
       "shortName": "PUP",
-      "founded": "1977-01-01",
-      "foundedPrecision": "year",
+      "founded": "1977-04-01",
+      "foundedPrecision": "month",
       "dissolved": null,
       "status": "unknown",
       "partyStrings": ["PUP"],
-      "source": "supplied by repository owner, 2026-07-26 (year only)",
+      "source": "Belfast Telegraph, 21 January 1980, p. 7 (April 1977); Elliott & Flackes (1999), p. 399 (1978) (research 2026-11-29)",
       "confidence": "high",
-      "notes": "Only the year is known, so the date is recorded as 1977-01-01 with foundedPrecision 'year'. That 01-01 is padding, NOT a claim about the day — the first entry in the registry to use this, and the reason the field exists. Status is 'unknown' rather than 'active': no dissolution date was supplied and none is inferred, though the party's most recent candidacy is 2023. Claims only the string 'PUP'; the ten 1938 Stormont candidacies labelled 'Progressive Unionist' are a different organisation, entity progressive-unionist-1938. One 1973 candidacy (Elizabeth Roulton, Ballymena Area C, 107 votes) falls four years before this founding and is reported as a contradiction."
+      "notes": "Founded in April 1977 as the Independent Unionist Group (Belfast Telegraph, 21 January 1980, p. 7; Elliott & Flackes p. 399 give 1978), renamed the Progressive Unionist Group and then the Progressive Unionist Party in 1979; one organisation. Only the month is known, so the date is recorded as 1977-04-01 with foundedPrecision 'month'. That 01-01 is padding, NOT a claim about the day — the first entry in the registry to use this, and the reason the field exists. Status is 'unknown' rather than 'active': no dissolution date was supplied and none is inferred, though the party's most recent candidacy is 2023. Claims only the string 'PUP'; the ten 1938 Stormont candidacies labelled 'Progressive Unionist' are a different organisation, entity progressive-unionist-1938. One 1973 candidacy (Elizabeth Roulton, Ballymena Area C, 107 votes) falls four years before this founding and is reported as a contradiction."
     },
     {
       "id": "ni21",

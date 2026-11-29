@@ -147,27 +147,49 @@ export function formatFactDate(date) {
 const PRECISION_LENGTH = /** @type {const} */ ({ year: 4, month: 7, day: 10 });
 
 /**
- * The citations a party's founding or dissolution date takes from the party's cited events
- * (party-events.json, which name the event `type`, and party-lineage.json, which name it `kind`):
- * those of every event of that kind (a founding by a split included) whose date is the fact's
- * date to the fact's precision. An event less precise than the fact is no reference for it: a
- * source giving only "April 1970" does not cite "21 April 1970". A fact's precision is the one
- * recorded, or the date's own where that is coarser ("1984" recorded as day-precise is a year).
+ * The kinds of event that found a party, and those that end one: what a source records may be a
+ * launch, a convention, a split or a reunion rather than a "founding", a deregistration or a
+ * merger rather than a "dissolution" (party-events.json `type`, party-lineage.json `kind`).
+ */
+export const FOUNDING_EVENT_KINDS = Object.freeze(['founded', 'split-from', 'launched', 'convention', 'reunited']);
+export const ENDING_EVENT_KINDS = Object.freeze(['dissolved', 'reported-defunct', 'merged-into', 'deregistered-voluntarily', 'deregistered-statutorily', 'struck-off']);
+
+/**
+ * The party's cited events that give its founding or end date (party-events.json, which name the
+ * event `type`, and party-lineage.json, which name it `kind`): every event of a founding (or
+ * ending) kind whose date is the fact's date to the fact's precision. An event less precise than
+ * the fact is no reference for it: a source giving only "April 1970" does not cite "21 April
+ * 1970". A fact's precision is the one recorded, or the date's own where that is coarser ("1984"
+ * recorded as day-precise is a year).
  * @template {{ citations?: readonly unknown[] | null | undefined, type?: string | undefined, kind?: string | undefined, date?: string | null | undefined }} E
  * @param {'founded' | 'dissolved'} fact
  * @param {string | null | undefined} date  as stored; a year-precise date may be padded ("1977-01-01")
  * @param {string | null | undefined} precision  year, month or day
  * @param {readonly E[]} events
- * @returns {unknown[]}
+ * @returns {E[]}
  */
-export function datedFactCitations(fact, date, precision, events) {
+export function datedFactEvents(fact, date, precision, events) {
   const own = precisionOf(String(date || '').slice(0, 10));
   if (!own) return [];
   const stated = precision === 'year' || precision === 'month' || precision === 'day' ? precision : own;
   const effective = PRECISION_LENGTH[stated] < PRECISION_LENGTH[own] ? stated : own;
   const want = String(date).slice(0, PRECISION_LENGTH[effective]);
-  const kinds = fact === 'founded' ? ['founded', 'split-from'] : ['dissolved'];
-  return events.filter((e) => kinds.includes(String(e.type ?? e.kind)) && e.date === want).flatMap((e) => [...(e.citations || [])]);
+  /** @type {readonly string[]} */
+  const kinds = fact === 'founded' ? FOUNDING_EVENT_KINDS : ENDING_EVENT_KINDS;
+  return events.filter((e) => kinds.includes(String(e.type ?? e.kind)) && e.date === want);
+}
+
+/**
+ * The citations a party's founding or dissolution date takes from those events (datedFactEvents).
+ * @template {{ citations?: readonly unknown[] | null | undefined, type?: string | undefined, kind?: string | undefined, date?: string | null | undefined }} E
+ * @param {'founded' | 'dissolved'} fact
+ * @param {string | null | undefined} date
+ * @param {string | null | undefined} precision
+ * @param {readonly E[]} events
+ * @returns {unknown[]}
+ */
+export function datedFactCitations(fact, date, precision, events) {
+  return datedFactEvents(fact, date, precision, events).flatMap((e) => [...(e.citations || [])]);
 }
 
 /**

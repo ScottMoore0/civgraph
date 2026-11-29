@@ -4,7 +4,7 @@
  * (party_cards.profile, which the page loader adds as record.profile): the party's or label's
  * facts, its history, leaders, splits and mergers, seats and votes by body, notable members, the
  * elections it contested and the names and spellings it was printed under. Facts only: label:
- * value rows and tables; an event's text is shown as the profile stores it, with its sources
+ * value rows and tables; an event is its date, label, name and links (no text), with its sources
  * numbered at the foot. Civgraph's own records and registry are never a reference.
  */
 import { html, join } from '@civgraph/core/html.js';
@@ -15,7 +15,7 @@ import {
 } from '../components/index.js';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups } from './links.js';
-import { leadingYear, partyTimelineFacts } from './page-facts.js';
+import { leadingYear, partyDateQualifier, partyDateValue, partyTimelineFacts } from './page-facts.js';
 
 /**
  * The party_cards.detail fields this page reads (details/parties/<slug>.json `item`; every one
@@ -32,8 +32,8 @@ import { leadingYear, partyTimelineFacts } from './page-facts.js';
  * @property {number} [candidates]  older builds' name for stood
  * @property {number} [elected]     older builds' name for seats
  * @typedef {{ title?: string, url?: string }} ProfileCitation
- * @typedef {{ date?: string, precision?: string, citations?: ProfileCitation[] }} ProfileDate
- * @typedef {{ date?: string, kind?: string, text?: string, electionKey?: string, related?: { slug?: string, title?: string, relation?: string }[], citations?: ProfileCitation[] }} ProfileEvent
+ * @typedef {{ date?: string, precision?: string, kind?: string, name?: string, citations?: ProfileCitation[] }} ProfileDate
+ * @typedef {{ date?: string, precision?: string, kind?: string, name?: string, text?: string, electionKey?: string, electionTitle?: string, related?: { slug?: string, title?: string, relation?: string }[], citations?: ProfileCitation[] }} ProfileEvent
  * @typedef {{ relation?: string, slug?: string, title?: string, label?: string, qid?: string }} ProfileRelation
  * @typedef {{ office?: string, officeSlug?: string, personSlug?: string, name?: string, start?: string, end?: string,
  *   held?: string, citations?: ProfileCitation[] }} ProfileOfficer
@@ -44,6 +44,7 @@ import { leadingYear, partyTimelineFacts } from './page-facts.js';
  * @typedef {object} PartyProfile  party_cards.profile
  * @property {ProfileDate} [founded]
  * @property {ProfileDate} [dissolved]
+ * @property {ProfileDate} [registered]
  * @property {string} [status]
  * @property {{ label?: string, qid?: string }[]} [ideologies]
  * @property {{ label?: string, qid?: string }[]} [alignment]
@@ -100,9 +101,18 @@ const citeAll = (refs, list) => (list || []).filter((c) => !ownRecords(c)).map((
  * "1977", never "1 January 1977".
  * @param {ProfileDate | null | undefined} d
  */
-export const profileDateText = (d) => (d?.date
-  ? dateText(String(d.date).slice(0, d.precision === 'year' ? 4 : d.precision === 'month' ? 7 : 10))
-  : '');
+export const profileDateText = (d) => (d?.date ? dateText(partyDateValue(d)) : '');
+
+/**
+ * A founding or end date with what its source records, when that is more than a founding or a
+ * dissolution: "7 December 2007 (launched)", "1978 (as Independent Unionist Group)".
+ * @param {ProfileDate | null | undefined} d
+ */
+export const profileDateWithEvent = (d) => {
+  const date = profileDateText(d);
+  const what = date ? partyDateQualifier(d) : '';
+  return what ? html`${date} <small>(${what})</small>` : date;
+};
 
 /** A Wikidata item's address. @param {string | null | undefined} qid */
 const wikidataUrl = (qid) => (qid && /^Q\d+$/.test(qid) ? `https://www.wikidata.org/wiki/${qid}` : '');
@@ -155,6 +165,7 @@ export function partyBody(record, { canonical, links } = {}) {
 
   const foundedRefs = citeAll(refs, profile?.founded?.citations);
   const dissolvedRefs = citeAll(refs, profile?.dissolved?.citations);
+  const registeredRefs = citeAll(refs, profile?.registered?.citations);
   const ideologies = (profile?.ideologies || []).filter((i) => i.label);
   const alignment = (profile?.alignment || []).filter((i) => i.label);
   const wdRefs = ideologies.length || alignment.length ? [wikidataRef()] : [];
@@ -174,8 +185,9 @@ export function partyBody(record, { canonical, links } = {}) {
     title: 'Party',
     rows: [
       { label: 'Short name', value: record.shortName || '' },
-      { label: 'Founded', value: profileDateText(profile?.founded), refs: foundedRefs },
-      { label: 'Dissolved', value: profileDateText(profile?.dissolved), refs: dissolvedRefs },
+      { label: 'Founded', value: profileDateWithEvent(profile?.founded), refs: foundedRefs },
+      { label: 'Registered', value: profileDateText(profile?.registered), refs: registeredRefs },
+      { label: 'Dissolved', value: profileDateWithEvent(profile?.dissolved), refs: dissolvedRefs },
       { label: 'Status', value: profile?.status || '' },
       { label: 'Ideology', value: ideologies.map((i) => i.label).join(', '), refs: wdRefs },
       { label: 'Alignment', value: alignment.map((i) => i.label).join(', '), refs: wdRefs },
@@ -201,7 +213,7 @@ export function partyBody(record, { canonical, links } = {}) {
       cards: true,
       columns: [{ label: 'Date', rowHeader: true }, { label: 'Event' }, { label: 'Election or party' }, { label: 'Source' }],
       rows: timeline.map(({ event: e, fact }) => [
-        e.date ? dateText(e.date) : '',
+        e.date ? dateText(partyDateValue(e)) : '',
         fact.label,
         join([
           // A rename's names: the party keeps its id, so they are names, not links.
