@@ -37,6 +37,7 @@ const SIZES = [{ width: 375, height: 812 }, { width: 1280, height: 900 }];
 test.describe.configure({ timeout: 180_000 });
 
 test.beforeAll(async ({ request }) => {
+  test.setTimeout(150_000);
   const probe = await request.get(`${BASE}/browse/bodies/northern-ireland-assembly`, { timeout: 120_000 });
   test.skip(probe.status() !== 200 || !(await probe.text()).includes('cg-record'), 'no records build with the phase-2 tables here');
 });

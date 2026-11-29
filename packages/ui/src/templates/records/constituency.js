@@ -81,7 +81,7 @@ export function constituencyBody(record, { canonical, links } = {}) {
     kicker: 'Constituency',
     title,
     aliases: (record.names || []).filter((n) => n && n !== title),
-    ids: body?.slug ? [{ label: 'Body', value: body.slug, href: recordPagePath('bodies', body.slug) }] : [],
+    // The body is in the infobox, by name; its slug is not an identifier a reader uses.
   });
 
   const box = infobox({
