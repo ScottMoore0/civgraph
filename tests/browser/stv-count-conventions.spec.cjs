@@ -84,6 +84,10 @@ test.describe('STV count figures', () => {
 
   test('Elections app: the non-transferable note on focus, and the order of election', async ({ page }) => {
     await page.goto('/elections/northern-ireland-assembly-2022-05-05/belfast-east/');
+    // The transfers table starts folded (Elections plan 1.5, review D6), so open it first, by
+    // keyboard: a pointer click would stop the later focus() from matching :focus-visible.
+    await page.locator('#el-matrix > summary').focus();
+    await page.keyboard.press('Enter');
     // The NI sheet records no non-transferable row; the transfers table works it out and carries the note.
     const tip = page.locator('.el-nt-tip:visible').first();
     await expect(tip).toHaveAttribute('data-tip', /rounding fractional transfer values down to two decimal places/);
