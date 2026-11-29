@@ -12,6 +12,11 @@ export default definePlugin({
     'dail-recent': { title: 'Dail elections 2002-2024 into data/elections-source', argv: ['python', 'scripts/ingest/electionsireland/scrape_ei_dail.py'], network: true },
     'dail-old': { title: 'Dail elections 1918-1992 into data/elections-source', argv: ['python', 'scripts/ingest/electionsireland/scrape_ei_dail_old.py'], network: true },
     local: { title: 'Local elections 1979-2024 into data/elections-source/data/elections/ireland-local', argv: ['python', 'scripts/ingest/electionsireland/scrape_ei_local.py'], network: true },
+    'count-sidecars': {
+      title: 'Count sidecars (europe-counts, president-counts) from saved ElectionsIreland count pages (give URLS_TSV PAGES_DIR after --)',
+      argv: ['python', 'scripts/ingest/electionsireland/ei_count_sidecars.py'],
+      note: 'The pages are saved one at a time from the Internet Archive captures of counts.cfm; the script only reads them.',
+    },
     'candidate-ids': {
       title: 'Recover the per-person candidate ids (sourcePersonId) and, with --relatives, the relatives pages',
       argv: ['python', 'scripts/ingest/electionsireland/harvest_ei_candidate_ids.py'],
