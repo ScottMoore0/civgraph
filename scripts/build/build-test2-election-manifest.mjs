@@ -25,6 +25,7 @@ import { manifestCouncilSets } from '@civgraph/registries/councils.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
 import { personNameParts } from '@civgraph/core/person-name-parts.mjs';
+import { printedGeneration } from '@civgraph/core/name-suffixes.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
 import { kindOfContestType } from '@civgraph/registries/election-types.mjs';
@@ -645,13 +646,21 @@ function stampCandidateParties(results, entry) {
       candidate['partyName'] = party.name;
       // The cleaned name in its parts (owner decision O5); nameAsPrinted stays verbatim, titles and all.
       if (printedNames) {
-        if (candidate['nameParts'] || !candidate['name'] || candidate['name'] === 'Non-transferable') continue;
-        const parts = cleanedNameParts(cleanPrintedName(String(candidate['name']), /** @type {NonNullable<typeof nameTable>} */ (nameTable)));
+        if (!candidate['nameParts'] && candidate['name'] && candidate['name'] !== 'Non-transferable') {
+          const parts = cleanedNameParts(cleanPrintedName(String(candidate['name']), /** @type {NonNullable<typeof nameTable>} */ (nameTable)));
+          if (parts.last) candidate['nameParts'] = parts;
+        }
+      } else {
+        const parts = personNameParts(candidate['name']);
         if (parts.last) candidate['nameParts'] = parts;
-        continue;
       }
-      const parts = personNameParts(candidate['name']);
-      if (parts.last) candidate['nameParts'] = parts;
+      // A generation the print shows and the cleaned name lost ("S. Moore (sen.)"): the parts carry it too
+      // (packages/core/src/name-suffixes.mjs); the name as printed is never changed.
+      const shown = /** @type {Record<string, string> | undefined} */ (candidate['nameParts']);
+      if (shown?.['last'] && !shown['suffix']) {
+        const generation = printedGeneration(String(candidate['nameAsPrinted'] || candidate['Name_As_Printed'] || ''));
+        if (generation) candidate['nameParts'] = { ...shown, suffix: generation };
+      }
     }
   }
 }
@@ -844,7 +853,14 @@ function applyPrintedNames(entry, resultPath, rawResult) {
     const name = ElectionDomain.candidateDisplayName(row);
     if (!name || name === 'Non-transferable') continue;
     const fill = fills[name];
-    const cleaned = cleanedWithFill(name, nameTable, fill);
+    const typed = cleanedWithFill(name, nameTable, fill);
+    // The generation the print shows where the name as typed left it out ("John Adrain" printed "John Adrain, jun."):
+    // the cleaned name carries it too (name-suffixes.mjs), so the display shows it; the name as printed is unchanged.
+    const printedSuffix = typed.parsed && typed.parts.last && !typed.parts.suffix ? printedGeneration(String(row['Name_As_Printed'] || '')) : '';
+    const cleaned = printedSuffix
+      ? { ...typed, parts: { ...typed.parts, suffix: printedSuffix }, display: `${typed.display} ${printedSuffix}`,
+        changes: [...typed.changes, { rule: 'suffix-as-printed', from: '', to: printedSuffix }] }
+      : typed;
     row['Name_Display'] = cleaned.display;
     const parts = cleanedNameParts(cleaned);
     if (parts.last) row['Name_Parts'] = parts;

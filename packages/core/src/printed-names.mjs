@@ -24,12 +24,12 @@
  * personNameParts(), is not run over them a second time.
  */
 import { compactNameParts } from './person-name-parts.mjs';
+import { generationOf, splitGenerationalSuffix } from './name-suffixes.mjs';
 
 /**
  * @typedef {{ abbr: string, forms: string[], expansion: string, rule: string, examples?: string[] }} ForenameRule
  * @typedef {{ abbr: string, options: string[], why?: string, examples?: string[] }} AmbiguousForename
  * @typedef {{ forms: string[], title: string, shown: boolean, female?: boolean }} TitleRule
- * @typedef {{ forms: string[], suffix: string }} SuffixRule
  * @typedef {{ rule: string, marks?: string[] }} NamedRule
  * @typedef {object} AbbreviationTable  data/elections/ni-local/name-abbreviations.json
  * @property {ForenameRule[]} forenames
@@ -42,7 +42,6 @@ import { compactNameParts } from './person-name-parts.mjs';
  * @property {TitleRule[]} titles
  * @property {string[]} peerages
  * @property {string[]} honours
- * @property {SuffixRule[]} suffixes
  * @property {string[]} particles
  *
  * @typedef {object} NameParts
@@ -87,9 +86,7 @@ function lookups(table) {
   for (const t of table.titles) for (const form of t.forms) titles.push({ words: form.split(/\s+/), rule: t });
   titles.sort((a, b) => b.words.length - a.words.length);
   /** @type {Map<string, string>} */
-  const suffixes = new Map();
-  for (const s of table.suffixes) for (const form of s.forms) suffixes.set(form, s.suffix);
-  return { forenames, ambiguous, titles, suffixes, honours: new Set(table.honours), particles: new Set(table.particles) };
+  return { forenames, ambiguous, titles, honours: new Set(table.honours), particles: new Set(table.particles) };
 }
 
 /** @type {WeakMap<AbbreviationTable, ReturnType<typeof lookups>>} */
@@ -134,7 +131,7 @@ function readTail(tail, L) {
   let suffixForm = '';
   for (const item of tail.split(',').map((s) => s.trim()).filter(Boolean)) {
     if (L.honours.has(item)) honours.push(item);
-    else if (L.suffixes.has(item)) { suffix = /** @type {string} */ (L.suffixes.get(item)); suffixForm = item; }
+    else if (generationOf(item, { setApart: true })) { suffix = generationOf(item, { setApart: true }); suffixForm = item; }
     else return null;
   }
   return { honours, suffix, suffixForm };
@@ -168,10 +165,11 @@ export function cleanPrintedName(name, table) {
   let suffix = '';
   /** @type {string[]} */
   let honours = [];
-  const paren = text.match(/\s*(\((?:Junior|Senior)\))$/);
-  if (paren?.[1] && L.suffixes.has(paren[1])) {
-    suffix = /** @type {string} */ (L.suffixes.get(paren[1]));
-    changes.push({ rule: 'suffix', from: paren[1], to: suffix });
+  // "(jun.)", "(Junior)", "(Sr.)" (packages/core/src/name-suffixes.mjs)
+  const paren = /\s*,?\s*(\(([^()]+)\))$/.exec(text);
+  if (paren && generationOf(/** @type {string} */ (paren[2]), { setApart: true })) {
+    suffix = generationOf(/** @type {string} */ (paren[2]), { setApart: true });
+    changes.push({ rule: 'suffix', from: /** @type {string} */ (paren[1]), to: suffix });
     text = text.slice(0, paren.index).trim();
   }
   const comma = text.indexOf(',');
@@ -206,12 +204,14 @@ export function cleanPrintedName(name, table) {
       }
     }
   }
-  // A suffix without its comma ("Patrick Murphy Jnr").
-  const lastWord = words[words.length - 1];
-  if (words.length > 1 && lastWord && L.suffixes.has(lastWord) && !suffix) {
-    suffix = /** @type {string} */ (L.suffixes.get(lastWord));
-    if (suffix !== lastWord) changes.push({ rule: 'suffix', from: lastWord, to: suffix });
-    words = words.slice(0, -1);
+  // A suffix without its comma ("Patrick Murphy Jnr", "John Smith III", "the younger").
+  if (!suffix && words.length > 1) {
+    const g = splitGenerationalSuffix(words.join(' '));
+    if (g.suffix) {
+      suffix = g.suffix;
+      if (g.form !== g.suffix) changes.push({ rule: 'suffix', from: g.form, to: g.suffix });
+      words = g.text.split(' ').filter(Boolean);
+    }
   }
   // "St. Clair" is one forename.
   /** @type {string[]} */

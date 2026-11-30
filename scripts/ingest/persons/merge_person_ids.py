@@ -303,7 +303,9 @@ def observations():
                                  'date': str(d.get('date') or ''),
                                  'party': party_of(c),
                                  'src': src,
-                                 'off': list(c.get('officialPersonIds') or [])})
+                                 'off': list(c.get('officialPersonIds') or []),
+                                 # the generation the cleaned name carries ("Jnr", "Snr", "III": name-suffixes.mjs)
+                                 'suffix': str((c.get('nameParts') or {}).get('suffix') or '')})
     return obs
 
 
@@ -565,6 +567,29 @@ def main():
     for pid, e in ents.items():
         keys_held[pid] |= set(e.get('sourceIds') or []) | set(e.get('sourcePersonIds') or [])
 
+    # A junior and a senior are never joined, by any class (owner decision of 29 Nov 2026): two different
+    # generations ("Jnr" and "Snr"; "II" and "III"), or a suffixed name and a plain one where the same seat had
+    # both (John Rice of Keady 1929-32, "John Rice, jun." of 1936). The test is made against everything each
+    # side holds so far, like the vetoes above. A confirmed pair may override it ('generation').
+    generations = collections.defaultdict(lambda: collections.defaultdict(set))
+    for pid, xs in obs.items():
+        for x in xs:
+            generations[pid][x.get('suffix') or ''].add((str(x.get('key') or '').split('__')[0].replace('-aldermen', ''), (x.get('con') or '').lower()))
+
+    def generation_conflict(ka, kb):
+        a, b = generations[ka], generations[kb]
+        mine = {g for g in a if g}
+        theirs = {g for g in b if g}
+        if any(g != h for g in mine for h in theirs):
+            return f"two generations ({' and '.join(sorted(mine | theirs))})"
+        for x, y in ((a, b), (b, a)):
+            for g in [g for g in x if g]:
+                both = x[g] & y.get('', set())
+                if both:
+                    seat = sorted(both)[0]
+                    return f"a {g} and a plain name in the same seat ({seat[1]}, {seat[0]})"
+        return None
+
     crosswalk_path = os.path.join(REPO, 'data', 'elections', 'persons', 'official-person-crosswalk.json')
     _cw = json.load(open(crosswalk_path, encoding='utf-8')) if os.path.exists(crosswalk_path) else {}
     crosswalk, lifespans = _cw.get('ids', {}), _cw.get('people', {})
@@ -626,7 +651,9 @@ def main():
             official = None if overruled else official_conflict(held[ka], held[kb])
             why = ei_relatives.distinct(people, held[ka], held[kb], overrides) or official or life_conflict(ka, kb) \
                 or ('two men on the evidence (person_id_kept_apart.csv)'
-                    if kept_apart.apart(apart_rules, keys_held[ka], keys_held[kb]) else None)
+                    if kept_apart.apart(apart_rules, keys_held[ka], keys_held[kb]) else None) \
+                or (None if ei_relatives.overridden(overrides, 'generation', keys_held[ka], keys_held[kb])
+                    else generation_conflict(ka, kb))
             if why:
                 vetoed.append((mg, why))
                 continue
@@ -642,6 +669,8 @@ def main():
             keys_held[lo] |= keys_held.pop(hi, set())
             years[lo] |= years.pop(hi, set())
             dates[lo] |= dates.pop(hi, set())
+            for g, seats in generations.pop(hi, {}).items():
+                generations[lo][g] |= seats
         applied.append(mg)
     merges = applied
     final = {d: find(d) for d in parent}
