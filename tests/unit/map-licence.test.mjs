@@ -121,3 +121,10 @@ test('the Browse block: a map with no licence points at the Licence page; nothin
   assert.match(block, /<h2 id="browse-map-licence-title">Licence and sources<\/h2>/);
   assert.match(block, /<dt>Credit<\/dt><dd>Phelim Birch<\/dd>/);
 });
+
+test("the raw view of a map leaves out the owner's internal notes (owner, 29 Nov 2026)", async () => {
+  const { withoutInternalNotes } = await import('../../scripts/lib/map-licence.mjs');
+  const map = { id: 'opw', name: 'Flood extents', licenceReview: 'The dataset record says CC BY-NC-ND 4.0.', hiddenReason: 'x' };
+  assert.deepEqual(withoutInternalNotes(map), { id: 'opw', name: 'Flood extents' });
+  assert.equal(map.licenceReview, 'The dataset record says CC BY-NC-ND 4.0.', 'the record itself is unchanged');
+});

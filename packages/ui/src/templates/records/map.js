@@ -26,6 +26,8 @@ import { publisherLinks, leadingYear } from './page-facts.js';
  * @property {(string | number)[]} [years]
  * @property {string | string[]} [provider]
  * @property {string} [description]
+ * @property {string} [descriptionBy]  who wrote the description, credited under it
+ * @property {string} [dataNote]       a plain fact about the data (records it cannot place)
  * @property {{ kind?: string, url?: string, smallUrl?: string, alt?: string }} [thumbnail]
  * @property {MapLink[]} [downloads]
  * @property {MapLink[]} [sourceFiles]
@@ -152,6 +154,7 @@ export function mapBody(record, { canonical, links } = {}) {
       { label: 'Category', value: record.category || '' },
       { label: 'Series', value: record.parentCard || '' },
       { label: 'Approximation', value: record.approximate?.note || '' },
+      { label: 'Data note', value: record.dataNote || '' },
     ],
   });
 
@@ -161,7 +164,8 @@ export function mapBody(record, { canonical, links } = {}) {
     recordSection({
       id: 'description',
       title: 'Description',
-      note: record.description ? 'From the catalogue record' : '',
+      // A description is credited to whoever wrote it, as an election's is (owner, 29 Nov 2026).
+      note: !record.description ? '' : record.descriptionBy ? `By ${record.descriptionBy}` : 'From the catalogue record',
       body: record.description ? html`<p>${record.description}</p>` : '',
     }),
     recordSection({

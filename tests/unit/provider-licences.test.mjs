@@ -81,6 +81,19 @@ test('an archived copy of a portal page links that page; a host with a path matc
   assert.equal(resolve({ id: 'b', provider: ['NISRA'], references: [{ url: 'https://www.nisra.gov.uk/support/dz' }] }).licence, null);
 });
 
+test('a map whose licence is held back for review gets none, even from its portal (owner, 29 Nov 2026)', () => {
+  const resolve = resolverOf([]);
+  const held = { id: 'a', provider: ['Tailte Éireann'], references: [{ url: 'https://data.gov.ie/dataset/x' }], licenceReview: 'The dataset record says CC BY-NC-ND 4.0.' };
+  assert.deepEqual(resolve(held), { licence: null, reason: 'held', providers: ['Tailte Éireann'] });
+  // The map's own licence still wins; a blank note holds nothing back.
+  assert.equal(resolve({ ...held, id: 'b', licence: 'CC BY 4.0' }).licence, 'CC BY 4.0');
+  assert.equal(resolve({ ...held, id: 'c', licenceReview: '  ' }).licence, 'CC BY 4.0');
+  // The Browse page shows it as a map with no licence recorded.
+  const rights = mapRights(held, resolve);
+  assert.equal(rights.licence, null);
+  assert.equal(JSON.stringify(rights).includes('NC-ND'), false);
+});
+
 test("a derived edition takes its source map's licence, unless its own providers disagree", () => {
   const resolve = resolverOf([
     { id: 'src', provider: ['OSNI'], references: ODNI },

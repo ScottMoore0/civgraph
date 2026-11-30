@@ -5,6 +5,10 @@
  * The rule, in order:
  *
  *   1. own       the map's own `licence` (or `license`) always wins;
+ *      held      a map whose licence is left blank on purpose, with the reason in its
+ *                `licenceReview` (kept off the site), gets none: no standing licence is inferred
+ *                for it (owner, 29 Nov 2026: the OPW and GSI flood maps and the West Fermanagh
+ *                habitat map, whose publishers' terms are not open);
  *   2. derived   a derived edition (`cloneOf`) takes its source map's licence, resolved by the
  *                same rule;
  *   3. standing  every provider of the map, and every listed provider its `sourceCredits` name,
@@ -34,9 +38,9 @@
  *   citations?: { label: string, url?: string, says?: string }[], checked?: string }} StandingEntry
  * @typedef {{ schemaVersion?: number, asOf?: string, providers: StandingEntry[] }} StandingTable
  * @typedef {{ id?: unknown, licence?: unknown, license?: unknown, provider?: unknown, cloneOf?: unknown,
- *   sourceCredits?: unknown, references?: unknown, downloads?: unknown, sourceDownloads?: unknown }} LicensableMap
+ *   sourceCredits?: unknown, references?: unknown, downloads?: unknown, sourceDownloads?: unknown, licenceReview?: unknown }} LicensableMap
  * @typedef {'own' | 'derived' | 'standing'} LicenceBasis
- * @typedef {'no-provider' | 'not-in-table' | 'not-from-portal' | 'mixed'} NoLicenceReason
+ * @typedef {'no-provider' | 'not-in-table' | 'not-from-portal' | 'mixed' | 'held'} NoLicenceReason
  * @typedef {{ licence: string, licenceUrl?: string, providers: string[], entries: string[] }} LicencePart
  *   one licence of a map, with the providers (or credited sources) it covers and their table entries
  * @typedef {{ licence: string | null, basis: LicenceBasis, entries: string[], parts: LicencePart[], sources: LicencePart[] }} LicenceFound
@@ -197,6 +201,8 @@ export function licenceResolver(table, mapsById) {
     let result;
     if (own) {
       result = { licence: own, basis: 'own', entries: [], parts: [{ licence: own, providers, entries: [] }], sources: [] };
+    } else if (text(map.licenceReview)) {
+      result = { licence: null, reason: 'held', providers };
     } else {
       const sourceId = text(map.cloneOf);
       const source = sourceId && !seen.has(sourceId) ? mapsById.get(sourceId) : undefined;

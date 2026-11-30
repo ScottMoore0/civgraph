@@ -57666,18 +57666,18 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-low.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-low.fgb (GSI_Groundwater_Flooding_Low_Probability_20K_IE26_ITM) with the GDAL PMTiles driver.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
       "status": "converted",
       "bounds": [
         [
-          52.32571,
-          -9.4017822
+          52.3256501,
+          -9.4023014
         ],
         [
-          54.4834043,
+          54.4843802,
           -6.6941167
         ]
       ],
@@ -57735,12 +57735,9 @@
         "SHAPE_LEN"
       ],
       "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
+        "pipeline": "build-test-pmtiles",
         "sourceFile": "render/source-cache/vector-intake/gsi-groundwater-flooding-low.fgb",
-        "bytes": 1974843,
-        "files": 366,
-        "pbfFiles": 365,
-        "maxTileBytes": 67110
+        "bytes": 35827216
       },
       "keywords": [
         "geology-geophysics",
@@ -57766,19 +57763,19 @@
       "dateAdded": null,
       "dateEffective": null,
       "description": "",
-      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-medium.fgb with GDAL MVT output.",
+      "notes": "Generated from render/source-cache/vector-intake/gsi-groundwater-flooding-medium.fgb (GSI_Groundwater_Flooding_Medium_Probability_20K_IE26_ITM) with the GDAL PMTiles driver.",
       "sourceType": "pmtiles",
       "geometryType": "polygon",
       "renderer": "maplibre",
       "status": "converted",
       "bounds": [
         [
-          52.32571,
-          -9.4017822
+          52.325666,
+          -9.402242
         ],
         [
-          54.4834043,
-          -6.6941167
+          54.484236,
+          -6.694117
         ]
       ],
       "minzoom": 0,
@@ -57835,12 +57832,9 @@
         "SHAPE_LEN"
       ],
       "generatedFrom": {
-        "pipeline": "build-test-vector-batch",
+        "pipeline": "build-test-pmtiles",
         "sourceFile": "render/source-cache/vector-intake/gsi-groundwater-flooding-medium.fgb",
-        "bytes": 1975947,
-        "files": 366,
-        "pbfFiles": 365,
-        "maxTileBytes": 67113
+        "bytes": 34732024
       },
       "keywords": [
         "geology-geophysics",
@@ -69837,11 +69831,11 @@
     {
       "id": "ni-licensed-waste-facilities-vector",
       "sourceMapId": "ni-licensed-waste-facilities",
-      "name": "Licensed Waste Facilities (NI)",
+      "name": "Licensed Waste Facilities (ROI)",
       "category": "Environment",
       "group": "Physical Geography",
       "provider": [
-        "NIEA"
+        "EPA"
       ],
       "date": "2026-06-30",
       "dateAdded": null,
@@ -69948,7 +69942,10 @@
         "Environment",
         "Physical Geography",
         "maplibre",
-        "vector tiles"
+        "vector tiles",
+        "republic of ireland",
+        "EPA",
+        "licensed"
       ],
       "detailUrl": "/render/metadata/layer-details-test2/ni-licensed-waste-facilities-vector.json"
     },
@@ -96739,7 +96736,7 @@
       "category": "Settlements",
       "group": "Communities",
       "provider": [
-        "Tailte Éireann"
+        "CSO"
       ],
       "date": "2011",
       "dateAdded": null,
@@ -99983,7 +99980,7 @@
       "category": "Settlements",
       "group": "Communities",
       "provider": [
-        "Tailte Éireann"
+        "CSO"
       ],
       "date": "2011",
       "dateAdded": null,

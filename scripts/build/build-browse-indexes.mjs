@@ -4,7 +4,7 @@ import path from 'node:path';
 import { resolveApprovedPublicationSources } from '../lib/approved-publication-index.mjs';
 import { normalizeFiles, normalizeLinks } from '../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../lib/source-availability.mjs';
-import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../lib/map-licence.mjs';
+import { catalogueLicenceResolver, licenceDisplay, mapRights, withoutInternalNotes } from '../lib/map-licence.mjs';
 import { publisherDescription } from '../lib/source-description.mjs';
 import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
@@ -62,7 +62,7 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  *   date?: string, year?: string | number, files?: unknown, file?: unknown, sourceFile?: unknown, data?: unknown, url?: string, source?: unknown }} RawMapVariant
  * @typedef {{
  *   id: string, slug?: string, name?: string, title?: string, label?: string, hidden?: boolean, placeholder?: boolean, featured?: boolean,
- *   category?: string, group?: string, scope?: string, description?: string, parentName?: string, cloneOf?: string, labelProperty?: string,
+ *   category?: string, group?: string, scope?: string, description?: string, descriptionBy?: string, dataNote?: string, parentName?: string, cloneOf?: string, labelProperty?: string,
  *   date?: string, year?: string | number, dateAdded?: string, dateEffective?: string, years?: unknown,
  *   geography?: string, region?: string, area?: string, country?: string,
  *   files?: object | null, file?: unknown, sourceFile?: unknown, data?: unknown, url?: string, source?: unknown, tiles?: unknown, pmtiles?: unknown, geojson?: unknown,
@@ -463,7 +463,9 @@ function main() {
   const accounts = accountNames([...sources, ...maps], publishers);
   sources.forEach((source, i) => { sources[i] = recordWithoutAccounts(source, publishers, accounts); });
   maps.forEach((map, i) => { maps[i] = recordWithoutAccounts(map, publishers, accounts); });
-  const rawMapsById = new Map((mapsData.maps || []).map((map) => [map.id, map]));
+  // The record as maps.json holds it, for a contributor's raw view, without the notes kept for the
+  // owner only (a held-back licence's terms, why a map is hidden; owner, 29 Nov 2026).
+  const rawMapsById = new Map((mapsData.maps || []).map((map) => [map.id, withoutInternalNotes(map)]));
   const rawDataEntriesById = new Map(normalizeArray(dataEntriesData.dataEntries || dataEntriesData.entries).map((entry) => [entry.id || entry.slug || slugify(entry.name || entry.title), entry]));
   const rawElectionsByKey = new Map(normalizeArray(electionManifest.elections).map((entry) => [entry.key, entry]));
   const rawBooksById = new Map(normalizeArray(booksData.books || booksData.items).map((book) => [`book:${book.id || book.slug || slugify(book.title || book.name)}`, book]));
@@ -686,6 +688,10 @@ function buildMaps(mapsData, dataEntriesData, categoriesById, mapClassInfoById, 
       // The map's own description or none: its category's tagline is not a description of the
       // map, and the page shows the map's dates and area in its place (owner, 19 Nov 2026).
       description: cleanText(map.description || ''),
+      // Who wrote the description, credited under it ("Description: OSNI"; owner, 29 Nov 2026).
+      descriptionBy: map.description ? cleanText(map.descriptionBy || '') || undefined : undefined,
+      // A plain fact about the data, such as records the map cannot place (owner, 29 Nov 2026).
+      dataNote: cleanText(map.dataNote || '') || undefined,
       date: yearPrecisionDate(map.date || map.year || map.dateAdded || null, map),
       years: collectYears(map),
       provider: normalizeArray(map.provider || map.providers),

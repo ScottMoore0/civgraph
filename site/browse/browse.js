@@ -3103,6 +3103,7 @@ function renderMapHeaderPanel(item) {
         <h1 class="browse-title browse-map-header__title">${escapeHtml(item['title'] || '')}</h1>
         ${dateLabel ? `<p class="browse-map-header__subtitle">${escapeHtml(String(dateLabel))}</p>` : ''}
         ${item['approximate']?.note ? `<p class="browse-map-header__approx">${escapeHtml(item['approximate'].note)}</p>` : ''}
+        ${item['dataNote'] ? `<p class="browse-map-header__description">${escapeHtml(String(item['dataNote']))}</p>` : ''}
         ${item['type'] === 'data-entry' ? renderStatisticSummary(item) : ''}
       </div>
     </section>

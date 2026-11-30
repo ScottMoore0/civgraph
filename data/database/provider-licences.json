@@ -117,11 +117,12 @@
       "id": "nisra",
       "names": ["NISRA"],
       "licence": "Open Government Licence v3.0",
-      "sourceHosts": ["opendatani.gov.uk", "www.nisra.gov.uk/publications/super-data-zone-boundaries-gis-format"],
-      "appliesTo": "NISRA open data on OpenDataNI, and the Data Zone and Super Data Zone boundary files whose download page states the licence (not NISRA mapping in general: its statement exempts mapping derived from OSNI)",
+      "sourceHosts": ["opendatani.gov.uk", "www.nisra.gov.uk/publications/super-data-zone-boundaries-gis-format", "www.nisra.gov.uk/publications/data-zone-boundaries-gis-format"],
+      "appliesTo": "NISRA open data on OpenDataNI, and the Data Zone and Super Data Zone boundary files whose download pages state the licence (not NISRA mapping in general: its statement exempts mapping derived from OSNI)",
       "citations": [
         { "label": "NISRA, Crown copyright", "url": "https://www.nisra.gov.uk/crown-copyright", "says": "Information on NISRA sites may be re-used under the Open Government Licence, except logos and Land & Property Services mapping, or anything derived from OSNI mapping." },
         { "label": "NISRA, Super Data Zone boundaries in GIS format", "url": "https://www.nisra.gov.uk/publications/super-data-zone-boundaries-gis-format", "says": "The Data Zone and Super Data Zone boundary downloads contain OSNI information licensed under the Open Government Licence v3.0." },
+        { "label": "NISRA, Data Zone boundaries in GIS format", "url": "https://www.nisra.gov.uk/publications/data-zone-boundaries-gis-format", "says": "The Data Zone boundary downloads contain OSNI information licensed under the Open Government Licence v3.0." },
         { "label": "OpenDataNI, Northern Ireland Statistics and Research Agency datasets", "url": "https://www.opendatani.gov.uk/organization/northern-ireland-statistics-and-research-agency", "says": "All 34 of NISRA's datasets on OpenDataNI name the UK Open Government Licence." }
       ],
       "checked": "2026-11-29"
