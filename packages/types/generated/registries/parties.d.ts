@@ -197,6 +197,8 @@ export interface PartiesRegistry {
   palettes: {
     description: string;
     elections: Palette;
+    /** Keyed by party id (packages/registries/src/party-resolver.mjs), not by name: the colour of a party no `elections` row names. The browser slice joins it with the `elections` rows resolved to their ids; a row here wins. */
+    electionsById: Palette;
     mapLocal: Palette;
     mapRoi: Palette;
     /** The STV count viewer's table (site/app/election-viewer-package/js/stages2.js getPartyColour): each party as the table wrote it, which the viewer folds with its own normalisePartyKey; where two rows fold alike the later row's colour wins. */

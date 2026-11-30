@@ -39,7 +39,8 @@ export const PERSONS = Object.freeze({
   /** [personId] -> a person's candidacies in date order */
   candidacies: `SELECT c.election_key AS electionKey, e.slug AS electionSlug, e.display_title AS electionTitle, e.date, e.body,
        c.contest_seq AS contestSeq, k.name AS contest, k.slug AS contestSlug, c.ord, c.name, c.name_as_printed AS nameAsPrinted, c.party_label AS party,
-       c.party_as_printed AS partyAsPrinted, c.party_id AS partyId, c.first_prefs AS firstPrefs, c.final_votes AS finalVotes,
+       c.party_as_printed AS partyAsPrinted, c.party_id AS partyId, json_extract(c.meta, '$.partyName') AS partyName,
+       c.first_prefs AS firstPrefs, c.final_votes AS finalVotes,
        c.elected, c.status, c.unopposed, c.colour
      FROM candidacies c
      JOIN ${T.elections} e ON e.key = c.election_key

@@ -6,7 +6,7 @@ import { appUrl, esc, fmtDate } from '../lib/format.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
 import { mountSearch, searchFormHtml } from './search-box.js';
 import { ELECTIONS_HOME_ORDER, alsoListedUnderBody, electionsHomeGroup } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
-import { alsoListedSources, bodyListing, bodySummaries } from '../lib/body-list.js';
+import { alsoListedSources, bodyListing, bodySummaries, latestPerBody } from '../lib/body-list.js';
 
 /**
  * The group a body belongs to on the home page: the election-bodies registry's electionsHome groups
@@ -17,6 +17,9 @@ export function bodyGroup(slug) {
   return electionsHomeGroup(slug);
 }
 const GROUP_ORDER = ELECTIONS_HOME_ORDER;
+
+/** The home page's words (keys of data/i18n/strings/elections.txt). */
+export const HOME_TEXT = Object.freeze({ recent: 'The latest election of each body' });
 
 /** @param {HTMLElement} root @param {import('../lib/route.js').Route} route @param {import('../app.js').ViewContext} ctx */
 export async function render(root, route, ctx) {
@@ -35,7 +38,8 @@ export async function render(root, route, ctx) {
   /** @type {Map<string, Array<import('../lib/body-list.js').BodySummary>>} */
   const groups = new Map(GROUP_ORDER.map((g) => [g, []]));
   for (const b of bodies.values()) groups.get(bodyGroup(b.slug))?.push(b);
-  const recent = all.filter((e) => e.kind !== 'by-election' && e.contestType === 'election').sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 12);
+  // The newest general election of each parliament, assembly, office and local government body.
+  const recent = latestPerBody(all, bodyGroup, GROUP_ORDER.filter((g) => g === electionsHomeGroup('') || g === electionsHomeGroup('local-government')));
   root.innerHTML = `
     <header class="el-head">
       <h1>Civgraph Elections</h1>
@@ -43,7 +47,7 @@ export async function render(root, route, ctx) {
       <p class="cg-notice cg-notice--warning el-preview">Preview: this app is not yet public. Figures come from the same records as Browse.</p>
     </header>
     ${searchFormHtml()}
-    <section aria-labelledby="el-recent"><h2 id="el-recent">Recent general elections</h2>
+    <section aria-labelledby="el-recent"><h2 id="el-recent">${esc(HOME_TEXT.recent)}</h2>
       <ul class="el-cards">${recent.map((e) => `<li><a class="cg-card" href="${appUrl.election(e.key)}"><span class="cg-card__title">${esc(e.displayTitle)}</span><span class="cg-card__meta">${esc(fmtDate(e.date))} · ${esc(e.body)}</span></a></li>`).join('')}</ul>
     </section>
     ${[...groups].filter(([, bs]) => bs.length).map(([g, bs]) => `

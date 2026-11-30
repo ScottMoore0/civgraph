@@ -110,7 +110,9 @@ test('modes: ties are striped and keyed, no figure is hatched, swing matches by 
   const w = modeFigures(areas, 'winner');
   assert.equal(w.figures[0].pattern, 'tie:Alliance|DUP');
   assert.deepEqual(w.patterns.get('tie:Alliance|DUP'), ['#123456', '#123456']);
-  assert.equal(w.figures[0].text, 'Tie: Alliance, DUP, 1 seat each');
+  // Two seats, one each: shared, not a tie (A9; benchmark of 29 Nov 2026, fix 8).
+  assert.equal(w.figures[0].text, 'Shared: Alliance, DUP, 1 seat each');
+  assert.equal(w.legend.at(-1)?.label, MAP_TEXT.keyShared);
   assert.equal(w.figures[1].text, 'DUP (D)');
   assert.match(w.figures[2].text, /votes not recorded/);
   assert.deepEqual(w.legend.map((l) => l.kind), ['swatch', 'swatch', 'split']);
@@ -123,10 +125,15 @@ test('modes: ties are striped and keyed, no figure is hatched, swing matches by 
   assert.equal(s.figures[1].value, 10);
   assert.equal(s.figures[1].text, 'DUP +10.0 points (60.0% to 70.0%)');
   assert.equal(s.title, "Change in DUP's share since Earlier (points)");
-  // Many ties share one key entry.
+  // Many shared contests have one key entry.
   const many = bundleAreas({ results: Array.from({ length: TIES_LISTED + 1 }, (_, i) => contest(`T${i}`, [cand('A', `P${i}`, 5, true), cand('B', `Q${i}`, 4, true)], { seatsTotal: 2 })) });
   const mw = modeFigures(many, 'winner');
-  assert.deepEqual(mw.legend.filter((l) => l.kind === 'split').map((l) => l.label), [MAP_TEXT.keyTies]);
+  assert.deepEqual(mw.legend.filter((l) => l.kind === 'split').map((l) => l.label), [MAP_TEXT.keyShared]);
+  // A single-member tie (equal votes, both declared) stays a tie, one entry each.
+  const one = bundleAreas({ results: [contest('Even', [cand('A', 'X', 5, true), cand('B', 'Y', 5, true)], { seatsTotal: 1 })] });
+  const ow = modeFigures(one, 'winner');
+  assert.equal(ow.figures[0]?.text, 'Tie: X, Y, 1 seat each');
+  assert.deepEqual(ow.legend.filter((l) => l.kind === 'split').map((l) => l.label), ['Tie: X, Y']);
 });
 
 test('margin mode: the closer, the darker; the filter keeps the close contests, sortable', () => {

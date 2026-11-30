@@ -47,6 +47,9 @@ export const MAP_TEXT = Object.freeze({
   keySpoilt: 'Spoilt ballots (% of the ballots cast)',
   keyMargin: 'Margin (% of the valid poll): the closer, the stronger the colour',
   keyTies: "Tie for most seats: stripes of the tied parties' colours",
+  // A multi-member contest where no party won more seats than another (a 5-seat STV contest won
+  // one seat each by five parties) is shared, not a tie (A9; benchmark of 29 Nov 2026, fix 8).
+  keyShared: "Shared: no party won more seats than the others (stripes of their colours)",
   votes: 'votes',
   pctValid: '% of the valid poll',
   marginMethod: "A contest's margin is the votes between the weakest member elected and the strongest candidate not elected: under the single transferable vote at the runner-up's last count, among the members elected then or later; otherwise in first preferences. Its percentage is of the valid poll.",
@@ -62,6 +65,8 @@ export const MAP_PATTERNS = Object.freeze({
   wonMany: '{party}: {seats} of {total} seats',
   tieOne: 'Tie: {parties}, 1 seat each',
   tieMany: 'Tie: {parties}, {seats} seats each',
+  sharedOne: 'Shared: {parties}, 1 seat each',
+  sharedMany: 'Shared: {parties}, {seats} seats each',
   topper: '{name} ({party}), {votes} first preferences ({share})',
   topperTie: 'Tie: {names}, {votes} first preferences each',
   topperVotes: '{name} ({party}), {votes} votes ({share})',
@@ -401,6 +406,9 @@ export function modeFigures(areas, mode, opt = {}) {
   if (mode === 'winner' || mode === 'topper') {
     /** @type {Map<string, string>} */
     const used = new Map();
+    /** The stripes of multi-member contests shared between parties level on seats: one key entry. */
+    /** @type {Set<string>} */
+    const sharedIds = new Set();
     raw = areas.map((a) => {
       /** @type {Array<{ party: string, colour: string }>} */
       let who = [];
@@ -412,8 +420,10 @@ export function modeFigures(areas, mode, opt = {}) {
         if (!m.parties.length) return blank(a.poll === 'polled' ? MAP_TEXT.noSeat : a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.notRecorded);
         who = m.parties.map((p) => ({ party: p, colour: /** @type {MapCandidate} */ (a.candidates.find((c) => c.party === p)).colour }));
         const lone = a.candidates.filter((c) => c.elected);
+        const shared = m.tie && a.seats > 1;
+        if (shared) sharedIds.add(`tie:${m.parties.join('|')}`);
         text = m.tie
-          ? fill(m.seats === 1 ? MAP_PATTERNS.tieOne : MAP_PATTERNS.tieMany, { parties: m.parties.join(', '), seats: m.seats })
+          ? fill(shared ? (m.seats === 1 ? MAP_PATTERNS.sharedOne : MAP_PATTERNS.sharedMany) : (m.seats === 1 ? MAP_PATTERNS.tieOne : MAP_PATTERNS.tieMany), { parties: m.parties.join(', '), seats: m.seats })
           : a.seats === 1 && lone.length === 1
             ? fill(MAP_PATTERNS.wonOne, { party: /** @type {string} */ (m.parties[0]), name: /** @type {MapCandidate} */ (lone[0]).name })
             : fill(MAP_PATTERNS.wonMany, { party: /** @type {string} */ (m.parties[0]), seats: m.seats, total: a.seats });
@@ -440,9 +450,11 @@ export function modeFigures(areas, mode, opt = {}) {
     });
     title = mode === 'winner' ? MAP_TEXT.keyWinner : MAP_TEXT.keyTopper;
     // Up to TIES_LISTED ties each have their own entry; more (a local election has dozens) share one.
-    const ties = [...patterns];
+    const ties = [...patterns].filter(([id]) => !sharedIds.has(id));
+    const sharedFirst = [...patterns].find(([id]) => sharedIds.has(id));
     legend = [
       ...[...used].sort((x, y) => x[0].localeCompare(y[0])).map(([label, colour]) => ({ kind: /** @type {const} */ ('swatch'), colours: [colour], label })),
+      ...(sharedFirst ? [{ kind: /** @type {const} */ ('split'), colours: sharedFirst[1], label: MAP_TEXT.keyShared }] : []),
       ...(ties.length > TIES_LISTED
         ? [{ kind: /** @type {const} */ ('split'), colours: /** @type {[string, string[]]} */ (ties[0])[1], label: MAP_TEXT.keyTies }]
         : ties.map(([id, colours]) => ({ kind: /** @type {const} */ ('split'), colours, label: fill(MAP_PATTERNS.keyTie, { parties: id.slice(4).split('|').join(', ') }) }))),

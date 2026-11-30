@@ -6,7 +6,7 @@ const path = require('path');
 // votes, other systems" on an election page, and embeds (off by default; a local preview shows the
 // panel). The record views need the records build, as in elections-app.spec.cjs.
 const ROOT = path.join(__dirname, '..', '..');
-const RECORDS = fs.existsSync(path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
+const RECORDS = fs.existsSync(process.env.CIVGRAPH_RECORDS_DB || path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
 
 /** No sideways scroll at the current width. */
 async function fitsWidth(page) {
@@ -41,7 +41,8 @@ test.describe('Civgraph Elections: context, other systems, embeds', () => {
     await expect(box).toContainText('Also held for these boundaries: census 2001.');
     await page.goto('/elections/house-of-commons-of-the-united-kingdom-2024-07-04/belfast-east/');
     await expect(page.locator('[data-el-census]')).toHaveAttribute('data-state', 'not-held');
-    await expect(page.locator('[data-el-census]')).toContainText('Not yet held');
+    // Nothing held for these boundaries: the section is hidden (D7; benchmark of 29 Nov 2026, fix 8).
+    await expect(page.locator('[data-el-census]')).toBeHidden();
   });
 
   test('same votes, other systems: closed until opened, then every system shares out the 90 seats', async ({ page }) => {

@@ -335,3 +335,21 @@ export function createPartyResolver(registry) {
     mergedSlugsOf: (id) => [...new Set(mergedSlugs.get(`party:${id}`) || [])],
   };
 }
+
+/**
+ * The election palette keyed by party id: each `elections` row (keyed by a folded name) resolved
+ * to the party it names, a later row winning as in that palette, then the `electionsById` rows
+ * (keyed by id), which win. The records give a party the name the registry gives it ("Democratic
+ * Unionist Party"), which the name-keyed palette ("dup") does not hold, so a summary row is
+ * coloured by its id (Elections benchmark of 29 Nov 2026, fix 1).
+ * @param {PartyResolverRegistry & { palettes: { elections: Array<{ party: string, colour: string }>, electionsById: Array<{ party: string, colour: string }> } }} registry
+ * @returns {Array<[string, string]>} [party id, colour], sorted by id
+ */
+export function electionColoursById(registry) {
+  const { resolve } = createPartyResolver(registry);
+  /** @type {Map<string, string>} */
+  const byId = new Map();
+  for (const { party, colour } of registry.palettes.elections) byId.set(resolve(party).id, colour.toLowerCase());
+  for (const { party, colour } of registry.palettes.electionsById) byId.set(party, colour.toLowerCase());
+  return [...byId].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}

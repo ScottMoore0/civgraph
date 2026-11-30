@@ -5,3 +5,6 @@ import sourceKinds from './source-kinds.mjs';
 
 /** Source kind id -> what a contest's Sources panel calls it ('' shows no kind). @type {Readonly<Record<string, string>>} */
 export const sourceKindLabels = sourceKinds.labels;
+
+/** Source kind id -> its strength, 1 the strongest (an official return): the order a contest's sources are listed in. @type {Readonly<Record<string, number>>} */
+export const sourceKindStrength = sourceKinds.strength;

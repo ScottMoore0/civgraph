@@ -9,7 +9,7 @@ import { latestRun } from '../lib/lifecycle.js';
 import { genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql } from '../lib/limits.js';
 import { GENDER_BREAKDOWN } from '../config.js';
 import {
-  DIMENSIONS, FILTERS, MEASURES, OUTCOMES, pivotCsv, pivotSql, pivotTable, queryFromState, settingsOf, stateFromQuery, whereSql,
+  DIMENSIONS, FILTERS, MEASURES, OUTCOMES, PARTY_LIST_SQL, pivotCsv, pivotSql, pivotTable, queryFromState, settingsOf, stateFromQuery, whereSql,
 } from '../lib/pivot.js';
 import { PIVOT_RUN } from '../state-machines.js';
 import { siteNumber } from '../../../pkg/core/src/format.js';
@@ -110,13 +110,13 @@ export async function render(root, route, ctx) {
   /** The election and party lists of the bodies a run reads. */
   const fillFilterLists = async (/** @type {import('../lib/pivot.js').PivotState} */ settings, /** @type {number} */ token) => {
     const elections = /** @type {Array<{ k: string, t: string, date: string }>} */ (await queryBodies(settings.bodies, 'SELECT DISTINCT election_key AS k, election AS t, date FROM rows ORDER BY date DESC'));
-    const parties = /** @type {Array<{ p: string, n: number }>} */ (await queryBodies(settings.bodies, 'SELECT party AS p, COUNT(*) AS n FROM rows GROUP BY party ORDER BY n DESC LIMIT 200'));
+    const parties = /** @type {Array<{ p: string, name: string, n: number }>} */ (await queryBodies(settings.bodies, PARTY_LIST_SQL));
     if (ctx.stale() || !runs.isLatest(token)) return;
     listsFor = settings.bodies.join(',');
     const sel = settings.filters['election'] || [];
     $('pv-election').innerHTML = `<option value="">All</option>${elections.map((e) => `<option value="${esc(e.k)}"${sel.includes(e.k) ? ' selected' : ''}>${esc(e.t)}</option>`).join('')}`;
-    const ps = settings.filters['party'] || [];
-    $('pv-party').innerHTML = parties.map((p) => `<option value="${esc(p.p)}"${ps.includes(p.p) ? ' selected' : ''}>${esc(p.p)} (${fmtInt(p.n)})</option>`).join('');
+    const ps = settings.filters['pf'] || [];
+    $('pv-party').innerHTML = parties.map((p) => `<option value="${esc(p.p)}"${ps.includes(p.p) ? ' selected' : ''}>${esc(p.name || p.p)} (${fmtInt(Number(p.n))})</option>`).join('');
   };
 
   /**
@@ -191,10 +191,10 @@ export async function render(root, route, ctx) {
     const el = $('pv-election').value;
     if (el) filters['election'] = [el];
     const ps = multi('pv-party');
-    if (ps.length) filters['party'] = ps;
+    if (ps.length) filters['pf'] = ps;
     const oc = $('pv-outcome').value;
     if (oc) filters['outcome'] = [oc];
-    for (const f of Object.keys(FILTERS)) if (!['election', 'party', 'outcome'].includes(f) && state.filters[f]) filters[f] = state.filters[f];
+    for (const f of Object.keys(FILTERS)) if (!['election', 'pf', 'outcome'].includes(f) && state.filters[f]) filters[f] = state.filters[f];
     state = stateFromQuery(new URLSearchParams(queryFromState({
       bodies: bodiesSel.length ? bodiesSel : state.bodies, rows: $('pv-rows').value, cols: $('pv-cols').value, measure: $('pv-measure').value, from: year('pv-from'), to: year('pv-to'), filters,
     })));
@@ -211,6 +211,7 @@ export async function render(root, route, ctx) {
     if (state.bodies.join(',') !== bodiesBefore) {
       bodiesBefore = state.bodies.join(',');
       delete state.filters['election'];
+      delete state.filters['pf'];
       delete state.filters['party'];
       history.replaceState(null, '', `/elections/pivot/?${queryFromState(state)}`);
     }

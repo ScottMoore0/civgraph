@@ -343,6 +343,8 @@ export interface ElectionsAreaHistoryAnswer {
       unopposed?: number | null;
       status?: string | null;
       colour?: string | null;
+      partyId?: string | null;
+      partyName?: string | null;
       [key: string]: unknown;
     }>;
     [key: string]: unknown;
@@ -512,6 +514,9 @@ export interface PersonsCandidaciesAnswer {
     status?: string | null;
     unopposed?: boolean;
     colour?: string | null;
+    partyAsPrinted?: string | null;
+    partyId?: string | null;
+    partyName?: string | null;
     [key: string]: unknown;
   }>;
   [key: string]: unknown;

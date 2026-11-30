@@ -265,8 +265,8 @@ test('over the records build: the benchmark searches find the right things, and 
     const series = seriesOf(JSON.parse(JSON.stringify(answer)), partyKeyFor(names));
     const commons = series.find((s) => s.bodySlug === 'house-of-commons-of-the-united-kingdom');
     const verdict = (date) => contestVerdict(/** @type {any} */ (commons?.contests.find((m) => m.contest.date === date)), fmt);
-    assert.match(verdict('2024-07-04'), /^DUP win, on new boundaries, majority /, 'Strangford was redrawn for 2024');
-    assert.match(verdict('2019-12-12'), /^DUP hold, majority /);
+    assert.match(verdict('2024-07-04'), /^Democratic Unionist Party win, on new boundaries, majority /, 'Strangford was redrawn for 2024 (the registry name: benchmark of 29 Nov 2026, fix 4)');
+    assert.match(verdict('2019-12-12'), /^Democratic Unionist Party hold, majority /);
     const assembly = series.find((s) => s.bodySlug === 'northern-ireland-assembly');
     assert.ok(assembly && memberGrid(assembly).columns >= 5);
     assert.ok(trendPoints(assembly).length > 10);

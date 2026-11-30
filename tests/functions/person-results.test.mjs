@@ -84,7 +84,7 @@ test('the results page: every candidacy with its stage, party and name as printe
   assert.equal(rows[0], 'Date | Election | Body | Area | Party as printed | Votes | % | Stage | Result');
   assert.equal(rows[1], "20 October 1982 | 1982 Assembly election | Northern Ireland Assembly | Area 00 (as printed: George M'Manus) | Ind. U. | 1,366 | 20.8% | Elected Stage 2 | Elected");
   assert.equal(rows[2], '20 October 1982 | 1982 Assembly election | Northern Ireland Assembly | Area 01 |  | Unopposed |  |  | Elected unopposed');
-  assert.equal(rows[3], '20 October 1982 | 1982 Assembly election | Northern Ireland Assembly | Area 02 |  | 1,366 |  | Excluded Stage 3/5 | Not elected');
+  assert.equal(rows[3], '20 October 1982 | 1982 Assembly election | Northern Ireland Assembly | Area 02 |  | 1,366 |  | Excluded Stage 4 of 5 | Not elected');
   assert.ok(html.includes('1–50 of 60'));
   assert.ok(html.includes(`<a href="/browse/persons/${PERSON.slug}/results?page=2" rel="next">Next</a>`));
 });
@@ -120,7 +120,7 @@ test('the pure parts: the address, the stage words, the party as printed', () =>
   // One stage: no stage shown. Irish bodies count, NI ones stage.
   assert.equal(resultStage({ electionKey: 'x', stages: 1, elected: 1, electedAt: 1 }), '');
   assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', contest: 'Cork Borough', stages: 9, elected: 1, electedAt: 4 }), 'Elected Count 4');
-  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'northern-ireland-assembly', contest: 'Strangford', stages: 9, elected: 0, excluded: 1, excludedAt: 2 }), 'Excluded Stage 2/9');
+  assert.equal(resultStage({ electionKey: 'x', bodySlug: 'northern-ireland-assembly', contest: 'Strangford', stages: 9, elected: 0, excluded: 1, excludedAt: 2 }), 'Excluded Stage 3 of 9');
   assert.equal(resultStage({ electionKey: 'x', bodySlug: 'dail-eireann', stages: 9, elected: 0, excluded: 0 }), '');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', ballotDescription: 'Sinn Féin', partyAsPrinted: 'SF', party: 'Sinn Féin' }), 'Sinn Féin');
   assert.equal(resultPartyAsPrinted({ electionKey: 'x', partyAsPrinted: 'Ind. U.', party: 'Independent Unionist' }), 'Ind. U.');

@@ -6,7 +6,7 @@
  * partly checked, or not checked, sets the badge, so the badge and the note never disagree.
  * Pure: unit test elections-app-fixes.test.mjs. The words are keyed in data/i18n/strings/elections.txt (R10).
  */
-import { sourceKindLabels } from '../../../pkg/registries/src/browser/source-kind-labels.mjs';
+import { sourceKindLabels, sourceKindStrength } from '../../../pkg/registries/src/browser/source-kind-labels.mjs';
 
 /** Every fixed wording (keys of data/i18n/strings/elections.txt). */
 export const SOURCE_WORDS = Object.freeze({
@@ -73,4 +73,21 @@ export function sourceWords(ci) {
   else if (not && !ci.checked) note = note.slice(not[0].length);
   const badgeText = badge === 'checked' ? SOURCE_WORDS.checked : badge === 'partly' ? SOURCE_WORDS.partlyChecked : SOURCE_WORDS.notChecked;
   return { title, kind, scope, badge, badgeText, note };
+}
+
+/**
+ * A contest's sources, strongest first (benchmark of 29 Nov 2026, fix 10: the most-viewed results
+ * listed a results website before an official return): by the source-kinds registry's strength
+ * (an official return or count sheet, an academic compilation, a book, a newspaper, a results
+ * compilation, a directory, a website; a citation with no kind counts as "other"), then the ones
+ * checked against the figures before the rest, then as the records list them. Pure.
+ * @template {{ kind?: string | null, checked?: boolean | number | null }} C
+ * @param {readonly C[]} citations
+ * @returns {C[]}
+ */
+export function strongestFirst(citations) {
+  const other = sourceKindStrength['other'] ?? 99;
+  const rank = (/** @type {C} */ c) => (c.kind && sourceKindStrength[c.kind] !== undefined ? /** @type {number} */ (sourceKindStrength[c.kind]) : other);
+  const checked = (/** @type {C} */ c) => (c.checked === true || c.checked === 1 ? 0 : 1);
+  return citations.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || checked(a.c) - checked(b.c) || a.i - b.i).map((x) => x.c);
 }

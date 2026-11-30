@@ -16,8 +16,8 @@ import { ordinalKey } from '../../../core/src/stv-stages.mjs';
 /** @typedef {'stage' | 'count'} CountWord */
 
 export const COUNT_WORDS_TEXT = Object.freeze({
-  stage: Object.freeze({ word: 'Stage', column: 'Stage {count}', electedBadge: 'Elected Stage {count}', excludedBadge: 'Excluded Stage {count}/{total}' }),
-  count: Object.freeze({ word: 'Count', column: 'Count {count}', electedBadge: 'Elected Count {count}', excludedBadge: 'Excluded Count {count}/{total}' }),
+  stage: Object.freeze({ word: 'Stage', column: 'Stage {count}', electedBadge: 'Elected Stage {count}', excludedBadge: 'Excluded Stage {count} of {total}' }),
+  count: Object.freeze({ word: 'Count', column: 'Count {count}', electedBadge: 'Elected Count {count}', excludedBadge: 'Excluded Count {count} of {total}' }),
   exclusion: 'Exclusion of {names}',
   surplus: "Transfer of {name}'s surplus",
   // One operation a header: what a source merged into one column says so (owner, 28 Nov 2026).
@@ -124,7 +124,8 @@ export function transferOutLabel({ surpluses = [], exclusions = [] }) {
 }
 
 /**
- * A candidate's status cell, as text lines: ["Elected Stage 1"], ["Excluded Stage 2/6"],
+ * A candidate's status cell, as text lines: ["Elected Stage 1"], ["Excluded Stage 3 of 6"] (the
+ * stage that passes their votes on, as its header says: the next shown after excludedAt, fix 7),
  * ["Not elected"]. `display` turns a source stage number into the number the table shows.
  * @param {{ electedAt: number | null, excludedAt: number | null }} stage
  * @param {boolean} elected
@@ -133,6 +134,6 @@ export function transferOutLabel({ surpluses = [], exclusions = [] }) {
 export function statusText(stage, elected, { word, total, display = (n) => n }) {
   const T = COUNT_WORDS_TEXT[word];
   if (elected) return stage.electedAt ? fill(T.electedBadge, { count: display(stage.electedAt) }) : 'Elected';
-  if (stage.excludedAt) return fill(T.excludedBadge, { count: display(stage.excludedAt), total });
+  if (stage.excludedAt) return fill(T.excludedBadge, { count: Math.min(display(stage.excludedAt) + 1, total), total });
   return COUNT_WORDS_TEXT.notElected;
 }

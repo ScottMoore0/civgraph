@@ -12,5 +12,18 @@ export default {
   "directory": "directory",
   "web": "website",
   "other": ""
+ },
+ "strength": {
+  "news": 4,
+  "newspaper": 4,
+  "official": 1,
+  "official-count-sheets": 1,
+  "academic": 2,
+  "book": 3,
+  "book-or-print": 3,
+  "results-compilation": 5,
+  "directory": 6,
+  "web": 7,
+  "other": 8
  }
 };

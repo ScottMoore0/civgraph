@@ -79,7 +79,8 @@ test('D1: each picker lists only the bodies its tool can show', () => {
   ];
   assert.deepEqual([...(toolBodySlugs('swing', bodies) || [])], ['assembly']);
   assert.deepEqual([...(toolBodySlugs('compare', bodies) || [])], ['assembly', 'seanad', 'euro-ni']);
-  assert.deepEqual([...(toolBodySlugs('map', bodies) || [])], ['assembly', 'euro-ni']);
+  // One area, however many seats, is no map (benchmark of 29 Nov 2026, fix 9).
+  assert.deepEqual([...(toolBodySlugs('map', bodies) || [])], ['assembly']);
   assert.equal(toolBodySlugs('swing', [{ slug: 'x' }]), null, 'extracts without tool figures: no filter');
   assert.equal(toolBodySlugs('swing', null), null);
   assert.equal(fitsTool('swing', t(2, 2, true)), true);

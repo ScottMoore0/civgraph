@@ -43,8 +43,13 @@ export const MEASURES = /** @type {Readonly<Record<MeasureId, Measure>>} */ (Obj
   turnout: { label: 'Average turnout of contests (%)', sql: 'AVG(turnout_pct)', digits: 1, contest: true },
 }));
 
-/** Filters the URL can carry: query name -> column. */
-export const FILTERS = Object.freeze({ election: 'election_key', party: 'party', outcome: 'outcome', kind: 'kind', gender: 'gender', area: 'area' });
+/**
+ * Filters the URL can carry: query name -> column. `pf` is the party (its id, the extracts'
+ * party_slug), the one the form offers; `party` the ballot label as printed, kept for the
+ * addresses saved before 29 Nov 2026 (Elections benchmark, fix 4: the list showed "UUP" and
+ * "DUP" beside the parties' names in the rows).
+ */
+export const FILTERS = Object.freeze({ election: 'election_key', pf: 'party_slug', party: 'party', outcome: 'outcome', kind: 'kind', gender: 'gender', area: 'area' });
 
 /** The outcomes the Outcome filter offers (the extracts' `outcome` column, model.mjs outcomeOf). */
 export const OUTCOMES = Object.freeze(['elected', 'elected unopposed', 'excluded', 'not elected']); // arch-ok R6: outcome labels pending the statuses registry
@@ -120,6 +125,15 @@ export const lit = (/** @type {unknown} */ v) => `'${String(v).replace(/'/g, "''
 export const FOLDED_PARTY_SQL = 'LEFT JOIN (SELECT party_slug AS pf_slug, first(party_name ORDER BY n DESC, party_name) AS pf_name '
   + 'FROM (SELECT party_slug, party_name, COUNT(*) AS n FROM rows WHERE party_slug IS NOT NULL GROUP BY party_slug, party_name) GROUP BY party_slug) pf '
   + 'ON rows.party_slug = pf.pf_slug';
+
+/**
+ * The Party filter's list: each party (party_slug) under the name the Party dimension gives it
+ * (FOLDED_PARTY_SQL's rule: the party_name most used, the alphabetically first on a tie), with
+ * its candidacies, most first.
+ */
+export const PARTY_LIST_SQL = 'SELECT party_slug AS p, first(party_name ORDER BY n DESC, party_name) AS name, SUM(n) AS n '
+  + 'FROM (SELECT party_slug, party_name, COUNT(*) AS n FROM rows WHERE party_slug IS NOT NULL GROUP BY party_slug, party_name) '
+  + 'GROUP BY party_slug ORDER BY n DESC, name LIMIT 200';
 
 /** The column expression of a dimension (booleans and nulls made readable). */
 export function dimSql(/** @type {string} */ d) {

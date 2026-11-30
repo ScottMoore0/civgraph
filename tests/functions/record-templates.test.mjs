@@ -332,13 +332,13 @@ test('contest: an STV outcome gives its stage in the body’s word and the order
   };
   assert.equal(result('W T Cosgrave'), '<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> Elected Stage 1 · 1st elected');
   assert.equal(result('Seán French'), '<span class="cg-elected-mark" aria-hidden="true">&#10003;</span> Elected Stage 3 · 2nd elected');
-  assert.equal(result('Mary Kelly'), 'Excluded Stage 2/3');
+  assert.equal(result('Mary Kelly'), 'Excluded Stage 3 of 3');
   assert.equal(result('John Horgan'), 'Not elected');
   assert.ok(body.includes('data-order-note>The order of election is derived from the count'), 'the derived order is noted');
   assert.ok(body.includes('data-label="Stage 2">280</td>'), 'the rounds are stages for a Northern Ireland body');
   // An Irish body counts: the same contest says Count.
   const irish = render(electionBody({ ...STAGED_PAGE, election: { ...STAGED_PAGE.election, meta: { bodySlug: 'dail-eireann' } } }));
-  assert.ok(irish.includes('Excluded Count 2/3') && irish.includes('data-label="Count 2">280</td>'));
+  assert.ok(irish.includes('Excluded Count 3 of 3') && irish.includes('data-label="Count 2">280</td>'));
   // The order as the source prints it: no note.
   const printed = render(electionBody({ ...STAGED_PAGE, candidates: STAGED_PAGE.candidates.map((c) => ({ ...c, electedOrder: c.elected ? 2 - c.ord : null, electedOrderBasis: c.elected ? 'source' : null })) }));
   assert.ok(printed.includes('Elected Stage 3 · 1st elected') && !printed.includes('data-order-note'));

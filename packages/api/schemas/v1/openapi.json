@@ -1454,6 +1454,18 @@
                                         "string",
                                         "null"
                                       ]
+                                    },
+                                    "partyId": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "partyName": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
                                     }
                                   },
                                   "required": [
@@ -2112,6 +2124,24 @@
                                 "type": "boolean"
                               },
                               "colour": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "partyAsPrinted": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "partyId": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "partyName": {
                                 "type": [
                                   "string",
                                   "null"

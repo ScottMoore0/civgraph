@@ -9,7 +9,7 @@
 import { areaHistory, partyNames } from '../lib/api.js';
 import { boundaryChanges, memberGrid, partyKeyFor, seriesOf, trendPoints } from '../lib/area.js';
 import { appUrl, esc, fmtDate, fmtInt, fmtPct, positive } from '../lib/format.js';
-import { partyChip } from '../lib/party.js';
+import { asPrintedHtml, partyChip } from '../lib/party.js';
 import { areaUrl, layerMapUrl, personAppUrl } from '../lib/place-urls.js';
 import { TEXT, fill } from '../lib/places-text.js';
 import { trendChart, trendTable } from '../lib/trend.js';
@@ -91,7 +91,7 @@ function gridHtml(grid, id) {
   const inner = (cell) => {
     const url = personAppUrl(cell.member);
     const who = url ? `<a href="${esc(url)}">${esc(cell.member.name)}</a>` : esc(cell.member.name);
-    return `${who}${cell.isNew ? ` <span class="cg-badge">${esc(TEXT.areaMembersNew)}</span>` : ''}<br>${partyChip(cell.member.party, cell.member.colour)}`;
+    return `${who}${cell.isNew ? ` <span class="cg-badge">${esc(TEXT.areaMembersNew)}</span>` : ''}<br>${partyChip(cell.member.party, cell.member.colour)}${asPrintedHtml(cell.member.party, cell.member.printed, esc)}`;
   };
   /** @param {{ member: Member, isNew: boolean } | null} cell */
   const cellHtml = (cell) => (cell ? `<td class="el-member${cell.isNew ? ' el-member--new' : ''}">${inner(cell)}</td>` : '<td class="el-member el-member--empty">—</td>');

@@ -388,6 +388,10 @@ export function isElectionByElectionScope({ body = '', bodyGroup = null, date = 
   ) {
     return false;
   }
+  // The fifteen by-elections of 23 January 1986, held on one day when the unionist MPs resigned
+  // their seats over the Anglo-Irish Agreement: by-elections, however many (Elections benchmark of
+  // 29 Nov 2026, fix 5; Browse had corrected only its own title).
+  if (normalizedBody === 'house of commons of the united kingdom' && String(date || '').slice(0, 10) === '1986-01-23') return true;
   const names = electionConstituencyNames(constituencies);
   if (!names.length) return false;
   // A day the body's registry lists as a general election is one, however few its contests.

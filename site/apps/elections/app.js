@@ -8,7 +8,7 @@
 import { isAppHref, parseRoute } from './lib/route.js';
 import { APP_NAME, documentTitle } from '../../pkg/core/src/elections-app-routes.mjs';
 import { esc } from './lib/format.js';
-import { createViewScope } from './lib/lifecycle.js';
+import { createViewScope, failureHtml } from './lib/lifecycle.js';
 import { announce, announcement, moveFocus, watchScrollAreas } from './lib/a11y.js';
 import { ROUTE, TOOLS_MENU, settle } from './state-machines.js';
 
@@ -112,7 +112,9 @@ async function render({ keepScroll = false } = {}) {
     const status = /** @type {{ status?: number } | null} */ (err)?.status;
     root.innerHTML = status === 404
       ? '<h1>Not found</h1><p>There is no election or contest at this address. <a href="/elections/">All elections</a>.</p>'
-      : `<h1>Something went wrong</h1><p class="cg-notice cg-notice--danger">${esc(/** @type {Error} */ (err)?.message || err)}</p>`;
+      : failureHtml(err, esc);
+    // The panel's button reloads the page: after a deploy, the way to the new modules (fix 3).
+    root.querySelector('[data-reload]')?.addEventListener('click', () => location.reload(), { signal: mine.signal });
     document.title = APP_NAME;
     root.dataset['route'] = routeRun.to(status === 404 ? 'not-found' : 'failed');
     settle(root.querySelector('h1')?.textContent || '');

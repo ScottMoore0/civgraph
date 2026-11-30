@@ -20,7 +20,8 @@ import { foldText } from './search.js';
  * @property {string} contest
  * @property {string} contestSlug
  * @property {string | null} nameAsPrinted  the candidacy's name as the source printed it (decision O5), or null
- * @property {string} party
+ * @property {string} party    the party it is counted under: the registry's name (partyName), else the label
+ * @property {string} printed  the label as recorded, shown beside the party where they differ
  * @property {string | null} colour  the party's colour as the candidacy records it
  * @property {number | null} votes
  * @property {number | null} share
@@ -48,7 +49,9 @@ export function careerRows(candidacies, recordElections = []) {
       contest: c.contest,
       contestSlug: String(c.contestSlug || ''),
       nameAsPrinted: typeof c.nameAsPrinted === 'string' && c.nameAsPrinted.trim() ? c.nameAsPrinted.trim() : null,
-      party: String(c.party || ''),
+      // The party, not the label as printed (Elections benchmark of 29 Nov 2026, fix 4).
+      party: String((c.party && c.partyName) || c.party || ''),
+      printed: String(c.party || ''),
       colour: typeof c.colour === 'string' ? c.colour : null,
       votes,
       share: shares.get(`${c.electionKey}|${foldText(c.contest)}`) ?? null,

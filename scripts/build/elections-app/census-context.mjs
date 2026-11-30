@@ -324,7 +324,8 @@ async function main() {
         block(2011, ks2011w, byArea(ks2011w.figures, deaOf, 'deas-1993-vector'), 'wards of 1992, summed into District Electoral Areas'),
       ] },
       { id: 'pc-2008', layers: ['pc-2008-vector', 'assembly-areas-2008-alias'], censuses: [block(2011, ks2011aa, byArea(ks2011aa.figures, (c) => /** @type {string} */ (ks2011aa.labels.get(c)), 'pc-2008-vector'), 'Assembly Areas')] },
-      { id: 'pc-1995', layers: ['pc-1995-vector', 'assembly-areas-1995-alias'], censuses: [block(2001, ks2001pc, byArea(ks2001pc.figures, (c) => /** @type {string} */ (ks2001pc.labels.get(c)), 'pc-1995-vector'), 'parliamentary constituencies')] },
+      // forum-1995 is a clone of pc-1995 (data/database/maps.json cloneOf): the 1996 Forum's contests share its census.
+      { id: 'pc-1995', layers: ['pc-1995-vector', 'assembly-areas-1995-alias', 'forum-1995-alias'], censuses: [block(2001, ks2001pc, byArea(ks2001pc.figures, (c) => /** @type {string} */ (ks2001pc.labels.get(c)), 'pc-1995-vector'), 'parliamentary constituencies')] },
     ],
   };
   mkdirSync(path.dirname(path.join(REPO, OUT)), { recursive: true });

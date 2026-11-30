@@ -520,7 +520,7 @@ parliamentary constituencies ¦ ¦
 @elections.stv.count_word.order_both Count {count} {others} excluded; {names} elected ¦ ¦
 @elections.stv.count_word.order_none Count {count} Not recorded ¦ ¦
 @elections.stv.count_word.elected Elected Count {count} ¦ ¦
-@elections.stv.count_word.excluded Excluded Count {count}/{total} ¦ ¦
+@elections.stv.count_word.excluded Excluded Count {count} of {total} ¦ ¦
 @elections.stv.count_word.position Count {count} of {total} ¦ ¦
 @elections.stv.count_word.last This was the last count. ¦ ¦
 @elections.stv.stage_word.column Stage {count} ¦ ¦
@@ -537,7 +537,7 @@ parliamentary constituencies ¦ ¦
 @elections.stv.stage_word.order_both Stage {count} {others} excluded; {names} elected ¦ ¦
 @elections.stv.stage_word.order_none Stage {count} Not recorded ¦ ¦
 @elections.stv.stage_word.elected Elected Stage {count} ¦ ¦
-@elections.stv.stage_word.excluded Excluded Stage {count}/{total} ¦ ¦
+@elections.stv.stage_word.excluded Excluded Stage {count} of {total} ¦ ¦
 @elections.stv.stage_word.position Stage {count} of {total} ¦ ¦
 @elections.stv.stage_word.last This was the last stage. ¦ ¦
 @elections.stv.count.first_counted The first preferences were counted. ¦ ¦
@@ -557,7 +557,7 @@ parliamentary constituencies ¦ ¦
 @elections.stv.count.top_gain {name} gained the most, {n} votes. ¦ ¦
 @elections.stv.count.nt_recorded {n} votes could not be passed on, because no further preference was marked for a candidate still in the count. ¦ ¦
 @elections.stv.count.nt_derived {n} votes did not pass to any candidate (worked out from the totals). ¦ ¦
-@elections.stv.count.excluded_only {name} was excluded. ¦ ¦
+@elections.stv.count.excluded_only {name} had the fewest votes and is excluded: their votes are passed on at the next count. ¦ ¦
 @elections.stv.count.quiet No votes moved at this count. ¦ ¦
 @elections.stv.count.order_only The source gives the count at which each candidate was elected or excluded, but not the votes moved, so no transfers are shown. ¦ ¦
 @elections.stv.count.droop The quota is {n} votes: the valid poll of {total} divided by {k} (the {m} seats plus one), rounded down, plus one. This is the Droop quota. ¦ ¦
@@ -702,3 +702,13 @@ parliamentary constituencies ¦ ¦
 @elections.stv.values.show Show values ({n} per vote) ¦ ¦
 @elections.stv.values.votes Figures are votes: the printed values divided by {n}. ¦ ¦
 @elections.stv.values.values Figures are the printed values: {n} for each vote. ¦ ¦
+@elections.failure.updated The site has been updated since this page was opened. Reload the page to use the new version. ¦ ¦
+@elections.failure.reload Reload the page ¦ ¦
+@elections.contest.list_col List ¦ ¦
+@elections.contest.list_members Members elected ¦ ¦
+@elections.map.key_shared Shared: no party won more seats than the others (stripes of their colours) ¦ ¦
+@elections.map_pattern.shared_one Shared: {parties}, 1 seat each ¦ ¦
+@elections.map_pattern.shared_many Shared: {parties}, {seats} seats each ¦ ¦
+@elections.bodies.bodies_group Parliaments, assemblies and offices ¦ ¦
+@elections.bodies.councils_group Other councils ¦ ¦
+@elections.home.recent The latest election of each body ¦ ¦

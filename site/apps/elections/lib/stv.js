@@ -42,9 +42,9 @@ import { electedStage, ordinalKey } from '../../../pkg/core/src/stv-stages.mjs';
  * 2026): "Stage" for the Northern Ireland bodies, "Count" for the Irish ones (the election-types
  * registry's countWords; lib/count.js puts the sheet's `word`). A stage that passes votes on is
  * headed by whose votes they are: "Stage 3 Exclusion of A, B" (everyone excluded together in one
- * header) or "Stage 2 Transfer of A's surplus". A candidate's badge gives the stage they were
- * excluded at (the stage at whose end they were lowest) out of the stages, or the stage they were
- * elected at. One operation a header: where the source gives two surpluses, or a surplus and an
+ * header) or "Stage 2 Transfer of A's surplus". A candidate's badge gives the stage that passes
+ * their votes on, the one whose header names them (decision O4, benchmark of 29 Nov 2026, fix 7),
+ * "Excluded Stage 3 of 6", or the stage they were elected at. One operation a header: where the source gives two surpluses, or a surplus and an
  * exclusion, in one column that cannot be split, the header says they are combined in the source
  * (owner, 28 Nov 2026). Each pattern is a line of data/i18n/strings/elections.txt.
  */
@@ -64,7 +64,7 @@ export const COUNT_WORD_TEXT = Object.freeze({
     orderBoth: 'Count {count} {others} excluded; {names} elected',
     orderNone: 'Count {count} Not recorded',
     electedBadge: 'Elected Count {count}',
-    excludedBadge: 'Excluded Count {count}/{total}',
+    excludedBadge: 'Excluded Count {count} of {total}',
     position: 'Count {count} of {total}',
     last: 'This was the last count.',
   }),
@@ -83,7 +83,7 @@ export const COUNT_WORD_TEXT = Object.freeze({
     orderBoth: 'Stage {count} {others} excluded; {names} elected',
     orderNone: 'Stage {count} Not recorded',
     electedBadge: 'Elected Stage {count}',
-    excludedBadge: 'Excluded Stage {count}/{total}',
+    excludedBadge: 'Excluded Stage {count} of {total}',
     position: 'Stage {count} of {total}',
     last: 'This was the last stage.',
   }),
@@ -138,7 +138,8 @@ export const STV_TEXT = Object.freeze({
   topGain: '{name} gained the most, {n} votes.',
   ntRecorded: '{n} votes could not be passed on, because no further preference was marked for a candidate still in the count.',
   ntDerived: '{n} votes did not pass to any candidate (worked out from the totals).',
-  excludedOnly: '{name} was excluded.',
+  // Said at the count at whose end they were lowest; the next count passes their votes on (O4, fix 7).
+  excludedOnly: '{name} had the fewest votes and is excluded: their votes are passed on at the next count.',
   quiet: 'No votes moved at this count.',
   orderOnly: 'The source gives the count at which each candidate was elected or excluded, but not the votes moved, so no transfers are shown.',
   droop: 'The quota is {n} votes: the valid poll of {total} divided by {k} (the {m} seats plus one), rounded down, plus one. This is the Droop quota.',

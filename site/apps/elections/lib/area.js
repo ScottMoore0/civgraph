@@ -27,8 +27,10 @@ import { foldText } from './search.js';
  * @property {string} personKey   the person id, else the name (to follow a member term to term)
  * @property {string | null} personId
  * @property {string | null} personSlug
- * @property {string} party       the label recorded for this candidacy ('' when none)
- * @property {string} partyKey    the party it folds to (lib/area.js partyKeyFor)
+ * @property {string} party       the party it is counted under: the registry's name for its party id
+ *                                (the records' partyName), else the label recorded ('' when none)
+ * @property {string} printed     the label as recorded, shown beside the party where they differ
+ * @property {string} partyKey    the party it folds to: its party id, else lib/area.js partyKeyFor
  * @property {string} colour
  * @property {number | null} votes
  * @property {boolean} elected
@@ -101,8 +103,11 @@ export function contestModel(contest, partyKey) {
     personKey: String(c.personId || `name:${normalizeName(c.name)}`),
     personId: c.personId ? String(c.personId) : null,
     personSlug: c.personSlug ? String(c.personSlug) : null,
-    party: String(c.party || ''),
-    partyKey: partyKey(c.party),
+    // One party under one name, however its label was printed (Elections benchmark of 29 Nov
+    // 2026, fix 4: "Non party/Independent", "Non-party" and "Independent" for the same people).
+    party: String((c.party && c.partyName) || c.party || ''),
+    printed: String(c.party || ''),
+    partyKey: c.party && c.partyId ? String(c.partyId) : partyKey(c.party),
     colour: String(c.colour || ''),
     votes: numOrNull(c.firstPrefs),
     elected: c.elected === true,
