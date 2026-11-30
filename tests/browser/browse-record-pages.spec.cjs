@@ -18,6 +18,9 @@ const { BASE } = require('./helpers/base-url.cjs');
 /** One record of each type, as the records build of 28 Nov 2026 holds them. */
 const PAGES = [
   ['person', '/browse/persons/gerry-adams-27771'],
+  ['person results', '/browse/persons/gerry-adams-27771/results'],
+  ['person votes', '/browse/persons/gerry-adams-27771/votes'],
+  ['person votes, one chamber', '/browse/persons/gerry-adams-27771/votes?chamber=niassembly'],
   ['election', '/browse/elections/dail-eireann-2016-02-26'],
   ['contest', '/browse/elections/dail-eireann-2016-02-26-louth'],
   ['party', '/browse/parties/sinn-fein'],
@@ -76,6 +79,49 @@ for (const [name, url] of PAGES) {
     }
   }
 }
+
+// A person's election results, page by page (w33-app-followups, 29 Nov 2026): linked from the
+// person's page, whole without JavaScript.
+test('a person page links to their election results, a table that needs no script', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/browse/persons/gerry-adams-27771`, { timeout: 120_000 });
+  await page.locator('#career a', { hasText: 'All election results, page by page' }).click();
+  await expect(page).toHaveURL(/\/browse\/persons\/gerry-adams-27771\/results$/);
+  await expect(page.locator('h1')).toHaveText('Gerry Adams: election results');
+  expect(await page.locator('main thead th').allTextContents()).toEqual(['Date', 'Election', 'Body', 'Area', 'Party as printed', 'Votes', '%', 'Stage', 'Result']);
+  await expect(page.locator('main tbody tr').first()).toContainText('1982 Northern Ireland Assembly election');
+  await expect(page.locator('main tbody tr').first()).toContainText('Elected Stage 1');
+  await expect(page.locator('main tbody tr', { hasText: 'Louth' }).first()).toContainText(/Elected/);
+  await context.close();
+});
+
+// A person's votes in the chamber, page by page (w33-division-votes, 29 Nov 2026): linked from the
+// person's page where they voted in divisions; the table, the pager and the filters need no script.
+test('a person page links to their votes in the chamber, a table and filters that need no script', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(`${BASE}/browse/persons/gerry-adams-27771`, { timeout: 120_000 });
+  // The section starts folded; a <details> opens without a script.
+  await page.locator('#votes summary').click();
+  await page.locator('#votes a', { hasText: 'Votes in the chamber' }).click();
+  await expect(page).toHaveURL(/\/browse\/persons\/gerry-adams-27771\/votes$/);
+  await expect(page.locator('h1')).toHaveText('Gerry Adams: votes in the chamber');
+  expect(await page.locator('main thead th').allTextContents()).toEqual(['Date', 'Chamber', 'Division', 'Vote', 'Result', 'Source']);
+  const first = page.locator('main tbody tr').first();
+  await expect(first).toContainText('Dáil Éireann');
+  await expect(first.locator('[lang="ga"]').first()).toHaveText(/^(Tá|Níl|Staon)$/);
+  await expect(first.locator('a[href^="https://data.oireachtas.ie/"]')).toHaveCount(1);
+  await expect(page.locator('main tbody tr')).toHaveCount(50);
+  await expect(page.locator('main')).toContainText('Contains Oireachtas information licensed under the Oireachtas (Open Data) PSI Licence.');
+  await page.locator('.cg-pager a[rel="next"]').click();
+  await expect(page).toHaveURL(/\/votes\?page=2$/);
+  await page.locator('main a', { hasText: /^Northern Ireland Assembly \(/ }).click();
+  await expect(page).toHaveURL(/\/votes\?chamber=niassembly$/);
+  await expect(page.locator('main tbody tr').first()).toContainText('Northern Ireland Assembly');
+  await expect(page.locator('main')).toContainText('Contains public sector information licensed under the Open Government Licence v3.0.');
+  await context.close();
+});
 
 test('an old #/ address of a record opens its server-rendered page', async ({ page }) => {
   await page.goto(`${BASE}/browse/#/persons/gerry-adams-27771`, { timeout: 120_000 });

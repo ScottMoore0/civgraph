@@ -19,6 +19,7 @@ import { foldText } from './search.js';
  * @property {string} body
  * @property {string} contest
  * @property {string} contestSlug
+ * @property {string | null} nameAsPrinted  the candidacy's name as the source printed it (decision O5), or null
  * @property {string} party
  * @property {string | null} colour  the party's colour as the candidacy records it
  * @property {number | null} votes
@@ -46,6 +47,7 @@ export function careerRows(candidacies, recordElections = []) {
       body: String(c.body || ''),
       contest: c.contest,
       contestSlug: String(c.contestSlug || ''),
+      nameAsPrinted: typeof c.nameAsPrinted === 'string' && c.nameAsPrinted.trim() ? c.nameAsPrinted.trim() : null,
       party: String(c.party || ''),
       colour: typeof c.colour === 'string' ? c.colour : null,
       votes,

@@ -45,6 +45,7 @@ const SERVED = [
   'pkg/core/src/stv-model.mjs',
   'pkg/core/src/stv-stages.mjs',
   'pkg/core/src/unopposed.mjs',
+  'pkg/map/src/renderer/basemap.mjs',
   'pkg/map/src/views/election-trend-chart.mjs',
   'pkg/registries/src/browser/body-groups.mjs',
   'pkg/registries/src/browser/colour-palettes.mjs',

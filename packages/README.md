@@ -117,6 +117,11 @@ the party-share chart with `packages/map/src/views/election-trend-chart.mjs`, se
 because the first key whose source holds a file gives its served path (the map app bundles it, so
 it read nothing at `/src/map/views/`).
 
+**The base map** (29 Nov 2026, stream w33-app-followups): the Elections app's maps draw the base map
+chain of /maps/ with `packages/map/src/renderer/basemap.mjs`, served at
+`/pkg/map/src/renderer/basemap.mjs` (its key before `src/map/` too). It imports nothing; its unit,
+`map-basemap` in `config/boundaries.json`, is narrower than map so `site-pkg` may import it.
+
 **To serve another module:** add `"pkg/<path>": "packages/<path>"` to `packages/served.json` (and
 the same for every module it imports), add it to the list in `tests/unit/served-pkg.test.mjs`,
 add a `site/pkg/<path>` re-export if a page imports it directly, and import it from the page by

@@ -837,8 +837,9 @@ test('person: votes in divisions, folded, by term and the latest, each linked to
   assert.ok(body.includes('data-label="Term">10 March 2016 – 3 December 2019</td>'));
   assert.ok(body.includes('data-label="Divisions held in period">665</td>'));
   assert.ok(body.includes('<a href="/browse/#/divisions/oireachtas%3Adail%2F32%2F2019-12-03%2Fvote_152">Confidence in the Minister</a>'));
-  assert.ok(body.includes('data-label="Vote">Aye</td>'));
+  assert.ok(body.includes('data-label="Vote"><span><span lang="ga">Tá</span> (Aye)</span></td>'), 'the Dáil word, with the English');
   assert.ok(!body.includes('/_api/votes'), 'no public link to the JSON of the API');
+  assert.ok(body.includes(`<a href="/browse/persons/${PERSON.slug}/votes">Votes in the chamber</a>`), 'every vote, page by page');
   assert.ok(!render(personBody(PERSON)).includes('id="votes"'), 'no votes, no section');
 });
 

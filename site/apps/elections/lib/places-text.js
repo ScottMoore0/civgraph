@@ -68,6 +68,7 @@ export const TEXT = Object.freeze({
   personNamesakes: 'Same name, different person',
   personNamesakesNote: 'Civgraph holds these as separate people who share this name.',
   personBrowse: 'Full record in Browse',
+  personResults: 'All election results, page by page',
   personSummary: '{stood} candidacies, {elected} elected, {years}',
   colBody: 'Body',
   colContest: 'Contest',

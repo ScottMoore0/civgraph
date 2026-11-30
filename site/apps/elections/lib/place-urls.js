@@ -28,5 +28,8 @@ export const partyBrowseUrl = (slug) => `/browse/parties/${encodeURIComponent(sl
 /** A person's Browse page. @param {string} slug */
 export const personBrowseUrl = (slug) => `/browse/persons/${encodeURIComponent(slug)}`;
 
+/** A person's election results, page by page, on the server (/browse/persons/<slug>/results). @param {string} slug */
+export const personResultsUrl = (slug) => `${personBrowseUrl(slug)}/results`;
+
 /** A boundary map's layer in the map app. @param {string} layerId */
 export const layerMapUrl = (layerId) => `/maps/#layers=${encodeURIComponent(layerId)}`;

@@ -8,6 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  candidateNameDisplay,
   candidatePartyDisplay,
   candidatePartyKey,
   knownChange,
@@ -146,4 +147,10 @@ test('the catalogue list never takes over while a page is open or the address is
   assert.equal(catalogueListMayTakeOver({ currentPage: { kind: 'person' }, detailViewOpen: true }), false);
   assert.equal(catalogueListMayTakeOver({ currentDetailMapId: 'pc-2023', detailViewOpen: true }), false);
   assert.equal(catalogueListMayTakeOver({ currentPage: { kind: 'person' }, detailViewOpen: false }), true);
+});
+
+test('candidateNameDisplay: the cleaned name, the name as printed beside it where it differs (decision O5)', () => {
+  assert.deepEqual(candidateNameDisplay({ name: "Wm. M'Clenahan", displayName: 'William McClenahan', nameAsPrinted: "Wm. M'Clenahan" }), { name: 'William McClenahan', asPrinted: "Wm. M'Clenahan" });
+  assert.deepEqual(candidateNameDisplay({ name: 'John Glasgow', nameAsPrinted: 'John Glasgow' }), { name: 'John Glasgow', asPrinted: null });
+  assert.deepEqual(candidateNameDisplay({ candidate: 'Ann Bell' }), { name: 'Ann Bell', asPrinted: null });
 });

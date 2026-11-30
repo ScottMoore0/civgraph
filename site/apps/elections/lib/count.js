@@ -20,7 +20,7 @@ import { num } from './format.js';
 
 /**
  * @typedef {{ count: number, total: number | null, transfers: number | null, status: string }} Cell
- * @typedef {{ id: string, name: string, party: string, partyAsPrinted: string | null, colour: string, personId: string | null, personSlug: string | null,
+ * @typedef {{ id: string, name: string, nameAsPrinted: string | null, party: string, partyAsPrinted: string | null, colour: string, personId: string | null, personSlug: string | null,
  *   firstPrefs: number | null, finalVotes: number | null, elected: boolean, unopposed: boolean, autoReturned: boolean,
  *   electedAt: number | null, excludedAt: number | null, status: string, cells: Cell[],
  *   electedOrder: number | null, electedOrderBasis: 'source' | 'derived' | null }} SheetRow
@@ -64,7 +64,11 @@ export function countSheet(candidates, contest = {}) {
     const noPoll = returned !== null;
     return {
       id: String(c['id'] ?? c['name']),
-      name: String(c['name'] || ''),
+      // The cleaned name where the records build made one (displayName: the pre-1973 NI councils'
+      // printed names, decision O5), else the name; the name as printed stays beside it where it
+      // differs (lib/party.js nameAsPrintedHtml).
+      name: String(c['displayName'] || c['name'] || ''),
+      nameAsPrinted: c['nameAsPrinted'] ? String(c['nameAsPrinted']).trim() || null : null,
       // The merged party (the records' party resolver, owner O3), else the label; the label as
       // printed stays beside it where it differs (lib/party.js asPrintedHtml).
       party: String(c['partyName'] || c['party'] || 'No party recorded'),

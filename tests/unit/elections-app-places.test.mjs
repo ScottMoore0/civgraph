@@ -188,6 +188,10 @@ test('career: candidacies with their shares, the summary, and namesakes', () => 
   ], [{ key: 'b__2022', constituency: 'Belfast East', elected: true, share: 18.95 }]);
   assert.deepEqual(rows.map((r) => [r.date.slice(0, 4), r.share, r.outcome]), [['1930', null, 'unopposed'], ['2005', null, 'not-elected'], ['2022', 18.95, 'elected']]);
   assert.deepEqual(careerSummary(rows), { stood: 3, elected: 2, firstYear: 1930, lastYear: 2022, bodies: ['Councils', 'Assembly'] });
+  // The name as printed (decision O5), where the records hold one; trimmed, never invented.
+  const printed = careerRows([{ electionKey: 'd__1924', electionSlug: 'd-1924', date: '1924-01-15', contest: 'Ward', name: 'N', nameAsPrinted: ' Mrs. J. Glasgow ', elected: true, status: 'Elected' }]);
+  assert.equal(printed[0]?.nameAsPrinted, 'Mrs. J. Glasgow');
+  assert.deepEqual(rows.map((r) => r.nameAsPrinted), [null, null, null]);
   const found = [{ slug: 'a-1', title: 'Frank Aiken' }, { slug: 'a-2', title: 'Frank Aiken' }, { slug: 'a-3', title: 'Frank Aikens' }];
   assert.deepEqual(namesakes(/** @type {any} */ (found), { slug: 'a-1', title: 'Frank Aiken' }).map((p) => p.slug), ['a-2']);
 });

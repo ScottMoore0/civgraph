@@ -506,6 +506,7 @@ export interface PersonsCandidaciesAnswer {
     body?: string;
     contestSeq?: number;
     contestSlug?: string;
+    nameAsPrinted?: string | null;
     party?: string | null;
     firstPrefs?: number | null;
     status?: string | null;

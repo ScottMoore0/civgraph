@@ -126,6 +126,19 @@ export function candidatePartyKey(candidate) {
 }
 
 /**
+ * The name a candidate is shown under, and the name as the source printed it where that differs
+ * (decision O5, 28 Nov 2026): the cleaned name where the records build made one (displayName, the
+ * pre-1973 NI councils' returns), else the name, as Browse and the Elections app show it.
+ * @param {{ displayName?: unknown, name?: unknown, candidate?: unknown, nameAsPrinted?: unknown }} candidate
+ * @returns {{ name: string, asPrinted: string | null }}
+ */
+export function candidateNameDisplay(candidate) {
+  const name = String(candidate?.displayName ?? '').trim() || String(candidate?.name ?? candidate?.candidate ?? '').trim();
+  const printed = String(candidate?.nameAsPrinted ?? '').trim();
+  return { name, asPrinted: printed && printed !== name ? printed : null };
+}
+
+/**
  * The party a candidate is shown under, and the label as printed when that differs from it
  * (owner, O3: the merged party, with the ballot's label beside it where it differs).
  * @param {{ partyName?: unknown, party?: unknown, partyAsPrinted?: unknown }} candidate

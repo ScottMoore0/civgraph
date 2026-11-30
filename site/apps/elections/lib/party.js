@@ -50,6 +50,26 @@ export function asPrintedHtml(party, printed, esc) {
 }
 
 /**
+ * The name words (keys of data/i18n/strings/elections.txt, R10). asPrinted: a candidate's name as
+ * the source printed it, beside the name shown where the two differ (decision O5, 28 Nov 2026), in
+ * Browse's words ("Wm. Scott" beside William Scott).
+ */
+export const NAME_TEXT = Object.freeze({ asPrinted: '(as printed: {name})' });
+
+/**
+ * A candidate's name as printed beside the name shown, as HTML: '' when there is none or it is the
+ * name shown, as Browse decides it (site/browse/browse.js printedNameHtml).
+ * @param {unknown} shown  the name the page shows (the cleaned name where the build made one)
+ * @param {unknown} printed  the name as the source printed it
+ * @param {(s: string) => string} esc
+ */
+export function nameAsPrintedHtml(shown, printed, esc) {
+  const text = String(printed || '').trim();
+  if (!text || text === String(shown || '').trim()) return '';
+  return ` <span class="el-muted el-as-printed">${esc(NAME_TEXT.asPrinted.replace('{name}', text))}</span>`;
+}
+
+/**
  * The labels as printed of a party-summary row (`labels`, the labels the records' party resolver
  * merged into it), less the row's own name: what asPrintedHtml shows beside the row.
  * @param {{ party?: unknown, labels?: unknown }} row
