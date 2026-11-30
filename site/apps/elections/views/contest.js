@@ -199,7 +199,7 @@ export const VALUES_TEXT = Object.freeze({
   values: 'Figures are the printed values: {n} for each vote.',
 });
 
-/** @param {{ name: string, personId?: string | null, personSlug?: string | null }} r */
+/** @param {{ name: string, personId?: string | null, personSlug?: string | null, nameAsPrinted?: string | null }} r */
 function personLink(r) {
   // The person's career in the app (el-places), which links on to their Browse page.
   const url = personAppUrl(r);
