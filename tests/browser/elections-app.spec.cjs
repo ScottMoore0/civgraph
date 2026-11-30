@@ -344,8 +344,9 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('#mp-status')).toHaveAttribute('data-state', 'drawn', { timeout: 60000 });
     // East Antrim 2022: DUP 2, Alliance 2. Never "Alliance most seats". Parties by their merged
     // names (the one party resolver, owner O3, 28 Nov 2026).
-    await expect(page.locator('#mp-legend')).toContainText('Tie: Alliance Party of Northern Ireland, Democratic Unionist Party');
-    await expect(page.locator('#mp-table tr', { hasText: 'East Antrim' })).toContainText('Tie: Alliance Party of Northern Ireland, Democratic Unionist Party, 2 seats each');
+    // A multi-member contest level on seats is shared, not a tie (benchmark of 29 Nov 2026, fix 8): one key entry.
+    await expect(page.locator('#mp-legend')).toContainText('Shared: no party won more seats than the others');
+    await expect(page.locator('#mp-table tr', { hasText: 'East Antrim' })).toContainText('Shared: Alliance Party of Northern Ireland, Democratic Unionist Party, 2 seats each');
     for (const mode of ['margin', 'spoilt', 'topper', 'turnout']) {
       await page.selectOption('#mp-mode', mode);
       await expect(page).toHaveURL(new RegExp(`mode=${mode}`));
@@ -637,7 +638,7 @@ test.describe('Civgraph Elections: places, people and parties', () => {
     await expect(page.locator('.cg-notice').first()).toContainText('gathered here by their name');
     const commons = page.locator('section.el-series', { hasText: 'House of Commons of the United Kingdom' });
     await expect(commons.locator('.el-trend svg[role="img"]')).toBeVisible();
-    await expect(commons.locator('table.el-area-contests tbody tr').first()).toContainText('DUP win, on new boundaries');
+    await expect(commons.locator('table.el-area-contests tbody tr').first()).toContainText('Democratic Unionist Party win, on new boundaries');
     await expect(commons.locator('table.el-members')).toContainText('Jim Shannon');
     await expect(commons.locator('a[href="/maps/#layers=pc-2023-vector"]')).toHaveCount(1);
     await expect(page.locator('section.el-series', { hasText: 'East Down Rural District Council' })).toContainText('No boundary map is held');
