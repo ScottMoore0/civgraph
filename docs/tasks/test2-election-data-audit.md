@@ -1,6 +1,6 @@
 # Test2 Election Data Audit
 
-Generated: 2026-11-27T13:55:40.879Z
+Generated: 2026-11-30T16:51:53.582Z
 
 This is a repeatable repository-local audit of the generated /test2 election data, Browse election entries, source/reference records, transfer/count payload availability, and saved Wikipedia party-colour comparison outputs. It intentionally does not fetch live web pages, so CI can run it deterministically.
 
@@ -128,8 +128,8 @@ _2471 more not shown; see JSON report._
 |source records with one reference|130|
 |source records with multiple references|1135|
 |Browse sub-entries with no references|13103|
-|Browse sub-entries with one reference|165|
-|Browse sub-entries with multiple references|11923|
+|Browse sub-entries with one reference|164|
+|Browse sub-entries with multiple references|11924|
 
 ## Party Colour Audit
 

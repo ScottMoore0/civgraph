@@ -13,8 +13,8 @@
  "pairCount": 295,
  "kinds": {
   "none": 135,
-  "changes": 154,
-  "unavailable": 6
+  "changes": 156,
+  "unavailable": 4
  },
  "pairs": [
   {
@@ -4745,18 +4745,24 @@
    "toMapId": "dail-1947",
    "fromDate": "1918-01-01",
    "toDate": "1947-01-01",
-   "kind": "unavailable",
-   "count": 0,
-   "text": "No geometry held for one of the editions.",
+   "kind": "changes",
+   "count": 74,
+   "text": "74 changes (1 rename), 2,663,878 ha in all. 29 units are drawn in one edition only (a change of coverage) and are not compared.",
    "redrawn": false,
-   "meanShiftM": null,
-   "path": null,
-   "bytes": 0,
-   "signature": "28a140311fabf612",
+   "meanShiftM": 0.2,
+   "path": "data/timeline-changes/pc-1918-ireland__dail-1947.json",
+   "bytes": 2292655,
+   "signature": "fb228b0c307e2782",
    "fromSources": [
     "render/source-cache/vector-intake/pc-1918-ireland.fgb"
    ],
-   "toSources": []
+   "toSources": [
+    "data/maps/parliamentary/1947_Dail.fgb"
+   ],
+   "renamed": 1,
+   "labelVariants": {
+    "abbreviation": 7
+   }
   },
   {
    "id": "dail-1947__dail-1959",
@@ -4766,18 +4772,21 @@
    "toMapId": "dail-1959",
    "fromDate": "1947-01-01",
    "toDate": "1959-01-01",
-   "kind": "unavailable",
-   "count": 0,
-   "text": "No geometry held for one of the editions.",
+   "kind": "changes",
+   "count": 19,
+   "text": "19 changes (3 renames), 202,530 ha in all.",
    "redrawn": false,
-   "meanShiftM": null,
-   "path": null,
-   "bytes": 0,
-   "signature": "526040a89f4bab01",
-   "fromSources": [],
+   "meanShiftM": 0.1,
+   "path": "data/timeline-changes/dail-1947__dail-1959.json",
+   "bytes": 602267,
+   "signature": "a646223aa1e3cdcd",
+   "fromSources": [
+    "data/maps/parliamentary/1947_Dail.fgb"
+   ],
    "toSources": [
     "render/source-cache/vector-intake/dail-1959.fgb"
-   ]
+   ],
+   "renamed": 3
   },
   {
    "id": "dail-1959__dail-1961",
