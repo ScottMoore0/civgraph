@@ -7,9 +7,9 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 32967,
+  "names": 32969,
   "tokens": 8293,
-  "attestations": 39364,
+  "attestations": 39367,
   "namesSharedBySeveralPersons": 4231,
   "namesWithNoKnownPerson": 4
  },
@@ -25948,8 +25948,7 @@
     "seanad-eireann"
    ],
    "parties": [
-    "Independent",
-    "Social Democrats"
+    "Independent"
    ]
   },
   {
@@ -121937,6 +121936,28 @@
    "lastYear": 2024,
    "bodies": [
     "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ]
+  },
+  {
+   "id": "n-declan-james-allen",
+   "string": "Declan James Allen",
+   "normalised": "declan james allen",
+   "tokens": [
+    "Declan",
+    "James",
+    "Allen"
+   ],
+   "candidacies": 1,
+   "persons": [
+    170956
+   ],
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
    ],
    "parties": [
     "Independent"
@@ -495842,6 +495863,27 @@
    "sharedByPersons": 5
   },
   {
+   "id": "n-patrick-hunt",
+   "string": "Patrick Hunt",
+   "normalised": "patrick hunt",
+   "tokens": [
+    "Patrick",
+    "Hunt"
+   ],
+   "candidacies": 1,
+   "persons": [
+    170957
+   ],
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
+   ],
+   "parties": [
+    "Independent"
+   ]
+  },
+  {
    "id": "n-patrick-hunter",
    "string": "Patrick Hunter",
    "normalised": "patrick hunter",
@@ -498435,22 +498477,24 @@
     "Patrick",
     "Kinsella"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     119941,
-    134683
+    134683,
+    170958
    ],
    "firstYear": 1945,
    "lastYear": 2024,
    "bodies": [
     "dail-eireann",
-    "ireland-local"
+    "ireland-local",
+    "seanad-eireann"
    ],
    "parties": [
     "Clann na Talmhan",
     "Fine Gael"
    ],
-   "sharedByPersons": 2
+   "sharedByPersons": 3
   },
   {
    "id": "n-patrick-kirwan",
@@ -708644,9 +708688,9 @@
   {
    "id": "t-james",
    "token": "James",
-   "names": 1360,
-   "candidacies": 3901,
-   "persons": 1849,
+   "names": 1361,
+   "candidacies": 3902,
+   "persons": 1850,
    "kind": "word",
    "identifying": false
   },
@@ -708680,9 +708724,9 @@
   {
    "id": "t-patrick",
    "token": "Patrick",
-   "names": 793,
-   "candidacies": 2498,
-   "persons": 1139,
+   "names": 794,
+   "candidacies": 2500,
+   "persons": 1141,
    "kind": "word",
    "identifying": false
   },
@@ -709632,20 +709676,20 @@
    "identifying": false
   },
   {
+   "id": "t-allen",
+   "token": "Allen",
+   "names": 69,
+   "candidacies": 204,
+   "persons": 81,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-o-donnell",
    "token": "O'Donnell",
    "names": 77,
    "candidacies": 204,
    "persons": 109,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-allen",
-   "token": "Allen",
-   "names": 68,
-   "candidacies": 203,
-   "persons": 80,
    "kind": "word",
    "identifying": false
   },
@@ -709688,9 +709732,9 @@
   {
    "id": "t-declan",
    "token": "Declan",
-   "names": 66,
-   "candidacies": 190,
-   "persons": 72,
+   "names": 67,
+   "candidacies": 191,
+   "persons": 73,
    "kind": "word",
    "identifying": false
   },
@@ -716049,6 +716093,15 @@
    "identifying": false
   },
   {
+   "id": "t-kinsella",
+   "token": "Kinsella",
+   "names": 17,
+   "candidacies": 35,
+   "persons": 22,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-maloney",
    "token": "Maloney",
    "names": 15,
@@ -716207,15 +716260,6 @@
    "names": 10,
    "candidacies": 34,
    "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-kinsella",
-   "token": "Kinsella",
-   "names": 17,
-   "candidacies": 34,
-   "persons": 21,
    "kind": "word",
    "identifying": false
   },
@@ -720621,6 +720665,15 @@
    "identifying": false
   },
   {
+   "id": "t-hunt",
+   "token": "Hunt",
+   "names": 16,
+   "candidacies": 20,
+   "persons": 16,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-johnstone",
    "token": "Johnstone",
    "names": 8,
@@ -721148,15 +721201,6 @@
    "names": 7,
    "candidacies": 19,
    "persons": 7,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-hunt",
-   "token": "Hunt",
-   "names": 15,
-   "candidacies": 19,
-   "persons": 15,
    "kind": "word",
    "identifying": false
   },
@@ -847607,6 +847651,16 @@
    "lastYear": 2024,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-declan-james-allen",
+   "personId": 170956,
+   "candidacies": 1,
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
    ]
   },
   {
@@ -1062180,6 +1062234,16 @@
    ]
   },
   {
+   "nameId": "n-patrick-hunt",
+   "personId": 170957,
+   "candidacies": 1,
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
+   ]
+  },
+  {
    "nameId": "n-patrick-hunter",
    "personId": 102984,
    "candidacies": 3,
@@ -1063708,6 +1063772,16 @@
    "lastYear": 1945,
    "bodies": [
     "dail-eireann"
+   ]
+  },
+  {
+   "nameId": "n-patrick-kinsella",
+   "personId": 170958,
+   "candidacies": 1,
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
    ]
   },
   {

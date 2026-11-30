@@ -55,7 +55,8 @@
     "independent-alliance-seanad-2016-2026-11-14": "Seanad general election of 2016 (filed under 25 April 2016): the two candidates of the Independent Alliance, a grouping of independents that was not a registered party, are shown as Independent, as the grouping's D\u00e1il candidates of 2016 are, each contest's note naming the member of the grouping (the label itself is set by a rule in data/elections/party-label-interpretations.json; owner's decision, 14 November 2026).",
     "seanad-2025-handbook-2026-11-14": "Seanad 2025 contests checked against the Houses of the Oireachtas result sheets (the Seanad Returning Officer's counts, published in the 2025 election handbook): the stages where IrelandElection.com's count does not add up.",
     "seanad-2020-industrial-commercial-2026-11-15": "Seanad 2020 Industrial and Commercial Panel: the count as IrelandElection.com and Wikipedia print it, with one stage placed as the official count sheet of the Houses of the Oireachtas has it (Count 15 \"Elimination of Noone\", Count 16 \"Elimination of Griffin\").",
-    "w24-bna-joins-2026-11-27": "BNA probable joins of 25 Nov 2026 (owner approval of 27 Nov 2026): two party labels read from newspaper reports found while checking the joins of William Morrison (Limavady Urban) and Alexander McGowan (Londonderry North Ward)."
+    "w24-bna-joins-2026-11-27": "BNA probable joins of 25 Nov 2026 (owner approval of 27 Nov 2026): two party labels read from newspaper reports found while checking the joins of William Morrison (Limavady Urban) and Alexander McGowan (Londonderry North Ward).",
+    "seanad-2020-official-2026-11-30": "Seanad General Election 2020: the five vocational panels checked count by count against the Seanad Returning Officer's count sheets and the results handbook (Houses of the Oireachtas, data.oireachtas.ie), and the two university seats against the handbook. Corrects the panel electorate and the University of Dublin electorate, adds the three Industrial and Commercial candidates the import left out, and corrects two party labels that a second source states."
   },
   "records": [
     {
@@ -344671,7 +344672,7 @@
         "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-04-02_seanad-general-election-2020-count-results-industrial-and-commercial-panel_en.xlsx",
         "accessed": "2026-11-15"
       },
-      "reason": "Arthur Griffin (Fianna F\u00e1il) and Catherine Noone (Fine Gael) were tied on 29,000 after the fourteenth count, and both sources stop both candidates' rows there, which made the sixteenth count hand out 29,000 when nothing was released. The figures themselves show the order: the 29,000 transferred at the fifteenth count went almost all to Fine Gael candidates (Carrigy 10,000, Ward 6,000, Connor-Scarteen 4,000 and others), so they were Noone's, and the 29,000 at the sixteenth went to Fianna F\u00e1il candidates (Crowe 11,000, Horkan 6,000, Ardagh 4,000 and others), so they were Griffin's. Noone was excluded at the fourteenth count (she had fewer votes than Griffin at the thirteenth, 25,000 to 29,000); Griffin is carried at 29,000 through the fifteenth count, at which he is excluded. No figure in the source changes. The official count sheet confirms it: both are on 29,000 after Count 14, Count 15 is \"Elimination of Noone\" (-29,000) and Count 16 \"Elimination of Griffin\" (-29,000).",
+      "reason": "Arthur Griffin (Fianna F\u00e1il) and Catherine Noone (Fine Gael) were tied on 29,000 after the fourteenth count, and both sources stop both candidates' rows there, which made the sixteenth count hand out 29,000 when nothing was released. The figures themselves show the order: the 29,000 transferred at the fifteenth count went almost all to Fine Gael candidates (Carrigy 10,000, Ward 6,000, Connor-Scarteen 4,000 and others), so they were Noone's, and the 29,000 at the sixteenth went to Fianna F\u00e1il candidates (Crowe 11,000, Horkan 6,000, Ardagh 4,000 and others), so they were Griffin's. Noone was excluded at the fourteenth count (she had fewer votes than Griffin at the thirteenth, 25,000 to 29,000); Griffin is carried at 29,000 through the fifteenth count, at which he is excluded. No figure in the source changes. The official count sheet confirms it: both are on 29,000 after Count 14, Count 15 is \"Elimination of Noone\" (-29,000) and Count 16 \"Elimination of Griffin\" (-29,000). Batch seanad-2020-official-2026-11-30: the count sheet lists 34 candidates; the import left out three with no first preferences, Declan James Allen, Patrick Kinsella and Patrick Hunt, whose exclusions are the sheet's Counts 2, 3 and 4 (nothing transferred), so the stages shown were already numbered for them. They are added from the sheet. The sheet gives no party labels: How Ireland Voted 2020 counts one of the three as Fine Gael (16 Fine Gael and 8 Independent/Other candidates, Table 12.5, p. 286), and Patrick Kinsella stood for Fine Gael in Kimmage-Rathmines at the 2019 local elections (ElectionsIreland.org), so he is shown as Fine Gael and the other two, nominating-body candidates, as Independent. The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does.",
       "category": "stages",
       "operations": [
         {
@@ -352840,6 +352841,113 @@
               "source_person_id": "ie:825"
             }
           ]
+        },
+        {
+          "op": "addCandidateRows",
+          "rows": [
+            {
+              "Candidate_Id": "fix-declan-james-allen",
+              "Count_Number": "1",
+              "Firstname": "Declan James",
+              "Surname": "Allen",
+              "candidateName": "Declan James Allen",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            }
+          ]
+        },
+        {
+          "op": "addCandidateRows",
+          "rows": [
+            {
+              "Candidate_Id": "fix-patrick-kinsella",
+              "Count_Number": "1",
+              "Firstname": "Patrick",
+              "Surname": "Kinsella",
+              "candidateName": "Patrick Kinsella",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "fix-patrick-kinsella",
+              "Count_Number": "2",
+              "Firstname": "Patrick",
+              "Surname": "Kinsella",
+              "candidateName": "Patrick Kinsella",
+              "Party_Name": "Fine Gael",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "0",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2"
+            }
+          ]
+        },
+        {
+          "op": "addCandidateRows",
+          "rows": [
+            {
+              "Candidate_Id": "fix-patrick-hunt",
+              "Count_Number": "1",
+              "Firstname": "Patrick",
+              "Surname": "Hunt",
+              "candidateName": "Patrick Hunt",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "",
+              "Total_Votes": "0",
+              "Status": "",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "fix-patrick-hunt",
+              "Count_Number": "2",
+              "Firstname": "Patrick",
+              "Surname": "Hunt",
+              "candidateName": "Patrick Hunt",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "0",
+              "Total_Votes": "0",
+              "Status": "",
+              "Occurred_On_Count": "3"
+            },
+            {
+              "Candidate_Id": "fix-patrick-hunt",
+              "Count_Number": "3",
+              "Firstname": "Patrick",
+              "Surname": "Hunt",
+              "candidateName": "Patrick Hunt",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "0",
+              "Total_Votes": "0",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "1,161 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44), as the Seanad Returning Officer's results handbook gives it (p. 7)."
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; electorate, p. 54)",
+          "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+          "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+          "kind": "official",
+          "accessed": "2026-11-30"
         }
       ]
     },
@@ -352884,6 +352992,177 @@
             "Party_Name": "UUP",
             "Party_Colour": "#48A5EE"
           }
+        }
+      ]
+    },
+    {
+      "batch": "seanad-2020-official-2026-11-30",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2020-03-30/administrative-panel.json",
+      "source": {
+        "title": "Seanad General Election 2020: Count Results, Administrative Panel (count sheet, 3 April 2020)",
+        "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-04-03_seanad-general-election-2020-count-results-administrative-panel_en.xlsx",
+        "kind": "official",
+        "accessed": "2026-11-30"
+      },
+      "reason": "The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "1,161 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44), as the Seanad Returning Officer's results handbook gives it (p. 7)."
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; electorate, p. 54)",
+          "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+          "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+          "kind": "official",
+          "accessed": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "batch": "seanad-2020-official-2026-11-30",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2020-03-30/agricultural-panel.json",
+      "source": {
+        "title": "Seanad General Election 2020: Count Results, Agricultural Panel (count sheet, 31 March 2020)",
+        "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-03-31_seanad-general-election-2020-count-results-agricultural-panel_en.xlsx",
+        "kind": "official",
+        "accessed": "2026-11-30"
+      },
+      "reason": "The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "1,161 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44), as the Seanad Returning Officer's results handbook gives it (p. 7)."
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; electorate, p. 54)",
+          "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+          "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+          "kind": "official",
+          "accessed": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "batch": "seanad-2020-official-2026-11-30",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2020-03-30/cultural-and-educational-panel.json",
+      "source": {
+        "title": "Seanad General Election 2020: Count Results, Cultural and Educational Panel (count sheet, 30 March 2020)",
+        "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-03-30_seanad-general-election-2020-count-results-cultural-and-educational-panel_en.xlsx",
+        "kind": "official",
+        "accessed": "2026-11-30"
+      },
+      "reason": "Angela Flynn (8 first preferences), nominated by the Irish Federation of University Teachers, was labelled Social Democrats. ElectionsIreland.org files her 2020 candidacy as Non party/Independent, and How Ireland Voted 2020 counts no Social Democrats candidate on this panel (Table 12.5, p. 286). The count sheet gives no party labels. The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Angela Flynn",
+          "set": {
+            "Party_Name": "Independent"
+          }
+        },
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "1,161 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44), as the Seanad Returning Officer's results handbook gives it (p. 7)."
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; electorate, p. 54)",
+          "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+          "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+          "kind": "official",
+          "accessed": "2026-11-30"
+        },
+        {
+          "title": "ElectionsIreland.org, Angela Flynn (candidate page: 26th Seanad, Cultural and Educational Panel)",
+          "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+          "url": "https://electionsireland.org/candidate.cfm?ID=11991",
+          "kind": "results-compilation",
+          "accessed": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "batch": "seanad-2020-official-2026-11-30",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2020-03-30/labour-panel.json",
+      "source": {
+        "title": "Seanad General Election 2020: Count Results, Labour Panel (count sheet, 1 April 2020)",
+        "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-04-01_seanad-general-election-2020-count-results-labour-panel_en.xlsx",
+        "kind": "official",
+        "accessed": "2026-11-30"
+      },
+      "reason": "Michael Smyth (31 first preferences), a Senior Vice-President of F\u00f3rsa nominated by the Irish Congress of Trade Unions, was labelled Independent. ICTU's announcement of its four nominees (24 February 2020) gives him as Fianna F\u00e1il, a party member for twenty years; ElectionsIreland.org files the candidacy as Fianna F\u00e1il, and How Ireland Voted 2020 counts eight Fianna F\u00e1il candidates on this panel (Table 12.5, p. 286). The count sheet gives no party labels. The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael Smyth",
+          "set": {
+            "Party_Name": "Fianna F\u00e1il"
+          }
+        },
+        {
+          "op": "set",
+          "path": "electorateNote",
+          "value": "1,161 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44), as the Seanad Returning Officer's results handbook gives it (p. 7)."
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; electorate, p. 54)",
+          "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+          "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+          "kind": "official",
+          "accessed": "2026-11-30"
+        },
+        {
+          "title": "Irish Congress of Trade Unions, \"Congress has four nominees to contest Labour Panel Seanad seats\" (24 February 2020)",
+          "publisher": "Irish Congress of Trade Unions",
+          "url": "https://www.ictu.ie/news/congress-has-four-nominees-contest-labour-panel-seanad-seats",
+          "kind": "web",
+          "accessed": "2026-11-30"
+        },
+        {
+          "title": "ElectionsIreland.org, Michael Smyth (candidate page: 26th Seanad, Labour Panel)",
+          "publisher": "ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly)",
+          "url": "https://electionsireland.org/candidate.cfm?ID=9924",
+          "kind": "results-compilation",
+          "accessed": "2026-11-30"
+        }
+      ]
+    },
+    {
+      "batch": "seanad-2020-official-2026-11-30",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2020-03-30/university-of-dublin.json",
+      "source": {
+        "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; electorate, p. 54)",
+        "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+        "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+        "kind": "official",
+        "accessed": "2026-11-30"
+      },
+      "reason": "The electorate was 65,000; the results handbook gives 64,585 for the University of Dublin (statistical summary, p. 7), with a total poll of 15,053, 12 spoiled votes, a valid poll of 15,041 and a quota of 3,761, which agree with the figures shown.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "64585"
         }
       ]
     }
