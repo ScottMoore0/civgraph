@@ -384,12 +384,14 @@ const yearOfDate = (/** @type {string | undefined} */ d) => (YEAR.exec(d || '') 
  * @param {{ date: string }[]} all
  * @returns {string}
  */
-function editionLabel(series, rec, all) {
+function editionLabel(series, rec, all, rowShowsDates = false) {
   if (series.arrangement === 'editions') {
     // A date the map's name gives as approximate ("~20 Jan 1919") keeps its tilde on the chip.
     const approx = /~\s*\d/.test(rec.name || '') ? '~' : '';
     const sameYear = all.filter((r) => yearOfDate(r.date) === yearOfDate(rec.date)).length > 1;
-    if (rec.date && sameYear && rec.date.length === 10) {
+    // Once any chip in the row needs a full date (two editions share a year, counting the editions
+    // still to be added), every edition with a full date shows it, so the row reads one way.
+    if (rec.date && (sameYear || rowShowsDates) && rec.date.length === 10) {
       return approx + formatDisplayDate(rec.date);
     }
     if (yearOfDate(rec.date)) return approx + String(yearOfDate(rec.date));
@@ -456,8 +458,11 @@ for (const s of source.series) {
   const editions = recs.filter((r) => !variantOf[r.id]);
   /** @type {Member[]} */
   const members = [];
+  // The editions still to be added count when deciding whether the row shows full dates.
+  const rowDated = [...editions, ...(s.toBeAdded || []).map((id) => ({ date: dateOf(/** @type {MapRecord} */ (mapById.get(id))) }))];
+  const rowShowsDates = rowDated.some((r) => r.date && rowDated.filter((x) => yearOfDate(x.date) === yearOfDate(r.date)).length > 1);
   for (const r of editions) {
-    members.push({ id: r.id, label: editionLabel(s, r, editions) });
+    members.push({ id: r.id, label: editionLabel(s, r, editions, rowShowsDates) });
     for (const v of recs.filter((x) => variantOf[x.id] === r.id)) members.push({ id: v.id, label: editionLabel({ ...s, arrangement: 'set' }, v, recs), of: r.id });
   }
   if (s.arrangement === 'set') {
@@ -530,7 +535,7 @@ for (const s of source.series) {
   const todoRecs = (s.toBeAdded || []).map((id) => ({ id, ...addMap(id) }));
   if (todoRecs.length) {
     if (s.arrangement === 'editions') todoRecs.sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    entry.todo = todoRecs.map((r) => ({ id: r.id, label: formatDatesInText(s.labels?.[r.id] || editionLabel(s, r, [...editions, ...todoRecs])) }));
+    entry.todo = todoRecs.map((r) => ({ id: r.id, label: formatDatesInText(s.labels?.[r.id] || editionLabel(s, r, [...editions, ...todoRecs], rowShowsDates)) }));
   }
   // One council's copy of a national map (`local`): kept off the row until a reader asks for
   // the local maps, labelled by the council the curator names.

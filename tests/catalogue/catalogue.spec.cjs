@@ -575,9 +575,9 @@ test('N17 council maps follow their edition; hovers name the unit; parts downloa
   // The 2019 ED council maps show with the 2019 edition only.
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await ed.locator('[data-cn-expand]').click();
-  await openPick(ed, '2019');
+  await openPick(ed, '31 May 2019');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toContainText('Fingal (2019)');
-  await openPick(ed, '1997');
+  await openPick(ed, '15 Feb 1997');
   await expect(ed.locator('.cn-sub', { hasText: 'Council maps' })).toHaveCount(0);
   // Parts have their own download.
   const town = row(page, 'townlands-townlands');
@@ -623,7 +623,7 @@ test('N19 a link that opens one map (Browse) opens its row at that map', async (
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await expect(ed.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
   await expect(ed).toBeVisible();
-  await expectPicked(ed, '1983');
+  await expectPicked(ed, '15 Apr 1983');
 });
 
 test('N20 placeholders, transport order, constituency hovers and dates', async ({ page }) => {
@@ -979,7 +979,7 @@ test('N22 a copied map link opens its row, even one that named only the section'
   await open(page, 'layers=eds-2019&lng=-8.05000&lat=53.50197&zoom=5.86&cat=boundaries', { shelves: 'closed' });
   const ed = row(page, 'electoral-divisions-electoral-divisions');
   await expect(ed.locator('[data-cn-expand]')).toHaveAttribute('aria-expanded', 'true');
-  await expectPicked(ed, '2019');
+  await expectPicked(ed, '31 May 2019');
   await expect(ed).toBeInViewport();
   // The row's title starts below the sticky section tabs, not under them.
   const [tabsBottom, titleTop] = await page.evaluate(() => [document.querySelector('[data-cn-tabs]').getBoundingClientRect().bottom, document.querySelector('[data-cn-series="electoral-divisions-electoral-divisions"] .cn-row__name').getBoundingClientRect().top]);
@@ -1810,8 +1810,14 @@ test('N65 "Show N to be added" sits to the right of "+N more", on the strip\'s o
   expect(order.more).toBe(order.todo - 1);
   if (await more.isVisible()) {
     const [m, t] = [await more.boundingBox(), await todo.boundingBox()];
-    expect(t.x).toBeGreaterThan(m.x);
-    expect(Math.abs(t.y - m.y)).toBeLessThan(4);
+    // fitChips keeps at least one map chip showing; where one dated chip, "+N more" and the switch
+    // can't share a narrow pane's line (owner, 30 Nov 2026: full dates on edition chips), the
+    // switch may wrap — but only then.
+    const shownChips = await r.locator(':scope > .cn-chips > .cn-chip:not([data-cn-more]):not([data-cn-todo]):visible').count();
+    if (shownChips > 1 || Math.abs(t.y - m.y) < 4) {
+      expect(t.x).toBeGreaterThan(m.x);
+      expect(Math.abs(t.y - m.y)).toBeLessThan(4);
+    }
   }
 });
 
@@ -1848,7 +1854,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 860 }], ['pho
     // A row of maps derived from a person's maps keeps that person, and XrysD's own edition.
     const admin = row(page, 'local-government-administrative-areas');
     await admin.scrollIntoViewIfNeeded();
-    await expect(admin.locator('.cn-row__credit')).toContainText('Moore; derived from Paddy Matthews · XrysD (1966 edition)');
+    await expect(admin.locator('.cn-row__credit')).toContainText('Moore; derived from Paddy Matthews · XrysD (04 Jul 1966 edition)');
     expect(await lines(admin)).toBeLessThanOrEqual(2);
     await admin.locator('[data-cn-expand]').click();
     await expect(admin.locator('.cn-row__credit')).toContainText("Moore; derived from Paddy Matthews' district electoral division maps; assembled by Scott Moore");
