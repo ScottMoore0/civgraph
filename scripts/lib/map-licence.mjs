@@ -147,3 +147,18 @@ export function mapRights(map, resolve = null) {
     sourceCredits: [...new Set(credits.map(clean).filter(Boolean))],
   };
 }
+
+/** maps.json fields that are notes for the owner only, never published (owner, 29 Nov 2026). */
+export const INTERNAL_MAP_FIELDS = ['licenceReview', 'hiddenReason'];
+
+/**
+ * A maps.json record without the owner's internal notes, for the Browse raw view.
+ * @template {object} T
+ * @param {T} map
+ * @returns {T}
+ */
+export function withoutInternalNotes(map) {
+  const copy = /** @type {Record<string, unknown>} */ ({ ...map });
+  for (const field of INTERNAL_MAP_FIELDS) delete copy[field];
+  return /** @type {T} */ (copy);
+}

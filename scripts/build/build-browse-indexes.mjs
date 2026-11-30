@@ -4,7 +4,7 @@ import path from 'node:path';
 import { resolveApprovedPublicationSources } from '../lib/approved-publication-index.mjs';
 import { normalizeFiles, normalizeLinks } from '../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../lib/source-availability.mjs';
-import { catalogueLicenceResolver, licenceDisplay, mapRights } from '../lib/map-licence.mjs';
+import { catalogueLicenceResolver, licenceDisplay, mapRights, withoutInternalNotes } from '../lib/map-licence.mjs';
 import { publisherDescription } from '../lib/source-description.mjs';
 import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
@@ -463,7 +463,9 @@ function main() {
   const accounts = accountNames([...sources, ...maps], publishers);
   sources.forEach((source, i) => { sources[i] = recordWithoutAccounts(source, publishers, accounts); });
   maps.forEach((map, i) => { maps[i] = recordWithoutAccounts(map, publishers, accounts); });
-  const rawMapsById = new Map((mapsData.maps || []).map((map) => [map.id, map]));
+  // The record as maps.json holds it, for a contributor's raw view, without the notes kept for the
+  // owner only (a held-back licence's terms, why a map is hidden; owner, 29 Nov 2026).
+  const rawMapsById = new Map((mapsData.maps || []).map((map) => [map.id, withoutInternalNotes(map)]));
   const rawDataEntriesById = new Map(normalizeArray(dataEntriesData.dataEntries || dataEntriesData.entries).map((entry) => [entry.id || entry.slug || slugify(entry.name || entry.title), entry]));
   const rawElectionsByKey = new Map(normalizeArray(electionManifest.elections).map((entry) => [entry.key, entry]));
   const rawBooksById = new Map(normalizeArray(booksData.books || booksData.items).map((book) => [`book:${book.id || book.slug || slugify(book.title || book.name)}`, book]));
