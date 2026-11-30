@@ -72,6 +72,16 @@ def name_key(folded):
     return (compact[:2] or '__').ljust(2, '_')
 
 
+def townland_key(row):
+    """A townland's id within its county: OBJECTID; a few Tailte rows lack it, and take the boundary id
+    (b<BDY_ID>) or, lacking that too, the GUID (g<GUID>). Every row with an OBJECTID keeps the id it had."""
+    if row.OBJECTID == row.OBJECTID and row.OBJECTID is not None:
+        return str(int(row.OBJECTID))
+    if row.BDY_ID == row.BDY_ID and row.BDY_ID is not None:
+        return 'b' + str(int(row.BDY_ID))
+    return 'g' + str(row.GUID)
+
+
 def shard_of(place_id):
     """FNV-1a (32 bits) of the id, modulo SHARDS: the twin of place-lookup.mjs shardOf (ids are ASCII)."""
     h = 0x811c9dc5
@@ -197,9 +207,7 @@ def read_places(args):
             t = read(path)
             t['geometry'] = t.geometry.simplify(2)
             parts.append(gpd.GeoDataFrame({
-                # Three Tailte townlands (one in Mayo, two in Sligo) have no OBJECTID: their boundary id instead.
-                'id': 'tl-' + county.lower() + '-' + t['OBJECTID'].map(lambda v: '' if v != v else str(int(v)))
-                      .where(t['OBJECTID'].notna(), 'b' + t['BDY_ID'].astype('int64').astype(str)),
+                'id': ['tl-' + county.lower() + '-' + townland_key(r) for r in t[['OBJECTID', 'BDY_ID', 'GUID']].itertuples()],
                 'name': t['ENG_NAME_VALUE'].map(display_case), 'alt': t['GLE_NAME_VALUE'].fillna(''),
                 'kind': 'townland', 'county': county, 'district': '', 'geometry': t.geometry}, crs=ITM))
     eds = None
