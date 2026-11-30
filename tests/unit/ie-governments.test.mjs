@@ -1,0 +1,80 @@
+// The Irish governments from 1997 as office tenures (data/offices/tenures/ireland-governments.json,
+// scripts/ingest/oireachtas/build_government_tenures.py): one Taoiseach at a time, the joins with
+// the Elliott & Flackes tenures, and the citations, How Ireland Voted 2020 among them.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+
+/** @typedef {{ id: string, personId: string, officeId: string, start: string | null, end: string | null, note?: string, citations: { kind: string, url?: string | null, page?: string, title: string }[] }} Tenure */
+
+/** @param {string} path */
+const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
+/** @type {Tenure[]} */
+const tenures = json('data/offices/tenures/ireland-governments.json').tenures;
+
+/** @param {Tenure} t @param {string} day */
+const holds = (t, day) => /** @type {string} */ (t.start) <= day && (t.end === null || day < t.end);
+
+/** @param {string} office @returns {string[]} the days from 26 June 1997 to 30 November 2026 on which the office has no holder or two */
+function badDays(office) {
+  const held = tenures.filter((t) => t.officeId === office);
+  const out = [];
+  for (let d = new Date('1997-06-26T00:00:00Z'); d <= new Date('2026-11-30T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 1)) {
+    const day = d.toISOString().slice(0, 10);
+    if (held.filter((t) => holds(t, day)).length !== 1) out.push(day);
+  }
+  return out;
+}
+
+test('GOV-01 one Taoiseach on every day from 26 June 1997; one Tánaiste but for 28-29 November 2017', () => {
+  assert.deepEqual(badDays('taoiseach'), []);
+  assert.deepEqual(badDays('tanaiste'), ['2017-11-28', '2017-11-29']);
+});
+
+test('GOV-02 every tenure cites the member record; the Taoiseach and Ceann Comhairle the Official Report too', () => {
+  for (const t of tenures) {
+    assert.match(t.citations[0].url || '', /^https:\/\/www\.oireachtas\.ie\/en\/members\/member\//, t.id);
+    if (['taoiseach', 'ceann-comhairle'].includes(t.officeId)) {
+      assert.ok(t.citations.some((c) => /\/en\/debates\/debate\/dail\//.test(c.url || '')), t.id);
+    }
+  }
+});
+
+test('GOV-03 the Martin government of 27 June 2020: the Dáil vote and How Ireland Voted 2020', () => {
+  const martin = tenures.find((t) => t.officeId === 'taoiseach' && t.start === '2020-06-27');
+  assert.ok(martin);
+  assert.match(martin.note || '', /27 June 2020 by 93 votes to 63, 3 abstaining/);
+  assert.ok(martin.citations.some((c) => c.url === 'https://data.oireachtas.ie/ie/oireachtas/division/house/dail/33/2020-06-27/vote_17'));
+  const book = tenures.filter((t) => t.citations.some((c) => c.kind === 'book' && /How Ireland Voted 2020/.test(c.title)));
+  assert.ok(book.length >= 40, `${book.length}`);
+  for (const t of book) {
+    assert.ok((t.start || '') >= '2017-06-14' && (t.end === null || t.end > '2020-06-27'), t.id);
+    for (const c of t.citations.filter((c) => c.kind === 'book')) assert.match(c.page || '', /^35[56](-356)?$/);
+  }
+});
+
+test('GOV-04 no tenure elsewhere holds the same office for the same person at the same time; kept ids keep their first source', () => {
+  /** @type {Tenure[]} */
+  const others = readdirSync('data/offices/tenures').filter((n) => n.endsWith('.json') && n !== 'ireland-governments.json')
+    .flatMap((n) => json(`data/offices/tenures/${n}`).tenures);
+  for (const t of tenures) {
+    for (const o of others) {
+      if (o.personId !== t.personId || o.officeId !== t.officeId) continue;
+      const overlap = (o.start || '0000') < (t.end || '9999') && (t.start || '0000') < (o.end || '9999');
+      assert.ok(!overlap, `${t.id} / ${o.id}`);
+    }
+  }
+  const ahern = tenures.find((t) => t.id === 'taoiseach:103114:1997');
+  assert.ok(ahern);
+  assert.deepEqual([ahern.start, ahern.end], ['1997-06-26', '2008-05-07']);
+  assert.ok(ahern.citations.some((c) => c.kind === 'book' && /Elliott/.test(c.title)));
+});
+
+test('GOV-05 every office is in offices.json; the Ceann Comhairle chairs Dáil Éireann', () => {
+  const doc = json('data/offices/offices.json');
+  const ids = new Set(doc.offices.map((/** @type {{ id: string }} */ o) => o.id));
+  for (const t of tenures) assert.ok(ids.has(t.officeId), t.officeId);
+  const cc = doc.offices.find((/** @type {{ id: string }} */ o) => o.id === 'ceann-comhairle');
+  assert.equal(cc.institution, 'dail-eireann');
+  assert.ok(doc.institutions.some((/** @type {{ id: string }} */ i) => i.id === 'dail-eireann'));
+});

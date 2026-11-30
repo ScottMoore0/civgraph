@@ -233,7 +233,7 @@ def main(argv: list[str]) -> int:
     ids = [t['id'] for t in tenures]
     if len(ids) != len(set(ids)):
         sys.exit('FAIL: two tenures share an id')
-    stray = sorted(set(extra) - set(ids))
+    stray = sorted(k for k in extra if k.split(':')[0] in (OFFICE_ID, FREE_STATE_OFFICE['id']) and k not in set(ids))  # its own offices only
     if stray:
         sys.exit(f'FAIL: {EXTRA_CITATIONS.name} cites tenure(s) not written: {", ".join(stray)}')
 

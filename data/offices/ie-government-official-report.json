@@ -1,0 +1,560 @@
+{
+ "schemaVersion": 1,
+ "description": "Tenures of the Taoiseach, the Tánaiste and the Ceann Comhairle from 1997, read from the Dáil Official Report (the debates of the day each began or ended, data.oireachtas.ie) and the Dáil divisions of the Houses of the Oireachtas Open Data API, where the API's member records give no office or a different date. scripts/ingest/oireachtas/build_government_tenures.py writes them to data/offices/tenures/ireland-governments.json beside the member records' offices; a member record of the same person and office that overlaps one of these is replaced by it. 'corrections' mend a member record's date that the Official Report contradicts; a tenure with a 'title' in place of an officeId is a ministry the member records leave out, the office named by that title. Each debate is cited by sitting day and section; each division by sitting day and vote number, its tallies read from the API. keepIds: a tenure Elliott & Flackes (1999) first gave keeps its published id. Facts only: no text of the debates is held.",
+ "keepIds": {
+  "taoiseach:103114:1997-06-26": "taoiseach:103114:1997",
+  "ie-minister-for-foreign-affairs:111068:1997-06-26": "ie-minister-for-foreign-affairs:111068:1997-06"
+ },
+ "tenures": [
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Bertie-Ahern.D.1977-07-05",
+   "start": "1997-06-26",
+   "end": "2008-05-07",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Resigned on 6 May 2008 and remained in office until his successor was appointed on 7 May 2008 (Bunreacht na hÉireann, Article 28.11).",
+   "debates": [
+    {
+     "date": "1997-06-26",
+     "section": 11,
+     "title": "Appointment of Taoiseach and Nomination of Members of the Government"
+    },
+    {
+     "date": "2008-05-07",
+     "section": 2,
+     "title": "Resignation of Taoiseach"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "1997-06-26",
+     "vote": "vote_2"
+    },
+    {
+     "date": "2007-06-14",
+     "vote": "vote_2"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Brian-Cowen.D.1984-06-14",
+   "start": "2008-05-07",
+   "end": "2011-03-09",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2008-05-07",
+     "section": 12,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"
+    },
+    {
+     "date": "2011-03-09",
+     "section": 10,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2008-05-07",
+     "vote": "vote_1"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Enda-Kenny.D.1975-11-12",
+   "start": "2011-03-09",
+   "end": "2017-06-14",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Resigned on 13 June 2017 and remained in office until his successor was appointed on 14 June 2017 (Bunreacht na hÉireann, Article 28.11).",
+   "debates": [
+    {
+     "date": "2011-03-09",
+     "section": 10,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2016-05-06",
+     "section": 8,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"
+    },
+    {
+     "date": "2017-06-14",
+     "section": 2,
+     "title": "Resignation of Taoiseach"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2011-03-09",
+     "vote": "vote_1"
+    },
+    {
+     "date": "2016-05-06",
+     "vote": "vote_1"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Leo-Varadkar.D.2007-06-14",
+   "start": "2017-06-14",
+   "end": "2020-06-27",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2017-06-14",
+     "section": 12,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2020-06-27",
+     "section": 11,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2017-06-14",
+     "vote": "vote_104"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Micheál-Martin.D.1989-06-29",
+   "start": "2020-06-27",
+   "end": "2022-12-17",
+   "began": "appointed",
+   "ended": "resigned",
+   "debates": [
+    {
+     "date": "2020-06-27",
+     "section": 11,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2022-12-17",
+     "section": 2,
+     "title": "Resignation of Taoiseach"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2020-06-27",
+     "vote": "vote_17"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Leo-Varadkar.D.2007-06-14",
+   "start": "2022-12-17",
+   "end": "2024-04-09",
+   "began": "appointed",
+   "ended": "resigned",
+   "note": "Resigned on 8 April 2024 and remained in office until his successor was appointed on 9 April 2024 (Bunreacht na hÉireann, Article 28.11).",
+   "debates": [
+    {
+     "date": "2022-12-17",
+     "section": 9,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2024-04-09",
+     "section": 2,
+     "title": "Resignation of Taoiseach"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2022-12-17",
+     "vote": "vote_151"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Simon-Harris.D.2011-03-09",
+   "start": "2024-04-09",
+   "end": "2025-01-23",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2024-04-09",
+     "section": 19,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2025-01-23",
+     "section": 13,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2024-04-09",
+     "vote": "vote_48"
+    }
+   ]
+  },
+  {
+   "officeId": "taoiseach",
+   "memberCode": "Micheál-Martin.D.1989-06-29",
+   "start": "2025-01-23",
+   "end": null,
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2025-01-23",
+     "section": 13,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ],
+   "divisions": [
+    {
+     "date": "2025-01-23",
+     "vote": "vote_2"
+    }
+   ]
+  },
+  {
+   "officeId": "tanaiste",
+   "memberCode": "Eamon-Gilmore.D.1989-06-29",
+   "start": "2011-03-09",
+   "end": "2014-07-04",
+   "began": "appointed",
+   "ended": "resigned",
+   "debates": [
+    {
+     "date": "2011-03-09",
+     "section": 10,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2014-07-08",
+     "section": 21,
+     "title": "Appointment of Tánaiste: Announcement by An Taoiseach"
+    }
+   ]
+  },
+  {
+   "officeId": "tanaiste",
+   "memberCode": "Frances-Fitzgerald.D.1992-12-14",
+   "start": "2016-05-06",
+   "end": "2017-11-28",
+   "began": "appointed",
+   "ended": "resigned",
+   "debates": [
+    {
+     "date": "2016-05-06",
+     "section": 8,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"
+    },
+    {
+     "date": "2017-11-28",
+     "section": 2,
+     "title": "Termination of Ministerial Appointment: Announcement by Taoiseach"
+    }
+   ]
+  },
+  {
+   "officeId": "tanaiste",
+   "memberCode": "Simon-Coveney.D.1998-10-23",
+   "start": "2017-11-30",
+   "end": "2020-06-27",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2017-11-30",
+     "section": 14,
+     "title": "Appointment of Tánaiste: Statement by An Taoiseach"
+    },
+    {
+     "date": "2020-06-27",
+     "section": 11,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "officeId": "tanaiste",
+   "memberCode": "Leo-Varadkar.D.2007-06-14",
+   "start": "2020-06-27",
+   "end": "2022-12-17",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2020-06-27",
+     "section": 11,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2022-12-17",
+     "section": 9,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "officeId": "tanaiste",
+   "memberCode": "Micheál-Martin.D.1989-06-29",
+   "start": "2022-12-17",
+   "end": "2025-01-23",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2022-12-17",
+     "section": 9,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    },
+    {
+     "date": "2025-01-23",
+     "section": 13,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "officeId": "tanaiste",
+   "memberCode": "Simon-Harris.D.2011-03-09",
+   "start": "2025-01-23",
+   "end": null,
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2025-01-23",
+     "section": 13,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "Séamus-Pattison.D.1961-10-11",
+   "start": "1997-06-26",
+   "end": "2002-06-06",
+   "began": "elected",
+   "ended": null,
+   "debates": [
+    {
+     "date": "1997-06-26",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    },
+    {
+     "date": "2002-06-06",
+     "section": 2,
+     "title": "Election of Ceann Comhairle"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "Rory-O'Hanlon.D.1977-07-05",
+   "start": "2002-06-06",
+   "end": "2007-06-14",
+   "began": "elected",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2002-06-06",
+     "section": 2,
+     "title": "Election of Ceann Comhairle"
+    },
+    {
+     "date": "2007-06-14",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "John-O'Donoghue.D.1987-03-10",
+   "start": "2007-06-14",
+   "end": "2009-10-13",
+   "began": "elected",
+   "ended": "resigned",
+   "debates": [
+    {
+     "date": "2007-06-14",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    },
+    {
+     "date": "2009-10-13",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "Seamus-Kirk.D.1982-12-14",
+   "start": "2009-10-13",
+   "end": "2011-03-09",
+   "began": "elected",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2009-10-13",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    },
+    {
+     "date": "2011-03-09",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "Seán-Barrett.D.1981-06-30",
+   "start": "2011-03-09",
+   "end": "2016-03-10",
+   "began": "elected",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2011-03-09",
+     "section": 3,
+     "title": "Election of Ceann Comhairle"
+    },
+    {
+     "date": "2016-03-10",
+     "section": 9,
+     "title": "Election of Ceann Comhairle (Resumed)"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "Seán-Ó-Fearghaíl.S.2000-06-09",
+   "start": "2016-03-10",
+   "end": "2024-11-08",
+   "began": "elected",
+   "ended": null,
+   "note": "Re-elected Ceann Comhairle by the 33rd Dáil on 20 February 2020; the member record ends the office with the 33rd Dáil, which was dissolved on 8 November 2024.",
+   "debates": [
+    {
+     "date": "2016-03-10",
+     "section": 9,
+     "title": "Election of Ceann Comhairle (Resumed)"
+    }
+   ]
+  },
+  {
+   "officeId": "ceann-comhairle",
+   "memberCode": "Verona-Murphy.D.2020-02-08",
+   "start": "2024-12-18",
+   "end": null,
+   "began": "elected",
+   "ended": null,
+   "debates": [
+    {
+     "date": "2024-12-18",
+     "section": 7,
+     "title": "Selection of Candidate and Election of Ceann Comhairle"
+    }
+   ]
+  },
+  {
+   "title": "Minister for the Environment, Community and Local Government",
+   "memberCode": "Simon-Coveney.D.1998-10-23",
+   "start": "2016-05-06",
+   "end": "2016-07-23",
+   "began": "appointed",
+   "ended": null,
+   "note": "Assigned the Department of the Environment, Community and Local Government on 6 May 2016, the Taoiseach announcing it would become the Department of Housing, Planning and Local Government; the member record gives the renamed title from 23 July 2016 only.",
+   "debates": [
+    {
+     "date": "2016-05-06",
+     "section": 8,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"
+    }
+   ]
+  },
+  {
+   "title": "Minister for Communications, Energy and Natural Resources",
+   "memberCode": "Denis-Naughten.S.1997-01-28",
+   "start": "2016-05-06",
+   "end": "2016-08-26",
+   "began": "appointed",
+   "ended": null,
+   "note": "Assigned the department on 6 May 2016 under the name Communications, Climate Change and Natural Resources; the member record gives the title Minister for Communications, Climate Action and Environment from 26 August 2016 only.",
+   "debates": [
+    {
+     "date": "2016-05-06",
+     "section": 8,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "memberCode": "Frances-Fitzgerald.D.1992-12-14",
+   "title": "Minister for Justice and Equality",
+   "start": "2016-05-06",
+   "end": "2016-07-14",
+   "set": {
+    "end": "2017-06-14"
+   },
+   "note": "The member record dates this change 14 July 2016; the Official Report has the Departments assigned on 14 June 2017.",
+   "debates": [
+    {
+     "date": "2017-06-14",
+     "section": 12,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "memberCode": "Frances-Fitzgerald.D.1992-12-14",
+   "title": "Minister for Jobs, Enterprise and Innovation",
+   "start": "2016-07-14",
+   "end": "2017-09-01",
+   "set": {
+    "start": "2017-06-14"
+   },
+   "note": "The member record dates this change 14 July 2016; the Official Report has the Departments assigned on 14 June 2017.",
+   "debates": [
+    {
+     "date": "2017-06-14",
+     "section": 12,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "memberCode": "Charles-Flanagan.D.1987-03-10",
+   "title": "Minister for Justice and Equality",
+   "start": "2016-07-14",
+   "end": "2020-06-26",
+   "set": {
+    "start": "2017-06-14"
+   },
+   "note": "The member record dates this change 14 July 2016; the Official Report has the Departments assigned on 14 June 2017.",
+   "debates": [
+    {
+     "date": "2017-06-14",
+     "section": 12,
+     "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  }
+ ]
+}

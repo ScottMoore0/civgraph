@@ -148,3 +148,13 @@ The manifest already carries `bodyType` and `partyId` on these elections. A part
 - `scripts/ingest/facts/link_noncandidates_wikidata.py` then adds a person's Wikidata item and UK Parliament id. It does so only where exactly one Wikidata human of that name held a fitting position.
 - The gaps the first load left (council co-options, offices given without dates or with several in one statement, ambiguous people, honours, unresolved parties) were filled on 7 November 2026 by hand from researched facts, each cited to the book page and a second source (Wikipedia, the Oireachtas and UK Parliament records, the Gazette, ARK, CAIN, newspapers). The importer is a one-off: re-running it would discard those additions and the batch-5 merges.
 - `scripts/ingest/facts/ef_offices.py` holds the office catalogue the import resolves the book's office strings against. Honours, memberships and posts in non-party bodies are not offices and are listed as unmapped.
+
+## The Irish governments from 1997
+
+`scripts/ingest/oireachtas/build_government_tenures.py` writes `data/offices/tenures/ireland-governments.json`: the Taoiseach, the Tánaiste, the ministers, the Ministers of State and the Ceann Comhairle from 26 June 1997, from the Houses of the Oireachtas member records (`harvest_government_offices.py` caches them in `.cache/oireachtas-governments/`).
+
+- The member records list the cabinet from 1997 but the Ministers of State only from June 2017 (and two from 2016), and those are all this file holds; the Ministers of State of 1997-2017 and the Attorneys General would need another official source.
+- Each ministerial title is its own office (`ie-minister-for-…`): the member records date each title, not which renames carried a department on, so a renamed department is not joined to its old name.
+- The Taoiseach, the Tánaiste where the member records have none (2011 on, but for Joan Burton) and the Ceann Comhairle before 2016 come from the Dáil Official Report and divisions, in `data/offices/ie-government-official-report.json`, with the corrections of member-record dates the Official Report contradicts.
+- Holders are joined by Oireachtas member code only; the build fails rather than make a person.
+- A tenure of another file for the same person and office may not overlap one written here. The four Elliott & Flackes tenures that ran past 26 June 1997 were moved into this file under their old ids, and the book is cited on them through `data/offices/tenure-extra-citations.json`, which also carries *How Ireland Voted 2020* on the 2020 government.

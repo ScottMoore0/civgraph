@@ -64,7 +64,8 @@ test('HIV-03 birth months from the volume only where Civgraph had no date, or on
 });
 
 test('HIV-04 the book is cited on the eleven Taoiseach nominees of 2020, after their member records', () => {
-  const extra = json('data/offices/tenure-extra-citations.json').tenures;
+  const extra = Object.fromEntries(Object.entries(json('data/offices/tenure-extra-citations.json').tenures)
+    .filter(([id]) => id.startsWith('seanad-taoiseach-nominee:')));
   const { tenures } = json('data/offices/tenures/seanad.json');
   const byId = new Map(tenures.map((/** @type {{ id: string }} */ t) => [t.id, t]));
   assert.equal(Object.keys(extra).length, 11);
