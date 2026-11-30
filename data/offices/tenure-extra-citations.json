@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Further citations of office tenures, by tenure id, added after the tenure's own source when the tenures are written (scripts/ingest/seanad/build_seanad_nominees.py for data/offices/tenures/seanad.json). Facts only: each cites a book by page; no text from it is held.",
+ "description": "Further citations of office tenures, by tenure id, added after the tenure's own source when the tenures are written (scripts/ingest/seanad/build_seanad_nominees.py for data/offices/tenures/seanad.json, scripts/ingest/oireachtas/build_government_tenures.py for data/offices/tenures/ireland-governments.json, each for its own offices). Facts only: each cites a book by page; no text from it is held.",
  "tenures": {
   "seanad-taoiseach-nominee:100479:2020-06-29": [
    {
@@ -121,6 +121,704 @@
     "page": "289-290",
     "citation": "How Ireland Voted 2020 (2021), pp. 289-290",
     "note": "one of the Taoiseach's 11 nominees, announced on 27 June 2020"
+   }
+  ],
+  "ie-minister-for-enterprise-and-employment:102001:1997-06-26": [
+   {
+    "kind": "book",
+    "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 271",
+    "publisher": "Blackstaff Press",
+    "url": null,
+    "page": "271",
+    "citation": "Elliott & Flackes (1999), p. 271",
+    "fact": "dC-0010",
+    "note": "gives the start only"
+   },
+   {
+    "kind": "web",
+    "title": "Wikipedia, \"Minister for Enterprise, Tourism and Employment\"",
+    "url": "https://en.wikipedia.org/wiki/Minister_for_Enterprise,_Tourism_and_Employment",
+    "accessed": "2026-11-07",
+    "note": "gives the start only"
+   }
+  ],
+  "ie-minister-for-foreign-affairs:111068:1997-06": [
+   {
+    "kind": "book",
+    "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 195",
+    "publisher": "Blackstaff Press",
+    "url": null,
+    "page": "195",
+    "citation": "Elliott & Flackes (1999), p. 195",
+    "fact": "dA-0273",
+    "note": "gives June to October 1997"
+   }
+  ],
+  "tanaiste:102001:1997-06-26": [
+   {
+    "kind": "book",
+    "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 271",
+    "publisher": "Blackstaff Press",
+    "url": null,
+    "page": "271",
+    "citation": "Elliott & Flackes (1999), p. 271",
+    "fact": "dC-0010"
+   },
+   {
+    "kind": "web",
+    "title": "Wikipedia, \"Tánaiste\"",
+    "url": "https://en.wikipedia.org/wiki/Tánaiste",
+    "accessed": "2026-11-07"
+   }
+  ],
+  "taoiseach:103114:1997": [
+   {
+    "kind": "book",
+    "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 152",
+    "publisher": "Blackstaff Press",
+    "url": null,
+    "page": "152",
+    "citation": "Elliott & Flackes (1999), p. 152",
+    "fact": "dA-0025",
+    "note": "gives the start as 1997 and the holder still in office in 1999"
+   }
+  ],
+  "ie-minister-for-agriculture-food-and-the-marine:101072:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-agriculture-food-and-the-marine:100660:2020-07-15": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-agriculture-food-and-the-marine:101081:2020-09-02": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-business-enterprise-and-innovation:101178:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-children-and-youth-affairs:100332:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-children-equality-disability-integration-and-youth:100332:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-communications-climate-action-and-environment:100443:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-culture-heritage-and-the-gaeltacht:101820:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-defence:100514:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-education:102039:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-education-and-skills:102039:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-employment-affairs-and-social-protection:101892:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-environment-climate-and-communications:100443:2020-09-24": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-foreign-affairs:100514:2020-09-24": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-further-and-higher-education-research-innovation-and-science:100787:2020-08-02": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-health:112689:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-housing-local-government-and-heritage:100661:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-housing-planning-and-local-government:100661:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-justice:101131:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-justice-and-equality:101131:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-public-expenditure-and-reform:101209:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-rural-and-community-development:101892:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-social-protection:101892:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-tourism-culture-arts-gaeltacht-sport-and-media:101820:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-transport:100443:2020-09-17": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-for-transport-tourism-and-sport:100443:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "ie-minister-of-state:101066:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101081:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101087:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100657:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100660:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101121:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101132:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101901:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355-356",
+    "citation": "How Ireland Voted 2020 (2021), pp. 355-356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101925:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:103427:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101187:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101191:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101999:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100750:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:102042:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101243:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100767:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:103630:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101262:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100051:2020-07-01": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101901:2020-07-15": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355-356",
+    "citation": "How Ireland Voted 2020 (2021), pp. 355-356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:105198:2020-07-15": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100750:2020-08-02": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101906:2020-09-02": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101132:2020-09-17": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101087:2020-09-24": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:100051:2020-09-24": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101901:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355-356",
+    "citation": "How Ireland Voted 2020 (2021), pp. 355-356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "ie-minister-of-state:101906:2020-09-28": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "356",
+    "citation": "How Ireland Voted 2020 (2021), p. 356",
+    "note": "the Ministers of State of the government appointed on 27 June 2020 and the changes of July and September 2020"
+   }
+  ],
+  "tanaiste:101178:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
+   }
+  ],
+  "taoiseach:100486:2020-06-27": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the Dáil vote of 27 June 2020 nominating him: 93 to 63, 3 abstaining; and the government appointed that day"
+   }
+  ],
+  "ie-minister-for-finance:100491:2017-06-14": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, pp. 355-356",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "the government appointed on 27 June 2020 and the changes of July and September 2020; portfolios as later named"
    }
   ]
  }

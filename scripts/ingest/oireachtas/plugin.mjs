@@ -17,6 +17,16 @@ export default definePlugin({
       argv: ['node', 'scripts/ingest/oireachtas/harvest-oireachtas-opendata.mjs', '--out', '{input:harvestDir}'],
       network: true,
     },
+    'governments-harvest': {
+      title: 'Fetch the Dail and Seanad members with their offices (from 1997), and the Official Report days and divisions the governments supplement cites, into .cache/oireachtas-governments/',
+      argv: ['python', 'scripts/ingest/oireachtas/harvest_government_offices.py'],
+      network: true,
+    },
+    governments: {
+      title: 'Write the Irish governments from 1997 (Taoiseach, Tanaiste, ministers, Ministers of State, Ceann Comhairle) as office tenures (data/offices/tenures/ireland-governments.json), joined by member code',
+      argv: ['python', 'scripts/ingest/oireachtas/build_government_tenures.py'],
+      note: 'Reads data/offices/ie-government-official-report.json and data/offices/tenure-extra-citations.json; then check:facts.',
+    },
     'dail-official': {
       title: 'Import the official Dail election archive into data/elections/dail-official-results.json and missing by-election stubs',
       argv: ['python', 'scripts/ingest/oireachtas/import-dail-official-zip.py'],
