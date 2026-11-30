@@ -191,7 +191,6 @@ export const LOOKUP_TEXT = Object.freeze({
   lead: 'Type a Northern Ireland postcode district or sector (BT9, BT9 5), or a townland or electoral division in the Republic. The page lists every constituency, ward or division the place was in, and who won.',
   label: 'Postcode, townland or electoral division',
   button: 'Look up',
-  privacy: 'Only the postcode district or sector is used. What you type is looked up on Civgraph and sent nowhere else.',
   choose: 'More than one place has this name. Choose one:',
   none: 'No place of that name is held. Try a postcode district (BT9) or sector (BT9 5), or the townland or electoral division name.',
   noContests: 'No contest held in this place is on a boundary map yet.',
@@ -253,8 +252,7 @@ export function lookupHtml(answer, { base = '/elections', unavailable = false, q
     <label for="el-lookup-q">${LOOKUP_TEXT.label}</label>
     <input id="el-lookup-q" name="q" type="search" value="${q}" autocomplete="off" spellcheck="false" maxlength="80" required>
     <button type="submit" class="cg-button">${LOOKUP_TEXT.button}</button>
-  </form>
-  <p class="el-muted">${LOOKUP_TEXT.privacy}</p>`;
+  </form>`;
   const head = html`<nav class="el-crumbs" aria-label="Breadcrumb"><a href="${base}/">${LOOKUP_TEXT.crumb}</a> › ${LOOKUP_TEXT.title}</nav>
   <header class="el-head"><h1>${LOOKUP_TEXT.title}</h1><p class="el-lead">${LOOKUP_TEXT.lead}</p></header>`;
   /** @type {import('./html.js').SafeHtml | string} */
