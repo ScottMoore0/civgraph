@@ -6,7 +6,7 @@
   "mapNamesTranslatedGa": 669,
   "mapNamesUntranslated": 465,
   "descriptionsUntranslated": 130,
-  "layerNamesTranslatedGa": 781,
+  "layerNamesTranslatedGa": 784,
   "layers": 1343,
   "dailConstituencyNames": 93,
   "mapNamesSco": 0,
@@ -6521,6 +6521,10 @@
    "en": "Townlands 1844",
    "ga": "Bailte Fearainn 1844"
   },
+  "layer:co-wicklow-protected-structures-vector": {
+   "en": "Protected Structures (Wicklow)",
+   "ga": "Struchtúir Chosanta (Cill Mhantáin)"
+  },
   "layer:common-market-1975-alias": {
    "en": "1975 Common Market Referendum Constituency",
    "ga": "1975 Toghcheantar Reifreann an Mhargaidh Choitinn"
@@ -6585,6 +6589,10 @@
    "en": "Local Authority Offices (DCC)",
    "ga": "Oifigí Údarás Áitiúil (DCC)"
   },
+  "layer:dcc-parking-meters-location-tariffs-and-zones-in-dublin-city-vector": {
+   "en": "Parking Meters (Dublin City)",
+   "ga": "Méadair Pháirceála (Cathair Bhaile Átha Cliath)"
+  },
   "layer:dcc-public-toilets-vector": {
    "en": "Public Toilets (DCC)",
    "ga": "Leithris Phoiblí (DCC)"
@@ -6596,6 +6604,10 @@
   "layer:dcc-street-lighting-dublin-city-vector": {
    "en": "Street Lighting Dublin City (DCC)",
    "ga": "Soilsiú Sráide Cathair Bhaile Átha Cliath (DCC)"
+  },
+  "layer:dcc-traffic-signals-and-scats-sites-locations-vector": {
+   "en": "Traffic Signals & SCATS Sites (Dublin City)",
+   "ga": "Comharthaí Tráchta agus SCATS Láithreáin (Cathair Bhaile Átha Cliath)"
   },
   "layer:deas-1972-vector": {
    "en": "District Electoral Areas 1972",
@@ -7645,9 +7657,17 @@
    "en": "Authorised Waste Sites (NI)",
    "ga": "Láithreáin Dramhaíola Údaraithe (TÉ)"
   },
+  "layer:ni-defence-heritage-vector": {
+   "en": "Defence Heritage Sites (Northern Ireland)",
+   "ga": "Láithreáin Oidhreachta Cosanta (Tuaisceart Éireann)"
+  },
+  "layer:ni-health-trust-boundaries-vector": {
+   "en": "Health and Social Care Trusts (2007)",
+   "ga": "Iontaobhais Sláinte agus Cúraim Shóisialta (2007)"
+  },
   "layer:ni-industrial-heritage-vector": {
-   "en": "NI Industrial Heritage Record",
-   "ga": "Taifead na hOidhreachta Tionscail TÉ"
+   "en": "Industrial Heritage Record (Northern Ireland)",
+   "ga": "Taifead na hOidhreachta Tionscail (Tuaisceart Éireann)"
   },
   "layer:ni-lidar-1m-3d": {
    "en": "NI River-Basin LiDAR — 1 m 3D Terrain",
@@ -7709,9 +7729,13 @@
    "en": "Boundaries",
    "ga": "Teorainneacha"
   },
+  "layer:oda-map-00101-dail-constituencies-2013-sdcc-vector": {
+   "en": "Dáil Constituencies 2013 (South Dublin)",
+   "ga": "Dáilcheantair 2013 (Áth Cliath Theas)"
+  },
   "layer:oda-map-00115-planning-application-boundaries-roscommon-vector": {
-   "en": "Planning Application Boundaries - Roscommon",
-   "ga": "Teorainneacha Iarratas Pleanála - Ros Comáin"
+   "en": "Planning Application Boundaries (Roscommon)",
+   "ga": "Teorainneacha Iarratas Pleanála (Ros Comáin)"
   },
   "layer:oda-map-00118-planning-exemptions-local-authorities-vector": {
    "en": "Planning Exemptions - Local Authorities",
@@ -7721,49 +7745,45 @@
    "en": "Planning Exemptions - Settlements",
    "ga": "Díolúintí Pleanála - Lonnaíochtaí"
   },
+  "layer:oda-map-00140-electoral-areas-roscommon-vector": {
+   "en": "Local Electoral Areas (Roscommon, 2014)",
+   "ga": "Toghlimistéir Áitiúla (Ros Comáin, 2014)"
+  },
   "layer:oda-map-00156-polling-districts-roscommon-vector": {
-   "en": "Polling Districts - Roscommon",
-   "ga": "Ceantair Vótaíochta - Ros Comáin"
+   "en": "Polling Districts (Roscommon)",
+   "ga": "Ceantair Vótaíochta (Ros Comáin)"
   },
   "layer:oda-map-00157-polling-districts-2019-sdcc-vector": {
-   "en": "Polling Districts 2019 SDCC",
-   "ga": "Ceantair Vótaíochta 2019 SDCC"
+   "en": "Polling Districts (South Dublin, 2019)",
+   "ga": "Ceantair Vótaíochta (Áth Cliath Theas, 2019)"
+  },
+  "layer:oda-map-00158-polling-station-locations-2024-sdcc-vector": {
+   "en": "Polling Stations (South Dublin, 2024)",
+   "ga": "Stáisiúin Vótála (Áth Cliath Theas, 2024)"
   },
   "layer:oda-map-00159-polling-stations-roscommon-vector": {
-   "en": "Polling Stations - Roscommon",
-   "ga": "Stáisiúin Vótála - Ros Comáin"
+   "en": "Polling Stations (Roscommon, 2014)",
+   "ga": "Stáisiúin Vótála (Ros Comáin, 2014)"
   },
   "layer:oda-map-00300-planning-application-points-roscommon-vector": {
-   "en": "Planning Application Points - Roscommon",
-   "ga": "Pointí Iarratas Pleanála - Ros Comáin"
+   "en": "Planning Application Points (Roscommon)",
+   "ga": "Pointí Iarratas Pleanála (Ros Comáin)"
   },
   "layer:oda-map-00343-galway-city-electoral-divisions-vector": {
    "en": "Galway City Electoral Divisions",
    "ga": "Toghranna – Cathair na Gaillimhe"
   },
-  "layer:oda-map-00376-architectural-conservation-areas-roscommon-cdp-2014-2020-expired-vector": {
-   "en": "Architectural Conservation Areas - Roscommon CDP 2014-2020 (Expired)",
-   "ga": "Limistéir Chaomhantais Ailtireachta - Ros Comáin CDP 2014-2020 (Imithe in éag)"
-  },
-  "layer:oda-map-00377-architectural-conservation-areas-roscommon-cdp-2022-2028-vector": {
-   "en": "Architectural Conservation Areas - Roscommon CDP 2022-2028",
-   "ga": "Limistéir Chaomhantais Ailtireachta - Ros Comáin CDP 2022-2028"
+  "layer:oda-map-00358-galway-city-polling-districts-opendata-vector": {
+   "en": "Galway City Polling Districts",
+   "ga": "Ceantair Vótaíochta – Cathair na Gaillimhe"
   },
   "layer:oda-map-00475-county-council-offices-roscommon-vector": {
-   "en": "County Council Offices - Roscommon",
-   "ga": "Oifigí na Comhairle Contae - Ros Comáin"
+   "en": "County Council Offices (Roscommon)",
+   "ga": "Oifigí na Comhairle Contae (Ros Comáin)"
   },
   "layer:oda-map-00612-landscape-character-areas-roscommon-cdp-2014-2020-expired-vector": {
    "en": "Landscape Character Areas - Roscommon CDP 2014-2020 (Expired)",
    "ga": "Limistéir Charachtar Tírdhreacha - Ros Comáin CDP 2014-2020 (Imithe in éag)"
-  },
-  "layer:oda-map-00613-landscape-character-areas-roscommon-cdp-2022-2028-vector": {
-   "en": "Landscape Character Areas - Roscommon CDP 2022-2028",
-   "ga": "Limistéir Charachtar Tírdhreacha - Ros Comáin CDP 2022-2028"
-  },
-  "layer:oda-map-00615-landscape-character-types-roscommon-cdp-2014-2020-expired-vector": {
-   "en": "Landscape Character Types - Roscommon CDP 2014-2020 (Expired)",
-   "ga": "Cineálacha Carachtair Tírdhreacha - Ros Comáin CDP 2014-2020 (Imithe in éag)"
   },
   "layer:oda-map-00620-libraries-roscommon-vector": {
    "en": "Libraries - Roscommon",
@@ -7777,17 +7797,9 @@
    "en": "Playgrounds - Roscommon",
    "ga": "Clóis Súgartha - Ros Comáin"
   },
-  "layer:oda-map-00707-roscommon-lap-2008-2014-expired-roscommon-vector": {
-   "en": "Roscommon LAP 2008-2014 (Expired) - Roscommon",
-   "ga": "Ros Comáin LAP 2008-2014 (Imithe in éag) - Ros Comáin"
-  },
-  "layer:oda-map-00708-roscommon-lap-2014-2020-expired-roscommon-vector": {
-   "en": "Roscommon LAP 2014-2020 (Expired) - Roscommon",
-   "ga": "Ros Comáin LAP 2014-2020 (Imithe in éag) - Ros Comáin"
-  },
   "layer:oda-map-01042-architectural-conservation-areas-vector": {
-   "en": "Architectural Conservation Areas",
-   "ga": "Limistéir Chaomhantais Ailtireachta"
+   "en": "Architectural Conservation Areas (Cork City, 2022–2028)",
+   "ga": "Limistéir Chaomhantais Ailtireachta (Cathair Chorcaí, 2022–2028)"
   },
   "layer:offaly-townlands-vector": {
    "en": "Townlands 1844",
@@ -8306,11 +8318,11 @@
    "ga": "Iarnróid Stáisiúin TÉ"
   },
   "layer:ttwa-2007-vector": {
-   "en": "Travel To Work Areas 2007",
+   "en": "Travel to Work Areas 2007",
    "ga": "Limistéir Taistil chun Oibre 2007"
   },
   "layer:ttwa-2011-vector": {
-   "en": "Travel To Work Areas 2011",
+   "en": "Travel to Work Areas 2011",
    "ga": "Limistéir Taistil chun Oibre 2011"
   },
   "layer:tyrone-townlands-vector": {
