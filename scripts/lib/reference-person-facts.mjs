@@ -1,6 +1,7 @@
 /**
- * Offices and family relations from published reference works, filed by Civgraph person id
- * in data/elections/persons/reference-offices.json and reference-relations.json.
+ * Offices, occupations and family relations from published reference works, filed by Civgraph
+ * person id in data/elections/persons/reference-offices.json, reference-occupations.json and
+ * reference-relations.json.
  *
  * Today the one work is Henry Boylan's Dictionary of Irish Biography (3rd edition, 1998),
  * which is in copyright: the files hold FACTS ONLY (an office, its years, a relation),
@@ -54,6 +55,21 @@ export function referenceOffices(doc, personId, { hasHop = false } = {}) {
       ...(row.constituency ? { constituency: row.constituency } : {}),
       source: referenceCitation(row.source),
     }));
+}
+
+/**
+ * A person's occupations from reference-occupations.json: the work's short phrase ("Teacher"),
+ * each with its citation. A row without a value is skipped.
+ * @param {ReferenceDoc | null | undefined} doc
+ * @param {string | number} personId
+ * @returns {{ occupation: string, source: string }[]}
+ */
+export function referenceOccupations(doc, personId) {
+  const rows = doc?.people?.[personId];
+  if (!Array.isArray(rows)) return [];
+  return rows
+    .filter((row) => typeof row?.value === 'string' && row.value.trim())
+    .map((row) => ({ occupation: String(row.value).trim(), source: referenceCitation(row.source) }));
 }
 
 /**

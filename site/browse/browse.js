@@ -2826,6 +2826,8 @@ function readerSummaryRows(type, item) {
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
       ['Born', formatDate(item['born'])],
       ['Died', formatDate(item['died'])],
+      // A reference work's short phrase (How Ireland Voted 2020), cited in the Occupation table below.
+      ['Occupation', joinList(item['occupations']?.map((/** @type {BrowseItem} */ entry) => entry['occupation']))],
       // Only from a source, each cited below the record's tables (scripts/lib/person-gender.mjs).
       ['Gender', genderLabel(item['gender']) || null],
       ['Years', yearSpan(item['firstYear'], item['lastYear'])],
@@ -4047,6 +4049,11 @@ function renderRelatedPanel(type, item) {
     + renderSimpleTable('Offices held', ['Office', 'Held', 'Source'], item['officesHeld'] || [], (row) => [
       escapeHtml([row['office'], row['constituency']].filter(Boolean).join(', ')),
       escapeHtml(formatHeldYears(row)),
+      escapeHtml(row['source'] || '')
+    ])
+    // The occupation a reference work gives (How Ireland Voted 2020, Appendix B): its own short phrase, cited.
+    + renderSimpleTable('Occupation', ['Occupation', 'Source'], item['occupations'] || [], (row) => [
+      escapeHtml(row['occupation'] || ''),
       escapeHtml(row['source'] || '')
     ])
     // The formal name an official notice printed where the person is shown by a familiar one.

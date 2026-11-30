@@ -91,6 +91,7 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  *   offices from a reference work (Boylan's Dictionary of Irish Biography)
  * @property {{ constituency?: string, dates?: string, source?: string }[]} [seatsHeld]  the History of Parliament's
  * @property {{ relation?: string, slug?: string, name?: string, source?: string }[]} [relatives]
+ * @property {{ occupation?: string, source?: string }[]} [occupations]  occupations from a reference work (How Ireland Voted 2020), each cited
  * @property {{ label?: string, source?: string, url?: string, licence?: string }[]} [officialProfiles]
  * @property {{ title?: string, heading?: string, url?: string, edition?: string }[]} [historyOfParliament]
  * @property {Array<{ electionKey: string, constituency?: string, citations: Array<{ title?: string | null, publisher?: string | null, url?: string | null, host?: string | null }> }>} [contestSources]
@@ -308,6 +309,8 @@ export function personBody(record, { canonical, links } = {}) {
   const byContest = contestRefs(refs, record, elections);
   const officeRefs = (record.offices || []).map((o) => citeAll(refs, o.citations));
   const officeHeldRefs = (record.officesHeld || []).map((o) => (o.source ? [refs.cite({ label: o.source })] : []));
+  const occupations = (record.occupations || []).filter((o) => o.occupation);
+  const occupationRefs = occupations.flatMap((o) => (o.source ? [refs.cite({ label: o.source })] : []));
 
   const stood = elections.length || Number(record.totals?.stood) || 0;
   const won = elections.length ? elections.filter((row) => row.elected === true).length : Number(record.totals?.elected) || 0;
@@ -340,6 +343,7 @@ export function personBody(record, { canonical, links } = {}) {
       { label: 'Born', value: record.born ? dateText(record.born) : '', refs: bornRefs },
       { label: 'Died', value: record.died ? dateText(record.died) : '', refs: diedRefs },
       { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
+      { label: 'Occupation', value: join(occupations.map((o) => o.occupation || ''), html`<br>`), refs: occupationRefs },
       { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
       { label: 'Seats won', value: join(seats.map((s) => html`${s.constituency} <span class="cg-muted">(${[s.body, runsText(s.runs)].filter(Boolean).join(', ')})</span>`), html`<br>`) },
       {

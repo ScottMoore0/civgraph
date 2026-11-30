@@ -1,7 +1,7 @@
 /**
  * The committed registries as rows: persons (person_registry.json), the names they stood under
  * (name_registry.json attestations), merges (person_id_merges.csv + person_id_confirmed_merges.csv),
- * reference facts (reference-offices/relations/dates.json), parties (party_registry.json), their
+ * reference facts (reference-offices/relations/dates/occupations.json), parties (party_registry.json), their
  * names and party-lineage.json events. Read straight from data/elections/: these are sources.
  *
  * Each row keeps the registry entry verbatim in `meta` (or `value`), with the queried fields
@@ -131,7 +131,7 @@ export function ingestRegistries(db, { root = REPO_ROOT } = {}) {
     out['person_merges'] = merges.finish();
 
     const facts = new TableWriter(db, 'person_facts');
-    for (const [kind, file] of /** @type {[string, string][]} */ ([['office', 'reference-offices.json'], ['relation', 'reference-relations.json'], ['dates', 'reference-dates.json']])) {
+    for (const [kind, file] of /** @type {[string, string][]} */ ([['office', 'reference-offices.json'], ['relation', 'reference-relations.json'], ['dates', 'reference-dates.json'], ['occupation', 'reference-occupations.json']])) {
       const docData = /** @type {{ people?: Record<string, unknown> }} */ (readJson(at('persons', file), { people: {} }));
       const people = docData.people || {};
       for (const pid of Object.keys(people).sort()) {

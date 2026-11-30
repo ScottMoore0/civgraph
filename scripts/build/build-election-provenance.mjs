@@ -74,6 +74,9 @@ const DEAD_LINKS = path.join('data', 'database', 'dead-links.json');
 // fill from a source (gap-fill: the import had no figures) is transcribed, not checked; any other
 // correction was made by checking the contest against the source, for what the category names.
 const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-checked-fixes.json');
+// The Dáil and Seanad 2020 contests read against How Ireland Voted 2020 (2021): agreement, and
+// each figure the volume gives differently (bibliographyLayer).
+const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
 /** What a correction of each category checked, as its citation says it. */
 const CORRECTION_SUPPLIES = /** @type {Record<string, string>} */ ({
@@ -399,6 +402,25 @@ function bibliographyLayer() {
     }
   }
 
+  // Gallagher, Marsh and Reidy, How Ireland Voted 2020: the Dáil and Seanad 2020 contests read
+  // against its appendix A and chapter 12 (data/elections/hiv2020-checks.json). A contest that
+  // agrees marks the citation checked; each figure it gives differently is noted beside ours.
+  /** @type {Map<string, string>} */
+  const hivChecked = new Map();
+  // A contest compared but not agreed in full: what agreed and what did not, said on the unchecked citation.
+  /** @type {Map<string, string>} */
+  const hivCompared = new Map();
+  const hivVolume = (doc.volumes ?? []).find((v) => v.id === 'hiv-2020');
+  if (hivVolume && existsSync(HIV2020_CHECKS)) {
+    /** @type {{ records?: { file: string, status: string, check: string, differences?: { note: string }[] }[] }} */
+    const hiv = readJson(HIV2020_CHECKS);
+    for (const r of hiv.records ?? []) {
+      const key = r.file.replace(CONTEST_PREFIX, '');
+      (r.status === 'agrees' ? hivChecked : hivCompared).set(key, r.check);
+      for (const d of r.differences ?? []) note(r.file, hivVolume.title, d.note);
+    }
+  }
+
   /**
    * @param {string} body
    * @param {string} date
@@ -414,7 +436,8 @@ function bibliographyLayer() {
       // Each volume answers for its own check: Walker's list says nothing about Gallagher.
       const walkerCheck = String(v.id || '').startsWith('walker') ? (verified.get(file) ?? null) : null;
       const ownCheck = v.id === 'gallagher-1922-44' ? (gallagherChecked.get(file) ?? null)
-        : v.id === 'elliott-1921-72' ? (elliottChecked.get(file) ?? null) : null;
+        : v.id === 'elliott-1921-72' ? (elliottChecked.get(file) ?? null)
+          : v.id === 'hiv-2020' ? (hivChecked.get(file) ?? null) : null;
       out.push({
         ...(notes.length ? { supplies: notes } : {}),
         title: v.title,
@@ -430,6 +453,7 @@ function bibliographyLayer() {
         check: walkerCheck
           ? `${walkerCheck.figuresAgreed} figure(s) read from the volume and agreed with ours`
           : ownCheck
+          ?? (v.id === 'hiv-2020' ? hivCompared.get(file) : null)
           ?? 'the volume covers this body and date; its figures have not been checked against ours',
         match: null,
         document: null,
