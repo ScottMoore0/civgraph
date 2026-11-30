@@ -92,7 +92,14 @@ The 965 decisions were taken off `name-review-decisions.json`: resolved 532, kep
 - **Types:** check:types packages, records, pipeline, shared, intake and ui pass. Pipeline needed bracket access on `nameParts` in the manifest.
 - **Graph:** the semantic graph builds on its own: exit 0, 319,564 entities.
 
-### Not run yet: held under the coordinator's build pause (out of memory, 29 Nov)
+### Third rebuild, 30 Nov (build slot 2): failed because C: was full
+
+- **Person step:** PERSON IDS OK.
+- **records:build:** FAIL, "cannot rollback - no transaction is active". The SQLite write failed with C: at 811 MB free of 930 GB, and the person-page specs failed for the same reason. Nothing in the branch is at fault.
+- This worktree's `tmp/` is 8.4 GB, almost all of it `tmp/records`, the build output.
+- The next run needs space freed on C:.
+
+### Earlier: held under the coordinator's build pause (out of memory, 29 Nov)
 
 - **records:build:** the two full `npm run rebuild` runs both failed inside it. The graph step crashed with exit 3221226505 (0xC0000409), with only about 10 GB of 30 GB free. It is the same crash as main's publish, and the graph built cleanly when run alone.
 - **Still to run after "RESUME BUILDS":**
