@@ -328,10 +328,19 @@ export const CATALOGUE_CSS = `
 /* An opened row of several maps (Phelim Birch, 25 Nov 2026: the strip of chips open or closed):
    "Details for" names the chosen map, with buttons to the maps beside it on the strip, its tools, and
    the button that opens its facts, versions and parts beneath. */
-.cn-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
-.cn-picker__label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-width: 0; max-width: 100%; }
-.cn-picker__select { min-width: 0; max-width: 100%; font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--cn-line); border-radius: 8px; background: var(--cn-surface); color: inherit; }
-.cn-picker__acts { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+.cn-picker { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "for nav acts"; align-items: center; gap: 6px 8px; min-width: 0; }
+.cn-picker__for { grid-area: for; white-space: nowrap; }
+/* A long name never pushes its buttons onto lines of their own (Phelim Birch, 29 Nov 2026): the menu
+   shrinks to the space between the previous and next buttons and ends in an ellipsis; its title
+   gives the whole name. */
+.cn-picker__nav { grid-area: nav; display: flex; align-items: center; gap: 4px; min-width: 0; }
+.cn-picker__nav > .cn-iconbtn { flex: none; }
+.cn-picker__select { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--cn-line); border-radius: 8px; background: var(--cn-surface); color: inherit; }
+.cn-picker__acts { grid-area: acts; display: inline-flex; align-items: center; gap: 2px; justify-self: end; }
+/* A narrow pane (a phone, or the side pane on a desktop): "Details for" and the map's tools on one
+   line, the menu and its buttons under them with the pane's whole width for the name. */
+@container (max-width: 520px) { .cn-picker { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "for acts" "nav nav"; } }
 .cn-picker .cn-iconbtn:disabled { opacity: .4; cursor: default; background: none; }
 .cn-picker__more .cn-icon { transition: transform .15s ease; }
 .cn-picker__more[aria-expanded="true"] .cn-icon { transform: rotate(180deg); }

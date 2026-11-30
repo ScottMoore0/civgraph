@@ -36,6 +36,7 @@ import { combinedDerivedFromLines, derivedFromLines, rowCreditGroups } from '@ci
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_DIR, ELECTION_MANIFEST, RECORDS_DB } from '@civgraph/loader/paths.mjs';
 import { altNames, catalogueIrishNames, oldIdsByRow } from './alt-names.mjs';
+import { labelDashes } from './label-dashes.mjs';
 import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLocalCouncilRound, niLocalGroupKey } from '@civgraph/map/ni-local-groups.mjs';
 import { ELECTION_GROUPS, catalogueGroupRow } from '@civgraph/map/election-groups.mjs';
 
@@ -398,10 +399,9 @@ function editionLabel(series, rec, all, rowShowsDates = false) {
   }
   // A set's member is named by what distinguishes it from the series: "Habitat Network — Bog".
   const stem = series.name.toLowerCase();
-  // A spaced dash ("Electoral Areas - Roscommon") separates parts of a name and becomes an em
-  // dash; a hyphen inside a word ("Sub-Districts", "Dún Laoghaire-Rathdown") is left alone.
+  // Dashes between parts of a name become spaced em dashes; a range's en dash stays (label-dashes.mjs).
   // every map record has a name (records.mjs); a nameless one throws here, as before
-  let label = /** @type {string} */ (rec.name).replace(/\s+[—–-]\s+|\s*[—–]\s*/g, ' — ');
+  let label = labelDashes(/** @type {string} */ (rec.name));
   if (label.toLowerCase().startsWith(stem)) label = label.slice(stem.length).replace(/^[\s—:–-]+/, '').replace(/^(of|in|for|the)\s+/i, '') || /** @type {string} */ (rec.name);
   return label.replace(/^\((.*)\)$/, '$1');
 }
