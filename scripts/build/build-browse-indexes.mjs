@@ -14,7 +14,7 @@ import { lifeCitationText, wikidataLifeCitation } from '@civgraph/core/life-date
 import { isPublicMap, isPublicStatistic, statisticGeographyIds } from '@civgraph/map/public-map.mjs';
 import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../lib/election-names.mjs';
 import { buildPartyVocabulary, classifyPersonName, stripWikipediaQualifier, NOT_A_PERSON } from '../lib/person-name-artefacts.mjs';
-import { referenceOffices, referenceRelatives } from '../lib/reference-person-facts.mjs';
+import { referenceOccupations, referenceOffices, referenceRelatives } from '../lib/reference-person-facts.mjs';
 import { loadWikidataPersons, personNotes, personWikidata } from '../lib/wikidata-persons.mjs';
 import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, officialResultsGender, printedTitleGender, resolveGender, resolveQid, statuteGender, ukParliamentGender, usableQid, wikidataGender } from '../lib/person-gender.mjs';
 import { recordPortrait } from '../lib/person-portraits.mjs';
@@ -2638,6 +2638,9 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   }));
   const referenceOfficeDoc = readJson('data/elections/persons/reference-offices.json', { people: {} });
   const referenceRelationDoc = readJson('data/elections/persons/reference-relations.json', { people: {} });
+  // Occupations as a reference work gives them (How Ireland Voted 2020, Appendix B), each cited.
+  const referenceOccupationDoc = readJson('data/elections/persons/reference-occupations.json', { people: {} });
+  let withOccupation = 0;
   const relativeLookup = (/** @type {string} */ id) => {
     const other = byId.get(id);
     return other ? { title: other.title, slug: other.slug } : null;
@@ -2807,6 +2810,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const affiliationTimeline = personAffiliations(person);
     const honours = personHonours(person.id);
     const relatives = referenceRelatives(referenceRelationDoc, person.id, relativeLookup, missingRelatives);
+    const occupations = referenceOccupations(referenceOccupationDoc, person.id);
+    if (occupations.length) withOccupation += 1;
     const formalNames = formalNamesOf(person.id);
     const gender = personGender({ ...person, officialIds, genderRows }, official, careerGapYears >= 40);
     // A note the crosswalk holds on this person (who the record is, why a date differs), shown
@@ -2886,6 +2891,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       ...(registeredLife?.born && !hop.length && !official.life?.born && !referenceDate(person.id, 'born')?.preferred ? { born: registeredLife.born, ...registeredLifeSource(registeredLife, 'born') } : {}),
       ...(registeredLife?.died && !hop.length && !official.life?.died && !referenceDate(person.id, 'died')?.preferred ? { died: registeredLife.died, ...registeredLifeSource(registeredLife, 'died') } : {}),
       ...(relatives.length ? { relatives } : {}),
+      ...(occupations.length ? { occupations } : {}),
       ...(formalNames.length ? { formalNames, knownAliases: formalNames.map((entry) => entry.name) } : {}),
       ...(notes.length ? { notes } : {}),
       ...gender,
@@ -2898,6 +2904,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     + ` (${withCrosswalkQid} through the Wikidata crosswalk)`);
   console.log(`- persons: ${withOffices} record(s) list offices and ${withRelatives} list relatives from a reference work`);
   console.log(`- persons: ${withNotes} record(s) carry a note of their own (identity or dates)`);
+  console.log(`- persons: ${withOccupation} record(s) give an occupation from a reference work`);
   console.log(`- persons: ${withPortrait} record(s) carry a portrait${PORTRAITS.showLiving ? '' : ' (living persons not shown: PORTRAITS.showLiving is off)'}`);
   console.log(`- persons: Wikidata dates cited: ${lifeCitationCounts.works} to a work or URL Wikidata names, ${lifeCitationCounts.imported} imported from a Wikimedia project only, ${lifeCitationCounts.unreferenced} with no reference, ${lifeCitationCounts.plain} with no statement on file`);
   const withGender = Object.values(details).filter((d) => d.gender).length;

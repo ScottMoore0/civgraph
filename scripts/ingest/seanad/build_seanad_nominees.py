@@ -40,6 +40,8 @@ TENURES = REPO / 'data' / 'offices' / 'tenures' / 'seanad.json'
 REGISTRY = REPO / 'data' / 'elections' / 'persons' / 'person_registry.json'
 NON_CANDIDATES = REPO / 'data' / 'elections' / 'persons' / 'non-candidate-persons.json'
 CHECKS = REPO / 'data' / 'elections' / 'persons' / 'seanad-nominee-checks.csv'
+# Further citations of a tenure, by tenure id (a book naming the nominee): added after the member record's.
+EXTRA_CITATIONS = REPO / 'data' / 'offices' / 'tenure-extra-citations.json'
 NOMINATED = 'Nominated by the Taoiseach'
 OFFICE_ID = 'seanad-taoiseach-nominee'
 INSTITUTION = {'id': 'seanad-eireann', 'name': 'Seanad Éireann', 'kind': 'legislature', 'jurisdiction': 'ireland', 'bodySlug': 'seanad-eireann'}
@@ -183,6 +185,7 @@ def main(argv: list[str]) -> int:
     nc_doc = json.loads(NON_CANDIDATES.read_text(encoding='utf-8'))
     registered_of = {o[len('oireachtas:'):]: p['personId'] for p in nc_doc['persons'] for o in p['officialPersonIds'] if o.startswith('oireachtas:')}
     checks = read_checks()
+    extra = json.loads(EXTRA_CITATIONS.read_text(encoding='utf-8'))['tenures'] if EXTRA_CITATIONS.exists() else {}
     rows = nominations()
 
     tenures, held, unsettled, conflicts, new_people = [], [], [], [], []
@@ -220,7 +223,7 @@ def main(argv: list[str]) -> int:
             'id': f"{n['office']}:{int(person)}:{n['start']}", 'personId': str(int(person)), 'officeId': n['office'],
             'start': n['start'], 'startPrecision': 'day', 'end': n['end'], 'endPrecision': 'day' if n['end'] else None,
             'began': 'appointed', 'ended': ended(n), 'note': n['note'], 'matchedBy': how,
-            'citations': [member_citation(code, n['name'])],
+            'citations': [member_citation(code, n['name']), *extra.get(f"{n['office']}:{int(person)}:{n['start']}", [])],
         })
     if unsettled:
         print(f'FAIL: {len(unsettled)} nominee(s) join no person by member code and are not in {CHECKS.name}:', file=sys.stderr)
@@ -230,6 +233,9 @@ def main(argv: list[str]) -> int:
     ids = [t['id'] for t in tenures]
     if len(ids) != len(set(ids)):
         sys.exit('FAIL: two tenures share an id')
+    stray = sorted(set(extra) - set(ids))
+    if stray:
+        sys.exit(f'FAIL: {EXTRA_CITATIONS.name} cites tenure(s) not written: {", ".join(stray)}')
 
     print(f'{len(tenures)} tenures of {len({t["personId"] for t in tenures})} people from {len(rows)} nominated memberships; '
           f'{len(new_people)} newly registered; {len(held)} held back (not written); {len(conflicts)} code/check disagreement(s)')

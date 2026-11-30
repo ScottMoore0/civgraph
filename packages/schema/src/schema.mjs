@@ -205,7 +205,8 @@ export const TABLES = [
     columns: [c('drop_id', T, true), c('keep_id', T, true), c('confirmed', I), c('meta'), ...HASH],
   },
   {
-    // reference-offices.json, reference-relations.json, reference-dates.json, one row per entry.
+    // reference-offices.json, reference-relations.json, reference-dates.json, reference-occupations.json,
+    // one row per entry.
     name: 'person_facts', group: 'persons', hashed: true, pk: ['person_id', 'kind', 'ord'], order: 'person_id, kind, ord',
     stableOrder: { sort: ['ord'], group: ['person_id', 'kind'], identity: 'content' },
     columns: [c('person_id', T, true), c('kind', T, true), c('ord', I, true), c('value', T, true), ...HASH],

@@ -1,0 +1,440 @@
+{
+ "schemaVersion": 1,
+ "description": "Dáil and Seanad 2020 contests read against Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Palgrave Macmillan, 2021). Used by scripts/build/build-election-provenance.mjs: a contest whose status is 'agrees' marks the volume's citation checked; each difference is noted on the citation beside the figure shown. No figure shown was changed: where the volume differs, Civgraph keeps its figure until a second source settles it.",
+ "provenance": {
+  "method": "Dáil: Appendix A (Tables A1.1-A1.3, pp. 342-347) compared with each constituency's official electorate, valid poll and total poll (data/elections/dail-official-results.json) and with the first preferences, seats and candidates shown; every row of Table A1.1 adds up to its valid votes. Seanad: Table 12.5 (p. 286) compared with each panel's first preferences (ballot values / 1,000), candidates and winners by party label; the university seats with the text (pp. 288-289) and Table 12.6 (p. 291).",
+  "checked": "2026-11-30",
+  "note": "The volume is in copyright and is not in this repository. Only the fact of agreement is recorded, and the volume's figure where it differs."
+ },
+ "election": {
+  "dail-eireann__2020-02-08": {
+   "invalidVotes": 17703,
+   "page": "343",
+   "check": "this volume gives 17,703 invalid votes (Table A1.1, notes, p. 343): the sum of the 39 constituencies' spoiled ballots in the official results shown"
+  }
+ },
+ "counts": {
+  "contests": 46,
+  "agrees": 40,
+  "differs": 6
+ },
+ "records": [
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/carlow-kilkenny.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/cavan-monaghan.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/clare.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/cork-east.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/cork-north-central.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/cork-north-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/cork-south-central.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/cork-south-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/donegal.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-bay-north.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-bay-south.json",
+   "status": "differs",
+   "figuresAgreed": 21,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours; its turnout differs",
+   "differences": [
+    {
+     "field": "turnout",
+     "volume": 52.1,
+     "civgraph": 49.35,
+     "page": "344",
+     "note": "this volume gives a turnout of 52.1% (Table A1.2, p. 344); the turnout shown, 49.35%, is the official total poll (39,859) over the official electorate (80,764), with which this volume's electorate agrees"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-central.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-fingal.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-mid-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-north-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-rathdown.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-south-central.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-south-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dublin-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/dun-laoghaire.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/galway-east.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/galway-west.json",
+   "status": "differs",
+   "figuresAgreed": 21,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours; its turnout differs",
+   "differences": [
+    {
+     "field": "turnout",
+     "volume": 60.3,
+     "civgraph": 57.97,
+     "page": "344",
+     "note": "this volume gives a turnout of 60.3% (Table A1.2, p. 344); the turnout shown, 57.97%, is the official total poll (60,764) over the official electorate (104,825), with which this volume's electorate agrees"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/kerry.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/kildare-north.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/kildare-south.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/laois-offaly.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/limerick-city.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/limerick.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/longford-westmeath.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/louth.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/mayo.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/meath-east.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/meath-west.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/roscommon-galway.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/sligo-leitrim.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/tipperary.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/waterford.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/wexford.json",
+   "status": "differs",
+   "figuresAgreed": 21,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours; its turnout differs",
+   "differences": [
+    {
+     "field": "turnout",
+     "volume": 66.9,
+     "civgraph": 65.1,
+     "page": "345",
+     "note": "this volume gives a turnout of 66.9% (Table A1.2, p. 345); the turnout shown, 65.1%, is the official total poll (75,622) over the official electorate (116,155), with which this volume's electorate agrees"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/dail-eireann/2020-02-08/wicklow.json",
+   "status": "agrees",
+   "figuresAgreed": 22,
+   "pages": "342-347",
+   "check": "electorate, valid votes, first preferences by party, turnout, and seats and candidates by party read from the volume (Appendix A, pp. 342-347) and agreed with ours"
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/administrative-panel.json",
+   "status": "agrees",
+   "figuresAgreed": 21,
+   "pages": "286",
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours",
+   "differences": [
+    {
+     "field": "electorate",
+     "volume": 1161,
+     "civgraph": 1169,
+     "page": "283",
+     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/agricultural-panel.json",
+   "status": "agrees",
+   "figuresAgreed": 21,
+   "pages": "286",
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours",
+   "differences": [
+    {
+     "field": "electorate",
+     "volume": 1161,
+     "civgraph": 1169,
+     "page": "283",
+     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/cultural-and-educational-panel.json",
+   "status": "differs",
+   "figuresAgreed": 17,
+   "pages": "286",
+   "check": "seats by party, and the first preferences and candidates of Fianna Fáil, Fine Gael, Sinn Féin, Labour and the Green Party, read from the volume (Table 12.5, p. 286) and agreed with ours; Angela Flynn is counted differently",
+   "differences": [
+    {
+     "field": "electorate",
+     "volume": 1161,
+     "civgraph": 1169,
+     "page": "283",
+     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
+    },
+    {
+     "field": "party",
+     "candidate": "Angela Flynn",
+     "volume": "Independent/Other",
+     "civgraph": "Social Democrats",
+     "page": "286",
+     "note": "this volume counts no Social Democrats candidate on this panel and 126 first preferences for Independent/Other (Table 12.5, p. 286; Table 12.2, p. 280, gives the party one candidate on all five panels), so it does not count Angela Flynn (8 first preferences), shown here as Social Democrats, for the party"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/industrial-and-commercial-panel.json",
+   "status": "differs",
+   "figuresAgreed": 19,
+   "pages": "286",
+   "check": "first preferences and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours; it gives three more candidates",
+   "differences": [
+    {
+     "field": "electorate",
+     "volume": 1161,
+     "civgraph": 1169,
+     "page": "283",
+     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
+    },
+    {
+     "field": "candidates",
+     "volume": 34,
+     "civgraph": 31,
+     "page": "286",
+     "note": "this volume gives 34 candidates on this panel, 16 of them Fine Gael and 8 Independent/Other (Table 12.5, p. 286; Fine Gael's 16 also p. 284); 31 are shown here (15 and 6). The first preferences agree, so the three not shown had none; the count shown starts its exclusions at the fourth count"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/labour-panel.json",
+   "status": "differs",
+   "figuresAgreed": 17,
+   "pages": "286",
+   "check": "seats by party, and the first preferences and candidates of Fine Gael, Sinn Féin, Labour and the Green Party, read from the volume (Table 12.5, p. 286) and agreed with ours; Michael Smyth is counted differently",
+   "differences": [
+    {
+     "field": "electorate",
+     "volume": 1161,
+     "civgraph": 1169,
+     "page": "283",
+     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
+    },
+    {
+     "field": "party",
+     "candidate": "Michael Smyth",
+     "volume": "Fianna Fáil",
+     "civgraph": "Independent",
+     "page": "286",
+     "note": "this volume counts eight Fianna Fáil candidates on this panel with 408 first preferences (Table 12.5, p. 286): the seven shown here plus Michael Smyth (31), shown here as Independent"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/national-university-of-ireland.json",
+   "status": "agrees",
+   "figuresAgreed": 3,
+   "pages": "288-291",
+   "check": "the winners (three independents, all re-elected), the number of candidates (19) and the turnout (34 per cent) read from the volume (pp. 288-289; Table 12.6, p. 291) and agreed with ours; it gives no vote figures"
+  },
+  {
+   "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/university-of-dublin.json",
+   "status": "agrees",
+   "figuresAgreed": 4,
+   "pages": "288-291",
+   "check": "the winners (David Norris, Ivana Bacik and Lynn Ruane, all re-elected; one Labour, two independent), the number of candidates (10) and the turnout (23 per cent) read from the volume (pp. 288-289; Table 12.6, p. 291) and agreed with ours; it gives no vote figures"
+  }
+ ]
+}
