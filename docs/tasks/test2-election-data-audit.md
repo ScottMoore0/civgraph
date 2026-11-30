@@ -1,6 +1,6 @@
 # Test2 Election Data Audit
 
-Generated: 2026-11-30T16:51:53.582Z
+Generated: 2026-11-30T18:34:58.849Z
 
 This is a repeatable repository-local audit of the generated /test2 election data, Browse election entries, source/reference records, transfer/count payload availability, and saved Wikipedia party-colour comparison outputs. It intentionally does not fetch live web pages, so CI can run it deterministically.
 
@@ -17,7 +17,7 @@ This is a repeatable repository-local audit of the generated /test2 election dat
 |source detail records|2737|
 |result bundles loaded|2675|
 |result rows audited|22516|
-|candidate rows audited|85294|
+|candidate rows audited|85297|
 |rows with count detail|22495|
 |rows with animation payload|22495|
 |rows expected to have transfer/count data|4540|

@@ -11,7 +11,7 @@
   divisions/<date>.json      the Dail divisions of each day a tenure there cites a division of
 
 A file already in the cache is not fetched again (--refresh fetches everything). Requests are at
-least two seconds apart and send no User-Agent.
+least two seconds apart and send only the library's default User-Agent.
 
   python scripts/ingest/oireachtas/harvest_government_offices.py [--refresh]
 """
@@ -37,7 +37,7 @@ def fetch(url: str) -> bytes:
     wait = DELAY - (time.monotonic() - _last[0])
     if wait > 0:
         time.sleep(wait)
-    request = urllib.request.Request(url, headers={'User-Agent': ''})
+    request = urllib.request.Request(url)
     with urllib.request.urlopen(request, timeout=60) as response:
         body = response.read()
     _last[0] = time.monotonic()
