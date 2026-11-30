@@ -197,7 +197,9 @@ def read_places(args):
             t = read(path)
             t['geometry'] = t.geometry.simplify(2)
             parts.append(gpd.GeoDataFrame({
-                'id': 'tl-' + county.lower() + '-' + t['OBJECTID'].astype('int64').astype(str),
+                # Three Tailte townlands (one in Mayo, two in Sligo) have no OBJECTID: their boundary id instead.
+                'id': 'tl-' + county.lower() + '-' + t['OBJECTID'].map(lambda v: '' if v != v else str(int(v)))
+                      .where(t['OBJECTID'].notna(), 'b' + t['BDY_ID'].astype('int64').astype(str)),
                 'name': t['ENG_NAME_VALUE'].map(display_case), 'alt': t['GLE_NAME_VALUE'].fillna(''),
                 'kind': 'townland', 'county': county, 'district': '', 'geometry': t.geometry}, crs=ITM))
     eds = None
