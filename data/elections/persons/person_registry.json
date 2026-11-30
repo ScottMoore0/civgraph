@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 170839,
+ "idHighWater": 170959,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170779
+    170896
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170825
+    170942
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170827
+    170944
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170828
+    170945
    ]
   },
   {
@@ -60530,7 +60530,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170795
+    170912
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170734,
-    170753,
-    170798,
-    170799
+    170851,
+    170870,
+    170915,
+    170916
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170763,
-    170764,
-    170781,
-    170833
+    170880,
+    170881,
+    170898,
+    170950
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170740,
-    170741,
-    170807,
-    170808
+    170857,
+    170858,
+    170924,
+    170925
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170742,
-    170758,
-    170770,
-    170809
+    170859,
+    170875,
+    170887,
+    170926
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170747,
-    170826
+    170864,
+    170943
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170748,
-    170765,
-    170835,
-    170836,
-    170837
+    170865,
+    170882,
+    170952,
+    170953,
+    170954
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170725,
-    170732,
-    170790,
-    170791
+    170842,
+    170849,
+    170907,
+    170908
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170762,
-    170780,
-    170829,
-    170830,
-    170831,
-    170832
+    170879,
+    170897,
+    170946,
+    170947,
+    170948,
+    170949
    ]
   },
   {
@@ -70325,9 +70325,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170726,
-    170727,
-    170755
+    170843,
+    170844,
+    170872
    ]
   },
   {
@@ -70365,11 +70365,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170737,
-    170756,
-    170757,
-    170769,
-    170804
+    170854,
+    170873,
+    170874,
+    170886,
+    170921
    ]
   },
   {
@@ -70406,10 +70406,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170723,
-    170728,
-    170816,
-    170817
+    170840,
+    170845,
+    170933,
+    170934
    ]
   },
   {
@@ -72563,11 +72563,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170724,
-    170782,
-    170783,
-    170784,
-    170838
+    170841,
+    170899,
+    170900,
+    170901,
+    170955
    ]
   },
   {
@@ -75764,12 +75764,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170729,
-    170759,
-    170775,
-    170776,
-    170818,
-    170819
+    170846,
+    170876,
+    170892,
+    170893,
+    170935,
+    170936
    ]
   },
   {
@@ -75807,11 +75807,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170730,
-    170745,
-    170760,
-    170820,
-    170821
+    170847,
+    170862,
+    170877,
+    170937,
+    170938
    ]
   },
   {
@@ -75851,13 +75851,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170746,
-    170761,
-    170777,
-    170778,
-    170822,
-    170823,
-    170824
+    170863,
+    170878,
+    170894,
+    170895,
+    170939,
+    170940,
+    170941
    ]
   },
   {
@@ -83788,12 +83788,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170733,
-    170750,
-    170751,
-    170752,
-    170793,
-    170794
+    170850,
+    170867,
+    170868,
+    170869,
+    170910,
+    170911
    ]
   },
   {
@@ -83959,11 +83959,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170735,
-    170736,
-    170754,
-    170802,
-    170803
+    170852,
+    170853,
+    170871,
+    170919,
+    170920
    ]
   },
   {
@@ -83999,9 +83999,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170738,
-    170805,
-    170806
+    170855,
+    170922,
+    170923
    ]
   },
   {
@@ -84040,12 +84040,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170743,
-    170744,
-    170772,
-    170773,
-    170774,
-    170815
+    170860,
+    170861,
+    170889,
+    170890,
+    170891,
+    170932
    ]
   },
   {
@@ -113015,9 +113015,10 @@
   {
    "id": "p101858",
    "personId": 101858,
-   "displayName": "Donnchach O Laoghaire",
+   "displayName": "Donnchadh Ó Laoghaire",
    "aliases": [
-    "Donnchach O Laoghaire"
+    "Donnchach O Laoghaire",
+    "Donnchadh Ó Laoghaire"
    ],
    "matchKeys": [
     "donnchach o laoghaire"
@@ -121669,10 +121670,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170786,
-    170787,
-    170788,
-    170789
+    170903,
+    170904,
+    170905,
+    170906
    ]
   },
   {
@@ -121707,8 +121708,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170767,
-    170792
+    170884,
+    170909
    ]
   },
   {
@@ -127001,10 +127002,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170811,
-    170812,
-    170813,
-    170814
+    170928,
+    170929,
+    170930,
+    170931
    ]
   },
   {
@@ -147400,7 +147401,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    170749
+    170866
    ]
   },
   {
@@ -167419,7 +167420,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170797
+    170914
    ]
   },
   {
@@ -170994,7 +170995,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170796
+    170913
    ]
   },
   {
@@ -207821,8 +207822,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170800,
-    170801
+    170917,
+    170918
    ]
   },
   {
@@ -207856,7 +207857,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170810
+    170927
    ]
   },
   {
@@ -270538,7 +270539,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170834
+    170951
    ]
   },
   {
@@ -328660,7 +328661,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    170766
+    170883
    ]
   },
   {
@@ -363498,7 +363499,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    170731
+    170848
    ]
   },
   {
@@ -511977,7 +511978,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    170739
+    170856
    ]
   },
   {
@@ -513330,7 +513331,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170785
+    170902
    ]
   },
   {
@@ -515493,7 +515494,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170768
+    170885
    ]
   },
   {
@@ -563650,7 +563651,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    170771
+    170888
    ]
   },
   {
@@ -578248,7 +578249,7 @@
     "henry kenny"
    ],
    "mergedFrom": [
-    170839
+    170959
    ]
   },
   {
@@ -1058010,8 +1058011,7 @@
     "seanad-eireann"
    ],
    "parties": [
-    "Fianna Fáil",
-    "Independent"
+    "Fianna Fáil"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21465)",
@@ -1058580,8 +1058580,7 @@
     "seanad-eireann"
    ],
    "parties": [
-    "Independent",
-    "Social Democrats"
+    "Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:20292)",
@@ -1080459,6 +1080458,93 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p170956",
+   "personId": 170956,
+   "displayName": "Declan James Allen",
+   "aliases": [
+    "Declan James Allen"
+   ],
+   "matchKeys": [
+    "declan james allen"
+   ],
+   "sourceIds": [
+    "fix-declan-james-allen"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p170957",
+   "personId": 170957,
+   "displayName": "Patrick Hunt",
+   "aliases": [
+    "Patrick Hunt"
+   ],
+   "matchKeys": [
+    "patrick hunt"
+   ],
+   "sourceIds": [
+    "fix-patrick-hunt"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p170958",
+   "personId": 170958,
+   "displayName": "Patrick Kinsella",
+   "aliases": [
+    "Patrick Kinsella"
+   ],
+   "matchKeys": [
+    "patrick kinsella"
+   ],
+   "sourceIds": [
+    "fix-patrick-kinsella"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 2020,
+   "lastYear": 2020,
+   "bodies": [
+    "seanad-eireann"
+   ],
+   "parties": [
+    "Fine Gael"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
   },
   {
    "id": "p900001",

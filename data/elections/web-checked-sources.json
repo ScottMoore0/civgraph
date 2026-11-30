@@ -57,6 +57,10 @@
   {
    "id": "eoni-review-2026-11-11",
    "note": "Northern Ireland contests compared by eye, figure by figure, with the Electoral Office for Northern Ireland's scanned result sheets, result workbooks and result slides recovered from the Internet Archive that the eoni-ia-2026-11-11 sweep could not machine-read: 58 council result sheets of 2011, 20 council result sheets and workbooks of 2019 (Belfast, Derry City and Strabane, Lisburn and Castlereagh, Newry, Mourne and Down) and 7 Assembly 2007 slide decks. url is the address EONI published; archiveUrl is the Wayback capture read. checked is true where every compared figure agrees, after the corrections of source-checked-fixes batch eoni-review-2026-11-11 where the check says so. Citations and comparison notes only; no text is copied from the sources."
+  },
+  {
+   "id": "seanad-2020-official-2026-11-30",
+   "note": "Seanad General Election 2020 compared with the Seanad Returning Officer's published results (Houses of the Oireachtas): the five panels' count sheets (every candidate's votes at every count) and the results handbook (statistical summary; the university count sheets). checked is true where every compared figure agrees, after the corrections of source-checked-fixes batch seanad-2020-official-2026-11-30 where the check says so. Citations and comparison notes only."
   }
  ],
  "records": [
@@ -118194,6 +118198,171 @@
    ],
    "disagreements": [],
    "check": "The contest is transcribed from this document, read twice; first preferences sum to 1,786 = the sheet's valid vote; quota 894 = floor(1,786/2)+1; valid 1,786 + invalid 13 = 1,799 polled; every stage balances (transfers received and non-transferable equal the votes transferred)."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/administrative-panel.json",
+   "title": "Seanad General Election 2020: Count Results, Administrative Panel (count sheet, 3 April 2020)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-04-03_seanad-general-election-2020-count-results-administrative-panel_en.xlsx",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "valid poll",
+    "quota",
+    "seats",
+    "stage transfers",
+    "winners",
+    "electorate"
+   ],
+   "disagreements": [],
+   "check": "Every candidate's votes at all 18 counts agree with the count sheet (19 candidates, valid poll 1,134,000, quota 141,751); the electorate is the handbook's 1,161 after correction."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/agricultural-panel.json",
+   "title": "Seanad General Election 2020: Count Results, Agricultural Panel (count sheet, 31 March 2020)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-03-31_seanad-general-election-2020-count-results-agricultural-panel_en.xlsx",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "valid poll",
+    "quota",
+    "seats",
+    "stage transfers",
+    "winners",
+    "electorate"
+   ],
+   "disagreements": [],
+   "check": "Every candidate's votes at all 20 counts agree with the count sheet (25 candidates, valid poll 1,130,000, quota 94,167); the electorate is the handbook's 1,161 after correction."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/cultural-and-educational-panel.json",
+   "title": "Seanad General Election 2020: Count Results, Cultural and Educational Panel (count sheet, 30 March 2020)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-03-30_seanad-general-election-2020-count-results-cultural-and-educational-panel_en.xlsx",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "valid poll",
+    "quota",
+    "seats",
+    "stage transfers",
+    "winners",
+    "electorate"
+   ],
+   "disagreements": [],
+   "check": "Every candidate's votes at all 18 counts agree with the count sheet (20 candidates, valid poll 1,133,000, quota 188,834); the electorate is the handbook's 1,161 and Angela Flynn's label Independent after correction."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/industrial-and-commercial-panel.json",
+   "title": "Seanad General Election 2020: Count Results, Industrial and Commercial Panel (count sheet, 2 April 2020)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-04-02_seanad-general-election-2020-count-results-industrial-and-commercial-panel_en.xlsx",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "valid poll",
+    "quota",
+    "seats",
+    "stage transfers",
+    "winners",
+    "electorate"
+   ],
+   "disagreements": [],
+   "check": "Every candidate's votes at all 31 counts agree with the count sheet (34 candidates, valid poll 1,135,000, quota 113,501) once the three candidates the import left out (no first preferences; excluded at Counts 2-4) are added; the electorate is the handbook's 1,161 after correction."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/labour-panel.json",
+   "title": "Seanad General Election 2020: Count Results, Labour Panel (count sheet, 1 April 2020)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-04-01_seanad-general-election-2020-count-results-labour-panel_en.xlsx",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "valid poll",
+    "quota",
+    "seats",
+    "stage transfers",
+    "winners",
+    "electorate"
+   ],
+   "disagreements": [
+    "Count 11 (transfer of Seery Kearney's votes): the sheet gives Marie Sherlock +370 (81,673) and at Count 12 +3,276 (84,949); shown here +809 (82,112) and +2,837 (84,949). Both reach 84,949 at Count 12."
+   ],
+   "check": "All 20 candidates' votes agree with the count sheet at all 17 counts (valid poll 1,133,000, quota 94,417) except Marie Sherlock's at Counts 11 and 12; the electorate is the handbook's 1,161 and Michael Smyth's label Fianna Fáil after correction. The sheet's own Count 11 column does not balance (its transfers add to -1,000), so the figures shown are kept."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/national-university-of-ireland.json",
+   "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; National University of Ireland count, pp. 41-45)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "total poll",
+    "spoiled votes",
+    "valid poll",
+    "quota",
+    "candidates",
+    "first preferences",
+    "stage transfers (Counts 2-5)",
+    "winners"
+   ],
+   "disagreements": [],
+   "check": "Electorate 112,216, total poll 38,209, spoiled 91, valid poll 38,118 and quota 9,530 agree with the handbook (p. 7); the 19 candidates' first preferences and votes at Counts 2-5 agree with its count sheet (pp. 42-45), and the three elected agree."
+  },
+  {
+   "batch": "seanad-2020-official-2026-11-30",
+   "file": "seanad-eireann/2020-03-30/university-of-dublin.json",
+   "title": "Seanad General Election 2020: Results Handbook (statistical summary, p. 7; University of Dublin count, pp. 47-49)",
+   "publisher": "Houses of the Oireachtas (Seanad Returning Officer)",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2020/2020-09-09_seanad-general-election-2020-results-handbook_en.pdf",
+   "accessed": "2026-11-30",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "total poll",
+    "spoiled votes",
+    "valid poll",
+    "quota",
+    "candidates",
+    "first preferences",
+    "stage transfers (Counts 2-5)",
+    "winners"
+   ],
+   "disagreements": [],
+   "check": "Total poll 15,053, spoiled 12, valid poll 15,041 and quota 3,761 agree with the handbook (p. 7); the electorate is its 64,585 after correction (65,000 before). The 10 candidates' first preferences and votes at Counts 2-5 agree with its count sheet (pp. 48-49), and the three elected agree."
   }
  ]
 }

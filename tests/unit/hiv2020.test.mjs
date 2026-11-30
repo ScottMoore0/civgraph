@@ -48,19 +48,43 @@ test('HIV-02 occupations: one cited phrase a TD, every person in the registry', 
   assert.deepEqual(referenceOccupations({ people: { 1: [{ value: ' ' }] } }, 1), []);
 });
 
-test('HIV-03 birth months from the volume only where Civgraph had no date, or only the year', () => {
+test('HIV-03 birth dates from the volume where Civgraph had none, only the year, or a year a third source refutes', () => {
   const doc = json('data/elections/persons/reference-dates.json');
   assert.ok(doc.sources['hiv-2020']);
   const rows = Object.entries(doc.people).filter(([, r]) => /** @type {{ source: string }} */ (r).source === 'hiv-2020');
-  assert.equal(rows.length, 8);
+  assert.equal(rows.length, 17);
   for (const [id, r] of rows) {
-    const row = /** @type {{ born: string, page: string, preferOver?: { born: string } }} */ (r);
+    const row = /** @type {{ born: string, page: string, preferOver?: { born: string }, checkedAgainst?: { born: { title: string, url: string }[] } }} */ (r);
     assert.ok(registryIds.has(id), id);
-    assert.match(row.born, /^\d{4}-\d{2}$/, id);
+    assert.match(row.born, /^\d{4}(-\d{2})?$/, id);
     assert.match(row.page, /^3(4[89]|5[0-4])$/, id);
-    // a preferred month is in the year Wikidata gives, never another
+    // a preferred date names its year in the reason
     if (row.preferOver) assert.ok(row.preferOver.born.includes(row.born.slice(0, 4)), id);
+    // the volume's date replaces Wikidata's year only where a third, independent source agrees with it
+    if (row.preferOver && row.checkedAgainst) {
+      assert.ok(row.checkedAgainst.born.length >= 1, id);
+      for (const c of row.checkedAgainst.born) assert.match(c.url, /^https:\/\/www\.(irishtimes\.com|thejournal\.ie)\//, id);
+    }
   }
+  // Michael Collins (Cork South-West): 1968, not Wikidata's 1958
+  assert.equal(/** @type {{ born: string }} */ (doc.people['50272']).born, '1968-02');
+});
+
+test('HIV-06 Seanad 2020: the official count sheets and handbook are cited and the panel fixes laid over the imports', () => {
+  const fixes = json('data/elections/corrections/source-checked-fixes.json');
+  const batch = 'seanad-2020-official-2026-11-30';
+  assert.ok(fixes.batches[batch]);
+  const byFile = new Map(fixes.records.map((/** @type {{ sourceFile: string }} */ r) => [r.sourceFile.split('/').pop(), r]));
+  const ic = byFile.get('industrial-and-commercial-panel.json');
+  const added = ic.operations.filter((/** @type {{ op: string }} */ o) => o.op === 'addCandidateRows').map((/** @type {{ rows: { candidateName: string, Occurred_On_Count: string }[] }} */ o) => [o.rows[0].candidateName, o.rows.length]);
+  assert.deepEqual(added, [['Declan James Allen', 1], ['Patrick Kinsella', 2], ['Patrick Hunt', 3]]);
+  for (const f of ['administrative-panel.json', 'agricultural-panel.json', 'cultural-and-educational-panel.json', 'industrial-and-commercial-panel.json', 'labour-panel.json']) {
+    const note = byFile.get(f).operations.find((/** @type {{ op: string, path?: string }} */ o) => o.op === 'set' && o.path === 'electorateNote');
+    assert.match(note.value, /^1,161 electors/, f);
+  }
+  const web = json('data/elections/web-checked-sources.json').records.filter((/** @type {{ batch: string }} */ r) => r.batch === batch);
+  assert.equal(web.length, 7);
+  assert.deepEqual(web.filter((/** @type {{ checked: boolean }} */ r) => !r.checked).map((/** @type {{ file: string }} */ r) => r.file), ['seanad-eireann/2020-03-30/labour-panel.json']);
 });
 
 test('HIV-04 the book is cited on the eleven Taoiseach nominees of 2020, after their member records', () => {

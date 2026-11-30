@@ -15,8 +15,8 @@
  },
  "counts": {
   "contests": 46,
-  "agrees": 40,
-  "differs": 6
+  "agrees": 43,
+  "differs": 3
  },
  "records": [
   {
@@ -324,103 +324,35 @@
    "status": "agrees",
    "figuresAgreed": 21,
    "pages": "286",
-   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours",
-   "differences": [
-    {
-     "field": "electorate",
-     "volume": 1161,
-     "civgraph": 1169,
-     "page": "283",
-     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
-    }
-   ]
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours; the electorate, 1,161 (Table 12.3, p. 283), agrees after the official check of 30 Nov 2026"
   },
   {
    "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/agricultural-panel.json",
    "status": "agrees",
    "figuresAgreed": 21,
    "pages": "286",
-   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours",
-   "differences": [
-    {
-     "field": "electorate",
-     "volume": 1161,
-     "civgraph": 1169,
-     "page": "283",
-     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
-    }
-   ]
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours; the electorate, 1,161 (Table 12.3, p. 283), agrees after the official check of 30 Nov 2026"
   },
   {
    "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/cultural-and-educational-panel.json",
-   "status": "differs",
-   "figuresAgreed": 17,
+   "status": "agrees",
+   "figuresAgreed": 21,
    "pages": "286",
-   "check": "seats by party, and the first preferences and candidates of Fianna Fáil, Fine Gael, Sinn Féin, Labour and the Green Party, read from the volume (Table 12.5, p. 286) and agreed with ours; Angela Flynn is counted differently",
-   "differences": [
-    {
-     "field": "electorate",
-     "volume": 1161,
-     "civgraph": 1169,
-     "page": "283",
-     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
-    },
-    {
-     "field": "party",
-     "candidate": "Angela Flynn",
-     "volume": "Independent/Other",
-     "civgraph": "Social Democrats",
-     "page": "286",
-     "note": "this volume counts no Social Democrats candidate on this panel and 126 first preferences for Independent/Other (Table 12.5, p. 286; Table 12.2, p. 280, gives the party one candidate on all five panels), so it does not count Angela Flynn (8 first preferences), shown here as Social Democrats, for the party"
-    }
-   ]
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours, with Angela Flynn shown as Independent and the electorate as 1,161 (Table 12.3, p. 283) after the official check of 30 Nov 2026"
   },
   {
    "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/industrial-and-commercial-panel.json",
-   "status": "differs",
-   "figuresAgreed": 19,
+   "status": "agrees",
+   "figuresAgreed": 21,
    "pages": "286",
-   "check": "first preferences and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours; it gives three more candidates",
-   "differences": [
-    {
-     "field": "electorate",
-     "volume": 1161,
-     "civgraph": 1169,
-     "page": "283",
-     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
-    },
-    {
-     "field": "candidates",
-     "volume": 34,
-     "civgraph": 31,
-     "page": "286",
-     "note": "this volume gives 34 candidates on this panel, 16 of them Fine Gael and 8 Independent/Other (Table 12.5, p. 286; Fine Gael's 16 also p. 284); 31 are shown here (15 and 6). The first preferences agree, so the three not shown had none; the count shown starts its exclusions at the fourth count"
-    }
-   ]
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours, with the three candidates the import left out added from the official count sheet and the electorate as 1,161 (Table 12.3, p. 283), after the official check of 30 Nov 2026"
   },
   {
    "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/labour-panel.json",
-   "status": "differs",
-   "figuresAgreed": 17,
+   "status": "agrees",
+   "figuresAgreed": 21,
    "pages": "286",
-   "check": "seats by party, and the first preferences and candidates of Fine Gael, Sinn Féin, Labour and the Green Party, read from the volume (Table 12.5, p. 286) and agreed with ours; Michael Smyth is counted differently",
-   "differences": [
-    {
-     "field": "electorate",
-     "volume": 1161,
-     "civgraph": 1169,
-     "page": "283",
-     "note": "this volume gives the panel electorate as 1,161: 949 councillors, 160 TDs and 52 outgoing senators (Table 12.3, p. 283); the note shown gives 1,169"
-    },
-    {
-     "field": "party",
-     "candidate": "Michael Smyth",
-     "volume": "Fianna Fáil",
-     "civgraph": "Independent",
-     "page": "286",
-     "note": "this volume counts eight Fianna Fáil candidates on this panel with 408 first preferences (Table 12.5, p. 286): the seven shown here plus Michael Smyth (31), shown here as Independent"
-    }
-   ]
+   "check": "first preferences, candidates and seats by party read from the volume (Table 12.5, p. 286) and agreed with ours, with Michael Smyth shown as Fianna Fáil and the electorate as 1,161 (Table 12.3, p. 283) after the official check of 30 Nov 2026"
   },
   {
    "file": "data/elections-source/data/elections/seanad-eireann/2020-03-30/national-university-of-ireland.json",
