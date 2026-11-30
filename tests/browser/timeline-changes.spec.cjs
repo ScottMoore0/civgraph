@@ -282,13 +282,14 @@ test.describe('changes since the preceding edition, and the "Changes since" menu
 
   test('a pair not compared says so, and the button stays', async ({ page }) => {
     await bootApp(page);
-    // Dáil constituencies: no geometry is held for 1947 -> 1959. The button used to vanish.
-    await openSeries(page, 'dail-1959');
-    const i1959 = await indexOf(page, 'dail-1959');
-    const i1947 = await indexOf(page, 'dail-1947');
-    expect(i1947).toBe(i1959 - 1);
-    await stepTo(page, i1959 + 1);
-    await stepTo(page, i1959);
+    // NI local authorities: 1927 -> 1930 is not compared (index.json "unavailable"). The button used to vanish.
+    // (Dáil 1947 -> 1959 was the example until the 1947 map was restored on 30 Nov 2026 and that pair compared.)
+    await openSeries(page, 'local-authorities-1930');
+    const i1930 = await indexOf(page, 'local-authorities-1930');
+    const i1927 = await indexOf(page, 'local-authorities-1927');
+    expect(i1927).toBe(i1930 - 1);
+    await stepTo(page, i1930 + 1);
+    await stepTo(page, i1930);
     expect((await changes(page)).view.kind).toBe('unavailable');
     await expect(page.locator('#timelineChanges')).toHaveText('Not compared');
   });

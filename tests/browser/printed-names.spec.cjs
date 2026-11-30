@@ -29,8 +29,9 @@ test('a person shows the cleaned name, and each name as printed where it differs
   await page.goto(`${BASE}${PERSON}`, { timeout: 120_000 });
   await expect(page.locator('main#main-content h1')).toHaveText(/John Glasgow/);
   const career = page.locator('#career');
-  await expect(career).toContainText('(as printed: Mrs. J. Glasgow)');
   await expect(career).toContainText('(as printed: Cookstown, J. Glasgow (U.))');
+  // "Mrs. J. Glasgow" was split off to her own person (owner decision of 29 Nov 2026; person_id_kept_apart.csv).
+  await expect(career).not.toContainText('Mrs. J. Glasgow');
   await expect(career).not.toContainText('(as printed: John Glasgow)');
 });
 
