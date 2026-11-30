@@ -192,7 +192,7 @@ def read_places(args):
     if 'townland' in kinds:
         for path in sorted(glob.glob(os.path.join(args.repo, 'data', 'maps', 'townlands', 'Townlands_*.fgb'))):
             county = os.path.basename(path)[len('Townlands_'):-len('.fgb')]
-            if county in ('AllIreland',) or county.startswith('Cities') or (counties and county.lower() not in counties):
+            if '-lod' in county or county in ('AllIreland',) or county.startswith('Cities') or (counties and county.lower() not in counties):
                 continue
             t = read(path)
             t['geometry'] = t.geometry.simplify(2)
