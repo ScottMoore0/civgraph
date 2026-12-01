@@ -210,7 +210,8 @@ export default {
     "match": {
      "contains": [
       "leadership",
-      "nomination"
+      "nomination",
+      "-ballot"
      ]
     }
    }
