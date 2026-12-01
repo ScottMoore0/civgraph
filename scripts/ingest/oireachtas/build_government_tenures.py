@@ -312,7 +312,7 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
     # (Amendment) (No. 2) Act 1977, section 1(2)); a member record that ends on the day of a
     # dissolution is carried to that appointment, the day the Official Report records it.
     for h in holdings:
-        if h.get('source') or h['office'] == MOS_OFFICE or h['end'] not in dissolutions:
+        if h.get('source') or h['end'] not in dissolutions:
             continue
         nxt = next(((d, s) for d, s in appointments if d > h['end']), None)
         if not nxt:
@@ -349,7 +349,7 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
             # the Official Report gives the appointment; the member record, where there is one, who the holder is
             citations = [debate_citation(ref) for ref in source['debates']] + citations + [statutes[k] for k in source.get('statutes', [])]
         elif source:
-            citations += [debate_citation(ref) for ref in source['debates']]
+            citations += [debate_citation(ref) for ref in source['debates']] + source.get('citations', [])
             phrases = []
             for ref in source.get('divisions', []):
                 cite, phrase = division(ref)
@@ -368,7 +368,7 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
             whom = "the Taoiseach's successor" if mos else 'the next Government'
             carried = (f"The member record ends with the dissolution of the Dáil on {long_date(h['carried']['from'])}; in office until "
                        f"{whom} was appointed on {long_date(h['end'])} ({rule}).")
-            note = f'{note} {carried}' if note else carried
+            note = f"{note}{'' if note.endswith('.') else '.'} {carried}" if note else carried
         died = (member.get('dateOfDeath') or '')[:10]
         start_key = h['start'] or f"by-{h['startBy']}"
         tid = f"{h['office']}:{int(person)}:{start_key}"

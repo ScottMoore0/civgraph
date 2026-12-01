@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Tenures of the Taoiseach, the Tánaiste and the Ceann Comhairle from 1997, read from the Dáil Official Report (the debates of the day each began or ended, data.oireachtas.ie) and the Dáil divisions of the Houses of the Oireachtas Open Data API, where the API's member records give no office or a different date. scripts/ingest/oireachtas/build_government_tenures.py writes them to data/offices/tenures/ireland-governments.json beside the member records' offices; a member record of the same person and office that overlaps one of these is replaced by it. 'corrections' mend a member record's date that the Official Report contradicts; a tenure with a 'title' in place of an officeId is a ministry the member records leave out, the office named by that title. Each debate is cited by sitting day and section; each division by sitting day and vote number, its tallies read from the API. keepIds: a tenure Elliott & Flackes (1999) first gave keeps its published id. Facts only: no text of the debates is held.",
+ "description": "Tenures of the Taoiseach, the Tánaiste and the Ceann Comhairle from 1997, read from the Dáil Official Report (the debates of the day each began or ended, data.oireachtas.ie) and the Dáil divisions of the Houses of the Oireachtas Open Data API, where the API's member records give no office or a different date. scripts/ingest/oireachtas/build_government_tenures.py writes them to data/offices/tenures/ireland-governments.json beside the member records' offices; a member record of the same person and office that overlaps one of these is replaced by it. 'corrections' mend a member record's date that the Official Report contradicts; a tenure with a 'title' in place of an officeId is a ministry the member records leave out, the office named by that title. Each debate is cited by sitting day and section; each division by sitting day and vote number, its tallies read from the API. keepIds: a tenure Elliott & Flackes (1999) first gave keeps its published id. 'citations' are further official citations of a tenure (a statute). Facts only: no text of the debates is held.",
  "keepIds": {
   "taoiseach:103114:1997-06-26": "taoiseach:103114:1997",
   "ie-minister-for-foreign-affairs:111068:1997-06-26": "ie-minister-for-foreign-affairs:111068:1997-06"
@@ -447,12 +447,31 @@
    "end": "2024-11-08",
    "began": "elected",
    "ended": null,
-   "note": "Re-elected Ceann Comhairle by the 33rd Dáil on 20 February 2020; the member record ends the office with the 33rd Dáil, which was dissolved on 8 November 2024.",
+   "note": "Re-elected Ceann Comhairle by the 33rd Dáil on 20 February 2020; the member record ends the office with the 33rd Dáil, which was dissolved on 8 November 2024. The office ended with that dissolution: until the next Dáil elected its Chairman on 18 December 2024 he was deemed re-elected a member as the outgoing Chairman (Electoral Act 1992, section 36) and continued as chairperson of the Houses of the Oireachtas Commission (Houses of the Oireachtas Commission Act 2003, section 9(1)); the Clerk of the Dáil presided at the first sitting, where he was a candidate for the Chair.",
    "debates": [
     {
      "date": "2016-03-10",
      "section": 9,
      "title": "Election of Ceann Comhairle (Resumed)"
+    },
+    {
+     "date": "2024-12-18",
+     "section": 7,
+     "title": "Selection of Candidate and Election of Ceann Comhairle"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Electoral Act 1992, section 36",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/1992/act/23/section/36/enacted/en/html"
+    },
+    {
+     "kind": "official",
+     "title": "Houses of the Oireachtas Commission Act 2003, section 9",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/2003/act/28/section/9/enacted/en/html"
     }
    ]
   },

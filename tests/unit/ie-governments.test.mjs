@@ -99,3 +99,17 @@ test('GOV-06 one Attorney General at a time from 26 June 1997, each nominated in
   assert.equal(new Set(registered.map((p) => p.displayName)).size, registered.length, 'each registered once');
   for (const t of ag.filter((x) => x.personId !== '103522')) assert.ok(registered.some((p) => p.personId === t.personId), t.id);
 });
+
+test('GOV-07 Ministers of State in office at the 2024 dissolution hold office until 23 January 2025 (1977 Act); the Ceann Comhairle ends with the dissolution', () => {
+  const mos = tenures.filter((t) => t.officeId === 'ie-minister-of-state');
+  assert.deepEqual(mos.filter((t) => t.end === '2024-11-08').map((t) => t.id), []);
+  const carried = mos.filter((t) => /dissolution of the Dáil on 8 November 2024/.test(t.note || ''));
+  assert.ok(carried.length >= 15, `${carried.length}`);
+  for (const t of carried) {
+    assert.equal(t.end, '2025-01-23', t.id);
+    assert.ok(t.citations.some((c) => /Ministers and Secretaries \(Amendment\) \(No\. 2\) Act 1977/.test(c.title)), t.id);
+  }
+  const cc = tenures.find((t) => t.id === 'ceann-comhairle:101272:2016-03-10');
+  assert.equal(cc?.end, '2024-11-08');
+  assert.ok(cc?.citations.some((c) => /Houses of the Oireachtas Commission Act 2003/.test(c.title)));
+});
