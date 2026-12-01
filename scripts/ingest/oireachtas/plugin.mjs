@@ -32,6 +32,11 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/oireachtas/build_department_renames.py'],
       note: 'Reads the orders governments-harvest caches in .cache/oireachtas-governments/statutes/; then check:facts.',
     },
+    'dail-terms': {
+      title: 'Write the terms of the Dail (house number, polling day, first meeting, dissolution, the divisions on choosing the Taoiseach at the opening) as the legislature terms registry, data/registries/legislature-terms.json',
+      argv: ['python', 'scripts/ingest/oireachtas/build_dail_terms.py'],
+      note: 'Reads the houses, debates index, first sittings and divisions governments-harvest caches, and the general elections in data/catalogue/catalogue.json; then node packages/registries/src/check.mjs.',
+    },
     'dail-official': {
       title: 'Import the official Dail election archive into data/elections/dail-official-results.json and missing by-election stubs',
       argv: ['python', 'scripts/ingest/oireachtas/import-dail-official-zip.py'],

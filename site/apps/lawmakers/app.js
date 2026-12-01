@@ -12,7 +12,7 @@ import * as api from './api.js';
 import { APP_NAME, legislature } from './config.js';
 import { ROUTE, RESULTS } from './state-machines.js';
 import { chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery } from './route.js';
-import { highlightTerms, termsFrom } from './lib.js';
+import { chamberTerms, highlightTerms, termsFrom } from './lib.js';
 import { escapeHtml } from '../../pkg/core/src/html.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, missingPage, resultHtml, searchPage, speechPage, statusText, termsHtml,
@@ -76,8 +76,9 @@ async function loadTerms(l, signal) {
   const el = slot('terms');
   if (!el || !l.electionsBody) return;
   try {
-    const answer = await api.elections(l.electionsBody, signal);
-    if (!signal.aborted) el.innerHTML = String(termsHtml(termsFrom(answer.elections), l));
+    // the registry's numbered terms where it holds the chamber, joined to the elections that returned them
+    const [answer, registry] = await Promise.all([api.elections(l.electionsBody, signal), l.votes ? api.terms(l.votes, signal) : Promise.resolve(null)]);
+    if (!signal.aborted) el.innerHTML = String(termsHtml(chamberTerms(registry?.terms, termsFrom(answer.elections)), l));
   } catch (error) { if (!signal.aborted) failed(el, `The terms could not be loaded: ${message(error)}`); }
 }
 

@@ -118,7 +118,7 @@ test('GOV-07 Ministers of State in office at the 2024 dissolution hold office un
 });
 
 test('GOV-08 department renames join the ministers’ titles: each cites its order; Environment and Local Government runs to Housing, Local Government and Heritage', async () => {
-  const { renamesOfOffice } = await import('../../packages/registries/src/offices.mjs');
+  const { renamesOfOffice } = await import('@civgraph/registries/offices.mjs');
   /** @type {{ offices: { id: string }[], renames: { from?: string, to?: string, fromName: string, toName: string, date: string, citations: { url?: string | null }[] }[] }} */
   const doc = json('data/offices/offices.json');
   const ids = new Set(doc.offices.map((o) => o.id));

@@ -11,6 +11,9 @@
                              or data/offices/ie-government-appointments.json cites; a Seanad day it
                              cites as debates/seanad-<date>.xml
   divisions/<date>.json      the Dail divisions of each day a tenure there cites a division of
+  terms/debates-<n>.json     the Dail debates index from the previous Dail's dissolution to 200 days
+                             after each Dail's start, and divisions/<date>.json for each day there
+                             with a section on choosing the Taoiseach (build_dail_terms.py reads them)
   statutes/si-lists/<year>.html   the statutory instruments of each year from 1924 (irishstatutebook.ie)
   statutes/orders/<year>-<number>.html   each Alteration of Name of Department and Title of Minister
                              Order those lists hold (build_department_renames.py reads them)
@@ -85,6 +88,21 @@ def main(argv: list[str]) -> int:
     for day in division_days:
         cached(CACHE / 'divisions' / f'{day}.json',
                f'{API}/divisions?chamber_type=house&chamber=dail&date_start={day}&date_end={day}&limit=200', refresh)
+    # the terms of the Dail: each one's opening sittings and the divisions on choosing the Taoiseach
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from build_dail_terms import houses as dail_houses, opening_days, sitting_days, window  # noqa: E402
+    term_list = dail_houses()
+    for i, h in enumerate(term_list):
+        start, end = window(term_list[i - 1]['end'] if i else None, h['start'])
+        cached(CACHE / 'terms' / f"debates-{h['house']}.json",
+               f'{API}/debates?chamber_type=house&chamber=dail&date_start={start}&date_end={end}&limit=500', refresh)
+        prev_end = term_list[i - 1]['end'] if i else None
+        after = [d for d in sitting_days(h['house']) if not prev_end or d['date'] > prev_end]
+        for day in opening_days(after):
+            cached(CACHE / 'divisions' / f'{day}.json',
+                   f'{API}/divisions?chamber_type=house&chamber=dail&date_start={day}&date_end={day}&limit=200', refresh)
+        if after:  # the first sitting prints the Proclamation dissolving the previous Dail
+            cached(CACHE / 'debates' / f"{after[0]['date']}.xml", DEBATE_XML.format(chamber='dail', date=after[0]['date']), refresh)
     orders = 0
     for year in range(FIRST_SI_YEAR, time.localtime().tm_year + 1):
         listing = cached(CACHE / 'statutes' / 'si-lists' / f'{year}.html', SI_LIST.format(year=year), refresh).decode('utf-8', 'replace')

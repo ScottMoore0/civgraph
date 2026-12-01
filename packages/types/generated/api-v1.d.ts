@@ -911,7 +911,7 @@ export interface VotesListAnswer {
   offset: number;
   limit: number;
   total: number;
-  divisions: {
+  divisions: Array<{
     id: string;
     date: string;
     number: string;
@@ -920,13 +920,57 @@ export interface VotesListAnswer {
     result: string;
     ayes: number;
     noes: number;
+    citations?: Array<{
+      kind: string;
+      title: string;
+      publisher?: string;
+      url?: string | null;
+      page?: string;
+      citation?: string;
+      note?: string;
+      [key: string]: unknown;
+    }>;
     [key: string]: unknown;
-  }[];
+  }>;
   years: {
     year: number;
     divisions: number;
     [key: string]: unknown;
   }[];
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/votes (view=terms): One body’s terms, oldest first: number, polling day, first meeting, dissolution and the divisions on choosing the head of government at the opening */
+export interface VotesTermsAnswer {
+  body: string;
+  name: string;
+  terms: Array<{
+    house: number;
+    name: string;
+    pollingDay?: string;
+    election?: string;
+    firstMeeting: string;
+    dissolution: string | null;
+    dissolutionFrom?: string;
+    openingDivisions?: {
+      division: string;
+      date: string;
+      debate?: string;
+      question?: string;
+      outcome: string;
+      ta: number;
+      nil: number;
+      staon: number;
+      url?: string;
+      [key: string]: unknown;
+    }[];
+    citations: {
+      title: string;
+      url?: string;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  }>;
   [key: string]: unknown;
 }
 
@@ -944,13 +988,23 @@ export interface VotesIndexAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/votes (division=<given>): One division with its votes */
+/** GET /api/v1/votes (division=<given>): One division with its votes (and any further citations) */
 export interface VotesDivisionAnswer {
   id: string;
   body: string;
   date: string;
   title: string;
   votes: unknown[];
+  citations?: Array<{
+    kind: string;
+    title: string;
+    publisher?: string;
+    url?: string | null;
+    page?: string;
+    citation?: string;
+    note?: string;
+    [key: string]: unknown;
+  }>;
   [key: string]: unknown;
 }
 
@@ -2024,6 +2078,7 @@ export interface V1Routes {
   votes: {
     variants: {
       list: VotesListAnswer;
+      terms: VotesTermsAnswer;
       index: VotesIndexAnswer;
       division: VotesDivisionAnswer;
       shard: VotesShardAnswer;

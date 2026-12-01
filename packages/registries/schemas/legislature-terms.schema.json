@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civgraph.net/schemas/registries/legislature-terms.schema.json",
+  "title": "Legislature terms registry (data/registries/legislature-terms.json)",
+  "description": "The terms of the legislatures, by body (the body code the divisions use, /_api/votes): each term's official number, polling day, first meeting and dissolution, and the divisions on choosing the head of government at its opening, each cited. Written by scripts/ingest/oireachtas/build_dail_terms.py for Dáil Éireann.",
+  "type": "object",
+  "required": ["schemaVersion", "description", "bodies"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "bodies": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z-]{1,30}$" },
+      "additionalProperties": { "$ref": "#/$defs/body" }
+    }
+  },
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "body": {
+      "type": "object",
+      "required": ["name", "terms"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 2 },
+        "electionsBody": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "The body slug its elections are filed under (/_api/elections?body=)." },
+        "terms": { "type": "array", "items": { "$ref": "#/$defs/term" }, "description": "Oldest first." }
+      }
+    },
+    "term": {
+      "type": "object",
+      "required": ["house", "name", "firstMeeting", "dissolution", "dissolutionFrom", "citations"],
+      "additionalProperties": false,
+      "properties": {
+        "house": { "type": "integer", "minimum": 1, "description": "The official number (the 34th Dáil: 34)." },
+        "name": { "type": "string", "minLength": 2 },
+        "pollingDay": { "$ref": "#/$defs/date", "description": "The polling day of the general election that returned it." },
+        "election": { "type": "string", "pattern": "^[a-z0-9-]+__\\d{4}-\\d{2}-\\d{2}$", "description": "That election's key." },
+        "firstMeeting": { "$ref": "#/$defs/date" },
+        "dissolution": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }], "description": "null for the sitting term." },
+        "dissolutionFrom": { "enum": ["proclamation", "houses-api"], "description": "proclamation: the President's Proclamation, as the Official Report of the next first sitting prints it; houses-api: the end of the house's date range in the Oireachtas houses API." },
+        "openingDivisions": {
+          "type": "array",
+          "description": "The divisions on choosing the head of government from the first meeting, up to the first carried.",
+          "items": {
+            "type": "object",
+            "required": ["division", "date", "debate", "outcome", "ta", "nil", "staon", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "division": { "type": "string", "pattern": "^oireachtas:dail/\\d+/\\d{4}-\\d{2}-\\d{2}/vote_\\d+$", "description": "Its division id (/_api/votes?division=)." },
+              "date": { "$ref": "#/$defs/date" },
+              "debate": { "type": "string" },
+              "question": { "type": "string" },
+              "outcome": { "enum": ["Carried", "Lost", "Agreed", ""] },
+              "ta": { "type": "integer", "minimum": 0 },
+              "nil": { "type": "integer", "minimum": 0 },
+              "staon": { "type": "integer", "minimum": 0 },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "citations": { "type": "array", "minItems": 1, "items": { "$ref": "citation.schema.json" } }
+      }
+    }
+  }
+}

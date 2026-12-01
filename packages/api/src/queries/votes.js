@@ -15,7 +15,8 @@ export const VOTES = Object.freeze({
   party: 'SELECT record FROM vote_parties WHERE slug = ?1',
   /** [body, fromDate, toDate, limit, offset] -> a page of one body's divisions, newest first (the Lawmakers app's list) */
   list: "SELECT division_id AS id, date, number, title, json_extract(record, '$.question') AS question, "
-    + "json_extract(record, '$.result') AS result, json_extract(record, '$.ayes') AS ayes, json_extract(record, '$.noes') AS noes "
+    + "json_extract(record, '$.result') AS result, json_extract(record, '$.ayes') AS ayes, json_extract(record, '$.noes') AS noes, "
+    + "json_extract(record, '$.citations') AS citations "
     + 'FROM divisions WHERE body = ?1 AND date >= ?2 AND date <= ?3 ORDER BY date DESC, division_id DESC LIMIT ?4 OFFSET ?5',
   /** [body, fromDate, toDate] -> { n } */
   listCount: 'SELECT count(*) AS n FROM divisions WHERE body = ?1 AND date >= ?2 AND date <= ?3',

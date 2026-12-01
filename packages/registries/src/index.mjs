@@ -22,6 +22,7 @@
  * | catalogue-kinds | data/registries/catalogue-kinds.json     | packages/registries/src/catalogue-kinds.mjs |
  * | source-kinds | data/registries/source-kinds.json           | packages/registries/src/source-kinds.mjs |
  * | providers | data/registries/providers.json                 | packages/registries/src/providers.mjs  |
+ * | legislature-terms | data/registries/legislature-terms.json | packages/registries/src/legislature-terms.mjs |
  *
  * Node only (reads files). The views modules are pure and take the loaded value, so a Worker or
  * the browser can use them over a generated copy. `node packages/registries/src/check.mjs` validates them all.
@@ -42,6 +43,7 @@ import { checkLanguages } from './languages.mjs';
 import { checkProviders } from './providers.mjs';
 import { checkCatalogueKinds } from './catalogue-kinds.mjs';
 import { checkSourceKinds } from './source-kinds.mjs';
+import { checkLegislatureTerms } from './legislature-terms.mjs';
 
 /** The repository root (this file is packages/registries/src/index.mjs). */
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -56,6 +58,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 /** @typedef {import('@civgraph/types').ColoursRegistry} ColoursRegistry */
 /** @typedef {import('@civgraph/types').LanguagesRegistry} LanguagesRegistry */
 /** @typedef {import('@civgraph/types').CatalogueKindsRegistry} CatalogueKindsRegistry */
+/** @typedef {import('@civgraph/types').LegislatureTermsRegistry} LegislatureTermsRegistry */
 /** @typedef {import('@civgraph/types').SourceKindsRegistry} SourceKindsRegistry */
 /** @typedef {import('@civgraph/types').ProvidersRegistry} ProvidersRegistry */
 /** @typedef {import('./validate.mjs').Schema} Schema */
@@ -74,7 +77,8 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
  *   languages: LanguagesRegistry,
  *   'catalogue-kinds': CatalogueKindsRegistry,
  *   'source-kinds': SourceKindsRegistry,
- *   providers: ProvidersRegistry
+ *   providers: ProvidersRegistry,
+ *   'legislature-terms': LegislatureTermsRegistry
  * }} Registries
  */
 /** @typedef {keyof Registries} RegistryName */
@@ -152,6 +156,12 @@ export const REGISTRIES = {
     schema: 'packages/registries/schemas/providers.schema.json',
     load: (root) => readJson(root, 'data/registries/providers.json'),
     check: (data) => checkProviders(/** @type {ProvidersRegistry} */ (data))
+  },
+  'legislature-terms': {
+    schema: 'packages/registries/schemas/legislature-terms.schema.json',
+    schemas: ['data/schemas/citation.schema.json'],
+    load: (root) => readJson(root, 'data/registries/legislature-terms.json'),
+    check: (data) => checkLegislatureTerms(/** @type {LegislatureTermsRegistry} */ (data))
   }
 };
 

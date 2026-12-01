@@ -3552,7 +3552,9 @@ async function renderDivisionRoute(divisionId) {
         ['Question', record.question && record.question !== title ? escapeHtml(record.question) : ''],
         ['Result', record.result ? escapeHtml(record.result) : ''],
         ...counts.map(([label, n]) => [label, formatNumber(Number(n))]),
-        ['Source', `${/^https?:/.test(record.sourceUrl || '') ? `<a href="${escapeAttr(record.sourceUrl)}" rel="noopener" target="_blank">${escapeHtml(record.source)}</a>` : escapeHtml(`${record.source || ''} ${record.sourceUrl || ''}`)}${source ? ` <span class="browse-muted">(${escapeHtml(source.licence)})</span>` : ''}`]
+        ['Source', `${/^https?:/.test(record.sourceUrl || '') ? `<a href="${escapeAttr(record.sourceUrl)}" rel="noopener" target="_blank">${escapeHtml(record.source)}</a>` : escapeHtml(`${record.source || ''} ${record.sourceUrl || ''}`)}${source ? ` <span class="browse-muted">(${escapeHtml(source.licence)})</span>` : ''}`],
+        // further citations (data/database/division-citations.json): a book that gives the division's figures
+        ['Also cited', normalizeArray(record.citations).map((/** @type {BrowseItem} */ c) => `${escapeHtml(String(c['citation'] || c['title'] || ''))}${c['note'] ? ` <span class="browse-muted">(${escapeHtml(String(c['note']))})</span>` : ''}`).join('<br>')]
       ].filter(([, value]) => value).map(([key, value]) => `<div><dt>${escapeHtml(key)}</dt><dd>${value}</dd></div>`).join('')}</dl>
       ${record.partial ? '<p class="browse-muted">Only the votes of members for Irish (to 1922) and Northern Ireland (from 1922) constituencies are held for House of Commons divisions.</p>' : ''}
       ${record.note ? `<p class="browse-muted">${escapeHtml(record.note)}</p>` : ''}

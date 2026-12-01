@@ -27,6 +27,13 @@
       "summary": "A page of one body’s divisions, newest first, with the total and the divisions per year"
     },
     {
+      "name": "terms",
+      "when": {
+        "view": "terms"
+      },
+      "summary": "One body’s terms, oldest first: number, polling day, first meeting, dissolution and the divisions on choosing the head of government at the opening"
+    },
+    {
       "name": "index",
       "when": {
         "view": "index"
@@ -38,7 +45,7 @@
       "when": {
         "division": "*"
       },
-      "summary": "One division with its votes"
+      "summary": "One division with its votes (and any further citations)"
     },
     {
       "name": "shard",
@@ -65,6 +72,9 @@
   "anyOf": [
     {
       "$ref": "#/$defs/list"
+    },
+    {
+      "$ref": "#/$defs/terms"
     },
     {
       "$ref": "#/$defs/index"
@@ -133,6 +143,42 @@
               },
               "noes": {
                 "type": "integer"
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "publisher": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "page": {
+                      "type": "string"
+                    },
+                    "citation": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "title"
+                  ]
+                }
               }
             },
             "required": [
@@ -176,6 +222,122 @@
         "years"
       ]
     },
+    "terms": {
+      "description": "One body’s terms, oldest first: number, polling day, first meeting, dissolution and the divisions on choosing the head of government at the opening",
+      "type": "object",
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "terms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "house": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "pollingDay": {
+                "type": "string"
+              },
+              "election": {
+                "type": "string"
+              },
+              "firstMeeting": {
+                "type": "string"
+              },
+              "dissolution": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dissolutionFrom": {
+                "type": "string"
+              },
+              "openingDivisions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "division": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string"
+                    },
+                    "debate": {
+                      "type": "string"
+                    },
+                    "question": {
+                      "type": "string"
+                    },
+                    "outcome": {
+                      "type": "string"
+                    },
+                    "ta": {
+                      "type": "integer"
+                    },
+                    "nil": {
+                      "type": "integer"
+                    },
+                    "staon": {
+                      "type": "integer"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "division",
+                    "date",
+                    "outcome",
+                    "ta",
+                    "nil",
+                    "staon"
+                  ]
+                }
+              },
+              "citations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "house",
+              "name",
+              "firstMeeting",
+              "dissolution",
+              "citations"
+            ]
+          }
+        }
+      },
+      "required": [
+        "body",
+        "name",
+        "terms"
+      ]
+    },
     "index": {
       "description": "What the votes data holds",
       "type": "object",
@@ -208,7 +370,7 @@
       ]
     },
     "division": {
-      "description": "One division with its votes",
+      "description": "One division with its votes (and any further citations)",
       "type": "object",
       "properties": {
         "id": {
@@ -225,6 +387,42 @@
         },
         "votes": {
           "type": "array"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "publisher": {
+                "type": "string"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "page": {
+                "type": "string"
+              },
+              "citation": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "title"
+            ]
+          }
         }
       },
       "required": [
