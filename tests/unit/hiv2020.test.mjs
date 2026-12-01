@@ -84,7 +84,11 @@ test('HIV-06 Seanad 2020: the official count sheets and handbook are cited and t
   }
   const web = json('data/elections/web-checked-sources.json').records.filter((/** @type {{ batch: string }} */ r) => r.batch === batch);
   assert.equal(web.length, 7);
-  assert.deepEqual(web.filter((/** @type {{ checked: boolean }} */ r) => !r.checked).map((/** @type {{ file: string }} */ r) => r.file), ['seanad-eireann/2020-03-30/labour-panel.json']);
+  // Marie Sherlock's Counts 11 and 12 settled on the sheet's figures (Results Handbook pp. 22-23): all seven agree
+  assert.deepEqual(web.filter((/** @type {{ checked: boolean }} */ r) => !r.checked).map((/** @type {{ file: string }} */ r) => r.file), []);
+  const sherlock = byFile.get('labour-panel.json').operations.filter((/** @type {{ op: string, name?: string }} */ o) => o.op === 'candidateCount' && o.name === 'Marie Sherlock')
+    .map((/** @type {{ count: string, set: { Transfers: string, Total_Votes: string } }} */ o) => [o.count, o.set.Transfers, o.set.Total_Votes]);
+  assert.deepEqual(sherlock, [['11', '370', '81673'], ['12', '3276', '84949']]);
 });
 
 test('HIV-04 the book is cited on the eleven Taoiseach nominees of 2020, after their member records', () => {

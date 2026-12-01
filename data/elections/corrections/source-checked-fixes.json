@@ -353134,7 +353134,7 @@
         "kind": "official",
         "accessed": "2026-11-30"
       },
-      "reason": "Michael Smyth (31 first preferences), a Senior Vice-President of F\u00f3rsa nominated by the Irish Congress of Trade Unions, was labelled Independent. ICTU's announcement of its four nominees (24 February 2020) gives him as Fianna F\u00e1il, a party member for twenty years; ElectionsIreland.org files the candidacy as Fianna F\u00e1il, and How Ireland Voted 2020 counts eight Fianna F\u00e1il candidates on this panel (Table 12.5, p. 286). The count sheet gives no party labels. The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does.",
+      "reason": "Michael Smyth (31 first preferences), a Senior Vice-President of F\u00f3rsa nominated by the Irish Congress of Trade Unions, was labelled Independent. ICTU's announcement of its four nominees (24 February 2020) gives him as Fianna F\u00e1il, a party member for twenty years; ElectionsIreland.org files the candidacy as Fianna F\u00e1il, and How Ireland Voted 2020 counts eight Fianna F\u00e1il candidates on this panel (Table 12.5, p. 286). The count sheet gives no party labels. The electorate note gave 1,169 electors; the Seanad Returning Officer's results handbook gives 1,161 (statistical summary, p. 7; also p. 54), with a total poll of 1,159, as How Ireland Voted 2020 (Table 12.3, p. 283) does. Marie Sherlock at Counts 11 and 12 (settled 1 Dec 2026): IrelandElection.com gave +809 (82,112) and +2,837 (84,949); the count sheet and the Results Handbook (pp. 22-23, Eleventh and Twelfth Counts) both give +370 (81,673) and +3,276 (84,949). The official figures balance: at Count 11 Mary Seery Kearney's 43,895 went 40,211 to the continuing candidates and 3,684 non-transferable, and at Count 12 Joe O'Reilly's surplus of 13,113 went 13,104 to candidates with 9 lost to fractions; with IrelandElection.com's figures neither count adds up. The count sheet's -44,895 for Seery Kearney at Count 11 (which made its column look 1,000 out) is a misprint: the handbook gives -43,895, her total after Count 10.",
       "category": "party",
       "operations": [
         {
@@ -353148,6 +353148,24 @@
           "op": "set",
           "path": "electorateNote",
           "value": "1,161 electors: the members of the incoming D\u00e1il, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44), as the Seanad Returning Officer's results handbook gives it (p. 7)."
+        },
+        {
+          "op": "candidateCount",
+          "name": "Marie Sherlock",
+          "count": "11",
+          "set": {
+            "Transfers": "370",
+            "Total_Votes": "81673"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Marie Sherlock",
+          "count": "12",
+          "set": {
+            "Transfers": "3276",
+            "Total_Votes": "84949"
+          }
         }
       ],
       "additionalSources": [
