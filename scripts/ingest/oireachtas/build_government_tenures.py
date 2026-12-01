@@ -259,7 +259,7 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
     next_id = max(int(p['personId']) for p in nc_doc['persons']) + 1
     new_people: list[dict] = []
     keep_ids = supplement.get('keepIds') or {}
-    by_code, _ = person_index()
+    by_code, known_ids = person_index()
     extra = json.loads(EXTRA_CITATIONS.read_text(encoding='utf-8'))['tenures'] if EXTRA_CITATIONS.exists() else {}
 
     for fix in supplement.get('corrections', []):
@@ -299,6 +299,10 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
             sys.exit(f"FAIL: {APPOINTMENTS.name}: no member record for {a['memberCode']}")
         if bool(a.get('memberCode')) == bool(a.get('person')):
             sys.exit(f"FAIL: {APPOINTMENTS.name}: {a['officeId']} from {a.get('start') or a.get('startBy')} names neither or both of memberCode and person")
+        if a.get('personId') and (a['personId'] not in known_ids or not a.get('matchedBy')):
+            sys.exit(f"FAIL: {APPOINTMENTS.name}: {a['person']} links to person {a['personId']}, which the registry does not hold or no evidence (matchedBy) is given")
+        if not a['debates'] and not a.get('citations'):
+            sys.exit(f"FAIL: {APPOINTMENTS.name}: {a.get('person') or a.get('memberCode')} {a['officeId']} cites nothing")
         verify_debates(a, members)
         title = a.get('title')
         note = ' '.join(sentence(x) if i == 0 and a.get('note') else x
@@ -341,6 +345,12 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
                 continue
             matched = 'Oireachtas member code, held with the person record'
             citations = [member_citation(h['code'], member['fullName'])]
+        elif source and source.get('personId'):
+            # an existing person, linked on the evidence the appointment gives (matchedBy)
+            member = {}
+            person = source['personId']
+            matched = source['matchedBy']
+            citations = []
         else:
             member = {}
             person = registered.get((fold(h['person']), h['office']))
@@ -348,14 +358,17 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
                 person = str(next_id)
                 next_id += 1
                 registered[(fold(h['person']), h['office'])] = person
+                first = debate_citation(source['debates'][0]) if source['debates'] else source['citations'][0]
                 new_people.append({'personId': person, 'key': fold(h['person']), 'displayName': h['person'], 'aliases': [h['person']],
-                                   'officialPersonIds': [], 'basis': [h['office']], 'citations': [debate_citation(source['debates'][0])]})
-            matched = 'registered non-candidate: named in the Dáil Official Report, never a member of the Oireachtas'
+                                   'officialPersonIds': [f"wikidata:{source['wikidata']}"] if source.get('wikidata') else [],
+                                   'basis': [h['office']], 'citations': [first]})
+            matched = source.get('matchedBy') or 'registered non-candidate: named in the Dáil Official Report, never a member of the Oireachtas'
             citations = []
         note = h['note']
         if h.get('appointment'):
             # the Official Report gives the appointment; the member record, where there is one, who the holder is
-            citations = [debate_citation(ref) for ref in source['debates']] + citations + [statutes[k] for k in source.get('statutes', [])]
+            citations = ([debate_citation(ref) for ref in source['debates']] + citations + [statutes[k] for k in source.get('statutes', [])]
+                         + source.get('citations', []))
         elif source:
             citations += [debate_citation(ref) for ref in source['debates']] + source.get('citations', [])
             phrases = []

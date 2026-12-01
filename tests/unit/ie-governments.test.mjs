@@ -38,7 +38,8 @@ test('GOV-02 every tenure cites the member record or, for an appointment the rec
   for (const t of tenures) {
     // an appointment read from the Official Report cites the debates first, then the member record where there is one
     const first = t.citations[0].url || '';
-    assert.ok(MEMBER.test(first) || (DEBATE.test(first) && ['ie-attorney-general', 'ie-government-chief-whip', 'ie-minister-of-state'].includes(t.officeId)), t.id);
+    assert.ok(MEMBER.test(first) || (DEBATE.test(first) && ['ie-attorney-general', 'ie-government-chief-whip', 'ie-minister-of-state'].includes(t.officeId))
+      || (t.officeId === 'ie-attorney-general' && t.citations[0]?.kind === 'wikidata'), t.id);
     if (t.officeId !== 'ie-attorney-general' || t.personId === '103522') assert.ok(t.citations.some((c) => MEMBER.test(c.url || '')), t.id);
     if (['taoiseach', 'ceann-comhairle'].includes(t.officeId)) {
       assert.ok(t.citations.some((c) => /\/en\/debates\/debate\/dail\//.test(c.url || '')), t.id);
@@ -85,22 +86,29 @@ test('GOV-05 every office is in offices.json; the Ceann Comhairle chairs DÃ¡il Ã
   assert.ok(doc.institutions.some((/** @type {{ id: string }} */ i) => i.id === 'dail-eireann'));
 });
 
-test('GOV-06 one Attorney General at a time from 26 June 1997, each nominated in the Official Report; holders never members registered once', () => {
+test('GOV-06 Attorneys General from 1922, one at a time; each from 1954 nominated in the Official Report; holders linked on evidence or registered once', () => {
   const ag = tenures.filter((t) => t.officeId === 'ie-attorney-general').sort((a, b) => String(a.start || a.startBy).localeCompare(String(b.start || b.startBy)));
-  assert.ok(ag.length >= 8, `${ag.length}`);
+  assert.ok(ag.length >= 36, `${ag.length}`);
   for (const [i, t] of ag.entries()) {
-    assert.ok(t.citations.filter((c) => DEBATE.test(c.url || '')).length >= 2, t.id);
+    const from = String(t.start || t.startBy);
+    // from 1954 the Official Report gives each appointment; before, a Wikidata citation stands where it names none
+    if (from >= '1954-06-02') assert.ok(t.citations.some((c) => DEBATE.test(c.url || '')), t.id);
+    else assert.ok(t.citations.some((c) => DEBATE.test(c.url || '') || c.kind === 'wikidata'), t.id);
+    if (t.citations[0]?.kind === 'wikidata' || from < '1954') assert.ok(t.note, `${t.id}: the note says where the days come from`);
     const next = ag[i + 1];
-    if (next && next.start) assert.equal(t.end, next.start, `${t.id} ends where ${next.id} begins`);
+    if (next && next.start && from >= '1997') assert.equal(t.end, next.start, `${t.id} ends where ${next.id} begins`);
+    if (next) assert.ok(String(t.end) <= String(next.start || next.startBy), `${t.id} overlaps ${next.id}`);
   }
   assert.equal(ag.at(-1)?.end, null, 'the last Attorney General is in office');
   // Michael McDowell is the person already held (a member); the others are registered non-candidates
   assert.ok(ag.some((t) => t.personId === '103522'));
+  // linked on evidence (member code and Wikidata, or the 1974 presidential candidacy): never a new person
+  for (const id of ['123724', '100062', '101836', '112174', '159014', '103144', '103143', '100068', '113246', '112585']) assert.ok(ag.some((t) => t.personId === id), id);
   /** @type {{ persons: { personId: string, displayName: string, basis: string[] }[] }} */
   const nc = json('data/elections/persons/non-candidate-persons.json');
   const registered = nc.persons.filter((p) => p.basis.includes('ie-attorney-general'));
   assert.equal(new Set(registered.map((p) => p.displayName)).size, registered.length, 'each registered once');
-  for (const t of ag.filter((x) => x.personId !== '103522')) assert.ok(registered.some((p) => p.personId === t.personId), t.id);
+  for (const t of ag.filter((x) => !/Oireachtas member code|candidate at the presidential/.test(String(/** @type {{ matchedBy?: string }} */ (x).matchedBy)))) assert.ok(registered.some((p) => p.personId === t.personId), t.id);
 });
 
 test('GOV-07 Ministers of State in office at the 2024 dissolution hold office until 23 January 2025 (1977 Act); the Ceann Comhairle ends with the dissolution', () => {
