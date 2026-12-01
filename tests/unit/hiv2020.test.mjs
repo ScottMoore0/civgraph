@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { toHtmlString } from '@civgraph/core/html.js';
+import { circaText, dateText } from '@civgraph/core/format.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { referenceOccupations } from '../../scripts/lib/reference-person-facts.mjs';
 import { canonicalElectionTitle, isPartyInternalBody } from '../../scripts/lib/election-names.mjs';
@@ -58,7 +59,8 @@ test('HIV-03 birth dates from the volume where Civgraph had none, only the year,
   assert.ok(doc.sources['hiv-2020']);
   const rows = Object.entries(doc.people).filter(([, r]) => /** @type {{ source: string }} */ (r).source === 'hiv-2020');
   // 17 from w34 (8 where Civgraph had none or only the year, 9 settled 30 Nov); 6 settled 1 Dec 2026 (w36-hiv-research)
-  assert.equal(rows.length, 23);
+  // and Jackie Cahill's c. 1962 (owner decision, 1 Dec 2026)
+  assert.equal(rows.length, 24);
   for (const [id, r] of rows) {
     const row = /** @type {{ born: string, page: string, preferOver?: { born: string }, checkedAgainst?: { born: { title: string, url: string }[] } }} */ (r);
     assert.ok(registryIds.has(id), id);
@@ -69,7 +71,7 @@ test('HIV-03 birth dates from the volume where Civgraph had none, only the year,
     // the volume's date replaces Wikidata's year only where a third, independent source agrees with it
     if (row.preferOver && row.checkedAgainst) {
       assert.ok(row.checkedAgainst.born.length >= 1, id);
-      for (const c of row.checkedAgainst.born) assert.match(c.url, /^https:\/\/www\.(irishtimes\.com|thejournal\.ie)\//, id);
+      for (const c of row.checkedAgainst.born) assert.match(c.url, /^https:\/\/www\.(irishtimes\.com|thejournal\.ie|irishexaminer\.com)\//, id);
     }
   }
   // Michael Collins (Cork South-West): 1968, not Wikidata's 1958
@@ -77,6 +79,14 @@ test('HIV-03 birth dates from the volume where Civgraph had none, only the year,
   // Réada Cronin: neither the book's 1965 nor Wikidata's 1963; the third sources agree on 1964
   const cronin = /** @type {{ born: string, bookGives?: { born: string } }} */ (doc.people['102088']);
   assert.deepEqual([cronin.born, cronin.bookGives?.born], ['1964', '1965']);
+  // Jackie Cahill (the TD, 103323): an approximate year, shown "c. 1962"
+  const cahill = /** @type {{ born: string, approx?: { born?: boolean } }} */ (doc.people['103323']);
+  assert.deepEqual([cahill.born, cahill.approx?.born], ['1962', true]);
+  assert.equal(doc.people['128570'], undefined);
+  assert.equal(circaText(dateText(cahill.born), cahill.approx?.born), 'c. 1962');
+  assert.equal(circaText(dateText('1964'), false), '1964');
+  const html = toHtmlString(personBody({ id: '103323', slug: 'jackie-cahill-103323', name: 'Jackie Cahill', born: '1962', bornApprox: true }).body);
+  assert.match(html, /c\. 1962/);
 });
 
 test('HIV-06 Seanad 2020: the official count sheets and handbook are cited and the panel fixes laid over the imports', () => {
@@ -152,4 +162,8 @@ test('HIV-07 the 2020 programme-for-government ballots are party ballots on a pr
   // the leadership ballots keep their titles
   assert.equal(canonicalElectionTitle({ body: 'Fianna Fáil leadership', bodySlug: 'fianna-fail-leadership', date: '1979-12-07' }), 'December 1979 Fianna Fáil leadership election');
   assert.equal(isPartyInternalBody({ bodySlug: 'dail-eireann' }), false);
+  // by name alone too (the rule's word boundary was a literal backspace until 1 Dec 2026, so a name never matched)
+  assert.equal(isPartyInternalBody({ body: 'Ulster Unionist Party leadership' }), true);
+  assert.equal(isPartyInternalBody({ body: 'Green Party programme for government ballot' }), true);
+  assert.equal(isPartyInternalBody({ body: 'Dáil Éireann' }), false);
 });

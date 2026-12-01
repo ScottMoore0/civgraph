@@ -485,7 +485,7 @@ export const PARTY_INTERNAL_SLUG = /-(leadership|nomination|ballot)$/;
  */
 export function isPartyInternalBody({ body = '', bodySlug = '' } = {}) {
   if (bodySlug) return PARTY_INTERNAL_SLUG.test(String(bodySlug));
-  return /(leadership|nomination|ballot)$/i.test(String(body || '').trim());
+  return /\b(leadership|nomination|ballot)$/i.test(String(body || '').trim());
 }
 
 /**

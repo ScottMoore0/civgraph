@@ -520,6 +520,8 @@ export interface EntityDetail {
   knownAliases?: string[];
   observedNames?: string[];
   born?: string | null;
+  bornApprox?: boolean;
+  diedApprox?: boolean;
   died?: string | null;
   bornSource?: string | null;
   diedSource?: string | null;

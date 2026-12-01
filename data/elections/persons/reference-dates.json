@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's.",
+ "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1962\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data.",
  "sources": {
   "boylan-1998": {
    "title": "Henry Boylan, A Dictionary of Irish Biography",
@@ -4164,6 +4164,37 @@
    "died": "1975",
    "page": "240-241",
    "entry": "Frank MacDermot"
+  },
+  "103323": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1962",
+   "page": "348",
+   "approx": {
+    "born": true
+   },
+   "bookGives": {
+    "born": "1963-08"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Irish Examiner, \"Cahill ready to change the lay of the land\" (28 December 2005; age 44)",
+      "url": "https://www.irishexaminer.com/farming/arid-10073831.html"
+     },
+     {
+      "title": "The Irish Times, \"Cahill re-elected as ICMSA head\" (17 December 2009; age 47)",
+      "url": "https://www.irishtimes.com/news/cahill-re-elected-as-icmsa-head-1.850771"
+     },
+     {
+      "title": "The Irish Times, \"Profile: Jackie Cahill (FF)\" (29 February 2016; age 53)",
+      "url": "https://www.irishtimes.com/news/politics/oireachtas/profile-jackie-cahill-ff-1.2554189"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1957-08-05 (imported from English Wikipedia), which every printed age refutes; the ages put his birth between late 1961 and 1963 (Irish Examiner 44 on 28 Dec 2005, The Irish Times 47 on 17 Dec 2009 and 53 on 29 Feb 2016, TheJournal.ie 53 in Feb 2016; The Irish Times 56 in Feb 2020 fits the book's August 1963), so the date is shown as c. 1962 (owner decision, 1 Dec 2026; w36-hiv-research)"
+   }
   },
   "103365": {
    "source": "hiv-2020",

@@ -4,7 +4,7 @@ import {
 // The packages' own escaping, slug and no-poll rules (packages/core, served at /pkg/ through
 // packages/served.json; the imports resolve to site/pkg/ in Node and tsc): Browse keeps no copy.
 import { escapeHtml } from '../pkg/core/src/html.js';
-import { foldSearchText, genderLabel, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
+import { circaText, foldSearchText, genderLabel, personRecordKey, siteNumber, slugify, yearSpan } from '../pkg/core/src/format.js';
 import { candidateReturnWithoutPoll, partyHadNoPoll } from '../pkg/core/src/unopposed.mjs';
 import { citationLinkOrder } from '../pkg/core/src/link-health.mjs';
 import { lifeDateNotes, lifeNoteHtml } from '../pkg/core/src/life-dates.mjs';
@@ -2824,8 +2824,8 @@ function readerSummaryRows(type, item) {
     return [
       ['Name', item['name'] || item['title']],
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
-      ['Born', formatDate(item['born'])],
-      ['Died', formatDate(item['died'])],
+      ['Born', circaText(formatDate(item['born']), item['bornApprox'])],
+      ['Died', circaText(formatDate(item['died']), item['diedApprox'])],
       // A reference work's short phrase (How Ireland Voted 2020), cited in the Occupation table below.
       ['Occupation', joinList(item['occupations']?.map((/** @type {BrowseItem} */ entry) => entry['occupation']))],
       // Only from a source, each cited below the record's tables (scripts/lib/person-gender.mjs).

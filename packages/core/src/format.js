@@ -240,6 +240,18 @@ export function dateText(value) {
 }
 
 /**
+ * A date as shown, with "c." before it where its source gives it as approximate only (a reference
+ * work's `approx`, data/elections/persons/reference-dates.json): "c. 1962". The pattern
+ * "c. {year}" is keyed in data/i18n/strings/patterns.txt.
+ * @param {string} text  the date as already formatted
+ * @param {unknown} [approx]
+ * @returns {string}
+ */
+export function circaText(text, approx) {
+  return approx && text ? `c. ${text}` : String(text || '');
+}
+
+/**
  * "a, b, c and 2 more", de-duplicated.
  * @param {readonly (string | null | undefined)[] | null | undefined} values
  * @param {number} [max]

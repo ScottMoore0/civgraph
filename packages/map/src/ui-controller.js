@@ -1,7 +1,7 @@
 import { compositeChildIds } from './map-relations.mjs';
 import { readStored, writeStored } from './storage-keys.mjs';
 import { formatDisplayDate } from '../../core/src/date-format.mjs';
-import { genderLabel } from '../../core/src/format.js';
+import { circaText, genderLabel } from '../../core/src/format.js';
 import { lifeDateNotes, lifeNoteHtml } from '../../core/src/life-dates.mjs';
 import { creditLine, derivedFromLines } from '../../core/src/credits.mjs';
 /**
@@ -9802,7 +9802,7 @@ class UIController {
             : null;
         const portraitHtml = portraitShown ? String(portrait(portraitShown, { className: 'catalogue-detail__portrait' })) : '';
         const lifeDates = isCandidate && (entry.born || entry.died)
-            ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(formatDisplayDate(entry.born))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(formatDisplayDate(entry.died))}` : ''}</div>`
+            ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(circaText(formatDisplayDate(entry.born), entry.bornApprox))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(circaText(formatDisplayDate(entry.died), entry.diedApprox))}` : ''}</div>`
             : '';
 
         // ---------------------------------------------------------------- headline figures
