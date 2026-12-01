@@ -689,7 +689,7 @@ test.describe('Civgraph Elections: place lookup and open data', () => {
     await page.press('#el-lookup-q', 'Enter');
     await expect(page).toHaveURL(/\/elections\/lookup\/\?q=BT9\+5$/);
     await expect(page.locator('#el-lookup-q')).toHaveValue('BT9 5');
-    expect(others()).toEqual([]);
+    expect(await others()).toEqual([]);
   });
 
   test('the data page names the licence or says the downloads are not out, and lists the API', async ({ page }) => {
