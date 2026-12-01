@@ -7,9 +7,9 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 32969,
+  "names": 32973,
   "tokens": 8293,
-  "attestations": 39367,
+  "attestations": 39371,
   "namesSharedBySeveralPersons": 4231,
   "namesWithNoKnownPerson": 4
  },
@@ -261636,12 +261636,12 @@
    "tokens": [
     "Dickie"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     141283
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ],
@@ -313390,14 +313390,15 @@
     "John",
     "Algie"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     102421
    ],
-   "firstYear": 1973,
+   "firstYear": 1964,
    "lastYear": 1977,
    "bodies": [
-    "local-government"
+    "local-government",
+    "newtownards-borough-council"
    ],
    "parties": [
     "UUP"
@@ -319959,6 +319960,25 @@
    "lastYear": 1939,
    "bodies": [
     "lisburn-borough-council"
+   ],
+   "parties": []
+  },
+  {
+   "id": "n-john-d-beckett",
+   "string": "John D. Beckett",
+   "normalised": "john d beckett",
+   "tokens": [
+    "John",
+    "Beckett"
+   ],
+   "candidacies": 1,
+   "persons": [
+    171170
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
    ],
    "parties": []
   },
@@ -357465,12 +357485,12 @@
     "Joseph",
     "Howard"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     141200
    ],
    "firstYear": 1923,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ],
@@ -533123,6 +533143,25 @@
    ]
   },
   {
+   "id": "n-raymond-carson",
+   "string": "Raymond Carson",
+   "normalised": "raymond carson",
+   "tokens": [
+    "Raymond",
+    "Carson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    171176
+   ],
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-raymond-collins",
    "string": "Raymond Collins",
    "normalised": "raymond collins",
@@ -573066,6 +573105,27 @@
    ]
   },
   {
+   "id": "n-samuel-gracey",
+   "string": "Samuel Gracey",
+   "normalised": "samuel gracey",
+   "tokens": [
+    "Samuel",
+    "Gracey"
+   ],
+   "candidacies": 1,
+   "persons": [
+    171179
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
+   ],
+   "parties": [
+    "NI Labour"
+   ]
+  },
+  {
    "id": "n-samuel-gray",
    "string": "Samuel Gray",
    "normalised": "samuel gray",
@@ -607013,6 +607073,25 @@
    ]
   },
   {
+   "id": "n-stewart-a-m-kinney",
+   "string": "Stewart A. M'Kinney",
+   "normalised": "stewart a m kinney",
+   "tokens": [
+    "Stewart",
+    "M'Kinney"
+   ],
+   "candidacies": 1,
+   "persons": [
+    171146
+   ],
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-stewart-currie",
    "string": "Stewart Currie",
    "normalised": "stewart currie",
@@ -628058,12 +628137,12 @@
     "Thomas",
     "M'Crea"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     139208
    ],
    "firstYear": 1946,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ],
@@ -669020,7 +669099,7 @@
    "tokens": [
     "Purdy"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     142692
    ],
@@ -698214,14 +698293,15 @@
     "William",
     "Orr"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     142879
    ],
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1964,
    "bodies": [
-    "newry-urban-district-council"
+    "newry-urban-district-council",
+    "newtownards-borough-council"
    ],
    "parties": []
   },
@@ -701079,7 +701159,7 @@
     "William",
     "Stewart"
    ],
-   "candidacies": 25,
+   "candidacies": 26,
    "persons": [
     104811,
     112831,
@@ -708679,9 +708759,9 @@
   {
    "id": "t-john",
    "token": "John",
-   "names": 1944,
-   "candidacies": 6380,
-   "persons": 2836,
+   "names": 1945,
+   "candidacies": 6382,
+   "persons": 2837,
    "kind": "word",
    "identifying": false
   },
@@ -708698,7 +708778,7 @@
    "id": "t-william",
    "token": "William",
    "names": 1346,
-   "candidacies": 3451,
+   "candidacies": 3453,
    "persons": 1603,
    "kind": "word",
    "identifying": false
@@ -708716,7 +708796,7 @@
    "id": "t-thomas",
    "token": "Thomas",
    "names": 949,
-   "candidacies": 2530,
+   "candidacies": 2531,
    "persons": 1248,
    "kind": "word",
    "identifying": false
@@ -708761,7 +708841,7 @@
    "id": "t-joseph",
    "token": "Joseph",
    "names": 519,
-   "candidacies": 1204,
+   "candidacies": 1205,
    "persons": 629,
    "kind": "word",
    "identifying": false
@@ -708814,9 +708894,9 @@
   {
    "id": "t-samuel",
    "token": "Samuel",
-   "names": 329,
-   "candidacies": 851,
-   "persons": 397,
+   "names": 330,
+   "candidacies": 852,
+   "persons": 398,
    "kind": "word",
    "identifying": false
   },
@@ -709091,20 +709171,20 @@
    "identifying": false
   },
   {
+   "id": "t-stewart",
+   "token": "Stewart",
+   "names": 126,
+   "candidacies": 393,
+   "persons": 163,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bernard",
    "token": "Bernard",
    "names": 137,
    "candidacies": 391,
    "persons": 159,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-stewart",
-   "token": "Stewart",
-   "names": 125,
-   "candidacies": 391,
-   "persons": 162,
    "kind": "word",
    "identifying": false
   },
@@ -710171,20 +710251,20 @@
    "identifying": false
   },
   {
+   "id": "t-carson",
+   "token": "Carson",
+   "names": 45,
+   "candidacies": 145,
+   "persons": 47,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-walter",
    "token": "Walter",
    "names": 61,
    "candidacies": 145,
    "persons": 68,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-carson",
-   "token": "Carson",
-   "names": 44,
-   "candidacies": 144,
-   "persons": 46,
    "kind": "word",
    "identifying": false
   },
@@ -711170,6 +711250,15 @@
    "identifying": false
   },
   {
+   "id": "t-raymond",
+   "token": "Raymond",
+   "names": 46,
+   "candidacies": 97,
+   "persons": 48,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-stevenson",
    "token": "Stevenson",
    "names": 50,
@@ -711193,15 +711282,6 @@
    "names": 45,
    "candidacies": 96,
    "persons": 50,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-raymond",
-   "token": "Raymond",
-   "names": 45,
-   "candidacies": 96,
-   "persons": 47,
    "kind": "word",
    "identifying": false
   },
@@ -711341,6 +711421,15 @@
    "identifying": false
   },
   {
+   "id": "t-howard",
+   "token": "Howard",
+   "names": 33,
+   "candidacies": 91,
+   "persons": 33,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-rt",
    "token": "Rt",
    "names": 31,
@@ -711364,15 +711453,6 @@
    "names": 29,
    "candidacies": 90,
    "persons": 34,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-howard",
-   "token": "Howard",
-   "names": 33,
-   "candidacies": 90,
-   "persons": 33,
    "kind": "word",
    "identifying": false
   },
@@ -711422,6 +711502,15 @@
    "identifying": false
   },
   {
+   "id": "t-orr",
+   "token": "Orr",
+   "names": 36,
+   "candidacies": 90,
+   "persons": 33,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-sheehan",
    "token": "Sheehan",
    "names": 34,
@@ -711445,15 +711534,6 @@
    "names": 46,
    "candidacies": 89,
    "persons": 44,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-orr",
-   "token": "Orr",
-   "names": 36,
-   "candidacies": 89,
-   "persons": 33,
    "kind": "word",
    "identifying": false
   },
@@ -714923,6 +715003,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-kinney",
+   "token": "M'Kinney",
+   "names": 14,
+   "candidacies": 41,
+   "persons": 14,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-matthews",
    "token": "Matthews",
    "names": 18,
@@ -715126,15 +715215,6 @@
    "names": 9,
    "candidacies": 40,
    "persons": 7,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-kinney",
-   "token": "M'Kinney",
-   "names": 13,
-   "candidacies": 40,
-   "persons": 13,
    "kind": "word",
    "identifying": false
   },
@@ -716867,6 +716947,15 @@
    "identifying": false
   },
   {
+   "id": "t-gracey",
+   "token": "Gracey",
+   "names": 16,
+   "candidacies": 31,
+   "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-hagan",
    "token": "Hagan",
    "names": 13,
@@ -717113,15 +717202,6 @@
    "id": "t-feely",
    "token": "Feely",
    "names": 10,
-   "candidacies": 30,
-   "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-gracey",
-   "token": "Gracey",
-   "names": 15,
    "candidacies": 30,
    "persons": 12,
    "kind": "word",
@@ -718145,6 +718225,15 @@
    "identifying": false
   },
   {
+   "id": "t-purdy",
+   "token": "Purdy",
+   "names": 15,
+   "candidacies": 27,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-rafferty",
    "token": "Rafferty",
    "names": 15,
@@ -718249,6 +718338,15 @@
    "names": 9,
    "candidacies": 26,
    "persons": 11,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-beckett",
+   "token": "Beckett",
+   "names": 10,
+   "candidacies": 26,
+   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -718460,15 +718558,6 @@
    "identifying": false
   },
   {
-   "id": "t-purdy",
-   "token": "Purdy",
-   "names": 15,
-   "candidacies": 26,
-   "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-ralph",
    "token": "Ralph",
    "names": 12,
@@ -718528,15 +718617,6 @@
    "names": 14,
    "candidacies": 26,
    "persons": 10,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-beckett",
-   "token": "Beckett",
-   "names": 9,
-   "candidacies": 25,
-   "persons": 9,
    "kind": "word",
    "identifying": false
   },
@@ -720359,6 +720439,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-crea",
+   "token": "M'Crea",
+   "names": 8,
+   "candidacies": 21,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-mahon",
    "token": "M'Mahon",
    "names": 12,
@@ -720715,15 +720804,6 @@
    "names": 10,
    "candidacies": 20,
    "persons": 10,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-crea",
-   "token": "M'Crea",
-   "names": 8,
-   "candidacies": 20,
-   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -722375,6 +722455,15 @@
    "identifying": false
   },
   {
+   "id": "t-dickie",
+   "token": "Dickie",
+   "names": 9,
+   "candidacies": 17,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-donaghey",
    "token": "Donaghey",
    "names": 10,
@@ -723064,15 +723153,6 @@
    "names": 6,
    "candidacies": 16,
    "persons": 6,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-dickie",
-   "token": "Dickie",
-   "names": 9,
-   "candidacies": 16,
-   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -730862,6 +730942,15 @@
    "identifying": false
   },
   {
+   "id": "t-algie",
+   "token": "Algie",
+   "names": 2,
+   "candidacies": 8,
+   "persons": 5,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-angus",
    "token": "Angus",
    "names": 3,
@@ -733025,15 +733114,6 @@
    "id": "t-aideen",
    "token": "Aideen",
    "names": 5,
-   "candidacies": 7,
-   "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-algie",
-   "token": "Algie",
-   "names": 2,
    "candidacies": 7,
    "persons": 5,
    "kind": "word",
@@ -922919,9 +922999,9 @@
   {
    "nameId": "n-j-n-dickie",
    "personId": 141283,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ]
@@ -954660,11 +954740,12 @@
   {
    "nameId": "n-john-algie",
    "personId": 102421,
-   "candidacies": 2,
-   "firstYear": 1973,
+   "candidacies": 3,
+   "firstYear": 1964,
    "lastYear": 1977,
    "bodies": [
-    "local-government"
+    "local-government",
+    "newtownards-borough-council"
    ]
   },
   {
@@ -959729,6 +959810,16 @@
    "lastYear": 1939,
    "bodies": [
     "lisburn-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-john-d-beckett",
+   "personId": 171170,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
    ]
   },
   {
@@ -985103,9 +985194,9 @@
   {
    "nameId": "n-joseph-howard",
    "personId": 141200,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1923,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ]
@@ -1084012,6 +1084103,16 @@
    ]
   },
   {
+   "nameId": "n-raymond-carson",
+   "personId": 171176,
+   "candidacies": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-raymond-collins",
    "personId": 121776,
    "candidacies": 1,
@@ -1105982,6 +1106083,16 @@
    ]
   },
   {
+   "nameId": "n-samuel-gracey",
+   "personId": 171179,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
+   ]
+  },
+  {
    "nameId": "n-samuel-gray",
    "personId": 138785,
    "candidacies": 6,
@@ -1124073,6 +1124184,16 @@
    ]
   },
   {
+   "nameId": "n-stewart-a-m-kinney",
+   "personId": 171146,
+   "candidacies": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-stewart-currie",
    "personId": 31001,
    "candidacies": 3,
@@ -1135869,9 +1135990,9 @@
   {
    "nameId": "n-thomas-h-m-crea",
    "personId": 139208,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1946,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ]
@@ -1159648,7 +1159769,7 @@
   {
    "nameId": "n-w-j-purdy",
    "personId": 142692,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1955,
    "lastYear": 1964,
    "bodies": [
@@ -1176735,11 +1176856,12 @@
   {
    "nameId": "n-william-orr",
    "personId": 142879,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1964,
    "bodies": [
-    "newry-urban-district-council"
+    "newry-urban-district-council",
+    "newtownards-borough-council"
    ]
   },
   {
@@ -1178487,7 +1178609,7 @@
   {
    "nameId": "n-william-stewart",
    "personId": 149718,
-   "candidacies": 7,
+   "candidacies": 8,
    "firstYear": 1924,
    "lastYear": 1972,
    "bodies": [
