@@ -31,9 +31,12 @@ test('GOV-01 one Taoiseach on every day from 26 June 1997; one Tánaiste but for
   assert.deepEqual(badDays('tanaiste'), ['2017-11-28', '2017-11-29']);
 });
 
-test('GOV-02 every tenure cites the member record; the Taoiseach and Ceann Comhairle the Official Report too', () => {
+const MEMBER = /^https:\/\/www\.oireachtas\.ie\/en\/members\/member\//;
+const DEBATE = /^https:\/\/www\.oireachtas\.ie\/en\/debates\/debate\/(dail|seanad)\//;
+
+test('GOV-02 every tenure cites the member record or, for an appointment the records lack, the Official Report first; the Taoiseach and Ceann Comhairle the Official Report too', () => {
   for (const t of tenures) {
-    assert.match(t.citations[0].url || '', /^https:\/\/www\.oireachtas\.ie\/en\/members\/member\//, t.id);
+    assert.match(t.citations[0].url || '', t.officeId === 'ie-attorney-general' ? DEBATE : MEMBER, t.id);
     if (['taoiseach', 'ceann-comhairle'].includes(t.officeId)) {
       assert.ok(t.citations.some((c) => /\/en\/debates\/debate\/dail\//.test(c.url || '')), t.id);
     }
@@ -77,4 +80,22 @@ test('GOV-05 every office is in offices.json; the Ceann Comhairle chairs Dáil �
   const cc = doc.offices.find((/** @type {{ id: string }} */ o) => o.id === 'ceann-comhairle');
   assert.equal(cc.institution, 'dail-eireann');
   assert.ok(doc.institutions.some((/** @type {{ id: string }} */ i) => i.id === 'dail-eireann'));
+});
+
+test('GOV-06 one Attorney General at a time from 26 June 1997, each nominated in the Official Report; holders never members registered once', () => {
+  const ag = tenures.filter((t) => t.officeId === 'ie-attorney-general').sort((a, b) => String(a.start || a.startBy).localeCompare(String(b.start || b.startBy)));
+  assert.ok(ag.length >= 8, `${ag.length}`);
+  for (const [i, t] of ag.entries()) {
+    assert.ok(t.citations.filter((c) => DEBATE.test(c.url || '')).length >= 2, t.id);
+    const next = ag[i + 1];
+    if (next && next.start) assert.equal(t.end, next.start, `${t.id} ends where ${next.id} begins`);
+  }
+  assert.equal(ag.at(-1)?.end, null, 'the last Attorney General is in office');
+  // Michael McDowell is the person already held (a member); the others are registered non-candidates
+  assert.ok(ag.some((t) => t.personId === '103522'));
+  /** @type {{ persons: { personId: string, displayName: string, basis: string[] }[] }} */
+  const nc = json('data/elections/persons/non-candidate-persons.json');
+  const registered = nc.persons.filter((p) => p.basis.includes('ie-attorney-general'));
+  assert.equal(new Set(registered.map((p) => p.displayName)).size, registered.length, 'each registered once');
+  for (const t of ag.filter((x) => x.personId !== '103522')) assert.ok(registered.some((p) => p.personId === t.personId), t.id);
 });

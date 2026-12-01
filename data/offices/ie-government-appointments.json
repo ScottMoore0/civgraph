@@ -1,0 +1,162 @@
+{
+ "schemaVersion": 1,
+ "description": "Appointments to the Government of Ireland that the Houses of the Oireachtas member records do not hold, read from the Dáil Official Report (data.oireachtas.ie debate XML, cited by sitting day and section): the Attorney General, the Government Chief Whip, and the Ministers of State before the member records begin. scripts/ingest/oireachtas/build_government_tenures.py writes them to data/offices/tenures/ireland-governments.json. A tenure names its holder by Oireachtas member code (memberCode) or, for a holder who was never a member, by name (person): such a holder is registered as a non-candidate (data/elections/persons/non-candidate-persons.json) once and found again by name and office. 'offices' are added to data/offices/offices.json when missing; 'statutes' are the provisions a tenure cites by key. Facts only: no text of the debates is held.",
+ "offices": [
+  {
+   "id": "ie-attorney-general",
+   "name": "Attorney General (Ireland)",
+   "institution": "ie-government",
+   "jurisdiction": "ireland",
+   "kind": "law-officer",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "nameHistory": [],
+   "note": "Appointed by the President on the nomination of the Taoiseach; retires from office upon the resignation of the Taoiseach (Bunreacht na hÉireann, Article 30).",
+   "citations": [
+    {
+     "kind": "official",
+     "title": "Bunreacht na hÉireann, Article 30",
+     "publisher": "Government of Ireland",
+     "url": "https://www.irishstatutebook.ie/eli/cons/en/html"
+    }
+   ]
+  }
+ ],
+ "statutes": {
+  "constitution-30": {
+   "kind": "official",
+   "title": "Bunreacht na hÉireann, Article 30.5.4",
+   "publisher": "Government of Ireland",
+   "url": "https://www.irishstatutebook.ie/eli/cons/en/html"
+  }
+ },
+ "tenures": [
+  {
+   "officeId": "ie-attorney-general",
+   "person": "David Byrne",
+   "start": "1997-06-26",
+   "end": "1999",
+   "endPrecision": "year",
+   "began": "appointed",
+   "ended": null,
+   "note": "The Official Report shows him in office on 2 July 1999 and his successor in office by 30 September 1999; the day the office changed hands is not in the sources read.",
+   "debates": [
+    {"date": "1997-06-26", "section": 11, "title": "Appointment of Taoiseach and Nomination of Members of the Government"},
+    {"date": "1997-07-09", "section": 17, "title": "Appointment of Members of Government and Ministers of State"},
+    {"date": "1999-07-02", "section": 9, "title": "Adjournment of Dáil: Motion"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "memberCode": "Michael-McDowell.D.1987-03-10",
+   "start": null,
+   "startBy": "1999-09-30",
+   "end": "2002-06-06",
+   "began": "appointed",
+   "ended": null,
+   "note": "Named in the Seanad on 7 July 1999 as the next Attorney General; in office by 30 September 1999 (Official Report). Succeeded on 6 June 2002, when he became Minister for Justice, Equality and Law Reform.",
+   "debates": [
+    {"chamber": "seanad", "date": "1999-07-07", "section": 3, "title": "Order of Business"},
+    {"date": "1999-09-30", "section": 9, "title": "Private Members' Business. - Ansbacher Accounts: Motion (Resumed)"},
+    {"date": "2002-06-06", "section": 6, "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion", "names": "Brady"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "person": "Rory Brady",
+   "start": "2002-06-06",
+   "end": "2007-06-14",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {"date": "2002-06-06", "section": 6, "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"},
+    {"date": "2002-06-18", "section": 12, "title": "Appointment of Members of Government and Ministers of State"},
+    {"date": "2007-06-14", "section": 13, "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion", "names": "Gallagher"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "person": "Paul Gallagher",
+   "start": "2007-06-14",
+   "end": "2011-03-09",
+   "began": "appointed",
+   "ended": null,
+   "note": "Appointed again on 7 May 2008, when a new Taoiseach was appointed.",
+   "statutes": [
+    "constitution-30"
+   ],
+   "debates": [
+    {"date": "2007-06-14", "section": 13, "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"},
+    {"date": "2007-06-26", "section": 16, "title": "Appointment of Members of Government and Ministers of State"},
+    {"date": "2008-05-07", "section": 12, "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"},
+    {"date": "2008-05-08", "section": 2, "title": "Appointment of Members of Government and Ministers of State"},
+    {"date": "2011-03-09", "section": 10, "title": "Appointment of Taoiseach and Nomination of Members of Government", "names": "Whelan"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "person": "Máire Whelan",
+   "start": "2011-03-09",
+   "end": "2017-06-14",
+   "began": "appointed",
+   "ended": null,
+   "note": "Appointed again on 6 May 2016, when the Taoiseach was appointed again.",
+   "statutes": [
+    "constitution-30"
+   ],
+   "debates": [
+    {"date": "2011-03-09", "section": 10, "title": "Appointment of Taoiseach and Nomination of Members of Government"},
+    {"date": "2011-03-15", "section": 4, "title": "Appointment of Ministers and Ministers of State"},
+    {"date": "2016-05-06", "section": 8, "title": "Appointment of Taoiseach and Nomination of Members of Government: Motion"},
+    {"date": "2016-05-17", "section": 16, "title": "Appointment of Ministers and Ministers of State"},
+    {"date": "2017-06-14", "section": 12, "title": "Appointment of Taoiseach and Nomination of Members of Government", "names": "Woulfe"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "person": "Séamus Woulfe",
+   "start": "2017-06-14",
+   "end": "2020-06-27",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {"date": "2017-06-14", "section": 12, "title": "Appointment of Taoiseach and Nomination of Members of Government"},
+    {"date": "2017-06-20", "section": 3, "title": "Appointment of Members of Government and Ministers of State"},
+    {"date": "2020-06-27", "section": 11, "title": "Appointment of Taoiseach and Nomination of Members of Government", "names": "Gallagher"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "person": "Paul Gallagher",
+   "start": "2020-06-27",
+   "end": "2022-12-17",
+   "began": "appointed",
+   "ended": null,
+   "debates": [
+    {"date": "2020-06-27", "section": 11, "title": "Appointment of Taoiseach and Nomination of Members of Government"},
+    {"date": "2020-07-07", "section": 3, "title": "Appointment of Ministers and Ministers of State"},
+    {"date": "2022-12-17", "section": 9, "title": "Appointment of Taoiseach and Nomination of Members of Government", "names": "Fanning"}
+   ]
+  },
+  {
+   "officeId": "ie-attorney-general",
+   "person": "Rossa Fanning",
+   "start": "2022-12-17",
+   "end": null,
+   "began": "appointed",
+   "ended": null,
+   "note": "Appointed again on 9 April 2024 and 23 January 2025, when a Taoiseach was appointed.",
+   "statutes": [
+    "constitution-30"
+   ],
+   "debates": [
+    {"date": "2022-12-17", "section": 9, "title": "Appointment of Taoiseach and Nomination of Members of Government"},
+    {"date": "2024-04-09", "section": 19, "title": "Appointment of Taoiseach and Nomination of Members of Government"},
+    {"date": "2024-04-16", "section": 2, "title": "Appointment of Ministers and Ministers of State"},
+    {"date": "2025-01-23", "section": 13, "title": "Appointment of Taoiseach and Nomination of Members of Government"}
+   ]
+  }
+ ]
+}

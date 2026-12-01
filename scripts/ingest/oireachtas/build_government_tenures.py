@@ -12,7 +12,12 @@ Reads the cache harvest_government_offices.py fills (.cache/oireachtas-governmen
   - data/offices/ie-government-official-report.json: the Taoiseach, Tánaiste and Ceann Comhairle
     tenures read from the Dáil Official Report and the divisions, which replace any member record of
     the same person and office they overlap (the member records hold no Ceann Comhairle before 2016
-    and no Tánaiste after 2016, and date the June 2017 Taoiseach two days late).
+    and no Tánaiste after 2016, and date the June 2017 Taoiseach two days late);
+  - data/offices/ie-government-appointments.json: the Attorney General, the Government Chief Whip
+    and the Ministers of State before the member records begin, read from the Official Report's
+    nominations and announcements of appointments. A holder who was never a member is named there
+    and registered once as a non-candidate (data/elections/persons/non-candidate-persons.json, the
+    900001 block), found again by name and office on every later run.
 and writes:
   data/offices/tenures/ireland-governments.json   one tenure per unbroken holding of a title
   data/offices/offices.json                       the offices and the institution dail-eireann
@@ -25,7 +30,8 @@ records hold them from the 32nd Dáil (2016) only.
 
 Who each holder is: the person the registry holds with the member's Oireachtas member code
 (person_registry.json or non-candidate-persons.json, officialPersonIds oireachtas:<code>). A member
-no person holds is listed and gets no tenure: no id is ever made here.
+no person holds is listed and gets no tenure: no id is made for a member here, only for a holder of
+ie-government-appointments.json who was never one.
 
 Further citations (a book) come from data/offices/tenure-extra-citations.json by tenure id. A
 tenure of another file with the same person and office that overlaps one written here fails the
@@ -49,6 +55,7 @@ OFFICES = REPO / 'data' / 'offices' / 'offices.json'
 TENURES_DIR = REPO / 'data' / 'offices' / 'tenures'
 OUT = TENURES_DIR / 'ireland-governments.json'
 SUPPLEMENT = REPO / 'data' / 'offices' / 'ie-government-official-report.json'
+APPOINTMENTS = REPO / 'data' / 'offices' / 'ie-government-appointments.json'
 EXTRA_CITATIONS = REPO / 'data' / 'offices' / 'tenure-extra-citations.json'
 REGISTRY = REPO / 'data' / 'elections' / 'persons' / 'person_registry.json'
 NON_CANDIDATES = REPO / 'data' / 'elections' / 'persons' / 'non-candidate-persons.json'
@@ -56,7 +63,8 @@ NON_CANDIDATES = REPO / 'data' / 'elections' / 'persons' / 'non-candidate-person
 FROM = '1997-06-26'  # the 28th Dáil met and Bertie Ahern's first government was appointed
 ACCESSED = '2026-11-30'
 MEMBER_URL = 'https://www.oireachtas.ie/en/members/member/{code}/'
-DEBATE_URL = 'https://www.oireachtas.ie/en/debates/debate/dail/{date}/{section}/'
+DEBATE_URL = 'https://www.oireachtas.ie/en/debates/debate/{chamber}/{date}/{section}/'
+CHAMBERS = {'dail': 'Dáil Éireann', 'seanad': 'Seanad Éireann'}
 OIREACHTAS = 'Houses of the Oireachtas'
 MOS_OFFICE = 'ie-minister-of-state'
 DAIL = {'id': 'dail-eireann', 'name': 'Dáil Éireann', 'kind': 'legislature', 'jurisdiction': 'ireland', 'bodySlug': 'dail-eireann'}
@@ -70,6 +78,11 @@ CEANN_COMHAIRLE = {
 }
 CONSTITUTION = {'kind': 'official', 'title': 'Bunreacht na hÉireann, Article 28.11.2', 'publisher': 'Government of Ireland',
                 'url': 'https://www.irishstatutebook.ie/eli/cons/en/html'}
+# A Minister of State in office at a dissolution holds office until the successor of the Taoiseach
+# then in office is appointed (section 1(2)); one deemed to have resigned with the Taoiseach carries
+# on until then (section 1(3)).
+MOS_ACT = {'kind': 'official', 'title': 'Ministers and Secretaries (Amendment) (No. 2) Act 1977, section 1(2)', 'publisher': 'Government of Ireland',
+           'url': 'https://www.irishstatutebook.ie/eli/1977/act/28/section/1/enacted/en/html'}
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 
@@ -162,8 +175,15 @@ def overlaps(a: dict, b: dict) -> bool:
 
 
 def debate_citation(ref: dict) -> dict:
-    return {'kind': 'official', 'title': f"Dáil Éireann debate, {long_date(ref['date'])}: {ref['title']}", 'publisher': OIREACHTAS,
-            'url': DEBATE_URL.format(**ref), 'accessed': ACCESSED}
+    chamber = ref.get('chamber') or 'dail'
+    return {'kind': 'official', 'title': f"{CHAMBERS[chamber]} debate, {long_date(ref['date'])}: {ref['title']}", 'publisher': OIREACHTAS,
+            'url': DEBATE_URL.format(chamber=chamber, date=ref['date'], section=ref['section']), 'accessed': ACCESSED}
+
+
+def debate_path(ref: dict) -> Path:
+    """The cached debate XML of a cited sitting day (the Dáil's as <date>.xml, the Seanad's as seanad-<date>.xml)."""
+    chamber = ref.get('chamber') or 'dail'
+    return CACHE / 'debates' / (f"{ref['date']}.xml" if chamber == 'dail' else f"{chamber}-{ref['date']}.xml")
 
 
 def division(ref: dict) -> tuple[dict, str]:
@@ -182,15 +202,24 @@ def division(ref: dict) -> tuple[dict, str]:
              'publisher': OIREACHTAS, 'url': d['uri'], 'accessed': ACCESSED}, phrase)
 
 
+def holder_name(entry: dict, members: dict[str, dict]) -> tuple[str, str]:
+    """The holder's full name and surname: the member record's, or the name an appointment gives."""
+    if entry.get('memberCode'):
+        member = members[entry['memberCode']]
+        return member['fullName'], member['lastName']
+    return entry['person'], entry['person'].split()[-1]
+
+
 def verify_debates(entry: dict, members: dict[str, dict]) -> None:
-    """Each cited sitting day is in the cache and names the member: a check that the day is right."""
-    surname = fold(members[entry['memberCode']]['lastName'])
+    """Each cited sitting day is in the cache and names the holder, or the successor a day cited for
+    the end of a tenure names instead (the reference's `names`): a check that the day is right."""
+    full, last = holder_name(entry, members)
     for ref in entry['debates']:
-        path = CACHE / 'debates' / f"{ref['date']}.xml"
+        path = debate_path(ref)
         if not path.exists():
             sys.exit(f'FAIL: {path.name} not in the cache: run harvest_government_offices.py')
-        if surname not in fold(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8'))):
-            sys.exit(f"FAIL: the debate of {ref['date']} does not name {members[entry['memberCode']]['fullName']}")
+        if fold(ref.get('names') or last) not in fold(re.sub(r'<[^>]+>', ' ', path.read_text(encoding='utf-8'))):
+            sys.exit(f"FAIL: the debate of {ref['date']} does not name {ref.get('names') or full}")
 
 
 def person_index() -> tuple[dict[str, str], set[str]]:
@@ -207,10 +236,21 @@ def person_index() -> tuple[dict[str, str], set[str]]:
     return by_code, {str(e['personId']) for e in registry}
 
 
-def build() -> tuple[list[dict], dict[str, str], list[str]]:
-    """The tenures, the new offices' titles by id, and the unmatched holders."""
+def registered_index(nc_doc: dict) -> dict[tuple[str, str], str]:
+    """The registered non-candidates by (folded name, office they are registered for)."""
+    return {(fold(p['displayName']), basis): p['personId'] for p in nc_doc['persons'] for basis in p['basis']}
+
+
+def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
+    """The tenures, the new offices' titles by id, the unmatched holders, and the newly registered people."""
     rows, members, gaps = read_records()
     supplement = json.loads(SUPPLEMENT.read_text(encoding='utf-8'))
+    appointed = json.loads(APPOINTMENTS.read_text(encoding='utf-8'))
+    statutes = appointed.get('statutes') or {}
+    nc_doc = json.loads(NON_CANDIDATES.read_text(encoding='utf-8'))
+    registered = registered_index(nc_doc)
+    next_id = max(int(p['personId']) for p in nc_doc['persons']) + 1
+    new_people: list[dict] = []
     keep_ids = supplement.get('keepIds') or {}
     by_code, _ = person_index()
     extra = json.loads(EXTRA_CITATIONS.read_text(encoding='utf-8'))['tenures'] if EXTRA_CITATIONS.exists() else {}
@@ -247,15 +287,30 @@ def build() -> tuple[list[dict], dict[str, str], list[str]]:
             titles.setdefault(office, s['title'])
         official.append({'code': s['memberCode'], 'title': s.get('title'), 'office': office, 'start': s['start'], 'end': s['end'],
                          'note': s.get('note'), 'began': s['began'], 'ended': s['ended'], 'source': s})
+    for a in appointed['tenures']:
+        if a.get('memberCode') and a['memberCode'] not in members:
+            sys.exit(f"FAIL: {APPOINTMENTS.name}: no member record for {a['memberCode']}")
+        if bool(a.get('memberCode')) == bool(a.get('person')):
+            sys.exit(f"FAIL: {APPOINTMENTS.name}: {a['officeId']} from {a.get('start') or a.get('startBy')} names neither or both of memberCode and person")
+        verify_debates(a, members)
+        title = a.get('title')
+        note = ' '.join(x for x in [title if a['officeId'] == MOS_OFFICE else None, a.get('note')] if x) or None
+        official.append({'code': a.get('memberCode'), 'person': a.get('person'), 'title': title, 'office': a['officeId'],
+                         'start': a.get('start'), 'startBy': a.get('startBy'), 'end': a.get('end'), 'note': note,
+                         'began': a.get('began', 'appointed'), 'ended': a.get('ended'), 'source': a, 'appointment': True})
     replaced = []
     for o in official:
         for h in holdings:
-            if h['code'] == o['code'] and h['office'] == o['office'] and overlaps(h, o):
+            # a Minister of State's record is replaced only by the same title (one person may hold
+            # two such posts at once); any other office's by any overlapping holding
+            if o['code'] and h['code'] == o['code'] and h['office'] == o['office'] and overlaps(h, o) \
+                    and (o['office'] != MOS_OFFICE or h['title'] == o['title']):
                 replaced.append(h)
     holdings = [h for h in holdings if not any(h is r for r in replaced)] + official
     # A member of the Government stays in office through a dissolution until the next Government is
-    # appointed (Article 28.11.2); a member record that ends on the day of a dissolution is carried
-    # to that appointment, the day the Official Report records it.
+    # appointed (Article 28.11.2), and so does a Minister of State (the Ministers and Secretaries
+    # (Amendment) (No. 2) Act 1977, section 1(2)); a member record that ends on the day of a
+    # dissolution is carried to that appointment, the day the Official Report records it.
     for h in holdings:
         if h.get('source') or h['office'] == MOS_OFFICE or h['end'] not in dissolutions:
             continue
@@ -267,16 +322,33 @@ def build() -> tuple[list[dict], dict[str, str], list[str]]:
         h['end'] = nxt[0]
 
     tenures, unmatched = [], {}
-    for h in sorted(holdings, key=lambda h: (h['office'], h['start'], h['code'], h['title'] or '')):
-        member = members[h['code']]
-        person = by_code.get(h['code'])
-        if not person:
-            unmatched.setdefault(h['code'], f"{member['fullName']} ({h['code']}): {h['title'] or h['office']} from {h['start']}")
-            continue
-        citations = [member_citation(h['code'], member['fullName'])]
-        note = h['note']
+    order = lambda h: (h['office'], h['start'] or h.get('startBy') or '', h['code'] or '', h.get('person') or '', h['title'] or '')  # noqa: E731
+    for h in sorted(holdings, key=order):
         source = h.get('source')
-        if source:
+        if h['code']:
+            member = members[h['code']]
+            person = by_code.get(h['code'])
+            if not person:
+                unmatched.setdefault(h['code'], f"{member['fullName']} ({h['code']}): {h['title'] or h['office']} from {h['start']}")
+                continue
+            matched = 'Oireachtas member code, held with the person record'
+            citations = [member_citation(h['code'], member['fullName'])]
+        else:
+            member = {}
+            person = registered.get((fold(h['person']), h['office']))
+            if not person:
+                person = str(next_id)
+                next_id += 1
+                registered[(fold(h['person']), h['office'])] = person
+                new_people.append({'personId': person, 'key': fold(h['person']), 'displayName': h['person'], 'aliases': [h['person']],
+                                   'officialPersonIds': [], 'basis': [h['office']], 'citations': [debate_citation(source['debates'][0])]})
+            matched = 'registered non-candidate: named in the Dáil Official Report, never a member of the Oireachtas'
+            citations = []
+        note = h['note']
+        if h.get('appointment'):
+            # the Official Report gives the appointment; the member record, where there is one, who the holder is
+            citations = [debate_citation(ref) for ref in source['debates']] + citations + [statutes[k] for k in source.get('statutes', [])]
+        elif source:
             citations += [debate_citation(ref) for ref in source['debates']]
             phrases = []
             for ref in source.get('divisions', []):
@@ -290,26 +362,34 @@ def build() -> tuple[list[dict], dict[str, str], list[str]]:
             citations += [debate_citation(ref) for ref in fix['debates']]
             note = f"{note} {fix['note']}" if note else fix['note']
         if h.get('carried'):
-            citations += [CONSTITUTION, debate_citation(h['carried']['ref'])]
-            carried = (f"The member record ends with the dissolution of the Dáil on {long_date(h['carried']['from'])}; in office until the next "
-                       f"Government was appointed on {long_date(h['end'])} (Bunreacht na hÉireann, Article 28.11.2).")
+            mos = h['office'] == MOS_OFFICE
+            citations += [MOS_ACT if mos else CONSTITUTION, debate_citation(h['carried']['ref'])]
+            rule = 'the Ministers and Secretaries (Amendment) (No. 2) Act 1977, section 1(2)' if mos else 'Bunreacht na hÉireann, Article 28.11.2'
+            whom = "the Taoiseach's successor" if mos else 'the next Government'
+            carried = (f"The member record ends with the dissolution of the Dáil on {long_date(h['carried']['from'])}; in office until "
+                       f"{whom} was appointed on {long_date(h['end'])} ({rule}).")
             note = f'{note} {carried}' if note else carried
         died = (member.get('dateOfDeath') or '')[:10]
-        tid = f"{h['office']}:{int(person)}:{h['start']}"
+        start_key = h['start'] or f"by-{h['startBy']}"
+        tid = f"{h['office']}:{int(person)}:{start_key}"
         n = 2
         while any(t['id'] == tid for t in tenures):
-            tid = f"{h['office']}:{int(person)}:{h['start']}:{n}"
+            tid = f"{h['office']}:{int(person)}:{start_key}:{n}"
             n += 1
         tid = keep_ids.get(tid, tid)
+        given = source if h.get('appointment') else {}
         tenure = {
             'id': tid, 'personId': str(int(person)), 'officeId': h['office'],
-            'start': h['start'], 'startPrecision': 'day', 'end': h['end'], 'endPrecision': 'day' if h['end'] else None,
+            'start': h['start'], 'startPrecision': given.get('startPrecision') or ('day' if h['start'] else None),
+            'end': h['end'], 'endPrecision': given.get('endPrecision') or ('day' if h['end'] else None),
             'began': h.get('began') or 'appointed',
             'ended': h.get('ended') if source else ('died' if died and died == h['end'] else None),
         }
+        if h.get('startBy'):
+            tenure['startBy'] = h['startBy']
         if note:
             tenure['note'] = note
-        tenure['matchedBy'] = 'Oireachtas member code, held with the person record'
+        tenure['matchedBy'] = matched
         tenure['citations'] = citations + extra.get(tid, [])
         tenures.append(tenure)
 
@@ -317,12 +397,12 @@ def build() -> tuple[list[dict], dict[str, str], list[str]]:
     stray = sorted(k for k in extra if k.split(':')[0] in {t['officeId'] for t in tenures} and k not in mine)
     if stray:
         sys.exit(f'FAIL: {EXTRA_CITATIONS.name} cites tenure(s) not written: {", ".join(stray)}')
-    return tenures, titles, sorted(unmatched.values())
+    return tenures, titles, sorted(unmatched.values()), new_people
 
 
 def main(argv: list[str]) -> int:
     check_only = '--check' in argv
-    tenures, titles, unmatched = build()
+    tenures, titles, unmatched, new_people = build()
     clashes = []
     for path in sorted(TENURES_DIR.glob('*.json')):
         if path == OUT:
@@ -335,7 +415,9 @@ def main(argv: list[str]) -> int:
     for t in tenures:
         by_office[t['officeId']] = by_office.get(t['officeId'], 0) + 1
     print(f'{len(tenures)} tenures of {len({t["personId"] for t in tenures})} people in {len(by_office)} offices; '
-          f'{len(unmatched)} holder(s) no person holds')
+          f'{len(unmatched)} holder(s) no person holds; {len(new_people)} newly registered')
+    for p in new_people:
+        print(f"  registered: {p['personId']} {p['displayName']} ({p['basis'][0]})")
     for line in unmatched:
         print(f'  unmatched: {line}')
     if clashes:
@@ -352,8 +434,12 @@ def main(argv: list[str]) -> int:
     added = []
     if CEANN_COMHAIRLE['id'] not in have:
         added.append(CEANN_COMHAIRLE)
+    for office in json.loads(APPOINTMENTS.read_text(encoding='utf-8')).get('offices', []):
+        if office['id'] not in have:
+            added.append(office)
+            have.add(office['id'])
     for office_id in sorted(by_office):
-        if office_id in have or office_id in NAMED_OFFICES.values() or office_id == MOS_OFFICE:
+        if office_id in have or office_id in NAMED_OFFICES.values() or office_id == MOS_OFFICE or office_id not in titles:
             continue
         added.append({'id': office_id, 'name': office_name(office_id, titles[office_id]), 'institution': 'ie-government',
                       'jurisdiction': 'ireland', 'kind': 'minister', 'start': None, 'startPrecision': None, 'end': None,
@@ -371,7 +457,11 @@ def main(argv: list[str]) -> int:
                         'Schema: data/schemas/tenures.schema.json.'),
         'tenures': tenures,
     }, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
-    print(f'wrote {OUT.relative_to(REPO)}; {len(added)} office(s) added')
+    if new_people:
+        nc_doc = json.loads(NON_CANDIDATES.read_text(encoding='utf-8'))
+        nc_doc['persons'].extend(new_people)
+        NON_CANDIDATES.write_text(json.dumps(nc_doc, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    print(f'wrote {OUT.relative_to(REPO)}; {len(added)} office(s) added; {len(new_people)} person(s) registered')
     return 0
 
 

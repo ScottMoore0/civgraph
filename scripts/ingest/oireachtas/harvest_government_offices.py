@@ -8,6 +8,8 @@
                              Minister of State)
   debates/<date>.xml         the Dail Official Report of each sitting day that
                              data/offices/ie-government-official-report.json cites (tenures and corrections)
+                             or data/offices/ie-government-appointments.json cites; a Seanad day it
+                             cites as debates/seanad-<date>.xml
   divisions/<date>.json      the Dail divisions of each day a tenure there cites a division of
 
 A file already in the cache is not fetched again (--refresh fetches everything). Requests are at
@@ -26,8 +28,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 CACHE = REPO / '.cache' / 'oireachtas-governments'
 SUPPLEMENT = REPO / 'data' / 'offices' / 'ie-government-official-report.json'
+APPOINTMENTS = REPO / 'data' / 'offices' / 'ie-government-appointments.json'
 API = 'https://api.oireachtas.ie/v1'
-DEBATE_XML = 'https://data.oireachtas.ie/akn/ie/debateRecord/dail/{date}/debate/mul@/main.xml'
+DEBATE_XML = 'https://data.oireachtas.ie/akn/ie/debateRecord/{chamber}/{date}/debate/mul@/main.xml'
 FIRST_DAIL, FIRST_SEANAD = 28, 21
 DELAY = 2.0
 _last = [0.0]
@@ -64,10 +67,13 @@ def main(argv: list[str]) -> int:
     for n in sorted(int(h['house']['houseNo']) for h in seanads['results'] if FIRST_SEANAD <= int(h['house']['houseNo']) < 100):
         cached(CACHE / f'seanad-{n}.json', f'{API}/members?chamber=seanad&house_no={n}&limit=500', refresh)
     supplement = json.loads(SUPPLEMENT.read_text(encoding='utf-8'))
-    debate_days = sorted({ref['date'] for t in supplement['tenures'] + supplement.get('corrections', []) for ref in t['debates']})
+    appointed = json.loads(APPOINTMENTS.read_text(encoding='utf-8'))
+    debate_days = sorted({(ref.get('chamber') or 'dail', ref['date'])
+                          for t in supplement['tenures'] + supplement.get('corrections', []) + appointed['tenures'] for ref in t['debates']})
     division_days = sorted({ref['date'] for t in supplement['tenures'] for ref in t.get('divisions', [])})
-    for day in debate_days:
-        cached(CACHE / 'debates' / f'{day}.xml', DEBATE_XML.format(date=day), refresh)
+    for chamber, day in debate_days:
+        name = f'{day}.xml' if chamber == 'dail' else f'{chamber}-{day}.xml'
+        cached(CACHE / 'debates' / name, DEBATE_XML.format(chamber=chamber, date=day), refresh)
     for day in division_days:
         cached(CACHE / 'divisions' / f'{day}.json',
                f'{API}/divisions?chamber_type=house&chamber=dail&date_start={day}&date_end={day}&limit=200', refresh)
