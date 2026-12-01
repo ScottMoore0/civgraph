@@ -29,7 +29,7 @@ approval:
 The folding of names is the twin of packages/core/src/place-lookup.mjs foldPlaceName (held equal by
 tests/unit/place-lookup.test.mjs over tests/fixtures/place-lookup/fold-cases.json).
 
-  python scripts/build/elections-app/place_lookup.py --repo C:/path/to/full/checkout --postcodes DIR
+  python scripts/build/elections-app/place_lookup.py --repo <a full checkout> --postcodes DIR
       [--manifest tmp/records/elections-test2.json] [--out-dir DIR] [--kinds townland,ed,postcode]
       [--counties Carlow,Laois] (a part, for a quick run)
 """
