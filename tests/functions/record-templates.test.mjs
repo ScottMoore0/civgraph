@@ -487,6 +487,24 @@ test('office: infobox, holders oldest first linked to persons and cited, other n
   assert.deepEqual(holdersByDate([{ name: 'b' }, { name: 'a', start: '1990' }]).map((h) => h.name), ['a', 'b']);
 });
 
+test('office: the department renames that join a minister’s title to the titles before and after it, each order cited', () => {
+  const record = {
+    slug: 'ie-minister-for-health-and-children', title: 'Minister for Health and Children (Ireland)', institution: 'Government of Ireland',
+    holders: [{ name: 'Brian Cowen', start: '1997-07-12', end: '2000-01-27', citations: [{ title: 'Houses of the Oireachtas, member record: Brian Cowen' }] }],
+    renames: [
+      { relation: 'from', name: 'Minister for Health', officeSlug: 'ie-minister-for-health', date: '1997-07-12',
+        citations: [{ title: 'Health (Alteration of Name of Department and Title of Minister) Order, 1997 (S.I. No. 308 of 1997)', url: 'https://www.irishstatutebook.ie/eli/1997/si/308/made/en/html' }] },
+      { relation: 'to', name: 'Minister for Health', date: '2011-06-04', citations: [{ title: 'Health and Children (Alteration of Name of Department and Title of Minister) Order 2011 (S.I. No. 219 of 2011)' }] },
+    ],
+  };
+  const body = render(officeBody(record, { canonical: CANONICAL }));
+  assert.deepEqual(sectionIds(body), ['holders', 'renames']);
+  const table = body.slice(body.indexOf('id="renames"'));
+  assert.ok(table.includes('<a href="/browse/offices/ie-minister-for-health">Minister for Health</a>'), 'a title with a page links to it');
+  assert.ok(table.indexOf('earlier title') < table.indexOf('later title'));
+  assert.equal((body.match(/<li id="ref-/g) || []).length, 3, 'the holder’s source and each order, numbered once');
+});
+
 test('map: preview, credit linked to its publisher page, licence, downloads, constituencies drawn on it', () => {
   const record = {
     id: 'pc-2008', slug: 'pc-2008', title: 'Parliamentary Constituencies 2008', category: 'Parliamentary Constituencies', date: 2008, years: [2008],

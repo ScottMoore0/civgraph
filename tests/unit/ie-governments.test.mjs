@@ -113,3 +113,23 @@ test('GOV-07 Ministers of State in office at the 2024 dissolution hold office un
   assert.equal(cc?.end, '2024-11-08');
   assert.ok(cc?.citations.some((c) => /Houses of the Oireachtas Commission Act 2003/.test(c.title)));
 });
+
+test('GOV-08 department renames join the ministers’ titles: each cites its order; Environment and Local Government runs to Housing, Local Government and Heritage', async () => {
+  const { renamesOfOffice } = await import('../../packages/registries/src/offices.mjs');
+  /** @type {{ offices: { id: string }[], renames: { from?: string, to?: string, fromName: string, toName: string, date: string, citations: { url?: string | null }[] }[] }} */
+  const doc = json('data/offices/offices.json');
+  const ids = new Set(doc.offices.map((o) => o.id));
+  assert.ok(doc.renames.length >= 80, `${doc.renames.length}`);
+  for (const r of doc.renames) {
+    assert.match(r.citations[0]?.url || '', /^https:\/\/www\.irishstatutebook\.ie\/eli\/\d{4}\/si\/\d+\/made\/en\/html$/, r.fromName);
+    for (const id of [r.from, r.to]) if (id) assert.ok(ids.has(id), id);
+  }
+  // walk the lineage forward from Environment and Local Government (1997)
+  const chain = ['ie-minister-for-environment-and-local-government'];
+  for (let next; (next = renamesOfOffice(doc, /** @type {string} */ (chain.at(-1))).find((l) => l.relation === 'to' && l.date > '1997'));) chain.push(/** @type {string} */ (next.office));
+  assert.deepEqual(chain, ['ie-minister-for-environment-and-local-government', 'ie-minister-for-the-environment-heritage-and-local-government',
+    'ie-minister-for-the-environment-community-and-local-government', 'ie-minister-for-housing-planning-community-and-local-government',
+    'ie-minister-for-housing-planning-and-local-government', 'ie-minister-for-housing-local-government-and-heritage']);
+  const health = renamesOfOffice(doc, 'ie-minister-for-health');
+  assert.deepEqual(health.map((l) => [l.relation, l.office, l.date]), [['to', 'ie-minister-for-health-and-children', '1997-07-12'], ['from', 'ie-minister-for-health-and-children', '2011-06-04']]);
+});

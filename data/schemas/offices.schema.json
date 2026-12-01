@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://civgraph.net/schemas/offices.schema.json",
   "title": "Offices (data/offices/offices.json)",
-  "description": "Offices people hold, and the institutions they belong to. Ids are permanent; a renamed office keeps its id and gains a nameHistory entry. See docs/facts-model.md.",
+  "description": "Offices people hold, and the institutions they belong to. Ids are permanent; a renamed office keeps its id and gains a nameHistory entry, except the Irish ministers, one office per title, whose titles renames joins. See docs/facts-model.md.",
   "type": "object",
   "required": ["schemaVersion", "description", "institutions", "offices"],
   "properties": {
@@ -62,6 +62,24 @@
           },
           "note": { "type": "string" },
           "citations": { "type": "array", "items": { "$ref": "citation.schema.json" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "renames": {
+      "description": "Department renames: each Alteration of Name of Department and Title of Minister Order, with the minister's title before and after, the offices those titles are (where offices.json holds them), the day the order came into operation (dateBasis 'made': it names none, the day it was made), and the order cited. Each title stays its own office; a rename joins two into a lineage.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fromName", "toName", "date", "citations"],
+        "properties": {
+          "fromName": { "type": "string", "minLength": 2 },
+          "from": { "$ref": "#/$defs/slug" },
+          "toName": { "type": "string", "minLength": 2 },
+          "to": { "$ref": "#/$defs/slug" },
+          "date": { "$ref": "#/$defs/date" },
+          "dateBasis": { "enum": ["made"] },
+          "citations": { "type": "array", "minItems": 1, "items": { "$ref": "citation.schema.json" } }
         },
         "additionalProperties": false
       }

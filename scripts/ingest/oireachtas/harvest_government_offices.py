@@ -11,6 +11,9 @@
                              or data/offices/ie-government-appointments.json cites; a Seanad day it
                              cites as debates/seanad-<date>.xml
   divisions/<date>.json      the Dail divisions of each day a tenure there cites a division of
+  statutes/si-lists/<year>.html   the statutory instruments of each year from 1924 (irishstatutebook.ie)
+  statutes/orders/<year>-<number>.html   each Alteration of Name of Department and Title of Minister
+                             Order those lists hold (build_department_renames.py reads them)
 
 A file already in the cache is not fetched again (--refresh fetches everything). Requests are at
 least two seconds apart and send only the library's default User-Agent.
@@ -19,7 +22,9 @@ least two seconds apart and send only the library's default User-Agent.
 """
 from __future__ import annotations
 
+import html
 import json
+import re
 import sys
 import time
 import urllib.request
@@ -31,6 +36,9 @@ SUPPLEMENT = REPO / 'data' / 'offices' / 'ie-government-official-report.json'
 APPOINTMENTS = REPO / 'data' / 'offices' / 'ie-government-appointments.json'
 API = 'https://api.oireachtas.ie/v1'
 DEBATE_XML = 'https://data.oireachtas.ie/akn/ie/debateRecord/{chamber}/{date}/debate/mul@/main.xml'
+SI_LIST = 'https://www.irishstatutebook.ie/eli/{year}/si/'
+SI_ORDER = 'https://www.irishstatutebook.ie/eli/{year}/si/{number}/made/en/print'
+FIRST_SI_YEAR = 1924
 FIRST_DAIL, FIRST_SEANAD = 28, 21
 DELAY = 2.0
 _last = [0.0]
@@ -77,7 +85,16 @@ def main(argv: list[str]) -> int:
     for day in division_days:
         cached(CACHE / 'divisions' / f'{day}.json',
                f'{API}/divisions?chamber_type=house&chamber=dail&date_start={day}&date_end={day}&limit=200', refresh)
-    print(f'{len(numbers)} Dail terms, {len(debate_days)} debate days, {len(division_days)} division days in {CACHE}')
+    orders = 0
+    for year in range(FIRST_SI_YEAR, time.localtime().tm_year + 1):
+        listing = cached(CACHE / 'statutes' / 'si-lists' / f'{year}.html', SI_LIST.format(year=year), refresh).decode('utf-8', 'replace')
+        for m in re.finditer(r'<a href="/(\d{4})/en/si/(\d+)\.html">(.*?)</a>', listing, re.S):
+            if 'Alteration of Name of Department' in html.unescape(re.sub(r'<[^>]+>', '', m.group(3))):
+                cached(CACHE / 'statutes' / 'orders' / f'{m.group(1)}-{int(m.group(2))}.html',
+                       SI_ORDER.format(year=m.group(1), number=int(m.group(2))), refresh)
+                orders += 1
+    print(f'{len(numbers)} Dail terms, {len(debate_days)} debate days, {len(division_days)} division days, '
+          f'{orders} rename orders in {CACHE}')
     return 0
 
 

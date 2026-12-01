@@ -15,6 +15,7 @@ import { backlinkGroups } from './links.js';
 /**
  * The office_cards.detail fields this page reads (every one may be absent).
  * @typedef {{ title?: string, url?: string, page?: string }} OfficeCitation
+ * @typedef {{ relation?: 'from' | 'to', name?: string, officeSlug?: string, date?: string, citations?: OfficeCitation[] }} OfficeRename
  * @typedef {{ personSlug?: string, name?: string, start?: string, end?: string, held?: string, note?: string,
  *   began?: string, ended?: string, contestKey?: string, citations?: OfficeCitation[] }} OfficeHolder
  * @typedef {object} OfficeRecord
@@ -32,6 +33,7 @@ import { backlinkGroups } from './links.js';
  * @property {number} [lastYear]
  * @property {OfficeHolder[]} [holders]
  * @property {{ name?: string, note?: string }[]} [nameHistory]
+ * @property {OfficeRename[]} [renames]   the department renames that join this title to the one before and after it
  * @property {OfficeCitation[]} [sources]
  * @typedef {import('./links.js').RecordLinks} RecordLinks
  */
@@ -65,6 +67,8 @@ export function officeBody(record, { canonical, links } = {}) {
   const refs = createRefs();
   const holders = holdersByDate(record.holders);
   const holderRefs = holders.map((h) => (h.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
+  const renames = record.renames || [];
+  const renameRefs = renames.map((r) => (r.citations || []).map((c) => refs.cite({ label: c.title, url: c.url })));
   for (const s of record.sources || []) refs.cite({ label: s.title, url: s.url });
   const person = (/** @type {OfficeHolder} */ h) => (h.personSlug ? link(recordPagePath('persons', h.personSlug), h.name || h.personSlug) : h.name || '');
 
@@ -104,6 +108,19 @@ export function officeBody(record, { canonical, links } = {}) {
     rows: (record.nameHistory || []).map((n) => [n.name || '', n.note || '']),
   });
 
+  // A rename joins this title to the one before ('from') or after ('to') it; the other title links to its page where it has one.
+  const renameTable = dataTable({
+    label: 'Renames',
+    cards: true,
+    columns: [{ label: 'Title', rowHeader: true }, { label: 'Relation' }, { label: 'Date' }, { label: 'Source' }],
+    rows: renames.map((r, i) => [
+      r.officeSlug ? link(recordPagePath('offices', r.officeSlug), r.name || r.officeSlug) : r.name || '',
+      r.relation === 'from' ? 'earlier title' : r.relation === 'to' ? 'later title' : '',
+      r.date ? dateText(r.date) : '',
+      refMarks(renameRefs[i]),
+    ]),
+  });
+
   const facts = statements({
     groups: [{
       property: 'officeholder',
@@ -125,6 +142,7 @@ export function officeBody(record, { canonical, links } = {}) {
     main: [
       recordSection({ id: 'holders', title: 'Holders', count: holders.length || null, body: holderTable }),
       recordSection({ id: 'names', title: 'Other names', count: record.nameHistory?.length || null, body: names }),
+      recordSection({ id: 'renames', title: 'Renames', count: renames.length || null, body: renameTable }),
     ],
     after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
   })}`;

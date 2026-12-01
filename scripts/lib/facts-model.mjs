@@ -278,6 +278,10 @@ export function checkFactsModel(model, refs = {}) {
     if (office.partyId && !knownParty(office.partyId)) err(`office ${office.id}: unknown party ${office.partyId}`);
     dates(office, `office ${office.id}`, [['start', 'startPrecision'], ['end', 'endPrecision']]);
   }
+  for (const r of model.officesDoc.renames || []) {
+    for (const id of [r.from, r.to]) if (id && !officeIds.has(id)) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): unknown office ${id}`);
+    if (!(r.citations || []).length) err(`rename ${r.fromName} -> ${r.toName} (${r.date}): no citation`);
+  }
   for (const t of model.tenures) {
     const what = `tenure ${t.id}`;
     if (!officeIds.has(t.officeId)) err(`${what}: unknown office ${t.officeId}`);
