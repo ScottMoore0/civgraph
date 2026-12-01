@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's.",
+ "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1962\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data.",
  "sources": {
   "boylan-1998": {
    "title": "Henry Boylan, A Dictionary of Irish Biography",
@@ -3542,12 +3542,54 @@
    "page": "215-216",
    "entry": "James Larkin"
   },
+  "100499": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1968-11",
+   "page": "349",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Paul Donnelly (Sinn Féin)\" (9 February 2020; age 51)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-paul-donnelly-sinn-fein-1.4167493"
+     },
+     {
+      "title": "The Irish Times, \"Dublin West: Paul Donnelly (SF)\" (30 November 2024; age 56)",
+      "url": "https://www.irishtimes.com/politics/2024/11/30/dublin-west-paul-donnelly-sf/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1969 (no reference); The Irish Times (51 on 9 Feb 2020, 56 on 30 Nov 2024) puts his birth between 10 Feb and 30 Nov 1968, as the book's 1968 does (w36-hiv-research, 1 Dec 2026)"
+   }
+  },
   "100504": {
    "source": "boylan-1998",
    "born": "1867-05-15",
    "died": "1945-10-15",
    "page": "258-259",
    "entry": "Eoin MacNeill"
+  },
+  "100505": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1967-11",
+   "page": "348",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Richard Boyd Barrett (Solidarity-People Before Profit)\" (9 February 2020; age 52)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-richard-boyd-barrett-solidarity-people-before-profit-1.4167589"
+     },
+     {
+      "title": "The Irish Times, \"Richard Boyd Barrett on his cancer treatment\" (12 April 2025; age 57)",
+      "url": "https://www.irishtimes.com/politics/2025/04/12/richard-boyd-barrett-on-his-cancer-treatment-they-say-i-have-to-not-lose-weight-but-it-is-also-going-to-be-very-difficult-to-eat/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1967-02-06 (no reference), which would make him 53 on 9 Feb 2020 and 58 on 12 Apr 2025; The Irish Times gives 52 and 57, as does Hot Press (43 on 20 Apr 2011), which fit the book's November 1967 (w36-hiv-research, 1 Dec 2026)"
+   }
   },
   "100673": {
    "source": "boylan-1998",
@@ -3648,6 +3690,30 @@
    "facts": [
     "dA-0361"
    ]
+  },
+  "101164": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1964",
+   "page": "351",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "TheJournal.ie, \"Runners and riders update: Brian Hayes' vacant Dáil seat\" (23 July 2014; age 50)",
+      "url": "https://www.thejournal.ie/brian-hayes-dublin-south-west-1585186-Jul2014/"
+     },
+     {
+      "title": "TheJournal.ie, John Lahart interview (14 August 2016; age 52)",
+      "url": "https://www.thejournal.ie/john-lahart-2923002-Aug2016/"
+     }
+    ]
+   },
+   "bookGives": {
+    "born": "1964-11"
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1960-10-08 (imported from English Wikipedia); TheJournal.ie (50 on 23 Jul 2014, 52 on 14 Aug 2016, 51 in Feb 2016) puts his birth between Feb and Jul 1964: the book's year, 1964, not its month (November) (w36-hiv-research, 1 Dec 2026). The Irish Times' 2020 age (59) is the one figure for 1960"
+   }
   },
   "101174": {
    "source": "boylan-1998",
@@ -3750,6 +3816,23 @@
    "page": "264-265",
    "entry": "Conor Alexander Maguire"
   },
+  "101858": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1989-02",
+   "page": "352",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Donnchadh Ó Laoghaire (SF)\" (29 February 2016; age 27)",
+      "url": "https://www.irishtimes.com/news/politics/oireachtas/donnchadh-%C3%B3-laoghaire-sf-1.2554128"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1989-06-14 (imported from English Wikipedia); The Irish Times (27 on 29 Feb 2016) puts his birth on or before 29 Feb 1989, as the book's 1989-02 does, not June 1989; TheJournal.ie's 2020 age (31) also fits only February (w36-hiv-research, 1 Dec 2026)"
+   }
+  },
   "101884": {
    "source": "boylan-1998",
    "born": "1925-10",
@@ -3762,6 +3845,31 @@
    "entry": "Appendix B, members of the 33rd Dáil",
    "born": "1977-05",
    "page": "352"
+  },
+  "101960": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1958-05",
+   "page": "352",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Johnny Mythen (Sinn Féin)\" (10 February 2020; age 61)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-johnny-mythen-sinn-fein-1.4168811"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2016 candidate page: Johnny Mythen (age 57)",
+      "url": "https://www.thejournal.ie/election-2016/candidate/415/johnny-mythen/"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Johnny Mythen (age 66)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1454/johnny-mythen/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1959 (no reference); The Irish Times (61 on 10 Feb 2020) and TheJournal.ie (57 in Feb 2016, 66 in Nov 2024) put his birth in 1958, as the book's 1958 does (w36-hiv-research, 1 Dec 2026)"
+   }
   },
   "101999": {
    "source": "hiv-2020",
@@ -3837,6 +3945,34 @@
    "died": "1950-07",
    "page": "78-79",
    "entry": "Arthur William Conway"
+  },
+  "102088": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1964",
+   "page": "349",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Réada Cronin (Sinn Féin)\" (10 February 2020; age 55)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-reada-cronin-sinn-fein-1.4168764"
+     },
+     {
+      "title": "The Irish Times, \"Kildare North: Réada Cronin (SF)\" (3 December 2024; age 60)",
+      "url": "https://www.irishtimes.com/politics/2024/12/03/kildare-north-reada-cronin-sf/"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2016 candidate page: Réada Cronin (age 51)",
+      "url": "https://www.thejournal.ie/election-2016/candidate/284/r%C3%A9ada-cronin/"
+     }
+    ]
+   },
+   "bookGives": {
+    "born": "1965"
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1963-11-25 (imported from English Wikipedia), which would make her 61 on 3 Dec 2024; the book gives 1965, which would make her 59. The Irish Times (55 on 10 Feb 2020, 60 on 3 Dec 2024) and TheJournal.ie (51 in Feb 2016) agree on a birth between Feb and Dec 1964 (w36-hiv-research, 1 Dec 2026)"
+   }
   },
   "102092": {
    "source": "hiv-2020",
@@ -4028,6 +4164,37 @@
    "died": "1975",
    "page": "240-241",
    "entry": "Frank MacDermot"
+  },
+  "103323": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1962",
+   "page": "348",
+   "approx": {
+    "born": true
+   },
+   "bookGives": {
+    "born": "1963-08"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Irish Examiner, \"Cahill ready to change the lay of the land\" (28 December 2005; age 44)",
+      "url": "https://www.irishexaminer.com/farming/arid-10073831.html"
+     },
+     {
+      "title": "The Irish Times, \"Cahill re-elected as ICMSA head\" (17 December 2009; age 47)",
+      "url": "https://www.irishtimes.com/news/cahill-re-elected-as-icmsa-head-1.850771"
+     },
+     {
+      "title": "The Irish Times, \"Profile: Jackie Cahill (FF)\" (29 February 2016; age 53)",
+      "url": "https://www.irishtimes.com/news/politics/oireachtas/profile-jackie-cahill-ff-1.2554189"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1957-08-05 (imported from English Wikipedia), which every printed age refutes; the ages put his birth between late 1961 and 1963 (Irish Examiner 44 on 28 Dec 2005, The Irish Times 47 on 17 Dec 2009 and 53 on 29 Feb 2016, TheJournal.ie 53 in Feb 2016; The Irish Times 56 in Feb 2020 fits the book's August 1963), so the date is shown as c. 1962 (owner decision, 1 Dec 2026; w36-hiv-research)"
+   }
   },
   "103365": {
    "source": "hiv-2020",

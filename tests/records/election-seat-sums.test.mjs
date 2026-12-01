@@ -9,6 +9,7 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { seatSumIssues } from '@civgraph/core/election-seat-sums.mjs';
+import { isPartyInternalBody } from '../../scripts/lib/election-names.mjs';
 
 const DB = path.join(REPO_ROOT, 'tmp/records/civgraph-records.sqlite');
 const skip = !existsSync(DB) && 'no records build (npm run records:build)';
@@ -22,7 +23,7 @@ function reports() {
     const elections = new Map();
     for (const row of /** @type {any[]} */ (db.prepare('SELECT key, body_slug, meta FROM r_elections').all())) {
       const meta = JSON.parse(row.meta);
-      elections.set(row.key, { key: row.key, partyInternal: /-(leadership|nomination)$/.test(row.body_slug), partySummary: meta.partySummary || [], contests: new Map() });
+      elections.set(row.key, { key: row.key, partyInternal: isPartyInternalBody({ bodySlug: row.body_slug }), partySummary: meta.partySummary || [], contests: new Map() });
     }
     for (const row of /** @type {any[]} */ (db.prepare('SELECT election_key, seq, name, seats_total FROM contests').all())) {
       elections.get(row.election_key)?.contests.set(row.seq, { name: row.name, seats: row.seats_total, candidates: [] });

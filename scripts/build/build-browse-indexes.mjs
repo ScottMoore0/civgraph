@@ -2589,7 +2589,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const source = r.bookGives?.[field]
       ? `${checked.join('; ')} (${book}, gives ${r.bookGives[field]})`
       : [book, ...checked].join('; ');
-    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), source };
+    // A date the sources give only roughly (approx: Jackie Cahill's "c. 1962") is shown with "c.".
+    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), approx: Boolean(r.approx?.[field]), source };
   };
   const officialProfiles = (/** @type {Set<string>} */ ids, /** @type {string} */ personId) => {
     const out = [];
@@ -2674,10 +2675,10 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     else lifeCitationCounts.unreferenced += 1;
     return { [`${field}Source`]: lifeCitationText(citation), [`${field}Citation`]: citation };
   };
-  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, source: string } | null} */ reference, /** @type {string} */ field) => {
+  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, approx?: boolean, source: string } | null} */ reference, /** @type {string} */ field) => {
     if (hop.length) return {};
     const wikidata = official.life?.[field];
-    if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source };
+    if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.approx ? { [`${field}Approx`]: true } : {}) };
     // wikidata was read from official.life; a date given there with its own source keeps it.
     if (!wikidata) return {};
     const own = /** @type {Record<string, string>} */ (official.life)[`${field}Source`];

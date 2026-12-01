@@ -61,6 +61,10 @@
   {
    "id": "seanad-2020-official-2026-11-30",
    "note": "Seanad General Election 2020 compared with the Seanad Returning Officer's published results (Houses of the Oireachtas): the five panels' count sheets (every candidate's votes at every count) and the results handbook (statistical summary; the university count sheets). checked is true where every compared figure agrees, after the corrections of source-checked-fixes batch seanad-2020-official-2026-11-30 where the check says so. Citations and comparison notes only."
+  },
+  {
+   "id": "party-ballots-2020-12-01",
+   "note": "The Fianna Fáil, Fine Gael and Green Party ballots on the programme for government, announced 26 June 2020 (party-internal ballots on a proposal, docs/facts-model.md), checked against the parties' announcements and the reports of the day; How Ireland Voted 2020 (ch. 13) is cited through the bibliography. Citations and comparison notes only."
   }
  ],
  "records": [
@@ -118300,7 +118304,7 @@
    "accessed": "2026-11-30",
    "kind": "official",
    "scope": "this contest",
-   "checked": false,
+   "checked": true,
    "compared": [
     "candidates",
     "first preferences",
@@ -118311,10 +118315,8 @@
     "winners",
     "electorate"
    ],
-   "disagreements": [
-    "Count 11 (transfer of Seery Kearney's votes): the sheet gives Marie Sherlock +370 (81,673) and at Count 12 +3,276 (84,949); shown here +809 (82,112) and +2,837 (84,949). Both reach 84,949 at Count 12."
-   ],
-   "check": "All 20 candidates' votes agree with the count sheet at all 17 counts (valid poll 1,133,000, quota 94,417) except Marie Sherlock's at Counts 11 and 12; the electorate is the handbook's 1,161 and Michael Smyth's label Fianna Fáil after correction. The sheet's own Count 11 column does not balance (its transfers add to -1,000), so the figures shown are kept."
+   "disagreements": [],
+   "check": "All 20 candidates' votes agree with the count sheet at all 17 counts (valid poll 1,133,000, quota 94,417), the electorate is the handbook's 1,161 and Michael Smyth's label Fianna Fáil after correction. Marie Sherlock's Counts 11 and 12, which IrelandElection.com gave as +809 (82,112) and +2,837 (84,949), are the sheet's +370 (81,673) and +3,276 (84,949), as the Seanad Returning Officer's Results Handbook (9 Sep 2020, pp. 22-23) also gives them (checked 1 Dec 2026). The sheet's -44,895 for Seery Kearney at Count 11 is a misprint for -43,895 (handbook): with it corrected every count column balances."
   },
   {
    "batch": "seanad-2020-official-2026-11-30",
@@ -118363,6 +118365,116 @@
    ],
    "disagreements": [],
    "check": "Total poll 15,053, spoiled 12, valid poll 15,041 and quota 3,761 agree with the handbook (p. 7); the electorate is its 64,585 after correction (65,000 before). The 10 candidates' first preferences and votes at Counts 2-5 agree with its count sheet (pp. 48-49), and the three elected agree."
+  },
+  {
+   "batch": "party-ballots-2020-12-01",
+   "file": "fianna-fail-programme-for-government-ballot/2020-06-26/fianna-fail-members.json",
+   "title": "\"BREAKING: Ireland will have a new Government\", The Connacht Telegraph, 26 June 2020",
+   "publisher": "The Connacht Telegraph",
+   "url": "https://www.con-telegraph.ie/2020/06/26/breaking-ireland-will-have-a-new-government/",
+   "accessed": "2026-12-01",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "date",
+    "votes",
+    "spoiled",
+    "result"
+   ],
+   "disagreements": [],
+   "check": "8,194 in favour and 2,864 against (74 to 26 per cent), turnout 77 per cent of eligible members, 13 spoiled, as shown."
+  },
+  {
+   "batch": "party-ballots-2020-12-01",
+   "file": "fianna-fail-programme-for-government-ballot/2020-06-26/fianna-fail-members.json",
+   "title": "\"Fianna Fáil votes to go into government\", Radio Kerry, 26 June 2020",
+   "publisher": "Radio Kerry",
+   "url": "https://www.radiokerry.ie/fianna-fail-votes-go-government/",
+   "accessed": "2026-12-01",
+   "kind": "web",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "votes",
+    "result"
+   ],
+   "disagreements": [
+    "gives 8,149 in favour; shown 8,194 (Irish Examiner and The Connacht Telegraph), which with 2,864 against and 13 spoiled makes the 11,071 ballots How Ireland Voted 2020 gives"
+   ],
+   "check": "2,864 against (26 per cent) and the turnout of 77 per cent agree; its figure in favour does not."
+  },
+  {
+   "batch": "party-ballots-2020-12-01",
+   "file": "fine-gael-programme-for-government-ballot/2020-06-26/fine-gael-special-delegate-conference.json",
+   "title": "Government formation live report, TheJournal.ie, 26 June 2020",
+   "publisher": "TheJournal.ie",
+   "url": "https://www.thejournal.ie/government-formation-count-5133893-Jun2020/",
+   "accessed": "2026-12-01",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "date",
+    "turnout",
+    "sections",
+    "result"
+   ],
+   "disagreements": [],
+   "check": "674 ballots, turnout 95 per cent, 80 per cent in favour; section weights 50, 25, 15 and 10 per cent and section votes 90, 71, 57 and 85 per cent in favour, as the party's announcement gives them."
+  },
+  {
+   "batch": "party-ballots-2020-12-01",
+   "file": "fine-gael-programme-for-government-ballot/2020-06-26/fine-gael-special-delegate-conference.json",
+   "title": "Programme for government report, RTÉ News, 26 June 2020",
+   "publisher": "RTÉ",
+   "url": "https://www.rte.ie/news/politics/2020/0626/1149711-programme-for-government",
+   "accessed": "2026-12-01",
+   "kind": "web",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "date",
+    "sections",
+    "result"
+   ],
+   "disagreements": [],
+   "check": "80 per cent in favour; councillors 57, constituency delegates 71, parliamentary party 90 and executive council 85 per cent, as shown."
+  },
+  {
+   "batch": "party-ballots-2020-12-01",
+   "file": "green-party-programme-for-government-ballot/2020-06-26/green-party-members.json",
+   "title": "\"Green Party members vote to go into government\", Radio Kerry, 26 June 2020",
+   "publisher": "Radio Kerry",
+   "url": "https://radiokerry.ie/news/green-party-members-vote-go-government-216341",
+   "accessed": "2026-12-01",
+   "kind": "web",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "date",
+    "votes",
+    "result"
+   ],
+   "disagreements": [],
+   "check": "1,435 in favour and 457 against (76 to 24 per cent), as shown."
+  },
+  {
+   "batch": "party-ballots-2020-12-01",
+   "file": "green-party-programme-for-government-ballot/2020-06-26/green-party-members.json",
+   "title": "\"New government to be formed as Greens, Fianna Fáil and Fine Gael ratify deal\", The Irish Times, 26 June 2020",
+   "publisher": "The Irish Times",
+   "url": "https://www.irishtimes.com/news/politics/new-government-to-be-formed-as-greens-fianna-fail-and-fine-gael-ratify-deal-1.4289603",
+   "accessed": "2026-12-01",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "date",
+    "result"
+   ],
+   "disagreements": [],
+   "check": "76 per cent in favour and 24 against, as shown."
   }
  ]
 }

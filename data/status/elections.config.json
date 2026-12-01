@@ -539,13 +539,16 @@
     },
     {
       "id": "party-internal",
-      "name": "Party leadership and nomination contests",
+      "name": "Party leadership, nomination and proposal ballots",
       "rounds": true,
-      "about": "Ballots in which a party's own members or representatives chose a leader or a nominee (docs/facts-model.md). Each body is one party's ballots; each bar counts the rounds on the site.",
+      "about": "Ballots in which a party's own members or representatives chose a leader or a nominee, or voted on a proposal (the 2020 programme for government) (docs/facts-model.md). Each body is one party's ballots; each bar counts the rounds on the site.",
       "bodies": [
         "uup-leadership",
         "fianna-fail-leadership",
-        "fianna-fail-presidential-nomination"
+        "fianna-fail-presidential-nomination",
+        "fianna-fail-programme-for-government-ballot",
+        "fine-gael-programme-for-government-ballot",
+        "green-party-programme-for-government-ballot"
       ]
     }
   ]

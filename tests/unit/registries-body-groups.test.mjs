@@ -110,7 +110,8 @@ test('body groups: the Elections home page groups every body as before', () => {
     if (/referendum|recall/.test(slug)) return 'Referendums';
     if (/(council|commissioners)/.test(slug)) return 'Northern Ireland councils before 1973';
     if (/^(local-government|ireland-local)/.test(slug)) return 'Local government';
-    if (/(leadership|nomination)/.test(slug)) return 'Party contests';
+    // the party ballots on a proposal (-ballot, the 2020 programme for government) joined the party contests on 1 Dec 2026
+    if (/(leadership|nomination|-ballot)/.test(slug)) return 'Party contests';
     return 'Parliaments, assemblies and offices';
   };
   for (const slug of SLUGS) {

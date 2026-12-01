@@ -12,7 +12,7 @@
  * and the references.
  */
 import { html, join } from '@civgraph/core/html.js';
-import { dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
+import { circaText, dateText, genderLabel, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { candidateReturnWithoutPoll } from '@civgraph/core/unopposed.mjs';
 import { lifeCitationText } from '@civgraph/core/life-dates.mjs';
 import { divisionVoteText } from '@civgraph/core/division-votes.mjs';
@@ -69,6 +69,8 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  * @property {string} [born]
  * @property {string} [died]
  * @property {string} [bornSource]
+ * @property {boolean} [bornApprox]  the source gives the birth only roughly: shown "c. 1962"
+ * @property {boolean} [diedApprox]
  * @property {string} [diedSource]
  * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
  * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
@@ -340,8 +342,8 @@ export function personBody(record, { canonical, links } = {}) {
     title: 'Person',
     media: picture ? portrait(picture) : undefined,
     rows: [
-      { label: 'Born', value: record.born ? dateText(record.born) : '', refs: bornRefs },
-      { label: 'Died', value: record.died ? dateText(record.died) : '', refs: diedRefs },
+      { label: 'Born', value: record.born ? circaText(dateText(record.born), record.bornApprox) : '', refs: bornRefs },
+      { label: 'Died', value: record.died ? circaText(dateText(record.died), record.diedApprox) : '', refs: diedRefs },
       { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
       { label: 'Occupation', value: join(occupations.map((o) => o.occupation || ''), html`<br>`), refs: occupationRefs },
       { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
@@ -556,7 +558,7 @@ export function personBody(record, { canonical, links } = {}) {
 
   const facts = statements({
     groups: [
-      { property: 'date of birth', id: 'p-born', values: record.born ? [{ value: dateText(record.born), refs: bornRefs }] : [] },
+      { property: 'date of birth', id: 'p-born', values: record.born ? [{ value: circaText(dateText(record.born), record.bornApprox), refs: bornRefs }] : [] },
       { property: 'date of death', id: 'p-died', values: record.died ? [{ value: dateText(record.died), refs: diedRefs }] : [] },
       {
         property: 'member of political party or label',
@@ -624,7 +626,7 @@ export function personBody(record, { canonical, links } = {}) {
     '@type': 'Person',
     name,
     ...(canonical ? { url: canonical } : {}),
-    ...(record.born ? { birthDate: record.born } : {}),
+    ...(record.born && !record.bornApprox ? { birthDate: record.born } : {}),
     ...(record.died ? { deathDate: record.died } : {}),
     ...(sameAs.length ? { sameAs } : {}),
     ...(parties.length ? { affiliation: parties.map((p) => ({ '@type': 'PoliticalParty', name: p.party })) } : {}),

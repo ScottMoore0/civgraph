@@ -28,7 +28,7 @@ Citations share `data/schemas/citation.schema.json`. `npm run check:facts` (`scr
 - every person, party, office and contest reference resolves;
 - a date's precision is the one it carries, and a start comes before its end;
 - registered people stay in their id block, share no official id with a candidate, and are in `person_registry.json`;
-- a `-leadership` or `-nomination` body is declared `party-internal`.
+- a `-leadership`, `-nomination` or `-ballot` body is declared `party-internal`.
 
 The shared loader and rules are in `scripts/lib/facts-model.mjs`. The tests are in `tests/facts/` (`npm run test:facts`).
 
@@ -52,6 +52,9 @@ A leadership or nomination ballot is an ordinary election whose electorate is a 
 - **Pipeline.** `scripts/build/build-test2-election-manifest.mjs` gives party-internal bodies no map (results only) and `scripts/lib/election-names.mjs` titles them ("September 1995 Ulster Unionist Party leadership election", never a by-election). Results tables, Browse election pages, provenance and person ids then work as for any election.
 - **Identity.** Candidates carry the ids their other candidacies carry: `Candidate_Id` for Northern Ireland records, `ei_candidate_id` for ElectionsIreland ones. The person-id rebuild therefore stamps the existing person; no candidacy elsewhere changed.
 - **Link to the office.** A tenure that began with a contest names it (`contest: "uup-leadership__1995-09-08"`).
+- **Ballots on a proposal** (added 1 Dec 2026, w36-hiv-research): a party's members' vote on a proposal rather than a candidate, such as the Fianna Fáil, Fine Gael and Green Party ballots on the programme for government of June 2020. The same model, with two additions:
+  - the body's slug ends `-ballot` (`fianna-fail-programme-for-government-ballot`), which `isPartyInternalBody` and `check:facts` read as party-internal, like `-leadership` and `-nomination`;
+  - its date entry in `elections_index.json` carries `"contestType": "referendum"`, and the contest's rows are the options (`Yes`, `No`, with `Party_Name` the same), so it is counted as a referendum is (voting system `ordinal`) and the person-id build, Browse's people and the Elections app treat the options as options, never as people. The carried option has the status `Elected`. A ballot whose party published percentages only (Fine Gael's weighted electoral college) has no vote figures; its note gives the percentages.
 
 ## Browse
 
