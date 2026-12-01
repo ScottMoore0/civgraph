@@ -36,7 +36,10 @@ const DEBATE = /^https:\/\/www\.oireachtas\.ie\/en\/debates\/debate\/(dail|seana
 
 test('GOV-02 every tenure cites the member record or, for an appointment the records lack, the Official Report first; the Taoiseach and Ceann Comhairle the Official Report too', () => {
   for (const t of tenures) {
-    assert.match(t.citations[0].url || '', t.officeId === 'ie-attorney-general' ? DEBATE : MEMBER, t.id);
+    // an appointment read from the Official Report cites the debates first, then the member record where there is one
+    const first = t.citations[0].url || '';
+    assert.ok(MEMBER.test(first) || (DEBATE.test(first) && ['ie-attorney-general', 'ie-government-chief-whip', 'ie-minister-of-state'].includes(t.officeId)), t.id);
+    if (t.officeId !== 'ie-attorney-general' || t.personId === '103522') assert.ok(t.citations.some((c) => MEMBER.test(c.url || '')), t.id);
     if (['taoiseach', 'ceann-comhairle'].includes(t.officeId)) {
       assert.ok(t.citations.some((c) => /\/en\/debates\/debate\/dail\//.test(c.url || '')), t.id);
     }
@@ -133,3 +136,22 @@ test('GOV-08 department renames join the ministers’ titles: each cites its ord
   const health = renamesOfOffice(doc, 'ie-minister-for-health');
   assert.deepEqual(health.map((l) => [l.relation, l.office, l.date]), [['to', 'ie-minister-for-health-and-children', '1997-07-12'], ['from', 'ie-minister-for-health-and-children', '2011-06-04']]);
 });
+
+test('GOV-09 one Government Chief Whip on every day from 26 June 1997; Ministers of State before June 2017 from the Official Report, within the legal number', () => {
+  assert.deepEqual(badDays('ie-government-chief-whip'), []);
+  const early = tenures.filter((t) => t.officeId === 'ie-minister-of-state' && String(t.start || t.startBy) < '2017-06-14');
+  assert.ok(early.length >= 150, `${early.length}`);
+  for (const t of early.filter((x) => DEBATE.test(x.citations[0].url || ''))) {
+    // ended at a change of Taoiseach: the 1977 Act is cited
+    if (['2002-06-06', '2007-06-14', '2008-05-07', '2011-03-09', '2016-05-06', '2017-06-14'].includes(String(t.end)) && t.ended === null && !/member of the Government|Minister for/.test(t.note || '')) {
+      assert.ok(t.citations.some((c) => /\(No\. 2\) Act 1977/.test(c.title)), t.id);
+    }
+  }
+  // never more Ministers of State at once than the law allowed (17 from 1995, 20 from 2007)
+  for (let d = new Date('1997-06-26T00:00:00Z'); d <= new Date('2017-06-13T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 7)) {
+    const day = d.toISOString().slice(0, 10);
+    const n = tenures.filter((t) => t.officeId === 'ie-minister-of-state' && String(t.start || t.startBy) <= day && (t.end === null || day < t.end)).length;
+    assert.ok(n <= (day < '2007-06-14' ? 17 : 20), `${day}: ${n}`);
+  }
+});
+

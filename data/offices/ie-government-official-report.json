@@ -3,7 +3,8 @@
  "description": "Tenures of the Taoiseach, the Tánaiste and the Ceann Comhairle from 1997, read from the Dáil Official Report (the debates of the day each began or ended, data.oireachtas.ie) and the Dáil divisions of the Houses of the Oireachtas Open Data API, where the API's member records give no office or a different date. scripts/ingest/oireachtas/build_government_tenures.py writes them to data/offices/tenures/ireland-governments.json beside the member records' offices; a member record of the same person and office that overlaps one of these is replaced by it. 'corrections' mend a member record's date that the Official Report contradicts; a tenure with a 'title' in place of an officeId is a ministry the member records leave out, the office named by that title. Each debate is cited by sitting day and section; each division by sitting day and vote number, its tallies read from the API. keepIds: a tenure Elliott & Flackes (1999) first gave keeps its published id. 'citations' are further official citations of a tenure (a statute). Facts only: no text of the debates is held.",
  "keepIds": {
   "taoiseach:103114:1997-06-26": "taoiseach:103114:1997",
-  "ie-minister-for-foreign-affairs:111068:1997-06-26": "ie-minister-for-foreign-affairs:111068:1997-06"
+  "ie-minister-for-foreign-affairs:111068:1997-06-26": "ie-minister-for-foreign-affairs:111068:1997-06",
+  "ie-minister-of-state:101116:2016-05-06": "ie-minister-of-state:101116:2016-05-19"
  },
  "tenures": [
   {
@@ -572,6 +573,23 @@
      "date": "2017-06-14",
      "section": 12,
      "title": "Appointment of Taoiseach and Nomination of Members of Government"
+    }
+   ]
+  },
+  {
+   "memberCode": "Finian-McGrath.D.2002-06-06",
+   "title": "Minister of State at the Department of Social Protection, the Department of Justice & Equality, and the Department of Health with special responsibility for Disability Issues",
+   "start": "2016-05-19",
+   "end": "2018-05-14",
+   "set": {
+    "start": "2016-05-06"
+   },
+   "note": "Appointed on 6 May 2016 (Official Report, 17 May 2016); the member record dates the office from 19 May 2016.",
+   "debates": [
+    {
+     "date": "2016-05-17",
+     "section": 16,
+     "title": "Appointment of Ministers and Ministers of State"
     }
    ]
   }

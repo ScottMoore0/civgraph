@@ -26,7 +26,9 @@ and writes:
 Each title is its own office (ie-<title>): a department renamed between two holders is not joined to
 its old name here, since the member records do not say which renames carried a department on.
 Ministers of State share the office ie-minister-of-state, the title in each tenure's note; the member
-records hold them from the 32nd Dáil (2016) only.
+records hold them from the 32nd Dáil (2016), ie-government-appointments.json from 1997. The
+Government Chief Whip (ie-government-chief-whip) and the Attorney General (ie-attorney-general)
+are offices of their own; a Chief Whip's Minister of State tenure stays under Minister of State.
 
 Who each holder is: the person the registry holds with the member's Oireachtas member code
 (person_registry.json or non-candidate-persons.json, officialPersonIds oireachtas:<code>). A member
@@ -98,6 +100,11 @@ def slug(text: str) -> str:
 def long_date(iso: str) -> str:
     y, m, d = iso.split('-')
     return f'{int(d)} {MONTHS[int(m) - 1]} {y}'
+
+
+def sentence(text: str) -> str:
+    """A note's text ending in a full stop, so another can follow it."""
+    return text if text.endswith(('.', '!', '?')) else f'{text}.'
 
 
 def next_day(iso: str) -> str:
@@ -294,7 +301,8 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
             sys.exit(f"FAIL: {APPOINTMENTS.name}: {a['officeId']} from {a.get('start') or a.get('startBy')} names neither or both of memberCode and person")
         verify_debates(a, members)
         title = a.get('title')
-        note = ' '.join(x for x in [title if a['officeId'] == MOS_OFFICE else None, a.get('note')] if x) or None
+        note = ' '.join(sentence(x) if i == 0 and a.get('note') else x
+                        for i, x in enumerate(y for y in [title if a['officeId'] == MOS_OFFICE else None, a.get('note')] if y)) or None
         official.append({'code': a.get('memberCode'), 'person': a.get('person'), 'title': title, 'office': a['officeId'],
                          'start': a.get('start'), 'startBy': a.get('startBy'), 'end': a.get('end'), 'note': note,
                          'began': a.get('began', 'appointed'), 'ended': a.get('ended'), 'source': a, 'appointment': True})
@@ -360,7 +368,7 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
                 note = f'{votes[0].upper()}{votes[1:]}.' + (f' {note}' if note else '')
         for fix in h.get('fixes', []):
             citations += [debate_citation(ref) for ref in fix['debates']]
-            note = f"{note} {fix['note']}" if note else fix['note']
+            note = f"{sentence(note)} {fix['note']}" if note else fix['note']
         if h.get('carried'):
             mos = h['office'] == MOS_OFFICE
             citations += [MOS_ACT if mos else CONSTITUTION, debate_citation(h['carried']['ref'])]
@@ -368,7 +376,7 @@ def build() -> tuple[list[dict], dict[str, str], list[str], list[dict]]:
             whom = "the Taoiseach's successor" if mos else 'the next Government'
             carried = (f"The member record ends with the dissolution of the Dáil on {long_date(h['carried']['from'])}; in office until "
                        f"{whom} was appointed on {long_date(h['end'])} ({rule}).")
-            note = f"{note}{'' if note.endswith('.') else '.'} {carried}" if note else carried
+            note = f'{sentence(note)} {carried}' if note else carried
         died = (member.get('dateOfDeath') or '')[:10]
         start_key = h['start'] or f"by-{h['startBy']}"
         tid = f"{h['office']}:{int(person)}:{start_key}"
@@ -449,12 +457,14 @@ def main(argv: list[str]) -> int:
     OUT.write_text(json.dumps({
         'schemaVersion': 1,
         'description': ('Tenures of the Government of Ireland and the chair of Dáil Éireann from 26 June 1997: the Taoiseach, the '
-                        'Tánaiste, the ministers (one office per title as the Houses of the Oireachtas record it), the Ministers of '
-                        'State (from 2016, the title in each note) and the Ceann Comhairle. From the Houses of the Oireachtas member '
-                        'records (api.oireachtas.ie) and, for the Taoiseach, the Tánaiste and the Ceann Comhairle, the Dáil Official '
-                        'Report and divisions (data/offices/ie-government-official-report.json). Written by '
-                        'scripts/ingest/oireachtas/build_government_tenures.py; the people are joined by Oireachtas member code. '
-                        'Schema: data/schemas/tenures.schema.json.'),
+                        'Tánaiste, the ministers (one office per title as the Houses of the Oireachtas record it, joined by the '
+                        'renames of data/offices/offices.json), the Ministers of State (the title in each note), the Government Chief '
+                        'Whip, the Attorney General and the Ceann Comhairle. From the Houses of the Oireachtas member records '
+                        '(api.oireachtas.ie) and the Dáil Official Report and divisions (data/offices/ie-government-official-report.json '
+                        'for the Taoiseach, the Tánaiste and the Ceann Comhairle; data/offices/ie-government-appointments.json for the '
+                        'Attorney General, the Chief Whip and the Ministers of State before 2017). Written by '
+                        'scripts/ingest/oireachtas/build_government_tenures.py; the people are joined by Oireachtas member code, or '
+                        'registered by name where never a member. Schema: data/schemas/tenures.schema.json.'),
         'tenures': tenures,
     }, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     if new_people:
