@@ -29,6 +29,12 @@
  *                                 the election has none
  *   view=area-index               every place contests were held (a contest slug within a body):
  *                                 its name, how many contests and their first and last years
+ *   view=open-data[&key=<key|slug>]
+ *                                 the CC BY 4.0 open data release on the public bucket: its index,
+ *                                 or one election's JSON (open-data.js)
+ *   view=lookup&q=<postcode district or sector, townland or ED name> | &place=<place id>
+ *                                 the place lookup: the places a name finds, and every contest held
+ *                                 where the place lies, with its share there and who won (lookup.js)
  *   view=area-history&slug=<contest slug>
  *                                 every contest held under that slug, any body, oldest first, with
  *                                 its election, boundary map and candidates (the Elections app's
@@ -50,6 +56,8 @@ import { fromD1 } from '@civgraph/storage/d1.js';
 import { areaResultsAnswer } from '@civgraph/core/area-results.mjs';
 import { foldSearchText } from '@civgraph/core/format.js';
 import { ELECTIONS, ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
+import { lookupView } from './lookup.js';
+import { openDataView } from './open-data.js';
 
 // Bump whenever the RESPONSE SHAPE changes, not just when the data does: it is part of the
 // cache key. elections-8: the records tables; ORDER BY on every list; the views above.
@@ -189,6 +197,9 @@ async function handle(context) {
   const constituencyName = (url.searchParams.get('constituencyName') || '').trim();
   const contestSlugParam = (url.searchParams.get('contest') || '').trim();
 
+  // The open data release is on the public bucket, not in the records (open-data.js).
+  if (view === 'open-data') return openDataView(context.env, url, json);
+
   const bound = binding(context.env, 'ELECTIONS_DB');
   if (!bound) return json({ error: 'ELECTIONS_DB binding not configured' }, 503);
   // through the storage adapter (packages/storage/); the SQL is named in queries/elections.js
@@ -196,6 +207,8 @@ async function handle(context) {
   const db = fromD1(bound);
 
   try {
+    // The place lookup reads its names and shares from the public bucket, its contests from here.
+    if (view === 'lookup') return await lookupView(db, context.env, url, json);
     if (view) return await handleView(db, view, url);
 
     // Index: every election, or those for one body. Ordered by date then key: 76 dates are

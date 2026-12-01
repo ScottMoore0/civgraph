@@ -47,6 +47,18 @@ export const PORTRAITS = /* @__PURE__ */ Object.freeze({
 });
 
 /**
+ * Election data on the public bucket, served from dataOrigin (owner decisions O-A and O-B,
+ * 29 Nov 2026). `openData`: the CC BY 4.0 downloads, one CSV and JSON per election and the bulk
+ * files, with index.json (scripts/build/elections-app/open-data.mjs). `lookup`: the place lookup's
+ * names and boundary shares (scripts/build/elections-app/place_lookup.py). Each is read by
+ * /_api/elections (view=open-data, view=lookup) and uploaded only with the owner's approval.
+ */
+export const ELECTION_DATA = /* @__PURE__ */ Object.freeze({
+  openData: 'data/elections-open-data/v1/',
+  lookup: 'data/elections-lookup/v1/',
+});
+
+/**
  * The public API. `/_api/*` is the original, unversioned surface and stays an alias for good;
  * `/api/v1/*` is the versioned one (functions/api/v1/[[path]].js), which delegates to the same
  * handlers. A breaking change to a contract makes a v2; v1 keeps answering.

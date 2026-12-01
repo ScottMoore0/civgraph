@@ -254,3 +254,10 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 .el-fold > summary { cursor: pointer; list-style-position: outside; }
 .el-fold > summary h2 { display: inline; margin: 0; }
 .el-fold[open] > summary { margin-bottom: var(--space-3); }
+
+/* The place lookup and the open data page (views/lookup.js, views/data.js; owner O-A and O-B, 29 Nov 2026). */
+.el-lookup-form, .el-data-filter { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: var(--space-4) 0 var(--space-2); }
+.el-lookup-form input[type="search"] { flex: 1 1 16rem; min-width: 0; }
+.el-lookup-place td:first-child, [data-open-data-elections] td:first-child { white-space: nowrap; }
+.el-lookup-body { margin-top: var(--space-6); }
+.el-home-links { margin: var(--space-3) 0; }

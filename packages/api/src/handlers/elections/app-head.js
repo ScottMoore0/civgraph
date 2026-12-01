@@ -13,6 +13,9 @@ import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.j
 import { ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
 import { CARDS } from '../../queries/cards.js';
 import { reportError } from '../_error.js';
+import { blobStore } from '@civgraph/storage/blob-bindings.js';
+import { lookupHtml, lookupQuery } from '@civgraph/core/place-lookup.mjs';
+import { lookupAnswer } from './lookup.js';
 
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
 /** @typedef {import('@civgraph/core/elections-app-routes.mjs').RouteNames} RouteNames */
@@ -67,6 +70,10 @@ export function withTitle(html, title) {
  */
 export async function serveElectionsShell(context) {
   const url = new URL(context.request.url);
+  // The place lookup keeps no more of a postcode than its sector: an address with a full postcode
+  // (a form sent without JavaScript) goes to the same page with the sector only.
+  const reduced = lookupRedirect(url);
+  if (reduced) return reduced;
   const assets = binding(context.env, 'ASSETS');
   const shellUrl = new URL('/apps/elections/', url.origin);
   const asset = assets?.fetch ? await assets.fetch(new Request(shellUrl)) : await fetch(shellUrl);
@@ -85,5 +92,60 @@ export async function serveElectionsShell(context) {
   /** @type {Record<string, string>} */
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=3600' };
   if (ELECTIONS_APP_NOINDEX) headers['X-Robots-Tag'] = 'noindex, nofollow';
-  return new Response(withTitle(html, documentTitle(routeTitle(route, names))), { status: asset.status === 200 ? 200 : asset.status, headers });
+  let page = html;
+  let title = routeTitle(route, names);
+  if (route.view === 'lookup') {
+    const done = await lookupPage(context, url, bound);
+    page = withView(page, done.body);
+    if (done.place) title = `${done.place} – ${title}`;
+  }
+  return new Response(withTitle(page, documentTitle(title)), { status: asset.status === 200 ? 200 : asset.status, headers });
+}
+
+/**
+ * The place lookup's page, written into the shell so it reads without JavaScript (owner O-B,
+ * 29 Nov 2026): the form, and the answer to the address's q= or place=. The app's view takes the
+ * same page over (site/apps/elections/views/lookup.js).
+ * @param {FunctionContext} context @param {URL} url
+ * @param {Parameters<typeof fromD1>[0] | null | undefined} bound  the ELECTIONS_DB binding
+ * @returns {Promise<{ body: string, place: string | null }>}
+ */
+export async function lookupPage(context, url, bound) {
+  const bucket = blobStore(context.env, 'MAPS_BUCKET');
+  const asked = url.searchParams.has('q') || url.searchParams.has('place');
+  const query = lookupQuery(url.searchParams.get('q') || '');
+  if (!bound || !bucket) return { body: lookupHtml(null, { unavailable: asked, query }), place: null };
+  try {
+    const answer = asked ? await lookupAnswer(fromD1(bound), bucket, { q: url.searchParams.get('q'), place: url.searchParams.get('place') }) : null;
+    if (asked && !answer) return { body: lookupHtml(null, { unavailable: true, query }), place: null };
+    return { body: lookupHtml(answer), place: answer?.place?.name || null };
+  } catch (error) {
+    reportError(context.env, 'elections-lookup-page', error);
+    return { body: lookupHtml(null, { unavailable: true, query }), place: null };
+  }
+}
+
+/**
+ * A 302 to the lookup page with q= cut to what the lookup uses (a postcode's sector, spaces
+ * folded), or null when q= is already that or the address is not the lookup.
+ * @param {URL} url
+ * @returns {Response | null}
+ */
+export function lookupRedirect(url) {
+  if (parseElectionsRoute(url.pathname, url.search).view !== 'lookup' || !url.searchParams.has('q')) return null;
+  const q = url.searchParams.get('q') || '';
+  const kept = lookupQuery(q);
+  if (kept === q) return null;
+  const target = new URL(url);
+  target.searchParams.set('q', kept);
+  return new Response(null, { status: 302, headers: { Location: target.pathname + target.search, 'Cache-Control': 'no-store' } });
+}
+
+/**
+ * The shell with a page's HTML in place of its loading line (the app's view container). A
+ * pattern that no longer matches leaves the shell as it was.
+ * @param {string} shell @param {string} body
+ */
+export function withView(shell, body) {
+  return shell.replace(/(<div id="el-view"[^>]*>)[\s\S]*?(<\/div>\s*<\/main>)/, (_, open, close) => `${open.replace('>', ' data-ssr="lookup">')}${body}${close}`);
 }

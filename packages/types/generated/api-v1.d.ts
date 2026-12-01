@@ -352,6 +352,211 @@ export interface ElectionsAreaHistoryAnswer {
   [key: string]: unknown;
 }
 
+/** GET /api/v1/elections (view=open-data key=<given>): One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election), the contests left out, and where its share-alike (CC BY-SA 4.0) contests are, when it has any */
+export interface ElectionsOpenDataElectionAnswer {
+  schemaVersion: number;
+  licence: {
+    id: string;
+    url: string;
+    credit: string;
+    [key: string]: unknown;
+  };
+  election: {
+    key: string;
+    title: string;
+    body?: string;
+    date: string;
+    [key: string]: unknown;
+  };
+  withheld: {
+    contest: string;
+    reason: string;
+    [key: string]: unknown;
+  }[];
+  shareAlike?: {
+    licence: string;
+    contests: number;
+    json: string;
+    [key: string]: unknown;
+  };
+  contests: {
+    contest: string;
+    contest_seq: number;
+    sources?: unknown[];
+    candidates: unknown[];
+    [key: string]: unknown;
+  }[];
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/elections (view=open-data): The open data release: the CC BY 4.0 files' licence, attribution, the sources left out, totals, the bulk files; the share-alike (CC BY-SA 4.0) files' licence, credits, sources and bulk files; and every election with its file names in both sets (relative to baseUrl) */
+export interface ElectionsOpenDataAnswer {
+  schemaVersion: number;
+  licence: {
+    id: string;
+    name: string;
+    url: string;
+    credit: string;
+    [key: string]: unknown;
+  };
+  attribution: {
+    credits: string[];
+    statements: string[];
+    [key: string]: unknown;
+  };
+  excludedSources: Array<{
+    name: string;
+    licence?: string | null;
+    why: string;
+    [key: string]: unknown;
+  }>;
+  baseUrl: string;
+  totals: {
+    [key: string]: number;
+  };
+  bulk: {
+    path: string;
+    bytes: number;
+    sha256: string;
+    licence?: string;
+    rows?: number;
+    [key: string]: unknown;
+  }[];
+  shareAlike: {
+    licence: {
+      id: string;
+      name: string;
+      url: string;
+      credit: string;
+      [key: string]: unknown;
+    };
+    attribution: {
+      credits: string[];
+      statements: string[];
+      [key: string]: unknown;
+    };
+    sources: Array<{
+      name: string;
+      licence?: string | null;
+      [key: string]: unknown;
+    }>;
+    bulk: {
+      path: string;
+      bytes: number;
+      sha256: string;
+      licence?: string;
+      rows?: number;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  };
+  elections: Array<{
+    key: string;
+    slug?: string | null;
+    title: string;
+    body: string;
+    bodySlug: string;
+    date: string;
+    contests: number;
+    shareAlike: number;
+    withheld: number;
+    candidacies?: number;
+    files: {
+      [key: string]: string;
+    };
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/elections (view=lookup place=<given>): The place lookup for one place by its id (place=, as the matches give it): every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected */
+export interface ElectionsLookupPlaceAnswer {
+  schemaVersion: number;
+  query: string;
+  matches: {
+    id: string;
+    name: string;
+    kind: string;
+    county: string;
+    ed: string;
+    district: string;
+    [key: string]: unknown;
+  }[];
+  place: ({
+    id: string;
+    name: string;
+    kind: string;
+    county: string;
+    ed: string;
+    district: string;
+    [key: string]: unknown;
+  } | null);
+  contests: Array<{
+    key: string;
+    slug?: string | null;
+    title: string;
+    body: string;
+    bodySlug?: string;
+    date: string;
+    seq: number;
+    contest: string;
+    contestSlug?: string | null;
+    share: number;
+    winners: Array<{
+      name: string;
+      party: string | null;
+      personSlug: string | null;
+      [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
+/** GET /api/v1/elections (view=lookup): The place lookup: the places a Northern Ireland postcode district or sector, or a Republic townland or electoral division name finds (q=), and for one place (the only match) every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected */
+export interface ElectionsLookupAnswer {
+  schemaVersion: number;
+  query: string;
+  matches: {
+    id: string;
+    name: string;
+    kind: string;
+    county: string;
+    ed: string;
+    district: string;
+    [key: string]: unknown;
+  }[];
+  place: ({
+    id: string;
+    name: string;
+    kind: string;
+    county: string;
+    ed: string;
+    district: string;
+    [key: string]: unknown;
+  } | null);
+  contests: Array<{
+    key: string;
+    slug?: string | null;
+    title: string;
+    body: string;
+    bodySlug?: string;
+    date: string;
+    seq: number;
+    contest: string;
+    contestSlug?: string | null;
+    share: number;
+    winners: Array<{
+      name: string;
+      party: string | null;
+      personSlug: string | null;
+      [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+  }>;
+  [key: string]: unknown;
+}
+
 /** GET /api/v1/elections (key=<absent> body=<given>): One body's elections, by date then key */
 export interface ElectionsIndexOfBodyAnswer {
   elections: Array<{
@@ -1972,6 +2177,10 @@ export interface V1Routes {
       citations: ElectionsCitationsAnswer;
       "area-index": ElectionsAreaIndexAnswer;
       "area-history": ElectionsAreaHistoryAnswer;
+      "open-data-election": ElectionsOpenDataElectionAnswer;
+      "open-data": ElectionsOpenDataAnswer;
+      "lookup-place": ElectionsLookupPlaceAnswer;
+      lookup: ElectionsLookupAnswer;
       "index-of-body": ElectionsIndexOfBodyAnswer;
       index: ElectionsIndexAnswer;
       "contest-by-slug": ElectionsContestBySlugAnswer;

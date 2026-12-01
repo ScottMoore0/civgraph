@@ -230,7 +230,8 @@ test('election: infobox, previous and next of the same body, result, constituenc
   assert.ok(body.includes('<dt>Electoral system</dt><dd>single transferable vote</dd>'));
   assert.match(body, /<dt>Seats<\/dt><dd>153<sup class="cg-ref">/);
   assert.ok(!body.includes('<dt>Electorate</dt>'), 'not every contest has an electorate');
-  assert.deepEqual(sectionIds(body), ['description', 'result', 'constituencies', 'sources']);
+  assert.deepEqual(sectionIds(body), ['description', 'result', 'constituencies', 'sources', 'data']);
+  assert.ok(body.includes('href="/elections/data/?key='), 'the open data section links the downloads of the election');
   assert.ok(body.includes('<p class="cg-record-section__note">By Phelim Birch</p>'));
   assert.ok(body.includes('<a href="/browse/persons/w-t-cosgrave-10">W T Cosgrave</a>'));
   assert.ok(body.includes('<a href="/browse/elections/dail-eireann-1927-09-15-cork-borough">Cork Borough</a>'));

@@ -19,7 +19,8 @@
       "q",
       "limit",
       "offset",
-      "person"
+      "person",
+      "place"
     ]
   },
   "x-civgraph-variants": [
@@ -125,6 +126,36 @@
       "summary": "Every contest held under one contest slug (slug=), any body, oldest first: its election, boundary map and candidates. A slug is a name, not a fixed area: bodies and redrawn boundaries can share one"
     },
     {
+      "name": "open-data-election",
+      "when": {
+        "view": "open-data",
+        "key": "*"
+      },
+      "summary": "One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election), the contests left out, and where its share-alike (CC BY-SA 4.0) contests are, when it has any"
+    },
+    {
+      "name": "open-data",
+      "when": {
+        "view": "open-data"
+      },
+      "summary": "The open data release: the CC BY 4.0 files' licence, attribution, the sources left out, totals, the bulk files; the share-alike (CC BY-SA 4.0) files' licence, credits, sources and bulk files; and every election with its file names in both sets (relative to baseUrl)"
+    },
+    {
+      "name": "lookup-place",
+      "when": {
+        "view": "lookup",
+        "place": "*"
+      },
+      "summary": "The place lookup for one place by its id (place=, as the matches give it): every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected"
+    },
+    {
+      "name": "lookup",
+      "when": {
+        "view": "lookup"
+      },
+      "summary": "The place lookup: the places a Northern Ireland postcode district or sector, or a Republic townland or electoral division name finds (q=), and for one place (the only match) every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected"
+    },
+    {
       "name": "index-of-body",
       "when": {
         "key": "",
@@ -221,6 +252,18 @@
     },
     {
       "$ref": "#/$defs/area-history"
+    },
+    {
+      "$ref": "#/$defs/open-data-election"
+    },
+    {
+      "$ref": "#/$defs/open-data"
+    },
+    {
+      "$ref": "#/$defs/lookup-place"
+    },
+    {
+      "$ref": "#/$defs/lookup"
     },
     {
       "$ref": "#/$defs/index-of-body"
@@ -1588,6 +1631,757 @@
         "schemaVersion",
         "slug",
         "name",
+        "contests"
+      ]
+    },
+    "open-data-election": {
+      "description": "One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election), the contests left out, and where its share-alike (CC BY-SA 4.0) contests are, when it has any",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number"
+        },
+        "licence": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "credit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "url",
+            "credit"
+          ]
+        },
+        "election": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "title",
+            "date"
+          ]
+        },
+        "withheld": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "contest": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "contest",
+              "reason"
+            ]
+          }
+        },
+        "shareAlike": {
+          "type": "object",
+          "properties": {
+            "licence": {
+              "type": "string"
+            },
+            "contests": {
+              "type": "number"
+            },
+            "json": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "licence",
+            "contests",
+            "json"
+          ]
+        },
+        "contests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "contest": {
+                "type": "string"
+              },
+              "contest_seq": {
+                "type": "number"
+              },
+              "sources": {
+                "type": "array"
+              },
+              "candidates": {
+                "type": "array"
+              }
+            },
+            "required": [
+              "contest",
+              "contest_seq",
+              "candidates"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "licence",
+        "election",
+        "withheld",
+        "contests"
+      ]
+    },
+    "open-data": {
+      "description": "The open data release: the CC BY 4.0 files' licence, attribution, the sources left out, totals, the bulk files; the share-alike (CC BY-SA 4.0) files' licence, credits, sources and bulk files; and every election with its file names in both sets (relative to baseUrl)",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number"
+        },
+        "licence": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "credit": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "url",
+            "credit"
+          ]
+        },
+        "attribution": {
+          "type": "object",
+          "properties": {
+            "credits": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "statements": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "credits",
+            "statements"
+          ]
+        },
+        "excludedSources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "licence": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "why": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "why"
+            ]
+          }
+        },
+        "baseUrl": {
+          "type": "string"
+        },
+        "totals": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "bulk": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "bytes": {
+                "type": "number"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "licence": {
+                "type": "string"
+              },
+              "rows": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "path",
+              "bytes",
+              "sha256"
+            ]
+          }
+        },
+        "shareAlike": {
+          "type": "object",
+          "properties": {
+            "licence": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "credit": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "url",
+                "credit"
+              ]
+            },
+            "attribution": {
+              "type": "object",
+              "properties": {
+                "credits": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "statements": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "credits",
+                "statements"
+              ]
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "licence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            },
+            "bulk": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "bytes": {
+                    "type": "number"
+                  },
+                  "sha256": {
+                    "type": "string"
+                  },
+                  "licence": {
+                    "type": "string"
+                  },
+                  "rows": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "path",
+                  "bytes",
+                  "sha256"
+                ]
+              }
+            }
+          },
+          "required": [
+            "licence",
+            "attribution",
+            "sources",
+            "bulk"
+          ]
+        },
+        "elections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "bodySlug": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "contests": {
+                "type": "number"
+              },
+              "shareAlike": {
+                "type": "number"
+              },
+              "withheld": {
+                "type": "number"
+              },
+              "candidacies": {
+                "type": "number"
+              },
+              "files": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "body",
+              "bodySlug",
+              "date",
+              "contests",
+              "shareAlike",
+              "withheld",
+              "files"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "licence",
+        "attribution",
+        "excludedSources",
+        "baseUrl",
+        "totals",
+        "bulk",
+        "shareAlike",
+        "elections"
+      ]
+    },
+    "lookup-place": {
+      "description": "The place lookup for one place by its id (place=, as the matches give it): every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number"
+        },
+        "query": {
+          "type": "string"
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "county": {
+                "type": "string"
+              },
+              "ed": {
+                "type": "string"
+              },
+              "district": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "county",
+              "ed",
+              "district"
+            ]
+          }
+        },
+        "place": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "county": {
+                  "type": "string"
+                },
+                "ed": {
+                  "type": "string"
+                },
+                "district": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "county",
+                "ed",
+                "district"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "bodySlug": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "seq": {
+                "type": "number"
+              },
+              "contest": {
+                "type": "string"
+              },
+              "contestSlug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "share": {
+                "type": "number"
+              },
+              "winners": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "party": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "personSlug": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "party",
+                    "personSlug"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "body",
+              "date",
+              "seq",
+              "contest",
+              "share",
+              "winners"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "query",
+        "matches",
+        "place",
+        "contests"
+      ]
+    },
+    "lookup": {
+      "description": "The place lookup: the places a Northern Ireland postcode district or sector, or a Republic townland or electoral division name finds (q=), and for one place (the only match) every election contest held on a boundary it lies in, oldest first, with the share of the place there and the members elected",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number"
+        },
+        "query": {
+          "type": "string"
+        },
+        "matches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "county": {
+                "type": "string"
+              },
+              "ed": {
+                "type": "string"
+              },
+              "district": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "kind",
+              "county",
+              "ed",
+              "district"
+            ]
+          }
+        },
+        "place": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "county": {
+                  "type": "string"
+                },
+                "ed": {
+                  "type": "string"
+                },
+                "district": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "county",
+                "ed",
+                "district"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "slug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "bodySlug": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "seq": {
+                "type": "number"
+              },
+              "contest": {
+                "type": "string"
+              },
+              "contestSlug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "share": {
+                "type": "number"
+              },
+              "winners": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "party": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "personSlug": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "party",
+                    "personSlug"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "body",
+              "date",
+              "seq",
+              "contest",
+              "share",
+              "winners"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "query",
+        "matches",
+        "place",
         "contests"
       ]
     },

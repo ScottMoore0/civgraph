@@ -22,9 +22,9 @@
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { API, BINDINGS, CACHE, PORTRAITS, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar } from './config.js';
+import { API, BINDINGS, CACHE, ELECTION_DATA, PORTRAITS, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar } from './config.js';
 
-export { API, BINDINGS, CACHE, PORTRAITS, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar };
+export { API, BINDINGS, CACHE, ELECTION_DATA, PORTRAITS, RUNTIME_VARS, SECRETS, SITE, binding, environmentFor, runtimeVar };
 
 /**
  * The Wikimedia projects, by registrable domain: a host is one of them when it is the domain or a
@@ -90,6 +90,7 @@ export const BUILD_VARS = Object.freeze({
   CIVGRAPH_PYTHON: { default: '', purpose: 'a Python with pypdf, for the register PDFs' },
   CIVGRAPH_WRANGLER_JS: { default: '', purpose: "wrangler's entry script, when it is not the project's" },
   CIVGRAPH_SITE_URL: { default: SITE.origin, purpose: 'the deployment verify-live checks' },
+  CIVGRAPH_LOCAL_BUCKET: { default: '', purpose: 'a folder standing in for the public bucket (MAPS_BUCKET) on the local servers: the open data release and the place lookup files' },
   CIVGRAPH_PORTRAITS_DIR: { default: 'tmp/portraits', purpose: 'where the person-portrait fetch writes its thumbnails for the R2 upload (gitignored)' },
   WALKER_DIR: { default: '', purpose: 'the Walker results working folder' },
   HOP_ARCHIVE: { default: '', purpose: 'the local History of Parliament archive (archive.sqlite)' },

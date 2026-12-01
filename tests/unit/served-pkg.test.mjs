@@ -39,6 +39,7 @@ const SERVED = [
   'pkg/core/src/life-dates.mjs',
   'pkg/core/src/link-health.mjs',
   'pkg/core/src/party-events.mjs',
+  'pkg/core/src/place-lookup.mjs', // the place lookup's matching and page, shared with the server (owner O-B, 29 Nov 2026)
   'pkg/core/src/portrait.mjs',
   'pkg/core/src/qub-formats.mjs',
   'pkg/core/src/register-addresses.mjs',

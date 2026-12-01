@@ -1380,6 +1380,9 @@ browse.female	browse	Female		UNTRANSLATED - English shown
 browse.male	browse	Male		UNTRANSLATED - English shown
 browse.photo	browse	Photo:		UNTRANSLATED - English shown
 browse.via	browse	via		UNTRANSLATED - English shown
+browse.download_these_results_csv_and_json_cc_by_4_0	browse	Download these results (CSV and JSON, CC BY 4.0)		UNTRANSLATED - English shown
+browse.the_same_results_from_the_api	browse	The same results from the API		UNTRANSLATED - English shown
+browse.every_election_downloads_and_api	browse	Every election: downloads and API		UNTRANSLATED - English shown
 catalogue-names.historic_geographies	catalogue-names	Historic Geographies	Tíreolaíochtaí Stairiúla	draft - needs review
 catalogue-names.the_territorial_fabric_the_units_ireland_has_been_divide	catalogue-names	The territorial fabric: the units Ireland has been divided into, from the townland up.	An fabraic chríochach: na haonaid ina bhfuil Éire roinnte, ón mbaile fearainn aníos.	draft - needs review
 catalogue-names.government_administration	catalogue-names	Government & Administration	Rialtas agus Riarachán	draft - needs review
@@ -2682,6 +2685,74 @@ elections.map_pattern.shared_many	elections	Shared: {parties}, {seats} seats eac
 elections.bodies.bodies_group	elections	Parliaments, assemblies and offices		UNTRANSLATED - English shown
 elections.bodies.councils_group	elections	Other councils		UNTRANSLATED - English shown
 elections.home.recent	elections	The latest election of each body		UNTRANSLATED - English shown
+elections.lookup.title	elections	Look up a place		UNTRANSLATED - English shown
+elections.lookup.lead	elections	Type a Northern Ireland postcode district or sector (BT9, BT9 5), or a townland or electoral division in the Republic. The page lists every constituency, ward or division the place was in, and who won.		UNTRANSLATED - English shown
+elections.lookup.label	elections	Postcode, townland or electoral division		UNTRANSLATED - English shown
+elections.lookup.button	elections	Look up		UNTRANSLATED - English shown
+elections.lookup.choose	elections	More than one place has this name. Choose one:		UNTRANSLATED - English shown
+elections.lookup.none	elections	No place of that name is held. Try a postcode district (BT9) or sector (BT9 5), or the townland or electoral division name.		UNTRANSLATED - English shown
+elections.lookup.no_contests	elections	No contest held in this place is on a boundary map yet.		UNTRANSLATED - English shown
+elections.lookup.coverage	elections	Only contests matched to a boundary map are listed. Where a place lies in more than one area, each is listed with the share of the place in it.		UNTRANSLATED - English shown
+elections.lookup.share	elections	{pct} of the place		UNTRANSLATED - English shown
+elections.lookup.elected	elections	Elected		UNTRANSLATED - English shown
+elections.lookup.date	elections	Date		UNTRANSLATED - English shown
+elections.lookup.election	elections	Election		UNTRANSLATED - English shown
+elections.lookup.area	elections	Area		UNTRANSLATED - English shown
+elections.lookup.townland	elections	Townland		UNTRANSLATED - English shown
+elections.lookup.ed	elections	Electoral division		UNTRANSLATED - English shown
+elections.lookup.district	elections	Postcode district		UNTRANSLATED - English shown
+elections.lookup.sector	elections	Postcode sector		UNTRANSLATED - English shown
+elections.lookup.county	elections	County {name}		UNTRANSLATED - English shown
+elections.lookup.in_ed	elections	electoral division of {name}		UNTRANSLATED - English shown
+elections.lookup.unavailable	elections	The place lookup is not available yet.		UNTRANSLATED - English shown
+elections.lookup.contests	elections	{n} contests		UNTRANSLATED - English shown
+elections.lookup.crumb	elections	Elections		UNTRANSLATED - English shown
+elections.data.title	elections	Data and API		UNTRANSLATED - English shown
+elections.data.lead	elections	Civgraph's election results, free to reuse under the Creative Commons Attribution 4.0 licence: every election as CSV and JSON, the whole set in bulk, and the same records from the API.		UNTRANSLATED - English shown
+elections.data.crumb	elections	Elections		UNTRANSLATED - English shown
+elections.data.licence	elections	Licence		UNTRANSLATED - English shown
+elections.data.credit	elections	Credit		UNTRANSLATED - English shown
+elections.data.credits_head	elections	Sources used with credit		UNTRANSLATED - English shown
+elections.data.statements_head	elections	Licence statements		UNTRANSLATED - English shown
+elections.data.bulk	elections	Bulk files		UNTRANSLATED - English shown
+elections.data.file	elections	File		UNTRANSLATED - English shown
+elections.data.rows	elections	Rows		UNTRANSLATED - English shown
+elections.data.size	elections	Size		UNTRANSLATED - English shown
+elections.data.readme	elections	Columns and notes: README.txt and datapackage.json.		UNTRANSLATED - English shown
+elections.data.each	elections	Each election		UNTRANSLATED - English shown
+elections.data.body	elections	Body		UNTRANSLATED - English shown
+elections.data.date	elections	Date		UNTRANSLATED - English shown
+elections.data.election	elections	Election		UNTRANSLATED - English shown
+elections.data.contests	elections	Contests		UNTRANSLATED - English shown
+elections.data.withheld	elections	Left out		UNTRANSLATED - English shown
+elections.data.files	elections	Files		UNTRANSLATED - English shown
+elections.data.counts	elections	counts		UNTRANSLATED - English shown
+elections.data.share_alike_head	elections	Share-alike files		UNTRANSLATED - English shown
+elections.data.share_alike_lead	elections	Contests whose only sources are share-alike, such as Wikipedia, are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.		UNTRANSLATED - English shown
+elections.data.share_alike_sources	elections	Share-alike sources		UNTRANSLATED - English shown
+elections.data.share_alike_total	elections	{n} contests		UNTRANSLATED - English shown
+elections.data.share_alike_short	elections	CC BY-SA		UNTRANSLATED - English shown
+elections.data.excluded_head	elections	What is left out		UNTRANSLATED - English shown
+elections.data.excluded_lead	elections	Figures that rest only on these sources are used to cross-check only, and are in neither set of files. Every row names the source it rests on.		UNTRANSLATED - English shown
+elections.data.withheld_total	elections	{n} contests are left out for this reason; the withheld list names them, with no figures.		UNTRANSLATED - English shown
+elections.data.api_head	elections	API		UNTRANSLATED - English shown
+elections.data.api_lead	elections	The same records as JSON, free and without a key. Answers change only by addition.		UNTRANSLATED - English shown
+elections.data.api_index	elections	every route and its parameters		UNTRANSLATED - English shown
+elections.data.api_openapi	elections	the OpenAPI description of every answer		UNTRANSLATED - English shown
+elections.data.api_elections	elections	every election		UNTRANSLATED - English shown
+elections.data.api_contest	elections	one contest with its candidates and counts		UNTRANSLATED - English shown
+elections.data.api_release	elections	the release: licence, files, every election		UNTRANSLATED - English shown
+elections.data.api_election	elections	one election of the release		UNTRANSLATED - English shown
+elections.data.api_lookup	elections	a place's contests and winners		UNTRANSLATED - English shown
+elections.data.api_fair	elections	At most 150 requests in 10 seconds from one address. For whole datasets use the files above.		UNTRANSLATED - English shown
+elections.data.missing	elections	The downloads are not published yet.		UNTRANSLATED - English shown
+elections.data.all_bodies	elections	Every body		UNTRANSLATED - English shown
+elections.data.pick	elections	Show		UNTRANSLATED - English shown
+elections.data.tab	elections	Data and API		UNTRANSLATED - English shown
+elections.data.election_label	elections	Data		UNTRANSLATED - English shown
+elections.data.election_files	elections	CSV and JSON (CC BY 4.0)		UNTRANSLATED - English shown
+elections.data.api_link	elections	API		UNTRANSLATED - English shown
+elections.lookup.home_link	elections	Look up a place: postcode, townland or electoral division		UNTRANSLATED - English shown
 general.january	general	January	Eanáir	draft - needs review
 general.february	general	February	Feabhra	draft - needs review
 general.march	general	March	Márta	draft - needs review

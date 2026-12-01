@@ -79,6 +79,7 @@ function ctOf(name) {
     if (name.endsWith('.pdf')) return 'application/pdf';
     if (name.endsWith('.json')) return 'application/json';
     if (name.endsWith('.txt')) return 'text/plain; charset=utf-8';
+    if (name.endsWith('.csv')) return 'text/csv; charset=utf-8';
     return 'application/octet-stream';
 }
 

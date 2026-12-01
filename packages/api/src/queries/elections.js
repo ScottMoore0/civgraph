@@ -165,6 +165,25 @@ export const ELECTIONS_API = Object.freeze({
      FROM (SELECT k.election_key AS electionKey, k.seq, e.date FROM ${T.elections} e CROSS JOIN contests k ON k.election_key = e.key AND k.slug = ?1) AS a
      CROSS JOIN candidacies c ON c.election_key = a.electionKey AND c.contest_seq = a.seq
      ORDER BY a.date, a.electionKey, a.seq, c.ord`,
+  /**
+   * [parts JSON: [[layer id, feature id, share 0-1], ...]] -> every election contest held on one of
+   * those boundary features, with the share of the place in it and one row per member elected
+   * (none for a contest with no winner on record): the place lookup (owner O-B, 29 Nov 2026;
+   * packages/core/src/place-lookup.mjs contestsOf). Uses contest_features' (layer_id, feature_id) index.
+   */
+  placeContests: `WITH want AS (SELECT json_extract(value, '$[0]') AS layer, CAST(json_extract(value, '$[1]') AS TEXT) AS fid, json_extract(value, '$[2]') AS share FROM json_each(?1))
+     SELECT e.key, e.slug, e.display_title AS title, e.body, e.body_slug AS bodySlug, e.date, e.kind,
+       k.seq, k.name AS contest, k.slug AS contestSlug, k.seats_total AS seats, MAX(w.share) AS share,
+       c.name AS winner, c.party_label AS party,
+       (SELECT p.slug FROM person_cards p WHERE p.id = c.person_id ORDER BY p.ord LIMIT 1) AS personSlug, c.ord
+     FROM want w
+     JOIN contest_features f ON f.layer_id = w.layer AND f.feature_id = w.fid AND f.matched = 1
+     JOIN contests k ON k.election_key = f.election_key AND k.seq = f.contest_seq
+     JOIN ${T.elections} e ON e.key = f.election_key
+     LEFT JOIN candidacies c ON c.election_key = k.election_key AND c.contest_seq = k.seq AND (c.elected = 1 OR c.status LIKE '%unopposed%')
+     WHERE (e.contest_type IS NULL OR e.contest_type = 'election') AND COALESCE(e.placeholder, 0) = 0
+     GROUP BY e.key, k.seq, c.ord
+     ORDER BY e.date, e.key, k.seq, c.ord`,
 });
 
 export const ELECTION_CARDS = Object.freeze({
