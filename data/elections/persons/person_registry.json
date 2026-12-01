@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 171076,
+ "idHighWater": 171319,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -57,8 +57,8 @@
    "fix-john-carson-ballymena"
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
-  "crossSystemMerges": 1055,
-  "sameNameLeftSplit": 2969
+  "crossSystemMerges": 1056,
+  "sameNameLeftSplit": 2972
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171016
+    171254
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171062
+    171303
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171064
+    171305
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171065
+    171306
    ]
   },
   {
@@ -60530,7 +60530,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171032
+    171270
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170971,
-    170990,
-    171035,
-    171036
+    171209,
+    171228,
+    171273,
+    171274
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171000,
-    171001,
-    171018,
-    171070
+    171238,
+    171239,
+    171256,
+    171311
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170977,
-    170978,
-    171044,
-    171045
+    171215,
+    171216,
+    171283,
+    171284
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170979,
-    170995,
-    171007,
-    171046
+    171217,
+    171233,
+    171245,
+    171286
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170984,
-    171063
+    171222,
+    171304
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170985,
-    171002,
-    171072,
-    171073,
-    171074
+    171223,
+    171240,
+    171313,
+    171314,
+    171315
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170962,
-    170969,
-    171027,
-    171028
+    171200,
+    171207,
+    171265,
+    171266
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170999,
-    171017,
-    171066,
-    171067,
-    171068,
-    171069
+    171237,
+    171255,
+    171307,
+    171308,
+    171309,
+    171310
    ]
   },
   {
@@ -70325,9 +70325,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170963,
-    170964,
-    170992
+    171201,
+    171202,
+    171230
    ]
   },
   {
@@ -70365,11 +70365,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170974,
-    170993,
-    170994,
-    171006,
-    171041
+    171212,
+    171231,
+    171232,
+    171244,
+    171279
    ]
   },
   {
@@ -70406,10 +70406,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170960,
-    170965,
-    171053,
-    171054
+    171198,
+    171203,
+    171293,
+    171294
    ]
   },
   {
@@ -72563,11 +72563,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170961,
-    171019,
-    171020,
-    171021,
-    171075
+    171199,
+    171257,
+    171258,
+    171259,
+    171316
    ]
   },
   {
@@ -75764,12 +75764,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170966,
-    170996,
-    171012,
-    171013,
-    171055,
-    171056
+    171204,
+    171234,
+    171250,
+    171251,
+    171296,
+    171297
    ]
   },
   {
@@ -75807,11 +75807,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170967,
-    170982,
-    170997,
-    171057,
-    171058
+    171205,
+    171220,
+    171235,
+    171298,
+    171299
    ]
   },
   {
@@ -75851,13 +75851,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170983,
-    170998,
-    171014,
-    171015,
-    171059,
-    171060,
-    171061
+    171221,
+    171236,
+    171252,
+    171253,
+    171300,
+    171301,
+    171302
    ]
   },
   {
@@ -83788,12 +83788,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170970,
-    170987,
-    170988,
-    170989,
-    171030,
-    171031
+    171208,
+    171225,
+    171226,
+    171227,
+    171268,
+    171269
    ]
   },
   {
@@ -83959,11 +83959,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170972,
-    170973,
-    170991,
-    171039,
-    171040
+    171210,
+    171211,
+    171229,
+    171277,
+    171278
    ]
   },
   {
@@ -83999,9 +83999,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170975,
-    171042,
-    171043
+    171213,
+    171280,
+    171281
    ]
   },
   {
@@ -84040,12 +84040,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    170980,
-    170981,
-    171009,
-    171010,
-    171011,
-    171052
+    171218,
+    171219,
+    171247,
+    171248,
+    171249,
+    171292
    ]
   },
   {
@@ -121670,10 +121670,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171023,
-    171024,
-    171025,
-    171026
+    171261,
+    171262,
+    171263,
+    171264
    ]
   },
   {
@@ -121708,8 +121708,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171004,
-    171029
+    171242,
+    171267
    ]
   },
   {
@@ -127002,10 +127002,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171048,
-    171049,
-    171050,
-    171051
+    171288,
+    171289,
+    171290,
+    171291
    ]
   },
   {
@@ -127254,16 +127254,18 @@
     "john algie"
    ],
    "sourceIds": [
+    "John Algie|",
     "T1057487774"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1973,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1964,
    "lastYear": 1977,
    "bodies": [
-    "local-government"
+    "local-government",
+    "newtownards-borough-council"
    ],
    "parties": [
     "UUP"
@@ -147401,7 +147403,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    170986
+    171224
    ]
   },
   {
@@ -167420,7 +167422,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171034
+    171272
    ]
   },
   {
@@ -170995,7 +170997,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171033
+    171271
    ]
   },
   {
@@ -207822,8 +207824,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171037,
-    171038
+    171275,
+    171276
    ]
   },
   {
@@ -207857,7 +207859,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171047
+    171287
    ]
   },
   {
@@ -270539,7 +270541,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171071
+    171312
    ]
   },
   {
@@ -328661,7 +328663,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    171003
+    171241
    ]
   },
   {
@@ -363499,7 +363501,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    170968
+    171206
    ]
   },
   {
@@ -511978,7 +511980,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    170976
+    171214
    ]
   },
   {
@@ -513331,7 +513333,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171022
+    171260
    ]
   },
   {
@@ -515494,7 +515496,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171005
+    171243
    ]
   },
   {
@@ -563651,7 +563653,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    171008
+    171246
    ]
   },
   {
@@ -578249,7 +578251,7 @@
     "henry kenny"
    ],
    "mergedFrom": [
-    171076
+    171319
    ]
   },
   {
@@ -739116,7 +739118,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p136693",
@@ -781221,8 +781224,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
+   "candidacies": 8,
+   "contests": 8,
    "firstYear": 1946,
    "lastYear": 1967,
    "bodies": [
@@ -813385,10 +813388,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1955,
    "bodies": [
     "aughnacloy-town-commissioners"
    ],
@@ -825226,8 +825229,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1923,
    "lastYear": 1964,
    "bodies": [
@@ -827021,10 +827024,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1955,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "dungannon-urban-district-council"
    ],
@@ -841977,8 +841980,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 10,
+   "contests": 10,
    "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
@@ -855560,8 +855563,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1955,
    "lastYear": 1967,
    "bodies": [
@@ -859410,7 +859413,8 @@
    "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p142880",
@@ -976610,8 +976614,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
+   "candidacies": 8,
+   "contests": 8,
    "firstYear": 1924,
    "lastYear": 1972,
    "bodies": [
@@ -1080545,6 +1080549,254 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
+  },
+  {
+   "id": "p171146",
+   "personId": 171146,
+   "displayName": "Stewart A. M'Kinney",
+   "aliases": [
+    "Stewart A. M'Kinney"
+   ],
+   "matchKeys": [
+    "stewart a m kinney"
+   ],
+   "sourceIds": [
+    "Stewart A. M'Kinney|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p171170",
+   "personId": 171170,
+   "displayName": "John D. Beckett",
+   "aliases": [
+    "John D. Beckett"
+   ],
+   "matchKeys": [
+    "john d beckett"
+   ],
+   "sourceIds": [
+    "John D. Beckett|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p171176",
+   "personId": 171176,
+   "displayName": "Raymond Carson",
+   "aliases": [
+    "Raymond Carson"
+   ],
+   "matchKeys": [
+    "raymond carson"
+   ],
+   "sourceIds": [
+    "Raymond Carson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p171179",
+   "personId": 171179,
+   "displayName": "Samuel Gracey",
+   "aliases": [
+    "Samuel Gracey"
+   ],
+   "matchKeys": [
+    "samuel gracey"
+   ],
+   "sourceIds": [
+    "Samuel Gracey|NI Labour"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
+   ],
+   "parties": [
+    "NI Labour"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p171282",
+   "personId": 171282,
+   "displayName": "F. Quinn",
+   "aliases": [
+    "F. Quinn"
+   ],
+   "matchKeys": [
+    "f quinn"
+   ],
+   "sourceIds": [
+    "F. Quinn|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p171285",
+   "personId": 171285,
+   "displayName": "H. Mercer",
+   "aliases": [
+    "H. Mercer"
+   ],
+   "matchKeys": [
+    "h mercer"
+   ],
+   "sourceIds": [
+    "H. Mercer|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p171295",
+   "personId": 171295,
+   "displayName": "P. Campbell",
+   "aliases": [
+    "P. Campbell"
+   ],
+   "matchKeys": [
+    "p campbell"
+   ],
+   "sourceIds": [
+    "P. Campbell||Aughnacloy"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p171317",
+   "personId": 171317,
+   "displayName": "W. A. Lamb",
+   "aliases": [
+    "W. A. Lamb"
+   ],
+   "matchKeys": [
+    "w a lamb"
+   ],
+   "sourceIds": [
+    "W. A. Lamb|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p171318",
+   "personId": 171318,
+   "displayName": "William Orr",
+   "aliases": [
+    "William Orr"
+   ],
+   "matchKeys": [
+    "william orr"
+   ],
+   "sourceIds": [
+    "William Orr||Newtownards Castle Ward"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "newtownards-borough-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",

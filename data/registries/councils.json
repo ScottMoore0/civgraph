@@ -69,6 +69,38 @@
    "cites": "History: the council has its origins in Belfast Corporation; the Lord Mayoralty dates from 1892; the council took its present form after the elections of May 1973 (the Local Government (Modification of Borough Charters) Order (Northern Ireland) 1973 keeps its aldermen); the council elected on 22 May 2014 sat in shadow until it took its powers on 1 April 2015, its district enlarged by parts of Castlereagh, Lisburn and North Down.",
    "url": "https://en.wikipedia.org/wiki/Belfast_City_Council",
    "accessed": "2026-11-07"
+  },
+  "belfast-gazette-1959-05-29-p182": {
+   "title": "The Belfast Gazette, no. 1979, 29 May 1959, p. 182 (notice \"Aughnacloy\")",
+   "published": "Belfast: HMSO",
+   "cites": "The Ministry of Health and Local Government has made the Local Government (Dissolution of Commissioners) (Aughnacloy) Order (Northern Ireland), 1959, dissolving the Commissioners and transferring their functions; the order is S.R. & O. (N.I.) 1959 No. 50 (number read on the page image). The notice does not name the council that receives the functions.",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/1979/page/182",
+   "accessed": "2026-12-01"
+  },
+  "belfast-gazette-1962-04-06-p124": {
+   "title": "The Belfast Gazette, no. 2128, 6 April 1962, p. 124 (notice \"Antrim\")",
+   "published": "Belfast: HMSO",
+   "cites": "The Ministry of Health and Local Government has made the Local Government (Dissolution of Commissioners) (Antrim) Order (Northern Ireland), 1962, dissolving the Antrim Town Commissioners and transferring their functions to Antrim Rural District Council; the order is S.R. & O. (N.I.) 1962 No. 50 (number read on the page image).",
+   "url": "https://www.thegazette.co.uk/Belfast/issue/2128/page/124",
+   "accessed": "2026-12-01"
+  },
+  "bnl-1958-06-06-p7": {
+   "title": "Belfast News-Letter, 6 June 1958, p. 7 (\"Town Commissioners\", Stormont answers)",
+   "cites": "The Minister of Health and Local Government said in answer to a question that Aughnacloy Town Commissioners had indicated that they wished to hand their functions over to Clogher Rural Council, and that his department was in touch with both bodies (via the Irish Newspaper Archives).",
+   "url": "https://irishnewsarchive.com/?a=d&d=BNL19580606.1.7",
+   "accessed": "2026-12-01"
+  },
+  "bnl-1961-08-16-p5": {
+   "title": "Belfast News-Letter, 16 August 1961, p. 5 (\"End of the Antrim Town Commission\")",
+   "cites": "Antrim Town Commissioners, the last in Northern Ireland, were to dissolve themselves in September 1961 under regulations that let town commissioners do so, as those of Aughnacloy and Gilford had; their powers were to pass to Antrim Rural District Council (via the Irish Newspaper Archives).",
+   "url": "https://irishnewsarchive.com/?a=d&d=BNL19610816.1.5",
+   "accessed": "2026-12-01"
+  },
+  "bnl-1961-09-18-p7": {
+   "title": "Belfast News-Letter, 18 September 1961, p. 7 (\"Antrim Town Commission dissolved\")",
+   "cites": "The week of events marking the dissolution of Antrim Town Commissioners ended on Saturday 16 September 1961; the chairman, S. M. Anketell, said that urban status had been refused and the commissioners had decided to dissolve themselves (via the Irish Newspaper Archives).",
+   "url": "https://irishnewsarchive.com/?a=d&d=BNL19610918.1.7",
+   "accessed": "2026-12-01"
   }
  },
  "types": {
@@ -182,7 +214,18 @@
     "pre1973Council": true,
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
-   }
+   },
+   "predecessors": [
+    {
+     "id": "antrim-town-commissioners",
+     "basis": [
+      {
+       "type": "abolished",
+       "source": "cite:belfast-gazette-1962-04-06-p124"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "antrim-town-commissioners",
@@ -201,7 +244,29 @@
     "pre1973Council": true,
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
-   }
+   },
+   "successors": [
+    {
+     "id": "antrim-rural-district-council",
+     "basis": [
+      {
+       "type": "abolished",
+       "source": "cite:belfast-gazette-1962-04-06-p124"
+      }
+     ]
+    }
+   ],
+   "findings": [
+    {
+     "about": "abolished",
+     "text": "Wound itself up in September 1961, Antrim Rural District Council taking over its powers, and was dissolved by the Local Government (Dissolution of Commissioners) (Antrim) Order (Northern Ireland) 1962, S.R. & O. (N.I.) 1962 No. 50, which transferred its functions to Antrim Rural District Council (notice of 6 April 1962).",
+     "sources": [
+      "cite:belfast-gazette-1962-04-06-p124",
+      "cite:bnl-1961-08-16-p5",
+      "cite:bnl-1961-09-18-p7"
+     ]
+    }
+   ]
   },
   {
    "id": "armagh-county-council",
@@ -318,7 +383,17 @@
     "pre1973Council": true,
     "niCouncils1923_67": true,
     "resultsOnly1923_67": true
-   }
+   },
+   "findings": [
+    {
+     "about": "abolished",
+     "text": "Dissolved by the Local Government (Dissolution of Commissioners) (Aughnacloy) Order (Northern Ireland) 1959, S.R. & O. (N.I.) 1959 No. 50, which transferred its functions (notice of 29 May 1959); the notice does not name the council that received them. In June 1958 the Minister had said the Commissioners wished to hand their functions over to Clogher Rural Council.",
+     "sources": [
+      "cite:belfast-gazette-1959-05-29-p182",
+      "cite:bnl-1958-06-06-p7"
+     ]
+    }
+   ]
   },
   {
    "id": "ballycastle-rural-district-council",
