@@ -3,8 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { bodyTerms, listCitations, TERMS_DOCUMENT } from '../../packages/api/src/handlers/votes/index.js';
-import { VOTES } from '../../packages/api/src/queries/votes.js';
+import { bodyTerms, listCitations, TERMS_DOCUMENT } from '@civgraph/api/handlers/votes/index.js';
+import { VOTES } from '@civgraph/api/queries/votes.js';
 
 test('view=terms: one body’s terms from the registry document, oldest first; null for a body it does not hold', () => {
   const doc = JSON.parse(readFileSync('data/registries/legislature-terms.json', 'utf8'));

@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 171788,
+ "idHighWater": 171905,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171728
+    171845
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171774
+    171891
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171776
+    171893
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171777
+    171894
    ]
   },
   {
@@ -60530,7 +60530,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171744
+    171861
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171683,
-    171702,
-    171747,
-    171748
+    171800,
+    171819,
+    171864,
+    171865
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171712,
-    171713,
-    171730,
-    171782
+    171829,
+    171830,
+    171847,
+    171899
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171689,
-    171690,
-    171756,
-    171757
+    171806,
+    171807,
+    171873,
+    171874
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171691,
-    171707,
-    171719,
-    171758
+    171808,
+    171824,
+    171836,
+    171875
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171696,
-    171775
+    171813,
+    171892
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171697,
-    171714,
-    171784,
-    171785,
-    171786
+    171814,
+    171831,
+    171901,
+    171902,
+    171903
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171674,
-    171681,
-    171739,
-    171740
+    171791,
+    171798,
+    171856,
+    171857
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171711,
-    171729,
-    171778,
-    171779,
-    171780,
-    171781
+    171828,
+    171846,
+    171895,
+    171896,
+    171897,
+    171898
    ]
   },
   {
@@ -70325,9 +70325,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171675,
-    171676,
-    171704
+    171792,
+    171793,
+    171821
    ]
   },
   {
@@ -70365,11 +70365,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171686,
-    171705,
-    171706,
-    171718,
-    171753
+    171803,
+    171822,
+    171823,
+    171835,
+    171870
    ]
   },
   {
@@ -70406,10 +70406,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171672,
-    171677,
-    171765,
-    171766
+    171789,
+    171794,
+    171882,
+    171883
    ]
   },
   {
@@ -72563,11 +72563,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171673,
-    171731,
-    171732,
-    171733,
-    171787
+    171790,
+    171848,
+    171849,
+    171850,
+    171904
    ]
   },
   {
@@ -75764,12 +75764,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171678,
-    171708,
-    171724,
-    171725,
-    171767,
-    171768
+    171795,
+    171825,
+    171841,
+    171842,
+    171884,
+    171885
    ]
   },
   {
@@ -75807,11 +75807,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171679,
-    171694,
-    171709,
-    171769,
-    171770
+    171796,
+    171811,
+    171826,
+    171886,
+    171887
    ]
   },
   {
@@ -75851,13 +75851,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171695,
-    171710,
-    171726,
-    171727,
-    171771,
-    171772,
-    171773
+    171812,
+    171827,
+    171843,
+    171844,
+    171888,
+    171889,
+    171890
    ]
   },
   {
@@ -83788,12 +83788,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171682,
-    171699,
-    171700,
-    171701,
-    171742,
-    171743
+    171799,
+    171816,
+    171817,
+    171818,
+    171859,
+    171860
    ]
   },
   {
@@ -83959,11 +83959,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171684,
-    171685,
-    171703,
-    171751,
-    171752
+    171801,
+    171802,
+    171820,
+    171868,
+    171869
    ]
   },
   {
@@ -83999,9 +83999,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171687,
-    171754,
-    171755
+    171804,
+    171871,
+    171872
    ]
   },
   {
@@ -84040,12 +84040,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171692,
-    171693,
-    171721,
-    171722,
-    171723,
-    171764
+    171809,
+    171810,
+    171838,
+    171839,
+    171840,
+    171881
    ]
   },
   {
@@ -121670,10 +121670,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171735,
-    171736,
-    171737,
-    171738
+    171852,
+    171853,
+    171854,
+    171855
    ]
   },
   {
@@ -121708,8 +121708,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171716,
-    171741
+    171833,
+    171858
    ]
   },
   {
@@ -127002,10 +127002,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171760,
-    171761,
-    171762,
-    171763
+    171877,
+    171878,
+    171879,
+    171880
    ]
   },
   {
@@ -147403,7 +147403,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    171698
+    171815
    ]
   },
   {
@@ -167422,7 +167422,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171746
+    171863
    ]
   },
   {
@@ -170997,7 +170997,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171745
+    171862
    ]
   },
   {
@@ -207824,8 +207824,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171749,
-    171750
+    171866,
+    171867
    ]
   },
   {
@@ -207859,7 +207859,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171759
+    171876
    ]
   },
   {
@@ -270541,7 +270541,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171783
+    171900
    ]
   },
   {
@@ -328663,7 +328663,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    171715
+    171832
    ]
   },
   {
@@ -363501,7 +363501,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    171680
+    171797
    ]
   },
   {
@@ -511980,7 +511980,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    171688
+    171805
    ]
   },
   {
@@ -513333,7 +513333,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171734
+    171851
    ]
   },
   {
@@ -515496,7 +515496,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    171717
+    171834
    ]
   },
   {
@@ -563653,7 +563653,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    171720
+    171837
    ]
   },
   {
@@ -578251,7 +578251,7 @@
     "henry kenny"
    ],
    "mergedFrom": [
-    171788
+    171905
    ]
   },
   {
@@ -1084528,6 +1084528,381 @@
    "sourceIds": [],
    "sourcePersonIds": [],
    "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900156",
+   "personId": 900156,
+   "displayName": "John O'Byrne",
+   "aliases": [
+    "John O'Byrne"
+   ],
+   "matchKeys": [
+    "john o byrne"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q6250786"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900157",
+   "personId": 900157,
+   "displayName": "Kevin Haugh",
+   "aliases": [
+    "Kevin Haugh"
+   ],
+   "matchKeys": [
+    "kevin haugh"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q6396467"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900158",
+   "personId": 900158,
+   "displayName": "Kevin Dixon",
+   "aliases": [
+    "Kevin Dixon"
+   ],
+   "matchKeys": [
+    "kevin dixon"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q6396154"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900159",
+   "personId": 900159,
+   "displayName": "Charles Casey",
+   "aliases": [
+    "Charles Casey"
+   ],
+   "matchKeys": [
+    "charles casey"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q5076130"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900160",
+   "personId": 900160,
+   "displayName": "Thomas Teevan",
+   "aliases": [
+    "Thomas Teevan"
+   ],
+   "matchKeys": [
+    "thomas teevan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q7794393"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900161",
+   "personId": 900161,
+   "displayName": "Aindrias Ó Caoimh",
+   "aliases": [
+    "Aindrias Ó Caoimh"
+   ],
+   "matchKeys": [
+    "aindrias o caoimh"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q4697417"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900162",
+   "personId": 900162,
+   "displayName": "Colm Condon",
+   "aliases": [
+    "Colm Condon"
+   ],
+   "matchKeys": [
+    "colm condon"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q5147664"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900163",
+   "personId": 900163,
+   "displayName": "Anthony J. Hederman",
+   "aliases": [
+    "Anthony J. Hederman"
+   ],
+   "matchKeys": [
+    "anthony j hederman"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q4772808"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900164",
+   "personId": 900164,
+   "displayName": "Peter Sutherland",
+   "aliases": [
+    "Peter Sutherland"
+   ],
+   "matchKeys": [
+    "peter sutherland"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q964396"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900165",
+   "personId": 900165,
+   "displayName": "Patrick Connolly",
+   "aliases": [
+    "Patrick Connolly"
+   ],
+   "matchKeys": [
+    "patrick connolly"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q7146267"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900166",
+   "personId": 900166,
+   "displayName": "John L. Murray",
+   "aliases": [
+    "John L. Murray"
+   ],
+   "matchKeys": [
+    "john l murray"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q1572237"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900167",
+   "personId": 900167,
+   "displayName": "John Rogers",
+   "aliases": [
+    "John Rogers"
+   ],
+   "matchKeys": [
+    "john rogers"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q6255415"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900168",
+   "personId": 900168,
+   "displayName": "Harry Whelehan",
+   "aliases": [
+    "Harry Whelehan"
+   ],
+   "matchKeys": [
+    "harry whelehan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q5673335"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900169",
+   "personId": 900169,
+   "displayName": "Eoghan Fitzsimons",
+   "aliases": [
+    "Eoghan Fitzsimons"
+   ],
+   "matchKeys": [
+    "eoghan fitzsimons"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q5381674"
+   ],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p900170",
+   "personId": 900170,
+   "displayName": "Dermot Gleeson",
+   "aliases": [
+    "Dermot Gleeson"
+   ],
+   "matchKeys": [
+    "dermot gleeson"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q5262808"
+   ],
    "candidacies": 0,
    "contests": 0,
    "firstYear": null,
