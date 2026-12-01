@@ -473,15 +473,19 @@ function withSameYearMonth(title, { date = '', sameYearGeneral = false }) {
   return month && /^\d{4} /.test(title) ? `${month} ${title}` : title;
 }
 
+/** The slug ending of a party-internal body (docs/facts-model.md). */
+export const PARTY_INTERNAL_SLUG = /-(leadership|nomination|ballot)$/;
+
 /**
- * A party-internal body: a party's leadership or nomination ballots, whose electorate is a party
- * body (data/elections-source/data/elections_index.json bodyType "party-internal"; the slug ends
- * -leadership or -nomination, which scripts/check/rules/facts-model.mjs holds to).
+ * A party-internal body: a party's leadership or nomination ballots, or its members' ballots on a
+ * proposal (the 2020 programme-for-government ballots), whose electorate is a party body
+ * (data/elections-source/data/elections_index.json bodyType "party-internal"; the slug ends
+ * -leadership, -nomination or -ballot, which scripts/check/rules/facts-model.mjs holds to).
  * @param {ElectionNameScope} [scope]
  */
 export function isPartyInternalBody({ body = '', bodySlug = '' } = {}) {
-  if (bodySlug) return /-(leadership|nomination)$/.test(String(bodySlug));
-  return /(leadership|nomination)$/i.test(String(body || '').trim());
+  if (bodySlug) return PARTY_INTERNAL_SLUG.test(String(bodySlug));
+  return /(leadership|nomination|ballot)$/i.test(String(body || '').trim());
 }
 
 /**
@@ -521,7 +525,8 @@ export function canonicalElectionTitle({
   // holds is the administrative counties' alone (Phelim Birch's review, 11 Nov 2026).
   if (bodySlug === 'ireland-local') return `${year} Irish local elections${IRELAND_LOCAL_COUNTY_ONLY_YEARS.has(year) ? ' (administrative counties)' : ''}`.trim();
   // A party's own ballots (docs/facts-model.md): "September 1995 Ulster Unionist Party leadership
-  // election", "September 1997 Fianna Fáil presidential nomination". The month is in the title
+  // election", "September 1997 Fianna Fáil presidential nomination", "June 2020 Fianna Fáil programme
+  // for government ballot". The month is in the title
   // because one party can hold two in a year (the UUP in March and September 1995).
   if (isPartyInternalBody({ body, bodySlug })) {
     const month = monthName(date);

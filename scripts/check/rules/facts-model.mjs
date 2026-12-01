@@ -17,6 +17,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { checkFactsModel, loadFactsModel, schemaErrors } from '../../lib/facts-model.mjs';
+import { PARTY_INTERNAL_SLUG } from '../../lib/election-names.mjs';
 
 const ROOT = process.cwd();
 const readJson = (/** @type {string} */ rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -55,7 +56,7 @@ for (const id of registered) {
 const index = readJson('data/elections-source/data/elections_index.json');
 for (const body of index.bodies || []) {
   if (body.bodyType === 'party-internal' && !partyIds.has(body.partyId)) errors.push(`elections index: party-internal body ${body.slug} names unknown party ${body.partyId}`);
-  if (/-(leadership|nomination)$/.test(body.slug || '') && body.bodyType !== 'party-internal') errors.push(`elections index: ${body.slug} looks internal but is not declared bodyType party-internal`);
+  if (PARTY_INTERNAL_SLUG.test(body.slug || '') && body.bodyType !== 'party-internal') errors.push(`elections index: ${body.slug} looks internal but is not declared bodyType party-internal`);
 }
 
 const counts = `${model.offices.length} offices, ${model.tenures.length} tenures, ${model.events.length} party events, `

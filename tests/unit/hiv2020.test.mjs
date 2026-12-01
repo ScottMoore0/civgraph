@@ -9,9 +9,12 @@ import test from 'node:test';
 import { toHtmlString } from '@civgraph/core/html.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { referenceOccupations } from '../../scripts/lib/reference-person-facts.mjs';
+import { canonicalElectionTitle, isPartyInternalBody } from '../../scripts/lib/election-names.mjs';
 
 const at = (/** @type {string} */ file) => new URL(`../../${file}`, import.meta.url);
 const json = (/** @type {string} */ file) => JSON.parse(readFileSync(at(file), 'utf8'));
+// The parties' ballots on the 2020 programme for government (How Ireland Voted 2020, ch. 13).
+const PFG_BALLOTS = ['fianna-fail-programme-for-government-ballot', 'fine-gael-programme-for-government-ballot', 'green-party-programme-for-government-ballot'];
 const registryIds = new Set(json('data/elections/persons/person_registry.json').entities.map((/** @type {{ personId: number | string }} */ e) => String(e.personId)));
 
 test('HIV-01 every contest read against the volume exists, and only agreement marks it checked', () => {
@@ -20,6 +23,8 @@ test('HIV-01 every contest read against the volume exists, and only agreement ma
   const seanad = doc.records.filter((/** @type {{ file: string }} */ r) => r.file.includes('/seanad-eireann/2020-03-30/'));
   assert.equal(dail.length, 39);
   assert.equal(seanad.length, 7);
+  const ballots = doc.records.filter((/** @type {{ file: string }} */ r) => r.file.includes('-programme-for-government-ballot/2020-06-26/'));
+  assert.equal(ballots.length, 3);
   for (const r of doc.records) {
     assert.ok(existsSync(at(r.file)), r.file);
     assert.ok(['agrees', 'differs'].includes(r.status), r.file);
@@ -28,9 +33,9 @@ test('HIV-01 every contest read against the volume exists, and only agreement ma
     for (const d of r.differences ?? []) assert.match(d.note, /\(.*p\. \d+/, `${r.file}: ${d.field}`);
     if (r.status === 'agrees' && dail.includes(r)) assert.equal((r.differences ?? []).length, 0, r.file);
   }
-  assert.deepEqual(doc.counts, { contests: 46, agrees: doc.records.filter((/** @type {{ status: string }} */ r) => r.status === 'agrees').length, differs: doc.records.filter((/** @type {{ status: string }} */ r) => r.status === 'differs').length });
+  assert.deepEqual(doc.counts, { contests: 49, agrees: doc.records.filter((/** @type {{ status: string }} */ r) => r.status === 'agrees').length, differs: doc.records.filter((/** @type {{ status: string }} */ r) => r.status === 'differs').length });
   const volume = json('data/elections/walker-volumes.json').volumes.find((/** @type {{ id: string }} */ v) => v.id === 'hiv-2020');
-  assert.deepEqual(volume.rules.map((/** @type {{ body: string }} */ r) => r.body), ['dail-eireann', 'seanad-eireann']);
+  assert.deepEqual(volume.rules.map((/** @type {{ body: string }} */ r) => r.body), ['dail-eireann', 'seanad-eireann', ...PFG_BALLOTS]);
 });
 
 test('HIV-02 occupations: one cited phrase a TD, every person in the registry', () => {
@@ -119,4 +124,32 @@ test('HIV-05 the record page shows the occupation in its infobox, with its refer
   assert.match(html, /Occupation/);
   assert.match(html, /Teacher/);
   assert.ok(html.includes('How Ireland Voted 2020 (2021), p. 348'));
+});
+
+test('HIV-07 the 2020 programme-for-government ballots are party ballots on a proposal: options, not people', () => {
+  const index = json('data/elections-source/data/elections_index.json');
+  const parties = { 'fianna-fail-programme-for-government-ballot': 'fianna-fail', 'fine-gael-programme-for-government-ballot': 'fine-gael', 'green-party-programme-for-government-ballot': 'green-ie' };
+  for (const slug of PFG_BALLOTS) {
+    const body = index.bodies.find((/** @type {{ slug: string }} */ b) => b.slug === slug);
+    assert.equal(body.bodyType, 'party-internal', slug);
+    assert.equal(body.partyId, parties[/** @type {keyof typeof parties} */ (slug)], slug);
+    assert.ok(isPartyInternalBody({ bodySlug: slug }), slug);
+    assert.equal(body.dates.length, 1, slug);
+    const [entry] = body.dates;
+    // counted as a referendum is (election-types "ordinal"): the person-id build never makes people of Yes and No
+    assert.equal(entry.contestType, 'referendum', slug);
+    assert.equal(entry.date, '2020-06-26', slug);
+    assert.equal(canonicalElectionTitle({ body: body.name, bodySlug: slug, date: entry.date }), `June 2020 ${body.name}`);
+    for (const name of entry.constituencies) {
+      const file = `data/elections-source/data/elections/${slug}/${entry.date}/${name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.json`;
+      const { countInfo, countGroup } = json(file).Constituency;
+      assert.deepEqual(countGroup.map((/** @type {{ candidateName: string, Party_Name: string, Status: string }} */ r) => [r.candidateName, r.Party_Name, r.Status]), [['Yes', 'Yes', 'Elected'], ['No', 'No', '']], file);
+      const [yes, no] = countGroup.map((/** @type {{ Total_Votes: string }} */ r) => r.Total_Votes);
+      // where the votes are published, they and the spoiled papers make the poll
+      if (yes) assert.equal(Number(yes) + Number(no) + Number(countInfo.Spoiled), Number(countInfo.Total_Poll), file);
+    }
+  }
+  // the leadership ballots keep their titles
+  assert.equal(canonicalElectionTitle({ body: 'Fianna Fáil leadership', bodySlug: 'fianna-fail-leadership', date: '1979-12-07' }), 'December 1979 Fianna Fáil leadership election');
+  assert.equal(isPartyInternalBody({ bodySlug: 'dail-eireann' }), false);
 });

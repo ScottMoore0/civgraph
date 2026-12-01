@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Dáil and Seanad 2020 contests read against Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Palgrave Macmillan, 2021). Used by scripts/build/build-election-provenance.mjs: a contest whose status is 'agrees' marks the volume's citation checked; each difference is noted on the citation beside the figure shown. No figure shown was changed: where the volume differs, Civgraph keeps its figure until a second source settles it.",
+ "description": "Dáil and Seanad 2020 contests, and the parties' June 2020 ballots on the programme for government, read against Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Palgrave Macmillan, 2021). Used by scripts/build/build-election-provenance.mjs: a contest whose status is 'agrees' marks the volume's citation checked; each difference is noted on the citation beside the figure shown. No figure shown was changed: where the volume differs, Civgraph keeps its figure until a second source settles it.",
  "provenance": {
   "method": "Dáil: Appendix A (Tables A1.1-A1.3, pp. 342-347) compared with each constituency's official electorate, valid poll and total poll (data/elections/dail-official-results.json) and with the first preferences, seats and candidates shown; every row of Table A1.1 adds up to its valid votes. Seanad: Table 12.5 (p. 286) compared with each panel's first preferences (ballot values / 1,000), candidates and winners by party label; the university seats with the text (pp. 288-289) and Table 12.6 (p. 291).",
   "checked": "2026-11-30",
@@ -14,9 +14,9 @@
   }
  },
  "counts": {
-  "contests": 46,
-  "agrees": 43,
-  "differs": 3
+  "contests": 49,
+  "agrees": 45,
+  "differs": 4
  },
  "records": [
   {
@@ -367,6 +367,36 @@
    "figuresAgreed": 4,
    "pages": "288-291",
    "check": "the winners (David Norris, Ivana Bacik and Lynn Ruane, all re-elected; one Labour, two independent), the number of candidates (10) and the turnout (23 per cent) read from the volume (pp. 288-289; Table 12.6, p. 291) and agreed with ours; it gives no vote figures"
+  },
+  {
+   "file": "data/elections-source/data/elections/fianna-fail-programme-for-government-ballot/2020-06-26/fianna-fail-members.json",
+   "status": "differs",
+   "figuresAgreed": 3,
+   "pages": "312-313",
+   "check": "the electorate (14,345 members), ballots cast (11,071) and votes against (2,864) read from the volume (pp. 312-313) and agreed with ours; its votes in favour differ",
+   "differences": [
+    {
+     "field": "yes",
+     "volume": 8154,
+     "civgraph": 8194,
+     "page": "313",
+     "note": "this volume gives 8,154 in favour (p. 313); the figure shown, 8,194, is the Irish Examiner's and The Connacht Telegraph's of 26 June 2020, with which the volume's own 11,071 ballots cast agree (8,194 + 2,864 + 13 spoiled)"
+    }
+   ]
+  },
+  {
+   "file": "data/elections-source/data/elections/fine-gael-programme-for-government-ballot/2020-06-26/fine-gael-special-delegate-conference.json",
+   "status": "agrees",
+   "figuresAgreed": 7,
+   "pages": "312-313",
+   "check": "the electorate (710), votes cast (674), the overall 80 per cent and each section's weight and vote in favour read from the volume (pp. 312-313) and agreed with ours and the party's announcement"
+  },
+  {
+   "file": "data/elections-source/data/elections/green-party-programme-for-government-ballot/2020-06-26/green-party-members.json",
+   "status": "agrees",
+   "figuresAgreed": 5,
+   "pages": "312-313",
+   "check": "members registered to vote (1,991), ballots cast (1,904), votes in favour (1,435) and against (457) and the two-thirds rule read from the volume (pp. 312-313) and agreed with ours"
   }
  ]
 }

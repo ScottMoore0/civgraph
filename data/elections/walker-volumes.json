@@ -146,7 +146,7 @@
       "publisher": "Palgrave Macmillan, Cham",
       "year": 2021,
       "kind": "academic",
-      "note": "ISBN 978-3-030-66405-3 (eBook). In copyright (under exclusive licence to Springer Nature): cited for facts only, by printed page; no text or table from it is reproduced here. Appendix A gives each Dáil constituency's electorate, valid votes, first preferences by party, turnout and seats and candidates by party (pp. 342-347); chapter 12 (Claire McGing) gives the Seanad panel results by party (Table 12.5, p. 286), the electorate (Table 12.3, p. 283) and the overall result (Table 12.6, p. 291). Contests read against it are listed in data/elections/hiv2020-checks.json.",
+      "note": "ISBN 978-3-030-66405-3 (eBook). In copyright (under exclusive licence to Springer Nature): cited for facts only, by printed page; no text or table from it is reproduced here. Appendix A gives each Dáil constituency's electorate, valid votes, first preferences by party, turnout and seats and candidates by party (pp. 342-347); chapter 12 (Claire McGing) gives the Seanad panel results by party (Table 12.5, p. 286), the electorate (Table 12.3, p. 283) and the overall result (Table 12.6, p. 291). Chapter 13 (pp. 312-313) gives the Fianna Fáil, Fine Gael and Green Party ballots on the programme for government of June 2020. Contests read against it are listed in data/elections/hiv2020-checks.json.",
       "rules": [
         {
           "body": "dail-eireann",
@@ -159,6 +159,24 @@
           "from": "2020-03-30",
           "to": "2020-03-30",
           "section": "Chapter 12, the Seanad election (pp. 277-295): Tables 12.3, 12.5 and 12.6 (pp. 283, 286, 291)"
+        },
+        {
+          "body": "fianna-fail-programme-for-government-ballot",
+          "from": "2020-06-26",
+          "to": "2020-06-26",
+          "section": "Chapter 13, the formation of the government: the parties' ballots on the programme for government (pp. 312-313)"
+        },
+        {
+          "body": "fine-gael-programme-for-government-ballot",
+          "from": "2020-06-26",
+          "to": "2020-06-26",
+          "section": "Chapter 13, the formation of the government: the parties' ballots on the programme for government (pp. 312-313)"
+        },
+        {
+          "body": "green-party-programme-for-government-ballot",
+          "from": "2020-06-26",
+          "to": "2020-06-26",
+          "section": "Chapter 13, the formation of the government: the parties' ballots on the programme for government (pp. 312-313)"
         }
       ]
     }
