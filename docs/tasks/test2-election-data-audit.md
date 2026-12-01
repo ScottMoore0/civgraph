@@ -1,6 +1,6 @@
 # Test2 Election Data Audit
 
-Generated: 2026-12-01T01:53:52.293Z
+Generated: 2026-12-01T09:47:35.352Z
 
 This is a repeatable repository-local audit of the generated /test2 election data, Browse election entries, source/reference records, transfer/count payload availability, and saved Wikipedia party-colour comparison outputs. It intentionally does not fetch live web pages, so CI can run it deterministically.
 
@@ -8,25 +8,25 @@ This is a repeatable repository-local audit of the generated /test2 election dat
 
 |area|value|
 |---|---:|
-|parent elections in manifest|2675|
+|parent elections in manifest|2676|
 |manifest loadable elections|767|
 |manifest placeholders|658|
-|Browse parent election entries|2737|
-|Browse constituency/DEA sub-entries|22519|
-|Browse overall sub-entries|2675|
-|source detail records|2737|
-|result bundles loaded|2675|
-|result rows audited|22519|
-|candidate rows audited|85308|
-|rows with count detail|22498|
-|rows with animation payload|22498|
+|Browse parent election entries|2738|
+|Browse constituency/DEA sub-entries|22520|
+|Browse overall sub-entries|2676|
+|source detail records|2738|
+|result bundles loaded|2676|
+|result rows audited|22520|
+|candidate rows audited|85314|
+|rows with count detail|22499|
+|rows with animation payload|22499|
 |rows expected to have transfer/count data|4540|
 |expected transfer/count rows missing detail|1|
 |valid-poll review sidecar records|0|
 |candidate-row review sidecar records|0|
 |party-colour review sidecar records|10|
 |blocking issues|0|
-|warnings|2552|
+|warnings|2554|
 
 ## Blocking Structural Issues
 
@@ -36,7 +36,7 @@ _None._
 
 |severity|category|key|message|
 |---|---|---|---|
-|warning|browse-parent-count|data/browse/elections.json|Browse has 2737 parent elections, manifest has 2675.|
+|warning|browse-parent-count|data/browse/elections.json|Browse has 2738 parent elections, manifest has 2676.|
 |warning|source-record-single-reference|seanad-eireann__2026-11-06|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|seanad-eireann__2024-04-08|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|seanad-eireann__2022-04-04|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
@@ -117,17 +117,17 @@ _None._
 |warning|source-record-single-reference|local-government-local-government-districts__1986-05-21|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|local-government-moyle__1986-05-14|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 
-_2472 more not shown; see JSON report._
+_2474 more not shown; see JSON report._
 
 ## Source And Reference Coverage
 
 |metric|value|
 |---|---:|
 |parent source records missing|0|
-|source records with no references|1410|
+|source records with no references|1411|
 |source records with one reference|130|
 |source records with multiple references|1135|
-|Browse sub-entries with no references|13106|
+|Browse sub-entries with no references|13108|
 |Browse sub-entries with one reference|164|
 |Browse sub-entries with multiple references|11924|
 

@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T01:53:52.293Z",
+  "generatedAt": "2026-12-01T09:47:35.352Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-01T01:32:12.525Z",
-      "entries": 2675,
+      "generatedAt": "2026-12-01T09:22:37.468Z",
+      "entries": 2676,
       "totals": {
-        "elections": 2675,
+        "elections": 2676,
         "loadable": 767,
         "placeholders": 658,
         "matchedConstituencies": 7798,
-        "unmatchedConstituencies": 14721
+        "unmatchedConstituencies": 14722
       }
     },
     "browse": {
-      "total": 27931,
-      "parents": 2737,
-      "subEntries": 25194,
-      "overallSubEntries": 2675,
-      "constituencySubEntries": 22519
+      "total": 27934,
+      "parents": 2738,
+      "subEntries": 25196,
+      "overallSubEntries": 2676,
+      "constituencySubEntries": 22520
     },
     "sources": {
-      "sourceDetailFiles": 2737,
+      "sourceDetailFiles": 2738,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
-      "sourceRecordsWithNoReferences": 1410,
+      "sourceRecordsWithNoReferences": 1411,
       "sourceRecordsWithOneReference": 130,
       "sourceRecordsWithMultipleReferences": 1135,
-      "subEntriesWithNoReferences": 13106,
+      "subEntriesWithNoReferences": 13108,
       "subEntriesWithOneReference": 164,
       "subEntriesWithMultipleReferences": 11924
     },
     "resultBundles": {
-      "loaded": 2675,
+      "loaded": 2676,
       "missing": 0,
-      "resultRows": 22519,
+      "resultRows": 22520,
       "matchedRows": 7798,
-      "unmatchedRows": 14721,
-      "candidateRows": 85308,
-      "electedRows": 49586,
-      "rowsWithCountDetail": 22498,
-      "rowsWithAnimationPayload": 22498,
+      "unmatchedRows": 14722,
+      "candidateRows": 85314,
+      "electedRows": 49592,
+      "rowsWithCountDetail": 22499,
+      "rowsWithAnimationPayload": 22499,
       "rowsExpectedTransferData": 4540,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 12010
+      "candidateRowsWithoutParty": 12016
     },
     "colours": {
       "auditFilePresent": false,
@@ -70,13 +70,13 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2552
+      "warning": 2554
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 130,
-      "candidate-party-missing": 1011,
-      "source-record-no-references": 1410
+      "candidate-party-missing": 1012,
+      "source-record-no-references": 1411
     }
   },
   "issues": [
@@ -84,7 +84,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2737 parent elections, manifest has 2675."
+      "message": "Browse has 2738 parent elections, manifest has 2676."
     },
     {
       "severity": "warning",
@@ -4405,6 +4405,18 @@
       "category": "source-record-no-references",
       "key": "armagh-urban-district-council__1955-05-18",
       "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "aughnacloy-town-commissioners__1955-05-18",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "aughnacloy-town-commissioners__1955-05-18",
+      "message": "6 candidate rows have no party/label. Examples: E. A. Argue in Aughnacloy; R. Elliott in Aughnacloy; H. Mercer in Aughnacloy; W. A. Lamb in Aughnacloy; F. Quinn in Aughnacloy."
     },
     {
       "severity": "warning",

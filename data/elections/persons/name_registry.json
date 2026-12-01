@@ -7,10 +7,10 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 32973,
+  "names": 32975,
   "tokens": 8293,
-  "attestations": 39371,
-  "namesSharedBySeveralPersons": 4231,
+  "attestations": 39376,
+  "namesSharedBySeveralPersons": 4234,
   "namesWithNoKnownPerson": 4
  },
  "names": [
@@ -141166,12 +141166,12 @@
    "tokens": [
     "Argue"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     140642
    ],
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1955,
    "bodies": [
     "aughnacloy-town-commissioners"
    ],
@@ -170505,6 +170505,24 @@
    "parties": [
     "UUP"
    ]
+  },
+  {
+   "id": "n-f-quinn",
+   "string": "F. Quinn",
+   "normalised": "f quinn",
+   "tokens": [
+    "Quinn"
+   ],
+   "candidacies": 1,
+   "persons": [
+    171282
+   ],
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ],
+   "parties": []
   },
   {
    "id": "n-f-r-a-hynds",
@@ -219866,18 +219884,21 @@
    "tokens": [
     "Mercer"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    136692
+    136692,
+    171285
    ],
-   "firstYear": 1964,
+   "firstYear": 1955,
    "lastYear": 1964,
    "bodies": [
-    "armagh-urban-district-council"
+    "armagh-urban-district-council",
+    "aughnacloy-town-commissioners"
    ],
    "parties": [
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-h-miller",
@@ -471707,16 +471728,19 @@
    "tokens": [
     "Campbell"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    135285
+    135285,
+    171295
    ],
    "firstYear": 1923,
-   "lastYear": 1923,
+   "lastYear": 1955,
    "bodies": [
+    "aughnacloy-town-commissioners",
     "bangor-borough-council"
    ],
-   "parties": []
+   "parties": [],
+   "sharedByPersons": 2
   },
   {
    "id": "n-p-carew",
@@ -525993,13 +526017,13 @@
    "tokens": [
     "Elliott"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     142015,
     162823
    ],
    "firstYear": 1927,
-   "lastYear": 1952,
+   "lastYear": 1955,
    "bodies": [
     "aughnacloy-town-commissioners",
     "clogher-rural-district-council",
@@ -661330,6 +661354,24 @@
    ]
   },
   {
+   "id": "n-w-a-lamb",
+   "string": "W. A. Lamb",
+   "normalised": "w a lamb",
+   "tokens": [
+    "Lamb"
+   ],
+   "candidacies": 1,
+   "persons": [
+    171317
+   ],
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-w-a-m-faul",
    "string": "W. A. M'Faul",
    "normalised": "w a m faul",
@@ -698295,7 +698337,8 @@
    ],
    "candidacies": 2,
    "persons": [
-    142879
+    142879,
+    171318
    ],
    "firstYear": 1936,
    "lastYear": 1964,
@@ -698303,7 +698346,8 @@
     "newry-urban-district-council",
     "newtownards-borough-council"
    ],
-   "parties": []
+   "parties": [],
+   "sharedByPersons": 2
   },
   {
    "id": "n-william-owens",
@@ -708779,7 +708823,7 @@
    "token": "William",
    "names": 1346,
    "candidacies": 3453,
-   "persons": 1603,
+   "persons": 1604,
    "kind": "word",
    "identifying": false
   },
@@ -709219,8 +709263,8 @@
    "id": "t-campbell",
    "token": "Campbell",
    "names": 132,
-   "candidacies": 378,
-   "persons": 163,
+   "candidacies": 379,
+   "persons": 164,
    "kind": "word",
    "identifying": false
   },
@@ -709398,9 +709442,9 @@
   {
    "id": "t-quinn",
    "token": "Quinn",
-   "names": 99,
-   "candidacies": 288,
-   "persons": 126,
+   "names": 100,
+   "candidacies": 289,
+   "persons": 127,
    "kind": "word",
    "identifying": false
   },
@@ -709900,20 +709944,20 @@
    "identifying": false
   },
   {
+   "id": "t-elliott",
+   "token": "Elliott",
+   "names": 58,
+   "candidacies": 176,
+   "persons": 68,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-o-connell",
    "token": "O'Connell",
    "names": 59,
    "candidacies": 176,
    "persons": 71,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-elliott",
-   "token": "Elliott",
-   "names": 58,
-   "candidacies": 175,
-   "persons": 68,
    "kind": "word",
    "identifying": false
   },
@@ -711506,7 +711550,7 @@
    "token": "Orr",
    "names": 36,
    "candidacies": 90,
-   "persons": 33,
+   "persons": 34,
    "kind": "word",
    "identifying": false
   },
@@ -721465,6 +721509,15 @@
    "identifying": false
   },
   {
+   "id": "t-mercer",
+   "token": "Mercer",
+   "names": 9,
+   "candidacies": 19,
+   "persons": 10,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-monteith",
    "token": "Monteith",
    "names": 8,
@@ -722122,15 +722175,6 @@
    "identifying": false
   },
   {
-   "id": "t-mercer",
-   "token": "Mercer",
-   "names": 9,
-   "candidacies": 18,
-   "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-miley",
    "token": "Miley",
    "names": 6,
@@ -722595,6 +722639,15 @@
    "names": 7,
    "candidacies": 17,
    "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-lamb",
+   "token": "Lamb",
+   "names": 11,
+   "candidacies": 17,
+   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -723340,15 +723393,6 @@
    "id": "t-kingston",
    "token": "Kingston",
    "names": 9,
-   "candidacies": 16,
-   "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-lamb",
-   "token": "Lamb",
-   "names": 10,
    "candidacies": 16,
    "persons": 9,
    "kind": "word",
@@ -730969,6 +731013,15 @@
    "identifying": false
   },
   {
+   "id": "t-argue",
+   "token": "Argue",
+   "names": 2,
+   "candidacies": 8,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-armitage",
    "token": "Armitage",
    "names": 2,
@@ -733149,15 +733202,6 @@
   {
    "id": "t-ardill",
    "token": "Ardill",
-   "names": 2,
-   "candidacies": 7,
-   "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-argue",
-   "token": "Argue",
    "names": 2,
    "candidacies": 7,
    "persons": 2,
@@ -857814,9 +857858,9 @@
   {
    "nameId": "n-e-a-argue",
    "personId": 140642,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1955,
    "bodies": [
     "aughnacloy-town-commissioners"
    ]
@@ -873217,6 +873261,16 @@
    "lastYear": 1967,
    "bodies": [
     "belfast-county-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-f-quinn",
+   "personId": 171282,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
    ]
   },
   {
@@ -899582,6 +899636,16 @@
    "lastYear": 1964,
    "bodies": [
     "armagh-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-h-mercer",
+   "personId": 171285,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
    ]
   },
   {
@@ -1048165,6 +1048229,16 @@
    ]
   },
   {
+   "nameId": "n-p-campbell",
+   "personId": 171295,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ]
+  },
+  {
    "nameId": "n-p-carew",
    "personId": 131968,
    "candidacies": 1,
@@ -1080069,9 +1080143,9 @@
   {
    "nameId": "n-r-elliott",
    "personId": 142015,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1946,
-   "lastYear": 1952,
+   "lastYear": 1955,
    "bodies": [
     "aughnacloy-town-commissioners",
     "clogher-rural-district-council"
@@ -1155213,6 +1155287,16 @@
    ]
   },
   {
+   "nameId": "n-w-a-lamb",
+   "personId": 171317,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "aughnacloy-town-commissioners"
+   ]
+  },
+  {
    "nameId": "n-w-a-m-faul",
    "personId": 148811,
    "candidacies": 1,
@@ -1176856,11 +1176940,20 @@
   {
    "nameId": "n-william-orr",
    "personId": 142879,
-   "candidacies": 2,
+   "candidacies": 1,
    "firstYear": 1936,
+   "lastYear": 1936,
+   "bodies": [
+    "newry-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-william-orr",
+   "personId": 171318,
+   "candidacies": 1,
+   "firstYear": 1964,
    "lastYear": 1964,
    "bodies": [
-    "newry-urban-district-council",
     "newtownards-borough-council"
    ]
   },
