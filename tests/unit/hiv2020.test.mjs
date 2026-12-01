@@ -52,7 +52,8 @@ test('HIV-03 birth dates from the volume where Civgraph had none, only the year,
   const doc = json('data/elections/persons/reference-dates.json');
   assert.ok(doc.sources['hiv-2020']);
   const rows = Object.entries(doc.people).filter(([, r]) => /** @type {{ source: string }} */ (r).source === 'hiv-2020');
-  assert.equal(rows.length, 17);
+  // 17 from w34 (8 where Civgraph had none or only the year, 9 settled 30 Nov); 6 settled 1 Dec 2026 (w36-hiv-research)
+  assert.equal(rows.length, 23);
   for (const [id, r] of rows) {
     const row = /** @type {{ born: string, page: string, preferOver?: { born: string }, checkedAgainst?: { born: { title: string, url: string }[] } }} */ (r);
     assert.ok(registryIds.has(id), id);
@@ -68,6 +69,9 @@ test('HIV-03 birth dates from the volume where Civgraph had none, only the year,
   }
   // Michael Collins (Cork South-West): 1968, not Wikidata's 1958
   assert.equal(/** @type {{ born: string }} */ (doc.people['50272']).born, '1968-02');
+  // Réada Cronin: neither the book's 1965 nor Wikidata's 1963; the third sources agree on 1964
+  const cronin = /** @type {{ born: string, bookGives?: { born: string } }} */ (doc.people['102088']);
+  assert.deepEqual([cronin.born, cronin.bookGives?.born], ['1964', '1965']);
 });
 
 test('HIV-06 Seanad 2020: the official count sheets and handbook are cited and the panel fixes laid over the imports', () => {
