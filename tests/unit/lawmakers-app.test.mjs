@@ -6,7 +6,7 @@ import { LEGISLATURES, legislature, PAGE, SECTIONS } from '../../site/apps/lawma
 import {
   chamberPath, emptySearch, isAppHref, legacySearch, parseRoute, parseSearch, robotsFor, searchAsks, searchPath, searchQuery, speechIdOf,
 } from '../../site/apps/lawmakers/route.js';
-import { divisionOutcome, findTerms, memberSummary, paging, highlightTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
+import { chamberTerms, divisionOutcome, findTerms, memberSummary, paging, highlightTerms, snippetRuns, termsFrom } from '../../site/apps/lawmakers/lib.js';
 import {
   chamberPage, divisionsHtml, homePage, membersHtml, resultHtml, searchPage, speechPage, statusText, termsHtml,
 } from '../../site/apps/lawmakers/views.js';
@@ -106,6 +106,27 @@ test('terms: one per general election day, newest first, the last one sitting', 
   assert.deepEqual(terms.map((t) => [t.from, t.to]), [['2020-02-08', ''], ['2016-02-26', '2020-02-08'], ['2011-02-25', '2016-02-26']]);
 });
 
+test('terms: the registry’s numbered Dáil terms, joined to their elections, with the votes on the Taoiseach at the opening', () => {
+  const fromElections = termsFrom([{ key: 'dail-eireann__2020-02-08', date: '2020-02-08', kind: 'general', displayTitle: '2020 general election' }]);
+  const terms = chamberTerms([
+    { house: 32, name: '32nd Dáil', pollingDay: '2016-02-26', election: 'dail-eireann__2016-02-26', firstMeeting: '2016-03-10', dissolution: '2020-01-14' },
+    { house: 33, name: '33rd Dáil', pollingDay: '2020-02-08', election: 'dail-eireann__2020-02-08', firstMeeting: '2020-02-20', dissolution: '2024-11-08',
+      openingDivisions: [
+        { division: 'oireachtas:dail/33/2020-02-20/vote_1', date: '2020-02-20', outcome: 'Lost', ta: 36, nil: 107, staon: 16, question: 'That Deputy Leo Varadkar be nominated' },
+        { division: 'oireachtas:dail/33/2020-06-27/vote_17', date: '2020-06-27', outcome: 'Carried', ta: 93, nil: 63, staon: 3, debate: 'Nomination of Taoiseach' },
+      ] },
+  ], fromElections);
+  assert.deepEqual(terms.map((t) => [t.number, t.from, t.to, t.title]), [['33rd Dáil', '2020-02-08', '2024-11-08', '2020 general election'],
+    ['32nd Dáil', '2016-02-26', '2020-01-14', 'General election, 2016-02-26']]);
+  assert.equal(chamberTerms(null, fromElections), fromElections, 'no registry terms: the elections’ own');
+  const table = String(termsHtml(terms, /** @type {any} */ (legislature('dail'))));
+  assert.match(table, /<th scope="row" class="lm-nowrap">33rd Dáil<\/th>/);
+  assert.match(table, /href="\/browse\/elections\/dail-eireann-2020-02-08"/);
+  assert.match(table, /href="\/browse\/#\/divisions\/oireachtas%3Adail%2F33%2F2020-02-20%2Fvote_1"/);
+  assert.match(table, /lost, Tá 36, Níl 107, abstained 16/);
+  assert.match(table, /carried, Tá 93, Níl 63, abstained 3/);
+});
+
 test('snippets and marked words', () => {
   assert.deepEqual(snippetRuns('a b c', [[2, 3]]), [{ text: 'a ', mark: false }, { text: 'b', mark: true }, { text: ' c', mark: false }]);
   assert.deepEqual(snippetRuns('abc', [[5, 9], [1, 1]]), [{ text: 'abc', mark: false }]);
@@ -151,6 +172,11 @@ test('views: pages render escaped, with the rights and the credit', () => {
     years: [{ year: 1990, divisions: 1 }] }), SEANAD));
   assert.match(divisions, /href="\/browse\/#\/divisions\/oireachtas%3Aseanad%2F1%2Fx"/);
   assert.match(divisions, />Tá</);
+  const cited = String(divisionsHtml(/** @type {any} */ ({ body: 'dail', year: null, offset: 0, limit: 50, total: 1,
+    divisions: [{ id: 'oireachtas:dail/33/2020-06-27/vote_17', date: '2020-06-27', number: '17', title: 'Nomination of Taoiseach', question: 'Q', result: 'Carried', ayes: 93, noes: 63,
+      citations: [{ kind: 'book', title: 'How Ireland Voted 2020', citation: 'How Ireland Voted 2020 (2021), p. 355', url: null, note: 'gives 93 to 63' }] }],
+    years: [{ year: 2020, divisions: 1 }] }), /** @type {any} */ (legislature('dail'))));
+  assert.match(cited, /Also cited: How Ireland Voted 2020 \(2021\), p\. 355 \(gives 93 to 63\)/);
   const result = String(resultHtml(/** @type {any} */ ({ id: 'seanad/2020-01-21/spk_4', url: '/lawmakers/seanad/speeches/2020-01-21/spk_4', title: 'T', date: '2020-01-21',
     speaker: 'S', personUrl: '/browse/#/persons/1', party: 'P', lang: 'en', snippet: 'a <x> b', marks: [[2, 5]] }), '?q=x'));
   assert.match(result, /<mark>&lt;x&gt;<\/mark>/);

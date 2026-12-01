@@ -16,6 +16,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import path from 'node:path';
 import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { BROWSE_DIR } from '@civgraph/loader/paths.mjs';
+import { renamesOfOffice } from '@civgraph/registries/offices.mjs';
 
 const ROOT = process.cwd();
 // The Browse tree the records build writes (tmp/records/browse; CIVGRAPH_BUILD_DIR=legacy for data/browse).
@@ -70,6 +71,9 @@ function main() {
   const items = [];
   const details = [];
   let missingPeople = 0;
+  // the offices that get a page: a rename links to the title before or after only where it has one
+  const withPage = new Set(model.offices.filter((o) => (index.tenuresByOffice.get(o.id) || []).length).map((o) => o.id));
+  const renamesDoc = { renames: model.officesDoc.renames || [] };
   for (const office of model.offices) {
     const tenures = index.tenuresByOffice.get(office.id) || [];
     if (!tenures.length) continue;
@@ -109,6 +113,11 @@ function main() {
     details.push(compact({
       ...base,
       nameHistory: office.nameHistory,
+      // the department renames that join this title to the one before and after it, oldest first
+      renames: renamesOfOffice(renamesDoc, office.id).map((r) => compact({
+        relation: r.relation, name: r.name, officeSlug: r.office && withPage.has(r.office) ? r.office : undefined, date: r.date,
+        citations: r.rename.citations.map((c) => compact({ title: c.title, url: c.url })),
+      })),
       note: office.note,
       existed: formatSpan(office.start, office.end) || undefined,
       holders,

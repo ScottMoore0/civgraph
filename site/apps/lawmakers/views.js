@@ -147,19 +147,46 @@ export function chamberPage(l) {
 }
 
 /**
- * The terms, newest first. Not numbered: a body's official numbering (the 27th Seanad, the 34th Dáil)
+ * The terms, newest first. Numbered only where the legislature terms registry holds the chamber (the
+ * Dáil: number, polling day, first meeting, dissolution and the divisions on choosing a Taoiseach at
+ * the opening); otherwise from its general elections, unnumbered, since a body's official numbering
  * does not always start at its first general election on record.
  * @param {Term[]} terms
  * @param {Legislature} l
  */
 export function termsHtml(terms, l) {
   if (!terms.length) return html`<p class="lm-muted">No general elections on record for this chamber.</p>`;
+  if (terms.some((t) => t.number)) return numberedTermsHtml(terms, l);
   return html`<div class="cg-table-wrap lm-scroll" tabindex="0" role="region" aria-label="Terms of ${l.theName}">
     <table class="cg-table cg-table--compact">
       <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Election</th></tr></thead>
       <tbody>${terms.map((t) => html`<tr>
         <td class="lm-nowrap">${dateText(t.from)}</td><td class="lm-nowrap">${t.to ? dateText(t.to) : 'sitting'}</td>
         <td><a href="/browse/elections/${encodeURIComponent(t.election.replace("__", "-"))}">${t.title}</a></td>
+      </tr>`)}</tbody>
+    </table></div>`;
+}
+
+/**
+ * The registry's terms: number, polling day (linked to the election), first meeting, dissolution, and
+ * each division on choosing the head of government at the opening, linked to the division.
+ * @param {Term[]} terms
+ * @param {Legislature} l
+ */
+function numberedTermsHtml(terms, l) {
+  const yes = l.id === 'dail' || l.id === 'seanad' ? 'Tá' : 'Ayes';
+  const no = l.id === 'dail' || l.id === 'seanad' ? 'Níl' : 'Noes';
+  return html`<div class="cg-table-wrap lm-scroll" tabindex="0" role="region" aria-label="Terms of ${l.theName}">
+    <table class="cg-table cg-table--compact">
+      <thead><tr><th scope="col">Term</th><th scope="col">Polling day</th><th scope="col">First met</th><th scope="col">Dissolved</th>
+        <th scope="col">Votes on the head of government</th></tr></thead>
+      <tbody>${terms.map((t) => html`<tr>
+        <th scope="row" class="lm-nowrap">${t.number}</th>
+        <td class="lm-nowrap">${t.election ? html`<a href="/browse/elections/${encodeURIComponent(t.election.replace('__', '-'))}">${dateText(t.from)}</a>` : (t.from && t.from !== t.firstMeeting ? dateText(t.from) : '')}</td>
+        <td class="lm-nowrap">${t.firstMeeting ? dateText(t.firstMeeting) : ''}</td>
+        <td class="lm-nowrap">${t.dissolution ? dateText(t.dissolution) : 'sitting'}</td>
+        <td>${(t.openings || []).map((d, i) => html`${i ? html`<br>` : ''}<a href="/browse/#/divisions/${encodeURIComponent(d.division)}">${dateText(d.date)}</a>:
+          ${d.outcome ? d.outcome.toLowerCase() : 'result not recorded'}, ${yes} ${numberText(d.ta)}, ${no} ${numberText(d.nil)}${d.staon ? html`, abstained ${numberText(d.staon)}` : ''}${d.question ? html` <span class="lm-muted">${d.question}</span>` : ''}`)}</td>
       </tr>`)}</tbody>
     </table></div>`;
 }
@@ -222,11 +249,19 @@ export function divisionsHtml(answer, l) {
           <th scope="col" class="lm-num">${l.id === 'dail' || l.id === 'seanad' ? 'Níl' : 'Noes'}</th><th scope="col">Result</th></tr></thead>
         <tbody>${answer.divisions.map((d) => html`<tr>
           <td class="lm-nowrap">${dateText(d.date)}</td>
-          <td><a href="/browse/#/divisions/${encodeURIComponent(d.id)}">${d.title || d.question || d.id}</a>${d.title && d.question ? html`<br><span class="lm-muted">${d.question}</span>` : ''}</td>
+          <td><a href="/browse/#/divisions/${encodeURIComponent(d.id)}">${d.title || d.question || d.id}</a>${d.title && d.question ? html`<br><span class="lm-muted">${d.question}</span>` : ''}${divisionCitations(d.citations)}</td>
           <td class="lm-num">${numberText(d.ayes)}</td><td class="lm-num">${numberText(d.noes)}</td><td>${divisionOutcome(d)}</td>
         </tr>`)}</tbody>
       </table></div>` : html`<p class="lm-muted">No divisions in that year.</p>`}
     ${pagerHtml(pg, answer.total, 'divisions', 'division')}`;
+}
+
+/**
+ * A division's further citations (a book that gives its figures), each on its own line after the question.
+ * @param {ReadonlyArray<{ title?: string, citation?: string, page?: string, url?: string | null, note?: string }> | undefined} citations
+ */
+function divisionCitations(citations) {
+  return (citations || []).map((c) => html`<br><span class="lm-muted">Also cited: ${c.url ? outLink(c.url, c.citation || c.title || '') : c.citation || c.title || ''}${c.note ? html` (${c.note})` : ''}</span>`);
 }
 
 /* ============================== speech search ============================== */

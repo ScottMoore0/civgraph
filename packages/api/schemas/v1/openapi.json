@@ -4522,7 +4522,7 @@
       "get": {
         "operationId": "votes",
         "summary": "Parliamentary divisions and how members voted",
-        "description": "The answer of /_api/votes, which stays as an alias. Variants: list (view=list); index (view=index); division (division=…); shard (shard=…); person (person=…); party (party=…).",
+        "description": "The answer of /_api/votes, which stays as an alias. Variants: list (view=list); terms (view=terms); index (view=index); division (division=…); shard (shard=…); person (person=…); party (party=…).",
         "parameters": [
           {
             "name": "view",
@@ -4663,6 +4663,42 @@
                               },
                               "noes": {
                                 "type": "integer"
+                              },
+                              "citations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "publisher": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ]
+                                    },
+                                    "page": {
+                                      "type": "string"
+                                    },
+                                    "citation": {
+                                      "type": "string"
+                                    },
+                                    "note": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "kind",
+                                    "title"
+                                  ]
+                                }
                               }
                             },
                             "required": [
@@ -4707,6 +4743,123 @@
                       ]
                     },
                     {
+                      "title": "terms (view=terms)",
+                      "description": "One body’s terms, oldest first: number, polling day, first meeting, dissolution and the divisions on choosing the head of government at the opening",
+                      "type": "object",
+                      "properties": {
+                        "body": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "terms": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "house": {
+                                "type": "integer"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "pollingDay": {
+                                "type": "string"
+                              },
+                              "election": {
+                                "type": "string"
+                              },
+                              "firstMeeting": {
+                                "type": "string"
+                              },
+                              "dissolution": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "dissolutionFrom": {
+                                "type": "string"
+                              },
+                              "openingDivisions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "division": {
+                                      "type": "string"
+                                    },
+                                    "date": {
+                                      "type": "string"
+                                    },
+                                    "debate": {
+                                      "type": "string"
+                                    },
+                                    "question": {
+                                      "type": "string"
+                                    },
+                                    "outcome": {
+                                      "type": "string"
+                                    },
+                                    "ta": {
+                                      "type": "integer"
+                                    },
+                                    "nil": {
+                                      "type": "integer"
+                                    },
+                                    "staon": {
+                                      "type": "integer"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "division",
+                                    "date",
+                                    "outcome",
+                                    "ta",
+                                    "nil",
+                                    "staon"
+                                  ]
+                                }
+                              },
+                              "citations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "url": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": [
+                                    "title"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "house",
+                              "name",
+                              "firstMeeting",
+                              "dissolution",
+                              "citations"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "body",
+                        "name",
+                        "terms"
+                      ]
+                    },
+                    {
                       "title": "index (view=index)",
                       "description": "What the votes data holds",
                       "type": "object",
@@ -4740,7 +4893,7 @@
                     },
                     {
                       "title": "division (division=…)",
-                      "description": "One division with its votes",
+                      "description": "One division with its votes (and any further citations)",
                       "type": "object",
                       "properties": {
                         "id": {
@@ -4757,6 +4910,42 @@
                         },
                         "votes": {
                           "type": "array"
+                        },
+                        "citations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "publisher": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "page": {
+                                "type": "string"
+                              },
+                              "citation": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "title"
+                            ]
+                          }
                         }
                       },
                       "required": [

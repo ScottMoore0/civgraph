@@ -5,7 +5,7 @@
 /**
  * Offices (data/offices/offices.json)
  *
- * Offices people hold, and the institutions they belong to. Ids are permanent; a renamed office keeps its id and gains a nameHistory entry. See docs/facts-model.md.
+ * Offices people hold, and the institutions they belong to. Ids are permanent; a renamed office keeps its id and gains a nameHistory entry, except the Irish ministers, one office per title, whose titles renames joins. See docs/facts-model.md.
  */
 export interface OfficesDocument {
   schemaVersion: 1;
@@ -38,6 +38,16 @@ export interface OfficesDocument {
     note?: string;
     citations: import('./citation.js').CitationDocument[];
   }>;
+  /** Department renames: each Alteration of Name of Department and Title of Minister Order, with the minister's title before and after, the offices those titles are (where offices.json holds them), the day the order came into operation (dateBasis 'made': it names none, the day it was made), and the order cited. Each title stays its own office; a rename joins two into a lineage. */
+  renames?: {
+    fromName: string;
+    from?: Slug;
+    toName: string;
+    to?: Slug;
+    date: Date;
+    dateBasis?: "made";
+    citations: import('./citation.js').CitationDocument[];
+  }[];
 }
 
 export type Slug = string;

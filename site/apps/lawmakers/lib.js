@@ -4,8 +4,14 @@
  */
 
 /**
- * @typedef {{ from: string, to: string, election: string, title: string }} Term
- *   a term: from one general election to the next (to is '' for the sitting term)
+ * @typedef {{ from: string, to: string, election: string, title: string, number?: string, firstMeeting?: string,
+ *   dissolution?: string, openings?: Opening[] }} Term
+ *   a term: from one general election to the next (to is '' for the sitting term); where the legislature
+ *   terms registry holds the chamber, its official name (number), first meeting and dissolution (to is
+ *   then the dissolution), and the divisions on choosing the head of government at its opening
+ * @typedef {{ division: string, date: string, outcome: string, ta: number, nil: number, staon: number, question: string }} Opening
+ * @typedef {{ house: number, name: string, pollingDay?: string, election?: string, firstMeeting: string, dissolution: string | null,
+ *   openingDivisions?: Array<{ division: string, date: string, outcome: string, ta: number, nil: number, staon: number, question?: string, debate?: string }> }} RegistryTerm
  */
 
 /**
@@ -24,6 +30,27 @@ export function termsFrom(elections) {
   return days.map((e, i) => ({
     from: e.date, to: days[i + 1]?.date || '', election: e.key, title: e.displayTitle || e.key,
   })).reverse();
+}
+
+/**
+ * A chamber's terms from the legislature terms registry, newest first, each joined to the general
+ * election that returned it (its title from the chamber's elections, by key). Where the registry
+ * holds no terms for the chamber, the terms from its elections (termsFrom).
+ * @param {ReadonlyArray<RegistryTerm> | null | undefined} registry  the registry's terms, any order
+ * @param {Term[]} fromElections  termsFrom of the chamber's elections
+ * @returns {Term[]} newest first
+ */
+export function chamberTerms(registry, fromElections) {
+  if (!registry?.length) return fromElections;
+  const titles = new Map(fromElections.map((t) => [t.election, t.title]));
+  return [...registry].sort((a, b) => b.house - a.house).map((t) => ({
+    from: t.pollingDay || t.firstMeeting, to: t.dissolution || '', election: t.election || '',
+    title: (t.election && titles.get(t.election)) || (t.pollingDay ? `General election, ${t.pollingDay}` : ''),
+    number: t.name, firstMeeting: t.firstMeeting, dissolution: t.dissolution || '',
+    openings: (t.openingDivisions || []).map((d) => ({
+      division: d.division, date: d.date, outcome: d.outcome, ta: d.ta, nil: d.nil, staon: d.staon, question: d.question || d.debate || '',
+    })),
+  }));
 }
 
 /**

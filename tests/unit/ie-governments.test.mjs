@@ -31,9 +31,16 @@ test('GOV-01 one Taoiseach on every day from 26 June 1997; one Tánaiste but for
   assert.deepEqual(badDays('tanaiste'), ['2017-11-28', '2017-11-29']);
 });
 
-test('GOV-02 every tenure cites the member record; the Taoiseach and Ceann Comhairle the Official Report too', () => {
+const MEMBER = /^https:\/\/www\.oireachtas\.ie\/en\/members\/member\//;
+const DEBATE = /^https:\/\/www\.oireachtas\.ie\/en\/debates\/debate\/(dail|seanad)\//;
+
+test('GOV-02 every tenure cites the member record or, for an appointment the records lack, the Official Report first; the Taoiseach and Ceann Comhairle the Official Report too', () => {
   for (const t of tenures) {
-    assert.match(t.citations[0].url || '', /^https:\/\/www\.oireachtas\.ie\/en\/members\/member\//, t.id);
+    // an appointment read from the Official Report cites the debates first, then the member record where there is one
+    const first = t.citations[0].url || '';
+    assert.ok(MEMBER.test(first) || (DEBATE.test(first) && ['ie-attorney-general', 'ie-government-chief-whip', 'ie-minister-of-state'].includes(t.officeId))
+      || (t.officeId === 'ie-attorney-general' && t.citations[0]?.kind === 'wikidata'), t.id);
+    if (t.officeId !== 'ie-attorney-general' || t.personId === '103522') assert.ok(t.citations.some((c) => MEMBER.test(c.url || '')), t.id);
     if (['taoiseach', 'ceann-comhairle'].includes(t.officeId)) {
       assert.ok(t.citations.some((c) => /\/en\/debates\/debate\/dail\//.test(c.url || '')), t.id);
     }
@@ -78,3 +85,81 @@ test('GOV-05 every office is in offices.json; the Ceann Comhairle chairs Dáil �
   assert.equal(cc.institution, 'dail-eireann');
   assert.ok(doc.institutions.some((/** @type {{ id: string }} */ i) => i.id === 'dail-eireann'));
 });
+
+test('GOV-06 Attorneys General from 1922, one at a time; each from 1954 nominated in the Official Report; holders linked on evidence or registered once', () => {
+  const ag = tenures.filter((t) => t.officeId === 'ie-attorney-general').sort((a, b) => String(a.start || a.startBy).localeCompare(String(b.start || b.startBy)));
+  assert.ok(ag.length >= 36, `${ag.length}`);
+  for (const [i, t] of ag.entries()) {
+    const from = String(t.start || t.startBy);
+    // from 1954 the Official Report gives each appointment; before, a Wikidata citation stands where it names none
+    if (from >= '1954-06-02') assert.ok(t.citations.some((c) => DEBATE.test(c.url || '')), t.id);
+    else assert.ok(t.citations.some((c) => DEBATE.test(c.url || '') || c.kind === 'wikidata'), t.id);
+    if (t.citations[0]?.kind === 'wikidata' || from < '1954') assert.ok(t.note, `${t.id}: the note says where the days come from`);
+    const next = ag[i + 1];
+    if (next && next.start && from >= '1997') assert.equal(t.end, next.start, `${t.id} ends where ${next.id} begins`);
+    if (next) assert.ok(String(t.end) <= String(next.start || next.startBy), `${t.id} overlaps ${next.id}`);
+  }
+  assert.equal(ag.at(-1)?.end, null, 'the last Attorney General is in office');
+  // Michael McDowell is the person already held (a member); the others are registered non-candidates
+  assert.ok(ag.some((t) => t.personId === '103522'));
+  // linked on evidence (member code and Wikidata, or the 1974 presidential candidacy): never a new person
+  for (const id of ['123724', '100062', '101836', '112174', '159014', '103144', '103143', '100068', '113246', '112585']) assert.ok(ag.some((t) => t.personId === id), id);
+  /** @type {{ persons: { personId: string, displayName: string, basis: string[] }[] }} */
+  const nc = json('data/elections/persons/non-candidate-persons.json');
+  const registered = nc.persons.filter((p) => p.basis.includes('ie-attorney-general'));
+  assert.equal(new Set(registered.map((p) => p.displayName)).size, registered.length, 'each registered once');
+  for (const t of ag.filter((x) => !/Oireachtas member code|candidate at the presidential/.test(String(/** @type {{ matchedBy?: string }} */ (x).matchedBy)))) assert.ok(registered.some((p) => p.personId === t.personId), t.id);
+});
+
+test('GOV-07 Ministers of State in office at the 2024 dissolution hold office until 23 January 2025 (1977 Act); the Ceann Comhairle ends with the dissolution', () => {
+  const mos = tenures.filter((t) => t.officeId === 'ie-minister-of-state');
+  assert.deepEqual(mos.filter((t) => t.end === '2024-11-08').map((t) => t.id), []);
+  const carried = mos.filter((t) => /dissolution of the Dáil on 8 November 2024/.test(t.note || ''));
+  assert.ok(carried.length >= 15, `${carried.length}`);
+  for (const t of carried) {
+    assert.equal(t.end, '2025-01-23', t.id);
+    assert.ok(t.citations.some((c) => /Ministers and Secretaries \(Amendment\) \(No\. 2\) Act 1977/.test(c.title)), t.id);
+  }
+  const cc = tenures.find((t) => t.id === 'ceann-comhairle:101272:2016-03-10');
+  assert.equal(cc?.end, '2024-11-08');
+  assert.ok(cc?.citations.some((c) => /Houses of the Oireachtas Commission Act 2003/.test(c.title)));
+});
+
+test('GOV-08 department renames join the ministers’ titles: each cites its order; Environment and Local Government runs to Housing, Local Government and Heritage', async () => {
+  const { renamesOfOffice } = await import('@civgraph/registries/offices.mjs');
+  /** @type {{ offices: { id: string }[], renames: { from?: string, to?: string, fromName: string, toName: string, date: string, citations: { url?: string | null }[] }[] }} */
+  const doc = json('data/offices/offices.json');
+  const ids = new Set(doc.offices.map((o) => o.id));
+  assert.ok(doc.renames.length >= 80, `${doc.renames.length}`);
+  for (const r of doc.renames) {
+    assert.match(r.citations[0]?.url || '', /^https:\/\/www\.irishstatutebook\.ie\/eli\/\d{4}\/si\/\d+\/made\/en\/html$/, r.fromName);
+    for (const id of [r.from, r.to]) if (id) assert.ok(ids.has(id), id);
+  }
+  // walk the lineage forward from Environment and Local Government (1997)
+  const chain = ['ie-minister-for-environment-and-local-government'];
+  for (let next; (next = renamesOfOffice(doc, /** @type {string} */ (chain.at(-1))).find((l) => l.relation === 'to' && l.date > '1997'));) chain.push(/** @type {string} */ (next.office));
+  assert.deepEqual(chain, ['ie-minister-for-environment-and-local-government', 'ie-minister-for-the-environment-heritage-and-local-government',
+    'ie-minister-for-the-environment-community-and-local-government', 'ie-minister-for-housing-planning-community-and-local-government',
+    'ie-minister-for-housing-planning-and-local-government', 'ie-minister-for-housing-local-government-and-heritage']);
+  const health = renamesOfOffice(doc, 'ie-minister-for-health');
+  assert.deepEqual(health.map((l) => [l.relation, l.office, l.date]), [['to', 'ie-minister-for-health-and-children', '1997-07-12'], ['from', 'ie-minister-for-health-and-children', '2011-06-04']]);
+});
+
+test('GOV-09 one Government Chief Whip on every day from 26 June 1997; Ministers of State before June 2017 from the Official Report, within the legal number', () => {
+  assert.deepEqual(badDays('ie-government-chief-whip'), []);
+  const early = tenures.filter((t) => t.officeId === 'ie-minister-of-state' && String(t.start || t.startBy) < '2017-06-14');
+  assert.ok(early.length >= 150, `${early.length}`);
+  for (const t of early.filter((x) => DEBATE.test(x.citations[0].url || ''))) {
+    // ended at a change of Taoiseach: the 1977 Act is cited
+    if (['2002-06-06', '2007-06-14', '2008-05-07', '2011-03-09', '2016-05-06', '2017-06-14'].includes(String(t.end)) && t.ended === null && !/member of the Government|Minister for/.test(t.note || '')) {
+      assert.ok(t.citations.some((c) => /\(No\. 2\) Act 1977/.test(c.title)), t.id);
+    }
+  }
+  // never more Ministers of State at once than the law allowed (17 from 1995, 20 from 2007)
+  for (let d = new Date('1997-06-26T00:00:00Z'); d <= new Date('2017-06-13T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 7)) {
+    const day = d.toISOString().slice(0, 10);
+    const n = tenures.filter((t) => t.officeId === 'ie-minister-of-state' && String(t.start || t.startBy) <= day && (t.end === null || day < t.end)).length;
+    assert.ok(n <= (day < '2007-06-14' ? 17 : 20), `${day}: ${n}`);
+  }
+});
+

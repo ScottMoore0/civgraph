@@ -9,7 +9,12 @@
  *                                              body and term, as built; body/term narrow its terms)
  *   GET /_api/votes?view=list&body=<body>[&year=YYYY&limit=&offset=] -> a page of one body's divisions,
  *                                              newest first, with the total and the divisions per year
- *                                              (the Lawmakers app, 28 Nov 2026)
+ *                                              (the Lawmakers app, 28 Nov 2026); each with the further
+ *                                              citations data/database/division-citations.json gives it
+ *   GET /_api/votes?view=terms&body=<body>   -> the body's terms from the legislature terms registry
+ *                                              (data/registries/legislature-terms.json, loaded as the
+ *                                              document legislature-terms.json), oldest first: number,
+ *                                              polling day, first meeting, dissolution, opening divisions
  */
 import { cachedJson, documentBody, isMarker, jsonResponse, parseJson } from '../_records.js';
 import { reportError } from '../_error.js';
@@ -20,7 +25,9 @@ import { VOTES } from '../../queries/votes.js';
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
 /** @typedef {import('@civgraph/types').ApiV1.VotesShardAnswer} VotesShardAnswer */
 
-const VERSION = 'votes-1';
+const VERSION = 'votes-2';
+/** The records document the legislature terms registry is loaded as (packages/loader/src/build-records-db.mjs). */
+export const TERMS_DOCUMENT = 'legislature-terms.json';
 /** The bodies the divisions are filed under (data/browse/votes/index.json bodies). */
 const LIST_BODY = /^[a-z][a-z-]{1,30}$/;
 const LIST_PAGE = Object.freeze({ page: 50, max: 200 });
@@ -43,9 +50,33 @@ export async function divisionList(db, { body, year, limit, offset }) {
     divisions: rows.map((r) => ({
       id: String(r['id']), date: String(r['date'] || ''), number: String(r['number'] ?? ''), title: String(r['title'] || ''),
       question: String(r['question'] || ''), result: String(r['result'] || ''), ayes: Number(r['ayes'] ?? 0) || 0, noes: Number(r['noes'] ?? 0) || 0,
+      ...listCitations(r['citations']),
     })),
     years: years.map((r) => ({ year: Number(r['year']), divisions: Number(r['n']) })),
   };
+}
+
+/**
+ * A division row's further citations (the record's `citations`, read as JSON text), as the list
+ * gives them: { citations } when there are any, else nothing.
+ * @param {unknown} text
+ * @returns {{ citations?: unknown[] }}
+ */
+export function listCitations(text) {
+  const list = typeof text === 'string' && text ? parseJson(text, []) : [];
+  return Array.isArray(list) && list.length ? { citations: list } : {};
+}
+
+/**
+ * One body's terms from the legislature terms registry document, or null when it holds none.
+ * @param {unknown} doc  the registry, as loaded
+ * @param {string} body
+ * @returns {{ body: string, name: string, terms: unknown[] } | null}
+ */
+export function bodyTerms(doc, body) {
+  const bodies = /** @type {{ bodies?: Record<string, { name?: string, terms?: unknown[] }> } | null} */ (doc)?.bodies || {};
+  const found = Object.prototype.hasOwnProperty.call(bodies, body) ? bodies[body] : undefined;
+  return found && Array.isArray(found.terms) ? { body, name: String(found.name || body), terms: found.terms } : null;
 }
 
 /** @param {import('../../types.js').ApiContext} context */
@@ -106,6 +137,11 @@ async function handle(context) {
       const offset = Math.max(parseInt(p('offset'), 10) || 0, 0);
       return jsonResponse(await divisionList(db, { body: p('body'), year, limit, offset }));
     }
+    if (p('view') === 'terms') {
+      if (!LIST_BODY.test(p('body'))) return jsonResponse({ error: 'give body (dail)' }, 400);
+      const terms = bodyTerms(await documentBody(db, TERMS_DOCUMENT), p('body'));
+      return terms ? jsonResponse(terms) : jsonResponse({ error: 'no terms for this body', body: p('body') }, 404);
+    }
     if (p('view') === 'index') {
       const doc = await documentBody(db, 'votes/index.json');
       return doc ? jsonResponse(doc) : jsonResponse({ error: 'no votes loaded' }, 404);
@@ -133,7 +169,7 @@ async function handle(context) {
       record.terms = (record.terms || []).filter((/** @type {{ body?: unknown, term?: unknown }} */ t) => (!p('body') || t.body === p('body')) && (!p('term') || t.term === p('term')));
       return jsonResponse(record);
     }
-    return jsonResponse({ error: 'give view=index, division, shard, person or party' }, 400);
+    return jsonResponse({ error: 'give view=index, view=list, view=terms, division, shard, person or party' }, 400);
   } catch (error) {
     return jsonResponse({ error: 'votes query failed', ...reportError(context.env, 'votes', error) }, 500);
   }

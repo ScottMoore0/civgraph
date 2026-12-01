@@ -66,6 +66,13 @@ const PARTY = obj({ id: str, slug: str, type: str, title: str, colour: str, brow
 const SOURCE = obj({ id: str, slug: str, type: str, title: str, browseUrl: str });
 const REGISTER_ENTRY = obj({ id: str, slug: str, type: str, title: str, memberName: str });
 const VOTES_PERSON = obj({ schemaVersion: num, personId: num, terms: arr(), divisions: arr() });
+// A division's further citations (1 Dec 2026, data/database/division-citations.json): a book that gives its figures.
+const DIVISION_CITATION = obj({ kind: str, title: str, publisher: str, url: either('string', 'null'), page: str, citation: str, note: str }, ['kind', 'title']);
+// A term of a legislature (data/registries/legislature-terms.json): its number, polling day, first meeting, dissolution and opening divisions.
+const OPENING_DIVISION = obj({ division: str, date: str, debate: str, question: str, outcome: str, ta: int, nil: int, staon: int, url: str },
+  ['division', 'date', 'outcome', 'ta', 'nil', 'staon']);
+const TERM = obj({ house: int, name: str, pollingDay: str, election: str, firstMeeting: str, dissolution: either('string', 'null'), dissolutionFrom: str,
+  openingDivisions: arr(OPENING_DIVISION), citations: arr(obj({ title: str, url: str }, ['title'])) }, ['house', 'name', 'firstMeeting', 'dissolution', 'citations']);
 const STATEMENT = obj({ id: str, propertyId: str, propertyLabel: str, valueType: str });
 // retiredId (12 Nov 2026): the id asked for, when it was retired and the answer is the entity it became.
 const ENTITY = obj({ entityId: str, summary: either('object', 'null'), statements: arr(STATEMENT), total: num, retiredId: str }, ['entityId', 'summary', 'statements', 'total']);
@@ -288,11 +295,16 @@ export const CONTRACTS = Object.freeze({
     variants: [
       v('list', { view: 'list' }, 'A page of one body’s divisions, newest first, with the total and the divisions per year', obj({
         body: str, year: either('integer', 'null'), offset: int, limit: int, total: int,
-        divisions: arr(obj({ id: str, date: str, number: str, title: str, question: str, result: str, ayes: int, noes: int })),
+        divisions: arr(obj({ id: str, date: str, number: str, title: str, question: str, result: str, ayes: int, noes: int, citations: arr(DIVISION_CITATION) },
+          ['id', 'date', 'number', 'title', 'question', 'result', 'ayes', 'noes'])),
         years: arr(obj({ year: int, divisions: int })),
       })),
+      v('terms', { view: 'terms' }, 'One body’s terms, oldest first: number, polling day, first meeting, dissolution and the divisions on choosing the head of government at the opening', obj({
+        body: str, name: str, terms: arr(TERM),
+      })),
       v('index', { view: 'index' }, 'What the votes data holds', obj({ schemaVersion: num, shards: num, bodies: dict(object), persons: num, parties: num })),
-      v('division', { division: '*' }, 'One division with its votes', obj({ id: str, body: str, date: str, title: str, votes: arr() })),
+      v('division', { division: '*' }, 'One division with its votes (and any further citations)',
+        obj({ id: str, body: str, date: str, title: str, votes: arr(), citations: arr(DIVISION_CITATION) }, ['id', 'body', 'date', 'title', 'votes'])),
       v('shard', { shard: '*' }, 'One shard of divisions', obj({ schemaVersion: num, shard: num, divisions: dict(object) })),
       v('person', { person: '*' }, 'One member\'s votes', VOTES_PERSON),
       v('party', { party: '*' }, 'One party\'s cohesion', obj({ schemaVersion: num, slug: str, labels: arr(str), terms: arr() })),

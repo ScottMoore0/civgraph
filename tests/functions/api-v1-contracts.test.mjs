@@ -472,7 +472,8 @@ async function recordsCases(env) {
       cases.push(['votes', '?view=index', 'index'], ['votes', `?division=${encodeURIComponent(division.id)}`, 'division'],
         ['votes', `?shard=${String(division.shard).padStart(3, '0')}`, 'shard'], ['votes', `?person=${voter.id}`, 'person'],
         ['votes', `?party=${voteParty.slug}`, 'party'], ['persons', `?slug=${person.slug}&view=votes`, null],
-        ['votes', `?view=list&body=${division.body}`, 'list'], ['votes', `?view=list&body=${division.body}&year=${division.year}&limit=5`, 'list']);
+        ['votes', `?view=list&body=${division.body}`, 'list'], ['votes', `?view=list&body=${division.body}&year=${division.year}&limit=5`, 'list'],
+        ['votes', '?view=terms&body=dail', 'terms']);
       const votingPerson = await one('SELECT slug FROM person_cards WHERE id IN (SELECT person_id FROM vote_persons) ORDER BY ord LIMIT 1');
       if (votingPerson) cases.push(['persons', `?slug=${votingPerson.slug}&view=votes`, 'votes']);
     }

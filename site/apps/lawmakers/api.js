@@ -4,6 +4,7 @@
  *
  *   speeches   /_api/speeches/{meta,search,speech}   the speech search (one database per chamber)
  *   divisions  /_api/votes?view=list                 a chamber's divisions, newest first
+ *   terms      /_api/votes?view=terms                the chamber's terms from the legislature terms registry
  *   members    /_api/persons?body=&elected=yes       the People list, narrowed to the chamber
  *   elections  /_api/elections?body=                 a body's elections (its terms are between general elections)
  *
@@ -11,6 +12,7 @@
  * @typedef {import('../../../packages/types/index.js').ApiV1.SpeechesSpeechSpeechAnswer} SpeechAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.SpeechesMetaMetaAnswer} MetaAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.VotesListAnswer} DivisionsAnswer
+ * @typedef {import('../../../packages/types/index.js').ApiV1.VotesTermsAnswer} TermsAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.PersonsListAnswer} MembersAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsIndexOfBodyAnswer} ElectionsAnswer
  */
@@ -68,6 +70,20 @@ export const divisions = async (body, year, offset, signal) => /** @type {Divisi
 /** @param {string} bodyName the People list's body @param {number} offset @param {AbortSignal} [signal] */
 export const members = async (bodyName, offset, signal) => /** @type {MembersAnswer} */ (await getJson(
   `${API.persons}?body=${encodeURIComponent(bodyName)}&elected=yes&sort=lastYear&limit=${PAGE.members}&offset=${offset}`, signal));
+
+/**
+ * The chamber's terms from the registry, or null where it holds none for the chamber (a 404).
+ * @param {string} body @param {AbortSignal} [signal]
+ * @returns {Promise<TermsAnswer | null>}
+ */
+export async function terms(body, signal) {
+  try {
+    return /** @type {TermsAnswer} */ (await getJson(`${API.votes}?view=terms&body=${encodeURIComponent(body)}`, signal));
+  } catch (error) {
+    if (/** @type {{ status?: number }} */ (error).status === 404) return null;
+    throw error;
+  }
+}
 
 /** @param {string} bodySlug @param {AbortSignal} [signal] */
 export const elections = async (bodySlug, signal) => /** @type {ElectionsAnswer} */ (await getJson(`${API.elections}?body=${encodeURIComponent(bodySlug)}`, signal));

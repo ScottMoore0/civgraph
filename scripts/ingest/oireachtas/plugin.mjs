@@ -18,14 +18,24 @@ export default definePlugin({
       network: true,
     },
     'governments-harvest': {
-      title: 'Fetch the Dail and Seanad members with their offices (from 1997), and the Official Report days and divisions the governments supplement cites, into .cache/oireachtas-governments/',
+      title: 'Fetch the Dail and Seanad members with their offices (from 1997), the Official Report days and divisions the governments supplement and appointments cite, and the department rename orders, into .cache/oireachtas-governments/',
       argv: ['python', 'scripts/ingest/oireachtas/harvest_government_offices.py'],
       network: true,
     },
     governments: {
-      title: 'Write the Irish governments from 1997 (Taoiseach, Tanaiste, ministers, Ministers of State, Ceann Comhairle) as office tenures (data/offices/tenures/ireland-governments.json), joined by member code',
+      title: 'Write the Irish governments from 1997 (Taoiseach, Tanaiste, ministers, Ministers of State, Government Chief Whip, Attorney General, Ceann Comhairle) as office tenures (data/offices/tenures/ireland-governments.json), joined by member code or registered name',
       argv: ['python', 'scripts/ingest/oireachtas/build_government_tenures.py'],
-      note: 'Reads data/offices/ie-government-official-report.json and data/offices/tenure-extra-citations.json; then check:facts.',
+      note: 'Reads data/offices/ie-government-official-report.json, ie-government-appointments.json and tenure-extra-citations.json; may register holders never members in non-candidate-persons.json; then check:facts.',
+    },
+    'department-renames': {
+      title: 'Join the Irish ministers’ titles into lineages: one rename per Alteration of Name of Department and Title of Minister Order (data/offices/offices.json renames), each order cited',
+      argv: ['python', 'scripts/ingest/oireachtas/build_department_renames.py'],
+      note: 'Reads the orders governments-harvest caches in .cache/oireachtas-governments/statutes/; then check:facts.',
+    },
+    'dail-terms': {
+      title: 'Write the terms of the Dail (house number, polling day, first meeting, dissolution, the divisions on choosing the Taoiseach at the opening) as the legislature terms registry, data/registries/legislature-terms.json',
+      argv: ['python', 'scripts/ingest/oireachtas/build_dail_terms.py'],
+      note: 'Reads the houses, debates index, first sittings and divisions governments-harvest caches, and the general elections in data/catalogue/catalogue.json; then node packages/registries/src/check.mjs.',
     },
     'dail-official': {
       title: 'Import the official Dail election archive into data/elections/dail-official-results.json and missing by-election stubs',

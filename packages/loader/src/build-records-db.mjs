@@ -311,6 +311,8 @@ function main() {
     for (const line of ambiguousCountNames.slice(0, 20)) console.warn(`    ${line}`);
   }
   docs.push({ name: 'elections-test2.json', body: JSON.stringify(elections.stats.manifestHead) });
+  // The legislature terms registry, verbatim: /_api/votes?view=terms (the Lawmakers app's terms list).
+  docs.push({ name: 'legislature-terms.json', body: JSON.stringify(JSON.parse(readFileSync(path.join(REPO_ROOT, 'data', 'registries', 'legislature-terms.json'), 'utf8'))) });
   step('ingest registries', () => merge(ingestRegistries(db)));
   const prov = step('ingest provenance', () => ingestProvenance(db, { provenanceFile: P.PROVENANCE_FILE, partDir: P.PROVENANCE_PART_DIR, shardDir: P.PROVENANCE_SHARD_DIR }));
   merge(prov);

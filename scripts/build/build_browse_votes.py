@@ -7,6 +7,10 @@ Input  (--votes-dir, or the CIVGRAPH_VOTES_DIR environment variable; required, t
   tidy/stormont/divisions.csv, votes.csv  Stormont (House of Commons of Northern Ireland) 1921-45, split
                              from the OCR of the printed debates; only the exact, confirmed and near
                              divisions are loaded (not the unresolved ones or the second scan copies)
+Further citations of a division (a book that gives its figures) come from
+data/database/division-citations.json by division id, as the record's `citations`; a cited id the
+dataset does not hold fails the build.
+
 Output (--out, default data/browse/votes, gitignored like the rest of data/browse):
   index.json                 bodies, coverage, counts, sources and licences, shard count
   persons/<personId>.json    one file per Civgraph person with votes: per-term summary and every division
@@ -52,6 +56,7 @@ _RP = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(
 # The lifespan rule shared with the person-id steps and check:person-lifespans.
 _LIFE = __import__('runpy').run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ingest', 'persons', 'person_lifespans.py'))
 SHARDS = 256
+DIVISION_CITATIONS = os.path.join(REPO, "data", "database", "division-citations.json")
 
 BODIES = {
     "dail": {"label": "Dáil Éireann", "elections": "dail-eireann"},
@@ -245,6 +250,14 @@ def before_18(date, born):
     return _LIFE["is_before_18"](date, born)
 
 
+def division_citations():
+    """The further citations of divisions, by division id (data/database/division-citations.json)."""
+    if not os.path.exists(DIVISION_CITATIONS):
+        return {}
+    with open(DIVISION_CITATIONS, encoding="utf-8") as f:
+        return json.load(f).get("divisions") or {}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--votes-dir", default=os.environ.get("CIVGRAPH_VOTES_DIR"),
@@ -287,6 +300,10 @@ def main():
     for r in csv.DictReader(open(os.path.join(tidy, "votes.csv"), encoding="utf-8")):
         per_div[r["division_id"]].append(r)
     n_stormont = load_stormont(tidy, divisions, per_div)
+    cited = division_citations()
+    unknown = sorted(did for did in cited if did not in divisions)
+    if unknown:
+        sys.exit("FAIL: data/database/division-citations.json cites division(s) the dataset does not hold: " + ", ".join(unknown))
 
     # party majority per division
     person_rows = defaultdict(list)
@@ -337,6 +354,7 @@ def main():
             "source": d["source"], "sourceUrl": d["source_url"],
             "partial": body == "commons",  # Commons: only the votes of Irish / NI members are held
             **({"note": d["note"]} if d.get("note") else {}),
+            **({"citations": cited[did]} if cited.get(did) else {}),
             "parties": {p: dict(c) for p, c in by_party.items()},
             "votes": [[r["member_name"], pid, r["vote"], 1 if r["teller"] else 0, party] for r, pid, party in enriched],
         }

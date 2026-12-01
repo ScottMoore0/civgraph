@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "description": "Further citations of parliamentary divisions, by division id (the id the votes data and /_api/votes?division= use), added to the division's record as `citations` by scripts/build/build_browse_votes.py after its own source. Facts only: each cites a book by page for figures it gives; no text from it is held. The figures themselves stay those of the division's own source; a citation's note says what the book gives.",
+ "divisions": {
+  "oireachtas:dail/33/2020-06-27/vote_17": [
+   {
+    "kind": "book",
+    "title": "Michael Gallagher, Michael Marsh and Theresa Reidy (eds), How Ireland Voted 2020: The End of an Era (Cham: Palgrave Macmillan, 2021), Appendix C, p. 355",
+    "publisher": "Palgrave Macmillan",
+    "url": null,
+    "page": "355",
+    "citation": "How Ireland Voted 2020 (2021), p. 355",
+    "note": "gives the vote nominating Micheál Martin as Taoiseach on 27 June 2020: 93 to 63, 3 abstaining, as the division records"
+   }
+  ]
+ }
+}

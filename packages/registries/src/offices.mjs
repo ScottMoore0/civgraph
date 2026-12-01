@@ -41,6 +41,30 @@ export const officesById = (registry) => new Map(registry.offices.offices.map((o
 export const allTenures = (registry) => Object.values(registry.tenures).flatMap((doc) => doc.tenures);
 
 /**
+ * @typedef {NonNullable<OfficesRegistry['offices']['renames']>[number]} OfficeRename
+ * @typedef {{ relation: 'from' | 'to', office: string | null, name: string, date: string, rename: OfficeRename }} OfficeRenameLink
+ */
+
+/**
+ * The renames that join an office to the titles before and after it (offices.json `renames`: the
+ * Irish ministers, one office per title, joined by the Alteration of Name of Department and Title
+ * of Minister Orders), oldest first. `from`: the office was renamed from that title; `to`: it was
+ * renamed to it. `office` is that title's office id, or null where offices.json holds none.
+ * @param {Pick<OfficesRegistry['offices'], 'renames'>} offices  offices.json
+ * @param {string} officeId
+ * @returns {OfficeRenameLink[]}
+ */
+export function renamesOfOffice(offices, officeId) {
+  /** @type {OfficeRenameLink[]} */
+  const out = [];
+  for (const r of offices.renames || []) {
+    if (r.to === officeId) out.push({ relation: 'from', office: r.from ?? null, name: r.fromName, date: r.date, rename: r });
+    if (r.from === officeId) out.push({ relation: 'to', office: r.to ?? null, name: r.toName, date: r.date, rename: r });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date) || (a.relation === b.relation ? 0 : a.relation === 'from' ? -1 : 1));
+}
+
+/**
  * The offices of one institution, in file order.
  * @param {OfficesRegistry} registry
  * @param {string} institutionId
