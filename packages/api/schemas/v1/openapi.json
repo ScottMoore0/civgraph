@@ -1507,7 +1507,7 @@
                     },
                     {
                       "title": "open-data-election (view=open-data, key=…)",
-                      "description": "One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election)",
+                      "description": "One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election), the contests left out, and where its share-alike (CC BY-SA 4.0) contests are, when it has any",
                       "type": "object",
                       "properties": {
                         "schemaVersion": {
@@ -1572,6 +1572,25 @@
                             ]
                           }
                         },
+                        "shareAlike": {
+                          "type": "object",
+                          "properties": {
+                            "licence": {
+                              "type": "string"
+                            },
+                            "contests": {
+                              "type": "number"
+                            },
+                            "json": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "licence",
+                            "contests",
+                            "json"
+                          ]
+                        },
                         "contests": {
                           "type": "array",
                           "items": {
@@ -1608,7 +1627,7 @@
                     },
                     {
                       "title": "open-data (view=open-data)",
-                      "description": "The CC BY 4.0 open data release: licence, attribution, the sources left out, totals, the bulk files and every election with its CSV and JSON file names (relative to baseUrl)",
+                      "description": "The open data release: the CC BY 4.0 files' licence, attribution, the sources left out, totals, the bulk files; the share-alike (CC BY-SA 4.0) files' licence, credits, sources and bulk files; and every election with its file names in both sets (relative to baseUrl)",
                       "type": "object",
                       "properties": {
                         "schemaVersion": {
@@ -1705,6 +1724,9 @@
                               "sha256": {
                                 "type": "string"
                               },
+                              "licence": {
+                                "type": "string"
+                              },
                               "rows": {
                                 "type": "number"
                               }
@@ -1715,6 +1737,109 @@
                               "sha256"
                             ]
                           }
+                        },
+                        "shareAlike": {
+                          "type": "object",
+                          "properties": {
+                            "licence": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "credit": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "id",
+                                "name",
+                                "url",
+                                "credit"
+                              ]
+                            },
+                            "attribution": {
+                              "type": "object",
+                              "properties": {
+                                "credits": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "statements": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "required": [
+                                "credits",
+                                "statements"
+                              ]
+                            },
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "licence": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "name"
+                                ]
+                              }
+                            },
+                            "bulk": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "bytes": {
+                                    "type": "number"
+                                  },
+                                  "sha256": {
+                                    "type": "string"
+                                  },
+                                  "licence": {
+                                    "type": "string"
+                                  },
+                                  "rows": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "bytes",
+                                  "sha256"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "licence",
+                            "attribution",
+                            "sources",
+                            "bulk"
+                          ]
                         },
                         "elections": {
                           "type": "array",
@@ -1745,6 +1870,9 @@
                               "contests": {
                                 "type": "number"
                               },
+                              "shareAlike": {
+                                "type": "number"
+                              },
                               "withheld": {
                                 "type": "number"
                               },
@@ -1765,6 +1893,7 @@
                               "bodySlug",
                               "date",
                               "contests",
+                              "shareAlike",
                               "withheld",
                               "files"
                             ]
@@ -1779,6 +1908,7 @@
                         "baseUrl",
                         "totals",
                         "bulk",
+                        "shareAlike",
                         "elections"
                       ]
                     },

@@ -1,7 +1,8 @@
 /**
  * The open data page (/elections/data/, owner decision O-A, 29 Nov 2026): Civgraph's election
  * results under CC BY 4.0, the bulk files and each election's CSV and JSON, the credits and
- * licence statements, what is left out and why, and the API. Reads the release's index through
+ * licence statements; the contests resting only on share-alike sources, in their own CC BY-SA 4.0
+ * files (owner decision of 1 Dec 2026); what is left out and why, and the API. Reads the release's index through
  * the API (/_api/elections?view=open-data); the files themselves are on the public bucket.
  * ?key= opens the page on one election's files (the Browse election pages link here).
  */
@@ -31,8 +32,13 @@ export const DATA_PAGE = Object.freeze({
   withheld: 'Left out',
   files: 'Files',
   counts: 'counts',
+  shareAlikeHead: 'Share-alike files',
+  shareAlikeLead: 'Contests whose only sources are share-alike, such as Wikipedia, are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.',
+  shareAlikeSources: 'Share-alike sources',
+  shareAlikeTotal: '{n} contests',
+  shareAlikeShort: 'CC BY-SA',
   excludedHead: 'What is left out',
-  excludedLead: 'Figures that rest only on these sources are used to cross-check only, and are not in the downloads. Every row names the source it rests on.',
+  excludedLead: 'Figures that rest only on these sources are used to cross-check only, and are in neither set of files. Every row names the source it rests on.',
   withheldTotal: '{n} contests are left out for this reason; the withheld list names them, with no figures.',
   apiHead: 'API',
   apiLead: 'The same records as JSON, free and without a key. Answers change only by addition.',
@@ -97,6 +103,14 @@ export async function render(root, route, ctx) {
   const base = index.baseUrl || `${DATA_ORIGIN}/${OPEN_DATA_PREFIX}`;
   const href = (/** @type {string} */ rel) => esc(base + rel);
   const totals = index.totals || {};
+  const sa = index.shareAlike;
+  /** @param {string} id @param {typeof index.bulk} list */
+  const bulkTable = (id, list) => `<div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="${id}"><table class="cg-table cg-table--compact">
+        <thead><tr><th scope="col">${esc(DATA_PAGE.file)}</th><th scope="col" class="num">${esc(DATA_PAGE.rows)}</th><th scope="col" class="num">${esc(DATA_PAGE.size)}</th></tr></thead>
+        <tbody>${list.map((f) => `<tr><th scope="row"><a href="${href(f.path)}">${esc(f.path)}</a></th><td class="num">${f.rows === undefined ? '' : fmtInt(f.rows)}</td><td class="num">${esc(size(f.bytes))}</td></tr>`).join('')}</tbody>
+      </table></div>`;
+  /** @param {Record<string, string>} files @param {string} csv @param {string} json @param {string} counts */
+  const fileLinks = (files, csv, json, counts) => [files[csv] ? `<a href="${href(files[csv])}">CSV</a>` : '', files[json] ? `<a href="${href(files[json])}">JSON</a>` : '', files[counts] ? `<a href="${href(files[counts])}">${esc(DATA_PAGE.counts)}</a>` : ''].filter(Boolean).join(' · ');
   const bodies = [...new Map(index.elections.map((e) => [e.bodySlug || '', e.body || ''])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const wanted = wantKey ? index.elections.find((e) => e.key === wantKey || e.slug === wantKey) : null;
   const pickBody = route.query.get('body') || wanted?.bodySlug || '';
@@ -108,12 +122,15 @@ export async function render(root, route, ctx) {
       ${index.attribution.statements.length ? `<h3>${esc(DATA_PAGE.statementsHead)}</h3><ul class="el-list">${index.attribution.statements.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
     </section>
     <section aria-labelledby="el-data-bulk"><h2 id="el-data-bulk">${esc(DATA_PAGE.bulk)}</h2>
-      <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="el-data-bulk"><table class="cg-table cg-table--compact">
-        <thead><tr><th scope="col">${esc(DATA_PAGE.file)}</th><th scope="col" class="num">${esc(DATA_PAGE.rows)}</th><th scope="col" class="num">${esc(DATA_PAGE.size)}</th></tr></thead>
-        <tbody>${index.bulk.map((f) => `<tr><th scope="row"><a href="${href(f.path)}">${esc(f.path)}</a></th><td class="num">${f.rows === undefined ? '' : fmtInt(f.rows)}</td><td class="num">${esc(size(f.bytes))}</td></tr>`).join('')}</tbody>
-      </table></div>
+      ${bulkTable('el-data-bulk', index.bulk)}
       <p class="el-muted">${esc(DATA_PAGE.readme)}</p>
     </section>
+    ${sa ? `<section aria-labelledby="el-data-sa"><h2 id="el-data-sa">${esc(DATA_PAGE.shareAlikeHead)}</h2><p>${esc(DATA_PAGE.shareAlikeLead)}</p>
+      <p><a href="${esc(sa.licence.url)}" rel="license">${esc(sa.licence.name)}</a>. ${esc(fill(DATA_PAGE.shareAlikeTotal, { n: fmtInt(totals['contestsShareAlike'] || 0) }))}.</p>
+      ${sa.sources.length ? `<h3>${esc(DATA_PAGE.shareAlikeSources)}</h3><ul class="el-list">${sa.sources.map((x) => `<li>${esc(x.name)}${x.licence ? ` (${esc(x.licence)})` : ''}</li>`).join('')}</ul>` : ''}
+      ${sa.attribution.credits.length ? `<h3>${esc(DATA_PAGE.creditsHead)}</h3><ul class="el-list">${sa.attribution.credits.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+      ${bulkTable('el-data-sa', sa.bulk)}
+    </section>` : ''}
     <section aria-labelledby="el-data-each"><h2 id="el-data-each">${esc(DATA_PAGE.each)}</h2>
       <form class="el-data-filter" method="get" action="/elections/data/"><label for="el-data-body">${esc(DATA_PAGE.body)}</label>
         <select id="el-data-body" name="body"><option value="">${esc(DATA_PAGE.allBodies)}</option>${bodies.map(([slug, name]) => `<option value="${esc(slug)}"${slug === pickBody ? ' selected' : ''}>${esc(name)}</option>`).join('')}</select>
@@ -121,7 +138,7 @@ export async function render(root, route, ctx) {
       <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="el-data-each"><table class="cg-table cg-table--compact" data-open-data-elections>
         <thead><tr><th scope="col">${esc(DATA_PAGE.date)}</th><th scope="col">${esc(DATA_PAGE.election)}</th><th scope="col" class="num">${esc(DATA_PAGE.contests)}</th><th scope="col" class="num">${esc(DATA_PAGE.withheld)}</th><th scope="col">${esc(DATA_PAGE.files)}</th></tr></thead>
         <tbody>${rows.map((e) => `<tr data-key="${esc(e.key)}"><td>${esc(e.date)}</td><th scope="row">${e.slug ? `<a href="/elections/${esc(e.slug)}/">${esc(e.title)}</a>` : esc(e.title)}</th><td class="num">${fmtInt(e.contests)}</td><td class="num">${e.withheld ? fmtInt(e.withheld) : ''}</td>
-          <td>${[e.files['csv'] ? `<a href="${href(e.files['csv'])}">CSV</a>` : '', `<a href="${href(e.files['json'] || '')}">JSON</a>`, e.files['counts'] ? `<a href="${href(e.files['counts'])}">${esc(DATA_PAGE.counts)}</a>` : ''].filter(Boolean).join(' · ')}</td></tr>`).join('')}</tbody>
+          <td>${fileLinks(e.files, 'csv', 'json', 'counts')}${e.shareAlike ? ` · ${esc(DATA_PAGE.shareAlikeShort)}: ${fileLinks(e.files, 'shareAlikeCsv', 'shareAlikeJson', 'shareAlikeCounts')}` : ''}</td></tr>`).join('')}</tbody>
       </table></div>
     </section>
     <section aria-labelledby="el-data-excluded"><h2 id="el-data-excluded">${esc(DATA_PAGE.excludedHead)}</h2><p>${esc(DATA_PAGE.excludedLead)}</p>

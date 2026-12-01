@@ -352,7 +352,7 @@ export interface ElectionsAreaHistoryAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/elections (view=open-data key=<given>): One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election) */
+/** GET /api/v1/elections (view=open-data key=<given>): One election of the CC BY 4.0 open data release: its contests with their sources, candidacies and counts (the JSON download of the election), the contests left out, and where its share-alike (CC BY-SA 4.0) contests are, when it has any */
 export interface ElectionsOpenDataElectionAnswer {
   schemaVersion: number;
   licence: {
@@ -373,6 +373,12 @@ export interface ElectionsOpenDataElectionAnswer {
     reason: string;
     [key: string]: unknown;
   }[];
+  shareAlike?: {
+    licence: string;
+    contests: number;
+    json: string;
+    [key: string]: unknown;
+  };
   contests: {
     contest: string;
     contest_seq: number;
@@ -383,7 +389,7 @@ export interface ElectionsOpenDataElectionAnswer {
   [key: string]: unknown;
 }
 
-/** GET /api/v1/elections (view=open-data): The CC BY 4.0 open data release: licence, attribution, the sources left out, totals, the bulk files and every election with its CSV and JSON file names (relative to baseUrl) */
+/** GET /api/v1/elections (view=open-data): The open data release: the CC BY 4.0 files' licence, attribution, the sources left out, totals, the bulk files; the share-alike (CC BY-SA 4.0) files' licence, credits, sources and bulk files; and every election with its file names in both sets (relative to baseUrl) */
 export interface ElectionsOpenDataAnswer {
   schemaVersion: number;
   licence: {
@@ -412,9 +418,38 @@ export interface ElectionsOpenDataAnswer {
     path: string;
     bytes: number;
     sha256: string;
+    licence?: string;
     rows?: number;
     [key: string]: unknown;
   }[];
+  shareAlike: {
+    licence: {
+      id: string;
+      name: string;
+      url: string;
+      credit: string;
+      [key: string]: unknown;
+    };
+    attribution: {
+      credits: string[];
+      statements: string[];
+      [key: string]: unknown;
+    };
+    sources: Array<{
+      name: string;
+      licence?: string | null;
+      [key: string]: unknown;
+    }>;
+    bulk: {
+      path: string;
+      bytes: number;
+      sha256: string;
+      licence?: string;
+      rows?: number;
+      [key: string]: unknown;
+    }[];
+    [key: string]: unknown;
+  };
   elections: Array<{
     key: string;
     slug?: string | null;
@@ -423,6 +458,7 @@ export interface ElectionsOpenDataAnswer {
     bodySlug: string;
     date: string;
     contests: number;
+    shareAlike: number;
     withheld: number;
     candidacies?: number;
     files: {

@@ -1,25 +1,34 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-01",
-  "about": "Which sources' figures may go into Civgraph's election downloads (owner decision O-A, 29 Nov 2026). Civgraph's compiled election data is published under CC BY 4.0. A contest is in the downloads when at least one of its supporting sources (one checked against the figures, or the one the figures were imported from or corrected from) is in a class that allows it. Values from share-alike sources, or from compilations whose terms do not allow redistribution, are cross-check only: a contest resting only on them is left out and listed in withheld.csv. ARK (Nicholas Whyte) and ElectionsIreland.org may be used with credit (owner, 29 Nov 2026); IrelandElection.com likewise (owner, 1 Dec 2026). Read by scripts/build/elections-app/open-data.mjs; the rules are matched in order, the first match wins, and a source no rule matches takes defaultClass.",
+  "about": "Which sources' figures may go into Civgraph's election downloads, and into which files (owner decision O-A, 29 Nov 2026; the share-alike files, owner decision of 1 Dec 2026, option 2). Civgraph's compiled election data is published under CC BY 4.0. A contest is in the CC BY 4.0 files when at least one of its supporting sources (one checked against the figures, or the one the figures were imported from or corrected from) is in a class whose set is cc-by. A contest whose only usable supporting sources are share-alike (Wikipedia, the DHLGH open data portal, ElectionsNI) is not withheld: it goes into the separate CC BY-SA 4.0 files (shareAlike), credited to its source (Wikipedia: 'Wikipedia contributors' and the article). A contest resting only on compilations whose terms do not allow redistribution, or on no source at all, is left out and listed in withheld.csv with the reason. A figure read from a share-alike source (valueRules: an electorate from Wikipedia) stays empty in the CC BY 4.0 files and is kept in the share-alike files. ARK (Nicholas Whyte) and ElectionsIreland.org may be used with credit (owner, 29 Nov 2026); IrelandElection.com likewise (owner, 1 Dec 2026: fine as a source in its own right). Read by scripts/build/elections-app/open-data.mjs; the rules are matched in order, the first match wins, and a source no rule matches takes defaultClass.",
   "licence": {
     "id": "CC-BY-4.0",
     "name": "Creative Commons Attribution 4.0 International",
     "url": "https://creativecommons.org/licenses/by/4.0/",
     "credit": "Civgraph (https://civgraph.net), election results compiled from the sources cited on each row"
   },
+  "shareAlike": {
+    "licence": {
+      "id": "CC-BY-SA-4.0",
+      "name": "Creative Commons Attribution-ShareAlike 4.0 International",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "Civgraph (https://civgraph.net), election results taken from the share-alike sources cited and credited on each row"
+    },
+    "about": "The contests whose only usable supporting sources are share-alike, in files of their own under CC BY-SA 4.0 (owner decision of 1 Dec 2026, option 2): bulk/civgraph-elections-share-alike-{candidacies,contests,counts}.csv.gz and, per election, elections/<key>-share-alike.csv, .json and -counts.csv. Each contest is in one set of files only, and no file holds rows under both licences."
+  },
   "classes": {
-    "open": { "included": true, "label": "Open licence (CC BY 4.0, CC0, Open Government Licence, Oireachtas PSI Licence)" },
-    "facts": { "included": true, "label": "Facts read from a printed or published source, cited" },
-    "credit": { "included": true, "label": "Used with credit (owner, 29 Nov 2026)" },
-    "share-alike": { "included": false, "label": "Share-alike licence: cross-check only" },
-    "no-licence": { "included": false, "label": "Compiled database with no reuse licence: cross-check only until the owner decides" }
+    "open": { "set": "cc-by", "label": "Open licence (CC BY 4.0, CC0, Open Government Licence, Oireachtas PSI Licence)" },
+    "facts": { "set": "cc-by", "label": "Facts read from a printed or published source, cited" },
+    "credit": { "set": "cc-by", "label": "Used with credit (owner, 29 Nov 2026)" },
+    "share-alike": { "set": "share-alike", "label": "Share-alike licence: in the separate CC BY-SA 4.0 files, credited to the source (owner, 1 Dec 2026)" },
+    "no-licence": { "set": null, "label": "Compiled database with no reuse licence: cross-check only until the owner decides" }
   },
   "defaultClass": "facts",
   "rules": [
-    { "id": "wikipedia", "class": "share-alike", "name": "Wikipedia", "licence": "CC BY-SA 4.0", "hosts": ["wikipedia.org", "wikimedia.org"], "publishers": ["^Wikipedia$", "^Wikimedia Foundation$"] },
-    { "id": "dhlgh-ckan", "class": "share-alike", "name": "Department of Housing, Local Government and Heritage open data portal", "licence": "CC BY-SA 4.0", "hosts": ["opendata.housing.gov.ie"] },
-    { "id": "electionsni", "class": "share-alike", "name": "ElectionsNI", "licence": "CC BY-SA 4.0 / ODbL", "hosts": ["electionsni.org"], "publishers": ["^ElectionsNI\\b"] },
+    { "id": "wikipedia", "class": "share-alike", "name": "Wikipedia", "licence": "CC BY-SA 4.0", "hosts": ["wikipedia.org", "wikimedia.org"], "publishers": ["^Wikipedia$", "^Wikimedia Foundation$"], "credit": "Wikipedia contributors (https://en.wikipedia.org/), CC BY-SA 4.0", "citeAs": "Wikipedia, '{article}'", "creditAs": "Wikipedia contributors, '{article}'" },
+    { "id": "dhlgh-ckan", "class": "share-alike", "name": "Department of Housing, Local Government and Heritage open data portal", "licence": "CC BY-SA 4.0", "hosts": ["opendata.housing.gov.ie"], "credit": "Department of Housing, Local Government and Heritage open data portal (https://opendata.housing.gov.ie/), CC BY-SA 4.0" },
+    { "id": "electionsni", "class": "share-alike", "name": "ElectionsNI", "licence": "CC BY-SA 4.0 / ODbL", "hosts": ["electionsni.org"], "publishers": ["^ElectionsNI\\b"], "credit": "ElectionsNI (https://electionsni.org/), CC BY-SA 4.0" },
     { "id": "irelandelection", "class": "credit", "name": "IrelandElection.com", "hosts": ["irelandelection.com"], "publishers": ["^IrelandElection\\.com$"], "credit": "IrelandElection.com (https://irelandelection.com/)" },
     { "id": "electoralcalculus", "class": "no-licence", "name": "Electoral Calculus", "hosts": ["electoralcalculus.co.uk"] },
     { "id": "electionweb", "class": "no-licence", "name": "Election Web", "hosts": ["electionweb.co.uk"] },
@@ -48,6 +57,6 @@
     }
   },
   "valueRules": [
-    { "field": "electorate", "sourceField": "electorateSource", "exclude": "Wikipedia", "also": ["turnout_pct"] }
+    { "field": "electorate", "sourceField": "electorateSource", "exclude": "Wikipedia", "class": "share-alike", "also": ["turnout_pct"] }
   ]
 }

@@ -533,9 +533,14 @@ function electionDataFiles(key, feature) {
     [`${O}index.json`]: JSON.stringify({
       schemaVersion: 1, title: 'x', licence: { id: 'CC-BY-4.0', name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', credit: 'Civgraph' },
       attribution: { credits: [], statements: [] }, excludedSources: [], baseUrl: 'https://data.civgraph.net/x/', api: '/api/v1/elections?view=open-data',
-      totals: { elections: 1 }, bulk: [{ path: 'README.txt', bytes: 1, sha256: 'a' }],
-      elections: [{ key, slug: null, title: 'An election', body: 'A body', bodySlug: 'a-body', date: '2000-01-01', contests: 1, withheld: 0, candidacies: 1, files: { json } }],
-      files: [{ path: json, bytes: 1, sha256: 'a' }],
+      totals: { elections: 1 }, bulk: [{ path: 'README.txt', bytes: 1, sha256: 'a', licence: 'CC-BY-4.0' }],
+      shareAlike: {
+        licence: { id: 'CC-BY-SA-4.0', name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/', credit: 'Civgraph' },
+        attribution: { credits: ['Wikipedia contributors'], statements: [] }, sources: [{ name: 'Wikipedia', licence: 'CC BY-SA 4.0' }],
+        bulk: [{ path: 'bulk/civgraph-elections-share-alike-contests.csv.gz', bytes: 1, sha256: 'a', licence: 'CC-BY-SA-4.0', rows: 0 }],
+      },
+      elections: [{ key, slug: null, title: 'An election', body: 'A body', bodySlug: 'a-body', date: '2000-01-01', contests: 1, shareAlike: 0, withheld: 0, candidacies: 1, files: { json } }],
+      files: [{ path: json, bytes: 1, sha256: 'a', licence: 'CC-BY-4.0' }],
     }),
     [`${O}${json}`]: JSON.stringify({
       schemaVersion: 1, licence: { id: 'CC-BY-4.0', url: 'https://creativecommons.org/licenses/by/4.0/', credit: 'Civgraph' },

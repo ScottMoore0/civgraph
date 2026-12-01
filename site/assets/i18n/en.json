@@ -4,7 +4,7 @@
   "language": "English",
   "bcp47": "en-GB",
   "role": "source and fallback for every key",
-  "keys": 3757
+  "keys": 3762
  },
  "strings": {
   "app.seats": "% seats",
@@ -2735,8 +2735,13 @@
   "elections.data.withheld": "Left out",
   "elections.data.files": "Files",
   "elections.data.counts": "counts",
+  "elections.data.share_alike_head": "Share-alike files",
+  "elections.data.share_alike_lead": "Contests whose only sources are share-alike, such as Wikipedia, are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.",
+  "elections.data.share_alike_sources": "Share-alike sources",
+  "elections.data.share_alike_total": "{n} contests",
+  "elections.data.share_alike_short": "CC BY-SA",
   "elections.data.excluded_head": "What is left out",
-  "elections.data.excluded_lead": "Figures that rest only on these sources are used to cross-check only, and are not in the downloads. Every row names the source it rests on.",
+  "elections.data.excluded_lead": "Figures that rest only on these sources are used to cross-check only, and are in neither set of files. Every row names the source it rests on.",
   "elections.data.withheld_total": "{n} contests are left out for this reason; the withheld list names them, with no figures.",
   "elections.data.api_head": "API",
   "elections.data.api_lead": "The same records as JSON, free and without a key. Answers change only by addition.",

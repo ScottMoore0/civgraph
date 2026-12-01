@@ -1,29 +1,36 @@
 #!/usr/bin/env node
 /**
- * Civgraph's open election data (owner decision O-A, 29 Nov 2026): CC BY 4.0 downloads of every
- * election's results, built from the local records build (tmp/records/civgraph-records.sqlite,
- * `npm run records:build`). It never reads live D1.
+ * Civgraph's open election data (owner decision O-A, 29 Nov 2026): downloads of every election's
+ * results, built from the local records build (tmp/records/civgraph-records.sqlite,
+ * `npm run records:build`). It never reads live D1. Two sets of files, each under one licence
+ * (owner decision of 1 Dec 2026, option 2): the main files, CC BY 4.0, and the share-alike files,
+ * CC BY-SA 4.0, for the contests whose only supporting sources are share-alike.
  *
  *   node scripts/build/elections-app/open-data.mjs [--out-dir DIR] [--db FILE] [--data-root DIR] [--body SLUG]
  *       (npm run build:elections-open-data) Writes DIR (default tmp/open-data/elections, gitignored):
- *         index.json                 the release: licence, attribution, files with bytes and SHA-256,
- *                                    every election with its row counts and file names
- *         README.txt, datapackage.json   the licence, the attribution, every column described
+ *         index.json                 the release: licences, attribution, files with bytes, SHA-256 and
+ *                                    licence, every election with its row counts and file names
+ *         README.txt, datapackage.json   the licences, the attribution, every column described
  *         bulk/civgraph-elections-{candidacies,contests,counts}.csv.gz, -elections.csv, -withheld.csv
+ *         bulk/civgraph-elections-share-alike-{candidacies,contests,counts}.csv.gz   (CC BY-SA 4.0)
  *         elections/<key>.csv        one row per candidacy (open-data-model.mjs CANDIDACY_COLUMNS)
  *         elections/<key>.json       the election, its contests with their sources, candidacies and counts
  *         elections/<key>-counts.csv one row per candidacy per count, where the contests have stages
+ *         elections/<key>-share-alike.csv, .json, -counts.csv   the same for its share-alike contests
  *       DIR is what goes to R2 under data/elections-open-data/v1/ (site/apps/elections/config.js
  *       OPEN_DATA_PREFIX), with the owner's approval only.
  *   node scripts/build/elections-app/open-data.mjs --check [--out-dir DIR]
- *       Every file index.json names is on disk with its bytes and SHA-256, and no row holds a
+ *       Every file index.json names is on disk with its bytes and SHA-256 and under its set's
+ *       licence, every contest rests on a source of its file's set, and no row holds a
  *       private-looking value. Skips (exit 0) when DIR has no index.json.
  *
  * The rule (data/elections/open-data-terms.json, open-data-model.mjs contestReuse): a contest goes
- * in when one of its supporting sources may be reused; one resting only on share-alike sources or
- * on compilations with no reuse licence is listed in withheld.csv, with no figures. A figure taken
- * from such a source (an electorate read from Wikipedia) is left empty. Referendums are not in this
- * release (their rows are options, not candidates).
+ * into the main files when one of its supporting sources may be reused under CC BY 4.0; else into
+ * the share-alike files when one is share-alike; one resting only on compilations with no reuse
+ * licence, or on no source, is listed in withheld.csv with the reason and no figures. A figure
+ * taken from a share-alike source (an electorate read from Wikipedia) is left empty in the main
+ * files and kept in the share-alike files. Referendums are not in this release (their rows are
+ * options, not candidates).
  *
  * --data-root: the checkout whose gitignored boundary files give the GSS codes (render/source-cache);
  * default this checkout, or CIVGRAPH_DATA_ROOT.
@@ -40,7 +47,7 @@ import { OPEN_DATA_PREFIX } from '../../../site/apps/elections/config.js';
 import { labelMap, walk } from './data.mjs';
 import { contestFacts, parseMeta, toCsv } from './model.mjs';
 import {
-  CANDIDACY_COLUMNS, CONTEST_COLUMNS, COUNT_COLUMNS, WITHHELD_COLUMNS, attribution, contestReuse, contestRows, countRows,
+  CANDIDACY_COLUMNS, CONTEST_COLUMNS, COUNT_COLUMNS, WITHHELD_COLUMNS, attribution, classifySource, contestReuse, contestRows, countRows,
   democracyClubBallotId, hasStages, privateValues, withheldFields,
 } from './open-data-model.mjs';
 
@@ -52,9 +59,24 @@ const opt = (/** @type {string} */ name, /** @type {string | null} */ dflt = nul
 };
 const many = (/** @type {string} */ name) => args.flatMap((a, i) => (a === name && args[i + 1] ? [/** @type {string} */ (args[i + 1])] : []));
 
+/**
+ * @typedef {import('./open-data-model.mjs').FileSet} FileSet
+ * @typedef {{ candidacies: any[], contests: any[], counts: any[], jsonContests: any[] }} ElectionSet  one election's rows in one set of files
+ */
+
 export const TERMS_FILE = 'data/elections/open-data-terms.json';
 export const DEFAULT_OUT = 'tmp/open-data/elections';
+/** The share-alike bulk files' path stem (CC BY-SA 4.0, owner decision of 1 Dec 2026, option 2). */
+export const SHARE_ALIKE_BULK = 'bulk/civgraph-elections-share-alike';
+/** The index's keys for an election's share-alike files. */
+export const SHARE_ALIKE_FILES = Object.freeze({ csv: 'shareAlikeCsv', json: 'shareAlikeJson', counts: 'shareAlikeCounts' });
+/** The columns of bulk/civgraph-elections-elections.csv (one row per election). */
+export const ELECTION_COLUMNS = Object.freeze([
+  'election_key', 'election', 'body', 'body_slug', 'kind', 'voting_system', 'date', 'contests', 'contests_share_alike', 'contests_withheld', 'candidacies',
+  'csv_url', 'json_url', 'counts_url', 'share_alike_csv_url', 'share_alike_json_url', 'share_alike_counts_url', 'civgraph_url',
+]);
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
+const WIKIPEDIA_HARVEST = 'data/review-inputs/wikipedia-cited-sources/contest-sources.json';
 
 /** @param {string} file */
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -151,6 +173,29 @@ async function areaCodes(terms, dataRoot) {
   return out;
 }
 
+/**
+ * Contest file -> the Wikipedia article its wikipedia-citation sources were harvested from (the
+ * Wikipedia review file build-election-provenance.mjs reads), when that is one article.
+ */
+function tableArticles() {
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  const file = path.join(REPO, WIKIPEDIA_HARVEST);
+  if (!existsSync(file)) return out;
+  /** @type {Map<string, Set<string>>} */
+  const seen = new Map();
+  for (const row of /** @type {any[]} */ (readJson(file).contests || [])) {
+    const contest = row?.civgraph?.file;
+    const article = row?.wikipedia?.article;
+    if (typeof contest !== 'string' || typeof article !== 'string' || !article) continue;
+    const set = seen.get(contest) || new Set();
+    set.add(article);
+    seen.set(contest, set);
+  }
+  for (const [contest, set] of seen) if (set.size === 1) out.set(contest, /** @type {string} */ ([...set][0]));
+  return out;
+}
+
 /** Person id -> its Wikidata link. */
 function wikidataLinks() {
   const file = path.join(REPO, 'data/elections/persons/wikidata-persons.json');
@@ -175,38 +220,40 @@ export async function buildRelease(db, { terms, dataRoot, bodies = [] }) {
   const figures = figureSources(db);
   const codes = await areaCodes(terms, dataRoot);
   const wikidata = wikidataLinks();
-  /** @type {Map<string, import('./open-data-model.mjs').TermsRule>} */
-  const usedRules = new Map();
-  /** @type {Array<{ el: any, candidacies: any[], contests: any[], counts: any[], json: any, withheld: any[] }>} */
+  const harvested = tableArticles();
+  /** @type {Record<FileSet, Map<string, import('./open-data-model.mjs').TermsRule>>} */
+  const usedRules = { 'cc-by': new Map(), 'share-alike': new Map() };
+  /** @type {Array<{ el: any, withheld: any[], sets: Record<FileSet, ElectionSet> }>} */
   const elections = [];
   walk(db, (el, contests) => {
     if (el.contest_type && el.contest_type !== 'election') return;
     if (el.placeholder) return;
-    const out = { el, candidacies: /** @type {any[]} */ ([]), contests: /** @type {any[]} */ ([]), counts: /** @type {any[]} */ ([]), json: /** @type {any} */ (null), withheld: /** @type {any[]} */ ([]) };
-    /** @type {any[]} */
-    const jsonContests = [];
+    /** @type {() => ElectionSet} */
+    const empty = () => ({ candidacies: [], contests: [], counts: [], jsonContests: [] });
+    const out = { el, withheld: /** @type {any[]} */ ([]), sets: { 'cc-by': empty(), 'share-alike': empty() } };
     for (const c of contests) {
       const subject = String(c.row.source_file || '').startsWith(CONTEST_PREFIX) ? String(c.row.source_file).slice(CONTEST_PREFIX.length) : String(c.row.source_file || '');
       const sources = cites.get(subject) || [];
-      const reuse = contestReuse(terms, sources);
-      if (!reuse.included) {
+      const reuse = contestReuse(terms, sources, { tableArticle: harvested.get(subject) || null });
+      if (!reuse.set) {
         out.withheld.push({ election_key: el.key, contest_seq: c.row.seq, contest: c.row.name, date: el.date, reason: reuse.reason });
         continue;
       }
-      for (const r of reuse.rules) usedRules.set(r.id, r);
+      const set = out.sets[reuse.set];
+      for (const r of reuse.rules) usedRules[reuse.set].set(r.id, r);
       const at = `${el.key}|${c.row.seq}`;
       const feature = features.get(at);
       const gss = feature ? codes.get(feature.layer)?.get(feature.feature) || null : null;
       const facts = contestFacts(c.row, c.meta, c.cands, { contestStatus: el.contest_status });
       const rows = contestRows({
-        terms, el, contest: c.row, cands: c.cands, reuse, status: c.provenance, withheld: withheldFields(terms, figures.get(at) || null),
+        terms, el, contest: c.row, cands: c.cands, reuse, status: c.provenance, withheld: withheldFields(terms, figures.get(at) || null, reuse.set),
         gss, ballotId: democracyClubBallotId(sources), origin: SITE.origin, labelMap: lm, wikidata, facts: { unopposed: facts.unopposed, stages: facts.stages },
       });
       const counts = facts.hasStages ? countRows(el, c.row, c.cands) : [];
-      out.candidacies.push(...rows.candidacies);
-      out.contests.push(rows.contest);
-      out.counts.push(...counts);
-      jsonContests.push({
+      set.candidacies.push(...rows.candidacies);
+      set.contests.push(rows.contest);
+      set.counts.push(...counts);
+      set.jsonContests.push({
         ...Object.fromEntries(CONTEST_COLUMNS.filter((k) => !k.startsWith('election') && !['body', 'body_slug', 'kind', 'voting_system', 'date', 'year'].includes(k)).map((k) => [k, rows.contest[k]])),
         sources: sources.filter((s) => s.scope !== 'article').map((s) => ({ title: s.title || null, publisher: s.publisher || null, url: s.url || null, archiveUrl: s.archiveUrl || null, checked: !!s.checked })),
         candidates: rows.candidacies.map((r) => ({
@@ -216,20 +263,40 @@ export async function buildRelease(db, { terms, dataRoot, bodies = [] }) {
         })),
       });
     }
-    if (!out.contests.length && !out.withheld.length) return;
-    out.json = {
-      schemaVersion: 1,
-      licence: { id: terms.licence.id, url: terms.licence.url, credit: terms.licence.credit },
-      election: {
-        key: el.key, title: el.display_title || el.key, body: el.body || el.body_slug, bodySlug: el.body_slug, kind: el.kind || null,
-        votingSystem: el.voting_system || null, date: el.date, civgraphUrl: el.slug ? `${SITE.origin}/elections/${el.slug}/` : null,
-      },
-      withheld: out.withheld.map((w) => ({ contest: w.contest, reason: w.reason })),
-      contests: jsonContests,
-    };
+    if (!out.sets['cc-by'].contests.length && !out.sets['share-alike'].contests.length && !out.withheld.length) return;
     elections.push(out);
   }, { bodies });
-  return { elections, attribution: attribution(terms, usedRules.values()) };
+  return {
+    elections,
+    attribution: attribution(terms, usedRules['cc-by'].values(), 'cc-by'),
+    shareAlike: attribution(terms, usedRules['share-alike'].values(), 'share-alike'),
+  };
+}
+
+/**
+ * An election's JSON download of one set of files: the election, its contests with their sources,
+ * candidacies and counts; the CC BY 4.0 one also lists the withheld contests and points to the
+ * share-alike file, when there is one.
+ * @param {import('./open-data-model.mjs').Terms} terms
+ * @param {any} el
+ * @param {ElectionSet} set
+ * @param {FileSet} which
+ * @param {any[]} withheld
+ * @param {{ contests: number, json: string } | null} shareAlike
+ */
+function electionJson(terms, el, set, which, withheld, shareAlike) {
+  const lic = which === 'share-alike' ? terms.shareAlike.licence : terms.licence;
+  return {
+    schemaVersion: 1,
+    licence: { id: lic.id, url: lic.url, credit: lic.credit },
+    election: {
+      key: el.key, title: el.display_title || el.key, body: el.body || el.body_slug, bodySlug: el.body_slug, kind: el.kind || null,
+      votingSystem: el.voting_system || null, date: el.date, civgraphUrl: el.slug ? `${SITE.origin}/elections/${el.slug}/` : null,
+    },
+    withheld: which === 'cc-by' ? withheld.map((w) => ({ contest: w.contest, reason: w.reason })) : [],
+    ...(shareAlike ? { shareAlike: { licence: terms.shareAlike.licence.id, contests: shareAlike.contests, json: shareAlike.json } } : {}),
+    contests: set.jsonContests,
+  };
 }
 
 /**
@@ -243,14 +310,21 @@ export function writeRelease(release, outDir, terms) {
   mkdirSync(path.join(outDir, 'elections'), { recursive: true });
   mkdirSync(path.join(outDir, 'bulk'), { recursive: true });
   const base = `${SITE.dataOrigin}/${OPEN_DATA_PREFIX}`;
-  /** @type {Array<{ path: string, bytes: number, sha256: string, rows?: number }>} */
+  const ccBy = terms.licence.id;
+  const sa = terms.shareAlike.licence.id;
+  /** @type {Array<{ path: string, bytes: number, sha256: string, licence: string, rows?: number }>} */
   const files = [];
-  const put = (/** @type {string} */ rel, /** @type {string | Buffer} */ body, /** @type {number} */ rows = -1) => {
+  const put = (/** @type {string} */ rel, /** @type {string | Buffer} */ body, /** @type {string} */ licence, /** @type {number} */ rows = -1) => {
     const bytes = typeof body === 'string' ? Buffer.from(body, 'utf8') : body;
     writeFileSync(path.join(outDir, rel), bytes);
-    files.push({ path: rel, bytes: bytes.length, sha256: sha256(bytes), ...(rows >= 0 ? { rows } : {}) });
+    files.push({ path: rel, bytes: bytes.length, sha256: sha256(bytes), licence, ...(rows >= 0 ? { rows } : {}) });
   };
-  const all = { candidacies: /** @type {any[]} */ ([]), contests: /** @type {any[]} */ ([]), counts: /** @type {any[]} */ ([]), withheld: /** @type {any[]} */ ([]) };
+  /** @type {() => { candidacies: any[], contests: any[], counts: any[] }} */
+  const none = () => ({ candidacies: [], contests: [], counts: [] });
+  /** @type {Record<FileSet, { candidacies: any[], contests: any[], counts: any[] }>} */
+  const all = { 'cc-by': none(), 'share-alike': none() };
+  /** @type {any[]} */
+  const withheld = [];
   /** @type {any[]} */
   const electionRows = [];
   /** @type {any[]} */
@@ -259,42 +333,66 @@ export function writeRelease(release, outDir, terms) {
     const key = e.el.key;
     /** @type {Record<string, string>} */
     const own = {};
-    if (e.candidacies.length) {
-      put(`elections/${key}.csv`, toCsv([...CANDIDACY_COLUMNS], e.candidacies), e.candidacies.length);
+    const cb = e.sets['cc-by'];
+    const ss = e.sets['share-alike'];
+    // The share-alike files first, so the CC BY 4.0 JSON can point to them.
+    if (ss.contests.length) {
+      put(`elections/${key}-share-alike.csv`, toCsv([...CANDIDACY_COLUMNS], ss.candidacies), sa, ss.candidacies.length);
+      own[SHARE_ALIKE_FILES.csv] = `elections/${key}-share-alike.csv`;
+      put(`elections/${key}-share-alike.json`, `${JSON.stringify(electionJson(terms, e.el, ss, 'share-alike', [], null))}\n`, sa);
+      own[SHARE_ALIKE_FILES.json] = `elections/${key}-share-alike.json`;
+      if (hasStages(ss.counts)) {
+        put(`elections/${key}-share-alike-counts.csv`, toCsv([...COUNT_COLUMNS], ss.counts), sa, ss.counts.length);
+        own[SHARE_ALIKE_FILES.counts] = `elections/${key}-share-alike-counts.csv`;
+      }
+    }
+    if (cb.candidacies.length) {
+      put(`elections/${key}.csv`, toCsv([...CANDIDACY_COLUMNS], cb.candidacies), ccBy, cb.candidacies.length);
       own['csv'] = `elections/${key}.csv`;
     }
-    put(`elections/${key}.json`, `${JSON.stringify(e.json)}\n`);
+    const pointer = ss.contests.length ? { contests: ss.contests.length, json: /** @type {string} */ (own[SHARE_ALIKE_FILES.json]) } : null;
+    put(`elections/${key}.json`, `${JSON.stringify(electionJson(terms, e.el, cb, 'cc-by', e.withheld, pointer))}\n`, ccBy);
     own['json'] = `elections/${key}.json`;
-    if (hasStages(e.counts)) {
-      put(`elections/${key}-counts.csv`, toCsv([...COUNT_COLUMNS], e.counts), e.counts.length);
+    if (hasStages(cb.counts)) {
+      put(`elections/${key}-counts.csv`, toCsv([...COUNT_COLUMNS], cb.counts), ccBy, cb.counts.length);
       own['counts'] = `elections/${key}-counts.csv`;
     }
-    all.candidacies.push(...e.candidacies);
-    all.contests.push(...e.contests);
-    all.counts.push(...e.counts);
-    all.withheld.push(...e.withheld);
+    for (const which of /** @type {FileSet[]} */ (['cc-by', 'share-alike'])) {
+      all[which].candidacies.push(...e.sets[which].candidacies);
+      all[which].contests.push(...e.sets[which].contests);
+      all[which].counts.push(...e.sets[which].counts);
+    }
+    withheld.push(...e.withheld);
+    const url = (/** @type {string} */ k) => (own[k] ? base + own[k] : '');
     const row = {
       election_key: key, election: e.el.display_title || key, body: e.el.body || e.el.body_slug, body_slug: e.el.body_slug,
       kind: e.el.kind || '', voting_system: e.el.voting_system || '', date: e.el.date,
-      contests: e.contests.length, contests_withheld: e.withheld.length, candidacies: e.candidacies.length,
-      csv_url: own['csv'] ? base + own['csv'] : '', json_url: base + own['json'], counts_url: own['counts'] ? base + own['counts'] : '',
+      contests: cb.contests.length, contests_share_alike: ss.contests.length, contests_withheld: e.withheld.length, candidacies: cb.candidacies.length,
+      csv_url: url('csv'), json_url: url('json'), counts_url: url('counts'),
+      share_alike_csv_url: url(SHARE_ALIKE_FILES.csv), share_alike_json_url: url(SHARE_ALIKE_FILES.json), share_alike_counts_url: url(SHARE_ALIKE_FILES.counts),
       civgraph_url: e.el.slug ? `${SITE.origin}/elections/${e.el.slug}/` : '',
     };
     electionRows.push(row);
     indexElections.push({
       key, slug: e.el.slug || null, title: row.election, body: row.body, bodySlug: row.body_slug, date: row.date,
-      contests: row.contests, withheld: row.contests_withheld, candidacies: row.candidacies, files: own,
+      contests: row.contests, shareAlike: row.contests_share_alike, withheld: row.contests_withheld, candidacies: row.candidacies, files: own,
     });
   }
-  const ELECTION_COLUMNS = ['election_key', 'election', 'body', 'body_slug', 'kind', 'voting_system', 'date', 'contests', 'contests_withheld', 'candidacies', 'csv_url', 'json_url', 'counts_url', 'civgraph_url'];
-  put('bulk/civgraph-elections-elections.csv', toCsv(ELECTION_COLUMNS, electionRows), electionRows.length);
-  put('bulk/civgraph-elections-candidacies.csv.gz', gzipSync(toCsv([...CANDIDACY_COLUMNS], all.candidacies), { level: 9 }), all.candidacies.length);
-  put('bulk/civgraph-elections-contests.csv.gz', gzipSync(toCsv([...CONTEST_COLUMNS], all.contests), { level: 9 }), all.contests.length);
-  put('bulk/civgraph-elections-counts.csv.gz', gzipSync(toCsv([...COUNT_COLUMNS], all.counts), { level: 9 }), all.counts.length);
-  put('bulk/civgraph-elections-withheld.csv', toCsv([...WITHHELD_COLUMNS], all.withheld), all.withheld.length);
+  const { 'cc-by': main, 'share-alike': shared } = all;
+  put('bulk/civgraph-elections-elections.csv', toCsv([...ELECTION_COLUMNS], electionRows), ccBy, electionRows.length);
+  put('bulk/civgraph-elections-candidacies.csv.gz', gzipSync(toCsv([...CANDIDACY_COLUMNS], main.candidacies), { level: 9 }), ccBy, main.candidacies.length);
+  put('bulk/civgraph-elections-contests.csv.gz', gzipSync(toCsv([...CONTEST_COLUMNS], main.contests), { level: 9 }), ccBy, main.contests.length);
+  put('bulk/civgraph-elections-counts.csv.gz', gzipSync(toCsv([...COUNT_COLUMNS], main.counts), { level: 9 }), ccBy, main.counts.length);
+  put('bulk/civgraph-elections-withheld.csv', toCsv([...WITHHELD_COLUMNS], withheld), ccBy, withheld.length);
+  put(`${SHARE_ALIKE_BULK}-candidacies.csv.gz`, gzipSync(toCsv([...CANDIDACY_COLUMNS], shared.candidacies), { level: 9 }), sa, shared.candidacies.length);
+  put(`${SHARE_ALIKE_BULK}-contests.csv.gz`, gzipSync(toCsv([...CONTEST_COLUMNS], shared.contests), { level: 9 }), sa, shared.contests.length);
+  put(`${SHARE_ALIKE_BULK}-counts.csv.gz`, gzipSync(toCsv([...COUNT_COLUMNS], shared.counts), { level: 9 }), sa, shared.counts.length);
   const a = release.attribution;
-  put('README.txt', readme(a, all, terms));
-  put('datapackage.json', `${JSON.stringify(dataPackage(a, ELECTION_COLUMNS), null, 1)}\n`);
+  const s = release.shareAlike;
+  const counted = { main, shared, withheld };
+  put('README.txt', readme(a, s, counted, terms), ccBy);
+  put('datapackage.json', `${JSON.stringify(dataPackage(a, s), null, 1)}\n`, ccBy);
+  const isShared = (/** @type {{ path: string }} */ f) => f.path.startsWith(`${SHARE_ALIKE_BULK}-`);
   const index = {
     schemaVersion: 1,
     title: 'Civgraph election results',
@@ -303,8 +401,17 @@ export function writeRelease(release, outDir, terms) {
     excludedSources: a.excluded,
     baseUrl: base,
     api: `${SITE.origin}/api/v1/elections?view=open-data`,
-    totals: { elections: electionRows.length, contests: all.contests.length, contestsWithheld: all.withheld.length, candidacies: all.candidacies.length, countRows: all.counts.length },
-    bulk: files.filter((f) => f.path.startsWith('bulk/') || f.path === 'README.txt' || f.path === 'datapackage.json'),
+    totals: {
+      elections: electionRows.length, contests: main.contests.length, contestsShareAlike: shared.contests.length, contestsWithheld: withheld.length,
+      candidacies: main.candidacies.length, candidaciesShareAlike: shared.candidacies.length, countRows: main.counts.length, countRowsShareAlike: shared.counts.length,
+    },
+    bulk: files.filter((f) => (f.path.startsWith('bulk/') && !isShared(f)) || f.path === 'README.txt' || f.path === 'datapackage.json'),
+    shareAlike: {
+      licence: s.licence,
+      attribution: { credits: s.credits, statements: s.statements },
+      sources: a.elsewhere.map((x) => ({ name: x.name, licence: x.licence })),
+      bulk: files.filter(isShared),
+    },
     elections: indexElections,
     files,
   };
@@ -360,116 +467,181 @@ export const COLUMN_NOTES = Object.freeze({
   transfers: 'Votes transferred at this count',
   status: 'Status at this count',
   reason: 'Why the contest is not in the downloads',
-  contests: 'Contests in the downloads',
+  contests: 'Contests in the CC BY 4.0 files',
+  contests_share_alike: 'Contests in the share-alike (CC BY-SA 4.0) files',
   contests_withheld: 'Contests left out (bulk/civgraph-elections-withheld.csv)',
-  candidacies: 'Candidacy rows',
-  csv_url: 'The election\'s CSV',
-  json_url: 'The election\'s JSON',
-  counts_url: 'The election\'s count-by-count CSV',
+  candidacies: 'Candidacy rows in the CC BY 4.0 files',
+  csv_url: 'The election\'s CSV (CC BY 4.0)',
+  json_url: 'The election\'s JSON (CC BY 4.0)',
+  counts_url: 'The election\'s count-by-count CSV (CC BY 4.0)',
+  share_alike_csv_url: 'The election\'s share-alike CSV (CC BY-SA 4.0)',
+  share_alike_json_url: 'The election\'s share-alike JSON (CC BY-SA 4.0)',
+  share_alike_counts_url: 'The election\'s share-alike count-by-count CSV (CC BY-SA 4.0)',
 });
 
+/** @typedef {{ candidacies: any[], contests: any[], counts: any[] }} SetRows */
+
 /**
- * @param {ReturnType<typeof attribution>} a
- * @param {{ candidacies: any[], contests: any[], counts: any[], withheld: any[] }} all
+ * @param {ReturnType<typeof attribution>} a  the CC BY 4.0 files' attribution
+ * @param {ReturnType<typeof attribution>} s  the share-alike files' attribution
+ * @param {{ main: SetRows, shared: SetRows, withheld: any[] }} rows
  * @param {import('./open-data-model.mjs').Terms} terms
  */
-function readme(a, all, terms) {
+function readme(a, s, rows, terms) {
+  const { main, shared, withheld } = rows;
+  /** @type {Map<string, number>} */
+  const reasons = new Map();
+  for (const w of withheld) reasons.set(w.reason, (reasons.get(w.reason) || 0) + 1);
   const lines = [
     'Civgraph election results',
     '',
-    `Licence: ${a.licence.name} (${a.licence.url}).`,
+    'Two sets of files, each under one licence. No file holds rows under both, and each contest is in one set only:',
+    'in the main files when any source it rests on may be reused under CC BY 4.0, else in the share-alike files when',
+    'one is share-alike, else left out (bulk/civgraph-elections-withheld.csv).',
+    '',
+    `1. The main files: ${a.licence.name} (${a.licence.url}).`,
     `Credit: ${a.licence.credit}.`,
     '',
     'Sources used with credit:',
     ...a.credits.map((c) => `- ${c}`),
     '',
     'Licence statements:',
-    ...a.statements.map((s) => `- ${s}`),
+    ...a.statements.map((x) => `- ${x}`),
     '',
-    'Not included: figures that rest only on these sources, which are used to cross-check only:',
-    ...a.excluded.map((x) => `- ${x.name}${x.licence ? ` (${x.licence})` : ''}: ${x.why}`),
-    `Contests left out for this reason are listed in bulk/civgraph-elections-withheld.csv (${all.withheld.length}), with no figures.`,
-    '',
-    `Rows: ${all.contests.length} contests, ${all.candidacies.length} candidacies, ${all.counts.length} count rows.`,
-    'Every row names the source it rests on (source, source_url) and its status.',
-    '',
+    `Rows: ${main.contests.length} contests, ${main.candidacies.length} candidacies, ${main.counts.length} count rows.`,
     'Files:',
-    '- bulk/civgraph-elections-elections.csv: one row per election, with the addresses of its files',
     '- bulk/civgraph-elections-candidacies.csv.gz: one row per candidacy',
     '- bulk/civgraph-elections-contests.csv.gz: one row per contest',
     '- bulk/civgraph-elections-counts.csv.gz: one row per candidacy per count',
     '- elections/<election_key>.csv, .json, -counts.csv: one election',
+    'A figure read from a share-alike source (an electorate taken from Wikipedia, and the turnout worked from it) is',
+    'left empty in these files.',
+    '',
+    `2. The share-alike files: ${s.licence.name} (${s.licence.url}).`,
+    `Credit: ${s.licence.credit}.`,
+    'The contests whose only supporting sources are share-alike. Each row cites its source in the source column (a',
+    "Wikipedia row as Wikipedia, '<article>', with the work the article cites for its table where it names one) and",
+    'credits it in the credit column (Wikipedia: Wikipedia contributors and the article). Anything made from these',
+    'files must be shared alike.',
+    '',
+    'Share-alike sources:',
+    ...a.elsewhere.map((x) => `- ${x.name}${x.licence ? ` (${x.licence})` : ''}`),
+    '',
+    'Credits:',
+    ...s.credits.map((c) => `- ${c}`),
+    '',
+    `Rows: ${shared.contests.length} contests, ${shared.candidacies.length} candidacies, ${shared.counts.length} count rows.`,
+    'Files:',
+    `- ${SHARE_ALIKE_BULK}-candidacies.csv.gz: one row per candidacy`,
+    `- ${SHARE_ALIKE_BULK}-contests.csv.gz: one row per contest`,
+    `- ${SHARE_ALIKE_BULK}-counts.csv.gz: one row per candidacy per count`,
+    '- elections/<election_key>-share-alike.csv, -share-alike.json, -share-alike-counts.csv: one election',
+    'An election\'s main JSON names its share-alike JSON (shareAlike) when it has one.',
+    '',
+    `Left out: ${withheld.length} contests, listed in bulk/civgraph-elections-withheld.csv with the reason and no figures:`,
+    ...[...reasons.entries()].sort((x, y) => y[1] - x[1]).map(([r, n]) => `- ${n}: ${r}`),
+    '',
+    'Sources used to cross-check only, whose figures are in neither set:',
+    ...a.excluded.map((x) => `- ${x.name}${x.licence ? ` (${x.licence})` : ''}: ${x.why}`),
+    '',
+    'Every row names the source it rests on (source, source_url) and its status.',
+    'bulk/civgraph-elections-elections.csv (CC BY 4.0): one row per election, with the addresses of its files in both sets.',
     '',
     'Columns:',
     ...Object.entries(COLUMN_NOTES).map(([k, v]) => `- ${k}: ${v}`),
     '',
-    `Terms: ${TERMS_FILE} in the Civgraph source (schema ${terms.licence.id}).`,
+    `Terms: ${TERMS_FILE} in the Civgraph source (main files ${terms.licence.id}; share-alike files ${terms.shareAlike.licence.id}).`,
     '',
   ];
   return lines.join('\n');
 }
 
 /**
- * A Frictionless data package describing the bulk files.
- * @param {ReturnType<typeof attribution>} a
- * @param {string[]} electionColumns
+ * A Frictionless data package describing the bulk files, each resource with its licence.
+ * @param {ReturnType<typeof attribution>} a  the CC BY 4.0 files' attribution
+ * @param {ReturnType<typeof attribution>} s  the share-alike files' attribution
  */
-function dataPackage(a, electionColumns) {
+function dataPackage(a, s) {
   const field = (/** @type {string} */ name) => ({ name, description: /** @type {Record<string, string>} */ (COLUMN_NOTES)[name] || '' });
-  const res = (/** @type {string} */ name, /** @type {string} */ file, /** @type {ReadonlyArray<string>} */ cols, /** @type {boolean} */ gz) => ({
-    name, path: file, format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', ...(gz ? { compression: 'gz' } : {}), schema: { fields: cols.map(field) },
+  const lic = (/** @type {import('./open-data-model.mjs').Licence} */ l) => [{ name: l.id, path: l.url, title: l.name }];
+  const res = (/** @type {string} */ name, /** @type {string} */ file, /** @type {ReadonlyArray<string>} */ cols, /** @type {boolean} */ gz, /** @type {import('./open-data-model.mjs').Licence} */ l) => ({
+    name, path: file, format: 'csv', mediatype: 'text/csv', encoding: 'utf-8', ...(gz ? { compression: 'gz' } : {}), licenses: lic(l), schema: { fields: cols.map(field) },
   });
   return {
     name: 'civgraph-elections',
     title: 'Civgraph election results',
     homepage: `${SITE.origin}/elections/`,
-    licenses: [{ name: a.licence.id, path: a.licence.url, title: a.licence.name }],
-    sources: [...a.credits.map((title) => ({ title })), ...a.statements.map((title) => ({ title }))],
+    licenses: lic(a.licence),
+    sources: [...a.credits, ...a.statements, ...s.credits].map((title) => ({ title })),
     resources: [
-      res('elections', 'bulk/civgraph-elections-elections.csv', electionColumns, false),
-      res('candidacies', 'bulk/civgraph-elections-candidacies.csv.gz', CANDIDACY_COLUMNS, true),
-      res('contests', 'bulk/civgraph-elections-contests.csv.gz', CONTEST_COLUMNS, true),
-      res('counts', 'bulk/civgraph-elections-counts.csv.gz', COUNT_COLUMNS, true),
-      res('withheld', 'bulk/civgraph-elections-withheld.csv', WITHHELD_COLUMNS, false),
+      res('elections', 'bulk/civgraph-elections-elections.csv', ELECTION_COLUMNS, false, a.licence),
+      res('candidacies', 'bulk/civgraph-elections-candidacies.csv.gz', CANDIDACY_COLUMNS, true, a.licence),
+      res('contests', 'bulk/civgraph-elections-contests.csv.gz', CONTEST_COLUMNS, true, a.licence),
+      res('counts', 'bulk/civgraph-elections-counts.csv.gz', COUNT_COLUMNS, true, a.licence),
+      res('withheld', 'bulk/civgraph-elections-withheld.csv', WITHHELD_COLUMNS, false, a.licence),
+      res('share-alike-candidacies', `${SHARE_ALIKE_BULK}-candidacies.csv.gz`, CANDIDACY_COLUMNS, true, s.licence),
+      res('share-alike-contests', `${SHARE_ALIKE_BULK}-contests.csv.gz`, CONTEST_COLUMNS, true, s.licence),
+      res('share-alike-counts', `${SHARE_ALIKE_BULK}-counts.csv.gz`, COUNT_COLUMNS, true, s.licence),
     ],
   };
 }
 
 /**
- * The release on disk is what its index says, and holds no private-looking value.
+ * The release on disk is what its index says; every file is under one licence, the share-alike
+ * licence exactly for the share-alike files; every contest of an election's JSON rests on a
+ * source of that file's set (none of the CC BY 4.0 files on a share-alike source); and no row
+ * holds a private-looking value.
  * @param {string} outDir
+ * @param {import('./open-data-model.mjs').Terms} terms
  * @returns {{ problems: string[], checked: number }}
  */
-export function checkRelease(outDir) {
+export function checkRelease(outDir, terms) {
   const indexFile = path.join(outDir, 'index.json');
   if (!existsSync(indexFile)) return { problems: [], checked: 0 };
   const index = readJson(indexFile);
   /** @type {string[]} */
   const problems = [];
+  const ccBy = terms.licence.id;
+  const sa = terms.shareAlike.licence.id;
+  const sharedPath = (/** @type {string} */ p) => p.startsWith(`${SHARE_ALIKE_BULK}-`) || /^elections\/.+-share-alike(-counts)?\.(csv|json)$/.test(p);
+  /** @type {Map<string, string>} */
+  const licenceOf = new Map();
   for (const f of index.files) {
     const file = path.join(outDir, f.path);
+    licenceOf.set(f.path, f.licence);
+    const want = sharedPath(f.path) ? sa : ccBy;
+    if (f.licence !== want) problems.push(`${f.path}: licence ${f.licence || 'none'}, should be ${want}`);
     if (!existsSync(file)) { problems.push(`${f.path}: missing`); continue; }
     const bytes = readFileSync(file);
     if (bytes.length !== f.bytes || sha256(bytes) !== f.sha256) problems.push(`${f.path}: not the bytes index.json names`);
   }
   for (const e of index.elections) {
-    if (!e.files.json) continue;
-    const doc = readJson(path.join(outDir, e.files.json));
-    const rows = doc.contests.flatMap((/** @type {any} */ c) => c.candidates);
-    for (const hit of privateValues(CANDIDACY_COLUMNS, rows).slice(0, 3)) problems.push(`${e.files.json}: private-looking value ${hit}`);
+    for (const [k, which] of /** @type {Array<[string, FileSet]>} */ ([['json', 'cc-by'], [SHARE_ALIKE_FILES.json, 'share-alike']])) {
+      const rel = e.files[k];
+      if (!rel) continue;
+      const doc = readJson(path.join(outDir, rel));
+      if (doc.licence?.id !== licenceOf.get(rel)) problems.push(`${rel}: says licence ${doc.licence?.id}, index.json ${licenceOf.get(rel)}`);
+      for (const c of doc.contests) {
+        const set = c.source_url ? classifySource(terms, { url: c.source_url }).set : null;
+        if (set && set !== which) problems.push(`${rel}: ${c.contest} rests on ${c.source_url} (${set}), in the ${which} files`);
+      }
+      const rows = doc.contests.flatMap((/** @type {any} */ c) => c.candidates);
+      for (const hit of privateValues(CANDIDACY_COLUMNS, rows).slice(0, 3)) problems.push(`${rel}: private-looking value ${hit}`);
+    }
   }
   return { problems, checked: index.files.length };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const outDir = path.resolve(REPO, opt('--out-dir', DEFAULT_OUT) || DEFAULT_OUT);
+  const terms = readJson(path.join(REPO, TERMS_FILE));
   if (args.includes('--check')) {
-    const { problems, checked } = checkRelease(outDir);
+    const { problems, checked } = checkRelease(outDir, terms);
     if (problems.length) {
       console.error(`FAIL: election open data (${problems.length} problem(s)):\n- ${problems.slice(0, 40).join('\n- ')}`);
       process.exit(1);
     }
-    console.log(checked ? `PASS: election open data (${checked} files as index.json says, no private values)` : `skip: no release at ${posix(path.relative(REPO, outDir))}`);
+    console.log(checked ? `PASS: election open data (${checked} files as index.json says, each under its set's licence, no private values)` : `skip: no release at ${posix(path.relative(REPO, outDir))}`);
     process.exit(0);
   }
   const dbFile = path.resolve(REPO, opt('--db', recordPaths().RECORDS_DB) || '');
@@ -477,10 +649,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.error(`No records build at ${dbFile}: run npm run records:build, or pass --db.`);
     process.exit(1);
   }
-  const terms = readJson(path.join(REPO, TERMS_FILE));
   const dataRoot = path.resolve(opt('--data-root', process.env['CIVGRAPH_DATA_ROOT'] || REPO) || REPO);
   const release = await buildRelease(openSqliteHandle(dbFile, { readOnly: true }), { terms, dataRoot, bodies: many('--body') });
   const index = writeRelease(release, outDir, terms);
   const t = index.totals;
-  console.log(`open data: ${t.elections} elections, ${t.contests} contests (${t.contestsWithheld} withheld), ${t.candidacies} candidacies, ${t.countRows} count rows, ${index.files.length} files -> ${posix(path.relative(REPO, outDir))}`);
+  console.log(`open data: ${t.elections} elections; CC BY 4.0 ${t.contests} contests, ${t.candidacies} candidacies, ${t.countRows} count rows; CC BY-SA 4.0 ${t.contestsShareAlike} contests, ${t.candidaciesShareAlike} candidacies, ${t.countRowsShareAlike} count rows; ${t.contestsWithheld} withheld; ${index.files.length} files -> ${posix(path.relative(REPO, outDir))}`);
 }
