@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29",
-  "about": "Which sources' figures may go into Civgraph's election downloads (owner decision O-A, 29 Nov 2026). Civgraph's compiled election data is published under CC BY 4.0. A contest is in the downloads when at least one of its supporting sources (one checked against the figures, or the one the figures were imported from or corrected from) is in a class that allows it. Values from share-alike sources, or from compilations whose terms do not allow redistribution, are cross-check only: a contest resting only on them is left out and listed in withheld.csv. ARK (Nicholas Whyte) and ElectionsIreland.org may be used with credit (owner, 29 Nov 2026). Read by scripts/build/elections-app/open-data.mjs; the rules are matched in order, the first match wins, and a source no rule matches takes defaultClass.",
+  "asOf": "2026-12-01",
+  "about": "Which sources' figures may go into Civgraph's election downloads (owner decision O-A, 29 Nov 2026). Civgraph's compiled election data is published under CC BY 4.0. A contest is in the downloads when at least one of its supporting sources (one checked against the figures, or the one the figures were imported from or corrected from) is in a class that allows it. Values from share-alike sources, or from compilations whose terms do not allow redistribution, are cross-check only: a contest resting only on them is left out and listed in withheld.csv. ARK (Nicholas Whyte) and ElectionsIreland.org may be used with credit (owner, 29 Nov 2026); IrelandElection.com likewise (owner, 1 Dec 2026). Read by scripts/build/elections-app/open-data.mjs; the rules are matched in order, the first match wins, and a source no rule matches takes defaultClass.",
   "licence": {
     "id": "CC-BY-4.0",
     "name": "Creative Commons Attribution 4.0 International",
@@ -20,7 +20,7 @@
     { "id": "wikipedia", "class": "share-alike", "name": "Wikipedia", "licence": "CC BY-SA 4.0", "hosts": ["wikipedia.org", "wikimedia.org"], "publishers": ["^Wikipedia$", "^Wikimedia Foundation$"] },
     { "id": "dhlgh-ckan", "class": "share-alike", "name": "Department of Housing, Local Government and Heritage open data portal", "licence": "CC BY-SA 4.0", "hosts": ["opendata.housing.gov.ie"] },
     { "id": "electionsni", "class": "share-alike", "name": "ElectionsNI", "licence": "CC BY-SA 4.0 / ODbL", "hosts": ["electionsni.org"], "publishers": ["^ElectionsNI\\b"] },
-    { "id": "irelandelection", "class": "no-licence", "name": "IrelandElection.com", "hosts": ["irelandelection.com"], "publishers": ["^IrelandElection\\.com$"] },
+    { "id": "irelandelection", "class": "credit", "name": "IrelandElection.com", "hosts": ["irelandelection.com"], "publishers": ["^IrelandElection\\.com$"], "credit": "IrelandElection.com (https://irelandelection.com/)" },
     { "id": "electoralcalculus", "class": "no-licence", "name": "Electoral Calculus", "hosts": ["electoralcalculus.co.uk"] },
     { "id": "electionweb", "class": "no-licence", "name": "Election Web", "hosts": ["electionweb.co.uk"] },
     { "id": "politicsresources", "class": "no-licence", "name": "Political Science Resources", "hosts": ["politicsresources.net", "psr.keele.ac.uk"] },
