@@ -604,11 +604,11 @@ def main():
                 for s in m.seats:
                     skip(s[6], 'this member is a candidate at a filed poll; his rows wait for his candidate id (person-id re-stamp)')
             continue
-        hop_links_ = {m.link for m in ms if m.link}
-        if len(hop_links_) == 1:
-            person.link = next(iter(hop_links_))
-        elif len(hop_links_) > 1:
-            person.ambiguous = 'two History of Parliament links'
+        hop_links_ = sorted({m.link for m in ms if m.link})
+        if len({pid for pid, _ in hop_links_}) == 1:
+            person.link = (hop_links_[0][0], '; '.join(ev for _, ev in hop_links_))  # his biographies in two volumes
+        elif hop_links_:
+            person.ambiguous = 'History of Parliament biographies linked to two persons: ' + ', '.join(sorted({p for p, _ in hop_links_}))
         if not person.link and person.key:
             found = set()
             for s in person.all_seats():
