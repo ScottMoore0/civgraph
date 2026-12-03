@@ -1539,7 +1539,8 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
         checks.append({'level': level, 'name': name, 'page': total['page'], 'y': total['base'], 'rows': len(members),
                        'ok': not resid_all, 'status': status, 'rereadings': rereads,
                        'cross_confirmed': bool(rereads) and all(r['info'].get('cross') == 'confirms' for r in rereads),
-                       'off': resid_all, 'swaps': nchg, 'not_printed': not_printed})
+                       'off': resid_all, 'swaps': nchg, 'not_printed': not_printed,
+                       'members': [[m['page'], m['base']] for m in members]})
         runs.append((checks[-1], list(members), total))
         for m in members:
             if m['kind'] in ('townland', 'town'):
@@ -1679,10 +1680,30 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
         expect = None             # the level whose heading was just read: its total comes next
         heading_name = {}
 
-        def close_ded():
-            nonlocal members, pending
+        union_deds = []           # the union's D.E.D. totals (its own total is their sum)
+
+        def close_ded(arriving=None):
+            """Close the open D.E.D. as the next total (of level `arriving`) comes. A total with no
+            townlands after it, followed at once by a D.E.D.'s total, is a registrar's district
+            total (and one followed at once by a district total, the union's) whose heading line
+            was not read as one: 'BALLINTRA D.' over an unlabelled row, Donegal 1901 p.14."""
+            nonlocal members, pending, dist_total, union_total
+            if pending is not None and not members and arriving in ('ded', 'district'):
+                p, pending = pending, None
+                p['kind'] = ('district' if arriving == 'ded' else 'union') + '-total'
+                p.setdefault('flags', []).append('total-by-place')
+                if arriving == 'ded':
+                    close_dist()
+                    ctx.update({'district': ctx.get('ded'), 'ded': None})
+                    dist_total = p
+                else:
+                    close_union()
+                    ctx.update({'union': ctx.get('ded'), 'district': None, 'ded': None})
+                    union_total = p
+                return
             if pending is not None and members:
                 do_check('ded', ctx['ded'], members, pending)
+                union_deds.append(pending)
             if pending is not None:
                 dist_deds.append(pending)
             members, pending = [], None
@@ -1697,11 +1718,13 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
             dist_total, dist_deds = None, []
 
         def close_union():
-            nonlocal union_total, union_dists
+            nonlocal union_total, union_dists, union_deds
             close_dist()
-            if union_total is not None and union_dists:
-                do_check('union', ctx['union'], union_dists, union_total)
-            union_total, union_dists = None, []
+            # a union total is checked against its D.E.D.s' totals, which are read more surely
+            # than its districts' (a district total whose heading was missed is no loss then)
+            if union_total is not None and (union_deds or union_dists):
+                do_check('union', ctx['union'], union_deds or union_dists, union_total)
+            union_total, union_dists, union_deds = None, [], []
 
         def ded_name(lab):
             return P.tidy(re.sub(r'^\W*\d+\s*[.,]?', '', re.sub(r'D\s*\.?\s*E\s*\.?\s*D.*$|\bTOTAL.*$', '', lab)))
@@ -1784,17 +1807,19 @@ def structure(rows, lay, county, gs, checks, corr_made, parishes=None, scorer=No
                 lvl = 'district' if dist else 'ded'
             if lvl is not None:
                 if lvl == 'union':
+                    close_ded('union')
                     close_union()
                     ctx.update({'union': heading_name.pop('union', None) or P.tidy(re.sub(r'(?i)union.*', '', lab)),
                                 'district': None, 'ded': None})
                     union_total = r
                 elif lvl == 'district':
+                    close_ded('district')
                     close_dist()
                     ctx.update({'district': heading_name.pop('district', None) or P.tidy(re.sub(r'\bD\s*\..*$', '', lab)),
                                 'ded': None})
                     dist_total = r
                 else:
-                    close_ded()
+                    close_ded('ded')
                     nm = heading_name.pop('ded', None)
                     own = ded_name(lab)
                     ctx['ded'] = (nm + ' ' + own).strip() if nm and own and not nm.endswith(own) and len(own) > 2 and not re.fullmatch(r'(?i)d\s*e\s*d|total', own) else (nm or own or None)
