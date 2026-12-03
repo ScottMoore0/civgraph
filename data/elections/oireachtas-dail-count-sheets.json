@@ -20,7 +20,7 @@
  },
  "method": "scripts/ingest/oireachtas/import_dail_count_sheets.py",
  "counts": {
-  "contests": 228,
+  "contests": 230,
   "checkedByEye": 3
  },
  "records": [
@@ -45527,6 +45527,593 @@
     329,
     989,
     989
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/dublin-south-west.json",
+   "constituency": "Dublin South West",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 27,
+   "validPoll": 39013,
+   "quota": 7803,
+   "seats": 4,
+   "numCounts": 7,
+   "method": "ocr-arithmetic",
+   "candidates": [
+    {
+     "name": "Seán Crowe",
+     "printedName": "CROWE, SEAN (S.F.)",
+     "outgoing": false,
+     "counts": [
+      1018,
+      1042,
+      1050,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      24,
+      8,
+      -1050,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Conor Delaney",
+     "printedName": "DELANEY, CONOR BERNARD (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1259,
+      1305,
+      1324,
+      1591,
+      1641,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      46,
+      19,
+      267,
+      50,
+      -1641,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Chris Flood",
+     "printedName": "*FLOOD, CHRIS (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7346,
+      7424,
+      7427,
+      7556,
+      7584,
+      7861,
+      7861
+     ],
+     "transfers": [
+      null,
+      78,
+      3,
+      129,
+      28,
+      277,
+      0
+     ],
+     "electedAt": 6,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Mary Harney",
+     "printedName": "HARNEY, MARY (P.D.)",
+     "outgoing": true,
+     "counts": [
+      4323,
+      4449,
+      4460,
+      4496,
+      4736,
+      5214,
+      7565
+     ],
+     "transfers": [
+      null,
+      126,
+      11,
+      36,
+      240,
+      478,
+      2351
+     ],
+     "electedAt": 7,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Clare Leonard",
+     "printedName": "LEONARD, CLARE (F.G.)",
+     "outgoing": false,
+     "counts": [
+      1049,
+      1071,
+      1072,
+      1084,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      22,
+      1,
+      12,
+      -1084,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Larry McMahon",
+     "printedName": "McMAHON, LARRY (F.G.)",
+     "outgoing": false,
+     "counts": [
+      2297,
+      2373,
+      2375,
+      2393,
+      3110,
+      3337,
+      null
+     ],
+     "transfers": [
+      null,
+      76,
+      2,
+      18,
+      717,
+      227,
+      -3337
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Alan Plummer",
+     "printedName": "PLUMMER, ALAN (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      84,
+      90,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      -90,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Pat Rabbitte",
+     "printedName": "RABBITTE, PATi(W.P.)",
+     "outgoing": false,
+     "counts": [
+      7166,
+      7539,
+      7568,
+      7908,
+      7908,
+      7908,
+      7908
+     ],
+     "transfers": [
+      null,
+      373,
+      29,
+      340,
+      0,
+      0,
+      0
+     ],
+     "electedAt": 4,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Mervyn Taylor",
+     "printedName": "*TAYLOR, MERVYN (Lab.)",
+     "outgoing": true,
+     "counts": [
+      8734,
+      7803,
+      7803,
+      7803,
+      7803,
+      7803,
+      7803
+     ],
+     "transfers": [
+      null,
+      -931,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "electedAt": 1,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Seán Walsh",
+     "printedName": "*WALSH, SEAN (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5737,
+      5917,
+      5921,
+      6037,
+      6054,
+      6224,
+      6598
+     ],
+     "transfers": [
+      null,
+      180,
+      4,
+      116,
+      17,
+      170,
+      374
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    13,
+    145,
+    177,
+    666,
+    1278
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/dublin-south.json",
+   "constituency": "Dublin South",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 24,
+   "validPoll": 54162,
+   "quota": 9028,
+   "seats": 5,
+   "numCounts": 8,
+   "method": "ocr-arithmetic",
+   "candidates": [
+    {
+     "name": "Seamus Brennan",
+     "printedName": "BRENNAN, SEAMUS(F.F)",
+     "outgoing": true,
+     "counts": [
+      13927,
+      9028,
+      9028,
+      9028,
+      9028,
+      9028,
+      9028,
+      9028
+     ],
+     "transfers": [
+      null,
+      -4899,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "electedAt": 1,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Anne Colley",
+     "printedName": "COLLEY, ANNE (P.D)",
+     "outgoing": false,
+     "counts": [
+      4607,
+      4814,
+      4846,
+      4906,
+      5192,
+      5720,
+      5776,
+      6717
+     ],
+     "transfers": [
+      null,
+      207,
+      32,
+      60,
+      286,
+      528,
+      56,
+      941
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Nuala Fennell",
+     "printedName": "FENNELL, NUALA {FG",
+     "outgoing": false,
+     "counts": [
+      4983,
+      5088,
+      5105,
+      5153,
+      6340,
+      6779,
+      7045,
+      8337
+     ],
+     "transfers": [
+      null,
+      105,
+      17,
+      48,
+      1187,
+      439,
+      266,
+      1292
+     ],
+     "electedAt": 8,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Eithne Fitzgerald",
+     "printedName": "FITZGERALD, EITHINE {(Lab.)",
+     "outgoing": false,
+     "counts": [
+      4134,
+      4233,
+      4258,
+      4927,
+      5026,
+      5461,
+      5478,
+      null
+     ],
+     "transfers": [
+      null,
+      99,
+      25,
+      669,
+      99,
+      435,
+      17,
+      -5478
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Roger Garland",
+     "printedName": "GARLAND, ROGER (G.P.)",
+     "outgoing": false,
+     "counts": [
+      4771,
+      4900,
+      4939,
+      5372,
+      5451,
+      6485,
+      6500,
+      8832
+     ],
+     "transfers": [
+      null,
+      129,
+      39,
+      433,
+      79,
+      1034,
+      15,
+      2332
+     ],
+     "electedAt": 8,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Tom Kitt",
+     "printedName": "*KITT, TOM (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7217,
+      10669,
+      9028,
+      9028,
+      9028,
+      9028,
+      9028,
+      9028
+     ],
+     "transfers": [
+      null,
+      3452,
+      -1641,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "electedAt": 2,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Olivia Mitchell",
+     "printedName": "MITCHELL, OLIVIA",
+     "outgoing": false,
+     "counts": [
+      2786,
+      2822,
+      2834,
+      2860,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      36,
+      12,
+      26,
+      -2860,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Eamonn O Liathain",
+     "printedName": "O’LIATHAIN, EAMONN (W-P.)",
+     "outgoing": false,
+     "counts": [
+      1440,
+      1462,
+      1473,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      22,
+      11,
+      -1473,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Ann Ormonde",
+     "printedName": "ORMONDE, ANN (F.F.)",
+     "outgoing": false,
+     "counts": [
+      2328,
+      3003,
+      4446,
+      4518,
+      4581,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      675,
+      1443,
+      72,
+      63,
+      -4581,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Alan Shatter",
+     "printedName": "SHATTER, ALAN (F.G.)",
+     "outgoing": true,
+     "counts": [
+      7969,
+      8143,
+      8205,
+      8275,
+      9382,
+      9382,
+      9028,
+      9028
+     ],
+     "transfers": [
+      null,
+      174,
+      62,
+      70,
+      1107,
+      0,
+      -354,
+      0
+     ],
+     "electedAt": 5,
+     "lastCount": 8,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    0,
+    95,
+    134,
+    2279,
+    2279,
+    3192
    ]
   },
   {
