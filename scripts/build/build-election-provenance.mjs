@@ -425,6 +425,19 @@ function bibliographyLayer() {
     }
   }
 
+  // Dáil Éireann's official result volumes (Election Results and Transfer of Votes, 1973-97):
+  // contests whose count sheet was read from the volume, every count closing by its own
+  // arithmetic (data/elections/oireachtas-dail-count-sheets.json, written by
+  // scripts/ingest/oireachtas/import_dail_count_sheets.py).
+  /** @type {Map<string, string>} */
+  const oireachtasChecked = new Map();
+  const OIREACHTAS_SHEETS = path.join('data', 'elections', 'oireachtas-dail-count-sheets.json');
+  if (existsSync(OIREACHTAS_SHEETS)) {
+    for (const r of /** @type {{ records?: { file: string, pdfPage: number, method?: string }[] }} */ (readJson(OIREACHTAS_SHEETS)).records ?? []) {
+      oireachtasChecked.set(r.file, `every count read from the volume (PDF page ${r.pdfPage})${r.method === 'ocr-arithmetic+eye' ? ', some figures by eye from the page,' : ''} and checked by the sheet's own arithmetic; the counts shown are taken from it`);
+    }
+  }
+
   /**
    * @param {string} body
    * @param {string} date
@@ -441,7 +454,8 @@ function bibliographyLayer() {
       const walkerCheck = String(v.id || '').startsWith('walker') ? (verified.get(file) ?? null) : null;
       const ownCheck = v.id === 'gallagher-1922-44' ? (gallagherChecked.get(file) ?? null)
         : v.id === 'elliott-1921-72' ? (elliottChecked.get(file) ?? null)
-          : v.id === 'hiv-2020' ? (hivChecked.get(file) ?? null) : null;
+          : v.id === 'hiv-2020' ? (hivChecked.get(file) ?? null)
+          : String(v.id || '').startsWith('oireachtas-dail-results-') ? (oireachtasChecked.get(file) ?? null) : null;
       out.push({
         ...(notes.length ? { supplies: notes } : {}),
         title: v.title,

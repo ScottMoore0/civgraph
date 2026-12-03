@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "description": "Figures read by eye from the page images of the Dail volumes Election Results and Transfer of Votes, for count sheets the OCR could not close alone (import_dail_count_sheets.py). Keyed by volume ('21st' = the 21st Dail volume) and zero-based PDF page; each check gives the printed row (surname as printed), the count, the cell (first, transfer or result) and the printed figure (null: the cell is printed empty). The sheet must still close by its own arithmetic with them.",
+  "pages": {
+    "21st/31": [
+      {
+        "row": "FOLEY",
+        "count": 2,
+        "cell": "transfer",
+        "value": 153
+      },
+      {
+        "row": "McELLISTRIM",
+        "count": 2,
+        "cell": "result",
+        "value": 7073
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 2,
+        "cell": "transfer",
+        "value": 31
+      }
+    ],
+    "20th/20": [
+      {
+        "row": "CARROLL",
+        "count": 4,
+        "cell": "result",
+        "value": 3958
+      },
+      {
+        "row": "DESMOND",
+        "count": 4,
+        "cell": "result",
+        "value": 6921
+      },
+      {
+        "row": "DOCKRELL",
+        "count": 4,
+        "cell": "result",
+        "value": 4734
+      },
+      {
+        "row": "KEERY",
+        "count": 4,
+        "cell": "result",
+        "value": 6984
+      },
+      {
+        "row": "O'MAHONY",
+        "count": 4,
+        "cell": "result",
+        "value": 2465
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 4,
+        "cell": "result",
+        "value": 139
+      },
+      {
+        "row": "CARROLL",
+        "count": 5,
+        "cell": "result",
+        "value": 4116
+      },
+      {
+        "row": "DESMOND",
+        "count": 5,
+        "cell": "result",
+        "value": 8821
+      },
+      {
+        "row": "DOCKRELL",
+        "count": 5,
+        "cell": "result",
+        "value": 4932
+      },
+      {
+        "row": "KEERY",
+        "count": 5,
+        "cell": "result",
+        "value": 7090
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 5,
+        "cell": "result",
+        "value": 242
+      },
+      {
+        "row": "DOCKRELL",
+        "count": 6,
+        "cell": "result",
+        "value": 8448
+      },
+      {
+        "row": "KEERY",
+        "count": 6,
+        "cell": "result",
+        "value": 7222
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 6,
+        "cell": "result",
+        "value": 710
+      }
+    ],
+    "20th/23": [
+      {
+        "row": "BELTON",
+        "count": 3,
+        "cell": "result",
+        "value": 8349
+      },
+      {
+        "row": "CRUISE",
+        "count": 3,
+        "cell": "result",
+        "value": 7981
+      },
+      {
+        "row": "DUNNE",
+        "count": 3,
+        "cell": "result",
+        "value": 3223
+      },
+      {
+        "row": "GLEESON",
+        "count": 3,
+        "cell": "result",
+        "value": 1398
+      },
+      {
+        "row": "KELLY",
+        "count": 3,
+        "cell": "result",
+        "value": 2185
+      },
+      {
+        "row": "KILLEEN",
+        "count": 3,
+        "cell": "result",
+        "value": 4584
+      },
+      {
+        "row": "O'CONNOR",
+        "count": 3,
+        "cell": "result",
+        "value": 1528
+      },
+      {
+        "row": "TIMMONS",
+        "count": 3,
+        "cell": "result",
+        "value": 5049
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 3,
+        "cell": "result",
+        "value": 13
+      },
+      {
+        "row": "BELTON",
+        "count": 4,
+        "cell": "result",
+        "value": 8479
+      },
+      {
+        "row": "CRUISE",
+        "count": 4,
+        "cell": "result",
+        "value": 8127
+      },
+      {
+        "row": "DUNNE",
+        "count": 4,
+        "cell": "result",
+        "value": 3598
+      },
+      {
+        "row": "KELLY",
+        "count": 4,
+        "cell": "result",
+        "value": 2277
+      },
+      {
+        "row": "KILLEEN",
+        "count": 4,
+        "cell": "result",
+        "value": 4701
+      },
+      {
+        "row": "O'CONNOR",
+        "count": 4,
+        "cell": "result",
+        "value": 1731
+      },
+      {
+        "row": "TIMMONS",
+        "count": 4,
+        "cell": "result",
+        "value": 5190
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 4,
+        "cell": "result",
+        "value": 207
+      },
+      {
+        "row": "BELTON",
+        "count": 5,
+        "cell": "result",
+        "value": 8586
+      },
+      {
+        "row": "CRUISE",
+        "count": 5,
+        "cell": "result",
+        "value": 8701
+      },
+      {
+        "row": "DUNNE",
+        "count": 5,
+        "cell": "result",
+        "value": 4402
+      },
+      {
+        "row": "KELLY",
+        "count": 5,
+        "cell": "result",
+        "value": 2381
+      },
+      {
+        "row": "KILLEEN",
+        "count": 5,
+        "cell": "result",
+        "value": 4725
+      },
+      {
+        "row": "TIMMONS",
+        "count": 5,
+        "cell": "result",
+        "value": 5216
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 5,
+        "cell": "result",
+        "value": 299
+      },
+      {
+        "row": "DUNNE",
+        "count": 6,
+        "cell": "result",
+        "value": 5975
+      },
+      {
+        "row": "KILLEEN",
+        "count": 6,
+        "cell": "result",
+        "value": 4812
+      },
+      {
+        "row": "TIMMONS",
+        "count": 6,
+        "cell": "result",
+        "value": 5335
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 6,
+        "cell": "result",
+        "value": 901
+      },
+      {
+        "row": "TIMMONS",
+        "count": 7,
+        "cell": "result",
+        "value": 9756
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 7,
+        "cell": "result",
+        "value": 1164
+      },
+      {
+        "row": "DUNNE",
+        "count": 7,
+        "cell": "result",
+        "value": 6103
+      }
+    ],
+    "20th/25": [
+      {
+        "row": "O'ROURKE",
+        "count": 6,
+        "cell": "result",
+        "value": null
+      },
+      {
+        "row": "O'ROURKE",
+        "count": 6,
+        "cell": "transfer",
+        "value": -1993
+      },
+      {
+        "row": "BRADY",
+        "count": 6,
+        "cell": "result",
+        "value": 6865
+      },
+      {
+        "row": "BRISCOE",
+        "count": 6,
+        "cell": "result",
+        "value": 4992
+      },
+      {
+        "row": "BUCHANAN",
+        "count": 6,
+        "cell": "result",
+        "value": 2321
+      },
+      {
+        "row": "COLLINS",
+        "count": 6,
+        "cell": "result",
+        "value": 3085
+      },
+      {
+        "row": "KELLY",
+        "count": 6,
+        "cell": "result",
+        "value": 6505
+      },
+      {
+        "row": "O'DONOVAN",
+        "count": 6,
+        "cell": "result",
+        "value": 3899
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 6,
+        "cell": "result",
+        "value": 363
+      },
+      {
+        "row": "BRADY",
+        "count": 7,
+        "cell": "result",
+        "value": 7646
+      },
+      {
+        "row": "BRISCOE",
+        "count": 7,
+        "cell": "result",
+        "value": 6348
+      },
+      {
+        "row": "COLLINS",
+        "count": 7,
+        "cell": "result",
+        "value": 3102
+      },
+      {
+        "row": "KELLY",
+        "count": 7,
+        "cell": "result",
+        "value": 6590
+      },
+      {
+        "row": "O'DONOVAN",
+        "count": 7,
+        "cell": "result",
+        "value": 3935
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 7,
+        "cell": "result",
+        "value": 409
+      },
+      {
+        "row": "BRISCOE",
+        "count": 8,
+        "cell": "result",
+        "value": 6957
+      },
+      {
+        "row": "COLLINS",
+        "count": 8,
+        "cell": "result",
+        "value": 3105
+      },
+      {
+        "row": "KELLY",
+        "count": 8,
+        "cell": "result",
+        "value": 6612
+      },
+      {
+        "row": "O'DONOVAN",
+        "count": 8,
+        "cell": "result",
+        "value": 3939
+      },
+      {
+        "row": "BRISCOE",
+        "count": 9,
+        "cell": "result",
+        "value": 7060
+      },
+      {
+        "row": "KELLY",
+        "count": 9,
+        "cell": "result",
+        "value": 6993
+      },
+      {
+        "row": "O'DONOVAN",
+        "count": 9,
+        "cell": "result",
+        "value": 6207
+      },
+      {
+        "row": "NON-TRANSFERABLE",
+        "count": 9,
+        "cell": "result",
+        "value": 762
+      }
+    ]
+  }
+}
