@@ -60,8 +60,10 @@ def parse(path):
         fp = int(cells[5].replace(',', ''))
         count = re.sub(r'[()]', '', cells[11])
         status = cells[13]
+        # The candidate's ElectionsIreland id (candidate.cfm?ID=): one per person, as the Dail rows carry it.
+        ei = re.search(r'candidate\.cfm\?ID=(\d+)', a.get('href') or '')
         rows.append({'name': name, 'party': PARTY.get(party, party), 'fp': fp, 'count': count,
-                     'elected': status in ('Made Quota', 'Elected', 'Deemed Elected')})
+                     'elected': status in ('Made Quota', 'Elected', 'Deemed Elected'), 'ei': ei.group(1) if ei else ''})
     # Every candidate the page counts must have been read, or the valid poll would fall short.
     if not head or int(head.group(3)) != len(rows):
         return (None, None), rows
@@ -122,7 +124,8 @@ def main():
                 ops.append({'op': 'addCandidate', 'row': {
                     'Candidate_Id': str(next_id), 'Count_Number': '1', 'Firstname': ' '.join(parts[:-1]), 'Surname': parts[-1],
                     'candidateName': r['name'], 'Party_Name': r['party'], 'Candidate_First_Pref_Votes': v, 'Transfers': '',
-                    'Total_Votes': v, 'Status': '', 'Occurred_On_Count': r['count']}})
+                    'Total_Votes': v, 'Status': '', 'Occurred_On_Count': r['count'],
+                    **({'source_person_id': f"ei:{r['ei']}"} if r['ei'] else {})}})
                 next_id += 1
         fx['records'].append({'batch': BATCH, 'sourceFile': file, 'category': 'gap-fill',
                               'source': {'title': f'ElectionsIreland.org: Seanad {year}, {panel}', 'publisher': 'ElectionsIreland.org (Christopher Took and Seán Donnelly)',
