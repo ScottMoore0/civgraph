@@ -93,7 +93,9 @@ test('HIV-06 Seanad 2020: the official count sheets and handbook are cited and t
   const fixes = json('data/elections/corrections/source-checked-fixes.json');
   const batch = 'seanad-2020-official-2026-11-30';
   assert.ok(fixes.batches[batch]);
-  const byFile = new Map(fixes.records.map((/** @type {{ sourceFile: string }} */ r) => [r.sourceFile.split('/').pop(), r]));
+  // The 2020 panels only: other Seanad years have panels of the same file names (the 1993 and 1997 fills).
+  const byFile = new Map(fixes.records.filter((/** @type {{ sourceFile: string }} */ r) => r.sourceFile.includes('/seanad-eireann/2020-03-30/'))
+    .map((/** @type {{ sourceFile: string }} */ r) => [r.sourceFile.split('/').pop(), r]));
   const ic = byFile.get('industrial-and-commercial-panel.json');
   const added = ic.operations.filter((/** @type {{ op: string }} */ o) => o.op === 'addCandidateRows').map((/** @type {{ rows: { candidateName: string, Occurred_On_Count: string }[] }} */ o) => [o.rows[0].candidateName, o.rows.length]);
   assert.deepEqual(added, [['Declan James Allen', 1], ['Patrick Kinsella', 2], ['Patrick Hunt', 3]]);
