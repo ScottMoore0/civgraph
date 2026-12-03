@@ -11,6 +11,8 @@ export default definePlugin({
   personalData: { contains: true, handling: 'names-only', note: 'Names, offices, parties and dates; birth and death years from Wikidata.' },
   sources: [
     { id: 'elliott-flackes-1999', title: 'Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Blackstaff, 1999)', rights: 'facts-with-citation', note: 'Names, offices, parties and dates only, each cited to its page; no text is copied.' },
+    { id: 'irish-parliament-articles', title: 'Journal articles on the Parliament of Ireland, the Chief Secretaries and the Irish peerage (Irish Historical Studies, Parliamentary History, English Historical Review, County Louth Archaeological Journal and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, seats, offices, dates and poll figures only, each cited to its page and DOI; no text is copied (owner approval 3 Dec 2026).' },
+    { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
     { id: 'ni-assembly-members', title: 'Northern Ireland Assembly Open Data: GetAllMembers', publisher: 'Northern Ireland Assembly', url: 'https://data.niassembly.gov.uk/members.asmx', rights: 'OGL', licence: 'Open Government Licence v3.0' },
@@ -18,12 +20,24 @@ export default definePlugin({
   ],
   inputs: {
     facts: { env: 'CIVGRAPH_EF_FACTS', description: 'the staged extraction (facts.jsonl)' },
+    irishParliamentFacts: { env: 'CIVGRAPH_IRISH_PARLIAMENT_FACTS', description: 'the staged extraction of the journal articles on the Parliament of Ireland before 1801 (facts.csv)' },
+    irishParliamentCatalogue: { env: 'CIVGRAPH_CORE_PDFS_CATALOGUE', description: 'the catalogue of those articles (catalogue.sqlite), for their DOIs' },
+    hopArchive: { env: 'CIVGRAPH_HOP_ARCHIVE', description: 'the History of Parliament archive (archive.sqlite)' },
+    recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the published UK Commons members of 1801-59' },
+    irishParliamentReport: { env: 'CIVGRAPH_IRISH_PARLIAMENT_REPORT', description: 'where the unmapped rows and the person links are written for review' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
     'elliott-flackes': {
       title: 'Load the offices, tenures, party events and affiliations (data/offices, data/elections/persons, data/elections/parties)',
       argv: ['python', 'scripts/ingest/facts/import_elliott_flackes_facts.py', '--facts', '{input:facts}', '--unmapped', '{input:unmapped}', '--write'],
+    },
+    // The Parliament of Ireland before 1801, the Chief Secretaries and the Irish representative peers
+    // (owner approval 3 Dec 2026): offices, tenures, registered persons and the polls dated to the day.
+    'irish-parliament': {
+      title: 'Load the Irish House of Commons and Lords to 1800, the Chief Secretaries and the representative peers (data/offices, non-candidate persons, irish-house-of-commons elections)',
+      argv: ['python', 'scripts/ingest/facts/import_irish_parliament.py', '--staging', '{input:irishParliamentFacts}', '--catalogue', '{input:irishParliamentCatalogue}',
+        '--hop', '{input:hopArchive}', '--records', '{input:recordsDb}', '--report', '{input:irishParliamentReport}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

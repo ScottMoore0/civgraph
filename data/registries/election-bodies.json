@@ -98,6 +98,25 @@
    "sources": [
     "Local Government Act 2001 (No. 37 of 2001) and Local Government Reform Act 2014 (No. 1 of 2014): the city and county councils of the Republic of Ireland, whose elections are filed under this one body"
    ]
+  },
+  {
+   "id": "irish-house-of-commons",
+   "name": "Irish House of Commons",
+   "officialName": "House of Commons of Ireland",
+   "jurisdiction": "island",
+   "typeLabel": "Irish Commons",
+   "shortLabel": "Irish Commons",
+   "searchTerms": "Irish House of Commons Parliament of Ireland eighteenth century poll before the Union 1801 College Green",
+   "title": "{year} Irish House of Commons general election",
+   "wikipediaTitle": "{year} Irish general election",
+   "byElectionTitle": "{year} {contest} by-election (Irish House of Commons)",
+   "byElectionsTitle": "{year} Irish House of Commons by-elections",
+   "generalElectionDates": ["1761-05-19"],
+   "votingSystem": "block-vote",
+   "sources": [
+    "The House of Commons of the Kingdom of Ireland, to 31 December 1800 (Act of Union 1800, 40 Geo. III c. 38 [I]): 300 members for 32 counties, 117 boroughs and Dublin University, each returning two by the block vote. Its members are tenures in data/offices/tenures/irish-parliament.json; the polls a source dates to the day are filed here as elections (no map: the boundaries are not drawn).",
+    "The polls: the journal article cited on each election file (facts only; the articles are held privately and nothing of their text is reproduced)"
+   ]
   }
  ],
  "groups": {
@@ -610,6 +629,12 @@
      "match": {
       "pattern": "Referendum"
      }
+    },
+    {
+     "label": "Irish Parliament (to 1800)",
+     "match": {
+      "pattern": "Irish Commons"
+     }
     }
    ],
    "fallback": "Other",
@@ -617,6 +642,7 @@
     "Dáil",
     "Seanad",
     "Westminster",
+    "Irish Parliament (to 1800)",
     "Devolved",
     "Local",
     "European",
