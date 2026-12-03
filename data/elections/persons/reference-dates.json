@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where the book and Wikidata disagree on the month or day and the second sources settle only the year, the field holds that year, preferOver says why and bookGives keeps the book's month. An entry without preferOver whose person has a Wikidata date records a check only: Wikidata's date is shown. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1962\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data.",
+ "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where the book and Wikidata disagree on the month or day and the second sources settle only the year, the field holds that year, preferOver says why and bookGives keeps the book's month. An entry without preferOver whose person has a Wikidata date records a check only: Wikidata's date is shown. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1963\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data. Where approx gives a year instead (approx: {\"born\": \"1973\"}), the sources leave a span of years: the field holds its first year, approx its last, and the pages show \"c. 1970–73\" (the Browse build emits bornApproxTo); the semantic graph states the first year. A note (note: {\"born\": \"...\"}) says why a checked date that is not preferred stands.",
  "sources": {
   "boylan-1998": {
    "title": "Henry Boylan, A Dictionary of Irish Biography",
@@ -3641,6 +3641,41 @@
    "page": "309",
    "entry": "Thomas J. O'Connell"
   },
+  "101066": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1970",
+   "page": "353",
+   "approx": {
+    "born": "1973"
+   },
+   "bookGives": {
+    "born": "1970-10"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "TheJournal.ie, General Election 2016 candidate page: Anne Rabbitte (age 45)",
+      "url": "https://www.thejournal.ie/election-2016/candidate/242/anne-rabbitte/"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2020 candidate page: Anne Rabbitte (age 46)",
+      "url": "https://www.thejournal.ie/election-2020/candidate/745/anne-rabbitte/"
+     },
+     {
+      "title": "Irish Examiner, \"Anne Rabbitte: A self-described 'tough old bird' unafraid to change with the times\" (12 September 2022; age 48)",
+      "url": "https://www.irishexaminer.com/news/spotlight/arid-40959218.html"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Anne Rabbitte (age 51)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1335/anne-rabbitte/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1970-04-11 (imported from English Wikipedia, which has said 11 October 1973 since an unsourced edit of May 2019); the dated ages split: TheJournal.ie's 45 in Feb 2016 fits 1970, as the book's October 1970 does, while TheJournal.ie's 46 in Feb 2020, the Irish Examiner's 48 on 12 Sep 2022 and TheJournal.ie's 51 in Nov 2024 put her birth between 13 Sep and 29 Nov 1973, though all three postdate Wikipedia's 2019 change; Wikidata's April is contradicted by the book's October and by the 1973 ages, so the date is shown as c. 1970–73 (owner decision, 3 Dec 2026; w37-td-birthdates)"
+   }
+  },
   "101087": {
    "source": "hiv-2020",
    "entry": "Appendix B, members of the 33rd Dáil",
@@ -3841,7 +3876,7 @@
   "101820": {
    "source": "hiv-2020",
    "entry": "Appendix B, members of the 33rd Dáil",
-   "born": "1972",
+   "born": "1972-09-30",
    "page": "351",
    "bookGives": {
     "born": "1972-12"
@@ -3866,8 +3901,8 @@
      }
     ]
    },
-   "preferOver": {
-    "born": "Wikidata gives 1972-09-30 (imported from English Wikipedia, where an account under her name entered it on 28 Mar 2022 in place of 7 Dec 1972; no published source gives the day); the dated ages put her birth between 21 May and 17 Dec 1972 (Irish Examiner 47 on 20 May 2020 and 50 on 17 Dec 2022; TheJournal.ie 43 in Feb 2016), and TheJournal.ie's 52 in Nov 2024 rules out the book's December 1972, so only the year is shown (w37-td-birthdates, 3 Dec 2026)"
+   "note": {
+    "born": "Wikidata's 30 September 1972 is shown (owner decision, 3 Dec 2026; w37-td-birthdates). Its only stated source is English Wikipedia, where an account under her name entered it on 28 Mar 2022 in place of 7 Dec 1972; every dated age fits it (TheJournal.ie 43 in Feb 2016; Irish Examiner 47 on 20 May 2020 and 50 on 17 Dec 2022; TheJournal.ie 52 in Nov 2024, which rules out the book's December 1972)"
    }
   },
   "101836": {
@@ -4352,32 +4387,29 @@
   "103323": {
    "source": "hiv-2020",
    "entry": "Appendix B, members of the 33rd Dáil",
-   "born": "1962",
+   "born": "1963",
    "page": "348",
    "approx": {
     "born": true
    },
-   "bookGives": {
-    "born": "1963-08"
-   },
    "checkedAgainst": {
     "born": [
      {
-      "title": "Irish Examiner, \"Cahill ready to change the lay of the land\" (28 December 2005; age 44)",
-      "url": "https://www.irishexaminer.com/farming/arid-10073831.html"
+      "title": "The Irish Times, \"Election 2020: Jackie Cahill (Fianna Fáil)\" (10 February 2020; age 56)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-jackie-cahill-fianna-fail-1.4168671"
      },
      {
-      "title": "The Irish Times, \"Cahill re-elected as ICMSA head\" (17 December 2009; age 47)",
-      "url": "https://www.irishtimes.com/news/cahill-re-elected-as-icmsa-head-1.850771"
+      "title": "Irish Examiner, \"Fianna Fáil TD Jackie Cahill will not contest general election\" (21 October 2024; age 61)",
+      "url": "https://www.irishexaminer.com/news/politics/arid-41500760.html"
      },
      {
-      "title": "The Irish Times, \"Profile: Jackie Cahill (FF)\" (29 February 2016; age 53)",
-      "url": "https://www.irishtimes.com/news/politics/oireachtas/profile-jackie-cahill-ff-1.2554189"
+      "title": "RTÉ News, \"Fianna Fáil TD Jackie Cahill will not contest election\" (21 October 2024; age 61)",
+      "url": "https://www.rte.ie/news/politics/2024/1021/1476711-jackie-cahill-election/"
      }
     ]
    },
    "preferOver": {
-    "born": "Wikidata gives 1957-08-05 (imported from English Wikipedia), which every printed age refutes; the ages put his birth between late 1961 and 1963 (Irish Examiner 44 on 28 Dec 2005, The Irish Times 47 on 17 Dec 2009 and 53 on 29 Feb 2016, TheJournal.ie 53 in Feb 2016; The Irish Times 56 in Feb 2020 fits the book's August 1963), so the date is shown as c. 1962 (owner decision, 1 Dec 2026; w36-hiv-research)"
+    "born": "Wikidata gives 1957-08-05 (from an unsourced 2017 English Wikipedia edit), which every printed age refutes; the book's August 1963 and the ages printed since 2018 agree on 1963 (The Irish Times 56 on 10 Feb 2020; Irish Examiner and RTÉ 61 on 21 Oct 2024: between 11 Feb and 21 Oct 1963), while the earlier ages fit 1961-62 (Irish Examiner 44 on 28 Dec 2005; The Irish Times 47 on 17 Dec 2009 and 53 on 29 Feb 2016; TheJournal.ie 53 in Feb 2016), so the date is shown as c. 1963 (owner decision, 3 Dec 2026; w37-td-birthdates; it replaces c. 1962, owner decision of 1 Dec 2026)"
    }
   },
   "103350": {
