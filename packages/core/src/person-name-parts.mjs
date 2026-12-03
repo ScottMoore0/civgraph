@@ -19,6 +19,12 @@ const TITLES = new Set([
 ]);
 /** Honours after a name that are not part of it (generations: packages/core/src/name-suffixes.mjs). */
 const HONOURS = new Set(['kc', 'qc', 'jp', 'mp', 'td', 'mla', 'mbe', 'obe', 'cbe', 'kbe']);
+/**
+ * Titles a shown name keeps (Elections plan 2.12): a woman's title, since the initials on file
+ * may be her husband's ("Mrs. J. Glasgow"), and the styles that are the name itself (a peer, "The
+ * O'Conor Don", a papal count).
+ */
+const KEPT_TITLES = new Set(['mrs', 'miss', 'ms', 'lady', 'lord', 'the o', 'count', 'countess']);
 /** Words that belong to the surname that follows them. */
 const SURNAME_PREFIXES = new Set(['mac', 'mc', "o'", 'ó', 'o', 'ní', 'ni', 'nic', 'uí', 'ui', 'ua', 'mag', 'de', 'di', 'da', 'van', 'von', 'le', 'la', 'fitz', 'st', 'st.']);
 
@@ -93,4 +99,32 @@ export function personNameParts(value) {
   out.first = /** @type {string} */ (words[0]);
   if (at > 1) out.middle = words.slice(1, at).join(' ');
   return out;
+}
+
+/**
+ * The name a candidacy is shown under (Elections plan 2.12, 29 Nov 2026): its name without the
+ * honorifics and ranks in front of it ("Major", "Sir", "Captain", "Rev.", "Dr", "Mr", "Alderman"),
+ * which stay in the name as printed and in its parts' title. Kept as they are: a title with no
+ * forename or initial after it ("Dr Ryan" would read as a bare surname), a woman's title, and the
+ * styles that are the name itself (KEPT_TITLES). Only the leading titles are ever taken off; the
+ * rest of the name is unchanged.
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function nameWithoutTitles(value) {
+  const text = String(value ?? '').replace(/\s+/g, ' ').trim();
+  const words = text.split(' ');
+  let at = 0;
+  while (words.length - at > 2) {
+    const two = words.length - at > 3 ? bare(`${words[at]} ${words[at + 1]}`) : '';
+    if (two && TITLES.has(two) && !KEPT_TITLES.has(two)) { at += 2; continue; }
+    const one = bare(/** @type {string} */ (words[at]));
+    if (TITLES.has(one) && !KEPT_TITLES.has(one)) { at += 1; continue; }
+    break;
+  }
+  if (!at) return text;
+  // The rest must still be a forename or initial and a surname, not a surname and its suffix.
+  const rest = words.slice(at);
+  const named = splitGenerationalSuffix(rest.join(' ')).text.split(' ').filter((word) => word && !HONOURS.has(bare(word)));
+  return named.length >= 2 && !/,$/.test(/** @type {string} */ (rest[0])) ? rest.join(' ') : text;
 }

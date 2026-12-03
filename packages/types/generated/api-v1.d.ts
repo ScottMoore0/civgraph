@@ -345,6 +345,7 @@ export interface ElectionsAreaHistoryAnswer {
       colour?: string | null;
       partyId?: string | null;
       partyName?: string | null;
+      seats?: number | null;
       [key: string]: unknown;
     }>;
     [key: string]: unknown;

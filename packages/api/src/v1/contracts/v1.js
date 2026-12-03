@@ -134,6 +134,8 @@ const AREA_CANDIDATE = obj({
   unopposed: numOrNull, status: strOrNull, colour: strOrNull,
   // The party the label is counted under (the records' party resolver): its id and the registry's name.
   partyId: strOrNull, partyName: strOrNull,
+  // Added 29 Nov 2026 (Elections plan 2.7): a party list's seats (the 1996 Forum's rows are lists).
+  seats: numOrNull,
 }, ['name', 'elected']);
 /** One contest of an area's history: its election, the contest, its boundary map and candidates. */
 const AREA_CONTEST = obj({

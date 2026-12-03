@@ -25,6 +25,7 @@ import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
 import { BROWSE_DIR, ELECTION_MANIFEST, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { readProvenance } from '@civgraph/loader/election-provenance.mjs';
+import { parseCsv } from '@civgraph/loader/ingest-registries.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { accountNames, publisherIndex, recordWithoutAccounts } from '@civgraph/core/publisher-accounts.mjs';
 import { registerEntryWithoutAddresses } from '@civgraph/core/register-addresses.mjs';
@@ -259,6 +260,26 @@ import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear, isNiLoc
  */
 
 const ROOT = process.cwd();
+
+/**
+ * personId -> the name the person's page shows where the names they stood under disagree, or a
+ * name on file is a slip (data/elections/persons/display-names.csv, with its source; read by the
+ * person registry too, scripts/ingest/persons/display_names.py). Each contest keeps its own name.
+ * @returns {Map<string, string>}
+ */
+function loadDisplayNames() {
+  const file = path.join(ROOT, 'data/elections/persons/display-names.csv');
+  /** @type {Map<string, string>} */
+  const out = new Map();
+  if (!existsSync(file)) return out;
+  for (const row of parseCsv(readFileSync(file, 'utf8'))) {
+    const id = String(row['personId'] || '').trim();
+    const name = String(row['displayName'] || '').trim();
+    if (/^\d+$/.test(id) && name) out.set(id, name);
+  }
+  return out;
+}
+const DISPLAY_NAMES = loadDisplayNames();
 
 /**
  * Printed works whose stated coverage includes an election, from the same declaration the
@@ -2362,6 +2383,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
         // packages/core/src/printed-names.mjs) is the one shown; the slug keeps the name the
         // person ids are keyed on, so no person's address changes.
         const shownName = cleanText(candidate.displayName || '') || displayName;
+        // The person's page name: display-names.csv's choice where it has one, else this candidacy's.
+        const personName = DISPLAY_NAMES.get(String(candidate.personId ?? '')) || shownName;
         if (entryKind === 'candidate-list') candidateLists.add(displayName);
         const personId = cleanText(candidate.personId || candidate.person_id || candidate.personID || '') || `name:${slugify(name)}`;
         if (!byId.has(personId)) {
@@ -2370,8 +2393,8 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             slug: personSlug(personId, displayName),
             type: 'person',
             entryKind,
-            title: shownName,
-            name: shownName,
+            title: personName,
+            name: personName,
             parties: new Map(),
             constituencies: new Map(),
             genders: new Map(),

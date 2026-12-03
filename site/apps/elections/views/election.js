@@ -7,7 +7,7 @@
 import { bodyElections, electionDetail, electionSummary } from '../lib/api.js';
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
-  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName,
+  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName, turnoutOf,
 } from '../lib/format.js';
 import { NOTE, counted, limitHtml, summaryLosersMissing, underReviewLimit } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
@@ -73,7 +73,11 @@ export async function render(root, route, ctx) {
   const prevVotes = !!prevDetail && (num(prevDetail.totals?.validPoll) || 0) > 0;
   const rows = partyRows(parties, prevDetail ? prevDetail.partySummary || [] : null, { votes, prevVotes });
   const seats = num(detail.totals?.seats) ?? parties.reduce((s, p) => s + (p.seats || 0), 0);
-  const turnouts = results.map((r) => positive(r.turnoutPct)).filter((v) => v !== null);
+  // Each contest's turnout: the source's, else worked out from its poll (lib/format.js turnoutOf);
+  // never from the votes of a contest whose losing candidates are not on file.
+  const turnoutByRow = new Map(results.map((r) => [r, pollOf.get(r) === 'polled' ? turnoutOf(summaryLosersMissing(r) ? { ...r, validPoll: null } : r, detail.votingSystem) : null]));
+  const turnouts = results.map((r) => turnoutByRow.get(r)?.pct ?? null).filter((v) => v !== null);
+  const turnoutsWorked = results.filter((r) => { const t = turnoutByRow.get(r); return t && t.basis !== 'source'; }).length;
   const turnoutMedian = median(turnouts);
   const referendum = detail.contestType && detail.contestType !== 'election';
 
@@ -116,7 +120,7 @@ export async function render(root, route, ctx) {
       : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p)), esc, fmtInt);
     const limit = losersMissing.has(r) ? ` <span class="el-muted" data-limit="losers">${esc(NOTE.losersMarker)}</span>` : '';
     return `<tr><th scope="row">${name}</th><td class="num">${fmtInt(r.seatsTotal)}</td><td>${result}${limit}</td>`
-      + `<td class="num">${polled ? fmtInt(r.validPoll) : '—'}</td><td class="num">${fmtPct(positive(r.turnoutPct))}</td>`
+      + `<td class="num">${polled ? fmtInt(r.validPoll) : '—'}</td><td class="num">${fmtPct(turnoutByRow.get(r)?.pct ?? null)}</td>`
       + `<td class="num">${!polled ? '—' : isStv(detail.votingSystem) ? fmtInt(positive(r.quota)) : fmtInt(positive(r.majority))}</td></tr>`;
   }).join('');
 
@@ -138,7 +142,7 @@ export async function render(root, route, ctx) {
       <dt>Seats</dt><dd>${fmtInt(seats)}</dd>
       <dt>Contests</dt><dd>${fmtInt(results.length)}${unopposed ? ` (${unopposed} returned unopposed)` : ''}</dd>
       ${votes ? `<dt>Valid votes</dt><dd>${fmtInt(detail.totals?.validPoll)}</dd>` : ''}
-      <dt>Turnout</dt><dd>${turnouts.length ? `median ${fmtPct(turnoutMedian)} across ${turnouts.length} contest${turnouts.length === 1 ? '' : 's'} (range ${fmtPct(Math.min(...turnouts))}–${fmtPct(Math.max(...turnouts))}) · ${methodLink('turnout')}` : 'not recorded'}</dd>
+      <dt>Turnout</dt><dd>${turnouts.length ? `median ${fmtPct(turnoutMedian)} across ${turnouts.length} contest${turnouts.length === 1 ? '' : 's'} (range ${fmtPct(Math.min(...turnouts))}–${fmtPct(Math.max(...turnouts))})${turnoutsWorked ? ` · ${esc(METHOD_NOTE.turnoutSomeDerived)}` : ''} · ${methodLink('turnout')}` : 'not recorded'}</dd>
       ${prevAny ? `<dt>Previous</dt><dd><a href="${appUrl.election(String(prevKey))}">${esc(prevAny.title)}</a></dd>` : ''}
       <dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd>
       ${referendum ? '' : `<dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON (CC BY 4.0)</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd>`}

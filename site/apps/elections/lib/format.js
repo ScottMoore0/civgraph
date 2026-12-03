@@ -8,7 +8,8 @@ import { escapeHtml } from '../../../pkg/core/src/html.js';
 import { formatDisplayDate } from '../../../pkg/core/src/date-format.mjs';
 import { personRecordPath, siteNumber, slugify } from '../../../pkg/core/src/format.js';
 import { POLL_STATUS_TEXT, contestPollStatus, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
-import { votingSystemNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { votingSystemNames, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { ballotIsOneVote, contestTurnout } from '../../../pkg/core/src/turnout.mjs';
 import { electionsAppColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 
 /** HTML-escape a value for text or an attribute (packages/core/src/html.js). */
@@ -80,6 +81,17 @@ export function systemName(system) {
 }
 
 export const isStv = (/** @type {unknown} */ system) => /^stv/.test(String(system || ''));
+
+/**
+ * A contest's turnout and its basis (packages/core/src/turnout.mjs): the source's, else worked out
+ * from the total poll, else from the valid poll where a ballot is one vote (a single seat, or a
+ * system that transfers votes).
+ * @param {{ turnoutPct?: unknown, electorate?: unknown, totalPoll?: unknown, validPoll?: unknown, seatsTotal?: unknown }} contest
+ * @param {unknown} votingSystem
+ */
+export function turnoutOf(contest, votingSystem) {
+  return contestTurnout(contest, { oneVote: ballotIsOneVote({ seats: contest.seatsTotal, votingSystem }, votingSystemsWithTransfers) });
+}
 
 /** A readable text colour (black or white) on a background hex colour. */
 /** @param {unknown} hex */

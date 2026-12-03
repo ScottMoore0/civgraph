@@ -1,7 +1,7 @@
 // A cleaned person name in its parts (packages/core/src/person-name-parts.mjs, owner decision O5).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { personNameParts } from '@civgraph/core/person-name-parts.mjs';
+import { nameWithoutTitles, personNameParts } from '@civgraph/core/person-name-parts.mjs';
 
 test('titles and ranks are set apart from the name', () => {
   assert.deepEqual(personNameParts('Major James Myles'), { title: 'Major', first: 'James', last: 'Myles' });
@@ -24,4 +24,21 @@ test('a list\'s "Surname, First" order is turned round; one word is a surname; n
   assert.deepEqual(personNameParts('Smyth'), { last: 'Smyth' });
   assert.deepEqual(personNameParts('  '), {});
   assert.deepEqual(personNameParts('Major'), { last: 'Major' }, 'a lone word is a surname, even one that can be a rank');
+});
+
+test('the shown name leaves honorifics and ranks to the name as printed (Elections plan 2.12)', () => {
+  assert.equal(nameWithoutTitles('Major James Myles'), 'James Myles');
+  assert.equal(nameWithoutTitles('Captain William Redmond'), 'William Redmond');
+  assert.equal(nameWithoutTitles('Sir John Scott'), 'John Scott');
+  assert.equal(nameWithoutTitles('Rev. J. B. Armour'), 'J. B. Armour');
+  assert.equal(nameWithoutTitles('Dr James Ryan'), 'James Ryan');
+  assert.equal(nameWithoutTitles('Lt Col Sir James Craig'), 'James Craig');
+  assert.equal(nameWithoutTitles('Sir Henry Brooke Parnell, bt'), 'Henry Brooke Parnell, bt');
+  // Kept: no forename after the title, a woman's title, a style that is the name.
+  assert.equal(nameWithoutTitles('Dr Ryan'), 'Dr Ryan');
+  assert.equal(nameWithoutTitles('Sir Smith, bt'), 'Sir Smith, bt');
+  assert.equal(nameWithoutTitles('Mrs. J. Glasgow'), 'Mrs. J. Glasgow');
+  assert.equal(nameWithoutTitles('Lord Castlereagh'), 'Lord Castlereagh');
+  assert.equal(nameWithoutTitles('Count Plunkett'), 'Count Plunkett');
+  assert.equal(nameWithoutTitles('James Myles'), 'James Myles');
 });

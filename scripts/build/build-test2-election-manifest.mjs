@@ -24,7 +24,7 @@ import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { manifestCouncilSets } from '@civgraph/registries/councils.mjs';
 import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
 import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
-import { personNameParts } from '@civgraph/core/person-name-parts.mjs';
+import { nameWithoutTitles, personNameParts } from '@civgraph/core/person-name-parts.mjs';
 import { printedGeneration } from '@civgraph/core/name-suffixes.mjs';
 import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { electionBody, geographyRuleFor, votingSystemOf } from '@civgraph/registries/election-bodies.mjs';
@@ -659,10 +659,19 @@ function stampCandidateParties(results, entry) {
       }
       // A generation the print shows and the cleaned name lost ("S. Moore (sen.)"): the parts carry it too
       // (packages/core/src/name-suffixes.mjs); the name as printed is never changed.
-      const shown = /** @type {Record<string, string> | undefined} */ (candidate['nameParts']);
-      if (shown?.['last'] && !shown['suffix']) {
+      const shownParts = /** @type {Record<string, string> | undefined} */ (candidate['nameParts']);
+      if (shownParts?.['last'] && !shownParts['suffix']) {
         const generation = printedGeneration(String(candidate['nameAsPrinted'] || candidate['Name_As_Printed'] || ''));
-        if (generation) candidate['nameParts'] = { ...shown, suffix: generation };
+        if (generation) candidate['nameParts'] = { ...shownParts, suffix: generation };
+      }
+      if (printedNames) continue;
+      // Honorifics and ranks are left to the name as printed (Elections plan 2.12; the pre-1973
+      // councils' table does the same): the shown name is the name without them. `name`, which the
+      // person ids are keyed on, is unchanged.
+      const shown = typeof candidate['name'] === 'string' ? nameWithoutTitles(candidate['name']) : '';
+      if (shown && shown !== candidate['name'] && !candidate['displayName']) {
+        candidate['displayName'] = shown;
+        if (!candidate['nameAsPrinted']) candidate['nameAsPrinted'] = candidate['name'];
       }
     }
   }
@@ -956,10 +965,11 @@ dailApprovedCandidateAliasIndex = buildDailApprovedCandidateAliasIndex(dailAppro
 
 /** @type {Map<string, Map<string, string | string[]>>} */
 const SOURCE_NAME_ALIASES = new Map([
-  // The 1929-72 Stormont seat for Antrim town is "Antrim Borough" in every result, but both
-  // constituency maps label it plain ANTRIM, so it was the one seat left uncoloured.
+  // The 1929-72 Stormont seat for Antrim town is "Antrim Borough" in every result, but the 1929
+  // constituency map labels it plain ANTRIM, so it was the one seat left uncoloured. Not for the
+  // 1969 map: it has no Antrim seat (redrawn in 1968, not in its file), and every Co. Antrim seat
+  // there carries ANTRIM as its county, so the alias drew Antrim Borough on Mid Antrim.
   ['stormont-1929', new Map([['ANTRIM', 'Antrim Borough']])],
-  ['stormont-1969', new Map([['ANTRIM', 'Antrim Borough']])],
   // Strabane Urban District's wards as its council results name them (strabane-urban-district-council).
   ['eds-ulster-1911', new Map([
     ['STRABANE NORTH URBAN', 'North Ward'],

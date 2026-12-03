@@ -276,3 +276,13 @@ test('over the records build: the benchmark searches find the right things, and 
     db.close();
   }
 });
+
+test('a party list (the 1996 Forum) counts the members it returned in the area history', () => {
+  const list = (/** @type {string} */ party, /** @type {number} */ seats, /** @type {number} */ votes) => ({ name: `${party} list`, party, personId: null, personSlug: null, firstPrefs: votes, elected: seats > 0, unopposed: null, status: seats > 0 ? 'Elected' : '', colour: null, seats });
+  const model = contestModel(/** @type {any} */ ({
+    electionKey: 'northern-ireland-forum-for-political-dialogue__1996-05-30', seq: 1, name: 'Belfast East', seatsTotal: 5, contestStatus: 'contested',
+    candidates: [list('DUP', 2, 11270), list('UUP', 2, 8608), list('Alliance', 1, 7130), list('PUP', 0, 3802)],
+  }), partyKeyFor());
+  const seats = Object.fromEntries(model.parties.map((p) => [p.label, p.seats]));
+  assert.deepEqual(seats, { DUP: 2, UUP: 2, Alliance: 1, PUP: 0 });
+});

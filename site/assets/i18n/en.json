@@ -4,7 +4,7 @@
   "language": "English",
   "bcp47": "en-GB",
   "role": "source and fallback for every key",
-  "keys": 3767
+  "keys": 3769
  },
  "strings": {
   "app.seats": "% seats",
@@ -2073,6 +2073,8 @@
   "elections.methods.note_change_since": "Change is against this body's previous general election.",
   "elections.methods.note_party_grouped": "The labels of one party are counted as that party; a label that differs from the party's name is shown beside it as printed.",
   "elections.methods.note_turnout_derived": "Worked out from the total poll and the electorate.",
+  "elections.methods.note_turnout_from_valid": "Worked out from the valid poll and the electorate: spoilt ballots are not in the valid poll.",
+  "elections.methods.note_turnout_some_derived": "Where a source gives no turnout, it is worked out from the poll and the electorate.",
   "elections.methods.note_valid_derived": "The source gives no valid poll: the candidates' votes added up stand for it.",
   "elections.methods.note_majority_derived": "Worked out from the candidates' votes.",
   "elections.methods.note_share_of_polled": "Shares are of the votes cast in contests with a poll.",
@@ -2103,7 +2105,7 @@
   "elections.methods.swing_p1": "The map's change mode shows, area by area, a party's share at this election minus its share at an earlier election of the same body fought on the same boundaries, in percentage points. A party's share in an area is its votes there divided by all the votes there (first preferences under the single transferable vote).",
   "elections.methods.swing_p2": "Parties are matched by their ballot label as printed. An area with no recorded votes at either election is hatched. No change is mapped across a boundary change: the notional results carry votes across one.",
   "elections.methods.turnout_link": "How turnout is worked out",
-  "elections.methods.turnout_p1": "A contest's turnout is the figure its source gives. Where the source gives none but gives the total poll and the electorate, turnout is the total poll divided by the electorate, as a percentage, and the contest page says it was worked out. Where the source gives the turnout but not the total poll, the total poll is the electorate times the turnout, rounded to a whole vote.",
+  "elections.methods.turnout_p1": "A contest's turnout is the figure its source gives. Where the source gives none but gives the total poll and the electorate, turnout is the total poll divided by the electorate, as a percentage. Where it gives no total poll either, but a valid poll, and each ballot was one vote (a single seat, or the single transferable vote), turnout is the valid poll divided by the electorate: spoilt ballots are not in the valid poll, so the true turnout was a little higher. The contest page says which way a turnout was worked out. Where the source gives the turnout but not the total poll, the total poll is the electorate times the turnout, rounded to a whole vote.",
   "elections.methods.turnout_p2": "An election's turnout is the median of its contests' turnouts, with the lowest and the highest. Contests with no turnout on file, those returned unopposed among them, are left out. The pivot tables' average turnout is the plain mean of the contests' turnouts, each contest counted once.",
   "elections.methods.majority_title": "Majority and quota",
   "elections.methods.majority_link": "How the majority is worked out",
@@ -2212,7 +2214,7 @@
   "elections.map_view.map_label": "Map of {election}: {key}",
   "elections.map_view.loading": "Loading the map…",
   "elections.map_view.drawn": "{n} of {total} contests drawn.",
-  "elections.map_view.drawn_some": "{n} of {total} contests drawn (the rest have no matching map area).",
+  "elections.map_view.drawn_some": "{n} of {total} contests drawn. No boundary is held for: {names}.",
   "elections.map_view.failed": "The map could not load: {error}",
   "elections.map_view.close_summary": "{n} of {total} contests had a margin under {limit}.",
   "elections.map_view.close_none": "No contest had a margin under {limit}.",
