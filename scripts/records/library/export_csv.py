@@ -13,7 +13,9 @@ order, each with its work key, the libraries that hold the work and the link to 
 Lists inside a cell are joined with " | ". UTF-8, RFC 4180 quoting, CRLF. Nothing here touches the network; nothing
 is uploaded (an upload is the owner's decision).
 """
-import argparse, csv, gzip, io, json, os, sqlite3, sys, time
+import argparse, csv, gzip, io, json, os, sys, time
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 from urllib.parse import quote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -110,8 +112,8 @@ def write_columns(path, cols):
 def export_catalogue(inst, records, labels_path, out, columns_out=None):
     """The library's whole harvest; returns the rows written."""
     profile = institutions.INSTITUTIONS[inst]
-    src = sqlite3.connect(f"file:{records}?mode=ro", uri=True)
-    lab = sqlite3.connect(f"file:{labels_path}?mode=ro", uri=True)
+    src = open_sqlite_handle(records, read_only=True)
+    lab = open_sqlite_handle(labels_path, read_only=True)
     labels = {m: (l, t or "", r or "", meth or "") for m, l, t, r, meth in lab.execute("SELECT mms_id, label, tags, reason, method FROM labels")}
     cols = columns(inst)
     t0 = time.time()
@@ -150,7 +152,7 @@ def export_catalogue(inst, records, labels_path, out, columns_out=None):
 
 def export_combined(db_path, out, columns_out=None):
     """The combined app's records (build_app_db.py); returns the rows written."""
-    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    db = open_sqlite_handle(db_path, read_only=True)
     t0 = time.time()
     n = 0
     gz, f, w = open_csv(out)

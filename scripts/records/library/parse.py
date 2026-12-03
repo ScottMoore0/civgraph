@@ -15,7 +15,9 @@ Added columns:
   cz            1 when the record is Community Zone-linked or vendor-supplied: an (EXLCZ) or (CKB) 035
   online_only   1 when the record describes an online resource and has no physical holding (no AVA; 338/007 online)
 """
-import os, sys, gzip, json, re, sqlite3, time
+import os, sys, gzip, json, re, time
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 import xml.etree.ElementTree as ET
 from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -265,7 +267,7 @@ def work(args):
 def main():
     inst = sys.argv[1]
     p = institutions.get(inst)
-    pc = sqlite3.connect(f"file:{os.path.join(p['state'], 'progress.sqlite')}?mode=ro", uri=True, timeout=60)
+    pc = open_sqlite_handle(os.path.join(p['state'], 'progress.sqlite'), read_only=True, timeout=60)
     statuses = ("done", "short", "active") if "--include-active" in sys.argv else ("done", "short")
     parts = pc.execute(f"SELECT id, file FROM partitions WHERE status IN ({','.join('?' * len(statuses))}) AND file IS NOT NULL "
                        "ORDER BY id", statuses).fetchall()
@@ -287,7 +289,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     if os.path.exists(out):
         os.remove(out)
-    oc = sqlite3.connect(out)
+    oc = open_sqlite_handle(out)
     oc.execute("PRAGMA journal_mode=OFF")
     oc.execute("PRAGMA synchronous=OFF")
     oc.execute(f"CREATE TABLE rec({COLS}, partition_id, {EXTRA_COLS})")

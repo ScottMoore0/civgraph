@@ -31,7 +31,9 @@ Tables:
   speech_years      speeches and the first and last rowid per year (the date range's rowid bounds)
   speech_stats      the chamber, its first and last dates, counts and the build's inputs
 """
-import argparse, glob, os, re, sqlite3, sys, time
+import argparse, glob, os, re, sys, time
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 from collections import defaultdict
 
 BODIES = ("dail", "seanad", "commons", "lords", "nia")
@@ -204,7 +206,7 @@ def main():
 
     if os.path.exists(a.out):
         os.remove(a.out)
-    out = sqlite3.connect(a.out)
+    out = open_sqlite_handle(a.out)
     out.execute("PRAGMA journal_mode=OFF")
     out.execute("PRAGMA synchronous=OFF")
     out.execute("PRAGMA page_size=4096")

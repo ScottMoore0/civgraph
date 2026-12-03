@@ -13,7 +13,10 @@ The same method as QUB, minus the manual review for now:
 labels(mms_id, label, tags, reason, method, rule_band): the QUB labels table, plus nothing else.
 --compare-qub-rules: for QUB only, check that these rules give the same band/tags/reason as the 27 Nov 2026 rules.sqlite.
 """
-import collections, json, os, re, sqlite3, sys, time
+import collections, json, os, re, sys, time
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+_STORAGE = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))
+open_sqlite_handle, SqliteRow = _STORAGE['open_sqlite_handle'], _STORAGE['Row']
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -35,8 +38,8 @@ def work(args):
     inst, src_path, rng = args
     import scope_rules as S
     S.configure(institutions.get(inst))
-    src = sqlite3.connect(f"file:{src_path}?mode=ro", uri=True)
-    src.row_factory = sqlite3.Row
+    src = open_sqlite_handle(src_path, read_only=True)
+    src.row_factory = SqliteRow
     out = []
     for r in src.execute(Q, rng):
         band, tags, reason = S.label(r)
@@ -51,7 +54,7 @@ def main():
     src_path = arg("--records", os.path.join(p["out"], f"{inst}-full.sqlite"))
     out_path = arg("--out", os.path.join(p["out"], f"{inst}-labels.sqlite"))
     defaults = json.load(open(os.path.join(HERE, "qub-mid-defaults.json"), encoding="utf-8"))["kinds"]
-    src = sqlite3.connect(f"file:{src_path}?mode=ro", uri=True)
+    src = open_sqlite_handle(src_path, read_only=True)
     lo, hi = src.execute("SELECT MIN(rowid), MAX(rowid) FROM rec").fetchone()
     step = 20000
     jobs = [(inst, src_path, (a, min(a + step - 1, hi))) for a in range(lo, hi + 1, step)]
@@ -61,7 +64,7 @@ def main():
         for part in pool.imap_unordered(work, jobs):
             rows += part
     if "--compare-qub-rules" in sys.argv:
-        ref = sqlite3.connect(f"file:{arg('--compare-qub-rules')}?mode=ro", uri=True)
+        ref = open_sqlite_handle(arg('--compare-qub-rules'), read_only=True)
         diff = same = 0
         for m, band, tags, reason, _cz, _ol in rows:
             r = ref.execute("SELECT band, tags, reason FROM rules WHERE mms_id=?", (m,)).fetchone()
@@ -78,7 +81,7 @@ def main():
     if os.path.exists(out_path):
         os.remove(out_path)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    out = sqlite3.connect(out_path)
+    out = open_sqlite_handle(out_path)
     out.execute("CREATE TABLE labels(mms_id TEXT PRIMARY KEY, label TEXT NOT NULL, tags TEXT, reason TEXT, method TEXT, rule_band TEXT)")
     cnt, meth, tagc = collections.Counter(), collections.Counter(), collections.Counter()
     dropped = collections.Counter()

@@ -11,7 +11,9 @@ Files:
   0003-fts.sql           the FTS5 index (external content) and its rebuild
   load.ps1               the wrangler commands in order (not run)
 """
-import os, sqlite3
+import os
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 MAX_STATEMENT = 90_000  # bytes; D1 refuses a statement over 100 KB
 
@@ -30,7 +32,7 @@ def write(db_path, out, *, schema, fts, tables, stats_table, count_table, databa
     tables: [(table, [columns, rowid first])] in load order; stats_table: (key, n) rows, written one INSERT OR REPLACE a
     line; count_table: the table load.ps1 counts at the end."""
     os.makedirs(out, exist_ok=True)
-    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    db = open_sqlite_handle(db_path, read_only=True)
     files = []
 
     def put(name, text):

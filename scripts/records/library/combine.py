@@ -23,7 +23,9 @@ Tables:
   lib_clusters(work_key, n_records, n_sources, sources, title)
   lib_stats(key, n)
 """
-import collections, json, os, re, sqlite3, sys, time, unicodedata
+import collections, json, os, re, sys, time, unicodedata
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import institutions  # noqa: E402
 
@@ -72,11 +74,11 @@ def isbn13(s):
 
 
 def load(source, db_path, full_path):
-    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    db = open_sqlite_handle(db_path, read_only=True)
     table = source if db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (source,)).fetchone() else "qub"
     full = {}
     if full_path:
-        f = sqlite3.connect(f"file:{full_path}?mode=ro", uri=True)
+        f = open_sqlite_handle(full_path, read_only=True)
         cols = {r[1] for r in f.execute("PRAGMA table_info(rec)")}
         if "oclc_n" in cols:
             for m, lccn, oc, isb, iss, ext in f.execute("SELECT mms_id, lccn, oclc_n, isbn13, issn_n, extent300 FROM rec"):
@@ -183,7 +185,7 @@ def main():
     if os.path.exists(out_path):
         os.remove(out_path)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    o = sqlite3.connect(out_path)
+    o = open_sqlite_handle(out_path)
     o.executescript("""
     CREATE TABLE lib(source TEXT, mms_id TEXT, holding_url TEXT, work_key TEXT, cluster_size INT, sources_in_cluster TEXT,
       title TEXT, author TEXT, year INT, format TEXT, tags TEXT, link_key TEXT, PRIMARY KEY(source, mms_id));

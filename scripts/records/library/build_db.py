@@ -13,7 +13,9 @@ Tables (as QUB's):
   <t>_fts    FTS5 with external content (<t>) over title, author, subjects, notes and facets
   <t>_stats  the whole catalogue's figures: all, in, out, tag:A..tag:H (in scope)
 """
-import argparse, json, os, sqlite3, sys, time
+import argparse, json, os, sys, time
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 FORMATS = {"a": "Text", "t": "Manuscript", "e": "Map", "f": "Manuscript map", "c": "Music score", "d": "Manuscript music",
            "g": "Film or video", "i": "Sound recording", "j": "Music recording", "k": "Image", "m": "Computer file",
@@ -94,12 +96,12 @@ def build(records, labels_path, out_path, keep_all=False, table="qub"):
     """Write the database; returns (records written, records within scope)."""
     if os.path.exists(out_path):
         os.remove(out_path)
-    out = sqlite3.connect(out_path)
+    out = open_sqlite_handle(out_path)
     out.execute("PRAGMA journal_mode=OFF")
     out.execute("PRAGMA synchronous=OFF")
     out.executescript(schema(table))
-    src = sqlite3.connect(f"file:{records}?mode=ro", uri=True)
-    lab = sqlite3.connect(f"file:{labels_path}?mode=ro", uri=True)
+    src = open_sqlite_handle(records, read_only=True)
+    lab = open_sqlite_handle(labels_path, read_only=True)
     labels = {m: (l, t or "", r or "", meth or "") for m, l, t, r, meth in lab.execute("SELECT mms_id, label, tags, reason, method FROM labels")}
     t0 = time.time()
     n = 0

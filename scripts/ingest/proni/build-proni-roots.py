@@ -5,7 +5,9 @@ The roots list is fixed until a re-import, so serving it as a static CDN asset
 is faster and cheaper than a D1 query on every landing visit. Same shape as
 `GET /_api/proni/node`, so the client can use either.
 """
-import sqlite3, json, argparse
+import json, argparse
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 def main():
     ap = argparse.ArgumentParser()
@@ -13,7 +15,7 @@ def main():
     ap.add_argument('--out', required=True)
     args = ap.parse_args()
 
-    db = sqlite3.connect(args.sqlite)
+    db = open_sqlite_handle(args.sqlite)
     rows = db.execute(
         "SELECT ref, slug, title, level, dates, has_children "
         "FROM proni WHERE parent = '' ORDER BY ref"
