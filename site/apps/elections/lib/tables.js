@@ -60,7 +60,7 @@ const cache = new Map();
 
 /**
  * One table, or null when the extracts (or this table) are not there.
- * @param {'byelections' | 'control' | 'transfers'} name
+ * @param {'byelections' | 'control' | 'transfers' | 'story' | 'records'} name
  * @returns {Promise<unknown>}
  */
 function table(name) {
@@ -109,3 +109,23 @@ export function downloadText(name, text) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+/**
+ * The body stories (scripts/build/elections-app/story-model.mjs bodyStories): each body's general
+ * elections with seats by party (party ids, named in `parties`), size, valid poll and turnout.
+ * @typedef {{ key: string, title: string, date: string, seats: number, validPoll: number | null, turnout: number | null, turnoutContests: number, polledContests: number, parties: Array<[string, number]> }} StoryRow
+ * @typedef {{ schemaVersion: number, parties: Record<string, { name: string, colour: string | null }>, bodies: Record<string, { body: string, elections: StoryRow[] }> }} StoryTable
+ */
+/** @returns {Promise<StoryTable | null>} */
+export const storyTable = () => /** @type {Promise<StoryTable | null>} */ (table('story'));
+
+/**
+ * The records pages' lists (story-model.mjs recordsTables): each row a contest with its figure and
+ * first source; the careers list a person each.
+ * @typedef {{ value: number, election: string, electionTitle: string, body: string, date: string, contest: string, contestSlug: string, source: { title: string, url: string | null } | null, note?: string }} RecordRow
+ * @typedef {{ personId: string, personSlug: string | null, name: string, first: string, last: string, years: number, wins: number, bodies: string[] }} CareerRow
+ * @typedef {{ schemaVersion: number, closestLastSeats: RecordRow[], narrowestMajorities: RecordRow[], largestQuotas: RecordRow[], smallestQuotas: RecordRow[],
+ *   mostCounts: RecordRow[], mostCandidates: RecordRow[], highestTurnout: RecordRow[], lowestTurnout: RecordRow[], longestCareers: CareerRow[] }} RecordsTable
+ */
+/** @returns {Promise<RecordsTable | null>} */
+export const recordsTable = () => /** @type {Promise<RecordsTable | null>} */ (table('records'));

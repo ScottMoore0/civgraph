@@ -25,6 +25,10 @@ import { citationLinkOrder } from '../../../pkg/core/src/link-health.mjs';
 import { statusKind } from '../../../pkg/core/src/election-domain.mjs';
 import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
 import { referendumContestHtml } from './referendum.js';
+import { contestChangeFrame, mountContestChange } from './seat-change.js';
+import { votesWentHtml } from './transfers.js';
+import { LINKS_TEXT, literatureFor, volumeFor } from '../lib/links-out.js';
+import { literature, resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
 export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', members: 'Members elected' });
@@ -77,7 +81,6 @@ export async function render(root, route, ctx) {
 
   const facts = [
     ['Seats', fmtInt(c['seatsTotal'])],
-    ['System', esc(systemName(detail.votingSystem))],
     num(c['electorate']) !== null ? ['Electorate', fmtInt(c['electorate'])] : null,
     sheet.kind !== 'unopposed' && num(c['totalPoll']) !== null ? ['Total poll', fmtInt(c['totalPoll'])] : null,
     sheet.kind !== 'unopposed' && num(c['spoiled']) !== null ? ['Spoiled ballots', fmtInt(c['spoiled'])] : null,
@@ -137,9 +140,15 @@ export async function render(root, route, ctx) {
     // el-stv: in quotas, as the bars are, never as a percentage.
     rows: quota.map((r) => [r.name, r.total, r.ratio]),
   }) : '';
+  // Benchmark improvement 9: the official result volume and the candidates' literature, linked (lib/links-out.js).
+  const volume = volumeFor(resultVolumes, detail.key);
+  const leaflets = literatureFor(literature, detail.key, String(c['name'] || c['constituency'] || ''), sheet.rows);
+  const linksOut = (volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}</span></p>` : '')
+    + (leaflets.length ? `<h3>${esc(LINKS_TEXT.literatureHeading)}</h3><p class="el-muted">${esc(LINKS_TEXT.literatureLead)}</p><ul class="el-literature">${leaflets.map((l) => `<li>${esc(l.row.name)}: <a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a> <span class="el-muted">${esc(l.archive)}</span></li>`).join('')}</ul>` : '');
   const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
       ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}
+      ${linksOut}
       <p class="el-muted"><a href="/browse/elections/${esc(electionSlug(detail.key))}-${esc(cslug)}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''}</p>
     </section>`;
   // A referendum's area has options, not candidates or seats (views/referendum.js).
@@ -154,15 +163,17 @@ export async function render(root, route, ctx) {
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>
     <header class="el-head">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
-      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))}</p>
+      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))} · <span data-system>${esc(systemName(detail.votingSystem))}</span></p>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
-    <dl class="cg-facts">${/** @type {string[][]} */ (facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}${checkedFact(citations)}</dl>
+    <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>
     ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}
     <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
+    ${stvp ? votesWentHtml(stvp.events, sheet) : ''}
+    ${contestChangeFrame()}
     ${areaContextSection()}
     ${embedOfferSection({ election: electionSlug(detail.key), contest: cslug, title })}
     ${sources}`;
@@ -170,6 +181,8 @@ export async function render(root, route, ctx) {
   const feature = /** @type {{ layerId?: string | null, featureName?: string | null } | null} */ (result.feature);
   mountAreaContext(root, { layerId: feature?.layerId || detail.layerId, area: feature?.featureName || String(c['name'] || c['constituency'] || ''), date: detail.date }, ctx, { linkFor: contestLinker(detail.key, detail.resultEntries || []) });
   mountEmbedOffer(root, ctx);
+  // Benchmark improvement 1: each party's share against the previous general election (views/seat-change.js).
+  void mountContestChange(root, { detail, name: String(c['name'] || c['constituency'] || ''), rows: sheet.rows, stv }, ctx);
   // Arrows to the contests before and after this one under the same name (el-places).
   void mountContestNav(root, { electionKey: detail.key, contestSlug: cslug, seq: Number(c['seq']), name: String(c['name'] || c['constituency']), bodySlug: detail.bodySlug, stale: ctx.stale });
   if (stvp) wireStepper(root, sheet, stvp.events, route.query, ctx);

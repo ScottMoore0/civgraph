@@ -14,7 +14,7 @@ import {
 import { countSankey } from '../lib/sankey.js';
 import { chartData } from '../lib/chart-data.js';
 import { esc, fmtInt, fmtPct } from '../lib/format.js';
-import { partyColour } from '../lib/party.js';
+import { partyChip, partyColour } from '../lib/party.js';
 
 /**
  * @typedef {ReturnType<typeof import('../lib/count.js').countSheet>} Sheet
@@ -114,7 +114,7 @@ export function afterSheetHtml(sheet, events) {
     const nt = sheet.nonTransferable.get(ev.stage);
     return `<section class="el-stack-count"><h3>${esc(countLabel(ev, sheet))}</h3><table class="cg-table cg-table--compact"><caption class="el-sr">${esc(STV_VIEW_TEXT.stackedCaption)}</caption>
       <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.candidate)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.change)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.votes)}</th></tr></thead>
-      <tbody>${rows.map((s) => `<tr${s.state === 'elected' ? ' class="cg-elected"' : ''}><th scope="row">${esc(s.row.name)}${s.here ? ` ${stateBadge(s.state, true)}` : ''}</th><td class="num">${esc(signed(s.change))}</td><td class="num">${fmtInt(s.total)}</td></tr>`).join('')}
+      <tbody>${rows.map((s) => `<tr${s.state === 'elected' ? ' class="cg-elected"' : ''}><th scope="row">${esc(s.row.name)}${s.here ? ` ${stateBadge(s.state, true)}` : ''}<span class="el-party-line">${partyChip(s.row.party, s.row.colour)}</span></th><td class="num">${esc(signed(s.change))}</td><td class="num">${fmtInt(s.total)}</td></tr>`).join('')}
       ${ev.nonTransferable > 0 || (nt && nt.total) ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td class="num">${esc(signed(ev.index ? ev.nonTransferable : null))}${ev.ntRecorded || !ev.nonTransferable ? '' : esc(STV_VIEW_TEXT.workedOut)}</td><td class="num">${nt && nt.total !== null ? fmtInt(nt.total) : ''}</td></tr>` : ''}
       </tbody></table></section>`;
   }).join('');

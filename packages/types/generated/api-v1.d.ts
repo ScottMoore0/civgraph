@@ -130,6 +130,7 @@ export interface ElectionsDetailAnswer {
     contestStatus?: string;
     previousKey?: string;
     layerId?: string;
+    sourceMapId?: string;
     interactiveUrl?: string;
     partySummary?: Array<{
       party: string;

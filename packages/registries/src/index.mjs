@@ -23,6 +23,7 @@
  * | source-kinds | data/registries/source-kinds.json           | packages/registries/src/source-kinds.mjs |
  * | providers | data/registries/providers.json                 | packages/registries/src/providers.mjs  |
  * | legislature-terms | data/registries/legislature-terms.json | packages/registries/src/legislature-terms.mjs |
+ * | election-context | data/registries/election-context.json   | packages/registries/src/election-context.mjs |
  *
  * Node only (reads files). The views modules are pure and take the loaded value, so a Worker or
  * the browser can use them over a generated copy. `node packages/registries/src/check.mjs` validates them all.
@@ -44,6 +45,7 @@ import { checkProviders } from './providers.mjs';
 import { checkCatalogueKinds } from './catalogue-kinds.mjs';
 import { checkSourceKinds } from './source-kinds.mjs';
 import { checkLegislatureTerms } from './legislature-terms.mjs';
+import { checkElectionContext } from './election-context.mjs';
 
 /** The repository root (this file is packages/registries/src/index.mjs). */
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
@@ -61,6 +63,7 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
 /** @typedef {import('@civgraph/types').LegislatureTermsRegistry} LegislatureTermsRegistry */
 /** @typedef {import('@civgraph/types').SourceKindsRegistry} SourceKindsRegistry */
 /** @typedef {import('@civgraph/types').ProvidersRegistry} ProvidersRegistry */
+/** @typedef {import('@civgraph/types').ElectionContextRegistry} ElectionContextRegistry */
 /** @typedef {import('./validate.mjs').Schema} Schema */
 
 /**
@@ -78,7 +81,8 @@ export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url
  *   'catalogue-kinds': CatalogueKindsRegistry,
  *   'source-kinds': SourceKindsRegistry,
  *   providers: ProvidersRegistry,
- *   'legislature-terms': LegislatureTermsRegistry
+ *   'legislature-terms': LegislatureTermsRegistry,
+ *   'election-context': ElectionContextRegistry
  * }} Registries
  */
 /** @typedef {keyof Registries} RegistryName */
@@ -162,6 +166,12 @@ export const REGISTRIES = {
     schemas: ['data/schemas/citation.schema.json'],
     load: (root) => readJson(root, 'data/registries/legislature-terms.json'),
     check: (data) => checkLegislatureTerms(/** @type {LegislatureTermsRegistry} */ (data))
+  },
+  'election-context': {
+    schema: 'packages/registries/schemas/election-context.schema.json',
+    schemas: ['data/schemas/citation.schema.json'],
+    load: (root) => readJson(root, 'data/registries/election-context.json'),
+    check: (data) => checkElectionContext(/** @type {ElectionContextRegistry} */ (data))
   }
 };
 

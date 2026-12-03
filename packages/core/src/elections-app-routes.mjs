@@ -16,11 +16,12 @@
  *   /elections/byelections/ control/          the by-election tracker, council control
  *   /elections/data/[?key=]                  the open data: downloads (CC BY 4.0) and the API (owner O-A)
  *   /elections/lookup/[?q=|?place=]          a place's constituencies and winners over time (owner O-B)
+ *   /elections/records/                      closest results and records (benchmark improvement 10)
  *   /elections/area/<contest-slug>/[?body=]  every contest held under one name
  *   /elections/person/<person-slug>/         a person's candidacies across bodies
  */
 export const BASES = ['/elections', '/apps/elections'];
-export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'data', 'lookup'];
+export const TOOLS = ['pivot', 'map', 'compare', 'swing', 'notional', 'methods', 'byelections', 'control', 'data', 'lookup', 'records'];
 
 /**
  * A parsed app URL: the view and its path parts, and the query (each tool's state).
@@ -66,6 +67,7 @@ export const TOOL_TITLES = Object.freeze({
   control: 'Council control',
   data: 'Data and API',
   lookup: 'Look up a place',
+  records: 'Closest results and records',
 });
 
 /** The document title of a view's title: "<title> - Civgraph Elections", or the app's name. @param {string | null | undefined} title */

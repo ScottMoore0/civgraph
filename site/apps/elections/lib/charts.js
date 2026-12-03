@@ -98,6 +98,106 @@ export function hbars(rows, opts = {}) {
 }
 
 /**
+ * Diverging bars of change (seats gained right of the axis, lost left), one row a party:
+ * [{ label, value, colour }]. The value is written beside each bar, signed.
+ * @param {Array<{ label: string, value: number, colour?: string | undefined }>} rows
+ * @param {{ title?: string, format?: (v: number) => string }} [opts]
+ */
+export function changeBars(rows, opts = {}) {
+  if (!rows.length) return '';
+  const fmt = opts.format || ((v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${fmtInt(Math.abs(v))}`);
+  const W = 560;
+  const L = 170;
+  const B = 22;
+  const span = W - L - 40;
+  const axis = L + span / 2;
+  const max = Math.max(1, ...rows.map((r) => Math.abs(r.value)));
+  const H = rows.length * B + 8;
+  const bars = rows.map((r, i) => {
+    const y = i * B + 4;
+    const w = ((span / 2 - 30) * Math.abs(r.value)) / max;
+    const x = r.value >= 0 ? axis : axis - w;
+    const label = r.label.length > 26 ? `${r.label.slice(0, 25)}…` : r.label;
+    const tx = r.value >= 0 ? axis + w + 4 : axis - w - 4;
+    return `<g><text x="${L - 6}" y="${y + 13}" text-anchor="end" font-size="12" fill="currentColor">${esc(label)}<title>${esc(r.label)}</title></text>`
+      + `<rect x="${x.toFixed(1)}" y="${y + 2}" width="${w.toFixed(1)}" height="${B - 8}" rx="2" fill="${esc(partyColour(r.colour))}"><title>${esc(r.label)}: ${esc(fmt(r.value))}</title></rect>`
+      + `<text x="${tx.toFixed(1)}" y="${y + 13}" text-anchor="${r.value >= 0 ? 'start' : 'end'}" font-size="12" fill="currentColor">${esc(fmt(r.value))}</text></g>`;
+  }).join('');
+  const title = opts.title || 'Change';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-hbars el-changebars"><title>${esc(title)}</title>`
+    + `<line x1="${axis}" x2="${axis}" y1="0" y2="${H}" stroke="currentColor" stroke-opacity="0.5"/>${bars}</svg>`;
+}
+
+/**
+ * Stacked columns, one a period (an election), each split by series (parties), with the period's
+ * label under it: [{ label, parts: [{ key, value, colour }] }]. Heights are on one scale (the
+ * largest total), so a column shows the body's size as well as its make-up.
+ * @param {Array<{ label: string, parts: Array<{ key: string, value: number, colour?: string | undefined }> }>} columns
+ * @param {{ title?: string }} [opts]
+ */
+export function stackedColumns(columns, opts = {}) {
+  if (!columns.length) return '';
+  const H = 220;
+  const top = 8;
+  const bottom = 34;
+  const colW = Math.max(10, Math.min(28, Math.floor(640 / columns.length) - 4));
+  const gap = 4;
+  const W = Math.max(200, columns.length * (colW + gap) + 40);
+  const max = Math.max(1, ...columns.map((c) => c.parts.reduce((s, p) => s + Math.max(0, p.value), 0)));
+  const scale = (H - top - bottom) / max;
+  const every = Math.max(1, Math.ceil(columns.length / 16));
+  const cols = columns.map((c, i) => {
+    const x = 30 + i * (colW + gap);
+    let y = H - bottom;
+    const rects = c.parts.filter((p) => p.value > 0).map((p) => {
+      const h = p.value * scale;
+      y -= h;
+      return `<rect x="${x}" y="${y.toFixed(1)}" width="${colW}" height="${h.toFixed(1)}" fill="${esc(partyColour(p.colour))}"><title>${esc(c.label)}: ${esc(p.key)} ${fmtInt(p.value)}</title></rect>`;
+    }).join('');
+    const label = i % every === 0 ? `<text x="${x + colW / 2}" y="${H - bottom + 14}" text-anchor="middle" font-size="10" fill="currentColor">${esc(c.label)}</text>` : '';
+    return `<g>${rects}${label}</g>`;
+  }).join('');
+  const title = opts.title || 'Stacked columns';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-columns"><title>${esc(title)}</title>`
+    + `<text x="4" y="${top + 8}" font-size="10" fill="currentColor">${fmtInt(max)}</text><line x1="28" x2="${W}" y1="${H - bottom}" y2="${H - bottom}" stroke="currentColor" stroke-opacity="0.4"/>${cols}</svg>`;
+}
+
+/**
+ * A line of values over time (turnout): [{ label, value }], value null for a gap, on 0..max.
+ * @param {Array<{ label: string, value: number | null }>} points
+ * @param {{ title?: string, max?: number, format?: (v: number) => string }} [opts]
+ */
+export function lineChart(points, opts = {}) {
+  const shown = points.filter((p) => p.value !== null);
+  if (shown.length < 2) return '';
+  const fmt = opts.format || ((v) => fmtInt(v));
+  const W = 640;
+  const H = 200;
+  const L = 40;
+  const top = 10;
+  const bottom = 30;
+  const max = opts.max ?? Math.max(...shown.map((p) => /** @type {number} */ (p.value)));
+  const step = (W - L - 10) / Math.max(1, points.length - 1);
+  const yOf = (/** @type {number} */ v) => top + (H - top - bottom) * (1 - v / max);
+  let d = '';
+  let pen = false;
+  const dots = points.map((p, i) => {
+    if (p.value === null) { pen = false; return ''; }
+    const x = L + i * step;
+    const y = yOf(p.value);
+    d += `${pen ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `;
+    pen = true;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="currentColor"><title>${esc(p.label)}: ${esc(fmt(p.value))}</title></circle>`;
+  }).join('');
+  const every = Math.max(1, Math.ceil(points.length / 12));
+  const labels = points.map((p, i) => (i % every === 0 ? `<text x="${(L + i * step).toFixed(1)}" y="${H - bottom + 14}" text-anchor="middle" font-size="10" fill="currentColor">${esc(p.label)}</text>` : '')).join('');
+  const title = opts.title || 'Line chart';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-line"><title>${esc(title)}</title>`
+    + `<text x="4" y="${top + 8}" font-size="10" fill="currentColor">${esc(fmt(max))}</text><text x="4" y="${H - bottom}" font-size="10" fill="currentColor">${esc(fmt(0))}</text>`
+    + `<line x1="${L}" x2="${W}" y1="${H - bottom}" y2="${H - bottom}" stroke="currentColor" stroke-opacity="0.4"/><path d="${d.trim()}" fill="none" stroke="currentColor" stroke-width="2"/>${dots}${labels}</svg>`;
+}
+
+/**
  * The flow of one count stage: the candidate(s) distributed on the left, the candidates who
  * gained and non-transferable on the right, band widths proportional to votes. When several
  * candidates are distributed at once their votes are drawn as one pool (the records do not say
