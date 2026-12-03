@@ -55,9 +55,11 @@ skipped there. In the main checkout every step runs, as before.
 - `test:browser:visual` (the browser spec `visual-regression.spec.cjs`, also in `test:browser`) compares
   every `/design-system/` specimen, the token table and the first screen of home, about, apps,
   PRONI Search and 404 with committed baselines (in the `-snapshots/` folder beside the spec,
-  per platform; made on win32), at 375 px and 1280 px, in light and dark, with animations off and
-  the web fonts loaded. Any colour change over 0.05% of a shot fails it. A platform with no baseline
-  skips. After an intended visual change, review the diffs and re-run with `--update-snapshots`.
+  per platform: win32 made locally, linux made by CI's `visual` job), at 375 px and 1280 px, in light
+  and dark, with animations off and the web fonts loaded. Any colour change over 0.05% of a shot fails
+  it. A platform with no baseline skips. After an intended visual change, review the diffs and re-run
+  with `--update-snapshots` (win32), and remake the linux set by running CI by hand with
+  `visual_baselines` (see job `visual` below).
 - `check:clean` (`scripts/check/clean.mjs`) exports exactly what a commit would contain into
   a temporary directory, gives it a `node_modules` of links to this one's (the `@civgraph` links pointing
   at the export's own `packages/`), runs the CI builds and the tier 1 checks
@@ -88,6 +90,15 @@ whose inputs fell outside a filter never ran (the `docs/**` gap, closed 2026-09-
   `npm run build`, then `scripts/build/site.mjs`, which writes `dist/` from its allow-list
   and fails above 18,500 files or on a file over 25 MiB), and the 20,000-file hard limit
   counted in `dist/`.
+- Job `visual`: the pixel gate (`npm run test:browser:visual`) in the container
+  `mcr.microsoft.com/playwright:v<version>-noble`, the version being the lockfile's
+  `@playwright/test` (`check:ci-workflow` holds them equal), so the Chromium and fonts that drew the
+  linux baselines are the ones that compare; no records build (the gate's pages and specimens do not
+  follow the data). While no `*-linux.png` baseline is committed, or when the workflow is run by hand
+  with `visual_baselines`, it makes them instead (`--update-snapshots=all`) and uploads them as the
+  artifact `visual-baselines-linux`: review them, then commit them into
+  `tests/browser/visual-regression.spec.cjs-snapshots/`. A failed comparison uploads `test-results/`
+  (`visual-diffs`). When a Playwright upgrade changes Chromium, remake the set the same way.
 - No secrets, no remote D1 or R2, no request to the deployed site, no schedule.
   `npm run check:ci-workflow` (`scripts/check/rules/ci-workflow.mjs`, in tier 1) fails if any
   of that changes.

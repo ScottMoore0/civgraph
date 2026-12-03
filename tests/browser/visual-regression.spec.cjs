@@ -23,9 +23,13 @@
  * request leaves the test server (external hosts answer 404: nothing on these screens needs one).
  *
  * Baselines are per platform, because font rasterising differs between operating systems:
- * visual-regression.spec.cjs-snapshots/<name>-<platform>.png beside this spec. They were made on
- * win32, where the site is built and landed. A platform with no baseline for a snapshot SKIPS it
- * (with a note) rather than failing, so a Linux CI run is never red for want of one; make that
+ * visual-regression.spec.cjs-snapshots/<name>-<platform>.png beside this spec. The win32 set is
+ * made where the site is built and landed. The linux set is made by CI's `visual` job
+ * (.github/workflows/ci.yml), in the Playwright container pinned to the lockfile's version, and
+ * only there: a Linux machine with other fonts or another Chromium draws other pixels. While none
+ * is committed, that job makes them and uploads them as the artifact visual-baselines-linux, to
+ * review and commit; run it by hand with visual_baselines to remake them after an intended change.
+ * A platform with no baseline for a snapshot SKIPS it (with a note) rather than failing; make that
  * platform's set with --update-snapshots and commit it to start holding it there.
  *
  *   npm run test:browser:visual

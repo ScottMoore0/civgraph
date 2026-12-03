@@ -7,11 +7,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { codeLines, jobSteps, validateChecksDoc, validateCi, validateWorkflow } from '../../scripts/check/rules/ci-workflow.mjs';
+import { codeLines, jobSteps, validateChecksDoc, validateCi, validateVisualJob, validateWorkflow } from '../../scripts/check/rules/ci-workflow.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CI = readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
 const SCRIPTS = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
+const PLAYWRIGHT = JSON.parse(readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8')).packages['node_modules/@playwright/test'].version;
 
 const errorsFor = (text) => [...validateWorkflow('ci.yml', text), ...validateCi(text, SCRIPTS)];
 
@@ -70,4 +71,17 @@ test('CHECKS.md names every check script, and a new unnamed one fails', () => {
   const errors = validateChecksDoc(doc, { ...SCRIPTS, 'check:maps-db': 'node --test tests/records/maps.test.mjs', 'build:maps': 'node x.mjs' });
   assert.equal(errors.length, 1);
   assert.match(errors[0], /check:maps-db/);
+});
+
+test('the visual job runs the pixel gate in the Playwright container of the locked version', () => {
+  assert.deepEqual(validateVisualJob(CI, PLAYWRIGHT), []);
+  const steps = jobSteps(codeLines(CI), 'visual');
+  assert.ok(steps.some((step) => /npm run test:browser:visual -- --update-snapshots=all/.test(step)), 'makes the baselines when none are committed');
+  assert.ok(steps.some((step) => /upload-artifact[\s\S]*visual-baselines-linux/.test(step)), 'uploads the baselines it made');
+  const tag = `mcr.microsoft.com/playwright:v${PLAYWRIGHT}-`;
+  assert.ok(CI.includes(tag), tag);
+  assert.ok(validateVisualJob(CI.replace(tag, 'mcr.microsoft.com/playwright:v1.0.0-'), PLAYWRIGHT).some((e) => /container is Playwright 1\.0\.0/.test(e)));
+  assert.ok(validateVisualJob(CI.replace(/^      image: .*\n/m, ''), PLAYWRIGHT).some((e) => /does not run in the mcr\.microsoft\.com\/playwright container/.test(e)));
+  assert.ok(validateVisualJob(CI.replace('        run: npm run test:browser:visual\n', '        run: echo skipped\n'), PLAYWRIGHT).some((e) => /does not compare/.test(e)));
+  assert.ok(validateVisualJob(CI.replace(/\n  visual:\n[\s\S]*$/, '\n'), PLAYWRIGHT).some((e) => /no `visual` job/.test(e)));
 });
