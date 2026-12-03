@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1962\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data.",
+ "description": "Birth and death dates from published reference works, by Civgraph person id. The Browse pages use them only where History of Parliament and Wikidata give no date, citing the work and page. Facts only: no text from the works is held here. Where an entry's preferOver names a field, the reference work's date is shown in place of Wikidata's, because a second source agrees with it; the note says why. Entries from Elliott & Flackes (1999) carry checkedAgainst: the second sources, per field, that give the same date (a date is added only when one does, at the precision the sources support). Where the book is wrong and the second sources agree with each other, the field holds their date and bookGives records the book's. Where the book and Wikidata disagree on the month or day and the second sources settle only the year, the field holds that year, preferOver says why and bookGives keeps the book's month. An entry without preferOver whose person has a Wikidata date records a check only: Wikidata's date is shown. Where an entry's approx names a field (approx: {\"born\": true}), the sources give that date only roughly: the field holds the nearest year and the pages show it as \"c. 1962\" (circaText, packages/core/src/format.js) and give no exact birthDate in structured data.",
  "sources": {
   "boylan-1998": {
    "title": "Henry Boylan, A Dictionary of Irish Biography",
@@ -3528,6 +3528,35 @@
     "born": "Wikidata gives 1982-12-12; TheJournal.ie (34 in Feb 2016, 38 in Feb 2020) agrees with the book's 1981, not 1982 (w34-hiv-fixes, 30 Nov 2026)"
    }
   },
+  "100424": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1964-07-31",
+   "page": "353",
+   "bookGives": {
+    "born": "1964-08"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "TheJournal.ie, Election 2011 candidates, Dublin South Central: Aengus Ó Snodaigh (date of birth 31/07/1964)",
+      "url": "https://www.thejournal.ie/election-candidates-2011/dublin-south-central/aengus-o-snodaigh/"
+     },
+     {
+      "title": "The Irish Times, \"Aengus and Rossa Ó Snodaigh\" (30 October 2004; age 40)",
+      "url": "https://www.irishtimes.com/life-and-style/aengus-and-rossa-o-snodaigh-1.1164367"
+     },
+     {
+      "title": "The Irish Times, \"Profile: Aengus Ó Snodaigh (SF)\" (29 February 2016; age 51)",
+      "url": "https://www.irishtimes.com/news/politics/oireachtas/profile-aengus-%C3%B3-snodaigh-sf-1.2554171"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Aengus Ó Snodaigh (age 60)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1320/aengus-%C3%93-snodaigh/"
+     }
+    ]
+   }
+  },
   "100427": {
    "source": "boylan-1998",
    "born": "1879-12-07",
@@ -3809,6 +3838,38 @@
    "page": "351-352",
    "entry": "Cathal O'Shannon"
   },
+  "101820": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1972",
+   "page": "351",
+   "bookGives": {
+    "born": "1972-12"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "TheJournal.ie, General Election 2016 candidate page: Catherine Martin (age 43)",
+      "url": "https://www.thejournal.ie/election-2016/candidate/184/catherine-martin/"
+     },
+     {
+      "title": "Irish Examiner, \"Catherine Martin may have the rub of the Greens\" (20 May 2020; age 47)",
+      "url": "https://www.irishexaminer.com/news/arid-31000763.html"
+     },
+     {
+      "title": "Irish Examiner, \"Who's who in the new Cabinet?\" (17 December 2022; age 50)",
+      "url": "https://www.irishexaminer.com/news/politics/arid-41030816.html"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Catherine Martin (age 52)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1311/catherine-martin/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1972-09-30 (imported from English Wikipedia, where an account under her name entered it on 28 Mar 2022 in place of 7 Dec 1972; no published source gives the day); the dated ages put her birth between 21 May and 17 Dec 1972 (Irish Examiner 47 on 20 May 2020 and 50 on 17 Dec 2022; TheJournal.ie 43 in Feb 2016), and TheJournal.ie's 52 in Nov 2024 rules out the book's December 1972, so only the year is shown (w37-td-birthdates, 3 Dec 2026)"
+   }
+  },
   "101836": {
    "source": "boylan-1998",
    "born": "1889",
@@ -3839,6 +3900,38 @@
    "died": "1983-09-17",
    "page": "71-72",
    "entry": "George Colley"
+  },
+  "101906": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1975",
+   "page": "348",
+   "bookGives": {
+    "born": "1975-11"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Profile: James Browne (FF)\" (28 February 2016; age 40)",
+      "url": "https://www.irishtimes.com/news/politics/oireachtas/profile-james-browne-ff-1.2552589"
+     },
+     {
+      "title": "The Irish Times, \"Election 2020: James Browne (Fianna Fáil)\" (10 February 2020; age 44)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-james-browne-fianna-fail-1.4168526"
+     },
+     {
+      "title": "The Irish Times, \"Wexford: James Browne (FF)\" (1 December 2024; age 49)",
+      "url": "https://www.irishtimes.com/politics/2024/12/01/wexford-james-browne-ff/"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: James Browne (age 49)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1446/james-browne/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1975-10-15 (imported from English Wikipedia: an unsourced 2018 edit replacing an unsourced 9 November 1975, the book's November); The Irish Times (40 on 28 Feb 2016, 44 on 10 Feb 2020, 49 on 1 Dec 2024) puts his birth between 1 Mar and 1 Dec 1975, which fits both, so only the year is shown (w37-td-birthdates, 3 Dec 2026)"
+   }
   },
   "101925": {
    "source": "hiv-2020",
@@ -4001,6 +4094,33 @@
     "dA-0258"
    ]
   },
+  "102123": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1971",
+   "page": "351",
+   "approx": {
+    "born": true
+   },
+   "bookGives": {
+    "born": "1970-07"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Stephen Matthews (Green Party)\" (10 February 2020; age 49)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-stephen-matthews-green-party-1.4169223"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Steven Matthews (age 53)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1443/steven-matthews/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1971 (no reference); The Irish Times (49 on 10 Feb 2020) and TheJournal.ie (53 in Nov 2024) put his birth between November 1970 and 10 Feb 1971, which rules out the book's July 1970 but leaves late 1970 open, so the date is shown as c. 1971 (w37-td-birthdates, 3 Dec 2026)"
+   }
+  },
   "102138": {
    "source": "boylan-1998",
    "born": "1892",
@@ -4090,6 +4210,35 @@
     "dA-0023"
    ]
   },
+  "103129": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1980-01",
+   "page": "351",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "Limerick Post, \"Brian brings deep political roots to Greens\" (3 January 2019; age 38)",
+      "url": "https://www.limerickpost.ie/2019/01/03/brian-brings-deep-political-roots-to-greens/"
+     },
+     {
+      "title": "The Irish Times, \"Election 2020: Brian Leddin (Green Party)\" (10 February 2020; age 40)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-brian-leddin-green-party-1.4169180"
+     },
+     {
+      "title": "The Irish Times, \"Who will be Ireland's first directly elected mayor and what can they do for the €154,000 salary?\" (31 March 2024; age 44)",
+      "url": "https://www.irishtimes.com/politics/2024/03/30/limerick-leader-race-is-on-to-become-irelands-first-directly-elected-mayor/"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Brian Leddin (age 44)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1355/brian-leddin/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1979 (imported from German Wikipedia); the Limerick Post (38 on 3 Jan 2019) and The Irish Times (40 on 10 Feb 2020) put his birth between 4 Jan and 10 Feb 1980, as the book's January 1980 does (The Irish Times 44 on 31 Mar 2024 and TheJournal.ie 44 in Nov 2024 agree; The Irish Times' constituency profile of 19 Jan 2020 repeats the 2019 age, 38) (w37-td-birthdates, 3 Dec 2026)"
+   }
+  },
   "103139": {
    "source": "hiv-2020",
    "entry": "Appendix B, members of the 33rd Dáil",
@@ -4144,6 +4293,41 @@
     "dD-0241"
    ]
   },
+  "103245": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1986",
+   "page": "350",
+   "approx": {
+    "born": true
+   },
+   "bookGives": {
+    "born": "1985-03"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Emer Higgins (Fine Gael)\" (10 February 2020; age 34)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-emer-higgins-fine-gael-1.4168667"
+     },
+     {
+      "title": "Irish Examiner, \"From PayPal to Leinster House, Fine Gael's Emer Higgins could be one to watch\" (1 June 2020; age 34)",
+      "url": "https://www.irishexaminer.com/opinion/commentanalysis/arid-31002813.html"
+     },
+     {
+      "title": "The Irish Times, \"Who are the new junior ministers in Simon Harris's Cabinet?\" (10 April 2024; age 38)",
+      "url": "https://www.irishtimes.com/politics/oireachtas/2024/04/10/who-are-the-new-junior-ministers-in-simon-harris-cabinet/"
+     },
+     {
+      "title": "The Irish Times, \"Dublin Mid-West: Emer Higgins (FG)\" (1 December 2024; age 38)",
+      "url": "https://www.irishtimes.com/politics/2024/12/01/dublin-mid-west-emer-higgins-fg/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1986 (imported from German Wikipedia); the dated ages put her birth between 2 Dec 1985 and 10 Feb 1986 (The Irish Times 34 on 10 Feb 2020, 38 on 10 Apr 2024 and 1 Dec 2024; Irish Examiner 34 on 1 Jun 2020), which rules out the book's March 1985 but leaves December 1985 open, so the date is shown as c. 1986 (The Irish Times' list of 29 Jan 2025, 38, would narrow it to late Jan or early Feb 1986, but it repeats December 2024 ages and is not used) (w37-td-birthdates, 3 Dec 2026)"
+   }
+  },
   "103251": {
    "source": "boylan-1998",
    "born": "1892-10-30",
@@ -4194,6 +4378,30 @@
    },
    "preferOver": {
     "born": "Wikidata gives 1957-08-05 (imported from English Wikipedia), which every printed age refutes; the ages put his birth between late 1961 and 1963 (Irish Examiner 44 on 28 Dec 2005, The Irish Times 47 on 17 Dec 2009 and 53 on 29 Feb 2016, TheJournal.ie 53 in Feb 2016; The Irish Times 56 in Feb 2020 fits the book's August 1963), so the date is shown as c. 1962 (owner decision, 1 Dec 2026; w36-hiv-research)"
+   }
+  },
+  "103350": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1974",
+   "page": "354",
+   "bookGives": {
+    "born": "1974-07"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Election 2020: Jennifer Whitmore (Social Democrats)\" (10 February 2020; age 45)",
+      "url": "https://www.irishtimes.com/news/politics/election-2020-jennifer-whitmore-social-democrats-1.4169173"
+     },
+     {
+      "title": "The Irish Times, \"Wicklow: Jennifer Whitmore (SD)\" (2 December 2024; age 50)",
+      "url": "https://www.irishtimes.com/politics/2024/12/02/wicklow-jennifer-whitmore-sd/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1974-06 (from Nealon's Guide 2020, p. 160); the book gives July 1974; The Irish Times (45 on 10 Feb 2020, 50 on 2 Dec 2024) puts her birth between 11 Feb and 2 Dec 1974, which fits both, so only the year is shown (TheJournal.ie's ages, 42 in Feb 2020 and 49 in Nov 2024, do not fit each other and are not used) (w37-td-birthdates, 3 Dec 2026)"
    }
   },
   "103365": {
@@ -4277,6 +4485,57 @@
     "born": "Wikidata gives 1974; The Irish Times (age 44 on 10 Feb 2020) agrees with the book's 1975, not 1974 (w34-hiv-fixes, 30 Nov 2026)"
    }
   },
+  "103481": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1966",
+   "page": "348",
+   "approx": {
+    "born": true
+   },
+   "bookGives": {
+    "born": "1965-05"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Martin Browne (age 58)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1466/martin-browne/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1966 (no reference); the only dated age found, TheJournal.ie's 58 in Nov 2024, puts his birth between November 1965 and November 1966, which rules out the book's May 1965; with one source the date is shown as c. 1966 (w37-td-birthdates, 3 Dec 2026)"
+   }
+  },
+  "103493": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1964",
+   "page": "353",
+   "bookGives": {
+    "born": "1964-06"
+   },
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Matt Shanahan (Independent)\" (11 February 2020; age 55)",
+      "url": "https://www.irishtimes.com/news/politics/matt-shanahan-independent-1.4169213"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2020 candidate page: Matt Shanahan (age 55)",
+      "url": "https://www.thejournal.ie/election-2020/candidate/940/matt-shanahan/"
+     },
+     {
+      "title": "TheJournal.ie, General Election 2024 candidate page: Matt Shanahan (age 60)",
+      "url": "https://www.thejournal.ie/section/ge24/candidate/1463/matt-shanahan/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1964-05-19 (imported from English Wikipedia: an unsourced anonymous edit of 19 Mar 2020); the book gives June 1964; The Irish Times (55 on 11 Feb 2020) and TheJournal.ie (55 in Feb 2020, 60 in Nov 2024) put his birth between 12 Feb and November 1964, which fits both, so only the year is shown (w37-td-birthdates, 3 Dec 2026)"
+   }
+  },
   "103525": {
    "source": "elliott-flackes-1999",
    "entry": "Michael O'Kennedy",
@@ -4297,6 +4556,23 @@
    "facts": [
     "dD-0234"
    ]
+  },
+  "103560": {
+   "source": "hiv-2020",
+   "entry": "Appendix B, members of the 33rd Dáil",
+   "born": "1970",
+   "page": "349",
+   "checkedAgainst": {
+    "born": [
+     {
+      "title": "The Irish Times, \"Kerry: Pa Daly (SF)\" (1 December 2024; age 54)",
+      "url": "https://www.irishtimes.com/politics/2024/12/01/kerry-pa-daly-sf/"
+     }
+    ]
+   },
+   "preferOver": {
+    "born": "Wikidata gives 1969 (imported from German Wikipedia, no source); The Irish Times (54 on 1 Dec 2024) puts his birth between 2 Dec 1969 and 1 Dec 1970, as the book's 1970 does in all but December 1969 (no other dated age was found) (w37-td-birthdates, 3 Dec 2026)"
+   }
   },
   "103620": {
    "source": "boylan-1998",
