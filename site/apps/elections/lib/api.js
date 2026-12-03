@@ -194,3 +194,37 @@ export const openDataIndex = () => /** @type {Promise<OpenDataIndex>} */ (getJso
  * @returns {Promise<LookupAnswer>}
  */
 export const placeLookup = (ask) => /** @type {Promise<LookupAnswer>} */ (getJson({ view: 'lookup', q: ask.q, place: ask.place }));
+
+// ------------------------------------------------------------------ unreleased features
+// (owner, 29 Nov 2026: "Build it, but do not put it public"). Each route answers 404 unless its
+// server-side switch is on (packages/api/src/handlers/elections-preview/switch.js), and the view
+// then shows "Not found". Not cached: the live counts change on the night.
+
+/** GET a preview route's JSON, never cached. @param {string} url */
+async function previewJson(url) {
+  const res = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+  if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
+  return res.json();
+}
+/** The polls of one jurisdiction, with their sources and its base election. @returns {Promise<import('./polls.js').PollsAnswer>} */
+export const previewPolls = (/** @type {string} */ j) => /** @type {Promise<import('./polls.js').PollsAnswer>} */ (previewJson(`/_api/elections-preview/polls?j=${encodeURIComponent(j)}`));
+/** The elections in the live store (key, title, state, updated). @returns {Promise<{ ok: boolean, elections: Array<{ key: string, title: string, state: string, updated: string }> }>} */
+export const liveElections = () => /** @type {Promise<{ ok: boolean, elections: Array<{ key: string, title: string, state: string, updated: string }> }>} */ (previewJson('/_api/elections-preview/live'));
+/** One election's live document. @returns {Promise<{ ok: boolean, election: import('../../../pkg/core/src/live-count.mjs').LiveElection }>} */
+export const liveElection = (/** @type {string} */ key) => /** @type {Promise<{ ok: boolean, election: import('../../../pkg/core/src/live-count.mjs').LiveElection }>} */ (previewJson(`/_api/elections-preview/live?e=${encodeURIComponent(key)}`));
+/**
+ * The operator's entry: a batch of events for one election, at the version last read (the route
+ * refuses a stale one). Answers the route's JSON whatever its status (the form shows its error).
+ * @param {string} key @param {number} version @param {ReadonlyArray<import('../../../pkg/core/src/live-count.mjs').LiveEvent>} events
+ * @returns {Promise<{ ok: boolean, error?: string, version?: number, status: number }>}
+ */
+export async function postLiveEvents(key, version, events) {
+  const res = await fetch('/_api/contributions/live-count', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, cache: 'no-store',
+    body: JSON.stringify({ election: key, version, events }),
+  });
+  /** @type {{ ok?: boolean, error?: string, version?: number }} */
+  let body = {};
+  try { body = await res.json(); } catch { body = { ok: false, error: `${res.status}` }; }
+  return { ok: !!body.ok, ...(body.error ? { error: body.error } : {}), ...(typeof body.version === 'number' ? { version: body.version } : {}), status: res.status };
+}

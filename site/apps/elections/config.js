@@ -121,3 +121,19 @@ export const TOOL_BODIES = Object.freeze({ minVotedElections: 2, minContests: 2,
  * figure stands in its place (owner, 29 Nov 2026, O6). Gender is never inferred from a name.
  */
 export const GENDER_BREAKDOWN = Object.freeze({ minCoverage: 0.95 });
+
+/**
+ * Polls and projections (owner decision O-C, 29 Nov 2026: built, not public; the server's
+ * CIVGRAPH_ELECTIONS_POLLS switch holds the page and its data back). The average's and the
+ * simulation's settings, which the page prints with its method (packages/core/src/poll-average.mjs
+ * POLL_AVERAGE_DEFAULTS, seat-projection.mjs SIMULATION_DEFAULTS): `runs` simulations, drawn in
+ * batches of `batch` so the page stays responsive.
+ */
+export const POLLS = Object.freeze({ runs: 400, batch: 20, defaultJurisdiction: 'ie-dail', defaultSwing: 'proportional' });
+
+/**
+ * Election night (owner decision O-D, 29 Nov 2026: built, not public; CIVGRAPH_ELECTIONS_LIVE).
+ * `refreshSeconds` between reads of the live counts; the dry run replays an archived count, one
+ * declaration every `replayMs` (×1 speed).
+ */
+export const LIVE = Object.freeze({ refreshSeconds: 30, replayMs: 1500, replayDefault: 'northern-ireland-assembly__2022-05-05' });

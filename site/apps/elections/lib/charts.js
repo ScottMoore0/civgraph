@@ -255,3 +255,68 @@ export function quotaBars(rows, quota) {
     format: (v) => `${fmtInt(v)} (${inQuotas(v, quota)})`,
   });
 }
+
+/**
+ * Lines over time (the polls page's average) with dots (the polls): each series a colour, its
+ * line's points and its dots as [ISO date, value]. The y axis runs from 0 to the largest value,
+ * rounded up to 10; the x axis from the first date to the last.
+ * @param {Array<{ label: string, colour?: string | undefined, line: Array<[string, number]>, dots?: Array<[string, number]> }>} series
+ * @param {{ title?: string, dateLabel?: (iso: string) => string }} [opts]
+ */
+export function trendLines(series, opts = {}) {
+  const dates = series.flatMap((s) => [...s.line, ...(s.dots || [])].map(([d]) => d)).sort();
+  if (!dates.length) return '';
+  const t = (/** @type {string} */ d) => Date.parse(`${d}T00:00:00Z`);
+  const t0 = t(/** @type {string} */ (dates[0]));
+  const t1 = Math.max(t(/** @type {string} */ (dates.at(-1))), t0 + 86400000);
+  const top = Math.max(10, Math.ceil(Math.max(...series.flatMap((s) => [...s.line, ...(s.dots || [])].map(([, v]) => v))) / 10) * 10);
+  const W = 560;
+  const H = 240;
+  const L = 34;
+  const R = 8;
+  const T = 8;
+  const B = 22;
+  const x = (/** @type {string} */ d) => L + ((W - L - R) * (t(d) - t0)) / (t1 - t0);
+  const y = (/** @type {number} */ v) => T + (H - T - B) * (1 - v / top);
+  const grid = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10).map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="currentColor" stroke-opacity="0.15"/><text x="${L - 4}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="currentColor">${v}</text>`).join('');
+  const label = opts.dateLabel || ((/** @type {string} */ d) => d);
+  const axis = `<text x="${L}" y="${H - 6}" font-size="10" fill="currentColor">${esc(label(/** @type {string} */ (dates[0])))}</text><text x="${W - R}" y="${H - 6}" text-anchor="end" font-size="10" fill="currentColor">${esc(label(/** @type {string} */ (dates.at(-1))))}</text>`;
+  const marks = series.map((s) => {
+    const colour = esc(partyColour(s.colour));
+    const dots = (s.dots || []).map(([d, v]) => `<circle cx="${x(d).toFixed(1)}" cy="${y(v).toFixed(1)}" r="2.2" fill="${colour}" fill-opacity="0.45"><title>${esc(s.label)}: ${v}</title></circle>`).join('');
+    const path = s.line.length > 1 ? `<polyline fill="none" stroke="${colour}" stroke-width="2" points="${s.line.map(([d, v]) => `${x(d).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}"><title>${esc(s.label)}</title></polyline>` : '';
+    return `<g>${dots}${path}</g>`;
+  }).join('');
+  const title = opts.title || 'Trend';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-trend"><title>${esc(title)}</title>${grid}${axis}${marks}</svg>`;
+}
+
+/**
+ * Seat change by party (election night's seat-change bar): a bar each, right of the axis for a
+ * gain and left for a loss, labelled with the change.
+ * @param {Array<{ party: string, change: number, colour?: string | undefined }>} rows
+ * @param {{ title?: string }} [opts]
+ */
+export function seatChangeBar(rows, opts = {}) {
+  const shown = rows.filter((r) => r.change !== 0);
+  if (!shown.length) return '';
+  const max = Math.max(1, ...shown.map((r) => Math.abs(r.change)));
+  const W = 560;
+  const L = 170;
+  const B = 22;
+  const mid = L + (W - L) / 2;
+  const half = (W - L) / 2 - 30;
+  const H = shown.length * B + 8;
+  const bars = shown.map((r, i) => {
+    const y = i * B + 4;
+    const w = (half * Math.abs(r.change)) / max;
+    const x = r.change > 0 ? mid : mid - w;
+    const label = r.party.length > 26 ? `${r.party.slice(0, 25)}…` : r.party;
+    const text = `${r.change > 0 ? '+' : '−'}${Math.abs(r.change)}`;
+    return `<g><text x="${L - 6}" y="${y + 13}" text-anchor="end" font-size="12" fill="currentColor">${esc(label)}<title>${esc(r.party)}</title></text>`
+      + `<rect x="${x.toFixed(1)}" y="${y + 2}" width="${w.toFixed(1)}" height="${B - 8}" rx="2" fill="${esc(partyColour(r.colour))}"><title>${esc(r.party)}: ${esc(text)}</title></rect>`
+      + `<text x="${(r.change > 0 ? x + w + 4 : x - 4).toFixed(1)}" y="${y + 13}" text-anchor="${r.change > 0 ? 'start' : 'end'}" font-size="12" fill="currentColor">${esc(text)}</text></g>`;
+  }).join('');
+  const title = opts.title || 'Seat change';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}" class="el-hbars"><title>${esc(title)}</title><line x1="${mid}" x2="${mid}" y1="0" y2="${H}" stroke="currentColor" stroke-opacity="0.4"/>${bars}</svg>`;
+}

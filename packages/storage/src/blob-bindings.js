@@ -141,3 +141,17 @@ export function blobStore(env, name) {
   if (!bound) return null;
   return kind === 'r2' ? fromR2(/** @type {R2Bucket} */ (bound)) : fromKV(/** @type {KVNamespace} */ (bound));
 }
+
+/**
+ * blobStore(env, name), or the BlobStore itself when a test or the local run of the Functions
+ * (packages/loader/src/local-api.mjs: a folder through fsBlobStore) puts one under the binding's
+ * name instead of a Cloudflare binding.
+ * @param {object | null | undefined} env
+ * @param {keyof typeof BINDINGS} name
+ * @returns {import('./blob.js').BlobStore | null}
+ */
+export function boundBlobStore(env, name) {
+  const bound = /** @type {Record<string, unknown> | null} */ (binding(env, name));
+  if (bound && typeof bound['kind'] === 'string' && typeof bound['json'] === 'function') return assertBlobStore(/** @type {import('./blob.js').BlobStore} */ (/** @type {unknown} */ (bound)));
+  return blobStore(env, name);
+}

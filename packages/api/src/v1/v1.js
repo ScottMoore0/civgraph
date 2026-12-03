@@ -138,6 +138,7 @@ export const EXCLUDED = Object.freeze({
   '/_api/auth/status': 'the signed-in contributor\'s session; part of the contribution workflow, not data',
   '/_api/contributions/*': 'the authenticated contribution workflow (submit, review, intake); writes, not a public data API',
   '/_api/rum': 'browser performance telemetry (POST); not data',
+  '/_api/elections-preview/*': 'unreleased Elections features (polls, election night) behind switches that are off in production (owner, 29 Nov 2026); each joins v1 with its contract when the owner makes it public',
 });
 
 /** The /api/v1 index document: what v1 holds and where each route came from. */

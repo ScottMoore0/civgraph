@@ -16,6 +16,7 @@ import { reportError } from '../_error.js';
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
 import { lookupHtml, lookupQuery } from '@civgraph/core/place-lookup.mjs';
 import { lookupAnswer } from './lookup.js';
+import { previewFeatureOf, previewOn } from '../elections-preview/switch.js';
 
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
 /** @typedef {import('@civgraph/core/elections-app-routes.mjs').RouteNames} RouteNames */
@@ -79,10 +80,13 @@ export async function serveElectionsShell(context) {
   const asset = assets?.fetch ? await assets.fetch(new Request(shellUrl)) : await fetch(shellUrl);
   const html = await asset.text();
   const route = parseElectionsRoute(url.pathname, url.search);
+  // An unreleased feature's pages answer 404 unless its switch is on (the app then shows "Not found").
+  const feature = previewFeatureOf(route.view);
+  const hidden = !!feature && !previewOn(context.env, feature);
   /** @type {RouteNames} */
   let names = {};
   const bound = binding(context.env, 'ELECTIONS_DB');
-  if (bound && route.view !== 'home') {
+  if (bound && route.view !== 'home' && !feature) {
     try {
       names = await routeNames(fromD1(bound), route);
     } catch (error) {
@@ -92,6 +96,12 @@ export async function serveElectionsShell(context) {
   /** @type {Record<string, string>} */
   const headers = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300, s-maxage=3600' };
   if (ELECTIONS_APP_NOINDEX) headers['X-Robots-Tag'] = 'noindex, nofollow';
+  // Never indexed while unreleased, whatever the app as a whole becomes.
+  if (feature) headers['X-Robots-Tag'] = 'noindex, nofollow';
+  if (hidden) {
+    headers['Cache-Control'] = 'no-store';
+    return new Response(withTitle(html, documentTitle(null)), { status: 404, headers });
+  }
   let page = html;
   let title = routeTitle(route, names);
   if (route.view === 'lookup') {
