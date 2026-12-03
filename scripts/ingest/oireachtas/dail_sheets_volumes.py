@@ -9,8 +9,11 @@ layout A: landscape pages, one column for each transfer and one for each result 
 layout B: portrait pages printed turned, transfer above result in one cell (1992, 1997).
 """
 
+import os
+
 BASE_URL = 'https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/'
-DEFAULT_PDF_DIR = 'E:/civgraph-sources/oireachtas-results/dail'
+# The folder holding the volumes (kept outside the repository): --pdf-dir, else DAIL_SHEETS_PDF_DIR.
+DEFAULT_PDF_DIR = os.environ.get('DAIL_SHEETS_PDF_DIR', '')
 DEFAULT_CACHE = 'tmp/oireachtas-dail-ocr'
 
 VOLUMES = {

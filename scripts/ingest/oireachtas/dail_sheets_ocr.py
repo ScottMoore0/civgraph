@@ -21,6 +21,7 @@ import argparse
 import io
 import os
 import re
+import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -29,7 +30,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from dail_sheets_volumes import VOLUMES, DEFAULT_CACHE, DEFAULT_PDF_DIR  # noqa: E402
 
-TESSERACT = os.environ.get('TESSERACT', r'C:\Program Files\Tesseract-OCR\tesseract.exe')
+# Tesseract 5: TESSERACT names the program when it is not on the PATH.
+TESSERACT = os.environ.get('TESSERACT') or shutil.which('tesseract') or 'tesseract'
 DIGITS = '--psm 7 -c tessedit_char_whitelist=0123456789,+-'
 
 
@@ -101,6 +103,8 @@ def main() -> None:
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('vols', nargs='*', default=list(VOLUMES))
     a = ap.parse_args()
+    if not a.pdf_dir:
+        ap.error('name the folder holding the volumes: --pdf-dir or DAIL_SHEETS_PDF_DIR')
     import fitz
     page_jobs, refine_jobs = [], []
     for vol in a.vols:
