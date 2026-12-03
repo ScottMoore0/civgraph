@@ -159,7 +159,7 @@ export function pythonEngineUses(source) {
   for (const m of source.matchAll(PY_IMPORT)) names.push(...(m[1] ?? '').split(',').map((part) => part.trim().split(/[ \t]+/)[0] ?? ''));
   for (const m of source.matchAll(PY_FROM)) names.push(m[1] ?? '');
   for (const m of source.matchAll(PY_DYNAMIC)) names.push(m[2] ?? '');
-  const found = new Set(names.map((name) => name.split('.')[0]).filter((top) => top && PYTHON_ENGINES.modules.includes(top)));
+  const found = new Set(names.map((name) => name.split('.')[0] ?? '').filter((top) => top && PYTHON_ENGINES.modules.includes(top)));
   return [...found].sort();
 }
 
