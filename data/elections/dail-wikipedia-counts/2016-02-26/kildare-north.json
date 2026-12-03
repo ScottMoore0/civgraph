@@ -1,40 +1,40 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Kildare North (Dáil constituency)",
-  "pageId": 1558795,
-  "pageUrl": "https://en.wikipedia.org/wiki/Kildare_North_(D%C3%A1il_constituency)",
-  "sectionTitle": "2016 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "General Election 2016: count details, candidate details and constituency details (CSV)",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2016/2016-04-28_general-election-2016-count-details-csv_en.csv",
+  "sectionTitle": "Constituency of Kildare North",
   "electionDate": "2016-02-26",
   "constituency": "Kildare North",
   "numCounts": 9,
-  "importedAt": "2026-06-08T12:08:06.319Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Catherine Murphy",
-      "party": "Social Democrats (Ireland)",
+      "party": "Social Democrats",
       "percentage": 22.7,
       "counts": [
         11108,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        9788,
+        9788,
+        9788,
+        9788,
+        9788,
+        9788,
+        9788,
+        9788
       ],
       "electedAt": 1,
-      "lastCount": 1,
+      "lastCount": 9,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "James Lawless",
       "party": "Fianna Fáil",
-      "percentage": 15.3,
+      "percentage": 15.25,
       "counts": [
         7461,
         7592,
@@ -54,7 +54,7 @@
       "id": "3",
       "name": "Frank O'Rourke",
       "party": "Fianna Fáil",
-      "percentage": 12.9,
+      "percentage": 12.96,
       "counts": [
         6341,
         6486,
@@ -72,16 +72,16 @@
     },
     {
       "id": "4",
-      "name": "Bernard Durkan",
+      "name": "Bernard J Durkan",
       "party": "Fine Gael",
-      "percentage": 12.6,
+      "percentage": 12.56,
       "counts": [
         6147,
         6268,
         6302,
         6322,
         6472,
-        6531,
+        6534,
         6740,
         6974,
         8890
@@ -94,7 +94,7 @@
       "id": "5",
       "name": "Anthony Lawlor",
       "party": "Fine Gael",
-      "percentage": 11.1,
+      "percentage": 11.05,
       "counts": [
         5406,
         5490,
@@ -113,8 +113,8 @@
     {
       "id": "6",
       "name": "Emmet Stagg",
-      "party": "Labour Party (Ireland)",
-      "percentage": 8.4,
+      "party": "Irish Labour",
+      "percentage": 8.35,
       "counts": [
         4087,
         4288,
@@ -134,7 +134,7 @@
       "id": "7",
       "name": "Réada Cronin",
       "party": "Sinn Féin",
-      "percentage": 6.5,
+      "percentage": 6.55,
       "counts": [
         3205,
         3323,
@@ -152,9 +152,9 @@
     },
     {
       "id": "8",
-      "name": "Maebh Ní Fhallúin",
-      "party": "Green Party (Ireland)",
-      "percentage": 3,
+      "name": "Maebh Ni Fhallúin",
+      "party": "Green",
+      "percentage": 3.03,
       "counts": [
         1485,
         1649,
@@ -173,8 +173,8 @@
     {
       "id": "9",
       "name": "Brendan Young",
-      "party": "Independent politician (Ireland)",
-      "percentage": 2.4,
+      "party": "Independent",
+      "percentage": 2.45,
       "counts": [
         1200,
         1323,
@@ -194,7 +194,7 @@
       "id": "10",
       "name": "Shane Fitzgerald",
       "party": "Renua",
-      "percentage": 2,
+      "percentage": 2.03,
       "counts": [
         994,
         1086,
@@ -213,7 +213,7 @@
     {
       "id": "11",
       "name": "Ashling Merriman",
-      "party": "Anti-Austerity Alliance–People Before Profit",
+      "party": "PBP",
       "percentage": 1.6,
       "counts": [
         781,
@@ -233,8 +233,8 @@
     {
       "id": "12",
       "name": "Michael Beirne",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.7,
+      "party": "Independent",
+      "percentage": 0.76,
       "counts": [
         372,
         389,
@@ -252,9 +252,9 @@
     },
     {
       "id": "13",
-      "name": "Gerard Dunne",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.5,
+      "name": "Ger Dunne",
+      "party": "Independent",
+      "percentage": 0.51,
       "counts": [
         249,
         261,
@@ -273,7 +273,7 @@
     {
       "id": "14",
       "name": "Elizabeth O'Sullivan",
-      "party": "Independent politician (Ireland)",
+      "party": "Independent",
       "percentage": 0.2,
       "counts": [
         99,
@@ -290,5 +290,6 @@
       "lastCount": 2,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

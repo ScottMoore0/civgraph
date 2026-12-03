@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Galway East",
-  "pageId": 1555303,
-  "pageUrl": "https://en.wikipedia.org/wiki/Galway_East",
-  "sectionTitle": "2024 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "34th Dáil General Election, 29 November 2024: Election Results",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2025/2025-04-02_34th-dail-general-election-results_en.pdf",
+  "sectionTitle": "Constituency of Galway East, pp. 50-51",
   "electionDate": "2024-11-29",
   "constituency": "Galway East",
   "numCounts": 11,
-  "importedAt": "2026-06-08T12:08:02.795Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
@@ -24,18 +24,18 @@
         10671,
         10712,
         11249,
-        null,
-        null,
-        null
+        10843,
+        10843,
+        10843
       ],
       "electedAt": 8,
-      "lastCount": 8,
+      "lastCount": 11,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Seán Canney",
-      "party": "Independent politician (Ireland)",
+      "party": "Independent",
       "percentage": 18.5,
       "counts": [
         10030,
@@ -44,21 +44,21 @@
         10502,
         10695,
         11204,
-        null,
-        null,
-        null,
-        null,
-        null
+        10843,
+        10843,
+        10843,
+        10843,
+        10843
       ],
       "electedAt": 6,
-      "lastCount": 6,
+      "lastCount": 11,
       "status": "Elected"
     },
     {
       "id": "3",
       "name": "Louis O'Hara",
       "party": "Sinn Féin",
-      "percentage": 13.8,
+      "percentage": 13.76,
       "counts": [
         7459,
         7502,
@@ -78,9 +78,9 @@
     },
     {
       "id": "4",
-      "name": "Peter Roche",
+      "name": "Pete Roche",
       "party": "Fine Gael",
-      "percentage": 10.2,
+      "percentage": 10.18,
       "counts": [
         5521,
         5533,
@@ -124,7 +124,7 @@
       "id": "6",
       "name": "Anne Rabbitte",
       "party": "Fianna Fáil",
-      "percentage": 7.5,
+      "percentage": 7.48,
       "counts": [
         4056,
         4063,
@@ -146,7 +146,7 @@
       "id": "7",
       "name": "Clodagh Higgins",
       "party": "Fine Gael",
-      "percentage": 6.4,
+      "percentage": 6.38,
       "counts": [
         3458,
         3477,
@@ -190,7 +190,7 @@
       "id": "9",
       "name": "Luke Silke",
       "party": "Aontú",
-      "percentage": 2.9,
+      "percentage": 2.87,
       "counts": [
         1554,
         1557,
@@ -211,8 +211,8 @@
     {
       "id": "10",
       "name": "Eoin Madden",
-      "party": "Green Party (Ireland)",
-      "percentage": 2.3,
+      "party": "Green",
+      "percentage": 2.33,
       "counts": [
         1263,
         1356,
@@ -233,8 +233,8 @@
     {
       "id": "11",
       "name": "Conor Burke",
-      "party": "People Before Profit–Solidarity",
-      "percentage": 2.3,
+      "party": "Solidarity-PBP",
+      "percentage": 2.28,
       "counts": [
         1238,
         1312,
@@ -255,11 +255,11 @@
     {
       "id": "12",
       "name": "David O'Reilly",
-      "party": "The Irish People (party)",
-      "percentage": 1.1,
+      "party": "The Irish People",
+      "percentage": 1.13,
       "counts": [
         610,
-        620,
+        612,
         null,
         null,
         null,
@@ -277,11 +277,11 @@
     {
       "id": "13",
       "name": "Paul Madden",
-      "party": "Independent politician (Ireland)",
-      "percentage": 1.1,
+      "party": "Independent",
+      "percentage": 1.08,
       "counts": [
         585,
-        612,
+        620,
         null,
         null,
         null,
@@ -298,9 +298,9 @@
     },
     {
       "id": "14",
-      "name": "Fergal Landy",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.7,
+      "name": "Feargal Landy",
+      "party": "Independent",
+      "percentage": 0.71,
       "counts": [
         385,
         null,
@@ -318,5 +318,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

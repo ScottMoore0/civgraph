@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dublin Mid-West",
-  "pageId": 1819810,
-  "pageUrl": "https://en.wikipedia.org/wiki/Dublin_Mid-West",
-  "sectionTitle": "2011 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "31st Dáil General Election, February 2011: Election Results and Transfer of Votes",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2011/2011-05-23_dail-general-election-2011-results_en.pdf",
+  "sectionTitle": "Constituency of Dublin Mid West, p. 26",
   "electionDate": "2011-02-25",
   "constituency": "Dublin Mid West",
   "numCounts": 9,
-  "importedAt": "2026-06-08T12:07:05.702Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Joanna Tuffy",
-      "party": "Labour Party (Ireland)",
-      "percentage": 17.5,
+      "party": "Irish Labour",
+      "percentage": 17.54,
       "counts": [
         7495,
         7513,
@@ -23,18 +23,18 @@
         7633,
         7827,
         8948,
-        null,
-        null
+        8948,
+        8948
       ],
       "electedAt": 7,
-      "lastCount": 7,
+      "lastCount": 9,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Frances Fitzgerald",
       "party": "Fine Gael",
-      "percentage": 17,
+      "percentage": 17.04,
       "counts": [
         7281,
         7285,
@@ -44,17 +44,17 @@
         7493,
         7903,
         9213,
-        null
+        8545
       ],
       "electedAt": 8,
-      "lastCount": 8,
+      "lastCount": 9,
       "status": "Elected"
     },
     {
       "id": "3",
       "name": "Derek Keating",
       "party": "Fine Gael",
-      "percentage": 13.9,
+      "percentage": 13.89,
       "counts": [
         5933,
         5938,
@@ -73,8 +73,8 @@
     {
       "id": "4",
       "name": "Robert Dowds",
-      "party": "Labour Party (Ireland)",
-      "percentage": 13.2,
+      "party": "Irish Labour",
+      "percentage": 13.21,
       "counts": [
         5643,
         5645,
@@ -92,9 +92,9 @@
     },
     {
       "id": "5",
-      "name": "Eoin Ó Broin",
+      "name": "Eoin O Broin",
       "party": "Sinn Féin",
-      "percentage": 11.8,
+      "percentage": 11.84,
       "counts": [
         5060,
         5066,
@@ -133,8 +133,8 @@
     {
       "id": "7",
       "name": "Gino Kenny",
-      "party": "People Before Profit Alliance",
-      "percentage": 5.8,
+      "party": "PBP",
+      "percentage": 5.78,
       "counts": [
         2471,
         2481,
@@ -153,8 +153,8 @@
     {
       "id": "8",
       "name": "Paul Gogarty",
-      "party": "Green Party (Ireland)",
-      "percentage": 3.5,
+      "party": "Green",
+      "percentage": 3.47,
       "counts": [
         1484,
         1490,
@@ -173,8 +173,8 @@
     {
       "id": "9",
       "name": "Mick Finnegan",
-      "party": "Workers' Party (Ireland)",
-      "percentage": 1.6,
+      "party": "Workers' Party",
+      "percentage": 1.62,
       "counts": [
         694,
         700,
@@ -192,9 +192,9 @@
     },
     {
       "id": "10",
-      "name": "Robert Connolly",
-      "party": "Socialist Party (Ireland)",
-      "percentage": 1.5,
+      "name": "Rob Connolly",
+      "party": "Socialist",
+      "percentage": 1.46,
       "counts": [
         622,
         624,
@@ -213,8 +213,8 @@
     {
       "id": "11",
       "name": "Michael Ryan",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.9,
+      "party": "Independent",
+      "percentage": 0.88,
       "counts": [
         375,
         397,
@@ -233,30 +233,10 @@
     {
       "id": "12",
       "name": "Jim McHale",
-      "party": "Independent politician (Ireland)",
+      "party": "Independent",
       "percentage": 0.6,
       "counts": [
         255,
-        269,
-        319,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
-      ],
-      "electedAt": null,
-      "lastCount": 3,
-      "status": "Excluded"
-    },
-    {
-      "id": "13",
-      "name": "Colm McGrath",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.6,
-      "counts": [
-        253,
         264,
         null,
         null,
@@ -271,10 +251,30 @@
       "status": "Excluded"
     },
     {
+      "id": "13",
+      "name": "Colm McGrath",
+      "party": "Independent",
+      "percentage": 0.59,
+      "counts": [
+        253,
+        269,
+        319,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "electedAt": null,
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
       "id": "14",
       "name": "Niall Smith",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.3,
+      "party": "Independent",
+      "percentage": 0.26,
       "counts": [
         113,
         null,
@@ -290,5 +290,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

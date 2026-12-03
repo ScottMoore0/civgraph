@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dublin Bay North",
-  "pageId": 36426414,
-  "pageUrl": "https://en.wikipedia.org/wiki/Dublin_Bay_North",
-  "sectionTitle": "2016 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "General Election 2016: count details, candidate details and constituency details (CSV)",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2016/2016-04-28_general-election-2016-count-details-csv_en.csv",
+  "sectionTitle": "Constituency of Dublin Bay North",
   "electionDate": "2016-02-26",
   "constituency": "Dublin Bay North",
   "numCounts": 15,
-  "importedAt": "2026-06-08T12:06:58.112Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
@@ -24,23 +24,23 @@
         10568,
         10578,
         13092,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null
+        12271,
+        12271,
+        12271,
+        12271,
+        12271,
+        12271,
+        12271
       ],
       "electedAt": 8,
-      "lastCount": 8,
+      "lastCount": 15,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Seán Haughey",
       "party": "Fianna Fáil",
-      "percentage": 10.9,
+      "percentage": 10.88,
       "counts": [
         8007,
         8029,
@@ -56,17 +56,17 @@
         11659,
         11956,
         12754,
-        null
+        12754
       ],
       "electedAt": 14,
-      "lastCount": 14,
+      "lastCount": 15,
       "status": "Elected"
     },
     {
       "id": "3",
       "name": "Finian McGrath",
-      "party": "Independent politician (Ireland)",
-      "percentage": 8,
+      "party": "Independent",
+      "percentage": 7.98,
       "counts": [
         5878,
         5913,
@@ -91,8 +91,8 @@
     {
       "id": "4",
       "name": "Aodhán Ó Ríordáin",
-      "party": "Labour Party (Ireland)",
-      "percentage": 7.7,
+      "party": "Irish Labour",
+      "percentage": 7.71,
       "counts": [
         5675,
         5683,
@@ -116,9 +116,9 @@
     },
     {
       "id": "5",
-      "name": "Tommy Broughan",
+      "name": "Tommy P Broughan",
       "party": "Independents 4 Change",
-      "percentage": 7.3,
+      "percentage": 7.28,
       "counts": [
         5361,
         5398,
@@ -144,7 +144,7 @@
       "id": "6",
       "name": "Denise Mitchell",
       "party": "Sinn Féin",
-      "percentage": 6.8,
+      "percentage": 6.84,
       "counts": [
         5039,
         5051,
@@ -169,8 +169,8 @@
     {
       "id": "7",
       "name": "Averil Power",
-      "party": "Independent politician (Ireland)",
-      "percentage": 6.7,
+      "party": "Independent",
+      "percentage": 6.67,
       "counts": [
         4911,
         4934,
@@ -195,8 +195,8 @@
     {
       "id": "8",
       "name": "John Lyons",
-      "party": "Anti-Austerity Alliance–People Before Profit",
-      "percentage": 6,
+      "party": "PBP",
+      "percentage": 5.99,
       "counts": [
         4409,
         4455,
@@ -221,8 +221,8 @@
     {
       "id": "9",
       "name": "Cian O'Callaghan",
-      "party": "Social Democrats (Ireland)",
-      "percentage": 5.2,
+      "party": "Social Democrats",
+      "percentage": 5.25,
       "counts": [
         3864,
         3875,
@@ -230,7 +230,7 @@
         4093,
         4128,
         4179,
-        4291,
+        4261,
         4313,
         4347,
         4587,
@@ -246,9 +246,9 @@
     },
     {
       "id": "10",
-      "name": "Mícheál Mac Donncha",
+      "name": "Micheál Mac Donncha",
       "party": "Sinn Féin",
-      "percentage": 4.8,
+      "percentage": 4.79,
       "counts": [
         3527,
         3540,
@@ -274,7 +274,7 @@
       "id": "11",
       "name": "Deirdre Heney",
       "party": "Fianna Fáil",
-      "percentage": 4.6,
+      "percentage": 4.56,
       "counts": [
         3360,
         3376,
@@ -300,7 +300,7 @@
       "id": "12",
       "name": "Terence Flanagan",
       "party": "Renua",
-      "percentage": 4.4,
+      "percentage": 4.35,
       "counts": [
         3205,
         3273,
@@ -324,7 +324,7 @@
     },
     {
       "id": "13",
-      "name": "Naoise Ó Muirí",
+      "name": "Naoise O Muiri",
       "party": "Fine Gael",
       "percentage": 3.9,
       "counts": [
@@ -351,8 +351,8 @@
     {
       "id": "14",
       "name": "Michael O'Brien",
-      "party": "Anti-Austerity Alliance–People Before Profit",
-      "percentage": 3,
+      "party": "Anti-Austerity Alliance",
+      "percentage": 3.04,
       "counts": [
         2236,
         2253,
@@ -378,7 +378,7 @@
       "id": "15",
       "name": "Stephanie Regan",
       "party": "Fine Gael",
-      "percentage": 2.5,
+      "percentage": 2.52,
       "counts": [
         1857,
         1865,
@@ -403,8 +403,8 @@
     {
       "id": "16",
       "name": "Damien O'Neill",
-      "party": "Independent politician (Ireland)",
-      "percentage": 2,
+      "party": "Independent",
+      "percentage": 1.96,
       "counts": [
         1446,
         1470,
@@ -429,8 +429,8 @@
     {
       "id": "17",
       "name": "Donna Cooney",
-      "party": "Green Party (Ireland)",
-      "percentage": 1.4,
+      "party": "Green",
+      "percentage": 1.39,
       "counts": [
         1024,
         1038,
@@ -455,8 +455,8 @@
     {
       "id": "18",
       "name": "Jimmy Guerin",
-      "party": "Independent politician (Ireland)",
-      "percentage": 1,
+      "party": "Independent",
+      "percentage": 1.03,
       "counts": [
         756,
         782,
@@ -481,8 +481,8 @@
     {
       "id": "19",
       "name": "Paul Clarke",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.4,
+      "party": "Independent",
+      "percentage": 0.42,
       "counts": [
         306,
         null,
@@ -506,9 +506,9 @@
     },
     {
       "id": "20",
-      "name": "Proinsias Ó Conaráin",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.1,
+      "name": "Proisnsias Ó Conaráin",
+      "party": "Independent",
+      "percentage": 0.14,
       "counts": [
         104,
         null,
@@ -530,5 +530,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

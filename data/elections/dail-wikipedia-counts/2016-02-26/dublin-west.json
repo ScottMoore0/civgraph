@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Dublin West",
-  "pageId": 1825021,
-  "pageUrl": "https://en.wikipedia.org/wiki/Dublin_West",
-  "sectionTitle": "2016 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "General Election 2016: count details, candidate details and constituency details (CSV)",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2016/2016-04-28_general-election-2016-count-details-csv_en.csv",
+  "sectionTitle": "Constituency of Dublin West",
   "electionDate": "2016-02-26",
   "constituency": "Dublin West",
   "numCounts": 5,
-  "importedAt": "2026-06-08T12:07:12.020Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Leo Varadkar",
       "party": "Fine Gael",
-      "percentage": 19.7,
+      "percentage": 19.66,
       "counts": [
         8247,
         8328,
         9021,
-        null,
-        null
+        9021,
+        9021
       ],
       "electedAt": 3,
-      "lastCount": 3,
+      "lastCount": 5,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Jack Chambers",
       "party": "Fianna Fáil",
-      "percentage": 16.5,
+      "percentage": 16.49,
       "counts": [
         6917,
         7148,
@@ -45,12 +45,12 @@
     {
       "id": "3",
       "name": "Ruth Coppinger",
-      "party": "Anti-Austerity Alliance–People Before Profit",
-      "percentage": 15.5,
+      "party": "Anti-Austerity Alliance",
+      "percentage": 15.54,
       "counts": [
         6520,
         6626,
-        6690,
+        6668,
         7011,
         8548
       ],
@@ -61,12 +61,12 @@
     {
       "id": "4",
       "name": "Joan Burton",
-      "party": "Labour Party (Ireland)",
-      "percentage": 15.4,
+      "party": "Irish Labour",
+      "percentage": 15.36,
       "counts": [
         6445,
         6508,
-        6668,
+        6690,
         6769,
         8009
       ],
@@ -78,7 +78,7 @@
       "id": "5",
       "name": "Paul Donnelly",
       "party": "Sinn Féin",
-      "percentage": 14.4,
+      "percentage": 14.38,
       "counts": [
         6034,
         6073,
@@ -93,8 +93,8 @@
     {
       "id": "6",
       "name": "David McGuinness",
-      "party": "Independent politician (Ireland)",
-      "percentage": 7.1,
+      "party": "Independent",
+      "percentage": 7.13,
       "counts": [
         2991,
         3081,
@@ -109,8 +109,8 @@
     {
       "id": "7",
       "name": "Roderic O'Gorman",
-      "party": "Green Party (Ireland)",
-      "percentage": 4.1,
+      "party": "Green",
+      "percentage": 4.12,
       "counts": [
         1730,
         1839,
@@ -125,7 +125,7 @@
     {
       "id": "8",
       "name": "T J Clare",
-      "party": "Independent politician (Ireland)",
+      "party": "Independent",
       "percentage": 2.6,
       "counts": [
         1092,
@@ -142,7 +142,7 @@
       "id": "9",
       "name": "Catherine Noone",
       "party": "Fine Gael",
-      "percentage": 2.6,
+      "percentage": 2.56,
       "counts": [
         1074,
         1125,
@@ -158,7 +158,7 @@
       "id": "10",
       "name": "Jo O'Brien",
       "party": "Renua",
-      "percentage": 1.6,
+      "percentage": 1.61,
       "counts": [
         677,
         null,
@@ -173,8 +173,8 @@
     {
       "id": "11",
       "name": "Dermot Casey",
-      "party": "Independent politician (Ireland)",
-      "percentage": 0.5,
+      "party": "Independent",
+      "percentage": 0.54,
       "counts": [
         225,
         null,
@@ -186,5 +186,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

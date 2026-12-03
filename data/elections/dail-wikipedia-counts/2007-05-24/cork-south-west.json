@@ -1,35 +1,35 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Cork South-West",
-  "pageId": 1817430,
-  "pageUrl": "https://en.wikipedia.org/wiki/Cork_South-West",
-  "sectionTitle": "2007 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "30th Dáil General Election, May 2007: Election Results and Transfer of Votes",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2007/2007-10-23_dail-general-election-may-2007-results-and-transfer-of-votes_en.pdf",
+  "sectionTitle": "Constituency of Cork South West, p. 16",
   "electionDate": "2007-05-24",
   "constituency": "Cork South West",
   "numCounts": 4,
-  "importedAt": "2026-06-08T12:06:55.666Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Christy O'Sullivan",
       "party": "Fianna Fáil",
-      "percentage": 24.3,
+      "percentage": 24.31,
       "counts": [
         10333,
-        null,
-        null,
-        null
+        10814,
+        10814,
+        10814
       ],
-      "electedAt": 1,
-      "lastCount": 1,
+      "electedAt": 2,
+      "lastCount": 4,
       "status": "Elected"
     },
     {
       "id": "2",
       "name": "Denis O'Donovan",
       "party": "Fianna Fáil",
-      "percentage": 18.3,
+      "percentage": 18.26,
       "counts": [
         7760,
         8008,
@@ -42,9 +42,9 @@
     },
     {
       "id": "3",
-      "name": "P. J. Sheehan",
+      "name": "P J Sheehan",
       "party": "Fine Gael",
-      "percentage": 18.2,
+      "percentage": 18.21,
       "counts": [
         7739,
         7976,
@@ -59,7 +59,7 @@
       "id": "4",
       "name": "Jim O'Keeffe",
       "party": "Fine Gael",
-      "percentage": 17.8,
+      "percentage": 17.79,
       "counts": [
         7560,
         7813,
@@ -73,8 +73,8 @@
     {
       "id": "5",
       "name": "Michael McCarthy",
-      "party": "Labour Party (Ireland)",
-      "percentage": 9.6,
+      "party": "Irish Labour",
+      "percentage": 9.64,
       "counts": [
         4095,
         4471,
@@ -88,8 +88,8 @@
     {
       "id": "6",
       "name": "Quentin Gargan",
-      "party": "Green Party (Ireland)",
-      "percentage": 6.7,
+      "party": "Green",
+      "percentage": 6.73,
       "counts": [
         2860,
         3293,
@@ -102,9 +102,9 @@
     },
     {
       "id": "7",
-      "name": "Cionnaith Ó Súilleabháin",
+      "name": "Cionnaith O Suilleabhain",
       "party": "Sinn Féin",
-      "percentage": 5.1,
+      "percentage": 5.06,
       "counts": [
         2150,
         null,
@@ -115,5 +115,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }

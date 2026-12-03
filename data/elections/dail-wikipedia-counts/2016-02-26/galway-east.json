@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "source": "Wikipedia",
-  "pageTitle": "Galway East",
-  "pageId": 1555303,
-  "pageUrl": "https://en.wikipedia.org/wiki/Galway_East",
-  "sectionTitle": "2016 general election",
+  "source": "Houses of the Oireachtas",
+  "pageTitle": "General Election 2016: count details, candidate details and constituency details (CSV)",
+  "pageUrl": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2016/2016-04-28_general-election-2016-count-details-csv_en.csv",
+  "sectionTitle": "Constituency of Galway East",
   "electionDate": "2016-02-26",
   "constituency": "Galway East",
   "numCounts": 7,
-  "importedAt": "2026-06-08T12:08:02.795Z",
+  "importedAt": "2026-11-29",
+  "batch": "dail-official-counts-2026-11-29",
   "candidates": [
     {
       "id": "1",
       "name": "Seán Canney",
-      "party": "Independent politician (Ireland)",
-      "percentage": 18.7,
+      "party": "Independent",
+      "percentage": 18.67,
       "counts": [
         8447,
         8713,
@@ -22,17 +22,17 @@
         10196,
         10969,
         12707,
-        null
+        11310
       ],
       "electedAt": 6,
-      "lastCount": 6,
+      "lastCount": 7,
       "status": "Elected"
     },
     {
       "id": "2",
-      "name": "Ciarán Cannon",
+      "name": "Ciaran Cannon",
       "party": "Fine Gael",
-      "percentage": 15.7,
+      "percentage": 15.75,
       "counts": [
         7123,
         7220,
@@ -50,7 +50,7 @@
       "id": "3",
       "name": "Anne Rabbitte",
       "party": "Fianna Fáil",
-      "percentage": 15.3,
+      "percentage": 15.31,
       "counts": [
         6928,
         6995,
@@ -58,17 +58,17 @@
         7966,
         8791,
         12255,
-        null
+        12255
       ],
       "electedAt": 6,
-      "lastCount": 6,
+      "lastCount": 7,
       "status": "Elected"
     },
     {
       "id": "4",
-      "name": "Paul Connaughton Jnr",
+      "name": "Paul Connaughton",
       "party": "Fine Gael",
-      "percentage": 14.3,
+      "percentage": 14.31,
       "counts": [
         6474,
         6536,
@@ -86,7 +86,7 @@
       "id": "5",
       "name": "Colm Keaveney",
       "party": "Fianna Fáil",
-      "percentage": 12,
+      "percentage": 12.02,
       "counts": [
         5436,
         5511,
@@ -103,8 +103,8 @@
     {
       "id": "6",
       "name": "Lorraine Higgins",
-      "party": "Labour Party (Ireland)",
-      "percentage": 10,
+      "party": "Irish Labour",
+      "percentage": 10.02,
       "counts": [
         4531,
         4792,
@@ -122,10 +122,10 @@
       "id": "7",
       "name": "Anne Marie Roche",
       "party": "Sinn Féin",
-      "percentage": 5.9,
+      "percentage": 5.93,
       "counts": [
         2683,
-        2968,
+        2966,
         3159,
         null,
         null,
@@ -139,8 +139,8 @@
     {
       "id": "8",
       "name": "Michael Fahy",
-      "party": "Independent politician (Ireland)",
-      "percentage": 5.2,
+      "party": "Independent",
+      "percentage": 5.21,
       "counts": [
         2358,
         2418,
@@ -156,8 +156,8 @@
     },
     {
       "id": "9",
-      "name": "Mairead Ní Chroinin",
-      "party": "Green Party (Ireland)",
+      "name": "Mairead Ni Chroinin",
+      "party": "Green",
       "percentage": 1.7,
       "counts": [
         769,
@@ -176,7 +176,7 @@
       "id": "10",
       "name": "Aengus Melia",
       "party": "Direct Democracy Ireland",
-      "percentage": 1.1,
+      "percentage": 1.08,
       "counts": [
         489,
         null,
@@ -190,5 +190,6 @@
       "lastCount": 1,
       "status": "Excluded"
     }
-  ]
+  ],
+  "replaces": "Wikipedia"
 }
