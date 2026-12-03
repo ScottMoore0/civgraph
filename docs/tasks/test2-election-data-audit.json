@@ -1,49 +1,49 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T20:15:12.082Z",
+  "generatedAt": "2026-12-03T21:56:04.898Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-03T18:55:17.609Z",
-      "entries": 2679,
+      "generatedAt": "2026-12-03T21:33:10.868Z",
+      "entries": 2683,
       "totals": {
-        "elections": 2679,
+        "elections": 2683,
         "loadable": 767,
-        "placeholders": 658,
+        "placeholders": 662,
         "matchedConstituencies": 7797,
-        "unmatchedConstituencies": 14726
+        "unmatchedConstituencies": 14730
       }
     },
     "browse": {
-      "total": 27943,
-      "parents": 2741,
-      "subEntries": 25202,
-      "overallSubEntries": 2679,
-      "constituencySubEntries": 22523
+      "total": 27955,
+      "parents": 2745,
+      "subEntries": 25210,
+      "overallSubEntries": 2683,
+      "constituencySubEntries": 22527
     },
     "sources": {
-      "sourceDetailFiles": 2741,
+      "sourceDetailFiles": 2745,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
       "sourceRecordsWithNoReferences": 1411,
       "sourceRecordsWithOneReference": 133,
-      "sourceRecordsWithMultipleReferences": 1135,
+      "sourceRecordsWithMultipleReferences": 1139,
       "subEntriesWithNoReferences": 13108,
-      "subEntriesWithOneReference": 170,
-      "subEntriesWithMultipleReferences": 11924
+      "subEntriesWithOneReference": 174,
+      "subEntriesWithMultipleReferences": 11928
     },
     "resultBundles": {
-      "loaded": 2679,
+      "loaded": 2683,
       "missing": 0,
-      "resultRows": 22523,
+      "resultRows": 22527,
       "matchedRows": 7797,
-      "unmatchedRows": 14726,
-      "candidateRows": 85492,
-      "electedRows": 49595,
-      "rowsWithCountDetail": 22502,
-      "rowsWithAnimationPayload": 22502,
+      "unmatchedRows": 14730,
+      "candidateRows": 85503,
+      "electedRows": 49601,
+      "rowsWithCountDetail": 22506,
+      "rowsWithAnimationPayload": 22506,
       "rowsExpectedTransferData": 4553,
       "rowsMissingExpectedTransferData": 1,
       "candidateRowsWithoutParty": 12016
@@ -84,7 +84,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2741 parent elections, manifest has 2679."
+      "message": "Browse has 2745 parent elections, manifest has 2683."
     },
     {
       "severity": "warning",

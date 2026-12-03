@@ -907,6 +907,9 @@ def tenure(office, start, end, start_by, began, ended, citations):
         began = 'elected'
     t = {'id': None, 'personId': None, 'officeId': office, 'start': start, 'startPrecision': precision(start),
          'end': end, 'endPrecision': precision(end), 'began': began, 'ended': ended, 'citations': list(citations)}
+    if (office.startswith('irish-commons-') or office == 'irish-lords-member') and end and end > '1800-12-31':
+        # a source that runs a man's seat past the Union counts his Westminster years with it
+        t['end'], t['endPrecision'], t['ended'] = '1800-12-31', 'day', 'office-abolished'
     if start_by and not start:
         t['startBy'] = start_by
         if end and end[:4] < start_by[:4]:

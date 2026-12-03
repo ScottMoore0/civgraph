@@ -1,6 +1,6 @@
 # Test2 Election Data Audit
 
-Generated: 2026-12-03T20:15:12.082Z
+Generated: 2026-12-03T21:56:04.898Z
 
 This is a repeatable repository-local audit of the generated /test2 election data, Browse election entries, source/reference records, transfer/count payload availability, and saved Wikipedia party-colour comparison outputs. It intentionally does not fetch live web pages, so CI can run it deterministically.
 
@@ -8,18 +8,18 @@ This is a repeatable repository-local audit of the generated /test2 election dat
 
 |area|value|
 |---|---:|
-|parent elections in manifest|2679|
+|parent elections in manifest|2683|
 |manifest loadable elections|767|
-|manifest placeholders|658|
-|Browse parent election entries|2741|
-|Browse constituency/DEA sub-entries|22523|
-|Browse overall sub-entries|2679|
-|source detail records|2741|
-|result bundles loaded|2679|
-|result rows audited|22523|
-|candidate rows audited|85492|
-|rows with count detail|22502|
-|rows with animation payload|22502|
+|manifest placeholders|662|
+|Browse parent election entries|2745|
+|Browse constituency/DEA sub-entries|22527|
+|Browse overall sub-entries|2683|
+|source detail records|2745|
+|result bundles loaded|2683|
+|result rows audited|22527|
+|candidate rows audited|85503|
+|rows with count detail|22506|
+|rows with animation payload|22506|
 |rows expected to have transfer/count data|4553|
 |expected transfer/count rows missing detail|1|
 |valid-poll review sidecar records|0|
@@ -36,7 +36,7 @@ _None._
 
 |severity|category|key|message|
 |---|---|---|---|
-|warning|browse-parent-count|data/browse/elections.json|Browse has 2741 parent elections, manifest has 2679.|
+|warning|browse-parent-count|data/browse/elections.json|Browse has 2745 parent elections, manifest has 2683.|
 |warning|source-record-single-reference|seanad-eireann__2026-11-06|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|seanad-eireann__2024-04-08|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|seanad-eireann__2022-04-04|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
@@ -126,10 +126,10 @@ _2477 more not shown; see JSON report._
 |parent source records missing|0|
 |source records with no references|1411|
 |source records with one reference|133|
-|source records with multiple references|1135|
+|source records with multiple references|1139|
 |Browse sub-entries with no references|13108|
-|Browse sub-entries with one reference|170|
-|Browse sub-entries with multiple references|11924|
+|Browse sub-entries with one reference|174|
+|Browse sub-entries with multiple references|11928|
 
 ## Party Colour Audit
 
