@@ -47,6 +47,7 @@ import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { unregisteredSourceKinds } from '@civgraph/registries/source-kinds.mjs';
 import { withLinkHealth } from '@civgraph/core/link-health.mjs';
 import { SITE } from '@civgraph/config/config.js';
+import { creditsFromLedger, withCredit } from '../lib/credited-sources.mjs';
 
 const ELECTIONS = path.join('data', 'elections-source', 'data', 'elections');
 const REVIEW = path.join('data', 'review-inputs', 'wikipedia-cited-sources', 'contest-sources.json');
@@ -78,6 +79,9 @@ const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-c
 // each figure the volume gives differently (bibliographyLayer).
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
+// The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public
+// source ledger's 'used-with-credit' entries. Every citation of one names the compiler.
+const SOURCE_LEDGER = path.join('data', 'database', 'source-ledger.json');
 /** What a correction of each category checked, as its citation says it. */
 const CORRECTION_SUPPLIES = /** @type {Record<string, string>} */ ({
   'gap-fill': 'candidates, votes and winners', winners: 'who was elected', winner: 'who was elected',
@@ -690,6 +694,7 @@ function build() {
   const [articleFor, articleStats] = wikipediaArticleLayer();
   const hop = hopLayer();
   const corrections = correctionsLayer();
+  const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
     /** @type {Source[]} */
@@ -758,7 +763,7 @@ function build() {
       constituency: c.constituency,
       status,
       relatedWikipedia: extra?.relatedWikipedia ?? article?.url ?? null,
-      sources: sources.map((s) => withLinkHealth(s, deadLinks, SITE.dataOrigin)),
+      sources: sources.map((s) => withLinkHealth(withCredit(s, credits), deadLinks, SITE.dataOrigin)),
       ...(legislation.byElection.has(`${c.body}__${c.date}`) ? { legislation: legislation.byElection.get(`${c.body}__${c.date}`) } : {}),
     };
   });

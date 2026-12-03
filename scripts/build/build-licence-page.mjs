@@ -104,6 +104,11 @@ export const RIGHTS = {
     may: 'Free reuse under the publisher\'s own open licence, which usually asks for a credit in a set form. Follow the link to its terms.',
     credit: 'As the publisher\'s licence requires. Source: {publisher}.',
   },
+  'used-with-credit': {
+    title: 'Used with credit to the compiler',
+    may: 'Not an open licence. Civgraph uses these results with credit to their compiler; each contest that uses them names them among its sources. Ask the compiler before you reuse their compilation.',
+    credit: 'Source: {publisher}.',
+  },
   'own-work': {
     title: 'Civgraph\'s own work and contributed work',
     may: 'CC BY 4.0, unless the map or record names another licence: see "Civgraph\'s own work" and "Where a record says otherwise" above.',

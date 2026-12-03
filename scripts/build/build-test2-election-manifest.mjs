@@ -218,6 +218,9 @@ const PRESIDENT_COUNTS_ROOT = path.join(ROOT, 'data', 'elections', 'president-co
 // Irish local elections' count-by-count results, from the Department's results books
 // (data/elections/roi-local-counts/<date>/<area file>.json), in the Dail count sidecars' shape.
 const ROI_LOCAL_COUNTS_ROOT = path.join(ROOT, 'data', 'elections', 'roi-local-counts');
+// The Irish European elections' counts, from ElectionsIreland.org's count pages (used with credit,
+// owner 29 Nov 2026; scripts/ingest/electionsireland/ei_count_sidecars.py), in the same shape.
+const EUROPE_COUNTS_ROOT = path.join(ROOT, 'data', 'elections', 'europe-counts');
 // What the site knows of a body as data (data/registries/election-bodies.json): the map its
 // elections are drawn on, its voting system, and the area results that break a national contest
 // down. A body not listed there keeps the rules written below.
@@ -3953,7 +3956,7 @@ function mergeOfficialDailCandidates(candidates, official, entryDate = null) {
 }
 
 /**
- * A count sidecar (data/elections/dail-wikipedia-counts, president-counts, roi-local-counts):
+ * A count sidecar (data/elections/dail-wikipedia-counts, president-counts, roi-local-counts, europe-counts):
  * every candidate's running total at each count.
  * @typedef {{ id?: unknown, name?: string, party?: string, counts?: unknown[], electedAt?: unknown, lastCount?: unknown }} SidecarCandidate
  * @typedef {{
@@ -3984,7 +3987,8 @@ function enrichDailResultWithWikipediaCounts(entry, resultPath, rawResult, fallb
   // (data/elections/roi-local-counts), in the same shape.
   const root = entry?.bodySlug === 'dail-eireann' ? DAIL_WIKIPEDIA_COUNTS_ROOT
     : entry?.bodySlug === 'ireland-president' ? PRESIDENT_COUNTS_ROOT
-      : entry?.bodySlug === 'ireland-local' ? ROI_LOCAL_COUNTS_ROOT : null;
+      : entry?.bodySlug === 'ireland-local' ? ROI_LOCAL_COUNTS_ROOT
+        : entry?.bodySlug === 'ireland-european' ? EUROPE_COUNTS_ROOT : null;
   if (!root) return rawResult;
   const sidecarPath = path.join(root, entry.date, path.basename(resultPath));
   if (!existsSync(sidecarPath)) return rawResult;
@@ -3995,8 +3999,9 @@ function enrichDailResultWithWikipediaCounts(entry, resultPath, rawResult, fallb
   // ids of the gap-fills): the count rows replace them, so carry it. The Dail and presidential rows
   // keep the fields they always had.
   const payload = buildDailWikipediaCountPayload(rawResult, sidecar, fallbackConstituency, { carrySourcePersonId: entry.bodySlug === 'ireland-local' });
-  // A local sidecar names the book and pages its counts come from; the contest shows it as a note.
-  return entry.bodySlug === 'ireland-local' && sidecar.note ? { ...payload, countSourceNote: sidecar.note } : payload;
+  // A local, European or presidential sidecar may name the book or page its counts come from; the
+  // contest shows it as a note. The Dail's Wikipedia sidecars keep their own presentation.
+  return entry.bodySlug !== 'dail-eireann' && sidecar.note ? { ...payload, countSourceNote: sidecar.note } : payload;
 }
 
 // Official person ids (data/elections/persons/official-person-ids.json): the Oireachtas member

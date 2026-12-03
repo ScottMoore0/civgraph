@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-11-11",
+ "asOf": "2026-11-29",
  "description": "Civgraph source ledger: each source Civgraph holds or plans to hold, whether it is mirrored and where, what has been extracted from it, and what remains. Validated by npm run check:source-ledger; docs/source-ledger.md is generated from it.",
- "policy": "Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, and Civgraph's own or contributed work. Sources held or consulted under any other terms are tracked privately and are not listed here.",
+ "policy": "Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). Sources held or consulted under any other terms are tracked privately and are not listed here.",
  "liveStores": {
   "measuredAt": "2026-11-09 (the three data/sources/ prefixes for EONI, the Electoral Commission and the Irish boundary reports added 2026-11-11)",
   "r2": {
@@ -61,7 +61,7 @@
     "status": "partial",
     "what": "ROI local (1974-2024), European, presidential, referendum and Dáil official results imported as contests",
     "counts": {
-     "provenanceCitations": 2306
+     "provenanceCitations": 2549
     },
     "targets": [
      "data/elections-source/data/elections/",
@@ -99,7 +99,7 @@
     "status": "reference-only",
     "what": "Cited per contest as the printed source of ROI results",
     "counts": {
-     "provenanceCitations": 207
+     "provenanceCitations": 209
     },
     "targets": [
      "D1 civgraph-records"
@@ -135,7 +135,7 @@
     "status": "partial",
     "what": "NI council, Assembly, Westminster and European results checked against the sheets; 1,735 Civgraph areas audited for a sheet; a full Internet Archive sweep of every EONI domain (11 Nov 2026) recovered the old site's 2007 Assembly result slides, 2011 Assembly and council result sheets, the Westminster results pages of 2010-2019, the 2019 council sheets of Belfast, Derry City and Strabane, Ards and North Down, Lisburn and Castlereagh and Newry, Mourne and Down, and 1985-2007 by-election results; clear transcription errors recorded as source-checked fixes, and 161 contests compared figure by figure (web-checked batch eoni-ia-2026-11-11)",
     "counts": {
-     "provenanceCitations": 2006
+     "provenanceCitations": 2019
     },
     "targets": [
      "data/elections/corrections/source-checked-fixes.json",
@@ -171,7 +171,7 @@
     "status": "partial",
     "what": "Results spreadsheets compared with NI contests; clear transcription errors recorded as source-checked fixes",
     "counts": {
-     "provenanceCitations": 87
+     "provenanceCitations": 106
     },
     "targets": [
      "data/elections/corrections/source-checked-fixes.json",
@@ -341,7 +341,7 @@
     "status": "partial",
     "what": "Member ids used in person records",
     "counts": {
-     "provenanceCitations": 184
+     "provenanceCitations": 251
     },
     "targets": [
      "D1 civgraph-records"
@@ -378,7 +378,7 @@
     "status": "partial",
     "what": "Members and register of interests",
     "counts": {
-     "provenanceCitations": 0
+     "provenanceCitations": 2
     },
     "targets": [
      "data/database/ni-register-interests/",
@@ -446,7 +446,7 @@
     "status": "partial",
     "what": "Lists of members returned to Stormont and Westminster checked against contests and cited on them; boundary orders listed",
     "counts": {
-     "provenanceCitations": 860
+     "provenanceCitations": 874
     },
     "targets": [
      "data/database/spn-ocr-election-map.json",
@@ -1311,7 +1311,7 @@
     "status": "partial",
     "what": "Constituency boxes 1832-1922, cited sources harvested and compared",
     "counts": {
-     "provenanceCitations": 3088
+     "provenanceCitations": 3459
     },
     "targets": [
      "data/elections/",
@@ -1583,6 +1583,86 @@
      "hills-database.co.uk",
      "hill-bagging.co.uk"
     ]
+   }
+  },
+  {
+   "id": "ark-northern-ireland-elections",
+   "name": "ARK Northern Ireland Elections",
+   "category": "elections",
+   "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+   "url": "https://www.ark.ac.uk/elections/",
+   "rights": "used-with-credit",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "the count spreadsheets for 1973-2011 and the result pages read for checks",
+    "asOf": "2026-11-29"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Northern Ireland results 1973-2011 imported from its count spreadsheets; council, Assembly, Westminster and Forum results checked against its pages; gaps filled from it, each cited to its page",
+    "counts": {
+     "provenanceCitations": 1993
+    },
+    "targets": [
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Results after 2011 and Westminster before 1974 not yet compared with its pages.",
+   "nextStep": "Compare the remaining bodies and years with its result pages.",
+   "lastChecked": "2026-11-29",
+   "match": {
+    "hosts": [
+     "ark.ac.uk"
+    ]
+   },
+   "permission": {
+    "decided": "2026-11-29",
+    "by": "owner",
+    "terms": "Results may be used on Civgraph with credit to the compiler: every contest that uses them names them among its sources."
+   }
+  },
+  {
+   "id": "electionsireland-org",
+   "name": "ElectionsIreland.org",
+   "category": "elections",
+   "publisher": "ElectionsIreland.org (Christopher Took and Seán Donnelly)",
+   "url": "https://electionsireland.org/",
+   "rights": "used-with-credit",
+   "access": "open",
+   "mirrored": {
+    "status": "partial",
+    "where": [
+     "local"
+    ],
+    "approxSize": "the result and candidate pages read for imports and checks",
+    "asOf": "2026-11-29"
+   },
+   "extracted": {
+    "status": "partial",
+    "what": "Dáil, European, presidential and local results and its candidate ids imported; other results checked against it; gaps filled from it, each cited to its page",
+    "counts": {
+     "provenanceCitations": 3186
+    },
+    "targets": [
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "Some Seanad, by-election and local results not yet compared with its pages.",
+   "nextStep": "Compare the remaining bodies and years with its result pages.",
+   "lastChecked": "2026-11-29",
+   "match": {
+    "hosts": [
+     "electionsireland.org"
+    ]
+   },
+   "permission": {
+    "decided": "2026-11-29",
+    "by": "owner",
+    "terms": "Results may be used on Civgraph with credit to the compiler: every contest that uses them names them among its sources."
    }
   }
  ]
