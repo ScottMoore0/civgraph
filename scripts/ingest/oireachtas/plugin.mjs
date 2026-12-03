@@ -43,13 +43,10 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/oireachtas/dail_official_counts.py'],
       note: 'The volumes are read from a local folder (--sources); --bundles is the records build from before the batch, so a rerun compares like with like.',
     },
-    'dail-sheets-ocr': {
-      title: 'OCR the held 1973-97 Dail result volumes into the local page cache',
-      argv: ['python', 'scripts/ingest/oireachtas/dail_sheets_ocr.py'],
-    },
     'dail-count-sheets': {
       title: 'Count sheets from the 1973-97 Dail result volumes into the count sidecars and oireachtas-dail-count-sheets.json',
       argv: ['python', 'scripts/ingest/oireachtas/import_dail_count_sheets.py'],
+      note: 'Reads the page cache dail_sheets_ocr.py (research: run by hand with --pdf-dir or DAIL_SHEETS_PDF_DIR) writes in tmp/oireachtas-dail-ocr/.',
     },
     'dail-official': {
       title: 'Import the official Dail election archive into data/elections/dail-official-results.json and missing by-election stubs',
@@ -58,4 +55,6 @@ export default definePlugin({
     },
   },
   helpers: ['official_count_sheets.py', 'dail_sheets_read.py', 'dail_sheets_solve.py', 'dail_sheets_volumes.py'],
+  // writes only the local OCR page cache (tmp/, untracked) from the volumes held outside the repository.
+  research: ['dail_sheets_ocr.py'],
 });
