@@ -69,7 +69,7 @@ import { recordPagePath } from '../../../ui/src/page-types.mjs';
 /**
  * A person as /_api/persons gives them (ApiV1 PersonsRecordAnswer's person, PersonsListAnswer's
  * persons), or a party's members row (party-members.mjs DecodedMember), the fields read here.
- * @typedef {{ id?: string, slug?: string, name?: string, title?: string, subtitle?: string, names?: Array<{ name?: string }>, elections?: PersonElectionRow[], parties?: Array<{ name?: string } | string>, totals?: { stood?: unknown, elected?: unknown, firstPrefs?: unknown }, firstYear?: string | number, lastYear?: string | number, born?: string, died?: string, bornApprox?: boolean, diedApprox?: boolean, bornSource?: string, diedSource?: string, bornCitation?: import('../../../core/src/life-dates.mjs').LifeDateCitation, diedCitation?: import('../../../core/src/life-dates.mjs').LifeDateCitation, gender?: string, genderSource?: string, officialProfiles?: Array<{ url: string, source?: string, label?: string }>, ord?: number | null, portrait?: import('../../../core/src/portrait.mjs').RecordPortrait }} PersonCard
+ * @typedef {{ id?: string, slug?: string, name?: string, title?: string, subtitle?: string, names?: Array<{ name?: string }>, elections?: PersonElectionRow[], parties?: Array<{ name?: string } | string>, totals?: { stood?: unknown, elected?: unknown, firstPrefs?: unknown }, firstYear?: string | number, lastYear?: string | number, born?: string, died?: string, bornApprox?: boolean, diedApprox?: boolean, bornApproxTo?: string, diedApproxTo?: string, bornSource?: string, diedSource?: string, bornCitation?: import('../../../core/src/life-dates.mjs').LifeDateCitation, diedCitation?: import('../../../core/src/life-dates.mjs').LifeDateCitation, gender?: string, genderSource?: string, officialProfiles?: Array<{ url: string, source?: string, label?: string }>, ord?: number | null, portrait?: import('../../../core/src/portrait.mjs').RecordPortrait }} PersonCard
  */
 /** The people who stood for a party, and whether the list stopped short (loadPartyPersons). @typedef {{ persons: PersonCard[], capped: boolean }} PartyPersons */
 /**
@@ -620,9 +620,12 @@ export class EntityBridgeMethods {
       lastYear: item.lastYear || null,
       born: item.born || null,
       died: item.died || null,
-      // A date its source gives only roughly, shown "c. 1962" (reference-dates.json approx).
+      // A date its source gives only roughly, shown "c. 1962" (reference-dates.json approx), or a
+      // span of years, shown "c. 1970–73" (approx names the span's last year).
       bornApprox: Boolean(item.bornApprox),
       diedApprox: Boolean(item.diedApprox),
+      bornApproxTo: item.bornApproxTo || null,
+      diedApproxTo: item.diedApproxTo || null,
       // Where each date comes from, said by the page (packages/core/src/life-dates.mjs).
       bornSource: item.bornSource || null,
       diedSource: item.diedSource || null,

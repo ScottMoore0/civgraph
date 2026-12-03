@@ -9802,7 +9802,7 @@ class UIController {
             : null;
         const portraitHtml = portraitShown ? String(portrait(portraitShown, { className: 'catalogue-detail__portrait' })) : '';
         const lifeDates = isCandidate && (entry.born || entry.died)
-            ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(circaText(formatDisplayDate(entry.born), entry.bornApprox))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(circaText(formatDisplayDate(entry.died), entry.diedApprox))}` : ''}</div>`
+            ? `<div class="catalogue-detail__life">${entry.born ? `Born ${esc(circaText(formatDisplayDate(entry.born), entry.bornApprox, entry.bornApproxTo))}` : ''}${entry.born && entry.died ? ' · ' : ''}${entry.died ? `Died ${esc(circaText(formatDisplayDate(entry.died), entry.diedApprox, entry.diedApproxTo))}` : ''}</div>`
             : '';
 
         // ---------------------------------------------------------------- headline figures

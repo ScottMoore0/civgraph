@@ -522,6 +522,9 @@ export interface EntityDetail {
   born?: string | null;
   bornApprox?: boolean;
   diedApprox?: boolean;
+  /** the last year of an approximate span: "c. 1970–73" */
+  bornApproxTo?: string | null;
+  diedApproxTo?: string | null;
   died?: string | null;
   bornSource?: string | null;
   diedSource?: string | null;
