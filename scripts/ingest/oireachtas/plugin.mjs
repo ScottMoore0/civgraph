@@ -57,5 +57,5 @@ export default definePlugin({
       network: true,
     },
   },
-  helpers: ['official_count_sheets.py'],
+  helpers: ['official_count_sheets.py', 'dail_sheets_read.py', 'dail_sheets_solve.py', 'dail_sheets_volumes.py'],
 });
