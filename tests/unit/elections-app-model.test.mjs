@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  EXTRACT_COLUMNS, NO_PARTY, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, foldLabel, outcomeOf,
+  EXTRACT_COLUMNS, NO_PARTY, candidacyGender, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, foldLabel, outcomeOf,
   tallyContest, toCsv, transfersReceived,
 } from '../../scripts/build/elections-app/model.mjs';
 
@@ -90,4 +90,15 @@ test('outcomes, transfers received, elected persons and CSV quoting', () => {
   assert.equal(transfersReceived({ counts: [{ total: 10, transfers: 0 }, { total: 5, transfers: -5 }, { total: 8, transfers: 3 }] }), 3);
   assert.deepEqual([...electedPersons([{ person_id: '1', elected: 1 }, { person_id: '2', status: 'Elected unopposed' }, { person_id: '3', elected: 0 }])], ['1', '2']);
   assert.equal(toCsv(['a', 'b'], [{ a: 'x, "y"', b: null }, { a: true, b: 2 }]), 'a,b\n"x, ""y""",\ntrue,2\n');
+});
+
+test("a candidacy's gender is its return's, else its person record's, never guessed", () => {
+  const people = new Map([['7', 'F'], ['8', 'M'], ['9', 'unknown']]);
+  assert.equal(candidacyGender({ gender: 'M', person_id: '7' }, people), 'M');   // the return wins
+  assert.equal(candidacyGender({ gender: '', person_id: '7' }, people), 'F');
+  assert.equal(candidacyGender({ gender: null, person_id: '8' }, people), 'M');
+  assert.equal(candidacyGender({ gender: null, person_id: '9' }, people), null);   // only M or F
+  assert.equal(candidacyGender({ gender: null, person_id: '10' }, people), null);
+  assert.equal(candidacyGender({ gender: null, person_id: null }, people), null);
+  assert.equal(candidacyGender({ gender: 'F' }), 'F');
 });

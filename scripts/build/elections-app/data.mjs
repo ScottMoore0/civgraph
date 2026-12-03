@@ -40,7 +40,7 @@ import { transfersTable } from './stv-transfers.mjs';
 import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import {
-  EXTRACT_COLUMNS, bodyToolStats, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
+  EXTRACT_COLUMNS, bodyToolStats, candidacyGender, contestFacts, decadeOf, electedPersons, emptyTally, extractRow, parseMeta, pct,
   tallyContest, tallyElection, toCsv,
 } from './model.mjs';
 
@@ -71,12 +71,14 @@ function walk(db, visit, filter = {}) {
   const contestsOf = db.prepare('SELECT seq, name, slug, seats_total, electorate, quota, turnout_pct, source_file, meta FROM contests WHERE election_key = ? ORDER BY seq');
   const candsOf = db.prepare('SELECT contest_seq, ord, person_id, name, party_label, party_id, first_prefs, final_votes, elected, excluded, status, gender, meta FROM candidacies WHERE election_key = ? ORDER BY contest_seq, ord');
   const provOf = db.prepare('SELECT contest_seq, status FROM contest_provenance WHERE election_key = ?');
+  const personGender = personGenders(db);
   for (const el of elections) {
     if (filter.bodies?.length && !filter.bodies.includes(el.body_slug)) continue;
     /** @type {Map<number, any[]>} */
     const bySeq = new Map();
     for (const c of /** @type {any[]} */ (candsOf.all(el.key))) {
       c.meta = parseMeta(c.meta);
+      c.gender = candidacyGender(c, personGender);
       if (!bySeq.has(c.contest_seq)) bySeq.set(c.contest_seq, []);
       /** @type {any[]} */ (bySeq.get(c.contest_seq)).push(c);
     }
@@ -87,6 +89,19 @@ function walk(db, visit, filter = {}) {
     });
     visit(el, contests);
   }
+}
+
+/**
+ * Each person's gender as the person's record holds it (the Browse person card, from
+ * scripts/lib/person-gender.mjs: sources only, cited on the person's page), M or F only.
+ * @param {import('@civgraph/storage/node').SqliteHandle} db
+ * @returns {Map<string, string>}
+ */
+function personGenders(db) {
+  const rows = /** @type {Array<{ id: string, gender: string }>} */ (db.prepare(
+    "SELECT id, json_extract(card, '$.gender') AS gender FROM person_cards WHERE id IS NOT NULL AND json_extract(card, '$.gender') IN ('M', 'F')",
+  ).all());
+  return new Map(rows.map((r) => [String(r.id), r.gender]));
 }
 
 /** @param {import('@civgraph/storage/node').SqliteHandle} db */
@@ -148,7 +163,7 @@ function auditMarkdown(a, dbFile) {
   lines.push(`- ${t.candidacies.toLocaleString('en-GB')} candidacies: party label on ${pct(t.labelled, t.candidacies)} (the rest "No party recorded" or blank); ${pct(t.linkedParty, t.labelled)} of labels fold to a party record through party_label_map; person link on ${pct(t.persons, t.candidacies)}; gender on ${pct(t.gender, t.candidacies)}.`);
   lines.push(`- Provenance per contest: verified ${pct(t.provenance.verified, t.contests)}, cited ${pct(t.provenance.cited, t.contests)}, recorded ${pct(t.provenance.recorded, t.contests)}, none ${pct(t.provenance.none, t.contests)}.`);
   lines.push('');
-  lines.push('Column key: **Cands** contests with candidate rows; **Votes** contests with any vote figure; **Count order** contests that record the count at which candidates were elected or excluded; **Stage totals** contests with real stage-by-stage totals (transfers recorded or totals changing between stages); **Electorate**, **Turnout** contests with that figure; **Unopposed** number of unopposed contests; **Party label** candidacies with a label other than "No party recorded"; **Label→party** labelled candidacies whose label folds to a party record; **Person** candidacies linked to a person record; **Gender** candidacies with M/F recorded; the last column is the share of contests whose provenance status is verified / cited / recorded.', '');
+  lines.push('Column key: **Cands** contests with candidate rows; **Votes** contests with any vote figure; **Count order** contests that record the count at which candidates were elected or excluded; **Stage totals** contests with real stage-by-stage totals (transfers recorded or totals changing between stages); **Electorate**, **Turnout** contests with that figure; **Unopposed** number of unopposed contests; **Party label** candidacies with a label other than "No party recorded"; **Label→party** labelled candidacies whose label folds to a party record; **Person** candidacies linked to a person record; **Gender** candidacies with M/F recorded, on the return or on the person record (sources only, never a name); the last column is the share of contests whose provenance status is verified / cited / recorded.', '');
   lines.push('## By body', '');
   lines.push(row(['Body', 'Span', ...HEAD]));
   lines.push(row(['---', '---', ...HEAD.map(() => '---:')]));

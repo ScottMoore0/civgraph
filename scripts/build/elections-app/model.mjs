@@ -95,6 +95,20 @@ export function stagesOf(meta) {
 }
 
 /**
+ * The candidacy's gender, M or F: the value its own return gives, else the gender its person's
+ * record holds (scripts/lib/person-gender.mjs: from sources only, each cited on the person's page,
+ * Wikidata P21 among them; never from a name), else null.
+ * @param {{ gender?: string | null, person_id?: string | null }} c
+ * @param {Map<string, string>} [personGender]  person id -> M or F
+ * @returns {'M' | 'F' | null}
+ */
+export function candidacyGender(c, personGender) {
+  if (c.gender === 'M' || c.gender === 'F') return c.gender;
+  const g = c.person_id ? personGender?.get(String(c.person_id)) : undefined;
+  return g === 'M' || g === 'F' ? g : null;
+}
+
+/**
  * Facts about one contest, from its row, parsed meta and candidacies.
  * @param {{ electorate?: number | null, turnout_pct?: number | null, quota?: number | null, seats_total?: number | null }} contest
  * @param {any} contestMeta
