@@ -15,7 +15,9 @@
  * DETECTORS (data only; these run anywhere)
  *
  *   omitted-loser      a poll was held (votes printed) but no candidate is "Not Elected"
- *   elected-vs-seats   elected members != seats, or the elected are not the top N by votes
+ *   elected-vs-seats   elected members != seats (a shortfall the contest records in countInfo
+ *                      Seats_Unfilled, seats left to co-option or vacant, is not a finding),
+ *                      or the elected are not the top N by votes
  *   status-blank       a candidate row with no Status
  *   partial-votes      some candidates of a contested division have votes and others none
  *   arithmetic         printed majority, valid poll, total poll (votes + spoiled), poll over
@@ -81,7 +83,8 @@ const LAYERS = 'data/elections/ni-local/layer-features.json';
 /**
  * @typedef {{
  *   Constituency_Name?: string, Number_Of_Seats?: unknown, Quota?: unknown, Majority_Printed?: unknown,
- *   Valid_Poll?: unknown, Total_Poll?: unknown, Spoiled?: unknown, Total_Electorate?: unknown, Seat_Type?: string
+ *   Valid_Poll?: unknown, Total_Poll?: unknown, Spoiled?: unknown, Total_Electorate?: unknown, Seat_Type?: string,
+ *   Seats_Unfilled?: unknown
  * }} CountInfo a bundle's countInfo
  */
 /** @typedef {{ title?: string, url?: string, urls?: string[], kind?: string }} BundleSource a bundle's citation */
@@ -262,13 +265,28 @@ function add(contest, type, severity, detail, candidate = '') {
 /** @param {Contest} c */
 const isContested = (c) => c.cands.some((x) => /** @type {number} */ (x.votes) > 0) || c.cands.some((x) => x.Status === 'Not Elected');
 
+/**
+ * Whether a contest's elected count differs from its seats in a way the record does not explain:
+ * seats left unfilled (too few nominations, left to co-option, vacant) are recorded as countInfo
+ * Seats_Unfilled, and elected + unfilled = seats is then no finding.
+ * @param {number} electedCount
+ * @param {number} seats
+ * @param {CountInfo} info
+ * @returns {boolean}
+ */
+export function unexplainedSeatCount(electedCount, seats, info) {
+  if (!seats || electedCount === seats) return false;
+  const unfilled = num(info?.Seats_Unfilled) || 0;
+  return electedCount + unfilled !== seats;
+}
+
 /** @param {Contest} contest */
 function detectStructure(contest) {
   const { cands, seats, info } = contest;
   const elected = cands.filter((c) => c.elected);
   const voted = cands.filter((c) => /** @type {number} */ (c.votes) > 0);
   for (const c of cands) if (!c.Status) add(contest, 'status-blank', 'high', 'candidate row has no Status', c.candidateName);
-  if (seats && elected.length !== seats) {
+  if (unexplainedSeatCount(elected.length, seats, info)) {
     add(contest, 'elected-vs-seats', 'high', `${elected.length} elected for ${seats} seat(s)`);
   }
   if (voted.length && voted.length < cands.length && cands.length > seats) {
