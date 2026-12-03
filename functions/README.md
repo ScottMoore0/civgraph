@@ -6,14 +6,16 @@ File-based routing: the path under `functions/` is the URL. `_api/persons/index.
 serves `/_api/persons`. Files prefixed `_` are shared modules, not routes.
 Since PKG-8 (8 Nov 2026) every route file under `_api/` and `api/` is a one-line re-export of
 its handler in `packages/api/src/handlers/` (the same tree) or `packages/api/src/v1/`; edit the
-handler there. The `_` helpers there are re-exports kept until 8 Dec 2026.
+handler there. No `_` helpers are left under `_api/` or `api/`. At the top, `_middleware.js` is the
+Pages middleware entry (a one-line re-export too); `_browse-page.js` and `_proni-shell.js` are shared
+modules that still hold their own code, as do the `data/`, `render/` and `analysis/` routes and `404.js`.
 
 ## The API
 
 | Route | Backed by | Notes |
 |---|---|---|
-| `_api/elections/` | D1 `civgraph-records` | The default election transport in production. Schema: `migrations/` (the records loader, `scripts/records/`). |
-| `_api/persons/`, `_api/sources/`, `_api/register-interests/` | D1 | All three are thin wrappers over `_api/_browse-index.js`. |
+| `_api/elections/` | D1 `civgraph-records` | The default election transport in production. Schema: `packages/schema/migrations/` (the records loader, `scripts/records/`). |
+| `_api/persons/`, `_api/sources/`, `_api/register-interests/` | D1 | All three are thin wrappers over `packages/api/src/handlers/_browse-index.js`. |
 | `_api/catalogue/`, `_api/layers/` | D1 `civgraph-records` | The map catalogue and the layer metadata (data phase 3). |
 | `_api/proni/` | D1 `proni-catalogue` | Powers the `/proni` app. |
 | `_api/contributions/` | KV `CIVGRAPH_CONTRIBUTION_QUEUE` | Map submissions. |
