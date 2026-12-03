@@ -120983,23 +120983,6 @@
   },
   {
    "batch": "dail-official-counts-2026-11-29",
-   "file": "dail-eireann/2014-05-23/dublin-west.json",
-   "title": "Dáil Bye-election, 23 May 2014: Constituency of Dublin West",
-   "publisher": "Houses of the Oireachtas",
-   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2014/2014-05-23_bye-election-to-the-31st-dail-which-was-held-on-23rd-may-2014-constituency-of-dublin-west_en.pdf",
-   "accessed": "2026-11-29",
-   "kind": "official",
-   "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "first preferences",
-    "valid poll"
-   ],
-   "disagreements": [],
-   "check": "Every candidate's first preferences and the valid poll compared with the results sheet (p. 1); all agree."
-  },
-  {
-   "batch": "dail-official-counts-2026-11-29",
    "file": "dail-eireann/2014-05-23/longford-westmeath.json",
    "title": "Dáil Bye-election, 23 May 2014: Constituency of Longford-Westmeath",
    "publisher": "Houses of the Oireachtas",
@@ -123283,6 +123266,24 @@
    ],
    "disagreements": [],
    "check": "Every candidate's first preferences compared with the results sheet (pp. 6-7); all agree. The totals at all 11 counts are taken from it."
+  },
+  {
+   "batch": "dail-official-counts-2026-11-29",
+   "file": "dail-eireann/2014-05-23/dublin-west.json",
+   "title": "Dáil Bye-election, 23 May 2014: Constituency of Dublin West",
+   "publisher": "Houses of the Oireachtas",
+   "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/dail/2014/2014-05-23_bye-election-to-the-31st-dail-which-was-held-on-23rd-may-2014-constituency-of-dublin-west_en.pdf",
+   "accessed": "2026-11-29",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "first preferences",
+    "valid poll",
+    "totals at every count"
+   ],
+   "disagreements": [],
+   "check": "Every candidate's first preferences compared with the results sheet (p. 1); all agree. The totals at all 6 counts are taken from it."
   }
  ]
 }
