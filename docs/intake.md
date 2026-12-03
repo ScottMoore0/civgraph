@@ -152,7 +152,7 @@ Each has its generated `REPORT.md` beside it.
 - **Batch ids** may be existing folder names (`batch-2026-11-05`), not only `YYYY-MM-DD-slug`; `init` takes the folder name.
 - **The entry point** is `scripts/intake/intake.mjs` (`npm run intake`), not `cli.mjs`.
 
-Not yet done: `requires` with `data/intake/<id>.json` receipts, the `code-diff` and RFC 6902 `patch-json` operations, `add-layers` (the tile builds after apply), per-target schema checks from the future `check:schema` registry, and `from-contribution`.
+Not built: `requires` with `data/intake/<id>.json` receipts, the `code-diff` and RFC 6902 `patch-json` operations, `add-layers` (the tile builds after apply; the `command` operation runs them today) and per-target schema checks from a future `check:schema` registry. Whether they are wanted is the owner's decision (refactor plan R11). `from-contribution` is built (see Contributions below).
 
 ## Ingest plugins
 

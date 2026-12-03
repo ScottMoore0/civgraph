@@ -251,6 +251,16 @@ def extract_party_labels(wikitext: str) -> list[str]:
     return labels
 
 
+def label_sort_key(label: str) -> tuple[str, str]:
+    """Case-insensitive order with a case-sensitive tie-break, so labels that differ only in case
+    (``AP``/``ap``) keep one order whatever Python's hash seed (they come out of sets)."""
+    return (label.casefold(), label)
+
+
+def sorted_labels(labels) -> list[str]:
+    return sorted(labels, key=label_sort_key)
+
+
 def council_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
@@ -363,8 +373,8 @@ def main() -> None:
     for year in YEARS:
         for council in COUNCILS:
             council_name = council["variants"][0]
-            wiki_labels = sorted(set(wiki_labels_by_council_year.get((str(year), council_name), [])), key=str.casefold)
-            local_labels = sorted(local_labels_by_council_year.get((str(year), council_name), set()), key=str.casefold)
+            wiki_labels = sorted_labels(set(wiki_labels_by_council_year.get((str(year), council_name), [])))
+            local_labels = sorted_labels(local_labels_by_council_year.get((str(year), council_name), set()))
             comparison_rows.append(
                 {
                     "year": str(year),
@@ -373,9 +383,9 @@ def main() -> None:
                     "local_label_count": str(len(local_labels)),
                     "wiki_labels": " | ".join(wiki_labels),
                     "local_party_names": " | ".join(local_labels),
-                    "shared_exact_labels": " | ".join(sorted(set(wiki_labels) & set(local_labels), key=str.casefold)),
-                    "wiki_only_labels": " | ".join(sorted(set(wiki_labels) - set(local_labels), key=str.casefold)),
-                    "local_only_labels": " | ".join(sorted(set(local_labels) - set(wiki_labels), key=str.casefold)),
+                    "shared_exact_labels": " | ".join(sorted_labels(set(wiki_labels) & set(local_labels))),
+                    "wiki_only_labels": " | ".join(sorted_labels(set(wiki_labels) - set(local_labels))),
+                    "local_only_labels": " | ".join(sorted_labels(set(local_labels) - set(wiki_labels))),
                 }
             )
 
