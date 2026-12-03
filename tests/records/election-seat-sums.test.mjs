@@ -28,8 +28,9 @@ function reports() {
     for (const row of /** @type {any[]} */ (db.prepare('SELECT election_key, seq, name, seats_total FROM contests').all())) {
       elections.get(row.election_key)?.contests.set(row.seq, { name: row.name, seats: row.seats_total, candidates: [] });
     }
-    for (const row of /** @type {any[]} */ (db.prepare('SELECT election_key, contest_seq, elected, party_id FROM candidacies').all())) {
-      elections.get(row.election_key)?.contests.get(row.contest_seq)?.candidates.push({ elected: row.elected, partyId: row.party_id });
+    // A party-list row counts the members it returned (its seats, in the candidacy's meta; the 1996 Forum).
+    for (const row of /** @type {any[]} */ (db.prepare("SELECT election_key, contest_seq, elected, party_id, json_extract(meta, '$.seats') AS seats FROM candidacies").all())) {
+      elections.get(row.election_key)?.contests.get(row.contest_seq)?.candidates.push({ elected: row.elected, partyId: row.party_id, seats: row.seats });
     }
     return new Map([...elections].map(([key, e]) => [key, seatSumIssues({ ...e, contests: [...e.contests.values()] })]));
   } finally { db.close(); }

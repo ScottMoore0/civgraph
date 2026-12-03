@@ -37,10 +37,16 @@ export default definePlugin({
       argv: ['python', 'scripts/ingest/oireachtas/build_dail_terms.py'],
       note: 'Reads the houses, debates index, first sittings and divisions governments-harvest caches, and the general elections in data/catalogue/catalogue.json; then node packages/registries/src/check.mjs.',
     },
+    'dail-official-counts': {
+      title: 'Compare every Dail count with the Oireachtas results volumes listed in data/elections/dail-official-volumes.json; write count sidecars (data/elections/dail-wikipedia-counts/), web-checked citations and dail-official-crosscheck.json (give --sources DIR --bundles DIR --write after --)',
+      argv: ['python', 'scripts/ingest/oireachtas/dail_official_counts.py'],
+      note: 'The volumes are read from a local folder (--sources); --bundles is the records build from before the batch, so a rerun compares like with like.',
+    },
     'dail-official': {
       title: 'Import the official Dail election archive into data/elections/dail-official-results.json and missing by-election stubs',
       argv: ['python', 'scripts/ingest/oireachtas/import-dail-official-zip.py'],
       network: true,
     },
   },
+  helpers: ['official_count_sheets.py'],
 });
