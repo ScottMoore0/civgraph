@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, RECORDS_DB } from '@civgraph/loader/paths.mjs';
-import { answerRecordApi, RECORD_API_ROUTES, recordApiRoute } from '@civgraph/loader/local-api.mjs';
+import { answerRecordApi, PREVIEW_ROUTES, RECORD_API_ROUTES, recordApiRoute } from '@civgraph/loader/local-api.mjs';
 
 const skip = !existsSync(RECORDS_DB) && 'no records build (npm run records:build)';
 
@@ -19,11 +19,12 @@ test('local-api: only the records routes, exactly', () => {
   }
 });
 
+// The records routes and the Elections app's unreleased routes (switched off unless set).
 test('local-api: scripts/dev/test-server.py passes on the same routes', () => {
   const py = readFileSync(path.join(REPO_ROOT, 'scripts/dev/test-server.py'), 'utf8');
   const match = /_API_ROUTE = re\.compile\(r'\^\/_api\/\(([^)]+)\)/.exec(py);
   assert.ok(match, 'route pattern not found in test-server.py');
-  assert.deepEqual(match[1].split('|').sort(), [...RECORD_API_ROUTES].sort());
+  assert.deepEqual(match[1].split('|').sort(), [...RECORD_API_ROUTES, ...Object.keys(PREVIEW_ROUTES).map((r) => r.replace('/_api/', ''))].sort());
 });
 
 test('local-api: other URLs, and a missing build, answer null', async () => {

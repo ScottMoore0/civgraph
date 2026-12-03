@@ -4325,7 +4325,12 @@ function buildDailWikipediaCountPayload(rawResult, sidecar, fallbackConstituency
     ? sourceTurnoutPct
     : (inferredTotalPoll !== null && electorate !== null && electorate > 0 ? inferredTotalPoll / electorate * 100 : null);
   const electedCount = sidecar.candidates.filter((candidate) => Number(candidate.electedAt || 0) > 0).length + autoReturned.length;
-  const seatCount = parseNumber(rawResult?.['seats'] ?? meta['Number_Of_Seats'] ?? meta['seats']) || electedCount;
+  // A sheet's seats are the seats contested: the outgoing Ceann Comhairle, returned without a
+  // poll and kept above, holds one more (the official volumes' 1973-97 sheets print "2" for
+  // Donegal-Leitrim in 1973, Cormac Breslin's constituency of three).
+  const statedSeats = parseNumber(rawResult?.['seats'] ?? meta['Number_Of_Seats'] ?? meta['seats']);
+  const fileStatesSeats = rawResult?.['seats'] != null || rawResult?.meta?.['Number_Of_Seats'] != null || rawResult?.meta?.['seats'] != null;
+  const seatCount = statedSeats ? statedSeats + (fileStatesSeats ? 0 : autoReturned.length) : electedCount;
   return {
     ...rawResult,
     validPoll: validPoll || rawResult?.['validPoll'] || null,
