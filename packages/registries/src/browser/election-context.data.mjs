@@ -57,10 +57,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 December 1922: ELECTION OF PRESIDENT",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1922-12-06/5/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -76,10 +77,11 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 19 September 1923: NOMINATION OF PRESIDENT",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1923-09-19/6/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -95,10 +97,18 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1927: NOMINATION OF PRESIDENT OF THE EXECUTIVE COUNCIL",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-06-23/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1927: NOMINATION OF MINISTERS, MEMBERS OF EXECUTIVE COUNCIL",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-06-23/8/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -114,10 +124,11 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 October 1927: NOMINATION OF PRESIDENT OF THE EXECUTIVE COUNCIL",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1927-10-11/3/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -132,10 +143,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 April 1930: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1930-04-02/2/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -151,10 +163,11 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1932: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1932-03-09/7/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -170,10 +183,11 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 8 February 1933: Nomination of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1933-02-08/3/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -189,10 +203,11 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 July 1937: Election of President of the Executive Council",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1937-07-21/3/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -225,10 +240,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 30 June 1938: Election of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1938-06-30/3/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -244,10 +260,25 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 July 1943: Election of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-07-01/3/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 July 1943: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-07-01/8/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 1 July 1943: Nomination of Members of Government—Motion (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1943-07-01/10/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -262,10 +293,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 June 1944: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-06-09/3/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 June 1944: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-06-09/8/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 June 1944: Appointment of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1944-06-09/12/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -285,10 +331,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 February 1948: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/5/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 18 February 1948: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1948-02-18/13/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -304,10 +358,18 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 13 June 1951: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 13 June 1951: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1951-06-13/12/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -324,10 +386,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 June 1954: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 June 1954: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/11/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 June 1954: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1954-06-02/12/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -342,10 +419,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 March 1957: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 March 1957: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/8/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 20 March 1957: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1957-03-20/9/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -360,10 +452,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1959: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1959-06-23/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1959: Appointment of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1959-06-23/9/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 June 1959: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1959-06-23/10/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -379,10 +486,25 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 October 1961: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/3/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 October 1961: Nomination of Members of Government: Motion of Approval",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/8/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 October 1961: Nomination of Members of Government. - Motion of Approval (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1961-10-11/10/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -397,10 +519,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 April 1965: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1965-04-21/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 21 April 1965: Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1965-04-21/9/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -415,10 +545,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 November 1966: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1966-11-10/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 November 1966: Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1966-11-10/9/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -433,10 +571,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 July 1969: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1969-07-02/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 July 1969: Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1969-07-02/9/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 2 July 1969: Nomination of Members of Government (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1969-07-02/11/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -452,10 +605,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 March 1973: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1973-03-14/3/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 March 1973: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1973-03-14/10/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -470,10 +631,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 5 July 1977: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-07-05/7/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 5 July 1977: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1977-07-05/11/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -488,10 +657,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 December 1979: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1979-12-11/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 December 1979: Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1979-12-11/6/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -508,10 +685,18 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 30 June 1981: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 30 June 1981: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1981-06-30/11/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -527,10 +712,18 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1982: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-09/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 1982: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-03-09/8/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -546,10 +739,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 December 1982: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-12-14/7/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 December 1982: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1982-12-14/14/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -565,10 +766,18 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 March 1987: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-10/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 10 March 1987: Appointment of Taoiseach and Nomination of Members of Government (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1987-03-10/13/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -584,10 +793,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 12 July 1989: Nomination of Taoiseach (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-07-12/2/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 12 July 1989: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1989-07-12/7/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -603,10 +820,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 February 1992: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1992-02-11/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 February 1992: Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1992-02-11/9/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 11 February 1992: Nomination of Members of Government (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1992-02-11/12/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -622,10 +854,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 12 January 1993: Nomination of Taoiseach (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1993-01-12/2/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 12 January 1993: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1993-01-12/7/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -642,10 +882,25 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 December 1994: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1994-12-15/18/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 December 1994: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1994-12-15/28/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 15 December 1994: Appointment of Taoiseach and Nomination of Members of Government (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1994-12-15/31/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -662,10 +917,25 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 June 1997: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1997-06-26/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 June 1997: Appointment of Taoiseach and Nomination of Members of the Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1997-06-26/11/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 26 June 1997: Appointment of Taoiseach and Nomination of Members of the Government (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/1997-06-26/13/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -681,10 +951,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 June 2002: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2002-06-06/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 June 2002: Appointment of Taoiseach and Nomination of Members of Government: Motion",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2002-06-06/6/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -701,10 +979,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 June 2007: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2007-06-14/8/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 June 2007: Appointment of Taoiseach and Nomination of Members of Government: Motion",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2007-06-14/13/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -721,10 +1007,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 7 May 2008: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2008-05-07/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 7 May 2008: Appointment of Taoiseach and Nomination of Members of Government: Motion",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2008-05-07/12/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -740,10 +1034,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 2011: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2011-03-09/4/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 March 2011: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2011-03-09/10/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -760,10 +1062,11 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 6 May 2016: Nomination of Taoiseach (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2016-05-06/3/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -780,10 +1083,25 @@ export default {
    "minority": true,
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 June 2017: Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2017-06-14/3/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 June 2017: Nomination of Taoiseach (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2017-06-14/5/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 14 June 2017: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2017-06-14/12/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -800,17 +1118,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29",
-     "note": "the list gives 26 June 2020"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 27 June 2020: Nomination of Taoiseach (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2020-06-27/4/",
+     "accessed": "2026-12-03"
     },
     {
-     "kind": "web",
-     "title": "Wikipedia, \"32nd government of Ireland\"",
-     "url": "https://en.wikipedia.org/wiki/32nd_government_of_Ireland",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 27 June 2020: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2020-06-27/11/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -827,10 +1146,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 17 December 2022: Taoiseach a Ainmniú - Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2022-12-17/3/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 17 December 2022: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2022-12-17/9/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -847,10 +1174,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 April 2024: Taoiseach a Ainmniú - Nomination of Taoiseach",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2024-04-09/8/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 9 April 2024: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2024-04-09/19/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -867,10 +1202,18 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"Irish cabinets since 1919\"",
-     "url": "https://en.wikipedia.org/wiki/Irish_cabinets_since_1919",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 January 2025: Taoiseach a Ainmniú (Atógáil) - Nomination of Taoiseach (Resumed)",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2025-01-23/7/",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Dáil Éireann debate, 23 January 2025: Appointment of Taoiseach and Nomination of Members of Government",
+     "publisher": "Houses of the Oireachtas",
+     "url": "https://www.oireachtas.ie/en/debates/debate/dail/2025-01-23/13/",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -889,10 +1232,25 @@ export default {
    "note": "Elected First Minister and deputy First Minister (designate) on 1 July 1998; took office when power was devolved on 2 December 1999.",
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "The Northern Ireland Act 1998 (Appointed Day) Order 1999 (SI 1999/3208): 2 December 1999 appointed for devolution",
+     "publisher": "The National Archives (legislation.gov.uk)",
+     "url": "https://www.legislation.gov.uk/uksi/1999/3208/made",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 1 July 1998: election of the First Minister (Designate) and Deputy First Minister (Designate)",
+     "publisher": "Northern Ireland Assembly",
+     "url": "http://archive.niassembly.gov.uk/record/reports/980701.htm",
+     "accessed": "2026-12-03"
+    },
+    {
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 29 November 1999: nomination of Ministers",
+     "publisher": "Northern Ireland Assembly",
+     "url": "http://archive.niassembly.gov.uk/record/reports/991129.htm",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -910,10 +1268,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 6 November 2001: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "http://archive.niassembly.gov.uk/record/reports/011106.htm",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -931,10 +1290,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 8 May 2007: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "http://archive.niassembly.gov.uk/record/reports2007/070508.htm",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -952,10 +1312,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 5 June 2008: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "http://archive.niassembly.gov.uk/record/reports2007/080605.htm",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -973,10 +1334,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 12 May 2011: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "http://archive.niassembly.gov.uk/record/reports2011/110512.htm",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -994,10 +1356,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 11 January 2016: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "https://aims.niassembly.gov.uk/officialreport/report.aspx?&eveDate=2016/01/11&docID=253922",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -1015,10 +1378,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 11 January 2020: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "https://aims.niassembly.gov.uk/officialreport/report.aspx?&eveDate=2020/01/11&docID=290745",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -1036,10 +1400,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 17 June 2021: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "https://aims.niassembly.gov.uk/officialreport/report.aspx?&eveDate=2021/06/17&docID=342077",
+     "accessed": "2026-12-03"
     }
    ]
   },
@@ -1057,10 +1422,11 @@ export default {
    ],
    "citations": [
     {
-     "kind": "web",
-     "title": "Wikipedia, \"First Minister and deputy First Minister\"",
-     "url": "https://en.wikipedia.org/wiki/First_Minister_and_deputy_First_Minister",
-     "accessed": "2026-11-29"
+     "kind": "official",
+     "title": "Northern Ireland Assembly, Official Report, 3 February 2024: election of the First Minister and deputy First Minister",
+     "publisher": "Northern Ireland Assembly",
+     "url": "https://aims.niassembly.gov.uk/officialreport/report.aspx?&eveDate=2024/02/03&docID=386860",
+     "accessed": "2026-12-03"
     }
    ]
   }
