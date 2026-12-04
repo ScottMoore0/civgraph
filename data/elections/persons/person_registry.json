@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173024,
+ "idHighWater": 173056,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173016
+    173048
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173021
+    173053
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173023
+    173055
    ]
   },
   {
@@ -38317,7 +38317,8 @@
     "northern-ireland-assembly"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "UUP"
    ],
    "keyedBy": "id",
    "provenance": "curated (Full election tables.xlsx, carried forward)",
@@ -43193,7 +43194,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173024
+    173056
    ]
   },
   {
@@ -60532,7 +60533,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173018
+    173050
    ]
   },
   {
@@ -63851,8 +63852,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173011,
-    173022
+    173043,
+    173054
    ]
   },
   {
@@ -77493,7 +77494,8 @@
     "londonderry-rural-district-council"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -106591,6 +106593,7 @@
     "local-government"
    ],
    "parties": [
+    "Independent Unionist",
     "UUP"
    ],
    "keyedBy": "id",
@@ -130238,6 +130241,7 @@
     "newry-urban-district-council"
    ],
    "parties": [
+    "Irish Citizen Association",
     "SDLP"
    ],
    "keyedBy": "id",
@@ -138491,6 +138495,7 @@
     "strabane-rural-district-council"
    ],
    "parties": [
+    "Nationalist Party",
     "SDLP"
    ],
    "keyedBy": "id",
@@ -146513,7 +146518,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    173012
+    173044
    ]
   },
   {
@@ -166331,7 +166336,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173020
+    173052
    ]
   },
   {
@@ -169906,7 +169911,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173019
+    173051
    ]
   },
   {
@@ -178597,6 +178602,7 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
+    "Anti-Partitionist",
     "Nationalist Party"
    ],
    "keyedBy": "id",
@@ -200010,7 +200016,8 @@
    ],
    "parties": [
     "Independent Unionist",
-    "Individual Traders' Association"
+    "Individual Traders' Association",
+    "Ratepayers' Association"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -202514,7 +202521,8 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
-    "Independent Unionist"
+    "Independent Unionist",
+    "Ratepayers' Association"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -204848,7 +204856,8 @@
     "portrush-urban-district-council"
    ],
    "parties": [
-    "NI Labour"
+    "NI Labour",
+    "Ratepayers' Association"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -207339,7 +207348,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -208802,7 +208813,8 @@
     "omagh-rural-district-council"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -226677,7 +226689,8 @@
     "local-government"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "NI Labour"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -228140,7 +228153,8 @@
     "local-government"
    ],
    "parties": [
-    "DUP"
+    "DUP",
+    "Protestant Unionist"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -229784,6 +229798,7 @@
     "newry-no-2-rural-district-council"
    ],
    "parties": [
+    "Independent",
     "Ulster Liberal Party"
    ],
    "keyedBy": "id",
@@ -236717,6 +236732,7 @@
     "local-government"
    ],
    "parties": [
+    "Independent",
     "UUP"
    ],
    "keyedBy": "id",
@@ -241661,7 +241677,8 @@
     "local-government"
    ],
    "parties": [
-    "Alliance"
+    "Alliance",
+    "Ulster Liberal"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -250900,6 +250917,7 @@
     "tyrone-county-council"
    ],
    "parties": [
+    "Nationalist Party",
     "SDLP"
    ],
    "keyedBy": "id",
@@ -255382,6 +255400,7 @@
     "strabane-urban-district-council"
    ],
    "parties": [
+    "Nationalist Party",
     "SDLP"
    ],
    "keyedBy": "id",
@@ -327232,7 +327251,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    173013
+    173045
    ]
   },
   {
@@ -336732,6 +336751,8 @@
     "newry-no-2-rural-district-council"
    ],
    "parties": [
+    "Independent",
+    "Nationalist Party",
     "SDLP",
     "Sinn Féin"
    ],
@@ -361791,7 +361812,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    173009
+    173041
    ]
   },
   {
@@ -509417,7 +509438,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    173010
+    173042
    ]
   },
   {
@@ -510770,7 +510791,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173017
+    173049
    ]
   },
   {
@@ -512933,7 +512954,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173014
+    173046
    ]
   },
   {
@@ -561037,7 +561058,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    173015
+    173047
    ]
   },
   {
@@ -677479,6 +677500,7 @@
     "local-government"
    ],
    "parties": [
+    "Independent",
     "UUP"
    ],
    "keyedBy": "id",
@@ -683570,7 +683592,9 @@
     "clogher-rural-district-council",
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -683664,7 +683688,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -683778,7 +683804,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -683806,7 +683834,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -683943,7 +683973,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -684069,7 +684101,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -684097,7 +684131,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -684497,7 +684533,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -684951,7 +684989,9 @@
     "strabane-urban-district-council",
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -686174,7 +686214,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -686709,7 +686751,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -686882,7 +686926,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -686994,7 +687040,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -689695,7 +689743,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -693028,6 +693078,7 @@
     "northern-ireland-assembly"
    ],
    "parties": [
+    "Independent",
     "UUP"
    ],
    "keyedBy": "id",
@@ -694091,7 +694142,9 @@
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -704842,7 +704895,9 @@
     "ballymena-borough-council",
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -705723,7 +705778,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -705936,7 +705993,9 @@
     "lurgan-rural-district-council",
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -706570,7 +706629,9 @@
     "armagh-county-council",
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -708534,7 +708595,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -708883,7 +708946,9 @@
     "ballyclare-urban-district-council",
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -709096,6 +709161,7 @@
     "newry-no-2-rural-district-council"
    ],
    "parties": [
+    "Independent",
     "Nationalist Party"
    ],
    "keyedBy": "id",
@@ -709238,7 +709304,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -709359,7 +709427,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -709886,7 +709956,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -711129,7 +711201,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -711251,7 +711325,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -711704,7 +711780,9 @@
     "lurgan-borough-council",
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -711789,7 +711867,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -713079,6 +713159,7 @@
     "armagh-rural-district-council"
    ],
    "parties": [
+    "Commonwealth Labour Party",
     "UUP"
    ],
    "keyedBy": "id",
@@ -714371,7 +714452,9 @@
     "clogher-rural-district-council",
     "irvinestown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -714734,7 +714817,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -715420,7 +715505,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -715780,7 +715867,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -716054,7 +716143,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -716424,7 +716515,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -717089,7 +717182,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -717909,7 +718004,9 @@
     "cookstown-urban-district-council",
     "hillsborough-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -718244,7 +718341,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -718451,7 +718550,9 @@
     "armagh-rural-district-council",
     "keady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -719671,7 +719772,9 @@
     "portadown-borough-council",
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -721691,7 +721794,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -722358,7 +722463,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -722760,7 +722867,9 @@
     "cookstown-urban-district-council",
     "portadown-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -723503,7 +723612,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -724677,7 +724788,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -725737,7 +725850,9 @@
     "armagh-county-council",
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -726178,7 +726293,9 @@
     "newry-urban-district-council",
     "tandragee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -729076,7 +729193,9 @@
    "bodies": [
     "lurgan-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -731437,7 +731556,9 @@
    "bodies": [
     "aghalee-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -731947,7 +732068,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -731975,7 +732098,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -733517,7 +733642,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -733720,7 +733847,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -733948,7 +734077,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -735855,7 +735986,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -735882,7 +736015,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -736108,7 +736243,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -736164,7 +736301,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -736576,7 +736715,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -736801,7 +736942,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -739419,7 +739562,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -740174,7 +740319,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -740380,7 +740527,9 @@
    "bodies": [
     "aghalee-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -740577,7 +740726,9 @@
     "ballymena-borough-council",
     "castleblayney-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -744317,7 +744468,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -745289,7 +745442,9 @@
    "bodies": [
     "armagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -745629,7 +745784,9 @@
    "bodies": [
     "armagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -746998,7 +747155,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -747884,7 +748043,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -748239,7 +748400,9 @@
    "bodies": [
     "portadown-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -748267,7 +748430,9 @@
     "armagh-rural-district-council",
     "londonderry-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "Derry Labour Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -748807,7 +748972,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -748835,7 +749002,9 @@
     "lisnaskea-rural-district-council",
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -749324,7 +749493,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -749961,7 +750132,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -750804,7 +750977,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -751115,7 +751290,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -752127,7 +752304,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -754062,7 +754241,9 @@
     "irvinestown-rural-district-council",
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -756449,7 +756630,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -756590,7 +756773,9 @@
    "bodies": [
     "lurgan-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -766750,7 +766935,8 @@
    ],
    "parties": [
     "Independent",
-    "Irish Independence Party"
+    "Irish Independence Party",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -767269,7 +767455,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -767333,7 +767521,9 @@
     "dromore-urban-district-council",
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -767488,7 +767678,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -767627,7 +767819,9 @@
     "antrim-town-commissioners",
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -768617,7 +768811,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -768766,7 +768962,9 @@
    "bodies": [
     "banbridge-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -769055,7 +769253,8 @@
     "banbridge-urban-district-council"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Ratepayers' Association"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -769277,7 +769476,9 @@
     "ballymena-borough-council",
     "ballymena-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -770515,7 +770716,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -770992,7 +771195,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -771782,7 +771987,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -771908,6 +772115,7 @@
     "Independent",
     "Independent Nationalist",
     "Local Labour",
+    "National League",
     "Nationalist Party"
    ],
    "keyedBy": "id",
@@ -772050,6 +772258,7 @@
    ],
    "parties": [
     "Independent",
+    "Nationalist Party",
     "Progressive"
    ],
    "keyedBy": "id",
@@ -772481,7 +772690,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -774001,7 +774212,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -774577,6 +774790,7 @@
     "belfast-county-borough-council-aldermen"
    ],
    "parties": [
+    "Belfast Labour",
     "NI Labour"
    ],
    "keyedBy": "id",
@@ -774912,7 +775126,8 @@
     "kilkeel-urban-district-council"
    ],
    "parties": [
-    "British Legion"
+    "British Legion",
+    "UUP"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -775226,7 +775441,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -775416,7 +775633,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -776581,7 +776800,10 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist",
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -777253,7 +777475,9 @@
    "bodies": [
     "banbridge-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -777284,7 +777508,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -777662,7 +777888,10 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist",
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -778076,7 +778305,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -778846,7 +779077,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -780141,7 +780374,9 @@
     "carrickfergus-borough-council",
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -780333,7 +780568,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -780909,7 +781146,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -781831,7 +782070,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -782036,7 +782277,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -782158,7 +782401,8 @@
     "londonderry-county-borough-council"
    ],
    "parties": [
-    "Independent Unionist"
+    "Independent Unionist",
+    "UUP"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -782248,7 +782492,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -782485,7 +782731,9 @@
     "londonderry-county-borough-council",
     "londonderry-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -782876,7 +783124,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -783746,6 +783996,7 @@
     "londonderry-county-borough-council-aldermen"
    ],
    "parties": [
+    "British Legion",
     "UUP"
    ],
    "keyedBy": "id",
@@ -783896,7 +784147,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -784142,7 +784395,8 @@
     "londonderry-county-borough-council"
    ],
    "parties": [
-    "Ratepayers' Association"
+    "Ratepayers' Association",
+    "UUP"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -784970,7 +785224,9 @@
     "antrim-rural-district-council",
     "ballyclare-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -786144,7 +786400,9 @@
     "londonderry-county-borough-council",
     "londonderry-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -786333,7 +786591,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -787514,7 +787774,9 @@
     "coleraine-borough-council",
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -787696,7 +787958,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -789320,7 +789584,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -789804,7 +790070,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -790206,7 +790474,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -790426,7 +790696,8 @@
     "ballyclare-urban-district-council"
    ],
    "parties": [
-    "Progressive"
+    "Progressive",
+    "Ratepayers' Association"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -790621,7 +790892,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -790648,7 +790921,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -791046,7 +791321,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -791591,7 +791868,9 @@
     "antrim-county-council",
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -792103,7 +792382,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -792889,7 +793170,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -793241,7 +793524,9 @@
    "bodies": [
     "londonderry-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -795122,7 +795407,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -795389,7 +795676,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -796042,7 +796331,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -797502,7 +797793,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -799359,7 +799652,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -800246,7 +800541,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -800546,7 +800843,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -802397,7 +802696,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -803034,7 +803335,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -804104,7 +804407,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -804274,7 +804579,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -804507,7 +804814,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -805125,7 +805434,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -805335,7 +805646,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -805770,7 +806083,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -806653,7 +806968,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -806852,7 +807169,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -807518,7 +807837,9 @@
    "bodies": [
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -808317,7 +808638,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -808400,7 +808723,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -808486,7 +808811,9 @@
     "belfast-county-borough-council",
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -808750,7 +809077,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -808867,7 +809196,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -809858,7 +810189,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -810059,7 +810392,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -810524,7 +810859,9 @@
    "bodies": [
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -810552,7 +810889,9 @@
    "bodies": [
     "aughnacloy-town-commissioners"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -810719,7 +811058,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -810877,7 +811218,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -811023,7 +811366,10 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist",
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -811320,7 +811666,9 @@
    "bodies": [
     "coleraine-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -811548,7 +811896,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -811576,7 +811926,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -811917,7 +812269,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -812126,7 +812480,8 @@
     "warrenpoint-urban-district-council"
    ],
    "parties": [
-    "Independent Nationalist"
+    "Independent Nationalist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -812870,7 +813225,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -813431,7 +813788,9 @@
    "bodies": [
     "banbridge-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -815209,7 +815568,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -815853,7 +816214,9 @@
    "bodies": [
     "banbridge-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -816133,7 +816496,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -816689,7 +817054,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -817044,7 +817411,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -817698,7 +818067,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -817851,7 +818222,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -817992,7 +818365,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -819135,7 +819510,9 @@
    "bodies": [
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -819562,7 +819939,8 @@
     "clogher-rural-district-council"
    ],
    "parties": [
-    "Nationalist Party"
+    "Nationalist Party",
+    "UUP"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -821454,7 +821832,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -822424,7 +822804,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -822696,7 +823078,9 @@
    "bodies": [
     "aughnacloy-town-commissioners"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -824720,7 +825104,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -826125,7 +826511,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -827621,7 +828009,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -827678,7 +828068,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -827998,7 +828390,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -828759,7 +829153,9 @@
     "antrim-county-council",
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -828849,6 +829245,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
+    "Irish Labour",
     "UUP"
    ],
    "keyedBy": "id",
@@ -828965,7 +829362,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -829915,7 +830314,9 @@
    "bodies": [
     "kilkeel-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -830285,7 +830686,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -830528,7 +830931,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -830583,7 +830988,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -831597,7 +832004,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -831654,7 +832063,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -832142,7 +832553,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -832768,7 +833181,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -833254,7 +833669,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -833727,7 +834144,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -835026,7 +835445,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -835736,7 +836157,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -836339,7 +836762,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -837730,7 +838155,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -838201,7 +838628,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Citizen Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -838911,7 +839340,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -838969,7 +839400,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -839029,7 +839462,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -839177,7 +839612,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -839238,6 +839675,7 @@
    ],
    "parties": [
     "Anti-Partitionist",
+    "Independent",
     "Irish Labour",
     "NI Labour"
    ],
@@ -839325,7 +839763,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -839610,7 +840050,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -839671,7 +840113,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -839821,7 +840265,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -840067,7 +840513,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -840094,7 +840542,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -841116,7 +841566,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -842079,7 +842531,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -842106,7 +842560,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -842280,7 +842736,9 @@
    "bodies": [
     "kilkeel-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -842511,7 +842969,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -842716,7 +843176,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -843268,7 +843730,9 @@
    "bodies": [
     "aughnacloy-town-commissioners"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -843530,7 +843994,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -844632,7 +845098,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -844686,7 +845154,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -846011,7 +846481,9 @@
    "bodies": [
     "downpatrick-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -846765,7 +847237,9 @@
    "bodies": [
     "londonderry-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -846824,7 +847298,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -847027,7 +847503,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -848469,7 +848947,9 @@
    "bodies": [
     "londonderry-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -848642,7 +849122,9 @@
    "bodies": [
     "cookstown-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -849456,7 +849938,9 @@
     "enniskillen-rural-district-council",
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -850047,7 +850531,9 @@
    "bodies": [
     "dungannon-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -850704,7 +851190,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -851584,7 +852072,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -853269,7 +853759,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -854316,7 +854808,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -854401,7 +854895,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -854862,7 +855358,9 @@
    "bodies": [
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -854918,7 +855416,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -855738,7 +856238,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -856570,7 +857072,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -856598,7 +857102,9 @@
    "bodies": [
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -857197,7 +857703,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -857896,7 +858404,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -858377,7 +858887,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -858606,7 +859118,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -858779,7 +859293,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -858806,7 +859322,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -858837,7 +859355,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -859578,7 +860098,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -859777,7 +860299,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860258,7 +860782,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860285,7 +860811,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860312,7 +860840,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860366,7 +860896,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860600,7 +861132,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "National League"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860627,7 +861161,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860876,7 +861412,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -862085,7 +862623,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -862992,7 +863532,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863188,7 +863730,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863242,7 +863786,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863269,7 +863815,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863583,7 +864131,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -863696,7 +864246,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863902,7 +864454,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863929,7 +864483,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -863956,7 +864512,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864362,7 +864920,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864702,7 +865262,9 @@
    "bodies": [
     "warrenpoint-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -865303,7 +865865,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -867121,7 +867685,9 @@
    "bodies": [
     "portadown-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -868867,7 +869433,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -869142,7 +869710,9 @@
     "limavady-rural-district-council",
     "londonderry-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -869268,7 +869838,9 @@
     "londonderry-county-council",
     "londonderry-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -869662,7 +870234,8 @@
     "strabane-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -869757,7 +870330,9 @@
    "bodies": [
     "castlereagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -871121,7 +871696,9 @@
     "newry-no-1-rural-district-council",
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -871186,7 +871763,9 @@
     "fermanagh-county-council",
     "irvinestown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -871337,7 +871916,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -871616,7 +872197,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -872211,7 +872794,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -872240,7 +872825,9 @@
     "fermanagh-county-council",
     "lisnaskea-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -872444,7 +873031,9 @@
     "londonderry-county-council",
     "magherafelt-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -872646,7 +873235,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -873789,7 +874380,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -873969,7 +874562,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -874028,7 +874623,9 @@
     "fermanagh-county-council",
     "irvinestown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -874349,7 +874946,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -874640,7 +875239,9 @@
     "enniskillen-rural-district-council",
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -874887,7 +875488,8 @@
     "enniskillen-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -875424,7 +876026,9 @@
     "antrim-county-council",
     "larne-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -875646,7 +876250,9 @@
     "fermanagh-county-council",
     "lisburn-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -876552,7 +877158,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -877551,7 +878159,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -878880,7 +879490,9 @@
     "enniskillen-rural-district-council",
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -879319,7 +879931,8 @@
     "lisnaskea-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -880719,7 +881332,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -881201,7 +881816,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -881772,7 +882389,9 @@
    "bodies": [
     "castlereagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -881946,7 +882565,9 @@
     "fermanagh-county-council",
     "hillsborough-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -882298,7 +882919,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -882822,7 +883445,9 @@
    "bodies": [
     "londonderry-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -883156,7 +883781,8 @@
     "fermanagh-county-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -883599,7 +884225,9 @@
    "bodies": [
     "east-down-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -883626,7 +884254,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -883933,7 +884563,9 @@
     "irvinestown-rural-district-council",
     "lisnaskea-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -884106,7 +884738,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Anti-Partitionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -884526,7 +885160,9 @@
    "bodies": [
     "newry-no-1-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -884906,7 +885542,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -886718,7 +887356,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -887093,7 +887733,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -887878,7 +888520,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -887973,7 +888617,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -888209,7 +888855,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -889101,7 +889749,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -889692,7 +890342,9 @@
     "bangor-borough-council",
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -889968,7 +890620,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -890148,7 +890802,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -890758,7 +891414,9 @@
     "enniskillen-rural-district-council",
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -893212,7 +893870,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -894451,6 +895111,7 @@
     "ballycastle-rural-district-council"
    ],
    "parties": [
+    "Anti-Partitionist",
     "Nationalist Party"
    ],
    "keyedBy": "id",
@@ -895946,7 +896607,9 @@
     "antrim-county-council",
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -896463,7 +897126,9 @@
    "bodies": [
     "irvinestown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -897372,7 +898037,9 @@
    "bodies": [
     "magherafelt-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -898348,7 +899015,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Anti-Partitionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -898789,7 +899458,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -900292,7 +900963,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -900520,7 +901193,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -901559,7 +902234,9 @@
    "bodies": [
     "irvinestown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -901616,7 +902293,9 @@
    "bodies": [
     "antrim-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -901670,7 +902349,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -903153,7 +903834,9 @@
    "bodies": [
     "dungannon-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -906545,7 +907228,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -906603,7 +907288,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -907677,7 +908364,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -908547,7 +909236,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -909044,7 +909735,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -909826,7 +910519,9 @@
    "bodies": [
     "dungannon-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -909994,7 +910689,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -911646,7 +912343,8 @@
     "strabane-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -911875,7 +912573,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -912125,7 +912825,9 @@
     "belfast-county-borough-council-aldermen",
     "north-down-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -912418,7 +913120,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -912501,7 +913205,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -915132,7 +915838,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -915434,7 +916142,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -915493,7 +916203,8 @@
     "lisnaskea-rural-district-council"
    ],
    "parties": [
-    "Liberal"
+    "Liberal",
+    "UUP"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -916112,7 +916823,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -916444,7 +917157,8 @@
     "strabane-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -917122,7 +917836,9 @@
    "bodies": [
     "irvinestown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -917149,7 +917865,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -917179,7 +917897,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -917734,7 +918454,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -918600,7 +919322,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -919454,7 +920178,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -919965,7 +920691,8 @@
     "strabane-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -920484,7 +921211,9 @@
    "bodies": [
     "londonderry-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -920946,7 +921675,9 @@
    "bodies": [
     "magherafelt-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -921092,7 +921823,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -921914,7 +922647,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -922055,7 +922790,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -922085,7 +922822,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -922202,7 +922941,9 @@
    "bodies": [
     "londonderry-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -922287,7 +923028,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -922495,7 +923238,9 @@
    "bodies": [
     "castlederg-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -922522,7 +923267,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -922779,7 +923526,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -924070,7 +924819,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -924500,7 +925251,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -924554,7 +925307,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -925327,7 +926082,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -925383,7 +926140,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -925547,7 +926306,9 @@
    "bodies": [
     "limavady-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -927359,7 +928120,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -928482,7 +929245,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -928737,7 +929502,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -928765,7 +929532,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -928819,7 +929588,9 @@
    "bodies": [
     "magherafelt-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -931306,7 +932077,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -931450,7 +932223,9 @@
     "londonderry-county-council",
     "londonderry-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -931532,7 +932307,9 @@
     "belfast-county-borough-council",
     "belfast-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -932125,7 +932902,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -933626,7 +934405,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -934138,7 +934919,9 @@
     "dungannon-rural-district-council",
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -934917,7 +935700,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -935253,7 +936038,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -936191,7 +936978,9 @@
    "bodies": [
     "limavady-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -936465,7 +937254,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -936803,7 +937594,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -937585,7 +938378,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -937699,7 +938494,9 @@
    "bodies": [
     "castlereagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -939014,7 +939811,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -941713,7 +942512,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -942336,7 +943137,9 @@
     "belfast-county-borough-council",
     "down-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -943001,7 +943804,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -943337,7 +944142,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -944107,7 +944914,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -944513,7 +945322,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -944540,7 +945351,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -944911,7 +945724,9 @@
    "bodies": [
     "limavady-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -944938,7 +945753,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -946422,7 +947239,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -946479,7 +947298,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -946764,7 +947585,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -946878,7 +947701,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -947105,7 +947930,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -948203,7 +949030,10 @@
     "clogher-rural-district-council",
     "limavady-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist",
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -948748,7 +949578,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -949414,7 +950246,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -949731,7 +950565,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -950461,7 +951297,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -952379,7 +953217,8 @@
     "lisnaskea-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -952495,7 +953334,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -952579,7 +953420,9 @@
    "bodies": [
     "castlederg-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -953034,7 +953877,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -953094,7 +953939,9 @@
    "bodies": [
     "enniskillen-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -953970,7 +954817,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -954195,7 +955044,9 @@
     "ballymena-rural-district-council",
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -955392,7 +956243,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -955774,7 +956627,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -955801,7 +956656,9 @@
    "bodies": [
     "castlederg-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -956917,7 +957774,9 @@
    "bodies": [
     "lisnaskea-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -957461,7 +958320,9 @@
    "bodies": [
     "dungannon-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -957488,7 +958349,9 @@
    "bodies": [
     "castlederg-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -958195,7 +959058,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -958249,7 +959114,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -958685,7 +959552,9 @@
    "bodies": [
     "strabane-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -961178,7 +962047,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -961426,7 +962297,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -961459,7 +962332,9 @@
    "bodies": [
     "limavady-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -961514,7 +962389,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -961595,7 +962472,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -962030,7 +962909,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -962294,7 +963175,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -962640,7 +963523,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -963300,7 +964185,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -964418,7 +965305,9 @@
    "bodies": [
     "magherafelt-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -964638,7 +965527,9 @@
    "bodies": [
     "omagh-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -965139,7 +966030,9 @@
    "bodies": [
     "enniskillen-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -965328,7 +966221,9 @@
    "bodies": [
     "omagh-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -965750,7 +966645,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -966298,7 +967195,9 @@
    "bodies": [
     "omagh-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -966470,7 +967369,9 @@
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -967253,7 +968154,9 @@
    "bodies": [
     "omagh-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -968240,7 +969143,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ulster Constitution Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -968457,7 +969362,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -968511,7 +969418,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -968538,7 +969447,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -968566,7 +969477,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -968677,7 +969590,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -968733,7 +969648,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -968821,7 +969738,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -968848,7 +969767,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -968983,7 +969904,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969037,7 +969960,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969199,7 +970124,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969253,7 +970180,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969280,7 +970209,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969307,7 +970238,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969334,7 +970267,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969417,7 +970352,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -969527,7 +970464,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -969692,7 +970631,9 @@
    "bodies": [
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970018,7 +970959,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970101,7 +971044,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970236,7 +971181,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -970291,7 +971238,9 @@
    "bodies": [
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970318,7 +971267,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970399,7 +971350,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970507,7 +971460,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -970643,7 +971598,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -970671,7 +971628,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -970754,7 +971713,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -970782,7 +971743,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971007,7 +971970,9 @@
    "bodies": [
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971034,7 +971999,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971169,7 +972136,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -971280,7 +972249,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971390,7 +972361,9 @@
    "bodies": [
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -971447,7 +972420,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -971639,7 +972614,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971748,7 +972725,9 @@
    "bodies": [
     "limavady-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971775,7 +972754,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971857,7 +972838,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -971911,7 +972894,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -971966,7 +972951,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972021,7 +973008,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -972487,7 +973476,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972514,7 +973505,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972541,7 +973534,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972568,7 +973563,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ulster Liberal"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972676,7 +973673,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972785,7 +973784,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972812,7 +973813,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -972866,7 +973869,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "SDLP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973057,7 +974062,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973084,7 +974091,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -973308,7 +974317,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973335,7 +974346,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973362,7 +974375,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973389,7 +974404,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973443,7 +974460,9 @@
    "bodies": [
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973714,7 +974733,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -973840,7 +974861,10 @@
     "dungannon-urban-district-council",
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "DUP",
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -974852,7 +975876,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975030,7 +976056,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975205,7 +976233,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -975233,7 +976263,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975260,7 +976292,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975343,7 +976377,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975562,7 +976598,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975616,7 +976654,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -975807,7 +976847,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -976198,7 +977240,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -976361,7 +977405,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -976389,7 +977435,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -976470,7 +977518,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -976740,7 +977790,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -977025,7 +978077,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -977190,7 +978244,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -977244,7 +978300,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -977304,7 +978362,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -977331,7 +978391,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -977413,7 +978475,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -977663,7 +978727,9 @@
    "bodies": [
     "omagh-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -996521,7 +997587,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -997108,7 +998176,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -997281,7 +998351,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -1054331,7 +1055403,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1073535,7 +1074609,9 @@
     "enniskillen-rural-district-council",
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1074228,7 +1075304,9 @@
    "bodies": [
     "newry-no-2-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Home Ruler"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1074861,7 +1075939,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1074889,7 +1075969,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1075123,7 +1076205,9 @@
    "bodies": [
     "fermanagh-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1075675,7 +1076759,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1076748,7 +1077834,9 @@
     "newry-no-1-rural-district-council",
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1076893,7 +1077981,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1077177,7 +1078267,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1079903,7 +1080995,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true

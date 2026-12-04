@@ -3,9 +3,9 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 107684,John Ó Doherty,OVER-MERGE,,id,2,1920,2005,85,85,2,SDLP / Sinn Féin,9,span 85y; gap 85y (1920->2005)
 100634,William Graham,OVER-MERGE,,id,5,1929,2011,82,68,2,Independent Unionist / UUP,9,span 82y; gap 68y (1929->1997)
 21924,John Devine,OVER-MERGE,,id,2,1923,1993,70,70,2,Alliance / Nationalist Party,8,span 70y; gap 70y (1923->1993)
-135488,Michael Garvey,OVER-MERGE,,id,7,1899,1967,68,56,3, / Nationalist Party,8,span 68y; gap 56y (1902->1958)
-107410,James McNeill,OVER-MERGE,,id,6,1914,1981,67,41,5, / UUP,8,span 67y; gap 41y (1914->1955)
-108076,Michael McShane,OVER-MERGE,,id,2,1926,1993,67,67,2, / SDLP,8,span 67y; gap 67y (1926->1993)
+135488,Michael Garvey,OVER-MERGE,,id,7,1899,1967,68,56,3, / Independent / Nationalist Party,8,span 68y; gap 56y (1902->1958)
+107410,James McNeill,OVER-MERGE,,id,6,1914,1981,67,41,5, / Independent / UUP,8,span 67y; gap 41y (1914->1955)
+108076,Michael McShane,OVER-MERGE,,id,2,1926,1993,67,67,2,Nationalist Party / SDLP,8,span 67y; gap 67y (1926->1993)
 100528,Desmond Donnelly,OVER-MERGE,,id,5,1946,2011,65,47,2,NI Labour / Sinn Féin,8,span 65y; gap 47y (1946->1993)
 102232,Patrick O'Hagan,OVER-MERGE,,id,2,1935,1997,62,62,2,Republican / Sinn Féin,8,span 62y; gap 62y (1935->1997)
 109158,Edward McDonald,OVER-MERGE,yes,src,2,1927,1987,60,60,1,Fianna Fáil,8,span 60y; gap 60y (1927->1987)
@@ -13,18 +13,18 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 137094,Joseph Anderson,OVER-MERGE,,id,5,1905,1964,59,41,2,,7,span 59y; gap 41y (1905->1946)
 135964,Patrick Fox,OVER-MERGE,,id,2,1899,1958,59,59,1,Nationalist Party,7,span 59y; gap 59y (1899->1958)
 135849,J. Robinson,OVER-MERGE,,id,3,1902,1961,59,59,2,UUP,7,span 59y; gap 59y (1902->1961)
-135358,George Robinson,OVER-MERGE,,id,9,1899,1958,59,41,3,,7,span 59y; gap 41y (1914->1955)
+135358,George Robinson,OVER-MERGE,,id,9,1899,1958,59,41,3, / UUP,7,span 59y; gap 41y (1914->1955)
 109729,John O'Rourke,OVER-MERGE,yes,src,5,1965,2024,59,27,2,Fianna Fáil / Independent / Irish Labour,7,span 59y; gap 27y (1987->2014)
 135602,John Lockhart,OVER-MERGE,,id,3,1899,1958,59,56,1,UUP,7,span 59y; gap 56y (1902->1958)
 109525,James Regan,OVER-MERGE,yes,src,2,1957,2014,57,57,2,Independent / Irish Labour,7,span 57y; gap 57y (1957->2014)
 100458,James O'Connor,OVER-MERGE,yes,src,5,1943,1999,56,34,2,Clann na Poblachta / Fianna Fáil / Fine Gael / Independent,7,span 56y; gap 34y (1965->1999)
 113290,Michael Cunningham,OVER-MERGE,yes,src,4,1948,2004,56,43,2,Fianna Fáil / Fine Gael,7,span 56y; gap 43y (1948->1991)
 110148,Michael Sheehy,OVER-MERGE,yes,src,2,1944,1999,55,55,2,Fianna Fáil / Fine Gael,7,span 55y; gap 55y (1944->1999)
-144028,Alexander Stewart,OVER-MERGE,,id,8,1914,1967,53,35,3,,7,span 53y; gap 35y (1914->1949)
-147770,James O'Neill,OVER-MERGE,,id,8,1899,1952,53,35,2,,7,span 53y; gap 35y (1911->1946)
+144028,Alexander Stewart,OVER-MERGE,,id,8,1914,1967,53,35,3, / UUP,7,span 53y; gap 35y (1914->1949)
+147770,James O'Neill,OVER-MERGE,,id,8,1899,1952,53,35,2, / Independent Nationalist / Nationalist Party,7,span 53y; gap 35y (1911->1946)
 136208,John M'Loughlin,OVER-MERGE,,id,2,1908,1961,53,53,2,,7,span 53y; gap 53y (1908->1961)
 137755,William Johnston,OVER-MERGE,,id,2,1906,1958,52,52,2, / UUP,7,span 52y; gap 52y (1906->1958)
-147363,William Bennett,OVER-MERGE,,id,3,1912,1964,52,49,2,,7,span 52y; gap 49y (1915->1964)
+147363,William Bennett,OVER-MERGE,,id,3,1912,1964,52,49,2, / UUP,7,span 52y; gap 49y (1915->1964)
 118763,Francis Brennan,OVER-MERGE,yes,src,3,1957,2009,52,42,2,Fianna Fáil / Independent / Irish Labour,7,span 52y; gap 42y (1957->1999)
 100855,Alexander McConnell,OVER-MERGE,,id,4,1929,1981,52,44,2,Town Tenants' Association / UUP,7,span 52y; gap 44y (1929->1973)
 102994,John Kennedy,OVER-MERGE,,id,3,1967,2019,52,38,2,National Democratic Party / UKIP / UUP,7,span 52y; gap 38y (1981->2019)
@@ -38,7 +38,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 143987,Hugh Gray,OVER-MERGE,,id,9,1914,1964,50,32,3,,7,span 50y; gap 32y (1914->1946)
 83992,Eamonn McCann,OVER-MERGE,,id,12,1969,2019,50,33,5,Independent Other / NI Labour / PBP / Socialist Environmental Alliance,7,span 50y; gap 33y (1970->2003)
 102371,Thomas Campbell,OVER-MERGE,,id,2,1931,1981,50,50,2,Independent / Nationalist Party,7,span 50y; gap 50y (1931->1981)
-137313,Patrick Maguire,OVER-MERGE,,id,2,1914,1964,50,50,2,,7,span 50y; gap 50y (1914->1964)
+137313,Patrick Maguire,OVER-MERGE,,id,2,1914,1964,50,50,2, / Nationalist Party,7,span 50y; gap 50y (1914->1964)
 100391,John McAuley,OVER-MERGE,,id,6,1973,2023,50,34,1,DUP,7,span 50y; gap 34y (1985->2019)
 16975,Patsy Kelly,OVER-MERGE,,id,6,1973,2023,50,38,2,Independent / Independent Other / SDLP,7,span 50y; gap 38y (1973->2011)
 112666,Eamon de Valera,OVER-MERGE,yes,src,25,1917,1966,49,7,4,Anti-Treaty Sinn Féin / Fianna Fáil / Republican / Sinn Féin,7,span 49y; NI+RoI bodies
@@ -54,7 +54,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 68620,Bernard McGrath,OVER-MERGE,,id,4,1977,2023,46,37,1,Independent / SDLP,7,span 46y; gap 37y (1977->2014)
 135360,John Cooke,OVER-MERGE,,id,11,1899,1967,68,25,2, / UUP,6,span 68y
 135340,Patrick Lennon,OVER-MERGE,,id,13,1899,1964,65,25,1, / Nationalist Party,6,span 65y
-111123,Patrick Murphy,OVER-MERGE,,id,18,1920,1985,65,12,5, / SDLP / Sinn Féin,6,span 65y
+111123,Patrick Murphy,OVER-MERGE,,id,18,1920,1985,65,12,5, / Independent / Nationalist Party / SDLP,6,span 65y
 100779,Seamus Rodgers,OVER-MERGE,yes,src,19,1961,2019,58,12,3,Democratic Left / Irish Labour / Sinn Féin / Sinn Féin (Official),5,span 58y
 124114,The O'Gorman Mahon (James Patrick O'Gorman Mahon),OVER-MERGE,yes,src,9,1830,1887,57,22,1, / Home Rule / Irish Parliamentary / Repeal,5,span 57y
 135377,William Anderson,OVER-MERGE,,id,8,1908,1964,56,18,2, / UUP,5,span 56y
@@ -76,7 +76,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 109306,George Allen,OVER-MERGE,yes,src,9,1942,1991,49,10,2,Fine Gael / Independent,5,span 49y
 100313,Michael D Higgins,OVER-MERGE,yes,src,21,1969,2018,49,7,5,Independent / Irish Labour,5,span 49y
 99683,David Bleakley,OVER-MERGE,,id,12,1949,1998,49,19,5,Independent Other / Labour Party of Northern Ireland / NI Labour,5,span 49y
-149718,William Stewart,OVER-MERGE,,id,8,1924,1972,48,13,4,,5,span 48y
+149718,William Stewart,OVER-MERGE,,id,8,1924,1972,48,13,4, / DUP / UUP,5,span 48y
 101163,John L O'Sullivan,OVER-MERGE,yes,src,15,1937,1985,48,14,3,Fine Gael,5,span 48y
 16298,Vincent MacDowell,OVER-MERGE,yes,src,7,1954,2002,48,19,2,Green / Green/Comhaontas Glas / Independent / Irish Labour,5,span 48y
 101881,Frank Feery,OVER-MERGE,yes,src,6,1961,2009,48,22,2,Fine Gael / Independent,5,span 48y
@@ -106,7 +106,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 149841+110994,Willie Aird,UNDER-MERGE,,src/src,13,1967,2024,57,5,,Fine Gael,4,"same name, careers 1967-1974 then 1979-2024, gap 5y"
 148794+100178,James O'Kane,UNDER-MERGE,,id/id,12,1955,2011,56,3,,Independent / National Democratic Party / Nationalist Party,4,"same name, careers 1955-1955 then 1958-2011, gap 3y"
 134266+133944,James White,UNDER-MERGE,,id/id,8,1902,1958,56,3,,UUP,4,"same name, careers 1902-1902 then 1905-1958, gap 3y"
-137313+157059,Patrick Maguire,UNDER-MERGE,,id/src,3,1914,1967,53,3,,Fianna Fáil,4,"same name, careers 1914-1964 then 1967-1967, gap 3y"
+137313+157059,Patrick Maguire,UNDER-MERGE,,id/src,3,1914,1967,53,3,,Fianna Fáil / Nationalist Party,4,"same name, careers 1914-1964 then 1967-1967, gap 3y"
 157353+10189,Samuel Smyth,UNDER-MERGE,,id/id,4,1961,2011,50,3,,Independent / Independent Unionist / UUP,4,"same name, careers 1961-1961 then 1964-2011, gap 3y"
 117707+96241,John Blair,UNDER-MERGE,,src/id,15,1974,2024,50,2,,Alliance / Fine Gael,4,"same name, careers 1974-1985 then 1987-2024, gap 2y"
 135346+135557,Felix Fox,UNDER-MERGE,,id/id,10,1902,1952,50,3,,Nationalist Party,4,"same name, careers 1902-1946 then 1949-1952, gap 3y"
@@ -122,7 +122,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 85957+117697,William King,UNDER-MERGE,,id/src,12,1977,2020,43,1,,Independent / UUP,4,"same name, careers 1977-2019 then 2020-2020, gap 1y"
 144710+143962,Robert Moore,UNDER-MERGE,,id/id,10,1924,1967,43,0,,UUP,4,"same name, careers 1924-1927 then 1927-1967, gap 0y"
 144210+141743,Mrs. Mary Jane Beattie,UNDER-MERGE,,id/id,19,1924,1967,43,3,,UUP,4,"same name, careers 1924-1952 then 1955-1967, gap 3y"
-143971+155936,Thomas Gray,UNDER-MERGE,,id/src,13,1924,1967,43,0,,Fianna Fáil,4,"same name, careers 1924-1967 then 1967-1967, gap 0y"
+143971+155936,Thomas Gray,UNDER-MERGE,,id/src,13,1924,1967,43,0,,Fianna Fáil / UUP,4,"same name, careers 1924-1967 then 1967-1967, gap 0y"
 143981+131811,Felix McKenna,UNDER-MERGE,,id/src,17,1933,1974,41,0,,Fianna Fáil / Nationalist Party,4,"same name, careers 1933-1967 then 1967-1974, gap 0y"
 134886+134887,J. Shaw,UNDER-MERGE,,id/id,3,1920,1961,41,0,,Independent Labour / UUP,4,"same name, careers 1920-1920 then 1920-1961, gap 0y"
 143785+143599,Thomas Newell,UNDER-MERGE,,id/id,6,1924,1964,40,3,,NI Labour / Trades Council,4,"same name, careers 1924-1952 then 1955-1964, gap 3y"
@@ -217,7 +217,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 47167+133705,Robert Campbell,UNDER-MERGE,,id/id,9,1952,1977,25,2,,DUP / UUP / Unionist Party of Northern Ireland,4,"same name, careers 1952-1975 then 1977-1977, gap 2y"
 135402+100460,James Walsh,UNDER-MERGE,,id/src,10,1902,1927,25,4,,Cumann na nGaedheal / Pro-Treaty Sinn Féin / Sinn Féin,4,"same name, careers 1902-1914 then 1918-1927, gap 4y"
 148984+144593,John Monaghan,UNDER-MERGE,,id/id,4,1936,1961,25,3,,Nationalist Party,4,"same name, careers 1936-1936 then 1939-1961, gap 3y"
-101822+139277,Charles Murphy,UNDER-MERGE,,src/id,9,1921,1946,25,0,,Anti-Treaty Sinn Féin / Republican / Sinn Féin,4,"same name, careers 1921-1927 then 1927-1946, gap 0y"
+101822+139277,Charles Murphy,UNDER-MERGE,,src/id,9,1921,1946,25,0,,Anti-Treaty Sinn Féin / Nationalist Party / Republican / Sinn Féin,4,"same name, careers 1921-1927 then 1927-1946, gap 0y"
 106389+118005,James Daly,UNDER-MERGE,,id/src,7,1989,2014,25,2,,Fine Gael / SDLP,4,"same name, careers 1989-1989 then 1991-2014, gap 2y"
 149458+103819,John William Nixon,UNDER-MERGE,,id/id,7,1924,1949,25,1,,Independent Unionist / UUP,4,"same name, careers 1924-1924 then 1925-1949, gap 1y"
 146387+146386,John Watson,UNDER-MERGE,,id/id,4,1933,1958,25,3,,UUP,4,"same name, careers 1933-1933 then 1936-1958, gap 3y"
@@ -279,7 +279,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 141096+141384,John Brady,UNDER-MERGE,,id/id,6,1932,1952,20,0,,Irish Citizen Association / Nationalist Party,4,"same name, careers 1932-1949 then 1949-1952, gap 0y"
 131028+133452,John Boyle,UNDER-MERGE,,src/id,6,1974,1993,19,2,,DUP / Fine Gael / UUP,4,"same name, careers 1974-1979 then 1981-1993, gap 2y"
 112869+130699,John Quinn,UNDER-MERGE,,id/src,5,1966,1985,19,4,,Fianna Fáil / Ulster Liberal,4,"same name, careers 1966-1970 then 1974-1985, gap 4y"
-169884+139077,Samuel Henry,UNDER-MERGE,,id/id,8,1920,1939,19,3,,,4,"same name, careers 1920-1920 then 1923-1939, gap 3y"
+169884+139077,Samuel Henry,UNDER-MERGE,,id/id,8,1920,1939,19,3,,UUP,4,"same name, careers 1920-1920 then 1923-1939, gap 3y"
 112169+144662,Patrick Murphy,UNDER-MERGE,,src/id,6,1927,1946,19,2,,Fianna Fáil / Irish Labour / Nationalist Party,4,"same name, careers 1927-1937 then 1939-1946, gap 2y"
 144441+105057,Frederick G. Patterson,UNDER-MERGE,,id/id,11,1949,1968,19,4,,Independent / UUP,4,"same name, careers 1949-1964 then 1968-1968, gap 4y"
 134873+112881,J. Martin,UNDER-MERGE,,id/id,4,1920,1939,19,4,,Independent,4,"same name, careers 1920-1920 then 1924-1939, gap 4y"
@@ -413,7 +413,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 141969+105602,Patrick Maxwell,UNDER-MERGE,,id/id,5,1936,1949,13,1,,Nationalist Party,4,"same name, careers 1936-1936 then 1937-1949, gap 1y"
 156470+106175,Patrick Kearney,UNDER-MERGE,,src/id,3,1942,1955,13,5,,Irish Labour / Sinn Féin,4,"same name, careers 1942-1950 then 1955-1955, gap 5y"
 140684+145546,Edward Byrne,UNDER-MERGE,,id/id,5,1926,1939,13,4,,Nationalist Party,4,"same name, careers 1926-1926 then 1930-1939, gap 4y"
-134441+134021,Thomas Stewart,UNDER-MERGE,,id/id,5,1923,1936,13,3,,Local Labour,4,"same name, careers 1923-1923 then 1926-1936, gap 3y"
+134441+134021,Thomas Stewart,UNDER-MERGE,,id/id,5,1923,1936,13,3,,Local Labour / Nationalist Party,4,"same name, careers 1923-1923 then 1926-1936, gap 3y"
 135810+135809,George Hutchinson,UNDER-MERGE,,id/id,4,1939,1952,13,3,,UUP,4,"same name, careers 1939-1946 then 1949-1952, gap 3y"
 135820+136695,H. P. Nicholson,UNDER-MERGE,,id/id,4,1914,1927,13,4,,UUP,4,"same name, careers 1914-1920 then 1924-1927, gap 4y"
 142881+157572,William Porter,UNDER-MERGE,,id/id,4,1936,1949,13,0,,,4,"same name, careers 1936-1939 then 1939-1949, gap 0y"
@@ -439,7 +439,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 104883+101601,Sharon McKillop,UNDER-MERGE,,id/id,4,2011,2023,12,5,,DUP / TUV,4,"same name, careers 2011-2014 then 2019-2023, gap 5y"
 131512+101622,Patrick Mitchell,UNDER-MERGE,,src/id,4,1985,1997,12,4,,Alliance / Fianna Fáil,4,"same name, careers 1985-1985 then 1989-1997, gap 4y"
 113344+102268,Brian Collins,UNDER-MERGE,,src/id,5,2007,2019,12,0,,Irish Labour / TUV,4,"same name, careers 2007-2014 then 2014-2019, gap 0y"
-136903+135468,James Daly,UNDER-MERGE,,id/id,5,1955,1967,12,3,,Nationalist Party,4,"same name, careers 1955-1958 then 1961-1967, gap 3y"
+136903+135468,James Daly,UNDER-MERGE,,id/id,5,1955,1967,12,3,,Independent / Nationalist Party,4,"same name, careers 1955-1958 then 1961-1967, gap 3y"
 135316+139649,Thomas Sinclair,UNDER-MERGE,,id/id,6,1920,1932,12,0,,Dominion Home Rule,4,"same name, careers 1920-1920 then 1920-1932, gap 0y"
 139386+141129,J. D. Murphy,UNDER-MERGE,,id/id,4,1946,1958,12,3,,NI Labour,4,"same name, careers 1946-1955 then 1958-1958, gap 3y"
 135784+104510,Edward G. Richardson,UNDER-MERGE,,id/id,7,1946,1958,12,0,,Independent Nationalist / Nationalist Party,4,"same name, careers 1946-1958 then 1958-1958, gap 0y"
@@ -587,7 +587,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 144599+146354,John R. Johnston,UNDER-MERGE,,id/id,4,1930,1939,9,3,,UUP,4,"same name, careers 1930-1936 then 1939-1939, gap 3y"
 144674+146788,Richard Megahey,UNDER-MERGE,,id/id,4,1930,1939,9,3,,UUP,4,"same name, careers 1930-1933 then 1936-1939, gap 3y"
 145819+145811,Harold Warwick Britton,UNDER-MERGE,,id/id,4,1946,1955,9,3,,UUP,4,"same name, careers 1946-1946 then 1949-1955, gap 3y"
-148103+146384,J. W. Henderson,UNDER-MERGE,,id/id,4,1952,1961,9,3,,UUP,4,"same name, careers 1952-1952 then 1955-1961, gap 3y"
+148103+146384,J. W. Henderson,UNDER-MERGE,,id/id,4,1952,1961,9,3,,Independent / UUP,4,"same name, careers 1952-1952 then 1955-1961, gap 3y"
 146657+146656,Patrick Corry,UNDER-MERGE,,id/id,3,1930,1939,9,3,,Nationalist Party,4,"same name, careers 1930-1930 then 1933-1939, gap 3y"
 147116+147115,Thomas Christy,UNDER-MERGE,,id/id,4,1930,1939,9,3,,Nationalist Party,4,"same name, careers 1930-1933 then 1936-1939, gap 3y"
 147371+147370,William Caulfield,UNDER-MERGE,,id/id,4,1955,1964,9,3,,UUP,4,"same name, careers 1955-1955 then 1958-1964, gap 3y"
@@ -726,7 +726,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 143094+141980,Peter Desmond Hall,UNDER-MERGE,,id/id,3,1958,1964,6,3,,Independent Unionist / UUP,4,"same name, careers 1958-1961 then 1964-1964, gap 3y"
 142012+142011,R. Dixon,UNDER-MERGE,,id/id,3,1961,1967,6,3,,Irish Labour / Newry Labour,4,"same name, careers 1961-1961 then 1964-1967, gap 3y"
 142032+142033,R. H. Thompson,UNDER-MERGE,,id/id,3,1958,1964,6,3,,UUP,4,"same name, careers 1958-1961 then 1964-1964, gap 3y"
-142218+146920,Ronald Hill,UNDER-MERGE,,id/id,3,1961,1967,6,0,,NI Labour,4,"same name, careers 1961-1967 then 1967-1967, gap 0y"
+142218+146920,Ronald Hill,UNDER-MERGE,,id/id,3,1961,1967,6,0,,NI Labour / UUP,4,"same name, careers 1961-1967 then 1967-1967, gap 0y"
 142246+142245,S. Gracey,UNDER-MERGE,,id/id,3,1955,1961,6,3,,NI Labour,4,"same name, careers 1955-1955 then 1958-1961, gap 3y"
 142430+142429,T. Markey,UNDER-MERGE,,id/id,3,1961,1967,6,3,,Irish Labour / Newry Labour,4,"same name, careers 1961-1961 then 1964-1967, gap 3y"
 142760+142761,W. Todd,UNDER-MERGE,,id/id,3,1946,1952,6,3,,UUP,4,"same name, careers 1946-1946 then 1949-1952, gap 3y"
@@ -784,7 +784,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 139047+141883,Murtagh Morgan,UNDER-MERGE,,id/id,4,1928,1933,5,3,,NI Labour,4,"same name, careers 1928-1930 then 1933-1933, gap 3y"
 157082+106237,Philip Clarke,UNDER-MERGE,,src/id,2,1950,1955,5,5,,Farmers / Sinn Féin,4,"same name, careers 1950-1950 then 1955-1955, gap 5y"
 156782+169822,J. Gibson,UNDER-MERGE,,src/id,2,1950,1955,5,5,,Irish Labour,4,"same name, careers 1950-1950 then 1955-1955, gap 5y"
-149261+107213,David Robb,UNDER-MERGE,,id/id,3,1972,1977,5,5,,UUUP,4,"same name, careers 1972-1972 then 1977-1977, gap 5y"
+149261+107213,David Robb,UNDER-MERGE,,id/id,3,1972,1977,5,5,,UUUP / Ulster Constitution Party,4,"same name, careers 1972-1972 then 1977-1977, gap 5y"
 108658+120947,Ann Crowley,UNDER-MERGE,,name/src,3,1997,2002,5,2,,Green / Green/Comhaontas Glas,4,"same name, careers 1997-1997 then 1999-2002, gap 2y"
 143705+108847,Charles McCollum,UNDER-MERGE,,id/src,2,1964,1969,5,5,,Irish Labour / UUP,4,"same name, careers 1964-1964 then 1969-1969, gap 5y"
 109061+151507,Diarmuid Mac Dubhghlais,UNDER-MERGE,,src/name,3,2019,2024,5,0,,Independent,4,"same name, careers 2019-2024 then 2024-2024, gap 0y"
@@ -874,7 +874,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 135740+137986,Alex. Orr,UNDER-MERGE,,id/id,2,1932,1936,4,4,,British Legion,4,"same name, careers 1932-1932 then 1936-1936, gap 4y"
 135931+138024,Joseph Wright,UNDER-MERGE,,id/id,2,1932,1936,4,4,,British Legion,4,"same name, careers 1932-1932 then 1936-1936, gap 4y"
 136664+136665,George Ruddell,UNDER-MERGE,,id/id,2,1920,1924,4,4,,UUP,4,"same name, careers 1920-1920 then 1924-1924, gap 4y"
-155466+136900,James Cummins,UNDER-MERGE,,src/id,2,1942,1946,4,4,,Fianna Fáil,4,"same name, careers 1942-1942 then 1946-1946, gap 4y"
+155466+136900,James Cummins,UNDER-MERGE,,src/id,2,1942,1946,4,4,,Fianna Fáil / NI Labour,4,"same name, careers 1942-1942 then 1946-1946, gap 4y"
 156832+142474,Thomas Casey,UNDER-MERGE,,src/id,2,1942,1946,4,4,,Fine Gael / Irish Citizen Association,4,"same name, careers 1942-1942 then 1946-1946, gap 4y"
 149427+139439,James Dixon,UNDER-MERGE,,id/id,3,1954,1958,4,1,,UUP,4,"same name, careers 1954-1954 then 1955-1958, gap 1y"
 139459+141567,John Francis Doherty,UNDER-MERGE,,id/id,3,1934,1938,4,2,,Independent Nationalist,4,"same name, careers 1934-1936 then 1938-1938, gap 2y"
@@ -890,7 +890,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 158243+111135,John Kelly,UNDER-MERGE,,src/src,2,2011,2014,3,3,,Irish Labour / Lab.,4,"same name, careers 2011-2011 then 2014-2014, gap 3y"
 7460+105981,Nuala Toman,UNDER-MERGE,,id/id,2,2014,2017,3,3,,Sinn Féin,4,"same name, careers 2014-2014 then 2017-2017, gap 3y"
 106266+9668,Colin McCusker,UNDER-MERGE,,id/id,2,2011,2014,3,3,,UUP,4,"same name, careers 2011-2011 then 2014-2014, gap 3y"
-157608+157610,John Smith,UNDER-MERGE,,id/id,2,1908,1911,3,3,,Liberal,4,"same name, careers 1908-1908 then 1911-1911, gap 3y"
+157608+157610,John Smith,UNDER-MERGE,,id/id,2,1908,1911,3,3,,Liberal / Nationalist Party,4,"same name, careers 1908-1908 then 1911-1911, gap 3y"
 19991+119945,Michael Watters,UNDER-MERGE,,id/src,2,2016,2019,3,3,,Fianna Fáil / Green,4,"same name, careers 2016-2016 then 2019-2019, gap 3y"
 132385+133645,Patrick Doherty,UNDER-MERGE,,src/id,2,1974,1977,3,3,,Alliance / Fianna Fáil,4,"same name, careers 1974-1974 then 1977-1977, gap 3y"
 105170+32904,Conor Quinn,UNDER-MERGE,,id/id,2,2011,2014,3,3,,Green / SDLP,4,"same name, careers 2011-2011 then 2014-2014, gap 3y"
@@ -1020,7 +1020,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 139947+143160,John M'Connell,UNDER-MERGE,,id/id,2,1936,1939,3,3,,UUP,4,"same name, careers 1936-1936 then 1939-1939, gap 3y"
 140010+140011,Mrs. M'Mordie,UNDER-MERGE,,id/id,2,1923,1926,3,3,,UUP,4,"same name, careers 1923-1923 then 1926-1926, gap 3y"
 140042+140043,R. B. M'Gimpsey,UNDER-MERGE,,id/id,2,1946,1949,3,3,,UUP,4,"same name, careers 1946-1946 then 1949-1949, gap 3y"
-140052+143180,R. M'Dowell,UNDER-MERGE,,id/id,3,1946,1949,3,0,,UUP,4,"same name, careers 1946-1946 then 1946-1949, gap 0y"
+140052+143180,R. M'Dowell,UNDER-MERGE,,id/id,3,1946,1949,3,0,,NI Labour / UUP,4,"same name, careers 1946-1946 then 1946-1949, gap 0y"
 140085+140084,Samuel M'Loughlin,UNDER-MERGE,,id/id,2,1926,1929,3,3,,UUP,4,"same name, careers 1926-1926 then 1929-1929, gap 3y"
 140098+147818,T. F. M'Clurg,UNDER-MERGE,,id/id,2,1923,1926,3,3,,UUP,4,"same name, careers 1923-1923 then 1926-1926, gap 3y"
 140137+140136,W. J. M'Nulty,UNDER-MERGE,,id/id,2,1926,1929,3,3,,NI Labour,4,"same name, careers 1926-1926 then 1929-1929, gap 3y"
@@ -1030,7 +1030,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 140470+140469,Charles E. Bourke,UNDER-MERGE,,id/id,2,1926,1929,3,3,,UUP,4,"same name, careers 1926-1926 then 1929-1929, gap 3y"
 140582+140581,David Caldwell,UNDER-MERGE,,id/id,2,1926,1929,3,3,,UUP,4,"same name, careers 1926-1926 then 1929-1929, gap 3y"
 140598+140599,David Shane,UNDER-MERGE,,id/id,2,1926,1929,3,3,,UUP,4,"same name, careers 1926-1926 then 1929-1929, gap 3y"
-140621+140622,Dr. D. Elliott,UNDER-MERGE,,id/id,2,1961,1964,3,3,,Independent,4,"same name, careers 1961-1961 then 1964-1964, gap 3y"
+140621+140622,Dr. D. Elliott,UNDER-MERGE,,id/id,2,1961,1964,3,3,,Independent / UUP,4,"same name, careers 1961-1961 then 1964-1964, gap 3y"
 153234+140646,E. Brangam,UNDER-MERGE,,id/id,2,1952,1955,3,3,,NI Labour,4,"same name, careers 1952-1952 then 1955-1955, gap 3y"
 140671+143268,E. Ruddy,UNDER-MERGE,,id/id,2,1955,1958,3,3,,Irish Labour / NI Labour,4,"same name, careers 1955-1955 then 1958-1958, gap 3y"
 140748+143281,F. Russell,UNDER-MERGE,,id/id,2,1952,1955,3,3,,UUP,4,"same name, careers 1952-1952 then 1955-1955, gap 3y"
@@ -1112,7 +1112,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 146073+146074,James Arbuckle,UNDER-MERGE,,id/id,2,1964,1967,3,3,,UUP,4,"same name, careers 1964-1964 then 1967-1967, gap 3y"
 146091+148947,James Coalter,UNDER-MERGE,,id/id,2,1949,1952,3,3,,UUP,4,"same name, careers 1949-1949 then 1952-1952, gap 3y"
 146235+146234,John Bloomfield,UNDER-MERGE,,id/id,2,1924,1927,3,3,,UUP,4,"same name, careers 1924-1924 then 1927-1927, gap 3y"
-146283+146284,John H. Nicholl,UNDER-MERGE,,id/id,2,1961,1964,3,3,,Nationalist Party,4,"same name, careers 1961-1961 then 1964-1964, gap 3y"
+146283+146284,John H. Nicholl,UNDER-MERGE,,id/id,2,1961,1964,3,3,,Independent / Nationalist Party,4,"same name, careers 1961-1961 then 1964-1964, gap 3y"
 146348+146349,John Park,UNDER-MERGE,,id/id,2,1924,1927,3,3,,UUP,4,"same name, careers 1924-1924 then 1927-1927, gap 3y"
 146352+146351,John R. Boak,UNDER-MERGE,,id/id,2,1964,1967,3,3,,UUP,4,"same name, careers 1964-1964 then 1967-1967, gap 3y"
 146367+146368,John T. Brolly,UNDER-MERGE,,id/id,2,1958,1961,3,3,,Nationalist Party,4,"same name, careers 1958-1958 then 1961-1961, gap 3y"
@@ -1296,11 +1296,11 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 143995+117707,John Blair,UNDER-MERGE,,id/src,15,1929,1985,56,7,,Fine Gael,2,"same name, careers 1929-1967 then 1974-1985, gap 7y"
 103689+138594,Seán Healy,UNDER-MERGE,,src/name,3,1923,1979,56,10,,Cumann na nGaedheal / Independent / Irish Labour,2,"same name, careers 1923-1969 then 1979-1979, gap 10y"
 113251+104318,Michael Donnelly,UNDER-MERGE,,src/id,11,1969,2023,54,10,,Fianna Fáil / Sinn Féin,2,"same name, careers 1969-2009 then 2019-2023, gap 10y"
-117724+149718,William Stewart,UNDER-MERGE,,src/id,9,1918,1972,54,6,,Independent Unionist,2,"same name, careers 1918-1918 then 1924-1972, gap 6y"
+117724+149718,William Stewart,UNDER-MERGE,,src/id,9,1918,1972,54,6,,DUP / Independent Unionist / UUP,2,"same name, careers 1918-1918 then 1924-1972, gap 6y"
 154990+16498,James Clarke,UNDER-MERGE,,src/id,7,1945,1998,53,6,,Farmers / Fine Gael / UUP / Vanguard Unionist Progressive Party,2,"same name, careers 1945-1967 then 1973-1998, gap 6y"
 158176+119411,Paddy Burke,UNDER-MERGE,,id/src,13,1967,2020,53,7,,Fine Gael,2,"same name, careers 1967-1967 then 1974-2020, gap 7y"
 126444+126518,Col. Thomas Bernard,UNDER-MERGE,,src/id,12,1802,1852,50,9,,Conservative / Tory,2,"same name, careers 1802-1832 then 1841-1852, gap 9y"
-138059+136065,William Gough,UNDER-MERGE,,id/id,5,1908,1958,50,6,,,2,"same name, careers 1908-1908 then 1914-1958, gap 6y"
+138059+136065,William Gough,UNDER-MERGE,,id/id,5,1908,1958,50,6,,UUP,2,"same name, careers 1908-1908 then 1914-1958, gap 6y"
 139270+77116,Cecil Walker,UNDER-MERGE,,id/id,15,1952,2001,49,6,,UUP,2,"same name, careers 1952-1967 then 1973-2001, gap 6y"
 139400+100183,James Graham,UNDER-MERGE,,id/id,12,1949,1997,48,9,,Communist (NI) / DUP / UUP,2,"same name, careers 1949-1964 then 1973-1997, gap 9y"
 140361+19685,Brian Brown,UNDER-MERGE,,id/id,8,1964,2011,47,6,,Alliance / Independent / UUP,2,"same name, careers 1964-1967 then 1973-2011, gap 6y"
@@ -1311,17 +1311,17 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 135984+135646,Robert Lyons,UNDER-MERGE,,id/id,20,1899,1946,47,10,,UUP,2,"same name, careers 1899-1914 then 1924-1946, gap 10y"
 135984+135646,Robert Lyons,UNDER-MERGE,,id/id,20,1899,1946,47,10,,UUP,2,"same name, careers 1899-1914 then 1924-1946, gap 10y"
 135790+136530,Edward Rocks,UNDER-MERGE,,id/id,4,1905,1952,47,6,,Nationalist Party,2,"same name, careers 1905-1908 then 1914-1952, gap 6y"
-169873+143958,Mullan,UNDER-MERGE,,id/id,18,1920,1967,47,10,,Nationalist Party,2,"same name, careers 1920-1920 then 1930-1967, gap 10y"
+169873+143958,Mullan,UNDER-MERGE,,id/id,18,1920,1967,47,10,,Local Labour / Nationalist Party,2,"same name, careers 1920-1920 then 1930-1967, gap 10y"
 144935+100996,Francis M'Connell,UNDER-MERGE,,id/id,13,1939,1985,46,10,,Independent / Nationalist Party / SDLP,2,"same name, careers 1939-1939 then 1949-1985, gap 10y"
 135438+104166,Robert O'Neill,UNDER-MERGE,,id/id,13,1899,1945,46,8,,Nationalist Party / UUP,2,"same name, careers 1899-1914 then 1922-1945, gap 8y"
 130970,Davy Daniels,OVER-MERGE,yes,src,3,1974,2019,45,40,1,Independent,2,gap 40y (1979->2019)
-139429,James Blair,OVER-MERGE,,id,2,1923,1967,44,44,2, / Ratepayers' Association,2,gap 44y (1923->1967)
+139429,James Blair,OVER-MERGE,,id,2,1923,1967,44,44,2,Ratepayers' Association / UUP,2,gap 44y (1923->1967)
 136029,Thomas Loughran,OVER-MERGE,,id,3,1911,1955,44,41,2,,2,gap 41y (1914->1955)
 100656,George Noble Count Plunkett,OVER-MERGE,yes,src,10,1892,1936,44,19,2,Anti-Treaty Sinn Féin / Cumann na Poblachta / Irish National Federation / Irish National League,2,NI+RoI bodies
-169866,John McAteer,OVER-MERGE,,id,2,1923,1967,44,44,2,,2,gap 44y (1923->1967)
+169866,John McAteer,OVER-MERGE,,id,2,1923,1967,44,44,2, / Nationalist Party,2,gap 44y (1923->1967)
 155748+100853,John Corr,UNDER-MERGE,,src/id,7,1945,1989,44,10,,Fianna Fáil / Independent / Sinn Féin,2,"same name, careers 1945-1967 then 1977-1989, gap 10y"
 155090+102143,Tom Fleming,UNDER-MERGE,,src/src,12,1967,2011,44,7,,Fianna Fáil / Independent,2,"same name, careers 1967-1967 then 1974-2011, gap 7y"
-104200+144766,Thomas Henderson,UNDER-MERGE,,id/id,6,1923,1967,44,7,,Independent Unionist,2,"same name, careers 1923-1929 then 1936-1967, gap 7y"
+104200+144766,Thomas Henderson,UNDER-MERGE,,id/id,6,1923,1967,44,7,,Independent Unionist / UUP,2,"same name, careers 1923-1929 then 1936-1967, gap 7y"
 134898+135486,M. Cunningham,UNDER-MERGE,,id/id,10,1920,1964,44,7,,Anti-Partitionist / Independent Nationalist / Nationalist Party,2,"same name, careers 1920-1920 then 1927-1964, gap 7y"
 140888+140829,"George Elliott, Sen.",UNDER-MERGE,,id/id,14,1923,1967,44,7,,UUP,2,"same name, careers 1923-1929 then 1936-1967, gap 7y"
 124211,Stephen Moore,OVER-MERGE,yes,id,3,1837,1880,43,38,1,Conservative,2,gap 38y (1837->1875)
@@ -1335,7 +1335,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 137411+102804,Robert Brown,UNDER-MERGE,,id/id,5,1939,1981,42,9,,Loyalist Coalition / Ulster Popular Unionist Party / Vanguard Unionist Progressive Party,2,"same name, careers 1939-1964 then 1973-1981, gap 9y"
 143522,Thomas Kerr,OVER-MERGE,,id,3,1926,1967,41,35,2,,2,gap 35y (1926->1961)
 141378,James Baird,OVER-MERGE,,id,3,1926,1967,41,38,2,,2,gap 38y (1926->1964)
-139563,R. Smyth,OVER-MERGE,,id,3,1926,1967,41,29,3,,2,gap 29y (1926->1955)
+139563,R. Smyth,OVER-MERGE,,id,3,1926,1967,41,29,3, / Nationalist Party,2,gap 29y (1926->1955)
 134887,J. Shaw,OVER-MERGE,,id,2,1920,1961,41,41,2,UUP,2,gap 41y (1920->1961)
 101417,Daniel McCarthy,OVER-MERGE,,id,4,1964,2005,41,33,2,Independent / SDLP / World Socialist Party,2,gap 33y (1964->1997)
 110355,Patrick J Cummins,OVER-MERGE,yes,src,7,1958,1999,41,26,2,Fianna Fáil / Fine Gael / Independent,2,gap 26y (1973->1999)
@@ -1366,7 +1366,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 118659,Jim Gildea,OVER-MERGE,yes,src,4,1985,2024,39,29,1,Fine Gael,2,gap 29y (1985->2014)
 129575,Willie Kennedy,OVER-MERGE,yes,src,3,1985,2024,39,33,1,Fine Gael,2,gap 33y (1991->2024)
 104332+25276,Bob Kidd,UNDER-MERGE,,id/id,15,1962,2001,39,8,,Independent / Labour '87 / NI Labour / Newtownabbey Labour,2,"same name, careers 1962-1965 then 1973-2001, gap 8y"
-102553+128225,John Maguire,UNDER-MERGE,,id/src,5,1952,1991,39,8,,Independent / SDLP,2,"same name, careers 1952-1977 then 1985-1991, gap 8y"
+102553+128225,John Maguire,UNDER-MERGE,,id/src,5,1952,1991,39,8,,Independent / Irish Citizen Association / SDLP,2,"same name, careers 1952-1977 then 1985-1991, gap 8y"
 139059,R. Millar,OVER-MERGE,,id,2,1929,1967,38,38,2,,2,gap 38y (1929->1967)
 136880,James Anderson,OVER-MERGE,,id,4,1899,1937,38,31,2,UUP,2,gap 31y (1899->1930)
 136530,Edward Rocks,OVER-MERGE,,id,2,1914,1952,38,38,2,,2,gap 38y (1914->1952)
@@ -1411,7 +1411,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 144605,John Tinnelly,OVER-MERGE,,id,3,1930,1964,34,31,1,,2,gap 31y (1930->1961)
 142183+25276,Robert Kidd,UNDER-MERGE,,id/id,14,1967,2001,34,6,,Independent / Labour '87 / NI Labour / Newtownabbey Labour,2,"same name, careers 1967-1967 then 1973-2001, gap 6y"
 106673+120801,Francis O'Brien,UNDER-MERGE,,id/src,10,1973,2007,34,6,,Fianna Fáil / SDLP,2,"same name, careers 1973-1973 then 1979-2007, gap 6y"
-139681+106855,William Workman,UNDER-MERGE,,id/id,5,1939,1973,34,6,,Independent / Progressive,2,"same name, careers 1939-1967 then 1973-1973, gap 6y"
+139681+106855,William Workman,UNDER-MERGE,,id/id,5,1939,1973,34,6,,Independent / Progressive / Ratepayers' Association,2,"same name, careers 1939-1967 then 1973-1973, gap 6y"
 127090+123871,William Monsell,UNDER-MERGE,,id/src,11,1837,1871,34,10,,Conservative / Liberal / Whig,2,"same name, careers 1837-1837 then 1847-1871, gap 10y"
 148419+144782,Thomas Traynor,UNDER-MERGE,,id/id,5,1933,1967,34,6,,Nationalist Party,2,"same name, careers 1933-1933 then 1939-1967, gap 6y"
 145382+154949,Bernard Connolly,UNDER-MERGE,,id/src,4,1933,1967,34,9,,Fianna Fáil / Nationalist Party,2,"same name, careers 1933-1933 then 1942-1967, gap 9y"
@@ -1450,11 +1450,11 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 145297,Alex. Wilson,OVER-MERGE,,id,2,1927,1958,31,31,1,,2,gap 31y (1927->1958)
 124267,Charles Kane O'Hara,OVER-MERGE,yes,src,2,1852,1883,31,31,1,Conservative / Whig,2,gap 31y (1852->1883)
 109348,Gerard Waters,OVER-MERGE,yes,src,2,1993,2024,31,31,2,Independent / Non party/Independent,2,gap 31y (1993->2024)
-144744,Stephen S. Stevenson,OVER-MERGE,,id,3,1927,1958,31,28,1,,2,gap 28y (1927->1955)
-137563+42215,Thomas Daly,UNDER-MERGE,,id/id,7,1946,1977,31,6,,SDLP,2,"same name, careers 1946-1967 then 1973-1977, gap 6y"
+144744,Stephen S. Stevenson,OVER-MERGE,,id,3,1927,1958,31,28,1, / UUP,2,gap 28y (1927->1955)
+137563+42215,Thomas Daly,UNDER-MERGE,,id/id,7,1946,1977,31,6,,Nationalist Party / SDLP,2,"same name, careers 1946-1967 then 1973-1977, gap 6y"
 162763+142529,Thomas Wilson,UNDER-MERGE,,id/id,9,1936,1967,31,7,,,2,"same name, careers 1936-1939 then 1946-1967, gap 7y"
 142529+100420,Thomas Wilson,UNDER-MERGE,,id/id,9,1946,1977,31,6,,Alliance,2,"same name, careers 1946-1967 then 1973-1977, gap 6y"
-169865+102553,John Maguire,UNDER-MERGE,,id/id,4,1946,1977,31,6,,SDLP,2,"same name, careers 1946-1946 then 1952-1977, gap 6y"
+169865+102553,John Maguire,UNDER-MERGE,,id/id,4,1946,1977,31,6,,Irish Citizen Association / SDLP,2,"same name, careers 1946-1946 then 1952-1977, gap 6y"
 136477+135774,David Morgan Troughton,UNDER-MERGE,,id/id,8,1933,1964,31,6,,Farmers' Defence Association / UUP,2,"same name, careers 1933-1933 then 1939-1964, gap 6y"
 113156,Hugh Law,OVER-MERGE,yes,src,8,1902,1932,30,13,2,Cumann na nGaedheal / Farmers / Irish Parliamentary,2,NI+RoI bodies
 109716,John Nealon,OVER-MERGE,yes,src,2,1969,1999,30,30,2,Fine Gael / Independent,2,gap 30y (1969->1999)
@@ -1466,23 +1466,23 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 138259+117945,Jim Reilly,UNDER-MERGE,,name/src,6,1979,2009,30,6,,Fine Gael / Independent / Irish Labour,2,"same name, careers 1979-1985 then 1991-2009, gap 6y"
 125517,The knight of Kerry,OVER-MERGE,,id,3,1801,1830,29,26,1,,2,gap 26y (1801->1827)
 135994,Robert Levin,OVER-MERGE,,id,3,1920,1949,29,26,1,Local Labour / NI Labour,2,gap 26y (1920->1946)
-144199+102161,John Stewart,UNDER-MERGE,,id/id,11,1946,1975,29,6,,NI Labour,2,"same name, careers 1946-1967 then 1973-1975, gap 6y"
+144199+102161,John Stewart,UNDER-MERGE,,id/id,11,1946,1975,29,6,,Independent / NI Labour,2,"same name, careers 1946-1967 then 1973-1975, gap 6y"
 42476+133569,Robert Stewart,UNDER-MERGE,,id/id,7,1985,2014,29,9,,DUP,2,"same name, careers 1985-2005 then 2014-2014, gap 9y"
 136930,James Knox,OVER-MERGE,,id,2,1899,1927,28,28,2,,2,gap 28y (1899->1927)
-135712,James M'Elroy,OVER-MERGE,,id,4,1911,1939,28,28,4,,2,gap 28y (1911->1939)
+135712,James M'Elroy,OVER-MERGE,,id,4,1911,1939,28,28,4, / Nationalist Party,2,gap 28y (1911->1939)
 136030,Thomas Loughran,OVER-MERGE,,id,2,1899,1927,28,28,2,Nationalist Party,2,gap 28y (1899->1927)
 135788,Edward Mackin,OVER-MERGE,,id,2,1899,1927,28,28,2,Nationalist Party,2,gap 28y (1899->1927)
-146053,Jacob Tavener,OVER-MERGE,,id,2,1911,1939,28,28,2, / Liberal,2,gap 28y (1911->1939)
+146053,Jacob Tavener,OVER-MERGE,,id,2,1911,1939,28,28,2,Liberal / UUP,2,gap 28y (1911->1939)
 103915,William J. Allen,OVER-MERGE,yes,id,9,1917,1945,28,10,2,Irish Unionist / UUP / Unionist,2,NI+RoI bodies
 110979,William Nolan,OVER-MERGE,yes,src,2,1954,1982,28,28,1,Fine Gael / Independent,2,gap 28y (1954->1982)
 144597,John Noble,OVER-MERGE,,id,2,1924,1952,28,28,1,UUP,2,gap 28y (1924->1952)
 143785,Thomas Newell,OVER-MERGE,,id,2,1924,1952,28,28,2, / Trades Council,2,gap 28y (1924->1952)
 147403,William Graham,OVER-MERGE,,id,2,1924,1952,28,28,1,UUP,2,gap 28y (1924->1952)
 108189,Samuel Oliver,OVER-MERGE,,id,2,1977,2005,28,28,1,Independent / United Unionist,2,gap 28y (1977->2005)
-146366+144199,John Stewart,UNDER-MERGE,,id/id,10,1939,1967,28,7,,UUP,2,"same name, careers 1939-1939 then 1946-1967, gap 7y"
+146366+144199,John Stewart,UNDER-MERGE,,id/id,10,1939,1967,28,7,,Independent / UUP,2,"same name, careers 1939-1939 then 1946-1967, gap 7y"
 123630+139474,John Madden,UNDER-MERGE,,src/id,7,1924,1952,28,9,,Nationalist Party / Republican / Sinn Féin,2,"same name, careers 1924-1927 then 1936-1952, gap 9y"
 103900+117626,Albert McElroy,UNDER-MERGE,,id/id,9,1945,1973,28,7,,Commonwealth Labour Party / NI Labour / Ulster Liberal / Ulster Liberal Party,2,"same name, careers 1945-1966 then 1973-1973, gap 7y"
-143993+144534,James Goodwin,UNDER-MERGE,,id/id,8,1927,1955,28,7,,Nationalist Party,2,"same name, careers 1927-1939 then 1946-1955, gap 7y"
+143993+144534,James Goodwin,UNDER-MERGE,,id/id,8,1927,1955,28,7,,Anti-Partitionist / Nationalist Party,2,"same name, careers 1927-1939 then 1946-1955, gap 7y"
 139891+139928,John M'Mullan,UNDER-MERGE,,id/id,8,1924,1952,28,10,,Irish Labour / Local Labour,2,"same name, careers 1924-1936 then 1946-1952, gap 10y"
 145423+140406,Charles Campbell,UNDER-MERGE,,id/id,7,1936,1964,28,9,,NI Labour / UUP,2,"same name, careers 1936-1955 then 1964-1964, gap 9y"
 145396+145448,Constantine Askin,UNDER-MERGE,,id/id,8,1939,1967,28,6,,Nationalist Party / UUP,2,"same name, careers 1939-1961 then 1967-1967, gap 6y"
@@ -1501,7 +1501,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 135813,George Johnston,OVER-MERGE,,id,3,1920,1947,27,26,1,UUP,2,gap 26y (1920->1946)
 141825+106959,Millar,UNDER-MERGE,,id/id,16,1946,1973,27,6,,SDLP / UUP,2,"same name, careers 1946-1967 then 1973-1973, gap 6y"
 141795+107173,Matthew Johnston,UNDER-MERGE,,id/id,9,1946,1973,27,6,,Alliance / UUP,2,"same name, careers 1946-1967 then 1973-1973, gap 6y"
-137290+107350,Patrick Fox,UNDER-MERGE,,id/id,5,1946,1973,27,9,,National Democratic Party / Republican Labour / SDLP,2,"same name, careers 1946-1955 then 1964-1973, gap 9y"
+137290+107350,Patrick Fox,UNDER-MERGE,,id/id,5,1946,1973,27,9,,Derry Labour Party / National Democratic Party / Republican Labour / SDLP,2,"same name, careers 1946-1955 then 1964-1973, gap 9y"
 142529+107941,Thomas Wilson,UNDER-MERGE,,id/id,8,1946,1973,27,6,,UUP,2,"same name, careers 1946-1967 then 1973-1973, gap 6y"
 141776+108108,Malachy Cunningham,UNDER-MERGE,,id/id,3,1946,1973,27,6,,NI Labour / Newry Labour / SDLP,2,"same name, careers 1946-1967 then 1973-1973, gap 6y"
 135896+135478,John Hughes,UNDER-MERGE,,id/id,7,1902,1929,27,6,,Nationalist Party,2,"same name, careers 1902-1905 then 1911-1929, gap 6y"
@@ -1555,7 +1555,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 162746+136167,John O'Neill,UNDER-MERGE,,id/id,6,1927,1949,22,6,,Nationalist Party,2,"same name, careers 1927-1933 then 1939-1949, gap 6y"
 145912+102524,James Boylan,UNDER-MERGE,,id/id,6,1955,1977,22,9,,Alliance / Nationalist Party,2,"same name, careers 1955-1964 then 1973-1977, gap 9y"
 148087+102759,James McCormick,UNDER-MERGE,,id/id,6,1955,1977,22,6,,Independent,2,"same name, careers 1955-1967 then 1973-1977, gap 6y"
-148010+155722,Hugh Boyle,UNDER-MERGE,,id/src,6,1952,1974,22,10,,Anti-Partitionist / Independent Fianna Fáil,2,"same name, careers 1952-1964 then 1974-1974, gap 10y"
+148010+155722,Hugh Boyle,UNDER-MERGE,,id/src,6,1952,1974,22,10,,Anti-Partitionist / Independent Fianna Fáil / Nationalist Party,2,"same name, careers 1952-1964 then 1974-1974, gap 10y"
 138662+104811,William Stewart,UNDER-MERGE,,id/id,6,1955,1977,22,9,,UUP,2,"same name, careers 1955-1964 then 1973-1977, gap 9y"
 114466+143994,James Murphy,UNDER-MERGE,,src/id,6,1933,1955,22,6,,Anti-Partitionist / Non party/Independent,2,"same name, careers 1933-1933 then 1939-1955, gap 6y"
 147302+169898,Wm. John Johnston,UNDER-MERGE,,id/id,6,1924,1946,22,10,,UUP,2,"same name, careers 1924-1936 then 1946-1946, gap 10y"
@@ -1587,7 +1587,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 104124+103851,Thomas Loftus Cole,UNDER-MERGE,,id/id,5,1933,1953,20,7,,UUP,2,"same name, careers 1933-1938 then 1945-1953, gap 7y"
 140533+140534,D. G. Kennedy,UNDER-MERGE,,id/id,4,1926,1946,20,10,,Independent / UUP,2,"same name, careers 1926-1926 then 1936-1946, gap 10y"
 138253+112332,Fred Coll,UNDER-MERGE,,name/src,5,1979,1999,20,6,,Fine Gael / Independent / Non party/Independent,2,"same name, careers 1979-1985 then 1991-1999, gap 6y"
-139086+142222,Samuel Henderson,UNDER-MERGE,,id/id,5,1929,1949,20,10,,,2,"same name, careers 1929-1936 then 1946-1949, gap 10y"
+139086+142222,Samuel Henderson,UNDER-MERGE,,id/id,5,1929,1949,20,10,,UUP,2,"same name, careers 1929-1936 then 1946-1949, gap 10y"
 140090+139203,Sir Basil M'Farland,UNDER-MERGE,,id/id,3,1929,1949,20,9,,UUP,2,"same name, careers 1929-1929 then 1938-1949, gap 9y"
 148798+139956,John M'Laughlin,UNDER-MERGE,,id/id,3,1926,1946,20,10,,Nationalist Party / UUP,2,"same name, careers 1926-1926 then 1936-1946, gap 10y"
 104276+141386,James Brown,UNDER-MERGE,,id/id,5,1945,1964,19,10,,Independent Unionist / UUP,2,"same name, careers 1945-1945 then 1955-1964, gap 10y"
@@ -1602,7 +1602,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 144616+131547,Joseph McGovern,UNDER-MERGE,,id/src,3,1955,1974,19,10,,Irish Labour,2,"same name, careers 1955-1964 then 1974-1974, gap 10y"
 144233+146833,Robert Galbraith,UNDER-MERGE,,id/id,5,1930,1949,19,7,,UUP,2,"same name, careers 1930-1939 then 1946-1949, gap 7y"
 144523+146032,J. S. Fowler,UNDER-MERGE,,id/id,4,1939,1958,19,6,,UUP,2,"same name, careers 1939-1946 then 1952-1958, gap 6y"
-144667+146802,Robert A. Dunn,UNDER-MERGE,,id/id,5,1927,1946,19,7,,UUP,2,"same name, careers 1927-1939 then 1946-1946, gap 7y"
+144667+146802,Robert A. Dunn,UNDER-MERGE,,id/id,5,1927,1946,19,7,,Independent / UUP,2,"same name, careers 1927-1939 then 1946-1946, gap 7y"
 155690+24143,Patrick Forde,UNDER-MERGE,,src/id,7,1967,1985,18,10,,Alliance / Fianna Fáil,2,"same name, careers 1967-1967 then 1977-1985, gap 10y"
 146341+100907,John Mulholland,UNDER-MERGE,,id/id,5,1967,1985,18,6,,Nationalist Party / SDLP,2,"same name, careers 1967-1967 then 1973-1985, gap 6y"
 100938+121995,Michael O'Neill,UNDER-MERGE,,id/src,5,1973,1991,18,6,,Progressive Democrats / SDLP,2,"same name, careers 1973-1981 then 1987-1991, gap 6y"
@@ -1611,7 +1611,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 135728+140037,Patrick O'Neill,UNDER-MERGE,,id/id,6,1946,1964,18,6,,Irish Citizen Association / Irish Labour,2,"same name, careers 1946-1952 then 1958-1964, gap 6y"
 135925+107426,Joseph Lavelle,UNDER-MERGE,,id/id,5,1955,1973,18,6,,Nationalist Party / Republican Labour / Republican Labour Party,2,"same name, careers 1955-1961 then 1967-1973, gap 6y"
 137529+130893,Thomas Reilly,UNDER-MERGE,,id/src,4,1961,1979,18,10,,Fine Gael / Independent Labour,2,"same name, careers 1961-1964 then 1974-1979, gap 10y"
-135351+136521,Edward Lunn,UNDER-MERGE,,id/id,6,1902,1920,18,6,,Independent Labour,2,"same name, careers 1902-1914 then 1920-1920, gap 6y"
+135351+136521,Edward Lunn,UNDER-MERGE,,id/id,6,1902,1920,18,6,,Independent Labour / UUP,2,"same name, careers 1902-1914 then 1920-1920, gap 6y"
 136186+135435,James M'Quaid,UNDER-MERGE,,id/id,5,1902,1920,18,6,,Nationalist Party,2,"same name, careers 1902-1902 then 1908-1920, gap 6y"
 137531+135664,Thomas S. Hoey,UNDER-MERGE,,id/id,5,1946,1964,18,6,,UUP,2,"same name, careers 1946-1958 then 1964-1964, gap 6y"
 169898+135677,W. Johnston,UNDER-MERGE,,id/id,4,1946,1964,18,9,,UUP,2,"same name, careers 1946-1946 then 1955-1964, gap 9y"
@@ -1624,7 +1624,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 138179+100745,Michael O'Connor,UNDER-MERGE,,name/src,4,1985,2002,17,7,,Comhar Criostai / Christian Solidarity / Independent / Non party/Independent,2,"same name, careers 1985-1985 then 1992-2002, gap 7y"
 101740+113347,Seamus O'Brien,UNDER-MERGE,,id/src,5,1997,2014,17,6,,PBP / Sinn Féin,2,"same name, careers 1997-2005 then 2011-2014, gap 6y"
 106273+134083,Alfred Walker Shaw,UNDER-MERGE,,id/id,6,1950,1967,17,6,,Independent Unionist / UUP,2,"same name, careers 1950-1958 then 1964-1967, gap 6y"
-139533+137290,Patrick Fox,UNDER-MERGE,,id/id,4,1938,1955,17,7,,NI Labour,2,"same name, careers 1938-1939 then 1946-1955, gap 7y"
+139533+137290,Patrick Fox,UNDER-MERGE,,id/id,4,1938,1955,17,7,,Derry Labour Party / NI Labour,2,"same name, careers 1938-1939 then 1946-1955, gap 7y"
 123928+126972,John Collum,UNDER-MERGE,,id/id,5,1851,1868,17,6,,Conservative / Liberal,2,"same name, careers 1851-1859 then 1865-1868, gap 6y"
 135791+75537,Eugene Connolly,UNDER-MERGE,,id/id,6,1961,1977,16,6,,Alliance,2,"same name, careers 1961-1967 then 1973-1977, gap 6y"
 133740+100411,Samuel Walker,UNDER-MERGE,,id/id,4,1977,1993,16,8,,DUP / Independent,2,"same name, careers 1977-1977 then 1985-1993, gap 8y"
@@ -1654,20 +1654,20 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 142153+104063,Robert Getgood,UNDER-MERGE,,id/id,4,1934,1949,15,9,,NI Labour,2,"same name, careers 1934-1934 then 1943-1949, gap 9y"
 112862+105519,Seán McCool,UNDER-MERGE,,id/src,3,1933,1948,15,10,,Clann na Poblachta / Independent / Republican,2,"same name, careers 1933-1933 then 1943-1948, gap 10y"
 135746+107263,Austin Best,UNDER-MERGE,,id/id,5,1958,1973,15,6,,Alliance / Independent,2,"same name, careers 1958-1967 then 1973-1973, gap 6y"
-145802+168476,Hugh Reilly,UNDER-MERGE,,id/id,4,1952,1967,15,6,,UUP,2,"same name, careers 1952-1961 then 1967-1967, gap 6y"
+145802+168476,Hugh Reilly,UNDER-MERGE,,id/id,4,1952,1967,15,6,,Nationalist Party / UUP,2,"same name, careers 1952-1961 then 1967-1967, gap 6y"
 146528+112919,Michael Hardy,UNDER-MERGE,,id/id,3,1958,1973,15,6,,Independent / Nationalist Party,2,"same name, careers 1958-1967 then 1973-1973, gap 6y"
 142528+107899,Thomas Williamson,UNDER-MERGE,,id/id,5,1958,1973,15,6,,NI Labour / Northern Ireland Labour Party,2,"same name, careers 1958-1967 then 1973-1973, gap 6y"
 148418+142516,Thomas Simpson,UNDER-MERGE,,id/id,5,1952,1967,15,6,,NI Labour,2,"same name, careers 1952-1961 then 1967-1967, gap 6y"
 159017+110983,William O'Sullivan,UNDER-MERGE,,name/src,3,1922,1937,15,6,,Cumann na nGaedheal / Fine Gael,2,"same name, careers 1922-1931 then 1937-1937, gap 6y"
 133966+134177,George Quinn,UNDER-MERGE,,id/id,5,1952,1967,15,6,,Independent / Independent Labour,2,"same name, careers 1952-1961 then 1967-1967, gap 6y"
-135380+135714,James M'Guill,UNDER-MERGE,,id/id,7,1905,1920,15,6,,Sinn Féin,2,"same name, careers 1905-1914 then 1920-1920, gap 6y"
+135380+135714,James M'Guill,UNDER-MERGE,,id/id,7,1905,1920,15,6,,Nationalist Party / Sinn Féin,2,"same name, careers 1905-1914 then 1920-1920, gap 6y"
 135469+142165,James Donaghy,UNDER-MERGE,,id/id,4,1952,1967,15,9,,UUP,2,"same name, careers 1952-1955 then 1964-1967, gap 9y"
 167914+138892,W. Hunter,UNDER-MERGE,,id/id,5,1949,1964,15,6,,Ratepayers' Association,2,"same name, careers 1949-1949 then 1955-1964, gap 6y"
 139694+143811,W. Trotter,UNDER-MERGE,,id/id,4,1952,1967,15,9,,NI Labour,2,"same name, careers 1952-1958 then 1967-1967, gap 9y"
 141279+139883,John M’Gowan,UNDER-MERGE,,id/id,3,1949,1964,15,6,,,2,"same name, careers 1949-1958 then 1964-1964, gap 6y"
 157582+140172,William M'Dowell,UNDER-MERGE,,id/id,4,1946,1961,15,9,,,2,"same name, careers 1946-1946 then 1955-1961, gap 9y"
 143354+141290,J. Patterson,UNDER-MERGE,,id/id,3,1949,1964,15,6,,NI Labour / Newry Labour,2,"same name, careers 1949-1949 then 1955-1964, gap 6y"
-142717+143809,W. Mason,UNDER-MERGE,,id/id,3,1949,1964,15,9,,UUP,2,"same name, careers 1949-1949 then 1958-1964, gap 9y"
+142717+143809,W. Mason,UNDER-MERGE,,id/id,3,1949,1964,15,9,,Ratepayers' Association / UUP,2,"same name, careers 1949-1949 then 1958-1964, gap 9y"
 147894+144397,Bernard Conway,UNDER-MERGE,,id/id,5,1952,1967,15,6,,Nationalist Party,2,"same name, careers 1952-1952 then 1958-1967, gap 6y"
 146256+145926,John Crockett,UNDER-MERGE,,id/id,5,1946,1961,15,6,,UUP,2,"same name, careers 1946-1946 then 1952-1961, gap 6y"
 148695+146683,Patrick Lagan,UNDER-MERGE,,id/id,4,1952,1967,15,9,,Nationalist Party,2,"same name, careers 1952-1958 then 1967-1967, gap 9y"
@@ -1687,7 +1687,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 9467,Bernadette Devlin-McAliskey,OVER-MERGE,yes,id,7,1969,1982,13,5,4,Independent Nationalist / Independent Other / Non party/Independent / People's Democracy,2,NI+RoI bodies
 149299+9560,Thomas English,UNDER-MERGE,,id/id,4,1912,1925,13,8,,UUP,2,"same name, careers 1912-1915 then 1923-1925, gap 8y"
 169815+157734,George Ferguson,UNDER-MERGE,,id/id,4,1907,1920,13,7,,UUP,2,"same name, careers 1907-1913 then 1920-1920, gap 7y"
-113234+143866,David Allen,UNDER-MERGE,,src/id,4,1948,1961,13,7,,Fine Gael,2,"same name, careers 1948-1948 then 1955-1961, gap 7y"
+113234+143866,David Allen,UNDER-MERGE,,src/id,4,1948,1961,13,7,,Fine Gael / Independent,2,"same name, careers 1948-1948 then 1955-1961, gap 7y"
 129526+98946,Pat Treanor,UNDER-MERGE,,name/id,3,1985,1998,13,7,,Sinn Féin,2,"same name, careers 1985-1991 then 1998-1998, gap 7y"
 133501+133552,William Montgomery,UNDER-MERGE,,id/id,3,2001,2014,13,9,,DUP / UKIP,2,"same name, careers 2001-2005 then 2014-2014, gap 9y"
 156715+134269,John Allen,UNDER-MERGE,,src/id,3,1945,1958,13,10,,Irish Labour / UUP,2,"same name, careers 1945-1945 then 1955-1958, gap 10y"
@@ -1759,7 +1759,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 145784+141023,H. H. Stevenson,UNDER-MERGE,,id/id,3,1924,1936,12,10,,UUP,2,"same name, careers 1924-1924 then 1934-1936, gap 10y"
 143639+143731,George Crozier,UNDER-MERGE,,id/id,3,1949,1961,12,6,,Independent / UUP,2,"same name, careers 1949-1955 then 1961-1961, gap 6y"
 146192+144061,James R. Crawford,UNDER-MERGE,,id/id,6,1949,1961,12,6,,UUP,2,"same name, careers 1949-1949 then 1955-1961, gap 6y"
-146384+168606,John W. Henderson,UNDER-MERGE,,id/id,4,1955,1967,12,6,,,2,"same name, careers 1955-1961 then 1967-1967, gap 6y"
+146384+168606,John W. Henderson,UNDER-MERGE,,id/id,4,1955,1967,12,6,,Independent,2,"same name, careers 1955-1961 then 1967-1967, gap 6y"
 100623,Patrick Donnelly,OVER-MERGE,yes,src,3,1918,1929,11,11,3,Independent Nationalist / Irish Parliamentary / Nationalist Party,2,NI+RoI bodies
 104305,Samuel McGuffin,OVER-MERGE,yes,id,3,1918,1929,11,8,2,Labour Unionist / UUP,2,NI+RoI bodies
 146239+112694,John Brady,UNDER-MERGE,,id/id,4,1964,1975,11,9,,Republican Clubs / Republican Labour,2,"same name, careers 1964-1964 then 1973-1975, gap 9y"
@@ -1830,7 +1830,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 101475+133555,Padraig McShane,UNDER-MERGE,,id/id,3,2005,2014,9,6,,Independent / Sinn Féin,2,"same name, careers 2005-2005 then 2011-2014, gap 6y"
 149521+137480,Samuel Johnston,UNDER-MERGE,,id/id,2,1911,1920,9,9,,Sinn Féin,2,"same name, careers 1911-1911 then 1920-1920, gap 9y"
 133571+102337,Pete Wray,UNDER-MERGE,,id/id,2,2014,2023,9,9,,NI21 / UUP,2,"same name, careers 2014-2014 then 2023-2023, gap 9y"
-141615+103406,John Moran,UNDER-MERGE,,id/src,2,1939,1948,9,9,,Irish Labour,2,"same name, careers 1939-1939 then 1948-1948, gap 9y"
+141615+103406,John Moran,UNDER-MERGE,,id/src,2,1939,1948,9,9,,Irish Labour / Nationalist Party,2,"same name, careers 1939-1939 then 1948-1948, gap 9y"
 141003+116255,Harry Midgley,UNDER-MERGE,,id/id,2,1936,1945,9,9,,CWLP / NI Labour,2,"same name, careers 1936-1936 then 1945-1945, gap 9y"
 117727+144710,Robert Moore,UNDER-MERGE,,src/id,3,1918,1927,9,6,,UUP / Unionist,2,"same name, careers 1918-1918 then 1924-1927, gap 6y"
 104405+104224,William Boyd,UNDER-MERGE,,id/id,2,1955,1964,9,9,,NI Labour,2,"same name, careers 1955-1955 then 1964-1964, gap 9y"
@@ -1930,7 +1930,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 157053+146539,Michael McGovern,UNDER-MERGE,,src/id,2,1942,1949,7,7,,Independent,2,"same name, careers 1942-1942 then 1949-1949, gap 7y"
 134205+134204,Hugh Carlin,UNDER-MERGE,,id/id,2,1932,1939,7,7,,NI Labour / Nationalist Party,2,"same name, careers 1932-1932 then 1939-1939, gap 7y"
 149597+134739,Zimri Stewart,UNDER-MERGE,,id/id,5,1913,1920,7,7,,Independent,2,"same name, careers 1913-1913 then 1920-1920, gap 7y"
-140379+154553,Benedict Malocca,UNDER-MERGE,,id/id,2,1939,1946,7,7,,Independent,2,"same name, careers 1939-1939 then 1946-1946, gap 7y"
+140379+154553,Benedict Malocca,UNDER-MERGE,,id/id,2,1939,1946,7,7,,Independent / Nationalist Party,2,"same name, careers 1939-1939 then 1946-1946, gap 7y"
 141983+141984,Peter McGeough,UNDER-MERGE,,id/id,2,1932,1939,7,7,,Nationalist Party,2,"same name, careers 1932-1932 then 1939-1939, gap 7y"
 144915+144916,Edward M'Cullagh,UNDER-MERGE,,id/id,2,1939,1946,7,7,,Nationalist Party,2,"same name, careers 1939-1939 then 1946-1946, gap 7y"
 146443+146444,Joseph Turner,UNDER-MERGE,,id/id,2,1939,1946,7,7,,UUP,2,"same name, careers 1939-1939 then 1946-1946, gap 7y"
@@ -1954,7 +1954,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 157021+106673,Francis O'Brien,UNDER-MERGE,,src/id,2,1967,1973,6,6,,Fine Gael / SDLP,2,"same name, careers 1967-1967 then 1973-1973, gap 6y"
 155973+106956,J. Clarke,UNDER-MERGE,,src/id,2,1967,1973,6,6,,Irish Labour / Northern Ireland Labour Party,2,"same name, careers 1967-1967 then 1973-1973, gap 6y"
 173003+107127,John Reilly,UNDER-MERGE,,src/id,2,1991,1997,6,6,,Independent / UUP,2,"same name, careers 1991-1991 then 1997-1997, gap 6y"
-168476+107445,Hugh Reilly,UNDER-MERGE,,id/id,2,1967,1973,6,6,,Independent,2,"same name, careers 1967-1967 then 1973-1973, gap 6y"
+168476+107445,Hugh Reilly,UNDER-MERGE,,id/id,2,1967,1973,6,6,,Independent / Nationalist Party,2,"same name, careers 1967-1967 then 1973-1973, gap 6y"
 142516+108084,Thomas Simpson,UNDER-MERGE,,id/id,2,1967,1973,6,6,,Independent / NI Labour,2,"same name, careers 1967-1967 then 1973-1973, gap 6y"
 140031+108186,P. O'Neill,UNDER-MERGE,,id/id,2,1967,1973,6,6,,Independent Unionist / Republican Labour,2,"same name, careers 1967-1967 then 1973-1973, gap 6y"
 108260+131778,Doherty,UNDER-MERGE,,id/src,2,1973,1979,6,6,,Fianna Fáil / Nationalist Party (Northern Ireland),2,"same name, careers 1973-1973 then 1979-1979, gap 6y"
@@ -1988,7 +1988,7 @@ personId,name,kind,sourceAsserted,keyedBy,candidacies,firstYear,lastYear,span,la
 135824+138004,Henry McAlinden,UNDER-MERGE,,id/id,2,1902,1908,6,6,,Nationalist Party,2,"same name, careers 1902-1902 then 1908-1908, gap 6y"
 136023+138046,Thomas Henry White,UNDER-MERGE,,id/id,2,1914,1920,6,6,,UUP,2,"same name, careers 1914-1914 then 1920-1920, gap 6y"
 136360+136359,Arthur J. Kilpatrick,UNDER-MERGE,,id/id,2,1958,1964,6,6,,UUP,2,"same name, careers 1958-1958 then 1964-1964, gap 6y"
-136717+136718,Henry Cummins,UNDER-MERGE,,id/id,2,1914,1920,6,6,,Local Labour,2,"same name, careers 1914-1914 then 1920-1920, gap 6y"
+136717+136718,Henry Cummins,UNDER-MERGE,,id/id,2,1914,1920,6,6,,Local Labour / UUP,2,"same name, careers 1914-1914 then 1920-1920, gap 6y"
 137173+137172,M. P. Rice,UNDER-MERGE,,id/id,2,1899,1905,6,6,,Nationalist Party,2,"same name, careers 1899-1899 then 1905-1905, gap 6y"
 137293+137294,Patrick Green,UNDER-MERGE,,id/id,2,1908,1914,6,6,,Nationalist Party,2,"same name, careers 1908-1908 then 1914-1914, gap 6y"
 139131+139744,Bernard H. O'Connor,UNDER-MERGE,,id/id,3,1926,1932,6,6,,Independent,2,"same name, careers 1926-1926 then 1932-1932, gap 6y"

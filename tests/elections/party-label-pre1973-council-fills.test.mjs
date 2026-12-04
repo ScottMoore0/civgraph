@@ -77,7 +77,10 @@ const FILLED = [
   ['ballymena-borough-council', '1932-01-15', 'Harryville Ward', 'George H. Billis', "Ratepayers' Association", "Ratepayers' Association", '', ''],
   ['banbridge-urban-district-council', '1929-01-15', 'Banbridge', "Robert M'Cracken", "Ratepayers' Association", 'R.A.', '', ''],
   ['newcastle-urban-district-council', '1936-05-15', 'North Ward', 'Robert J. Russell', 'UUP', 'Un.', '', ''],
-  ['belfast-county-borough-council', '1914-01-15', 'Shankill', 'William George Turner', 'UUP', 'Belfast Unionist Municipal Association', '', '']
+  ['belfast-county-borough-council', '1914-01-15', 'Shankill', 'William George Turner', 'UUP', 'Belfast Unionist Municipal Association', '', ''],
+  ['armagh-rural-district-council', '1946-10-03', 'Richhill', 'Thomas J. Spence', 'Commonwealth Labour Party', 'Com. Lab.', 'Northern Whig, 20 September 1946, p. 3', 'https://www.britishnewspaperarchive.co.uk/viewer/bl/0001542/19460920/059/0003'],
+  ['londonderry-county-borough-council-aldermen', '1946-10-16', 'South', 'Patrick Fox', 'Derry Labour Party', 'Londonderry Labour Party', 'Belfast News-Letter, 3 October 1946, p. 6', 'https://irishnewsarchive.com/?a=d&d=BNL19461003.1.6'],
+  ['strabane-rural-district-council', '1946-10-03', 'Lislea', 'Robert Andrew Dunn', 'Independent', 'Ind.', 'Derry Journal, 20 September 1946, p. 15', 'https://irishnewsarchive.com/?a=d&d=DYJ19460920.1.15']
 ];
 
 /** Not filled: [body, date, candidate, why]. */
@@ -90,7 +93,8 @@ const NOT_FILLED = [
   ['ballymena-borough-council', '1923-01-15', 'John A. Woodside', 'the Chamber of Commerce has no registry entry'],
   ['newry-no-2-rural-district-council', '1905-05-25', 'P. Rice', 'the United Irish League has no registry entry'],
   ['belfast-county-borough-council', '1929-01-15', 'Charles E. Bourke', 'held: the same-seat join would retire published id 140470'],
-  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745']
+  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745'],
+  ['londonderry-county-council', '1961-06-01', 'D. J. Farren', "the label 'Unofficial Nationalist' has no registry entry"]
 ];
 
 test('the filled candidacies carry the registry label, the printed label and the citation', () => {
@@ -115,7 +119,8 @@ test('the held and unregistered candidacies stay blank', () => {
   }
 });
 
-/** The (election, constituency, name) rows label-blanked-identity-keys.csv lists. */
+/** The (election, constituency, name) rows label-blanked-identity-keys.csv lists. The name is the
+ * one the records build gives the row, which may carry a forename the source file's lacks. */
 function declaredKeys() {
   const text = readFileSync(path.join(root, 'data/elections/persons/label-blanked-identity-keys.csv'), 'utf8');
   const keys = new Set();
@@ -154,7 +159,7 @@ test('every fill named in a correction note reads a registry label, is cited and
         fills += 1;
         if (row.party) {
           assert.ok(labels.has(row.party), `${body} ${date} ${row.name}: '${row.party}' is a registry label`);
-          assert.ok(declared.has(`${body}__${date}\t${row.contest}\t${row.name}`), `${body} ${date} ${row.name}: the identity key it had is declared`);
+          assert.ok(declared.has(`${body}__${date}\t${row.contest}\t${row.name}`) || [...declared].some((k) => k.startsWith(`${body}__${date}\t${row.contest}\t`) && k.endsWith(` ${row.name}`)), `${body} ${date} ${row.name}: the identity key it had is declared`);
         }
         assert.ok(row.title.length > 0, `${body} ${date} ${row.name}: the source is cited`);
       }

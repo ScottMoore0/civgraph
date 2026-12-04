@@ -1,6 +1,6 @@
 # Test2 Election Data Audit
 
-Generated: 2026-12-04T20:37:56.362Z
+Generated: 2026-12-04T21:18:02.205Z
 
 This is a repeatable repository-local audit of the generated /test2 election data, Browse election entries, source/reference records, transfer/count payload availability, and saved Wikipedia party-colour comparison outputs. It intentionally does not fetch live web pages, so CI can run it deterministically.
 
@@ -26,7 +26,7 @@ This is a repeatable repository-local audit of the generated /test2 election dat
 |candidate-row review sidecar records|0|
 |party-colour review sidecar records|10|
 |blocking issues|0|
-|warnings|2537|
+|warnings|2517|
 
 ## Blocking Structural Issues
 
@@ -117,7 +117,7 @@ _None._
 |warning|candidate-party-missing|local-government-castlereagh__1987-03-19|1 candidate rows have no party/label. Examples: Timothy William Morrow in Castlereagh East.|
 |warning|source-record-single-reference|local-government-belfast__1987-01-08|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 
-_2457 more not shown; see JSON report._
+_2437 more not shown; see JSON report._
 
 ## Source And Reference Coverage
 
