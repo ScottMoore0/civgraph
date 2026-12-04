@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 172902,
+ "idHighWater": 173018,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172832
+    172959
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172888
+    173005
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172890
+    173007
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172891
+    173008
    ]
   },
   {
@@ -60532,7 +60532,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172848
+    172975
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172787,
-    172806,
-    172851,
-    172852
+    172914,
+    172933,
+    172978,
+    172979
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172816,
-    172817,
-    172834,
-    172897
+    172943,
+    172944,
+    172961,
+    173013
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172793,
-    172794,
-    172863,
-    172864
+    172920,
+    172921,
+    172987,
+    172988
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172795,
-    172811,
-    172823,
-    172866
+    172922,
+    172938,
+    172950,
+    172989
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172800,
-    172889
+    172927,
+    173006
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172801,
-    172818,
-    172899,
-    172900,
-    172901
+    172928,
+    172945,
+    173015,
+    173016,
+    173017
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172778,
-    172785,
-    172843,
-    172844
+    172905,
+    172912,
+    172970,
+    172971
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172815,
-    172833,
-    172893,
-    172894,
-    172895,
-    172896
+    172942,
+    172960,
+    173009,
+    173010,
+    173011,
+    173012
    ]
   },
   {
@@ -70329,9 +70329,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172779,
-    172780,
-    172808
+    172906,
+    172907,
+    172935
    ]
   },
   {
@@ -70369,11 +70369,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172790,
-    172809,
-    172810,
-    172822,
-    172858
+    172917,
+    172936,
+    172937,
+    172949,
+    172984
    ]
   },
   {
@@ -70410,10 +70410,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172776,
-    172781,
-    172876,
-    172877
+    172903,
+    172908,
+    172996,
+    172997
    ]
   },
   {
@@ -72567,11 +72567,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172777,
-    172835,
-    172836,
-    172837,
-    172902
+    172904,
+    172962,
+    172963,
+    172964,
+    173018
    ]
   },
   {
@@ -75771,12 +75771,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172782,
-    172812,
-    172828,
-    172829,
-    172878,
-    172879
+    172909,
+    172939,
+    172955,
+    172956,
+    172998,
+    172999
    ]
   },
   {
@@ -75814,11 +75814,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172783,
-    172798,
-    172813,
-    172881,
-    172882
+    172910,
+    172925,
+    172940,
+    173000,
+    173001
    ]
   },
   {
@@ -75858,13 +75858,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172799,
-    172814,
-    172830,
-    172831,
-    172883,
-    172884,
-    172885
+    172926,
+    172941,
+    172957,
+    172958,
+    173002,
+    173003,
+    173004
    ]
   },
   {
@@ -83796,12 +83796,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172786,
-    172803,
-    172804,
-    172805,
-    172846,
-    172847
+    172913,
+    172930,
+    172931,
+    172932,
+    172973,
+    172974
    ]
   },
   {
@@ -83967,11 +83967,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172788,
-    172789,
-    172807,
-    172856,
-    172857
+    172915,
+    172916,
+    172934,
+    172982,
+    172983
    ]
   },
   {
@@ -84007,9 +84007,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172791,
-    172859,
-    172860
+    172918,
+    172985,
+    172986
    ]
   },
   {
@@ -84048,12 +84048,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172796,
-    172797,
-    172825,
-    172826,
-    172827,
-    172874
+    172923,
+    172924,
+    172952,
+    172953,
+    172954,
+    172995
    ]
   },
   {
@@ -121643,10 +121643,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172839,
-    172840,
-    172841,
-    172842
+    172966,
+    172967,
+    172968,
+    172969
    ]
   },
   {
@@ -121681,8 +121681,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172820,
-    172845
+    172947,
+    172972
    ]
   },
   {
@@ -126976,10 +126976,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172868,
-    172869,
-    172870,
-    172871
+    172991,
+    172992,
+    172993,
+    172994
    ]
   },
   {
@@ -147378,7 +147378,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    172802
+    172929
    ]
   },
   {
@@ -167196,7 +167196,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172850
+    172977
    ]
   },
   {
@@ -170771,7 +170771,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172849
+    172976
    ]
   },
   {
@@ -207598,8 +207598,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172854,
-    172855
+    172980,
+    172981
    ]
   },
   {
@@ -207633,7 +207633,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172867
+    172990
    ]
   },
   {
@@ -270317,7 +270317,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172898
+    173014
    ]
   },
   {
@@ -328200,7 +328200,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    172819
+    172946
    ]
   },
   {
@@ -362759,7 +362759,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    172784
+    172911
    ]
   },
   {
@@ -510377,7 +510377,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    172792
+    172919
    ]
   },
   {
@@ -511730,7 +511730,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172838
+    172965
    ]
   },
   {
@@ -513893,7 +513893,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172821
+    172948
    ]
   },
   {
@@ -562021,7 +562021,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    172824
+    172951
    ]
   },
   {
@@ -1085377,31 +1085377,6 @@
    "provisional": false
   },
   {
-   "id": "p900189",
-   "personId": 900189,
-   "displayName": "Annesley, 5th Earl",
-   "aliases": [
-    "Annesley, 5th Earl",
-    "Annesley, 5 E."
-   ],
-   "matchKeys": [
-    "annesley 5 e",
-    "annesley 5th earl"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900190",
    "personId": 900190,
    "displayName": "Anthony Atkinson",
@@ -1085448,29 +1085423,6 @@
    "provisional": false
   },
   {
-   "id": "p900192",
-   "personId": 900192,
-   "displayName": "Anthony Foster",
-   "aliases": [
-    "Anthony Foster"
-   ],
-   "matchKeys": [
-    "anthony foster"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900193",
    "personId": 900193,
    "displayName": "Anthony Jephson",
@@ -1085479,29 +1085431,6 @@
    ],
    "matchKeys": [
     "anthony jephson"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900194",
-   "personId": 900194,
-   "displayName": "Anthony Malone",
-   "aliases": [
-    "Anthony Malone"
-   ],
-   "matchKeys": [
-    "anthony malone"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1085565,29 +1085494,6 @@
   {
    "id": "p900197",
    "personId": 900197,
-   "displayName": "Anthony Sheppard",
-   "aliases": [
-    "Anthony Sheppard"
-   ],
-   "matchKeys": [
-    "anthony sheppard"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900198",
-   "personId": 900198,
    "displayName": "Anthony Sheppard",
    "aliases": [
     "Anthony Sheppard"
@@ -1085706,33 +1085612,11 @@
    "displayName": "Arthur Annesley, 6th Viscount Valentia",
    "aliases": [
     "Arthur Annesley, 6th Viscount Valentia",
+    "Arthur Annesley, 6th viscount Valentia",
     "Arthur Annesley"
    ],
    "matchKeys": [
     "arthur annesley",
-    "arthur annesley 6th viscount valentia"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900204",
-   "personId": 900204,
-   "displayName": "Arthur Annesley, 6th viscount Valentia",
-   "aliases": [
-    "Arthur Annesley, 6th viscount Valentia"
-   ],
-   "matchKeys": [
     "arthur annesley 6th viscount valentia"
    ],
    "sourceIds": [],
@@ -1088267,29 +1088151,6 @@
    "provisional": false
   },
   {
-   "id": "p900311",
-   "personId": 900311,
-   "displayName": "Charles Lambart",
-   "aliases": [
-    "Charles Lambart"
-   ],
-   "matchKeys": [
-    "charles lambart"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900312",
    "personId": 900312,
    "displayName": "Charles Lambart, jr",
@@ -1089809,29 +1089670,6 @@
    "provisional": false
   },
   {
-   "id": "p900376",
-   "personId": 900376,
-   "displayName": "Dixie Coddington",
-   "aliases": [
-    "Dixie Coddington"
-   ],
-   "matchKeys": [
-    "dixie coddington"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900377",
    "personId": 900377,
    "displayName": "Dominic White",
@@ -1090213,31 +1090051,6 @@
    "matchKeys": [
     "dunsany 14 l",
     "dunsany 14th baron"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900393",
-   "personId": 900393,
-   "displayName": "Dunsany, 15th Baron",
-   "aliases": [
-    "Dunsany, 15th Baron",
-    "Dunsany, 15 L."
-   ],
-   "matchKeys": [
-    "dunsany 15 l",
-    "dunsany 15th baron"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1090717,29 +1090530,6 @@
    "provisional": false
   },
   {
-   "id": "p900414",
-   "personId": 900414,
-   "displayName": "Edward Deane",
-   "aliases": [
-    "Edward Deane"
-   ],
-   "matchKeys": [
-    "edward deane"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900415",
    "personId": 900415,
    "displayName": "Edward Dering",
@@ -1091108,29 +1090898,6 @@
    "provisional": false
   },
   {
-   "id": "p900431",
-   "personId": 900431,
-   "displayName": "Edward O'Brien",
-   "aliases": [
-    "Edward O'Brien"
-   ],
-   "matchKeys": [
-    "edward o brien"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900432",
    "personId": 900432,
    "displayName": "Edward Riggs",
@@ -1091415,52 +1091182,6 @@
    ],
    "matchKeys": [
     "edward vernon"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900445",
-   "personId": 900445,
-   "displayName": "Edward Walpole",
-   "aliases": [
-    "Edward Walpole"
-   ],
-   "matchKeys": [
-    "edward walpole"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900446",
-   "personId": 900446,
-   "displayName": "Edward Walpole",
-   "aliases": [
-    "Edward Walpole"
-   ],
-   "matchKeys": [
-    "edward walpole"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1091926,31 +1091647,6 @@
    "provisional": false
   },
   {
-   "id": "p900466",
-   "personId": 900466,
-   "displayName": "Farnham, 7th Baron",
-   "aliases": [
-    "Farnham, 7th Baron",
-    "Farnham, 7 L."
-   ],
-   "matchKeys": [
-    "farnham 7 l",
-    "farnham 7th baron"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900467",
    "personId": 900467,
    "displayName": "Folliott Wingfield, 1st viscount Powerscourt",
@@ -1092274,29 +1091970,6 @@
    "provisional": false
   },
   {
-   "id": "p900481",
-   "personId": 900481,
-   "displayName": "Francis Leigh",
-   "aliases": [
-    "Francis Leigh"
-   ],
-   "matchKeys": [
-    "francis leigh"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900482",
    "personId": 900482,
    "displayName": "Francis Leigh",
@@ -1092368,29 +1092041,6 @@
   {
    "id": "p900485",
    "personId": 900485,
-   "displayName": "Francis Lucas",
-   "aliases": [
-    "Francis Lucas"
-   ],
-   "matchKeys": [
-    "francis lucas"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900486",
-   "personId": 900486,
    "displayName": "Francis Lucas",
    "aliases": [
     "Francis Lucas"
@@ -1093162,29 +1092812,6 @@
   {
    "id": "p900519",
    "personId": 900519,
-   "displayName": "George Nugent",
-   "aliases": [
-    "George Nugent"
-   ],
-   "matchKeys": [
-    "george nugent"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900520",
-   "personId": 900520,
    "displayName": "George Nugent",
    "aliases": [
     "George Nugent"
@@ -1094637,29 +1094264,6 @@
    "provisional": false
   },
   {
-   "id": "p900582",
-   "personId": 900582,
-   "displayName": "Henry Lawes Luttrell",
-   "aliases": [
-    "Henry Lawes Luttrell"
-   ],
-   "matchKeys": [
-    "henry lawes luttrell"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900583",
    "personId": 900583,
    "displayName": "Henry Lestrange",
@@ -1095212,29 +1094816,6 @@
    "provisional": false
   },
   {
-   "id": "p900607",
-   "personId": 900607,
-   "displayName": "Hercules Rowley",
-   "aliases": [
-    "Hercules Rowley"
-   ],
-   "matchKeys": [
-    "hercules rowley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900608",
    "personId": 900608,
    "displayName": "Hervey Morres",
@@ -1095425,29 +1095006,6 @@
    "provisional": false
   },
   {
-   "id": "p900616",
-   "personId": 900616,
-   "displayName": "Hon. Henry Ponsonby",
-   "aliases": [
-    "Hon. Henry Ponsonby"
-   ],
-   "matchKeys": [
-    "hon henry ponsonby"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900617",
    "personId": 900617,
    "displayName": "Hon. Henry Southwell",
@@ -1095588,29 +1095146,6 @@
   {
    "id": "p900623",
    "personId": 900623,
-   "displayName": "Hon. John Skeffington",
-   "aliases": [
-    "Hon. John Skeffington"
-   ],
-   "matchKeys": [
-    "hon john skeffington"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900624",
-   "personId": 900624,
    "displayName": "Hon. John Skeffington",
    "aliases": [
     "Hon. John Skeffington"
@@ -1095989,29 +1095524,6 @@
    "provisional": false
   },
   {
-   "id": "p900640",
-   "personId": 900640,
-   "displayName": "Hugh Henry",
-   "aliases": [
-    "Hugh Henry"
-   ],
-   "matchKeys": [
-    "hugh henry"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900641",
    "personId": 900641,
    "displayName": "Hugh Montgomery, 2nd earl of Mountalexander",
@@ -1096173,31 +1095685,6 @@
    "provisional": false
   },
   {
-   "id": "p900648",
-   "personId": 900648,
-   "displayName": "Inchiquin, 13th Baron",
-   "aliases": [
-    "Inchiquin, 13th Baron",
-    "Inchiquin, 13 L."
-   ],
-   "matchKeys": [
-    "inchiquin 13 l",
-    "inchiquin 13th baron"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900649",
    "personId": 900649,
    "displayName": "Inchiquin, 14th Baron",
@@ -1096208,31 +1095695,6 @@
    "matchKeys": [
     "inchiquin 14 l",
     "inchiquin 14th baron"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900650",
-   "personId": 900650,
-   "displayName": "Inchiquin, 15th Baron",
-   "aliases": [
-    "Inchiquin, 15th Baron",
-    "Inchiquin, 15 L."
-   ],
-   "matchKeys": [
-    "inchiquin 15 l",
-    "inchiquin 15th baron"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1098332,29 +1097794,6 @@
    "provisional": false
   },
   {
-   "id": "p900741",
-   "personId": 900741,
-   "displayName": "John Forster",
-   "aliases": [
-    "John Forster"
-   ],
-   "matchKeys": [
-    "john forster"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900742",
    "personId": 900742,
    "displayName": "John French",
@@ -1099004,29 +1098443,6 @@
    "provisional": false
   },
   {
-   "id": "p900770",
-   "personId": 900770,
-   "displayName": "John Morley",
-   "aliases": [
-    "John Morley"
-   ],
-   "matchKeys": [
-    "john morley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900771",
    "personId": 900771,
    "displayName": "John Murray",
@@ -1099374,29 +1098790,6 @@
   {
    "id": "p900786",
    "personId": 900786,
-   "displayName": "John Rochfort",
-   "aliases": [
-    "John Rochfort"
-   ],
-   "matchKeys": [
-    "john rochfort"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900787",
-   "personId": 900787,
    "displayName": "John Rochfort",
    "aliases": [
     "John Rochfort"
@@ -1101094,31 +1100487,6 @@
    "provisional": false
   },
   {
-   "id": "p900858",
-   "personId": 900858,
-   "displayName": "Lucan, 4th Earl",
-   "aliases": [
-    "Lucan, 4th Earl",
-    "Lucan, 4 E."
-   ],
-   "matchKeys": [
-    "lucan 4 e",
-    "lucan 4th earl"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900859",
    "personId": 900859,
    "displayName": "Lucan, 5th Earl",
@@ -1101215,29 +1100583,6 @@
   {
    "id": "p900863",
    "personId": 900863,
-   "displayName": "Marcus Anthony Morgan",
-   "aliases": [
-    "Marcus Anthony Morgan"
-   ],
-   "matchKeys": [
-    "marcus anthony morgan"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900864",
-   "personId": 900864,
    "displayName": "Marcus Anthony Morgan",
    "aliases": [
     "Marcus Anthony Morgan"
@@ -1101516,29 +1100861,6 @@
   {
    "id": "p900876",
    "personId": 900876,
-   "displayName": "Maurice Berkeley",
-   "aliases": [
-    "Maurice Berkeley"
-   ],
-   "matchKeys": [
-    "maurice berkeley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900877",
-   "personId": 900877,
    "displayName": "Maurice Berkeley",
    "aliases": [
     "Maurice Berkeley"
@@ -1102291,29 +1101613,6 @@
    "provisional": false
   },
   {
-   "id": "p900909",
-   "personId": 900909,
-   "displayName": "Nathaniel Clements",
-   "aliases": [
-    "Nathaniel Clements"
-   ],
-   "matchKeys": [
-    "nathaniel clements"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900910",
    "personId": 900910,
    "displayName": "Nathaniel Clements",
@@ -1102362,29 +1101661,6 @@
   {
    "id": "p900912",
    "personId": 900912,
-   "displayName": "Nathaniel Preston",
-   "aliases": [
-    "Nathaniel Preston"
-   ],
-   "matchKeys": [
-    "nathaniel preston"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900913",
-   "personId": 900913,
    "displayName": "Nathaniel Preston",
    "aliases": [
     "Nathaniel Preston"
@@ -1102525,10 +1101801,12 @@
    "personId": 900919,
    "displayName": "Nicholas Loftus",
    "aliases": [
+    "Sir Nicholas Loftus",
     "Nicholas Loftus"
    ],
    "matchKeys": [
-    "nicholas loftus"
+    "nicholas loftus",
+    "sir nicholas loftus"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1103459,29 +1102737,6 @@
    "provisional": false
   },
   {
-   "id": "p900959",
-   "personId": 900959,
-   "displayName": "Philip Doyne",
-   "aliases": [
-    "Philip Doyne"
-   ],
-   "matchKeys": [
-    "philip doyne"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p900960",
    "personId": 900960,
    "displayName": "Philip Mainwaring",
@@ -1104161,29 +1103416,6 @@
   {
    "id": "p900989",
    "personId": 900989,
-   "displayName": "Richard Bettesworth",
-   "aliases": [
-    "Richard Bettesworth"
-   ],
-   "matchKeys": [
-    "richard bettesworth"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900990",
-   "personId": 900990,
    "displayName": "Richard Bettesworth",
    "aliases": [
     "Richard Bettesworth"
@@ -1104921,29 +1104153,6 @@
    "provisional": false
   },
   {
-   "id": "p901022",
-   "personId": 901022,
-   "displayName": "Richard Martin",
-   "aliases": [
-    "Richard Martin"
-   ],
-   "matchKeys": [
-    "richard martin"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901023",
    "personId": 901023,
    "displayName": "Richard Meredyth",
@@ -1105291,29 +1104500,6 @@
   {
    "id": "p901038",
    "personId": 901038,
-   "displayName": "Richard Tighe",
-   "aliases": [
-    "Richard Tighe"
-   ],
-   "matchKeys": [
-    "richard tighe"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901039",
-   "personId": 901039,
    "displayName": "Richard Tighe",
    "aliases": [
     "Richard Tighe"
@@ -1106395,54 +1105581,8 @@
    "provisional": false
   },
   {
-   "id": "p901086",
-   "personId": 901086,
-   "displayName": "Robert Peel",
-   "aliases": [
-    "Robert Peel"
-   ],
-   "matchKeys": [
-    "robert peel"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901087",
    "personId": 901087,
-   "displayName": "Robert Perceval",
-   "aliases": [
-    "Robert Perceval"
-   ],
-   "matchKeys": [
-    "robert perceval"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901088",
-   "personId": 901088,
    "displayName": "Robert Perceval",
    "aliases": [
     "Robert Perceval"
@@ -1106813,29 +1105953,6 @@
   {
    "id": "p901104",
    "personId": 901104,
-   "displayName": "Robert Stewart",
-   "aliases": [
-    "Robert Stewart"
-   ],
-   "matchKeys": [
-    "robert stewart"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901105",
-   "personId": 901105,
    "displayName": "Robert Stewart",
    "aliases": [
     "Robert Stewart"
@@ -1107542,29 +1106659,6 @@
    "provisional": false
   },
   {
-   "id": "p901135",
-   "personId": 901135,
-   "displayName": "Samuel Bindon",
-   "aliases": [
-    "Samuel Bindon"
-   ],
-   "matchKeys": [
-    "samuel bindon"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901136",
    "personId": 901136,
    "displayName": "Samuel Burton",
@@ -1107983,29 +1107077,6 @@
    "provisional": false
   },
   {
-   "id": "p901154",
-   "personId": 901154,
-   "displayName": "Sir Arthur Gore, 2nd Bt",
-   "aliases": [
-    "Sir Arthur Gore, 2nd Bt"
-   ],
-   "matchKeys": [
-    "sir arthur gore 2nd bt"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901155",
    "personId": 901155,
    "displayName": "Sir Arthur Loftus",
@@ -1108062,54 +1107133,6 @@
    "matchKeys": [
     "sir arthur shaen",
     "sir arthur shaen 2nd bt"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901158",
-   "personId": 901158,
-   "displayName": "Sir Arthur Wellesley",
-   "aliases": [
-    "Sir Arthur Wellesley",
-    "Arthur Wellesley"
-   ],
-   "matchKeys": [
-    "arthur wellesley",
-    "sir arthur wellesley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901159",
-   "personId": 901159,
-   "displayName": "Sir Arthur Wellesley",
-   "aliases": [
-    "Sir Arthur Wellesley"
-   ],
-   "matchKeys": [
-    "sir arthur wellesley"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1108388,9 +1107411,11 @@
    "personId": 901171,
    "displayName": "Sir Edward Walpole",
    "aliases": [
-    "Sir Edward Walpole"
+    "Sir Edward Walpole",
+    "Edward Walpole"
    ],
    "matchKeys": [
+    "edward walpole",
     "sir edward walpole"
    ],
    "sourceIds": [],
@@ -1108756,29 +1107781,6 @@
    "provisional": false
   },
   {
-   "id": "p901187",
-   "personId": 901187,
-   "displayName": "Sir Henry Hardinge",
-   "aliases": [
-    "Sir Henry Hardinge"
-   ],
-   "matchKeys": [
-    "sir henry hardinge"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901188",
    "personId": 901188,
    "displayName": "Sir Henry Holcroft",
@@ -1109041,29 +1108043,6 @@
    ],
    "matchKeys": [
     "john blaquiere",
-    "sir john blaquiere"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901200",
-   "personId": 901200,
-   "displayName": "Sir John Blaquiere",
-   "aliases": [
-    "Sir John Blaquiere"
-   ],
-   "matchKeys": [
     "sir john blaquiere"
    ],
    "sourceIds": [],
@@ -1109550,29 +1108529,6 @@
    "provisional": false
   },
   {
-   "id": "p901221",
-   "personId": 901221,
-   "displayName": "Sir Nicholas Loftus",
-   "aliases": [
-    "Sir Nicholas Loftus"
-   ],
-   "matchKeys": [
-    "sir nicholas loftus"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901222",
    "personId": 901222,
    "displayName": "Sir Nicholas Vansittart",
@@ -1109876,29 +1108832,6 @@
    "provisional": false
   },
   {
-   "id": "p901235",
-   "personId": 901235,
-   "displayName": "Sir Richard Cox, 2nd Bt",
-   "aliases": [
-    "Sir Richard Cox, 2nd Bt"
-   ],
-   "matchKeys": [
-    "sir richard cox 2nd bt"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901236",
    "personId": 901236,
    "displayName": "Sir Richard Heron",
@@ -1110108,16 +1109041,20 @@
   {
    "id": "p901245",
    "personId": 901245,
-   "displayName": "Sir Robert Peel",
+   "displayName": "Sir Robert Peel, 3rd Baronet",
    "aliases": [
+    "Sir Robert Peel, 3rd Baronet",
     "Sir Robert Peel"
    ],
    "matchKeys": [
-    "sir robert peel"
+    "sir robert peel",
+    "sir robert peel 3rd baronet"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
-   "officialPersonIds": [],
+   "officialPersonIds": [
+    "wikidata:Q4685934"
+   ],
    "candidacies": 0,
    "contests": 0,
    "firstYear": null,
@@ -1110250,10 +1109187,12 @@
    "personId": 901251,
    "displayName": "Sir Thomas Prendergast",
    "aliases": [
-    "Sir Thomas Prendergast"
+    "Sir Thomas Prendergast",
+    "Thomas Prendergast"
    ],
    "matchKeys": [
-    "sir thomas prendergast"
+    "sir thomas prendergast",
+    "thomas prendergast"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1110620,29 +1109559,6 @@
   {
    "id": "p901267",
    "personId": 901267,
-   "displayName": "Sir William Parsons",
-   "aliases": [
-    "Sir William Parsons"
-   ],
-   "matchKeys": [
-    "sir william parsons"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901268",
-   "personId": 901268,
    "displayName": "Sir William Parsons",
    "aliases": [
     "Sir William Parsons"
@@ -1111132,52 +1110048,6 @@
    "provisional": false
   },
   {
-   "id": "p901289",
-   "personId": 901289,
-   "displayName": "Theophilus Blakeney",
-   "aliases": [
-    "Theophilus Blakeney"
-   ],
-   "matchKeys": [
-    "theophilus blakeney"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901290",
-   "personId": 901290,
-   "displayName": "Theophilus Blakeney",
-   "aliases": [
-    "Theophilus Blakeney"
-   ],
-   "matchKeys": [
-    "theophilus blakeney"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901291",
    "personId": 901291,
    "displayName": "Theophilus Butler, 1st baron Newtownbutler",
@@ -1111234,29 +1110104,6 @@
    ],
    "matchKeys": [
     "theophilus clements"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901294",
-   "personId": 901294,
-   "displayName": "Theophilus Jones",
-   "aliases": [
-    "Theophilus Jones"
-   ],
-   "matchKeys": [
-    "theophilus jones"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1111665,29 +1110512,6 @@
   {
    "id": "p901312",
    "personId": 901312,
-   "displayName": "Thomas Carter",
-   "aliases": [
-    "Thomas Carter"
-   ],
-   "matchKeys": [
-    "thomas carter"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901313",
-   "personId": 901313,
    "displayName": "Thomas Carter",
    "aliases": [
     "Thomas Carter"
@@ -1112606,29 +1111430,6 @@
    "provisional": false
   },
   {
-   "id": "p901353",
-   "personId": 901353,
-   "displayName": "Thomas Nesbitt",
-   "aliases": [
-    "Thomas Nesbitt"
-   ],
-   "matchKeys": [
-    "thomas nesbitt"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901354",
    "personId": 901354,
    "displayName": "Thomas Newcomen",
@@ -1112821,29 +1111622,6 @@
    ],
    "matchKeys": [
     "thomas pippard"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901363",
-   "personId": 901363,
-   "displayName": "Thomas Prendergast",
-   "aliases": [
-    "Thomas Prendergast"
-   ],
-   "matchKeys": [
-    "thomas prendergast"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1113419,29 +1112197,6 @@
    "provisional": false
   },
   {
-   "id": "p901388",
-   "personId": 901388,
-   "displayName": "Walter Carey",
-   "aliases": [
-    "Walter Carey"
-   ],
-   "matchKeys": [
-    "walter carey"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901389",
    "personId": 901389,
    "displayName": "Walter Cary",
@@ -1113899,29 +1112654,6 @@
    "provisional": false
   },
   {
-   "id": "p901408",
-   "personId": 901408,
-   "displayName": "William Aston",
-   "aliases": [
-    "William Aston"
-   ],
-   "matchKeys": [
-    "william aston"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901409",
    "personId": 901409,
    "displayName": "William Balfour",
@@ -1114154,29 +1112886,6 @@
   {
    "id": "p901419",
    "personId": 901419,
-   "displayName": "William Brownlow",
-   "aliases": [
-    "William Brownlow"
-   ],
-   "matchKeys": [
-    "william brownlow"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901420",
-   "personId": 901420,
    "displayName": "William Brownlow",
    "aliases": [
     "William Brownlow"
