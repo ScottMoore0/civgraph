@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 172902,
+ "idHighWater": 173159,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172832
+    173075
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172888
+    173121
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172890
+    173123
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172891
+    173124
    ]
   },
   {
@@ -60532,7 +60532,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172848
+    173091
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172787,
-    172806,
-    172851,
-    172852
+    173030,
+    173049,
+    173094,
+    173095
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172816,
-    172817,
-    172834,
-    172897
+    173059,
+    173060,
+    173077,
+    173129
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172793,
-    172794,
-    172863,
-    172864
+    173036,
+    173037,
+    173103,
+    173104
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172795,
-    172811,
-    172823,
-    172866
+    173038,
+    173054,
+    173066,
+    173105
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172800,
-    172889
+    173043,
+    173122
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172801,
-    172818,
-    172899,
-    172900,
-    172901
+    173044,
+    173061,
+    173131,
+    173132,
+    173133
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172778,
-    172785,
-    172843,
-    172844
+    173021,
+    173028,
+    173086,
+    173087
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172815,
-    172833,
-    172893,
-    172894,
-    172895,
-    172896
+    173058,
+    173076,
+    173125,
+    173126,
+    173127,
+    173128
    ]
   },
   {
@@ -70329,9 +70329,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172779,
-    172780,
-    172808
+    173022,
+    173023,
+    173051
    ]
   },
   {
@@ -70369,11 +70369,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172790,
-    172809,
-    172810,
-    172822,
-    172858
+    173033,
+    173052,
+    173053,
+    173065,
+    173100
    ]
   },
   {
@@ -70410,10 +70410,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172776,
-    172781,
-    172876,
-    172877
+    173019,
+    173024,
+    173112,
+    173113
    ]
   },
   {
@@ -72567,11 +72567,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172777,
-    172835,
-    172836,
-    172837,
-    172902
+    173020,
+    173078,
+    173079,
+    173080,
+    173134
    ]
   },
   {
@@ -75771,12 +75771,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172782,
-    172812,
-    172828,
-    172829,
-    172878,
-    172879
+    173025,
+    173055,
+    173071,
+    173072,
+    173114,
+    173115
    ]
   },
   {
@@ -75814,11 +75814,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172783,
-    172798,
-    172813,
-    172881,
-    172882
+    173026,
+    173041,
+    173056,
+    173116,
+    173117
    ]
   },
   {
@@ -75858,13 +75858,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172799,
-    172814,
-    172830,
-    172831,
-    172883,
-    172884,
-    172885
+    173042,
+    173057,
+    173073,
+    173074,
+    173118,
+    173119,
+    173120
    ]
   },
   {
@@ -80167,8 +80167,8 @@
     "oireachtas:Fergus-O'Dowd.S.1997-09-17",
     "wikidata:Q3777548"
    ],
-   "candidacies": 11,
-   "contests": 11,
+   "candidacies": 12,
+   "contests": 12,
    "firstYear": 1977,
    "lastYear": 2020,
    "bodies": [
@@ -83796,12 +83796,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172786,
-    172803,
-    172804,
-    172805,
-    172846,
-    172847
+    173029,
+    173046,
+    173047,
+    173048,
+    173089,
+    173090
    ]
   },
   {
@@ -83967,11 +83967,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172788,
-    172789,
-    172807,
-    172856,
-    172857
+    173031,
+    173032,
+    173050,
+    173098,
+    173099
    ]
   },
   {
@@ -84007,9 +84007,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172791,
-    172859,
-    172860
+    173034,
+    173101,
+    173102
    ]
   },
   {
@@ -84048,12 +84048,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172796,
-    172797,
-    172825,
-    172826,
-    172827,
-    172874
+    173039,
+    173040,
+    173068,
+    173069,
+    173070,
+    173111
    ]
   },
   {
@@ -93251,8 +93251,8 @@
     "oireachtas:John-Fahey.D.1965-04-21",
     "wikidata:Q6116323"
    ],
-   "candidacies": 14,
-   "contests": 14,
+   "candidacies": 15,
+   "contests": 15,
    "firstYear": 1961,
    "lastYear": 1992,
    "bodies": [
@@ -121643,10 +121643,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172839,
-    172840,
-    172841,
-    172842
+    173082,
+    173083,
+    173084,
+    173085
    ]
   },
   {
@@ -121681,8 +121681,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172820,
-    172845
+    173063,
+    173088
    ]
   },
   {
@@ -126976,10 +126976,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172868,
-    172869,
-    172870,
-    172871
+    173107,
+    173108,
+    173109,
+    173110
    ]
   },
   {
@@ -147378,7 +147378,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    172802
+    173045
    ]
   },
   {
@@ -167196,7 +167196,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172850
+    173093
    ]
   },
   {
@@ -170771,7 +170771,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172849
+    173092
    ]
   },
   {
@@ -207598,8 +207598,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172854,
-    172855
+    173096,
+    173097
    ]
   },
   {
@@ -207633,7 +207633,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172867
+    173106
    ]
   },
   {
@@ -270317,7 +270317,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172898
+    173130
    ]
   },
   {
@@ -290781,10 +290781,10 @@
     "ie:15942"
    ],
    "officialPersonIds": [],
-   "candidacies": 8,
-   "contests": 8,
+   "candidacies": 9,
+   "contests": 9,
    "firstYear": 1942,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "dail-eireann",
     "ireland-local"
@@ -311414,15 +311414,16 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:5671"
+    "ei:5671",
+    "ie:11601"
    ],
    "officialPersonIds": [
     "oireachtas:Michael-Colreavy.D.2011-03-09",
     "wikidata:Q13648706"
    ],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1999,
+   "candidacies": 6,
+   "contests": 6,
+   "firstYear": 1985,
    "lastYear": 2011,
    "bodies": [
     "dail-eireann",
@@ -311433,7 +311434,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5671)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    131533
+   ]
   },
   {
    "id": "p110060",
@@ -328200,7 +328204,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    172819
+    173062
    ]
   },
   {
@@ -344471,8 +344475,8 @@
     "oireachtas:Sean-Fallon.S.1981-10-08",
     "wikidata:Q1540621"
    ],
-   "candidacies": 13,
-   "contests": 13,
+   "candidacies": 14,
+   "contests": 14,
    "firstYear": 1967,
    "lastYear": 1993,
    "bodies": [
@@ -346083,8 +346087,8 @@
     "ie:16141"
    ],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1979,
    "lastYear": 1999,
    "bodies": [
@@ -349375,8 +349379,8 @@
     "ie:4145"
    ],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1974,
    "lastYear": 1992,
    "bodies": [
@@ -362759,7 +362763,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    172784
+    173027
    ]
   },
   {
@@ -372215,12 +372219,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:534"
+    "ei:534",
+    "ie:5280"
    ],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
-   "firstYear": 1999,
+   "candidacies": 6,
+   "contests": 6,
+   "firstYear": 1991,
    "lastYear": 2019,
    "bodies": [
     "ireland-local"
@@ -372230,7 +372235,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:534)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    173157
+   ]
   },
   {
    "id": "p117822",
@@ -376552,19 +376560,21 @@
    "personId": 117982,
    "displayName": "Siobhan McGloin",
    "aliases": [
-    "Siobhan McGloin"
+    "Siobhan McGloin",
+    "Siobhán McGloin"
    ],
    "matchKeys": [
     "siobhan mcgloin"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:536"
+    "ei:536",
+    "ie:5283"
    ],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1999,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1991,
    "lastYear": 2014,
    "bodies": [
     "ireland-local"
@@ -376574,7 +376584,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:536)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    173158
+   ]
   },
   {
    "id": "p117983",
@@ -386411,12 +386424,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:5669"
+    "ei:5669",
+    "ie:11587"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1999,
+   "candidacies": 6,
+   "contests": 6,
+   "firstYear": 1979,
    "lastYear": 2009,
    "bodies": [
     "ireland-local"
@@ -386426,7 +386440,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5669)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    130842
+   ]
   },
   {
    "id": "p118336",
@@ -401379,12 +401396,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:4732"
+    "ei:4732",
+    "ie:22140"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1999,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1985,
    "lastYear": 2004,
    "bodies": [
     "ireland-local"
@@ -401394,7 +401412,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:4732)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    132411
+   ]
   },
   {
    "id": "p118866",
@@ -402681,12 +402702,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:5179"
+    "ei:5179",
+    "ie:15819"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1999,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1985,
    "lastYear": 2004,
    "bodies": [
     "ireland-local"
@@ -402696,7 +402718,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5179)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    132053
+   ]
   },
   {
    "id": "p118910",
@@ -405334,12 +405359,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:5670"
+    "ei:5670",
+    "ie:11586"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1999,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1979,
    "lastYear": 2004,
    "bodies": [
     "ireland-local"
@@ -405349,7 +405375,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5670)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    130841
+   ]
   },
   {
    "id": "p119000",
@@ -406951,7 +406980,7 @@
     "ie:15861"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
+   "candidacies": 4,
    "contests": 3,
    "firstYear": 1991,
    "lastYear": 2004,
@@ -466743,8 +466772,8 @@
     "ie:5979"
    ],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 10,
+   "contests": 10,
    "firstYear": 1967,
    "lastYear": 2019,
    "bodies": [
@@ -510377,7 +510406,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    172792
+    173035
    ]
   },
   {
@@ -511730,7 +511759,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172838
+    173081
    ]
   },
   {
@@ -513893,7 +513922,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172821
+    173064
    ]
   },
   {
@@ -562021,7 +562050,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    172824
+    173067
    ]
   },
   {
@@ -572950,12 +572979,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:5213"
+    "ei:5213",
+    "ie:16193"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1999,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1991,
    "lastYear": 2009,
    "bodies": [
     "ireland-local"
@@ -572965,7 +572995,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5213)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    173146
+   ]
   },
   {
    "id": "p126749",
@@ -573038,12 +573071,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:5214"
+    "ei:5214",
+    "ie:16194"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1999,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1991,
    "lastYear": 2004,
    "bodies": [
     "ireland-local"
@@ -573053,7 +573087,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:5214)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    173147
+   ]
   },
   {
    "id": "p126758",
@@ -574033,12 +574070,13 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:6045"
+    "ei:6045",
+    "ie:16198"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1999,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1991,
    "lastYear": 1999,
    "bodies": [
     "ireland-local"
@@ -574048,7 +574086,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:6045)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    173151
+   ]
   },
   {
    "id": "p126898",
@@ -598585,7 +598626,7 @@
     "ie:16202"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
+   "candidacies": 2,
    "contests": 1,
    "firstYear": 1991,
    "lastYear": 1991,
@@ -621651,10 +621692,10 @@
     "ie:11547"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1974,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -621681,10 +621722,10 @@
     "ie:11567"
    ],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1967,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -625065,64 +625106,6 @@
    "provisional": true
   },
   {
-   "id": "p130841",
-   "personId": 130841,
-   "displayName": "Aodh Flynn",
-   "aliases": [
-    "Aodh Flynn"
-   ],
-   "matchKeys": [
-    "aodh flynn"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:11586"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1979,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:11586)",
-   "provisional": true
-  },
-  {
-   "id": "p130842",
-   "personId": 130842,
-   "displayName": "Tony Ferguson",
-   "aliases": [
-    "Tony Ferguson"
-   ],
-   "matchKeys": [
-    "tony ferguson"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:11587"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1979,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:11587)",
-   "provisional": true
-  },
-  {
    "id": "p130843",
    "personId": 130843,
    "displayName": "Patrick Gallagher",
@@ -627226,10 +627209,10 @@
     "ie:15770"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1974,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -627517,10 +627500,10 @@
     "ie:16125"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1974,
-   "lastYear": 1979,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -627546,10 +627529,10 @@
     "ie:16142"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1979,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -628934,10 +628917,10 @@
     "ie:22358"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1974,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -638685,35 +638668,6 @@
    "provisional": true
   },
   {
-   "id": "p131533",
-   "personId": 131533,
-   "displayName": "Michael Colreavy",
-   "aliases": [
-    "Michael Colreavy"
-   ],
-   "matchKeys": [
-    "michael colreavy"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:11601"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Sinn Féin"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:11601)",
-   "provisional": true
-  },
-  {
    "id": "p131534",
    "personId": 131534,
    "displayName": "Don Daly",
@@ -642821,10 +642775,10 @@
     "ie:12415"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -643111,15 +643065,16 @@
     "ie:12452"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Fianna Fáil"
+    "Fianna Fáil",
+    "Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:12452)",
@@ -643169,10 +643124,10 @@
     "ie:12454"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -652437,35 +652392,6 @@
    "provisional": true
   },
   {
-   "id": "p132053",
-   "personId": 132053,
-   "displayName": "Oliver Coffey",
-   "aliases": [
-    "Oliver Coffey"
-   ],
-   "matchKeys": [
-    "oliver coffey"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:15819"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fine Gael"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:15819)",
-   "provisional": true
-  },
-  {
    "id": "p132054",
    "personId": 132054,
    "displayName": "Seamus Hannon",
@@ -653583,10 +653509,10 @@
     "ie:16159"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -653612,10 +653538,10 @@
     "ie:16160"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -653670,15 +653596,16 @@
     "ie:16162"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
    "parties": [
-    "Fine Gael"
+    "Fine Gael",
+    "Progressive Democrats"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:16162)",
@@ -653728,10 +653655,10 @@
     "ie:16164"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -660797,35 +660724,6 @@
    "provisional": true
   },
   {
-   "id": "p132411",
-   "personId": 132411,
-   "displayName": "Tom Cunningham",
-   "aliases": [
-    "Tom Cunningham"
-   ],
-   "matchKeys": [
-    "tom cunningham"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:22140"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:22140)",
-   "provisional": true
-  },
-  {
    "id": "p132412",
    "personId": 132412,
    "displayName": "Jimmy Kelly",
@@ -662233,10 +662131,10 @@
     "ie:2352"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1985,
-   "lastYear": 1985,
+   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ],
@@ -1059774,11 +1059672,12 @@
     "ie:1983"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2002,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1991,
    "lastYear": 2002,
    "bodies": [
+    "ireland-local",
     "seanad-eireann"
    ],
    "parties": [
@@ -1063694,7 +1063593,8 @@
    "personId": 158401,
    "displayName": "Sean Collins",
    "aliases": [
-    "Sean Collins"
+    "Sean Collins",
+    "Seán Collins"
    ],
    "matchKeys": [
     "sean collins"
@@ -1063704,19 +1063604,22 @@
     "ie:21718"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2002,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1991,
    "lastYear": 2002,
    "bodies": [
+    "ireland-local",
     "seanad-eireann"
    ],
    "parties": [
+    "Fianna Fáil",
     "Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21718)",
-   "provisional": true
+   "provisional": true,
+   "nameVariants": true
   },
   {
    "id": "p158402",
@@ -1080891,6 +1080794,586 @@
    "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173135",
+   "personId": 173135,
+   "displayName": "Patsy Connolly",
+   "aliases": [
+    "Patsy Connolly"
+   ],
+   "matchKeys": [
+    "patsy connolly"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:11612"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fianna Fáil"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:11612)",
+   "provisional": true
+  },
+  {
+   "id": "p173136",
+   "personId": 173136,
+   "displayName": "Declan Curneen",
+   "aliases": [
+    "Declan Curneen"
+   ],
+   "matchKeys": [
+    "declan curneen"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:11613"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Republican Sinn Féin"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:11613)",
+   "provisional": true
+  },
+  {
+   "id": "p173137",
+   "personId": 173137,
+   "displayName": "Betty Bell",
+   "aliases": [
+    "Betty Bell"
+   ],
+   "matchKeys": [
+    "betty bell"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:12482"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:12482)",
+   "provisional": true
+  },
+  {
+   "id": "p173138",
+   "personId": 173138,
+   "displayName": "Patsy Kirwan",
+   "aliases": [
+    "Patsy Kirwan"
+   ],
+   "matchKeys": [
+    "patsy kirwan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:12483"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:12483)",
+   "provisional": true
+  },
+  {
+   "id": "p173139",
+   "personId": 173139,
+   "displayName": "Matt Nolan",
+   "aliases": [
+    "Matt Nolan"
+   ],
+   "matchKeys": [
+    "matt nolan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:12486"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fianna Fáil"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:12486)",
+   "provisional": true
+  },
+  {
+   "id": "p173140",
+   "personId": 173140,
+   "displayName": "Rosemary Coyle",
+   "aliases": [
+    "Rosemary Coyle"
+   ],
+   "matchKeys": [
+    "rosemary coyle"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:12487"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Progressive Democrats"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:12487)",
+   "provisional": true
+  },
+  {
+   "id": "p173141",
+   "personId": 173141,
+   "displayName": "Joe Shields",
+   "aliases": [
+    "Joe Shields"
+   ],
+   "matchKeys": [
+    "joe shields"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:12488"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:12488)",
+   "provisional": true
+  },
+  {
+   "id": "p173142",
+   "personId": 173142,
+   "displayName": "Eugene Byrne",
+   "aliases": [
+    "Eugene Byrne"
+   ],
+   "matchKeys": [
+    "eugene byrne"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:13889"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fine Gael"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:13889)",
+   "provisional": true
+  },
+  {
+   "id": "p173143",
+   "personId": 173143,
+   "displayName": "Victor Bowers",
+   "aliases": [
+    "Victor Bowers"
+   ],
+   "matchKeys": [
+    "victor bowers"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:15858"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:15858)",
+   "provisional": true
+  },
+  {
+   "id": "p173144",
+   "personId": 173144,
+   "displayName": "Kathleen Whelan",
+   "aliases": [
+    "Kathleen Whelan"
+   ],
+   "matchKeys": [
+    "kathleen whelan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:15859"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fianna Fáil"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:15859)",
+   "provisional": true
+  },
+  {
+   "id": "p173145",
+   "personId": 173145,
+   "displayName": "Raymond Kelly",
+   "aliases": [
+    "Raymond Kelly"
+   ],
+   "matchKeys": [
+    "raymond kelly"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:15860"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:15860)",
+   "provisional": true
+  },
+  {
+   "id": "p173148",
+   "personId": 173148,
+   "displayName": "George Ledwith",
+   "aliases": [
+    "George Ledwith"
+   ],
+   "matchKeys": [
+    "george ledwith"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:16195"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fianna Fáil"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:16195)",
+   "provisional": true
+  },
+  {
+   "id": "p173149",
+   "personId": 173149,
+   "displayName": "Pauline Coghlan",
+   "aliases": [
+    "Pauline Coghlan"
+   ],
+   "matchKeys": [
+    "pauline coghlan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:16196"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Fine Gael"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:16196)",
+   "provisional": true
+  },
+  {
+   "id": "p173150",
+   "personId": 173150,
+   "displayName": "Patsy Beaumont",
+   "aliases": [
+    "Patsy Beaumont"
+   ],
+   "matchKeys": [
+    "patsy beaumont"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:16197"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:16197)",
+   "provisional": true
+  },
+  {
+   "id": "p173152",
+   "personId": 173152,
+   "displayName": "Austin Berry",
+   "aliases": [
+    "Austin Berry"
+   ],
+   "matchKeys": [
+    "austin berry"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:16199"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:16199)",
+   "provisional": true
+  },
+  {
+   "id": "p173153",
+   "personId": 173153,
+   "displayName": "David Dolan",
+   "aliases": [
+    "David Dolan"
+   ],
+   "matchKeys": [
+    "david dolan"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:16201"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:16201)",
+   "provisional": true
+  },
+  {
+   "id": "p173154",
+   "personId": 173154,
+   "displayName": "John Reilly",
+   "aliases": [
+    "John Reilly"
+   ],
+   "matchKeys": [
+    "john reilly"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:21550"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:21550)",
+   "provisional": true
+  },
+  {
+   "id": "p173155",
+   "personId": 173155,
+   "displayName": "John Kearney",
+   "aliases": [
+    "John Kearney"
+   ],
+   "matchKeys": [
+    "john kearney"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:22309"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:22309)",
+   "provisional": true
+  },
+  {
+   "id": "p173156",
+   "personId": 173156,
+   "displayName": "Donnchadha MacRaghnaill",
+   "aliases": [
+    "Donnchadha MacRaghnaill"
+   ],
+   "matchKeys": [
+    "donnchadha macraghnaill"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:2370"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:2370)",
+   "provisional": true
+  },
+  {
+   "id": "p173159",
+   "personId": 173159,
+   "displayName": "Tommy Byrne",
+   "aliases": [
+    "Tommy Byrne"
+   ],
+   "matchKeys": [
+    "tommy byrne"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [
+    "ie:5425"
+   ],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "src",
+   "provenance": "keyed on the source's own candidate id (ie:5425)",
    "provisional": true
   },
   {
@@ -1116346,12 +1116829,13 @@
   }
  ],
  "corrections": {
-  "mergedIds": 116,
+  "mergedIds": 126,
   "classes": {
    "WIKIPEDIA-BIOGRAPHY": 7,
    "IE-EI-CROSSWALK": 3,
    "FORUM-DUPLICATE": 113,
    "LGR-2014": 2,
+   "SAME-SEAT-SEQUENCE": 10,
    "STRAY-INTO-CURATED": 4
   },
   "note": "Only the two mechanically-caused classes were merged; see scripts/ingest/persons/merge_person_ids.py for the tests applied."
