@@ -26,12 +26,12 @@ test('election-context: the registry passes its schema and checks, and its check
   bad.designations[0].parties['dup'] = 'loyalist';
   bad.governments.push({ ...bad.governments[0] });
   bad.resultVolumes.push({ ...bad.resultVolumes[0] });
-  bad.literature.push({ ...bad.literature[0], archive: 'nowhere' });
   const errors = registryErrors('election-context', bad);
   assert.ok(errors.some((e) => e.includes('block loyalist, which is not listed')));
   assert.ok(errors.some((e) => e.includes('is listed after one appointed')));
   assert.ok(errors.some((e) => e.includes('is given twice')));
-  assert.ok(errors.some((e) => e.includes('archive nowhere is not listed')));
+  // The election literature is no longer the registry's (w40-leaflets): it is the records' (data/elections/election-literature.json).
+  assert.equal(registry.literature, undefined);
   // Every government and designation is sourced.
   for (const g of registry.governments) assert.ok(g.citations.length > 0, g.name);
   // The browser slice is the registry's facts.
@@ -231,17 +231,23 @@ test('records: closest last seats at the final count, ranked lists, careers; eve
   for (const [k, v] of Object.entries(RECORDS_TEXT)) assert.ok(en.has(v), `RECORDS_TEXT.${k}: ${v}`);
 });
 
-test('links out: the official result volume of an election, and a candidacy\'s leaflet where a held source links it (I-5)', async () => {
-  const { LINKS_TEXT, literatureFor, volumeFor } = await import('../../site/apps/elections/lib/links-out.js');
-  const { literature: links } = await import('../../site/pkg/registries/src/browser/election-context-facts.mjs');
+test('links out: the official result volume of an election, and the election literature its citations name (I-5, w40-leaflets)', async () => {
+  const { LINKS_TEXT, literatureHtml, volumeFor } = await import('../../site/apps/elections/lib/links-out.js');
   const v = volumeFor(resultVolumes, 'dail-eireann__1997-06-06');
   assert.match(String(v?.url), /^https:\/\/opac\.oireachtas\.ie\//);
   assert.equal(volumeFor(resultVolumes, 'dail-eireann__2024-11-29'), null);
-  const rows = [{ name: 'Eoin O Coigligh', personId: '103250' }, { name: 'Frank Aiken', personId: null }];
-  const found = literatureFor(links, 'dail-eireann__1943-06-22', 'LOUTH', rows);
-  assert.equal(found.length, 1);
-  assert.match(String(found[0]?.url), /^https:\/\/irishelectionliterature\.com\//);
-  assert.equal(found[0]?.archive, 'Irish Election Literature');
-  assert.deepEqual(literatureFor(links, 'dail-eireann__1943-06-22', 'Dublin North', rows), []);
+  const items = [
+    { title: 'Eoin O Coigligh <Ailtiri na hAiseirghe> 1943', url: 'https://irishelectionliterature.com/2014/01/01/x/', published: '2014-01-01', kind: null, archive: 'irish-election-literature', candidates: [{ name: 'Eoin O Coigligh', personId: '103250' }] },
+    { title: 'Not a link', url: 'javascript:alert(1)', published: null, kind: null, archive: 'x', candidates: [] },
+    { title: 'About the election', url: 'https://irishelectionliterature.com/2014/01/02/y/', published: null, kind: null, archive: 'x', candidates: [] },
+  ];
+  const html = literatureHtml(items);
+  assert.match(html, /^<h3>Election literature<\/h3><p class="el-muted">Links to Irish Election Literature/);
+  assert.equal((html.match(/<li>/g) || []).length, 2, 'the non-https item is dropped');
+  assert.ok(html.includes('Eoin O Coigligh: <a href="https://irishelectionliterature.com/2014/01/01/x/" rel="noopener">Eoin O Coigligh &lt;Ailtiri na hAiseirghe&gt; 1943</a>'));
+  assert.ok(html.includes('<li><a href="https://irishelectionliterature.com/2014/01/02/y/" rel="noopener">About the election</a></li>'), 'no candidates, no date: the link alone');
+  assert.ok(!html.includes('javascript:'));
+  assert.equal(literatureHtml([]), '');
+  assert.equal(literatureHtml(null), '');
   for (const [k, val] of Object.entries(LINKS_TEXT)) assert.ok(en.has(val), `LINKS_TEXT.${k}: ${val}`);
 });

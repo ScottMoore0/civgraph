@@ -153,6 +153,8 @@ const CITATION = obj({
   // 1 when the link review found url dead (data/database/dead-links.json): show archiveUrl first.
   urlDead: numOrNull,
 });
+// Election literature (w40-leaflets, 4 Dec 2026): a link to an item an archive holds, with the candidates of the contest it is for.
+const LITERATURE = obj({ title: str, url: str, published: strOrNull, kind: strOrNull, archive: str, candidates: arr(obj({ name: str, personId: strOrNull })) }, ['title', 'url', 'candidates']);
 
 const PRONI_CHILD = obj({ ref: str, slug: str, title: str, level: str, dates: str, hasChildren: bool });
 const PRONI_ROW = obj({ ref: str, slug: str, title: str, level: str, dates: str, parent: str, hasChildren: bool, fond: str, description: str, descTruncated: bool, exact: bool, url: str });
@@ -213,13 +215,14 @@ export const CONTRACTS = Object.freeze({
       v('detail', { view: 'detail' }, 'One election\'s Browse detail', obj({ schemaVersion: num, item: ELECTION_DETAIL })),
       v('contests', { view: 'contests' }, 'One election\'s contests as Browse items', obj({ schemaVersion: num, items: arr(ELECTION_CONTEST_ITEM) })),
       v('citations-person', { view: 'citations', person: '*' }, 'The original sources of every contest a person stood in',
-        obj({ person: str, candidacies: arr(obj({ electionKey: str, seq: num, constituency: str, citations: arr(CITATION) })) })),
+        obj({ person: str, candidacies: arr(obj({ electionKey: str, seq: num, constituency: str, citations: arr(CITATION) })),
+          literature: arr(obj({ electionKey: str, seq: num, constituency: str, literature: arr(LITERATURE) })) }, ['person', 'candidacies'])),
       v('citations-contest', { view: 'citations', constituency: '*' }, 'One contest\'s original sources (key null: no such election)',
-        obj({ key: strOrNull, seq: num, citations: arr(CITATION) }, ['key', 'citations'])),
+        obj({ key: strOrNull, seq: num, citations: arr(CITATION), literature: arr(LITERATURE) }, ['key', 'citations'])),
       v('citations-contest-by-name', { view: 'citations', constituencyName: '*' }, 'One contest\'s original sources, the contest found by its name',
-        obj({ key: strOrNull, seq: num, constituency: str, citations: arr(CITATION) }, ['key', 'citations'])),
+        obj({ key: strOrNull, seq: num, constituency: str, citations: arr(CITATION), literature: arr(LITERATURE) }, ['key', 'citations'])),
       v('citations', { view: 'citations' }, 'An election\'s distinct original sources, with how many of its contests cite each (key null: no such election)',
-        obj({ key: strOrNull, contests: num, sources: arr(obj({ title: strOrNull, publisher: strOrNull, url: strOrNull, host: strOrNull, kind: strOrNull, contests: num, archiveUrl: strOrNull, urlDead: numOrNull })) }, ['key'])),
+        obj({ key: strOrNull, contests: num, sources: arr(obj({ title: strOrNull, publisher: strOrNull, url: strOrNull, host: strOrNull, kind: strOrNull, contests: num, archiveUrl: strOrNull, urlDead: numOrNull })), literature: arr(LITERATURE) }, ['key'])),
       v('area-index', { view: 'area-index' }, 'Every place contests were held: a contest slug within a body, with its name, how many contests and their first and last years',
         obj({ schemaVersion: num, areas: arr(AREA_ROW) })),
       v('area-history', { view: 'area-history' }, 'Every contest held under one contest slug (slug=), any body, oldest first: its election, boundary map and candidates. A slug is a name, not a fixed area: bodies and redrawn boundaries can share one',

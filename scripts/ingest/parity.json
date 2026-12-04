@@ -43,6 +43,7 @@
     "idb-phelim/lods-20260525": { "proved": "rf-ingest (16 FGBs)" },
     "idb-phelim/ed-notes": { "proved": "rf9-ingest, from a copy of the 22 ED build-spec notes of the 26 July 2026 delivery (EDs/*.txt); 1 file identical" },
     "idb-phelim/lea-sheet": { "proved": "w23-lea-import, from the 23 Nov 2026 export of the sheet: data/intake/2026-11-23-phelim-lea-sheet.json" },
+    "irish-election-literature/match": { "proved": "w40-leaflets: the first command line is the plugin step itself; replayed through intake parity on the 4 Dec 2026 harvest and the records build of 5375ea7c87, it rewrote data/elections/election-literature.json byte for byte (parity: nothing changed, nothing to compare)" },
     "ni-assembly-opendata/register-interests": { "proved": "rf-ingest (128 files)" },
     "ni-local/round-status": { "proved": "rf-ingest" },
     "ni-local/layer-features": { "proved": "rf9-ingest, from a copy of the 7.6 GB vector-intake cache (given as --input cache, outside the repository); 1 file identical" },

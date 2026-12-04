@@ -4,7 +4,7 @@
  * Browse detail (party summary, totals, contests) and summary (one row per contest); the
  * previous election's detail for the change.
  */
-import { bodyElections, electionDetail, electionSummary } from '../lib/api.js';
+import { bodyElections, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName, turnoutOf,
@@ -20,7 +20,7 @@ import { electionStvHtml, wireElectionStv } from './stv-election.js';
 import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
-import { LINKS_TEXT, volumeFor } from '../lib/links-out.js';
+import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
@@ -52,7 +52,8 @@ export function partyRows(parties, previous, has) {
 /** @param {HTMLElement} root @param {import('../lib/route.js').Route} route @param {import('../app.js').ViewContext} ctx */
 export async function render(root, route, ctx) {
   const slug = /** @type {string} */ (route.election);
-  const [detail, summary] = await Promise.all([electionDetail(slug), electionSummary(slug)]);
+  // The election literature about the election as a whole (w40-leaflets): none when the read fails.
+  const [detail, summary, literature] = await Promise.all([electionDetail(slug), electionSummary(slug), electionLiterature(slug).catch(() => [])]);
   const index = await bodyElections(detail.bodySlug);
   const key = detail.key;
   const results = summary.results || [];
@@ -185,6 +186,7 @@ export async function render(root, route, ctx) {
       <p>Each contest page lists the sources of its own figures. For the election as a whole:</p>
       ${volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}. ${esc(LINKS_TEXT.volumeNote)}</span></p>` : ''}
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
+      ${literatureHtml(literature)}
     </section>`;
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.
   mountOtherSystems(root, detail, ctx);

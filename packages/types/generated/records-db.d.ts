@@ -488,6 +488,22 @@ export interface ElectionLegislationRow {
   row_hash_n: number;
 }
 
+/** Table `election_literature` (group provenance; primary key election_key, source_file, ord; ordered by election_key, source_file, ord). */
+export interface ElectionLiteratureRow {
+  election_key: string;
+  source_file: string;
+  ord: number;
+  post_id: number;
+  title: string;
+  url: string;
+  published: string | null;
+  kind: string | null;
+  candidates: string;
+  archive: string;
+  row_hash: string;
+  row_hash_n: number;
+}
+
 /** Table `provenance_shards` (group provenance; primary key election_key; ordered by election_key). */
 export interface ProvenanceShardsRow {
   election_key: string;
@@ -829,6 +845,7 @@ export interface Tables {
   citations: CitationsRow;
   legislation: LegislationRow;
   election_legislation: ElectionLegislationRow;
+  election_literature: ElectionLiteratureRow;
   provenance_shards: ProvenanceShardsRow;
   register_entries: RegisterEntriesRow;
   register_entries_facets: RegisterEntriesFacetsRow;

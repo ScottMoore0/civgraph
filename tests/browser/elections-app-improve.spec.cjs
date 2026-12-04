@@ -117,12 +117,13 @@ test.describe('Civgraph Elections: benchmark improvements', () => {
     await expect(page.locator('a[data-tab="records"]')).toHaveAttribute('aria-current', 'page');
   });
 
-  test('I-5 links out: the official result volume on the election and contest pages, and a held leaflet link', async ({ page }) => {
+  test('I-5 links out: the official result volume on the election and contest pages, and the election literature of a contest (w40-leaflets)', async ({ page }) => {
     await page.goto('/elections/dail-eireann-1997-06-06/');
     await expect(page.locator('[data-result-volume] a')).toHaveAttribute('href', /^https:\/\/opac\.oireachtas\.ie\//);
     await page.goto('/elections/dail-eireann-1943-06-22/louth/');
-    await expect(page.locator('.el-literature a')).toHaveAttribute('href', /irishelectionliterature\.com/);
-    await expect(page.locator('.el-literature')).toContainText('Irish Election Literature');
+    await expect(page.locator('.el-literature a').first()).toHaveAttribute('href', /irishelectionliterature\.com/);
+    await expect(page.locator('.el-literature')).toContainText('Eoin O Coigligh');
+    await expect(page.locator('h3:has-text("Election literature") + p')).toContainText('Irish Election Literature');
   });
 });
 

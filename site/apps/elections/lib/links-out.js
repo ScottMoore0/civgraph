@@ -1,38 +1,45 @@
 /**
  * Links out (Elections benchmark improvement 9, approved 29 Nov 2026): an election's official result
- * volume and a candidacy's leaflet or manifesto, where a held source gives the link (the
- * election-context registry: data/registries/election-context.json). Links only, never copies.
+ * volume (the election-context registry: data/registries/election-context.json), and the election
+ * literature an archive holds (Irish Election Literature): a contest's items with the candidates each
+ * is for, and an election's items about the election as a whole, read with the contest's or election's
+ * citations (view=citations, field literature; w40-leaflets, 4 Dec 2026). Links only, never copies.
  * Pure: unit test elections-app-improve.test.mjs.
  */
-import { foldArea } from './notional.js';
+import { esc, fmtDate } from './format.js';
 
 /** The words of the links (each a line of data/i18n/strings/elections.txt). */
 export const LINKS_TEXT = Object.freeze({
   volume: 'Official result volume',
   volumeNote: 'The official printed results, at the publisher\'s site.',
-  literatureHeading: 'Leaflets and manifestos',
-  literatureLead: 'Election literature of this contest\'s candidates, at the archive that holds it (a link: Civgraph keeps no copy).',
+  literatureHeading: 'Election literature',
+  literatureLead: 'Links to Irish Election Literature (irishelectionliterature.com), which holds these items. Civgraph keeps no copy.',
+  posted: 'posted',
 });
 
 /**
  * @typedef {import('../../../pkg/registries/src/browser/election-context-facts.mjs').ResultVolume} ResultVolume
- * @typedef {import('../../../pkg/registries/src/browser/election-context-facts.mjs').LiteratureLink} LiteratureLink
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsCitationsContestAnswer} CitationsAnswer
+ * @typedef {NonNullable<CitationsAnswer['literature']>[number]} LiteratureItem  one item, with the candidates it is for
  */
 
 /** @param {Record<string, ResultVolume>} volumes @param {string} electionKey */
 export const volumeFor = (volumes, electionKey) => volumes[electionKey] || null;
 
 /**
- * The literature links of one contest's candidates: matched by election, contest name (folded) and
- * the candidate's person id, else their name.
- * @param {LiteratureLink[]} links @param {string} electionKey @param {string} contest
- * @param {Array<{ name: string, personId: string | null }>} rows
- * @returns {Array<LiteratureLink & { row: { name: string, personId: string | null } }>}
+ * The election literature as a heading, the credit line and a list: each item's candidates (where it
+ * names any), its title linked to the archive and the day posted. '' for none. Every text is escaped.
+ * @param {ReadonlyArray<LiteratureItem> | null | undefined} items
+ * @returns {string}
  */
-export function literatureFor(links, electionKey, contest, rows) {
-  const here = links.filter((l) => l.election === electionKey && foldArea(l.contest) === foldArea(contest));
-  return here.flatMap((l) => {
-    const row = rows.find((r) => (l.personId && r.personId === l.personId) || foldArea(r.name) === foldArea(l.candidate));
-    return row ? [{ ...l, row }] : [];
-  });
+export function literatureHtml(items) {
+  const list = (items || []).filter((i) => /^https:\/\//i.test(String(i.url || '')) && String(i.title || '').trim());
+  if (!list.length) return '';
+  const row = (/** @type {LiteratureItem} */ i) => {
+    const who = (i.candidates || []).map((c) => c.name).filter(Boolean).join(', ');
+    const posted = i.published ? ` <span class="el-muted">${esc(LINKS_TEXT.posted)} ${esc(fmtDate(i.published))}</span>` : '';
+    return `<li>${who ? `${esc(who)}: ` : ''}<a href="${esc(i.url)}" rel="noopener">${esc(i.title)}</a>${posted}</li>`;
+  };
+  return `<h3>${esc(LINKS_TEXT.literatureHeading)}</h3><p class="el-muted">${esc(LINKS_TEXT.literatureLead)}</p>`
+    + `<ul class="el-literature">${list.map(row).join('')}</ul>`;
 }

@@ -60,7 +60,7 @@ import { dateText, listText, numberText, percentText, slugify, yearSpan } from '
 import { datasetVersion, htmlResponse } from '@civgraph/api/respond.js';
 import { renderRecordPage, ssrMode } from '@civgraph/ui/templates/records/index.js';
 import { withShareTags } from '@civgraph/ui/templates/share.js';
-import { loadElectionPage, loadPersonContestSources } from '@civgraph/api/pages/election.js';
+import { loadElectionPage, loadPersonContestSources, loadPersonLiterature } from '@civgraph/api/pages/election.js';
 import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
 import { NO_LINKS, loadRecordLinks } from '@civgraph/api/pages/links.js';
 import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
@@ -840,11 +840,14 @@ export function browsePageHandler(type) {
         const db = binding(context.env, 'ELECTIONS_DB');
         if (record && type === 'persons' && db) {
           const person = /** @type {PersonRecord} */ (record);
-          const [contestSources, votes] = await Promise.all([
+          const [contestSources, votes, contestLiterature] = await Promise.all([
             loadPersonContestSources(/** @type {D1Database} */ (db), person.id ?? null).catch(() => []),
             loadPersonVotes(/** @type {D1Database} */ (db), person.id ?? null),
+            // Links to the election literature of their candidacies (w40-leaflets).
+            loadPersonLiterature(/** @type {D1Database} */ (db), person.id ?? null).catch(() => []),
           ]);
           person.contestSources = contestSources;
+          person.contestLiterature = contestLiterature;
           // Their votes in divisions (vote_persons): the summary by term and the latest votes.
           if (votes) person.votes = votes;
         }

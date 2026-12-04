@@ -15,6 +15,7 @@
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsContestsAnswer} ContestsAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsContestBySlugAnswer} ContestAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsCitationsContestAnswer} CitationsAnswer
+ * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsCitationsAnswer} ElectionCitationsAnswer
  * @typedef {import('../../../packages/types/index.js').ApiV1.ElectionsProvenanceAnswer} ProvenanceAnswer
  * @typedef {IndexAnswer['elections'][number]} ElectionRow    one election of the index
  * @typedef {DetailAnswer['item']} ElectionDetail             an election's Browse detail item
@@ -100,6 +101,13 @@ export const contestResult = (/** @type {string} */ key, /** @type {string} */ c
  * @returns {Promise<CitationsAnswer>}
  */
 export const contestCitations = (/** @type {string} */ key, /** @type {number} */ seq) => /** @type {Promise<CitationsAnswer>} */ (getJson({ view: 'citations', key, constituency: seq }));
+/**
+ * The election literature about one election as a whole (view=citations&key=, field literature;
+ * w40-leaflets): manifestos and other items an archive holds, linked. [] when there are none.
+ * @returns {Promise<NonNullable<ElectionCitationsAnswer['literature']>>}
+ */
+export const electionLiterature = (/** @type {string} */ key) => getJson({ view: 'citations', key })
+  .then((j) => /** @type {ElectionCitationsAnswer} */ (j).literature || []);
 /** One election's provenance shard (status and primary source per contest). @returns {Promise<ProvenanceAnswer>} */
 export const electionProvenance = (/** @type {string} */ key) => /** @type {Promise<ProvenanceAnswer>} */ (getJson({ view: 'provenance', key }));
 /**

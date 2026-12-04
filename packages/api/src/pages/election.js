@@ -17,6 +17,7 @@ import { ELECTION_PAGES } from '../queries/pages.js';
 import { ELECTIONS_API } from '../queries/elections.js';
 import { BROWSE_ENTITIES } from '../queries/browse-entities.js';
 import { RECORD_PAGE_QUERIES } from '../queries/record-pages.js';
+import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-literature.mjs';
 
 /**
  * The rows the ELECTION_PAGES queries return (their SELECT lists, over RecordsDb's tables).
@@ -47,9 +48,10 @@ import { RECORD_PAGE_QUERIES } from '../queries/record-pages.js';
  *   references?: Array<{ label?: string, url?: string, source?: string, role?: string, note?: string }>,
  *   thumbnail?: { kind?: string, url?: string, alt?: string } }} ElectionPageCard  the election_cards card fields the page reads
  * @typedef {{ card?: ElectionPageCard | null, previous?: ElectionPageNeighbour | null, next?: ElectionPageNeighbour | null }} ElectionPageExtras
+ * @typedef {import('@civgraph/core/election-literature.mjs').LiteratureItem} LiteratureItem  a link to an item of election literature (w40-leaflets)
  * @typedef {({ kind: 'contest', election: ElectionPageElection, contest: ElectionPageContest, candidates: ElectionPageCandidate[], citations: ElectionPageCitation[],
- *     counts?: ElectionPageCount[], constituency?: ElectionPageConstituency | null, electionCard?: ElectionPageCard | null }
- *   | { kind: 'overall' | 'election', election: ElectionPageElection, contests: ElectionPageContestItem[], sources?: ElectionPageSource[], elected?: ElectionPageElected[] }) & ElectionPageExtras} ElectionPage
+ *     counts?: ElectionPageCount[], constituency?: ElectionPageConstituency | null, electionCard?: ElectionPageCard | null, literature?: LiteratureItem[] }
+ *   | { kind: 'overall' | 'election', election: ElectionPageElection, contests: ElectionPageContestItem[], sources?: ElectionPageSource[], elected?: ElectionPageElected[], literature?: LiteratureItem[] }) & ElectionPageExtras} ElectionPage
  */
 
 /**
@@ -121,15 +123,17 @@ export async function loadElectionPage(source, meta) {
       orElse(db.first(RECORD_PAGE_QUERIES.electionCard, [meta.slug]), null).then(cardOf),
       neighbours,
     ])));
-    const [provenance, constituency] = await Promise.all([
+    const [provenance, constituency, literature] = await Promise.all([
       /** @type {Promise<ElectionPageCitation[]>} */ (contest?.sourceFile
         ? db.all(ELECTION_PAGES.citations, [String(contest.sourceFile).replace(/^data\/elections-source\/data\/elections\//, '')])
         : Promise.resolve([])),
       constituencyOf(db, String(election.meta.bodySlug || electionCard?.bodySlug || ''), String(contest?.slug || ''), meta.slug),
+      // Election literature of the contest (w40-leaflets): none from a database without the table.
+      orElse(db.all(ELECTIONS_API.contestLiterature, [e.key, meta.contestSeq]), []).then(literatureItems),
     ]);
     return {
       kind: 'contest', election, contest, candidates, citations: provenance, counts, constituency,
-      card: contestCard, electionCard, previous, next,
+      card: contestCard, electionCard, previous, next, literature,
     };
   }
   const [contests, sources, elected, [previous, next, card]] = /** @type {[ElectionPageContestItem[], ElectionPageSource[], ElectionPageElected[], [ElectionPageNeighbour | null, ElectionPageNeighbour | null, ElectionPageCard | null]]} */ (/** @type {unknown} */ (await Promise.all([
@@ -139,7 +143,9 @@ export async function loadElectionPage(source, meta) {
     orElse(db.all(RECORD_PAGE_QUERIES.electionElected, [e.key]), []),
     neighbours,
   ])));
-  return { kind: /-overall-results$/.test(meta.slug) ? 'overall' : 'election', election, contests, sources, elected, card, previous, next };
+  // Election literature about the election as a whole (w40-leaflets): manifestos, referendum leaflets.
+  const literature = literatureItems(await orElse(db.all(ELECTIONS_API.electionLiterature, [e.key]), []));
+  return { kind: /-overall-results$/.test(meta.slug) ? 'overall' : 'election', election, contests, sources, elected, card, previous, next, literature };
 }
 
 /**
@@ -159,4 +165,16 @@ export async function loadPersonContestSources(source, personId) {
     byContest.get(id)?.citations.push(citation);
   }
   return [...byContest.values()];
+}
+
+/**
+ * The election literature of every contest a person stood in (w40-leaflets), by candidacy, for the
+ * person page; [] from a database without the table.
+ * @param {import('@civgraph/storage/store.js').RecordStore | D1Database} source
+ * @param {string | number | null | undefined} personId
+ * @returns {Promise<ReturnType<typeof literatureByCandidacy>>}
+ */
+export async function loadPersonLiterature(source, personId) {
+  if (personId === null || personId === undefined || personId === '') return [];
+  return literatureByCandidacy(await orElse(asStore(source).all(ELECTIONS_API.personLiterature, [String(personId)]), []));
 }
