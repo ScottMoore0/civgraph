@@ -80,6 +80,7 @@ const LINKS = [
   ['900648', '123127'],
   ['900650', '125332'],
   ['900858', '124545'],
+  ['901106', '125485'],
 ];
 
 test('IPD-01 each merged id is gone and redirects to the man who keeps his id', () => {
@@ -146,7 +147,7 @@ test('IPD-06 the 1861 Chief Secretary is Sir Robert Peel, 3rd Baronet', () => {
 });
 
 test('IPD-07 the cases research left open stay as imported, for the owner', () => {
-  for (const pid of ['900643', '900644', '901077', '901243', '901409', '901410', '900463', '901106']) {
+  for (const pid of ['900643', '900644', '901077', '901243', '901409', '901410', '900463']) {
     assert.ok(persons.has(pid), `${pid} is registered`);
     assert.ok(!redirect.has(pid), `${pid} is not redirected`);
   }
