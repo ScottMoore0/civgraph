@@ -654,8 +654,10 @@ function stampCandidateParties(results, entry) {
           if (parts.last) candidate['nameParts'] = parts;
         }
       } else {
+        // A source-checked fix that names a candidate in full (Name_Parts, beside Name_Display and
+        // Name_As_Printed) keeps its parts; the rest are read from the name.
         const parts = personNameParts(candidate['name']);
-        if (parts.last) candidate['nameParts'] = parts;
+        if (parts.last && !candidate['nameParts']) candidate['nameParts'] = parts;
       }
       // A generation the print shows and the cleaned name lost ("S. Moore (sen.)"): the parts carry it too
       // (packages/core/src/name-suffixes.mjs); the name as printed is never changed.
