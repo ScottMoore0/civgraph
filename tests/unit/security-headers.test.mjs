@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { onRequest, SECURITY_HEADERS, withSecurityHeaders } from '@civgraph/api/security-headers.js';
+import { onRequest as chain } from '@civgraph/api/middleware.js';
 
 /** The headers of site/_headers' /* block. */
 function siteWideBlock() {
@@ -49,5 +50,7 @@ test('the middleware wraps what the route answers', async () => {
   const out = await onRequest({ next: async () => new Response('<p>record</p>', { headers: { 'Content-Type': 'text/html' } }) });
   assert.equal(out.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
   assert.equal(await out.text(), '<p>record</p>');
-  assert.equal(readFileSync('functions/_middleware.js', 'utf8').match(/export \{ onRequest \} from '@civgraph\/api\/security-headers\.js'/)?.length, 1);
+  assert.equal(readFileSync('functions/_middleware.js', 'utf8').match(/export \{ onRequest \} from '@civgraph\/api\/middleware\.js'/)?.length, 1);
+  // outermost in the chain, so every answer (a 429 from the rate limit included) gets them
+  assert.equal(chain[0], onRequest);
 });

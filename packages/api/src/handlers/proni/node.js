@@ -11,6 +11,7 @@
  */
 import { binding } from '@civgraph/config';
 import { PRONI } from '../../queries/proni.js';
+import { markEdgeHit } from '../../rate-limit.js';
 import { proniReader } from './_read.js';
 
 /** @typedef {import('@civgraph/storage/store.js').Row} Row */
@@ -148,7 +149,7 @@ export async function onRequestGet(context) {
   keyUrl.searchParams.set('_cv', CACHE_VERSION);
   const cacheKey = new Request(keyUrl.toString(), { method: 'GET' });
   const hit = await cache.match(cacheKey);
-  if (hit) return hit;
+  if (hit) { markEdgeHit(context); return hit; }
   const resp = await handle(context);
   if (resp.status === 200) context.waitUntil(cache.put(cacheKey, resp.clone()));
   return resp;

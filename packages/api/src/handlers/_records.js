@@ -14,6 +14,7 @@
  */
 import { STORE, phaseOf, readDataset, resetDatasetMemo } from '../dataset-state.js';
 import { CACHE, binding } from '@civgraph/config';
+import { markEdgeHit } from '../rate-limit.js';
 import { asStore } from '@civgraph/storage/d1.js';
 import { T } from '../queries/tables.js';
 import { ELECTIONS } from '../queries/elections.js';
@@ -172,6 +173,7 @@ export async function cachedJson(context, codeVersion, handler, options = {}) {
   const etag = `"${codeVersion}-${version}"`;
   if (version && context.request.headers.get('If-None-Match') === etag) {
     ladder.to('not-modified');
+    markEdgeHit(context);
     return new Response(null, { status: 304, headers: { ETag: etag } });
   }
   const requestUrl = new URL(context.request.url);
@@ -187,7 +189,7 @@ export async function cachedJson(context, codeVersion, handler, options = {}) {
   const lookup = async () => (cache ? (await cache.match(cacheKey)) || null : null);
   if (cache && !(/** @type {{ loading: string } | null} */ (state))?.loading) {
     const hit = await lookup();
-    if (hit) { ladder.to('edge-hit'); return hit; }
+    if (hit) { ladder.to('edge-hit'); markEdgeHit(context); return hit; }
   }
 
   /** A 200's headers; stored unless a load is under way. Returns it and the put's promise. */
@@ -236,7 +238,7 @@ export async function cachedJson(context, codeVersion, handler, options = {}) {
     ladder.to('waiting');
     await flight;
     const hit = await lookup();
-    if (hit) { ladder.to('edge-hit'); return hit; }
+    if (hit) { ladder.to('edge-hit'); markEdgeHit(context); return hit; }
   }
   ladder.to('gate');
   /** @type {(value?: unknown) => void} */

@@ -9,7 +9,9 @@
  *     purging. A stored answer lives SPEECH_EDGE.edgeTtl at the edge (s-maxage), short, since a chamber's database
  *     can be reloaded between publishes;
  *   - a per-client limit on the requests that reach D1 (edge-cache misses only): SPEECH_EDGE.rate.max a
- *     SPEECH_EDGE.rate.windowMs window per address (CF-Connecting-IP), answered 429 with Retry-After past it. Pages
+ *     SPEECH_EDGE.rate.windowMs window per address (CF-Connecting-IP), answered 429 with Retry-After past it. The
+ *     numbers are RATE_LIMITS.speechSearch of @civgraph/config and the limiter is the shared one of
+ *     packages/api/src/rate-limit.js, whose general limit (functions/_middleware.js) counts these paths too. Pages
  *     Functions have no shared counter short of a paid product, so the count is per isolate: a client spread over
  *     many data centres gets more, and the edge cache and D1's own limits stay the other layers. A request with no
  *     client address (local runs and tests; Cloudflare always sets one) is not counted. The addresses are held in
@@ -17,7 +19,8 @@
  *   - X-Robots-Tag: noindex on every answer (also site/_headers and site/robots.txt for the search page), so
  *     search engines neither index nor follow the API.
  */
-import { binding } from '@civgraph/config';
+import { binding, RATE_LIMITS } from '@civgraph/config';
+import { createRateLimiter, markEdgeHit, tooManyRequests } from '../../rate-limit.js';
 import { readDataset } from '../../dataset-state.js';
 import { readParams, speechBody, speechId } from './_query.js';
 
@@ -28,7 +31,7 @@ export const SPEECH_EDGE = Object.freeze({
   edgeTtl: 3600,
   /** the browser's policy for a 200 */
   browser: 'public, max-age=300',
-  rate: Object.freeze({ windowMs: 60_000, max: 40, tracked: 5000 }),
+  rate: RATE_LIMITS.speechSearch,
 });
 
 export const ROBOTS = 'noindex, nofollow';
@@ -60,40 +63,8 @@ export function canonicalQuery(endpoint, params) {
   return new URLSearchParams(pairs).toString();
 }
 
-/**
- * A fixed-window count per client address, held in memory (one per isolate).
- * @param {{ windowMs: number, max: number, tracked: number }} limits
- */
-export function createRateLimiter({ windowMs, max, tracked }) {
-  /** @type {Map<string, { start: number, count: number }>} */
-  const seen = new Map();
-  return {
-    /**
-     * Count one request from `client`; ok false (with the seconds to wait) once it is past the limit.
-     * @param {string} client
-     * @param {number} [now]
-     * @returns {{ ok: boolean, retryAfter: number }}
-     */
-    take(client, now = Date.now()) {
-      let entry = seen.get(client);
-      if (!entry || now - entry.start >= windowMs) {
-        if (entry) seen.delete(client);
-        entry = { start: now, count: 0 };
-        seen.set(client, entry);
-        if (seen.size > tracked) {
-          for (const [k, v] of seen) if (now - v.start >= windowMs) seen.delete(k);
-          // still too many live windows: forget the oldest (Map order is insertion order)
-          for (const k of seen.keys()) { if (seen.size <= tracked) break; if (k !== client) seen.delete(k); }
-        }
-      }
-      entry.count += 1;
-      if (entry.count <= max) return { ok: true, retryAfter: 0 };
-      return { ok: false, retryAfter: Math.max(1, Math.ceil((entry.start + windowMs - now) / 1000)) };
-    },
-    /** For tests: how many addresses are held. */
-    get size() { return seen.size; },
-  };
-}
+// The limiter is shared with every other counted path (packages/api/src/rate-limit.js); re-exported for its callers.
+export { createRateLimiter };
 
 /** The isolate's limiter on requests that reach a speech database. */
 export const RATE = createRateLimiter(SPEECH_EDGE.rate);
@@ -103,7 +74,7 @@ export const RATE = createRateLimiter(SPEECH_EDGE.rate);
  * @param {import('../../types.js').ApiContext} context
  * @param {SpeechEndpoint} endpoint
  * @param {() => Promise<Response>} answer
- * @param {{ limiter?: ReturnType<typeof createRateLimiter> }} [options]
+ * @param {{ limiter?: import('../../rate-limit.js').RateLimiter }} [options]
  * @returns {Promise<Response>}
  */
 export async function edgeCached(context, endpoint, answer, options = {}) {
@@ -117,15 +88,13 @@ export async function edgeCached(context, endpoint, answer, options = {}) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   if (cache) {
     const hit = await cache.match(cacheKey);
-    if (hit) return hit;
+    if (hit) { markEdgeHit(context); return hit; }
   }
   const client = context.request.headers.get('CF-Connecting-IP');
   if (client) {
     const slot = limiter.take(client);
     if (!slot.ok) {
-      return new Response(JSON.stringify({ error: 'Too many searches from this address; wait a minute and try again', retryAfter: slot.retryAfter }), {
-        status: 429, headers: { ...SPEECH_HEADERS, 'Cache-Control': 'no-store', 'Retry-After': String(slot.retryAfter) },
-      });
+      return tooManyRequests(slot.retryAfter, true, 'Too many searches from this address; wait a minute and try again');
     }
   }
   const built = await answer();
