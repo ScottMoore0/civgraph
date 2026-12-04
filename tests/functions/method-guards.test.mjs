@@ -9,7 +9,7 @@
  * on to is the static asset layer, which on this project has an SPA-shaped
  * fallback that answers HTTP 200. That is the trap this codebase has already hit
  * twice: a missing thing served as index.html at 200, which every status-code
- * check reads as healthy. See functions/data/graph/[[path]].js.
+ * check reads as healthy. See packages/api/src/handlers/data-graph.js.
  *
  * Nine routes each carried a hand-written six-line guard against that, and none
  * of them said why, so it read as ceremony. Consolidating them into

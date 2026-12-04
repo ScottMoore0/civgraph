@@ -9,6 +9,7 @@ import { context, installCaches } from './d1-shim.mjs';
 import { cachedJson, gateState, GATE_ACTIVE, GATE_QUEUE, resetDatasetMemo } from '@civgraph/api/handlers/_records.js';
 import * as dataBrowse from '../../functions/data/browse/[[path]].js';
 import * as dataGraph from '../../functions/data/graph/[[path]].js';
+import { HEAVY, RETIRED } from '@civgraph/api/handlers/data-browse.js';
 
 /** A D1 stub: the dataset rows, and any other query runs `onQuery` (default: throws). */
 function fakeDb({ version = 'v1', onQuery = () => { throw new Error('D1 must not be read'); } } = {}) {
@@ -84,7 +85,7 @@ test('browse: the kinds no page reads, and unknown paths, answer 410 Gone withou
     await assertGone(await call(dataBrowse, '/data/browse/', rel, { ELECTIONS_DB: fakeDb(), MAPS_BUCKET: r2 }), rel);
   }
   assert.deepEqual(r2.reads, []);
-  for (const k of dataBrowse.RETIRED) assert.ok(!dataBrowse.HEAVY.has(k), k);
+  for (const k of RETIRED) assert.ok(!HEAVY.has(k), k);
 });
 
 test('browse: files Browse still reads answer from D1 under the dataset version; moved layouts still 301', async () => {
