@@ -277,6 +277,10 @@ def council_area(council):
     return matchkey(c)
 
 
+# The candidacy kind of a party's list (packages/core/src/election-domain.mjs PARTY_LIST_CANDIDACY).
+PARTY_LIST = 'party-list'
+
+
 def scan():
     rows = []
     councils = {}
@@ -303,6 +307,11 @@ def scan():
             for c in (r.get('candidates') or []):
                 nm = (c.get('name') or '').strip()
                 if not nm:
+                    continue
+                # A party's list (the 1996 Forum's "UUP list": candidacyKind "party-list",
+                # election-domain.mjs summarizeForumRows) is not a person (owner, 4 Dec 2026);
+                # the ids it had are retired (packages/core/src/retired-person-ids.mjs).
+                if c.get('candidacyKind') == PARTY_LIST:
                     continue
                 cid = str(c.get('id') or '').strip()
                 src = str(c.get('sourcePersonId') or '').strip()

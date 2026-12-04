@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 172902,
+ "idHighWater": 172934,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -58,7 +58,7 @@
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
   "crossSystemMerges": 1055,
-  "sameNameLeftSplit": 2973
+  "sameNameLeftSplit": 2949
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172832
+    172926
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172888
+    172931
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172890
+    172933
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172891
+    172934
    ]
   },
   {
@@ -60532,7 +60532,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172848
+    172928
    ]
   },
   {
@@ -62445,46 +62445,6 @@
    "provisional": true
   },
   {
-   "id": "p100074",
-   "personId": 100074,
-   "displayName": "Alliance list",
-   "aliases": [
-    "Alliance list"
-   ],
-   "matchKeys": [
-    "alliance list"
-   ],
-   "sourceIds": [
-    "Alliance-3",
-    "Alliance-4",
-    "Alliance-5",
-    "Alliance-7",
-    "Alliance-8"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Alliance"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172787,
-    172806,
-    172851,
-    172852
-   ]
-  },
-  {
    "id": "p100075",
    "personId": 100075,
    "displayName": "John Kerr",
@@ -62758,46 +62718,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p100084",
-   "personId": 100084,
-   "displayName": "UUP list",
-   "aliases": [
-    "UUP list"
-   ],
-   "matchKeys": [
-    "uup list"
-   ],
-   "sourceIds": [
-    "UUP-1",
-    "UUP-2",
-    "UUP-3",
-    "UUP-4",
-    "UUP-5"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172816,
-    172817,
-    172834,
-    172897
-   ]
   },
   {
    "id": "p100085",
@@ -63461,86 +63381,6 @@
    "provisional": true
   },
   {
-   "id": "p100108",
-   "personId": 100108,
-   "displayName": "Green list",
-   "aliases": [
-    "Green list"
-   ],
-   "matchKeys": [
-    "green list"
-   ],
-   "sourceIds": [
-    "Green-10",
-    "Green-11",
-    "Green-12",
-    "Green-13",
-    "Green-14"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Green"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172793,
-    172794,
-    172863,
-    172864
-   ]
-  },
-  {
-   "id": "p100109",
-   "personId": 100109,
-   "displayName": "Independent (Alan Chambers) list",
-   "aliases": [
-    "Independent (Alan Chambers) list"
-   ],
-   "matchKeys": [
-    "independent alan chambers list"
-   ],
-   "sourceIds": [
-    "Independent (Alan Chambers)-10",
-    "Independent (Alan Chambers)-17",
-    "Independent (Alan Chambers)-18",
-    "Independent (Alan Chambers)-19",
-    "Independent (Alan Chambers)-20"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Independent (Alan Chambers)"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172795,
-    172811,
-    172823,
-    172866
-   ]
-  },
-  {
    "id": "p100110",
    "personId": 100110,
    "displayName": "Allan Rainey",
@@ -64011,8 +63851,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172800,
-    172889
+    172921,
+    172932
    ]
   },
   {
@@ -64137,48 +63977,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p100130",
-   "personId": 100130,
-   "displayName": "Ulster Democratic Party list",
-   "aliases": [
-    "Ulster Democratic Party list"
-   ],
-   "matchKeys": [
-    "ulster democratic party list"
-   ],
-   "sourceIds": [
-    "Ulster Democratic Party-10",
-    "Ulster Democratic Party-5",
-    "Ulster Democratic Party-6",
-    "Ulster Democratic Party-7",
-    "Ulster Democratic Party-8",
-    "Ulster Democratic Party-9"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 6,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Ulster Democratic Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172801,
-    172818,
-    172899,
-    172900,
-    172901
-   ]
   },
   {
    "id": "p100133",
@@ -64936,46 +64734,6 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:1198)",
    "provisional": true
-  },
-  {
-   "id": "p100157",
-   "personId": 100157,
-   "displayName": "NI Women's Coalition list",
-   "aliases": [
-    "NI Women's Coalition list"
-   ],
-   "matchKeys": [
-    "ni women s coalition list"
-   ],
-   "sourceIds": [
-    "NI Women's Coalition-10",
-    "NI Women's Coalition-11",
-    "NI Women's Coalition-6",
-    "NI Women's Coalition-8",
-    "NI Women's Coalition-9"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "NI Women's Coalition"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172778,
-    172785,
-    172843,
-    172844
-   ]
   },
   {
    "id": "p100158",
@@ -65854,50 +65612,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p100187",
-   "personId": 100187,
-   "displayName": "UKUP list",
-   "aliases": [
-    "UKUP list"
-   ],
-   "matchKeys": [
-    "ukup list"
-   ],
-   "sourceIds": [
-    "UKUP-10",
-    "UKUP-2",
-    "UKUP-4",
-    "UKUP-5",
-    "UKUP-6",
-    "UKUP-7",
-    "UKUP-8"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 17,
-   "contests": 7,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "UKUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172815,
-    172833,
-    172893,
-    172894,
-    172895,
-    172896
-   ]
   },
   {
    "id": "p100188",
@@ -70297,126 +70011,6 @@
    "provisional": true
   },
   {
-   "id": "p100344",
-   "personId": 100344,
-   "displayName": "DUP list",
-   "aliases": [
-    "DUP list"
-   ],
-   "matchKeys": [
-    "dup list"
-   ],
-   "sourceIds": [
-    "DUP-1",
-    "DUP-2",
-    "DUP-3",
-    "DUP-4"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 4,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "DUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172779,
-    172780,
-    172808
-   ]
-  },
-  {
-   "id": "p100345",
-   "personId": 100345,
-   "displayName": "Democratic Left list",
-   "aliases": [
-    "Democratic Left list"
-   ],
-   "matchKeys": [
-    "democratic left list"
-   ],
-   "sourceIds": [
-    "Democratic Left-13",
-    "Democratic Left-14",
-    "Democratic Left-15",
-    "Democratic Left-16",
-    "Democratic Left-17",
-    "Democratic Left-18"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 6,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Democratic Left"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172790,
-    172809,
-    172810,
-    172822,
-    172858
-   ]
-  },
-  {
-   "id": "p100346",
-   "personId": 100346,
-   "displayName": "Natural Law list",
-   "aliases": [
-    "Natural Law list"
-   ],
-   "matchKeys": [
-    "natural law list"
-   ],
-   "sourceIds": [
-    "Natural Law-15",
-    "Natural Law-16",
-    "Natural Law-17",
-    "Natural Law-18",
-    "Natural Law-19"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Natural Law"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172776,
-    172781,
-    172876,
-    172877
-   ]
-  },
-  {
    "id": "p100348",
    "personId": 100348,
    "displayName": "Jim Hamilton",
@@ -72531,48 +72125,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p100421",
-   "personId": 100421,
-   "displayName": "Ulster Independence Movement list",
-   "aliases": [
-    "Ulster Independence Movement list"
-   ],
-   "matchKeys": [
-    "ulster independence movement list"
-   ],
-   "sourceIds": [
-    "Ulster Independence Movement-10",
-    "Ulster Independence Movement-12",
-    "Ulster Independence Movement-13",
-    "Ulster Independence Movement-14",
-    "Ulster Independence Movement-15",
-    "Ulster Independence Movement-17"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 6,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Ulster Independence Movement"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172777,
-    172835,
-    172836,
-    172837,
-    172902
-   ]
   },
   {
    "id": "p100423",
@@ -75734,138 +75286,6 @@
    "provenance": "keyed on the source's own candidate id (ei:7775)",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p100535",
-   "personId": 100535,
-   "displayName": "PUP list",
-   "aliases": [
-    "PUP list"
-   ],
-   "matchKeys": [
-    "pup list"
-   ],
-   "sourceIds": [
-    "PUP-3",
-    "PUP-4",
-    "PUP-5",
-    "PUP-6",
-    "PUP-7",
-    "PUP-8",
-    "PUP-9"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 7,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "PUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172782,
-    172812,
-    172828,
-    172829,
-    172878,
-    172879
-   ]
-  },
-  {
-   "id": "p100537",
-   "personId": 100537,
-   "displayName": "SDLP list",
-   "aliases": [
-    "SDLP list"
-   ],
-   "matchKeys": [
-    "sdlp list"
-   ],
-   "sourceIds": [
-    "SDLP-1",
-    "SDLP-2",
-    "SDLP-3",
-    "SDLP-4",
-    "SDLP-5",
-    "SDLP-6"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 6,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "SDLP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172783,
-    172798,
-    172813,
-    172881,
-    172882
-   ]
-  },
-  {
-   "id": "p100539",
-   "personId": 100539,
-   "displayName": "Sinn Féin list",
-   "aliases": [
-    "Sinn Féin list"
-   ],
-   "matchKeys": [
-    "sinn fein list"
-   ],
-   "sourceIds": [
-    "Sinn Féin-1",
-    "Sinn Féin-12",
-    "Sinn Féin-2",
-    "Sinn Féin-3",
-    "Sinn Féin-4",
-    "Sinn Féin-5",
-    "Sinn Féin-7",
-    "Sinn Féin-8"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 8,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Sinn Féin"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172799,
-    172814,
-    172830,
-    172831,
-    172883,
-    172884,
-    172885
-   ]
   },
   {
    "id": "p100540",
@@ -83761,50 +83181,6 @@
    "nameVariants": true
   },
   {
-   "id": "p100799",
-   "personId": 100799,
-   "displayName": "Workers' Party list",
-   "aliases": [
-    "Workers' Party list"
-   ],
-   "matchKeys": [
-    "workers party list"
-   ],
-   "sourceIds": [
-    "Workers' Party-11",
-    "Workers' Party-12",
-    "Workers' Party-13",
-    "Workers' Party-14",
-    "Workers' Party-16",
-    "Workers' Party-17",
-    "Workers' Party-6"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 7,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Workers' Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172786,
-    172803,
-    172804,
-    172805,
-    172846,
-    172847
-   ]
-  },
-  {
    "id": "p100801",
    "personId": 100801,
    "displayName": "Brendan Curran",
@@ -83931,130 +83307,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p100809",
-   "personId": 100809,
-   "displayName": "Conservative list",
-   "aliases": [
-    "Conservative list"
-   ],
-   "matchKeys": [
-    "conservative list"
-   ],
-   "sourceIds": [
-    "Conservative-10",
-    "Conservative-11",
-    "Conservative-12",
-    "Conservative-14",
-    "Conservative-16",
-    "Conservative-9"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 17,
-   "contests": 6,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Conservative"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172788,
-    172789,
-    172807,
-    172856,
-    172857
-   ]
-  },
-  {
-   "id": "p100813",
-   "personId": 100813,
-   "displayName": "Democratic Partnership list",
-   "aliases": [
-    "Democratic Partnership list"
-   ],
-   "matchKeys": [
-    "democratic partnership list"
-   ],
-   "sourceIds": [
-    "Democratic Partnership-12",
-    "Democratic Partnership-14",
-    "Democratic Partnership-15",
-    "Democratic Partnership-16"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 10,
-   "contests": 4,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Democratic Partnership"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172791,
-    172859,
-    172860
-   ]
-  },
-  {
-   "id": "p100818",
-   "personId": 100818,
-   "displayName": "Labour Coalition list",
-   "aliases": [
-    "Labour Coalition list"
-   ],
-   "matchKeys": [
-    "labour coalition list"
-   ],
-   "sourceIds": [
-    "Labour Coalition-10",
-    "Labour Coalition-11",
-    "Labour Coalition-12",
-    "Labour Coalition-13",
-    "Labour Coalition-6",
-    "Labour Coalition-8",
-    "Labour Coalition-9"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 19,
-   "contests": 7,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Labour Coalition"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172796,
-    172797,
-    172825,
-    172826,
-    172827,
-    172874
-   ]
   },
   {
    "id": "p100823",
@@ -121610,82 +120862,6 @@
    "provisional": true
   },
   {
-   "id": "p102157",
-   "personId": 102157,
-   "displayName": "Independent (Thomas O'Brien) list",
-   "aliases": [
-    "Independent (Thomas O'Brien) list"
-   ],
-   "matchKeys": [
-    "independent thomas o brien list"
-   ],
-   "sourceIds": [
-    "Independent (Thomas O'Brien)-13",
-    "Independent (Thomas O'Brien)-14",
-    "Independent (Thomas O'Brien)-15",
-    "Independent (Thomas O'Brien)-16",
-    "Independent (Thomas O'Brien)-20"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Independent (Thomas O'Brien)"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172839,
-    172840,
-    172841,
-    172842
-   ]
-  },
-  {
-   "id": "p102158",
-   "personId": 102158,
-   "displayName": "Ulster's Independent Voice list",
-   "aliases": [
-    "Ulster's Independent Voice list"
-   ],
-   "matchKeys": [
-    "ulster s independent voice list"
-   ],
-   "sourceIds": [
-    "Ulster's Independent Voice-14",
-    "Ulster's Independent Voice-18",
-    "Ulster's Independent Voice-22"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 3,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Ulster's Independent Voice"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172820,
-    172845
-   ]
-  },
-  {
    "id": "p102161",
    "personId": 102161,
    "displayName": "John Stewart",
@@ -126940,47 +126116,6 @@
    "provisional": true,
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p102405",
-   "personId": 102405,
-   "displayName": "Independent (Oliver McMullan) list",
-   "aliases": [
-    "Independent (Oliver McMuIlan) list",
-    "Independent (Oliver McMullan) list"
-   ],
-   "matchKeys": [
-    "independent oliver mcmuilan list"
-   ],
-   "sourceIds": [
-    "Independent (Oliver McMuIlan)-15",
-    "Independent (Oliver McMuIlan)-16",
-    "Independent (Oliver McMuIlan)-17",
-    "Independent (Oliver McMuIlan)-18",
-    "Independent (Oliver McMuIlan)-8"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 5,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Independent (Oliver McMuIlan)"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172868,
-    172869,
-    172870,
-    172871
-   ]
   },
   {
    "id": "p102413",
@@ -147378,7 +146513,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    172802
+    172922
    ]
   },
   {
@@ -167196,7 +166331,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172850
+    172930
    ]
   },
   {
@@ -170771,7 +169906,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172849
+    172929
    ]
   },
   {
@@ -207565,76 +206700,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p106321",
-   "personId": 106321,
-   "displayName": "Communist Party of Ireland list",
-   "aliases": [
-    "Communist Party of Ireland list"
-   ],
-   "matchKeys": [
-    "communist party of ireland list"
-   ],
-   "sourceIds": [
-    "Communist Party of Ireland-17",
-    "Communist Party of Ireland-18",
-    "Communist Party of Ireland-23"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Communist Party of Ireland"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172854,
-    172855
-   ]
-  },
-  {
-   "id": "p106332",
-   "personId": 106332,
-   "displayName": "Independent (Arthur Templeton) list",
-   "aliases": [
-    "Independent (Arthur Templeton) list"
-   ],
-   "matchKeys": [
-    "independent arthur templeton list"
-   ],
-   "sourceIds": [
-    "Independent (Arthur Templeton)-10",
-    "Independent (Arthur Templeton)-21"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Independent (Arthur Templeton)"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172867
-   ]
   },
   {
    "id": "p106348",
@@ -270287,40 +269352,6 @@
    "provisional": true
   },
   {
-   "id": "p108579",
-   "personId": 108579,
-   "displayName": "Ulster Christian Democratic Party list",
-   "aliases": [
-    "Ulster Christian Democratic Party list"
-   ],
-   "matchKeys": [
-    "ulster christian democratic party list"
-   ],
-   "sourceIds": [
-    "Ulster Christian Democratic Party-17",
-    "Ulster Christian Democratic Party-24"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1996,
-   "lastYear": 1996,
-   "bodies": [
-    "northern-ireland-forum-for-political-dialogue"
-   ],
-   "parties": [
-    "Ulster Christian Democratic Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    172898
-   ]
-  },
-  {
    "id": "p108586",
    "personId": 108586,
    "displayName": "A H Montgomery",
@@ -328200,7 +327231,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    172819
+    172923
    ]
   },
   {
@@ -362759,7 +361790,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    172784
+    172919
    ]
   },
   {
@@ -510377,7 +509408,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    172792
+    172920
    ]
   },
   {
@@ -511730,7 +510761,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172838
+    172927
    ]
   },
   {
@@ -513893,7 +512924,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172821
+    172924
    ]
   },
   {
@@ -562021,7 +561052,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    172824
+    172925
    ]
   },
   {
@@ -1116346,11 +1115377,10 @@
   }
  ],
  "corrections": {
-  "mergedIds": 116,
+  "mergedIds": 16,
   "classes": {
    "WIKIPEDIA-BIOGRAPHY": 7,
    "IE-EI-CROSSWALK": 3,
-   "FORUM-DUPLICATE": 113,
    "LGR-2014": 2,
    "STRAY-INTO-CURATED": 4
   },

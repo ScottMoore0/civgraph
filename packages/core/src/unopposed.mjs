@@ -46,6 +46,26 @@ export function isWinnersOnlyRecord(result) {
 }
 
 /**
+ * The value of countInfo `Candidates_Recorded` (and of `candidatesRecorded`) for a seat filed at
+ * the Union (owner decision #5, 30 Nov 2026: "the 1801 Union seats as "no poll""): the members a
+ * seat had on 1 January 1801, when the Irish House of Commons was merged into that of the United
+ * Kingdom. Nobody was elected and no poll was held, so the contest is uncontested and a page says
+ * "no poll", never "returned unopposed".
+ */
+export const UNION_ROLL = 'union';
+
+/**
+ * True for a contest, or a row of an election summary, that is a seat filed at the Union.
+ * @param {{ candidatesRecorded?: unknown, countInfo?: { Candidates_Recorded?: unknown } | null } | null | undefined} result
+ */
+export function isUnionRollRecord(result) {
+  return result?.candidatesRecorded === UNION_ROLL || result?.countInfo?.Candidates_Recorded === UNION_ROLL;
+}
+
+/** What a page writes for a seat filed at the Union, in place of "returned unopposed". */
+export const UNION_NO_POLL_TEXT = 'no poll (members at the Union)';
+
+/**
  * True for a candidate returned unopposed.
  * @param {Record<string, unknown> | null | undefined} candidate
  */
@@ -55,11 +75,13 @@ export function isUnopposedCandidate(candidate) {
 
 /**
  * True for a contest in which no poll was held: every candidate returned unopposed, or the
- * contest marked uncontested with no vote recorded. Its valid poll and turnout are not 0, they
+ * contest marked uncontested with no vote recorded, or a seat filed at the Union
+ * (isUnionRollRecord). Its valid poll and turnout are not 0, they
  * do not exist.
- * @param {{ contestStatus?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
+ * @param {{ contestStatus?: unknown, candidatesRecorded?: unknown, countInfo?: { Candidates_Recorded?: unknown } | null, candidates?: Array<Record<string, unknown>> } | null | undefined} result
  */
 export function isUncontestedResult(result) {
+  if (isUnionRollRecord(result)) return true;
   const candidates = Array.isArray(result?.candidates) ? result.candidates : [];
   if (candidates.length && candidates.every((candidate) => isUnopposedCandidate(candidate))) return true;
   return String(result?.contestStatus || '') === 'uncontested'
@@ -86,12 +108,13 @@ export const UNOPPOSED_SEATS_NOTE = 'Seats returned unopposed count as seats but
  * Whether a contest went to a poll (one rule for every page; Elections arch audit, owner-approved
  * 11 Nov 2026):
  *   'unopposed'     no poll was held: isUncontestedResult() (every candidate returned unopposed,
- *                   or the contest marked uncontested with no vote recorded);
+ *                   or the contest marked uncontested with no vote recorded, or a seat filed at
+ *                   the Union, which a page words as UNION_NO_POLL_TEXT);
  *   'polled'        a vote is recorded;
  *   'not-recorded'  no vote is recorded and the contest is not known to be unopposed: the votes
  *                   are missing from the sources, not zero, and a page says "votes not recorded".
  * @typedef {'unopposed' | 'polled' | 'not-recorded'} PollStatus
- * @param {{ contestStatus?: unknown, validPoll?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
+ * @param {{ contestStatus?: unknown, validPoll?: unknown, candidatesRecorded?: unknown, candidates?: Array<Record<string, unknown>> } | null | undefined} result
  * @returns {PollStatus}
  */
 export function contestPollStatus(result) {
@@ -109,12 +132,14 @@ export function contestPollStatus(result) {
  * candidates than seats returned every candidate without a poll: unopposed. Over the records
  * build this agrees with contestPollStatus() for every contest
  * (unit test elections-app-unopposed.test.mjs). A row whose sources name only the winners
- * (isWinnersOnlyRecord) was polled, but its votes are not known.
+ * (isWinnersOnlyRecord) was polled, but its votes are not known; a seat filed at the Union
+ * (isUnionRollRecord) had no poll.
  * @param {{ validPoll?: unknown, leadingVotes?: unknown, candidateCount?: unknown, seatsTotal?: unknown, candidatesRecorded?: unknown } | null | undefined} row
  * @returns {PollStatus}
  */
 export function summaryPollStatus(row) {
   if (votesOf(row?.validPoll) > 0 || votesOf(row?.leadingVotes) > 0) return 'polled';
+  if (isUnionRollRecord(row)) return 'unopposed';
   if (isWinnersOnlyRecord(row)) return 'not-recorded';
   const candidates = votesOf(row?.candidateCount);
   const seats = votesOf(row?.seatsTotal);

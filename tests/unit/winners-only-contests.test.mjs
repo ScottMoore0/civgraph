@@ -81,7 +81,7 @@ test('the Elections app: "Only the winners are on record", never "Returned unopp
   assert.equal(english['elections.limits.winners_only'], NOTE.winnersOnly, 'the note is keyed (R10)');
   // The contest view shows the note in place of the kind's own ("only the candidates are known").
   const view = readFileSync(new URL('../../site/apps/elections/views/contest.js', import.meta.url), 'utf8');
-  assert.match(view, /const kindNote = winnersOnly\(c\)(?: \|\| list)? \? '' : KIND_NOTE\[sheet\.kind\]/);
+  assert.match(view, /const kindNote = winnersOnly\(c\)(?: \|\| union)?(?: \|\| list)? \? '' : KIND_NOTE\[sheet\.kind\]/);
   // A contest without the field keeps the old notes.
   assert.equal(winnersOnly({}), false);
 });

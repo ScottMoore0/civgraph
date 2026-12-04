@@ -76,11 +76,16 @@ export interface LabelledGroups {
   groups: {
     label: string;
     match: Match;
-    /** The group's elections dated from `from` to `to` carry a note on their pages that the results are under review. */
+    /** The group's elections dated from `from` to `to` carry a note on their pages that the results are under review, except a body listed under `cleared` (lifted council by council, owner decision #11). */
     underReview?: {
       from: Date;
       to: Date;
       why: string;
+      /** Bodies whose every round in the span has passed review: their elections carry no note. */
+      cleared?: {
+        body: Slug;
+        why: string;
+      }[];
     };
   }[];
   /** The group of a value no group takes. */

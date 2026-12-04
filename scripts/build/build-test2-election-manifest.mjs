@@ -33,6 +33,7 @@ import { countNoun } from '@civgraph/core/format.js';
 import { cleanedNameParts, cleanedWithFill, cleanPrintedName, fillText } from '@civgraph/core/printed-names.mjs';
 import { areaCandidateColours, areaCountSheet, areaFeatureNames, areaResultsFirst, areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
 import { markSharedFeatureNames } from '@civgraph/map/election/area-join.mjs';
+import { petitionNote, petitionsByContest } from '@civgraph/core/election-petitions.mjs';
 
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceRow} SourceRow */
 /** @typedef {import('@civgraph/core/election-domain.mjs').SourceConstituency} SourceConstituency */
@@ -801,6 +802,10 @@ function applySourceCheckedFixes(resultPath, rawResult, { lenient = false } = {}
 // "Democratic Unionist Party - D.U.P."). Each contest names the sheet the descriptions come from;
 // candidates are matched by name as the contest finally reads, after the source-checked fixes.
 const BALLOT_DESCRIPTIONS = path.join(ROOT, 'data', 'elections', 'ballot-descriptions.json');
+// Election petition outcomes as dated facts on the contests petitioned against (owner decision #6,
+// 30 Nov 2026; packages/core/src/election-petitions.mjs), keyed by contest file.
+const WESTMINSTER_PETITIONS = path.join(ROOT, 'data', 'elections', 'westminster-petitions.json');
+const PETITIONS_BY_CONTEST = petitionsByContest(existsSync(WESTMINSTER_PETITIONS) ? JSON.parse(readFileSync(WESTMINSTER_PETITIONS, 'utf8')) : null);
 /** @type {Map<string, { candidates?: Record<string, string> }>} */
 const ballotDescriptionIndex = new Map(
   Object.entries(existsSync(BALLOT_DESCRIPTIONS) ? readJson(BALLOT_DESCRIPTIONS).contests || {} : {})
@@ -2440,6 +2445,11 @@ async function buildElectionBundle(entry, geography, layer, featureIndex, previo
       pollDateKind: rawResult.pollDateKind || enrichedRawResult?.pollDateKind,
       Constituency: rawResult.Constituency?.countInfo?.['Total_Electorate'] ? rawResult.Constituency : (enrichedRawResult?.Constituency || rawResult.Constituency),
     } : rawResult);
+    // A petition's outcome, as dated facts: the entries for this contest file, and their line.
+    const petitions = resultPath ? PETITIONS_BY_CONTEST.get(slash(path.relative(ELECTION_ROOT, resultPath))) || [] : [];
+    const petitionLine = petitionNote(petitions);
+    if (petitionLine) notes.push(petitionLine);
+    if (petitions.length) result['petitions'] = petitions.map(({ contest: _contest, ...fact }) => fact);
     if (notes.length) result['contestNotes'] = notes;
     // A contest file whose source printed only the members elected says so (losersNotPrinted: true);
     // the Elections app notes it on that contest (site/apps/elections/lib/limits.js).

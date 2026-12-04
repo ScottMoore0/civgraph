@@ -4,7 +4,7 @@
  * and every sentence is keyed for translation (R10).
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, underReviewLimit, pivotLimitsSql, summaryLosersMissing,
@@ -126,4 +126,20 @@ test('every note is keyed for translation in en.json (R10)', () => {
   const en = JSON.parse(readFileSync(new URL('../../site/assets/i18n/en.json', import.meta.url), 'utf8')).strings;
   const english = new Set(Object.values(en));
   for (const s of [...Object.values(NOTE), ...COUNTED_PATTERNS]) assert.ok(english.has(s), `not keyed: ${s}`);
+});
+
+test('decision #11: a council cleared round by round loses the note; its neighbours keep it', async () => {
+  const { electionUnderReview } = await import('@civgraph/registries/browser/election-group-lists.mjs');
+  const registry = JSON.parse(readFileSync(new URL('../../data/registries/election-bodies.json', import.meta.url), 'utf8'));
+  const spans = JSON.stringify(registry).match(/"cleared":\[[^\]]*\]/g) || [];
+  assert.ok(spans.length > 0, 'the registry lists cleared councils');
+  assert.equal(underReviewLimit({ bodySlug: 'enniskillen-borough-council-aldermen', date: '1949-05-18' }), null);
+  assert.equal(electionUnderReview('enniskillen-borough-council-aldermen', '1949-05-18'), false);
+  assert.equal(electionUnderReview('enniskillen-borough-council', '1949-05-18'), true, 'the borough council itself is not cleared');
+  assert.equal(electionUnderReview('enniskillen-rural-district-council', '1949-05-18'), true);
+  // Each cleared body is a body with elections on file.
+  for (const body of [...spans.join('').matchAll(/"body":"([^"]+)"/g)].map((m) => m[1])) {
+    assert.ok(existsSync(new URL(`../../data/elections-source/data/elections/${body}/`, import.meta.url)), `${body} has elections`);
+    assert.equal(electionUnderReview(body, '1949-05-18'), false, body);
+  }
 });

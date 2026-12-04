@@ -19,7 +19,7 @@ import {
   partyColour as electionPartyColour,
   seatPositions
 } from '../../core/src/election-domain.mjs';
-import { candidateReturnWithoutPoll, contestPollStatus, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../core/src/unopposed.mjs';
+import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../core/src/unopposed.mjs';
 import { chronologicalColumnKind, columnMenuHtml, columnValueLabel, columnValueMatches, compareColumnValues } from '../src/table-column-menu.mjs';
 import { bindHeaderMenuTrigger, headerMenuContents, paintHeaderMenuState } from '../src/table-header-menu.mjs';
 
@@ -2075,7 +2075,7 @@ export class Test2ElectionManager {
                     <td>${this.candidateNameCell(candidate, this.candidateEntityKey({ ...candidate, name: row.name || candidate.name, party: row.party || candidate.party }))}</td>
                     <td${this.partyCellAttrs(row.colour)}>${this.renderElectionEntityButton('party', row.party, this.partyLabel(row.party), 'election-cell-wrap')}${this.ballotDescriptionHtml(candidate)}</td>
                     ${this.printedLabelCell(candidate)}
-                    <td class="election-num">${unopposed ? 'Unopposed' : notRecorded ? '<span class="election-delta--none" title="No votes are recorded for this contest in the sources">Not recorded</span>' : this.valueWithPartyAndCandidateChange(formatNumber(votes), partyVoteDelta, candidateVoteDelta, 'count')}</td>
+                    <td class="election-num">${unopposed ? (isUnionRollRecord(result) ? 'No poll (Union)' : 'Unopposed') : notRecorded ? '<span class="election-delta--none" title="No votes are recorded for this contest in the sources">Not recorded</span>' : this.valueWithPartyAndCandidateChange(formatNumber(votes), partyVoteDelta, candidateVoteDelta, 'count')}</td>
                     <td class="election-num">${unopposed || notRecorded || votePct === null ? '' : this.valueWithPartyAndCandidateChange(formatFixedPercent(votePct), partyPctDelta, candidatePctDelta, 'percent')}</td>
                     ${isWestminster ? `<td class="election-col-elected">${this.electedMark(statusKind === 'elected')}</td>` : `<td>${escapeHtml(statusText)}</td>`}
                   </tr>

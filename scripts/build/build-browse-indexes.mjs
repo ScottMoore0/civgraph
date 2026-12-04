@@ -6,7 +6,7 @@ import { normalizeFiles, normalizeLinks } from '../lib/browse-links.mjs';
 import { sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../lib/source-availability.mjs';
 import { catalogueLicenceResolver, licenceDisplay, mapRights, withoutInternalNotes } from '../lib/map-licence.mjs';
 import { publisherDescription } from '../lib/source-description.mjs';
-import { partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
+import { isPartyListCandidacy, partyColour, NO_LABEL, NO_PARTY_RECORDED } from '@civgraph/core/election-domain.mjs';
 // A person's slug ("naomi-long-51102"): the one rule the pages' person links use too.
 import { personSlug, placeNameKey } from '@civgraph/core/format.js';
 import { wikipediaReferenceUrl } from '@civgraph/core/link-health.mjs';
@@ -20,6 +20,7 @@ import { democracyClubGender, dibProfiles, genderFields, niAssemblyGender, offic
 import { recordPortrait } from '../lib/person-portraits.mjs';
 import { PORTRAITS } from '@civgraph/config/node';
 import { applyLedger, personKeepOf, readLedger } from '../lib/person-address-ledger.mjs';
+import { isRetiredPersonId } from '@civgraph/core/retired-person-ids.mjs';
 import { browsePartySlugResolver, formatSpan, indexFactsModel, loadFactsModel } from '../lib/facts-model.mjs';
 import { CDN_BASE } from '@civgraph/map/cdn-url.js';
 import { RENAMED_ELECTION_DATES } from '@civgraph/map/src/app/url-compat.mjs';
@@ -2334,6 +2335,7 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     || partyRegistry.find((e) => e.id === id)?.name || id;
   const hopPages = loadHopPages();
   let referendumsSkipped = 0;
+  let partyLists = 0;
   // Same reasoning as the referendum skip above: these names are not people, so they
   // must not become entries here. Suppressed at the person, never at the candidate row,
   // because the votes are real and only the name is missing. See
@@ -2364,6 +2366,10 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
       for (const candidate of extractCandidates(result)) {
         const name = cleanText(candidate.name || candidate.candidate || candidate.Candidate);
         if (!name) continue;
+        // A party's list (the 1996 Forum's "UUP list", candidacyKind "party-list") is a list
+        // entry, not a person (owner, 4 Dec 2026): no person record. Its results stay on the
+        // election's pages; its old person ids answer with a 301 (core retired-person-ids.mjs).
+        if (isPartyListCandidacy(candidate)) { partyLists += 1; continue; }
         const artefactRule = classifyPersonName(name, partyVocabulary);
         if (NOT_A_PERSON.has(artefactRule)) {
           notPeople.set(name, (notPeople.get(name) || 0) + 1);
@@ -2373,11 +2379,9 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
         // the Wikipedia scaffolding.
         const displayName = stripWikipediaQualifier(name);
         if (displayName !== name) qualifiersStripped.add(name);
-        // "Independent (Alan Chambers) list" is a real thing that stood in real elections
-        // and is not a person. Suppressing it would hide 19 elections' worth of genuine
-        // results behind an entity model that does not exist yet, so it stays in the index
-        // and is MARKED instead: the record says what it is rather than implying a person.
-        // See docs/review/PERSON-NAME-ARTEFACTS.md, "a modelling question, not a cleanup".
+        // A list name that is not a Forum party-list candidacy (those are skipped above, owner
+        // 4 Dec 2026) stays in the index and is MARKED: the record says what it is rather than
+        // implying a person. See docs/review/PERSON-NAME-ARTEFACTS.md.
         const entryKind = artefactRule === 'candidate-list' ? 'candidate-list' : 'person';
         // The cleaned name where the build made one (the pre-1973 NI councils' printed names,
         // packages/core/src/printed-names.mjs) is the one shown; the slug keeps the name the
@@ -2560,6 +2564,9 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     else delete person.previousSlugs;
   }
   console.log(`- persons: ${ledger.restored} published name key(s) restored from the address ledger, ${ledger.moved} taken back from another record; ${ledger.unresolved.length} whose person no longer resolves${ledger.unresolved.length ? ` (first: ${/** @type {[string, string]} */ (ledger.unresolved[0]).join(' -> ')})` : ''}`);
+  // Retired person ids (the Forum's party lists) are answered by a 301, not by a record.
+  const retiredKeys = ledger.unresolved.filter(([, id]) => isRetiredPersonId(id));
+  if (partyLists) console.log(`- persons: ${partyLists} party-list candidacies are list entries, not people; ${retiredKeys.length} published name key(s) of their retired ids answer with a 301`);
   if (candidateLists.size) {
     console.log(`- persons: ${candidateLists.size} record(s) marked entryKind "candidate-list", not people: ${[...candidateLists].join(', ')}`);
   }

@@ -19,7 +19,7 @@
  * cell), and an area with no figure is hatched, which no value is. The words are English and keyed
  * for translation in data/i18n/strings/elections.txt (MAP_TEXT, MAP_PATTERNS; R10).
  */
-import { contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { contestPollStatus, isUnionRollRecord } from '../../../pkg/core/src/unopposed.mjs';
 import { rampColours } from '../../../pkg/registries/src/browser/colour-palettes.mjs';
 import { fmtDelta, fmtInt, fmtPct, isStv } from './format.js';
 import { mostSeats, seatParty, tookSeat } from './most-seats.js';
@@ -31,6 +31,7 @@ import { fill } from './chart-data.js';
  */
 export const MAP_TEXT = Object.freeze({
   unopposed: 'returned unopposed',
+  union: 'no poll (Union)',
   notRecorded: 'votes not recorded',
   noTurnout: 'turnout not recorded',
   noSpoilt: 'spoilt ballots not recorded',
@@ -104,10 +105,17 @@ export { fill };
 
 /**
  * One contest as the map reads it.
- * @typedef {{ name: string, feature: string | null, seats: number, system: string, poll: import('../../../pkg/core/src/unopposed.mjs').PollStatus,
+ * @typedef {{ name: string, feature: string | null, seats: number, system: string, poll: import('../../../pkg/core/src/unopposed.mjs').PollStatus, union: boolean,
  *   valid: number | null, cast: number | null, spoilt: number | null, turnout: number | null, quota: number | null,
  *   candidates: MapCandidate[], lastCount: number }} MapArea
  */
+
+/**
+ * The words for a contest with no poll: a seat filed at the Union (owner decision #5) says so,
+ * any other was returned unopposed.
+ * @param {{ union?: boolean }} a
+ */
+const noPollText = (a) => (a.union ? MAP_TEXT.union : MAP_TEXT.unopposed);
 
 /** A positive finite number or null. @param {unknown} v */
 const pos = (v) => {
@@ -152,6 +160,7 @@ export function bundleAreas(bundle) {
       seats: pos(r.seatsTotal) || 1,
       system: String(r['votingSystem'] || bundle?.votingSystem || ''),
       poll: contestPollStatus(/** @type {Parameters<typeof contestPollStatus>[0]} */ (r)),
+      union: isUnionRollRecord(r),
       valid,
       cast: cast ?? (valid !== null && spoiltGiven !== null ? valid + spoiltGiven : null),
       spoilt,
@@ -193,7 +202,7 @@ const lastHeld = (c) => (c.counts.length ? /** @type {[number, number]} */ (c.co
  * @returns {{ votes: number, pct: number | null, winner: MapCandidate, runnerUp: MapCandidate, count: number | null } | { reason: string }}
  */
 export function contestMargin(a) {
-  if (a.poll === 'unopposed') return { reason: MAP_TEXT.unopposed };
+  if (a.poll === 'unopposed') return { reason: noPollText(a) };
   if (a.poll !== 'polled') return { reason: MAP_TEXT.notRecorded };
   const winners = a.candidates.filter((c) => c.elected && !c.withoutPoll);
   const losers = a.candidates.filter((c) => !c.elected && (c.first !== null || c.counts.length));
@@ -417,7 +426,7 @@ export function modeFigures(areas, mode, opt = {}) {
         const m = mostSeats(a.candidates.map((c) => ({ party: c.party, elected: c.elected, firstPrefs: c.first })));
         // A tie's parties in name order, so the same tie is one pattern and one key entry.
         if (m.tie) m.parties.sort((x, y) => x.localeCompare(y));
-        if (!m.parties.length) return blank(a.poll === 'polled' ? MAP_TEXT.noSeat : a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.notRecorded);
+        if (!m.parties.length) return blank(a.poll === 'polled' ? MAP_TEXT.noSeat : a.poll === 'unopposed' ? noPollText(a) : MAP_TEXT.notRecorded);
         who = m.parties.map((p) => ({ party: p, colour: /** @type {MapCandidate} */ (a.candidates.find((c) => c.party === p)).colour }));
         const lone = a.candidates.filter((c) => c.elected);
         const shared = m.tie && a.seats > 1;
@@ -427,10 +436,10 @@ export function modeFigures(areas, mode, opt = {}) {
           : a.seats === 1 && lone.length === 1
             ? fill(MAP_PATTERNS.wonOne, { party: /** @type {string} */ (m.parties[0]), name: /** @type {MapCandidate} */ (lone[0]).name })
             : fill(MAP_PATTERNS.wonMany, { party: /** @type {string} */ (m.parties[0]), seats: m.seats, total: a.seats });
-        if (a.poll !== 'polled') text += ` (${a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.notRecorded})`;
+        if (a.poll !== 'polled') text += ` (${a.poll === 'unopposed' ? noPollText(a) : MAP_TEXT.notRecorded})`;
       } else {
         const top = pollToppers(a);
-        if (!top.length) return blank(a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.notRecorded);
+        if (!top.length) return blank(a.poll === 'unopposed' ? noPollText(a) : MAP_TEXT.notRecorded);
         who = [...new Map(top.map((c) => [c.party, { party: c.party, colour: c.colour }])).values()].sort((x, y) => x.party.localeCompare(y.party));
         const share = a.valid ? fmtPct((100 * /** @type {number} */ (/** @type {MapCandidate} */ (top[0]).first)) / a.valid) : '—';
         const stv = isStv(a.system);
@@ -464,14 +473,14 @@ export function modeFigures(areas, mode, opt = {}) {
     const before = new Map((opt.before || []).map((b) => [b.name, b]));
     raw = areas.map((a) => {
       const now = partyShareIn(a, party);
-      if (!now) return blank(a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.notRecorded);
+      if (!now) return blank(a.poll === 'unopposed' ? noPollText(a) : MAP_TEXT.notRecorded);
       if (mode === 'share') {
         return { value: now.share, text: now.stood ? fill(MAP_PATTERNS.share, { party, share: fmtPct(now.share) }) : fill(MAP_PATTERNS.notStood, { party }) };
       }
       const prev = before.get(a.name);
       if (!prev) return blank(MAP_TEXT.noMatch);
       const then = partyShareIn(prev, party);
-      if (!then) return blank(prev.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.notRecorded);
+      if (!then) return blank(prev.poll === 'unopposed' ? noPollText(prev) : MAP_TEXT.notRecorded);
       const change = now.share - then.share;
       return {
         value: change,
@@ -486,11 +495,11 @@ export function modeFigures(areas, mode, opt = {}) {
   } else {
     raw = areas.map((a) => {
       if (mode === 'turnout') {
-        return a.turnout === null ? blank(a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.noTurnout) : { value: a.turnout, text: fill(MAP_PATTERNS.turnout, { pct: fmtPct(a.turnout) }) };
+        return a.turnout === null ? blank(a.poll === 'unopposed' ? noPollText(a) : MAP_TEXT.noTurnout) : { value: a.turnout, text: fill(MAP_PATTERNS.turnout, { pct: fmtPct(a.turnout) }) };
       }
       if (mode === 'spoilt') {
         const s = spoiltShare(a);
-        return s === null ? blank(a.poll === 'unopposed' ? MAP_TEXT.unopposed : MAP_TEXT.noSpoilt) : { value: s, text: fill(MAP_PATTERNS.spoilt, { n: fmtInt(a.spoilt), pct: fmtPct(s, 2) }) };
+        return s === null ? blank(a.poll === 'unopposed' ? noPollText(a) : MAP_TEXT.noSpoilt) : { value: s, text: fill(MAP_PATTERNS.spoilt, { n: fmtInt(a.spoilt), pct: fmtPct(s, 2) }) };
       }
       const m = contestMargin(a);
       if ('reason' in m) return blank(m.reason);

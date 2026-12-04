@@ -8,7 +8,7 @@
  */
 import { html, join } from '@civgraph/core/html.js';
 import { dateText, numberText, percentText, personRecordPath } from '@civgraph/core/format.js';
-import { candidateReturnWithoutPoll, isUncontestedResult, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
+import { candidateReturnWithoutPoll, isUncontestedResult, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '@civgraph/core/unopposed.mjs';
 import { votingSystemNames, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { countFigures, electedOrders, ORDER_OUTCOME_TEXT, roundHeading, stageOutcomes } from '@civgraph/core/contest-outcomes.mjs';
@@ -103,14 +103,16 @@ function candidateName(c) {
 }
 
 /**
- * A contest's `contestStatus` ('uncontested' for a ward with no poll), from its stored meta.
+ * A field of a contest's stored meta: its `contestStatus` ('uncontested' for a ward with no poll)
+ * or its `candidatesRecorded` ('union' for a seat filed at the Union, owner decision #5).
  * @param {ElectionPageContest} contest
+ * @param {'contestStatus' | 'candidatesRecorded'} field
  */
-function contestStatusOf(contest) {
+function contestMetaOf(contest, field) {
   const meta = /** @type {unknown} */ (contest?.meta);
-  if (meta && typeof meta === 'object') return /** @type {{ contestStatus?: unknown }} */ (meta).contestStatus;
+  if (meta && typeof meta === 'object') return /** @type {Record<string, unknown>} */ (meta)[field];
   if (typeof meta !== 'string') return undefined;
-  try { return JSON.parse(meta)?.contestStatus; } catch { return undefined; }
+  try { return JSON.parse(meta)?.[field]; } catch { return undefined; }
 }
 
 /** The voting system in words, from the election-types registry. @param {string | null | undefined} id */
@@ -253,7 +255,8 @@ export function electionBody(page, { canonical, links } = {}) {
     const { contest, candidates } = page;
     const name = contest.slug === 'regional-list' ? 'Regional List' : contest.name || contest.slug || '';
     // No poll held: every candidate returned unopposed. No turnout, and a row saying so.
-    const uncontested = isUncontestedResult({ contestStatus: contestStatusOf(contest), candidates });
+    const union = isUnionRollRecord({ candidatesRecorded: contestMetaOf(contest, 'candidatesRecorded') });
+    const uncontested = union || isUncontestedResult({ contestStatus: contestMetaOf(contest, 'contestStatus'), candidates });
     const poll = sharePoll(candidates, { seats: contest.seatsTotal, votingSystem: election.votingSystem, polled: !uncontested });
     const grid = countGrid(candidates, page.counts);
     // STV: each candidate's outcome with its stage, in the body's word, and the order of election,
@@ -297,7 +300,7 @@ export function electionBody(page, { canonical, links } = {}) {
         { label: 'Quota', value: contest.quota ? infoFigure(Number(contest.quota)) : '' },
         { label: 'Counts', value: grid.counts > 1 ? numberText(grid.counts) : '' },
         { label: 'Turnout', value: !uncontested && contest.turnoutPct ? percentText(contest.turnoutPct) : '' },
-        { label: 'Poll', value: uncontested ? 'None: returned unopposed' : '' },
+        { label: 'Poll', value: union ? 'None: members at the Union' : uncontested ? 'None: returned unopposed' : '' },
       ],
     });
     const candidateTable = dataTable({
