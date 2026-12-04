@@ -2,7 +2,7 @@
  * Shared parts of the worktree tools (npm run worktree:new, worktree:remove, worktree:own) and
  * the landing queue (npm run land). Settings: config/worktrees.json.
  *
- * A worktree is <parent of the main checkout>/civgraph-<name>, on its own branch. Its node_modules
+ * A worktree is <worktreeParent()>/civgraph-<name> (config/worktrees.json parentDir, else beside the main checkout), on its own branch. Its node_modules
  * is its own folder of junctions to the main checkout's entries, except the @civgraph workspace
  * links, which point at the worktree's own packages/ (scripts/lib/node-modules-links.mjs). Main's untracked generated artefacts reach it two ways:
  *
@@ -105,8 +105,19 @@ export function checkName(name) {
   return name;
 }
 
-/** Where worktree <name> lives: beside the main checkout. @param {string} name */
-export const worktreePath = (name) => path.join(path.dirname(mainCheckout()), `civgraph-${checkName(name)}`);
+/**
+ * The folder new worktrees and the artefact snapshots go in: config/worktrees.json "parentDir"
+ * (CIVGRAPH_WORKTREE_PARENT overrides it), else beside the main checkout. Worktrees made before
+ * parentDir was set stay where they are; remove them by path.
+ * @param {string} [mainRoot]
+ */
+export function worktreeParent(mainRoot = mainCheckout()) {
+  const configured = process.env.CIVGRAPH_WORKTREE_PARENT || CONFIG.parentDir;
+  return configured ? path.resolve(configured) : path.dirname(mainRoot);
+}
+
+/** Where worktree <name> lives: in worktreeParent(). @param {string} name */
+export const worktreePath = (name) => path.join(worktreeParent(), `civgraph-${checkName(name)}`);
 
 /** True when `dir` is a linked worktree (its .git is a file, not a folder). @param {string} dir */
 export function isLinkedWorktree(dir) {
@@ -172,7 +183,7 @@ export function fingerprint(links) {
 }
 
 /** Where the snapshots live. @param {string} mainRoot */
-export const snapshotRoot = (mainRoot) => path.join(path.dirname(mainRoot), CONFIG.artefacts.snapshotDir);
+export const snapshotRoot = (mainRoot) => path.join(worktreeParent(mainRoot), CONFIG.artefacts.snapshotDir);
 
 /**
  * Copy a folder with robocopy (fast, many files). readOnly marks every copied file read-only.

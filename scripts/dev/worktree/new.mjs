@@ -3,7 +3,7 @@
  * npm run worktree:new -- <name> [--from <ref>] [--branch <branch>] [--existing] [--no-artefacts]
  *
  * Make an agent's worktree, ready for check:fast and test:unit:
- *   - <parent of the main checkout>/civgraph-<name>, on a new branch <name> (or --branch) from main
+ *   - <worktreeParent()>/civgraph-<name> (D:/civgraph-worktrees), on a new branch <name> (or --branch) from main
  *     (or --from <ref>); --existing checks out a branch that already exists instead;
  *   - node_modules: its own folder of junctions to the main checkout's entries, except the
  *     @civgraph workspace links, which point at THIS worktree's packages/ (code imports the
