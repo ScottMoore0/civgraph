@@ -200,8 +200,38 @@ export function councilType(registry, bodySlug) {
 }
 
 /**
+ * @typedef {object} BoundaryChange
+ * @property {string} date the day the change took effect (YYYY-MM-DD)
+ * @property {string} text the change as the source states it
+ * @property {string[]} sources
+ * @property {string[]} councils ids of the councils whose findings record it, in registry order
+ */
+
+/**
+ * The register of boundary changes: every 'boundary' finding, one entry per change (a change
+ * recorded on several councils, with the same date, text and sources, is one entry), by date.
+ * @param {CouncilsRegistry} registry
+ * @returns {BoundaryChange[]}
+ */
+export function boundaryChanges(registry) {
+  /** @type {Map<string, BoundaryChange>} */
+  const byKey = new Map();
+  for (const c of list(registry)) {
+    for (const f of c.findings || []) {
+      if (f.about !== 'boundary' || !f.date) continue;
+      const key = JSON.stringify([f.date, f.text, f.sources]);
+      const entry = byKey.get(key);
+      if (entry) entry.councils.push(c.id);
+      else byKey.set(key, { date: f.date, text: f.text, sources: [...f.sources], councils: [c.id] });
+    }
+  }
+  return [...byKey.values()].sort((a, b) => a.date.localeCompare(b.date) || a.text.localeCompare(b.text));
+}
+
+/**
  * Checks beyond the schema: unique ids and body slugs, every reference resolves, relations are
- * symmetric, types are declared, and a flag's companion data is present.
+ * symmetric, types are declared, a flag's companion data is present, and a finding has a date
+ * exactly when it is about a boundary change.
  * @param {CouncilsRegistry} registry
  * @returns {string[]} errors
  */
@@ -239,6 +269,10 @@ export function checkCouncils(registry) {
       }
     }
     if (c.flags?.pr1920Only && !c.flags?.pre1973Council) errors.push(`${c.id}: pr1920Only without pre1973Council`);
+    for (const f of c.findings || []) {
+      if (f.about === 'boundary' && !f.date) errors.push(`${c.id}: a boundary finding needs its date`);
+      if (f.about !== 'boundary' && f.date) errors.push(`${c.id}: only a boundary finding carries a date`);
+    }
   }
   // Published sources: every cite:<id> resolves, and every citation is cited.
   const citations = registry.citations || {};
