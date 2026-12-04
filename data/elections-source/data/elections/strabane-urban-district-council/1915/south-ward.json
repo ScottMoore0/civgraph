@@ -24,12 +24,12 @@
         "Total_Votes": "116.00",
         "Status": "Elected",
         "Occurred_On_Count": "1",
-        "Party_Name": "",
-        "Party_Colour": "#888888",
+        "Party_Name": "Nationalist Party",
+        "Party_Colour": "#32CD32",
         "candidateName": "Michael Bradley",
         "id": 0,
         "Name_As_Printed": "Michael Bradley Jr. 116",
-        "Party_As_Printed": ""
+        "Party_As_Printed": "Nat."
       },
       {
         "Constituency_Number": "",
@@ -42,20 +42,27 @@
         "Total_Votes": "67.00",
         "Status": "Not Elected",
         "Occurred_On_Count": "",
-        "Party_Name": "",
-        "Party_Colour": "#888888",
+        "Party_Name": "Nationalist Party",
+        "Party_Colour": "#32CD32",
         "candidateName": "James Toorish",
         "id": 1,
         "Name_As_Printed": "James Toorish 67",
-        "Party_As_Printed": "",
+        "Party_As_Printed": "N.",
         "Sitting_Member": true
       }
     ]
   },
   "source": {
-    "title": "Irish News and Belfast Morning News, 19 January 1915, p. 3 (Provincial elections: Strabane)",
+    "title": "Irish News and Belfast Morning News, 19 January 1915, p. 3 (Provincial elections: Strabane); Irish News, 7 January 1915, p. 6; Strabane Chronicle, 9 January 1915, p. 4; Irish News, 19 January 1915, p. 3",
     "publisher": "Irish News and Belfast Morning News",
     "kind": "news",
-    "check": "every figure checked against the printed report"
-  }
+    "check": "every figure checked against the printed report",
+    "urls": [
+      "https://irishnewsarchive.com/?a=d&d=INW19150107.1.6",
+      "https://irishnewsarchive.com/?a=d&d=SBC19150109.1.4",
+      "https://irishnewsarchive.com/?a=d&d=INW19150119.1.3"
+    ],
+    "url": "https://irishnewsarchive.com/?a=d&d=INW19150107.1.6"
+  },
+  "correctionNote": "Party labels added from the newspaper reports cited (w41-council-parties, 4 Dec 2026): Michael Bradley, Nationalist Party, printed 'Nat.' (Irish News, 7 January 1915, p. 6; Strabane Chronicle, 9 January 1915, p. 4); James Toorish, Nationalist Party, printed 'N.' (Irish News, 7 January 1915, p. 6; Strabane Chronicle, 9 January 1915, p. 4; Irish News, 19 January 1915, p. 3)."
 }

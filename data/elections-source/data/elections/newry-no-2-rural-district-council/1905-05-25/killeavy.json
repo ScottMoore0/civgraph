@@ -24,12 +24,12 @@
         "Total_Votes": "",
         "Status": "Elected",
         "Occurred_On_Count": "1",
-        "Party_Name": "",
-        "Party_Colour": "#888888",
+        "Party_Name": "Nationalist Party",
+        "Party_Colour": "#32CD32",
         "candidateName": "Edward Kinney",
         "id": 0,
         "Name_As_Printed": "Edward Kinney",
-        "Party_As_Printed": ""
+        "Party_As_Printed": "N"
       },
       {
         "Constituency_Number": "",
@@ -42,20 +42,25 @@
         "Total_Votes": "",
         "Status": "Elected",
         "Occurred_On_Count": "1",
-        "Party_Name": "",
-        "Party_Colour": "#888888",
+        "Party_Name": "Nationalist Party",
+        "Party_Colour": "#32CD32",
         "candidateName": "Terence Quinn",
         "id": 1,
         "Name_As_Printed": "Terence Quinn",
-        "Party_As_Printed": ""
+        "Party_As_Printed": "N"
       }
     ]
   },
   "source": {
-    "title": "Frontier Sentinel, 6 May 1905, p. 5 (\"The Elections: Newry No. 2 Rural District\": withdrawals)",
+    "title": "Frontier Sentinel, 6 May 1905, p. 5 (\"The Elections: Newry No. 2 Rural District\": withdrawals); Irish News, 26 April 1905, p. 5",
     "publisher": "Frontier Sentinel (via the British Newspaper Archive)",
     "kind": "news",
-    "check": "every name read from the page image; returned unopposed after withdrawals, no poll"
+    "check": "every name read from the page image; returned unopposed after withdrawals, no poll",
+    "urls": [
+      "https://irishnewsarchive.com/?a=d&d=INW19050426.1.5"
+    ],
+    "url": "https://irishnewsarchive.com/?a=d&d=INW19050426.1.5"
   },
-  "note": "Triennial election of the rural district council, polled 25 May 1905: \"there were four elections\" (Belfast News-Letter). The members returned unopposed in Ballybot, Belleek, Camlough, Mountnorris, Mullaghglass and Poyntzpass were not found in the reports read and are not filed. Returned unopposed. Bernard Cunningham withdrew, \"with the result that Messrs. Edward Kinney and Terence Quinn, the retiring councillors, have been re-elected without opposition\"."
+  "note": "Triennial election of the rural district council, polled 25 May 1905: \"there were four elections\" (Belfast News-Letter). The members returned unopposed in Ballybot, Belleek, Camlough, Mountnorris, Mullaghglass and Poyntzpass were not found in the reports read and are not filed. Returned unopposed. Bernard Cunningham withdrew, \"with the result that Messrs. Edward Kinney and Terence Quinn, the retiring councillors, have been re-elected without opposition\".",
+  "correctionNote": "Party labels added from the newspaper reports cited (w41-council-parties, 4 Dec 2026): Edward Kinney, Nationalist Party, printed 'N' (Irish News, 26 April 1905, p. 5); Terence Quinn, Nationalist Party, printed 'N' (Irish News, 26 April 1905, p. 5)."
 }
