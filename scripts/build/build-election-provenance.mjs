@@ -53,15 +53,26 @@ const ELECTIONS = path.join('data', 'elections-source', 'data', 'elections');
 const REVIEW = path.join('data', 'review-inputs', 'wikipedia-cited-sources', 'contest-sources.json');
 const BIBLIOGRAPHY = path.join('data', 'elections', 'walker-volumes.json');
 const BIBLIOGRAPHY_VERIFIED = path.join('data', 'elections', 'walker-verified-contests.json');
-// The 93 contested 1832-1880 contests whose import said Walker had no figures for the seat: each
-// compared by eye with his printed page (agreeing ones join the verified list; differences are noted).
-const BIBLIOGRAPHY_FIGURE_CHECKS = path.join('data', 'elections', 'walker-1832-1880-figure-checks.json');
+// Contests compared by eye with Walker's printed page, the agreeing ones joining the verified list
+// (differences are noted): the 93 contested 1832-1880 contests whose import said Walker had no
+// figures for the seat, and the contests withheld from the open-data downloads that stream C5
+// read against his tables (4 Dec 2026).
+const BIBLIOGRAPHY_FIGURE_CHECKS = [
+  path.join('data', 'elections', 'walker-1832-1880-figure-checks.json'),
+  path.join('data', 'elections', 'walker-withheld-checks.json'),
+];
 // The History of Parliament page each 1801-1832 Irish contest cites, with what was compared
 // against it and what was taken from it (scripts/ingest/walker/import_walker_1801_1831.py).
 const HOP_CITATIONS = path.join('data', 'elections', 'hop', 'hop-contest-citations.json');
+// Re-readings of those pages (stream C5, 4 Dec 2026), laid over the import's citations: a record
+// here sets the citation's checked flag and check text, and adds the citation where the import
+// gave none.
+const HOP_CHECKS = path.join('data', 'elections', 'hop', 'hop-contest-checks.json');
 // Sources Civgraph fetched and compared figure by figure (data/elections/web-checked-sources.json):
 // checked only where every compared figure agreed; otherwise the check says what differed.
 const WEB_CHECKED = path.join('data', 'elections', 'web-checked-sources.json');
+// Bodies whose contest files name the works their figures were read from (sources + checked).
+const FILE_SOURCE_BODIES = new Set(['irish-house-of-commons']);
 // The legislation each election was held under (legislation.gov.uk), keyed by body__date: listed on
 // every contest of the election as contests[].legislation, with the instruments themselves once
 // under the top-level legislation map. Not a source of the figures, so it never changes a status.
@@ -105,8 +116,9 @@ const CHECK = process.argv.includes('--check');
  *   supplies?: string[], locator?: string | null, edition?: string | null, accessed?: string, urlDead?: true }} Source
  */
 /** A printed source recorded in a contest file. @typedef {{ title?: string, publisher?: string, kind?: string, check?: string }} PrintedSource */
-/** A contest file, the fields read. @typedef {{ constituency?: unknown, Constituency?: unknown, source_url?: unknown, source?: PrintedSource }} ContestFile */
-/** @typedef {{ file: string, body: string, date: string, constituency: string, sourceUrl: string | null, printed: PrintedSource | null }} DiskContest */
+/** A work a contest file names as its source (the Irish Parliament polls). @typedef {{ title?: string, publisher?: string, kind?: string, url?: string, note?: string }} FileSource */
+/** A contest file, the fields read. @typedef {{ constituency?: unknown, Constituency?: unknown, source_url?: unknown, source?: PrintedSource, sources?: FileSource[], checked?: unknown }} ContestFile */
+/** @typedef {{ file: string, body: string, date: string, constituency: string, sourceUrl: string | null, printed: PrintedSource | null, fileSources: FileSource[], fileCheck: string | null }} DiskContest */
 /**
  * A source in the Wikipedia review file.
  * @typedef {{ url?: string, title?: string, publisher?: string, archiveUrl?: string, host?: string, kind?: string, basis?: string, scope?: string,
@@ -188,6 +200,13 @@ function contestsOnDisk() {
           // A printed source the figures were transcribed from (a newspaper report), recorded
           // in the contest file as {title, publisher, check}.
           printed: doc.source && typeof doc.source === 'object' && doc.source.title ? doc.source : null,
+          // The works an Irish Parliament poll names as its sources, with what was read from them
+          // (checked: "figures read from the article's page"): cited as the sources its figures
+          // were transcribed from. Other bodies' files that carry a sources list (the 1801-1831
+          // Westminster imports) are cited through their own layers (hop, bibliography) instead.
+          fileSources: FILE_SOURCE_BODIES.has(body.name) && typeof doc.checked === 'string' && Array.isArray(doc.sources)
+            ? doc.sources.filter((s) => s && typeof s === 'object' && s.title) : [],
+          fileCheck: typeof doc.checked === 'string' ? doc.checked : null,
         });
       }
     }
@@ -296,9 +315,9 @@ function bibliographyLayer() {
       if (r.file) verified.set(String(r.file).replace('data/elections-source/data/elections/', ''), r);
     }
   }
-  /** @type {{ records?: VerifiedRecord[] } | null} */
-  const figureChecks = existsSync(BIBLIOGRAPHY_FIGURE_CHECKS) ? readJson(BIBLIOGRAPHY_FIGURE_CHECKS) : null;
-  for (const r of figureChecks?.records ?? []) {
+  /** @type {VerifiedRecord[]} */
+  const figureChecks = BIBLIOGRAPHY_FIGURE_CHECKS.flatMap((file) => (existsSync(file) ? /** @type {{ records?: VerifiedRecord[] }} */ (readJson(file)).records ?? [] : []));
+  for (const r of figureChecks) {
     // a missing count compares as none
     if (r.file && r.status === 'agrees' && /** @type {number} */ (r.figuresAgreed) > 0) verified.set(String(r.file).replace('data/elections-source/data/elections/', ''), r);
   }
@@ -570,10 +589,20 @@ function wikipediaArticleLayer() {
  * members and figures were read against ours. Citations only: the Trust's text is never copied.
  */
 function hopLayer() {
-  if (!existsSync(HOP_CITATIONS)) return new Map();
+  /** @type {Map<string, HopRecord>} */
+  const records = new Map();
+  for (const file of [HOP_CITATIONS, HOP_CHECKS]) {
+    if (!existsSync(file)) continue;
+    for (const r of /** @type {{ records?: HopRecord[] }} */ (readJson(file)).records ?? []) {
+      const prior = records.get(r.file);
+      // a re-reading keeps what the import took from the page
+      const supplies = prior?.supplies ?? r.supplies;
+      records.set(r.file, prior ? { ...prior, ...r, ...(supplies ? { supplies } : {}) } : r);
+    }
+  }
   /** @type {Map<string, Source>} */
   const map = new Map();
-  for (const r of /** @type {{ records?: HopRecord[] }} */ (readJson(HOP_CITATIONS)).records ?? []) {
+  for (const r of records.values()) {
     map.set(r.file, {
       ...(r.supplies?.length ? { supplies: r.supplies } : {}),
       title: r.title,
@@ -745,6 +774,25 @@ function build() {
         check: c.printed.check ?? 'figures transcribed from this source',
         match: 'exact',
         document: null,
+      });
+    }
+    for (const src of c.fileSources) {
+      sources.push({
+        title: src.title,
+        publisher: src.publisher ?? null,
+        url: src.url ?? null,
+        archiveUrl: null,
+        host: hostOf(src.url),
+        kind: src.kind ?? null,
+        origin: 'import',
+        basis: 'transcribed',
+        scope: 'this contest',
+        checked: true,
+        check: c.fileCheck,
+        match: 'exact',
+        document: null,
+        // the note gives the page first ("p. 106; facts only, ...")
+        locator: src.note ? String(src.note).split(';')[0]?.trim() || null : null,
       });
     }
     for (const s of webChecked.get(c.file) ?? []) if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);

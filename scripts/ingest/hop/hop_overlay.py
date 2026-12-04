@@ -146,6 +146,14 @@ def seat_end(seat):
     return year[-1] if year else '9999'
 
 
+# Rows of HoP's election tables that repeat a return already held under another date, so are
+# not contests of their own: Athlone's "26 July 1803 WILLIAM HANDCOCK" is his return at the 1802
+# general election (the Belfast News-Letter, 30 July 1802, p. 2, reports it; in July 1803 the
+# Belfast News-Letter and Saunders's News-Letter call him the sitting member, and he vacated in
+# August 1803). Owner approval, 4 Dec 2026; the contest it made is retired to the 1802 return.
+MISDATED_RETURNS = {('borough/athlone', '1803-07-26')}
+
+
 class Overlay:
     def __init__(self):
         cons = json.load(open(os.path.join(HOP, 'hop-irish-constituencies.json'), encoding='utf-8'))
@@ -260,10 +268,12 @@ class Overlay:
 
     def additions(self):
         """HoP contests Walker's scan lacks: not the 1801 'returns' (members carried over from
-        the Irish Parliament at the Union, not elections), and not a petition's outcome, which
-        belongs to the contest it ended."""
+        the Irish Parliament at the Union, not elections), not a petition's outcome, which
+        belongs to the contest it ended, and not a row HoP misdates (MISDATED_RETURNS)."""
         for r in self.cross:
             if r['status'] != 'not in Walker':
+                continue
+            if (r['seat'], r['date']) in MISDATED_RETURNS:
                 continue
             if len(r['date']) == 4 and r['date'] == '1801':
                 continue
