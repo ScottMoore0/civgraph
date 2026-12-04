@@ -11,6 +11,7 @@
 import { buildMatch, buildFilters } from './_query.js';
 import { binding } from '@civgraph/config';
 import { PRONI } from '../../queries/proni.js';
+import { markEdgeHit } from '../../rate-limit.js';
 import { CATALOGUE_IS_CLOSED, proniReader } from './_read.js';
 
 // v5: 11 Nov 2026, so failed counts cached as { count: null } before the fix are not served.
@@ -23,7 +24,7 @@ export async function onRequestGet(context) {
   keyUrl.searchParams.set('_cv', CACHE_VERSION);
   const cacheKey = new Request(keyUrl.toString(), { method: 'GET' });
   const hit = await cache.match(cacheKey);
-  if (hit) return hit;
+  if (hit) { markEdgeHit(context); return hit; }
   const resp = await handle(context);
   // A count that failed answers { count: null } with 200 so the app keeps its fallback; it is
   // not cached, so the next asker gets a real count rather than a day of nulls.

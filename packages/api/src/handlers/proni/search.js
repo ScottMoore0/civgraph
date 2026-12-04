@@ -20,6 +20,7 @@ import { binding } from '@civgraph/config';
 import { blobStore } from '@civgraph/storage/blob-bindings.js';
 import { CATALOGUE_IS_CLOSED, proniReader } from './_read.js';
 import { PRONI } from '../../queries/proni.js';
+import { markEdgeHit } from '../../rate-limit.js';
 
 const CACHE_VERSION = 'v10';
 const MAX_LIMIT = 60;
@@ -86,7 +87,7 @@ export async function onRequestGet(context) {
   keyUrl.searchParams.set('_cv', CACHE_VERSION);
   const cacheKey = new Request(keyUrl.toString(), { method: 'GET' });
   const hit = await cache.match(cacheKey);
-  if (hit) return hit;
+  if (hit) { markEdgeHit(context); return hit; }
 
   // Second tier: Workers KV is replicated to every edge, so a query answered
   // anywhere is fast everywhere (the per-PoP cache above only helps locally).

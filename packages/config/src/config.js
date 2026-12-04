@@ -165,6 +165,25 @@ export const CACHE = /* @__PURE__ */ Object.freeze({
 });
 
 /**
+ * Per-client request limits on the Functions that do backend work per request (launch audit of
+ * 29 Nov 2026, finding 5, decision D4; owner approval 3 Dec 2026). A fixed window per address
+ * (CF-Connecting-IP), counted in the isolate's memory (packages/api/src/rate-limit.js): answers
+ * from the edge cache are not counted. `general` covers every path under `paths` (functions/
+ * _middleware.js); `speechSearch` is the tighter limit the Lawmakers speech search keeps on its
+ * D1 requests on top of it (packages/api/src/handlers/speeches/_edge.js). `tracked` caps the
+ * addresses one limiter holds. `apiPaths` answer a 429 in JSON; the others in plain text.
+ */
+export const RATE_LIMITS = /* @__PURE__ */ Object.freeze({
+  general: /* @__PURE__ */ Object.freeze({ windowMs: 60_000, max: 300, tracked: 20_000 }),
+  speechSearch: /* @__PURE__ */ Object.freeze({ windowMs: 60_000, max: 40, tracked: 5000 }),
+  /** path roots (the root itself and everything under it) whose requests are counted */
+  paths: /* @__PURE__ */ Object.freeze(['/api', '/_api', '/browse', '/data', '/render/metadata', '/id', '/agent',
+    '/elections', '/proni', '/qub', '/libraries']),
+  /** path roots whose 429 is JSON */
+  apiPaths: /* @__PURE__ */ Object.freeze(['/api', '/_api']),
+});
+
+/**
  * Which deployment a request is on, from its host: production (civgraph.net), preview (a Pages
  * preview, *.pages.dev) or local (localhost, 127.0.0.1, wrangler pages dev). Pages exposes no
  * branch name to a Function at request time, so the host is the reliable signal.
