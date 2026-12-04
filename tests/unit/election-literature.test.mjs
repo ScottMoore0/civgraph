@@ -8,10 +8,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { openSqliteHandle } from '@civgraph/storage/node';
-import { ingestLiterature, literatureProblems } from '../../packages/loader/src/ingest-literature.mjs';
-import { ELECTIONS_API } from '../../packages/api/src/queries/elections.js';
-import { LITERATURE_TEXT, literatureByCandidacy, literatureItem, literatureItems } from '../../packages/core/src/election-literature.mjs';
-import { contestLiteratureSection, electionLiteratureSection, personLiteratureSection } from '../../packages/ui/src/templates/records/literature.js';
+import { ingestLiterature, literatureProblems } from '@civgraph/loader/ingest-literature.mjs';
+import { ELECTIONS_API } from '@civgraph/api/queries/elections.js';
+import { LITERATURE_TEXT, literatureByCandidacy, literatureItem, literatureItems } from '@civgraph/core/election-literature.mjs';
+import { contestLiteratureSection, electionLiteratureSection, personLiteratureSection } from '@civgraph/ui/templates/records/literature.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ARCHIVE = { id: 'irish-election-literature', name: 'Irish Election Literature', url: 'https://irishelectionliterature.com/' };
