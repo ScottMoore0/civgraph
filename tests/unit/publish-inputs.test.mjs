@@ -115,7 +115,7 @@ test('nothing the records build, the load or the extracts import is classed as c
 
 test('the data files classed as code are read by nothing but their builders and checks', () => {
   // status-snapshots.mjs names status.json in a comment only (it writes the ledger status.json is built from).
-  const dataCode = { 'site-stats.json': ['scripts/build/build-site-stats.mjs'], 'database/status.json': ['scripts/build/build-status.mjs', 'scripts/build/status-snapshots.mjs'] };
+  const dataCode = { 'site-stats.json': ['scripts/build/build-site-stats.mjs'], 'sitemap-lastmod.tsv': ['scripts/build/build-sitemap.mjs'], 'database/status.json': ['scripts/build/build-status.mjs', 'scripts/build/status-snapshots.mjs'] };
   const files = execFileSync('git', ['ls-files', 'scripts', 'packages', 'functions', 'site'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
     .filter((f) => /\.(mjs|js|cjs|py)$/.test(f) && !f.startsWith('scripts/check/'));
   for (const [needle, builder] of Object.entries(dataCode)) {
@@ -123,6 +123,7 @@ test('the data files classed as code are read by nothing but their builders and 
     assert.deepEqual(readers, builder, `${needle} is read by ${readers.join(', ')}`);
   }
   assert.ok(CODE_ONLY.some((re) => re.test('data/database/site-stats.json')));
+  assert.ok(CODE_ONLY.some((re) => re.test('data/database/sitemap-lastmod.tsv')));
 });
 
 test('the inputs manifest hashes records content only, whatever the order or the code', () => {

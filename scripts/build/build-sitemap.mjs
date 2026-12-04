@@ -29,33 +29,63 @@
  * Limits: a sitemap holds at most 50,000 URLs and 50 MB. Files are split at 45,000 URLs,
  * and the size is checked as each file is written.
  *
- * <lastmod> only where the record itself carries the date its content last changed (recordLastmod):
- * a register of interests entry is the register as published on its date, so that date is when the
- * page's content last changed. Every other type carries no such date (an election's, a map's or a
- * source's date is what it is about, not when its page changed), so its URLs have no <lastmod>
- * rather than an invented one; and never the build date, which would mark every page changed on
- * every build (owner, 29 Nov 2026).
+ * LASTMOD: EACH URL'S LAST-CHANGED DATE, DERIVED FROM ITS CONTENT (owner approved, 3 Dec 2026)
+ *
+ * Every URL is fingerprinted from what its page shows: a record page from its rows in the records
+ * build (packages/loader/src/record-fingerprints.mjs), a top-level page from its source file
+ * (PAGE_SOURCES, less scripts, styles and cache tokens). The ledger LEDGER_FILE keeps each URL's
+ * fingerprint and date; an unchanged fingerprint keeps its date, a changed one or a new URL is
+ * dated the day of the build (scripts/build/sitemap-lastmod.mjs). So unchanged inputs write the
+ * same sitemaps on any day, and never the build date for everything (owner, 29 Nov 2026).
+ * The first time a group is dated (no ledger lines for it), it takes a real date instead of today:
+ * a register of interests entry its register date (recordLastmod), every other record the date of
+ * the commit the records build was made from, a top-level page its source file's last commit.
+ * A sitemap index entry carries the latest date of its sitemap. The PRONI roots have no date: the
+ * catalogue is a separate database loaded by hand, and nothing here records when.
+ * Record groups are rewritten (and dated) only when the records build is present; without it they
+ * keep their committed files, as above.
  *
  *   node scripts/build/build-sitemap.mjs           write
  *   node scripts/build/build-sitemap.mjs --check   fail if the files on disk are invalid or stale
  *   node scripts/build/build-sitemap.mjs --data-root ../boundaries-website
  *                                            read the Browse indexes from another checkout
+ *   --out-root DIR   read and write site/ and the ledger under DIR (the tests)
+ *   --today YYYY-MM-DD   the day a changed URL is dated (default: today, UTC; the tests)
  */
+import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BROWSE_DIR, localPathForUrl } from '@civgraph/loader/paths.mjs';
+import { BROWSE_DIR, REPO_ROOT, localPathForUrl } from '@civgraph/loader/paths.mjs';
+import { listFingerprint, recordFingerprints } from '@civgraph/loader/record-fingerprints.mjs';
 import { SITE as SITE_CONFIG, recordPaths } from '@civgraph/config/node';
-import { openSqlite } from '@civgraph/storage/node';
+import { openSqlite, openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_ENTITIES } from '@civgraph/api/queries/browse-entities.js';
 import { ENTITY_PAGE_TYPE_IDS, PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
 import { livePages } from '@civgraph/ui/templates/info-pages.js';
+import { dateGroup, formatLedger, isCalendarDay, latestDate, pageFingerprint, parseLedger } from './sitemap-lastmod.mjs';
+
+/** @typedef {import('./sitemap-lastmod.mjs').Fingerprinted} Fingerprinted */
+/** @typedef {import('./sitemap-lastmod.mjs').Ledger} Ledger */
+/** @typedef {import('@civgraph/storage/node').RecordStore} RecordStore */
 
 const SITE = SITE_CONFIG.origin;
 const OUT_DIR = 'sitemaps';
 const INDEX_FILE = 'sitemap.xml';
+const argValue = (/** @type {string} */ flag) => {
+  const i = process.argv.indexOf(flag);
+  return i >= 0 && process.argv[i + 1] ? /** @type {string} */ (process.argv[i + 1]) : null;
+};
+// --out-root: where site/ and the ledger are read and written (the tests); the working directory by default.
+const OUT_ROOT = argValue('--out-root') || '';
 // OUT_DIR and INDEX_FILE are served paths; the files are in site/ (root tidy, 8 Nov 2026).
-const onDisk = (/** @type {string} */ f) => path.join('site', f);
+const onDisk = (/** @type {string} */ f) => path.join(OUT_ROOT, 'site', f);
+/** The <lastmod> ledger: path, fingerprint, date (scripts/build/sitemap-lastmod.mjs). Read by this builder only. */
+export const LEDGER_FILE = 'data/database/sitemap-lastmod.tsv';
+const ledgerOnDisk = () => path.join(OUT_ROOT, LEDGER_FILE);
+const TODAY_ARG = argValue('--today');
+if (TODAY_ARG && !isCalendarDay(TODAY_ARG)) throw new Error(`--today ${TODAY_ARG}: not a YYYY-MM-DD date`);
+const TODAY = TODAY_ARG || new Date().toISOString().slice(0, 10);
 // --data-root reads the Browse indexes from another checkout (a git worktree has none).
 const dataRootIndex = process.argv.indexOf('--data-root');
 const DATA_ROOT = dataRootIndex >= 0 && process.argv[dataRootIndex + 1] ? process.argv[dataRootIndex + 1] : null;
@@ -88,6 +118,36 @@ export const TOP_LEVEL_PAGES = [
   // The information pages the owner has made public (Licence and How to cite since 24 Nov 2026).
   ...livePages().map((p) => p.path),
 ];
+
+/**
+ * The file a top-level page is served from (its content, for its <lastmod>): /x/ is site/x/index.html
+ * and /pages/x is site/pages/x.html; the others are named. Repository-relative.
+ * @param {string} page
+ */
+export function pageSource(page) {
+  /** @type {Record<string, string>} */
+  const named = {
+    '/lawmakers/': 'site/apps/lawmakers/index.html',   // site/_redirects serves /lawmakers/ from it
+    '/proni': 'site/apps/proni-search/index.html',     // the shell functions/_proni-shell.js serves
+    '/qub': 'site/apps/qub-catalogue/index.html',      // the shell packages/api/src/handlers/qub/page.js serves
+  };
+  if (named[page]) return /** @type {string} */ (named[page]);
+  if (page.endsWith('/')) return `site${page}index.html`;
+  return `site${page}.html`;
+}
+
+/**
+ * The date of a git commit, or of the last commit that touched a file (YYYY-MM-DD), or null.
+ * @param {string[]} args  git log arguments
+ */
+function gitDate(args) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', ...args], { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return isCalendarDay(out) ? out : null;
+  } catch {
+    return null;
+  }
+}
 
 // Browse types with a path-style page (the page-types registry, packages/ui/src/page-types.mjs),
 // sorted, and the index each is read from: data/browse/<type>.json.
@@ -124,8 +184,13 @@ export function urlsetXml(/** @type {SitemapEntry[]} */ urls) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
-export function sitemapIndexXml(/** @type {string[]} */ files) {
-  const body = files.map((file) => `  <sitemap><loc>${xmlEscape(`${SITE}/${file}`)}</loc></sitemap>`).join('\n');
+/** A sitemap index: each sitemap, with the latest <lastmod> of its URLs when it has one. */
+export function sitemapIndexXml(/** @type {(string | { file: string, lastmod?: string | null })[]} */ files) {
+  const body = files.map((entry) => {
+    const file = typeof entry === 'string' ? entry : entry.file;
+    const lastmod = typeof entry === 'string' ? null : entry.lastmod;
+    return `  <sitemap><loc>${xmlEscape(`${SITE}/${file}`)}</loc>${lastmod ? `<lastmod>${xmlEscape(lastmod)}</lastmod>` : ''}</sitemap>`;
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</sitemapindex>\n`;
 }
 
@@ -172,12 +237,13 @@ function readBrowseItems(type) {
  * An entity type's slugs from the records build (browse_entities, in its order), or null when the
  * database or its table is absent or holds none of the type: the caller keeps the committed file.
  * @param {string} type
+ * @param {RecordStore | null} [store]  the records build, already open; opened here when absent
  * @returns {Promise<string[] | null>}
  */
-export async function readEntitySlugs(type) {
+export async function readEntitySlugs(type, store = null) {
   const file = recordPaths().RECORDS_DB;
-  if (!existsSync(file)) return null;
-  const db = openSqlite(file, { readOnly: true });
+  if (!store && !existsSync(file)) return null;
+  const db = store || openSqlite(file, { readOnly: true });
   try {
     const total = Number(await db.value(BROWSE_ENTITIES.count, [type])) || 0;
     if (!total) return null;
@@ -186,17 +252,15 @@ export async function readEntitySlugs(type) {
   } catch {
     return null;   // a build from before migration 0008
   } finally {
-    await db.close();
+    if (!store) await db.close();
   }
 }
 
-/** A W3C date (YYYY-MM-DD) that is a real calendar day. */
-const isCalendarDay = (/** @type {unknown} */ v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)
-  && !Number.isNaN(Date.parse(`${v}T00:00:00Z`)) && new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10) === v;
-
 /**
- * The date a record's page content last changed, from the record's own data, or null when the
- * record does not carry one (see the header): a register of interests entry's register date.
+ * The date to give a register of interests entry the first time its group is dated: the register
+ * as published on its date, so that date is when the page's content last changed (owner, 29 Nov
+ * 2026). Null for every other type (an election's, a map's or a source's date is what it is about,
+ * not when its page changed): those take the records build's commit date.
  * @param {string} type
  * @param {BrowseItem & { date?: unknown }} item
  * @returns {string | null}
@@ -239,20 +303,36 @@ function existingFiles(/** @type {string} */ prefix) {
 }
 
 /**
- * {file -> xml} for one group of URLs, or null to keep the committed files: when the
- * group's source is absent, or when it has lost more than a tenth of the committed URLs.
- * The second is a build missing an input, not a tenth of the site deleted; --allow-shrink
- * accepts a real removal.
+ * The sitemap group a ledger path belongs to: pages, browse-<type> or proni. Pure.
+ * @param {string} urlPathValue
  */
+export function groupOfPath(urlPathValue) {
+  if (TOP_LEVEL_PAGES.includes(urlPathValue)) return 'pages';
+  const browse = /^\/browse\/([^/]+)\//.exec(urlPathValue);
+  if (browse) return `browse-${browse[1]}`;
+  return urlPathValue.startsWith('/proni/') ? 'proni' : null;
+}
+
+/** @typedef {{ files: Record<string, string>, lines: Ledger | null, lastmod: string | null }} GroupPlan */
+
 /**
+ * One group's files {file -> xml}, its new ledger lines and its latest date, or null to keep the
+ * committed files: when the group's source is absent, or when it has lost more than a tenth of the
+ * committed URLs. The second is a build missing an input, not a tenth of the site deleted;
+ * --allow-shrink accepts a real removal. URLs with a fingerprint are dated against the ledger.
  * @param {string} prefix
- * @param {SitemapEntry[] | null} urls
+ * @param {(string | Fingerprinted)[] | null} urls
+ * @param {Ledger} ledger
+ * @returns {GroupPlan | null}
  */
-function planGroup(prefix, urls) {
+function planGroup(prefix, urls, ledger) {
   if (!urls) return null;
-  /** @type {Map<string, SitemapEntry>} */
+  /** @type {Map<string, string | Fingerprinted>} */
   const byLoc = new Map();
-  for (const entry of urls) if (!byLoc.has(entryLoc(entry))) byLoc.set(entryLoc(entry), entry);
+  for (const entry of urls) {
+    const loc = typeof entry === 'string' ? entry : entry.loc;
+    if (!byLoc.has(loc)) byLoc.set(loc, entry);
+  }
   const unique = [...byLoc.values()];
   const committed = existingFiles(prefix)
     .reduce((sum, file) => sum + (readFileSync(onDisk(file), 'utf8').match(/<loc>/g) || []).length, 0);
@@ -260,35 +340,90 @@ function planGroup(prefix, urls) {
     console.warn(`sitemap: ${prefix} would drop from ${committed} to ${unique.length} URLs; keeping the committed file (--allow-shrink to accept).`);
     return null;
   }
-  const parts = chunk(unique, MAX_URLS);
+  const fingerprinted = unique.filter((entry) => typeof entry !== 'string');
+  /** @type {SitemapEntry[]} */
+  let entries = unique.map((entry) => (typeof entry === 'string' ? entry : entry.loc));
+  /** @type {Ledger | null} */
+  let lines = null;
+  if (fingerprinted.length) {
+    const result = dateGroup(/** @type {Fingerprinted[]} */ (fingerprinted), ledger, TODAY);
+    const dates = new Map(result.dated.map((d) => [d.loc, d.lastmod]));
+    entries = unique.map((entry) => {
+      const loc = typeof entry === 'string' ? entry : entry.loc;
+      return dates.has(loc) ? { loc, lastmod: dates.get(loc) || null } : loc;
+    });
+    lines = result.lines;
+  }
+  const parts = chunk(entries, MAX_URLS);
   const files = typeFiles(prefix, Math.max(1, parts.length));
-  return Object.fromEntries(files.map((file, i) => [file, urlsetXml(parts[i] || [])]));
+  return {
+    files: Object.fromEntries(files.map((file, i) => [file, urlsetXml(parts[i] || [])])),
+    lines,
+    lastmod: latestDate(entries.map((entry) => (typeof entry === 'string' ? null : entry.lastmod))),
+  };
 }
 
-async function buildPlan() {
+/** By loc, so a type's sitemap lists its URLs in one order whatever the index's. */
+const byLocOrder = (/** @type {{ loc: string }} */ a, /** @type {{ loc: string }} */ b) => (a.loc < b.loc ? -1 : a.loc > b.loc ? 1 : 0);
+
+/**
+ * @param {Ledger} ledger
+ * @returns {Promise<{ prefix: string, plan: GroupPlan | null }[]>}
+ */
+async function buildPlan(ledger) {
   const groups = [];
-  groups.push({ prefix: 'pages', files: planGroup('pages', TOP_LEVEL_PAGES.map((page) => `${SITE}${page}`)) });
-  for (const type of BROWSE_SITEMAP_TYPES) {
-    if (ENTITY_PAGE_TYPE_IDS.includes(type)) {
-      const slugs = await readEntitySlugs(type);
-      const urls = slugs ? [`${SITE}/browse/${type}/`, ...slugs.map((slug) => browseRecordUrl(type, slug)).sort()] : null;
-      groups.push({ prefix: `browse-${type}`, files: planGroup(`browse-${type}`, urls) });
-      continue;
+  groups.push({
+    prefix: 'pages',
+    plan: planGroup('pages', TOP_LEVEL_PAGES.map((page) => {
+      const file = path.join(REPO_ROOT, pageSource(page));
+      return {
+        loc: `${SITE}${page}`,
+        fingerprint: existsSync(file) ? pageFingerprint(readFileSync(file, 'utf8')) : 'absent',
+        firstDate: gitDate(['--', pageSource(page)]),
+      };
+    }), ledger),
+  });
+
+  // The records build: the entity types' slugs and every record's fingerprint. Without it the
+  // record groups keep their committed files (the Pages build, a worktree without a build).
+  const dbFile = recordPaths().RECORDS_DB;
+  const handle = existsSync(dbFile) ? openSqliteHandle(dbFile, { readOnly: true }) : null;
+  const db = handle ? openSqlite(handle) : null;
+  try {
+    // The first date of a record (the first run): the date of the commit the records were built from.
+    const builtFrom = db ? await db.value("SELECT value FROM dataset WHERE key = 'git_commit'").catch(() => null) : null;
+    const recordsDate = builtFrom ? gitDate([String(builtFrom)]) : null;
+    for (const type of BROWSE_SITEMAP_TYPES) {
+      const fingerprint = handle ? recordFingerprints(handle, type) : null;
+      if (ENTITY_PAGE_TYPE_IDS.includes(type)) {
+        const slugs = db ? await readEntitySlugs(type, db) : null;
+        const list = handle ? listFingerprint(handle, type) : null;
+        const urls = slugs && fingerprint && list
+          ? [
+            { loc: `${SITE}/browse/${type}/`, fingerprint: list, firstDate: recordsDate },
+            ...slugs.map((slug) => ({ loc: browseRecordUrl(type, slug), fingerprint: fingerprint(slug), firstDate: recordsDate })).sort(byLocOrder),
+          ]
+          : null;
+        groups.push({ prefix: `browse-${type}`, plan: planGroup(`browse-${type}`, urls, ledger) });
+        continue;
+      }
+      const items = fingerprint ? readBrowseItems(type) : null;
+      const urls = items && fingerprint
+        ? items.map((item) => {
+          const slug = recordSlug(item);
+          return { loc: browseRecordUrl(type, slug), fingerprint: fingerprint(slug), firstDate: recordLastmod(type, item) || recordsDate };
+        }).sort(byLocOrder)
+        : null;
+      groups.push({ prefix: `browse-${type}`, plan: planGroup(`browse-${type}`, urls, ledger) });
     }
-    const items = readBrowseItems(type);
-    const urls = items
-      ? items.map((item) => {
-        const loc = browseRecordUrl(type, recordSlug(item));
-        const lastmod = recordLastmod(type, item);
-        return lastmod ? { loc, lastmod } : loc;
-      }).sort((a, b) => (entryLoc(a) < entryLoc(b) ? -1 : entryLoc(a) > entryLoc(b) ? 1 : 0))
-      : null;
-    groups.push({ prefix: `browse-${type}`, files: planGroup(`browse-${type}`, urls) });
+  } finally {
+    if (db) await db.close();
   }
+  // The PRONI roots: undated (see the header).
   const roots = existsSync(path.join(BROWSE, 'proni-roots.json')) ? readJson(path.join(BROWSE, 'proni-roots.json')).roots : null;
   groups.push({
     prefix: 'proni',
-    files: planGroup('proni', roots ? roots.map((/** @type {{ ref: string }} */ root) => proniRecordUrl(root.ref)).sort() : null),
+    plan: planGroup('proni', roots ? roots.map((/** @type {{ ref: string }} */ root) => proniRecordUrl(root.ref)).sort() : null, ledger),
   });
   return groups;
 }
@@ -313,17 +448,27 @@ function validateUrlset(file, xml) {
   return problems.map((problem) => `${file}: ${problem}`);
 }
 
+/** The <lastmod> dates in a sitemap's XML. */
+const lastmodsOf = (/** @type {string} */ xml) => [...xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]);
+
 async function main() {
-  const groups = await buildPlan();
+  const ledgerText = existsSync(ledgerOnDisk()) ? readFileSync(ledgerOnDisk(), 'utf8') : '';
+  const ledger = parseLedger(ledgerText);
+  const groups = await buildPlan(ledger);
+  /** @type {{ file: string, lastmod: string | null }[]} */
   const listed = [];
   const problems = [];
   let written = 0;
   let kept = 0;
   let urlCount = 0;
+  /** @type {Ledger} the ledger after this build: the kept groups' lines as they were, the rebuilt groups' new */
+  const nextLedger = new Map();
+  const rebuilt = new Set(groups.filter((g) => g.plan).map((g) => g.prefix));
+  for (const [key, line] of ledger) if (!rebuilt.has(groupOfPath(key) || '')) nextLedger.set(key, line);
 
   if (!CHECK) mkdirSync(onDisk(OUT_DIR), { recursive: true });
-  for (const { prefix, files } of groups) {
-    if (!files) {
+  for (const { prefix, plan } of groups) {
+    if (!plan) {
       // Source absent (the Pages build): keep and list what is committed.
       const existing = existingFiles(prefix);
       if (!existing.length) console.warn(`sitemap: no source for ${prefix} and no committed file; left out.`);
@@ -331,15 +476,16 @@ async function main() {
         const xml = readFileSync(onDisk(file), 'utf8');
         problems.push(...validateUrlset(file, xml));
         urlCount += (xml.match(/<loc>/g) || []).length;
-        listed.push(file);
+        listed.push({ file, lastmod: latestDate(lastmodsOf(xml)) });
         kept += 1;
       }
       continue;
     }
-    for (const [file, xml] of Object.entries(files)) {
+    for (const [key, line] of plan.lines || []) nextLedger.set(key, line);
+    for (const [file, xml] of Object.entries(plan.files)) {
       problems.push(...validateUrlset(file, xml));
       urlCount += (xml.match(/<loc>/g) || []).length;
-      listed.push(file);
+      listed.push({ file, lastmod: latestDate(lastmodsOf(xml)) });
       if (CHECK) {
         if (!existsSync(onDisk(file)) || readFileSync(onDisk(file), 'utf8') !== xml) problems.push(`${file}: stale; run node scripts/build/build-sitemap.mjs`);
       } else if (!existsSync(onDisk(file)) || readFileSync(onDisk(file), 'utf8') !== xml) {
@@ -349,13 +495,13 @@ async function main() {
     }
     // A type that shrank from several files to fewer leaves no orphans behind.
     for (const file of existingFiles(prefix)) {
-      if (files[file]) continue;
+      if (plan.files[file]) continue;
       if (CHECK) problems.push(`${file}: no longer produced; run node scripts/build/build-sitemap.mjs`);
-      else unlinkSync(file);
+      else unlinkSync(onDisk(file));
     }
   }
 
-  const indexXml = sitemapIndexXml(listed.sort());
+  const indexXml = sitemapIndexXml(listed.sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0)));
   if (CHECK) {
     if (!existsSync(onDisk(INDEX_FILE)) || readFileSync(onDisk(INDEX_FILE), 'utf8') !== indexXml) problems.push(`${INDEX_FILE}: stale; run node scripts/build/build-sitemap.mjs`);
   } else if (!existsSync(onDisk(INDEX_FILE)) || readFileSync(onDisk(INDEX_FILE), 'utf8') !== indexXml) {
@@ -363,11 +509,21 @@ async function main() {
     written += 1;
   }
 
+  const nextLedgerText = formatLedger(nextLedger);
+  if (CHECK) {
+    if (nextLedgerText !== ledgerText) problems.push(`${LEDGER_FILE}: stale; run node scripts/build/build-sitemap.mjs`);
+  } else if (nextLedgerText !== ledgerText) {
+    mkdirSync(path.dirname(ledgerOnDisk()), { recursive: true });
+    writeFileSync(ledgerOnDisk(), nextLedgerText);
+    written += 1;
+  }
+
   if (problems.length) {
     console.error(`FAIL: sitemap problems:\n  - ${problems.join('\n  - ')}`);
     process.exit(1);
   }
-  console.log(`sitemap: ${listed.length} sitemaps, ${urlCount.toLocaleString('en-GB')} URLs`
+  const dated = [...nextLedger.keys()].length;
+  console.log(`sitemap: ${listed.length} sitemaps, ${urlCount.toLocaleString('en-GB')} URLs, ${dated.toLocaleString('en-GB')} dated`
     + (CHECK ? ' (checked)' : `; ${written} file(s) written, ${kept} kept from the last build`));
 }
 
