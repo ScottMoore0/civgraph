@@ -71,6 +71,8 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  * @property {string} [bornSource]
  * @property {boolean} [bornApprox]  the source gives the birth only roughly: shown "c. 1962"
  * @property {boolean} [diedApprox]
+ * @property {string} [bornApproxTo]  the last year of an approximate span: shown "c. 1970–73"
+ * @property {string} [diedApproxTo]
  * @property {string} [diedSource]
  * @property {string} [gender]  M, F, or a source's own value, only where a source gives it
  * @property {{ label: string, url?: string, licence?: string }[]} [genderCitations]  the sources of the gender
@@ -342,8 +344,8 @@ export function personBody(record, { canonical, links } = {}) {
     title: 'Person',
     media: picture ? portrait(picture) : undefined,
     rows: [
-      { label: 'Born', value: record.born ? circaText(dateText(record.born), record.bornApprox) : '', refs: bornRefs },
-      { label: 'Died', value: record.died ? circaText(dateText(record.died), record.diedApprox) : '', refs: diedRefs },
+      { label: 'Born', value: record.born ? circaText(dateText(record.born), record.bornApprox, record.bornApproxTo) : '', refs: bornRefs },
+      { label: 'Died', value: record.died ? circaText(dateText(record.died), record.diedApprox, record.diedApproxTo) : '', refs: diedRefs },
       { label: 'Gender', value: genderLabel(record.gender), refs: genderRefs },
       { label: 'Occupation', value: join(occupations.map((o) => o.occupation || ''), html`<br>`), refs: occupationRefs },
       { label: 'Parties', value: join(parties.map((p) => html`${p.party} <span class="cg-muted">(${yearSpan(p.from, p.to)})</span>`), html`<br>`) },
@@ -558,7 +560,7 @@ export function personBody(record, { canonical, links } = {}) {
 
   const facts = statements({
     groups: [
-      { property: 'date of birth', id: 'p-born', values: record.born ? [{ value: circaText(dateText(record.born), record.bornApprox), refs: bornRefs }] : [] },
+      { property: 'date of birth', id: 'p-born', values: record.born ? [{ value: circaText(dateText(record.born), record.bornApprox, record.bornApproxTo), refs: bornRefs }] : [] },
       { property: 'date of death', id: 'p-died', values: record.died ? [{ value: dateText(record.died), refs: diedRefs }] : [] },
       {
         property: 'member of political party or label',

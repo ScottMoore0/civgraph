@@ -2824,8 +2824,8 @@ function readerSummaryRows(type, item) {
     return [
       ['Name', item['name'] || item['title']],
       ['Formal name', joinList(item['formalNames']?.map((/** @type {BrowseItem} */ entry) => entry['name']))],
-      ['Born', circaText(formatDate(item['born']), item['bornApprox'])],
-      ['Died', circaText(formatDate(item['died']), item['diedApprox'])],
+      ['Born', circaText(formatDate(item['born']), item['bornApprox'], item['bornApproxTo'])],
+      ['Died', circaText(formatDate(item['died']), item['diedApprox'], item['diedApproxTo'])],
       // A reference work's short phrase (How Ireland Voted 2020), cited in the Occupation table below.
       ['Occupation', joinList(item['occupations']?.map((/** @type {BrowseItem} */ entry) => entry['occupation']))],
       // Only from a source, each cited below the record's tables (scripts/lib/person-gender.mjs).

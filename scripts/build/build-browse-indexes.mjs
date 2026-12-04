@@ -2612,8 +2612,10 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     const source = r.bookGives?.[field]
       ? `${checked.join('; ')} (${book}, gives ${r.bookGives[field]})`
       : [book, ...checked].join('; ');
-    // A date the sources give only roughly (approx: Jackie Cahill's "c. 1962") is shown with "c.".
-    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), approx: Boolean(r.approx?.[field]), source };
+    // A date the sources give only roughly (approx: Jackie Cahill's "c. 1963") is shown with "c.";
+    // an approx that names a year is the last year of a span (Anne Rabbitte's "c. 1970–73").
+    const approxTo = /^\d{4}$/.test(String(r.approx?.[field] ?? '')) ? String(r.approx[field]) : undefined;
+    return { value: r[field], preferred: Boolean(r.preferOver?.[field]), approx: Boolean(r.approx?.[field]), approxTo, source };
   };
   const officialProfiles = (/** @type {Set<string>} */ ids, /** @type {string} */ personId) => {
     const out = [];
@@ -2698,10 +2700,10 @@ function buildPersons(electionDetails, partyRecords, partyNames = {}) {
     else lifeCitationCounts.unreferenced += 1;
     return { [`${field}Source`]: lifeCitationText(citation), [`${field}Citation`]: citation };
   };
-  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, approx?: boolean, source: string } | null} */ reference, /** @type {string} */ field) => {
+  const lifeDate = (/** @type {unknown[]} */ hop, /** @type {{ life: Record<string, string> | null, qid?: string | null }} */ official, /** @type {{ value: unknown, preferred: boolean, approx?: boolean, approxTo?: string | undefined, source: string } | null} */ reference, /** @type {string} */ field) => {
     if (hop.length) return {};
     const wikidata = official.life?.[field];
-    if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.approx ? { [`${field}Approx`]: true } : {}) };
+    if (reference && (reference.preferred || !wikidata)) return { [field]: reference.value, [`${field}Source`]: reference.source, ...(reference.approx ? { [`${field}Approx`]: true } : {}), ...(reference.approxTo ? { [`${field}ApproxTo`]: reference.approxTo } : {}) };
     // wikidata was read from official.life; a date given there with its own source keeps it.
     if (!wikidata) return {};
     const own = /** @type {Record<string, string>} */ (official.life)[`${field}Source`];
