@@ -10,7 +10,7 @@ what it offers in its `exports`. The repository root stays the one deployable si
 | `@civgraph/storage` | the RecordStore interface (`store.js`), the D1 adapter (`d1.js`; `.` is the runtime entry) and the node:sqlite adapter (`sqlite.mjs`, entry `@civgraph/storage/node`), and its Python twin `sqlite.py`, through which the Python pipeline scripts open SQLite (loaded by path; check:boundaries' `engines.python`) | `functions/_lib/storage/store.js`, `functions/_lib/storage/d1.js`, `scripts/lib/storage/sqlite.mjs` (removed) |
 | `@civgraph/core` | pure domain code with no I/O (`src/`: date-format, election-domain, election-view-model, party-names, html escaping, format, election-slug-aliases, layer-index: the layer file and API URLs, PKG-8) | `src/date-format.mjs`, `src/election-domain.mjs`, `src/election-view-model.mjs`, `src/party-names.mjs`, `functions/_lib/layer-index.js`, `functions/_lib/html.js`, `functions/_lib/format.js`, `functions/_lib/election-slug-aliases.js` (removed) |
 | `@civgraph/config` | the configuration: the runtime half (`src/config.js`, entry `@civgraph/config`: site, API, bindings, runtime variables, cache), read by the Functions and the browser bundles, and the node half (`src/node.mjs`, entry `@civgraph/config/node`: REPO_ROOT, repository paths, build variables, loadConfig) | `functions/_lib/config.js`, `scripts/lib/config.mjs` (removed; `node packages/config/src/node.mjs` prints the config) |
-| `@civgraph/schema` | the records schema: the D1 migrations (`migrations/*.sql`, `wrangler.toml` `migrations_dir`) and the table list (`src/schema.mjs`, entry `@civgraph/schema`) | `scripts/records/schema.mjs` (removed); `migrations/` keeps a pointer README |
+| `@civgraph/schema` | the records schema: the D1 migrations (`migrations/*.sql`, `wrangler.toml` `migrations_dir`) and the table list (`src/schema.mjs`, entry `@civgraph/schema`) | `scripts/records/schema.mjs` and the top-level `migrations/` (both removed) |
 | `@civgraph/loader` | the records loader (`src/`: ingest-*, build-records-db, delta, deploy, verify, parity crawl, local-api, paths); `npm run records:*` call it there. `scripts/records/paths.py` and `proni/*.py` stay in scripts/ (Python, not part of the package) | every `scripts/records/*.mjs` that moved (removed; `parity-crawl.mjs` and `provenance-parity.mjs` there are scripts of their own, not re-exports) |
 | `@civgraph/api` | the handlers of `/_api` (`src/handlers/`, the same tree as `functions/_api/`, helpers included), `/api/v1` (`src/v1/`: route, delegate, ROUTES, OpenAPI, contracts), the dataset state and response helpers (`src/respond.js`, `src/dataset-state.js`, `src/contribution-status.js`) and the named queries (`src/queries/`, ST-6). Each route file under `functions/` is a one-line named re-export of its handlers (`export { onRequestGet } from ...`: Pages finds routes by named exports, so not `export *`) | `functions/_lib/{api/*,respond,dataset-state,contribution-status}.js`, `functions/_lib/queries/*.js` (removed). The one-line files under `functions/_api/**` and `functions/api/[[path]].js` stay: they are the Pages route entry points, not old-path re-exports |
 | `@civgraph/intake` | the intake framework (`src/`: batch, plan, stage, review, commands, statuses, item-status, the plugin API `plugins.mjs` and `plugin-cli.mjs`, the frozen clock); `scripts/intake/intake.mjs` stays the CLI and `scripts/intake/batch.schema.json` stays put (the statuses registry cites it) | every `scripts/intake/lib/*.mjs` and `lib/frozen-clock/clock.mjs` (removed) |
@@ -79,13 +79,22 @@ builds only what changed since the last run. Nothing else is emitted.
   `src/views/`, which ui draws with; the rest) and ui (`tsconfig.project.base.json`, the two
   modules the api imports, `src/page-types.mjs` and `src/templates/proni/record-view.js`; the
   rest, which imports the api).
+- **Node twins.** Two projects check files another project owns a second time, as Node runs them
+  (nodenext resolution, the Node types, no DOM): `packages/core/tsconfig.project.node.json` (core's
+  `.mjs` modules and the `format.js` and `html.js` they import) and
+  `packages/registries/tsconfig.project.browser-node.json` (the generated browser slices). They took over
+  `config/tsconfig.shared.json` (`check:types:shared`, retired 4 Dec 2026, refactor R3) with its flags;
+  the shared-types unit test holds every file it named there.
 - **A new file** in a package joins its project (most includes are globs) and must check clean.
   `tests/unit/packages-typecheck.test.mjs` holds the projects: every package script file is in
-  exactly one project (the LEFT list of files not yet clean has been empty since 20 Nov 2026,
+  exactly one project, the twins apart (the LEFT list of files not yet clean has been empty since 20 Nov 2026,
   stream w20-refactor, and only shrinks), the flags and include lists only grow, and no file
   silences the checker.
-- The older checks (`check:types:shared`, `:functions`, `:records`, `:intake`, `:ui`,
-  `:pipeline`) still run, over the files outside `packages/` as well.
+- The older checks (`check:types:functions`, `:records`, `:intake`, `:ui`, `:pipeline`) still run,
+  over the files outside `packages/` as well. Retired by refactor R3 (4 Dec 2026), each with a test
+  holding its files and flags where they are now checked: `check:types:shared` (the Node twins),
+  `check:types:functions-strict` (`functions/tsconfig.check.json` has its flags) and
+  `config/tsconfig.ui-strict.json` (the same files and options as `config/tsconfig.ui.json`).
 
 ## Served package modules (`/pkg/`)
 

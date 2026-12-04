@@ -11,7 +11,7 @@ const read = (/** @type {string} */ rel) => readFileSync(rel, 'utf8');
 
 test('the search surface lists the apps\' files, and each exists', () => {
   const files = SURFACES.search || [];
-  for (const f of ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/app.js', 'site/apps/proni-search/index.html', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/index.html', 'functions/_proni-shell.js', 'packages/api/src/handlers/qub/page.js']) {
+  for (const f of ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/app.js', 'site/apps/proni-search/index.html', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/index.html', 'packages/api/src/handlers/proni/shell.js', 'packages/api/src/handlers/qub/page.js']) {
     assert.ok(files.includes(f), f);
   }
   for (const f of files) assert.ok(existsSync(f), f);

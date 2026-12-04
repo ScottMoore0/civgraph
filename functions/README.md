@@ -3,12 +3,15 @@
 > **Status: current — this is the site's entire server side.**
 
 File-based routing: the path under `functions/` is the URL. `_api/persons/index.js`
-serves `/_api/persons`. Files prefixed `_` are shared modules, not routes.
-Since PKG-8 (8 Nov 2026) every route file under `_api/` and `api/` is a one-line re-export of
-its handler in `packages/api/src/handlers/` (the same tree) or `packages/api/src/v1/`; edit the
-handler there. No `_` helpers are left under `_api/` or `api/`. At the top, `_middleware.js` is the
-Pages middleware entry (a one-line re-export too); `_browse-page.js` and `_proni-shell.js` are shared
-modules that still hold their own code, as do the `data/`, `render/` and `analysis/` routes and `404.js`.
+serves `/_api/persons`. Files prefixed `_` are not routes (`_middleware.js` is the Pages middleware
+entry; `_lib/runtime.d.mts` holds the runtime types).
+Every file here is a route entry and nothing else (PKG-8, 8 Nov 2026; finished by refactor R2, 4 Dec 2026):
+it re-exports its handler from `packages/api` (`src/handlers/`, the same tree for `_api/`; `src/v1/`
+for `api/`; `src/pages/` for the record pages), or binds an imported handler (or
+`browsePageHandler('<type>')`) to `onRequestGet`. A route that answers only some paths under its
+prefix declares them in a literal `ROUTE_PATTERNS`, which `scripts/check/rules/routes-manifest.mjs`
+reads. Edit the handler in the package; `tests/unit/functions-routes.test.mjs` holds every file here
+to this shape.
 
 ## The API
 
@@ -21,10 +24,10 @@ modules that still hold their own code, as do the `data/`, `render/` and `analys
 | `_api/contributions/` | KV `CIVGRAPH_CONTRIBUTION_QUEUE` | Map submissions. |
 | `data/browse/[[path]].js` | D1 `civgraph-records` | The Browse files browse.js still reads (index, persons, sources, register-interests and their shards, parties, offices, maps, features, elections.json, details), each rebuilt in its shape from the records tables; older layouts answer 301 (map-features/ to data.civgraph.net). Every other path answers 410 Gone since 8 Nov 2026 (owner ended the 90-day window early). |
 | `data/graph/[[path]].js` | R2 | The old graph file URLs answer 410 Gone since 8 Nov 2026, except the bulk dumps (statement-shards/, exports/): the R2 copy while it is there, then 301 to https://data.civgraph.net/downloads/. |
-| `browse/<type>/[[path]].js` | D1 `civgraph-records`, R2 | Path-style Browse record pages (`/browse/persons/<slug>`): the Browse shell with the record's title, description and canonical link, for search engines. Shared code in `_browse-page.js`; listed in `sitemap.xml`. |
+| `browse/<type>/[[path]].js` | D1 `civgraph-records`, R2 | Path-style Browse record pages (`/browse/persons/<slug>`): the Browse shell with the record's title, description and canonical link, for search engines. Shared code in `packages/api/src/pages/browse-page.js`; listed in `sitemap.xml`. |
 | `id/[[path]].js` | D1 `civgraph-records` | The graph's linked-data identifiers, `https://civgraph.net/id/<kind>:<slug>` (the JSON-LD export's `cg:` prefix): a 303 See Other to the record's page, or to Browse's entity page for an entity with none; a retired id to the entity it became; 404 for an id the graph does not hold. Handler in `packages/api/src/pages/id.js`. |
-| `404.js` | static `404.html` | Serves `/404` with a 404 status rather than 200. |
-| `_middleware.js` | none | Adds the site's security headers (HSTS, `X-Frame-Options`, the CSP, `Referrer-Policy`, `Permissions-Policy`, `nosniff`) to every Function's answer that lacks them: `site/_headers` reaches static files only. Handler in `packages/api/src/security-headers.js`. |
+| `404.js` | static `404.html` | Serves `/404` with a 404 status rather than 200 (`packages/api/src/handlers/not-found.js`). |
+| `_middleware.js` | none | Adds the site's security headers (HSTS, `X-Frame-Options`, the CSP, `Referrer-Policy`, `Permissions-Policy`, `nosniff`) to every Function's answer that lacks them: `site/_headers` reaches static files only; then a per-client rate limit on the paths that do backend work per request. Chain in `packages/api/src/middleware.js` (`security-headers.js`, `rate-limit.js`). |
 
 ## The versioned API: `/api/v1/*`
 

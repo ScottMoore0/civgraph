@@ -1,5 +1,5 @@
 /**
- * A person's election results page, /browse/persons/<slug>/results (functions/_browse-page.js,
+ * A person's election results page, /browse/persons/<slug>/results (packages/api/src/pages/browse-page.js,
  * packages/api/src/pages/person.js loadPersonResults, packages/ui/src/templates/records/person-results.js):
  * every candidacy, 50 a page, with the stage, the party and name as printed, server-rendered.
  *
@@ -12,7 +12,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { browsePageHandler } from '../../functions/_browse-page.js';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mjs';
 import { toD1 } from '@civgraph/storage/store.js';

@@ -599,7 +599,7 @@ function main() {
   writeElectionContestShards(parentElections, electionResultEntries);
   writeDetailFiles('parties', Object.values(partyDetails));
   // A folded label's old address: its detail file now holds its party, so the path-style page
-  // (functions/_browse-page.js) redirects /browse/parties/<old> to the party's own address.
+  // (packages/api/src/pages/browse-page.js) redirects /browse/parties/<old> to the party's own address.
   for (const party of Object.values(partyDetails)) {
     for (const oldSlug of party.previousSlugs || []) {
       writeJson(path.join('details', 'parties', `${oldSlug}.json`), { schemaVersion: 1, generatedAt: GENERATED_AT, item: compactObject(party) });

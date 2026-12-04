@@ -22,7 +22,7 @@ import { publisherBody } from '@civgraph/ui/templates/records/publisher.js';
 import { placeBody } from '@civgraph/ui/templates/records/place.js';
 import { mapBody } from '@civgraph/ui/templates/records/map.js';
 import { officeBody } from '@civgraph/ui/templates/records/office.js';
-import { BROWSE_PAGE_TYPES } from '../../functions/_browse-page.js';
+import { BROWSE_PAGE_TYPES } from '@civgraph/api/pages/browse-page.js';
 import { BROWSE_SITEMAP_TYPES } from '../../scripts/build/build-sitemap.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');

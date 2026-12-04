@@ -62,9 +62,9 @@ test('export formats: each writer writes the files it lists, and skips a source 
 });
 
 test('export formats: the legacy graph redirects point at files the registry writes', () => {
-  const fn = readFileSync(path.join(ROOT, 'functions/data/graph/[[path]].js'), 'utf8');
+  const fn = readFileSync(path.join(ROOT, 'packages/api/src/handlers/data-graph.js'), 'utf8');
   const match = fn.match(/const DOWNLOAD_FILES = new Set\(\[([^\]]*)\]\)/);
-  assert.ok(match, 'functions/data/graph/[[path]].js DOWNLOAD_FILES');
+  assert.ok(match, 'packages/api/src/handlers/data-graph.js DOWNLOAD_FILES');
   const names = [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   const files = downloadFileNames('any');
   for (const name of names) assert.ok(files.includes(`${name}.gz`), `${name}.gz is a download`);

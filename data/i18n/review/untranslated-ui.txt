@@ -57,7 +57,7 @@ part	app	packages/map/src/views/election-renderer.mjs	{x} result {x} not styled 
 interface	app	packages/map/src/app/timeline/since.mjs	{x}, no boundary changes.
 part	browse	site/browse/browse.js	{x}: {x}, in the Civgraph semantic graph.
 part	app	packages/map/app/election-manager.js	{x}{x} constituencies in this election could not be matched to a boundary
-code	chrome,search	packages/ui/src/templates/shell.js,functions/_proni-shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	@civgraph/config
+code	chrome,search	packages/ui/src/templates/shell.js,packages/api/src/handlers/proni/shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	@civgraph/config
 part	pages	site/assets/pages/js/07-fallback-stats.js	0 people
 code	browse	site/browse/browse.js	0) ? renderPartyBarChart(series, colour,
 prose	pages	site/pages/about.html	58 organisations
@@ -105,7 +105,7 @@ code	app	packages/map/src/election/transport.mjs	bundle fetch returned {x}
 code	app	packages/map/src/ui-controller.js	button, input, select, textarea, a, label, .active-layer-item__opacity-panel, .active-layer-item__feature-list
 part	app	packages/map/app/election-manager.js	by council
 code	app	packages/map/src/app/performance.js	Cache entries
-code	search	functions/_proni-shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	Cache-Control
+code	search	packages/api/src/handlers/proni/shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	Cache-Control
 prose	pages	site/pages/census-explorer.html	can be read on this page from Civgraph's copy.
 code	app	packages/map/app/election-manager.js	Candidate_Id
 code	app	packages/map/src/election/results-model.mjs	Candidate_Name

@@ -1,6 +1,6 @@
 /**
  * The server-rendered record pages (packages/ui/src/templates/records/, step F3a) and the flag
- * that keeps them off the live routes (functions/_browse-page.js).
+ * that keeps them off the live routes (packages/api/src/pages/browse-page.js).
  *
  * D1 is node:sqlite with the browse_* columns the page reads, so the page's SQL really runs.
  * String snapshots of each template live in record-pages.test.mjs.snapshot; after an
@@ -13,7 +13,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { browsePageHandler, resolveElectionSlugAlias } from '../../functions/_browse-page.js';
+import { browsePageHandler, resolveElectionSlugAlias } from '@civgraph/api/pages/browse-page.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { candidacyLinks, personBody } from '@civgraph/ui/templates/records/person.js';
 import { registerInterestBody } from '@civgraph/ui/templates/records/register-interest.js';

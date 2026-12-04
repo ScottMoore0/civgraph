@@ -5,10 +5,10 @@
  *
  *   - the static pages, read from site/ as they are deployed;
  *   - page() in packages/ui/src/templates/shell.js (the server-rendered record pages);
- *   - the PRONI record pages (functions/_proni-shell.js) over an in-memory catalogue;
+ *   - the PRONI record pages (packages/api/src/handlers/proni/shell.js) over an in-memory catalogue;
  *   - the share image itself: 1200x630, as the tags declare.
  *
- * The Browse record pages (functions/_browse-page.js) are held to the same set in
+ * The Browse record pages (packages/api/src/pages/browse-page.js) are held to the same set in
  * tests/functions/browse-pages.test.mjs, over the records schema.
  */
 import { test } from 'node:test';
@@ -20,7 +20,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ELECTIONS_SHARE_IMAGE, readShareTags, SHARE_IMAGE, shareTagList, withShareTags } from '@civgraph/ui/templates/share.js';
 import { page } from '@civgraph/ui/templates/shell.js';
-import { proniRecordHead, proniRefFromPath, serveShell } from '../../functions/_proni-shell.js';
+import { proniRecordHead, proniRefFromPath, serveShell } from '@civgraph/api/handlers/proni/shell.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (rel) => readFileSync(path.join(ROOT, rel), 'utf8');

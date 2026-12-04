@@ -124,7 +124,7 @@ test('the i18n code is type-checked under strict', () => {
   const pipeline = readJson('config/tsconfig.pipeline.json');
   assert.ok(pipeline.include.includes('../scripts/i18n/**/*.mjs'));
   assert.ok(!(pipeline.exclude || []).some((/** @type {string} */ p) => p.includes('scripts/i18n')), 'no scripts/i18n file is excluded');
-  for (const config of ['config/tsconfig.ui.json', 'config/tsconfig.ui-strict.json']) {
+  for (const config of ['config/tsconfig.ui.json']) {
     assert.ok(readJson(config).include.includes('../site/assets/i18n/i18n.js'), config);
   }
 });

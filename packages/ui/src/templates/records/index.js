@@ -11,7 +11,7 @@
  * otherwise:
  *
  *   CIVGRAPH_SSR_RECORDS = "none"
- *       the Browse app shell with the record's head (functions/_browse-page.js), rendered in the
+ *       the Browse app shell with the record's head (packages/api/src/pages/browse-page.js), rendered in the
  *       browser, as before phase 2 (a list such as "persons,sources" keeps only those on the server).
  *   CIVGRAPH_SSR_PREVIEW = "1"
  *       additionally honour ?ssr=1 on a type that is off, as a noindex, uncached preview.

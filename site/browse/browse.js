@@ -1868,7 +1868,7 @@ function setHero(config, item) {
 
 // THE DOCUMENT HEAD FOLLOWS THE VIEW. Every Browse, Records and Catalogue view used to be
 // titled "Browse - Civgraph" with the same description, so a bookmark, a tab and a search
-// result could not tell Gerry Adams from the 2024 election. functions/_browse-page.js
+// result could not tell Gerry Adams from the 2024 election. packages/api/src/pages/browse-page.js
 // writes the same title, description and canonical into the HTML of the path-style URLs.
 const SITE_ORIGIN = SITE.origin;
 // The shell's own head, restored on the landing view. A path-style page arrives with the

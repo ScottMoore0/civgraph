@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Offline tests for the path-style Browse pages (functions/_browse-page.js), the /404
+ * Offline tests for the path-style Browse pages (packages/api/src/pages/browse-page.js), the /404
  * status (functions/404.js) and the sitemap writer's helpers (scripts/build/build-sitemap.mjs).
  *
  * D1, R2 and the static-asset binding are stubbed: the D1 stub answers the handful of
@@ -19,7 +19,7 @@ import {
   lookupBrowseRecord,
   pageTitle,
   renderBrowseShell,
-} from '../../functions/_browse-page.js';
+} from '@civgraph/api/pages/browse-page.js';
 import { onRequestGet as notFoundPage } from '../../functions/404.js';
 import { readShareTags, SHARE_IMAGE } from '@civgraph/ui/templates/share.js';
 import { BROWSE_SITEMAP_TYPES, proniRecordUrl, recordLastmod, sitemapIndexXml, urlsetXml } from '../../scripts/build/build-sitemap.mjs';

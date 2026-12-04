@@ -15,7 +15,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { browsePageHandler, resolveElectionSlugAlias } from '../../functions/_browse-page.js';
+import { browsePageHandler, resolveElectionSlugAlias } from '@civgraph/api/pages/browse-page.js';
 import { ELECTION_SLUG_ALIASES, ELECTION_SOURCE_PREFIX, RETIRED_CONTEST_SLUGS, resolveElectionSourceSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { slugify } from '@civgraph/core/format.js';
 import { canonicalElectionTitle } from '../../scripts/lib/election-names.mjs';

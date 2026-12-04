@@ -9,7 +9,7 @@
  * moves on to is the static asset layer, which on this project has an SPA-shaped
  * fallback. That is the failure this codebase has already been bitten by twice:
  * a missing thing answered with index.html at HTTP 200, which every status-code
- * check reads as healthy (see the comment in functions/data/graph/[[path]].js).
+ * check reads as healthy (see the comment in ./data-graph.js).
  *
  * Exporting an explicit `onRequest` keeps the route owning every method, so a
  * wrong verb gets a truthful 405 with an Allow header instead of a page.

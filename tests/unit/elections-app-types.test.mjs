@@ -1,6 +1,6 @@
 /**
  * The Elections app's types (11 Nov 2026 arch audit P0/P5): it checks under full `strict`
- * (config/tsconfig.ui-strict.json), its API answer types are generated from the v1 contracts,
+ * (config/tsconfig.ui.json, strict since 12 Nov 2026; tsconfig.ui-strict.json until 4 Dec 2026), its API answer types are generated from the v1 contracts,
  * not written by hand, and it has no explicit `any` (the last, the handles of DuckDB-WASM in
  * lib/duck.js and MapLibre GL in lib/maplibre.js, were typed on 12 Nov 2026, stream rf8-types).
  *
@@ -31,9 +31,11 @@ function scripts(dir, out = []) {
 }
 
 test('every app script checks under strict', () => {
-  const strict = JSON.parse(readFileSync(path.join(ROOT, 'config/tsconfig.ui-strict.json'), 'utf8')).include.map((p) => p.replace(/^\.\.\//, ''));
+  const ui = JSON.parse(readFileSync(path.join(ROOT, 'config/tsconfig.ui.json'), 'utf8'));
+  assert.equal(ui.compilerOptions.strict, true, 'tsconfig.ui.json turned strict off');
+  const strict = ui.include.map((p) => p.replace(/^\.\.\//, ''));
   const covered = (rel) => strict.some((p) => new RegExp(`^${p.replace(/[.]/g, '\\.').replace(/\*/g, '[^/]*')}$`).test(rel));
-  for (const rel of scripts(APP)) assert.ok(covered(rel), `${rel} is not in tsconfig.ui-strict.json`);
+  for (const rel of scripts(APP)) assert.ok(covered(rel), `${rel} is not in tsconfig.ui.json`);
 });
 
 test('explicit any only falls', () => {
