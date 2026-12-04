@@ -7,7 +7,7 @@
  * no person page exists for it.
  *
  * Each id had a published page, so each keeps its addresses: the Browse page Function
- * (functions/_browse-page.js) answers /browse/persons/<any of them> with a 301 to the list's
+ * (packages/api/src/pages/browse-page.js) answers /browse/persons/<any of them> with a 301 to the list's
  * party page, or, for a list with no party page (an independent's), to the Forum election. The
  * published-address ledgers accept a retired id or key as answered (scripts/lib/
  * person-address-ledger.mjs, graph-id-ledger.mjs, whose graph alias is the Forum election). A
