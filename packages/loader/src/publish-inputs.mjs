@@ -69,7 +69,7 @@ export const CODE_ONLY = Object.freeze([
 
 /** The folders the build can read: an untracked file elsewhere is 'outside'. */
 export const RECORD_ROOTS = Object.freeze([
-  'data/', 'render/metadata/', 'packages/', 'scripts/', 'src/', 'boundary-gazette/', 'migrations/',
+  'data/', 'render/metadata/', 'packages/', 'scripts/', 'src/', 'boundary-gazette/',
   'site/agent/', 'site/assets/thumbnails/', 'site/apps/elections/',
 ]);
 

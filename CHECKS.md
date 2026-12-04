@@ -272,7 +272,7 @@ Retired on 7 November 2026 (checks and CI):
 - **`check:elections-schema`, `build:elections-schema` and their script,
   validate-elections-schema.mjs (deleted).** They compared a gitignored schema dump with the
   live `civgraph-elections`, which no longer serves the site. The records schema is
-  `migrations/`, and `verify:records` compares it with D1.
+  `packages/schema/migrations/`, and `verify:records` compares it with D1.
 - **The browser specs elections-api-fallback.spec.js and elections-api-parity.spec.js
   (deleted).** The client has no static fallback any more (`app/src/election-manager.js`
   `loadBundle`), and both "paths" are now D1, so there is nothing left to compare.
