@@ -30,5 +30,12 @@ export default {
   "shortLabel": "Irish local",
   "shelf": "irish-local",
   "searchTerms": "Irish local council county council city council local elections"
+ },
+ "irish-house-of-commons": {
+  "name": "Irish House of Commons",
+  "jurisdiction": "island",
+  "typeLabel": "Irish Commons",
+  "shortLabel": "Irish Commons",
+  "searchTerms": "Irish House of Commons Parliament of Ireland eighteenth century poll before the Union 1801 College Green"
  }
 };

@@ -46,6 +46,7 @@ const KIND_LABELS = {
   'party-vice-president': 'Party vice-president', 'party-chair': 'Party chair', 'party-vice-chair': 'Party vice-chair',
   'party-general-secretary': 'Party general secretary', 'party-chief-whip': 'Party chief whip', 'party-secretary': 'Party secretary',
   'party-group-leader': 'Leader of a party group', 'nominated-member': 'Nominated member',
+  member: 'Member', 'chief-secretary': 'Chief secretary',
 };
 /** @type {Record<string, string>} */
 const JURISDICTIONS = { 'northern-ireland': 'Northern Ireland', ireland: 'Ireland', 'united-kingdom': 'United Kingdom', europe: 'Europe' };

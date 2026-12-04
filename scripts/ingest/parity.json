@@ -24,6 +24,7 @@
     "datagovie/catalogue-records": { "proved": "odni-harvest, from the data.gov.ie catalogue harvest of 13 Nov 2026 (harvest-datagovie-catalogue.mjs, 23 package_search GETs, 22,963 datasets; kept outside the repository); 1 file identical (341 records)" },
     "dobih/assets": { "proved": "rf-ingest (79 files)" },
     "facts/elliott-flackes": { "proved": "rf9-ingest, from a copy of the extraction (elliott-flackes-1999/extract-full/facts.jsonl, E:); 13 files identical" },
+    "facts/irish-parliament": { "proved": "w38-irish-parliament, from the staged extraction (core-pdfs-catalogue stage3-irish-parliament facts.csv, outside the repository), the History of Parliament archive and the records build of 1 Dec 2026: a second run wrote 8 files identical" },
     "gazette-spn/extract-elections": { "proved": "rf9-ingest, from a copy of the Gazette database and extracted/ (E:), --out redirected into the worktree; 3 files identical (the summary once its generated stamp is ignored)" },
     "gazette-spn/extract-boundaries": { "proved": "rf9-ingest, from a copy of the Gazette database and extracted/, --out redirected into the worktree; 2 files identical" },
     "gazette-spn/extract-polling": { "proved": "rf9-ingest, from a copy of the Gazette database and extracted/, --out redirected into the worktree; 3 files identical" },
