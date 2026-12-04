@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-11-29",
+  "asOf": "2026-12-03",
   "about": "Standing licences by provider (owner decision D1, 29 Nov 2026). The licence a provider publishes its open data under, applied at build time to a map in data/database/maps.json that records no licence of its own (scripts/lib/provider-licences.mjs). A map's own licence always wins; a map that is a derived edition (cloneOf) takes its source map's licence; a map whose providers' licences differ is under each of them, part by part, and a source its credits name keeps its own licence, which must fit the map's (owner, 29 Nov 2026); a map with a provider not listed here, or whose sources' licences do not fit, gets none and is listed for the owner. A `sourceHosts` value with a path applies only to links under that path. `sourceHosts`: the entry applies only when the map's references or downloads link to one of these hosts (or a subdomain), because the licence covers what the body publishes as open data there, not everything it makes. Each public body's licence was checked against its own published licence statement, cited in `citations`; Browse map pages, the catalogue and the Licence page read this file.",
   "providers": [
     {
@@ -83,12 +83,12 @@
     {
       "id": "paddy-matthews",
       "names": ["Paddy Matthews"],
-      "licence": "CC BY 4.0",
-      "appliesTo": "Maps drawn by Paddy Matthews",
+      "licence": "CC BY-SA 4.0",
+      "appliesTo": "Maps drawn by Paddy Matthews (the maps drawn with Phelim Birch keep their own licence)",
       "citations": [
-        { "label": "The owner's statement of the licence, 29 November 2026 (decision D1)" }
+        { "label": "The owner's statement of the licence, 3 December 2026" }
       ],
-      "checked": "2026-11-29"
+      "checked": "2026-12-03"
     },
     {
       "id": "scott-moore",
@@ -96,9 +96,9 @@
       "licence": "CC BY-SA 4.0",
       "appliesTo": "Maps made by Scott Moore",
       "citations": [
-        { "label": "The owner's statement of the licence, 29 November 2026 (decision D1)" }
+        { "label": "The owner's statement of the licence, 29 November 2026 (decision D1), confirmed 3 December 2026" }
       ],
-      "checked": "2026-11-29"
+      "checked": "2026-12-03"
     },
     {
       "id": "cso",

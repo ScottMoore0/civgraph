@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-03",
+  "about": "The Browse map pages (data/database/maps.json, not hidden) that show no licence of their own: no licence recorded, none from the map they were made from, and no standing licence (data/database/provider-licences.json) that applies. Each waits for the owner (launch-readiness audit finding 2, decision D1). tests/unit/map-licence-pending.test.mjs holds this list to the catalogue: a map that gains a licence must leave it, and no map may join it, so the count only goes down. reason: held (licence left blank on purpose, see the map's licenceReview), not-in-table (a provider has no standing licence), not-from-portal (the map does not link to the open data its provider's licence covers), no-provider (no provider credited), mixed (licences that do not fit together).",
+  "maps": [
+    {
+      "id": "administrative-counties-1901",
+      "credit": [],
+      "reason": "no-provider"
+    },
+    {
+      "id": "dail-1923",
+      "credit": [],
+      "reason": "no-provider"
+    },
+    {
+      "id": "dail-1935",
+      "credit": [],
+      "reason": "no-provider"
+    },
+    {
+      "id": "roi-lea-1998",
+      "credit": [],
+      "reason": "no-provider"
+    },
+    {
+      "id": "copernicus-dem-30m-ireland",
+      "credit": ["Copernicus", "ESA", "Scott Moore"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "dail-2009",
+      "credit": ["CSO"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "eds-2006",
+      "credit": ["CSO"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "local-authorities-2008",
+      "credit": ["CSO"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "river-basins",
+      "credit": ["DAERA"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "nra",
+      "credit": ["Department for Communities"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "eoni-polling-stations",
+      "credit": ["Electoral Office for Northern Ireland", "Land & Property Services"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "gsi-groundwater-flooding-low",
+      "credit": ["Geological Survey Ireland"],
+      "reason": "held"
+    },
+    {
+      "id": "gsi-groundwater-flooding-medium",
+      "credit": ["Geological Survey Ireland"],
+      "reason": "held"
+    },
+    {
+      "id": "ni-250k-geology",
+      "credit": ["GSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "ni-land-classification",
+      "credit": ["GSNI", "DAERA"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "britain-ireland-seas",
+      "credit": ["IHO", "Scott Moore"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "stormont-1969",
+      "credit": ["Interim Boundary Commission for Northern Ireland", "Paddy Matthews", "Tailte Éireann", "OSNI"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "lgd-2022-final-recommendations",
+      "credit": ["Local Government Boundary Commission for Northern Ireland", "Land & Property Services"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "wards-2022-final-recommendations",
+      "credit": ["Local Government Boundary Commission for Northern Ireland", "Land & Property Services"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "niah-buildings",
+      "credit": ["National Inventory of Architectural Heritage (NIAH)"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "npws-designated-areas",
+      "credit": ["National Parks & Wildlife Service (NPWS)"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "west-fermanagh-scarplands-sac-habitat",
+      "credit": ["NIEA"],
+      "reason": "held"
+    },
+    {
+      "id": "census-grid-2021",
+      "credit": ["NISRA"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "settlements-2005",
+      "credit": ["NISRA"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "ttwa-2007",
+      "credit": ["NISRA"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "peacelines",
+      "credit": ["Northern Ireland Office"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "opw-coastal-flood-extents-2021-current",
+      "credit": ["Office of Public Works"],
+      "reason": "held"
+    },
+    {
+      "id": "opw-nifm-river-flood-extents-current",
+      "credit": ["Office of Public Works"],
+      "reason": "held"
+    },
+    {
+      "id": "baronies-all-ireland",
+      "credit": ["OSM", "OSNI", "Tailte Éireann"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "border-poll-1973",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "common-market-1975",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "constitutional-convention-1975",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "elb-1984",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "elb-1993",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "forum-1995",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "hsct-2007",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "ni-1921",
+      "credit": ["OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "av-referendum-2011",
+      "credit": ["OSNI", "Electoral Commission"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "counties-county-boroughs-1915",
+      "credit": ["OSNI", "Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "east-west-bann",
+      "credit": ["OSNI", "Scott Moore"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "highlands-above-199m",
+      "credit": ["OSNI", "Scott Moore"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "west-bann-sperrins",
+      "credit": ["OSNI", "Scott Moore"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "counties-ireland",
+      "credit": ["OSNI", "Tailte Éireann"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "ireland-island",
+      "credit": ["OSNI", "Tailte Éireann"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "stormont-1929",
+      "credit": ["Paddy Matthews", "Tailte Éireann", "OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "assembly-areas-1970",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "assembly-areas-1982",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "assembly-areas-1995",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "belfast-agreement-1998",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1884",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1885-26-counties",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1885-ireland",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1918",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1918-26-counties",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1918-ireland",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1920",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1948",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1970",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1982",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "pc-1995",
+      "credit": ["Parlconst.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "major-river-basins",
+      "credit": ["Scott Moore", "Global Watersheds", "EPA"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "uninhabited-highlands",
+      "credit": ["Scott Moore", "OpenTopography.org"],
+      "reason": "not-in-table"
+    },
+    {
+      "id": "highlands-without-settlements",
+      "credit": ["Scott Moore", "OSNI"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "provinces-1955",
+      "credit": ["Tailte Éireann"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "roi-1938",
+      "credit": ["Tailte Éireann"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "civil-parishes-by-province",
+      "credit": ["Tailte Éireann", "OSNI", "OSM"],
+      "reason": "not-from-portal"
+    },
+    {
+      "id": "irish-peat-soils-map",
+      "credit": ["Trinity College Dublin"],
+      "reason": "not-from-portal"
+    }
+  ]
+}
