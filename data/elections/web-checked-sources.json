@@ -77,6 +77,10 @@
   {
    "id": "ark-referendum-2026-11-29",
    "note": "The 2011 Alternative Vote referendum's eight Northern Ireland count centres compared with ARK Northern Ireland Elections (Nicholas Whyte), fr11.htm, as fetched on 29 Oct 2026: total poll, invalid votes, Yes and No. ARK's results are used with credit (owner, 29 Nov 2026). Figures and citations only."
+  },
+  {
+   "id": "core-pdfs-2026-12-03",
+   "note": "Journal articles read for facts in the core-PDFs pilot (3 Dec 2026, owner-approved) and compared with the contests they give figures for: the 1996 Forum's party totals (Wilder), the 1925 Seanad (Coakley), Co. Louth 1874 (McCaffrey), Monaghan 1865 (Murnane), North Antrim and South Down 1979 (Pringle) and Co. Down 1830 (Jupp). Where an article differs, the contest keeps its figures unless a second source agrees with the article; the check says which sources agree with which. The articles are subscription works: cited by author, title, journal, volume, year, page and DOI; figures only."
   }
  ],
  "records": [
@@ -158344,6 +158348,149 @@
    ],
    "disagreements": [],
    "check": "Compared the total poll, invalid votes and the Yes and No votes with ARK's count-centre table for Omagh. All agree."
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "northern-ireland-forum-for-political-dialogue/1996-05-30/northern-ireland.json",
+   "title": "Paul Wilder, 'A Pluralist Parliament for a Pluralist People? The New Northern Ireland Assembly Elections, 25 June 1998', Representation 35(2-3) (1998), pp. 97-105, at p. 101 (doi:10.1080/00344899808523026)",
+   "publisher": "Representation (Taylor & Francis)",
+   "url": "https://doi.org/10.1080/00344899808523026",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "party votes",
+    "party seats",
+    "valid poll"
+   ],
+   "disagreements": [],
+   "check": "Compared each party's province-wide votes and seats with the regional list. All agree: 110 seats (UUP 30, DUP 24, SDLP 21, Sinn Féin 17, Alliance 7, UKUP 3; PUP, UDP, Women's Coalition and Labour 2 each) and 752,388 valid votes; the article's Labour and other socialist 7,640 is Labour 6,425 and Democratic Left 1,215.",
+   "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "seanad-eireann/1925-12-06/irish-free-state.json",
+   "title": "John Coakley, 'Ireland's Unique Electoral Experiment: The Senate Election of 1925', Irish Political Studies 20(3) (2005), pp. 231-269, at p. 244 and the appendix of candidates (doi:10.1080/07907180500359327)",
+   "publisher": "Irish Political Studies (Taylor & Francis)",
+   "url": "https://doi.org/10.1080/07907180500359327",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "winners",
+    "electorate",
+    "total poll",
+    "spoilt votes",
+    "valid poll",
+    "quota",
+    "polling day"
+   ],
+   "disagreements": [
+    "polling day: article 17 September 1925; filed under 6 December 1925, the start of the term (the poll date is now recorded)",
+    "names: article Charles Austin ffrench, 6th Baron ffrench, here Charles Austin; article Valentine Emmanuel Patrick McSwiney, here Patrick MacSwiney (both now corrected)",
+    "spellings: article Peter De Loughrey, Edward McEvoy, Seaghan Padhraic MacEnri, Jeremiah MacVeagh, Stephen O'Mara senior, Sean O Muirthile"
+   ],
+   "check": "Compared all 76 candidates' first preferences, the 19 winners, the electorate 1,347,195, total poll 315,167, 9,466 spoilt, valid poll 305,701 and quota 15,286: all agree. The article dates the poll 17 September 1925; two candidates are named in full there.",
+   "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "house-of-commons-of-the-united-kingdom/1874-01-31/county-louth.json",
+   "title": "Lawrence J. McCaffrey, 'Home rule and the general election of 1874 in Ireland', Irish Historical Studies 9(34) (1954), pp. 190-212, at p. 205 (doi:10.1017/S0021121400028856)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400028856",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "candidates",
+    "votes"
+   ],
+   "disagreements": [
+    "Alexander Martin Sullivan: article 1,777, here 1,250",
+    "Philip Callan: article 1,082, here 1,202",
+    "Chichester Fortescue: article 607, here 608"
+   ],
+   "check": "Compared the four candidates' votes. Dease 265 agrees; Sullivan, Callan and Fortescue differ. Walker's printed page (Parliamentary Election Results in Ireland 1801-1922, p. 118) gives 1,250, 1,202 and 608, as here, so the figures are kept.",
+   "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "house-of-commons-of-the-united-kingdom/1865-07-11/monaghan.json",
+   "title": "James H. Murnane, 'Dr James Donnelly, Bishop of Clogher (1865-1893) and the Ascendancy in Monaghan', Clogher Record 12(3) (1987), pp. 265 ff., at p. 273 (doi:10.2307/27699243)",
+   "publisher": "Clogher Record (Clogher Historical Society)",
+   "url": "https://doi.org/10.2307/27699243",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "votes"
+   ],
+   "disagreements": [
+    "Charles Powell Leslie: article 2,529, here 2,551",
+    "Vesey Dawson: article 2,398, here 2,397",
+    "Sir George Forster: article 2,210, here 2,218"
+   ],
+   "check": "Compared three candidates' votes: all three differ slightly. Walker's printed page (Parliamentary Election Results in Ireland 1801-1922, p. 104) gives 2,551, 2,397 and 2,218, as here, so the figures are kept.",
+   "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "house-of-commons-of-the-united-kingdom/1979-05-03/north-antrim.json",
+   "title": "D. G. Pringle, 'The Northern Ireland Westminster elections, 1979', Irish Geography 12(1) (1979), pp. 114-117, at p. 115 (doi:10.1080/00750777909555750)",
+   "publisher": "Irish Geography (Taylor & Francis)",
+   "url": "https://doi.org/10.1080/00750777909555750",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "electorate",
+    "winner"
+   ],
+   "disagreements": [
+    "electorate: article 103,168, here 102,224"
+   ],
+   "check": "The winner agrees; the electorate differs. Elliott and Flackes (1999) and ARK give 102,224, as here; Walker (Parliamentary Election Results in Ireland 1918-92, p. 31) prints 102,202. No second source gives 103,168, so the figure is kept.",
+   "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "house-of-commons-of-the-united-kingdom/1979-05-03/south-down.json",
+   "title": "D. G. Pringle, 'The Northern Ireland Westminster elections, 1979', Irish Geography 12(1) (1979), pp. 114-117, at p. 115 (doi:10.1080/00750777909555750)",
+   "publisher": "Irish Geography (Taylor & Francis)",
+   "url": "https://doi.org/10.1080/00750777909555750",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "electorate",
+    "winner"
+   ],
+   "disagreements": [
+    "electorate: article 90,700, here 89,597"
+   ],
+   "check": "The winner agrees; the electorate differs. Elliott and Flackes (1999) and ARK give 89,597, as here; Walker (Parliamentary Election Results in Ireland 1918-92, p. 32) prints 89,562. No second source gives 90,700, so the figure is kept.",
+   "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-2026-12-03",
+   "file": "house-of-commons-of-the-united-kingdom/1830-07-29/down.json",
+   "title": "Peter Jupp, 'County Down elections 1783-1831', Irish Historical Studies 18(70) (1972), pp. 177-206, at p. 179 (doi:10.1017/S0021121400027863)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400027863",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "electorate"
+   ],
+   "disagreements": [
+    "electorate: article 1,825 (the £10 freeholders after 1829), here 1,990"
+   ],
+   "check": "The electorate differs: the History of Parliament gives 1,990 registered freeholders in 1830, as here, and no second source gives 1,825, so the figure is kept.",
+   "accessed": "2026-12-03"
   }
  ]
 }
