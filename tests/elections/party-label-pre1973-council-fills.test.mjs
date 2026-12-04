@@ -7,6 +7,9 @@
 // A label printed with no settled reading ("Labour", where the Labour party is not named) is kept
 // as printed with Party_Name blank. Labels with no registry entry wait for the owner and are not
 // filled, nor are the candidacies held because a reading would retire a published person id.
+// A pre-1973 council row's identity key is its name and party ("James Blane|UUP"), so each filled
+// row is listed in data/elections/persons/label-blanked-identity-keys.csv with the key it had
+// before ("James Blane|"): a corrected label is not a new man.
 //
 //   node --test tests/elections/party-label-pre1973-council-fills.test.mjs
 import assert from 'node:assert/strict';
@@ -70,7 +73,7 @@ const FILLED = [
   ['down-county-council', '1924-06-05', 'Gilford', 'James Blane', 'UUP', 'official Unionist', 'Belfast News-Letter, 29 March 1924, p. 4', 'https://irishnewsarchive.com/?a=d&d=BNL19240329.1.4'],
   ['down-county-council', '1924-06-05', 'Gilford', 'Robert Getgood', '', 'Labour', 'Belfast News-Letter, 24 May 1924, p. 8', 'https://irishnewsarchive.com/?a=d&d=BNL19240524.1.8'],
   ['strabane-urban-district-council', '1926', 'West Ward', 'Michael Furey', 'Nationalist Party', 'N.', '', ''],
-  ['belfast-county-borough-council', '1929-01-15', 'Victoria', 'Charles E. Bourke', 'UUP', 'U.', '', ''],
+  ['belfast-county-borough-council', '1929-01-15', 'Falls', "J. M'Mahon", 'Nationalist Party', 'N.', '', ''],
   ['ballymena-borough-council', '1932-01-15', 'Harryville Ward', 'George H. Billis', "Ratepayers' Association", "Ratepayers' Association", '', ''],
   ['banbridge-urban-district-council', '1929-01-15', 'Banbridge', "Robert M'Cracken", "Ratepayers' Association", 'R.A.', '', ''],
   ['newcastle-urban-district-council', '1936-05-15', 'North Ward', 'Robert J. Russell', 'UUP', 'Un.', '', ''],
@@ -85,7 +88,9 @@ const NOT_FILLED = [
   ['magherafelt-rural-district-council', '1933-06-02', "D. M'Clure", 'held: the same-seat join would retire published id 150756'],
   ['ballymena-borough-council', '1929-01-15', 'William Aiken', "the label 'ex-Service' has no registry entry"],
   ['ballymena-borough-council', '1923-01-15', 'John A. Woodside', 'the Chamber of Commerce has no registry entry'],
-  ['newry-no-2-rural-district-council', '1905-05-25', 'P. Rice', 'the United Irish League has no registry entry']
+  ['newry-no-2-rural-district-council', '1905-05-25', 'P. Rice', 'the United Irish League has no registry entry'],
+  ['belfast-county-borough-council', '1929-01-15', 'Charles E. Bourke', 'held: the same-seat join would retire published id 140470'],
+  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745']
 ];
 
 test('the filled candidacies carry the registry label, the printed label and the citation', () => {
@@ -110,8 +115,31 @@ test('the held and unregistered candidacies stay blank', () => {
   }
 });
 
-test('every fill named in a correction note reads a registry label and is cited', () => {
+/** The (election, constituency, name) rows label-blanked-identity-keys.csv lists. */
+function declaredKeys() {
+  const text = readFileSync(path.join(root, 'data/elections/persons/label-blanked-identity-keys.csv'), 'utf8');
+  const keys = new Set();
+  for (const line of text.split(/\r?\n/).slice(1)) {
+    if (!line) continue;
+    const cells = [];
+    let cell = '';
+    let quoted = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (quoted) {
+        if (ch === '"' && line[i + 1] === '"') { cell += '"'; i += 1; } else if (ch === '"') quoted = false; else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ',') { cells.push(cell); cell = ''; } else cell += ch;
+    }
+    cells.push(cell);
+    keys.add(`${cells[0]}\t${cells[1]}\t${cells[2]}`);
+  }
+  return keys;
+}
+
+test('every fill named in a correction note reads a registry label, is cited and keeps its person', () => {
   const labels = registryLabels();
+  const declared = declaredKeys();
   let fills = 0;
   for (const body of readdirSync(ELECTIONS)) {
     if (!body.endsWith('-council') && !body.endsWith('-commissioners') && !body.endsWith('-aldermen')) continue;
@@ -124,7 +152,10 @@ test('every fill named in a correction note reads a registry label and is cited'
           : row.note.includes(`${row.name}, printed '${row.printed}' (`);
         if (!named || !row.printed) continue;
         fills += 1;
-        if (row.party) assert.ok(labels.has(row.party), `${body} ${date} ${row.name}: '${row.party}' is a registry label`);
+        if (row.party) {
+          assert.ok(labels.has(row.party), `${body} ${date} ${row.name}: '${row.party}' is a registry label`);
+          assert.ok(declared.has(`${body}__${date}\t${row.contest}\t${row.name}`), `${body} ${date} ${row.name}: the identity key it had is declared`);
+        }
         assert.ok(row.title.length > 0, `${body} ${date} ${row.name}: the source is cited`);
       }
     }
