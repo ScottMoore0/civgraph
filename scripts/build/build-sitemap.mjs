@@ -59,7 +59,7 @@ import { pathToFileURL } from 'node:url';
 import { BROWSE_DIR, REPO_ROOT, localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { listFingerprint, recordFingerprints } from '@civgraph/loader/record-fingerprints.mjs';
 import { SITE as SITE_CONFIG, recordPaths } from '@civgraph/config/node';
-import { openSqlite } from '@civgraph/storage/node';
+import { openSqlite, openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_ENTITIES } from '@civgraph/api/queries/browse-entities.js';
 import { ENTITY_PAGE_TYPE_IDS, PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
 import { livePages } from '@civgraph/ui/templates/info-pages.js';
@@ -387,16 +387,17 @@ async function buildPlan(ledger) {
   // The records build: the entity types' slugs and every record's fingerprint. Without it the
   // record groups keep their committed files (the Pages build, a worktree without a build).
   const dbFile = recordPaths().RECORDS_DB;
-  const db = existsSync(dbFile) ? openSqlite(dbFile, { readOnly: true }) : null;
+  const handle = existsSync(dbFile) ? openSqliteHandle(dbFile, { readOnly: true }) : null;
+  const db = handle ? openSqlite(handle) : null;
   try {
     // The first date of a record (the first run): the date of the commit the records were built from.
     const builtFrom = db ? await db.value("SELECT value FROM dataset WHERE key = 'git_commit'").catch(() => null) : null;
     const recordsDate = builtFrom ? gitDate([String(builtFrom)]) : null;
     for (const type of BROWSE_SITEMAP_TYPES) {
-      const fingerprint = db ? await recordFingerprints(db, type) : null;
+      const fingerprint = handle ? recordFingerprints(handle, type) : null;
       if (ENTITY_PAGE_TYPE_IDS.includes(type)) {
         const slugs = db ? await readEntitySlugs(type, db) : null;
-        const list = db ? await listFingerprint(db, type) : null;
+        const list = handle ? listFingerprint(handle, type) : null;
         const urls = slugs && fingerprint && list
           ? [
             { loc: `${SITE}/browse/${type}/`, fingerprint: list, firstDate: recordsDate },

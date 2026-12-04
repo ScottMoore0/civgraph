@@ -72,7 +72,7 @@ test('every page type is fingerprinted, every top-level page has a source file, 
   assert.equal(groupOfPath('/browse/persons/a-1'), 'browse-persons');
   assert.equal(groupOfPath('/browse/places/'), 'browse-places');
   assert.equal(groupOfPath('/proni/D/1'), 'proni');
-  assert.equal(fingerprintOf([[0, 0]]).length, 12);
+  assert.equal(fingerprintOf(['']).length, 12);
 });
 
 // ------------------------------------------------------------------ end to end
@@ -105,13 +105,14 @@ const PERSONS = [
  * @param {string} file
  * @param {string} bobCard
  * @param {string | null} commit  the dataset's git_commit
+ * @param {number} [ordShift]  added to every sort key (as the stable-order pass may rewrite them)
  */
-function writeRecords(file, bobCard, commit) {
+function writeRecords(file, bobCard, commit, ordShift = 0) {
   const db = createDatabase(file);
   const cards = new TableWriter(db, 'person_cards');
-  PERSONS.forEach((p, ord) => cards.add({ slug: p.slug, id: p.id, title: p.title, ord, card: p.slug === 'bob-2' ? bobCard : JSON.stringify(p) }));
+  PERSONS.forEach((p, ord) => cards.add({ slug: p.slug, id: p.id, title: p.title, ord: ord + ordShift, card: p.slug === 'bob-2' ? bobCard : JSON.stringify(p) }));
   const places = new TableWriter(db, 'browse_entities');
-  ['armagh', 'belfast'].forEach((slug, ord) => places.add({ type: 'places', slug, title: slug, ord, card: '{}', detail: '{}' }));
+  ['armagh', 'belfast'].forEach((slug, ord) => places.add({ type: 'places', slug, title: slug, ord: ord + ordShift, card: '{}', detail: '{}' }));
   if (commit) db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)').run('git_commit', commit);
   db.close();
 }
@@ -148,6 +149,9 @@ test('build-sitemap dates every URL, writes the same sitemaps from the same inpu
     assert.equal(run('2099-01-09').status, 0);
     assert.deepEqual(sitemaps(), one);
     assert.equal(ledger(), ledgerOne);
+    assert.equal(run('2099-01-09', ['--check']).status, 0);
+    // A list position is not content: the sort keys rewritten (a build with another stable-order seed) move nothing.
+    writeRecords(dbFile, JSON.stringify(PERSONS[1]), head, 10);
     assert.equal(run('2099-01-09', ['--check']).status, 0);
 
     // Bob's card changes: --check now fails, and a build moves Bob's date alone, to the day of the build.
