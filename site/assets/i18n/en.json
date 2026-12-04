@@ -4,7 +4,7 @@
   "language": "English",
   "bcp47": "en-GB",
   "role": "source and fallback for every key",
-  "keys": 3964
+  "keys": 3970
  },
  "strings": {
   "app.seats": "% seats",
@@ -592,6 +592,7 @@
   "app.no_figure": "No figure",
   "app.no_label": "No label",
   "app.no_poll_returned_unopposed": "No poll: returned unopposed",
+  "app.no_poll_union": "No poll (Union)",
   "app.no_previous_result": "no previous result",
   "app.no_votes_are_recorded_for_this_contest_in_the_sources": "No votes are recorded for this contest in the sources",
   "app.no_b8b9f1": "No.",
@@ -1295,6 +1296,7 @@
   "browse.member_type": "Member type",
   "browse.next_contest": "Next contest",
   "browse.none_returned_unopposed": "None: returned unopposed",
+  "browse.none_members_at_the_union": "None: members at the Union",
   "browse.on_ballot_papers": "On ballot papers",
   "browse.open_in_the_map_app": "Open in the map app",
   "browse.open_on_the_map": "Open on the map",
@@ -2016,6 +2018,7 @@
   "chrome.contributors": "Contributors",
   "chrome.volunteers": "Volunteers",
   "elections.limits.winners_only": "Only the winners are on record: the other candidates and the votes are not known.",
+  "elections.limits.union_roll": "No poll: the members the seat had on 1 January 1801, when the Irish House of Commons was merged into that of the United Kingdom by the Act of Union.",
   "elections.limits.losers_not_printed": "The source printed only the members elected, so the losing candidates are not known.",
   "elections.limits.losers_missing": "The losing candidates are not on file: the sources read so far name only the members elected.",
   "elections.limits.elected_votes_only": "The valid poll and the shares here count the elected members' votes alone, and no majority can be given.",
@@ -2158,6 +2161,9 @@
   "elections.map_mode.spoilt": "Spoilt ballots",
   "elections.map_mode.topper": "Poll-topper",
   "elections.map.unopposed": "returned unopposed",
+  "elections.map.union": "no poll (Union)",
+  "elections.member_at_the_union": "Member at the Union",
+  "elections.no_poll_union": "No poll (Union)",
   "elections.map.not_recorded": "votes not recorded",
   "elections.map.no_turnout": "turnout not recorded",
   "elections.map.no_spoilt": "spoilt ballots not recorded",

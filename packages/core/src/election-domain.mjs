@@ -1,6 +1,6 @@
 import statuses from '../../registries/src/browser/statuses.mjs';
 import partyPalettes from '../../registries/src/browser/party-palettes.mjs';
-import { isUnopposedCandidate, isWinnersOnlyRecord, WINNERS_ONLY } from './unopposed.mjs';
+import { isUnionRollRecord, isUnopposedCandidate, isWinnersOnlyRecord, UNION_ROLL, WINNERS_ONLY } from './unopposed.mjs';
 import { contestStages, electionOrder } from './stv-stages.mjs';
 import { seatsWonBy, seatsWonByAll } from './election-seat-sums.mjs';
 
@@ -1675,7 +1675,9 @@ export function summarizeResult(raw, fallbackConstituency) {
     officialDail: raw?.officialDail || null,
     // A contest file whose sources name only the winners says so in its countInfo
     // (Candidates_Recorded: "winners"); the contest record and its summary row carry it.
-    ...(isWinnersOnlyRecord({ countInfo: info }) ? { candidatesRecorded: WINNERS_ONLY } : {})
+    ...(isWinnersOnlyRecord({ countInfo: info }) ? { candidatesRecorded: WINNERS_ONLY } : {}),
+    // A seat filed at the Union (Candidates_Recorded: "union", owner decision #5): no poll.
+    ...(isUnionRollRecord({ countInfo: info }) ? { candidatesRecorded: UNION_ROLL } : {})
   };
 }
 
@@ -1685,7 +1687,8 @@ export function summarizeResult(raw, fallbackConstituency) {
  * the presidential records, a placeholder 1; a real count is more than that, so a winners-only
  * record with votes stays contested; no figure (null) compares as no votes); else 'contested'.
  * A contest whose sources name only the winners (countInfo Candidates_Recorded "winners") was
- * polled: it is contested, with no figures, never unopposed.
+ * polled: it is contested, with no figures, never unopposed. A seat filed at the Union (countInfo
+ * Candidates_Recorded "union", owner decision #5) had no poll: it is uncontested.
  * With `shortNominationsUnopposed` (the pre-1973 NI councils), a ward with fewer nominations than
  * seats (Keady 1920: four for nine; Lurgan 1939: four for five) returned everyone nominated
  * without a poll; the empty seats were filled by old members or co-option, not by a contest.
@@ -1697,6 +1700,7 @@ export function contestStatusForResult(result, { shortNominationsUnopposed = fal
   const candidates = /** @type {Array<{ elected?: unknown, firstPrefs?: unknown } | null | undefined>} */ (Array.isArray(result?.candidates) ? result.candidates : []);
   if (!candidates.length) return 'contested';
   if (isWinnersOnlyRecord(result)) return 'contested';
+  if (isUnionRollRecord(result)) return 'uncontested';
   const elected = seatsWonByAll(candidates);
   const seatsTotal = parseNumber(result?.seatsTotal) || parseNumber(result?.seatsWon);
   const hasAnyVotes = candidates.some((candidate) => /** @type {number} */ (parseNumber(candidate?.firstPrefs)) > 1);

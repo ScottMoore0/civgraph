@@ -9,7 +9,7 @@ import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName, turnoutOf,
 } from '../lib/format.js';
-import { NOTE, counted, limitHtml, summaryLosersMissing, underReviewLimit } from '../lib/limits.js';
+import { NOTE, counted, limitHtml, summaryLosersMissing, underReviewLimit, unionRoll } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -119,7 +119,7 @@ export async function render(root, route, ctx) {
     const name = cslug ? `<a href="${appUrl.contest(key, cslug)}">${esc(r.constituency)}</a>` : esc(r.constituency);
     const un = pollOf.get(r) === 'unopposed';
     const polled = pollOf.get(r) === 'polled';
-    const result = un ? `<span class="cg-badge">Returned unopposed</span> <span class="el-muted">${esc(r.winnerName || '')}</span>`
+    const result = un ? `<span class="cg-badge">${unionRoll(r) ? 'No poll (Union)' : 'Returned unopposed'}</span> <span class="el-muted">${esc(r.winnerName || '')}</span>`
       : !polled ? `${esc(r.winnerName || '—')} <span class="el-muted">votes not recorded</span>`
       : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p)), esc, fmtInt);
     const limit = losersMissing.has(r) ? ` <span class="el-muted" data-limit="losers">${esc(NOTE.losersMarker)}</span>` : '';

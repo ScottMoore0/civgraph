@@ -27,12 +27,13 @@
  */
 import { NO_PARTY_RECORDED } from '../../../pkg/core/src/election-domain.mjs';
 import { votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
-import { isWinnersOnlyRecord, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
+import { isUnionRollRecord, isWinnersOnlyRecord, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
 
 /** Every fixed sentence a note can use (each a key of data/i18n/strings/elections.txt). */
 export const NOTE = Object.freeze({
   winnersOnly: 'Only the winners are on record: the other candidates and the votes are not known.',
+  unionRoll: 'No poll: the members the seat had on 1 January 1801, when the Irish House of Commons was merged into that of the United Kingdom by the Act of Union.',
   losersNotPrinted: 'The source printed only the members elected, so the losing candidates are not known.',
   losersMissing: 'The losing candidates are not on file: the sources read so far name only the members elected.',
   electedVotesOnly: "The valid poll and the shares here count the elected members' votes alone, and no majority can be given.",
@@ -74,7 +75,7 @@ export function counted(id, n, fmt, total) {
 
 /**
  * A data note: an id (the data-limit attribute, for tests and styling hooks) and its sentences.
- * @typedef {{ id: 'winners' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
+ * @typedef {{ id: 'winners' | 'union' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
  */
 
 /** Whether a voting system's count transfers votes (registry `transfers`). @param {unknown} system */
@@ -94,6 +95,8 @@ export function contestLimits(sheet, contest = {}) {
   const notes = [];
   // Only the winners are on record: the losers and every vote are missing, and the note says so.
   if (winnersOnly(contest)) return { notes: [{ id: 'winners', sentences: [NOTE.winnersOnly] }], losersMissing: true, votesMissing: 0 };
+  // A seat filed at the Union (owner decision #5): no poll, and the note says so.
+  if (unionRoll(contest)) return { notes: [{ id: 'union', sentences: [NOTE.unionRoll] }], losersMissing: false, votesMissing: 0 };
   if (!POLLED.has(sheet.kind)) return { notes, losersMissing: false, votesMissing: 0 };
   const polled = sheet.rows.filter((r) => !r.unopposed && !r.autoReturned);
   const seats = sheet.seats || 0;
@@ -115,6 +118,12 @@ export function contestLimits(sheet, contest = {}) {
  * @param {{ candidatesRecorded?: unknown }} contest
  */
 export const winnersOnly = (contest) => isWinnersOnlyRecord(contest);
+
+/**
+ * Whether a contest is a seat filed at the Union, 1 January 1801 (core's rule): no poll.
+ * @param {{ candidatesRecorded?: unknown }} contest
+ */
+export const unionRoll = (contest) => isUnionRollRecord(contest);
 
 /** The note of a contest's candidates with no vote figure. @param {number} n @param {(v: number) => string} fmt @returns {Limit | null} */
 export const votesMissingNote = (n, fmt) => (n > 0 ? { id: 'votes', sentences: [counted('votesMissing', n, fmt)] } : null);

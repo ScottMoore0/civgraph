@@ -9,7 +9,7 @@ import { cellAt, countSheet, fptpMajority, isListSystem, listContestRows, quotaP
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName, turnoutOf,
 } from '../lib/format.js';
-import { NOTE, contestLimits, limitHtml, underReviewLimit, votesMissingNote, winnersOnly } from '../lib/limits.js';
+import { NOTE, contestLimits, limitHtml, underReviewLimit, unionRoll, votesMissingNote, winnersOnly } from '../lib/limits.js';
 import { asPrintedHtml, nameAsPrintedHtml, partyChip } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -76,8 +76,10 @@ export async function render(root, route, ctx) {
   };
   const how = (/** @type {boolean} */ on, /** @type {import('../lib/methods.js').MethodId} */ id, /** @type {string} */ sentence) => (on ? methodNote(id, [sentence], 'el-muted el-method el-method--fact') : '');
   const title = `${c['name'] || c['constituency']} – ${detail.title}`;
-  // A contest whose sources name only the winners has its own note (limits), not the kind's.
-  const kindNote = winnersOnly(c) || list ? '' : KIND_NOTE[sheet.kind];
+  // A contest whose sources name only the winners, or a seat filed at the Union (no poll), has its
+  // own note (limits), not the kind's.
+  const union = unionRoll(c);
+  const kindNote = winnersOnly(c) || union || list ? '' : KIND_NOTE[sheet.kind];
 
   const facts = [
     ['Seats', fmtInt(c['seatsTotal'])],
@@ -98,7 +100,7 @@ export async function render(root, route, ctx) {
     }</tbody></table></div>`;
   } else if (sheet.kind === 'unopposed' || sheet.kind === 'none') {
     table = `<table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col">Result</th></tr></thead><tbody>${
-      sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
+      sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (union ? '<span class="cg-badge cg-badge--success">Member at the Union</span>' : sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
     }</tbody></table>`;
   } else if (sheet.kind === 'stages') {
     const stages = sheet.stages;
