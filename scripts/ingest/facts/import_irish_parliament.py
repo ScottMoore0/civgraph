@@ -39,7 +39,7 @@ import html
 import json
 import os
 import re
-import sqlite3
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 import sys
 import unicodedata
 
@@ -238,7 +238,7 @@ class Citations:
     def __init__(self, catalogue):
         self.meta = {}
         if catalogue:
-            con = sqlite3.connect(f'file:{catalogue}?mode=ro', uri=True)
+            con = open_sqlite_handle(catalogue, read_only=True)
             for fname, doi in con.execute('select fname, doi from catalogue'):
                 self.meta[fname] = doi
             con.close()
@@ -1013,7 +1013,7 @@ def join_rep_peers(people):
 
 
 def load_hop(path):
-    con = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    con = open_sqlite_handle(path, read_only=True)
     out = []
     for url, body in con.execute("select url, body from responses where url like '%/member/%' and status = 200"):
         m = re.search(r'/volume/(1660-1690|1690-1715|1715-1754|1754-1790|1790-1820|1820-1832)/member/[^/?#]+$', url)
@@ -1069,7 +1069,7 @@ def load_records(path):
     union, uk = collections.defaultdict(list), collections.defaultdict(list)
     if not path:
         return union, uk
-    con = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    con = open_sqlite_handle(path, read_only=True)
     q = ("select c.election_key, c.person_id, c.name, ct.name from candidacies c join contests ct on "
          "ct.election_key = c.election_key and ct.seq = c.contest_seq where c.elected = 1 and "
          "c.election_key >= 'house-of-commons-of-the-united-kingdom__1801' and c.election_key < 'house-of-commons-of-the-united-kingdom__1860'")

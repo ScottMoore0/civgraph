@@ -33,8 +33,8 @@ export const FIGURES_ALLOWED = Object.freeze(['open', 'silent']);
 export const FIGURES_FROM = Object.freeze(['pollster-report', 'ipi-dataset', 'publisher-article', 'secondary-report']);
 
 /**
- * @typedef {import('../../../packages/api/src/handlers/elections-preview/polls-types.js').PollsFile} PollsFile
- * @typedef {import('../../../packages/api/src/handlers/elections-preview/polls-types.js').SourcesFile} SourcesFile
+ * @typedef {import('@civgraph/api/handlers/elections-preview/polls-types.js').PollsFile} PollsFile
+ * @typedef {import('@civgraph/api/handlers/elections-preview/polls-types.js').SourcesFile} SourcesFile
  */
 
 /**
