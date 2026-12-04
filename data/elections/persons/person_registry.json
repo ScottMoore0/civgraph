@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173018,
+ "idHighWater": 173134,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172959
+    173075
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173005
+    173121
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173007
+    173123
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173008
+    173124
    ]
   },
   {
@@ -60532,7 +60532,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172975
+    173091
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172914,
-    172933,
-    172978,
-    172979
+    173030,
+    173049,
+    173094,
+    173095
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172943,
-    172944,
-    172961,
-    173013
+    173059,
+    173060,
+    173077,
+    173129
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172920,
-    172921,
-    172987,
-    172988
+    173036,
+    173037,
+    173103,
+    173104
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172922,
-    172938,
-    172950,
-    172989
+    173038,
+    173054,
+    173066,
+    173105
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172927,
-    173006
+    173043,
+    173122
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172928,
-    172945,
-    173015,
-    173016,
-    173017
+    173044,
+    173061,
+    173131,
+    173132,
+    173133
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172905,
-    172912,
-    172970,
-    172971
+    173021,
+    173028,
+    173086,
+    173087
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172942,
-    172960,
-    173009,
-    173010,
-    173011,
-    173012
+    173058,
+    173076,
+    173125,
+    173126,
+    173127,
+    173128
    ]
   },
   {
@@ -70329,9 +70329,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172906,
-    172907,
-    172935
+    173022,
+    173023,
+    173051
    ]
   },
   {
@@ -70369,11 +70369,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172917,
-    172936,
-    172937,
-    172949,
-    172984
+    173033,
+    173052,
+    173053,
+    173065,
+    173100
    ]
   },
   {
@@ -70410,10 +70410,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172903,
-    172908,
-    172996,
-    172997
+    173019,
+    173024,
+    173112,
+    173113
    ]
   },
   {
@@ -72567,11 +72567,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172904,
-    172962,
-    172963,
-    172964,
-    173018
+    173020,
+    173078,
+    173079,
+    173080,
+    173134
    ]
   },
   {
@@ -75771,12 +75771,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172909,
-    172939,
-    172955,
-    172956,
-    172998,
-    172999
+    173025,
+    173055,
+    173071,
+    173072,
+    173114,
+    173115
    ]
   },
   {
@@ -75814,11 +75814,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172910,
-    172925,
-    172940,
-    173000,
-    173001
+    173026,
+    173041,
+    173056,
+    173116,
+    173117
    ]
   },
   {
@@ -75858,13 +75858,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172926,
-    172941,
-    172957,
-    172958,
-    173002,
-    173003,
-    173004
+    173042,
+    173057,
+    173073,
+    173074,
+    173118,
+    173119,
+    173120
    ]
   },
   {
@@ -83796,12 +83796,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172913,
-    172930,
-    172931,
-    172932,
-    172973,
-    172974
+    173029,
+    173046,
+    173047,
+    173048,
+    173089,
+    173090
    ]
   },
   {
@@ -83967,11 +83967,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172915,
-    172916,
-    172934,
-    172982,
-    172983
+    173031,
+    173032,
+    173050,
+    173098,
+    173099
    ]
   },
   {
@@ -84007,9 +84007,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172918,
-    172985,
-    172986
+    173034,
+    173101,
+    173102
    ]
   },
   {
@@ -84048,12 +84048,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172923,
-    172924,
-    172952,
-    172953,
-    172954,
-    172995
+    173039,
+    173040,
+    173068,
+    173069,
+    173070,
+    173111
    ]
   },
   {
@@ -121643,10 +121643,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172966,
-    172967,
-    172968,
-    172969
+    173082,
+    173083,
+    173084,
+    173085
    ]
   },
   {
@@ -121681,8 +121681,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172947,
-    172972
+    173063,
+    173088
    ]
   },
   {
@@ -126976,10 +126976,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172991,
-    172992,
-    172993,
-    172994
+    173107,
+    173108,
+    173109,
+    173110
    ]
   },
   {
@@ -147378,7 +147378,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    172929
+    173045
    ]
   },
   {
@@ -167196,7 +167196,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172977
+    173093
    ]
   },
   {
@@ -170771,7 +170771,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172976
+    173092
    ]
   },
   {
@@ -207598,8 +207598,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172980,
-    172981
+    173096,
+    173097
    ]
   },
   {
@@ -207633,7 +207633,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172990
+    173106
    ]
   },
   {
@@ -270317,7 +270317,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173014
+    173130
    ]
   },
   {
@@ -328200,7 +328200,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    172946
+    173062
    ]
   },
   {
@@ -362759,7 +362759,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    172911
+    173027
    ]
   },
   {
@@ -510377,7 +510377,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    172919
+    173035
    ]
   },
   {
@@ -511730,7 +511730,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172965
+    173081
    ]
   },
   {
@@ -513893,7 +513893,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172948
+    173064
    ]
   },
   {
@@ -562021,7 +562021,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    172951
+    173067
    ]
   },
   {
@@ -1117058,12 +1117058,16 @@
   {
    "id": "p902031",
    "personId": 902031,
-   "displayName": "Richard Bowes",
+   "displayName": "John Bowes, 1st Baron Bowes",
    "aliases": [
-    "Richard Bowes"
+    "John Bowes, 1st Baron Bowes",
+    "Lord Bowes",
+    "Bowes"
    ],
    "matchKeys": [
-    "richard bowes"
+    "bowes",
+    "john bowes 1st baron bowes",
+    "lord bowes"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1117789,6 +1117793,736 @@
    ],
    "matchKeys": [
     "william strickland"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902063",
+   "personId": 902063,
+   "displayName": "Charles Coote, 1st Earl of Mountrath",
+   "aliases": [
+    "Charles Coote, 1st Earl of Mountrath"
+   ],
+   "matchKeys": [
+    "charles coote 1st earl of mountrath"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902064",
+   "personId": 902064,
+   "displayName": "Charles Cornwallis, 1st Marquess Cornwallis",
+   "aliases": [
+    "Charles Cornwallis, 1st Marquess Cornwallis",
+    "Marquess Cornwallis"
+   ],
+   "matchKeys": [
+    "charles cornwallis 1st marquess cornwallis",
+    "marquess cornwallis"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902065",
+   "personId": 902065,
+   "displayName": "Charles FitzRoy, 2nd Duke of Grafton",
+   "aliases": [
+    "Charles FitzRoy, 2nd Duke of Grafton",
+    "Duke of Grafton"
+   ],
+   "matchKeys": [
+    "charles fitzroy 2nd duke of grafton",
+    "duke of grafton"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902066",
+   "personId": 902066,
+   "displayName": "Charles Moore, 6th Earl of Drogheda",
+   "aliases": [
+    "Charles Moore, 6th Earl of Drogheda",
+    "Charles Moore, 6th earl of Drogheda",
+    "Earl of Drogheda"
+   ],
+   "matchKeys": [
+    "charles moore 6th earl of drogheda",
+    "earl of drogheda"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902067",
+   "personId": 902067,
+   "displayName": "Francis Seymour-Conway, 1st Marquess of Hertford",
+   "aliases": [
+    "Francis Seymour-Conway, 1st Marquess of Hertford",
+    "Earl of Hertford",
+    "Lord Hertford"
+   ],
+   "matchKeys": [
+    "earl of hertford",
+    "francis seymour conway 1st marquess of hertford",
+    "lord hertford"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902068",
+   "personId": 902068,
+   "displayName": "George Hervey, 2nd Earl of Bristol",
+   "aliases": [
+    "George Hervey, 2nd Earl of Bristol",
+    "Earl of Bristol"
+   ],
+   "matchKeys": [
+    "earl of bristol",
+    "george hervey 2nd earl of bristol"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902069",
+   "personId": 902069,
+   "displayName": "George Montagu-Dunk, 2nd Earl of Halifax",
+   "aliases": [
+    "George Montagu-Dunk, 2nd Earl of Halifax",
+    "Lord Halifax"
+   ],
+   "matchKeys": [
+    "george montagu dunk 2nd earl of halifax",
+    "lord halifax"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902070",
+   "personId": 902070,
+   "displayName": "George Nugent-Temple-Grenville, 1st Marquess of Buckingham",
+   "aliases": [
+    "George Nugent-Temple-Grenville, 1st Marquess of Buckingham",
+    "Duke of Buckingham"
+   ],
+   "matchKeys": [
+    "duke of buckingham",
+    "george nugent temple grenville 1st marquess of buckingham"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902071",
+   "personId": 902071,
+   "displayName": "Henry O'Brien, Earl of Thomond",
+   "aliases": [
+    "Henry O'Brien, 7th earl of Thomond",
+    "Henry O'Brien, Earl of Thomond"
+   ],
+   "matchKeys": [
+    "henry o brien 7th earl of thomond",
+    "henry o brien earl of thomond"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902072",
+   "personId": 902072,
+   "displayName": "Hugh Percy, 1st Duke of Northumberland",
+   "aliases": [
+    "Hugh Percy, 1st Duke of Northumberland",
+    "Duke of Northumberland",
+    "Earl of Northumberland"
+   ],
+   "matchKeys": [
+    "duke of northumberland",
+    "earl of northumberland",
+    "hugh percy 1st duke of northumberland"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902073",
+   "personId": 902073,
+   "displayName": "James Barry, 1st Baron Barry of Santry",
+   "aliases": [
+    "James Barry, 1st Baron Barry of Santry",
+    "James Barry, Baron Barry of Santry"
+   ],
+   "matchKeys": [
+    "james barry 1st baron barry of santry",
+    "james barry baron barry of santry"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902074",
+   "personId": 902074,
+   "displayName": "James Butler, 2nd Duke of Ormonde",
+   "aliases": [
+    "James Butler, 2nd Duke of Ormonde",
+    "James Butler, 2nd duke of Ormond",
+    "James Butler, duke of Ormond",
+    "Duke of Ormonde",
+    "Duke of Ormond"
+   ],
+   "matchKeys": [
+    "duke of ormond",
+    "duke of ormonde",
+    "james butler 2nd duke of ormond",
+    "james butler 2nd duke of ormonde",
+    "james butler duke of ormond"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902075",
+   "personId": 902075,
+   "displayName": "James FitzGerald, 20th Earl of Kildare",
+   "aliases": [
+    "James FitzGerald, 20th Earl of Kildare",
+    "Earl of Kildare"
+   ],
+   "matchKeys": [
+    "earl of kildare",
+    "james fitzgerald 20th earl of kildare"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902076",
+   "personId": 902076,
+   "displayName": "James Hamilton, 2nd Earl of Clanbrassil",
+   "aliases": [
+    "James Hamilton, 2nd Earl of Clanbrassil",
+    "2nd Earl of Clanbrassill"
+   ],
+   "matchKeys": [
+    "2nd earl of clanbrassill",
+    "james hamilton 2nd earl of clanbrassil"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902077",
+   "personId": 902077,
+   "displayName": "John Carteret, 2nd Earl Granville",
+   "aliases": [
+    "John Carteret, 2nd Earl Granville",
+    "Lord Carteret"
+   ],
+   "matchKeys": [
+    "john carteret 2nd earl granville",
+    "lord carteret"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902078",
+   "personId": 902078,
+   "displayName": "John Russell, 4th Duke of Bedford",
+   "aliases": [
+    "John Russell, 4th Duke of Bedford",
+    "Duke of Bedford"
+   ],
+   "matchKeys": [
+    "duke of bedford",
+    "john russell 4th duke of bedford"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902079",
+   "personId": 902079,
+   "displayName": "John Russell, 6th Duke of Bedford",
+   "aliases": [
+    "John Russell, 6th Duke of Bedford",
+    "Duke of Bedford"
+   ],
+   "matchKeys": [
+    "duke of bedford",
+    "john russell 6th duke of bedford"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902080",
+   "personId": 902080,
+   "displayName": "Laurence Hyde, 1st Earl of Rochester",
+   "aliases": [
+    "Laurence Hyde, 1st Earl of Rochester",
+    "Earl of Rochester"
+   ],
+   "matchKeys": [
+    "earl of rochester",
+    "laurence hyde 1st earl of rochester"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902081",
+   "personId": 902081,
+   "displayName": "Philip Stanhope, 4th Earl of Chesterfield",
+   "aliases": [
+    "Philip Stanhope, 4th Earl of Chesterfield",
+    "Earl of Chesterfield"
+   ],
+   "matchKeys": [
+    "earl of chesterfield",
+    "philip stanhope 4th earl of chesterfield"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902082",
+   "personId": 902082,
+   "displayName": "Philip Yorke, 3rd Earl of Hardwicke",
+   "aliases": [
+    "Philip Yorke, 3rd Earl of Hardwicke",
+    "Earl of Hardwicke"
+   ],
+   "matchKeys": [
+    "earl of hardwicke",
+    "philip yorke 3rd earl of hardwicke"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902083",
+   "personId": 902083,
+   "displayName": "Robert Henley, 2nd Earl of Northington",
+   "aliases": [
+    "Robert Henley, 2nd Earl of Northington",
+    "Lord Northington"
+   ],
+   "matchKeys": [
+    "lord northington",
+    "robert henley 2nd earl of northington"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902084",
+   "personId": 902084,
+   "displayName": "Sir Richard Cox",
+   "aliases": [
+    "Sir Richard Cox"
+   ],
+   "matchKeys": [
+    "sir richard cox"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902085",
+   "personId": 902085,
+   "displayName": "Sir Robert King",
+   "aliases": [
+    "Sir Robert King"
+   ],
+   "matchKeys": [
+    "sir robert king"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902086",
+   "personId": 902086,
+   "displayName": "Thomas Herbert, 8th Earl of Pembroke",
+   "aliases": [
+    "Thomas Herbert, 8th Earl of Pembroke",
+    "Earl of Pembroke"
+   ],
+   "matchKeys": [
+    "earl of pembroke",
+    "thomas herbert 8th earl of pembroke"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902087",
+   "personId": 902087,
+   "displayName": "Thomas Jones, Archbishop of Dublin",
+   "aliases": [
+    "Thomas Jones, Archbishop of Dublin"
+   ],
+   "matchKeys": [
+    "thomas jones archbishop of dublin"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902088",
+   "personId": 902088,
+   "displayName": "Thomas Thynne, 3rd Viscount Weymouth",
+   "aliases": [
+    "Thomas Thynne, 3rd Viscount Weymouth",
+    "Lord Weymouth"
+   ],
+   "matchKeys": [
+    "lord weymouth",
+    "thomas thynne 3rd viscount weymouth"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902089",
+   "personId": 902089,
+   "displayName": "Thomas Wharton, 1st Marquess of Wharton",
+   "aliases": [
+    "Thomas Wharton, 1st Marquess of Wharton",
+    "Earl of Wharton",
+    "Lord Wharton"
+   ],
+   "matchKeys": [
+    "earl of wharton",
+    "lord wharton",
+    "thomas wharton 1st marquess of wharton"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902090",
+   "personId": 902090,
+   "displayName": "William Cavendish, 3rd Duke of Devonshire",
+   "aliases": [
+    "William Cavendish, 3rd Duke of Devonshire",
+    "Duke of Devonshire"
+   ],
+   "matchKeys": [
+    "duke of devonshire",
+    "william cavendish 3rd duke of devonshire"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902091",
+   "personId": 902091,
+   "displayName": "William Fitzwilliam, 4th Earl Fitzwilliam",
+   "aliases": [
+    "William Fitzwilliam, 4th Earl Fitzwilliam",
+    "Lord Fitzwilliam"
+   ],
+   "matchKeys": [
+    "lord fitzwilliam",
+    "william fitzwilliam 4th earl fitzwilliam"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],

@@ -172,6 +172,20 @@ MOVES = [
     {'id': 'secretary-of-state-ni:900061:1997-05', 'set': {'start': '1997-05-03', 'began': 'appointed'},
      'facts': ['07907189808406595#55', '07907189808406595#50']},
     {'id': 'ni-first-minister:84615:1998-07-01', 'set': {'stillInPostOn': '2000-02-03'}, 'facts': ['07907180108406647#119']},
+    # owner question 8, settled by research (4 Dec 2026): the yearbook's day agrees with the UK Parliament members
+    # database (members-api.parliament.uk, government posts); a day the two do not agree on is not taken
+    {'id': 'nio-minister-finance:900049:1993-06', 'set': {'start': '1993-06-25', 'began': 'appointed'}, 'facts': ['07907189408406534#52'],
+     'note': 'Day of appointment as in the UK Parliament members database (Minister of State, Northern Ireland Office, 25 June 1993).'},
+    {'id': 'nio-minister-education:900055:1992-04', 'set': {'end': '1993-05-27'}, 'facts': ['07907189408406534#55'],
+     'note': 'Day the office ended as in the UK Parliament members database (Parliamentary Under-Secretary, Northern Ireland Office, to 27 May 1993).'},
+    {'id': 'nio-minister-economic-development:900053:1992-04', 'set': {'start': '1992-04-14', 'began': 'appointed'}, 'facts': ['07907189308406519#56'],
+     'note': 'Day of appointment as in the UK Parliament members database (Minister of State, Northern Ireland Office, 14 April 1992).'},
+    {'id': 'nio-minister-environment:900053:1992-04', 'set': {'start': '1992-04-14', 'began': 'appointed'}, 'facts': ['07907189308406519#56'],
+     'note': 'Day of appointment as in the UK Parliament members database (Minister of State, Northern Ireland Office, 14 April 1992).'},
+    # owner question 1: Civgraph's day (23 May 1992; Elliott and Flackes, the Derry Journal, the News Letter) is kept; the
+    # yearbooks' days are kept beside it, cited
+    {'id': 'workers-party-leader:3288:1992-05-23', 'set': {}, 'facts': ['07907189308406519#101', '07907189408406534#91'],
+     'note': 'Irish Political Data 1992 dates her choice as president at the ard-fheis to 24 May 1992; Irish Political Data 1993 has her appointed president on 13 November 1993, when a special delegate conference approved a new constitution.'},
     {'id': 'uuc-president:900075:1990', 'set': {'end': '2000-08-09', 'ended': 'died'}, 'facts': ['07907180108406647#133', '07907180108406647#144']},
     # party leaders (stage-3 party facts)
     {'id': 'fine-gael-leader:103082:1987-03', 'set': {'end': '1990-11-13', 'ended': 'resigned'}, 'facts': ['07907189108406491#57', '07907189108406491#60']},
@@ -226,8 +240,6 @@ PARTY = [
 ]
 # the party facts these do not take, and why (each is in the report)
 PARTY_NOT = {
-    '07907189308406519#101': 'Workers\' Party: the source dates Marian Donnelly\'s choice as president 24 May 1992; Civgraph has 23 May 1992 (owner question)',
-    '07907189408406534#91': 'Workers\' Party: a second source has Marian Donnelly appointed president on 13 Nov 1993 (owner question)',
     '07907189608406568#95': 'a UK party (out of scope)', '07907189508406552#95': 'a UK party (out of scope)',
 }
 EVENTS = [
@@ -239,8 +251,8 @@ EVENTS = [
 EVENTS_NOT = {
     'j.1475-6765.1993.tb00398.x#43': 'Christian Centrist Party: not a party Civgraph holds',
     '07907189808406595#121': 'a government (Fianna Fáil-Progressive Democrats), not a party',
-    '07907189608406568#101': 'National Party (1995): Civgraph\'s national-party may be another party of that name (owner question)',
-    '07907189708406579#87': 'National Party (1996): as above (owner question)',
+    '07907189608406568#101': 'National Party (1995): Nora Bennis\'s party (Wikipedia, "Catholic Democrats (Ireland)": founded December 1995 as the National Party; the 1996 yearbook names her leader); Civgraph\'s national-party also holds the National Party of 2016 (its 2016-2024 candidacies): a split for the owner',
+    '07907189708406579#87': 'National Party (1996): as above (owner question 2)',
     '07907189308406519#96': 'New Agenda, the provisional name of Democratic Left: Civgraph has its renaming of 28 Mar 1992',
     '2047-8852.12053#4': 'Reform Alliance: a parliamentary group, not a party',
     '07907189508406552#104': 'Solidarity (Nora Bennis, 1994): not a party Civgraph holds',
@@ -293,6 +305,18 @@ SEATS = [
      'note': 'His return was petitioned against in 1753; the petition was withdrawn.'},
     {'facts': [M + '8', M + '4'], 'new': 'Robert French', 'seat': 'County Galway', 'startBy': '1753',
      'note': 'His return was petitioned against in 1753; the petition was withdrawn.'},
+    # owner question 5, settled by research (4 Dec 2026)
+    {'facts': [M + '6'], 'person': '901421', 'seat': 'County Armagh', 'start': '1753',
+     'note': "The Speaker's party petitioned against the return; the petition failed by one vote.",
+     'evidence': "decided by research (two sources): Wikipedia, 'William Brownlow (1726-1794)': first elected for County Armagh in 1753, holding the seat until his death, and returned also for Strabane in 1768; David Large's list of 1769 (the source of 901421) has him returned for County Armagh and Strabane. 901419 and 901420 are his father (in the House in 1721 and 1736)"},
+    # owner question 4: two sources agree with the article (1782); Civgraph's source (1776) is kept beside it
+    {'facts': [K + '26'], 'person': '901006', 'seat': 'Maryborough', 'start': '1782',
+     'note': 'Elected in 1782 as successor to Sir John Parnell (the article; Wikipedia\'s list of members, from Johnston-Liik, agrees). Civgraph\'s other source has him member for Maryborough from 1776.',
+     'evidence': 'the member for Maryborough Civgraph holds as Richard FitzPatrick (901006)'},
+    # owner question 6: the Dictionary of National Biography and Wikipedia agree with the article; Hughes's list does not name him
+    {'facts': [K + '83'], 'decided': 'Charles Moore, 6th Earl of Drogheda', 'office': 'chief-secretary-ireland', 'start': '1764', 'began': 'appointed',
+     'note': 'Secretary to the Lord Lieutenant (Northumberland). The Dictionary of National Biography has him secretary from 1763; Hughes\'s list of Chief Secretaries does not name him.',
+     'evidence': "decided by research (two sources): Dictionary of National Biography, 'Moore, Charles (1730-1822)': secretary to the lord-lieutenant on Northumberland's appointment in 1763; Wikipedia, 'Charles Moore, 1st Marquess of Drogheda': served as Chief Secretary"},
     # Speakers of the Irish House of Commons
     {'facts': [H + '13'], 'person': '900740', 'office': 'irish-commons-speaker', 'start': '1710', 'end': '1713',
      'evidence': 'of the two persons Civgraph registers as John Forster, the only one in the House then (member for Dublin City 1703-14; the other sat in 1768)'},
@@ -305,20 +329,17 @@ SEATS = [
 # the stage-4 seat and office rows before 1801 not taken, and why (in the report)
 SEATS_NOT = {
     K + '1': 'agrees: William Wall, member for Maryborough 1713-1755, is held (person 901503)',
-    K + '5': 'conflict: the article has Robert Pigott in the seat to 1734 (inferred from Westenra\'s succession); Civgraph has him (901089) to his death in 1730 (owner question)',
+    K + '5': 'conflict, settled by research: the article has Robert Pigott in the seat to 1734 (inferred from Westenra\'s succession); Civgraph (901089) has him to his death in 1730, and Wikipedia\'s list of members (from Johnston-Liik) has Warner Westenra returned in 1730: Civgraph\'s date is kept',
     K + '12': 'the seat is not stated (Queen\'s County or one of its boroughs)',
     K + '20': 'low confidence (the article cannot say which John Rochfort)',
-    K + '26': 'conflict: the article has Richard FitzPatrick elected for Maryborough in 1782; Civgraph (901006, from Hughes and the History of Parliament) has 1776 (owner question)',
     K + '35': 'low confidence (dates read from a garbled footnote)',
     H + '31': 'agrees: Thomas Bellew, member for Mullingar from 1713, is held (person 901299)',
     H + '33': 'the seat is not stated (Galway borough or county)',
     H + '34': 'agrees: Henry Maxwell, member for Killybegs 1713-1714, is held (person 900585)',
-    M + '6': 'three persons Civgraph registers as William Brownlow sat for County Armagh (901419, 901420, 901421): owner question',
     M + '9': 'agrees: Henry Boyle, Speaker 1733-1756, is held (person 900560)',
     M + '36': 'agrees: Lord George Sackville, Chief Secretary from 15 December 1750, is held (person 900850)',
     M + '37': 'agrees: Henry Seymour Conway, Chief Secretary from 2 April 1755, is held (person 900597)',
     H + '10': 'agrees: Sir John Stanley, Chief Secretary from 22 September 1713, is held (person 901210)',
-    K + '83': 'the article calls the Earl of Drogheda secretary to the Lord Lieutenant in 1764, which Hughes\'s list of Chief Secretaries does not: owner question',
     K + '89': 'low confidence',
 }
 
@@ -526,7 +547,8 @@ def main():
     ap.add_argument('--stage4', required=True)
     ap.add_argument('--catalogue')
     ap.add_argument('--records', required=True)
-    ap.add_argument('--decisions')
+    ap.add_argument('--decisions', help='unclear-persons.csv with its decision column filled (a person id: link; "new: <name>": '
+                    'register under that name; "none": take none) and its evidence column; a blank decision stays listed')
     ap.add_argument('--id-map', help="the Irish Parliament duplicates stream's id map (old id -> surviving id; owner-approved merges): "
                     'a tenure linked to a merged-away id moves to the survivor; one linked to a split id is listed, not moved')
     ap.add_argument('--report', required=True)
@@ -561,12 +583,7 @@ def main():
         if os.path.exists(p):
             for t in json.load(open(p, encoding='utf-8'))['tenures']:
                 previous[t['id']] = t
-    decisions = {}
-    if a.decisions and os.path.exists(a.decisions):
-        for r in csv.DictReader(open(a.decisions, encoding='utf-8-sig')):
-            d = (r.get('decision (person id, or "none")') or '').strip()
-            if d:
-                decisions[r['group key']] = d
+    decisions = load_decisions(a.decisions)
     new_offices = {o['id']: o for o in NEW_OFFICES}
     modern, preunion, report = [], [], collections.defaultdict(list)
     taken = set(existing)
@@ -650,11 +667,14 @@ def main():
             continue
         verdict, pid, cands, good, how, evidence = resolve(rec, g, gf, scope)
         if key in decisions:
-            d = decisions[key]
+            d, ev = decisions.pop(key)
             if d.lower() == 'none':
-                report['groups'].append({'key': key, 'person': g['person'], 'result': 'not taken: the owner decided none'})
+                report['groups'].append({'key': key, 'person': g['person'], 'result': 'not taken: decided none (' + (ev or 'the owner') + ')'})
                 continue
-            verdict, pid, how = 'clear: the owner\'s decision', d, f'the owner\'s decision on the unclear list ({d})'
+            if not re.fullmatch(r'\d+', d) or not rec.person(d):
+                sys.exit(f'FAIL: decision {d!r} for {key}: not a person Civgraph holds')
+            verdict, pid, how = 'clear: decided', d, ev or f'the owner\'s decision on the unclear list ({d})'
+            report['decided'].append({'key': key, 'person': g['person'], 'decision': d, 'evidence': how})
         if not verdict.startswith('clear'):
             unclear.append((g, key, verdict, cands, good, evidence, scope))
             continue
@@ -745,24 +765,76 @@ def main():
     for s in res['skipped']:
         report['national'].append({'fact': s['fact_id'], 'result': 'not taken: ' + s['why_here']})
     held_men = []
-    for g, clash in res['held']:
-        why = '; '.join(clash) if any(not c[:1].isdigit() for c in clash) else 'a person Civgraph holds may be this man: ' + '; '.join(clash)
-        held_men.append((g, why, [c.split(' ')[0] for c in clash if c[:1].isdigit()]))
-        for m in g:
-            for spec, r, _ in m.rows:
-                report['national'].append({'fact': r['fact_id'], 'result': 'held for the owner: ' + why})
     registrations = []   # (sort key, display, aliases, born, died, basis offices, citations, tenures)
-    for g in res['groups']:
-        link = next((m.link for m in g if m.link), None)
-        ts = nat.tenures_of(g, link[0] if link else None)
-        if not ts:
-            continue
+    decided_regs, to_mine = {}, collections.defaultdict(list)
+    mine_ids = {p['personId'] for p in noncand_doc['persons'] if int(p['personId']) >= FIRST_ID}
+    registered_ids = {p['personId'] for p in registered}
+
+    def ensure_offices(g, ts):
         for t in ts:
             spec = next(s for m in g for s, _, _ in m.rows if s[0] == t['officeId'])
             if t['officeId'] not in new_offices:
                 named = next((s[1] for m in g for s, _, _ in m.rows if s[0] == t['officeId'] and s[1]), None) or next(
                     v[1] for v in nat.OFFICES.values() if v and v[0] == t['officeId'] and v[1])
                 new_offices[t['officeId']] = office(t['officeId'], named, spec[2], spec[3])
+
+    def decide(g):
+        """A decision (by research, or the owner's) on a group of national-office rows: link it to a person
+        Civgraph holds, register it under the decided name, or take none. False when there is none."""
+        key = national_key(g)
+        if key not in decisions:
+            return False
+        d, ev = decisions.pop(key)
+        printed = ' | '.join(sorted({m.printed.strip() for m in g}))
+        report['decided'].append({'key': key, 'person': printed, 'decision': d, 'evidence': ev})
+        if d.lower() == 'none':
+            for m in g:
+                for spec, r, _ in m.rows:
+                    report['national'].append({'fact': r['fact_id'], 'result': 'not taken: decided none (' + (ev or 'the owner') + ')'})
+            return True
+        if d.lower().startswith('new:'):
+            name = d.split(':', 1)[1].strip()
+            ts = nat.tenures_of(g, None)
+            ensure_offices(g, ts)
+            reg = decided_regs.setdefault(name, {'display': name, 'aliases': {name}, 'born': None, 'died': None, 'tenures': [],
+                                                 'evidence': 'new person: ' + ev})
+            # the printed names, less a forename the extraction inferred that the decided name does not bear
+            words = set(re.findall(r'[a-z]+', fold(name)))
+            reg['aliases'] |= {m.display for m in g if len(m.display.split()) < 2 or nat.TITLE_RE.match(fold(m.display))
+                               or re.findall(r'[a-z]+', fold(m.display))[0] in words}
+            reg['tenures'] += ts
+            return True
+        if not re.fullmatch(r'\d+', d) or not (d in registered_ids or d in mine_ids or rec.person(d)):
+            sys.exit(f'FAIL: decision {d!r} for {key}: not a person Civgraph holds')
+        ts = nat.tenures_of(g, d)
+        ensure_offices(g, ts)
+        for t in ts:
+            t['personId'], t['matchedBy'] = d, ev
+        if d in mine_ids:
+            to_mine[d] += ts        # joined to this import's own registration below
+        else:
+            for t in ts:
+                t['id'] = tenure_id(t, taken)
+                preunion.append(t)
+        report['links'].append({'person': d, 'printed': printed, 'evidence': ev})
+        return True
+
+    for g, clash in res['held']:
+        if decide(g):
+            continue
+        why ='; '.join(clash) if any(not c[:1].isdigit() for c in clash) else 'a person Civgraph holds may be this man: ' + '; '.join(clash)
+        held_men.append((g, why, [c.split(' ')[0] for c in clash if c[:1].isdigit()]))
+        for m in g:
+            for spec, r, _ in m.rows:
+                report['national'].append({'fact': r['fact_id'], 'result': 'held for the owner: ' + why})
+    for g in res['groups']:
+        if decide(g):
+            continue
+        link = next((m.link for m in g if m.link), None)
+        ts = nat.tenures_of(g, link[0] if link else None)
+        if not ts:
+            continue
+        ensure_offices(g, ts)
         if link:
             for t in ts:
                 t['matchedBy'] = link[1]
@@ -792,10 +864,14 @@ def main():
     union = union_members(rec.con)
     for s in SEATS:
         oid = s.get('office') or 'irish-commons-' + slug(s['seat'])
-        if oid not in new_offices and oid != 'irish-commons-speaker':
+        if 'office' not in s and oid not in new_offices:
             new_offices[oid] = office(oid, f"Member for {constituency_display(s['seat'])} (Irish House of Commons)", 'irish-house-of-commons', 'member', end='1800-12-31')
-        t = new_tenure(oid, None, s.get('start'), s.get('end'), s.get('startBy'), s.get('stillInPostOn'), 'elected' if s.get('start') else None,
-                       s.get('ended'), s.get('note'), None, cite(s['facts']))
+        t = new_tenure(oid, None, s.get('start'), s.get('end'), s.get('startBy'), s.get('stillInPostOn'),
+                       s.get('began') or ('elected' if s.get('start') else None), s.get('ended'), s.get('note'), None, cite(s['facts']))
+        if 'decided' in s:      # a man a decision registers (owner question 6): joined to his registration
+            t['matchedBy'] = s['evidence']
+            decided_regs[s['decided']]['tenures'].append(t)
+            continue
         if 'person' in s:
             t['personId'], t['matchedBy'] = s['person'], s['evidence']
         elif 'union' in s:
@@ -818,9 +894,16 @@ def main():
 
     # ---- 6. registrations: one id per person from run to run
     mine = {p['personId']: p for p in noncand_doc['persons'] if int(p['personId']) >= FIRST_ID}
-    by_sig = {}
+    by_sig, by_fact = {}, {}
     for pid, p in mine.items():
         by_sig.setdefault((p['key'], p['basis'][0]), []).append(pid)
+        for c in p.get('citations') or []:
+            if c.get('fact'):
+                by_fact.setdefault(c['fact'], pid)
+    for r in decided_regs.values():
+        r['aliases'] = sorted(r['aliases'])
+        r['first'] = min((t['start'] or t.get('startBy') or t['end'] or '' for t in r['tenures']), default=None)
+        registrations.append(r)
     reg_list = []
     nxt = max([FIRST_ID - 1] + [int(x) for x in mine]) + 1
     registrations.append({'display': 'Peter Mandelson', 'aliases': ['Peter Mandelson'], 'born': None, 'died': None, 'first': '2000-02-04',
@@ -833,14 +916,21 @@ def main():
         basis = sorted({t['officeId'] for t in r['tenures']})
         sig = (key, basis[0])
         pid = next((x for x in by_sig.get(sig, []) if x not in used), None)
+        if pid is None:   # renamed by a decision: the id that cited the same facts (ids are published once built)
+            pid = next((by_fact[c['fact']] for t in r['tenures'] for c in t['citations']
+                        if c.get('fact') in by_fact and by_fact[c['fact']] not in used), None)
         if pid is None:
             pid = str(nxt)
             nxt += 1
         used.add(pid)
-        cits = []
         for t in r['tenures']:
             t['personId'] = pid
-            t['matchedBy'] = r['evidence']
+            t['matchedBy'] = t.get('matchedBy') or r['evidence']
+        for t in to_mine.pop(pid, []):     # rows a decision joined to this registration keep their own evidence
+            r['tenures'].append(t)
+        basis = sorted({t['officeId'] for t in r['tenures']})
+        cits = []
+        for t in r['tenures']:
             t['id'] = tenure_id(t, taken)
             (modern if t['officeId'] == 'secretary-of-state-ni' else preunion).append(t)
             cits += [c for c in t['citations'] if c not in cits]
@@ -856,6 +946,10 @@ def main():
                                       'first': r['first']})
     if nxt > 999999:
         sys.exit('FAIL: the registered id block is full')
+    if to_mine:
+        sys.exit(f'FAIL: decisions link to registered ids this run does not register: {sorted(to_mine)}')
+    if decisions:
+        sys.exit(f'FAIL: decisions for groups this run does not have: {sorted(decisions)}')
 
     # ---- 7. the owner's list of unclear matches
     out_rows = []
@@ -955,6 +1049,26 @@ def adapt4(r):
 
 ORDER = ('id', 'personId', 'officeId', 'start', 'startPrecision', 'end', 'endPrecision', 'began', 'ended', 'startBy', 'stillInPostOn',
          'predecessor', 'successor', 'contest', 'note', 'matchedBy', 'citations')
+
+
+def load_decisions(path):
+    """The filled list of unclear matches -> {group key: (decision, evidence)}. The decision column is the
+    owner's list's 'decision (person id, or "none")' (or 'decision'): a person id, 'none', or, for a pre-1801
+    national office holder, 'new: <name>' (register him under that name). The evidence column ('decision
+    evidence', or 'evidence') becomes the tenures' matchedBy; rows with no decision are left unclear."""
+    out = {}
+    if not path or not os.path.exists(path):
+        return out
+    for r in csv.DictReader(open(path, encoding='utf-8-sig')):
+        d = (r.get('decision (person id, or "none")') or r.get('decision') or '').strip()
+        if d:
+            out[r['group key']] = (d, (r.get('decision evidence') or r.get('evidence') or '').strip())
+    return out
+
+
+def national_key(group):
+    """The key of a group of national-office rows on the unclear list: its fact ids, sorted and joined."""
+    return '; '.join(sorted(r['fact_id'] for m in group for _, r, _ in m.rows))
 
 
 def remap_ids(path, tenures, taken):

@@ -95,3 +95,20 @@ print(json.dumps([m['moved_published_ids'](before, same), m['moved_published_ids
   assert.deepEqual(renumbered, ['900171 Abel Ram', '900172 Abraham Creighton']);
   assert.equal(nextBlock, 902001);
 });
+
+test('a filled unclear list: a decided row carries its decision and evidence; a blank decision stays unclear', { skip }, () => {
+  const out = py(`import csv, os, tempfile
+d = tempfile.mkdtemp()
+p = os.path.join(d, 'unclear.csv')
+with open(p, 'w', encoding='utf-8-sig', newline='') as fh:
+    w = csv.writer(fh)
+    w.writerow(['group key', 'decision (person id, or "none")', 'decision evidence'])
+    w.writerow(['k1', '101872', 'decided by research (two sources): a; b'])
+    w.writerow(['k2', 'new: John Bowes, 1st Baron Bowes', 'decided by research (two sources): c; d'])
+    w.writerow(['k3', '', 'not settled: one source'])
+print(json.dumps(m['load_decisions'](p)))`);
+  assert.deepEqual(out, {
+    k1: ['101872', 'decided by research (two sources): a; b'],
+    k2: ['new: John Bowes, 1st Baron Bowes', 'decided by research (two sources): c; d'],
+  });
+});

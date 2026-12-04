@@ -3,6 +3,27 @@
  "description": "Tenures from journal articles the owner holds (owner approvals of 4 December 2026): the Irish governments of 1988-97 (the Ministers, the Ministers of State with their responsibility in the note, the Government Chief Whip and the chairs of the Houses), the opposition front benches, the Northern Ireland Executive of 1999-2000, the party leaders, and the Provisional Government of Ireland of January 1922, from the Irish Political Studies and European Journal of Political Research data yearbooks and McColgan (Irish Historical Studies 20, 1977). A tenure another source gave first and these refine keeps its id and its citations. A year-end list shows a person in post by that day (startBy) and still in post on a later one (stillInPostOn), not when the tenure began or ended. Facts only, each cited to the article and page. Written by scripts/ingest/facts/import_journal_offices.py. Schema: data/schemas/tenures.schema.json.",
  "tenures": [
   {
+   "id": "cathaoirleach:103683:to-1992-01-21",
+   "personId": "103683",
+   "officeId": "cathaoirleach",
+   "start": null,
+   "startPrecision": null,
+   "end": "1992-01-21",
+   "endPrecision": "day",
+   "began": "elected",
+   "ended": "resigned",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Doherty.D.1977-07-05); decided by research (two sources): Oireachtas member database: Seán Doherty (Seán-Doherty.D.1977-07-05) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Seán Doherty (Roscommon politician)\", names the office; the other candidate(s): 112591: the Oireachtas record does not show it in 1992; 122002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "204",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#66"
+    }
+   ]
+  },
+  {
    "id": "cathaoirleach:109894:1996-11",
    "personId": "109894",
    "officeId": "cathaoirleach",
@@ -41,6 +62,27 @@
      "page": "209",
      "url": "https://doi.org/10.1080/07907189708406579",
      "fact": "07907189708406579#77"
+    }
+   ]
+  },
+  {
+   "id": "ceann-comhairle:101274:1992-12-14",
+   "personId": "101274",
+   "officeId": "ceann-comhairle",
+   "start": "1992-12-14",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "elected",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Treacy.D.1961-10-11); decided by research (two sources): Oireachtas member database: Seán Treacy (Seán-Treacy.D.1961-10-11) a member of 27th Dáil in 1992 (independent); Wikipedia, \"Seán Treacy (politician)\", names the office; the other candidate(s): 118402: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#67"
     }
    ]
   },
@@ -85,6 +127,27 @@
      "page": "144",
      "url": "https://doi.org/10.1111/j.2047-8852.2012.00016.x",
      "fact": "j.2047-8852.2012.00016.x#10"
+    }
+   ]
+  },
+  {
+   "id": "fianna-fail-seanad-chief-whip:101872:1992-02-26",
+   "personId": "101872",
+   "officeId": "fianna-fail-seanad-chief-whip",
+   "start": "1992-02-26",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Eoin-Ryan.S.1989-10-01); decided by research (two sources): Oireachtas member database: Eoin Ryan (101872) a member of Seanad Éireann for Fianna Fáil in 1992; Wikipedia, 'Eoin Ryan Jnr': nominated to the Seanad in 1989, elected to the Dáil at the 1992 general election; the other candidate, 158550 (Eoin Ryan Snr), was not a member of the Oireachtas in 1992",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "205",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#69"
     }
    ]
   },
@@ -161,6 +224,42 @@
    ]
   },
   {
+   "id": "fianna-fail-spokesperson-defence-and-the-marine:100748:1995-01-16",
+   "personId": "100748",
+   "officeId": "fianna-fail-spokesperson-defence-and-the-marine",
+   "start": "1995-01-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Smith.D.1969-07-02); decided by research (two sources): Oireachtas member database: Michael Smith (Michael-Smith.D.1969-07-02) a member of 27th Dáil in 1995 (fianna fail); Wikipedia, \"Michael Smith (Irish politician)\", has him a FF member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 117712: no Oireachtas member record; 117856: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#37"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#38"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#10"
+    }
+   ]
+  },
+  {
    "id": "fianna-fail-spokesperson-education:100486:1995-01-16",
    "personId": "100486",
    "officeId": "fianna-fail-spokesperson-education",
@@ -229,6 +328,78 @@
      "page": "149",
      "url": "https://doi.org/10.1080/07907189708406579",
      "fact": "07907189708406579#14"
+    }
+   ]
+  },
+  {
+   "id": "fianna-fail-spokesperson-environment:103546:1995-01-16",
+   "personId": "103546",
+   "officeId": "fianna-fail-spokesperson-environment",
+   "start": "1995-01-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Dempsey.D.1987-03-10); decided by research (two sources): Oireachtas member database: Noel Dempsey (Noel-Dempsey.D.1987-03-10) a member of 27th Dáil in 1995 (fianna fail); Wikipedia, \"Noel Dempsey\", names the office (front-bench brief); the other candidate(s): 132449: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#40"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#41"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#16"
+    }
+   ]
+  },
+  {
+   "id": "fianna-fail-spokesperson-equality-and-law-reform:103529:1995-01-16",
+   "personId": "103529",
+   "officeId": "fianna-fail-spokesperson-equality-and-law-reform",
+   "start": "1995-01-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Woods.D.1977-07-05); decided by research (two sources): Oireachtas member database: Michael Woods (Michael-Woods.D.1977-07-05) a member of 27th Dáil in 1995 (fianna fail); Wikipedia, \"Michael Woods (Irish politician)\", has him a FF member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 122666: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#41"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#42"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#18"
     }
    ]
   },
@@ -341,6 +512,78 @@
    ]
   },
   {
+   "id": "fianna-fail-spokesperson-justice:101952:1995-01-16",
+   "personId": "101952",
+   "officeId": "fianna-fail-spokesperson-justice",
+   "start": "1995-01-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-O'Donoghue.D.1987-03-10); decided by research (two sources): Oireachtas member database: John O'Donoghue (John-O'Donoghue.D.1987-03-10) a member of 27th Dáil in 1995 (fianna fail); Wikipedia, \"John O'Donoghue (politician)\", names the office (front-bench brief); the other candidate(s): 129171: no Oireachtas member record; 138469: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#44"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#45"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#24"
+    }
+   ]
+  },
+  {
+   "id": "fianna-fail-spokesperson-social-welfare:109620:1995-01-16",
+   "personId": "109620",
+   "officeId": "fianna-fail-spokesperson-social-welfare",
+   "start": "1995-01-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Joe-Walsh.D.1977-07-05); decided by research (two sources): Oireachtas member database: Joe Walsh (Joe-Walsh.D.1977-07-05) a member of 27th Dáil in 1995 (fianna fail); Wikipedia, \"Joe Walsh (Irish politician)\", has him a FF member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 129237: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#45"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#46"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#26"
+    }
+   ]
+  },
+  {
    "id": "fianna-fail-spokesperson-tanaiste-foreign-affairs:111068:by-1996-12-31",
    "personId": "111068",
    "officeId": "fianna-fail-spokesperson-tanaiste-foreign-affairs",
@@ -410,6 +653,42 @@
      "page": "149",
      "url": "https://doi.org/10.1080/07907189708406579",
      "fact": "07907189708406579#2"
+    }
+   ]
+  },
+  {
+   "id": "fianna-fail-spokesperson-tourism-and-trade:112722:1995-01-16",
+   "personId": "112722",
+   "officeId": "fianna-fail-spokesperson-tourism-and-trade",
+   "start": "1995-01-16",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code David-Andrews.D.1965-04-21); decided by research (two sources): Oireachtas member database: David Andrews (David-Andrews.D.1965-04-21) a member of 27th Dáil in 1995 (fianna fail); Wikipedia, \"David Andrews (politician)\", has him a FF member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 101468: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#46"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#47"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#28"
     }
    ]
   },
@@ -706,6 +985,36 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-agriculture-and-food:101249:by-1989-12-31",
+   "personId": "101249",
+   "officeId": "fine-gael-spokesperson-agriculture-and-food",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1990-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Paul-Connaughton.S.1977-10-27); decided by research (two sources): Oireachtas member database: Paul Connaughton (Paul-Connaughton.S.1977-10-27) a member of 26th Dáil in 1989 (fine gael); Wikipedia, \"Paul Connaughton Snr\", names the office (front-bench brief); the other candidate(s): 127231: the Oireachtas record does not show it in 1989",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#8"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#6"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-agriculture-and-food:108711:by-1991-12-31",
    "personId": "108711",
    "officeId": "fine-gael-spokesperson-agriculture-and-food",
@@ -724,6 +1033,28 @@
      "page": "140",
      "url": "https://doi.org/10.1080/07907189208406503",
      "fact": "07907189208406503#6"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-agriculture-and-food:111172:by-1992-12-31",
+   "personId": "111172",
+   "officeId": "fine-gael-spokesperson-agriculture-and-food",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1992-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) a member of 27th Dáil in 1992 (fine gael); Wikipedia, \"Ivan Yates\", names the office (front-bench brief); the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#42"
     }
    ]
   },
@@ -948,6 +1279,28 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-defence:101249:by-1988-12-31",
+   "personId": "101249",
+   "officeId": "fine-gael-spokesperson-defence",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Paul-Connaughton.S.1977-10-27); decided by research (two sources): Oireachtas member database: Paul Connaughton (Paul-Connaughton.S.1977-10-27) a member of 25th Dáil in 1988 (fine gael); Wikipedia, \"Paul Connaughton Snr\", names the office (front-bench brief); the other candidate(s): 127231: the Oireachtas record does not show it in 1988",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#10"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-defence:101986:by-1991-12-31",
    "personId": "101986",
    "officeId": "fine-gael-spokesperson-defence",
@@ -988,6 +1341,28 @@
      "page": "212",
      "url": "https://doi.org/10.1080/07907189808406595",
      "fact": "07907189808406595#10"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-defence:102011:by-2000-12-31",
+   "personId": "102011",
+   "officeId": "fine-gael-spokesperson-defence",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Finucane.D.1989-06-29); decided by research (two sources): Oireachtas member database: Michael Finucane (Michael-Finucane.D.1989-06-29) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Michael Finucane\", names the office (front-bench brief); the other candidate(s): 112599: no Oireachtas member record; 124874: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#15"
     }
    ]
   },
@@ -1040,6 +1415,72 @@
      "page": "126",
      "url": "https://doi.org/10.1080/07907189108406491",
      "fact": "07907189108406491#4"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-defence-and-the-marine:103677:1993-03-04",
+   "personId": "103677",
+   "officeId": "fine-gael-spokesperson-defence-and-the-marine",
+   "start": "1993-03-04",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 27th Dáil in 1993 (fine gael); Wikipedia, \"Seán Barrett (politician)\", names the office (front-bench brief); the other candidate(s): 158197: the Oireachtas record does not show it in 1993",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#38"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-defence-gaeltacht:109754:by-1992-12-31",
+   "personId": "109754",
+   "officeId": "fine-gael-spokesperson-defence-gaeltacht",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1992-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-V-Farrelly.D.1981-06-30); decided by research (two sources): Oireachtas member database: John V. Farrelly (John-V-Farrelly.D.1981-06-30) a member of 26th Dáil in 1992 (fine gael); Wikipedia, \"John V. Farrelly\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 109660: no Oireachtas member record; 127655: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#41"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-economic-development:111172:by-1997-12-31",
+   "personId": "111172",
+   "officeId": "fine-gael-spokesperson-economic-development",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1997-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) a member of 28th Dáil in 1997 (fine gael); Wikipedia, \"Ivan Yates\", names the office (front-bench brief); the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "King, Simon; Gillespie, Gordon, 'Irish political data 1997', Irish Political Studies 13(1) (1998), pp. 211-279",
+     "page": "212",
+     "url": "https://doi.org/10.1080/07907189808406595",
+     "fact": "07907189808406595#16"
     }
    ]
   },
@@ -1103,6 +1544,50 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-education:100700:by-1992-12-31",
+   "personId": "100700",
+   "officeId": "fine-gael-spokesperson-education",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1992-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 27th Dáil in 1992 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#43"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-education:100700:1993-03-04",
+   "personId": "100700",
+   "officeId": "fine-gael-spokesperson-education",
+   "start": "1993-03-04",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 27th Dáil in 1992 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#39"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-education:100772:by-1997-12-31",
    "personId": "100772",
    "officeId": "fine-gael-spokesperson-education",
@@ -1143,6 +1628,28 @@
      "page": "289",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#18"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-education-and-science:100481:by-2001-09",
+   "personId": "100481",
+   "officeId": "fine-gael-spokesperson-education-and-science",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2001-09",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Creed.D.1989-06-29); decided by research (two sources): Oireachtas member database: Michael Creed (Michael-Creed.D.1989-06-29) a member of 28th Dáil in 2001 (fine gael); Wikipedia, \"Michael Creed\", names the office (front-bench brief); the other candidate(s): 118089: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Data Section – Republic of Ireland', Irish Political Studies 17(sup1) (2003), pp. 17-85",
+     "page": "17",
+     "url": "https://doi.org/10.1080/07907180412331333098",
+     "fact": "07907180412331333098#7"
     }
    ]
   },
@@ -1441,6 +1948,28 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-environment-and-local-government:111172:by-2000-12-31",
+   "personId": "111172",
+   "officeId": "fine-gael-spokesperson-environment-and-local-government",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Ivan Yates\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#21"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-environment-and-local-government:100667:by-2001-09",
    "personId": "100667",
    "officeId": "fine-gael-spokesperson-environment-and-local-government",
@@ -1459,6 +1988,28 @@
      "page": "17",
      "url": "https://doi.org/10.1080/07907180412331333098",
      "fact": "07907180412331333098#19"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-environment-and-local-government:102041:by-2001-09",
+   "personId": "102041",
+   "officeId": "fine-gael-spokesperson-environment-and-local-government",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2001-09",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Olivia-Mitchell.D.1997-06-26); decided by research (two sources): Oireachtas member database: Olivia Mitchell (Olivia-Mitchell.D.1997-06-26) a member of 28th Dáil in 2001 (fine gael); Wikipedia, \"Olivia Mitchell\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 129768: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Data Section – Republic of Ireland', Irish Political Studies 17(sup1) (2003), pp. 17-85",
+     "page": "17",
+     "url": "https://doi.org/10.1080/07907180412331333098",
+     "fact": "07907180412331333098#20"
     }
    ]
   },
@@ -1532,6 +2083,28 @@
      "page": "170",
      "url": "https://doi.org/10.1080/07907189308406519",
      "fact": "07907189308406519#46"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-finance:111172:1993-03-04",
+   "personId": "111172",
+   "officeId": "fine-gael-spokesperson-finance",
+   "start": "1993-03-04",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) a member of 27th Dáil in 1993 (fine gael); Wikipedia, \"Ivan Yates\", names the office (front-bench brief); the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#43"
     }
    ]
   },
@@ -1660,6 +2233,36 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-foreign-affairs:101924:by-1991-12-31",
+   "personId": "101924",
+   "officeId": "fine-gael-spokesperson-foreign-affairs",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "stillInPostOn": "1992-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-O'Keeffe.D.1977-07-05); decided by research (two sources): Oireachtas member database: Jim O'Keeffe (Jim-O'Keeffe.D.1977-07-05) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Jim O'Keeffe\", names the office (front-bench brief); the other candidate(s): 132563: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#18"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#45"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-foreign-affairs:110248:1993-03-04",
    "personId": "110248",
    "officeId": "fine-gael-spokesperson-foreign-affairs",
@@ -1704,6 +2307,36 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-foreign-affairs:101924:by-2000-12-31",
+   "personId": "101924",
+   "officeId": "fine-gael-spokesperson-foreign-affairs",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "stillInPostOn": "2001-09",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-O'Keeffe.D.1977-07-05); decided by research (two sources): Oireachtas member database: Jim O'Keeffe (Jim-O'Keeffe.D.1977-07-05) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Jim O'Keeffe\", names the office (front-bench brief); the other candidate(s): 132563: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#27"
+    },
+    {
+     "kind": "academic",
+     "title": "'Data Section – Republic of Ireland', Irish Political Studies 17(sup1) (2003), pp. 17-85",
+     "page": "17",
+     "url": "https://doi.org/10.1080/07907180412331333098",
+     "fact": "07907180412331333098#17"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-gaeltacht:101856:by-1988-12-31",
    "personId": "101856",
    "officeId": "fine-gael-spokesperson-gaeltacht",
@@ -1722,6 +2355,43 @@
      "page": "146",
      "url": "https://doi.org/10.1080/07907188908406468",
      "fact": "07907188908406468#22"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-health:111172:by-1988-12-31",
+   "personId": "111172",
+   "officeId": "fine-gael-spokesperson-health",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "stillInPostOn": "1990-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) a member of 25th Dáil in 1988 (fine gael); Wikipedia, \"Ivan Yates\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#24"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#20"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#18"
     }
    ]
   },
@@ -1866,6 +2536,36 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-industry-and-commerce:103677:by-1989-12-31",
+   "personId": "103677",
+   "officeId": "fine-gael-spokesperson-industry-and-commerce",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1990-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 26th Dáil in 1989 (fine gael); Wikipedia, \"Seán Barrett (politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 158197: the Oireachtas record does not show it in 1989",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#22"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#20"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-industry-and-commerce:110434:by-1991-12-31",
    "personId": "110434",
    "officeId": "fine-gael-spokesperson-industry-and-commerce",
@@ -1892,6 +2592,94 @@
      "page": "170",
      "url": "https://doi.org/10.1080/07907189308406519",
      "fact": "07907189308406519#48"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-justice:103677:by-1988-12-31",
+   "personId": "103677",
+   "officeId": "fine-gael-spokesperson-justice",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 25th Dáil in 1988 (fine gael); Wikipedia, \"Seán Barrett (politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 158197: the Oireachtas record does not show it in 1988",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#28"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-justice:101924:by-1989-12-31",
+   "personId": "101924",
+   "officeId": "fine-gael-spokesperson-justice",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-O'Keeffe.D.1977-07-05); decided by research (two sources): Oireachtas member database: Jim O'Keeffe (Jim-O'Keeffe.D.1977-07-05) a member of 26th Dáil in 1989 (fine gael); Wikipedia, \"Jim O'Keeffe\", names the office (front-bench brief); the other candidate(s): none",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#24"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-justice:101924:by-1990-12-31",
+   "personId": "101924",
+   "officeId": "fine-gael-spokesperson-justice",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1990-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-O'Keeffe.D.1977-07-05); decided by research (two sources): Oireachtas member database: Jim O'Keeffe (Jim-O'Keeffe.D.1977-07-05) a member of 26th Dáil in 1990 (fine gael); Wikipedia, \"Jim O'Keeffe\", names the office (front-bench brief); the other candidate(s): 132563: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#22"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-justice:103677:by-1991-12-31",
+   "personId": "103677",
+   "officeId": "fine-gael-spokesperson-justice",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 25th Dáil in 1988 (fine gael); Wikipedia, \"Seán Barrett (politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 158197: the Oireachtas record does not show it in 1988",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#24"
     }
    ]
   },
@@ -1946,6 +2734,27 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-justice:112297:to-1992-07-05",
+   "personId": "112297",
+   "officeId": "fine-gael-spokesperson-justice",
+   "start": null,
+   "startPrecision": null,
+   "end": "1992-07-05",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "resigned",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Pat-Lee.D.1989-06-29); decided by research (two sources): Oireachtas member database: Pat Lee (Pat-Lee.D.1989-06-29) a member of 26th Dáil in 1992 (fine gael); Wikipedia, \"Pat Lee (politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 129673: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "209",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#92"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-justice:101126:1993-03-04",
    "personId": "101126",
    "officeId": "fine-gael-spokesperson-justice",
@@ -1964,6 +2773,28 @@
      "page": "190",
      "url": "https://doi.org/10.1080/07907189408406534",
      "fact": "07907189408406534#45"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-justice:100700:by-1997-12-31",
+   "personId": "100700",
+   "officeId": "fine-gael-spokesperson-justice",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1997-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 28th Dáil in 1997 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "King, Simon; Gillespie, Gordon, 'Irish political data 1997', Irish Political Studies 13(1) (1998), pp. 211-279",
+     "page": "212",
+     "url": "https://doi.org/10.1080/07907189808406595",
+     "fact": "07907189808406595#24"
     }
    ]
   },
@@ -1994,6 +2825,28 @@
      "page": "17",
      "url": "https://doi.org/10.1080/07907180412331333098",
      "fact": "07907180412331333098#26"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-justice-equality-and-law-reform:101080:by-2000-12-31",
+   "personId": "101080",
+   "officeId": "fine-gael-spokesperson-justice-equality-and-law-reform",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Charles-Flanagan.D.1987-03-10); decided by research (two sources): Oireachtas member database: Charles Flanagan (Charles-Flanagan.D.1987-03-10) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Charles Flanagan\", names the office (front-bench brief); the other candidate(s): 129119: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#33"
     }
    ]
   },
@@ -2038,6 +2891,27 @@
      "page": "140",
      "url": "https://doi.org/10.1080/07907189208406503",
      "fact": "07907189208406503#26"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-labour:103677:1992-01",
+   "personId": "103677",
+   "officeId": "fine-gael-spokesperson-labour",
+   "start": "1992-01",
+   "startPrecision": "month",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 27th Dáil in 1992 (fine gael); Wikipedia, \"Seán Barrett (politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 158197: the Oireachtas record does not show it in 1992",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "203",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#90"
     }
    ]
   },
@@ -2175,6 +3049,50 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-marine:102011:by-1997-12-31",
+   "personId": "102011",
+   "officeId": "fine-gael-spokesperson-marine",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1997-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Finucane.D.1989-06-29); decided by research (two sources): Oireachtas member database: Michael Finucane (Michael-Finucane.D.1989-06-29) a member of 28th Dáil in 1997 (fine gael); Wikipedia, \"Michael Finucane\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 112599: no Oireachtas member record; 124874: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "King, Simon; Gillespie, Gordon, 'Irish political data 1997', Irish Political Studies 13(1) (1998), pp. 211-279",
+     "page": "212",
+     "url": "https://doi.org/10.1080/07907189808406595",
+     "fact": "07907189808406595#26"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-marine-and-natural-resources:101249:by-2000-12-31",
+   "personId": "101249",
+   "officeId": "fine-gael-spokesperson-marine-and-natural-resources",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Paul-Connaughton.S.1977-10-27); decided by research (two sources): Oireachtas member database: Paul Connaughton (Paul-Connaughton.S.1977-10-27) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Paul Connaughton Snr\", names the office (front-bench brief); the other candidate(s): 127231: the Oireachtas record does not show it in 2000",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#38"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-marine-and-natural-resources:103082:by-2001-09",
    "personId": "103082",
    "officeId": "fine-gael-spokesperson-marine-and-natural-resources",
@@ -2219,6 +3137,36 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-public-enterprise:100700:by-2000-12-31",
+   "personId": "100700",
+   "officeId": "fine-gael-spokesperson-public-enterprise",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "stillInPostOn": "2001-09",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 28th Dáil in 2000 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#41"
+    },
+    {
+     "kind": "academic",
+     "title": "'Data Section – Republic of Ireland', Irish Political Studies 17(sup1) (2003), pp. 17-85",
+     "page": "17",
+     "url": "https://doi.org/10.1080/07907180412331333098",
+     "fact": "07907180412331333098#9"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-public-service:17997:by-1991-12-31",
    "personId": "17997",
    "officeId": "fine-gael-spokesperson-public-service",
@@ -2237,6 +3185,28 @@
      "page": "140",
      "url": "https://doi.org/10.1080/07907189208406503",
      "fact": "07907189208406503#33"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-regional-development:101249:by-1992-12-31",
+   "personId": "101249",
+   "officeId": "fine-gael-spokesperson-regional-development",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1992-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Paul-Connaughton.S.1977-10-27); decided by research (two sources): Oireachtas member database: Paul Connaughton (Paul-Connaughton.S.1977-10-27) a member of 27th Dáil in 1992 (fine gael); Wikipedia, \"Paul Connaughton Snr\", names the office (front-bench brief); the other candidate(s): 127231: the Oireachtas record does not show it in 1992",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#54"
     }
    ]
   },
@@ -2285,6 +3255,28 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-social-welfare:101924:by-1988-12-31",
+   "personId": "101924",
+   "officeId": "fine-gael-spokesperson-social-welfare",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-O'Keeffe.D.1977-07-05); decided by research (two sources): Oireachtas member database: Jim O'Keeffe (Jim-O'Keeffe.D.1977-07-05) a member of 25th Dáil in 1988 (fine gael); Wikipedia, \"Jim O'Keeffe\", names the office (front-bench brief); the other candidate(s): 132563: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#34"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-social-welfare:111167:by-1989-12-31",
    "personId": "111167",
    "officeId": "fine-gael-spokesperson-social-welfare",
@@ -2311,6 +3303,28 @@
      "page": "126",
      "url": "https://doi.org/10.1080/07907189108406491",
      "fact": "07907189108406491#28"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-social-welfare:101249:by-1991-12-31",
+   "personId": "101249",
+   "officeId": "fine-gael-spokesperson-social-welfare",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Paul-Connaughton.S.1977-10-27); decided by research (two sources): Oireachtas member database: Paul Connaughton (Paul-Connaughton.S.1977-10-27) a member of 26th Dáil in 1991 (fine gael); Wikipedia, \"Paul Connaughton Snr\", names the office (front-bench brief); the other candidate(s): 127231: the Oireachtas record does not show it in 1991",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#28"
     }
    ]
   },
@@ -2355,6 +3369,28 @@
      "page": "190",
      "url": "https://doi.org/10.1080/07907189408406534",
      "fact": "07907189408406534#46"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-social-welfare:101924:by-1997-12-31",
+   "personId": "101924",
+   "officeId": "fine-gael-spokesperson-social-welfare",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1997-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-O'Keeffe.D.1977-07-05); decided by research (two sources): Oireachtas member database: Jim O'Keeffe (Jim-O'Keeffe.D.1977-07-05) a member of 25th Dáil in 1988 (fine gael); Wikipedia, \"Jim O'Keeffe\", names the office (front-bench brief); the other candidate(s): 132563: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "King, Simon; Gillespie, Gordon, 'Irish political data 1997', Irish Political Studies 13(1) (1998), pp. 211-279",
+     "page": "212",
+     "url": "https://doi.org/10.1080/07907189808406595",
+     "fact": "07907189808406595#30"
     }
    ]
   },
@@ -2544,6 +3580,28 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-tourism:109754:by-1991-12-31",
+   "personId": "109754",
+   "officeId": "fine-gael-spokesperson-tourism",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-V-Farrelly.D.1981-06-30); decided by research (two sources): Oireachtas member database: John V. Farrelly (John-V-Farrelly.D.1981-06-30) a member of 26th Dáil in 1991 (fine gael); Wikipedia, \"John V. Farrelly\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 109660: no Oireachtas member record; 127655: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#32"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-tourism-and-trade:101151:1993-03-04",
    "personId": "101151",
    "officeId": "fine-gael-spokesperson-tourism-and-trade",
@@ -2662,6 +3720,50 @@
    ]
   },
   {
+   "id": "fine-gael-spokesperson-tourism-sport-and-recreation:100481:by-2001-09",
+   "personId": "100481",
+   "officeId": "fine-gael-spokesperson-tourism-sport-and-recreation",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2001-09",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Creed.D.1989-06-29); decided by research (two sources): Oireachtas member database: Michael Creed (Michael-Creed.D.1989-06-29) a member of 28th Dáil in 2001 (fine gael); Wikipedia, \"Michael Creed\", names the office (front-bench brief); the other candidate(s): 118089: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Data Section – Republic of Ireland', Irish Political Studies 17(sup1) (2003), pp. 17-85",
+     "page": "17",
+     "url": "https://doi.org/10.1080/07907180412331333098",
+     "fact": "07907180412331333098#29"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-tourism-sport-and-recreation:100700:by-2001-09",
+   "personId": "100700",
+   "officeId": "fine-gael-spokesperson-tourism-sport-and-recreation",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2001-09",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 28th Dáil in 2001 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", has him a FG member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "'Data Section – Republic of Ireland', Irish Political Studies 17(sup1) (2003), pp. 17-85",
+     "page": "17",
+     "url": "https://doi.org/10.1080/07907180412331333098",
+     "fact": "07907180412331333098#28"
+    }
+   ]
+  },
+  {
    "id": "fine-gael-spokesperson-tourism-transport-and-communications:17997:by-1992-12-31",
    "personId": "17997",
    "officeId": "fine-gael-spokesperson-tourism-transport-and-communications",
@@ -2724,6 +3826,28 @@
      "page": "289",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#5"
+    }
+   ]
+  },
+  {
+   "id": "fine-gael-spokesperson-transport:111172:by-1991-12-31",
+   "personId": "111172",
+   "officeId": "fine-gael-spokesperson-transport",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) a member of 26th Dáil in 1991 (fine gael); Wikipedia, \"Ivan Yates\", names the office (front-bench brief); the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#31"
     }
    ]
   },
@@ -2873,6 +3997,335 @@
    ]
   },
   {
+   "id": "ie-government-chief-whip:103546:by-1992-12-31",
+   "personId": "103546",
+   "officeId": "ie-government-chief-whip",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1992-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Dempsey.D.1987-03-10); decided by research (two sources): Oireachtas member database: Noel Dempsey (Noel-Dempsey.D.1987-03-10) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Noel Dempsey\", names the office; the other candidate(s): 132449: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#38"
+    }
+   ]
+  },
+  {
+   "id": "ie-government-chief-whip:103546:1993-01-12",
+   "personId": "103546",
+   "officeId": "ie-government-chief-whip",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Dempsey.D.1987-03-10); decided by research (two sources): Oireachtas member database: Noel Dempsey (Noel-Dempsey.D.1987-03-10) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Noel Dempsey\", names the office; the other candidate(s): 132449: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#33"
+    }
+   ]
+  },
+  {
+   "id": "ie-government-chief-whip:100700:1995-05-23",
+   "personId": "100700",
+   "officeId": "ie-government-chief-whip",
+   "start": "1995-05-23",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 27th Dáil in 1995 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", names the office; the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "299",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#76"
+    }
+   ]
+  },
+  {
+   "id": "ie-government-chief-whip:103677:to-1995-05-23",
+   "personId": "103677",
+   "officeId": "ie-government-chief-whip",
+   "start": null,
+   "startPrecision": null,
+   "end": "1995-05-23",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 27th Dáil in 1995 (fine gael); Wikipedia, \"Seán Barrett (politician)\", names the office; the other candidate(s): 158197: the Oireachtas record does not show it in 1995",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "299",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#77"
+    }
+   ]
+  },
+  {
+   "id": "ie-government-chief-whip:100700:by-1996-12-31",
+   "personId": "100700",
+   "officeId": "ie-government-chief-whip",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1996-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 27th Dáil in 1995 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", names the office; the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#48"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-agriculture-and-food:103529:1991-11-14",
+   "personId": "103529",
+   "officeId": "ie-minister-for-agriculture-and-food",
+   "start": "1991-11-14",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Woods.D.1977-07-05); decided by research (two sources): Oireachtas member database: Michael Woods (Michael-Woods.D.1977-07-05) Minister for Agriculture and Food 1991-11-14 to 1992-02-11; Wikipedia, \"Michael Woods (Irish politician)\", names the office; the other candidate(s): 122666: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#58"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 22(4) (1992), pp. 437-442",
+     "page": "437",
+     "url": "https://doi.org/10.1111/j.1475-6765.1992.tb00330.x",
+     "fact": "j.1475-6765.1992.tb00330.x#29"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "455",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#5"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-agriculture-food-and-forestry:109620:1993-01-12",
+   "personId": "109620",
+   "officeId": "ie-minister-for-agriculture-food-and-forestry",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1994-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Joe-Walsh.D.1977-07-05); decided by research (two sources): Oireachtas member database: Joe Walsh (Joe-Walsh.D.1977-07-05) Minister for Agriculture, Food and Forestry 1993-01-21 to 1994-12-15; Wikipedia, \"Joe Walsh (Irish politician)\", names the office; the other candidate(s): 129237: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#4"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "332",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#21"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "375",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#4"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-agriculture-food-and-forestry:111172:1994-12-15",
+   "personId": "111172",
+   "officeId": "ie-minister-for-agriculture-food-and-forestry",
+   "start": "1994-12-15",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1997-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Ivan-Yates.D.1981-06-30); decided by research (two sources): Oireachtas member database: Ivan Yates (Ivan-Yates.D.1981-06-30) Minister for Agriculture, Food and Forestry 1994-12-15 to 1997-06-26; Wikipedia, \"Ivan Yates\", names the office; the other candidate(s): 138418: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#4"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "376",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#21"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 30(3-4) (1996), pp. 377-383",
+     "page": "377",
+     "url": "https://doi.org/10.1111/j.1475-6765.1996.tb00690.x",
+     "fact": "j.1475-6765.1996.tb00690.x#4"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#4"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 32(3-4) (1997), pp. 399-404",
+     "page": "399",
+     "url": "https://doi.org/10.1023/a:1006814817329",
+     "fact": "a%3A1006814817329#4"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 34(3-4) (1998), pp. 429-439",
+     "page": "430",
+     "url": "https://doi.org/10.1023/a:1007036532190",
+     "fact": "a%3A1007036532190#4"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-arts-culture-and-the-gaeltacht:100313:1993-01-12",
+   "personId": "100313",
+   "officeId": "ie-minister-for-arts-culture-and-the-gaeltacht",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1997-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-D-Higgins.S.1973-06-01); decided by research (two sources): Oireachtas member database: Michael D. Higgins (Michael-D-Higgins.S.1973-06-01) Minister for Arts, Culture and the Gaeltacht 1993-01-21 to 1994-11-17; Wikipedia, \"Michael D. Higgins\", names the office; the other candidate(s): 112754: no Oireachtas member record; 138512: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "332",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#22"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "375",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#5"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#7"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "376",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#22"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 30(3-4) (1996), pp. 377-383",
+     "page": "377",
+     "url": "https://doi.org/10.1111/j.1475-6765.1996.tb00690.x",
+     "fact": "j.1475-6765.1996.tb00690.x#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 32(3-4) (1997), pp. 399-404",
+     "page": "399",
+     "url": "https://doi.org/10.1023/a:1006814817329",
+     "fact": "a%3A1006814817329#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 34(3-4) (1998), pp. 429-439",
+     "page": "430",
+     "url": "https://doi.org/10.1023/a:1007036532190",
+     "fact": "a%3A1007036532190#5"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-communications:111068:by-1988-12-31",
    "personId": "111068",
    "officeId": "ie-minister-for-communications",
@@ -2941,6 +4394,35 @@
      "page": "146",
      "url": "https://doi.org/10.1080/07907188908406468",
      "fact": "07907188908406468#9"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-defence:100189:by-1989-12-31",
+   "personId": "100189",
+   "officeId": "ie-minister-for-defence",
+   "start": null,
+   "startPrecision": null,
+   "end": "1990-10-31",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "dismissed",
+   "startBy": "1989-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-Lenihan-Snr.S.1957-05-22); decided by research (two sources): Oireachtas member database: Brian Lenihan Snr. (Brian-Lenihan-Snr.S.1957-05-22) Minister for Defence 1989-07-12 to 1990-10-31; Wikipedia, \"Brian Lenihan Snr\", names the office; the other candidate(s): 111071: the Oireachtas record does not show it in 1989",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#33"
     }
    ]
   },
@@ -3058,6 +4540,42 @@
    ]
   },
   {
+   "id": "ie-minister-for-defence:109755:1992-02-11",
+   "personId": "109755",
+   "officeId": "ie-minister-for-defence",
+   "start": "1992-02-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-P-Wilson.D.1973-03-14); decided by research (two sources): Oireachtas member database: John P. Wilson (John-P-Wilson.D.1973-03-14) Minister for Defence 1992-02-11 to 1992-12-14; Wikipedia, \"John Wilson (Irish politician)\", names the office; the other candidate(s): 100976: no Oireachtas member record; 112629: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#20"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#4"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "331",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#4"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-defence:112102:1994-12-15",
    "personId": "112102",
    "officeId": "ie-minister-for-defence",
@@ -3096,6 +4614,63 @@
      "page": "298",
      "url": "https://doi.org/10.1080/07907189608406568",
      "fact": "07907189608406568#75"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-defence:103677:1995-05-21",
+   "personId": "103677",
+   "officeId": "ie-minister-for-defence",
+   "start": "1995-05-21",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1997-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) Minister for Defence 1995-05-23 to 1997-06-26; Wikipedia, \"Seán Barrett (politician)\", names the office; the other candidate(s): 158197: the Oireachtas record does not show it in 1996",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 30(3-4) (1996), pp. 377-383",
+     "page": "377",
+     "url": "https://doi.org/10.1111/j.1475-6765.1996.tb00690.x",
+     "fact": "j.1475-6765.1996.tb00690.x#17"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 32(3-4) (1997), pp. 399-404",
+     "page": "399",
+     "url": "https://doi.org/10.1023/a:1006814817329",
+     "fact": "a%3A1006814817329#6"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 34(3-4) (1998), pp. 429-439",
+     "page": "430",
+     "url": "https://doi.org/10.1023/a:1007036532190",
+     "fact": "a%3A1007036532190#6"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "299",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#74"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#6"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#9"
     }
    ]
   },
@@ -3316,6 +4891,107 @@
    ]
   },
   {
+   "id": "ie-minister-for-energy:100748:by-1988-12-31",
+   "personId": "100748",
+   "officeId": "ie-minister-for-energy",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Smith.D.1969-07-02); decided by research (two sources): Oireachtas member database: Michael Smith (Michael-Smith.D.1969-07-02) Minister for Energy 1988-11-24 to 1989-06-29; Wikipedia, \"Michael Smith (Irish politician)\", names the office; the other candidate(s): 117712: no Oireachtas member record; 117856: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#13"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-energy:101074:by-1989-12-31",
+   "personId": "101074",
+   "officeId": "ie-minister-for-energy",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1992-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Robert-Molloy.D.1965-04-21); decided by research (two sources): Oireachtas member database: Robert Molloy (Robert-Molloy.D.1965-04-21) Minister for Energy 1989-07-12 to 1992-11-04; Wikipedia, \"Bobby Molloy\", names the office; the other candidate(s): 155551: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#11"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#9"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 22(4) (1992), pp. 437-442",
+     "page": "437",
+     "url": "https://doi.org/10.1111/j.1475-6765.1992.tb00330.x",
+     "fact": "j.1475-6765.1992.tb00330.x#7"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#11"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#8"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-energy:101074:1992-02-11",
+   "personId": "101074",
+   "officeId": "ie-minister-for-energy",
+   "start": "1992-02-11",
+   "startPrecision": "day",
+   "end": "1992-11-04",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Robert-Molloy.D.1965-04-21); decided by research (two sources): Oireachtas member database: Robert Molloy (Robert-Molloy.D.1965-04-21) Minister for Energy 1989-07-12 to 1992-11-04; Wikipedia, \"Bobby Molloy\", names the office; the other candidate(s): 155551: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#18"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#24"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-energy:111160:1992-11-04",
    "personId": "111160",
    "officeId": "ie-minister-for-energy",
@@ -3452,6 +5128,106 @@
    ]
   },
   {
+   "id": "ie-minister-for-equality-and-law-reform:111152:1993-01-12",
+   "personId": "111152",
+   "officeId": "ie-minister-for-equality-and-law-reform",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1994-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Mervyn-Taylor.D.1981-06-30); decided by research (two sources): Oireachtas member database: Mervyn Taylor (Mervyn-Taylor.D.1981-06-30) Minister for Equality and Law Reform 1993-01-21 to 1994-11-17; Wikipedia, \"Mervyn Taylor\", names the office; the other candidate(s): 132988: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#10"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "332",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#28"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "375",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#11"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-equality-and-law-reform:111152:1994-12-15",
+   "personId": "111152",
+   "officeId": "ie-minister-for-equality-and-law-reform",
+   "start": "1994-12-15",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1997-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Mervyn-Taylor.D.1981-06-30); decided by research (two sources): Oireachtas member database: Mervyn Taylor (Mervyn-Taylor.D.1981-06-30) Minister for Equality and Law Reform 1993-01-21 to 1994-11-17; Wikipedia, \"Mervyn Taylor\", names the office; the other candidate(s): 132988: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#10"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "376",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#28"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 30(3-4) (1996), pp. 377-383",
+     "page": "377",
+     "url": "https://doi.org/10.1111/j.1475-6765.1996.tb00690.x",
+     "fact": "j.1475-6765.1996.tb00690.x#9"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#10"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 32(3-4) (1997), pp. 399-404",
+     "page": "399",
+     "url": "https://doi.org/10.1023/a:1006814817329",
+     "fact": "a%3A1006814817329#10"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#17"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 34(3-4) (1998), pp. 429-439",
+     "page": "430",
+     "url": "https://doi.org/10.1023/a:1007036532190",
+     "fact": "a%3A1007036532190#10"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-finance:111160:by-1988-12-31",
    "personId": "111160",
    "officeId": "ie-minister-for-finance",
@@ -3576,6 +5352,28 @@
      "page": "430",
      "url": "https://doi.org/10.1023/a:1007036532190",
      "fact": "a%3A1007036532190#11"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-foreign-affairs:100189:by-1988-12-31",
+   "personId": "100189",
+   "officeId": "ie-minister-for-foreign-affairs",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-Lenihan-Snr.S.1957-05-22); decided by research (two sources): Oireachtas member database: Brian Lenihan Snr. (Brian-Lenihan-Snr.S.1957-05-22) Minister for Foreign Affairs 1987-03-10 to 1989-06-29; Wikipedia, \"Brian Lenihan Snr\", names the office; the other candidate(s): 111071: the Oireachtas record does not show it in 1988",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#19"
     }
    ]
   },
@@ -3756,6 +5554,42 @@
      "page": "456",
      "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
      "fact": "j.1475-6765.1993.tb00398.x#12"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-health:109100:1992-02-11",
+   "personId": "109100",
+   "officeId": "ie-minister-for-health",
+   "start": "1992-02-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-F-O'Connell.D.1965-04-21); decided by research (two sources): Oireachtas member database: John F. O'Connell (John-F-O'Connell.D.1965-04-21) Minister for Health 1992-12-14 to 1993-01-12; Wikipedia, \"John O'Connell (Dublin politician)\", names the office; the other candidate(s): 110705: no Oireachtas member record; 114450: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#28"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#11"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "331",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#11"
     }
    ]
   },
@@ -4256,6 +6090,50 @@
    ]
   },
   {
+   "id": "ie-minister-for-social-welfare:103529:by-1988-12-31",
+   "personId": "103529",
+   "officeId": "ie-minister-for-social-welfare",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "stillInPostOn": "1991-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Woods.D.1977-07-05); decided by research (two sources): Oireachtas member database: Michael Woods (Michael-Woods.D.1977-07-05) Minister for Social Welfare 1987-03-10 to 1989-06-29; Wikipedia, \"Michael Woods (Irish politician)\", names the office; the other candidate(s): 122666: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#33"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#29"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#27"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 22(4) (1992), pp. 437-442",
+     "page": "437",
+     "url": "https://doi.org/10.1111/j.1475-6765.1992.tb00330.x",
+     "fact": "j.1475-6765.1992.tb00330.x#13"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-social-welfare:103121:1991-11-14",
    "personId": "103121",
    "officeId": "ie-minister-for-social-welfare",
@@ -4324,6 +6202,42 @@
      "page": "331",
      "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
      "fact": "j.1475-6765.1994.tb00454.x#16"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-social-welfare:103529:1993-01-12",
+   "personId": "103529",
+   "officeId": "ie-minister-for-social-welfare",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1994-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Woods.D.1977-07-05); decided by research (two sources): Oireachtas member database: Michael Woods (Michael-Woods.D.1977-07-05) Minister for Social Welfare 1987-03-10 to 1989-06-29; Wikipedia, \"Michael Woods (Irish politician)\", names the office; the other candidate(s): 122666: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#14"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "332",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#32"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "375",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#15"
     }
    ]
   },
@@ -4424,6 +6338,78 @@
      "page": "456",
      "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
      "fact": "j.1475-6765.1993.tb00398.x#9"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-the-environment:100748:1992-02-11",
+   "personId": "100748",
+   "officeId": "ie-minister-for-the-environment",
+   "start": "1992-02-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Smith.D.1969-07-02); decided by research (two sources): Oireachtas member database: Michael Smith (Michael-Smith.D.1969-07-02) Minister for the Environment 1992-12-14 to 1994-12-14; Wikipedia, \"Michael Smith (Irish politician)\", names the office; the other candidate(s): 117712: no Oireachtas member record; 117856: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#25"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#8"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "331",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#8"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-the-environment:100748:1993-01-12",
+   "personId": "100748",
+   "officeId": "ie-minister-for-the-environment",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1994-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Smith.D.1969-07-02); decided by research (two sources): Oireachtas member database: Michael Smith (Michael-Smith.D.1969-07-02) Minister for the Environment 1992-12-14 to 1994-12-14; Wikipedia, \"Michael Smith (Irish politician)\", names the office; the other candidate(s): 117712: no Oireachtas member record; 117856: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#9"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "332",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#27"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "375",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#10"
     }
    ]
   },
@@ -4544,6 +6530,42 @@
    ]
   },
   {
+   "id": "ie-minister-for-the-gaeltacht:109755:1992-02-11",
+   "personId": "109755",
+   "officeId": "ie-minister-for-the-gaeltacht",
+   "start": "1992-02-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-P-Wilson.D.1973-03-14); decided by research (two sources): Oireachtas member database: John P. Wilson (John-P-Wilson.D.1973-03-14) Minister for the Gaeltacht 1992-02-11 to 1992-12-14; Wikipedia, \"John Wilson (Irish politician)\", names the office; the other candidate(s): 100976: no Oireachtas member record; 112629: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#21"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#5"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "331",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#5"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-the-marine:103121:by-1988-12-31",
    "personId": "103121",
    "officeId": "ie-minister-for-the-marine",
@@ -4562,6 +6584,122 @@
      "page": "146",
      "url": "https://doi.org/10.1080/07907188908406468",
      "fact": "07907188908406468#31"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-the-marine:109755:by-1989-12-31",
+   "personId": "109755",
+   "officeId": "ie-minister-for-the-marine",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1992-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-P-Wilson.D.1973-03-14); decided by research (two sources): Oireachtas member database: John P. Wilson (John-P-Wilson.D.1973-03-14) Minister for the Marine 1989-07-12 to 1992-02-11; Wikipedia, \"John Wilson (Irish politician)\", names the office; the other candidate(s): 100976: no Oireachtas member record; 112629: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#27"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#25"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 22(4) (1992), pp. 437-442",
+     "page": "437",
+     "url": "https://doi.org/10.1111/j.1475-6765.1992.tb00330.x",
+     "fact": "j.1475-6765.1992.tb00330.x#4"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#30"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "455",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#4"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-the-marine:103529:1992-02-11",
+   "personId": "103529",
+   "officeId": "ie-minister-for-the-marine",
+   "start": "1992-02-11",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Woods.D.1977-07-05); decided by research (two sources): Oireachtas member database: Michael Woods (Michael-Woods.D.1977-07-05) Minister for the Marine 1992-12-14 to 1993-01-12; Wikipedia, \"Michael Woods (Irish politician)\", names the office; the other candidate(s): 122666: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "456",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#32"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#15"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "331",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#15"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-the-marine:112722:1993-01-12",
+   "personId": "112722",
+   "officeId": "ie-minister-for-the-marine",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1994-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code David-Andrews.D.1965-04-21); decided by research (two sources): Oireachtas member database: David Andrews (David-Andrews.D.1965-04-21) Minister for the Marine 1993-01-12 to 1994-12-15; Wikipedia, \"David Andrews (politician)\", names the office; the other candidate(s): 101468: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 26(3-4) (1994), pp. 331-337",
+     "page": "332",
+     "url": "https://doi.org/10.1111/j.1475-6765.1994.tb00454.x",
+     "fact": "j.1475-6765.1994.tb00454.x#24"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "375",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#7"
     }
    ]
   },
@@ -4604,6 +6742,63 @@
      "page": "376",
      "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
      "fact": "j.1475-6765.1995.tb00503.x#24"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-the-marine:103677:1995-05-21",
+   "personId": "103677",
+   "officeId": "ie-minister-for-the-marine",
+   "start": "1995-05-21",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1997-01-01",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) Minister for Defence 1995-05-23 to 1997-06-26; Wikipedia, \"Seán Barrett (politician)\", names the office; the other candidate(s): 158197: the Oireachtas record does not show it in 1996",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 30(3-4) (1996), pp. 377-383",
+     "page": "377",
+     "url": "https://doi.org/10.1111/j.1475-6765.1996.tb00690.x",
+     "fact": "j.1475-6765.1996.tb00690.x#17"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 32(3-4) (1997), pp. 399-404",
+     "page": "399",
+     "url": "https://doi.org/10.1023/a:1006814817329",
+     "fact": "a%3A1006814817329#6"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 34(3-4) (1998), pp. 429-439",
+     "page": "430",
+     "url": "https://doi.org/10.1023/a:1007036532190",
+     "fact": "a%3A1007036532190#6"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "299",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#74"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#6"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#9"
     }
    ]
   },
@@ -4697,6 +6892,28 @@
      "page": "430",
      "url": "https://doi.org/10.1023/a:1007036532190",
      "fact": "a%3A1007036532190#15"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-for-tourism-and-transport:109755:by-1988-12-31",
+   "personId": "109755",
+   "officeId": "ie-minister-for-tourism-and-transport",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-P-Wilson.D.1973-03-14); decided by research (two sources): Oireachtas member database: John P. Wilson (John-P-Wilson.D.1973-03-14) Minister for Tourism and Transport 1987-03-31 to 1989-06-29; Wikipedia, \"John Wilson (Irish politician)\", names the office; the other candidate(s): 100976: no Oireachtas member record; 112629: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#35"
     }
    ]
   },
@@ -4847,6 +7064,62 @@
    ]
   },
   {
+   "id": "ie-minister-for-transport-energy-and-communications:100483:1994",
+   "personId": "100483",
+   "officeId": "ie-minister-for-transport-energy-and-communications",
+   "start": "1994",
+   "startPrecision": "year",
+   "end": "1996-11-30",
+   "endPrecision": "day",
+   "began": "appointed",
+   "ended": "resigned",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Lowry.D.1987-03-10); decided by research (two sources): Oireachtas member database: Michael Lowry (Michael-Lowry.D.1987-03-10) Minister for Transport, Energy and Communications 1994-12-15 to 1996-11-30; Wikipedia, \"Michael Lowry (politician)\", names the office; the other candidate(s): 118251: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "210",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#76"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#16"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 28(3-4) (1995), pp. 375-383",
+     "page": "376",
+     "url": "https://doi.org/10.1111/j.1475-6765.1995.tb00503.x",
+     "fact": "j.1475-6765.1995.tb00503.x#34"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 30(3-4) (1996), pp. 377-383",
+     "page": "377",
+     "url": "https://doi.org/10.1111/j.1475-6765.1996.tb00690.x",
+     "fact": "j.1475-6765.1996.tb00690.x#15"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#16"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 32(3-4) (1997), pp. 399-404",
+     "page": "399",
+     "url": "https://doi.org/10.1023/a:1006814817329",
+     "fact": "a%3A1006814817329#16"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-for-transport-energy-and-communications:103082:1996-12-03",
    "personId": "103082",
    "officeId": "ie-minister-for-transport-energy-and-communications",
@@ -4947,6 +7220,52 @@
      "page": "126",
      "url": "https://doi.org/10.1080/07907189108406491",
      "fact": "07907189108406491#40"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:101977:by-1988-12-31",
+   "personId": "101977",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "note": "Minister of State with special responsibility for Forestry (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Liam-Aylward.D.1977-07-05); decided by research (two sources): Oireachtas member database: Liam Aylward (Liam-Aylward.D.1977-07-05) a member of 25th Dáil in 1988 (fianna fail); Wikipedia, \"Liam Aylward\", names the office; the other candidate(s): 129281: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "145",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#38"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:102036:by-1988-12-31",
+   "personId": "102036",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "note": "Minister of State with special responsibility for Office of Public Works (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Treacy.D.1982-07-20); decided by research (two sources): Oireachtas member database: Noel Treacy (Noel-Treacy.D.1982-07-20) a member of 25th Dáil in 1988 (fianna fail); Wikipedia, \"Noel Treacy\", names the office; the other candidate(s): 138536: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "145",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#51"
     }
    ]
   },
@@ -5087,6 +7406,74 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:109620:by-1988-12-31",
+   "personId": "109620",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "stillInPostOn": "1991-12-31",
+   "note": "Minister of State with special responsibility for Food industry (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Joe-Walsh.D.1977-07-05); decided by research (two sources): Oireachtas member database: Joe Walsh (Joe-Walsh.D.1977-07-05) a member of 25th Dáil in 1988 (fianna fail); Wikipedia, \"Joe Walsh (Irish politician)\", names the office; the other candidate(s): 129237: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "145",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#52"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#48"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#50"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#48"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:111162:by-1988-12-31",
+   "personId": "111162",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "note": "Minister of State with special responsibility for Health (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Terry-Leyden.D.1977-07-05); decided by research (two sources): Oireachtas member database: Terry Leyden (Terry-Leyden.D.1977-07-05) a member of 25th Dáil in 1988 (fianna fail); Wikipedia, \"Terry Leyden\", names the office; the other candidate(s): 130911: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "145",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#48"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:112257:by-1988-12-31",
    "personId": "112257",
    "officeId": "ie-minister-of-state",
@@ -5208,6 +7595,29 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:112286:by-1988-12-31",
+   "personId": "112286",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1988-12-31",
+   "note": "Minister of State with special responsibility for Science and technology (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-McCarthy.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán McCarthy (Seán-McCarthy.D.1981-06-30) a member of 25th Dáil in 1988 (fianna fail); Wikipedia, \"Seán McCarthy (Tipperary politician)\", names the office; the other candidate(s): 118881: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "145",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#50"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:127467:by-1988-12-31",
    "personId": "127467",
    "officeId": "ie-minister-of-state",
@@ -5284,6 +7694,37 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:100748:by-1989-12-31",
+   "personId": "100748",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1990-12-31",
+   "note": "Minister of State with special responsibility for Science and technology (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Smith.D.1969-07-02); decided by research (two sources): Oireachtas member database: Michael Smith (Michael-Smith.D.1969-07-02) a member of 26th Dáil in 1989 (fianna fail); Wikipedia, \"Michael Smith (Irish politician)\", names the office; the other candidate(s): 117712: no Oireachtas member record; 117856: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#46"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#48"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:102001:by-1989-12-31",
    "personId": "102001",
    "officeId": "ie-minister-of-state",
@@ -5324,6 +7765,37 @@
      "page": "170",
      "url": "https://doi.org/10.1080/07907189308406519",
      "fact": "07907189308406519#20"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:102036:by-1989-12-31",
+   "personId": "102036",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1990-12-31",
+   "note": "Minister of State with special responsibility for Health (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Treacy.D.1982-07-20); decided by research (two sources): Oireachtas member database: Noel Treacy (Noel-Treacy.D.1982-07-20) a member of 26th Dáil in 1989 (fianna fail); Wikipedia, \"Noel Treacy\", names the office; the other candidate(s): 138536: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#47"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#49"
     }
    ]
   },
@@ -5397,6 +7869,44 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:111162:by-1989-12-31",
+   "personId": "111162",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1989-12-31",
+   "stillInPostOn": "1991-12-31",
+   "note": "Minister of State with special responsibility for Trade and marketing (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Terry-Leyden.D.1977-07-05); decided by research (two sources): Oireachtas member database: Terry Leyden (Terry-Leyden.D.1977-07-05) a member of 26th Dáil in 1989 (fianna fail); Wikipedia, \"Terry Leyden\", names the office; the other candidate(s): 130911: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#43"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#45"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#44"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:101880:by-1991-12-31",
    "personId": "101880",
    "officeId": "ie-minister-of-state",
@@ -5416,6 +7926,52 @@
      "page": "140",
      "url": "https://doi.org/10.1080/07907189208406503",
      "fact": "07907189208406503#39"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:101952:by-1991-12-31",
+   "personId": "101952",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "note": "Minister of State with special responsibility for not stated (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-O'Donoghue.D.1987-03-10); decided by research (two sources): Oireachtas member database: John O'Donoghue (John-O'Donoghue.D.1987-03-10) a member of 26th Dáil in 1991 (fianna fail); Wikipedia, \"John O'Donoghue (politician)\", names the office; the other candidate(s): 129171: no Oireachtas member record; 138469: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#47"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:102015:by-1991-12-31",
+   "personId": "102015",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1991-12-31",
+   "note": "Minister of State with special responsibility for not stated (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-P-Kitt.D.1975-03-04); decided by research (two sources): Oireachtas member database: Michael P. Kitt (Michael-P-Kitt.D.1975-03-04) a member of 26th Dáil in 1991 (fianna fail); Wikipedia, \"Michael P. Kitt\", names the office; the other candidate(s): 155091: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1991', Irish Political Studies 7(1) (1992), pp. 139-163",
+     "page": "140",
+     "url": "https://doi.org/10.1080/07907189208406503",
+     "fact": "07907189208406503#43"
     }
    ]
   },
@@ -5535,6 +8091,75 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:101813:1992-02-13",
+   "personId": "101813",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Tourism, Transport and Communications; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brendan-Kenneally.D.1989-06-29); decided by research (two sources): Oireachtas member database: Brendan Kenneally (Brendan-Kenneally.D.1989-06-29) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Brendan Kenneally\", names the office; the other candidate(s): 119344: no Oireachtas member record; 158226: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#34"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:101928:1992-02-13",
+   "personId": "101928",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Food industry; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-Browne.D.1982-12-14); decided by research (two sources): Oireachtas member database: John Browne (John-Browne.D.1982-12-14) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"John Browne (Fianna Fáil politician)\", names the office; the other candidate(s): 111164: the Oireachtas record does not show it in 1992; 118623: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#32"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:101977:1992-02-13",
+   "personId": "101977",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Youth and sport; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Liam-Aylward.D.1977-07-05); decided by research (two sources): Oireachtas member database: Liam Aylward (Liam-Aylward.D.1977-07-05) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Liam Aylward\", names the office; the other candidate(s): 129281: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#29"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:102004:1992-02-13",
    "personId": "102004",
    "officeId": "ie-minister-of-state",
@@ -5554,6 +8179,52 @@
      "page": "170",
      "url": "https://doi.org/10.1080/07907189308406519",
      "fact": "07907189308406519#33"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:102006:1992-02-13",
+   "personId": "102006",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Science and Technology; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Ahern.D.1982-03-09); decided by research (two sources): Oireachtas member database: Michael Ahern (Michael-Ahern.D.1982-03-09) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Michael Ahern (Irish politician)\", names the office; the other candidate(s): 118370: no Oireachtas member record; 128104: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#35"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:102036:1992-02-13",
+   "personId": "102036",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Public works, Central development committee; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Treacy.D.1982-07-20); decided by research (two sources): Oireachtas member database: Noel Treacy (Noel-Treacy.D.1982-07-20) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Noel Treacy\", names the office; the other candidate(s): 138536: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#36"
     }
    ]
   },
@@ -5600,6 +8271,52 @@
      "page": "170",
      "url": "https://doi.org/10.1080/07907189308406519",
      "fact": "07907189308406519#28"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:103546:1992-02-13",
+   "personId": "103546",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Chief Whip; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Dempsey.D.1987-03-10); decided by research (two sources): Oireachtas member database: Noel Dempsey (Noel-Dempsey.D.1987-03-10) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Noel Dempsey\", names the office; the other candidate(s): 132449: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#24"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:103752:1992-02-13",
+   "personId": "103752",
+   "officeId": "ie-minister-of-state",
+   "start": "1992-02-13",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1992-12-31",
+   "note": "Minister of State with special responsibility for Womens Affairs, Arts and Culture, EC Affairs; start = date new Ministers of State announced; listed as at 31 Dec (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Tom-Kitt.D.1987-03-10); decided by research (two sources): Oireachtas member database: Tom Kitt (Tom-Kitt.D.1987-03-10) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Tom Kitt (politician)\", names the office; the other candidate(s): 129760: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "170",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#25"
     }
    ]
   },
@@ -5696,6 +8413,98 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:100679:1993-01-12",
+   "personId": "100679",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Housing and Urban Renewal (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Emmet-Stagg.D.1987-03-10); decided by research (two sources): Oireachtas member database: Emmet Stagg (Emmet-Stagg.D.1987-03-10) a member of 27th Dáil in 1993 (labour party); Wikipedia, \"Emmet Stagg\", names the office; the other candidate(s): 132233: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#25"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:100702:1993-01-12",
+   "personId": "100702",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Poverty, including EC Poverty Plans, and integration of the tax and social welfare codes (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Joan-Burton.D.1992-12-14); decided by research (two sources): Oireachtas member database: Joan Burton (Joan-Burton.D.1992-12-14) a member of 27th Dáil in 1993 (labour party); Wikipedia, \"Joan Burton\", names the office; the other candidate(s): 129739: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#32"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:101928:1993-01-12",
+   "personId": "101928",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Environmental Protection (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code John-Browne.D.1982-12-14); decided by research (two sources): Oireachtas member database: John Browne (John-Browne.D.1982-12-14) a member of 27th Dáil in 1993 (fianna fail); Wikipedia, \"John Browne (Fianna Fáil politician)\", names the office; the other candidate(s): 111164: the Oireachtas record does not show it in 1993; 118623: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#24"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:101977:1993-01-12",
+   "personId": "101977",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Youth and Sport (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Liam-Aylward.D.1977-07-05); decided by research (two sources): Oireachtas member database: Liam Aylward (Liam-Aylward.D.1977-07-05) a member of 27th Dáil in 1992 (fianna fail); Wikipedia, \"Liam Aylward\", names the office; the other candidate(s): 129281: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#22"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:102004:1993-01-12",
    "personId": "102004",
    "officeId": "ie-minister-of-state",
@@ -5715,6 +8524,52 @@
      "page": "190",
      "url": "https://doi.org/10.1080/07907189408406534",
      "fact": "07907189408406534#26"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:102036:1993-01-12",
+   "personId": "102036",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Energy (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Treacy.D.1982-07-20); decided by research (two sources): Oireachtas member database: Noel Treacy (Noel-Treacy.D.1982-07-20) a member of 27th Dáil in 1993 (fianna fail); Wikipedia, \"Noel Treacy\", names the office; the other candidate(s): 138536: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#29"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:103130:1993-01-12",
+   "personId": "103130",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Food and Horticulture (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-O'Shea.S.1987-04-25); decided by research (two sources): Oireachtas member database: Brian O'Shea (Brian-O'Shea.S.1987-04-25) a member of 27th Dáil in 1993 (labour party); Wikipedia, \"Brian O'Shea (politician)\", names the office; the other candidate(s): 138348: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#28"
     }
    ]
   },
@@ -5742,6 +8597,29 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:103546:1993-01-12",
+   "personId": "103546",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Chief Whip; Office of Public Works (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Noel-Dempsey.D.1987-03-10); decided by research (two sources): Oireachtas member database: Noel Dempsey (Noel-Dempsey.D.1987-03-10) a member of 27th Dáil in 1993 (fianna fail); Wikipedia, \"Noel Dempsey\", names the office; the other candidate(s): 132449: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#18"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:103671:1993-01-12",
    "personId": "103671",
    "officeId": "ie-minister-of-state",
@@ -5765,6 +8643,29 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:103752:1993-01-12",
+   "personId": "103752",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for European Affairs, Overseas Development Aid (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Tom-Kitt.D.1987-03-10); decided by research (two sources): Oireachtas member database: Tom Kitt (Tom-Kitt.D.1987-03-10) a member of 27th Dáil in 1993 (fianna fail); Wikipedia, \"Tom Kitt (politician)\", names the office; the other candidate(s): 129760: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#19"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:109178:1993-01-12",
    "personId": "109178",
    "officeId": "ie-minister-of-state",
@@ -5784,6 +8685,50 @@
      "page": "190",
      "url": "https://doi.org/10.1080/07907189408406534",
      "fact": "07907189408406534#31"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:112100:1993-01-12",
+   "personId": "112100",
+   "officeId": "ie-minister-of-state",
+   "start": "1993-01-12",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "stillInPostOn": "1993-12-31",
+   "note": "Minister of State with special responsibility for Port Development, Safety and Inland Waterways (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Gerry-O'Sullivan.D.1989-06-29); decided by research (two sources): Oireachtas member database: Gerry O'Sullivan (Gerry-O'Sullivan.D.1989-06-29) a member of 27th Dáil in 1993 (labour party); Wikipedia, \"Gerry O'Sullivan\", names the office; the other candidate(s): 122187: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "190",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#27"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:112100:to-1994-08-05",
+   "personId": "112100",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": "1994-08-05",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "died",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Gerry-O'Sullivan.D.1989-06-29); decided by research (two sources): Oireachtas member database: Gerry O'Sullivan (Gerry-O'Sullivan.D.1989-06-29) a member of 27th Dáil in 1994 (labour party); Wikipedia, \"Gerry O'Sullivan\", names the office; the other candidate(s): 122187: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "330",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#87"
     }
    ]
   },
@@ -5843,6 +8788,82 @@
      "page": "149",
      "url": "https://doi.org/10.1080/07907189708406579",
      "fact": "07907189708406579#40"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:100679:by-1994-12-31",
+   "personId": "100679",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1994-12-31",
+   "stillInPostOn": "1996-12-31",
+   "note": "Minister of State with special responsibility for Energy, Transport and Power (as printed) (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Emmet-Stagg.D.1987-03-10); decided by research (two sources): Oireachtas member database: Emmet Stagg (Emmet-Stagg.D.1987-03-10) a member of 27th Dáil in 1994 (labour party); Wikipedia, \"Emmet Stagg\", names the office; the other candidate(s): 132233: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#19"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#19"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#33"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:100702:by-1994-12-31",
+   "personId": "100702",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1994-12-31",
+   "stillInPostOn": "1996-12-31",
+   "note": "Minister of State with special responsibility for Overseas Development Aid (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Joan-Burton.D.1992-12-14); decided by research (two sources): Oireachtas member database: Joan Burton (Joan-Burton.D.1992-12-14) a member of 27th Dáil in 1994 (labour party); Wikipedia, \"Joan Burton\", names the office; the other candidate(s): 129739: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#22"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#22"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#36"
     }
    ]
   },
@@ -6121,6 +9142,67 @@
    ]
   },
   {
+   "id": "ie-minister-of-state:103130:by-1994-12-31",
+   "personId": "103130",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1994-12-31",
+   "stillInPostOn": "1996-12-31",
+   "note": "Minister of State with special responsibility for mental handicap, health promotion, food safety and public health (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-O'Shea.S.1987-04-25); decided by research (two sources): Oireachtas member database: Brian O'Shea (Brian-O'Shea.S.1987-04-25) a member of 27th Dáil in 1994 (labour party); Wikipedia, \"Brian O'Shea (politician)\", names the office; the other candidate(s): 138348: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#20"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#20"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#34"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:103677:by-1994-12-31",
+   "personId": "103677",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1994-12-31",
+   "note": "Minister of State with special responsibility for Chief Whip (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Seán-Barrett.D.1981-06-30); decided by research (two sources): Oireachtas member database: Seán Barrett (Seán-Barrett.D.1981-06-30) a member of 27th Dáil in 1994 (fine gael); Wikipedia, \"Seán Barrett (politician)\", names the office; the other candidate(s): 158197: the Oireachtas record does not show it in 1994",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1994', Irish Political Studies 10(1) (1995), pp. 262-339",
+     "page": "263",
+     "url": "https://doi.org/10.1080/07907189508406552",
+     "fact": "07907189508406552#17"
+    }
+   ]
+  },
+  {
    "id": "ie-minister-of-state:109178:by-1994-12-31",
    "personId": "109178",
    "officeId": "ie-minister-of-state",
@@ -6214,6 +9296,58 @@
      "page": "294",
      "url": "https://doi.org/10.1080/07907189608406568",
      "fact": "07907189608406568#78"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:100700:1995-02-10",
+   "personId": "100700",
+   "officeId": "ie-minister-of-state",
+   "start": "1995-02-10",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 27th Dáil in 1995 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", names the office; the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "294",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#79"
+    }
+   ]
+  },
+  {
+   "id": "ie-minister-of-state:100700:by-1995-12-31",
+   "personId": "100700",
+   "officeId": "ie-minister-of-state",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "1995-12-31",
+   "stillInPostOn": "1996-12-31",
+   "note": "Minister of State with special responsibility for Chief Whip (as the source lists it).",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Jim-Higgins.S.1981-10-08); decided by research (two sources): Oireachtas member database: Jim Higgins (Jim-Higgins.S.1981-10-08) a member of 27th Dáil in 1995 (fine gael); Wikipedia, \"Jim Higgins (Irish politician)\", names the office; the other candidate(s): 113002: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; King, Simon; McElroy, Gail, 'Irish political data 1995', Irish Political Studies 11(1) (1996), pp. 213-308",
+     "page": "214",
+     "url": "https://doi.org/10.1080/07907189608406568",
+     "fact": "07907189608406568#17"
+    },
+    {
+     "kind": "academic",
+     "title": "King, Simon; Wilford, Rick, 'Irish political data 1996', Irish Political Studies 12(1) (1997), pp. 148-210",
+     "page": "149",
+     "url": "https://doi.org/10.1080/07907189708406579",
+     "fact": "07907189708406579#31"
     }
    ]
   },
@@ -6696,6 +9830,28 @@
    ]
   },
   {
+   "id": "irish-labour-spokesperson-arts-heritage-gaeltacht-and-the-islands:103130:by-2000-12-31",
+   "personId": "103130",
+   "officeId": "irish-labour-spokesperson-arts-heritage-gaeltacht-and-the-islands",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-O'Shea.S.1987-04-25); decided by research (two sources): Oireachtas member database: Brian O'Shea (Brian-O'Shea.S.1987-04-25) a member of 28th Dáil in 2000 (labour party); Wikipedia, \"Brian O'Shea (politician)\", names the office (front-bench brief); the other candidate(s): 138348: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#13"
+    }
+   ]
+  },
+  {
    "id": "irish-labour-spokesperson-defence:101902:by-2000-12-31",
    "personId": "101902",
    "officeId": "irish-labour-spokesperson-defence",
@@ -6714,6 +9870,28 @@
      "page": "289",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#16"
+    }
+   ]
+  },
+  {
+   "id": "irish-labour-spokesperson-education-and-science:100775:by-2000-12-31",
+   "personId": "100775",
+   "officeId": "irish-labour-spokesperson-education-and-science",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Róisín-Shortall.D.1992-12-14); decided by research (two sources): Oireachtas member database: Róisín Shortall (Róisín-Shortall.D.1992-12-14) a member of 28th Dáil in 2000 (labour party); Wikipedia, \"Róisín Shortall\", names the office (front-bench brief); the other candidate(s): 128163: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#19"
     }
    ]
   },
@@ -6758,6 +9936,28 @@
      "page": "289",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#25"
+    }
+   ]
+  },
+  {
+   "id": "irish-labour-spokesperson-foreign-affairs:100313:by-2000-12-31",
+   "personId": "100313",
+   "officeId": "irish-labour-spokesperson-foreign-affairs",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-D-Higgins.S.1973-06-01); decided by research (two sources): Oireachtas member database: Michael D. Higgins (Michael-D-Higgins.S.1973-06-01) a member of 28th Dáil in 2000 (labour party); Wikipedia, \"Michael D. Higgins\", names the office (front-bench brief); the other candidate(s): 112754: no Oireachtas member record; 138512: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#28"
     }
    ]
   },
@@ -6828,6 +10028,50 @@
    ]
   },
   {
+   "id": "irish-labour-spokesperson-marine-and-natural-resources:106852:by-2000-12-31",
+   "personId": "106852",
+   "officeId": "irish-labour-spokesperson-marine-and-natural-resources",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Michael-Bell.D.1982-12-14); decided by research (two sources): Oireachtas member database: Michael Bell (Michael-Bell.D.1982-12-14) a member of 28th Dáil in 2000 (labour party); Wikipedia, \"Michael Bell (Irish politician)\", has him a Lab member of the Oireachtas then (the front bench is drawn from them); the other candidate(s): 112909: no Oireachtas member record; 129252: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#39"
+    }
+   ]
+  },
+  {
+   "id": "irish-labour-spokesperson-public-enterprise:100679:by-2000-12-31",
+   "personId": "100679",
+   "officeId": "irish-labour-spokesperson-public-enterprise",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Emmet-Stagg.D.1987-03-10); decided by research (two sources): Oireachtas member database: Emmet Stagg (Emmet-Stagg.D.1987-03-10) a member of 28th Dáil in 2000 (labour party); Wikipedia, \"Emmet Stagg\", names the office (front-bench brief); the other candidate(s): 132233: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#42"
+    }
+   ]
+  },
+  {
    "id": "irish-labour-spokesperson-social-community-and-family-affairs:101295:by-2000-12-31",
    "personId": "101295",
    "officeId": "irish-labour-spokesperson-social-community-and-family-affairs",
@@ -6890,6 +10134,28 @@
      "page": "289",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#48"
+    }
+   ]
+  },
+  {
+   "id": "irish-labour-spokesperson-tourism-sport-and-recreation:103130:by-2000-12-31",
+   "personId": "103130",
+   "officeId": "irish-labour-spokesperson-tourism-sport-and-recreation",
+   "start": null,
+   "startPrecision": null,
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "startBy": "2000-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-O'Shea.S.1987-04-25); decided by research (two sources): Oireachtas member database: Brian O'Shea (Brian-O'Shea.S.1987-04-25) a member of 28th Dáil in 2000 (labour party); Wikipedia, \"Brian O'Shea (politician)\", names the office (front-bench brief); the other candidate(s): 138348: no Oireachtas member record",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "MacCarthaigh, Muiris; Totten, Kelly, 'Irish political data 2001', Irish Political Studies 16(1) (2001), pp. 287-351",
+     "page": "289",
+     "url": "https://doi.org/10.1080/07907180108406647",
+     "fact": "07907180108406647#49"
     }
    ]
   },
@@ -6998,6 +10264,27 @@
    ]
   },
   {
+   "id": "ni-first-minister:48601:2007",
+   "personId": "48601",
+   "officeId": "ni-first-minister",
+   "start": "2007",
+   "startPrecision": "year",
+   "end": null,
+   "endPrecision": null,
+   "began": "appointed",
+   "ended": null,
+   "matchedBy": "name, party and membership in the period (the seats the records hold for the person); decided by research (two sources): NI Assembly member database (data.niassembly.gov.uk, person 88 = Civgraph 48601): First Minister 8 May 2007 to 5 June 2008; Wikipedia, 'Ian Paisley': First Minister of Northern Ireland 2007-2008; the other candidate, 58794, is Ian Paisley Jr (NI Assembly person 89)",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "O'malley, Eoin, 'Ireland', European Journal of Political Research 47(7-8) (2008), pp. 1012-1018",
+     "page": "1018",
+     "url": "https://doi.org/10.1111/j.1475-6765.2008.00796.x",
+     "fact": "j.1475-6765.2008.00796.x#8"
+    }
+   ]
+  },
+  {
    "id": "ni-minister-for-regional-development:84105:to-2000-07-06",
    "personId": "84105",
    "officeId": "ni-minister-for-regional-development",
@@ -7078,6 +10365,130 @@
      "page": "347",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#123"
+    }
+   ]
+  },
+  {
+   "id": "nio-minister-economic-development:900053:1992-04",
+   "personId": "900053",
+   "officeId": "nio-minister-economic-development",
+   "start": "1992-04-14",
+   "startPrecision": "day",
+   "end": "1994-01",
+   "endPrecision": "month",
+   "began": "appointed",
+   "ended": null,
+   "note": "Day of appointment as in the UK Parliament members database (Minister of State, Northern Ireland Office, 14 April 1992).",
+   "matchedBy": "registered non-candidate",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 636",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "636",
+     "citation": "Elliott & Flackes (1999), p. 636",
+     "fact": "oh-0133"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "171",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#56"
+    }
+   ]
+  },
+  {
+   "id": "nio-minister-education:900055:1992-04",
+   "personId": "900055",
+   "officeId": "nio-minister-education",
+   "start": "1992-04",
+   "startPrecision": "month",
+   "end": "1993-05-27",
+   "endPrecision": "day",
+   "began": null,
+   "ended": null,
+   "note": "Day the office ended as in the UK Parliament members database (Parliamentary Under-Secretary, Northern Ireland Office, to 27 May 1993).",
+   "matchedBy": "registered non-candidate",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 636",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "636",
+     "citation": "Elliott & Flackes (1999), p. 636",
+     "fact": "oh-0142"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "191",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#55"
+    }
+   ]
+  },
+  {
+   "id": "nio-minister-environment:900053:1992-04",
+   "personId": "900053",
+   "officeId": "nio-minister-environment",
+   "start": "1992-04-14",
+   "startPrecision": "day",
+   "end": "1994-01",
+   "endPrecision": "month",
+   "began": "appointed",
+   "ended": null,
+   "note": "Day of appointment as in the UK Parliament members database (Minister of State, Northern Ireland Office, 14 April 1992).",
+   "matchedBy": "registered non-candidate",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 636",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "636",
+     "citation": "Elliott & Flackes (1999), p. 636",
+     "fact": "oh-0125"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "171",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#56"
+    }
+   ]
+  },
+  {
+   "id": "nio-minister-finance:900049:1993-06",
+   "personId": "900049",
+   "officeId": "nio-minister-finance",
+   "start": "1993-06-25",
+   "startPrecision": "day",
+   "end": "1997-05",
+   "endPrecision": "month",
+   "began": "appointed",
+   "ended": null,
+   "note": "Day of appointment as in the UK Parliament members database (Minister of State, Northern Ireland Office, 25 June 1993).",
+   "matchedBy": "registered non-candidate",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Office Holders 1968-99, p. 636",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "636",
+     "citation": "Elliott & Flackes (1999), p. 636",
+     "fact": "oh-0118"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "191",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#52"
     }
    ]
   },
@@ -7445,6 +10856,42 @@
      "title": "Courtney, Michael; O'Malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 56(1) (2017), pp. 137-144",
      "url": "https://doi.org/10.1111/2047-8852.12162",
      "fact": "2047-8852.12162#3"
+    }
+   ]
+  },
+  {
+   "id": "tanaiste:100189:by-1988-12-31",
+   "personId": "100189",
+   "officeId": "tanaiste",
+   "start": null,
+   "startPrecision": null,
+   "end": "1990-10-31",
+   "endPrecision": "day",
+   "began": null,
+   "ended": "dismissed",
+   "startBy": "1988-12-31",
+   "matchedBy": "name, party and membership in the period (Oireachtas member code Brian-Lenihan-Snr.S.1957-05-22); decided by research (two sources): Oireachtas member database: Brian Lenihan Snr. (Brian-Lenihan-Snr.S.1957-05-22) Tánaiste 1987-03-10 to 1989-06-29; Wikipedia, \"Brian Lenihan Snr\", names the office; the other candidate(s): 111071: the Oireachtas record does not show it in 1988",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Gallagher, Michael, 'Irish political data, 1988', Irish Political Studies 4(1) (1989), pp. 145-161",
+     "page": "146",
+     "url": "https://doi.org/10.1080/07907188908406468",
+     "fact": "07907188908406468#3"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data, 1989', Irish Political Studies 5(1) (1990), pp. 129-160",
+     "page": "130",
+     "url": "https://doi.org/10.1080/07907189008406481",
+     "fact": "07907189008406481#3"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1990', Irish Political Studies 6(1) (1991), pp. 125-149",
+     "page": "126",
+     "url": "https://doi.org/10.1080/07907189108406491",
+     "fact": "07907189108406491#32"
     }
    ]
   },
@@ -7869,6 +11316,60 @@
      "page": "345",
      "url": "https://doi.org/10.1080/07907180108406647",
      "fact": "07907180108406647#138"
+    }
+   ]
+  },
+  {
+   "id": "workers-party-leader:3288:1992-05-23",
+   "personId": "3288",
+   "officeId": "workers-party-leader",
+   "start": "1992-05-23",
+   "startPrecision": "day",
+   "end": null,
+   "endPrecision": null,
+   "began": null,
+   "ended": null,
+   "note": "Irish Political Data 1992 dates her choice as president at the ard-fheis to 24 May 1992; Irish Political Data 1993 has her appointed president on 13 November 1993, when a special delegate conference approved a new constitution.",
+   "matchedBy": "name, career and dates, checked against the second source",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 234",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "234",
+     "citation": "Elliott & Flackes (1999), p. 234",
+     "fact": "dB-0151"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Derry Journal, 1992-05-29, p. 4",
+     "url": null
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast News-Letter, 1992-05-28, p. 5",
+     "url": null
+    },
+    {
+     "kind": "web",
+     "title": "Wikipedia, \"Marian Donnelly\"",
+     "url": "https://en.wikipedia.org/wiki/Marian_Donnelly",
+     "accessed": "2026-11-07"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick; Arthur, Paul; Fitzgerald, Rona, 'Irish political data 1992', Irish Political Studies 8(1) (1993), pp. 169-214",
+     "page": "208",
+     "url": "https://doi.org/10.1080/07907189308406519",
+     "fact": "07907189308406519#101"
+    },
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael; Wilford, Rick, 'Irish political data 1993', Irish Political Studies 9(1) (1994), pp. 189-245",
+     "page": "242",
+     "url": "https://doi.org/10.1080/07907189408406534",
+     "fact": "07907189408406534#91"
     }
    ]
   }
