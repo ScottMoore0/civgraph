@@ -79,13 +79,22 @@ builds only what changed since the last run. Nothing else is emitted.
   `src/views/`, which ui draws with; the rest) and ui (`tsconfig.project.base.json`, the two
   modules the api imports, `src/page-types.mjs` and `src/templates/proni/record-view.js`; the
   rest, which imports the api).
+- **Node twins.** Two projects check files another project owns a second time, as Node runs them
+  (nodenext resolution, the Node types, no DOM): `packages/core/tsconfig.project.node.json` (core's
+  `.mjs` modules and the `format.js` and `html.js` they import) and
+  `packages/registries/tsconfig.project.browser-node.json` (the generated browser slices). They took over
+  `config/tsconfig.shared.json` (`check:types:shared`, retired 4 Dec 2026, refactor R3) with its flags;
+  `tests/unit/shared-types.test.mjs` holds every file it named there.
 - **A new file** in a package joins its project (most includes are globs) and must check clean.
   `tests/unit/packages-typecheck.test.mjs` holds the projects: every package script file is in
-  exactly one project (the LEFT list of files not yet clean has been empty since 20 Nov 2026,
+  exactly one project, the twins apart (the LEFT list of files not yet clean has been empty since 20 Nov 2026,
   stream w20-refactor, and only shrinks), the flags and include lists only grow, and no file
   silences the checker.
-- The older checks (`check:types:shared`, `:functions`, `:records`, `:intake`, `:ui`,
-  `:pipeline`) still run, over the files outside `packages/` as well.
+- The older checks (`check:types:functions`, `:records`, `:intake`, `:ui`, `:pipeline`) still run,
+  over the files outside `packages/` as well. Retired by refactor R3 (4 Dec 2026), each with a test
+  holding its files and flags where they are now checked: `check:types:shared` (the Node twins),
+  `check:types:functions-strict` (`functions/tsconfig.check.json` has its flags) and
+  `config/tsconfig.ui-strict.json` (the same files and options as `config/tsconfig.ui.json`).
 
 ## Served package modules (`/pkg/`)
 

@@ -35,6 +35,9 @@ const BASELINE = {
   'packages/config/tsconfig.project.node.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/node.mjs', 'src/check.mjs'] },
   'packages/registries/tsconfig.project.browser.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/browser/*.mjs'] },
   'packages/core/tsconfig.project.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/*.js', 'src/*.mjs'] },
+  // The Node twins (4 Dec 2026, refactor R3: config/tsconfig.shared.json's check, as package projects).
+  'packages/registries/tsconfig.project.browser-node.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/browser/*.mjs'] },
+  'packages/core/tsconfig.project.node.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/*.mjs', 'src/format.js', 'src/html.js'] },
   'packages/registries/tsconfig.project.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/*.mjs', 'src/seed/*.mjs', 'src/browser/build.mjs'] },
   'packages/storage/tsconfig.project.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/*.js', '../../functions/_lib/runtime.d.mts'] },
   'packages/storage/tsconfig.project.node.json': { flags: ['noImplicitReturns', 'noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters', 'exactOptionalPropertyTypes', 'noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature'], include: ['src/*.mjs'] },
@@ -53,6 +56,7 @@ const BASELINE = {
 // compiles, or files on LEFT. Take entries out; never add one.
 const EXCLUDE = {
   'packages/registries/tsconfig.project.browser.json': ['src/browser/build.mjs'],
+  'packages/registries/tsconfig.project.browser-node.json': ['src/browser/build.mjs'],
   'packages/ui/tsconfig.project.json': ['src/page-types.mjs', 'src/templates/proni/record-view.js'],
   'packages/map/tsconfig.project.json': ['src/views/**'],
 };
@@ -62,6 +66,15 @@ const EXCLUDE = {
 // map's jquery-shim.js joined their projects), so every package script file is in a project.
 /** @type {string[]} */
 const LEFT = [];
+
+// A twin checks files its primary project owns a second time, in another environment (Node: nodenext
+// resolution, the Node types, no DOM); its files are its primary's, so it owns none. Since 4 Dec 2026
+// (refactor R3, the retired config/tsconfig.shared.json).
+/** @type {Record<string, string>} */
+const TWINS = {
+  'packages/core/tsconfig.project.node.json': 'packages/core/tsconfig.project.json',
+  'packages/registries/tsconfig.project.browser-node.json': 'packages/registries/tsconfig.project.browser.json',
+};
 
 /** @param {string} file repository-relative */
 function readJson(file) {
@@ -145,6 +158,11 @@ test('every package script file is compiled by exactly one project, or is LEFT',
   /** @type {Map<string, string>} */
   const owner = new Map();
   for (const p of projects) {
+    if (TWINS[p]) {
+      const primary = new Set(parsed[TWINS[p]].fileNames.map((/** @type {string} */ abs) => rel(path.resolve(abs))));
+      for (const abs of parsed[p].fileNames) assert.ok(primary.has(rel(path.resolve(abs))), `${rel(abs)} is in the twin ${p} but not in ${TWINS[p]}`);
+      continue;
+    }
     for (const abs of parsed[p].fileNames) {
       const f = rel(path.resolve(abs));
       if (!f.startsWith('packages/')) continue;

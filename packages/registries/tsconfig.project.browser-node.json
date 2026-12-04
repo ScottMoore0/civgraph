@@ -1,0 +1,35 @@
+{
+  "//": "registries-browser-node: the generated browser slices of the registries (src/browser/, without their generator build.mjs, which the registries project checks) checked a second time as Node runs them: nodenext resolution, the Node types, no DOM. It replaced config/tsconfig.shared.json's entry for them (check:types:shared, retired 4 Dec 2026 by refactor R3) with the same flags; tsconfig.project.browser.json checks the same files for the browser. A twin, not an owner: tests/unit/packages-typecheck.test.mjs lets its files belong to that project too. One project of npm run check:types:packages (tsc -b config/tsconfig.packages.json, packages/README.md); not tsconfig.json, which esbuild would read.",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../../tmp/tsbuild/registries-browser-node",
+    "allowJs": true,
+    "checkJs": true,
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolveJsonModule": true,
+    "lib": ["es2023"],
+    "types": ["node"],
+    "skipLibCheck": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noPropertyAccessFromIndexSignature": true
+  },
+  "include": [
+    "src/browser/*.mjs"
+  ],
+  "exclude": [
+    "src/browser/build.mjs"
+  ],
+  "references": []
+}
