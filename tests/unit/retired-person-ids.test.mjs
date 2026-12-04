@@ -12,7 +12,7 @@ import { PARTY_LIST_CANDIDACY, isPartyListCandidacy, summarizeForumRows } from '
 import { RETIRED_PERSON_GRAPH_ELECTION, RETIRED_PERSON_IDS, isRetiredPersonId, retiredPerson, retiredPersonTarget } from '@civgraph/core/retired-person-ids.mjs';
 import { ledgerFailures, readLedger } from '../../scripts/lib/person-address-ledger.mjs';
 import { emptyGraphLedger, graphEntityAliases } from '../../scripts/lib/graph-id-ledger.mjs';
-import { browsePageHandler } from '../../functions/_browse-page.js';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 
 test('the list: 24 Forum lists, each id once, each address once, each answering with a party or the Forum', () => {
   assert.equal(RETIRED_PERSON_IDS.length, 24);
