@@ -39,7 +39,6 @@ import html
 import json
 import os
 import re
-import sqlite3
 import sys
 import unicodedata
 
@@ -51,9 +50,11 @@ NONCAND_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'non-candidate
 HOP_LINKS_FILE = os.path.join(REPO, 'data', 'elections', 'hop', 'hop-person-links.json')
 ELECTIONS_DIR = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections')
 INDEX_FILE = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections_index.json')
+open_sqlite_handle = __import__('runpy').run_path(os.path.join(REPO, 'packages', 'storage', 'src', 'sqlite.py'))['open_sqlite_handle']
 BODY = 'irish-house-of-commons'
 BODY_NAME = 'Irish House of Commons'
 FIRST_NEW_ID = 900171  # the first id after the registered persons of 30 Nov 2026
+NEXT_BLOCK = 902001    # the journal-articles import (import_journal_offices.py) registers from here: kept as they are
 
 # ---------------------------------------------------------------- constituencies (1692-1800 and earlier)
 COUNTIES = ['Antrim', 'Armagh', 'Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Down', 'Dublin', 'Fermanagh',
@@ -238,7 +239,7 @@ class Citations:
     def __init__(self, catalogue):
         self.meta = {}
         if catalogue:
-            con = sqlite3.connect(f'file:{catalogue}?mode=ro', uri=True)
+            con = open_sqlite_handle(catalogue, read_only=True)
             for fname, doi in con.execute('select fname, doi from catalogue'):
                 self.meta[fname] = doi
             con.close()
@@ -648,6 +649,7 @@ def main():
     next_id = FIRST_NEW_ID
     existing = json.load(open(NONCAND_FILE, encoding='utf-8'))
     keep = [p for p in existing['persons'] if int(p['personId']) < FIRST_NEW_ID]
+    keep_after = [p for p in existing['persons'] if int(p['personId']) >= NEXT_BLOCK]
     people.sort(key=lambda p: (fold(p.display).lower(), p.first_year() or 9999))
     for person in people:
         if person.merged_into is not None:
@@ -695,7 +697,9 @@ def main():
     offices_doc['offices'] = [o for o in offices_doc['offices'] if o['id'] not in ours] + offs
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t.get('startBy') or t['end'] or '', t['id']))
     tenures_doc = {'schemaVersion': 1, 'description': TENURES_DESCRIPTION, 'tenures': tenures}
-    existing['persons'] = keep + persons_new
+    if next_id > NEXT_BLOCK:
+        sys.exit(f'FAIL: the new persons run into the block of the journal-articles import ({NEXT_BLOCK})')
+    existing['persons'] = keep + persons_new + keep_after
     polls = poll_files(rows_by_id, cites)
 
     counts = collections.Counter(t['officeId'].split('-')[0] + ('-member' if t['officeId'].startswith('irish-commons-') and t['officeId'] not in ('irish-commons-speaker',) else '') for t in tenures)
@@ -1013,7 +1017,7 @@ def join_rep_peers(people):
 
 
 def load_hop(path):
-    con = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    con = open_sqlite_handle(path, read_only=True)
     out = []
     for url, body in con.execute("select url, body from responses where url like '%/member/%' and status = 200"):
         m = re.search(r'/volume/(1660-1690|1690-1715|1715-1754|1754-1790|1790-1820|1820-1832)/member/[^/?#]+$', url)
@@ -1069,7 +1073,7 @@ def load_records(path):
     union, uk = collections.defaultdict(list), collections.defaultdict(list)
     if not path:
         return union, uk
-    con = sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+    con = open_sqlite_handle(path, read_only=True)
     q = ("select c.election_key, c.person_id, c.name, ct.name from candidacies c join contests ct on "
          "ct.election_key = c.election_key and ct.seq = c.contest_seq where c.elected = 1 and "
          "c.election_key >= 'house-of-commons-of-the-united-kingdom__1801' and c.election_key < 'house-of-commons-of-the-united-kingdom__1860'")

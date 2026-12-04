@@ -20,6 +20,8 @@ export interface TenuresDocument {
     endPrecision: PrecisionOrNull;
     /** Where the start is not known: the date a source shows the person already in post (start is then null). Its precision is the precision it carries. */
     startBy?: Date;
+    /** Where the end is not known: the last date a source shows the person still in post (end is then null). It is not an end: the tenure may have run on. Its precision is the precision it carries. */
+    stillInPostOn?: Date;
     began: "elected" | "appointed" | "co-opted" | "acting" | "by-succession" | null;
     ended: "resigned" | "dismissed" | "died" | "term-ended" | "defeated" | "office-abolished" | null;
     predecessor?: PersonId;

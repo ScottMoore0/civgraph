@@ -22,6 +22,7 @@
           "end": { "$ref": "#/$defs/dateOrNull" },
           "endPrecision": { "$ref": "#/$defs/precisionOrNull" },
           "startBy": { "$ref": "#/$defs/date", "description": "Where the start is not known: the date a source shows the person already in post (start is then null). Its precision is the precision it carries." },
+          "stillInPostOn": { "$ref": "#/$defs/date", "description": "Where the end is not known: the last date a source shows the person still in post (end is then null). It is not an end: the tenure may have run on. Its precision is the precision it carries." },
           "began": { "enum": ["elected", "appointed", "co-opted", "acting", "by-succession", null] },
           "ended": { "enum": ["resigned", "dismissed", "died", "term-ended", "defeated", "office-abolished", null] },
           "predecessor": { "$ref": "#/$defs/personId" },

@@ -195,18 +195,22 @@ export function datedFactCitations(fact, date, precision, events) {
 /**
  * "1972-03 to 1974-01" as a reader's span: "March 1972 – January 1974", "from 1998", "until May
  * 1987". Where a source shows only that the person was in post by a date (startBy), and not when
- * they began, the span says so: "in post by June 1972", "in post by 1974 – 1983".
+ * they began, the span says so: "in post by June 1972", "in post by 1974 – 1983". Where the end is
+ * not known but a source shows the person still in post on a later date (stillInPostOn), the span
+ * says that and gives no end: "from March 1997; still in post on 3 February 2000".
  * @param {string | null | undefined} start
  * @param {string | null | undefined} end
- * @param {{ startBy?: string | null | undefined }} [options]
+ * @param {{ startBy?: string | null | undefined, stillInPostOn?: string | null | undefined }} [options]
  */
-export function formatSpan(start, end, { startBy = null } = {}) {
+export function formatSpan(start, end, { startBy = null, stillInPostOn = null } = {}) {
   const a = formatFactDate(start) || (startBy ? `in post by ${formatFactDate(startBy)}` : '');
   const b = formatFactDate(end);
+  const still = !end && stillInPostOn && stillInPostOn !== startBy
+    ? `still in post ${/^\d{4}-\d{2}-\d{2}$/.test(stillInPostOn) ? 'on' : 'in'} ${formatFactDate(stillInPostOn)}` : '';
   if (a && b) return `${a} – ${b}`;
-  if (a) return start ? `from ${a}` : a;
+  if (a) return [start ? `from ${a}` : a, still].filter(Boolean).join('; ');
   if (b) return `until ${b}`;
-  return '';
+  return still ? still.charAt(0).toUpperCase() + still.slice(1) : '';
 }
 
 /**
@@ -287,11 +291,14 @@ export function checkFactsModel(model, refs = {}) {
     if (!officeIds.has(t.officeId)) err(`${what}: unknown office ${t.officeId}`);
     if (!knownPerson(t.personId)) err(`${what}: unknown person ${t.personId}`);
     for (const f of /** @type {const} */ (['predecessor', 'successor'])) if (t[f] && !knownPerson(t[f])) err(`${what}: unknown ${f} ${t[f]}`);
-    if (!t.start && !t.end && !t.startBy) err(`${what}: neither a start nor an end`);
+    if (!t.start && !t.end && !t.startBy && !t.stillInPostOn) err(`${what}: neither a start nor an end`);
     dates(t, what, [['start', 'startPrecision'], ['end', 'endPrecision']]);
     if (!notAfter(t.start, t.end)) err(`${what}: ends (${t.end}) before it starts (${t.start})`);
     if (t.startBy && t.start) err(`${what}: both a start and an in-post-by date`);
     if (!notAfter(t.startBy, t.end)) err(`${what}: ends (${t.end}) before the date it was in post by (${t.startBy})`);
+    if (t.stillInPostOn && t.end) err(`${what}: both an end and a still-in-post date (the still-in-post date is for a tenure whose end is not known)`);
+    if (!notAfter(t.start, t.stillInPostOn)) err(`${what}: still in post (${t.stillInPostOn}) before it starts (${t.start})`);
+    if (!notAfter(t.startBy, t.stillInPostOn)) err(`${what}: still in post (${t.stillInPostOn}) before the date it was in post by (${t.startBy})`);
     if (t.contest && refs.electionKeys && !refs.electionKeys.has(t.contest)) err(`${what}: unknown contest ${t.contest}`);
     if (!(t.citations || []).length) err(`${what}: no citation`);
   }

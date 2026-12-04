@@ -12,6 +12,7 @@ export default definePlugin({
   sources: [
     { id: 'elliott-flackes-1999', title: 'Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Blackstaff, 1999)', rights: 'facts-with-citation', note: 'Names, offices, parties and dates only, each cited to its page; no text is copied.' },
     { id: 'irish-parliament-articles', title: 'Journal articles on the Parliament of Ireland, the Chief Secretaries and the Irish peerage (Irish Historical Studies, Parliamentary History, English Historical Review, County Louth Archaeological Journal and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, seats, offices, dates and poll figures only, each cited to its page and DOI; no text is copied (owner approval 3 Dec 2026).' },
+    { id: 'journal-articles-offices', title: 'Journal articles on Irish offices and parties (the Irish political data yearbooks of Irish Political Studies, 1988-2020; Irish Historical Studies and others)', rights: 'facts-with-citation', note: 'Held privately by the owner; names, offices, parties and dates only, each cited to its author, title, journal, volume, year, page and DOI; no text is copied (owner approval 4 Dec 2026).' },
     { id: 'history-of-parliament', title: 'The History of Parliament: the House of Commons 1660-1832 (member biographies)', publisher: 'History of Parliament Trust', url: 'https://www.historyofparliamentonline.org/', rights: 'facts-with-citation', note: 'The years of each member\'s seat in the Irish House of Commons ("MP [I]") and his election as a representative peer, cited to the biography (owner cleared 1 Oct 2026).' },
     { id: 'wikidata', title: 'Wikidata', publisher: 'Wikimedia Foundation', url: 'https://www.wikidata.org/', rights: 'public-domain', licence: 'CC0' },
     { id: 'uk-parliament-members', title: 'UK Parliament Members API', publisher: 'UK Parliament', url: 'https://members-api.parliament.uk/', rights: 'OGL', licence: 'Open Parliament Licence v3.0' },
@@ -25,6 +26,9 @@ export default definePlugin({
     hopArchive: { env: 'CIVGRAPH_HOP_ARCHIVE', description: 'the History of Parliament archive (archive.sqlite)' },
     recordsDb: { env: 'CIVGRAPH_RECORDS_DB', description: 'a records build (its SQLite file), for the published UK Commons members of 1801-59' },
     irishParliamentReport: { env: 'CIVGRAPH_IRISH_PARLIAMENT_REPORT', description: 'where the unmapped rows and the person links are written for review' },
+    journalStage3: { env: 'CIVGRAPH_JOURNAL_STAGE3', description: 'the staged extraction of the Irish political data yearbooks (core-pdfs-catalogue stage3: facts.csv, import/)' },
+    journalStage4: { env: 'CIVGRAPH_JOURNAL_STAGE4', description: 'the staged OCR extraction of the stage-4 articles (core-pdfs-catalogue stage4)' },
+    journalOfficesReport: { env: 'CIVGRAPH_JOURNAL_OFFICES_REPORT', description: 'where the unclear person matches, links and new persons are written for review' },
     unmapped: { env: 'CIVGRAPH_FACTS_UNMAPPED', description: 'where the unmapped office strings are written for review' },
   },
   steps: {
@@ -38,6 +42,15 @@ export default definePlugin({
       title: 'Load the Irish House of Commons and Lords to 1800, the Chief Secretaries and the representative peers (data/offices, non-candidate persons, irish-house-of-commons elections)',
       argv: ['python', 'scripts/ingest/facts/import_irish_parliament.py', '--staging', '{input:irishParliamentFacts}', '--catalogue', '{input:irishParliamentCatalogue}',
         '--hop', '{input:hopArchive}', '--records', '{input:recordsDb}', '--report', '{input:irishParliamentReport}', '--write'],
+    },
+    // Offices, tenures and party facts from the journal articles (owner approvals of 4 Dec 2026): the
+    // Irish governments 1988-97, front benches, party leaders, the Provisional Government of 1922 and the
+    // national offices of Ireland before 1801. After 'irish-parliament', whose persons it links to.
+    'journal-offices': {
+      title: 'Load the offices and tenures of the journal articles (data/offices/tenures/journal-articles.json, irish-parliament-offices.json, non-candidate persons from 902001, party events)',
+      argv: ['python', 'scripts/ingest/facts/import_journal_offices.py', '--stage3', '{input:journalStage3}', '--irish-parliament', '{input:irishParliamentFacts}',
+        '--stage4', '{input:journalStage4}', '--catalogue', '{input:irishParliamentCatalogue}', '--records', '{input:recordsDb}',
+        '--report', '{input:journalOfficesReport}', '--write'],
     },
     // The references Wikidata gives for the birth and death dates Civgraph takes from it (owner,
     // 28 Nov 2026). Written to data/facts/, which is no input of the person-id re-stamp.

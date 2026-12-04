@@ -181,6 +181,16 @@ def overlaps(a: dict, b: dict) -> bool:
     return a_start < b_end and b_start < a_end
 
 
+def known_overlaps(other: dict, t: dict) -> bool:
+    """Another file's tenure clashes with one of ours only over the days it is known to cover: an open
+    tenure of a journal article (end null) runs to the last date a source shows the person in post
+    (stillInPostOn, else startBy or start), not on to today."""
+    known_end = other.get('end') or other.get('stillInPostOn') or other.get('startBy') or other.get('start')
+    if known_end and len(known_end) < 10:
+        known_end += '-12-31' if len(known_end) == 4 else '-31'
+    return overlaps({**other, 'end': known_end}, t)
+
+
 def debate_citation(ref: dict) -> dict:
     chamber = ref.get('chamber') or 'dail'
     return {'kind': 'official', 'title': f"{CHAMBERS[chamber]} debate, {long_date(ref['date'])}: {ref['title']}", 'publisher': OIREACHTAS,
@@ -430,7 +440,7 @@ def main(argv: list[str]) -> int:
             continue
         for other in json.loads(path.read_text(encoding='utf-8'))['tenures']:
             for t in tenures:
-                if other['personId'] == t['personId'] and other['officeId'] == t['officeId'] and overlaps(other, t):
+                if other['personId'] == t['personId'] and other['officeId'] == t['officeId'] and known_overlaps(other, t):
                     clashes.append(f"{t['id']} overlaps {other['id']} ({path.name})")
     by_office: dict[str, int] = {}
     for t in tenures:
