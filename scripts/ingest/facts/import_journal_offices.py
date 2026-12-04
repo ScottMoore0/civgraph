@@ -148,6 +148,7 @@ def frontbench_office(group):
         return None
     area = re.sub(r'\s+', ' ', m.group(1)).strip()
     area = re.sub(r'^Tanaiste', 'Tánaiste', area)
+    area = re.sub(r',\s*party leader$', '', area)   # the leadership is a tenure of its own (the party office)
     oid = f'{party[0]}-spokesperson-{slug(fold(area).replace("&", "and"))}'
     return office(oid, f'{party[1]} spokesperson on {area}', party[2], 'opposition-spokesperson', party=party[0],
                   note='A member of the party\'s front bench in opposition.')
@@ -958,8 +959,9 @@ ORDER = ('id', 'personId', 'officeId', 'start', 'startPrecision', 'end', 'endPre
 
 def remap_ids(path, tenures, taken):
     """-> (moved [(tenure, old id)], split [(tenure, old id, new ids)]). The map is a CSV with an old-id column
-    and a surviving-id column (header names containing 'old' and 'surviv' or 'new'); an old id with more than
-    one row is a split, which needs the owner's assignment of each tenure."""
+    and a surviving-id column (header names containing 'old' and 'surviv' or 'new'), and an action column whose
+    redirect rows (merges, links to an existing person) change a person id; an old id with more than one
+    surviving id is a split, which needs the owner's assignment of each tenure."""
     if not path or not os.path.exists(path):
         return [], []
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig')))
@@ -968,8 +970,11 @@ def remap_ids(path, tenures, taken):
     cols = list(rows[0])
     old_col = next(c for c in cols if 'old' in c.lower())
     new_col = next(c for c in cols if c != old_col and ('surviv' in c.lower() or 'new' in c.lower()))
+    action_col = next((c for c in cols if c.lower() == 'action'), None)
     to = collections.defaultdict(set)
     for r in rows:
+        if action_col and 'redirect' not in r[action_col] and 'split' not in r[action_col]:
+            continue   # a tenure move, a date or seat fix, a row left for the owner: not a change of person id
         if r[old_col].strip() and r[new_col].strip() and r[old_col].strip() != r[new_col].strip():
             to[r[old_col].strip()].add(r[new_col].strip())
     moved, split = [], []
