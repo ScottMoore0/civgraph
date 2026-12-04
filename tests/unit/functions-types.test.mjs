@@ -4,7 +4,7 @@
 //
 //   node --test tests/unit/functions-types.test.mjs
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -56,15 +56,18 @@ test('no file the check covers silences it', () => {
   }
 });
 
-test('the beyond-strict check (functions/tsconfig.strict.json) keeps its two flags, covers the Functions\' folders and runs in the chain', () => {
-  const strict = JSON.parse(readFileSync(path.join(ROOT, 'functions', 'tsconfig.strict.json'), 'utf8'));
-  assert.equal(strict.extends, './tsconfig.check.json');
-  for (const flag of ['noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature']) assert.equal(strict.compilerOptions[flag], true, flag);
-  // functions/tsconfig.check.json has both itself since 20 Nov 2026 (w20-refactor); only add flags.
-  const check = JSON.parse(readFileSync(path.join(ROOT, 'functions', 'tsconfig.check.json'), 'utf8'));
-  for (const flag of ['noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature']) assert.equal(check.compilerOptions[flag], true, `tsconfig.check.json ${flag}`);
-  for (const entry of ['**/*.js', '_lib/runtime.d.mts', '../packages/storage/src/*.js', '../packages/api/src/**/*.js', '../packages/config/src/config.js']) assert.ok(strict.include.includes(entry), entry);
+// functions/tsconfig.strict.json (check:types:functions-strict, stream rf9-api-storage) retired on 4 Dec 2026
+// (refactor R3): it was this config with noUncheckedIndexedAccess and noPropertyAccessFromIndexSignature,
+// which this config has itself since 20 Nov 2026 (w20-refactor), over a subset of its include, and it
+// let errors in packages/core files pass as notes where tsc -p fails. Every entry it had stays here.
+const RETIRED_STRICT_INCLUDE = ['**/*.js', '_lib/runtime.d.mts', '../packages/storage/src/*.js', '../packages/api/src/**/*.js', '../packages/config/src/config.js'];
+
+test('the retired beyond-strict check: its two flags and every entry of its include are in this config, run by tsc -p', () => {
+  assert.equal(existsSync(path.join(ROOT, 'functions', 'tsconfig.strict.json')), false, 'functions/tsconfig.strict.json is retired');
+  for (const flag of ['noUncheckedIndexedAccess', 'noPropertyAccessFromIndexSignature']) assert.equal(config.compilerOptions[flag], true, `tsconfig.check.json ${flag}`);
+  for (const entry of RETIRED_STRICT_INCLUDE) assert.ok(config.include.includes(entry), `tsconfig.check.json lost ${entry}`);
   const scripts = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
-  assert.equal(scripts['check:types:functions-strict'], 'node scripts/lib/typecheck.mjs functions/tsconfig.strict.json');
-  assert.ok(scripts.check.split('&&').map((s) => s.trim()).includes('npm run check:types:functions-strict'));
+  assert.equal(scripts['check:types:functions'], 'node node_modules/typescript/bin/tsc -p functions/tsconfig.check.json');
+  assert.equal(scripts['check:types:functions-strict'], undefined);
+  assert.doesNotMatch(scripts.check, /check:types:functions-strict/);
 });
