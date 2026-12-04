@@ -52,6 +52,8 @@ const RECORD_PAGE = /^\/browse\/([a-z-]+)\//;
  * and for the operator's entry form CIVGRAPH_ALLOW_DEV_AUTH + CIVGRAPH_DEV_AUTH_EMAIL + CIVGRAPH_ADMINS
  * or CIVGRAPH_LIVE_OPERATORS), and the live counts in a local folder (tmp/live-counts/, ELECTIONS_LIVE,
  * a BlobStore over the folder that the handlers take as it is: packages/storage boundBlobStore).
+ * The polls are private and outside the repository: ELECTIONS_POLLS is the CIVGRAPH_POLLS_DIR
+ * folder (polls.json, sources.json); without it the polls route answers 503 when switched on.
  * Unset, they answer 404 as in production.
  */
 export const PREVIEW_ROUTES = /** @type {const} */ ({
@@ -96,6 +98,8 @@ async function answerPreview(requestUrl, { method, headers, body = null }) {
   /** @type {Record<string, unknown>} */
   const env = Object.fromEntries(PREVIEW_ENV.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]]));
   if (env['CIVGRAPH_ELECTIONS_LIVE'] === '1') Object.assign(env, { ELECTIONS_LIVE: fsBlobStore(LOCAL_LIVE_DIR) });
+  const pollsDir = buildVar('CIVGRAPH_POLLS_DIR');
+  if (env['CIVGRAPH_ELECTIONS_POLLS'] === '1' && pollsDir) Object.assign(env, { ELECTIONS_POLLS: fsBlobStore(path.resolve(REPO_ROOT, pollsDir)) });
   if (existsSync(RECORDS_DB)) {
     Object.assign(env, recordsEnv(RECORDS_DB));
   }

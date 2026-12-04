@@ -1,30 +1,31 @@
 #!/usr/bin/env node
 /**
- * The polls of the Elections app's polls page (owner decision O-C, 29 Nov 2026: "Build it, but do
- * not put it public"), checked and written as a module the Pages Function imports:
+ * Checks the polls of the Elections app's polls page (owner decision O-C, 29 Nov 2026: "Build it,
+ * but do not put it public"). The figures are private (owner, 4 Dec 2026: "Keep them off GitHub
+ * for now"), so the two hand-kept files live outside the repository, in the private folder
+ * CIVGRAPH_POLLS_DIR names (beside CIVGRAPH_VOTES_DIR's; the owner keeps a backup):
  *
- *   data/elections/polls/polls.json, sources.json  (hand-kept: each poll with its citations; each
- *                                                  pollster with its reuse terms)
- *     -> packages/api/src/handlers/elections-preview/polls.data.js
+ *   polls.json    each poll with its citations (figures only where the pollster's terms allow)
+ *   sources.json  each pollster, aggregator and publisher with its reuse terms
  *
- * The data reach a browser only through /_api/elections-preview/polls, which answers 404 unless
- * CIVGRAPH_ELECTIONS_POLLS is '1' (unset in production). They are not a static file of the site,
- * so the switch holds them back as well as the page.
+ * The Function reads them through the ELECTIONS_POLLS store (locally that folder:
+ * packages/loader/src/local-api.mjs), behind CIVGRAPH_ELECTIONS_POLLS (unset in production), so
+ * nothing of them is in the repository or the deployed bundle.
  *
- *   node scripts/build/elections-app/polls-data.mjs          check and rewrite the module
- *   node scripts/build/elections-app/polls-data.mjs --check  exit 1 if the data fail a check or
- *                                                            the module differs from a fresh build
+ *   node scripts/build/elections-app/polls-data.mjs   exit 1 if the files fail a check; says so and
+ *                                                     exits 0 when CIVGRAPH_POLLS_DIR is not set
  *
- * tests/unit/elections-polls-data.test.mjs runs the checks and fails on a stale module.
+ * tests/unit/elections-polls-data.test.mjs runs the checks on the files when the folder is there.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildVar } from '@civgraph/config/node';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-export const POLLS_FILE = 'data/elections/polls/polls.json';
-export const SOURCES_FILE = 'data/elections/polls/sources.json';
-export const MODULE_FILE = 'packages/api/src/handlers/elections-preview/polls.data.js';
+/** The two files' names in CIVGRAPH_POLLS_DIR (and the ELECTIONS_POLLS store's keys). */
+export const POLLS_FILE = 'polls.json';
+export const SOURCES_FILE = 'sources.json';
 
 /** The terms under which a poll's figures may be kept (sources.json termsClass). */
 export const FIGURES_ALLOWED = Object.freeze(['open', 'silent']);
@@ -32,18 +33,32 @@ export const FIGURES_ALLOWED = Object.freeze(['open', 'silent']);
 export const FIGURES_FROM = Object.freeze(['pollster-report', 'ipi-dataset', 'publisher-article', 'secondary-report']);
 
 /**
- * @typedef {{ id: string, jurisdiction: string, pollster: string, client: string | null, fieldworkStart: string | null,
- *   fieldworkEnd: string, published: string | null, sample: number | null, method: string | null,
- *   figures: Record<string, number> | null, figuresFrom: string | null, citations: Array<{ url: string, host: string | null }>,
- *   foundVia: string | null, note: string | null }} PollRow
- * @typedef {{ body: string, baseElection: string, since: string, seats: number, parties: string[] }} Jurisdiction
- * @typedef {{ schemaVersion: number, checked: string, jurisdictions: Record<string, Jurisdiction>,
- *   datasets: Record<string, { name: string, url: string, accessed: string }>, polls: PollRow[] }} PollsFile
- * @typedef {{ id: string, name: string, url: string, covers: string, termsUrl: string | null, termsClass: string, termsQuote: string | null }} SourceRow
- * @typedef {{ schemaVersion: number, checked: string, sources: SourceRow[] }} SourcesFile
- * @typedef {{ checked: string, jurisdictions: Record<string, Jurisdiction>, datasets: PollsFile['datasets'], sources: SourceRow[], polls: PollRow[] }} PollsModule
- *   what the built module holds
+ * @typedef {import('../../../packages/api/src/handlers/elections-preview/polls-types.js').PollsFile} PollsFile
+ * @typedef {import('../../../packages/api/src/handlers/elections-preview/polls-types.js').SourcesFile} SourcesFile
  */
+
+/**
+ * The polls folder (CIVGRAPH_POLLS_DIR, relative to the repository root), or null when it is not
+ * set or holds no polls.json.
+ * @param {NodeJS.ProcessEnv} [env]
+ * @returns {string | null}
+ */
+export function pollsDir(env = process.env) {
+  const dir = buildVar('CIVGRAPH_POLLS_DIR', env);
+  if (!dir) return null;
+  const abs = path.resolve(ROOT, dir);
+  return existsSync(path.join(abs, POLLS_FILE)) ? abs : null;
+}
+
+/**
+ * The two files of a polls folder.
+ * @param {string} dir
+ * @returns {{ polls: PollsFile, sources: SourcesFile }}
+ */
+export function readPolls(dir) {
+  const read = (/** @type {string} */ name) => JSON.parse(readFileSync(path.join(dir, name), 'utf8'));
+  return { polls: read(POLLS_FILE), sources: read(SOURCES_FILE) };
+}
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -81,39 +96,17 @@ export function pollProblems(polls, sources) {
   return out;
 }
 
-/**
- * The module's text: the polls, the sources and the jurisdictions, as one frozen object.
- * @param {PollsFile} polls @param {SourcesFile} sources
- */
-export function pollsModule(polls, sources) {
-  const data = { checked: polls.checked, jurisdictions: polls.jurisdictions, datasets: polls.datasets, sources: sources.sources, polls: polls.polls };
-  return `// Generated by scripts/build/elections-app/polls-data.mjs from ${POLLS_FILE} and ${SOURCES_FILE}; do not edit.\n`
-    + `// Served only by /_api/elections-preview/polls, behind CIVGRAPH_ELECTIONS_POLLS (packages/api/src/handlers/elections-preview/polls.js).\n`
-    + '// One JSON string, parsed once: data, not code (the registry checks read code, R6).\n'
-    + "/** @typedef {import('./polls-types.js').PollsModule} PollsModule */\n"
-    + `export default /** @type {PollsModule} */ (JSON.parse(${JSON.stringify(JSON.stringify(data))}));\n`;
-}
-
-/** @param {string} rel */
-const readJson = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
-
 function main() {
-  const polls = /** @type {PollsFile} */ (readJson(POLLS_FILE));
-  const sources = /** @type {SourcesFile} */ (readJson(SOURCES_FILE));
-  const problems = pollProblems(polls, sources);
-  for (const p of problems) console.error(`polls: ${p}`);
-  const text = pollsModule(polls, sources);
-  const target = path.join(ROOT, MODULE_FILE);
-  if (process.argv.includes('--check')) {
-    let now = '';
-    try { now = readFileSync(target, 'utf8'); } catch { /* missing */ }
-    if (now !== text) console.error(`polls: ${MODULE_FILE} is stale: run node scripts/build/elections-app/polls-data.mjs`);
-    process.exitCode = problems.length || now !== text ? 1 : 0;
+  const dir = pollsDir();
+  if (!dir) {
+    console.log('polls: CIVGRAPH_POLLS_DIR is not set (or has no polls.json): nothing to check (the polls are private, outside the repository)');
     return;
   }
-  if (problems.length) { process.exitCode = 1; return; }
-  writeFileSync(target, text);
-  console.log(`polls: ${polls.polls.length} polls (${polls.polls.filter((p) => p.figures).length} with figures), ${sources.sources.length} sources -> ${MODULE_FILE}`);
+  const { polls, sources } = readPolls(dir);
+  const problems = pollProblems(polls, sources);
+  for (const p of problems) console.error(`polls: ${p}`);
+  process.exitCode = problems.length ? 1 : 0;
+  if (!problems.length) console.log(`polls: ${polls.polls.length} polls (${polls.polls.filter((p) => p.figures).length} with figures), ${sources.sources.length} sources: OK`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

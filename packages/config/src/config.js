@@ -119,6 +119,7 @@ export const BINDINGS = /* @__PURE__ */ Object.freeze({
   CIVGRAPH_SUBMISSIONS: /* @__PURE__ */ Object.freeze({ kind: 'r2', environments: [], optional: true, purpose: 'an alternative contribution store; not bound' }),
   CIVGRAPH_QUARANTINE: /* @__PURE__ */ Object.freeze({ kind: 'r2', environments: [], optional: true, purpose: 'private intake quarantine bucket; deliberately not bound' }),
   ELECTIONS_LIVE: /* @__PURE__ */ Object.freeze({ kind: 'kv', environments: [], optional: true, purpose: "election-night counts as declared (the Elections app's live mode); not bound until the owner approves (29 Nov 2026)" }),
+  ELECTIONS_POLLS: /* @__PURE__ */ Object.freeze({ kind: 'kv', environments: [], optional: true, purpose: "the Elections app's opinion polls (polls.json, sources.json): private, kept off the repository (owner, 4 Dec 2026); locally the CIVGRAPH_POLLS_DIR folder; not bound" }),
   ASSETS: /* @__PURE__ */ Object.freeze({ kind: 'assets', environments: ['production', 'preview'], builtin: true, purpose: 'the Pages static assets' }),
 });
 

@@ -1,15 +1,17 @@
 /**
  * The polls page's steps (site/apps/elections/lib/polls.js, owner decision O-C): the base
  * election's contests from extract rows, seats by poll group, the trend's series, the average of
- * the real polls, and every fixed sentence keyed for translation (R10).
+ * the real polls (private, CIVGRAPH_POLLS_DIR: skipped, saying so, without it), and every fixed
+ * sentence keyed for translation (R10).
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { POLL_STRINGS, averageInput, byGroup, fillWords, latestDay, projectionContests, seatsWon, trendSeries } from '../../site/apps/elections/lib/polls.js';
 import { OTHERS, averageSeries, pollAverage } from '@civgraph/core/poll-average.mjs';
+import { pollsDir, readPolls } from '../../scripts/build/elections-app/polls-data.mjs';
 
-const data = JSON.parse(readFileSync(new URL('../../data/elections/polls/polls.json', import.meta.url), 'utf8'));
+const dir = pollsDir();
 
 test('the base contests: candidates by party id, seats from the seats won', () => {
   const contests = projectionContests([
@@ -34,7 +36,9 @@ test('the trend: a line per party and the polls as dots (none for others)', () =
   assert.equal(fillWords('{a} of {b} {c}', { a: 1, b: 2 }), '1 of 2 {c}');
 });
 
-test('the average of the polls held: shares add to 100 and every interval holds its share', () => {
+test('the average of the polls held: shares add to 100 and every interval holds its share',
+  { skip: dir ? false : 'CIVGRAPH_POLLS_DIR is not set (or has no polls.json): the private polls are not averaged in this run' }, () => {
+  const data = readPolls(/** @type {string} */ (dir)).polls;
   for (const [j, jur] of Object.entries(data.jurisdictions)) {
     const polls = data.polls.filter((/** @type {{ jurisdiction: string }} */ p) => p.jurisdiction === j);
     const asOf = latestDay(polls);

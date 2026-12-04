@@ -8,7 +8,9 @@
  *
  * A feature is on only where its variable is exactly '1'. Production does not set them, so there
  * every page and route of both answers 404, with noindex. Locally:
- *   npx wrangler pages dev . --binding CIVGRAPH_ELECTIONS_POLLS=1 --binding CIVGRAPH_ELECTIONS_LIVE=1 --kv ELECTIONS_LIVE
+ *   npx wrangler pages dev . --binding CIVGRAPH_ELECTIONS_POLLS=1 --binding CIVGRAPH_ELECTIONS_LIVE=1 --kv ELECTIONS_LIVE --kv ELECTIONS_POLLS
+ * (the polls store holds the private polls.json and sources.json of CIVGRAPH_POLLS_DIR; the local
+ * servers, packages/loader/src/local-api.mjs, read that folder directly).
  * Turning one on in production is the owner's decision, with its v1 contract, a link and a sitemap entry.
  */
 import { runtimeVar } from '@civgraph/config';

@@ -13,6 +13,8 @@ import { RUNTIME_VARS } from '@civgraph/config';
 import { parseElectionsRoute } from '@civgraph/core/elections-app-routes.mjs';
 import { EXCLUDED } from '@civgraph/api/v1/v1.js';
 import { memoryBlobStore } from '@civgraph/storage/blob.js';
+import { fsBlobStore } from '@civgraph/storage/blob-fs.mjs';
+import { pollsDir } from '../../scripts/build/elections-app/polls-data.mjs';
 
 const ctx = (/** @type {string} */ url, /** @type {Record<string, unknown>} */ env = {}) => /** @type {any} */ ({
   request: new Request(`https://example.test${url}`),
@@ -27,7 +29,7 @@ test('the switches are runtime flags, on only at exactly 1, and production does 
   assert.equal(previewOn({ CIVGRAPH_ELECTIONS_POLLS: '1' }, 'polls'), true);
   assert.equal(previewOn({ CIVGRAPH_ELECTIONS_POLLS: '1' }, 'live'), false);
   const wrangler = readFileSync(new URL('../../wrangler.toml', import.meta.url), 'utf8');
-  for (const name of [...Object.values(PREVIEW_SWITCHES), 'ELECTIONS_LIVE']) assert.doesNotMatch(wrangler, new RegExp(name), `${name} is not in wrangler.toml`);
+  for (const name of [...Object.values(PREVIEW_SWITCHES), 'ELECTIONS_LIVE', 'ELECTIONS_POLLS']) assert.doesNotMatch(wrangler, new RegExp(name), `${name} is not in wrangler.toml`);
   assert.ok(EXCLUDED['/_api/elections-preview/*'], 'not in /api/v1');
 });
 
@@ -53,22 +55,58 @@ test('off: the polls page and its data answer 404, noindex, uncached', async () 
   assert.equal(data.headers.get('X-Robots-Tag'), 'noindex, nofollow');
 });
 
-test('on: the page and the polls, with citations, figures only where the terms allow', async () => {
-  const on = { CIVGRAPH_ELECTIONS_POLLS: '1' };
+/** A made-up polls store (the real figures are private, CIVGRAPH_POLLS_DIR): one open pollster, one citation-only. */
+const samplePolls = () => memoryBlobStore({
+  'polls.json': JSON.stringify({
+    schemaVersion: 1, checked: '2026-01-01', datasets: {},
+    jurisdictions: {
+      'ie-dail': { body: 'dail-eireann', baseElection: 'x', since: '2025-01-01', seats: 10, parties: ['a', 'b', '@others'] },
+      'ni-assembly': { body: 'northern-ireland-assembly', baseElection: 'y', since: '2025-01-01', seats: 10, parties: ['a', 'b', '@others'] },
+    },
+    polls: [
+      { id: 'ie-dail:open-co:2026-01-01', jurisdiction: 'ie-dail', pollster: 'open-co', fieldworkEnd: '2026-01-01', figures: { a: 50, b: 40, '@others': 10 }, figuresFrom: 'pollster-report', citations: [{ url: 'https://example.org/1', host: 'example.org' }] },
+      { id: 'ni-assembly:closed-co:2026-01-02', jurisdiction: 'ni-assembly', pollster: 'closed-co', fieldworkEnd: '2026-01-02', figures: null, figuresFrom: null, citations: [{ url: 'https://example.org/2', host: 'example.org' }] },
+    ],
+  }),
+  'sources.json': JSON.stringify({ schemaVersion: 1, checked: '2026-01-01', sources: [
+    { id: 'open-co', name: 'Open Co', termsClass: 'open' },
+    { id: 'closed-co', name: 'Closed Co', termsClass: 'citation-only' },
+    { id: 'aggregator', name: 'An aggregator', termsClass: 'open' },
+  ] }),
+});
+
+test('on: the page and the polls from the polls store, one jurisdiction at a time', async () => {
+  const on = { CIVGRAPH_ELECTIONS_POLLS: '1', ELECTIONS_POLLS: samplePolls() };
   const page = await serveElectionsShell(ctx('/elections/polls/', on));
   assert.equal(page.status, 200);
   assert.equal(page.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   assert.equal(await page.text(), '<title>Polls and projections - Civgraph Elections</title>');
   const res = await pollsRoute(ctx('/_api/elections-preview/polls?j=ni-assembly', on));
   assert.equal(res.status, 200);
+  assert.equal(res.headers.get('X-Robots-Tag'), 'noindex, nofollow');
   const body = await res.json();
   assert.deepEqual(Object.keys(body.jurisdictions), ['ni-assembly']);
-  assert.ok(body.polls.length > 0 && body.polls.every((/** @type {any} */ p) => p.jurisdiction === 'ni-assembly' && p.citations.length));
-  const terms = new Map(body.sources.map((/** @type {any} */ s) => [s.id, s.termsClass]));
-  for (const p of body.polls) if (p.figures) assert.ok(['open', 'silent'].includes(terms.get(p.pollster)), p.id);
-  assert.ok(body.polls.filter((/** @type {any} */ p) => p.pollster === 'lucidtalk').every((/** @type {any} */ p) => p.figures === null), 'LucidTalk: citations only');
+  assert.deepEqual(body.polls.map((/** @type {any} */ p) => p.id), ['ni-assembly:closed-co:2026-01-02']);
+  assert.deepEqual(body.sources.map((/** @type {any} */ s) => s.id), ['closed-co', 'aggregator'], "this jurisdiction's pollsters, then the aggregators");
   assert.equal((await pollsRoute(ctx('/_api/elections-preview/polls?j=nowhere', on))).status, 400);
 });
+
+test('on without the polls store, or with an empty one: 503, never figures from the bundle', async () => {
+  assert.equal((await pollsRoute(ctx('/_api/elections-preview/polls', { CIVGRAPH_ELECTIONS_POLLS: '1' }))).status, 503);
+  assert.equal((await pollsRoute(ctx('/_api/elections-preview/polls', { CIVGRAPH_ELECTIONS_POLLS: '1', ELECTIONS_POLLS: memoryBlobStore() }))).status, 503);
+  assert.equal((await pollsRoute(ctx('/_api/elections-preview/polls', { ELECTIONS_POLLS: samplePolls() }))).status, 404, 'the switch still decides');
+});
+
+const POLLS_DIR = pollsDir();
+test('on with the private polls (CIVGRAPH_POLLS_DIR): citations everywhere, figures only where the terms allow',
+  { skip: POLLS_DIR ? false : 'CIVGRAPH_POLLS_DIR is not set (or has no polls.json): the private polls are not served in this run' }, async () => {
+    const on = { CIVGRAPH_ELECTIONS_POLLS: '1', ELECTIONS_POLLS: fsBlobStore(/** @type {string} */ (POLLS_DIR)) };
+    const body = await (await pollsRoute(ctx('/_api/elections-preview/polls?j=ni-assembly', on))).json();
+    assert.ok(body.polls.length > 0 && body.polls.every((/** @type {any} */ p) => p.jurisdiction === 'ni-assembly' && p.citations.length));
+    const terms = new Map(body.sources.map((/** @type {any} */ s) => [s.id, s.termsClass]));
+    for (const p of body.polls) if (p.figures) assert.ok(['open', 'silent'].includes(terms.get(p.pollster)), p.id);
+    assert.ok(body.polls.filter((/** @type {any} */ p) => p.pollster === 'lucidtalk').every((/** @type {any} */ p) => p.figures === null), 'LucidTalk: citations only');
+  });
 
 // ------------------------------------------------------------------ election night (O-D)
 

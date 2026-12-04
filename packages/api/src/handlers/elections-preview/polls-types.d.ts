@@ -1,6 +1,7 @@
 /**
- * The shape of ./polls.data.js (built by scripts/build/elections-app/polls-data.mjs from
- * data/elections/polls/), for JSDoc only: nothing imports this file at run time.
+ * The shapes of the private polls files (polls.json, sources.json in CIVGRAPH_POLLS_DIR, served
+ * through the ELECTIONS_POLLS store) and of the answer ./polls.js builds from them, for JSDoc
+ * only: nothing imports this file at run time.
  */
 export {};
 
@@ -12,10 +13,23 @@ export interface PollRow {
 }
 export interface Jurisdiction { body: string; baseElection: string; since: string; seats: number; parties: string[] }
 export interface SourceRow { id: string; name: string; url: string; covers: string; termsUrl: string | null; termsClass: string; termsQuote: string | null }
-export interface PollsModule {
+export type Datasets = Record<string, { name: string; url: string; accessed: string }>;
+/** polls.json */
+export interface PollsFile {
+  schemaVersion: number;
   checked: string;
   jurisdictions: Record<string, Jurisdiction>;
-  datasets: Record<string, { name: string; url: string; accessed: string }>;
+  datasets: Datasets;
+  polls: PollRow[];
+}
+/** sources.json */
+export interface SourcesFile { schemaVersion: number; checked: string; sources: SourceRow[] }
+/** What /_api/elections-preview/polls answers. */
+export interface PollsAnswer {
+  ok: true;
+  checked: string;
+  jurisdictions: Record<string, Jurisdiction>;
+  datasets: Datasets;
   sources: SourceRow[];
   polls: PollRow[];
 }

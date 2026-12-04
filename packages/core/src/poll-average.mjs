@@ -41,7 +41,7 @@ export const POLL_AVERAGE_DEFAULTS = Object.freeze({
 });
 
 /**
- * One published poll, as data/elections/polls/polls.json holds it. `figures` is null for a poll
+ * One published poll, as the private polls.json (CIVGRAPH_POLLS_DIR) holds it. `figures` is null for a poll
  * whose figures are not kept (its terms: a citation only).
  * @typedef {{ id: string, pollster: string, fieldworkEnd: string, sample?: number | null, figures: Record<string, number> | null }} Poll
  * @typedef {{ halfLifeDays: number, windowDays: number, defaultSample: number, sampleCap: number, pollError: number }} AverageOptions

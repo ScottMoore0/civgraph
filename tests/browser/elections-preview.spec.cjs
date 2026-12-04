@@ -5,7 +5,8 @@ const { test, expect } = require('./helpers/no-tile-network.cjs');
 // The local server answers their data with the switches of the process that started it
 // (packages/loader/src/local-api.mjs PREVIEW_ROUTES): unset, as in production, every page says
 // "Not found". With CIVGRAPH_ELECTIONS_POLLS=1 and CIVGRAPH_ELECTIONS_LIVE=1 (and the records build,
-// the extracts and DuckDB's WebAssembly for the projection) the pages are exercised instead.
+// the extracts and DuckDB's WebAssembly for the projection; for the polls, CIVGRAPH_POLLS_DIR: the
+// figures are private, outside the repository) the pages are exercised instead.
 const ON = process.env.CIVGRAPH_ELECTIONS_POLLS === '1' && process.env.CIVGRAPH_ELECTIONS_LIVE === '1';
 
 test.describe('Civgraph Elections: unreleased features', () => {
@@ -20,6 +21,7 @@ test.describe('Civgraph Elections: unreleased features', () => {
 
   test('on: the polls page draws the average, the polls with citations and the projected seats', async ({ page }) => {
     test.skip(!ON, 'needs CIVGRAPH_ELECTIONS_POLLS=1 and CIVGRAPH_ELECTIONS_LIVE=1');
+    test.skip(!process.env.CIVGRAPH_POLLS_DIR, 'needs CIVGRAPH_POLLS_DIR: the poll figures are private, outside the repository');
     test.setTimeout(90000);
     await page.goto('/elections/polls/?j=ie-dail');
     await expect(page.locator('#el-view h1')).toHaveText('Polls and projections', { timeout: 30000 });
