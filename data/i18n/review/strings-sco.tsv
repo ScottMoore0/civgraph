@@ -708,6 +708,17 @@ app.votes_at_the_end_of_each_count_name	app	Votes at the end of each count: {nam
 app.highest_averages_for_each_seat_name	app	Highest averages for each seat: {name}		UNTRANSLATED - English shown
 app.keys_space_plays_or_pauses_the_arrow_keys_step_home_and_	app	Keys: Space plays or pauses, the arrow keys step, Home and End go to the first and last.		UNTRANSLATED - English shown
 app.1_seat	app	1 seat		UNTRANSLATED - English shown
+app.merged	app	Merged		UNTRANSLATED - English shown
+app.divided	app	Divided		UNTRANSLATED - English shown
+app.leading	app	Leading		UNTRANSLATED - English shown
+app.leading_party_votes_2a89ef	app	Leading party votes		UNTRANSLATED - English shown
+app.constituencies_those_won_in_bold	app	Constituencies, those won in bold		UNTRANSLATED - English shown
+app.as_the_source_puts_it_name	app	As the source puts it: {name}.		UNTRANSLATED - English shown
+app.parts	app	Parts		UNTRANSLATED - English shown
+app.all_sources_n	app	All sources ({n})		UNTRANSLATED - English shown
+app.archived_copy	app	(archived copy)		UNTRANSLATED - English shown
+app.original_link_no_longer_available	app	Original link, no longer available		UNTRANSLATED - English shown
+app.cited_for_1_contest	app	cited for 1 contest		UNTRANSLATED - English shown
 browse.required	browse	(required)		UNTRANSLATED - English shown
 browse.unnamed	browse	(unnamed)		UNTRANSLATED - English shown
 browse.1st_pref	browse	1st pref		UNTRANSLATED - English shown
@@ -1386,6 +1397,23 @@ browse.via	browse	via		UNTRANSLATED - English shown
 browse.download_these_results_csv_and_json_cc_by_4_0	browse	Download these results (CSV and JSON, CC BY 4.0)		UNTRANSLATED - English shown
 browse.the_same_results_from_the_api	browse	The same results from the API		UNTRANSLATED - English shown
 browse.every_election_downloads_and_api	browse	Every election: downloads and API		UNTRANSLATED - English shown
+browse.maps_elections_boundary_features_parties_people_offices_	browse	Maps, elections, boundary features, parties, people, offices, register entries, books, tables and source records. Search them all from the box, or open a section below.		UNTRANSLATED - English shown
+browse.ministries_mayoralties_party_leaderships_and_other_offic	browse	Ministries, mayoralties, party leaderships and other offices, with the holders the loaded sources record.		UNTRANSLATED - English shown
+browse.all_offices	browse	All offices		UNTRANSLATED - English shown
+browse.northern_ireland_offices	browse	Northern Ireland offices		UNTRANSLATED - English shown
+browse.search_maps_elections_people	browse	Search maps, elections, people…		UNTRANSLATED - English shown
+browse.filter_name	browse	Filter {name}…		UNTRANSLATED - English shown
+browse.filter_name_2d1687	browse	Filter {name}		UNTRANSLATED - English shown
+browse.pages_of_results	browse	Pages of results		UNTRANSLATED - English shown
+browse.name_found_for_query	browse	{name} found for {query}.		UNTRANSLATED - English shown
+browse.nothing_found_for_query	browse	Nothing found for {query}.		UNTRANSLATED - English shown
+browse.name_could_not_be_loaded	browse	{name} could not be loaded.		UNTRANSLATED - English shown
+browse.name_could_not_be_loaded_just_now	browse	{name} could not be loaded just now.		UNTRANSLATED - English shown
+browse.no_proni_records_match	browse	No PRONI records match.		UNTRANSLATED - English shown
+browse.proni_records_could_not_be_searched_just_now	browse	PRONI records could not be searched just now.		UNTRANSLATED - English shown
+browse.proni_records_n_shown_for_query	browse	PRONI records: {n} shown for {query}.		UNTRANSLATED - English shown
+browse.download_this_list_csv_the_first_n_rows	browse	Download this list (CSV, the first {n} rows)		UNTRANSLATED - English shown
+browse.non_transferable_name	browse	Non-transferable: {name}		UNTRANSLATED - English shown
 catalogue-names.historic_geographies	catalogue-names	Historic Geographies		UNTRANSLATED - English shown
 catalogue-names.the_territorial_fabric_the_units_ireland_has_been_divide	catalogue-names	The territorial fabric: the units Ireland has been divided into, from the townland up.		UNTRANSLATED - English shown
 catalogue-names.government_administration	catalogue-names	Government & Administration		UNTRANSLATED - English shown
@@ -1960,6 +1988,15 @@ catalogue.next_map_name	catalogue	Next map: {name}		UNTRANSLATED - English shown
 catalogue.name_actions	catalogue	{name}: actions		UNTRANSLATED - English shown
 catalogue.map_image	catalogue	Map image		UNTRANSLATED - English shown
 catalogue.n_chosen	catalogue	{n} chosen		UNTRANSLATED - English shown
+catalogue.order_of_the_providers	catalogue	Order of the providers		UNTRANSLATED - English shown
+catalogue.order_by_how_many_series_each_provider_has	catalogue	Order by how many series each provider has		UNTRANSLATED - English shown
+catalogue.order_by_name	catalogue	Order by name		UNTRANSLATED - English shown
+catalogue.reverse_the_order_now_name	catalogue	Reverse the order (now {name})		UNTRANSLATED - English shown
+catalogue.most_maps_first	catalogue	most maps first		UNTRANSLATED - English shown
+catalogue.fewest_maps_first	catalogue	fewest maps first		UNTRANSLATED - English shown
+catalogue.a_to_z	catalogue	A to Z		UNTRANSLATED - English shown
+catalogue.z_to_a	catalogue	Z to A		UNTRANSLATED - English shown
+catalogue.filters_n_set	catalogue	Filters ({n} set)		UNTRANSLATED - English shown
 chrome.language	chrome	Language	Leid	draft - needs review
 chrome.languageDraft	chrome	Draft		UNTRANSLATED - English shown
 chrome.languageDraftTitle	chrome	Preview: the Irish and Ulster-Scots texts are drafts awaiting review		UNTRANSLATED - English shown
@@ -3366,6 +3403,7 @@ pages.spans_several_censuses	pages	Spans several censuses		UNTRANSLATED - Englis
 pages.street_map_openstreetmap_data	pages	Street map (OpenStreetMap data)		UNTRANSLATED - English shown
 pages.detailed_street_map_openfreemap_liberty	pages	Detailed street map (OpenFreeMap Liberty)		UNTRANSLATED - English shown
 pages.quiet_grey_map_openfreemap_positron	pages	Quiet grey map (OpenFreeMap Positron)		UNTRANSLATED - English shown
+pages.dark_map_openfreemap_dark	pages	Dark map (OpenFreeMap Dark)		UNTRANSLATED - English shown
 pages.table_list_pages	pages	Table list pages		UNTRANSLATED - English shown
 pages.the_civgraph_apps_page	pages	The Civgraph apps page.		UNTRANSLATED - English shown
 pages.three_focused_tools_built_on_the_same_data	pages	Three focused tools built on the same data:		UNTRANSLATED - English shown
@@ -3628,6 +3666,8 @@ patterns.show_election_result_for_name_names	patterns	Show election result for {
 patterns.as_name	patterns	as {name}		UNTRANSLATED - English shown
 patterns.convention_of_the_name	patterns	convention of the {name}		UNTRANSLATED - English shown
 patterns.formed_by_a_split_as_name	patterns	formed by a split, as {name}		UNTRANSLATED - English shown
+patterns.name_merged_to_form_name2	patterns	{name} merged to form {name2}		UNTRANSLATED - English shown
+patterns.name_divided_into_name2	patterns	{name} divided into {name2}		UNTRANSLATED - English shown
 search.previous	search	‹ Previous		UNTRANSLATED - English shown
 search.next	search	Next ›		UNTRANSLATED - English shown
 search.first	search	« First		UNTRANSLATED - English shown

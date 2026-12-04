@@ -398,10 +398,10 @@ prose	, how often words and phrases were used in the Dáil, the Seanad, the Nort
 prose	, line up with some ward edges exactly, so those edges can be reused instead of traced.
 prose	, the service run by Ordnance Survey of Northern Ireland (OSNI). Spatial NI publishes maps produced by public bodies, which excludes maps made by citizens, so the 1984 council ward map we digitised could not appear there. On Civgraph they sit alongside everything else.
 prose	: credited to their creators by name, with the original's rights recorded separately from the digitisation.
-prose	: ElectionsNI, the ODI Belfast / NICVA open data project. Civgraph's STV count animation derives from their work, and they and the Electoral Office for Northern Ireland are credited accordingly.
-prose	: OSNI and NISRA material in the north, Tailte Éireann and Central Statistics Office material in the south, and PRONI eCatalogue records.
+prose	: ElectionsNI, the ODI Belfast / NICVA open data project: its election data is under the ODbL, its code under CC BY-SA 4.0. Civgraph's STV count animation derives from their stylesheet, and they and the Electoral Office for Northern Ireland are credited accordingly.
+prose	: OSNI, OpenDataNI and NISRA material in the north, and PRONI eCatalogue records.
 prose	: Parliament of Northern Ireland debates and Acts, scanned from physical copies. No licence is asserted over the underlying material.
-prose	: the Database of British and Irish Hills.
+prose	: Tailte Éireann and Central Statistics Office material in the south, and the Database of British and Irish Hills.
 prose	58 organisations
 prose	A faster, independent interface to search all
 prose	baronies of Ireland
@@ -464,7 +464,7 @@ prose	These are concrete pieces of work that would each make a real difference, 
 prose	Turning the legal documents that define Local Electoral Area boundaries in the Republic - most of them freely available online - into digital boundaries, so local election results can be mapped to the areas that were actually in use. No scanned LEA maps exist, so the boundaries have to be built from the statutory descriptions.
 prose	Wards, DEAs, councils, constituencies, settlements and census data zones all have data attached to them: census and demographic statistics, election results, deprivation indicators, who stood and who won, public spending, geology, rivers, and distance to a hospital or a railway station.
 prose	We aim to record where every item came from. That's the discipline Civgraph runs on, and automated checks enforce it rather than leaving it to memory.
-prose	We aim to update every layer with its provenance: the author, licence, and original source. Open Government Licence material from OSNI and NISRA in the north and Tailte Éireann and the Central Statistics Office in the south, Crown copyright records, volunteer digitisation, and third-party datasets with attribution. Our data is also mirrored to the Internet Archive.
+prose	We aim to update every layer with its provenance: the author, licence, and original source. Open Government Licence material from OSNI and NISRA in the north, CC BY 4.0 material from Tailte Éireann and the Central Statistics Office in the south, Crown copyright records, volunteer digitisation, and third-party datasets with attribution. Our data is also mirrored to the Internet Archive.
 prose	What is left gets drawn in QGIS against the scan, following streets, fences, field boundaries and rail lines, which is what the original surveyors used too.
 prose	You do not need to be able to use GIS software, and you do not need a corrected map. If you know a boundary, a date, a name or a result is wrong, tell us what it should be and where you know it from, and we'll check it and credit you if you'd like.
 code	@civgraph/config
@@ -574,3 +574,25 @@ data	EONI Polling Stations
 data	CC BY-SA 4.0
 data	ODbL and CC BY-SA 4.0
 data	Taoiseach
+# 4 Dec 2026 (w40-refactor-r5): the last lines still to key. Their wholes are keyed where they are interface text.
+# The static pages' paragraphs are prose as their neighbours are (above: four are the new wordings of lines that were there).
+prose	gives citations for a record, a map, a dataset snapshot or the API.
+prose	The Dáil, the Seanad, the Northern Ireland Assembly, the Parliament of Northern Ireland and Westminster: what Civgraph holds for each, their terms, members and divisions, and a search of the debates where the text may be published.
+# Parts: the timeline's list of names ("A, B and C"), its "Changes since" lead (patterns.txt keys each whole), the
+# changes key's last word before the renamed swatch ("line gone" is keyed), a source's count of contests ("cited for
+# {n} contests", "cited for 1 contest"), the list download's row limit ("Download this list (CSV, the first {n} rows)"),
+# a feature's English name beside its Irish one (names, left as they are), and a compacted council election name's notes.
+part	, and
+part	{x}, no boundary changes.
+part	Changes since {x}: {x} step{x}
+part	line gone{x}
+part	cited for {x}
+part	, the first {x} rows
+part	(English)
+part	(aldermen)
+part	(counties)
+# The council kinds compactElectionName matches in an election's name to write its initials ("Armagh RDC"); never shown.
+code	Rural District
+code	Urban District
+code	County Borough
+code	Borough
