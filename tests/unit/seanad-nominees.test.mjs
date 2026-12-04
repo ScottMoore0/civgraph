@@ -18,7 +18,8 @@ const checks = readFileSync(at('data/elections/persons/seanad-nominee-checks.csv
   .map((line) => line.split(','));
 
 test('SN-01 every tenure names an office of Seanad Éireann and a person of the registry', () => {
-  const ids = new Set(offices.filter((/** @type {{ institution: string }} */ o) => o.institution === 'seanad-eireann').map((/** @type {{ id: string }} */ o) => o.id));
+  // the nominee offices of Seanad Éireann (its chair, the Cathaoirleach, is another file's: journal-articles.json)
+  const ids = new Set(offices.filter((/** @type {{ institution: string, kind: string }} */ o) => o.institution === 'seanad-eireann' && o.kind === 'nominated-member').map((/** @type {{ id: string }} */ o) => o.id));
   assert.deepEqual([...ids].sort(), ['seanad-free-state-nominee', 'seanad-taoiseach-nominee']);
   for (const t of tenures) {
     assert.ok(ids.has(t.officeId), t.id);

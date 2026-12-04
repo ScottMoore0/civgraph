@@ -90,6 +90,22 @@
    ]
   },
   {
+   "id": "aontu:founded:2019",
+   "partyId": "aontu",
+   "date": "2019",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "LYNCH, CATHERINE; O'MALLEY, EOIN, 'Ireland: Political Developments and Data in 2019', European Journal of Political Research Political Data Yearbook 59(1) (2020), pp. 187-192",
+     "page": "3",
+     "url": "https://doi.org/10.1111/2047-8852.12284",
+     "fact": "2047-8852.12284#2"
+    }
+   ]
+  },
+  {
    "id": "british-ulster-dominion-party:founded:1975",
    "partyId": "british-ulster-dominion-party",
    "date": "1975",
@@ -201,6 +217,36 @@
      "url": "https://cain.ulster.ac.uk/events/crights/pdfs/csj85.pdf",
      "page": "2",
      "accessed": "2026-11-29"
+    }
+   ]
+  },
+  {
+   "id": "communist-ni:merged-into:1970-03-15",
+   "partyId": "communist-ni",
+   "date": "1970-03-15",
+   "precision": "day",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "communist-party-of-ireland",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/document/2115/",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "210",
+     "citation": "Elliott & Flackes (1999), p. 210"
     }
    ]
   },
@@ -326,6 +372,22 @@
      "page": "46",
      "citation": "Elliott & Flackes (1999), p. 46",
      "fact": "cA-0011"
+    }
+   ]
+  },
+  {
+   "id": "democratic-left:founded:1992",
+   "partyId": "democratic-left",
+   "date": "1992",
+   "precision": "year",
+   "type": "founded",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Marsh, Michael, 'Ireland', European Journal of Political Research 24(4) (1993), pp. 455-466",
+     "page": "461",
+     "url": "https://doi.org/10.1111/j.1475-6765.1993.tb00398.x",
+     "fact": "j.1475-6765.1993.tb00398.x#41"
     }
    ]
   },
@@ -514,6 +576,43 @@
      "page": "296",
      "citation": "Elliott & Flackes (1999), p. 296",
      "fact": "dC-0089"
+    }
+   ]
+  },
+  {
+   "id": "irish-workers-party:merged-into:1970-03-15",
+   "partyId": "irish-workers-party",
+   "date": "1970-03-15",
+   "precision": "day",
+   "type": "merged-into",
+   "relatedParties": [
+    {
+     "partyId": "communist-party-of-ireland",
+     "relation": "merged into"
+    }
+   ],
+   "citations": [
+    {
+     "kind": "web",
+     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/document/2115/",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "web",
+     "title": "Irish Left Archive, Irish Workers' Party (organisation page: Irish Workers' League 1948-1962, then Irish Workers' Party; merged with the Communist Party of Northern Ireland in 1970)",
+     "publisher": "Irish Left Archive",
+     "url": "https://www.leftarchive.ie/organisation/1195/",
+     "accessed": "2026-11-29"
+    },
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "210",
+     "citation": "Elliott & Flackes (1999), p. 210"
     }
    ]
   },
@@ -930,6 +1029,33 @@
    ]
   },
   {
+   "id": "pup:renamed:1979",
+   "partyId": "pup",
+   "date": "1979",
+   "precision": "year",
+   "type": "renamed",
+   "formerName": "Progressive Unionist Group",
+   "name": "Progressive Unionist Party",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 399",
+     "publisher": "Blackstaff Press",
+     "url": null,
+     "page": "399",
+     "citation": "Elliott & Flackes (1999), p. 399",
+     "fact": "dE-0005"
+    },
+    {
+     "kind": "newspaper",
+     "title": "Belfast Telegraph, 21 January 1980, p. 7, \"UPUP and PUP\" (British Newspaper Archive)",
+     "publisher": "Belfast Telegraph",
+     "url": null,
+     "page": "7"
+    }
+   ]
+  },
+  {
    "id": "pup:renamed:1979:progressive-unionist-group",
    "partyId": "pup",
    "date": "1979",
@@ -962,29 +1088,18 @@
    ]
   },
   {
-   "id": "pup:renamed:1979",
-   "partyId": "pup",
-   "date": "1979",
-   "precision": "year",
-   "type": "renamed",
-   "formerName": "Progressive Unionist Group",
-   "name": "Progressive Unionist Party",
+   "id": "renua:launched:2015-03-13",
+   "partyId": "renua",
+   "date": "2015-03-13",
+   "precision": "day",
+   "type": "launched",
    "citations": [
     {
-     "kind": "book",
-     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 399",
-     "publisher": "Blackstaff Press",
-     "url": null,
-     "page": "399",
-     "citation": "Elliott & Flackes (1999), p. 399",
-     "fact": "dE-0005"
-    },
-    {
-     "kind": "newspaper",
-     "title": "Belfast Telegraph, 21 January 1980, p. 7, \"UPUP and PUP\" (British Newspaper Archive)",
-     "publisher": "Belfast Telegraph",
-     "url": null,
-     "page": "7"
+     "kind": "academic",
+     "title": "Courtney, Michael; O'Malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 55(1) (2016), pp. 134-139",
+     "page": "137",
+     "url": "https://doi.org/10.1111/2047-8852.12127",
+     "fact": "2047-8852.12127#1"
     }
    ]
   },
@@ -1139,6 +1254,22 @@
     }
    ],
    "name": "National Council"
+  },
+  {
+   "id": "social-democrats:launched:2015-07-15",
+   "partyId": "social-democrats",
+   "date": "2015-07-15",
+   "precision": "day",
+   "type": "launched",
+   "citations": [
+    {
+     "kind": "academic",
+     "title": "Courtney, Michael; O'Malley, Eoin, 'Ireland', European Journal of Political Research Political Data Yearbook 55(1) (2016), pp. 134-139",
+     "page": "137",
+     "url": "https://doi.org/10.1111/2047-8852.12127",
+     "fact": "2047-8852.12127#4"
+    }
+   ]
   },
   {
    "id": "tuv:registered:2007-10-10",
@@ -1934,73 +2065,6 @@
      "page": "502",
      "citation": "Elliott & Flackes (1999), p. 502",
      "fact": "dF-0146"
-    }
-   ]
-  },
-  {
-   "id": "communist-ni:merged-into:1970-03-15",
-   "partyId": "communist-ni",
-   "date": "1970-03-15",
-   "precision": "day",
-   "type": "merged-into",
-   "relatedParties": [
-    {
-     "partyId": "communist-party-of-ireland",
-     "relation": "merged into"
-    }
-   ],
-   "citations": [
-    {
-     "kind": "web",
-     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
-     "publisher": "Irish Left Archive",
-     "url": "https://www.leftarchive.ie/document/2115/",
-     "accessed": "2026-11-29"
-    },
-    {
-     "kind": "book",
-     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
-     "publisher": "Blackstaff Press",
-     "url": null,
-     "page": "210",
-     "citation": "Elliott & Flackes (1999), p. 210"
-    }
-   ]
-  },
-  {
-   "id": "irish-workers-party:merged-into:1970-03-15",
-   "partyId": "irish-workers-party",
-   "date": "1970-03-15",
-   "precision": "day",
-   "type": "merged-into",
-   "relatedParties": [
-    {
-     "partyId": "communist-party-of-ireland",
-     "relation": "merged into"
-    }
-   ],
-   "citations": [
-    {
-     "kind": "web",
-     "title": "Communist Party of Ireland, For Unity and Socialism (manifesto of the special congress, Belfast, 15 March 1970), Irish Left Archive",
-     "publisher": "Irish Left Archive",
-     "url": "https://www.leftarchive.ie/document/2115/",
-     "accessed": "2026-11-29"
-    },
-    {
-     "kind": "web",
-     "title": "Irish Left Archive, Irish Workers' Party (organisation page: Irish Workers' League 1948-1962, then Irish Workers' Party; merged with the Communist Party of Northern Ireland in 1970)",
-     "publisher": "Irish Left Archive",
-     "url": "https://www.leftarchive.ie/organisation/1195/",
-     "accessed": "2026-11-29"
-    },
-    {
-     "kind": "book",
-     "title": "Sydney Elliott and W. D. Flackes, Northern Ireland: A Political Directory 1968-1999 (Belfast: Blackstaff Press, 1999), Dictionary, p. 210",
-     "publisher": "Blackstaff Press",
-     "url": null,
-     "page": "210",
-     "citation": "Elliott & Flackes (1999), p. 210"
     }
    ]
   },
