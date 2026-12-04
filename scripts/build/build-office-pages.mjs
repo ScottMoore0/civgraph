@@ -46,7 +46,8 @@ const KIND_LABELS = {
   'party-vice-president': 'Party vice-president', 'party-chair': 'Party chair', 'party-vice-chair': 'Party vice-chair',
   'party-general-secretary': 'Party general secretary', 'party-chief-whip': 'Party chief whip', 'party-secretary': 'Party secretary',
   'party-group-leader': 'Leader of a party group', 'nominated-member': 'Nominated member',
-  member: 'Member', 'chief-secretary': 'Chief secretary',
+  member: 'Member', 'chief-secretary': 'Chief secretary', 'opposition-spokesperson': 'Opposition spokesperson',
+  viceroy: 'Viceroy', judge: 'Judge', official: 'Office of state',
 };
 /** @type {Record<string, string>} */
 const JURISDICTIONS = { 'northern-ireland': 'Northern Ireland', ireland: 'Ireland', 'united-kingdom': 'United Kingdom', europe: 'Europe' };
@@ -86,13 +87,13 @@ function main() {
       if (!p) missingPeople += 1;
       return compact({
         personSlug: p?.slug, name: p?.title || p?.name || `person ${t.personId}`,
-        start: t.start, end: t.end, held: formatSpan(t.start, t.end),
+        start: t.start, end: t.end, held: formatSpan(t.start, t.end, { startBy: t.startBy, stillInPostOn: t.stillInPostOn }),
         // a null began or ended reads BEGAN['null'] or ENDED['null'], which is undefined, and compact() drops it
         began: BEGAN[/** @type {string} */ (t.began)], ended: ENDED[/** @type {string} */ (t.ended)], contestKey: t.contest, note: t.note,
         citations: (t.citations || []).map((c) => compact({ title: c.title, url: c.url })),
       });
     });
-    const years = tenures.flatMap((t) => [t.start, t.end]).filter(Boolean).map((d) => Number(String(d).slice(0, 4)));
+    const years = tenures.flatMap((t) => [t.start || t.startBy, t.end || t.stillInPostOn]).filter(Boolean).map((d) => Number(String(d).slice(0, 4)));
     const firstYear = years.length ? Math.min(...years) : null;
     const lastYear = years.length ? Math.max(...years) : null;
     const base = compact({

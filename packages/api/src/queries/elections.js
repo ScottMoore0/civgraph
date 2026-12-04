@@ -75,6 +75,19 @@ const CITES_CONTEST = "ci.subject_type = 'contest' AND ci.subject_key = "
  */
 export const OWN_CITATION = "ci.scope IS NOT 'article'";
 
+/**
+ * Election literature (w40-leaflets, 4 Dec 2026): links to the items an archive holds, by contest
+ * (election_literature, source_file as the citations' subject_key) or for a whole election
+ * (source_file ''). Each item's candidates are candidacy names of its contest, given with their
+ * person ids as read (so a re-stamped or merged id is never stale).
+ */
+const LIT_CONTEST = 'l.election_key = k.election_key AND l.source_file = '
+  + "(CASE WHEN k.source_file LIKE 'data/elections-source/data/elections/%' THEN substr(k.source_file, 38) ELSE k.source_file END)";
+const LIT_COLS = 'l.title, l.url, l.published, l.kind, l.archive';
+const LIT_PEOPLE = "(SELECT json_group_array(json_object('name', j.value, 'personId', "
+  + '(SELECT c.person_id FROM candidacies c WHERE c.election_key = k.election_key AND c.contest_seq = k.seq AND c.name = j.value ORDER BY c.ord LIMIT 1))) '
+  + 'FROM json_each(l.candidates) j) AS candidates';
+
 export const ELECTIONS_API = Object.freeze({
   /** [keyOrSlug] -> { key }: the key first, then the slug */
   keyFor: `SELECT key FROM ${T.elections} WHERE key = ?1 OR slug = ?1 ORDER BY (key = ?1) DESC, key LIMIT 1`,
@@ -135,6 +148,15 @@ export const ELECTIONS_API = Object.freeze({
   personCitations: `SELECT c.election_key AS electionKey, k.seq, k.name AS constituency, ${CITE_COLS} FROM candidacies c `
     + 'JOIN contests k ON k.election_key = c.election_key AND k.seq = c.contest_seq '
     + `JOIN citations ci ON ${CITES_CONTEST} WHERE c.person_id = ?1 AND ${OWN_CITATION} ORDER BY c.election_key, k.seq, c.ord, ci.ord`,
+  /** [key, seq] -> one contest's election literature, in order: title, url, published, kind, archive, candidates (JSON [{ name, personId }]) */
+  contestLiterature: `SELECT ${LIT_COLS}, ${LIT_PEOPLE} FROM contests k JOIN election_literature l ON ${LIT_CONTEST} WHERE k.election_key = ?1 AND k.seq = ?2 ORDER BY l.ord`,
+  /** [key] -> the election literature about a whole election (no contest), in order */
+  electionLiterature: `SELECT ${LIT_COLS} FROM election_literature l WHERE l.election_key = ?1 AND l.source_file = '' ORDER BY l.ord`,
+  /** [personId] -> the election literature of a person's candidacies: electionKey, seq, constituency and the item */
+  personLiterature: `SELECT c.election_key AS electionKey, k.seq, k.name AS constituency, ${LIT_COLS} FROM candidacies c `
+    + 'JOIN contests k ON k.election_key = c.election_key AND k.seq = c.contest_seq '
+    + `JOIN election_literature l ON ${LIT_CONTEST} `
+    + 'WHERE c.person_id = ?1 AND EXISTS (SELECT 1 FROM json_each(l.candidates) j WHERE j.value = c.name) ORDER BY c.election_key, k.seq, l.ord',
   // The places contests were held (the Elections app's place search and area pages, 14 Nov 2026).
   // A place is a contest slug within a body: the records hold no identity for an area across
   // redistributions, so a page groups contests by their slug and says so.

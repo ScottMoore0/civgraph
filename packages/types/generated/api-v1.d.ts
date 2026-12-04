@@ -221,6 +221,25 @@ export interface ElectionsCitationsPersonAnswer {
     }>;
     [key: string]: unknown;
   }>;
+  literature?: Array<{
+    electionKey: string;
+    seq: number;
+    constituency: string;
+    literature: Array<{
+      title: string;
+      url: string;
+      published?: string | null;
+      kind?: string | null;
+      archive?: string;
+      candidates: Array<{
+        name: string;
+        personId: string | null;
+        [key: string]: unknown;
+      }>;
+      [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+  }>;
   [key: string]: unknown;
 }
 
@@ -242,6 +261,19 @@ export interface ElectionsCitationsContestAnswer {
     checkNote: string | null;
     accessed: string | null;
     urlDead: number | null;
+    [key: string]: unknown;
+  }>;
+  literature?: Array<{
+    title: string;
+    url: string;
+    published?: string | null;
+    kind?: string | null;
+    archive?: string;
+    candidates: Array<{
+      name: string;
+      personId: string | null;
+      [key: string]: unknown;
+    }>;
     [key: string]: unknown;
   }>;
   [key: string]: unknown;
@@ -268,6 +300,19 @@ export interface ElectionsCitationsContestByNameAnswer {
     urlDead: number | null;
     [key: string]: unknown;
   }>;
+  literature?: Array<{
+    title: string;
+    url: string;
+    published?: string | null;
+    kind?: string | null;
+    archive?: string;
+    candidates: Array<{
+      name: string;
+      personId: string | null;
+      [key: string]: unknown;
+    }>;
+    [key: string]: unknown;
+  }>;
   [key: string]: unknown;
 }
 
@@ -284,6 +329,19 @@ export interface ElectionsCitationsAnswer {
     contests: number;
     archiveUrl: string | null;
     urlDead: number | null;
+    [key: string]: unknown;
+  }>;
+  literature?: Array<{
+    title: string;
+    url: string;
+    published?: string | null;
+    kind?: string | null;
+    archive?: string;
+    candidates: Array<{
+      name: string;
+      personId: string | null;
+      [key: string]: unknown;
+    }>;
     [key: string]: unknown;
   }>;
   [key: string]: unknown;

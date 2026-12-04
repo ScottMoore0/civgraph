@@ -27,8 +27,8 @@ import { exclusionShownAt } from '../../../pkg/core/src/stv-stages.mjs';
 import { referendumContestHtml } from './referendum.js';
 import { contestChangeFrame, mountContestChange } from './seat-change.js';
 import { votesWentHtml } from './transfers.js';
-import { LINKS_TEXT, literatureFor, volumeFor } from '../lib/links-out.js';
-import { literature, resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
+import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 
 /** A party-list contest's table (keys of data/i18n/strings/elections.txt). */
 export const LIST_TEXT = Object.freeze({ list: 'List', seats: 'Seats won', members: 'Members elected' });
@@ -48,7 +48,7 @@ export async function render(root, route, ctx) {
   const cslug = /** @type {string} */ (route.contest);
   const detail = await electionDetail(eslug);
   const result = await contestResult(detail.key, cslug);
-  const cites = await contestCitations(detail.key, Number(result.constituency?.['seq'])).catch(() => ({ citations: [] }));
+  const cites = await contestCitations(detail.key, Number(result.constituency?.['seq'])).catch(() => ({ citations: [], literature: [] }));
   const c = result.constituency || {};
   const stv = isStv(detail.votingSystem);
   // A party-list contest (the 1996 Forum): its lists, their seats and members, no majority (fix 6).
@@ -142,11 +142,11 @@ export async function render(root, route, ctx) {
     // el-stv: in quotas, as the bars are, never as a percentage.
     rows: quota.map((r) => [r.name, r.total, r.ratio]),
   }) : '';
-  // Benchmark improvement 9: the official result volume and the candidates' literature, linked (lib/links-out.js).
+  // Benchmark improvement 9: the official result volume, and the contest's election literature read
+  // with its citations (w40-leaflets), linked (lib/links-out.js).
   const volume = volumeFor(resultVolumes, detail.key);
-  const leaflets = literatureFor(literature, detail.key, String(c['name'] || c['constituency'] || ''), sheet.rows);
   const linksOut = (volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}</span></p>` : '')
-    + (leaflets.length ? `<h3>${esc(LINKS_TEXT.literatureHeading)}</h3><p class="el-muted">${esc(LINKS_TEXT.literatureLead)}</p><ul class="el-literature">${leaflets.map((l) => `<li>${esc(l.row.name)}: <a href="${esc(l.url)}" rel="noopener">${esc(l.title)}</a> <span class="el-muted">${esc(l.archive)}</span></li>`).join('')}</ul>` : '');
+    + literatureHtml(cites.literature);
   const sources = `<section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
       ${citations.length ? `<p>${esc(sourcesLead(citations))}</p><ol class="cg-citations el-cites">${citations.map(citation).join('')}</ol>`
         : '<p class="cg-notice cg-notice--warning">No source is recorded for this contest yet.</p>'}

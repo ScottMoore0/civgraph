@@ -67,7 +67,10 @@ test('GOV-04 no tenure elsewhere holds the same office for the same person at th
   for (const t of tenures) {
     for (const o of others) {
       if (o.personId !== t.personId || o.officeId !== t.officeId) continue;
-      const overlap = (o.start || '0000') < (t.end || '9999') && (t.start || '0000') < (o.end || '9999');
+      // an open tenure of another file runs as far as a source shows it in post (stillInPostOn, else the
+      // date it was in post by, else its start), not on to today: a yearbook list of 1988 is not 1997
+      const oEnd = o.end || o.stillInPostOn || o.startBy || o.start || '9999';
+      const overlap = (o.start || o.startBy || '0000') < (t.end || '9999') && (t.start || '0000') <= oEnd && (t.start || '0000') !== o.end;
       assert.ok(!overlap, `${t.id} / ${o.id}`);
     }
   }

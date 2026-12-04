@@ -1040,6 +1040,84 @@
               "citations"
             ]
           }
+        },
+        "literature": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "electionKey": {
+                "type": "string"
+              },
+              "seq": {
+                "type": "number"
+              },
+              "constituency": {
+                "type": "string"
+              },
+              "literature": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "published": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "kind": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "archive": {
+                      "type": "string"
+                    },
+                    "candidates": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "personId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "personId"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "url",
+                    "candidates"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "electionKey",
+              "seq",
+              "constituency",
+              "literature"
+            ]
+          }
         }
       },
       "required": [
@@ -1158,6 +1236,61 @@
               "checkNote",
               "accessed",
               "urlDead"
+            ]
+          }
+        },
+        "literature": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "published": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "archive": {
+                "type": "string"
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "personId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "personId"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "url",
+              "candidates"
             ]
           }
         }
@@ -1283,6 +1416,61 @@
               "urlDead"
             ]
           }
+        },
+        "literature": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "published": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "archive": {
+                "type": "string"
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "personId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "personId"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "url",
+              "candidates"
+            ]
+          }
         }
       },
       "required": [
@@ -1363,6 +1551,61 @@
               "contests",
               "archiveUrl",
               "urlDead"
+            ]
+          }
+        },
+        "literature": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "published": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "archive": {
+                "type": "string"
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "personId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "personId"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "title",
+              "url",
+              "candidates"
             ]
           }
         }

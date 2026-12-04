@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  classifyChanges, manifestArgsWithWithhold, planRebuild, votesDirFromWrapper, WITHHOLD,
+  classifyChanges, fallbackBase, manifestArgsWithWithhold, planRebuild, votesDirFromWrapper, WITHHOLD,
 } from '../../scripts/build/rebuild-changed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -156,4 +156,16 @@ test('the votes directory is read from the publish wrapper', () => {
   assert.equal(votesDirFromWrapper('export CIVGRAPH_VOTES_DIR="/c/v"'), '/c/v');
   assert.equal(votesDirFromWrapper('# export CIVGRAPH_VOTES_DIR=x'), '');
   assert.equal(votesDirFromWrapper('nothing here'), '');
+});
+
+test('with no record of the last load, the base is where HEAD meets origin/main, not origin/main', () => {
+  /** @type {string[][]} */
+  const calls = [];
+  const run = (/** @type {string[]} */ ...gitArgs) => { calls.push(gitArgs); return ['abc123']; };
+  assert.deepEqual(fallbackBase(run), { commit: 'abc123', from: 'merge-base of origin/main and HEAD (no record of the last load)' });
+  assert.deepEqual(calls, [['merge-base', 'origin/main', 'HEAD']]);
+  // No origin/main, or no shared history: git fails or prints nothing, and HEAD is the base.
+  const failing = () => { throw new Error('fatal: Not a valid object name origin/main'); };
+  assert.equal(fallbackBase(failing).commit, 'HEAD');
+  assert.equal(fallbackBase(() => []).commit, 'HEAD');
 });

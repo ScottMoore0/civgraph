@@ -216,7 +216,23 @@ function baseFor(since) {
   if (since) return { commit: since, from: '--since' };
   const { base } = resolveBase(path.join(REPO_ROOT, '.claude', 'publish', 'work'));
   if (base) return base;
-  try { return { commit: git('rev-parse', 'origin/main')[0] || 'HEAD', from: 'origin/main (no record of the last load)' }; } catch { return { commit: 'HEAD', from: 'HEAD (no origin/main)' }; }
+  return fallbackBase(git);
+}
+
+/**
+ * The base when there is no record of the last load (a worktree has no .claude/publish/work):
+ * where HEAD's history meets origin/main, not origin/main itself. origin/main is shared by every
+ * worktree and moves with each publish; compared two-dot with the working tree, a worktree cut
+ * before it moved would list every file main changed since as its own.
+ * @param {(...gitArgs: string[]) => string[]} run git, giving its output lines; throws on failure
+ * @returns {{ commit: string, from: string }}
+ */
+export function fallbackBase(run) {
+  let commit = '';
+  try { commit = run('merge-base', 'origin/main', 'HEAD')[0] || ''; } catch { commit = ''; }
+  return commit
+    ? { commit, from: 'merge-base of origin/main and HEAD (no record of the last load)' }
+    : { commit: 'HEAD', from: 'HEAD (no origin/main, or no history shared with it)' };
 }
 
 const PERSONS_STAMP = path.join(REPO_ROOT, 'tmp', 'rebuild', 'persons-inputs.json');

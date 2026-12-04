@@ -54,6 +54,7 @@ INDEX_FILE = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections_i
 BODY = 'irish-house-of-commons'
 BODY_NAME = 'Irish House of Commons'
 FIRST_NEW_ID = 900171  # the first id after the registered persons of 30 Nov 2026
+NEXT_BLOCK = 902001    # the journal-articles import (import_journal_offices.py) registers from here: kept as they are
 
 # ---------------------------------------------------------------- constituencies (1692-1800 and earlier)
 COUNTIES = ['Antrim', 'Armagh', 'Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Down', 'Dublin', 'Fermanagh',
@@ -648,6 +649,8 @@ def main():
     next_id = FIRST_NEW_ID
     existing = json.load(open(NONCAND_FILE, encoding='utf-8'))
     keep = [p for p in existing['persons'] if int(p['personId']) < FIRST_NEW_ID]
+    keep_after = [p for p in existing['persons'] if int(p['personId']) >= NEXT_BLOCK]
+    existing_before = [p for p in existing['persons'] if FIRST_NEW_ID <= int(p['personId']) < NEXT_BLOCK]
     people.sort(key=lambda p: (fold(p.display).lower(), p.first_year() or 9999))
     for person in people:
         if person.merged_into is not None:
@@ -695,7 +698,9 @@ def main():
     offices_doc['offices'] = [o for o in offices_doc['offices'] if o['id'] not in ours] + offs
     tenures.sort(key=lambda t: (t['officeId'], t['start'] or t.get('startBy') or t['end'] or '', t['id']))
     tenures_doc = {'schemaVersion': 1, 'description': TENURES_DESCRIPTION, 'tenures': tenures}
-    existing['persons'] = keep + persons_new
+    if next_id > NEXT_BLOCK:
+        sys.exit(f'FAIL: the new persons run into the block of the journal-articles import ({NEXT_BLOCK})')
+    existing['persons'] = keep + persons_new + keep_after
     polls = poll_files(rows_by_id, cites)
 
     counts = collections.Counter(t['officeId'].split('-')[0] + ('-member' if t['officeId'].startswith('irish-commons-') and t['officeId'] not in ('irish-commons-speaker',) else '') for t in tenures)
@@ -713,6 +718,12 @@ def main():
         w = csv.DictWriter(fh, ['personId', 'name', 'evidence', 'mentions'])
         w.writeheader()
         w.writerows(links)
+    moved = moved_published_ids(existing_before, persons_new)
+    if moved and args.write:
+        sys.exit(f'FAIL: this run would give {len(moved)} published person id(s) to another man or drop them '
+                 f'(first: {moved[0]}). The ids 900171-901513 were published on 4 Dec 2026 (5375ea7c87) and the '
+                 'duplicates work of w40-ip-duplicates merged some: this importer numbers its persons afresh on every '
+                 'run, so it must not be re-run to write until it keeps the published ids.')
     if not args.write:
         print('(dry run: pass --write)')
         return
@@ -1010,6 +1021,13 @@ def join_rep_peers(people):
                         break
                 if q.merged_into is p:
                     break
+
+
+def moved_published_ids(before, after):
+    """The registered ids of an earlier run (published) that this run gives to another man (another key) or
+    drops: each a published id moving, which only the owner may approve."""
+    now = {p['personId']: p['key'] for p in after}
+    return [f"{p['personId']} {p['displayName']}" for p in before if now.get(p['personId']) != p['key']]
 
 
 def load_hop(path):

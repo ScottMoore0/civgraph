@@ -74,6 +74,21 @@ test('rules catch references, precision, order and the registered block', () => 
   has(/shares ukparliament:657 with candidate 80677/);
 });
 
+test('a still-in-post date is not an end: never with one, never before the start', async () => {
+  const base = tinyModel();
+  const ok = tinyModel({ tenures: [{ ...base.tenures[0], stillInPostOn: '2000-03-25' }] });
+  assert.deepEqual(await schemaErrors(ok), []);
+  assert.deepEqual(checkFactsModel(ok, refs), []);
+  const errors = checkFactsModel(tinyModel({
+    tenures: [
+      { ...base.tenures[0], end: '2005-06-24', endPrecision: 'day', stillInPostOn: '2000-03-25' },
+      { ...base.tenures[0], id: 'uup-leader:84615:1995-09-08:2', stillInPostOn: '1990' },
+    ],
+  }), refs);
+  assert.ok(errors.some((e) => /both an end and a still-in-post date/.test(e)), errors.join('\n'));
+  assert.ok(errors.some((e) => /still in post \(1990\) before it starts/.test(e)), errors.join('\n'));
+});
+
 test('a duplicate id and an affiliation with neither party nor label are errors', () => {
   const base = tinyModel();
   const errors = checkFactsModel(tinyModel({
@@ -93,6 +108,9 @@ test('dates keep the precision they were given', () => {
   assert.equal(formatSpan('1972-03', '1974-01'), 'March 1972 – January 1974');
   assert.equal(formatSpan(null, '1987-09'), 'until September 1987');
   assert.equal(formatSpan('1998', null), 'from 1998');
+  assert.equal(formatSpan('1997-03', null, { stillInPostOn: '2000-02-03' }), 'from March 1997; still in post on 3 February 2000');
+  assert.equal(formatSpan(null, null, { startBy: '1989-12-31', stillInPostOn: '1991' }), 'in post by 31 December 1989; still in post in 1991');
+  assert.equal(formatSpan('1990', '1993', { stillInPostOn: '1992' }), '1990 – 1993');
   assert.ok(notAfter('1974', '1974-05'));
   assert.ok(!notAfter('1975', '1974-05'));
 });
