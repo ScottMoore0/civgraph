@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 172902,
+ "idHighWater": 173018,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172832
+    172959
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172888
+    173005
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172890
+    173007
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172891
+    173008
    ]
   },
   {
@@ -60532,7 +60532,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172848
+    172975
    ]
   },
   {
@@ -62478,10 +62478,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172787,
-    172806,
-    172851,
-    172852
+    172914,
+    172933,
+    172978,
+    172979
    ]
   },
   {
@@ -62793,10 +62793,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172816,
-    172817,
-    172834,
-    172897
+    172943,
+    172944,
+    172961,
+    173013
    ]
   },
   {
@@ -63494,10 +63494,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172793,
-    172794,
-    172863,
-    172864
+    172920,
+    172921,
+    172987,
+    172988
    ]
   },
   {
@@ -63534,10 +63534,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172795,
-    172811,
-    172823,
-    172866
+    172922,
+    172938,
+    172950,
+    172989
    ]
   },
   {
@@ -64011,8 +64011,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172800,
-    172889
+    172927,
+    173006
    ]
   },
   {
@@ -64173,11 +64173,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172801,
-    172818,
-    172899,
-    172900,
-    172901
+    172928,
+    172945,
+    173015,
+    173016,
+    173017
    ]
   },
   {
@@ -64971,10 +64971,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172778,
-    172785,
-    172843,
-    172844
+    172905,
+    172912,
+    172970,
+    172971
    ]
   },
   {
@@ -65891,12 +65891,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172815,
-    172833,
-    172893,
-    172894,
-    172895,
-    172896
+    172942,
+    172960,
+    173009,
+    173010,
+    173011,
+    173012
    ]
   },
   {
@@ -70329,9 +70329,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172779,
-    172780,
-    172808
+    172906,
+    172907,
+    172935
    ]
   },
   {
@@ -70369,11 +70369,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172790,
-    172809,
-    172810,
-    172822,
-    172858
+    172917,
+    172936,
+    172937,
+    172949,
+    172984
    ]
   },
   {
@@ -70410,10 +70410,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172776,
-    172781,
-    172876,
-    172877
+    172903,
+    172908,
+    172996,
+    172997
    ]
   },
   {
@@ -72567,11 +72567,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172777,
-    172835,
-    172836,
-    172837,
-    172902
+    172904,
+    172962,
+    172963,
+    172964,
+    173018
    ]
   },
   {
@@ -75771,12 +75771,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172782,
-    172812,
-    172828,
-    172829,
-    172878,
-    172879
+    172909,
+    172939,
+    172955,
+    172956,
+    172998,
+    172999
    ]
   },
   {
@@ -75814,11 +75814,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172783,
-    172798,
-    172813,
-    172881,
-    172882
+    172910,
+    172925,
+    172940,
+    173000,
+    173001
    ]
   },
   {
@@ -75858,13 +75858,13 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172799,
-    172814,
-    172830,
-    172831,
-    172883,
-    172884,
-    172885
+    172926,
+    172941,
+    172957,
+    172958,
+    173002,
+    173003,
+    173004
    ]
   },
   {
@@ -83796,12 +83796,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172786,
-    172803,
-    172804,
-    172805,
-    172846,
-    172847
+    172913,
+    172930,
+    172931,
+    172932,
+    172973,
+    172974
    ]
   },
   {
@@ -83967,11 +83967,11 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172788,
-    172789,
-    172807,
-    172856,
-    172857
+    172915,
+    172916,
+    172934,
+    172982,
+    172983
    ]
   },
   {
@@ -84007,9 +84007,9 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172791,
-    172859,
-    172860
+    172918,
+    172985,
+    172986
    ]
   },
   {
@@ -84048,12 +84048,12 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172796,
-    172797,
-    172825,
-    172826,
-    172827,
-    172874
+    172923,
+    172924,
+    172952,
+    172953,
+    172954,
+    172995
    ]
   },
   {
@@ -121643,10 +121643,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172839,
-    172840,
-    172841,
-    172842
+    172966,
+    172967,
+    172968,
+    172969
    ]
   },
   {
@@ -121681,8 +121681,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172820,
-    172845
+    172947,
+    172972
    ]
   },
   {
@@ -126976,10 +126976,10 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172868,
-    172869,
-    172870,
-    172871
+    172991,
+    172992,
+    172993,
+    172994
    ]
   },
   {
@@ -147378,7 +147378,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    172802
+    172929
    ]
   },
   {
@@ -167196,7 +167196,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172850
+    172977
    ]
   },
   {
@@ -170771,7 +170771,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172849
+    172976
    ]
   },
   {
@@ -207598,8 +207598,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172854,
-    172855
+    172980,
+    172981
    ]
   },
   {
@@ -207633,7 +207633,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172867
+    172990
    ]
   },
   {
@@ -270317,7 +270317,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172898
+    173014
    ]
   },
   {
@@ -328200,7 +328200,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    172819
+    172946
    ]
   },
   {
@@ -362759,7 +362759,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    172784
+    172911
    ]
   },
   {
@@ -510377,7 +510377,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    172792
+    172919
    ]
   },
   {
@@ -511730,7 +511730,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172838
+    172965
    ]
   },
   {
@@ -513893,7 +513893,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172821
+    172948
    ]
   },
   {
@@ -562021,7 +562021,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    172824
+    172951
    ]
   },
   {
@@ -796096,7 +796096,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -824024,7 +824026,8 @@
     "downpatrick-urban-district-council"
    ],
    "parties": [
-    "NI Labour"
+    "NI Labour",
+    "Nationalist Labour"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -834972,7 +834975,8 @@
     "newry-urban-district-council"
    ],
    "parties": [
-    "NI Labour"
+    "NI Labour",
+    "Newry Labour"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -835561,6 +835565,7 @@
     "newry-urban-district-council"
    ],
    "parties": [
+    "Irish Labour",
     "NI Labour"
    ],
    "keyedBy": "id",
@@ -858874,7 +858879,8 @@
     "newry-urban-district-council"
    ],
    "parties": [
-    "Irish Citizen Association"
+    "Irish Citizen Association",
+    "Irish Labour"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -859267,7 +859273,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -859321,7 +859329,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -859464,7 +859474,9 @@
     "coleraine-rural-district-council",
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -859662,7 +859674,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -859689,7 +859703,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -859744,7 +859760,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -859771,7 +859789,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -859828,7 +859848,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -859855,7 +859877,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860022,7 +860046,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860105,7 +860131,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860733,7 +860761,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860760,7 +860790,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -861236,7 +861268,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -861263,7 +861297,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -862713,7 +862749,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -862828,7 +862866,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864498,7 +864538,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864525,7 +864567,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864581,7 +864625,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864635,7 +864681,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -864951,7 +864999,9 @@
     "belfast-rural-district-council",
     "newtownabbey-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -865289,7 +865339,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -865408,7 +865460,9 @@
    "bodies": [
     "newtownabbey-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -865574,7 +865628,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -865974,7 +866030,9 @@
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Nationalist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -866118,7 +866176,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -872503,7 +872563,9 @@
     "cookstown-rural-district-council",
     "lisburn-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -895777,7 +895839,9 @@
    "bodies": [
     "antrim-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -898608,7 +898672,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -900184,7 +900250,9 @@
    "bodies": [
     "tyrone-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -902228,7 +902296,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -908000,7 +908070,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -914005,7 +914077,9 @@
    "bodies": [
     "antrim-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -925964,7 +926038,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -930356,7 +930432,9 @@
     "magherafelt-rural-district-council",
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -939458,7 +939536,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -943410,7 +943490,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -945210,7 +945292,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -955266,7 +955350,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -963540,7 +963626,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -978644,7 +978732,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -978727,7 +978817,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -978810,7 +978902,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978949,7 +979043,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979031,7 +979127,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979168,7 +979266,9 @@
    "bodies": [
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979305,7 +979405,9 @@
    "bodies": [
     "clogher-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -979361,7 +979463,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979443,7 +979547,9 @@
    "bodies": [
     "cookstown-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -1076985,7 +1077091,9 @@
    "bodies": [
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Newry Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1077303,7 +1077411,9 @@
    "bodies": [
     "south-down-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,

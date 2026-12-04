@@ -14,7 +14,7 @@ import path from 'node:path';
 import { REPO_ROOT, loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
 import { councilSources } from '@civgraph/registries/legacy-sources.mjs';
 import {
-  catalogueBodyAliases, catalogueCouncilNames, councilNameOn, councilsById, manifestCouncilSets,
+  boundaryChanges, catalogueBodyAliases, catalogueCouncilNames, councilNameOn, councilsById, manifestCouncilSets,
   niCouncils1923to67BodySlugs, niLocalGroupSlugs, normalizeCouncilName
 } from '@civgraph/registries/councils.mjs';
 import { NI_COUNCIL_SLUGS, NI_LOCAL_TIERS, councilTier } from '@civgraph/map/ni-local-groups.mjs';
@@ -221,6 +221,40 @@ test('councils: the researched councils are named, related and cited', () => {
   assert.ok(successor('ni-1973-belfast', 'ni-2014-belfast'));
   assert.ok(successor('belfast-county-borough-council', 'ni-1973-belfast'));
   for (const c of Object.values(registry.citations)) assert.match(c.url, /^https:\/\//);
+});
+
+test('councils: the census boundary-change register (w40, census reports 1926-71)', () => {
+  const changes = boundaryChanges(registry);
+  assert.equal(changes.length, 61);
+  assert.deepEqual(changes.map((c) => c.date), [...changes.map((c) => c.date)].sort(), 'in date order');
+  for (const c of changes) {
+    assert.match(c.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(c.sources.length && c.sources.every((s) => /^cite:census-19(26|37|51|61|66|71)-/.test(s)), c.text);
+  }
+  const belfastRd = changes.find((c) => c.date === '1958-04-01');
+  assert.deepEqual(sorted(belfastRd.councils), sorted([
+    'antrim-rural-district-council', 'belfast-rural-district-council', 'larne-rural-district-council',
+    'lisburn-rural-district-council', 'newtownabbey-urban-district-council'
+  ]));
+  const donaghadee = councilsById(registry).get('donaghadee-urban-district-council');
+  assert.deepEqual(donaghadee.findings.filter((f) => f.about === 'boundary').map((f) => f.date), ['1937-05-15']);
+  // A change recorded on two councils is one entry; different texts on one day stay apart.
+  const fake = clone();
+  const f = { about: 'boundary', date: '1930-01-01', text: 'x', sources: ['cite:census-1926-down-report'] };
+  fake.councils.find((c) => c.id === 'bangor-borough-council').findings.push(f);
+  fake.councils.find((c) => c.id === 'newry-urban-district-council').findings.push({ ...f });
+  assert.equal(boundaryChanges(fake).filter((c) => c.date === '1930-01-01').length, 1);
+  fake.councils.find((c) => c.id === 'warrenpoint-urban-district-council').findings.push({ ...f, text: 'y' });
+  assert.equal(boundaryChanges(fake).filter((c) => c.date === '1930-01-01').length, 2);
+});
+
+test('councils: a finding carries a date exactly when it is about a boundary', () => {
+  const undated = clone();
+  delete undated.councils.find((c) => c.id === 'donaghadee-urban-district-council').findings[0].date;
+  assert.ok(registryErrors('councils', undated).some((e) => /boundary finding needs its date/.test(e)));
+  const dated = clone();
+  dated.councils.find((c) => c.findings?.some((f) => f.about === 'abolished')).findings.find((f) => f.about === 'abolished').date = '1959-05-29';
+  assert.ok(registryErrors('councils', dated).some((e) => /only a boundary finding carries a date/.test(e)));
 });
 
 test('councils: the checks reject an unknown or unused citation and a split offices institution', () => {

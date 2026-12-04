@@ -103,7 +103,9 @@ export interface Council {
   }>;
   /** What research established about a council, each statement with its sources. */
   findings?: Array<{
-    about: "name" | "created" | "abolished" | "relation" | "offices";
+    about: "name" | "created" | "abolished" | "relation" | "offices" | "boundary";
+    /** The day a change took effect; required for about 'boundary' (a change of the council's area, wards or district electoral divisions, as the census reports list them), and only there. */
+    date?: string;
     text: string;
     sources: Source[];
   }>;
