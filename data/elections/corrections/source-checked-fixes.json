@@ -60,7 +60,8 @@
     "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29).",
     "ei-seanad-2026-11-29": "Seanad general elections of 1993 and 1997, held with the winners only: every candidate's first preferences from ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly), used with credit (owner, 29 Nov 2026), filled only where the page's winners are the members the Houses of the Oireachtas seat.",
     "core-pdfs-2026-12-03": "Conflicts found by the core-PDFs pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
-    "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note)."
+    "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note).",
+    "ina-locals-1991-2026-12-04": "The four 1991 local electoral areas imported with no candidates (Athlone in Westmeath, Drogheda Urban, Kilmacthomas, Manorhamilton), transcribed from the county and national papers' count reports read in the Irish Newspaper Archives (OCR text), each checked against a second paper and against IrelandElection.com, whose person ids they carry. IrelandElection.com's own figures had failed the fill rule of roi-local-2026-10-18 for all four; the papers settle each difference. Facts and citations only."
   },
   "records": [
     {
@@ -359808,6 +359809,1017 @@
           }
         }
       ]
+    },
+    {
+      "batch": "ina-locals-1991-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/athlone-westmeath.json",
+      "source": {
+        "title": "Westmeath Independent, Friday 5 July 1991, p. 8",
+        "publisher": "Irish Newspaper Archives",
+        "url": "https://irishnewsarchive.com/?a=d&d=WMI19910705.1.8",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Westmeath Examiner, Saturday 6 July 1991, p. 20",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=WME19910706.1.20",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Westmeath Examiner, Saturday 6 July 1991, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=WME19910706.1.8",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Westmeath Topic, Thursday 4 July 1991, p. 20",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=TPC19910704.1.20",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Westmeath Examiner, Saturday 8 June 1991, p. 1",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=WME19910608.1.1",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Westmeath Independent, Friday 21 June 1991, p. 10",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=WMI19910621.1.10",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Irish Independent, Monday 1 July 1991, p. 12",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19910701.1.12",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Westmeath County Council: (Athlone) 1991 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail/1991_local_election-westmeath_county_council_athlone/5/171/234",
+          "accessed": "2026-10-29"
+        }
+      ],
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from the Westmeath Independent, 5 July 1991, p. 8 (all sixteen counts), with the Returning Officer's notice of the members elected, in order, in the Westmeath Examiner, 6 July 1991, p. 20: all 21 candidates and 7 elected for 7 seats.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Se\u00e1n Fallon",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1140,
+              "final_count": 1,
+              "counts": [
+                1140,
+                1.04,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:2243"
+            },
+            {
+              "name": "Brendan McFadden",
+              "party": "Fine Gael",
+              "first_pref": 817,
+              "final_count": 2,
+              "counts": [
+                817,
+                0.74,
+                11,
+                2
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:16141"
+            },
+            {
+              "name": "Stephen Price",
+              "party": "Independent",
+              "first_pref": 693,
+              "final_count": 3,
+              "counts": [
+                693,
+                0.63,
+                14,
+                3
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:4145"
+            },
+            {
+              "name": "Kieran Molloy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 660,
+              "final_count": 4,
+              "counts": [
+                660,
+                0.6,
+                16,
+                4
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16193"
+            },
+            {
+              "name": "George Allen",
+              "party": "Fine Gael",
+              "first_pref": 415,
+              "final_count": 5,
+              "counts": [
+                415,
+                0.38,
+                16,
+                5
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:15942"
+            },
+            {
+              "name": "P.J. Coghill",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 737,
+              "final_count": 6,
+              "counts": [
+                737,
+                0.67,
+                16,
+                6
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:5979"
+            },
+            {
+              "name": "Kieran Temple",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 575,
+              "final_count": 7,
+              "counts": [
+                575,
+                0.52,
+                16,
+                7
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16125",
+              "nameAsPrinted": "Cieran Temple"
+            },
+            {
+              "name": "Egbert Moran",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 463,
+              "final_count": 0.42,
+              "counts": [
+                463,
+                0.42
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16194"
+            },
+            {
+              "name": "George Ledwith",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 399,
+              "final_count": 0.36,
+              "counts": [
+                399,
+                0.36
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16195"
+            },
+            {
+              "name": "Pauline Coghlan",
+              "party": "Fine Gael",
+              "first_pref": 381,
+              "final_count": 0.35,
+              "counts": [
+                381,
+                0.35
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16196"
+            },
+            {
+              "name": "John Henson",
+              "party": "Irish Labour",
+              "first_pref": 377,
+              "final_count": 0.34,
+              "counts": [
+                377,
+                0.34
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16164"
+            },
+            {
+              "name": "Des Lynch",
+              "party": "Progressive Democrats",
+              "first_pref": 364,
+              "final_count": 0.33,
+              "counts": [
+                364,
+                0.33
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16162"
+            },
+            {
+              "name": "Vincent Dooley",
+              "party": "Fine Gael",
+              "first_pref": 332,
+              "final_count": 0.3,
+              "counts": [
+                332,
+                0.3
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16159"
+            },
+            {
+              "name": "Patsy Beaumont",
+              "party": "Independent",
+              "first_pref": 255,
+              "final_count": 0.23,
+              "counts": [
+                255,
+                0.23
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16197"
+            },
+            {
+              "name": "Dick O'Brien",
+              "party": "Fine Gael",
+              "first_pref": 241,
+              "final_count": 0.22,
+              "counts": [
+                241,
+                0.22
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16198"
+            },
+            {
+              "name": "Austin Berry",
+              "party": "Independent",
+              "first_pref": 234,
+              "final_count": 0.21,
+              "counts": [
+                234,
+                0.21
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16199"
+            },
+            {
+              "name": "John Keenehan",
+              "party": "Irish Labour",
+              "first_pref": 230,
+              "final_count": 0.21,
+              "counts": [
+                230,
+                0.21
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16142"
+            },
+            {
+              "name": "Oliver Gavin",
+              "party": "Independent",
+              "first_pref": 209,
+              "final_count": 0.19,
+              "counts": [
+                209,
+                0.19
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16160",
+              "nameAsPrinted": "Oliver John Gavin"
+            },
+            {
+              "name": "Joan Kearney",
+              "party": "Independent",
+              "first_pref": 144,
+              "final_count": 0.13,
+              "counts": [
+                144,
+                0.13
+              ],
+              "status": "",
+              "sourcePersonId": "ie:22309",
+              "nameAsPrinted": "John Kearney"
+            },
+            {
+              "name": "David Dolan",
+              "party": "Irish Labour",
+              "first_pref": 82,
+              "final_count": 0.07,
+              "counts": [
+                82,
+                0.07
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16201"
+            },
+            {
+              "name": "Benedict Cooney",
+              "party": "Independent",
+              "first_pref": 43,
+              "final_count": 0.04,
+              "counts": [
+                43,
+                0.04
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16202",
+              "nameAsPrinted": "Benedict Oliver Cooney"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15815
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 8861
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 71
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 8790
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1099
+        }
+      ],
+      "sourceNote": "The first preferences add up to 8,791 against the printed valid poll of 8,790 (total poll 8,861, spoiled 71). The Returning Officer had the first count recounted; it raised Fallon from 1,139 (the figure the Westmeath Topic prints) to 1,140, the figure the Westmeath Independent, the Westmeath Examiner and the Irish Independent print and from which his surplus of 41 was distributed. The valid poll was not reprinted. The Irish Independent swaps Kearney's and Keenehan's first preferences and misprints the valid poll as 8,740; the count tables give Kearney 144. The Returning Officer's notice prints 'Cieran Temple'. Kearney is printed 'John Kearney' in the Westmeath Independent's count (and by IrelandElection.com) but was Mrs Joan Kearney, Independent: the Westmeath Examiner's list of nominations (8 June 1991, p. 1) and its candidate profile (22 June 1991, p. 15), the Westmeath Independent's candidate profile (21 June 1991, p. 10) and the Westmeath Topic (6 June 1991, p. 24; 4 July 1991, p. 20) all name her Joan Kearney, and the Westmeath Independent's count calls her 'her'. Molloy, Allen, Coghill and Temple were deemed elected on the sixteenth count without reaching the quota. Person ids from IrelandElection.com, whose figures agree count by count."
+    },
+    {
+      "batch": "ina-locals-1991-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/drogheda-urban.json",
+      "source": {
+        "title": "Drogheda Independent, Friday 5 July 1991, p. 4",
+        "publisher": "Irish Newspaper Archives",
+        "url": "https://irishnewsarchive.com/?a=d&d=DIN19910705.1.4",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Independent, Saturday 29 June 1991, p. 13",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19910629.1.13",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Irish Press, Saturday 29 June 1991, p. 14",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19910629.1.14",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Louth County Council: (Drogheda Urban) 1991 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail/1991_local_election-louth_county_council_drogheda_urban/5/171/406",
+          "accessed": "2026-10-29"
+        }
+      ],
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from the Drogheda Independent, 5 July 1991, p. 4 (count table), with the first count in the Irish Independent, 29 June 1991, p. 13: all 15 candidates, first preferences adding up to the valid poll of 5,578, and 4 elected for 4 seats.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Betty Bell",
+              "party": "Irish Labour",
+              "first_pref": 989,
+              "final_count": 1,
+              "counts": [
+                989,
+                0.89,
+                8,
+                1
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:12482"
+            },
+            {
+              "name": "Tommy Murphy",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 689,
+              "final_count": 2,
+              "counts": [
+                689,
+                0.62,
+                11,
+                2
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:2352"
+            },
+            {
+              "name": "Con O'Brien",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 448,
+              "final_count": 3,
+              "counts": [
+                448,
+                0.4,
+                13,
+                3
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:12415"
+            },
+            {
+              "name": "Fergus O'Dowd",
+              "party": "Fine Gael",
+              "first_pref": 461,
+              "final_count": 4,
+              "counts": [
+                461,
+                0.41,
+                13,
+                4
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2314"
+            },
+            {
+              "name": "Patsy Kirwan",
+              "party": "Irish Labour",
+              "first_pref": 510,
+              "final_count": 0.46,
+              "counts": [
+                510,
+                0.46
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12483"
+            },
+            {
+              "name": "Tommy Byrne",
+              "party": "Independent",
+              "first_pref": 456,
+              "final_count": 0.41,
+              "counts": [
+                456,
+                0.41
+              ],
+              "status": "",
+              "sourcePersonId": "ie:5425"
+            },
+            {
+              "name": "Se\u00e1n Collins",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 422,
+              "final_count": 0.38,
+              "counts": [
+                422,
+                0.38
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21718"
+            },
+            {
+              "name": "Hugh McShane",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 372,
+              "final_count": 0.33,
+              "counts": [
+                372,
+                0.33
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12454"
+            },
+            {
+              "name": "Eugene Byrne",
+              "party": "Fine Gael",
+              "first_pref": 317,
+              "final_count": 0.28,
+              "counts": [
+                317,
+                0.28
+              ],
+              "status": "",
+              "sourcePersonId": "ie:13889"
+            },
+            {
+              "name": "Matt Nolan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 251,
+              "final_count": 0.22,
+              "counts": [
+                251,
+                0.22
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12486"
+            },
+            {
+              "name": "Finian Brannigan",
+              "party": "Independent",
+              "first_pref": 242,
+              "final_count": 0.22,
+              "counts": [
+                242,
+                0.22
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12452"
+            },
+            {
+              "name": "Donnchadha MacRaghnaill",
+              "party": "Independent",
+              "first_pref": 149,
+              "final_count": 0.13,
+              "counts": [
+                149,
+                0.13
+              ],
+              "status": "",
+              "sourcePersonId": "ie:2370"
+            },
+            {
+              "name": "Rosemary Coyle",
+              "party": "Progressive Democrats",
+              "first_pref": 113,
+              "final_count": 0.1,
+              "counts": [
+                113,
+                0.1
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12487"
+            },
+            {
+              "name": "Joe Shields",
+              "party": "Irish Labour",
+              "first_pref": 97,
+              "final_count": 0.09,
+              "counts": [
+                97,
+                0.09
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12488"
+            },
+            {
+              "name": "John Reilly",
+              "party": "Independent",
+              "first_pref": 62,
+              "final_count": 0.06,
+              "counts": [
+                62,
+                0.06
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21550"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10615
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5636
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 58
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5578
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1116
+        }
+      ],
+      "sourceNote": "The Drogheda Independent prints total poll 5,636, spoiled 58 and valid poll 5,578, which the first preferences add up to; the Irish Independent and the Irish Press print total poll 5,639, spoiled 60 and valid poll 5,579 (the quota of 1,116 is the same on either). Reilly's first preference (62) is illegible in the Drogheda Independent's scan and is the Irish Independent's figure; it makes the first preferences add up to that paper's valid poll. The Drogheda Independent and the Irish Press print 'J. Shiels'. O'Brien and O'Dowd were elected on the thirteenth count without reaching the quota. Person ids from IrelandElection.com, whose figures agree count by count."
+    },
+    {
+      "batch": "ina-locals-1991-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/kilmacthomas.json",
+      "source": {
+        "title": "Cork Examiner (Irish Examiner), Saturday 29 June 1991, p. 15",
+        "publisher": "Irish Newspaper Archives",
+        "url": "https://irishnewsarchive.com/?a=d&d=IEX19910629.1.15",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Independent, Monday 1 July 1991, p. 12",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19910701.1.12",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Evening Echo, Friday 28 June 1991, p. 11",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=EEC19910628.1.11",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Waterford County Council: (Kilmacthomas) 1991 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail/1991_local_election-waterford_county_council_kilmacthomas/5/171/457",
+          "accessed": "2026-10-29"
+        }
+      ],
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from the Cork Examiner, 29 June 1991, p. 15 (all eight counts), with the Irish Independent, 1 July 1991, p. 12: all 10 candidates, first preferences adding up to the valid poll of 5,092, and 5 elected for 5 seats.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Jackie Fahey",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 1066,
+              "final_count": 1,
+              "counts": [
+                1066,
+                1.26,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:2628"
+            },
+            {
+              "name": "Kieran O'Ryan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 807,
+              "final_count": 2,
+              "counts": [
+                807,
+                0.95,
+                2,
+                2
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:15770"
+            },
+            {
+              "name": "Tom Cunningham",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 582,
+              "final_count": 3,
+              "counts": [
+                582,
+                0.69,
+                7,
+                3
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:22140"
+            },
+            {
+              "name": "Oliver Coffey",
+              "party": "Fine Gael",
+              "first_pref": 703,
+              "final_count": 4,
+              "counts": [
+                703,
+                0.83,
+                7,
+                4
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:15819"
+            },
+            {
+              "name": "Patrick Coffey",
+              "party": "Fine Gael",
+              "first_pref": 654,
+              "final_count": 5,
+              "counts": [
+                654,
+                0.77,
+                8,
+                5
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:22358"
+            },
+            {
+              "name": "Victor Bowers",
+              "party": "Irish Labour",
+              "first_pref": 493,
+              "final_count": 0.58,
+              "counts": [
+                493,
+                0.58
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15858"
+            },
+            {
+              "name": "Kathleen Whelan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 318,
+              "final_count": 0.37,
+              "counts": [
+                318,
+                0.37
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15859"
+            },
+            {
+              "name": "Raymond Kelly",
+              "party": "Irish Labour",
+              "first_pref": 204,
+              "final_count": 0.24,
+              "counts": [
+                204,
+                0.24
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15860"
+            },
+            {
+              "name": "Dan Dineen",
+              "party": "Independent",
+              "first_pref": 140,
+              "final_count": 0.16,
+              "counts": [
+                140,
+                0.16
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15861"
+            },
+            {
+              "name": "Paul Kelly",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 125,
+              "final_count": 0.15,
+              "counts": [
+                125,
+                0.15
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1983"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 8239
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5153
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 61
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5092
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 849
+        }
+      ],
+      "sourceNote": "The Cork Examiner and the Evening Echo print the valid poll as 5,029; the Irish Independent's 5,092 is the total poll of 5,153 less 61 spoiled, the sum of the first preferences and the poll the quota of 849 is taken from. The Irish Independent prints P. Kelly's first preference as 215; the Examiner's 125 adds up, and his second-count total of 145 (+20) confirms it. Cunningham polled 582 (all three papers; his second-count total of 629 is 582 + 47); IrelandElection.com has 583. P. Coffey was elected on the eighth count without reaching the quota. Person ids from IrelandElection.com."
+    },
+    {
+      "batch": "ina-locals-1991-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/manorhamilton.json",
+      "source": {
+        "title": "Leitrim Observer, Wednesday 3 July 1991, p. 7",
+        "publisher": "Irish Newspaper Archives",
+        "url": "https://irishnewsarchive.com/?a=d&d=LOR19910703.1.7",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Independent, Monday 1 July 1991, p. 11",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19910701.1.11",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Irish Independent, Saturday 29 June 1991, p. 13",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19910629.1.13",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Leitrim County Council: (Manorhamilton) 1991 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail/1991_local_election-leitrim_county_council_manorhamilton/5/171/183",
+          "accessed": "2026-10-29"
+        }
+      ],
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from the Leitrim Observer, 3 July 1991, p. 7 (count table), with the Irish Independent, 1 July 1991, p. 11: all 9 candidates, first preferences adding up to the valid poll of 3,499, and 5 elected for 5 seats. Electorate 4,766 (the Leitrim Observer; the imported 4,791 is the Irish Independent's).",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Tony Ferguson",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 742,
+              "final_count": 1,
+              "counts": [
+                742,
+                1.27,
+                1,
+                1
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:11587"
+            },
+            {
+              "name": "Aodh Flynn",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 511,
+              "final_count": 2,
+              "counts": [
+                511,
+                0.88,
+                4,
+                2
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:11586"
+            },
+            {
+              "name": "Larry McGowan",
+              "party": "Independent Fianna F\u00e1il",
+              "first_pref": 402,
+              "final_count": 3,
+              "counts": [
+                402,
+                0.69,
+                6,
+                3
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:11547"
+            },
+            {
+              "name": "Charles Cullen",
+              "party": "Fine Gael",
+              "first_pref": 444,
+              "final_count": 4,
+              "counts": [
+                444,
+                0.76,
+                6,
+                4
+              ],
+              "status": "Made Quota",
+              "sourcePersonId": "ie:11567",
+              "nameAsPrinted": "Charlie Cullen"
+            },
+            {
+              "name": "Siobh\u00e1n McGloin",
+              "party": "Fine Gael",
+              "first_pref": 351,
+              "final_count": 5,
+              "counts": [
+                351,
+                0.6,
+                7,
+                5
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:5283"
+            },
+            {
+              "name": "Frank Dolan",
+              "party": "Fine Gael",
+              "first_pref": 361,
+              "final_count": 0.62,
+              "counts": [
+                361,
+                0.62
+              ],
+              "status": "",
+              "sourcePersonId": "ie:5280"
+            },
+            {
+              "name": "Patsy Connolly",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 304,
+              "final_count": 0.52,
+              "counts": [
+                304,
+                0.52
+              ],
+              "status": "",
+              "sourcePersonId": "ie:11612"
+            },
+            {
+              "name": "Michael Colreavy",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 253,
+              "final_count": 0.43,
+              "counts": [
+                253,
+                0.43
+              ],
+              "status": "",
+              "sourcePersonId": "ie:11601"
+            },
+            {
+              "name": "Declan Curneen",
+              "party": "Republican Sinn F\u00e9in",
+              "first_pref": 131,
+              "final_count": 0.22,
+              "counts": [
+                131,
+                0.22
+              ],
+              "status": "",
+              "sourcePersonId": "ie:11613"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 4766
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 3533
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 34
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 3499
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 584
+        }
+      ],
+      "sourceNote": "The Leitrim Observer's table heads 3,533 'Valid Poll'; that is the total poll: the Irish Independent prints total poll 3,533, spoiled 34, valid poll 3,499, the first preferences add up to 3,499, the quota of 584 is 3,499 / 6 + 1, Ferguson's surplus of 158 (742 - 584) is the sum of the second-count transfers, and the Observer's 74.1% turnout is 3,533 of 4,766. Flynn reached the quota on the fourth count (602), as the Irish Independent and the Observer's own report say; the Observer's list of members elected prints '6th Count'. Curneen is printed without a party in the table and as Republican Sinn F\u00e9in in the report; McGowan as 'Ind.' in the table and as an Independent Fianna F\u00e1il councillor in the report. Person ids from IrelandElection.com, whose figures agree count by count."
     }
   ]
 }
