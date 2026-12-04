@@ -10,7 +10,7 @@
  *   node --test tests/unit/ui-types.test.mjs
  */
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -77,7 +77,7 @@ test('no checked file silences the checker', () => {
 
 // The strict-family flags tsconfig.ui.json met on 7 Nov 2026 (r2-ui) and 8 Nov (r3-ui:
 // strictNullChecks; the noImplicitAny review: noImplicitAny), and the files that check under full
-// `strict` (tsconfig.ui-strict.json): neither list may shrink.
+// `strict` (tsconfig.ui-strict.json until 4 Dec 2026, tsconfig.ui.json since): neither list may shrink.
 const FLAGS_SINCE_R2_UI = ['strictFunctionTypes', 'strictBindCallApply', 'noImplicitThis', 'alwaysStrict',
   'useUnknownInCatchVariables', 'noImplicitReturns', 'noImplicitOverride', 'noUnusedLocals', 'noUnusedParameters',
   'strictNullChecks', 'noImplicitAny'];
@@ -92,17 +92,75 @@ const STRICT_SINCE_RF8 = ['site/browse/browse.js'];
 const FLAGS_SINCE_RF8 = ['strict', 'strictPropertyInitialization', 'strictBuiltinIteratorReturn'];
 // noUncheckedIndexedAccess since 19 Nov 2026 (stream w19-refactor-now).
 const FLAGS_SINCE_W19 = ['noUncheckedIndexedAccess'];
-// noPropertyAccessFromIndexSignature since 20 Nov 2026 (stream w20-refactor2); tsconfig.ui-strict.json inherits it.
+// noPropertyAccessFromIndexSignature since 20 Nov 2026 (stream w20-refactor2).
 const FLAGS_SINCE_W20 = ['noPropertyAccessFromIndexSignature'];
+
+// config/tsconfig.ui-strict.json retired on 4 Dec 2026 (refactor R3): it was tsconfig.ui.json with `strict`
+// (which tsconfig.ui.json has itself since 12 Nov 2026) over the same 127 files. Every file it named stays
+// in tsconfig.ui.json, which keeps full strict and its own flags.
+const RETIRED_UI_STRICT = [
+  'site/browse/browse.js', 'packages/ui/assets/state/machine.js', 'packages/ui/assets/state/theme.js',
+  'site/browse/state-machines.js', 'site/browse/record-model.js', 'site/browse/browse-api.js',
+  'site/browse/list-view.js', 'site/browse/list-render.js', 'site/browse/map-licence.js',
+  'site/apps/proni-search/state-machines.js', 'packages/ui/src/templates/proni/record-view.js',
+  'packages/ui/search-app/catalogue-views.js', 'packages/ui/search-app/controller.js',
+  'packages/ui/search-app/state-machines.js', 'packages/ui/search-app/templates.js',
+  'packages/ui/search-app/url-state.js', 'site/apps/words/state-machines.js', 'site/apps/words/url-state.js',
+  'packages/ui/assets/gallery/gallery.js', 'site/apps/proni-search/app.js', 'site/apps/qub-catalogue/app.js',
+  'site/apps/qub-catalogue/api.js', 'site/apps/qub-catalogue/config.js', 'site/apps/qub-catalogue/state-machines.js',
+  'site/apps/qub-catalogue/url-state.js', 'site/apps/qub-catalogue/views.js',
+  'site/apps/qub-catalogue/gallery-specimens.js', 'site/apps/library-search/app.js',
+  'site/apps/library-search/api.js', 'site/apps/library-search/config.js',
+  'site/apps/library-search/state-machines.js', 'site/apps/library-search/url-state.js',
+  'site/apps/library-search/views.js', 'site/apps/library-search/gallery-specimens.js', 'site/apps/words/words.js',
+  'site/apps/lawmakers/app.js', 'site/apps/lawmakers/api.js', 'site/apps/lawmakers/config.js',
+  'site/apps/lawmakers/lib.js', 'site/apps/lawmakers/route.js', 'site/apps/lawmakers/state-machines.js',
+  'site/apps/lawmakers/views.js', 'site/apps/elections/app.js', 'site/apps/elections/gallery-specimens.js',
+  'site/apps/elections/config.js', 'site/apps/elections/embed/embed.js', 'site/apps/elections/lib/api.js',
+  'site/apps/elections/lib/census-context.js', 'site/apps/elections/lib/charts.js',
+  'site/apps/elections/lib/notional.js', 'site/apps/elections/lib/seat-change.js',
+  'site/apps/elections/lib/transfers.js', 'site/apps/elections/lib/links-out.js',
+  'site/apps/elections/lib/body-story.js', 'site/apps/elections/lib/records.js',
+  'site/apps/elections/views/body-story.js', 'site/apps/elections/views/records.js',
+  'site/apps/elections/views/seat-change.js', 'site/apps/elections/views/transfers.js',
+  'site/apps/elections/lib/count.js', 'site/apps/elections/lib/duck.js', 'site/apps/elections/lib/embed.js',
+  'site/apps/elections/lib/format.js', 'site/apps/elections/lib/lifecycle.js', 'site/apps/elections/lib/limits.js',
+  'site/apps/elections/lib/maplibre.js', 'site/apps/elections/lib/other-systems.js',
+  'site/apps/elections/lib/party.js', 'site/apps/elections/lib/pivot.js', 'site/apps/elections/lib/live.js',
+  'site/apps/elections/lib/polls.js', 'site/apps/elections/lib/project.js', 'site/apps/elections/lib/route.js',
+  'site/apps/elections/lib/scales.js', 'site/apps/elections/lib/chart-data.js', 'site/apps/elections/lib/checked.js',
+  'site/apps/elections/lib/methods.js', 'site/apps/elections/state-machines.js',
+  'site/apps/elections/views/area-context.js', 'site/apps/elections/views/compare.js',
+  'site/apps/elections/views/contest.js', 'site/apps/elections/views/election.js',
+  'site/apps/elections/views/embed-offer.js', 'site/apps/elections/views/home.js',
+  'site/apps/elections/views/map.js', 'site/apps/elections/views/notional.js',
+  'site/apps/elections/views/other-systems.js', 'site/apps/elections/views/pivot.js',
+  'site/apps/elections/views/live.js', 'site/apps/elections/views/polls.js', 'site/apps/elections/views/swing.js',
+  'site/apps/elections/views/methods.js', 'site/apps/elections/views/data.js', 'site/apps/elections/views/lookup.js',
+  'site/apps/elections/lib/map-modes.js', 'site/apps/elections/lib/map-state.js',
+  'site/apps/elections/lib/most-seats.js', 'site/apps/elections/lib/bodies-text.js',
+  'site/apps/elections/lib/body-list.js', 'site/apps/elections/lib/byelections.js',
+  'site/apps/elections/lib/control.js', 'site/apps/elections/lib/csv.js', 'site/apps/elections/lib/tables.js',
+  'site/apps/elections/views/byelections.js', 'site/apps/elections/views/control.js',
+  'site/apps/elections/lib/area.js', 'site/apps/elections/lib/career.js', 'site/apps/elections/lib/party-links.js',
+  'site/apps/elections/lib/place-urls.js', 'site/apps/elections/lib/places-text.js',
+  'site/apps/elections/lib/search.js', 'site/apps/elections/lib/trend.js', 'site/apps/elections/lib/verdict.js',
+  'site/apps/elections/views/area.js', 'site/apps/elections/views/contest-nav.js',
+  'site/apps/elections/views/person.js', 'site/apps/elections/views/search-box.js', 'site/assets/i18n/i18n.js',
+  'site/apps/elections/lib/stv.js', 'site/apps/elections/lib/sankey.js', 'site/apps/elections/views/stv-contest.js',
+  'site/apps/elections/views/stv-election.js', 'site/apps/elections/lib/a11y.js',
+  'site/apps/elections/lib/referendum.js', 'site/apps/elections/lib/source-words.js',
+  'site/apps/elections/lib/winner.js', 'site/apps/elections/views/referendum.js'
+];
 
 test('the strictness the UI has reached stays', () => {
   for (const flag of [...FLAGS_SINCE_R2_UI, ...FLAGS_SINCE_RF8, ...FLAGS_SINCE_W19, ...FLAGS_SINCE_W20]) assert.equal(CONFIG.compilerOptions[flag], true, `tsconfig.ui.json ${flag} was turned off`);
-  const strict = JSON.parse(readFileSync(path.join(ROOT, 'config', 'tsconfig.ui-strict.json'), 'utf8').replaceAll('"../', '"'));
-  assert.equal(strict.extends, './tsconfig.ui.json');
-  assert.equal(strict.compilerOptions.strict, true);
-  for (const rel of [...STRICT_SINCE_R2_UI, ...STRICT_SINCE_NIA_S5C, ...STRICT_SINCE_RF8]) assert.ok(strict.include.includes(rel), `${rel} left tsconfig.ui-strict.json include`);
-  for (const rel of strict.include) assert.ok(included(rel), `${rel} is strict-checked but not in tsconfig.ui.json include`);
-  for (const rel of strict.include) {
+  assert.equal(CONFIG.extends, undefined, 'tsconfig.ui.json must not inherit its flags');
+  assert.equal(existsSync(path.join(ROOT, 'config', 'tsconfig.ui-strict.json')), false, 'config/tsconfig.ui-strict.json is retired: tsconfig.ui.json is strict');
+  for (const rel of [...STRICT_SINCE_R2_UI, ...STRICT_SINCE_NIA_S5C, ...STRICT_SINCE_RF8, ...RETIRED_UI_STRICT]) {
+    assert.ok(included(rel), `${rel} left tsconfig.ui.json include (it checks under strict)`);
     assert.ok(!/@ts-nocheck|@ts-ignore|@ts-expect-error/.test(readFileSync(path.join(ROOT, rel), 'utf8')), `${rel} silences the checker`);
   }
+  const scripts = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8')).scripts;
+  assert.equal(scripts['check:types:ui'], 'node scripts/lib/typecheck.mjs config/tsconfig.ui.json');
 });

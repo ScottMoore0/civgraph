@@ -110,7 +110,7 @@
     "config:check": "node packages/config/src/check.mjs",
     "check:clean": "node scripts/check/clean.mjs",
     "check:types:records": "node scripts/lib/typecheck.mjs config/tsconfig.records.json",
-    "check:types:ui": "node scripts/lib/typecheck.mjs config/tsconfig.ui.json && node scripts/lib/typecheck.mjs config/tsconfig.ui-strict.json",
+    "check:types:ui": "node scripts/lib/typecheck.mjs config/tsconfig.ui.json",
     "check:types:intake": "node node_modules/typescript/bin/tsc -p scripts/intake/tsconfig.json",
     "check:ci": "node scripts/check/clean.mjs --in-place",
     "check:ci-workflow": "node scripts/check/rules/ci-workflow.mjs",

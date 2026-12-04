@@ -7,7 +7,7 @@
     "a browser script in these folders is in neither `include` nor UI_TYPES_PENDING there.",
     "Every strict-family flag is on: strictNullChecks since 8 Nov 2026 and noImplicitAny since the",
     "8 Nov 2026 review (browse.js typed by hand; the PRONI app and words.js also moved to the strict list);",
-    "tsconfig.ui-strict.json holds the files that check under full `strict`.",
+    "tsconfig.ui-strict.json, which held the files that check under full `strict`, retired on 4 Dec 2026 (refactor R3): it named the same files as this config, which is strict itself.",
     "Full `strict` here too since 12 Nov 2026 (stream rf8-types: strictPropertyInitialization and strictBuiltinIteratorReturn,",
     "the two flags it lacked, found nothing), so every file of this check, browse.js among them, checks under strict.",
     "noUncheckedIndexedAccess since 19 Nov 2026 (stream w19-refactor-now): an index read is T | undefined; the fixes are JSDoc casts to the type the read had before, and words.js's year spans name their arrays once.",
