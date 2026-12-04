@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 172950,
+ "idHighWater": 172966,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172942
+    172958
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172947
+    172963
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172949
+    172965
    ]
   },
   {
@@ -43193,7 +43193,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172950
+    172966
    ]
   },
   {
@@ -60532,7 +60532,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172944
+    172960
    ]
   },
   {
@@ -63851,8 +63851,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172937,
-    172948
+    172953,
+    172964
    ]
   },
   {
@@ -146513,7 +146513,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    172938
+    172954
    ]
   },
   {
@@ -166331,7 +166331,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172946
+    172962
    ]
   },
   {
@@ -169906,7 +169906,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172945
+    172961
    ]
   },
   {
@@ -327231,7 +327231,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    172939
+    172955
    ]
   },
   {
@@ -361790,7 +361790,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    172935
+    172951
    ]
   },
   {
@@ -509408,7 +509408,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    172936
+    172952
    ]
   },
   {
@@ -510761,7 +510761,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172943
+    172959
    ]
   },
   {
@@ -512924,7 +512924,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    172940
+    172956
    ]
   },
   {
@@ -549401,12 +549401,10 @@
     "Liberal",
     "Radical"
    ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:Jonathan Joseph Richardson)",
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "mergedFrom": [
-    124828
-   ]
+   "nameVariants": true
   },
   {
    "id": "p124826",
@@ -561030,7 +561028,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    172941
+    172957
    ]
   },
   {
@@ -1114041,9 +1114039,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 17,
+  "mergedIds": 16,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 8,
+   "WIKIPEDIA-BIOGRAPHY": 7,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "STRAY-INTO-CURATED": 4
