@@ -209,7 +209,7 @@ export function describeEnv(env = process.env) {
   return rows;
 }
 
-// Run directly, or through the one-month re-export at packages/config/src/node.mjs.
+// Run directly: node packages/config/src/node.mjs (the pattern also matches the old scripts/lib/config.mjs path).
 const invokedDirectly = process.argv[1] && /[\\/](scripts[\\/]lib[\\/]config|packages[\\/]config[\\/]src[\\/]node)\.mjs$/.test(path.resolve(process.argv[1]));
 if (invokedDirectly) {
   if (process.argv.includes('--check')) {

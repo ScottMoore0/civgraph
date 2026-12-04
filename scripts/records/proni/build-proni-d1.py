@@ -10,7 +10,9 @@ Single FTS5 table `proni`:
   UNINDEXED  : slug, level, parent, parent_slug, has_children, fond
 This keeps D1 import and querying simple (no joins, triggers, or rebuild step).
 """
-import sys, os, json, argparse, sqlite3, gzip
+import sys, os, json, argparse, gzip
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 def slugify(ref): return ref.replace('/', '~')
 
@@ -90,7 +92,7 @@ def main():
     # Pass 2: build SQLite + emit D1 SQL.
     if os.path.exists(args.sqlite):
         os.remove(args.sqlite)
-    db = sqlite3.connect(args.sqlite)
+    db = open_sqlite_handle(args.sqlite)
     db.execute('PRAGMA journal_mode=OFF')
     db.execute('PRAGMA synchronous=OFF')
     db.executescript(DDL)

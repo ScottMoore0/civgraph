@@ -334,7 +334,23 @@
       "storage-node",
       "tests"
     ],
-    "baseline": []
+    "baseline": [],
+    "python": {
+      "//": "The engine rule for Python (refactor plan R10, 3 Dec 2026; owner decision: the build and publish pipeline scripts). A tracked .py file may import a module in `modules` (import, from ... import, __import__ or importlib.import_module with the literal name) only if it is `adapter` (packages/storage/src/sqlite.py, the twin of sqlite.mjs) or under tests/. The pipeline scripts that build the D1 databases, their SQL files and the files published from them open SQLite through the adapter's open_sqlite_handle(). `outOfScope` lists the intake and one-off scripts the owner left outside the rule, each with its reason; an entry whose file no longer uses an engine fails, so the list only shrinks. Not seen by this rule: scripts/build/elections-app/data.mjs runs inline Python that uses DuckDB in memory as its CSV-to-Parquet writer (no database is opened).",
+      "modules": ["sqlite3", "apsw", "duckdb", "psycopg", "psycopg2", "boto3", "botocore"],
+      "adapter": "packages/storage/src/sqlite.py",
+      "outOfScope": {
+        "scripts/build/pack_fusion_to_mbtiles.py": "one-off: packs the private OSNI Fusion tile download into an MBTiles container on D: (never published; not a records store)",
+        "scripts/ingest/gazette-spn/crawl_belfast_gazette.py": "intake: the Belfast Gazette crawl's own resumable progress database, outside the repository",
+        "scripts/ingest/gazette-spn/gazette_notice_common.py": "intake: the notice extractors' read-only view of the crawl database and their parse cache",
+        "scripts/ingest/gazette-spn/extract_boundary_notices.py": "intake: reads the crawl database and keeps its extraction state; its outputs are JSONL, CSV and a report for review, not a database",
+        "scripts/ingest/gazette-spn/extract_election_notices.py": "intake: reads the crawl database and keeps its parse cache; its outputs are JSONL and JSON for review, not a database",
+        "scripts/ingest/hop/extract_hop_ireland.py": "intake: reads the owner's private History of Parliament archive (archive.sqlite), never published",
+        "scripts/ingest/hop/ingest_saved_pages.py": "intake: adds hand-saved pages to that private archive",
+        "scripts/records/library/harvest.py": "intake: the Alma SRU harvest's resumable progress database (a network crawl, private research intake)",
+        "scripts/records/library/run.py": "intake: the harvest supervisor, which reads that progress database"
+      }
+    }
   },
   "unowned": {
     "//": "Tracked scripts that belong to no unit, each with its reason (architecture rule R1; check C2 in npm run check:architecture fails on a script in no unit and not listed here, and on an entry here that matches nothing). A key ending in / covers a folder.",

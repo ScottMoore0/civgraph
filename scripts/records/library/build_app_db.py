@@ -16,7 +16,9 @@ Inputs, in "Held by" order (the order given):
 QUB's records keep their meaning: the same columns and values as the live /qub database (build_db.py, table qub),
 and the same link to QUB's catalogue (institutions.py record_url, which is the live app's qubRecordUrl).
 """
-import argparse, collections, json, os, sqlite3, sys, time
+import argparse, collections, json, os, sys, time
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -58,7 +60,7 @@ def facets(sources, tags):
 
 def read_source(source, db_path):
     """A library's in-scope records (QUB schema), and its catalogue figures."""
-    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    db = open_sqlite_handle(db_path, read_only=True)
     table = source if db.execute("SELECT 1 FROM sqlite_master WHERE name=?", (source,)).fetchone() else "qub"
     rows = db.execute(f"SELECT mms_id, title, author, imprint, year, date_text, format, language, shelf, subjects, notes, scope, tags, "
                       f"scope_reason, scope_method, detail FROM {table} WHERE scope = 1 ORDER BY mms_id").fetchall()
@@ -76,7 +78,7 @@ def build(specs, clusters_path, out_path):
             raise SystemExit(f"unknown library {s!r}; institutions.py knows {', '.join(institutions.INSTITUTIONS)}")
     work_of = {}
     if clusters_path:
-        c = sqlite3.connect(f"file:{clusters_path}?mode=ro", uri=True)
+        c = open_sqlite_handle(clusters_path, read_only=True)
         work_of = {(src, mms): wk for src, mms, wk in c.execute("SELECT source, mms_id, work_key FROM lib")}
         c.close()
     recs = []  # (position, source, row)
@@ -99,7 +101,7 @@ def build(specs, clusters_path, out_path):
     if os.path.exists(out_path):
         os.remove(out_path)
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    out = sqlite3.connect(out_path)
+    out = open_sqlite_handle(out_path)
     out.execute("PRAGMA journal_mode=OFF")
     out.execute("PRAGMA synchronous=OFF")
     out.executescript(SCHEMA)

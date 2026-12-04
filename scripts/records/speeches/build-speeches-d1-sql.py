@@ -22,7 +22,9 @@ Files:
                           load-speeches-d1.mjs (resumable, retries, logs rows written)
   load.ps1                the wrangler commands in order (not run; load-speeches-d1.mjs is the resumable way)
 """
-import argparse, json, os, sqlite3, sys
+import argparse, json, os, sys
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 MAX_STATEMENT = 90_000  # bytes; D1 refuses a statement over 100 KB
 PART = 20_000           # characters of a long text per statement: at most 80 KB, as UTF-8 is at most 4 bytes a character
@@ -45,7 +47,7 @@ def main():
     ap.add_argument("--rows-per-file", type=int, default=3000)
     ap.add_argument("--fts-bytes", type=int, default=8_000_000, help="text bytes indexed per FTS statement")
     a = ap.parse_args()
-    db = sqlite3.connect(f"file:{a.db}?mode=ro", uri=True)
+    db = open_sqlite_handle(a.db, read_only=True)
     body = dict(db.execute("SELECT key, value FROM speech_stats")).get("body", "seanad")
     name = a.database_name or f"civgraph-speeches-{body}"
     os.makedirs(a.out, exist_ok=True)

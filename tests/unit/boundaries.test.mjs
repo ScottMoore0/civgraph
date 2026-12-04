@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { allowed, edges, engineEdges, engineOf, engineUses, mayUseEngine, specifiers, unitOf } from '../../scripts/check/boundaries.mjs';
+import { allowed, edges, engineEdges, engineOf, engineUses, mayUseEngine, pythonEngineEdges, pythonEngineUses, pythonEngineVerdict, pythonMayUseEngine, specifiers, unitOf } from '../../scripts/check/boundaries.mjs';
 
 const config = JSON.parse(readFileSync(new URL('../../config/boundaries.json', import.meta.url), 'utf8'));
 
@@ -97,4 +97,42 @@ test('boundaries: the repository passes the engine rule with its baseline, and n
   assert.deepEqual(bad.map((e) => `${e.file} -> ${e.engine}`).sort(), [...config.engines.baseline].sort());
   assert.ok(config.engines.baseline.every((b) => !b.endsWith('node:sqlite')), 'every node:sqlite use outside the tests is behind packages/storage');
   assert.ok(String(config.engines['//']).length > 100);
+});
+
+test('boundaries: pythonEngineUses finds an engine by import, from-import and __import__, and nothing else', () => {
+  const src = [
+    'import argparse, collections, sqlite3, sys',
+    'import duckdb as ddb',
+    'from psycopg2.extras import execute_values',
+    "x = __import__('boto3')",
+    "y = importlib.import_module('apsw')",
+    'import sqlite3x, os  # a different module',
+    'from pathlib import Path',
+    '    # import sqlite3 (a comment, not an import)',
+  ].join('\n');
+  assert.deepEqual(pythonEngineUses(src), ['apsw', 'boto3', 'duckdb', 'psycopg2', 'sqlite3']);
+  assert.deepEqual(pythonEngineUses("import os\nopen_sqlite_handle = __import__('runpy').run_path('packages/storage/src/sqlite.py')['open_sqlite_handle']\n"), []);
+  assert.equal(pythonMayUseEngine('packages/storage/src/sqlite.py'), true);
+  assert.equal(pythonMayUseEngine('tests/fixtures/make_db.py'), true);
+  assert.equal(pythonMayUseEngine('scripts/records/proni/build-proni-d1.py'), false);
+});
+
+test('boundaries: in Python only the storage adapter and the tests import an engine; the rest is listed with a reason', () => {
+  const python = config.engines.python;
+  assert.ok(String(python['//']).length > 100);
+  for (const [file, reason] of Object.entries(python.outOfScope)) {
+    assert.match(file, /\.py$/);
+    assert.ok(String(reason).length > 20, `${file} gives its reason`);
+    assert.doesNotMatch(file, /^scripts\/records\/(proni|speeches)\//, `${file}: the D1 builders are pipeline scripts, under the rule`);
+  }
+  const uses = pythonEngineEdges();
+  assert.ok(uses.some((u) => u.file === python.adapter && u.ok), 'the adapter itself imports the engine');
+  const { fresh, stale } = pythonEngineVerdict(uses);
+  assert.deepEqual(fresh, []);
+  assert.deepEqual(stale, []);
+  // Negative controls: a pipeline script importing sqlite3 fails; an entry for a script that stopped fails.
+  const added = pythonEngineVerdict([...uses, { file: 'scripts/records/proni/build-proni-d1.py', engine: 'sqlite3', ok: false }]);
+  assert.deepEqual(added.fresh.map((u) => u.file), ['scripts/records/proni/build-proni-d1.py']);
+  const gone = pythonEngineVerdict(uses.filter((u) => u.file !== 'scripts/records/library/harvest.py'));
+  assert.deepEqual(gone.stale, ['scripts/records/library/harvest.py']);
 });

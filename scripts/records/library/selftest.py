@@ -2,7 +2,9 @@
 
 QUB's queries and local classes must come out exactly as the 20 Nov / 27 Nov 2026 pipeline had them.
 """
-import os, sqlite3, sys, tempfile
+import os, sys, tempfile
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_app_db, build_db, combine, harvest, institutions, label, parse, scope_rules  # noqa: E402
 
@@ -23,7 +25,7 @@ def app_db():
         for inst, rows in (("qub", [("991", "History of Down", "B"), ("992", "Belfast poll book", "C")]),
                            ("ul", [("993", "The history of Down : UL", "G"), ("994", "Limerick rates", "D")])):
             path = os.path.join(d, f"{inst}.sqlite")
-            db = sqlite3.connect(path)
+            db = open_sqlite_handle(path)
             db.executescript(build_db.schema(inst))
             db.executemany(build_db.insert(inst), [(i + 1, m, t, "Author", None, 1850, None, "Book", None, None, None, f"{inst} note",
                                                     "scopein", 1, tags, "r", "rules", "{}") for i, (m, t, tags) in enumerate(rows)])
@@ -32,7 +34,7 @@ def app_db():
             db.close()
             paths[inst] = path
         clusters = os.path.join(d, "c.sqlite")
-        c = sqlite3.connect(clusters)
+        c = open_sqlite_handle(clusters)
         c.execute("CREATE TABLE lib(source, mms_id, work_key)")
         c.executemany("INSERT INTO lib VALUES (?,?,?)", [("qub", "991", "w1"), ("ul", "993", "w1"), ("qub", "992", "qub:992"), ("ul", "994", "ul:994")])
         c.commit()
@@ -40,7 +42,7 @@ def app_db():
         out = os.path.join(d, "app.sqlite")
         stats = build_app_db.build([("qub", paths["qub"]), ("ul", paths["ul"])], clusters, out)
         assert stats["works"] == 3 and stats["records"] == 4 and stats["works:multi"] == 1, stats
-        db = sqlite3.connect(out)
+        db = open_sqlite_handle(out)
         w = db.execute("SELECT rowid, sources, sort_title, tags, facets FROM lib_work WHERE work_key='w1'").fetchone()
         assert w[1:] == ("qub ul", "History of Down", "BG", "scopein srcqub srcul tagb tagg"), w
         held = db.execute("SELECT source, title, tags FROM lib_rec WHERE work=? ORDER BY rowid", (w[0],)).fetchall()

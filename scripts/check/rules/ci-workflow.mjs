@@ -29,6 +29,10 @@
  *     the browser specs (test:browser:maps) after it, in the same job, because they read
  *     the records build;
  *   - every npm script ci.yml names exists in package.json;
+ *   - ci.yml has a `visual` job that runs the pixel gate (test:browser:visual) in the
+ *     Playwright container whose tag is the lockfile's @playwright/test version: the Linux
+ *     baselines were drawn in that image, and a runner's own fonts or another Chromium would
+ *     move pixels (R12, 3 Dec 2026);
  *   - the build steps scripts/check/clean.mjs runs are what `check:ci` runs (same module),
  *     and none of them is remote;
  *   - CHECKS.md names every check, test, verify, lint, audit, monitor and smoke script in
@@ -150,6 +154,30 @@ export function validateCi(text, scripts) {
   return errors;
 }
 
+/**
+ * The `visual` job: the pixel gate, in the Playwright container of the locked version.
+ * @param {string} text ci.yml
+ * @param {string} playwrightVersion the lockfile's @playwright/test version
+ * @returns {string[]}
+ */
+export function validateVisualJob(text, playwrightVersion) {
+  const lines = codeLines(text);
+  const steps = jobSteps(lines, 'visual');
+  if (!steps) return ['ci.yml: no `visual` job (the pixel gate, npm run test:browser:visual, against the Linux baselines).'];
+  /** @type {string[]} */
+  const errors = [];
+  const start = lines.findIndex((line) => /^  visual:\s*$/.test(line));
+  const stepsAt = lines.findIndex((line, i) => i > start && /^\s+steps:\s*$/.test(line));
+  const header = lines.slice(start + 1, stepsAt).join('\n');
+  const image = header.match(/^\s+image:\s*mcr\.microsoft\.com\/playwright:v([\d.]+)-\w+\s*$/m);
+  if (!image) errors.push('ci.yml: the visual job does not run in the mcr.microsoft.com/playwright container.');
+  else if (image[1] !== playwrightVersion) {
+    errors.push(`ci.yml: the visual job's container is Playwright ${image[1]}, the lockfile's @playwright/test is ${playwrightVersion}: make them equal (and remake the Linux baselines if Chromium changed).`);
+  }
+  if (!steps.some((step) => /npm run test:browser:visual\s*$/m.test(step))) errors.push('ci.yml: the visual job does not compare with the baselines (npm run test:browser:visual).');
+  return errors;
+}
+
 /** The check-like npm scripts: the ones CHECKS.md must place in a tier. */
 export const CHECK_SCRIPT = /^(check|test|verify|lint|smoke|audit|monitor)(:|$)|^records:(check|verify)$|^catalogue:check$/;
 
@@ -175,7 +203,11 @@ function main() {
   for (const file of files) {
     const text = readFileSync(path.join(WORKFLOWS, file), 'utf8');
     errors.push(...validateWorkflow(file, text));
-    if (file === 'ci.yml') errors.push(...validateCi(text, scripts));
+    if (file === 'ci.yml') {
+      errors.push(...validateCi(text, scripts));
+      const lock = JSON.parse(readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
+      errors.push(...validateVisualJob(text, lock.packages?.['node_modules/@playwright/test']?.version ?? '(not locked)'));
+    }
   }
   const checksDoc = path.join(ROOT, 'CHECKS.md');
   if (!existsSync(checksDoc)) errors.push('CHECKS.md is missing.');
@@ -186,7 +218,7 @@ function main() {
     console.error('See CHECKS.md (the CI tier).');
     return 1;
   }
-  console.log(`OK: ${files.length} workflow(s): no path filters, no schedule, no secrets, nothing remote; ci.yml frees disk, runs check:ci, then the browser specs; CHECKS.md names every check script.`);
+  console.log(`OK: ${files.length} workflow(s): no path filters, no schedule, no secrets, nothing remote; ci.yml frees disk, runs check:ci, then the browser specs, and the pixel gate in the locked Playwright container; CHECKS.md names every check script.`);
   return 0;
 }
 

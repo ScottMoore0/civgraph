@@ -21,6 +21,10 @@
  * engine, the S3 client R2 is reached by, other database drivers), whether by an import, an
  * import() or a JSDoc type import. Everything else opens a database or a bucket through
  * packages/storage. Known uses go in `engines.baseline` ("file -> module"), which only shrinks.
+ * Python has its twin (`engines.python`, refactor plan R10): a tracked .py file imports an engine
+ * module (sqlite3, ...) only if it is the adapter packages/storage/src/sqlite.py or a test; the
+ * intake and one-off scripts the owner left outside are listed with their reasons, and an entry
+ * that no longer imports an engine fails.
  *
  * Which files belong to no unit (architecture rule R1, check C2) and which unit paths hold no
  * file (C1) are reported by scripts/check/architecture.mjs (npm run check:architecture), from
@@ -133,6 +137,59 @@ export function engineUses(source) {
 /** Whether a unit may use an engine API. @param {string | null} unit */
 export const mayUseEngine = (unit) => unit !== null && ENGINES.units.includes(unit);
 
+/**
+ * The engine rule for Python (refactor plan R10, 3 Dec 2026): boundaries.json `engines.python`.
+ * @type {{ modules: string[], adapter: string, outOfScope: Record<string, string> }}
+ */
+export const PYTHON_ENGINES = { modules: [], adapter: '', outOfScope: {}, ...(config.engines?.python ?? {}) };
+
+const PY_IMPORT = /^[ \t]*import[ \t]+([\w. \t,]+?)[ \t]*(?:#.*)?$/gm;
+const PY_FROM = /^[ \t]*from[ \t]+([\w.]+)[ \t]+import\b/gm;
+const PY_DYNAMIC = /\b(?:__import__|importlib\.import_module)\(\s*(['"])([\w.]+)\1/g;
+
+/**
+ * The engine modules a Python source imports: `import a, b as c`, `from a.b import c`,
+ * `__import__('a')` and `importlib.import_module('a')` (a package's submodules count as it).
+ * @param {string} source
+ * @returns {string[]}
+ */
+export function pythonEngineUses(source) {
+  /** @type {string[]} */
+  const names = [];
+  for (const m of source.matchAll(PY_IMPORT)) names.push(...(m[1] ?? '').split(',').map((part) => part.trim().split(/[ \t]+/)[0] ?? ''));
+  for (const m of source.matchAll(PY_FROM)) names.push(m[1] ?? '');
+  for (const m of source.matchAll(PY_DYNAMIC)) names.push(m[2] ?? '');
+  const found = new Set(names.map((name) => name.split('.')[0] ?? '').filter((top) => top && PYTHON_ENGINES.modules.includes(top)));
+  return [...found].sort();
+}
+
+/** Whether a Python file may import an engine: the adapter, or a test. @param {string} file */
+export const pythonMayUseEngine = (file) => file === PYTHON_ENGINES.adapter || file.startsWith('tests/');
+
+/** Every engine use in the tracked Python files, with its verdict (out of scope counts as not ok). */
+export function pythonEngineEdges() {
+  const files = execFileSync('git', ['ls-files', '-z', '*.py'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }).split('\0').filter(Boolean);
+  const out = [];
+  for (const file of files) {
+    let source;
+    try { source = readFileSync(path.join(ROOT, file), 'utf8'); } catch { continue; }
+    for (const engine of pythonEngineUses(source)) out.push({ file, engine, ok: pythonMayUseEngine(file) });
+  }
+  return out;
+}
+
+/**
+ * The Python verdict: uses outside the adapter and the tests that `outOfScope` does not list, and
+ * `outOfScope` entries that use no engine any more (the list only shrinks).
+ * @param {{ file: string, engine: string, ok: boolean }[]} uses
+ */
+export function pythonEngineVerdict(uses) {
+  const listed = PYTHON_ENGINES.outOfScope;
+  const fresh = uses.filter((u) => !u.ok && !Object.hasOwn(listed, u.file));
+  const stale = Object.keys(listed).filter((file) => !uses.some((u) => u.file === file && !u.ok));
+  return { fresh, stale };
+}
+
 /** Every engine use in the tracked scripts, with its verdict. */
 export function engineEdges() {
   const out = [];
@@ -220,7 +277,11 @@ if (isMain) {
   const engineGone = [...engineBaseline].filter((b) => !engineBad.some((e) => `${e.file} -> ${e.engine}` === b));
   for (const e of engineFresh) console.error(`FAIL: ${e.file} (${e.unit ?? 'no unit'}) uses ${e.engine}, an engine API only ${ENGINES.units.join(', ')} may use: open it through packages/storage`);
   for (const b of engineGone) console.error(`FAIL: boundaries.json engines.baseline lists ${b}, which no longer occurs: remove it`);
-  if (fresh.length || gone.length || engineFresh.length || engineGone.length) {
+  const pyUses = pythonEngineEdges();
+  const py = pythonEngineVerdict(pyUses);
+  for (const u of py.fresh) console.error(`FAIL: ${u.file} imports ${u.engine}: open the database through ${PYTHON_ENGINES.adapter} (open_sqlite_handle), or list the script in boundaries.json engines.python.outOfScope with the owner's reason`);
+  for (const f of py.stale) console.error(`FAIL: boundaries.json engines.python.outOfScope lists ${f}, which no longer imports an engine: remove it`);
+  if (fresh.length || gone.length || engineFresh.length || engineGone.length || py.fresh.length || py.stale.length) {
     console.error('\nThe rules are in boundaries.json (REFACTOR-PLAN.md section 2.2). Import through the package that owns the code,');
     console.error('or move the code to a package the importer may use; widen a rule only with a reason in its "//" note.');
     process.exit(1);
@@ -228,4 +289,6 @@ if (isMain) {
   const cross = all.filter((e) => e.to !== e.from && e.to !== null).length;
   console.log(`PASS: ${all.length} imports in ${UNITS.length} units; ${cross} cross unit lines, all allowed${baseline.size ? ` (${baseline.size} in the baseline)` : ''}.`);
   console.log(`PASS: ${engines.length} engine API uses, all in ${ENGINES.units.join(', ')}${engineBaseline.size ? ` (${engineBaseline.size} in the baseline)` : ''}.`);
+  const pyAdapter = pyUses.filter((u) => u.ok).length;
+  console.log(`PASS: Python: ${pyAdapter} engine import(s) in ${PYTHON_ENGINES.adapter} and tests/; ${Object.keys(PYTHON_ENGINES.outOfScope).length} intake or one-off script(s) out of scope, each with its reason.`);
 }

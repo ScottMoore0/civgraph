@@ -10,7 +10,9 @@ periodic description re-import, and so loading is fast INSERTs rather than 1.5M
 UPDATEs. Same D1 limits as build-proni-d1-parts.py: <~100 KB/statement,
 moderate file size, retry-safe.
 """
-import sqlite3, os, argparse
+import os, argparse
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 COLS = ['ref', 'ext_start_date', 'ext_end_date', 'ext_start_year', 'ext_end_year',
         'ext_circa', 'ext_estimated', 'ext_bound', 'ext_undated', 'ext_display']
@@ -48,7 +50,7 @@ def main():
     with open(os.path.join(args.outdir, '000-schema.sql'), 'w', encoding='utf-8') as o:
         o.write(SCHEMA)
 
-    db = sqlite3.connect(args.sqlite)
+    db = open_sqlite_handle(args.sqlite)
     cur = db.execute(f"SELECT {','.join(COLS)} FROM ext")
     head = f"INSERT OR IGNORE INTO ext({','.join(COLS)}) VALUES\n"
     tail = ";\n"

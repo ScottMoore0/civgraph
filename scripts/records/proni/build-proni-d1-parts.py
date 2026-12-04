@@ -10,7 +10,9 @@ D1 constraints learned the hard way:
 Output: <outdir>/000-schema.sql (table + FTS + AFTER INSERT trigger) then
 numbered insert parts, each INSERT OR IGNORE (retry-safe).
 """
-import sqlite3, os, argparse
+import os, argparse
+# The SQLite engine through the storage adapter (packages/storage/src/sqlite.py; architecture rule R1).
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 
 COLS = ['ref', 'title', 'dates', 'slug', 'level', 'parent', 'parent_slug', 'has_children', 'fond',
         'description', 'access', 'digital_record']
@@ -66,7 +68,7 @@ def main():
     # In upsert mode every row already exists, so carry only ref + the columns we
     # actually update — far smaller statements than repeating all 12 columns.
     use_cols = ['ref', 'description', 'access', 'digital_record'] if args.upsert else COLS
-    db = sqlite3.connect(args.sqlite)
+    db = open_sqlite_handle(args.sqlite)
     cur = db.execute(f"SELECT {','.join(use_cols)} FROM proni")
     if args.upsert:
         head = f"INSERT INTO proni({','.join(use_cols)}) VALUES\n"

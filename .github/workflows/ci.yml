@@ -12,6 +12,13 @@
 #                 checks on a clean export of the tree, so a check that needs a gitignored
 #                 file fails in both places or neither.
 #   pages-build   the Pages build exactly as Cloudflare runs it, plus the file-count limits.
+#   visual        the pixel gate (npm run test:browser:visual) against the Linux baselines,
+#                 in the Playwright container pinned to the lockfile's Playwright version, so
+#                 the fonts and Chromium that drew the baselines are the ones that compare.
+#                 While no Linux baseline is committed (or when run by hand with
+#                 visual_baselines), it makes them instead and uploads them as the artifact
+#                 visual-baselines-linux: review them, then commit them into
+#                 tests/browser/visual-regression.spec.cjs-snapshots/.
 #
 # No path filters, on purpose: a validator whose inputs fall outside a filter never runs
 # (the docs/** gap closed on 2026-09-20 was one), so every push and pull request runs
@@ -28,6 +35,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      visual_baselines:
+        description: 'visual job: make the Linux baselines afresh (artifact visual-baselines-linux) instead of comparing'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -117,3 +129,53 @@ jobs:
             echo "::error::$COUNT files in dist/; Cloudflare Pages hard-fails at 20,000."
             exit 1
           fi
+
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The image tag is the lockfile's @playwright/test version (check:ci-workflow holds it so):
+    # its Chromium and system fonts are pinned with it, so a runner image update moves no pixel.
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      # The suite's static server is scripts/dev/test-server.py; the image has no Python.
+      - name: Python for the test server
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python-is-python3 > /dev/null
+      - run: npm ci --ignore-scripts
+      # No records build here: the gate's pages and specimens do not follow the data.
+      - name: Compare or make the Linux baselines?
+        id: baselines
+        run: |
+          n=$(find tests/browser/visual-regression.spec.cjs-snapshots -name '*-linux.png' | wc -l)
+          echo "$n Linux baselines committed"
+          if [ "$n" -gt 0 ] && [ "${{ inputs.visual_baselines }}" != "true" ]; then
+            echo "mode=compare" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=make" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Compare with the Linux baselines
+        if: steps.baselines.outputs.mode == 'compare'
+        run: npm run test:browser:visual
+      - name: Make the Linux baselines
+        if: steps.baselines.outputs.mode == 'make'
+        run: npm run test:browser:visual -- --update-snapshots=all
+      - name: Upload the Linux baselines made (review, then commit them)
+        if: steps.baselines.outputs.mode == 'make'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines-linux
+          path: tests/browser/visual-regression.spec.cjs-snapshots/*-linux.png
+          if-no-files-found: error
+      - name: Upload the diffs of a failed comparison
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: test-results/
+          if-no-files-found: ignore

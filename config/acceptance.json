@@ -25,9 +25,9 @@
       "id": "A3",
       "title": "A database swap touches only the storage adapter",
       "status": "met",
-      "note": "For the JavaScript code: only packages/storage (and tests) touch an engine API, every SQL string is a named query, and the conformance suite runs over both engines. The Python PRONI D1 builders (scripts/records/proni/*.py) and the SQLite-only query features named-queries.test lists would move with a swap.",
+      "note": "Only packages/storage (and tests) touch an engine API, every SQL string is a named query, and the conformance suite runs over both engines. Python since 3 Dec 2026 (refactor plan R10, owner decision: the pipeline scripts): the scripts that build the D1 databases, their SQL and the files published from them (scripts/records/proni, speeches and library, scripts/ingest/proni/build-proni-roots.py) open SQLite through packages/storage/src/sqlite.py, the twin of sqlite.mjs, and check:boundaries holds sqlite3 to that file and the tests; the 9 intake and one-off scripts left outside are listed with their reasons in config/boundaries.json engines.python.outOfScope. Still moving with a swap: the SQLite-only query features named-queries.test lists, and the SQL those builders write for D1. Storage's other half, the blob store, is held by blob-store.test.",
       "evidence": {
-        "tests": ["unit/storage.test.mjs", "unit/storage-adoption.test.mjs", "unit/boundaries.test.mjs", "functions/named-queries.test.mjs"],
+        "tests": ["unit/storage.test.mjs", "unit/storage-adoption.test.mjs", "unit/storage-python.test.mjs", "unit/boundaries.test.mjs", "functions/named-queries.test.mjs", "functions/blob-store.test.mjs"],
         "npm": ["check:boundaries"],
         "asserts": ["engines-baseline-empty", "boundaries-baseline-empty"]
       }

@@ -138,7 +138,7 @@ export function seedLayerTypes(root = REPO_ROOT) {
   };
 }
 
-// Also run through the re-export at packages/registries/src/seed/layer-types.mjs (kept until 8 Dec 2026).
+// Run directly: node packages/registries/src/seed/layer-types.mjs [--check] (the pattern also matches the old registries/seed/ path).
 const isMain = Boolean(process.argv[1]) && /registries[\\/](?:src[\\/])?seed[\\/]layer-types\.mjs$/.test(path.resolve(/** @type {string} checked above */ (process.argv[1])));
 if (isMain) {
   const out = `${JSON.stringify(seedLayerTypes(), null, 1)}\n`;
