@@ -137,6 +137,10 @@ test('decision #11: a council cleared round by round loses the note; its neighbo
   assert.equal(electionUnderReview('enniskillen-borough-council-aldermen', '1949-05-18'), false);
   assert.equal(electionUnderReview('enniskillen-borough-council', '1949-05-18'), true, 'the borough council itself is not cleared');
   assert.equal(electionUnderReview('enniskillen-rural-district-council', '1949-05-18'), true);
+  // 4 Dec 2026: BNA-cited contests count and the Impartial Reporter frame was measured, so Clogher RD (whose
+  // rounds cite the Impartial Reporter) is cleared; Lisnaskea RD still has undecided data flags.
+  assert.equal(electionUnderReview('clogher-rural-district-council', '1955-06-02'), false);
+  assert.equal(electionUnderReview('lisnaskea-rural-district-council', '1958-06-05'), true);
   // Each cleared body is a body with elections on file.
   for (const body of [...spans.join('').matchAll(/"body":"([^"]+)"/g)].map((m) => m[1])) {
     assert.ok(existsSync(new URL(`../../data/elections-source/data/elections/${body}/`, import.meta.url)), `${body} has elections`);
