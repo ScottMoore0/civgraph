@@ -7,7 +7,7 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33036,
+  "names": 33037,
   "tokens": 8305,
   "attestations": 39400,
   "namesSharedBySeveralPersons": 4203,
@@ -308121,6 +308121,27 @@
    ]
   },
   {
+   "id": "n-joan-kearney",
+   "string": "Joan Kearney",
+   "normalised": "joan kearney",
+   "tokens": [
+    "Joan",
+    "Kearney"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173155
+   ],
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ],
+   "parties": [
+    "Independent"
+   ]
+  },
+  {
    "id": "n-joan-loughnane",
    "string": "Joan Loughnane",
    "normalised": "joan loughnane",
@@ -333008,11 +333029,10 @@
     "John",
     "Kearney"
    ],
-   "candidacies": 5,
+   "candidacies": 4,
    "persons": [
     109685,
-    120989,
-    173155
+    120989
    ],
    "firstYear": 1991,
    "lastYear": 2011,
@@ -333024,7 +333044,7 @@
     "Fine Gael",
     "Independent"
    ],
-   "sharedByPersons": 3
+   "sharedByPersons": 2
   },
   {
    "id": "n-john-kearns",
@@ -710127,8 +710147,8 @@
    "id": "t-john",
    "token": "John",
    "names": 1946,
-   "candidacies": 6394,
-   "persons": 2840,
+   "candidacies": 6393,
+   "persons": 2839,
    "kind": "word",
    "identifying": false
   },
@@ -713139,6 +713159,15 @@
    "identifying": false
   },
   {
+   "id": "t-joan",
+   "token": "Joan",
+   "names": 33,
+   "candidacies": 84,
+   "persons": 35,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-des",
    "token": "Des",
    "names": 28,
@@ -713153,15 +713182,6 @@
    "names": 32,
    "candidacies": 83,
    "persons": 36,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-joan",
-   "token": "Joan",
-   "names": 32,
-   "candidacies": 83,
-   "persons": 34,
    "kind": "word",
    "identifying": false
   },
@@ -713798,7 +713818,7 @@
   {
    "id": "t-kearney",
    "token": "Kearney",
-   "names": 37,
+   "names": 38,
    "candidacies": 70,
    "persons": 43,
    "kind": "word",
@@ -953005,6 +953025,16 @@
    ]
   },
   {
+   "nameId": "n-joan-kearney",
+   "personId": 173155,
+   "candidacies": 1,
+   "firstYear": 1991,
+   "lastYear": 1991,
+   "bodies": [
+    "ireland-local"
+   ]
+  },
+  {
    "nameId": "n-joan-loughnane",
    "personId": 131949,
    "candidacies": 1,
@@ -969449,16 +969479,6 @@
    "candidacies": 2,
    "firstYear": 1991,
    "lastYear": 1999,
-   "bodies": [
-    "ireland-local"
-   ]
-  },
-  {
-   "nameId": "n-john-kearney",
-   "personId": 173155,
-   "candidacies": 1,
-   "firstYear": 1991,
-   "lastYear": 1991,
    "bodies": [
     "ireland-local"
    ]
