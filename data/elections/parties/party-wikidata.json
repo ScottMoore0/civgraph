@@ -1,14 +1,14 @@
 {
  "schemaVersion": 1,
- "retrieved": "2026-11-01",
- "source": "Wikidata (https://www.wikidata.org), CC0 1.0. Fetched by scripts/fetch-party-wikidata.mjs.",
+ "retrieved": "2026-11-29",
+ "source": "Wikidata (https://www.wikidata.org), CC0 1.0. Fetched by scripts/ingest/wikipedia/fetch-party-wikidata.mjs.",
  "matchRule": "Exact English or Irish label/alias match on the party name, a political party, in Ireland or the UK, years overlapping the party's elections; exactly one such item. Uncertain matches are listed and not used; confirm them in party-wikidata-overrides.json.",
  "counts": {
-  "parties": 204,
-  "matched": 98,
-  "uncertain": 29,
-  "unmatched": 77,
-  "requests": 445
+  "parties": 220,
+  "matched": 103,
+  "uncertain": 27,
+  "unmatched": 90,
+  "requests": 474
  },
  "matches": {
   "dup": {
@@ -169,7 +169,7 @@
     },
     {
      "qid": "Q877848",
-     "label": "Republicanism"
+     "label": "republicanism"
     },
     {
      "qid": "Q1202972",
@@ -1024,7 +1024,19 @@
    "follows": [],
    "followedBy": [],
    "offices": [],
-   "leaders": []
+   "leaders": [
+    {
+     "qid": "Q6097927",
+     "name": "Ivana Bacik",
+     "start": {
+      "date": "2022-03-24",
+      "precision": "day"
+     },
+     "end": null,
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    }
+   ]
   },
   "workers-party": {
    "qid": "Q1860218",
@@ -1681,7 +1693,19 @@
    ],
    "followedBy": [],
    "offices": [],
-   "leaders": []
+   "leaders": [
+    {
+     "qid": "Q7157787",
+     "name": "Peadar Tóibín",
+     "start": {
+      "date": "2019-01",
+      "precision": "month"
+     },
+     "end": null,
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    }
+   ]
   },
   "vanguard-unionist-progressive-party": {
    "qid": "Q3896802",
@@ -1728,7 +1752,22 @@
    "follows": [],
    "followedBy": [],
    "offices": [],
-   "leaders": []
+   "leaders": [
+    {
+     "qid": "Q8007229",
+     "name": "William Craig",
+     "start": {
+      "date": "1972-02",
+      "precision": "month"
+     },
+     "end": {
+      "date": "1978-02",
+      "precision": "month"
+     },
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    }
+   ]
   },
   "ni-labour": {
    "qid": "Q7058511",
@@ -2126,36 +2165,6 @@
    "offices": [],
    "leaders": []
   },
-  "irish-national-federation": {
-   "qid": "Q15980738",
-   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
-   "label": "Irish National Federation",
-   "description": "former nationalist political party in Ireland",
-   "enwiki": "Irish National Federation",
-   "inception": {
-    "date": "1891",
-    "precision": "year",
-    "refs": []
-   },
-   "dissolved": {
-    "date": "1900",
-    "precision": "year",
-    "refs": []
-   },
-   "ideologies": [
-    {
-     "qid": "Q2021987",
-     "label": "Irish nationalism"
-    }
-   ],
-   "alignment": [],
-   "replaces": [],
-   "replacedBy": [],
-   "follows": [],
-   "followedBy": [],
-   "offices": [],
-   "leaders": []
-  },
   "ulster-democratic-party": {
    "qid": "Q1781051",
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
@@ -2183,6 +2192,36 @@
      "label": "Ulster Political Research Group"
     }
    ],
+   "offices": [],
+   "leaders": []
+  },
+  "irish-national-federation": {
+   "qid": "Q15980738",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "Irish National Federation",
+   "description": "former nationalist political party in Ireland",
+   "enwiki": "Irish National Federation",
+   "inception": {
+    "date": "1891",
+    "precision": "year",
+    "refs": []
+   },
+   "dissolved": {
+    "date": "1900",
+    "precision": "year",
+    "refs": []
+   },
+   "ideologies": [
+    {
+     "qid": "Q2021987",
+     "label": "Irish nationalism"
+    }
+   ],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
    "offices": [],
    "leaders": []
   },
@@ -2248,7 +2287,47 @@
    ],
    "followedBy": [],
    "offices": [],
-   "leaders": []
+   "leaders": [
+    {
+     "qid": "Q2749419",
+     "name": "John Tyndall",
+     "start": {
+      "date": "1982",
+      "precision": "year"
+     },
+     "end": {
+      "date": "1999-09",
+      "precision": "month"
+     },
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    },
+    {
+     "qid": "Q159813",
+     "name": "Nick Griffin",
+     "start": {
+      "date": "1999-09-27",
+      "precision": "day"
+     },
+     "end": {
+      "date": "2014-07-21",
+      "precision": "day"
+     },
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    },
+    {
+     "qid": "Q18163023",
+     "name": "Adam Walker",
+     "start": {
+      "date": "2014-07-21",
+      "precision": "day"
+     },
+     "end": null,
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    }
+   ]
   },
   "republican": {
    "qid": "Q52621824",
@@ -2955,7 +3034,19 @@
     }
    ],
    "offices": [],
-   "leaders": []
+   "leaders": [
+    {
+     "qid": "Q315999",
+     "name": "Joseph Chamberlain",
+     "start": {
+      "date": "1904",
+      "precision": "year"
+     },
+     "end": null,
+     "officeLabel": "chairperson",
+     "basis": "P488"
+    }
+   ]
   },
   "ulster-independence-movement": {
    "qid": "Q7879973",
@@ -3199,7 +3290,8 @@
    "follows": [
     {
      "qid": "Q7879999",
-     "label": "Ulster Protestant Action"
+     "label": "Ulster Protestant Action",
+     "civgraphSlug": "ulster-protestant-action"
     }
    ],
    "followedBy": [
@@ -3412,6 +3504,30 @@
    "offices": [],
    "leaders": []
   },
+  "ulster-constitution-party": {
+   "qid": "Q7879944",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "Ulster Constitution Party",
+   "description": "former political party in Northern Ireland",
+   "enwiki": "Ulster Constitution Party",
+   "inception": {
+    "date": "1970",
+    "precision": "year",
+    "refs": [
+     {
+      "url": "https://cain.ulster.ac.uk/othelem/organ/uorgan.htm"
+     }
+    ]
+   },
+   "ideologies": [],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
+   "offices": [],
+   "leaders": []
+  },
   "united-labour-party": {
    "qid": "Q7888208",
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
@@ -3442,30 +3558,6 @@
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
    "label": "South Belfast Unionists",
    "description": "political party in Northern Ireland",
-   "ideologies": [],
-   "alignment": [],
-   "replaces": [],
-   "replacedBy": [],
-   "follows": [],
-   "followedBy": [],
-   "offices": [],
-   "leaders": []
-  },
-  "ulster-constitution-party": {
-   "qid": "Q7879944",
-   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
-   "label": "Ulster Constitution Party",
-   "description": "former political party in Northern Ireland",
-   "enwiki": "Ulster Constitution Party",
-   "inception": {
-    "date": "1970",
-    "precision": "year",
-    "refs": [
-     {
-      "url": "https://cain.ulster.ac.uk/othelem/organ/uorgan.htm"
-     }
-    ]
-   },
    "ideologies": [],
    "alignment": [],
    "replaces": [],
@@ -3832,6 +3924,36 @@
    "offices": [],
    "leaders": []
   },
+  "united-left-alliance": {
+   "qid": "Q2838064",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "United Left Alliance",
+   "description": "political party in the Republic of Ireland",
+   "enwiki": "United Left Alliance",
+   "inception": {
+    "date": "2010-11-29",
+    "precision": "day",
+    "refs": []
+   },
+   "ideologies": [
+    {
+     "qid": "Q189280",
+     "label": "democratic socialism"
+    }
+   ],
+   "alignment": [
+    {
+     "qid": "Q164597",
+     "label": "left-wing"
+    }
+   ],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
+   "offices": [],
+   "leaders": []
+  },
   "democratic-socialist": {
    "qid": "Q471405",
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
@@ -3854,6 +3976,26 @@
      "label": "democratic socialism"
     }
    ],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
+   "offices": [],
+   "leaders": []
+  },
+  "world-socialist-party": {
+   "qid": "Q18159627",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "World Socialist Party",
+   "description": "sister party of the Socialist Party of Great Britain, with the same programme",
+   "enwiki": "World Socialist Party (Ireland)",
+   "inception": {
+    "date": "1949",
+    "precision": "year",
+    "refs": []
+   },
+   "ideologies": [],
    "alignment": [],
    "replaces": [],
    "replacedBy": [],
@@ -4048,6 +4190,32 @@
    "offices": [],
    "leaders": []
   },
+  "ulster-protestant-action": {
+   "qid": "Q7879999",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "Ulster Protestant Action",
+   "description": "former vigilante group",
+   "enwiki": "Ulster Protestant Action",
+   "inception": {
+    "date": "1956",
+    "precision": "year",
+    "refs": []
+   },
+   "ideologies": [],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [
+    {
+     "qid": "Q7251625",
+     "label": "Protestant Unionist Party",
+     "civgraphSlug": "protestant-unionist"
+    }
+   ],
+   "offices": [],
+   "leaders": []
+  },
   "ulster-protestant-league": {
    "qid": "Q7880001",
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
@@ -4112,26 +4280,6 @@
    "offices": [],
    "leaders": []
   },
-  "world-socialist-party": {
-   "qid": "Q18159627",
-   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
-   "label": "World Socialist Party",
-   "description": "sister party of the Socialist Party of Great Britain, with the same programme",
-   "enwiki": "World Socialist Party (Ireland)",
-   "inception": {
-    "date": "1949",
-    "precision": "year",
-    "refs": []
-   },
-   "ideologies": [],
-   "alignment": [],
-   "replaces": [],
-   "replacedBy": [],
-   "follows": [],
-   "followedBy": [],
-   "offices": [],
-   "leaders": []
-  },
   "whig": {
    "qid": "Q108700",
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
@@ -4170,6 +4318,31 @@
      "civgraphSlug": "liberal"
     }
    ],
+   "offices": [],
+   "leaders": []
+  },
+  "progressive": {
+   "qid": "Q7248783",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "Progressive Party",
+   "description": "regional political party in London in the United Kingdom",
+   "enwiki": "Progressive Party (London)",
+   "inception": {
+    "date": "1888",
+    "precision": "year",
+    "refs": []
+   },
+   "dissolved": {
+    "date": "1928",
+    "precision": "year",
+    "refs": []
+   },
+   "ideologies": [],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
    "offices": [],
    "leaders": []
   },
@@ -4223,6 +4396,21 @@
    "offices": [],
    "leaders": []
   },
+  "donegal-progressive-party": {
+   "qid": "Q5295618",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "Donegal Progressive Party",
+   "description": "DPP of Ireland",
+   "enwiki": "Donegal Progressive Party",
+   "ideologies": [],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
+   "offices": [],
+   "leaders": []
+  },
   "irish-worker-league": {
    "qid": "Q4887614",
    "matchBasis": "exact name; political party; Ireland/UK; years overlap",
@@ -4252,6 +4440,51 @@
    "followedBy": [],
    "offices": [],
    "leaders": []
+  },
+  "aontacht-eireann": {
+   "qid": "Q4778704",
+   "matchBasis": "exact name; political party; Ireland/UK; years overlap",
+   "label": "Aontacht Éireann",
+   "description": "Irish republican political party",
+   "enwiki": "Aontacht Éireann",
+   "inception": {
+    "date": "1971",
+    "precision": "year",
+    "refs": []
+   },
+   "ideologies": [
+    {
+     "qid": "Q517372",
+     "label": "Irish republicanism"
+    }
+   ],
+   "alignment": [],
+   "replaces": [],
+   "replacedBy": [],
+   "follows": [],
+   "followedBy": [],
+   "offices": [
+    {
+     "qid": "Q108695348",
+     "label": "Leader of Aontacht Éireann"
+    }
+   ],
+   "leaders": [
+    {
+     "qid": "Q1740089",
+     "name": "Kevin Boland",
+     "start": {
+      "date": "1971-09-19",
+      "precision": "day"
+     },
+     "end": {
+      "date": "1976-06-27",
+      "precision": "day"
+     },
+     "office": "Q108695348",
+     "officeLabel": "Leader of Aontacht Éireann"
+    }
+   ]
   },
   "clann-eireann": {
    "qid": "Q5125815",
@@ -4345,15 +4578,6 @@
    "reason": "no candidate passes every test",
    "candidates": [
     {
-     "qid": "Q49766",
-     "label": "Alliance '90/The Greens",
-     "description": "green political party in Germany",
-     "isParty": true,
-     "inPlace": false,
-     "nameMatch": true,
-     "inYears": true
-    },
-    {
      "qid": "Q9669",
      "label": "Green Party of England and Wales",
      "description": "political party in England and Wales",
@@ -4363,18 +4587,18 @@
      "inYears": true
     },
     {
-     "qid": "Q1234489",
-     "label": "Green Party",
-     "description": "political party in Brazil",
+     "qid": "Q49766",
+     "label": "Alliance '90/The Greens",
+     "description": "green political party in Germany",
      "isParty": true,
      "inPlace": false,
      "nameMatch": true,
      "inYears": true
     },
     {
-     "qid": "Q2669302",
-     "label": "Partai Persatuan Pembangunan",
-     "description": "political party in Indonesia",
+     "qid": "Q1234489",
+     "label": "Green Party",
+     "description": "political party in Brazil",
      "isParty": true,
      "inPlace": false,
      "nameMatch": true,
@@ -4393,6 +4617,15 @@
      "qid": "Q3778417",
      "label": "green party",
      "description": "type of political party based on the principles of green politics, such as environmentalism, social justice, and nonviolence",
+     "isParty": true,
+     "inPlace": false,
+     "nameMatch": true,
+     "inYears": true
+    },
+    {
+     "qid": "Q213451",
+     "label": "Green Party",
+     "description": "Swedish political party",
      "isParty": true,
      "inPlace": false,
      "nameMatch": true,
@@ -4655,7 +4888,7 @@
    "title": "All-for-Ireland",
    "years": [
     1910,
-    1914
+    1916
    ],
    "reason": "no candidate passes every test",
    "candidates": [
@@ -4736,44 +4969,6 @@
    ]
   },
   {
-   "slug": "irish-republican",
-   "title": "Irish Republican",
-   "years": [
-    1933,
-    1933
-   ],
-   "reason": "no candidate passes every test",
-   "candidates": [
-    {
-     "qid": "Q1062580",
-     "label": "Irish Republican Brotherhood",
-     "description": "former secret oath-bound fraternal organisation which advocated the independence of the united Republic of Ireland",
-     "isParty": true,
-     "inPlace": true,
-     "nameMatch": false,
-     "inYears": false
-    },
-    {
-     "qid": "Q517372",
-     "label": "Irish republicanism",
-     "description": "political movement for the unity and independence of Ireland",
-     "isParty": true,
-     "inPlace": true,
-     "nameMatch": false,
-     "inYears": true
-    },
-    {
-     "qid": "Q2116865",
-     "label": "Irish Republican Socialist Party",
-     "description": "socialist party active in Ireland",
-     "isParty": true,
-     "inPlace": true,
-     "nameMatch": false,
-     "inYears": false
-    }
-   ]
-  },
-  {
    "slug": "libertas",
    "title": "Libertas",
    "years": [
@@ -4786,15 +4981,6 @@
      "qid": "Q1418382",
      "label": "Libertas.eu",
      "description": "former Eurosceptic European political party",
-     "isParty": true,
-     "inPlace": false,
-     "nameMatch": true,
-     "inYears": true
-    },
-    {
-     "qid": "Q6541452",
-     "label": "Libertas",
-     "description": "Czech political party",
      "isParty": true,
      "inPlace": false,
      "nameMatch": true,
@@ -4985,7 +5171,7 @@
    "slug": "home-rule",
    "title": "Home Rule",
    "years": [
-    1871,
+    1870,
     1884
    ],
    "reason": "no candidate passes every test",
@@ -5024,7 +5210,7 @@
    "title": "Repeal",
    "years": [
     1832,
-    1847
+    1848
    ],
    "reason": "no candidate passes every test",
    "candidates": [
@@ -5043,7 +5229,7 @@
    "slug": "radical",
    "title": "Radical",
    "years": [
-    1834,
+    1832,
     1857
    ],
    "reason": "no candidate passes every test",
@@ -5108,8 +5294,8 @@
    "slug": "liberal-conservative",
    "title": "Liberal-Conservative",
    "years": [
-    1863,
-    1874
+    1859,
+    1880
    ],
    "reason": "no candidate passes every test",
    "candidates": [
@@ -5129,7 +5315,7 @@
      "isParty": true,
      "inPlace": false,
      "nameMatch": true,
-     "inYears": false
+     "inYears": true
     },
     {
      "qid": "Q1538184",
@@ -5147,26 +5333,6 @@
      "isParty": true,
      "inPlace": false,
      "nameMatch": true,
-     "inYears": true
-    }
-   ]
-  },
-  {
-   "slug": "nationalist-party-northern-ireland",
-   "title": "Nationalist Party (Northern Ireland)",
-   "years": [
-    1973,
-    1977
-   ],
-   "reason": "no candidate passes every test",
-   "candidates": [
-    {
-     "qid": "Q20684931",
-     "label": "Nationalist Party (Northern Ireland) election results",
-     "description": "UK political party election results",
-     "isParty": true,
-     "inPlace": true,
-     "nameMatch": false,
      "inYears": true
     }
    ]
@@ -5196,6 +5362,26 @@
      "isParty": true,
      "inPlace": true,
      "nameMatch": true,
+     "inYears": true
+    }
+   ]
+  },
+  {
+   "slug": "nationalist-party-northern-ireland",
+   "title": "Nationalist Party (Northern Ireland)",
+   "years": [
+    1973,
+    1977
+   ],
+   "reason": "no candidate passes every test",
+   "candidates": [
+    {
+     "qid": "Q20684931",
+     "label": "Nationalist Party (Northern Ireland) election results",
+     "description": "UK political party election results",
+     "isParty": true,
+     "inPlace": true,
+     "nameMatch": false,
      "inYears": true
     }
    ]
@@ -5232,22 +5418,6 @@
     {
      "qid": "Q503614",
      "label": "Labour Party",
-     "description": "Irish political party"
-    }
-   ]
-  },
-  {
-   "slug": "sinn-fein-workers",
-   "title": "Sinn Féin – The Workers' Party",
-   "years": [
-    1979,
-    1982
-   ],
-   "reason": "same Wikidata item as workers-party",
-   "candidates": [
-    {
-     "qid": "Q1860218",
-     "label": "Workers' Party of Ireland",
      "description": "Irish political party"
     }
    ]
@@ -5302,6 +5472,16 @@
   }
  ],
  "unmatched": [
+  {
+   "slug": "non-transferable",
+   "title": "Non-transferable",
+   "years": [
+    1981,
+    1994
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
   {
    "slug": "farmers",
    "title": "Farmers",
@@ -5411,8 +5591,8 @@
    "slug": "british-legion",
    "title": "British Legion",
    "years": [
-    null,
-    null
+    1929,
+    1958
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5448,21 +5628,21 @@
    "candidates": []
   },
   {
-   "slug": "ir-lab",
-   "title": "Ir Lab",
+   "slug": "communist-ni",
+   "title": "Communist (NI)",
    "years": [
     1945,
-    1955
+    1967
    ],
    "reason": "no political-party candidate found",
    "candidates": []
   },
   {
-   "slug": "communist-ni",
-   "title": "Communist (NI)",
+   "slug": "ir-lab",
+   "title": "Ir Lab",
    "years": [
     1945,
-    1965
+    1955
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5502,7 +5682,7 @@
    "title": "Anti-Partitionist",
    "years": [
     1934,
-    1953
+    1955
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5512,7 +5692,7 @@
    "title": "Labour Unionist",
    "years": [
     1918,
-    1927
+    1939
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5558,6 +5738,26 @@
    "candidates": []
   },
   {
+   "slug": "town-tenants-association",
+   "title": "Town Tenants' Association",
+   "years": [
+    1911,
+    1961
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "ind-conservative",
+   "title": "Ind. Conservative",
+   "years": [
+    1837,
+    1885
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
    "slug": "ind-lab",
    "title": "Ind Lab",
    "years": [
@@ -5568,11 +5768,11 @@
    "candidates": []
   },
   {
-   "slug": "town-tenants-association",
-   "title": "Town Tenants' Association",
+   "slug": "protestant-home-ruler",
+   "title": "Protestant Home Ruler",
    "years": [
-    1925,
-    1961
+    1899,
+    1902
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5618,11 +5818,11 @@
    "candidates": []
   },
   {
-   "slug": "protestant-home-ruler",
-   "title": "Protestant Home Ruler",
+   "slug": "parnellite-nationalist",
+   "title": "Parnellite Nationalist",
    "years": [
-    null,
-    null
+    1892,
+    1895
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5643,16 +5843,6 @@
    "years": [
     1943,
     1943
-   ],
-   "reason": "no political-party candidate found",
-   "candidates": []
-  },
-  {
-   "slug": "united-left-alliance",
-   "title": "United Left Alliance",
-   "years": [
-    2011,
-    2011
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5688,6 +5878,26 @@
    "candidates": []
   },
   {
+   "slug": "armagh-labour-party",
+   "title": "Armagh Labour Party",
+   "years": [
+    1955,
+    1958
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "labour-repr-cmte",
+   "title": "Labour Repr. Cmte.",
+   "years": [
+    1905,
+    1906
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
    "slug": "s-p",
    "title": "S.P.",
    "years": [
@@ -5703,6 +5913,16 @@
    "years": [
     1925,
     1925
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "up",
+   "title": "UP",
+   "years": [
+    1961,
+    1961
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5778,16 +5998,6 @@
    "candidates": []
   },
   {
-   "slug": "ulster-protestant-action",
-   "title": "Ulster Protestant Action",
-   "years": [
-    1958,
-    1958
-   ],
-   "reason": "no political-party candidate found",
-   "candidates": []
-  },
-  {
    "slug": "unofficial-unionist",
    "title": "Unofficial Unionist",
    "years": [
@@ -5798,8 +6008,8 @@
    "candidates": []
   },
   {
-   "slug": "pensioner",
-   "title": "Pensioner",
+   "slug": "ul-un-u-u-u-c",
+   "title": "Ul Un U.U.U.C.",
    "years": [
     null,
     null
@@ -5808,11 +6018,11 @@
    "candidates": []
   },
   {
-   "slug": "ul-un-u-u-u-c",
-   "title": "Ul Un U.U.U.C.",
+   "slug": "ratepayers-association",
+   "title": "Ratepayers' Association",
    "years": [
-    null,
-    null
+    1927,
+    1967
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5858,6 +6068,16 @@
    "candidates": []
   },
   {
+   "slug": "irish-citizen-association",
+   "title": "Irish Citizen Association",
+   "years": [
+    1946,
+    1958
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
    "slug": "protestant-association",
    "title": "Protestant Association",
    "years": [
@@ -5868,11 +6088,41 @@
    "candidates": []
   },
   {
+   "slug": "nationalist-labour",
+   "title": "Nationalist Labour",
+   "years": [
+    1920,
+    1964
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "peelite",
+   "title": "Peelite",
+   "years": [
+    1847,
+    1853
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
    "slug": "a-a-a",
    "title": "A.A.A.",
    "years": [
     2014,
     2015
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "ancient-order-of-hibernians",
+   "title": "Ancient Order of Hibernians",
+   "years": [
+    1908,
+    1911
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5898,11 +6148,41 @@
    "candidates": []
   },
   {
-   "slug": "nationalist-labour",
-   "title": "Nationalist Labour",
+   "slug": "irish-confederate",
+   "title": "Irish Confederate",
    "years": [
-    1920,
-    1926
+    1847,
+    1848
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "loyalist-coalition",
+   "title": "Loyalist Coalition",
+   "years": [
+    1973,
+    1973
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "national-front-uk",
+   "title": "National Front (UK)",
+   "years": [
+    1975,
+    1989
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "newry-labour",
+   "title": "Newry Labour",
+   "years": [
+    1964,
+    1964
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5928,16 +6208,6 @@
    "candidates": []
   },
   {
-   "slug": "peelite",
-   "title": "Peelite",
-   "years": [
-    1847,
-    1853
-   ],
-   "reason": "no political-party candidate found",
-   "candidates": []
-  },
-  {
    "slug": "people-s-democracy-ireland",
    "title": "People's Democracy (Ireland)",
    "years": [
@@ -5958,11 +6228,11 @@
    "candidates": []
   },
   {
-   "slug": "ratepayers-association",
-   "title": "Ratepayers' Association",
+   "slug": "trades-council",
+   "title": "Trades Council",
    "years": [
-    1964,
-    1964
+    1952,
+    1955
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5978,11 +6248,31 @@
    "candidates": []
   },
   {
+   "slug": "campaign-for-social-justice",
+   "title": "Campaign for Social Justice",
+   "years": [
+    1964,
+    1964
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
    "slug": "d-d-i",
    "title": "D.D.I.",
    "years": [
     2013,
     2013
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "derry-labour-party",
+   "title": "Derry Labour Party",
+   "years": [
+    1946,
+    1946
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -5998,11 +6288,31 @@
    "candidates": []
   },
   {
+   "slug": "individual-traders-association",
+   "title": "Individual Traders' Association",
+   "years": [
+    1938,
+    1938
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
    "slug": "irish-workers-league",
    "title": "Irish Workers League",
    "years": [
     1927,
     1927
+   ],
+   "reason": "no political-party candidate found",
+   "candidates": []
+  },
+  {
+   "slug": "jubilee-protestant-defence-association",
+   "title": "Jubilee Protestant Defence Association",
+   "years": [
+    1936,
+    1936
    ],
    "reason": "no political-party candidate found",
    "candidates": []
@@ -6023,16 +6333,6 @@
    "years": [
     2016,
     2016
-   ],
-   "reason": "no political-party candidate found",
-   "candidates": []
-  },
-  {
-   "slug": "national-front-uk",
-   "title": "National Front (UK)",
-   "years": [
-    1989,
-    1989
    ],
    "reason": "no political-party candidate found",
    "candidates": []

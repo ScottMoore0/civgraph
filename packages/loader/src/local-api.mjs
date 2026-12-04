@@ -32,7 +32,7 @@ import { RECORDS_DB, REPO_ROOT } from './paths.mjs';
 import { buildVar } from '@civgraph/config/node';
 import { toD1 } from '@civgraph/storage/store.js';
 import { openSqlite } from '@civgraph/storage/node';
-import { r2FromDir } from '@civgraph/storage/blob-fs.mjs';
+import { fsBlobStore, r2FromDir } from '@civgraph/storage/blob-fs.mjs';
 
 /** The /_api/ routes whose Functions read only the records database (binding ELECTIONS_DB). */
 export const RECORD_API_ROUTES = ['elections', 'find', 'graph', 'lists', 'parties', 'persons', 'register-interests', 'sources', 'stats', 'votes'];
@@ -45,6 +45,72 @@ const ROUTE = new RegExp(`^/_api/(${RECORD_API_ROUTES.join('|')})/?$`);
  */
 
 const RECORD_PAGE = /^\/browse\/([a-z-]+)\//;
+
+/**
+ * The Elections app's unreleased routes (owner, 29 Nov 2026), answered by their Functions with the
+ * switches and identity this process is started with (CIVGRAPH_ELECTIONS_POLLS, CIVGRAPH_ELECTIONS_LIVE,
+ * and for the operator's entry form CIVGRAPH_ALLOW_DEV_AUTH + CIVGRAPH_DEV_AUTH_EMAIL + CIVGRAPH_ADMINS
+ * or CIVGRAPH_LIVE_OPERATORS), and the live counts in a local folder (tmp/live-counts/, ELECTIONS_LIVE,
+ * a BlobStore over the folder that the handlers take as it is: packages/storage boundBlobStore).
+ * The polls are private and outside the repository: ELECTIONS_POLLS is the CIVGRAPH_POLLS_DIR
+ * folder (polls.json, sources.json); without it the polls route answers 503 when switched on.
+ * Unset, they answer 404 as in production.
+ */
+export const PREVIEW_ROUTES = /** @type {const} */ ({
+  '/_api/elections-preview/polls': 'functions/_api/elections-preview/polls.js',
+  '/_api/elections-preview/live': 'functions/_api/elections-preview/live.js',
+  '/_api/contributions/live-count': 'functions/_api/contributions/live-count.js',
+});
+const PREVIEW_ENV = ['CIVGRAPH_ELECTIONS_POLLS', 'CIVGRAPH_ELECTIONS_LIVE', 'CIVGRAPH_ALLOW_DEV_AUTH', 'CIVGRAPH_DEV_AUTH_EMAIL', 'CIVGRAPH_ADMINS', 'CIVGRAPH_CONTRIBUTORS', 'CIVGRAPH_LIVE_OPERATORS'];
+/** Where the local live counts are kept (gitignored tmp/). */
+export const LOCAL_LIVE_DIR = path.join(REPO_ROOT, 'tmp', 'live-counts');
+
+/**
+ * The records bindings for one database file, opened once: ELECTIONS_DB and, when
+ * CIVGRAPH_LOCAL_BUCKET names a folder standing in for the public bucket, MAPS_BUCKET (the views
+ * that read it: the open data release, the place lookup; unset, they answer 503 as without R2).
+ * @param {string} dbFile
+ */
+function recordsEnv(dbFile) {
+  if (!envs.has(dbFile)) {
+    const bucketDir = buildVar('CIVGRAPH_LOCAL_BUCKET');
+    envs.set(dbFile, { ELECTIONS_DB: toD1(openSqlite(dbFile, { readOnly: true })), ...(bucketDir ? { MAPS_BUCKET: r2FromDir(bucketDir) } : {}) });
+  }
+  return envs.get(dbFile);
+}
+
+/**
+ * Answer one of the unreleased routes (PREVIEW_ROUTES), or null for any other URL.
+ * @param {URL} requestUrl @param {{ method: string, headers: Record<string, string>, body?: string | null }} init
+ * @returns {Promise<Response | null>}
+ */
+async function answerPreview(requestUrl, { method, headers, body = null }) {
+  const pathname = requestUrl.pathname.replace(/\/+$/, '');
+  const rel = /** @type {Record<string, string>} */ (PREVIEW_ROUTES)[pathname];
+  if (!rel) return null;
+  const key = `preview:${rel}`;
+  if (!modules.has(key)) modules.set(key, import(pathToFileURL(path.join(REPO_ROOT, rel)).href));
+  const mod = /** @type {Record<string, RecordHandler | undefined>} */ (/** @type {unknown} */ (await modules.get(key)));
+  const handler = method === 'POST' ? mod['onRequestPost'] : mod['onRequestGet'] || mod['onRequest'];
+  if (!handler) return new Response(JSON.stringify({ error: 'method not allowed' }), { status: 405 });
+  /** @type {Promise<unknown>[]} */
+  const pending = [];
+  /** @type {Record<string, unknown>} */
+  const env = Object.fromEntries(PREVIEW_ENV.filter((k) => process.env[k] !== undefined).map((k) => [k, process.env[k]]));
+  if (env['CIVGRAPH_ELECTIONS_LIVE'] === '1') Object.assign(env, { ELECTIONS_LIVE: fsBlobStore(LOCAL_LIVE_DIR) });
+  const pollsDir = buildVar('CIVGRAPH_POLLS_DIR');
+  if (env['CIVGRAPH_ELECTIONS_POLLS'] === '1' && pollsDir) Object.assign(env, { ELECTIONS_POLLS: fsBlobStore(path.resolve(REPO_ROOT, pollsDir)) });
+  if (existsSync(RECORDS_DB)) {
+    Object.assign(env, recordsEnv(RECORDS_DB));
+  }
+  return handler({
+    request: new Request(requestUrl.toString(), { method, headers, ...(body !== null && method === 'POST' ? { body } : {}) }),
+    env,
+    params: {},
+    waitUntil: (/** @type {Promise<unknown>} */ p) => pending.push(p),
+    next: async () => new Response('not found', { status: 404 }),
+  });
+}
 
 /** A page type's Function file (functions/browse/<type>/), the one the deployment routes. @param {string} type */
 const pageFunctionFile = (type) => path.join(REPO_ROOT, 'functions', 'browse', type, '[[path]].js');
@@ -111,21 +177,20 @@ async function functionModule(route) {
  * Answer a records API request from the local build. `url` is absolute or a path; `dbFile`
  * defaults to the records build. GET and HEAD only, as the app uses them.
  * @param {string | URL} url
- * @param {{ method?: string | undefined, headers?: Record<string, string>, dbFile?: string }} [options]
+ * @param {{ method?: string | undefined, headers?: Record<string, string>, dbFile?: string, body?: string | null }} [options]
  * @returns {Promise<Response | null>}
  */
-export async function answerRecordApi(url, { method = 'GET', headers = {}, dbFile = RECORDS_DB } = {}) {
+export async function answerRecordApi(url, { method = 'GET', headers = {}, dbFile = RECORDS_DB, body = null } = {}) {
   const requestUrl = new URL(url, 'http://127.0.0.1');
+  const preview = await answerPreview(requestUrl, { method, headers, body });
+  if (preview) return preview;
   const route = recordApiRoute(requestUrl.pathname);
   const pageType = route ? null : recordPageRoute(requestUrl.pathname);
   if ((!route && !pageType) || !existsSync(dbFile)) return null;
   if (method !== 'GET' && method !== 'HEAD') {
     return new Response(JSON.stringify({ error: 'method not allowed' }), { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
-  // CIVGRAPH_LOCAL_BUCKET: a folder standing in for the public bucket (MAPS_BUCKET), for the views
-  // that read it (the open data release, the place lookup); unset, they answer 503 as without R2.
-  const bucketDir = buildVar('CIVGRAPH_LOCAL_BUCKET');
-  if (!envs.has(dbFile)) envs.set(dbFile, { ELECTIONS_DB: toD1(openSqlite(dbFile, { readOnly: true })), ...(bucketDir ? { MAPS_BUCKET: r2FromDir(bucketDir) } : {}) });
+  recordsEnv(dbFile);
   const mod = route ? await functionModule(route) : await pageModule(/** @type {string} */ (pageType));
   const handler = /** @type {RecordHandler} */ (mod.onRequestGet || mod.onRequest);
   /** @type {Promise<unknown>[]} */
@@ -171,10 +236,13 @@ async function serve(port, exitWithStdin) {
     try {
       /** @type {Record<string, string>} */
       const headers = {};
-      for (const h of /** @type {const} */ (['accept', 'if-none-match'])) if (req.headers[h]) headers[h] = /** @type {string} */ (req.headers[h]);
+      for (const h of /** @type {const} */ (['accept', 'if-none-match', 'content-type'])) if (req.headers[h]) headers[h] = /** @type {string} */ (req.headers[h]);
+      /** @type {Buffer[]} */
+      const chunks = [];
+      if (req.method === 'POST') for await (const chunk of req) chunks.push(/** @type {Buffer} */ (chunk));
       // The page's own origin (the test server passes it on), so a redirect's Location is on it.
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '127.0.0.1');
-      const response = await answerRecordApi(new URL(/** @type {string} */ (req.url), `http://${host}`), { method: req.method, headers });
+      const response = await answerRecordApi(new URL(/** @type {string} */ (req.url), `http://${host}`), { method: req.method, headers, body: chunks.length ? Buffer.concat(chunks).toString('utf8') : null });
       if (!response) {
         res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('not found');

@@ -286,3 +286,40 @@ export const STV_TRANSFERS = defineMachine({
     failed: ['loading'],
   },
 });
+
+/**
+ * Polls (owner decision O-C, 29 Nov 2026; views/polls.js). The seat projection's simulations: run
+ * in batches after the page draws; a new choice (swing, election) re-renders the view and starts
+ * a new run, and the old one, disposed with its view, settles nothing.
+ */
+export const PROJECTION_RUN = defineMachine({
+  name: 'elections projection run',
+  initial: 'idle',
+  transitions: {
+    idle: ['running', 'not-applicable'],
+    running: ['done', 'failed'],
+    done: [],
+    failed: [],
+    'not-applicable': [],
+  },
+});
+
+/** The projection's swing: proportional or uniform (views/polls.js). */
+export const POLL_SWING = defineToggle('elections poll swing', ['proportional', 'uniform']);
+
+/**
+ * Election night (owner decision O-D, 29 Nov 2026; lib/live.js, views/live.js): one contest's count
+ * and the election's state, shared with the operator's route (core live-count-machines.mjs).
+ */
+export { LIVE_CONTEST, LIVE_ELECTION } from '../../pkg/core/src/live-count-machines.mjs';
+
+/**
+ * Election night's dry run (views/live.js ?replay=): an archived count replayed declaration by
+ * declaration. Playing and paused alternate; finished once every contest is replayed, and a
+ * restart plays it again.
+ */
+export const LIVE_REPLAY = defineMachine({
+  name: 'elections live replay',
+  initial: 'paused',
+  transitions: { paused: ['playing', 'finished'], playing: ['paused', 'finished'], finished: ['playing'] },
+});

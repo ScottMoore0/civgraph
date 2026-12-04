@@ -18,40 +18,10 @@ import { allocate, deltasFromTargets, nationalShares, notionalCandidates, projec
 import { NOTIONAL_METHOD } from '../state-machines.js';
 import { limitHtml, seatEstimatesShown, seatsHiddenLimit } from '../lib/limits.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
+import { PAIRS, foldArea as fold, notionalVotes, titleCase } from '../lib/notional.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 
-export const PAIRS = ['pc-2008__pc-2023'];
-/** "BELFAST SOUTH AND MID DOWN" -> "Belfast South and Mid Down" (the boundary files' names are upper case). */
-export const titleCase = (/** @type {string} */ s) => s.toLowerCase().replace(/(^|[\s(-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/ (And|Of|The) /g, (m) => m.toLowerCase());
-const fold = (/** @type {unknown} */ s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
-
-/**
- * Notional votes in each new area: sum over old areas of weight(old -> new) x votes(old).
- * @param {Array<{ area: string, party: string, votes: number }>} rows  the base election's votes by area and party
- * @param {Array<[string, string, number]>} weights  [old area, new area, share of old in new]
- * @returns {{ areas: Map<string, Map<string, number>>, unmatched: string[] }}
- */
-export function notionalVotes(rows, weights) {
-  /** @type {Map<string, Array<[string, number]>>} */
-  const byOld = new Map();
-  for (const [o, n, w] of weights) {
-    if (!byOld.has(fold(o))) byOld.set(fold(o), []);
-    /** @type {Array<[string, number]>} */ (byOld.get(fold(o))).push([n, w]);
-  }
-  /** @type {Map<string, Map<string, number>>} */
-  const areas = new Map();
-  const unmatched = new Set();
-  for (const r of rows) {
-    const to = byOld.get(fold(r.area));
-    if (!to) { unmatched.add(r.area); continue; }
-    for (const [n, w] of to) {
-      if (!areas.has(n)) areas.set(n, new Map());
-      const m = /** @type {Map<string, number>} */ (areas.get(n));
-      m.set(r.party, (m.get(r.party) || 0) + w * (Number(r.votes) || 0));
-    }
-  }
-  return { areas, unmatched: [...unmatched] };
-}
+export { PAIRS, notionalVotes, titleCase };
 
 /**
  * @param {HTMLElement} root

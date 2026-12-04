@@ -56,6 +56,11 @@ const MACHINES = {
   'elections EMBED': elections.EMBED,
   'elections CENSUS_CONTEXT': elections.CENSUS_CONTEXT,
   'elections OTHER_SYSTEMS': elections.OTHER_SYSTEMS,
+  'elections PROJECTION_RUN': elections.PROJECTION_RUN,
+  'elections POLL_SWING': elections.POLL_SWING,
+  'elections LIVE_CONTEST': elections.LIVE_CONTEST,
+  'elections LIVE_ELECTION': elections.LIVE_ELECTION,
+  'elections LIVE_REPLAY': elections.LIVE_REPLAY,
   'site THEME_PREFERENCE': THEME_PREFERENCE,
 };
 
@@ -145,6 +150,15 @@ test('PRONI card children and description: no reload while loading, no load once
   d.assertPath(['expanded']);
   assert.equal(d.can('expanded', 'preview'), false);
   assert.equal(d.can('expanded', 'loading'), false);
+});
+
+test('Elections polls and election night (O-C, O-D): the projection runs once; a declared contest reopens only to counting; frozen is final', () => {
+  elections.PROJECTION_RUN.assertPath(['running', 'done']);
+  assert.equal(elections.PROJECTION_RUN.can('done', 'running'), false);
+  elections.LIVE_CONTEST.assertPath(['counting', 'counting', 'declared', 'counting', 'declared']);
+  assert.equal(elections.LIVE_CONTEST.can('declared', 'not-started'), false);
+  assert.equal(elections.LIVE_ELECTION.can('frozen', 'open'), false);
+  elections.LIVE_REPLAY.assertPath(['playing', 'paused', 'playing', 'finished', 'playing']);
 });
 
 test('Words chart tooltip: hidden and shown, no move to where it already is', () => {

@@ -49,6 +49,11 @@ npm-debug.log*
 *.bak
 *.backup
 
+# Opinion-poll figures and pollster terms are private (owner, 4 Dec 2026: off GitHub). They live in
+# the private folder CIVGRAPH_POLLS_DIR names; these guard the old in-repo paths.
+/data/elections/polls/
+/packages/api/src/handlers/elections-preview/polls.data.js
+
 # Local-only research / source materials (not published)
 Irish Digitised Boundaries/
 

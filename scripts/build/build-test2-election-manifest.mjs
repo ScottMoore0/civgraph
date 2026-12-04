@@ -4047,7 +4047,14 @@ function attachOfficialPersonIds(electionKeyValue, result, fallbackConstituency 
     // told apart by the candidate id the link recorded, never by the name alone.
     const namesakes = result.candidates.filter((c) => c.name === candidate.name).length;
     const named = links.filter((l) => l.name === candidate.name);
-    const own = named.length > 1 || namesakes > 1 ? named.filter((l) => l.candidateId === String(candidate.id)) : named;
+    // The links of one name are one person unless one system gives two ids (the oireachtas and
+    // wikidata links of one candidate are two links, not two people): the candidate id decides
+    // only then, since a count sidecar numbers the candidates in its sheet's order.
+    /** @type {Map<string, Set<string>>} */
+    const systems = new Map();
+    for (const l of named) systems.set(l.system, (systems.get(l.system) || new Set()).add(l.id));
+    const twoPeople = [...systems.values()].some((ids) => ids.size > 1);
+    const own = twoPeople || namesakes > 1 ? named.filter((l) => l.candidateId === String(candidate.id)) : named;
     const ids = [...new Set((own.length || namesakes > 1 ? own : links.filter((l) => l.candidateId === String(candidate.id) && normalizeName(l.name) === normalizeName(candidate.name)))
       .map((l) => `${l.system}:${l.id}`))].sort();
     if (ids.length) candidate['officialPersonIds'] = ids;
@@ -4318,7 +4325,12 @@ function buildDailWikipediaCountPayload(rawResult, sidecar, fallbackConstituency
     ? sourceTurnoutPct
     : (inferredTotalPoll !== null && electorate !== null && electorate > 0 ? inferredTotalPoll / electorate * 100 : null);
   const electedCount = sidecar.candidates.filter((candidate) => Number(candidate.electedAt || 0) > 0).length + autoReturned.length;
-  const seatCount = parseNumber(rawResult?.['seats'] ?? meta['Number_Of_Seats'] ?? meta['seats']) || electedCount;
+  // A sheet's seats are the seats contested: the outgoing Ceann Comhairle, returned without a
+  // poll and kept above, holds one more (the official volumes' 1973-97 sheets print "2" for
+  // Donegal-Leitrim in 1973, Cormac Breslin's constituency of three).
+  const statedSeats = parseNumber(rawResult?.['seats'] ?? meta['Number_Of_Seats'] ?? meta['seats']);
+  const fileStatesSeats = rawResult?.['seats'] != null || rawResult?.meta?.['Number_Of_Seats'] != null || rawResult?.meta?.['seats'] != null;
+  const seatCount = statedSeats ? statedSeats + (fileStatesSeats ? 0 : autoReturned.length) : electedCount;
   return {
     ...rawResult,
     validPoll: validPoll || rawResult?.['validPoll'] || null,

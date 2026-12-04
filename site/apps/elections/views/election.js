@@ -19,6 +19,10 @@ import { transfersOpen } from '../lib/stv.js';
 import { electionStvHtml, wireElectionStv } from './stv-election.js';
 import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
+import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
+import { LINKS_TEXT, volumeFor } from '../lib/links-out.js';
+import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
  * The party table rows with change against the previous election.
@@ -126,6 +130,8 @@ export async function render(root, route, ctx) {
 
   // el-stv: an STV election's party-to-party transfers and closest last seats, read on demand (views/stv-election.js).
   const stvTransfers = isStv(detail.votingSystem) && !referendum && withVotes > 0;
+  // Benchmark improvement 9: the official result volume, where a held source links it (lib/links-out.js).
+  const volume = volumeFor(resultVolumes, key);
   const refs = (detail.references || []).map((r) => `<li><a href="${esc(r.url)}" rel="noopener">${esc(r.label)}</a>${r.note ? ` <span class="el-muted">${esc(r.note)}</span>` : ''}</li>`).join('');
 
   // O10: Northern Ireland's council results 1921-67 are under review (lib/limits.js).
@@ -138,18 +144,19 @@ export async function render(root, route, ctx) {
       <p class="el-nav">${before ? `<a href="${appUrl.election(before.key)}">← ${esc(before.displayTitle)}</a>` : ''}${after ? `<a href="${appUrl.election(after.key)}">${esc(after.displayTitle)} →</a>` : ''}</p>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
-    <dl class="cg-facts">
-      <dt>Seats</dt><dd>${fmtInt(seats)}</dd>
-      <dt>Contests</dt><dd>${fmtInt(results.length)}${unopposed ? ` (${unopposed} returned unopposed)` : ''}</dd>
-      ${votes ? `<dt>Valid votes</dt><dd>${fmtInt(detail.totals?.validPoll)}</dd>` : ''}
-      <dt>Turnout</dt><dd>${turnouts.length ? `median ${fmtPct(turnoutMedian)} across ${turnouts.length} contest${turnouts.length === 1 ? '' : 's'} (range ${fmtPct(Math.min(...turnouts))}–${fmtPct(Math.max(...turnouts))})${turnoutsWorked ? ` · ${esc(METHOD_NOTE.turnoutSomeDerived)}` : ''} · ${methodLink('turnout')}` : 'not recorded'}</dd>
-      ${prevAny ? `<dt>Previous</dt><dd><a href="${appUrl.election(String(prevKey))}">${esc(prevAny.title)}</a></dd>` : ''}
-      <dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd>
-      ${referendum ? '' : `<dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON (CC BY 4.0)</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd>`}
+    <dl class="cg-facts el-stats">
+      <div><dt>Seats</dt><dd>${fmtInt(seats)}</dd></div>
+      <div><dt>Contests</dt><dd>${fmtInt(results.length)}${unopposed ? ` (${unopposed} returned unopposed)` : ''}</dd></div>
+      ${votes ? `<div><dt>Valid votes</dt><dd>${fmtInt(detail.totals?.validPoll)}</dd></div>` : ''}
+      <div class="el-stats__wide"><dt>Turnout</dt><dd>${turnouts.length ? `median ${fmtPct(turnoutMedian)} across ${turnouts.length} contest${turnouts.length === 1 ? '' : 's'} (range ${fmtPct(Math.min(...turnouts))}–${fmtPct(Math.max(...turnouts))})${turnoutsWorked ? ` · ${esc(METHOD_NOTE.turnoutSomeDerived)}` : ''} · ${methodLink('turnout')}` : 'not recorded'}</dd></div>
+      ${prevAny ? `<div class="el-stats__wide"><dt>Previous</dt><dd><a href="${appUrl.election(String(prevKey))}">${esc(prevAny.title)}</a></dd></div>` : ''}
+      <div class="el-stats__wide"><dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd></div>
+      ${referendum ? '' : `<div class="el-stats__wide"><dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON (CC BY 4.0)</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd></div>`}
     </dl>
     ${voteNote}${losersNote}
     <div class="el-grid">
       ${seatChart ? `<figure class="cg-chart el-seatchart">${seatChart}<figcaption>Seats won${prevDetail ? ' (the table gives the change since the previous election)' : ''}.</figcaption>${seatData}</figure>` : ''}
+      ${prevDetail && !referendum ? seatChangeFigure(rows, { title: prevDetail.title, file }) : ''}
       ${shareChart ? `<figure class="cg-chart">${shareChart}<figcaption>Share of the vote${withVotes < results.length ? ' in contests with a poll' : ''}. ${methodLink('shares')}</figcaption>${shareData}</figure>` : ''}
     </div>
     <section aria-labelledby="el-parties"><h2 id="el-parties">${referendum ? 'Result' : 'Parties'}</h2>
@@ -162,6 +169,8 @@ export async function render(root, route, ctx) {
       ${prevDetail && votes && !prevVotes ? '<p class="el-muted">No vote change is given: the previous election has no recorded votes.</p>' : ''}
       ${referendum ? '' : methodNote('party-labels', [METHOD_NOTE.partyGrouped])}${prevDetail ? methodNote('change', [METHOD_NOTE.changeSince]) : ''}
     </section>
+    ${referendum ? '' : designationHtml(detail, prevDetail)}
+    ${prevDetail && !referendum ? seatChangesFrame() : ''}
     <section aria-labelledby="el-contests"><h2 id="el-contests">Contests</h2>
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-contests">
         <thead><tr><th scope="col">Contest</th><th scope="col" class="num">Seats</th><th scope="col">Result</th><th scope="col" class="num">Valid poll</th><th scope="col" class="num">Turnout</th><th scope="col" class="num">${isStv(detail.votingSystem) ? 'Quota' : 'Majority'}</th></tr></thead>
@@ -169,15 +178,19 @@ export async function render(root, route, ctx) {
       </table></div>
     </section>
     ${stvTransfers ? electionStvHtml(transfersOpen(route.query)) : ''}
+    ${stvTransfers ? modelTransfersFrame() : ''}
     ${referendum ? '' : otherSystemsSection(detail.votingSystem, results)}
     ${embedOfferSection({ election: electionSlug(key), title: detail.title })}
     <section aria-labelledby="el-sources"><h2 id="el-sources">Sources</h2>
       <p>Each contest page lists the sources of its own figures. For the election as a whole:</p>
+      ${volume ? `<p data-result-volume>${esc(LINKS_TEXT.volume)}: <a href="${esc(volume.url)}" rel="noopener">${esc(volume.title)}</a> <span class="el-muted">${esc(volume.publisher)}. ${esc(LINKS_TEXT.volumeNote)}</span></p>` : ''}
       <ul class="cg-citations">${refs || '<li>No election-level references recorded.</li>'}</ul>
     </section>`;
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.
   mountOtherSystems(root, detail, ctx);
   mountEmbedOffer(root, ctx);
+  if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
+  if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);
   return detail.title;
 }

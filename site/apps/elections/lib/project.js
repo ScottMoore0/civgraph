@@ -13,6 +13,7 @@
  * largest remainders (allocate, core quotaSeats), which the views no longer show for STV.
  */
 import { NO_PARTY_KEY, quotaSeats, seatsByParty, simulateStv, weightLookup } from '../../../pkg/core/src/stv-model.mjs';
+import { anchoredSeats } from '../../../pkg/core/src/seat-projection.mjs';
 
 /** The swingometer's words about its base (keys of data/i18n/strings/elections.txt, R10). */
 export const SWING_WORDS = Object.freeze({
@@ -134,44 +135,13 @@ export function project(contests, deltas, model = null) {
 }
 
 /**
- * The seats of one contest moved from its actual result by a swing (the swingometer, 14 Nov 2026).
- * The model (`allocate`) is run on the base shares and on the moved ones, and only its change is
- * applied to the seats actually won: a party loses as many of its real seats as the model takes
- * from it, and those seats go to the parties the model gives seats to, the largest gain first
- * (then the larger moved share). With no change the answer is the actual result, so the
- * swingometer starts from the seats won, not from the model's estimate of them (under STV a
- * quota count of first preferences gave Sinn Féin 30 seats in 2022 against the 27 it won).
- * @param {Map<string, number>} won    seats actually won, by party
- * @param {Map<string, number>} before the model's seats at the base shares
- * @param {Map<string, number>} after  the model's seats at the moved shares
- * @param {Map<string, number>} shares the moved shares (%), to order equal gains
- * @returns {Map<string, number>}
+ * The seats of one contest moved from its actual result by a swing (the swingometer, 14 Nov 2026):
+ * the model's change applied to the seats actually won (core seat-projection.mjs, shared with the
+ * polls page's projections). With no change the answer is the actual result, so the swingometer
+ * starts from the seats won, not from the model's estimate of them (under STV a quota count of
+ * first preferences gave Sinn Féin 30 seats in 2022 against the 27 it won).
  */
-export function anchoredSeats(won, before, after, shares) {
-  const out = new Map(won);
-  /** @type {string[]} */
-  const losers = [];
-  let freed = 0;
-  for (const [p, n] of before) {
-    const take = Math.min(Math.max(0, n - (after.get(p) || 0)), out.get(p) || 0);
-    if (!take) continue;
-    out.set(p, (out.get(p) || 0) - take);
-    freed += take;
-    losers.push(p);
-  }
-  const gains = [...after].map(([p, n]) => /** @type {[string, number]} */ ([p, n - (before.get(p) || 0)])).filter(([, g]) => g > 0)
-    .sort((a, b) => b[1] - a[1] || (shares.get(b[0]) || 0) - (shares.get(a[0]) || 0) || a[0].localeCompare(b[0]));
-  for (const [p, g] of gains) {
-    const give = Math.min(g, freed);
-    if (!give) break;
-    out.set(p, (out.get(p) || 0) + give);
-    freed -= give;
-  }
-  // Seats taken that no gain claimed (the model gave a party a seat it did not hold) go back.
-  for (let i = 0; freed > 0 && losers.length; i = (i + 1) % losers.length, freed -= 1) out.set(/** @type {string} */ (losers[i]), (out.get(/** @type {string} */ (losers[i])) || 0) + 1);
-  for (const [p, n] of out) if (n <= 0) out.delete(p);
-  return out;
-}
+export { anchoredSeats };
 
 /**
  * Uniform swing from the actual result: each contest's seats are its real seats moved by the

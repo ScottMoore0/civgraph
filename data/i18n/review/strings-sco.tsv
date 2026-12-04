@@ -2759,6 +2759,200 @@ elections.data.election_label	elections	Data		UNTRANSLATED - English shown
 elections.data.election_files	elections	CSV and JSON (CC BY 4.0)		UNTRANSLATED - English shown
 elections.data.api_link	elections	API		UNTRANSLATED - English shown
 elections.lookup.home_link	elections	Look up a place: postcode, townland or electoral division		UNTRANSLATED - English shown
+elections.seat_change.bar_title	elections	Change in seats by party since {previous}		UNTRANSLATED - English shown
+elections.seat_change.bar_caption	elections	Seats gained and lost by each party since the previous general election.		UNTRANSLATED - English shown
+elections.seat_change.seats_change	elections	Change in seats		UNTRANSLATED - English shown
+elections.seat_change.hands_heading	elections	Seats changing hands		UNTRANSLATED - English shown
+elections.seat_change.hands_lead	elections	Each contest whose seats by party differ from the same contest at {previous}.		UNTRANSLATED - English shown
+elections.seat_change.hands_lead_notional	elections	Each contest whose result differs from the notional result of {previous} on the same boundaries (an estimate: the old votes carried onto the new boundaries).		UNTRANSLATED - English shown
+elections.seat_change.hands_none	elections	No contest changed hands: every seat went to the same party as at {previous}.		UNTRANSLATED - English shown
+elections.seat_change.hands_boundaries	elections	The boundaries changed at this election, and Civgraph holds no notional result for the change, so seats are compared only in total.		UNTRANSLATED - English shown
+elections.seat_change.hands_unmatched	elections	Not compared (no contest of the same name before): {names}.		UNTRANSLATED - English shown
+elections.seat_change.gain	elections	{party} gain from {from}		UNTRANSLATED - English shown
+elections.seat_change.gain_notional	elections	{party} gain from {from} (notional)		UNTRANSLATED - English shown
+elections.seat_change.gain_plain	elections	{party} +{n}		UNTRANSLATED - English shown
+elections.seat_change.loss_plain	elections	{party} −{n}		UNTRANSLATED - English shown
+elections.seat_change.contest_lead	elections	Each party's share of the first preferences here, against the same contest at {previous}.		UNTRANSLATED - English shown
+elections.seat_change.contest_lead_votes	elections	Each party's share of the vote here, against the same contest at {previous}.		UNTRANSLATED - English shown
+elections.seat_change.contest_notional	elections	Against the notional result of {previous} on these boundaries: an estimate, the old votes carried onto the new boundaries by where people live (not an official notional result).		UNTRANSLATED - English shown
+elections.seat_change.contest_boundaries	elections	The boundaries changed at this election and Civgraph holds no notional result for the change, so no change is given.		UNTRANSLATED - English shown
+elections.seat_change.contest_no_previous	elections	This contest was not held under this name at {previous}, so no change is given.		UNTRANSLATED - English shown
+elections.seat_change.contest_no_votes	elections	No change is given: one of the two contests has no recorded votes.		UNTRANSLATED - English shown
+elections.seat_change.previous_share	elections	Before		UNTRANSLATED - English shown
+elections.seat_change.change	elections	± pts		UNTRANSLATED - English shown
+elections.seat_change.designation_heading	elections	Designations		UNTRANSLATED - English shown
+elections.seat_change.designation_lead	elections	Seats by the designation members take in the Assembly.		UNTRANSLATED - English shown
+elections.seat_change.designation_caption	elections	Seats by designation		UNTRANSLATED - English shown
+elections.seat_change.designation_not_known	elections	Not designated by party		UNTRANSLATED - English shown
+elections.seat_change.basis	elections	Basis		UNTRANSLATED - English shown
+elections.transfers.went_heading	elections	Where each candidate's votes went		UNTRANSLATED - English shown
+elections.transfers.went_lead	elections	Each count that passed on one candidate's votes: who received them, and the share of the votes passed on.		UNTRANSLATED - English shown
+elections.transfers.went_none	elections	No count of this contest passed on one candidate's votes alone, so no candidate's transfers can be followed.		UNTRANSLATED - English shown
+elections.transfers.surplus	elections	{name}'s surplus of {n} votes, at {count}		UNTRANSLATED - English shown
+elections.transfers.exclusion	elections	{name}'s {n} votes on exclusion, at {count}		UNTRANSLATED - English shown
+elections.transfers.pooled	elections	{names}: passed on together at {count}, so where each one's votes went is not known.		UNTRANSLATED - English shown
+elections.transfers.by_party	elections	By party		UNTRANSLATED - English shown
+elections.transfers.derived	elections	worked out from the totals		UNTRANSLATED - English shown
+elections.transfers.model_heading	elections	Transfers between parties, as modelled		UNTRANSLATED - English shown
+elections.transfers.model_lead	elections	The transfer model's estimate of how each party's votes would split if every party were still in the count: fitted to this election's counts and drawn towards the body's other elections (derived, not counted). The table above is what the counts show.		UNTRANSLATED - English shown
+elections.transfers.model_none	elections	The transfer model has no weights for this election.		UNTRANSLATED - English shown
+elections.transfers.model_caption	elections	Modelled transfers between parties: each row a party's votes, the share each party (or no one) would receive.		UNTRANSLATED - English shown
+elections.transfers.own_party	elections	Own party		UNTRANSLATED - English shown
+elections.transfers.not_transferred	elections	Not transferred		UNTRANSLATED - English shown
+elections.body_story.seats_heading	elections	Seats at each general election		UNTRANSLATED - English shown
+elections.body_story.seats_title	elections	Seats by party at each general election		UNTRANSLATED - English shown
+elections.body_story.seats_caption	elections	Seats won by each party at each general election, and the number of members elected. Parties outside the largest are counted together.		UNTRANSLATED - English shown
+elections.body_story.others	elections	Others		UNTRANSLATED - English shown
+elections.body_story.turnout_heading	elections	Turnout at each general election		UNTRANSLATED - English shown
+elections.body_story.turnout_title	elections	Turnout at each general election (%)		UNTRANSLATED - English shown
+elections.body_story.turnout_caption	elections	The total poll over the electorate of every contest where both are recorded (contests returned unopposed had no poll).		UNTRANSLATED - English shown
+elections.body_story.turnout	elections	Turnout (%)		UNTRANSLATED - English shown
+elections.body_story.contests_covered	elections	Contests counted		UNTRANSLATED - English shown
+elections.body_story.turnout_none	elections	No general election of this body has both the electorate and the total poll recorded.		UNTRANSLATED - English shown
+elections.body_story.governments_heading	elections	Governments formed		UNTRANSLATED - English shown
+elections.body_story.governments_lead	elections	Each government or administration as appointed, with its head and the parties in it.		UNTRANSLATED - English shown
+elections.body_story.appointed	elections	Appointed		UNTRANSLATED - English shown
+elections.body_story.government	elections	Government		UNTRANSLATED - English shown
+elections.body_story.head	elections	Head		UNTRANSLATED - English shown
+elections.body_story.deputy	elections	Deputy		UNTRANSLATED - English shown
+elections.body_story.minority	elections	minority		UNTRANSLATED - English shown
+elections.body_story.sources	elections	Sources		UNTRANSLATED - English shown
+elections.body_story.formed_after	elections	Formed after		UNTRANSLATED - English shown
+elections.body_story.no_story	elections	The seats and turnout over time are read from the app's data files, which are not available here.		UNTRANSLATED - English shown
+elections.records.title	elections	Closest results and records		UNTRANSLATED - English shown
+elections.records.lead	elections	Records across every election Civgraph holds, worked out from the results on file. Each figure links to its contest, whose page lists all its sources; the first source is named beside it.		UNTRANSLATED - English shown
+elections.records.under_review	elections	Results under review (Northern Ireland councils, 1921-1967) are left out.		UNTRANSLATED - English shown
+elections.records.none	elections	The records are read from the app's data files, which are not available here.		UNTRANSLATED - English shown
+elections.records.rank	elections	Rank		UNTRANSLATED - English shown
+elections.records.figure	elections	Figure		UNTRANSLATED - English shown
+elections.records.source	elections	First source		UNTRANSLATED - English shown
+elections.records.person	elections	Person		UNTRANSLATED - English shown
+elections.records.years	elections	Years		UNTRANSLATED - English shown
+elections.records.wins	elections	Elections won		UNTRANSLATED - English shown
+elections.records.span	elections	First and last won		UNTRANSLATED - English shown
+elections.records.closest_last_seats	elections	Closest last seats		UNTRANSLATED - English shown
+elections.records.closest_last_seats_about	elections	Single transferable vote: the last member elected against the best-placed candidate not elected, both still in the count at its final count (votes).		UNTRANSLATED - English shown
+elections.records.narrowest_majorities	elections	Narrowest majorities		UNTRANSLATED - English shown
+elections.records.narrowest_majorities_about	elections	One seat, decided by the most votes: the winner's majority over the runner-up (votes).		UNTRANSLATED - English shown
+elections.records.largest_quotas	elections	Largest quotas		UNTRANSLATED - English shown
+elections.records.largest_quotas_about	elections	Single transferable vote, two seats or more: the quota (votes).		UNTRANSLATED - English shown
+elections.records.smallest_quotas	elections	Smallest quotas		UNTRANSLATED - English shown
+elections.records.most_counts	elections	Most counts		UNTRANSLATED - English shown
+elections.records.most_counts_about	elections	Single transferable vote: the number of counts (or stages) on record.		UNTRANSLATED - English shown
+elections.records.most_candidates	elections	Most candidates		UNTRANSLATED - English shown
+elections.records.most_candidates_about	elections	The number of candidates in one contest.		UNTRANSLATED - English shown
+elections.records.highest_turnout	elections	Highest turnout		UNTRANSLATED - English shown
+elections.records.highest_turnout_about	elections	The turnout of one contest (%), as recorded or worked out.		UNTRANSLATED - English shown
+elections.records.lowest_turnout	elections	Lowest turnout		UNTRANSLATED - English shown
+elections.records.longest_careers	elections	Longest careers		UNTRANSLATED - English shown
+elections.records.longest_careers_about	elections	Parliaments, assemblies and offices: the years from a person's first election won to their last (by-elections included).		UNTRANSLATED - English shown
+elections.links.volume	elections	Official result volume		UNTRANSLATED - English shown
+elections.links.volume_note	elections	The official printed results, at the publisher's site.		UNTRANSLATED - English shown
+elections.links.literature_heading	elections	Leaflets and manifestos		UNTRANSLATED - English shown
+elections.links.literature_lead	elections	Election literature of this contest's candidates, at the archive that holds it (a link: Civgraph keeps no copy).		UNTRANSLATED - English shown
+elections.seat_change.hands_unknown	elections	Civgraph holds no boundary map for one of the two elections, so it cannot say the contests are the same areas: seats are compared only in total.		UNTRANSLATED - English shown
+elections.seat_change.contest_unknown	elections	Civgraph holds no boundary map for one of the two elections, so it cannot say this is the same area: no change is given.		UNTRANSLATED - English shown
+elections.polls.figures_from.pollster_report	elections	the pollster’s report		UNTRANSLATED - English shown
+elections.polls.figures_from.ipi_dataset	elections	the Irish Polling Indicator dataset		UNTRANSLATED - English shown
+elections.polls.figures_from.publisher_article	elections	the publisher’s article		UNTRANSLATED - English shown
+elections.polls.figures_from.secondary_report	elections	a news report of the poll		UNTRANSLATED - English shown
+elections.polls.poll.title	elections	Polls and projections		UNTRANSLATED - English shown
+elections.polls.poll.lead	elections	Published opinion polls of first-preference vote intention, an average of them, and the seats that average would give if the next election were counted like the last one.		UNTRANSLATED - English shown
+elections.polls.poll.notpublic	elections	Preview: this page is not public.		UNTRANSLATED - English shown
+elections.polls.poll.ie_dail	elections	Dáil Éireann		UNTRANSLATED - English shown
+elections.polls.poll.ni_assembly	elections	Northern Ireland Assembly		UNTRANSLATED - English shown
+elections.polls.poll.average	elections	Polling average		UNTRANSLATED - English shown
+elections.polls.poll.averageon	elections	Average on {date} (polls: {polls}; pollsters: {pollsters})		UNTRANSLATED - English shown
+elections.polls.poll.noaverage	elections	No poll with figures falls within the average’s window.		UNTRANSLATED - English shown
+elections.polls.poll.interval	elections	90% interval		UNTRANSLATED - English shown
+elections.polls.poll.polls	elections	Polls		UNTRANSLATED - English shown
+elections.polls.poll.pollscaption	elections	Every poll since the last election, newest first		UNTRANSLATED - English shown
+elections.polls.poll.pollster	elections	Pollster		UNTRANSLATED - English shown
+elections.polls.poll.client	elections	For		UNTRANSLATED - English shown
+elections.polls.poll.fieldwork	elections	Fieldwork		UNTRANSLATED - English shown
+elections.polls.poll.sample	elections	Sample		UNTRANSLATED - English shown
+elections.polls.poll.figuresfrom	elections	Figures read from		UNTRANSLATED - English shown
+elections.polls.poll.sources	elections	Sources		UNTRANSLATED - English shown
+elections.polls.poll.citationonly	elections	citation only		UNTRANSLATED - English shown
+elections.polls.poll.others	elections	Others		UNTRANSLATED - English shown
+elections.polls.poll.trend	elections	The average over time		UNTRANSLATED - English shown
+elections.polls.poll.trendcaption	elections	Lines: the average on the day each poll ended. Dots: the polls.		UNTRANSLATED - English shown
+elections.polls.poll.projection	elections	Projected seats (estimate)		UNTRANSLATED - English shown
+elections.polls.poll.projectionlead	elections	An estimate, not a forecast: each contest of the {election} is counted again by the transfer model, after its first preferences are moved to the polling average.		UNTRANSLATED - English shown
+elections.polls.poll.swing	elections	Swing		UNTRANSLATED - English shown
+elections.polls.poll.uniform	elections	uniform		UNTRANSLATED - English shown
+elections.polls.poll.proportional	elections	proportional		UNTRANSLATED - English shown
+elections.polls.poll.median	elections	Median		UNTRANSLATED - English shown
+elections.polls.poll.range	elections	90% range		UNTRANSLATED - English shown
+elections.polls.poll.mostseats	elections	Most seats		UNTRANSLATED - English shown
+elections.polls.poll.won	elections	Won at the last election		UNTRANSLATED - English shown
+elections.polls.poll.central	elections	At the average		UNTRANSLATED - English shown
+elections.polls.poll.running	elections	Counting {done} of {runs} simulations…		UNTRANSLATED - English shown
+elections.polls.poll.majority	elections	A majority is {n} seats.		UNTRANSLATED - English shown
+elections.polls.poll.backtest	elections	How the transfer model did, counting each past election again		UNTRANSLATED - English shown
+elections.polls.poll.backtestlead	elections	Each election is counted again from its first preferences, with transfer weights fitted on the body’s other elections only. A smaller number of seats to the wrong party is better.		UNTRANSLATED - English shown
+elections.polls.poll.method	elections	How the average and the projection are made		UNTRANSLATED - English shown
+elections.polls.poll.terms	elections	Pollsters and their terms		UNTRANSLATED - English shown
+elections.polls.poll.termslead	elections	Figures are kept only where a pollster’s terms allow it. For the others only the poll’s dates, sample and links are kept.		UNTRANSLATED - English shown
+elections.polls.poll.termsclass	elections	Terms		UNTRANSLATED - English shown
+elections.polls.poll.nomodel	elections	Seats are not projected: the transfer model is not available for this election here.		UNTRANSLATED - English shown
+elections.polls.poll.noextracts	elections	Seats are not projected: the election’s results are not available here.		UNTRANSLATED - English shown
+elections.polls.terms.open	elections	open: figures kept, with credit		UNTRANSLATED - English shown
+elections.polls.terms.silent	elections	no reuse terms stated: figures kept as facts, with the citation		UNTRANSLATED - English shown
+elections.polls.terms.restricted	elections	restricted: citation only		UNTRANSLATED - English shown
+elections.polls.method.step_1	elections	The average counts the polls with figures whose fieldwork ended in the 120 days before its date.		UNTRANSLATED - English shown
+elections.polls.method.step_2	elections	A poll’s weight halves every 30 days after its fieldwork ended, and grows with the square root of its sample (a sample not stated counts as 1000; samples above 3000 count as 3000).		UNTRANSLATED - English shown
+elections.polls.method.step_3	elections	Each pollster’s polls are averaged first, then the pollsters, each weighted by its latest poll, so that a pollster that polls often does not outvote one that polls rarely.		UNTRANSLATED - English shown
+elections.polls.method.step_4	elections	A party a poll does not name is averaged over the polls that do. Others is 100 less the parties.		UNTRANSLATED - English shown
+elections.polls.method.step_5	elections	The 90% interval joins the sampling error of each pollster’s latest poll, the spread between pollsters, and an allowance for the error of polls as a whole (1.5 points at a 10% share, more for a larger share).		UNTRANSLATED - English shown
+elections.polls.method.step_6	elections	The projection moves every candidate’s first preferences at the last election to the average: by the same points everywhere (uniform swing) or by the same ratio (proportional swing). Parties the polls do not name move together as others.		UNTRANSLATED - English shown
+elections.polls.method.step_7	elections	Each contest is then counted again by the transfer model, and the change is applied to the seats actually won.		UNTRANSLATED - English shown
+elections.polls.method.step_8	elections	The range comes from 400 simulations: each draws the national shares from their intervals and adds a local variation in every contest (a party’s share multiplied by a factor with a spread of about 15%).		UNTRANSLATED - English shown
+elections.polls.method.step_9	elections	The polls page’s figures are estimates from published polls, not forecasts.		UNTRANSLATED - English shown
+elections.live.live.title	elections	Election night		UNTRANSLATED - English shown
+elections.live.live.lead	elections	Counts as they are declared, from the official count sheets.		UNTRANSLATED - English shown
+elections.live.live.none	elections	No election is being counted.		UNTRANSLATED - English shown
+elections.live.live.dryrun	elections	Dry run: replay an archived count		UNTRANSLATED - English shown
+elections.live.live.dryrunnote	elections	A dry run: an archived count replayed declaration by declaration. Nothing is stored.		UNTRANSLATED - English shown
+elections.live.live.play	elections	Play		UNTRANSLATED - English shown
+elections.live.live.pause	elections	Pause		UNTRANSLATED - English shown
+elections.live.live.restart	elections	Start again		UNTRANSLATED - English shown
+elections.live.live.speed	elections	Speed		UNTRANSLATED - English shown
+elections.live.live.filled	elections	Seats filled: {filled} of {total}		UNTRANSLATED - English shown
+elections.live.live.declared	elections	Contests declared: {declared} of {contests}		UNTRANSLATED - English shown
+elections.live.live.change	elections	Seat change in the declared contests, against {previous}		UNTRANSLATED - English shown
+elections.live.live.nochange	elections	No declared contest yet.		UNTRANSLATED - English shown
+elections.live.live.keycounts	elections	Key counts to watch		UNTRANSLATED - English shown
+elections.live.live.keycountsnone	elections	No close last seat in the contests still counting.		UNTRANSLATED - English shown
+elections.live.live.keycount	elections	{name}, count {count}: {inName} leads {outName} by {gap} (seats still to fill: {seatsLeft})		UNTRANSLATED - English shown
+elections.live.live.status	elections	Status		UNTRANSLATED - English shown
+elections.live.live.latestcount	elections	Latest count		UNTRANSLATED - English shown
+elections.live.live.not_started	elections	not started		UNTRANSLATED - English shown
+elections.live.live.counting	elections	counting		UNTRANSLATED - English shown
+elections.live.live.declared_status	elections	declared		UNTRANSLATED - English shown
+elections.live.live.frozen	elections	Frozen: the count is over and the archive holds this election.		UNTRANSLATED - English shown
+elections.live.live.updated	elections	Updated {time}		UNTRANSLATED - English shown
+elections.live.live.firstprefs	elections	First preferences		UNTRANSLATED - English shown
+elections.live.live.count	elections	Count {n}		UNTRANSLATED - English shown
+elections.live.live.quota	elections	Quota {quota}		UNTRANSLATED - English shown
+elections.live.live.excluded	elections	excluded		UNTRANSLATED - English shown
+elections.live.live.electedmark	elections	elected		UNTRANSLATED - English shown
+elections.live.live.map	elections	Declared contests, by the party with the most seats		UNTRANSLATED - English shown
+elections.live.live.operator	elections	Enter counts		UNTRANSLATED - English shown
+elections.live.live.operatorlead	elections	For the election-night operators only: each entry is checked, logged with who made it, and shown at once.		UNTRANSLATED - English shown
+elections.live.live.setup	elections	Set up the election		UNTRANSLATED - English shown
+elections.live.live.setuplead	elections	Paste the set-up (contests, seats and candidates in ballot order) or the importer’s counts, or rehearse with an archived election.		UNTRANSLATED - English shown
+elections.live.live.rehearse	elections	Rehearse with an archived election		UNTRANSLATED - English shown
+elections.live.live.countn	elections	Count number		UNTRANSLATED - English shown
+elections.live.live.total	elections	Total		UNTRANSLATED - English shown
+elections.live.live.source	elections	Source (URL of the official sheet)		UNTRANSLATED - English shown
+elections.live.live.submit	elections	Enter the count		UNTRANSLATED - English shown
+elections.live.live.declare	elections	Declare		UNTRANSLATED - English shown
+elections.live.live.reopen	elections	Reopen		UNTRANSLATED - English shown
+elections.live.live.freeze	elections	Freeze the election		UNTRANSLATED - English shown
+elections.live.live.freezeconfirm	elections	Freeze the election? No more counts can be entered.		UNTRANSLATED - English shown
+elections.live.live.saved	elections	Saved: version {version}.		UNTRANSLATED - English shown
+elections.live.live.refused	elections	Refused: {error}		UNTRANSLATED - English shown
 general.january	general	January		UNTRANSLATED - English shown
 general.february	general	February		UNTRANSLATED - English shown
 general.march	general	March		UNTRANSLATED - English shown
