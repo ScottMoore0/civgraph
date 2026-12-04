@@ -241,14 +241,22 @@ export function dateText(value) {
 
 /**
  * A date as shown, with "c." before it where its source gives it as approximate only (a reference
- * work's `approx`, data/elections/persons/reference-dates.json): "c. 1962". The pattern
- * "c. {year}" is keyed in data/i18n/strings/patterns.txt.
+ * work's `approx`, data/elections/persons/reference-dates.json): "c. 1962". Where the sources
+ * leave a span of years, `to` is its last year: "c. 1970–73" (the century kept when it differs:
+ * "c. 1898–1902"). The patterns "c. {year}" and "c. {year}–{year2}" are keyed in
+ * data/i18n/strings/patterns.txt.
  * @param {string} text  the date as already formatted
  * @param {unknown} [approx]
+ * @param {unknown} [to]  the span's last year (a reference work's approx year)
  * @returns {string}
  */
-export function circaText(text, approx) {
-  return approx && text ? `c. ${text}` : String(text || '');
+export function circaText(text, approx, to) {
+  if (!approx || !text) return String(text || '');
+  const end = String(to ?? '');
+  if (/^\d{4}$/.test(text) && /^\d{4}$/.test(end) && end > text) {
+    return `c. ${text}–${end.slice(0, 2) === text.slice(0, 2) ? end.slice(2) : end}`;
+  }
+  return `c. ${text}`;
 }
 
 /**

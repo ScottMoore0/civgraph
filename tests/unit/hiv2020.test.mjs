@@ -59,34 +59,64 @@ test('HIV-03 birth dates from the volume where Civgraph had none, only the year,
   assert.ok(doc.sources['hiv-2020']);
   const rows = Object.entries(doc.people).filter(([, r]) => /** @type {{ source: string }} */ (r).source === 'hiv-2020');
   // 17 from w34 (8 where Civgraph had none or only the year, 9 settled 30 Nov); 6 settled 1 Dec 2026 (w36-hiv-research)
-  // and Jackie Cahill's c. 1962 (owner decision, 1 Dec 2026)
-  assert.equal(rows.length, 24);
+  // and Jackie Cahill's (owner decision, 1 Dec 2026; c. 1963 since 3 Dec); 10 TDs settled 3 Dec 2026 (w37-td-birthdates)
+  // and Anne Rabbitte's c. 1970–73 (owner decision, 3 Dec 2026)
+  assert.equal(rows.length, 35);
   for (const [id, r] of rows) {
     const row = /** @type {{ born: string, page: string, preferOver?: { born: string }, checkedAgainst?: { born: { title: string, url: string }[] } }} */ (r);
     assert.ok(registryIds.has(id), id);
-    assert.match(row.born, /^\d{4}(-\d{2})?$/, id);
+    // a full date only where a source states it (Aengus Ó Snodaigh: TheJournal.ie 2011), or a checked Wikidata date
+    // that stands (Catherine Martin, owner decision of 3 Dec 2026, with its note)
+    assert.match(row.born, /^\d{4}(-\d{2}(-\d{2})?)?$/, id);
     assert.match(row.page, /^3(4[89]|5[0-4])$/, id);
     // a preferred date names its year in the reason
     if (row.preferOver) assert.ok(row.preferOver.born.includes(row.born.slice(0, 4)), id);
     // the volume's date replaces Wikidata's year only where a third, independent source agrees with it
     if (row.preferOver && row.checkedAgainst) {
       assert.ok(row.checkedAgainst.born.length >= 1, id);
-      for (const c of row.checkedAgainst.born) assert.match(c.url, /^https:\/\/www\.(irishtimes\.com|thejournal\.ie|irishexaminer\.com)\//, id);
+      for (const c of row.checkedAgainst.born) assert.match(c.url, /^https:\/\/www\.(irishtimes\.com|thejournal\.ie|irishexaminer\.com|limerickpost\.ie|rte\.ie)\//, id);
     }
   }
+  // w37-td-birthdates (3 Dec 2026): c. where the dated ages straddle a new year; the year alone where the book and
+  // Wikidata disagree on the month and the ages settle only the year; Ó Snodaigh's stated date stands
+  const born = (/** @type {string} */ id) => {
+    const row = /** @type {{ born: string, approx?: { born?: boolean | string }, bookGives?: { born: string }, preferOver?: unknown }} */ (doc.people[id]);
+    return [row.born, row.approx?.born ?? false, row.bookGives?.born ?? null, Boolean(row.preferOver)];
+  };
+  assert.deepEqual(born('103245'), ['1986', true, '1985-03', true]); // Emer Higgins
+  assert.deepEqual(born('102123'), ['1971', true, '1970-07', true]); // Steven Matthews
+  assert.deepEqual(born('103129'), ['1980-01', false, null, true]); // Brian Leddin
+  assert.deepEqual(born('103560'), ['1970', false, null, true]); // Pa Daly
+  assert.deepEqual(born('103481'), ['1966', true, '1965-05', true]); // Martin Browne
+  // Catherine Martin: Wikidata's 30 September 1972 stands (owner decision, 3 Dec 2026); the note gives its only stated source
+  assert.deepEqual(born('101820'), ['1972-09-30', false, '1972-12', false]);
+  assert.match(/** @type {{ note: { born: string } }} */ (doc.people['101820']).note.born, /only stated source/);
+  assert.deepEqual(born('101906'), ['1975', false, '1975-11', true]); // James Browne
+  assert.deepEqual(born('100424'), ['1964-07-31', false, '1964-08', false]); // Aengus Ó Snodaigh
+  assert.deepEqual(born('103493'), ['1964', false, '1964-06', true]); // Matt Shanahan
+  assert.deepEqual(born('103350'), ['1974', false, '1974-07', true]); // Jennifer Whitmore
+  // Anne Rabbitte: the dated ages split between 1970 and 1973, shown c. 1970–73 (owner decision, 3 Dec 2026)
+  assert.deepEqual(born('101066'), ['1970', '1973', '1970-10', true]);
+  assert.equal(circaText(dateText('1970'), true, '1973'), 'c. 1970–73');
+  assert.equal(circaText(dateText('1898'), true, '1902'), 'c. 1898–1902');
+  assert.equal(circaText(dateText('1970'), true, true), 'c. 1970');
+  assert.equal(circaText(dateText('1970'), false, '1973'), '1970');
+  const rabbitte = toHtmlString(personBody({ id: '101066', slug: 'anne-rabbitte-101066', name: 'Anne Rabbitte', born: '1970', bornApprox: true, bornApproxTo: '1973' }).body);
+  assert.match(rabbitte, /c\. 1970–73/);
+  assert.doesNotMatch(rabbitte, /"birthDate"/);
   // Michael Collins (Cork South-West): 1968, not Wikidata's 1958
   assert.equal(/** @type {{ born: string }} */ (doc.people['50272']).born, '1968-02');
   // Réada Cronin: neither the book's 1965 nor Wikidata's 1963; the third sources agree on 1964
   const cronin = /** @type {{ born: string, bookGives?: { born: string } }} */ (doc.people['102088']);
   assert.deepEqual([cronin.born, cronin.bookGives?.born], ['1964', '1965']);
-  // Jackie Cahill (the TD, 103323): an approximate year, shown "c. 1962"
+  // Jackie Cahill (the TD, 103323): an approximate year, shown "c. 1963" (owner decision, 3 Dec 2026; was c. 1962)
   const cahill = /** @type {{ born: string, approx?: { born?: boolean } }} */ (doc.people['103323']);
-  assert.deepEqual([cahill.born, cahill.approx?.born], ['1962', true]);
+  assert.deepEqual([cahill.born, cahill.approx?.born, born('103323')[2]], ['1963', true, null]);
   assert.equal(doc.people['128570'], undefined);
-  assert.equal(circaText(dateText(cahill.born), cahill.approx?.born), 'c. 1962');
+  assert.equal(circaText(dateText(cahill.born), cahill.approx?.born), 'c. 1963');
   assert.equal(circaText(dateText('1964'), false), '1964');
-  const html = toHtmlString(personBody({ id: '103323', slug: 'jackie-cahill-103323', name: 'Jackie Cahill', born: '1962', bornApprox: true }).body);
-  assert.match(html, /c\. 1962/);
+  const html = toHtmlString(personBody({ id: '103323', slug: 'jackie-cahill-103323', name: 'Jackie Cahill', born: '1963', bornApprox: true }).body);
+  assert.match(html, /c\. 1963/);
 });
 
 test('HIV-06 Seanad 2020: the official count sheets and handbook are cited and the panel fixes laid over the imports', () => {
