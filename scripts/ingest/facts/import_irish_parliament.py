@@ -650,6 +650,7 @@ def main():
     existing = json.load(open(NONCAND_FILE, encoding='utf-8'))
     keep = [p for p in existing['persons'] if int(p['personId']) < FIRST_NEW_ID]
     keep_after = [p for p in existing['persons'] if int(p['personId']) >= NEXT_BLOCK]
+    existing_before = [p for p in existing['persons'] if FIRST_NEW_ID <= int(p['personId']) < NEXT_BLOCK]
     people.sort(key=lambda p: (fold(p.display).lower(), p.first_year() or 9999))
     for person in people:
         if person.merged_into is not None:
@@ -717,6 +718,12 @@ def main():
         w = csv.DictWriter(fh, ['personId', 'name', 'evidence', 'mentions'])
         w.writeheader()
         w.writerows(links)
+    moved = moved_published_ids(existing_before, persons_new)
+    if moved and args.write:
+        sys.exit(f'FAIL: this run would give {len(moved)} published person id(s) to another man or drop them '
+                 f'(first: {moved[0]}). The ids 900171-901513 were published on 4 Dec 2026 (5375ea7c87) and the '
+                 'duplicates work of w40-ip-duplicates merged some: this importer numbers its persons afresh on every '
+                 'run, so it must not be re-run to write until it keeps the published ids.')
     if not args.write:
         print('(dry run: pass --write)')
         return
@@ -1014,6 +1021,13 @@ def join_rep_peers(people):
                         break
                 if q.merged_into is p:
                     break
+
+
+def moved_published_ids(before, after):
+    """The registered ids of an earlier run (published) that this run gives to another man (another key) or
+    drops: each a published id moving, which only the owner may approve."""
+    now = {p['personId']: p['key'] for p in after}
+    return [f"{p['personId']} {p['displayName']}" for p in before if now.get(p['personId']) != p['key']]
 
 
 def load_hop(path):

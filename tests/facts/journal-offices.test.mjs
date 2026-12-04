@@ -80,3 +80,18 @@ test('the committed tenures: an end and a still-in-post date never together, eve
   // the owner's rule (4 Dec 2026): a peer named only by his title is not registered (as the Irish Parliament import)
   for (const p of persons) assert.ok(!/^(the\s+)?(\d+\w*\s+)?(duke|earl|marquess|marquis|viscount|lord|baron)\b/i.test(p.displayName), `${p.displayName}: title only`);
 });
+
+test('the Irish Parliament importer refuses a run that would move a published person id', { skip }, () => {
+  const ip = path.join(ROOT, 'scripts', 'ingest', 'facts', 'import_irish_parliament.py');
+  const r = spawnSync('python', ['-c', `import json, runpy, sys
+m = runpy.run_path(sys.argv[1])
+before = [{'personId': '900171', 'key': 'abel ram', 'displayName': 'Abel Ram'}, {'personId': '900172', 'key': 'abraham creighton', 'displayName': 'Abraham Creighton'}]
+same = [dict(p) for p in before]
+renumbered = [{'personId': '900171', 'key': 'abraham creighton', 'displayName': 'Abraham Creighton'}]
+print(json.dumps([m['moved_published_ids'](before, same), m['moved_published_ids'](before, renumbered), m['NEXT_BLOCK']]))`, ip], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const [same, renumbered, nextBlock] = JSON.parse(r.stdout);
+  assert.deepEqual(same, []);
+  assert.deepEqual(renumbered, ['900171 Abel Ram', '900172 Abraham Creighton']);
+  assert.equal(nextBlock, 902001);
+});
