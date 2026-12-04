@@ -122,13 +122,15 @@ test('the data chain runs each step after what it reads', () => {
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [
     'map-mirror', 'persons', 'timeline-changes', 'ni-local', 'records', 'graph-ids', 'person-addresses', 'catalogue', 'catalogue-check',
-    'build', 'records-again', 'local-artefacts', 'stats-home', 'stats-about', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
+    'build', 'records-again', 'local-artefacts', 'stats-home', 'stats-about', 'sitemap', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
   ]);
   for (const reader of ['graph-ids', 'person-addresses', 'catalogue', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);
   // The ledgers, the catalogue and the maps index (npm run build) feed the records: the second build follows them all.
   for (const feeder of ['graph-ids', 'person-addresses', 'catalogue', 'build']) assert.ok(at(feeder) < at('records-again'), feeder);
   for (const reader of ['local-artefacts', 'elections-app', 'records-check']) assert.ok(at('records-again') < at(reader), reader);
   assert.ok(at('stats-home') > at('local-artefacts') && at('check-fast') > at('stats-about'));
+  // The sitemaps fingerprint the pages: they are dated after the last step that stamps one, before the checks.
+  assert.ok(at('sitemap') > at('stats-about') && at('sitemap') > at('stats-home') && at('sitemap') < at('check-fast'));
   // Both records builds skip themselves when tmp/records is already of these inputs, and read the votes.
   for (const s of plan.filter((x) => x.args.includes('records:build'))) {
     assert.equal(s.gate, 'records-stale');
@@ -138,6 +140,15 @@ test('the data chain runs each step after what it reads', () => {
   // The local map mirror is checked against R2 before any builder reads it, and only in a data rebuild.
   assert.equal(ids[0], 'map-mirror');
   assert.ok(!planFor(['site/pages/contact.html']).plan.some((s) => s.id === 'map-mirror'));
+});
+
+test('every plan dates the sitemaps after the steps that write pages, before its checks', () => {
+  const code = planFor(['site/pages/contact.html']).plan.map((x) => x.id);
+  assert.ok(code.indexOf('sitemap') > code.indexOf('build') && code.indexOf('sitemap') < code.indexOf('check-fast'), code.join());
+  const app = planRebuild({ mode: 'app', persons: false, meaningful: ['packages/map/app/app.js'], noBrowser: true }).map((x) => x.id);
+  assert.ok(app.indexOf('sitemap') > app.indexOf('promote') && app.indexOf('sitemap') < app.indexOf('app-checks'), app.join());
+  // The ledger it writes is build output: it never asks for a rebuild.
+  assert.equal(classifyChanges([{ path: 'data/database/sitemap-lastmod.tsv', tracked: true }]).mode, 'none');
 });
 
 test('the votes directory is read from the publish wrapper', () => {

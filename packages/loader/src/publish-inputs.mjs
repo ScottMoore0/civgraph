@@ -63,6 +63,8 @@ export const CODE_ONLY = Object.freeze([
   /^config\/(?:playwright\.config\.cjs|tsconfig\.[a-z-]+\.json|architecture(?:-baseline)?\.json|boundaries\.json)$/,
   // Figures for the pages, read by nothing but their own builders (the unit test holds this).
   /^data\/database\/(?:site-stats|status)\.json$/,
+  // The sitemaps' <lastmod> ledger: read by build-sitemap.mjs alone, which writes it.
+  /^data\/database\/sitemap-lastmod\.tsv$/,
 ]);
 
 /** The folders the build can read: an untracked file elsewhere is 'outside'. */

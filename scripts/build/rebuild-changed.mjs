@@ -13,8 +13,8 @@
  *   data   a file that feeds the records build, D1 or R2: the whole chain below, each step after
  *          the ones it reads. Election source changes re-stamp person ids first, ALWAYS with
  *          MANIFEST_ARGS=--withhold-unmappable (without it the re-stamp re-mints ids: 13 Nov 2026).
- *   app    only map-app and check code: the app bundle and shell, the app-facing checks.
- *   code   only other code (site pages, Functions, docs, tests): npm run build and the checks.
+ *   app    only map-app and check code: the app bundle and shell, the sitemaps, the app-facing checks.
+ *   code   only other code (site pages, Functions, docs, tests): npm run build, the sitemaps and the checks.
  *
  * The data chain, in dependency order (each step's `after` says what it reads):
  *   the map mirror check (verify-map-mirror.mjs: the local data/maps/ files the builds read
@@ -24,7 +24,7 @@
  *   npm run build, records:build again (only when the steps before changed its inputs: the ledgers,
  *   the catalogue and the maps index feed it), the local artefacts (sitemaps, Browse cache tokens,
  *   site figures, status, licence page) and the figures stamped into the home and About pages, the
- *   Elections app's extracts, then records:check, check:fast (test:unit included), the catalogue
+ *   sitemaps again (their <lastmod> reads the pages stamped last), the Elections app's extracts, then records:check, check:fast (test:unit included), the catalogue
  *   tests and the browser tests. At the end it says whether the publish will reuse the build.
  *
  * The votes: records:build reads CIVGRAPH_VOTES_DIR. When it is unset, the directory the publish
@@ -56,7 +56,8 @@ export const GENERATED = [
   /^data\/timeline-changes\//,
   /^functions\/_api\/_public-prefixes\.js$/, /^render\/metadata\/(elections-test2|election-provenance|ni-local)/,
   /^site\/pages\/(about|status|licence)\.html$/,
-  /^site\/app\/election-viewer-package\/(css|js)\//, /^site\/app\/js\//, /^site\/sitemap\.xml$/, /^site\/sitemaps\//
+  /^site\/app\/election-viewer-package\/(css|js)\//, /^site\/app\/js\//, /^site\/sitemap\.xml$/, /^site\/sitemaps\//,
+  /^data\/database\/sitemap-lastmod\.tsv$/
 ];
 export const APP = [
   /^packages\/map\/app\//, /^packages\/map\/src\//, /^render\/src\//, /^site\/sw\.js$/,
@@ -129,6 +130,13 @@ const BROWSER_TESTS = [
   '-g', 'boundary changes on the timeline|runtime exposes|round-trips|clamps out-of-range|rapid timeline|FPTP Results|main DOM contract|candidate and count panes|Cork North-Central|Galway East|local-government aggregates|restores and persists|twist does not rotate|seat-circle overlays',
   '--timeout=180000'
 ];
+/**
+ * The sitemaps again, after the last step that writes a page: their <lastmod> fingerprints each
+ * top-level page's file, so a page stamped after them would leave check:sitemap stale. Seconds.
+ * @param {string} after
+ * @returns {Step}
+ */
+const sitemapStep = (after) => ({ id: 'sitemap', cmd: 'node', args: ['scripts/build/build-sitemap.mjs'], after });
 const APP_CHECKS = 'check:root,check:asset-refs,check:app-shell-cache,check:pages-assets,check:site-partials,check:site-nav,check:test2,check:ci-workflow,check:doc-paths,check:doc-status,lint';
 
 /**
@@ -145,11 +153,13 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     add({ id: 'shell', cmd: 'node', args: ['scripts/build/shell-assets.mjs'], after: 'the app shell sources' });
     add({ id: 'bundle', cmd: 'node', args: ['scripts/build/app-bundle.mjs'], after: 'the map app sources' });
     add({ id: 'promote', cmd: 'node', args: ['scripts/build/promote-test2-root.mjs'], after: 'the bundle' });
+    add(sitemapStep('the promoted home page'));
     add({ id: 'app-checks', cmd: 'node', args: ['scripts/check/run.mjs', '--only', APP_CHECKS], after: 'the bundle' });
     // packages/map/src/ holds the catalogue renderer too (ui-controller, data-service, catalogue/), so its tests run as well.
     if (catalogueCode) add({ id: 'catalogue-tests', cmd: 'npm', args: ['run', '-s', 'test:catalogue'], after: 'the bundle' });
   } else if (mode === 'code') {
     add({ id: 'build', cmd: 'npm', args: ['run', '-s', 'build'], after: 'the site, app and Functions sources' });
+    add(sitemapStep('the build (the pages it stamps)'));
     add({ id: 'check-fast', cmd: 'node', args: ['scripts/check/run.mjs'], after: 'the build (test:unit included)' });
     if (catalogueCode) add({ id: 'catalogue-tests', cmd: 'npm', args: ['run', '-s', 'test:catalogue'], after: 'the build' });
   } else if (mode === 'data') {
@@ -178,6 +188,7 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     // --apply takes one page; passing both stamped only the homepage and left About stale.
     add({ id: 'stats-home', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/index.html'], after: 'the site figures' });
     add({ id: 'stats-about', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/pages/about.html'], after: 'the site figures' });
+    add(sitemapStep('the final records build and every page stamped above'));
     add({ id: 'elections-app', cmd: 'npm', args: ['run', '-s', 'build:elections-app'], after: 'the final records build' });
     add({ id: 'records-check', cmd: 'npm', args: ['run', '-s', 'records:check'], after: 'the final records build and the ledgers' });
     add({ id: 'check-fast', cmd: 'node', args: ['scripts/check/run.mjs'], after: 'everything above (test:unit included)' });
