@@ -24,7 +24,7 @@
  * A source the credits name ("Derived from Paddy Matthews' maps") is credited under its own
  * licence (`sources`), which must be the map's licence or one a ShareAlike map may take in (CC BY
  * 4.0 into CC BY-SA 4.0: the owner's decision of 29 Nov 2026 for Scott Moore's maps assembled from
- * Paddy Matthews' DED maps; since the owner's statement of 3 Dec 2026 both are CC BY-SA 4.0).
+ * Paddy Matthews' DED maps; confirmed for Paddy Matthews' CC BY 4.0 by the owner on 4 Dec 2026).
  *
  * Anything else gets none: a provider with no entry (or whose entry's hosts the map does not link
  * to), or sources or a source map whose licences do not fit, is listed for the owner (`reason`),

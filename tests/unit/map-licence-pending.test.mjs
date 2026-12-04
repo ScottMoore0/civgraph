@@ -1,4 +1,4 @@
-// Map licences (launch-readiness audit finding 2, decision D1; owner, 3 Dec 2026): the standing
+// Map licences (launch-readiness audit finding 2, decision D1; owner, 3 and 4 Dec 2026): the standing
 // licence table is pinned (each entry names its licence, the licence's terms and its evidence), and
 // the Browse map pages that still show no licence are exactly those listed in
 // data/database/map-licence-pending.json, so the count can only go down.
@@ -35,11 +35,16 @@ test('every standing licence names its licence, links its terms and cites its ev
   }
 });
 
-test("the owner's own statements: Scott Moore's and Paddy Matthews' maps are CC BY-SA 4.0 (3 Dec 2026)", () => {
-  for (const id of ['scott-moore', 'paddy-matthews']) {
+test("the owner's own statements: Scott Moore's maps CC BY-SA 4.0 (3 Dec 2026), Paddy Matthews' CC BY 4.0 (29 Nov, confirmed 4 Dec 2026)", () => {
+  /** @type {Record<string, [string, RegExp]>} */
+  const expected = {
+    'scott-moore': ['CC BY-SA 4.0', /owner's statement.*3 December 2026/],
+    'paddy-matthews': ['CC BY 4.0', /owner's statement.*29 November 2026/],
+  };
+  for (const [id, [licence, cited]] of Object.entries(expected)) {
     const entry = TABLE.providers.find((e) => e.id === id);
-    assert.equal(entry?.licence, 'CC BY-SA 4.0', id);
-    assert.ok(entry.citations?.some((c) => /owner's statement.*3 December 2026/.test(c.label)), `${id}: the owner's statement is not cited`);
+    assert.equal(entry?.licence, licence, id);
+    assert.ok(entry.citations?.some((c) => cited.test(c.label)), `${id}: the owner's statement is not cited`);
     // An owner statement covers the person's own maps wherever they are, so it is not tied to a host.
     assert.equal(entry.sourceHosts, undefined, id);
   }
