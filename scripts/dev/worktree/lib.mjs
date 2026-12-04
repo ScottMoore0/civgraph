@@ -112,7 +112,7 @@ export function checkName(name) {
  * @param {string} [mainRoot]
  */
 export function worktreeParent(mainRoot = mainCheckout()) {
-  const configured = process.env.CIVGRAPH_WORKTREE_PARENT || CONFIG.parentDir;
+  const configured = process.env['CIVGRAPH_WORKTREE_PARENT'] || CONFIG.parentDir;
   return configured ? path.resolve(configured) : path.dirname(mainRoot);
 }
 

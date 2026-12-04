@@ -1,7 +1,6 @@
 {
   "//": "Parallel agent worktrees and the landing queue (speed-landing, 14 Nov 2026). Read by scripts/dev/worktree/ (npm run worktree:new, worktree:remove, worktree:own), scripts/dev/land.mjs (npm run land) and scripts/check/run.mjs (check:fast). A records entry names a key of recordPaths() (packages/config/src/node.mjs); a repo entry is a path from the repository root.",
-  "parentDir": "D:/civgraph-worktrees",
-  "//parentDir": "Where new worktrees and the artefact snapshots go (owner, 4 Dec 2026: on D:, because parallel rebuilds filled C:). CIVGRAPH_WORKTREE_PARENT overrides it; unset, they go beside the main checkout.",
+  "//parentDir": "Optional: a folder for new worktrees and the artefact snapshots (CIVGRAPH_WORKTREE_PARENT overrides it); unset, beside the main checkout. It must be on an NTFS volume: worktrees depend on directory junctions, which exFAT (D:) cannot hold (4 Dec 2026).",
   "artefacts": {
     "//": "What a new worktree gets of main's untracked generated artefacts. links: folders read from a shared read-only snapshot (one copy for every worktree, <parent of the main checkout>/<snapshotDir>/<fingerprint of main's copies>/), joined into the worktree by a directory junction; a write into one turns it into a local folder first (scripts/dev/worktree/write-guard.cjs), so no worktree's build ever reaches main's copy or another worktree's. copies: small files and folders copied into the worktree, because ordinary builds rewrite them there.",
     "snapshotDir": "civgraph-artefacts",

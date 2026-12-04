@@ -39,6 +39,7 @@ import html
 import json
 import os
 import re
+open_sqlite_handle = __import__('runpy').run_path(str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'packages' / 'storage' / 'src' / 'sqlite.py'))['open_sqlite_handle']
 import sys
 import unicodedata
 
@@ -50,7 +51,6 @@ NONCAND_FILE = os.path.join(REPO, 'data', 'elections', 'persons', 'non-candidate
 HOP_LINKS_FILE = os.path.join(REPO, 'data', 'elections', 'hop', 'hop-person-links.json')
 ELECTIONS_DIR = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections')
 INDEX_FILE = os.path.join(REPO, 'data', 'elections-source', 'data', 'elections_index.json')
-open_sqlite_handle = __import__('runpy').run_path(os.path.join(REPO, 'packages', 'storage', 'src', 'sqlite.py'))['open_sqlite_handle']
 BODY = 'irish-house-of-commons'
 BODY_NAME = 'Irish House of Commons'
 FIRST_NEW_ID = 900171  # the first id after the registered persons of 30 Nov 2026
