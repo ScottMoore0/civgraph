@@ -32,8 +32,9 @@ test('a shim is nothing but re-exports, and a Pages route is not one', () => {
 
 test('the measures and assertions answer on this tree', async () => {
   assert.equal(typeof (await MEASURES['old-path-shims']('')), 'number');
-  assert.equal(effectiveOptions('tests/fixtures/tsconfig-extends-child.json').strict, true, 'extends is followed');
-  assert.equal(effectiveOptions('tests/fixtures/tsconfig-extends-child.json').noUnusedLocals, false, 'the child overrides');
+  const child = effectiveOptions('tests/fixtures/tsconfig-extends-child.json');
+  assert.equal(child['strict'], true, 'extends is followed');
+  assert.equal(child['noUnusedLocals'], false, 'the child overrides');
   assert.equal(ASSERTS.file('config/acceptance.json').ok, true);
   assert.equal(ASSERTS.file('config/no-such-file.json').ok, false);
   assert.equal(ASSERTS['measure-zero']('python-literal-council-lists').ok, true);

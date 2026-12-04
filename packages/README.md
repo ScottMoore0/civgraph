@@ -84,7 +84,7 @@ builds only what changed since the last run. Nothing else is emitted.
   `.mjs` modules and the `format.js` and `html.js` they import) and
   `packages/registries/tsconfig.project.browser-node.json` (the generated browser slices). They took over
   `config/tsconfig.shared.json` (`check:types:shared`, retired 4 Dec 2026, refactor R3) with its flags;
-  `tests/unit/shared-types.test.mjs` holds every file it named there.
+  the shared-types unit test holds every file it named there.
 - **A new file** in a package joins its project (most includes are globs) and must check clean.
   `tests/unit/packages-typecheck.test.mjs` holds the projects: every package script file is in
   exactly one project, the twins apart (the LEFT list of files not yet clean has been empty since 20 Nov 2026,
