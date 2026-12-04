@@ -350,6 +350,19 @@ export const TABLES = [
     indexes: [['election_legislation_id', ['legislation_id']]],
   },
   {
+    // Links to election literature an archive holds (w40-leaflets, owner decision 23; the per-contest
+    // design of 4 Dec 2026): data/elections/election-literature.json, one row per item and the contest it
+    // is for (source_file as election_legislation's, relative to data/elections-source/data/elections/;
+    // '' for an item about the election as a whole). candidates: a JSON array of the candidacy names of
+    // that contest the item is for, matched to person ids when read. Titles and links only, no copy.
+    name: 'election_literature', group: 'provenance', hashed: true, pk: ['election_key', 'source_file', 'ord'], order: 'election_key, source_file, ord', since: 9,
+    stableOrder: { sort: ['ord'], group: ['election_key', 'source_file'], identity: 'content' },
+    columns: [
+      c('election_key', T, true), c('source_file', T, true), c('ord', I, true), c('post_id', I, true), c('title', T, true),
+      c('url', T, true), c('published'), c('kind'), c('candidates', T, true), c('archive', T, true), ...HASH,
+    ],
+  },
+  {
     // The per-election shard the map app reads (render/metadata/election-provenance/<key>.json).
     name: 'provenance_shards', group: 'provenance', hashed: true, pk: ['election_key'], order: 'election_key',
     columns: [c('election_key', T, true), c('shard', T, true), ...HASH],

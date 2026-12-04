@@ -44,22 +44,6 @@ export interface ElectionContextRegistry {
     url: string;
     heldIn: string;
   }[];
-  literatureArchives: {
-    id: Slug;
-    name: string;
-    url: string;
-  }[];
-  /** A candidacy's leaflet or manifesto, linked where the archive holds it (never copied). */
-  literature: {
-    election: ElectionKey;
-    contest: string;
-    candidate: string;
-    personId?: string;
-    archive: Slug;
-    title: string;
-    url: string;
-    heldIn: string;
-  }[];
 }
 
 export type Date = string;

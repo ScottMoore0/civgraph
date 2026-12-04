@@ -55,6 +55,7 @@ import { binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
 import { areaResultsAnswer } from '@civgraph/core/area-results.mjs';
 import { foldSearchText } from '@civgraph/core/format.js';
+import { literatureByCandidacy, literatureItems } from '@civgraph/core/election-literature.mjs';
 import { ELECTIONS, ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
 import { lookupView } from './lookup.js';
 import { openDataView } from './open-data.js';
@@ -415,7 +416,9 @@ async function citationsView(db, url) {
       if (!byContest.has(id)) byContest.set(id, { electionKey, seq, constituency, citations: [] });
       byContest.get(id)?.citations.push(citation);
     }
-    return { person, candidacies: [...byContest.values()] };
+    // Election literature of the person's candidacies (w40-leaflets): a database without the table answers none.
+    const literature = literatureByCandidacy(/** @type {Array<Record<string, unknown>>} */ (await db.all(ELECTIONS_API.personLiterature, [person]).catch(() => [])));
+    return { person, candidacies: [...byContest.values()], literature };
   }
   const key = await electionKeyFor(db, (url.searchParams.get('key') || '').trim());
   if (!key) return { key: null, citations: [] };
@@ -428,13 +431,21 @@ async function citationsView(db, url) {
     if (seq === null) return { key, constituency: name, citations: [] };
   }
   if (seq !== null && seq !== '' && Number.isInteger(Number(seq))) {
-    return { key, seq: Number(seq), citations: await db.all(ELECTIONS_API.contestCitations, [key, Number(seq)]) };
+    const [citations, literature] = await Promise.all([
+      db.all(ELECTIONS_API.contestCitations, [key, Number(seq)]),
+      db.all(ELECTIONS_API.contestLiterature, [key, Number(seq)]).catch(() => []),
+    ]);
+    return { key, seq: Number(seq), citations, literature: literatureItems(/** @type {Array<Record<string, unknown>>} */ (literature)) };
   }
-  const [sources, count] = await Promise.all([
+  const [sources, count, literature] = await Promise.all([
     db.all(ELECTIONS_API.electionCitations, [key]),
     db.first(ELECTIONS_API.electionContestCount, [key]),
+    db.all(ELECTIONS_API.electionLiterature, [key]).catch(() => []),
   ]);
-  return { key, contests: Number(/** @type {{ n?: number } | null} */ (count)?.n) || 0, sources };
+  return {
+    key, contests: Number(/** @type {{ n?: number } | null} */ (count)?.n) || 0, sources,
+    literature: literatureItems(/** @type {Array<Record<string, unknown>>} */ (literature)),
+  };
 }
 
 /**

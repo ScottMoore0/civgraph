@@ -3,7 +3,7 @@
   "$id": "https://civgraph.net/schemas/registries/election-context.schema.json",
   "title": "Election-context registry (data/registries/election-context.json)",
   "type": "object",
-  "required": ["schemaVersion", "description", "designations", "governments", "resultVolumes", "literatureArchives", "literature"],
+  "required": ["schemaVersion", "description", "designations", "governments", "resultVolumes"],
   "additionalProperties": false,
   "$defs": {
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
@@ -73,34 +73,6 @@
           "election": { "$ref": "#/$defs/electionKey" },
           "title": { "type": "string", "minLength": 1 },
           "publisher": { "type": "string", "minLength": 1 },
-          "url": { "type": "string", "pattern": "^https://" },
-          "heldIn": { "type": "string", "minLength": 1 }
-        }
-      }
-    },
-    "literatureArchives": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "name", "url"],
-        "additionalProperties": false,
-        "properties": { "id": { "$ref": "#/$defs/slug" }, "name": { "type": "string", "minLength": 1 }, "url": { "type": "string", "pattern": "^https://" } }
-      }
-    },
-    "literature": {
-      "description": "A candidacy's leaflet or manifesto, linked where the archive holds it (never copied).",
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["election", "contest", "candidate", "archive", "title", "url", "heldIn"],
-        "additionalProperties": false,
-        "properties": {
-          "election": { "$ref": "#/$defs/electionKey" },
-          "contest": { "type": "string", "minLength": 1 },
-          "candidate": { "type": "string", "minLength": 1 },
-          "personId": { "type": "string", "minLength": 1 },
-          "archive": { "$ref": "#/$defs/slug" },
-          "title": { "type": "string", "minLength": 1 },
           "url": { "type": "string", "pattern": "^https://" },
           "heldIn": { "type": "string", "minLength": 1 }
         }

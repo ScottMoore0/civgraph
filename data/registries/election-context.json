@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only); `literatureArchives` and `literature`, candidates' leaflets and manifestos as links to the archive that holds them, never copies. Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
+ "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only). Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
  "designations": [
   {
    "body": "northern-ireland-assembly",
@@ -1530,25 +1530,6 @@
    "publisher": "Houses of the Oireachtas Library",
    "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/28thDail_June1997.pdf",
    "heldIn": "data/elections/dail-official-results.json"
-  }
- ],
- "literatureArchives": [
-  {
-   "id": "irish-election-literature",
-   "name": "Irish Election Literature",
-   "url": "https://irishelectionliterature.com/"
-  }
- ],
- "literature": [
-  {
-   "election": "dail-eireann__1943-06-22",
-   "contest": "Louth",
-   "candidate": "Eoin O Coigligh",
-   "personId": "103250",
-   "archive": "irish-election-literature",
-   "title": "Leaflet from Eoin O'Coigligh, Ailtirí na hAiséirghe, 1943 General Election, Louth",
-   "url": "https://irishelectionliterature.com/2012/07/06/leaflet-from-eoin-ocoigligh-ailtiri-na-haiseirghe-1943-general-election-louth/",
-   "heldIn": "data/elections/corrections/source-checked-fixes.json"
   }
  ]
 }

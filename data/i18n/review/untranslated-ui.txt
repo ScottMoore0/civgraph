@@ -5,7 +5,7 @@
 # Templates are written with {x} for each value; one counts as keyed when en.json has a pattern
 # of the same shape (data/i18n/strings/patterns.txt).
 # Kept current: i18n-untranslated.test.mjs fails when its count still to key differs from the source.
-# Counts: interface 0, data 229, prose 108, code 101, part 105, later 0.
+# Counts: interface 0, data 228, prose 108, code 101, part 105, later 0.
 # class<TAB>surface<TAB>files<TAB>text
 prose	pages	site/index.html	- a complete island-wide historic geography, named from Inishowen to Bantry.
 prose	pages	site/maps/index.html	- full catalogue
@@ -257,7 +257,6 @@ prose	words	site/apps/words/index.html	Irish members' words before 1919 are a lo
 prose	words	site/apps/words/index.html	Irish.
 part	search	site/apps/qub-catalogue/views.js,site/apps/library-search/views.js	is the authoritative version.
 part	app	packages/map/src/app/url-state.js	it was
-data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Item
 part	app	packages/map/src/app/ui-wiring.js	its map data did not arrive
 part	app	packages/map/app/election-manager.js	its map did not arrive
 part	app	packages/map/app/election-manager.js	its results did not arrive

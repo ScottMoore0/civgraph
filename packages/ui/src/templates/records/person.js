@@ -25,6 +25,7 @@ import { portraitView } from '@civgraph/core/portrait.mjs';
 import { recordPagePath } from '../../page-types.mjs';
 import { backlinkGroups, linkedSlugs } from './links.js';
 import { citationItem } from './election.js';
+import { personLiteratureSection } from './literature.js';
 import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpans, profileIdentifier, profileIds, providerGroups, runsText, seatRuns, leadingYear } from './page-facts.js';
 
 /**
@@ -99,6 +100,8 @@ import { bodyNameOfKey, oldestFirst, constituencyPath, ownIndexSource, partySpan
  * @property {{ label?: string, source?: string, url?: string, licence?: string }[]} [officialProfiles]
  * @property {{ title?: string, heading?: string, url?: string, edition?: string }[]} [historyOfParliament]
  * @property {Array<{ electionKey: string, constituency?: string, citations: Array<{ title?: string | null, publisher?: string | null, url?: string | null, host?: string | null }> }>} [contestSources]
+ * @property {Array<{ electionKey: string, seq: number, constituency: string, literature: import('@civgraph/core/election-literature.mjs').LiteratureItem[] }>} [contestLiterature]
+ *   the election literature of the person's candidacies (w40-leaflets; the page loader adds it)
  *   the citations of each contest the person stood in (QA H5; the page loader adds them)
  * @property {import('@civgraph/api/pages/person.js').PersonVotes | null} [votes]
  *   their votes in divisions (vote_persons; the page loader adds them): by term, and the latest
@@ -552,6 +555,12 @@ export function personBody(record, { canonical, links } = {}) {
     })}`,
   });
 
+  // Links to the election literature of the person's candidacies (w40-leaflets), oldest first.
+  const literature = personLiteratureSection((record.contestLiterature || []).map((c) => ({
+    constituency: c.constituency, year: String(leadingYear(String(c.electionKey).split('__')[1]) ?? ''),
+    contestHref: candidacyLinks({ key: c.electionKey, constituency: c.constituency }).contest, literature: c.literature,
+  })));
+
   const notes = (record.notes || []).filter((n) => n.text && PERSON_NOTE_TITLES[n.kind || ''])
     .map((n) => notice({ title: PERSON_NOTE_TITLES[n.kind || ''], body: n.text || '' }));
   const review = record.spanImplausible || record.reviewNote
@@ -618,7 +627,7 @@ export function personBody(record, { canonical, links } = {}) {
   const body = html`${recordLayout({
     header: html`${header}${review}${notes}`,
     infobox: box,
-    main: [career, offices, honours, membership, seatsHeld, relatives, register, votes, sources],
+    main: [career, offices, honours, membership, seatsHeld, relatives, register, votes, sources, literature],
     after: [facts, backlinks({ groups: backlinkGroups(elsewhere) }), refList(refs)],
   })}`;
 

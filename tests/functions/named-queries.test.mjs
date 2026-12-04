@@ -149,6 +149,8 @@ const DIALECT_USED = [
   'bm25()',
   'json_each()',
   'json_extract()',
+  'json_group_array()', // contestLiterature: an item's candidates with their person ids (w40-leaflets; D1 is SQLite with JSON1)
+  'json_object()',
   'numbered parameters (?1)',
   'row values ((a, b) < (?, ?))',
   'rowid',

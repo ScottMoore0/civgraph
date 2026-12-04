@@ -53,6 +53,7 @@ import { ingestElections } from './ingest-elections.mjs';
 import { ingestGraph } from './ingest-graph.mjs';
 import { ingestMaps } from './ingest-maps.mjs';
 import { ingestProvenance } from './ingest-provenance.mjs';
+import { ingestLiterature } from './ingest-literature.mjs';
 import { ingestRegistries } from './ingest-registries.mjs';
 import { ingestVotes } from './ingest-votes.mjs';
 import { buildVar, SITE } from '@civgraph/config/node';
@@ -316,6 +317,8 @@ function main() {
   step('ingest registries', () => merge(ingestRegistries(db)));
   const prov = step('ingest provenance', () => ingestProvenance(db, { provenanceFile: P.PROVENANCE_FILE, partDir: P.PROVENANCE_PART_DIR, shardDir: P.PROVENANCE_SHARD_DIR }));
   merge(prov);
+  // Links to election literature by contest and candidate (data/elections/election-literature.json), checked against the contests just ingested.
+  step('ingest literature', () => merge(ingestLiterature(db, { file: path.join(REPO_ROOT, 'data', 'elections', 'election-literature.json') })));
   step('ingest browse', () => merge(ingestBrowse(db, { browseDir: P.BROWSE_DIR, paths: P })));
   if (votes.dir) step('ingest votes', () => merge(ingestVotes(db, { votesDir: /** @type {string} */ (votes.dir) })));
   else if (votes.from === 'previous') {
