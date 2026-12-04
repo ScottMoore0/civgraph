@@ -286,7 +286,9 @@ def main():
         for r in doc2.get('results') or []:
             here['area'] = area_of(r) if local_contest else ''
             for c in (r.get('candidates') or []):
-                if referendum:
+                # A party's list (candidacyKind "party-list", the 1996 Forum) is not a person
+                # either (owner, 4 Dec 2026): no personId.
+                if referendum or c.get('candidacyKind') == 'party-list':
                     if c.pop('personId', None) is not None:
                         dirty = True
                 elif (c.get('name') or '').strip():

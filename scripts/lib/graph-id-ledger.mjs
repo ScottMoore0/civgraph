@@ -14,7 +14,8 @@
  *     (packages/core/src/election-slug-aliases.js), then the entity with that slug;
  *   - a person: the person id at the end of its slug through the person-id merges
  *     (person_id_confirmed_merges.csv and person_id_merges.csv, read by readPersonMerges), then
- *     the entity of the person kept, whatever their name is now.
+ *     the entity of the person kept, whatever their name is now; a retired person id (the 1996
+ *     Forum's party lists, packages/core/src/retired-person-ids.mjs), the Forum election.
  * The graph build writes the answers to indexes/entity-aliases.json, the records load puts them
  * in graph_browse_keys as `alias:<old id>` (and `slug:<old readable slug>`), and /_api/graph
  * answers an old id with its entity. The ids a renamed contest had before the ledger began
@@ -30,6 +31,7 @@ import { fileURLToPath } from 'node:url';
 import { ELECTION_SLUG_ALIASES, RETIRED_CONTEST_SLUGS, resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { makeEntityId, slugify } from './graph-entity-id.mjs';
 import { resolvePersonId } from './person-address-ledger.mjs';
+import { RETIRED_PERSON_GRAPH_ELECTION, isRetiredPersonId } from '@civgraph/core/retired-person-ids.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const GRAPH_LEDGER_FILE = path.join(ROOT, 'data', 'elections', 'published-graph-ids.json');
@@ -227,6 +229,9 @@ export function graphEntityAliases(ledger, entities, { keepOf, nameKeepOf = new 
       const number = personNumber(slug || id) ?? nameKeepOf.get(slug || id.slice('cg:person:'.length)) ?? null;
       const kept = number ? resolvePersonId(number, livePersons, keepOf) : null;
       target = kept ? live.personById.get(kept) || null : null;
+      // A retired person id (the 1996 Forum's party lists, not people) answers with the Forum
+      // election (packages/core/src/retired-person-ids.mjs).
+      if (!target && number && isRetiredPersonId(number)) target = live.byTypeSlug.get(`election|${RETIRED_PERSON_GRAPH_ELECTION}`)?.id || null;
     } else if (slug) {
       target = liveForSlug(live, type, slug, resolveSlug)?.id || null;
     }

@@ -26,6 +26,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readPersonMerges } from '@civgraph/loader/ingest-registries.mjs';
+import { isRetiredPersonId } from '@civgraph/core/retired-person-ids.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const LEDGER_FILE = path.join(ROOT, 'data', 'elections', 'persons', 'published-person-addresses.json');
@@ -164,19 +165,23 @@ export function publishedFromRows(cards, aliasRows) {
 
 /**
  * What no longer answers as the ledger says: each name key must answer with the person it was
- * published for (after merges), and each id must still answer (a page, or a merge to one).
+ * published for (after merges), and each id must still answer (a page, or a merge to one). A
+ * retired id (packages/core/src/retired-person-ids.mjs: the 1996 Forum's party lists, not people)
+ * and its name keys are answered by the Browse page Function's 301, so they are not failures.
  * @param {AddressLedger} ledger
- * @param {{ slugById: Map<string, string>, aliasSlug: Map<string, string>, keepOf: Map<string, string> }} published
- *   slugById: the live records' ids and slugs; aliasSlug: the alias table (alias -> slug)
+ * @param {{ slugById: Map<string, string>, aliasSlug: Map<string, string>, keepOf: Map<string, string>, retired?: (id: string) => boolean }} published
+ *   slugById: the live records' ids and slugs; aliasSlug: the alias table (alias -> slug);
+ *   retired: whether a person id is retired (default: the retired-person-ids list)
  * @returns {string[]} one line per failure
  */
-export function ledgerFailures(ledger, { slugById, aliasSlug, keepOf }) {
+export function ledgerFailures(ledger, { slugById, aliasSlug, keepOf, retired = isRetiredPersonId }) {
   const liveIds = new Set(slugById.keys());
   const idBySlug = new Map([...slugById].map(([id, slug]) => [slug, id]));
   /** @type {string[]} */
   const failures = [];
   for (const [alias, id] of Object.entries(ledger.aliases)) {
     const want = resolvePersonId(id, liveIds, keepOf);
+    if (!want && retired(String(id))) continue;
     if (!want) { failures.push(`${alias}: person ${id} no longer has a page or a merge to one`); continue; }
     const slug = idBySlug.has(alias) ? alias : aliasSlug.get(alias);
     if (!slug) failures.push(`${alias}: no longer answers (was person ${id}, now ${slugById.get(want)})`);
@@ -184,6 +189,7 @@ export function ledgerFailures(ledger, { slugById, aliasSlug, keepOf }) {
   }
   for (const id of ledger.ids) {
     const want = resolvePersonId(id, liveIds, keepOf);
+    if (!want && retired(String(id))) continue;
     if (!want) failures.push(`person ${id}: no longer has a page or a merge to one`);
     else if (want !== String(id) && !aliasSlug.has(String(id))) failures.push(`person ${id}: merged into ${want} but the alias table has no row for it`);
   }

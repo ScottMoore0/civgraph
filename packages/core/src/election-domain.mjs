@@ -71,9 +71,24 @@ export { candidateReturnWithoutPoll, isUncontestedResult, isUnopposedCandidate, 
  *   subPanel?: string,
  *   counts?: CandidateCount[] | undefined,
  *   decidedAt?: number,
- *   droppedAt?: number
+ *   droppedAt?: number,
+ *   candidacyKind?: typeof PARTY_LIST_CANDIDACY
  * }} ResultCandidate
  */
+
+/**
+ * The kind of a candidacy that is a party's list, not a person: a row of the 1996 Forum's list
+ * contests ("UUP list"; summarizeForumRows). Its votes and seats are real; it never gets a person
+ * id, a person page or a person entity (owner, 4 Dec 2026; the ids it had are retired,
+ * packages/core/src/retired-person-ids.mjs). The members it returned are its list candidates.
+ */
+export const PARTY_LIST_CANDIDACY = 'party-list';
+
+/**
+ * True for a candidacy that is a party's list (PARTY_LIST_CANDIDACY), not a person.
+ * @param {{ candidacyKind?: unknown } | null | undefined} candidate
+ */
+export const isPartyListCandidacy = (candidate) => candidate?.candidacyKind === PARTY_LIST_CANDIDACY;
 
 /**
  * One contest's result as summarizeResult builds it (an election bundle's `results[]` item):
@@ -428,6 +443,7 @@ export function summarizeForumRows(rows = []) {
     return {
       id: /** @type {string | number} */ (row['party_id'] || row['id'] || `${party || 'list'}-${index + 1}`),
       name: row['party'] ? `${fixText(row['party'])} list` : `List ${index + 1}`,
+      candidacyKind: PARTY_LIST_CANDIDACY,
       party,
       firstPrefs: parseNumber(row['votes']),
       finalVotes: parseNumber(row['votes']),
