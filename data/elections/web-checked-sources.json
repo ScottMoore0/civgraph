@@ -81,6 +81,10 @@
   {
    "id": "core-pdfs-2026-12-03",
    "note": "Journal articles read for facts in the core-PDFs pilot (3 Dec 2026, owner-approved) and compared with the contests they give figures for: the 1996 Forum's party totals (Wilder), the 1925 Seanad (Coakley), Co. Louth 1874 (McCaffrey), Monaghan 1865 (Murnane), North Antrim and South Down 1979 (Pringle) and Co. Down 1830 (Jupp). Where an article differs, the contest keeps its figures unless a second source agrees with the article; the check says which sources agree with which. The articles are subscription works: cited by author, title, journal, volume, year, page and DOI; figures only."
+  },
+  {
+   "id": "core-pdfs-stage4-2026-12-04",
+   "note": "Journal articles from the core-PDFs OCR stage 4 (3-4 Dec 2026) compared with the Lisburn contests of 1857 and 1863 (Royle) and Mayo in February 1874 (Jordan), each also read against Walker's printed page (local scan; facts only). Where an article differs, the contest keeps its figures and dates unless an independent second source agrees with the article. Subscription works: cited by author, title, journal, volume, year, page and DOI; figures only."
   }
  ],
  "records": [
@@ -158491,6 +158495,88 @@
    ],
    "check": "The electorate differs: the History of Parliament gives 1,990 registered freeholders in 1830, as here, and no second source gives 1,825, so the figure is kept.",
    "accessed": "2026-12-03"
+  },
+  {
+   "batch": "core-pdfs-stage4-2026-12-04",
+   "file": "house-of-commons-of-the-united-kingdom/1857-03-27/lisburn.json",
+   "title": "Stephen A. Royle, 'The Lisburn by-elections of 1863', Irish Historical Studies 25(99) (1987), pp. 277-292, at p. 279 (doi:10.1017/S0021121400026638)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400026638",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "votes",
+    "winner",
+    "party labels"
+   ],
+   "disagreements": [
+    "James McGarel-Hogg: article liberal, here Conservative"
+   ],
+   "check": "Richardson 138 and McGarel-Hogg 131 agree, as does the winner. The article calls both candidates liberal, taking its labels from Walker (Parliamentary Election Results in Ireland 1801-1922, p. 91), who prints L for both; the Conservative label here is Wikipedia's. The article is not independent of Walker, so the label is kept.",
+   "accessed": "2026-12-04"
+  },
+  {
+   "batch": "core-pdfs-stage4-2026-12-04",
+   "file": "house-of-commons-of-the-united-kingdom/1863-02-23/lisburn.json",
+   "title": "Stephen A. Royle, 'The Lisburn by-elections of 1863', Irish Historical Studies 25(99) (1987), pp. 277-292, at pp. 280 (n. 28), 289 (doi:10.1017/S0021121400026638)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400026638",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "votes",
+    "electorate",
+    "winner",
+    "polling day"
+   ],
+   "disagreements": [
+    "polling day: article 21 February 1863 (the printed list of voters at the election); here 23 February 1863, the date Walker prints (p. 100), his date of return, from which the article dates Barbour's membership"
+   ],
+   "check": "Barbour 140, Verner 134 and the electorate of 313 agree. The poll was on Saturday 21 February; the contest keeps Walker's 23 February, the date of return this period's Walker dates follow.",
+   "accessed": "2026-12-04"
+  },
+  {
+   "batch": "core-pdfs-stage4-2026-12-04",
+   "file": "house-of-commons-of-the-united-kingdom/1863-06-26/lisburn.json",
+   "title": "Stephen A. Royle, 'The Lisburn by-elections of 1863', Irish Historical Studies 25(99) (1987), pp. 277-292, at p. 290 (doi:10.1017/S0021121400026638)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400026638",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "votes",
+    "winner",
+    "candidates",
+    "polling day"
+   ],
+   "disagreements": [
+    "polling day: article 25 June 1863; here 26 June 1863, the date Walker prints (p. 100), his date of return",
+    "candidate: article and Walker (p. 100) Jonathan Joseph Richardson, the former member; here Jonathon Richardson"
+   ],
+   "check": "Verner 151, Richardson 90 and Robert Barbour 2 agree. The poll was on 25 June; the contest keeps Walker's 26 June. Both the article and Walker name the liberal Jonathan Joseph Richardson, the member of 1853-57, not his cousin Jonathan Richardson, the member of 1857-63.",
+   "accessed": "2026-12-04"
+  },
+  {
+   "batch": "core-pdfs-stage4-2026-12-04",
+   "file": "house-of-commons-of-the-united-kingdom/1874-01-31/mayo.json",
+   "title": "Donald Jordan, 'John O'Connor Power, Charles Stewart Parnell and the centralisation of popular politics in Ireland', Irish Historical Studies 25(97) (1986), pp. 46-66, at p. 50 (doi:10.1017/S0021121400025335)",
+   "publisher": "Irish Historical Studies (Cambridge University Press)",
+   "url": "https://doi.org/10.1017/S0021121400025335",
+   "kind": "academic",
+   "scope": "this contest",
+   "checked": false,
+   "compared": [
+    "winners",
+    "candidates"
+   ],
+   "disagreements": [
+    "candidates: article says Browne and Tighe defeated Sir George O'Donel; here Browne and Tighe only, without votes"
+   ],
+   "check": "The winners agree, and the article says the election was voided, as Walker prints (pp. 118, 120: on petition Browne and Tighe unseated and a new writ issued). Walker prints Browne and Tighe without votes and no third candidate, and gives no poll; no source held gives poll figures, so none are filled.",
+   "accessed": "2026-12-04"
   }
  ]
 }
