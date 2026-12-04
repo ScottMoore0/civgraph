@@ -84,7 +84,7 @@ test.describe('Civgraph Elections: benchmark improvements', () => {
     await expect(page.locator('[data-story-turnout] svg.el-line')).toBeVisible();
     const govs = page.locator('[data-story-governments] tbody tr');
     await expect(govs.filter({ hasText: '32nd Government' })).toContainText('Micheál Martin');
-    await expect(govs.filter({ hasText: '32nd Government' }).locator('a[href*="wikipedia.org"]').first()).toBeVisible();
+    await expect(govs.filter({ hasText: '32nd Government' }).locator('a[href*="oireachtas.ie"]').first()).toBeVisible();
     await expect(govs.filter({ hasText: '32nd Government' })).toContainText('2020 Irish general election');
     // The list of every election still follows.
     await expect(page.locator('ul.el-list li').first()).toBeVisible();

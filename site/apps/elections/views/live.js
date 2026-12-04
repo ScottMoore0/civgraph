@@ -44,7 +44,12 @@ export async function render(root, route, ctx) {
   const replay = q.get('replay');
   const key = q.get('e') || '';
   if (route.contest === 'operator') return operator(root, key, ctx);
-  if (replay) return dryRun(root, replay, Number(q.get('speed')) || 1, ctx);
+  if (replay) {
+    // The switch first, as for the operator's form: the dry run reads only public extracts, so
+    // without this it would play with election night switched off.
+    await liveElections().catch((err) => { if (/** @type {{ status?: number }} */ (err)?.status === 404) throw err; });
+    return dryRun(root, replay, Number(q.get('speed')) || 1, ctx);
+  }
   if (!key) return index(root);
   return live(root, key, route.contest || null, ctx);
 }
