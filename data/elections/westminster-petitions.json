@@ -1,0 +1,1546 @@
+{
+ "schemaVersion": 1,
+ "description": "Election petition outcomes on Irish Westminster contests, 1801-1922 (owner decision #6, 30 Nov 2026: petitions as dated facts). One entry per outcome: the contest petitioned against (its file under data/elections-source/data/elections/), the outcome, the members unseated and seated, an amended poll where printed, the date of the outcome where a source prints it (precision day, month or year; null where none does; a by-election's date is never used for it), the by-election the outcome caused, and the citations. Read on Walker's printed pages (local scan; facts only); the History of Parliament's constituency pages (1801-1832) give the date where Walker prints none. Outcomes: unseated-and-seated, unseated-new-writ, void-new-writ, poll-amended-same-member, void-disfranchised, declared-ineligible (on petition), void-writ-suspended (packages/core/src/election-petitions.mjs).",
+ "petitions": [
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1802-07-05/waterford.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Alcock"
+   ],
+   "seated": [
+    "Newport"
+   ],
+   "date": "1803-12-07",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "8"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1790-1820",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/constituencies/waterford",
+     "citation": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1812-10-05/galway.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Ponsonby"
+   ],
+   "seated": [
+    "Blake"
+   ],
+   "date": "1813-06",
+   "datePrecision": "month",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "22"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1790-1820",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1790-1820/constituencies/galway",
+     "citation": "The History of Parliament: the House of Commons 1790-1820, ed. R. Thorne (1986)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1820-03-06/limerick-city.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Vereker"
+   ],
+   "seated": [
+    "Rice"
+   ],
+   "date": "1820-07-03",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "32"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/limerick",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1826-06-07/county-galway.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Martin"
+   ],
+   "seated": [
+    "Lambert"
+   ],
+   "date": "1827-04-11",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "37"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-galway",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1829-06-03/wexford.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Wigram"
+   ],
+   "seated": [
+    "Dering"
+   ],
+   "date": "1830-03-15",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "40"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/wexford",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1829-07-09/cork-city.json",
+   "outcome": "void-new-writ",
+   "unseated": [
+    "Callaghan"
+   ],
+   "seated": [],
+   "date": "1830-03-03",
+   "datePrecision": "day",
+   "dateSource": "hop",
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1830-03-29/cork-city.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "40"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/cork",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1830-02-02/county-limerick.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "O'Grady"
+   ],
+   "seated": [
+    "Dawson"
+   ],
+   "date": "1830-05-03",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "40"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-limerick",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1830-07-29/clare.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "O'Gorman Mahon"
+   ],
+   "seated": [],
+   "date": "1831-03-04",
+   "datePrecision": "day",
+   "dateSource": "hop",
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1831-03-23/county-clare.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "41"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-clare",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1830-07-29/londonderry-city.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Ferguson"
+   ],
+   "seated": [],
+   "date": "1831-03-23",
+   "datePrecision": "day",
+   "dateSource": "hop",
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1831-04-02/londonderry-city.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "43"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/londonderry",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1830-07-29/wexford.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Wigram"
+   ],
+   "seated": [
+    "Dering"
+   ],
+   "date": "1831-02-21",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "45"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/wexford",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1831-04-28/coleraine.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Brydges"
+   ],
+   "seated": [
+    "Copeland"
+   ],
+   "date": "1831-08-04",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "46"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/coleraine",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1831-04-28/dublin.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Harty",
+    "Perrin"
+   ],
+   "seated": [],
+   "date": "1831-08-08",
+   "datePrecision": "day",
+   "dateSource": "hop",
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1831-08-18/dublin.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "47"
+    },
+    {
+     "kind": "academic",
+     "title": "The History of Parliament: the House of Commons 1820-1832",
+     "publisher": "History of Parliament Trust",
+     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dublin",
+     "citation": "The History of Parliament: the House of Commons 1820-1832, ed. D. R. Fisher (2009)"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1832-12-08/carrickfergus.json",
+   "outcome": "void-writ-suspended",
+   "unseated": [],
+   "seated": [],
+   "date": "1833-03",
+   "datePrecision": "month",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "51"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1832-12-08/coleraine.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Beresford"
+   ],
+   "seated": [
+    "Copeland"
+   ],
+   "date": "1833-05-27",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "51"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1832-12-08/galway-borough.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "MacLachlan"
+   ],
+   "seated": [
+    "Blake"
+   ],
+   "date": "1833-05-02",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "52"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1832-12-08/longford.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "White",
+    "Rorke"
+   ],
+   "seated": [
+    "Forbes",
+    "Lefroy"
+   ],
+   "date": "1833-04-02",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "53"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1832-12-08/mallow.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Daunt"
+   ],
+   "seated": [
+    "Jephson"
+   ],
+   "pollAmended": "Daunt 214; Jephson 215",
+   "date": "1833-04-24",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "54"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1834-02-15/dungarvan.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Jacob"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1834-05-16/dungarvan.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "55"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1834-05-17/monaghan.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Westenra"
+   ],
+   "seated": [
+    "Lucas"
+   ],
+   "pollAmended": "Westenra 973; Lucas 984",
+   "date": "1834-07-30",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "55"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-01-06/county-carlow.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Bruen",
+    "Kavanagh"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1835-06-15/county-carlow.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "56"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-01-06/cork-city.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Leycester",
+    "Chatterton"
+   ],
+   "seated": [
+    "Callaghan",
+    "Baldwin"
+   ],
+   "date": "1835-04-18",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "57"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-01-06/county-cork.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "O'Connor"
+   ],
+   "seated": [
+    "Longfield"
+   ],
+   "date": "1835-06-05",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "57"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-01-06/drogheda.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "O'Dwyer"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1835-04-24/drogheda.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "57"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-01-06/dublin-city.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "O'Connell",
+    "Ruthven"
+   ],
+   "seated": [
+    "Hamilton",
+    "West"
+   ],
+   "date": "1836-05-16",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "57"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-04-24/drogheda.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "O'Dwyer"
+   ],
+   "seated": [
+    "Plunkett"
+   ],
+   "date": "1835-06-21",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "61"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1835-06-15/county-carlow.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Vigors",
+    "Raphael"
+   ],
+   "seated": [
+    "Kavanagh",
+    "Bruen"
+   ],
+   "pollAmended": "105 votes for Vigors and Raphael struck off",
+   "date": "1835-08-19",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "61"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1836-12-30/longford.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "White"
+   ],
+   "seated": [
+    "Fox"
+   ],
+   "date": "1837-05-05",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "61"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1837-07-24/belfast.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Gibson",
+    "earl of Belfast"
+   ],
+   "seated": [
+    "Tennent",
+    "Dunbar"
+   ],
+   "date": "1838-03-08",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "62"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1837-07-24/kinsale.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Mahony"
+   ],
+   "seated": [
+    "Thomas"
+   ],
+   "date": "1838-04-01",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "64"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1837-07-24/tralee.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Bateman"
+   ],
+   "seated": [
+    "O'Connell"
+   ],
+   "pollAmended": "O'Connell 133; Bateman 111",
+   "date": "1838-03-12",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "66"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1839-02-27/carlow.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Bruen"
+   ],
+   "seated": [
+    "Gisborne"
+   ],
+   "pollAmended": "Gisborne 160; Bruen 159",
+   "date": "1839-07-12",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "67"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1841-06-29/athlone.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Beresford"
+   ],
+   "seated": [
+    "Farrell"
+   ],
+   "pollAmended": "Farrell 110; Beresford 60",
+   "date": null,
+   "datePrecision": null,
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "68"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1841-06-29/athlone.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Farrell"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1843-04-04/athlone.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "68"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1841-06-29/belfast.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Tennent",
+    "Johnson"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1842-08-19/belfast.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "69"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1841-06-29/longford.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Luke White"
+   ],
+   "seated": [
+    "Lefroy"
+   ],
+   "date": "1842-04-18",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "71"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1841-06-29/waterford-city.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Christmas",
+    "Reade"
+   ],
+   "seated": [
+    "Wyse",
+    "Barron"
+   ],
+   "date": "1842-06-13",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "72"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1847-07-29/dublin-city.json",
+   "outcome": "poll-amended-same-member",
+   "unseated": [],
+   "seated": [],
+   "pollAmended": "92 votes struck off Reynolds",
+   "date": null,
+   "datePrecision": null,
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "76"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1847-07-29/dundalk.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "MacTavish"
+   ],
+   "seated": [
+    "McCullagh"
+   ],
+   "date": "1848-03-20",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "76"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1847-07-29/kinsale.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Guinness"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1848-03-11/kinsale.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "77"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1847-07-29/sligo.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Somers"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "78"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1852-07-07/clare.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Fitzgerald",
+    "O'Brien"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1853-07-04/clare.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "82"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1852-07-07/sligo.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Towneley"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "85"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1857-03-27/galway-borough.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "O'Flaherty"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1859-02-11/galway-borough.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "90"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1857-03-27/mayo.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Moore"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1857-12-30/mayo.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "92"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1857-03-27/sligo.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Somers"
+   ],
+   "seated": [
+    "Wynne"
+   ],
+   "pollAmended": "Wynne 148; Somers 147",
+   "date": null,
+   "datePrecision": null,
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "92"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1858-02-15/limerick-city.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Gavin"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1858-05-21/limerick-city.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "93"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1859-04-28/clare.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "White"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1860-04-13/clare.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "95"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1859-04-28/roscommon.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Goff"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1860-03-26/roscommon.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "97"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1863-02-23/lisburn.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Barbour"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1863-06-26/lisburn.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "100"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1868-11-17/cashel.json",
+   "outcome": "void-disfranchised",
+   "unseated": [],
+   "seated": [],
+   "date": "1870",
+   "datePrecision": "year",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "108"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1868-11-17/drogheda.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Whitworth"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1869-03-15/drogheda.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "108"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1868-11-17/dublin-city.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Guinness"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1870-08-18/dublin-city.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "108"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1868-11-17/sligo.json",
+   "outcome": "void-disfranchised",
+   "unseated": [],
+   "seated": [],
+   "date": "1870",
+   "datePrecision": "year",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "111"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1868-11-17/wexford.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Devereux"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1869-02-26/wexford.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "111"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1868-11-17/youghal.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Weguelin"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1869-05-11/youghal.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "111"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1869-11-22/waterford-city.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Barron"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1870-02-25/waterford-city.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "113"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1869-12-31/longford.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "R. J. M. Greville-Nugent"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1870-05-16/longford.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "113"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1870-02-03/mallow.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Munster"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1870-05-10/mallow.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "113"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1872-02-08/county-galway.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Nolan"
+   ],
+   "seated": [
+    "Trench"
+   ],
+   "date": "1872-06-13",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "114"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1874-01-31/athlone.json",
+   "outcome": "poll-amended-same-member",
+   "unseated": [],
+   "seated": [],
+   "pollAmended": "Sheil 153; Ennis 148 (printed poll 140 each)",
+   "date": null,
+   "datePrecision": null,
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "115"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1874-01-31/mayo.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Browne",
+    "Tighe"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1874-05-29/mayo.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "118"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1874-03-20/galway-borough.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "O'Donnell"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1874-06-29/galway-borough.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "120"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1875-03-11/tipperary.json",
+   "outcome": "declared-ineligible",
+   "unseated": [
+    "Mitchel"
+   ],
+   "seated": [
+    "Moore"
+   ],
+   "date": "1875-05-26",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "120"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1880-03-31/dungannon.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Dickson"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1880-06-25/dungannon.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "124"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1886-07-01/londonderry-city.json",
+   "outcome": "unseated-and-seated",
+   "unseated": [
+    "Lewis"
+   ],
+   "seated": [
+    "McCarthy"
+   ],
+   "date": "1886-10-25",
+   "datePrecision": "day",
+   "dateSource": "walker",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "139"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1892-07-04/meath-s.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Fulham"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1893-02-17/south-meath.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "148"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1892-07-04/meath-n.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Davitt"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1893-02-21/north-meath.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "150"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1910-12-03/cork-e.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Donelan"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1911-07-15/east-cork.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "178"
+    }
+   ]
+  },
+  {
+   "contest": "house-of-commons-of-the-united-kingdom/1910-12-03/louth-n.json",
+   "outcome": "unseated-new-writ",
+   "unseated": [
+    "Hazleton"
+   ],
+   "seated": [],
+   "date": null,
+   "datePrecision": null,
+   "followingByElection": "house-of-commons-of-the-united-kingdom/1911-03-15/north-louth.json",
+   "citations": [
+    {
+     "kind": "book",
+     "title": "Parliamentary Election Results in Ireland, 1801-1922",
+     "publisher": "Royal Irish Academy",
+     "citation": "B. M. Walker (ed.), Parliamentary Election Results in Ireland, 1801-1922 (Dublin, 1978)",
+     "page": "180"
+    }
+   ]
+  }
+ ]
+}
