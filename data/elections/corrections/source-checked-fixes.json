@@ -59,7 +59,8 @@
     "seanad-2020-official-2026-11-30": "Seanad General Election 2020: the five vocational panels checked count by count against the Seanad Returning Officer's count sheets and the results handbook (Houses of the Oireachtas, data.oireachtas.ie), and the two university seats against the handbook. Corrects the panel electorate and the University of Dublin electorate, adds the three Industrial and Commercial candidates the import left out, and corrects two party labels that a second source states.",
     "ark-fills-2026-11-29": "Gaps filled from ARK Northern Ireland Elections (Nicholas Whyte), used with credit (owner, 29 Nov 2026): figures Civgraph did not hold, each taken from the ARK page or count spreadsheet cited. Where ARK and an official or printed source disagree, nothing is overwritten; the difference is noted on the ARK citation (web-checked-sources batch ark-2026-11-29).",
     "ei-seanad-2026-11-29": "Seanad general elections of 1993 and 1997, held with the winners only: every candidate's first preferences from ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly), used with credit (owner, 29 Nov 2026), filled only where the page's winners are the members the Houses of the Oireachtas seat.",
-    "core-pdfs-2026-12-03": "Conflicts found by the core-PDFs pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced."
+    "core-pdfs-2026-12-03": "Conflicts found by the core-PDFs pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
+    "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note)."
   },
   "records": [
     {
@@ -2059,7 +2060,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgderry.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Total poll was 8,005; ARK gives 8,003, which is the valid poll (7,691) plus spoilt votes (312).",
+      "reason": "Total poll was 8,005; ARK gives 8,003, which is the valid poll (7,691) plus spoilt votes (312). Corrected to the Electoral Office's official result sheet (p. 11; owner approval, 4 Dec 2026): Fergus McAteer's stage 2 transfer is +1.62 (754.62), not +11.62 (764.62): only 1.62 balances John Allen's surplus of 238.00. His stage 3 transfer is then +9.35, to the 763.97 both give (the sheet's handwritten stage 3 figures are faint; 9.35 is ARK's figure and balances Frank Donnelly's surplus of 230.00).",
       "category": "figures",
       "operations": [
         {
@@ -2073,9 +2074,45 @@
           "set": {
             "Candidate_Id": "T2426291746-derry"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Fergus McAteer",
+          "count": "2",
+          "set": {
+            "Transfers": "1.62",
+            "Total_Votes": "754.62"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Fergus McAteer",
+          "count": "3",
+          "set": {
+            "Transfers": "9.35",
+            "Total_Votes": "763.97"
+          }
         }
       ],
-      "internalNote": "Jack Allen: candidate id T2426291746 was shared with candidates of the same name in other councils (kept by Antrim); given T2426291746-derry."
+      "internalNote": "Jack Allen: candidate id T2426291746 was shared with candidates of the same name in other councils (kept by Antrim); given T2426291746-derry.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1977 (EONI), p. 11: Derry Area E",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+          "kind": "official",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Local government election 1977: Derry Area E (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1977/lg77-DE-Area-E.xls",
+          "accessed": "2026-12-04"
+        }
+      ]
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -2305,7 +2342,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgnorthdown.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Bruce Mulligan had 693 first preferences; ARK gives 683, and only with 683 do the twelve candidates add up to the valid poll of 6,893 (ARK's UUP total of 1,288 also needs 683).",
+      "reason": "Bruce Mulligan had 693 first preferences; ARK gives 683, and only with 683 do the twelve candidates add up to the valid poll of 6,893 (ARK's UUP total of 1,288 also needs 683). Corrected to the Electoral Office's official result sheet (p. 124; owner approval, 4 Dec 2026): Bruce Mulligan's count rows now start from his 683 first preferences (the figure his candidacy already carries): 686.00 at stage 2, and +15.10 at stage 3 (not +5.10), to the 701.10 both give.",
       "category": "first-preferences",
       "operations": [
         {
@@ -2326,9 +2363,47 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "North Down Area A"
+        },
+        {
+          "op": "candidateCount",
+          "name": "Bruce Mulligan",
+          "count": "1",
+          "set": {
+            "Total_Votes": "683.00"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Bruce Mulligan",
+          "count": "2",
+          "set": {
+            "Transfers": "3.00",
+            "Total_Votes": "686.00"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Bruce Mulligan",
+          "count": "3",
+          "set": {
+            "Transfers": "15.10",
+            "Total_Votes": "701.10"
+          }
         }
       ],
-      "internalNote": "Dorothy Smith: candidate id T1514289551 was shared with candidates of the same name in other councils (kept by Ballymena); given T1514289551-north-down."
+      "internalNote": "Dorothy Smith: candidate id T1514289551 was shared with candidates of the same name in other councils (kept by Ballymena); given T1514289551-north-down.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981 (EONI), p. 124: North Down Area A",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-04"
+        }
+      ]
     },
     {
       "batch": "ni-and-dail-2026-10-18",
@@ -2339,7 +2414,7 @@
         "url": "https://www.ark.ac.uk/elections/73-81lgnorthdown.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Total poll was 5,120, a typo for 5,720 (ARK), which is the valid poll (5,585) plus spoilt votes (135).",
+      "reason": "Total poll was 5,120, a typo for 5,720 (ARK), which is the valid poll (5,585) plus spoilt votes (135). Corrected to the Electoral Office's official result sheet (p. 128; owner approval, 4 Dec 2026): Brian Wilson received no transfer at stage 4 (454.68), not +10.00 (464.68), and +5.26 at stage 5, not -4.74; stage 5 reaches 459.94 either way.",
       "category": "figures",
       "operations": [
         {
@@ -2351,6 +2426,36 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "North Down Area C"
+        },
+        {
+          "op": "candidateCount",
+          "name": "Brian Wilson",
+          "count": "4",
+          "set": {
+            "Transfers": "0.00",
+            "Total_Votes": "454.68"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Brian Wilson",
+          "count": "5",
+          "set": {
+            "Transfers": "5.26",
+            "Total_Votes": "459.94"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1981 (EONI), p. 128: North Down Area C",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-04"
         }
       ]
     },
@@ -3701,7 +3806,7 @@
         "url": "https://www.ark.ac.uk/elections/85-89lglimavady.htm",
         "accessed": "2026-10-18"
       },
-      "reason": "Valid poll was 4,057; ARK gives 4,037, which is what the candidates' first preferences add up to and the total poll (4,112) less spoilt votes (75).",
+      "reason": "Valid poll was 4,057; ARK gives 4,037, which is what the candidates' first preferences add up to and the total poll (4,112) less spoilt votes (75). Corrected to the Electoral Office's official result sheet (p. 12; owner approval, 4 Dec 2026): Joseph McGuigan's exclusion at stage 4 transferred 241.00 votes, leaving 9.24, not all 250.24: the stage 4 transfers (Norman Reynolds +59.00, Brian McWilliams +102.00, non-transferable 80.00) add up to 241.00.",
       "category": "figures",
       "operations": [
         {
@@ -3713,6 +3818,27 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Limavady Town"
+        },
+        {
+          "op": "candidateCount",
+          "name": "Joseph McGuigan",
+          "count": "4",
+          "set": {
+            "Transfers": "-241.00",
+            "Total_Votes": "9.24"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1989 (EONI), p. 12: Limavady Town",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+          "kind": "official",
+          "accessed": "2026-12-04"
         }
       ]
     },
@@ -174357,20 +174483,47 @@
           "set": {
             "Transfers": "-237.50"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Patrick McAvoy",
+          "count": "9",
+          "set": {
+            "Transfers": "19.00",
+            "Total_Votes": "761.30"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Patrick McAvoy",
+          "count": "10",
+          "set": {
+            "Transfers": "11.01",
+            "Total_Votes": "772.31"
+          }
         }
       ],
       "internalNote": "Patrick McAvoy: candidate id T2417380738 was shared with candidates of the same name in other councils (kept by Ballymena); given T2417380738-banbridge.",
       "alsoBatches": [
-        "w8-arith2-2026-11-12"
+        "w8-arith2-2026-11-12",
+        "withheld-ni39-2026-12-04"
       ],
-      "reason": "Banbridge Area B (30 May 1973): Edward Gibney at stage 6: a transfer of 2 (not 2) and a total of 237.5 (not 237.5); Edward Gibney at stage 7: a transfer of -237.5 (not -237.5), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage.",
+      "reason": "Banbridge Area B (30 May 1973): Edward Gibney at stage 6: a transfer of 2 (not 2) and a total of 237.5 (not 237.5); Edward Gibney at stage 7: a transfer of -237.5 (not -237.5), as the Electoral Office's count sheet gives them (Nicholas Whyte's ARK transcription); with these the count reconciles stage by stage. Corrected to the Electoral Office's official result sheet (pp. 27-28; owner approval, 4 Dec 2026): Patrick McAvoy's stage 9 transfer is +19.00 (761.30), not -41.00 (701.30), and his stage 10 transfer +11.01, not +71.01; stage 10 reaches 772.31 either way.",
       "source": {
         "title": "Local Government Elections 1973: Banbridge Area B, count by stages (spreadsheet transcribing the Electoral Office's declaration of result)",
         "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
         "url": "https://www.ark.ac.uk/elections/xls/lgov/1973/lg73-BRG-Area-B.xls",
         "accessed": "2026-11-12"
       },
-      "additionalSources": []
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1973 (EONI), pp. 27-28: Banbridge Area B",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+          "kind": "official",
+          "accessed": "2026-12-04"
+        }
+      ]
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -180235,9 +180388,30 @@
           "set": {
             "Candidate_Id": "T3469117454-belfast"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "George Haffey",
+          "count": "7",
+          "set": {
+            "Transfers": "69.62",
+            "Total_Votes": "958.72"
+          }
         }
       ],
-      "internalNote": "Cecil Walker: candidate id T3469117454 was shared with candidates of the same name in other councils (kept by Omagh); given T3469117454-belfast."
+      "internalNote": "Cecil Walker: candidate id T3469117454 was shared with candidates of the same name in other councils (kept by Omagh); given T3469117454-belfast.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 155-156; owner approval, 4 Dec 2026): George Haffey's stage 7 transfer is +69.62 (958.72), not +79.62 (968.72).",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 1977 (EONI), pp. 155-156: Belfast Area G",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -180249,9 +180423,39 @@
           "set": {
             "Candidate_Id": "T2616095141-castlereagh"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "William Stevenson",
+          "count": "7",
+          "set": {
+            "Transfers": "17.00",
+            "Total_Votes": "764.05"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "William Stevenson",
+          "count": "8",
+          "set": {
+            "Transfers": "22.00",
+            "Total_Votes": "786.05"
+          }
         }
       ],
-      "internalNote": "William Stevenson: candidate id T2616095141 was shared with candidates of the same name in other councils (kept by Belfast/Lisburn); given T2616095141-castlereagh."
+      "internalNote": "William Stevenson: candidate id T2616095141 was shared with candidates of the same name in other councils (kept by Belfast/Lisburn); given T2616095141-castlereagh.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 136-137; owner approval, 4 Dec 2026): William Stevenson's stage 7 transfer is +17.00 (764.05), not +37.00 (784.05), and his stage 8 transfer +22.00, not +2.00; stage 8 reaches 786.05 either way.",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 1977 (EONI), pp. 136-137: Castlereagh Area A",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -180540,9 +180744,39 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Newry and Mourne Area B"
+        },
+        {
+          "op": "candidateCount",
+          "name": "William Gordon",
+          "count": "4",
+          "set": {
+            "Transfers": "146.90",
+            "Total_Votes": "497.64"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "William Gordon",
+          "count": "5",
+          "set": {
+            "Transfers": "6.00",
+            "Total_Votes": "503.64"
+          }
         }
       ],
-      "internalNote": "William Gordon: candidate id T2721763766 was shared with candidates of the same name in other councils (kept by North Down); given T2721763766-newry-and-mourne."
+      "internalNote": "William Gordon: candidate id T2721763766 was shared with candidates of the same name in other councils (kept by North Down); given T2721763766-newry-and-mourne.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 87; owner approval, 4 Dec 2026): William Gordon's stage 4 transfer is +146.90 (497.64), not +146.30 (497.04), and his stage 5 transfer +6.00, not +6.60; stage 5 reaches 503.64 either way.",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 1977 (EONI), p. 87: Newry and Mourne Area B",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -180559,9 +180793,39 @@
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Newry and Mourne Area D"
+        },
+        {
+          "op": "candidateCount",
+          "name": "Victor Frizell",
+          "count": "6",
+          "set": {
+            "Transfers": "23.28",
+            "Total_Votes": "589.86"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Victor Frizell",
+          "count": "7",
+          "set": {
+            "Transfers": "2.00",
+            "Total_Votes": "591.86"
+          }
         }
       ],
-      "internalNote": "Patrick Sloan: candidate id T633736538 was shared with candidates of the same name in other councils (kept by Down); given T633736538-newry-and-mourne."
+      "internalNote": "Patrick Sloan: candidate id T633736538 was shared with candidates of the same name in other councils (kept by Down); given T633736538-newry-and-mourne.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 89-90; owner approval, 4 Dec 2026): Victor Frizell's stage 6 transfer is +23.28 (589.86, the total the continuation sheet carries forward), not +23.22 (589.80), and his stage 7 transfer +2.00, not +2.06; stage 7 reaches 591.86 either way.",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 1977 (EONI), pp. 89-90: Newry and Mourne Area D",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -180797,18 +181061,46 @@
             "Party_As_Printed": "WPRC",
             "Party_Name": "Workers Party Republican Clubs"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Mervyn Jones",
+          "count": "3",
+          "set": {
+            "Transfers": "6.72",
+            "Total_Votes": "778.16"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Mervyn Jones",
+          "count": "4",
+          "set": {
+            "Transfers": "1.53",
+            "Total_Votes": "779.69"
+          }
         }
       ],
       "internalNote": "Donnell Deeny: candidate id T1909997829 was shared with candidates of the same name in other councils (kept by Craigavon); given T1909997829-belfast.",
-      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen.",
+      "reason": "ARK labels every candidate of the party in the 1981 council elections WPRC (Workers Party-Republican Clubs), and says its affiliations agree with Elliott and Flackes; one of the 25 was imported as 'Workers Party' and the rest as 'Republican Clubs'. Shown under the one name. Optional: the ballot-paper wording has not been seen. Corrected to the Electoral Office's official result sheet (p. 143; owner approval, 4 Dec 2026): Mervyn Jones's stage 3 transfer is +6.72 (778.16), not -1.28 (770.16), and his stage 4 transfer +1.53, not +9.53; stage 4 reaches 779.69 either way.",
       "additionalSources": [
         {
-          "title": "The 1981 Local Government Elections in Northern Ireland (summary; 'no differences with Flackes and Elliott on party affiliation')",
-          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
-          "url": "https://www.ark.ac.uk/elections/flg81.htm",
-          "accessed": "2026-11-02"
+          "title": "Local Government Election Results 1981 (EONI), p. 143: Belfast Area A",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+          "kind": "official",
+          "accessed": "2026-12-04"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "source": {
+        "title": "The 1981 Local Government Elections in Northern Ireland (summary; 'no differences with Flackes and Elliott on party affiliation')",
+        "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+        "url": "https://www.ark.ac.uk/elections/flg81.htm",
+        "accessed": "2026-11-02"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -180820,9 +181112,30 @@
           "set": {
             "Candidate_Id": "T2047308257-belfast"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Michael Brown",
+          "count": "7",
+          "set": {
+            "Transfers": "732.40",
+            "Total_Votes": "2661.40"
+          }
         }
       ],
-      "internalNote": "Samuel Foster: candidate id T2047308257 was shared with candidates of the same name in other councils (kept by Armagh); given T2047308257-belfast."
+      "internalNote": "Samuel Foster: candidate id T2047308257 was shared with candidates of the same name in other councils (kept by Armagh); given T2047308257-belfast.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 146-147; owner approval, 4 Dec 2026): Michael Brown's stage 7 transfer is +732.40 (2,661.40, the total the later stages carry), not +712.40 (2,641.40).",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 1981 (EONI), pp. 146-147: Belfast Area B",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -182476,9 +182789,39 @@
           "set": {
             "Candidate_Id": "T1093526062-newtownabbey"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Arthur Templeton",
+          "count": "2",
+          "set": {
+            "Transfers": "81.00",
+            "Total_Votes": "839.00"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Arthur Templeton",
+          "count": "3",
+          "set": {
+            "Transfers": "33.00",
+            "Total_Votes": "872.00"
+          }
         }
       ],
-      "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-newtownabbey."
+      "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-newtownabbey.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 113; owner approval, 4 Dec 2026): Arthur Templeton's stage 2 transfer is +81 (839), not +74 (832), and his stage 3 transfer +33, not +40; stage 3 reaches 872 either way.",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 1981 (EONI), p. 113: Newtownabbey Area A",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183557,9 +183900,46 @@
           "set": {
             "Candidate_Id": "T1591461166-armagh-banbridge-and-craigavon-banbridge-craigavon"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Brendan Curran",
+          "count": "2",
+          "set": {
+            "Transfers": "9.00",
+            "Total_Votes": "642.00"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Brendan Curran",
+          "count": "3",
+          "set": {
+            "Transfers": "406.50",
+            "Total_Votes": "1048.50"
+          }
         }
       ],
-      "internalNote": "Brendan Curran: candidate id T1591461166 was shared with candidates of the same name in other councils (kept by Newry and Mourne); given T1591461166-armagh-banbridge-and-craigavon-banbridge-craigavon."
+      "internalNote": "Brendan Curran: candidate id T1591461166 was shared with candidates of the same name in other councils (kept by Newry and Mourne); given T1591461166-armagh-banbridge-and-craigavon-banbridge-craigavon.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 61; owner approval, 4 Dec 2026): Brendan Curran's stage 2 transfer is +9 (642), not +7 (640), and his stage 3 transfer +406.50, not +408.50; stage 3 reaches 1,048.50 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "additionalSources": [
+        {
+          "title": "Local government election 1989: Loughside (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1989/lg89-CRA-Loughside.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "source": {
+        "title": "Local Government Election Results 1989 (EONI), p. 61: Loughside",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183844,9 +184224,37 @@
           "set": {
             "Candidate_Id": "T1614097180-castlereagh"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Tommy Jeffers",
+          "count": "5",
+          "set": {
+            "Transfers": "13.70",
+            "Total_Votes": "746.36"
+          }
         }
       ],
-      "internalNote": "John Bell: candidate id T1614097180 was shared with candidates of the same name in other councils (kept by Newry and Mourne); given T1614097180-castlereagh."
+      "internalNote": "John Bell: candidate id T1614097180 was shared with candidates of the same name in other councils (kept by Newry and Mourne); given T1614097180-castlereagh.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 126; owner approval, 4 Dec 2026): Tommy Jeffers's stage 5 transfer is +13.70 (746.36), not +3.70 (736.36). Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "additionalSources": [
+        {
+          "title": "Local government election 1993: Castlereagh East (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-CAS-East.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "source": {
+        "title": "Local Government Election Results 1993 (EONI), p. 126: Castlereagh East",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -183924,9 +184332,46 @@
           "set": {
             "Candidate_Id": "T1591461166-armagh-banbridge-and-craigavon-banbridge-craigavon"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Gabriel O'Dowd",
+          "count": "3",
+          "set": {
+            "Transfers": "0.18",
+            "Total_Votes": "656.62"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Gabriel O'Dowd",
+          "count": "4",
+          "set": {
+            "Transfers": "53.00",
+            "Total_Votes": "709.62"
+          }
         }
       ],
-      "internalNote": "William Allen: candidate id T1044221743 was shared with candidates of the same name in other councils (kept by Ards); given T1044221743-craigavon. Brendan Curran: candidate id T1591461166 was shared with candidates of the same name in other councils (kept by Newry and Mourne); given T1591461166-armagh-banbridge-and-craigavon-banbridge-craigavon."
+      "internalNote": "William Allen: candidate id T1044221743 was shared with candidates of the same name in other councils (kept by Ards); given T1044221743-craigavon. Brendan Curran: candidate id T1591461166 was shared with candidates of the same name in other councils (kept by Newry and Mourne); given T1591461166-armagh-banbridge-and-craigavon-banbridge-craigavon.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 69; owner approval, 4 Dec 2026): Gabriel O'Dowd's stage 3 transfer is +0.18 (656.62), not -29.82 (626.62), and his stage 4 transfer +53.00, not +83.00; stage 4 reaches 709.62 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "additionalSources": [
+        {
+          "title": "Local government election 1993: Craigavon Central (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-CRA-Central.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "source": {
+        "title": "Local Government Election Results 1993 (EONI), p. 69: Craigavon Central",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -184271,18 +184716,52 @@
           "op": "set",
           "path": "Constituency.countInfo.Valid_Poll",
           "value": "13527"
+        },
+        {
+          "op": "candidateCount",
+          "name": "Jim Rodgers",
+          "count": "8",
+          "set": {
+            "Transfers": "92.54",
+            "Total_Votes": "1500.65"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Jim Rodgers",
+          "count": "9",
+          "set": {
+            "Transfers": "9.60",
+            "Total_Votes": "1510.25"
+          }
         }
       ],
       "internalNote": "John Norris: candidate id T2909849158 was shared with candidates of the same name in other councils (kept by Castlereagh); given T2909849158-belfast.",
-      "reason": "Victoria had a valid poll of 13,527, as the Electoral Office's result sheet gives and the first preferences add up to; it had been imported as 13.53.",
+      "reason": "Victoria had a valid poll of 13,527, as the Electoral Office's result sheet gives and the first preferences add up to; it had been imported as 13.53. Corrected to the Electoral Office's official result sheet (pp. 145-146; owner approval, 4 Dec 2026): Jim Rodgers's stage 8 transfer is +92.54 (1,500.65), not +152.54 (1,560.65), and his stage 9 transfer +9.60, not -50.40; stage 9 reaches 1,510.25 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
       "additionalSources": [
         {
-          "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1993 (official result sheets), page 145",
-          "publisher": "The Electoral Office for Northern Ireland",
-          "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993.pdf",
-          "accessed": "2026-10-29"
+          "title": "Local Government Election Results 1993 (EONI), pp. 145-146: Victoria",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+          "kind": "official",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Local government election 1993: Victoria (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-BT-Victoria.xls",
+          "accessed": "2026-12-04"
         }
-      ]
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "source": {
+        "title": "The Electoral Office for Northern Ireland: Local Government Election Results 1993 (official result sheets), page 145",
+        "publisher": "The Electoral Office for Northern Ireland",
+        "url": "https://web.archive.org/web/2017/http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993.pdf",
+        "accessed": "2026-10-29"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188031,9 +188510,26 @@
           "set": {
             "Candidate_Id": "T1093526062-larne"
           }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "7463"
         }
       ],
-      "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-larne."
+      "internalNote": "John Anderson: candidate id T1093526062 was shared with candidates of the same name in other councils (kept by Omagh); given T1093526062-larne.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 27-28; owner approval, 4 Dec 2026): The electorate is 7,463, not 7,483 (the sheet's poll of 60.61% is 4,524 of 7,463). The sheet marks only three members elected (Dunn, McKee, Martin Wilson); the stage 10 totals (Craig 698.73, Mason 690.64) give the last two seats as Civgraph has them.",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 2001 (EONI), pp. 27-28: Larne Town",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -188274,9 +188770,39 @@
           "set": {
             "Candidate_Id": "T996884794-belfast"
           }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Bob Stoker",
+          "count": "3",
+          "set": {
+            "Transfers": "3.23",
+            "Total_Votes": "1291.23"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Bob Stoker",
+          "count": "4",
+          "set": {
+            "Transfers": "5.51",
+            "Total_Votes": "1296.74"
+          }
         }
       ],
-      "internalNote": "Thomas Wilson: candidate id T996884794 was shared with candidates of the same name in other councils (kept by Coleraine); given T996884794-belfast."
+      "internalNote": "Thomas Wilson: candidate id T996884794 was shared with candidates of the same name in other councils (kept by Coleraine); given T996884794-belfast.",
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 142; owner approval, 4 Dec 2026): Bob Stoker's stage 3 transfer is +3.23 (1,291.23), not +3.93 (1,291.93), and his stage 4 transfer +5.51, not +4.81; stage 4 reaches 1,296.74 either way.",
+      "additionalSources": [],
+      "source": {
+        "title": "Local Government Election Results 2005 (EONI), p. 142: Balmoral",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      }
     },
     {
       "batch": "candidate-id-splits-2026-10-28",
@@ -225702,13 +226228,49 @@
         "url": "https://www.ark.ac.uk/elections/lgnorthdown.htm",
         "accessed": "2026-10-29"
       },
-      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Ballyholme-and-Groomsport\"); it is the Ballyholme and Groomsport electoral area of North Down council, as ARK Northern Ireland Elections names it.",
+      "reason": "This contest was listed under the name of the spreadsheet it was imported from (\"lg97-NoD-Ballyholme-and-Groomsport\"); it is the Ballyholme and Groomsport electoral area of North Down council, as ARK Northern Ireland Elections names it. Corrected to the Electoral Office's official result sheet (p. 125; owner approval, 4 Dec 2026): Gavin Walker's stage 5 transfer is +11.30 (542.13), not +1.30 (532.13), and his stage 6 transfer +4.31, not +14.31; stage 6 reaches 546.44 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
       "category": "names",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Constituency_Name",
           "value": "Ballyholme and Groomsport"
+        },
+        {
+          "op": "candidateCount",
+          "name": "Gavin Walker",
+          "count": "5",
+          "set": {
+            "Transfers": "11.30",
+            "Total_Votes": "542.13"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Gavin Walker",
+          "count": "6",
+          "set": {
+            "Transfers": "4.31",
+            "Total_Votes": "546.44"
+          }
+        }
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1997 (EONI), p. 125: Ballyholme and Groomsport",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+          "kind": "official",
+          "accessed": "2026-12-04"
+        },
+        {
+          "title": "Local government election 1997: Ballyholme and Groomsport (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1997/lg97-NoD-Ballyholme-and-Groomsport.xls",
+          "accessed": "2026-12-04"
         }
       ]
     },
@@ -353293,13 +353855,35 @@
         "url": "https://www.ark.ac.uk/elections/xls/lgov/1985/lg85-BT-Castle.xls",
         "accessed": "2026-10-27"
       },
-      "reason": "The total poll (13,391) was missing; taken from ARK.",
+      "reason": "The total poll (13,391) was missing; taken from ARK. Corrected to the Electoral Office's official result sheet (p. 139; owner approval, 4 Dec 2026): The electorate is 25,185, not 24,488 (the sheet's poll of 53.17% is 13,391 of 25,185); the sheet's 378 invalid papers are added.",
       "category": "figures",
       "operations": [
         {
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "13391"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "25185"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "378"
+        }
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 1985 (EONI), p. 139: Castle",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+          "kind": "official",
+          "accessed": "2026-12-04"
         }
       ]
     },
@@ -353350,7 +353934,7 @@
         "url": "https://www.ark.ac.uk/elections/xls/lgov/2005/lg05-BT-Castle.xls",
         "accessed": "2026-10-27"
       },
-      "reason": "The electorate (18,413) and total poll (11,167) were missing; taken from ARK.",
+      "reason": "The electorate (18,413) and total poll (11,167) were missing; taken from ARK. Corrected to the Electoral Office's official result sheet (pp. 144-145; owner approval, 4 Dec 2026): David Kennedy's stage 7 transfer is +20.00 (1,110.40), not +21.00 (1,111.40); the sheet's 253 invalid papers are added (11,167 - 10,914).",
       "category": "figures",
       "operations": [
         {
@@ -353362,6 +353946,32 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Poll",
           "value": "11167"
+        },
+        {
+          "op": "candidateCount",
+          "name": "David Kennedy",
+          "count": "7",
+          "set": {
+            "Transfers": "20.00",
+            "Total_Votes": "1110.40"
+          }
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "253"
+        }
+      ],
+      "alsoBatches": [
+        "withheld-ni39-2026-12-04"
+      ],
+      "additionalSources": [
+        {
+          "title": "Local Government Election Results 2005 (EONI), pp. 144-145: Castle",
+          "publisher": "Electoral Office for Northern Ireland",
+          "url": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+          "kind": "official",
+          "accessed": "2026-12-04"
         }
       ]
     },
@@ -357555,6 +358165,1646 @@
               "middle": "Emmanuel Patrick",
               "last": "McSwiney"
             }
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/coleraine-area-a.json",
+      "source": {
+        "title": "Local Government Election Results 1973 (EONI), pp. 53-54: Coleraine Area A",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 53-54; owner approval, 4 Dec 2026): J. H. McElfatrick's stage 5 transfer is +11.48 (717.48), not +12.48 (718.48), and his stage 6 transfer +49.84, not +48.84; stage 6 reaches 767.32 either way.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "J. H. McElfatrick",
+          "count": "5",
+          "set": {
+            "Transfers": "11.48",
+            "Total_Votes": "717.48"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "J. H. McElfatrick",
+          "count": "6",
+          "set": {
+            "Transfers": "49.84",
+            "Total_Votes": "767.32"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/moyle-area-b.json",
+      "source": {
+        "title": "Local Government Election Results 1973 (EONI), p. 120: Moyle Area B",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/76aa0570-21f1-4b65-9c6e-764faf19cdb4/local_government_election_results_1973",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 120; owner approval, 4 Dec 2026): S. Montgomery's stage 4 transfer is +21.94 (285.65), not +19.94 (283.65), and his stage 5 transfer +42.00, not +44.00 (327.65 either way); W. Baxter's stage 4 transfer is +3.00, to 316.39 (313.39 + 3.00, the total the sheet carries through stages 5-7), not +3.20 (316.59).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "S. Montgomery",
+          "count": "4",
+          "set": {
+            "Transfers": "21.94",
+            "Total_Votes": "285.65"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "S. Montgomery",
+          "count": "5",
+          "set": {
+            "Transfers": "42.00",
+            "Total_Votes": "327.65"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "W. Baxter",
+          "count": "4",
+          "set": {
+            "Transfers": "3.00",
+            "Total_Votes": "316.39"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/ballymoney-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1977 (EONI), p. 25: Ballymoney Area C",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 25; owner approval, 4 Dec 2026): Mary Holmes's stage 2 transfer is +221.00 (586.00), not +161.00 (526.00): her stage 3 surplus of 140.00 takes 586.00 down to the quota of 446.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Mary Holmes",
+          "count": "2",
+          "set": {
+            "Transfers": "221.00",
+            "Total_Votes": "586.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1977-05-18/belfast-area-d.json",
+      "source": {
+        "title": "Local Government Election Results 1977 (EONI), p. 149: Belfast Area D",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/4f2c8097-9a51-463d-8373-947a5954aa40/local_government_election_results_1977",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 149; owner approval, 4 Dec 2026): Dan McGuinness's stage 5 transfer is +43.50 (1,871.30), not +63.50 (1,891.30), and his stage 6 transfer +43.89, not +23.89; stage 6 reaches 1,915.19 either way, and only 43.50 balances Gerard Campbell's 235.44 transferred at stage 5.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Dan McGuinness",
+          "count": "5",
+          "set": {
+            "Transfers": "43.50",
+            "Total_Votes": "1871.30"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Dan McGuinness",
+          "count": "6",
+          "set": {
+            "Transfers": "43.89",
+            "Total_Votes": "1915.19"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1981-05-20/castlereagh-area-c.json",
+      "source": {
+        "title": "Local Government Election Results 1981 (EONI), p. 142: Castlereagh Area C",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/064e8d36-856a-4f60-b950-716cf2c3c7bb/local_government_election_results_1981",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 142; owner approval, 4 Dec 2026): The electorate is 10,685, not 14,751: the sheet's printed poll of 64.0% is 6,836 of 10,685.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "10685"
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1985-05-15/newcastle.json",
+      "source": {
+        "title": "Local Government Election Results 1985 (EONI), p. 93: Newcastle",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/2d57a980-809e-4f90-b658-0175b954d3a2/local_government_election_results_1985",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 93; owner approval, 4 Dec 2026): Peter Fitzpatrick's stage 5 transfer is +14.91 (441.63), not +14.81 (441.53), and 441.63 are transferred on his exclusion at stage 6; Anthony Dickinson's stage 3 transfer is +229.44, not +228.44, and his stage 4 transfer +45.68, not +46.68 (672.04 either way).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Peter Fitzpatrick",
+          "count": "5",
+          "set": {
+            "Transfers": "14.91",
+            "Total_Votes": "441.63"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Peter Fitzpatrick",
+          "count": "6",
+          "set": {
+            "Transfers": "-441.63",
+            "Total_Votes": "0.00"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Anthony Dickinson",
+          "count": "3",
+          "set": {
+            "Transfers": "229.44",
+            "Total_Votes": "626.36"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Anthony Dickinson",
+          "count": "4",
+          "set": {
+            "Transfers": "45.68",
+            "Total_Votes": "672.04"
+          }
+        }
+      ],
+      "sourceNote": "The Electoral Office's sheet for Newcastle (1985) has three slips of its own: its header gives the valid poll as 5,120, where its TOTALS row and the candidates' votes give 6,120 (the figure kept); it prints Anthony Dickinson's stage 3 total as 625.36, where 396.92 + 229.44 and its stage 4 total of 672.04 give 626.36 (the figure used); and it prints Ethel Smyth's stage 2 transfer as 383.76 against a total of 1,117.75 (734 + 383.75), with a surplus of 242.76 (the figures kept are 383.75 and 1,117.75)."
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1989-05-17/coast-road.json",
+      "source": {
+        "title": "Local Government Election Results 1989 (EONI), p. 24: Coast Road",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/c747b644-74fb-4401-a84f-1900f7818722/local_government_election_results_1989",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government election 1989: Coast Road (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1989/lg89-LAR-Coast-Road.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 24; owner approval, 4 Dec 2026): Rachel Rea's stage 4 transfer is +1.92 (509.64), not +0.92 (508.64). Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Rachel Rea",
+          "count": "4",
+          "set": {
+            "Transfers": "1.92",
+            "Total_Votes": "509.64"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/banbridge-town.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (EONI), p. 84: Banbridge Town",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government election 1993: Banbridge Town (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-BRG-Town.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 84; owner approval, 4 Dec 2026): Margaret Davis's stage 3 transfer is +4.86 (430.87), not -105.14 (320.87). Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Margaret Davis",
+          "count": "3",
+          "set": {
+            "Transfers": "4.86",
+            "Total_Votes": "430.87"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/laganbank.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (EONI), pp. 136-137: Laganbank",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government election 1993: Laganbank (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-BT-Laganbank.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 136-137; owner approval, 4 Dec 2026): Caroline Bingham's stage 9 transfer is +13.70 (1,081.80), not +13.00 (1,081.10), and her stage 10 transfer +3.00, not +3.70; stage 10 reaches 1,084.80 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Caroline Bingham",
+          "count": "9",
+          "set": {
+            "Transfers": "13.70",
+            "Total_Votes": "1081.80"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Caroline Bingham",
+          "count": "10",
+          "set": {
+            "Transfers": "3.00",
+            "Total_Votes": "1084.80"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1993-05-19/magherafelt-town.json",
+      "source": {
+        "title": "Local Government Election Results 1993 (EONI), p. 40: Magherafelt Town",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/b0d9bd01-b804-48bd-8641-9d763ec66466/local_government_election_results_1993",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government election 1993: Magherafelt Town (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1993/lg93-MAG-Town.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 40; owner approval, 4 Dec 2026): Paul McLean's stage 2 transfer is +871.75 (959.75), not +862.75 (950.75), and his stage 3 transfer +0.34, not +9.34; stage 3 reaches 960.09 either way. Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Paul McLean",
+          "count": "2",
+          "set": {
+            "Transfers": "871.75",
+            "Total_Votes": "959.75"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Paul McLean",
+          "count": "3",
+          "set": {
+            "Transfers": "0.34",
+            "Total_Votes": "960.09"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/1997-05-21/downshire.json",
+      "source": {
+        "title": "Local Government Election Results 1997 (EONI), p. 99: Downshire",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/28aa14fd-8434-4a56-b274-e155002d47b6/local_government_election_results_1997",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government election 1997: Downshire (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/1997/lg97-LIS-Downshire.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 99; owner approval, 4 Dec 2026): William Bleakes's stage 2 transfer is +28.90 (874.90), not -61.10 (784.90). Where the sheet's handwriting is faint the transfer is the one its own totals and ARK's transcription give.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "William Bleakes",
+          "count": "2",
+          "set": {
+            "Transfers": "28.90",
+            "Total_Votes": "874.90"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/2001-06-07/downshire.json",
+      "source": {
+        "title": "Local Government Election Results 2001 (EONI), p. 88: Downshire",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 88; owner approval, 4 Dec 2026): Joanne Johnston's stage 2 transfer is +8.40 (225.40), not +38.40 (255.40), and 225.40 are transferred on her exclusion at stage 3.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Joanne Johnston",
+          "count": "2",
+          "set": {
+            "Transfers": "8.40",
+            "Total_Votes": "225.40"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Joanne Johnston",
+          "count": "3",
+          "set": {
+            "Transfers": "-225.40",
+            "Total_Votes": "0.00"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/2001-06-07/enniskillen.json",
+      "source": {
+        "title": "Local Government Election Results 2001 (EONI), pp. 52-53: Enniskillen",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [
+        {
+          "title": "Local government election 2001: Enniskillen (count spreadsheet)",
+          "publisher": "ARK Northern Ireland Elections (Nicholas Whyte)",
+          "url": "https://www.ark.ac.uk/elections/xls/lgov/2001/lg01-FER-Enniskillen.xls",
+          "accessed": "2026-12-04"
+        }
+      ],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 52-53; owner approval, 4 Dec 2026): Robert Irvine's stage 2 transfer is +149.40 (858.40), not +249.40 (958.40), his stage 3 transfer +0.33, not -99.67 (858.73 either way), his stage 7 transfer +19.80 (1,133.33), not +19.70 (1,133.23), and his stage 8 transfer +41.40, not +41.50 (1,174.73 either way); Basil Johnston's stage 2 transfer is +58.20 (647.20), not -41.80 (547.20), and his stage 3 transfer +0.11, not +100.11 (647.31 either way); Paddy Gilgunn, short of the quota of 1,193 on first preferences (1,070), received +0.60 at stage 2 (1,070.60) and +123.31 at stage 3 (1,193.91), and was elected at stage 3, not stage 1. The count rows are rebuilt with these figures (the last digit of Irvine's stage 7 total is faint on the sheet; 1,133.33 is its arithmetic and ARK's figure).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3797115956",
+              "Count_Number": "1",
+              "Firstname": "Raymond",
+              "Surname": "Ferguson",
+              "Candidate_First_Pref_Votes": "1486.00",
+              "Transfers": "0.00",
+              "Total_Votes": "1486.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "1",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Raymond Ferguson",
+              "id": 0
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2350565910",
+              "Count_Number": "1",
+              "Firstname": "Gerry",
+              "Surname": "McHugh",
+              "Candidate_First_Pref_Votes": "1339.00",
+              "Transfers": "0.00",
+              "Total_Votes": "1339.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "1",
+              "Party_Name": "Sinn F\u00e9in",
+              "Deduplicated Party Name": "Sinn F\u00e9in",
+              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Colour": "#326760",
+              "candidateName": "Gerry McHugh",
+              "id": 1
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1644017946",
+              "Count_Number": "1",
+              "Firstname": "Paddy",
+              "Surname": "Gilgunn",
+              "Candidate_First_Pref_Votes": "1070.00",
+              "Transfers": "0.00",
+              "Total_Votes": "1070.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "3",
+              "Party_Name": "Sinn F\u00e9in",
+              "Deduplicated Party Name": "Sinn F\u00e9in",
+              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Colour": "#326760",
+              "candidateName": "Paddy Gilgunn",
+              "id": 2
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1644017946",
+              "Count_Number": "2",
+              "Firstname": "Paddy",
+              "Surname": "Gilgunn",
+              "Candidate_First_Pref_Votes": "1070.00",
+              "Transfers": "0.60",
+              "Total_Votes": "1070.60",
+              "Status": "Elected",
+              "Occurred_On_Count": "3",
+              "Party_Name": "Sinn F\u00e9in",
+              "Deduplicated Party Name": "Sinn F\u00e9in",
+              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Colour": "#326760",
+              "candidateName": "Paddy Gilgunn",
+              "id": 55
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1644017946",
+              "Count_Number": "3",
+              "Firstname": "Paddy",
+              "Surname": "Gilgunn",
+              "Candidate_First_Pref_Votes": "1070.00",
+              "Transfers": "123.31",
+              "Total_Votes": "1193.91",
+              "Status": "Elected",
+              "Occurred_On_Count": "3",
+              "Party_Name": "Sinn F\u00e9in",
+              "Deduplicated Party Name": "Sinn F\u00e9in",
+              "Wikipedia Party Name": "Sinn F\u00e9in",
+              "Party_Colour": "#326760",
+              "candidateName": "Paddy Gilgunn",
+              "id": 56
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T4183948882",
+              "Count_Number": "1",
+              "Firstname": "Joseph",
+              "Surname": "Dodds",
+              "Candidate_First_Pref_Votes": "1096.00",
+              "Transfers": "0.00",
+              "Total_Votes": "1096.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "4",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Joseph Dodds",
+              "id": 3
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T4183948882",
+              "Count_Number": "2",
+              "Firstname": "Joseph",
+              "Surname": "Dodds",
+              "Candidate_First_Pref_Votes": "1096.00",
+              "Transfers": "9.20",
+              "Total_Votes": "1105.20",
+              "Status": "Elected",
+              "Occurred_On_Count": "4",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Joseph Dodds",
+              "id": 4
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T4183948882",
+              "Count_Number": "3",
+              "Firstname": "Joseph",
+              "Surname": "Dodds",
+              "Candidate_First_Pref_Votes": "1096.00",
+              "Transfers": "0.11",
+              "Total_Votes": "1105.31",
+              "Status": "Elected",
+              "Occurred_On_Count": "4",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Joseph Dodds",
+              "id": 5
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T4183948882",
+              "Count_Number": "4",
+              "Firstname": "Joseph",
+              "Surname": "Dodds",
+              "Candidate_First_Pref_Votes": "1096.00",
+              "Transfers": "185.00",
+              "Total_Votes": "1290.31",
+              "Status": "Elected",
+              "Occurred_On_Count": "4",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Joseph Dodds",
+              "id": 6
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2344138173",
+              "Count_Number": "1",
+              "Firstname": "Frank",
+              "Surname": "Britton",
+              "Candidate_First_Pref_Votes": "934.00",
+              "Transfers": "0.00",
+              "Total_Votes": "934.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Frank Britton",
+              "id": 7
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2344138173",
+              "Count_Number": "2",
+              "Firstname": "Frank",
+              "Surname": "Britton",
+              "Candidate_First_Pref_Votes": "934.00",
+              "Transfers": "1.80",
+              "Total_Votes": "935.80",
+              "Status": "Elected",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Frank Britton",
+              "id": 8
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2344138173",
+              "Count_Number": "3",
+              "Firstname": "Frank",
+              "Surname": "Britton",
+              "Candidate_First_Pref_Votes": "934.00",
+              "Transfers": "5.06",
+              "Total_Votes": "940.86",
+              "Status": "Elected",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Frank Britton",
+              "id": 9
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2344138173",
+              "Count_Number": "4",
+              "Firstname": "Frank",
+              "Surname": "Britton",
+              "Candidate_First_Pref_Votes": "934.00",
+              "Transfers": "0.11",
+              "Total_Votes": "940.97",
+              "Status": "Elected",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Frank Britton",
+              "id": 10
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2344138173",
+              "Count_Number": "5",
+              "Firstname": "Frank",
+              "Surname": "Britton",
+              "Candidate_First_Pref_Votes": "934.00",
+              "Transfers": "9.31",
+              "Total_Votes": "950.28",
+              "Status": "Elected",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Frank Britton",
+              "id": 11
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2344138173",
+              "Count_Number": "6",
+              "Firstname": "Frank",
+              "Surname": "Britton",
+              "Candidate_First_Pref_Votes": "934.00",
+              "Transfers": "563.00",
+              "Total_Votes": "1513.28",
+              "Status": "Elected",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Frank Britton",
+              "id": 12
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "1",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "0.00",
+              "Total_Votes": "861.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 13
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "2",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "10.20",
+              "Total_Votes": "871.20",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 14
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "3",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "5.39",
+              "Total_Votes": "876.59",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 15
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "4",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "6.20",
+              "Total_Votes": "882.79",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 16
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "5",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "20.20",
+              "Total_Votes": "902.99",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 17
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "6",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "124.02",
+              "Total_Votes": "1027.01",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 18
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2277147273",
+              "Count_Number": "7",
+              "Firstname": "Davy",
+              "Surname": "Kettyles",
+              "Candidate_First_Pref_Votes": "861.00",
+              "Transfers": "285.30",
+              "Total_Votes": "1312.31",
+              "Status": "Elected",
+              "Occurred_On_Count": "7",
+              "Party_Name": "Independent",
+              "Deduplicated Party Name": "Independent",
+              "Wikipedia Party Name": "Independent (politician)",
+              "Party_Colour": "#DCDCDC",
+              "candidateName": "Davy Kettyles",
+              "id": 19
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "1",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "0.00",
+              "Total_Votes": "709.00",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 20
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "2",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "149.40",
+              "Total_Votes": "858.40",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 21
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "3",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "0.33",
+              "Total_Votes": "858.73",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 22
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "4",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "43.60",
+              "Total_Votes": "902.33",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 23
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "5",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "202.20",
+              "Total_Votes": "1104.53",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 24
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "6",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "9.00",
+              "Total_Votes": "1113.53",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 25
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "7",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "19.80",
+              "Total_Votes": "1133.33",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 26
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T1877854758",
+              "Count_Number": "8",
+              "Firstname": "Robert",
+              "Surname": "Irvine",
+              "Candidate_First_Pref_Votes": "709.00",
+              "Transfers": "41.40",
+              "Total_Votes": "1174.73",
+              "Status": "Elected",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Robert Irvine",
+              "id": 27
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "1",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "0.00",
+              "Total_Votes": "589.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 28
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "2",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "58.20",
+              "Total_Votes": "647.20",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 29
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "3",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "0.11",
+              "Total_Votes": "647.31",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 30
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "4",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "24.40",
+              "Total_Votes": "671.71",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 31
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "5",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "227.20",
+              "Total_Votes": "898.91",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 32
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "6",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "5.40",
+              "Total_Votes": "904.31",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 33
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "7",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "13.50",
+              "Total_Votes": "917.81",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 34
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3410216147",
+              "Count_Number": "8",
+              "Firstname": "Basil",
+              "Surname": "Johnston",
+              "Candidate_First_Pref_Votes": "589.00",
+              "Transfers": "29.70",
+              "Total_Votes": "947.51",
+              "Status": "Excluded",
+              "Occurred_On_Count": "8",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Basil Johnston",
+              "id": 35
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T255246203",
+              "Count_Number": "1",
+              "Firstname": "Eamon",
+              "Surname": "Flanagan",
+              "Candidate_First_Pref_Votes": "766.00",
+              "Transfers": "0.00",
+              "Total_Votes": "766.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Eamon Flanagan",
+              "id": 36
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T255246203",
+              "Count_Number": "2",
+              "Firstname": "Eamon",
+              "Surname": "Flanagan",
+              "Candidate_First_Pref_Votes": "766.00",
+              "Transfers": "3.60",
+              "Total_Votes": "769.60",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Eamon Flanagan",
+              "id": 37
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T255246203",
+              "Count_Number": "3",
+              "Firstname": "Eamon",
+              "Surname": "Flanagan",
+              "Candidate_First_Pref_Votes": "766.00",
+              "Transfers": "6.38",
+              "Total_Votes": "775.98",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Eamon Flanagan",
+              "id": 38
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T255246203",
+              "Count_Number": "4",
+              "Firstname": "Eamon",
+              "Surname": "Flanagan",
+              "Candidate_First_Pref_Votes": "766.00",
+              "Transfers": "1.20",
+              "Total_Votes": "777.18",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Eamon Flanagan",
+              "id": 39
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T255246203",
+              "Count_Number": "5",
+              "Firstname": "Eamon",
+              "Surname": "Flanagan",
+              "Candidate_First_Pref_Votes": "766.00",
+              "Transfers": "3.80",
+              "Total_Votes": "780.98",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Eamon Flanagan",
+              "id": 40
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T255246203",
+              "Count_Number": "6",
+              "Firstname": "Eamon",
+              "Surname": "Flanagan",
+              "Candidate_First_Pref_Votes": "766.00",
+              "Transfers": "-780.98",
+              "Total_Votes": "0.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "6",
+              "Party_Name": "SDLP",
+              "Deduplicated Party Name": "SDLP",
+              "Wikipedia Party Name": "Social Democratic and Labour Party",
+              "Party_Colour": "#2AA82C",
+              "candidateName": "Eamon Flanagan",
+              "id": 41
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T30512774",
+              "Count_Number": "1",
+              "Firstname": "Barbara",
+              "Surname": "Stewart",
+              "Candidate_First_Pref_Votes": "403.00",
+              "Transfers": "0.00",
+              "Total_Votes": "403.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Barbara Stewart",
+              "id": 42
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T30512774",
+              "Count_Number": "2",
+              "Firstname": "Barbara",
+              "Surname": "Stewart",
+              "Candidate_First_Pref_Votes": "403.00",
+              "Transfers": "55.00",
+              "Total_Votes": "458.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Barbara Stewart",
+              "id": 43
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T30512774",
+              "Count_Number": "3",
+              "Firstname": "Barbara",
+              "Surname": "Stewart",
+              "Candidate_First_Pref_Votes": "403.00",
+              "Transfers": "0.44",
+              "Total_Votes": "458.44",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Barbara Stewart",
+              "id": 44
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T30512774",
+              "Count_Number": "4",
+              "Firstname": "Barbara",
+              "Surname": "Stewart",
+              "Candidate_First_Pref_Votes": "403.00",
+              "Transfers": "20.00",
+              "Total_Votes": "478.44",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Barbara Stewart",
+              "id": 45
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T30512774",
+              "Count_Number": "5",
+              "Firstname": "Barbara",
+              "Surname": "Stewart",
+              "Candidate_First_Pref_Votes": "403.00",
+              "Transfers": "-478.44",
+              "Total_Votes": "0.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "5",
+              "Party_Name": "UUP",
+              "Deduplicated Party Name": "UUP",
+              "Wikipedia Party Name": "Ulster Unionist Party",
+              "Party_Colour": "#48A5EE",
+              "candidateName": "Barbara Stewart",
+              "id": 46
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2145311153",
+              "Count_Number": "1",
+              "Firstname": "Alan",
+              "Surname": "Madill",
+              "Candidate_First_Pref_Votes": "182.00",
+              "Transfers": "0.00",
+              "Total_Votes": "182.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "Party_Name": "UK Unionist Party",
+              "Deduplicated Party Name": "UK Unionist Party",
+              "Wikipedia Party Name": "UK Unionist Party",
+              "Party_Colour": "#4E8107",
+              "candidateName": "Alan Madill",
+              "id": 47
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2145311153",
+              "Count_Number": "2",
+              "Firstname": "Alan",
+              "Surname": "Madill",
+              "Candidate_First_Pref_Votes": "182.00",
+              "Transfers": "2.00",
+              "Total_Votes": "184.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "Party_Name": "UK Unionist Party",
+              "Deduplicated Party Name": "UK Unionist Party",
+              "Wikipedia Party Name": "UK Unionist Party",
+              "Party_Colour": "#4E8107",
+              "candidateName": "Alan Madill",
+              "id": 48
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2145311153",
+              "Count_Number": "3",
+              "Firstname": "Alan",
+              "Surname": "Madill",
+              "Candidate_First_Pref_Votes": "182.00",
+              "Transfers": "0.00",
+              "Total_Votes": "184.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "Party_Name": "UK Unionist Party",
+              "Deduplicated Party Name": "UK Unionist Party",
+              "Wikipedia Party Name": "UK Unionist Party",
+              "Party_Colour": "#4E8107",
+              "candidateName": "Alan Madill",
+              "id": 49
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T2145311153",
+              "Count_Number": "4",
+              "Firstname": "Alan",
+              "Surname": "Madill",
+              "Candidate_First_Pref_Votes": "182.00",
+              "Transfers": "-184.00",
+              "Total_Votes": "0.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "UK Unionist Party",
+              "Deduplicated Party Name": "UK Unionist Party",
+              "Wikipedia Party Name": "UK Unionist Party",
+              "Party_Colour": "#4E8107",
+              "candidateName": "Alan Madill",
+              "id": 50
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3887625839",
+              "Count_Number": "1",
+              "Firstname": "Samuel",
+              "Surname": "Dunne",
+              "Candidate_First_Pref_Votes": "105.00",
+              "Transfers": "0.00",
+              "Total_Votes": "105.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Samuel Dunne",
+              "id": 51
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3887625839",
+              "Count_Number": "2",
+              "Firstname": "Samuel",
+              "Surname": "Dunne",
+              "Candidate_First_Pref_Votes": "105.00",
+              "Transfers": "2.80",
+              "Total_Votes": "107.80",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Samuel Dunne",
+              "id": 52
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3887625839",
+              "Count_Number": "3",
+              "Firstname": "Samuel",
+              "Surname": "Dunne",
+              "Candidate_First_Pref_Votes": "105.00",
+              "Transfers": "0.22",
+              "Total_Votes": "108.02",
+              "Status": "Excluded",
+              "Occurred_On_Count": "3",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Samuel Dunne",
+              "id": 53
+            },
+            {
+              "Constituency_Number": "",
+              "Candidate_Id": "T3887625839",
+              "Count_Number": "4",
+              "Firstname": "Samuel",
+              "Surname": "Dunne",
+              "Candidate_First_Pref_Votes": "105.00",
+              "Transfers": "-108.02",
+              "Total_Votes": "0.00",
+              "Status": "Excluded",
+              "Occurred_On_Count": "4",
+              "Party_Name": "DUP",
+              "Deduplicated Party Name": "DUP",
+              "Wikipedia Party Name": "Democratic Unionist Party",
+              "Party_Colour": "#D46A4C",
+              "candidateName": "Samuel Dunne",
+              "id": 54
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/2001-06-07/rowallane-corrected.json",
+      "source": {
+        "title": "Local Government Election Results 2001 (EONI), pp. 86-87: Rowallane",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/46b84d90-302a-4615-8a4f-f16d5137e7fa/local_government_election_results_2001",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 86-87; owner approval, 4 Dec 2026): Albert Colmer's stage 3 transfer is +18.84 (1,054.24), not +15.84 (1,051.24), and his stage 4 transfer +4.47, not +7.47; stage 4 reaches 1,058.71 either way.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Albert Colmer",
+          "count": "3",
+          "set": {
+            "Transfers": "18.84",
+            "Total_Votes": "1054.24"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Albert Colmer",
+          "count": "4",
+          "set": {
+            "Transfers": "4.47",
+            "Total_Votes": "1058.71"
+          }
+        }
+      ],
+      "sourceNote": "The Electoral Office's sheet for Rowallane (2001) prints Albert Colmer's stage 3 total as 1,051.24, where 1,035.40 + 18.84 and its stage 4 total of 1,058.71 (less 4.47) give 1,054.24 (the figure used, as ARK has it)."
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/2005-05-05/court.json",
+      "source": {
+        "title": "Local Government Election Results 2005 (EONI), p. 146: Court",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 146; owner approval, 4 Dec 2026): Frank McCoubrey's stage 4 transfer is +38.43 (1,224.66), not +58.43 (1,244.66), and his stage 5 transfer +87.75, not +67.75 (1,312.41 either way); Hugh Smyth's stage 4 transfer is +21.55 (1,065.51), not +21.45 (1,065.41), and his stage 5 transfer +109.35, not +109.45 (1,174.86 either way).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Frank McCoubrey",
+          "count": "4",
+          "set": {
+            "Transfers": "38.43",
+            "Total_Votes": "1224.66"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Frank McCoubrey",
+          "count": "5",
+          "set": {
+            "Transfers": "87.75",
+            "Total_Votes": "1312.41"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Hugh Smyth",
+          "count": "4",
+          "set": {
+            "Transfers": "21.55",
+            "Total_Votes": "1065.51"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Hugh Smyth",
+          "count": "5",
+          "set": {
+            "Transfers": "109.35",
+            "Total_Votes": "1174.86"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/2005-05-05/northland.json",
+      "source": {
+        "title": "Local Government Election Results 2005 (EONI), p. 4: Northland",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (p. 4; owner approval, 4 Dec 2026): Sean Carr's stage 9 transfer is +19.00 (988.74), not +17.00 (986.74).",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Sean Carr",
+          "count": "9",
+          "set": {
+            "Transfers": "19.00",
+            "Total_Votes": "988.74"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "withheld-ni39-2026-12-04",
+      "sourceFile": "data/elections-source/data/elections/local-government/2005-05-05/victoria.json",
+      "source": {
+        "title": "Local Government Election Results 2005 (EONI), pp. 153-154: Victoria",
+        "publisher": "Electoral Office for Northern Ireland",
+        "url": "http://www.eoni.org.uk/getmedia/9b9d7e45-e0c5-4495-a284-5900bfd8e88f/Local-Government-Election-Results-2005",
+        "kind": "official",
+        "accessed": "2026-12-04"
+      },
+      "additionalSources": [],
+      "reason": "Corrected to the Electoral Office's official result sheet (pp. 153-154; owner approval, 4 Dec 2026): Alan Crowe's stage 4 transfer is +459.20 (1,041.96), not +459.00 (1,041.76), and his stage 5 transfer +8.90, not +9.10 (1,050.86 either way); John \u00d3 Doherty's stage 6 transfer is +0.42 (380.41), not +0.15 (380.14), and 380.41 are transferred on his exclusion at stage 7.",
+      "category": "stages",
+      "operations": [
+        {
+          "op": "candidateCount",
+          "name": "Alan Crowe",
+          "count": "4",
+          "set": {
+            "Transfers": "459.20",
+            "Total_Votes": "1041.96"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "Alan Crowe",
+          "count": "5",
+          "set": {
+            "Transfers": "8.90",
+            "Total_Votes": "1050.86"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "John \u00d3 Doherty",
+          "count": "6",
+          "set": {
+            "Transfers": "0.42",
+            "Total_Votes": "380.41"
+          }
+        },
+        {
+          "op": "candidateCount",
+          "name": "John \u00d3 Doherty",
+          "count": "7",
+          "set": {
+            "Transfers": "-380.41",
+            "Total_Votes": "0.00"
           }
         }
       ]

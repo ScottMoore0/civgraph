@@ -15,13 +15,13 @@
   "caveat": "OCR-derived. The checks above catch a figure that is too small, but a misread that leaves it plausible will pass. Treat as proposed until spot-checked against the page."
  },
  "counts": {
-  "figures": 230,
+  "figures": 231,
   "byElection": {
    "1885-11-24": 35,
    "1886-07-01": 16,
    "1892-07-04": 15,
    "1895-07-13": 21,
-   "1900-09-26": 9,
+   "1900-09-26": 10,
    "1906-01-12": 28,
    "1910-01-15": 27,
    "1910-12-03": 22,
@@ -996,6 +996,18 @@
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1900-09-26/tullamore.json"
   },
   {
+   "date": "1900-09-26",
+   "constituency": "Kildare N",
+   "electorate": 6541,
+   "votesCast": 2690,
+   "turnoutPct": 41.1,
+   "seats": 1,
+   "page": 176,
+   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1900-09-26/kildare-n.json",
+   "added": "stream C5, 4 Dec 2026 (p. 160 as printed)",
+   "checked": "read by eye on the printed page and confirmed by contemporary newspaper reports (British Newspaper Archive); stream C5, 4 Dec 2026"
+  },
+  {
    "date": "1906-01-12",
    "constituency": "Antrim E",
    "electorate": 8606,
@@ -1223,7 +1235,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 185,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1906-01-12/tipperary-s.json"
+   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1906-01-12/tipperary-s.json",
+   "checked": "read by eye on the printed page and confirmed by contemporary newspaper reports (British Newspaper Archive); stream C5, 4 Dec 2026"
   },
   {
    "date": "1906-01-12",
@@ -1278,12 +1291,17 @@
   {
    "date": "1910-01-15",
    "constituency": "Carlow",
-   "electorate": 5881,
+   "electorate": 5905,
    "votesCast": null,
    "turnoutPct": null,
    "seats": 1,
-   "page": 187,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1910-01-15/carlow.json"
+   "page": 188,
+   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1910-01-15/carlow.json",
+   "corrected": {
+    "from": 5881,
+    "note": "5,881 is the electorate Walker prints for the Carlow by-election of 3 February 1908; his figure for January 1910 is 5,905 (p. 172 as printed)",
+    "checked": "read by eye on the printed page and confirmed by contemporary newspaper reports (British Newspaper Archive); stream C5, 4 Dec 2026"
+   }
   },
   {
    "date": "1910-01-15",

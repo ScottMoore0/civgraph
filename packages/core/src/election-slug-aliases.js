@@ -37,6 +37,10 @@ export const ELECTION_SLUG_ALIASES = [
   // Killultagh's 1999 by-election was filed under its count date (1 July) until 13 Nov 2026; it is
   // filed by its poll date, 30 June 1999, as the Electoral Office's result sheet gives it.
   ['local-government-lisburn-1999-07-01', 'local-government-lisburn-1999-06-30'],
+  // Athlone "26 July 1803" was the History of Parliament's date for William Handcock's return at
+  // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
+  // approval): the round and its one contest go to the 1802 general election.
+  ['house-of-commons-of-the-united-kingdom-1803-07-26', 'house-of-commons-of-the-united-kingdom-1802-07-05'],
 ];
 
 // Contest slugs that were published and answered 404 after: the contest files the
