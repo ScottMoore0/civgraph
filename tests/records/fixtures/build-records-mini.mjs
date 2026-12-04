@@ -14,7 +14,10 @@
  * party table but the cards, whose rows it keeps for the election's parties, one profiled party
  * and the first few; the first few sources, register entries, offices, maps, map cards, feature
  * groups and layers (one with a duplicates sidecar); the graph entities of two kept persons and
- * the first entity, with their statements, reverse items and browse keys; every dataset row,
+ * the first entity, with their statements, reverse items and browse keys; Browse's search rows
+ * (with their terms) and list rows for the kept election, persons and parties plus the first two
+ * of each type, the entity pages those records link to plus the first two of each type, and their
+ * links (the first five of each kept target, every link a kept record makes); every dataset row,
  * document and catalogue/layer head part. Every JSON text longer than 8,000 characters (the graph
  * manifest, the catalogue documents in document_parts, long party details) is kept with each
  * array cut to its first three items and each object of more than 40 keys (a dictionary of
@@ -75,6 +78,27 @@ const entityIds = list([
   ...all(`SELECT entity_id FROM graph_browse_keys WHERE browse_key IN (${marks(browseKeys)})`, ...browseKeys).map((r) => r.entity_id),
   one('SELECT entity_id FROM graph_entities ORDER BY shard, ord LIMIT 1')?.entity_id,
 ]);
+// Browse search, lists and entity pages (schema 7 and 8): the election's and its persons' and
+// parties' rows, the first two of each type (and of each list entry kind), and the entities the
+// kept records link to, with the first five links of each kept target and every link a kept
+// record makes.
+const electionSlugs = list(all('SELECT slug FROM election_cards WHERE election_key = ? OR key = ?', election, election).map((r) => r.slug));
+const firstOfType = (table, group) => `SELECT ${table === 'browse_search' ? 'doc_id' : table === 'browse_list_rows' ? 'row_id' : 'type || \':\' || slug'} FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY ${group} ORDER BY ord) AS n FROM ${table}) WHERE n <= 2`;
+const searchIds = list([
+  ...electionSlugs.map((s) => `elections:${s}`), ...personSlugs.map((s) => `persons:${s}`), ...partySlugs.map((s) => `parties:${s}`),
+  ...all(firstOfType('browse_search', 'type')).map((r) => Object.values(r)[0]),
+  ...all("SELECT doc_id FROM browse_search WHERE label_norm LIKE '%belfast%' ORDER BY ord LIMIT 3").map((r) => r.doc_id),
+]);
+const listRowIds = list([
+  ...all(`SELECT row_id FROM browse_list_rows WHERE type = 'elections' AND slug IN (${marks(electionSlugs)})`, ...electionSlugs).map((r) => r.row_id),
+  ...all(firstOfType('browse_list_rows', 'type, entry')).map((r) => r.row_id),
+]);
+const fromKeys = [...electionSlugs.map((s) => `elections:${s}`), ...personSlugs.map((s) => `persons:${s}`)];
+const entityKeys = list([
+  ...all(firstOfType('browse_entities', 'type')).map((r) => Object.values(r)[0]),
+  ...all(`SELECT DISTINCT target_type || ':' || target_slug AS k FROM browse_links WHERE from_type || ':' || from_slug IN (${marks(fromKeys)}) AND target_type IN (SELECT DISTINCT type FROM browse_entities)`, ...fromKeys).map((r) => r.k),
+]);
+const targetKeys = list([...entityKeys, ...personSlugs.map((s) => `persons:${s}`)]);
 
 // ------------------------------------------------------------------ the rows of each table
 const E = [election];
@@ -111,6 +135,10 @@ const where = {
   maps: [`map_id IN (${marks(mapIds)})`, mapIds], map_cards: ['slug IN (SELECT slug FROM map_cards ORDER BY ord, slug LIMIT 3)'],
   feature_groups: ['ord IN (SELECT ord FROM feature_groups ORDER BY ord LIMIT 3)'],
   layers: [`layer_id IN (${marks(layerIds)})`, layerIds], layer_aliases: [`layer_id IN (${marks(layerIds)})`, layerIds],
+  browse_search: [`doc_id IN (${marks(searchIds)})`, searchIds], browse_search_terms: [`doc_id IN (${marks(searchIds)})`, searchIds],
+  browse_list_rows: [`row_id IN (${marks(listRowIds)})`, listRowIds],
+  browse_entities: [`type || ':' || slug IN (${marks(entityKeys)})`, entityKeys],
+  browse_links: [`(target_type || ':' || target_slug IN (${marks(targetKeys)}) AND ord < 5) OR from_type || ':' || from_slug IN (${marks(fromKeys)})`, [...targetKeys, ...fromKeys]],
 };
 
 /** Cut a JSON value's bulk: arrays to 3 items, objects of more than 40 keys to 5. */
