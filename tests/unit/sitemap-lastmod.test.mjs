@@ -12,8 +12,9 @@ import { fileURLToPath } from 'node:url';
 import { createDatabase, TableWriter } from '@civgraph/loader/db.mjs';
 import { FINGERPRINT_SOURCES, fingerprintOf } from '@civgraph/loader/record-fingerprints.mjs';
 import { PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
-import { dateGroup, formatLedger, isCalendarDay, latestDate, pageFingerprint, parseLedger } from '../../scripts/build/sitemap-lastmod.mjs';
-import { TOP_LEVEL_PAGES, groupOfPath, pageSource } from '../../scripts/build/build-sitemap.mjs';
+import { dateGroup, formatLedger, isCalendarDay, latestDate, latestProniLoad, pageFingerprint, parseLedger } from '../../scripts/build/sitemap-lastmod.mjs';
+import { TOP_LEVEL_PAGES, groupOfPath, pageSource, proniEntries } from '../../scripts/build/build-sitemap.mjs';
+import { addLoad } from '../../scripts/records/proni/record-load.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -54,6 +55,49 @@ test('the ledger round-trips, sorted, and ignores malformed lines', () => {
 test('a sitemap index entry carries its latest date', () => {
   assert.equal(latestDate(['2026-01-01', null, '2026-03-01', 'junk', '2025-12-31']), '2026-03-01');
   assert.equal(latestDate([]), null);
+});
+
+// The PRONI roots (owner approved 4 Dec 2026): dated by the catalogue's latest load, not the build day.
+test('a changed URL takes its changedDate when it has one (never later than today)', () => {
+  const ledger = ledgerOf([['/proni/A', 'load-2026-07-04', '2026-07-04'], ['/proni/B', 'load-2026-07-04', '2026-07-04']]);
+  const { dated } = dateGroup([
+    { loc: `${SITE}/proni/A`, fingerprint: 'load-2027-03-01', firstDate: '2027-03-01', changedDate: '2027-03-01' },
+    { loc: `${SITE}/proni/B`, fingerprint: 'load-2099-01-01', firstDate: '2099-01-01', changedDate: '2099-01-01' },
+    { loc: `${SITE}/proni/C`, fingerprint: 'load-2027-03-01', firstDate: '2027-03-01', changedDate: '2027-03-01' },
+  ], ledger, '2027-03-05');
+  assert.deepEqual(dated.map((d) => d.lastmod), ['2027-03-01', '2027-03-05', '2027-03-01']);
+});
+
+test('the PRONI roots are dated by the latest recorded load, and stay undated without one', () => {
+  const doc = { loads: [{ date: '2026-07-04', what: 'a' }, { date: '2027-03-01', what: 'b' }, { date: 'junk', what: 'c' }] };
+  assert.equal(latestProniLoad(doc), '2027-03-01');
+  assert.equal(latestProniLoad(null), null);
+  assert.equal(latestProniLoad({ loads: 'x' }), null);
+  const locs = [`${SITE}/proni/D1`, `${SITE}/proni/A`, `${SITE}/proni/D1`];
+  assert.deepEqual(proniEntries(locs, null), [`${SITE}/proni/A`, `${SITE}/proni/D1`]);
+  assert.deepEqual(proniEntries(locs, '2027-03-01'), [
+    { loc: `${SITE}/proni/A`, fingerprint: 'load-2027-03-01', firstDate: '2027-03-01', changedDate: '2027-03-01' },
+    { loc: `${SITE}/proni/D1`, fingerprint: 'load-2027-03-01', firstDate: '2027-03-01', changedDate: '2027-03-01' },
+  ]);
+  const { dated } = dateGroup(/** @type {any} */ (proniEntries(locs, '2026-07-04')), new Map(), '2026-12-04');
+  assert.deepEqual(dated.map((d) => d.lastmod), ['2026-07-04', '2026-07-04']);
+});
+
+test('a PRONI load is recorded once, in order, with what was loaded', () => {
+  const doc = { schemaVersion: 1, description: 'd', loads: [{ date: '2026-07-04', rows: 1538177, what: 'first' }] };
+  const next = addLoad(doc, { date: '2027-03-01', rows: 1600000, what: ' the 2027 crawl ' });
+  assert.ok(!(next instanceof Error));
+  assert.deepEqual(next.loads.at(-1), { date: '2027-03-01', rows: 1600000, what: 'the 2027 crawl' });
+  assert.equal(doc.loads.length, 1, 'the input is not changed');
+  assert.deepEqual(/** @type {any} */ (addLoad(doc, { date: '2027-03-01', rows: null, what: 'x' })).loads.at(-1), { date: '2027-03-01', what: 'x' });
+  for (const bad of [
+    { date: '2026-07-04', what: 'same day' },
+    { date: '2026-01-01', what: 'earlier' },
+    { date: '2027-02-30', what: 'no such day' },
+    { date: '2027-03-01', what: '  ' },
+    { date: '2027-03-01', rows: -5, what: 'x' },
+    { date: '2027-03-01', rows: 1.5, what: 'x' },
+  ]) assert.ok(addLoad(doc, bad) instanceof Error, JSON.stringify(bad));
 });
 
 test('a page fingerprint ignores cache tokens, scripts, styles and line ends, not text', () => {
