@@ -1,0 +1,12 @@
+{
+ "schemaVersion": 1,
+ "description": "Each load of the PRONI eCatalogue into the proni-catalogue D1 database (docs/proni-search-deploy.md), appended by node scripts/records/proni/record-load.mjs once the load is verified. The latest date dates the PRONI pages in the sitemap (scripts/build/build-sitemap.mjs). date: the day the load finished; rows: the records loaded, where known; what: what was loaded; evidence: how the date is known.",
+ "loads": [
+  {
+   "date": "2026-07-04",
+   "rows": 1538177,
+   "what": "The catalogue as imported in July 2026 (the combined detail set of 1 July 2026), with its Extracted Dates and the description re-import.",
+   "evidence": "Set on 4 December 2026 from the best evidence of the last import, since no load date had been recorded: the load logs in the local PRONI working folder record the Extracted Dates load complete at 00:40 on 4 July 2026 (1,538,177 rows) and the description re-import complete at 17:37 that day, and the gap re-import parts and the local proni.sqlite were last written at 21:15 that evening. No later load is recorded there."
+  }
+ ]
+}

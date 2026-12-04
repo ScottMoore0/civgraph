@@ -24,7 +24,8 @@
  * recordPaths() names (CIVGRAPH_RECORDS_DB for a copy elsewhere), and a missing database or table
  * keeps their committed files the same way. The same holds for
  * sitemaps/proni.xml: proni-roots.json is no longer built (data phase 4; the roots come from
- * /_api/proni/node), so it is rewritten only from a Browse tree that holds one.
+ * /_api/proni/node), so the roots are read from a Browse tree that holds one, else from the
+ * committed proni.xml itself.
  *
  * Limits: a sitemap holds at most 50,000 URLs and 50 MB. Files are split at 45,000 URLs,
  * and the size is checked as each file is written.
@@ -40,8 +41,10 @@
  * The first time a group is dated (no ledger lines for it), it takes a real date instead of today:
  * a register of interests entry its register date (recordLastmod), every other record the date of
  * the commit the records build was made from, a top-level page its source file's last commit.
- * A sitemap index entry carries the latest date of its sitemap. The PRONI roots have no date: the
- * catalogue is a separate database loaded by hand, and nothing here records when.
+ * A sitemap index entry carries the latest date of its sitemap. The PRONI roots are dated by the
+ * catalogue's latest load (PRONI_LOADS_FILE, owner approved 4 Dec 2026): the catalogue is a
+ * separate database loaded by hand and re-imported as a whole, and each load is recorded there
+ * (docs/proni-search-deploy.md); a new load dates every root on its load day.
  * Record groups are rewritten (and dated) only when the records build is present; without it they
  * keep their committed files, as above.
  *
@@ -63,7 +66,7 @@ import { openSqlite, openSqliteHandle } from '@civgraph/storage/node';
 import { BROWSE_ENTITIES } from '@civgraph/api/queries/browse-entities.js';
 import { ENTITY_PAGE_TYPE_IDS, PAGE_TYPE_IDS } from '@civgraph/ui/page-types.mjs';
 import { livePages } from '@civgraph/ui/templates/info-pages.js';
-import { dateGroup, formatLedger, isCalendarDay, latestDate, pageFingerprint, parseLedger } from './sitemap-lastmod.mjs';
+import { PRONI_LOADS_FILE, dateGroup, formatLedger, isCalendarDay, latestDate, latestProniLoad, pageFingerprint, parseLedger } from './sitemap-lastmod.mjs';
 
 /** @typedef {import('./sitemap-lastmod.mjs').Fingerprinted} Fingerprinted */
 /** @typedef {import('./sitemap-lastmod.mjs').Ledger} Ledger */
@@ -206,6 +209,25 @@ export function browseRecordUrl(type, slug) {
 export function proniRecordUrl(/** @type {unknown} */ ref) {
   return `${SITE}/proni/${String(ref).split('/').map(encodeURIComponent).join('/')}`;
 }
+
+/**
+ * The PRONI roots to date, sorted. The catalogue is a separate database re-imported as a whole, so
+ * a root's content is the load it came from: its fingerprint names the load and a new load dates
+ * every root on its load day (changedDate), not the day of the build. Without a recorded load the
+ * roots stay undated. Pure.
+ * @param {string[]} locs
+ * @param {string | null} loadDate
+ * @returns {(string | Fingerprinted)[]}
+ */
+export function proniEntries(locs, loadDate) {
+  const sorted = [...new Set(locs)].sort();
+  if (!isCalendarDay(loadDate)) return sorted;
+  return sorted.map((loc) => ({ loc, fingerprint: `load-${loadDate}`, firstDate: loadDate, changedDate: loadDate }));
+}
+
+/** A sitemap <loc>'s text as a URL (the inverse of xmlEscape). */
+const xmlUnescape = (/** @type {string} */ value) => value
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
 
 function readJson(/** @type {string} */ file) {
   return JSON.parse(readFileSync(file, 'utf8'));
@@ -419,11 +441,16 @@ async function buildPlan(ledger) {
   } finally {
     if (db) await db.close();
   }
-  // The PRONI roots: undated (see the header).
-  const roots = existsSync(path.join(BROWSE, 'proni-roots.json')) ? readJson(path.join(BROWSE, 'proni-roots.json')).roots : null;
+  // The PRONI roots, from a Browse tree that holds proni-roots.json, else the committed sitemap's
+  // own URLs; dated by the catalogue's latest load (see the header).
+  const roots = existsSync(path.join(BROWSE, 'proni-roots.json'))
+    ? readJson(path.join(BROWSE, 'proni-roots.json')).roots.map((/** @type {{ ref: string }} */ root) => proniRecordUrl(root.ref))
+    : existingFiles('proni').flatMap((file) => [...readFileSync(onDisk(file), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => xmlUnescape(/** @type {string} */ (m[1]))));
+  const loadsFile = path.join(OUT_ROOT, PRONI_LOADS_FILE);
+  const loadDate = latestProniLoad(existsSync(loadsFile) ? readJson(loadsFile) : null);
   groups.push({
     prefix: 'proni',
-    plan: planGroup('proni', roots ? roots.map((/** @type {{ ref: string }} */ root) => proniRecordUrl(root.ref)).sort() : null, ledger),
+    plan: planGroup('proni', roots.length ? proniEntries(roots, loadDate) : null, ledger),
   });
   return groups;
 }

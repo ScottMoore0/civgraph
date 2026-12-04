@@ -9,7 +9,8 @@
  * packages/loader/src/record-fingerprints.mjs; the top-level pages from their source file) and:
  *
  *   fingerprint as in the ledger            the ledger's date (an unchanged page keeps its date)
- *   fingerprint changed, or a new URL       today (the day of the build that first saw it)
+ *   fingerprint changed, or a new URL       today (the day of the build that first saw it), or the
+ *                                           day the source records the change (changedDate)
  *   the group has no ledger lines at all    its first date (firstDate): the first run
  *
  * so unchanged inputs give the same sitemaps on any day, and changing one record moves only its
@@ -20,9 +21,10 @@ import { createHash } from 'node:crypto';
 /** @typedef {{ fingerprint: string, date: string }} LedgerLine */
 /** @typedef {Map<string, LedgerLine>} Ledger  URL path -> its line */
 /**
- * A URL to date: its loc, its content's fingerprint, and the date to use the first time its
- * group is dated (null: today).
- * @typedef {{ loc: string, fingerprint: string, firstDate?: string | null }} Fingerprinted
+ * A URL to date: its loc, its content's fingerprint, the date to use the first time its group is
+ * dated (null: today), and the day its content changed where the source itself records it (the
+ * PRONI catalogue's load date), used for a changed fingerprint in place of today.
+ * @typedef {{ loc: string, fingerprint: string, firstDate?: string | null, changedDate?: string | null }} Fingerprinted
  */
 
 const HEADER = '# path\tfingerprint\tdate: the sitemaps\' <lastmod> ledger (scripts/build/sitemap-lastmod.mjs); written by build-sitemap.mjs';
@@ -72,8 +74,9 @@ export function dateGroup(entries, ledger, today) {
   const dated = entries.map((entry) => {
     const key = urlPath(entry.loc);
     const known = ledger.get(key);
-    const first = firstRun && isCalendarDay(entry.firstDate) && /** @type {string} */ (entry.firstDate) <= today ? /** @type {string} */ (entry.firstDate) : today;
-    const date = known && known.fingerprint === entry.fingerprint ? known.date : known ? today : first;
+    const changed = isCalendarDay(entry.changedDate) && /** @type {string} */ (entry.changedDate) <= today ? /** @type {string} */ (entry.changedDate) : today;
+    const first = firstRun && isCalendarDay(entry.firstDate) && /** @type {string} */ (entry.firstDate) <= today ? /** @type {string} */ (entry.firstDate) : changed;
+    const date = known && known.fingerprint === entry.fingerprint ? known.date : known ? changed : first;
     lines.set(key, { fingerprint: entry.fingerprint, date });
     return { loc: entry.loc, lastmod: date };
   });
@@ -88,6 +91,18 @@ export function latestDate(dates) {
   let latest = null;
   for (const date of dates) if (isCalendarDay(date) && (latest === null || /** @type {string} */ (date) > latest)) latest = /** @type {string} */ (date);
   return latest;
+}
+
+/** The PRONI catalogue's loads into its D1 database, one entry a load (scripts/records/proni/record-load.mjs). */
+export const PRONI_LOADS_FILE = 'data/proni/catalogue-loads.json';
+
+/**
+ * The day the PRONI catalogue was last loaded, or null when none is recorded. Pure.
+ * @param {unknown} doc  the parsed PRONI_LOADS_FILE
+ */
+export function latestProniLoad(doc) {
+  const loads = doc && typeof doc === 'object' && Array.isArray(/** @type {{ loads?: unknown }} */ (doc).loads) ? /** @type {{ loads: unknown[] }} */ (doc).loads : [];
+  return latestDate(loads.map((load) => (load && typeof load === 'object' ? /** @type {{ date?: string }} */ (load).date : null)));
 }
 
 /**

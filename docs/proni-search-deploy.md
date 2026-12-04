@@ -59,6 +59,21 @@ npx wrangler d1 execute proni-catalogue --remote --command \
   "SELECT p.ref,p.title FROM proni_fts f JOIN proni p ON p.rowid=f.rowid WHERE proni_fts MATCH 'antrim minute*' ORDER BY bm25(proni_fts) LIMIT 3;"
 ```
 
+## Record the load
+
+Once the verify queries pass, record the load: the sitemap dates the PRONI pages by the
+catalogue's latest load (scripts/build/build-sitemap.mjs), not by the build day.
+
+```bash
+node scripts/records/proni/record-load.mjs --what "full re-import of the <month> crawl" --rows <count from the verify query>
+node scripts/build/build-sitemap.mjs   # re-dates site/sitemaps/proni.xml and data/database/sitemap-lastmod.tsv
+```
+
+Commit data/proni/catalogue-loads.json with the sitemaps. `--date YYYY-MM-DD` records a load
+that finished on an earlier day; a date at or before the latest recorded load is refused. The
+first entry (4 July 2026) was set on 4 December 2026 from the load logs, since no date had been
+recorded before.
+
 ## Bind the database to the Pages project (dashboard)
 
 The `civgraph` Pages project uses git-integration deploys (no `wrangler.toml`),
