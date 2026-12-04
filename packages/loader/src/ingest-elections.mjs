@@ -33,7 +33,7 @@ export { slugify };
  */
 export function contestSlug(electionKey, name) {
   const slug = slugify(name);
-  // The NI Forum's province-wide list is "regional-list" in Browse (_browse-page.js lookupElection).
+  // The NI Forum's province-wide list is "regional-list" in Browse (packages/api/src/pages/browse-page.js lookupElection).
   if (/^northern-ireland-forum/.test(electionKey) && slug === 'northern-ireland') return 'regional-list';
   return slug || 'contest';
 }

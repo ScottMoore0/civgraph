@@ -2,7 +2,7 @@
  * The page-types registry (REG-7): the record types with a page of their own, at
  * /browse/<type>/<slug>. One declaration for everything that serves or links to those pages:
  *
- *   functions/_browse-page.js        BROWSE_PAGE_TYPES: the head, title and redirects of a record page
+ *   packages/api/src/pages/browse-page.js        BROWSE_PAGE_TYPES: the head, title and redirects of a record page
  *   packages/ui/src/templates/records/index.js  SSR_RECORD_TYPES: the types rendered on the server (`ssr`)
  *   site/browse/browse.js            PATH_ROUTE_TYPES: the Browse app's records that navigate to their path
  *   scripts/build/build-sitemap.mjs  the record pages in the sitemaps

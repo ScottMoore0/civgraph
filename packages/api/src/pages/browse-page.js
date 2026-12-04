@@ -54,18 +54,18 @@
  * their shell shows Browse's directory. Their list pages (/browse/<type>/) are always
  * server-rendered: there is no other list of them.
  */
-import { reportError } from '@civgraph/api/handlers/_error.js';
-import { browseMapRecord } from '@civgraph/api/handlers/_maps.js';
+import { reportError } from '../handlers/_error.js';
+import { browseMapRecord } from '../handlers/_maps.js';
 import { dateText, listText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
-import { datasetVersion, htmlResponse } from '@civgraph/api/respond.js';
+import { datasetVersion, htmlResponse } from '../respond.js';
 import { renderRecordPage, ssrMode } from '@civgraph/ui/templates/records/index.js';
 import { withShareTags } from '@civgraph/ui/templates/share.js';
-import { loadElectionPage, loadPersonContestSources } from '@civgraph/api/pages/election.js';
-import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';
-import { NO_LINKS, loadRecordLinks } from '@civgraph/api/pages/links.js';
-import { loadRegisterInterestPage } from '@civgraph/api/pages/register-interest.js';
-import { loadPartyProfile } from '@civgraph/api/pages/party.js';
-import { RESULTS_PER_PAGE, VOTES_PER_PAGE, loadPersonDivisionVotes, loadPersonResults, loadPersonVotes } from '@civgraph/api/pages/person.js';
+import { loadElectionPage, loadPersonContestSources } from './election.js';
+import { loadEntity, loadEntityList } from './entity.js';
+import { NO_LINKS, loadRecordLinks } from './links.js';
+import { loadRegisterInterestPage } from './register-interest.js';
+import { loadPartyProfile } from './party.js';
+import { RESULTS_PER_PAGE, VOTES_PER_PAGE, loadPersonDivisionVotes, loadPersonResults, loadPersonVotes } from './person.js';
 import { renderPersonResultsPage } from '@civgraph/ui/templates/records/person-results.js';
 import { renderPersonVotesPage, votesFilterExists, votesQuery } from '@civgraph/ui/templates/records/person-votes.js';
 import { counted, entityFactLine, factLine, listPageNumber, pagerState, renderEntityListPage } from '@civgraph/ui/templates/records/entity-list.js';
@@ -76,8 +76,8 @@ import { ELECTION_SOURCE_PREFIX, resolveElectionSlugAlias } from '@civgraph/core
 import { resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { SITE, binding } from '@civgraph/config';
 import { asStore } from '@civgraph/storage/d1.js';
-import { CARDS } from '@civgraph/api/queries/cards.js';
-import { ELECTION_PAGES, RECORD_PAGES } from '@civgraph/api/queries/pages.js';
+import { CARDS } from '../queries/cards.js';
+import { ELECTION_PAGES, RECORD_PAGES } from '../queries/pages.js';
 
 // Retired election and contest slugs (packages/core/src/election-slug-aliases.js): lookupElection
 // finds the record under its new slug and the handler's slug check answers 301.

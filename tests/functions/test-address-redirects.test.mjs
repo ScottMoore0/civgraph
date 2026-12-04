@@ -22,7 +22,7 @@ import { renameLayerId, renameNumberedFeatureId } from '@civgraph/core/layer-ren
 import { resolveLegacyLayerId } from '@civgraph/map/src/app/url-compat.mjs';
 import { toD1 } from '@civgraph/storage/store.js';
 import { openSqlite } from '@civgraph/storage/node';
-import { browsePageHandler } from '../../functions/_browse-page.js';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { resetDatasetMemo } from '@civgraph/api/handlers/_records.js';
 import * as layersApi from '@civgraph/api/handlers/layers/[[path]].js';

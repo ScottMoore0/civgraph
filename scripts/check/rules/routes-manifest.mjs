@@ -23,7 +23,7 @@
  * new Function with no matching include fails here rather than in production.
  *
  * Files beginning with `_` are helpers, not routes (`_auth.js`, `_error.js`,
- * `_method.js`, `_schema.js`, `_proni-shell.js`), and are excluded the way Pages excludes
+ * `_method.js`, `_schema.js`), and are excluded the way Pages excludes
  * them.
  *
  * Offline, so it belongs to `check:` rather than `verify:`.

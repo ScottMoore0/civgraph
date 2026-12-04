@@ -1,7 +1,7 @@
 /**
  * The body of a PRONI record page (/proni/<reference>), rendered on the server.
  *
- * The app shell (functions/_proni-shell.js) is the same HTML for every address, so a record's
+ * The app shell (./shell.js) is the same HTML for every address, so a record's
  * page used to arrive empty: a crawler, a link preview or a reader without JavaScript saw no
  * record, and every address answered 200, real or not (QA 2026-11-11, M7). This renders the
  * record into the shell's #viewRecord with the app's own markup (site/apps/proni-search/

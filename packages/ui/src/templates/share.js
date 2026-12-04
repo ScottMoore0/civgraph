@@ -8,8 +8,8 @@
  * The QA pass of 11 Nov 2026 (docs/tasks/qa-launch-readiness-2026-11-11.md, H1 and L3) found
  * every Browse record with og:title but no og:image or twitter:card, /browse/ with none at all,
  * About, Words and every PRONI record with no Open Graph, and the homepage and map page each
- * with their own partial set. Every server-rendered head (functions/_browse-page.js,
- * functions/_proni-shell.js, page() in shell.js) now takes its tags from here, and
+ * with their own partial set. Every server-rendered head (packages/api/src/pages/browse-page.js,
+ * packages/api/src/handlers/proni/shell.js, page() in shell.js) now takes its tags from here, and
  * tests/unit/share-meta.test.mjs holds the static pages to the same set.
  *
  * No file system, no DOM: this runs in Pages Functions and in Node.

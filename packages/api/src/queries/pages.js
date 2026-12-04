@@ -1,5 +1,5 @@
 /**
- * Named queries: the server-rendered record pages (functions/_browse-page.js heads and
+ * Named queries: the server-rendered record pages (packages/api/src/pages/browse-page.js heads and
  * packages/ui/src/templates/records/*; storage slice ST-6). The card lookups by slug or alias are
  * CARDS.bySlug/byAlias (cards.js), shared with the Browse index.
  */

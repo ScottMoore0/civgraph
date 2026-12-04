@@ -2,7 +2,7 @@
  * Retired election and contest slugs, and the slugs that replaced them.
  *
  * An election or contest whose slug changed after it was published keeps its old address:
- * the Browse page Function (functions/_browse-page.js), the elections API
+ * the Browse page Function (packages/api/src/pages/browse-page.js), the elections API
  * (packages/api/src/handlers/elections/index.js) and the sources API, for an election's source
  * page (packages/api/src/handlers/sources/index.js), answer the old one with a 301 to the new.
  * _redirects cannot do this, because Pages does not apply redirects to routes a Function serves.

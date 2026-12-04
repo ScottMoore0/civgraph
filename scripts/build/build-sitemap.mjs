@@ -128,7 +128,7 @@ export function pageSource(page) {
   /** @type {Record<string, string>} */
   const named = {
     '/lawmakers/': 'site/apps/lawmakers/index.html',   // site/_redirects serves /lawmakers/ from it
-    '/proni': 'site/apps/proni-search/index.html',     // the shell functions/_proni-shell.js serves
+    '/proni': 'site/apps/proni-search/index.html',     // the shell packages/api/src/handlers/proni/shell.js serves
     '/qub': 'site/apps/qub-catalogue/index.html',      // the shell packages/api/src/handlers/qub/page.js serves
   };
   if (named[page]) return /** @type {string} */ (named[page]);

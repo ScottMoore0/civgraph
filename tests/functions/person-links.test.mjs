@@ -17,7 +17,7 @@ import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mj
 import { onRequestGet as electionsApi } from '@civgraph/api/handlers/elections/index.js';
 import { onRequestGet as personsApi } from '@civgraph/api/handlers/persons/index.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
-import { browsePageHandler } from '../../functions/_browse-page.js';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 
 const SHELL = readFileSync('site/browse/index.html', 'utf8');
 const KEY = 'dail-eireann__2024-11-29';

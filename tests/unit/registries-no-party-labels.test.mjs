@@ -16,10 +16,10 @@ const read = (rel) => readFileSync(path.join(REPO_ROOT, rel), 'utf8');
 const sorted = (set) => [...set].sort();
 
 test('no-party labels: each reader gets the set it held', () => {
-  // functions/_browse-page.js: a person's party list.
+  // packages/api/src/pages/browse-page.js: a person's party list.
   assert.deepEqual(sorted(notAPartyLabels('candidacies')), sorted(new Set(['No label', 'No party recorded'])));
   assert.deepEqual(sorted(notAPartyLabels('candidacies')), sorted(new Set([NO_LABEL, NO_PARTY_RECORDED])));
-  assert.ok(read('functions/_browse-page.js').includes("const NOT_A_PARTY = notAPartyLabels('candidacies');"));
+  assert.ok(read('packages/api/src/pages/browse-page.js').includes("const NOT_A_PARTY = notAPartyLabels('candidacies');"));
   // scripts/build/graph/build-semantic-graph.mjs: summary labels and a person record's "Unknown".
   assert.deepEqual(sorted(notAPartyLabels('candidacies', 'persons')), sorted(new Set(['No party recorded', 'No label', 'Unknown'])));
   assert.ok(read('scripts/build/graph/build-semantic-graph.mjs').includes("const NOT_A_PARTY = notAPartyLabels('candidacies', 'persons');"));

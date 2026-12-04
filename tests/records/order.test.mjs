@@ -23,7 +23,7 @@ import * as votes from '@civgraph/api/handlers/votes/index.js';
 import * as graph from '@civgraph/api/handlers/graph/index.js';
 import * as renderMetadata from '../../functions/render/metadata/[[path]].js';
 import * as dataBrowse from '../../functions/data/browse/[[path]].js';
-import * as browsePage from '../../functions/_browse-page.js';
+import * as browsePage from '@civgraph/api/pages/browse-page.js';
 
 const DB = path.join(REPO_ROOT, 'tmp/records/civgraph-records.sqlite');
 const REVERSED = path.join(REPO_ROOT, 'tmp/records/civgraph-records.reversed.sqlite');
@@ -137,7 +137,7 @@ test('no records Function reads several rows without ORDER BY', () => {
   const offenders = [];
   const roots = ['packages/api/src/handlers/_records.js', 'packages/api/src/handlers/_browse-index.js', ...['elections', 'persons', 'sources',
     'register-interests', 'parties', 'votes', 'graph', 'stats', 'catalogue', 'proni'].map((p) => `packages/api/src/handlers/${p}`),
-    ...['render', 'data/browse', 'data/graph', '_browse-page.js', '_templates'].map((p) => `functions/${p}`)]
+    ...['render-metadata.js', 'data-browse.js', 'data-graph.js'].map((p) => `packages/api/src/handlers/${p}`), 'packages/api/src/pages/browse-page.js']
     .map((p) => path.join(REPO_ROOT, p));
   const files = roots.flatMap((p) => (existsSync(p) ? (statSync(p).isDirectory() ? functionFiles(p) : [p]) : []));
   // A statement is fine if it orders, returns one row (LIMIT 1, or COUNT without GROUP BY), or

@@ -1,5 +1,5 @@
 /**
- * The entity pages of Browse phases 2 and 3 (functions/_browse-page.js with the templates
+ * The entity pages of Browse phases 2 and 3 (packages/api/src/pages/browse-page.js with the templates
  * constituency.js, body.js, publisher.js, place.js and entity-list.js): constituencies, bodies,
  * publishers and places, server-rendered from browse_entities with what links to them from
  * browse_links, and their list pages at /browse/<type>/.
@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { browsePageHandler } from '../../functions/_browse-page.js';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 import { ENTITY_SLUG_ALIASES, resolveEntitySlugAlias } from '@civgraph/core/entity-slug-aliases.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { loadEntity, loadEntityList } from '@civgraph/api/pages/entity.js';

@@ -1,7 +1,5 @@
-import { serveShell } from '../_proni-shell.js';
-import { serveRecordPage } from '@civgraph/api/handlers/proni/page.js';
+import { serveProniRecord } from '@civgraph/api/handlers/proni/shell.js';
 
-// GET /proni/<reference…>  -> the app shell with the record rendered into it (page.js), 404 for
+// GET /proni/<reference…>  -> the app shell with the record rendered into it (packages/api/src/handlers/proni/page.js), 404 for
 // a reference the catalogue does not hold; the client router takes over from there.
-/** @param {FunctionContext} context */
-export const onRequestGet = (context) => serveRecordPage(context, serveShell);
+export const onRequestGet = serveProniRecord;

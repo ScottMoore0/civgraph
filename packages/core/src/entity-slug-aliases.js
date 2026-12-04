@@ -3,7 +3,7 @@
  * slugs that replaced them.
  *
  * An entity page whose slug changed after it was published keeps its old address: the Browse page
- * Function (functions/_browse-page.js) answers it with a 301 to the new one. _redirects cannot do
+ * Function (packages/api/src/pages/browse-page.js) answers it with a 301 to the new one. _redirects cannot do
  * this, because Pages does not apply redirects to routes a Function serves (/browse/publishers/*
  * is one). This module is the only copy of the list (entity-slug-aliases.test.mjs).
  *

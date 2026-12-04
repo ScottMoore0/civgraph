@@ -1,7 +1,7 @@
 /**
  * Text formatting shared by the record pages and every app: numbers, dates, lists, slugs.
  * Pure functions (numbers and dates read the interface language's locale, siteLocale); used by
- * functions/_browse-page.js, packages/ui/src/templates/records/, the map app and the served pages
+ * packages/api/src/pages/browse-page.js, packages/ui/src/templates/records/, the map app and the served pages
  * (through /pkg/core/src/format.js). The one place a locale is named (docs/ARCHITECTURE-RULES.md R10).
  */
 

@@ -1,5 +1,5 @@
 /**
- * A person's votes in the chamber, /browse/persons/<slug>/votes (functions/_browse-page.js,
+ * A person's votes in the chamber, /browse/persons/<slug>/votes (packages/api/src/pages/browse-page.js,
  * packages/api/src/pages/person.js loadPersonDivisionVotes, packages/ui/src/templates/records/person-votes.js):
  * every division the person voted in, 50 a page, newest first, filtered by chamber and year,
  * server-rendered; and the words of the votes (packages/core/src/division-votes.mjs) and the
@@ -14,7 +14,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
-import { browsePageHandler } from '../../functions/_browse-page.js';
+import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { loadPersonDivisionVotes } from '@civgraph/api/pages/person.js';
 import { migrationFiles, TableWriter, transaction } from '@civgraph/loader/db.mjs';

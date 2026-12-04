@@ -50,7 +50,7 @@ test('Maps: the shared stylesheet arriving late moves nothing', async ({ page })
 
 test('PRONI record: the footer is not drawn in view and then pushed out', async ({ page }) => {
   await trackShifts(page);
-  // The /proni/<ref> shell is served by a Function in production (functions/_proni-shell.js);
+  // The /proni/<ref> shell is served by a Function in production (packages/api/src/handlers/proni/shell.js);
   // here the same HTML is answered for the address, and the record API answers late.
   const shell = fs.readFileSync(path.join(ROOT, 'site', 'apps', 'proni-search', 'index.html'));
   await page.route((url) => url.pathname.startsWith('/proni/'), (route) => route.fulfill({ contentType: 'text/html', body: shell }));

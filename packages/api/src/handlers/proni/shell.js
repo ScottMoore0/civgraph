@@ -13,9 +13,10 @@
  */
 import { binding, SITE } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
-import { PRONI } from '@civgraph/api/queries/proni.js';
+import { PRONI } from '../../queries/proni.js';
 import { withShareTags } from '@civgraph/ui/templates/share.js';
-import { reportError } from '@civgraph/api/handlers/_error.js';
+import { reportError } from '../_error.js';
+import { serveRecordPage } from './page.js';
 
 // Bump when apps/proni-search/index.html changes in a way the edge copy must not outlive.
 const SHELL_VERSION = 'v20';
@@ -153,3 +154,10 @@ export async function serveShell(context) {
     },
   });
 }
+
+/**
+ * GET /proni/<reference…>: the shell with the record rendered into it (page.js), 404 for a reference
+ * the catalogue does not hold; the client router takes over from there.
+ * @param {FunctionContext} context
+ */
+export const serveProniRecord = (context) => serveRecordPage(context, serveShell);

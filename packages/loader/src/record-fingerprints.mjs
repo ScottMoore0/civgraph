@@ -5,7 +5,7 @@
  *
  * WHAT A PAGE IS DRAWN FROM (FINGERPRINT_SOURCES)
  *
- * Per page type, the tables of the rows its page shows (functions/_browse-page.js, the record
+ * Per page type, the tables of the rows its page shows (packages/api/src/pages/browse-page.js, the record
  * templates and the /_api views Browse reads), each read once and hashed per record: SHA-1 over the
  * JSON of each row's values in primary-key order, less the sort key the stable-order pass rewrites
  * (the schema's `stableOrder.sort`, packages/loader/src/stable-order.mjs). That key is where a row
