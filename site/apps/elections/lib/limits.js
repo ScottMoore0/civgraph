@@ -120,10 +120,11 @@ export function contestLimits(sheet, contest = {}) {
 export const winnersOnly = (contest) => isWinnersOnlyRecord(contest);
 
 /**
- * Whether a contest is a seat filed at the Union, 1 January 1801 (core's rule): no poll.
- * @param {{ candidatesRecorded?: unknown }} contest
+ * Whether a contest, or a row of an election summary, is a seat filed at the Union, 1 January
+ * 1801 (core's rule): no poll.
+ * @param {object} contest
  */
-export const unionRoll = (contest) => isUnionRollRecord(contest);
+export const unionRoll = (contest) => isUnionRollRecord(/** @type {{ candidatesRecorded?: unknown }} */ (contest));
 
 /** The note of a contest's candidates with no vote figure. @param {number} n @param {(v: number) => string} fmt @returns {Limit | null} */
 export const votesMissingNote = (n, fmt) => (n > 0 ? { id: 'votes', sentences: [counted('votesMissing', n, fmt)] } : null);

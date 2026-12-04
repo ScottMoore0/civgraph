@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { PETITION_OUTCOMES, petitionErrors, petitionNote, petitionsByContest, petitionText } from '../../packages/core/src/election-petitions.mjs';
+import { PETITION_OUTCOMES, petitionErrors, petitionNote, petitionsByContest, petitionText } from '@civgraph/core/election-petitions.mjs';
 
 const ROOT = process.cwd();
 const ELECTIONS = path.join(ROOT, 'data/elections-source/data/elections');

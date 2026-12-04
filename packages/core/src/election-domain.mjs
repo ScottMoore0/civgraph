@@ -86,9 +86,9 @@ export const PARTY_LIST_CANDIDACY = 'party-list';
 
 /**
  * True for a candidacy that is a party's list (PARTY_LIST_CANDIDACY), not a person.
- * @param {{ candidacyKind?: unknown } | null | undefined} candidate
+ * @param {object | null | undefined} candidate  any candidate row
  */
-export const isPartyListCandidacy = (candidate) => candidate?.candidacyKind === PARTY_LIST_CANDIDACY;
+export const isPartyListCandidacy = (candidate) => /** @type {{ candidacyKind?: unknown } | null | undefined} */ (candidate)?.candidacyKind === PARTY_LIST_CANDIDACY;
 
 /**
  * One contest's result as summarizeResult builds it (an election bundle's `results[]` item):
