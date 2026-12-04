@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T18:30:28.800Z",
+  "generatedAt": "2026-12-04T19:36:05.960Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-04T18:07:01.655Z",
-      "entries": 2683,
+      "generatedAt": "2026-12-04T19:15:21.903Z",
+      "entries": 2682,
       "totals": {
-        "elections": 2683,
+        "elections": 2682,
         "loadable": 767,
-        "placeholders": 662,
+        "placeholders": 661,
         "matchedConstituencies": 7797,
-        "unmatchedConstituencies": 14730
+        "unmatchedConstituencies": 14733
       }
     },
     "browse": {
-      "total": 27955,
-      "parents": 2745,
-      "subEntries": 25210,
-      "overallSubEntries": 2683,
-      "constituencySubEntries": 22527
+      "total": 27956,
+      "parents": 2744,
+      "subEntries": 25212,
+      "overallSubEntries": 2682,
+      "constituencySubEntries": 22530
     },
     "sources": {
-      "sourceDetailFiles": 2745,
+      "sourceDetailFiles": 2744,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
       "sourceRecordsWithNoReferences": 1411,
       "sourceRecordsWithOneReference": 133,
-      "sourceRecordsWithMultipleReferences": 1139,
+      "sourceRecordsWithMultipleReferences": 1138,
       "subEntriesWithNoReferences": 13108,
       "subEntriesWithOneReference": 170,
-      "subEntriesWithMultipleReferences": 11932
+      "subEntriesWithMultipleReferences": 11934
     },
     "resultBundles": {
-      "loaded": 2683,
+      "loaded": 2682,
       "missing": 0,
-      "resultRows": 22527,
+      "resultRows": 22530,
       "matchedRows": 7797,
-      "unmatchedRows": 14730,
-      "candidateRows": 85503,
-      "electedRows": 49601,
-      "rowsWithCountDetail": 22506,
-      "rowsWithAnimationPayload": 22506,
-      "rowsExpectedTransferData": 4553,
+      "unmatchedRows": 14733,
+      "candidateRows": 85557,
+      "electedRows": 49621,
+      "rowsWithCountDetail": 22509,
+      "rowsWithAnimationPayload": 22509,
+      "rowsExpectedTransferData": 4557,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 12016
+      "candidateRowsWithoutParty": 11939
     },
     "colours": {
       "auditFilePresent": true,
@@ -311,12 +311,12 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2557
+      "warning": 2550
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 133,
-      "candidate-party-missing": 1012,
+      "candidate-party-missing": 1005,
       "source-record-no-references": 1411
     }
   },
@@ -325,7 +325,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2745 parent elections, manifest has 2683."
+      "message": "Browse has 2744 parent elections, manifest has 2682."
     },
     {
       "severity": "warning",
@@ -1093,7 +1093,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "antrim-county-council__1967-06-01",
-      "message": "26 candidate rows have no party/label. Examples: William Robert Yarr in Aghalee; William Millar Cameron in Ahoghill; William Clark in Antrim; Alexander McConnell in Ballyclare; Allan Johnston in Ballymena."
+      "message": "24 candidate rows have no party/label. Examples: William Robert Yarr in Aghalee; William Millar Cameron in Ahoghill; William Clark in Antrim; Alexander McConnell in Ballyclare; Allan Johnston in Ballymena."
     },
     {
       "severity": "warning",
@@ -1225,7 +1225,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "down-county-council__1967-06-01",
-      "message": "19 candidate rows have no party/label. Examples: Richard John Dougherty in Ardglass; Edward McVeigh in Ballynahinch; William Smyth in Banbridge; Frederick Charles Tughan in Bangor; Felix McKenna in Castlewellan."
+      "message": "18 candidate rows have no party/label. Examples: Richard John Dougherty in Ardglass; Edward McVeigh in Ballynahinch; William Smyth in Banbridge; Frederick Charles Tughan in Bangor; Felix McKenna in Castlewellan."
     },
     {
       "severity": "warning",
@@ -1675,7 +1675,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1967-05-17",
-      "message": "35 candidate rows have no party/label. Examples: J. M'Parland in North Ward; P. Hand in North Ward; C. Hughes in North Ward; W. Hughes in North Ward; J. Pearse in North Ward."
+      "message": "1 candidate rows have no party/label. Examples: H. Golding in West Ward."
     },
     {
       "severity": "warning",
@@ -3107,12 +3107,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "downpatrick-urban-district-council__1961-05-17",
-      "message": "3 candidate rows have no party/label. Examples: John Perry in Downpatrick; John Carville in Downpatrick; Joseph Kelly in Downpatrick."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "dromore-urban-district-council__1961-05-17",
       "message": "Election source detail record has no references."
@@ -3248,12 +3242,6 @@
       "category": "source-record-no-references",
       "key": "newtownabbey-urban-district-council__1961-05-17",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newtownabbey-urban-district-council__1961-05-17",
-      "message": "1 candidate rows have no party/label. Examples: Speedie Adair in Whitehouse."
     },
     {
       "severity": "warning",
@@ -4064,12 +4052,6 @@
       "category": "source-record-no-references",
       "key": "newtownabbey-urban-district-council__1958-05-21",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newtownabbey-urban-district-council__1958-05-21",
-      "message": "1 candidate rows have no party/label. Examples: Robert Hugh Kirkpatrick in Jordanstown."
     },
     {
       "severity": "warning",
@@ -5489,12 +5471,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "tyrone-county-council__1952-06-05",
-      "message": "1 candidate rows have no party/label. Examples: J. F. Stewart in Donaghmore."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "antrim-town-commissioners__1952-05-21",
       "message": "Election source detail record has no references."
@@ -6674,12 +6650,6 @@
       "category": "source-record-no-references",
       "key": "newcastle-urban-district-council__1949-05-18",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newcastle-urban-district-council__1949-05-18",
-      "message": "2 candidate rows have no party/label. Examples: J. M'Kibbin in Newcastle; W. Dargan in Newcastle."
     },
     {
       "severity": "warning",
@@ -9043,7 +9013,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "omagh-rural-district-council__1936-06-03",
-      "message": "24 candidate rows have no party/label. Examples: Owen M'Cusker in Aughafad; Fred M'Ivor in Bancran; John Hutton in Beragh; Dominick M'Crossan in Camderry; Patrick Quinn in Carrickmore."
+      "message": "19 candidate rows have no party/label. Examples: Owen M'Cusker in Aughafad; John Hutton in Beragh; Dominick M'Crossan in Camderry; W. F. Porter in Castletown; William Watson in Corlea."
     },
     {
       "severity": "warning",
@@ -9469,7 +9439,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1936-05-15",
-      "message": "8 candidate rows have no party/label. Examples: G. W. Holt in North Ward; Joseph Fisher in North Ward; Acheson Littlewood in North Ward; W. J. Wylie in North Ward; Thos. Elliott in North Ward."
+      "message": "7 candidate rows have no party/label. Examples: G. W. Holt in North Ward; Joseph Fisher in North Ward; Acheson Littlewood in North Ward; W. J. Wylie in North Ward; Thos. Elliott in North Ward."
     },
     {
       "severity": "warning",
@@ -9847,7 +9817,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "magherafelt-rural-district-council__1933-06-02",
-      "message": "2 candidate rows have no party/label. Examples: David W. Wallace in Lissan Upper; D. M'Clure in Salterstown."
+      "message": "1 candidate rows have no party/label. Examples: D. M'Clure in Salterstown."
     },
     {
       "severity": "warning",
@@ -11173,7 +11143,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "omagh-rural-district-council__1930-06-04",
-      "message": "4 candidate rows have no party/label. Examples: Michael Fox in Crockanboy; Solomon Morris in Fallagh; Daniel M'Crea in Glenlark; John M'Farland in Maine."
+      "message": "1 candidate rows have no party/label. Examples: Daniel M'Crea in Glenlark."
     },
     {
       "severity": "warning",
@@ -11197,7 +11167,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "tyrone-county-council__1930-06-04",
-      "message": "23 candidate rows have no party/label. Examples: J. J. Rea in Aughnacloy; James Higgins in Ballygawley; John Gray in Benburb; H. K. M'Aleer in Carrickmore; W. J. M'Mullan in Castlecaulfield."
+      "message": "22 candidate rows have no party/label. Examples: J. J. Rea in Aughnacloy; James Higgins in Ballygawley; John Gray in Benburb; H. K. M'Aleer in Carrickmore; James G. Leitch in Castlederg."
     },
     {
       "severity": "warning",
@@ -11305,7 +11275,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "south-down-rural-district-council__1930-05-30",
-      "message": "17 candidate rows have no party/label. Examples: William Gibney in Annalong; James McMorrow in Attical; Robert Forsythe, M.C.C. in Ballinran; Joseph Annett in Ballymartin; William Wilkinson in Brackenagh."
+      "message": "16 candidate rows have no party/label. Examples: William Gibney in Annalong; James McMorrow in Attical; Robert Forsythe, M.C.C. in Ballinran; Joseph Annett in Ballymartin; William Wilkinson in Brackenagh."
     },
     {
       "severity": "warning",
@@ -12349,19 +12319,13 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "clogher-rural-district-council__1927-06-01",
-      "message": "3 candidate rows have no party/label. Examples: James Welsh in Augher; Richard Vance in Aughnacloy Urban; Francis M'Carroll in Foremass."
+      "message": "2 candidate rows have no party/label. Examples: James Welsh in Augher; Francis M'Carroll in Foremass."
     },
     {
       "severity": "warning",
       "category": "source-record-no-references",
       "key": "cookstown-rural-district-council__1927-06-01",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "cookstown-rural-district-council__1927-06-01",
-      "message": "17 candidate rows have no party/label. Examples: Ezekiel Watters in Ballyclog; James Loughran in Beaghmore; Hugh Duff in Coagh; S. S. Anderson in Grange; Michael M'Gurk in Killeenan."
     },
     {
       "severity": "warning",
@@ -12374,12 +12338,6 @@
       "category": "source-record-no-references",
       "key": "omagh-rural-district-council__1927-06-01",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "omagh-rural-district-council__1927-06-01",
-      "message": "2 candidate rows have no party/label. Examples: Patrick Clarke in Fallagh; Philip M'Caffrey in Fintona."
     },
     {
       "severity": "warning",

@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T17:55:52.252Z",
+  "generatedAt": "2026-12-04T19:33:32.900Z",
   "description": "Headline site figures, computed once from their sources so no page hard-codes them. See scripts/build/build-site-stats.mjs for what each one counts.",
   "stats": {
     "publicMaps": 800,
-    "electionContests": 22527,
-    "candidacies": 85503,
-    "people": 37889,
+    "electionContests": 22530,
+    "candidacies": 85557,
+    "people": 37905,
     "scannedBooks": 67,
-    "cataloguedSources": 40144,
-    "elections": 2683,
+    "cataloguedSources": 40143,
+    "elections": 2682,
     "mapsToBeAdded": 189,
     "catalogueEntries": 1134,
     "renderedLayers": 1343,
     "proniRecords": 1538177,
-    "graphEntities": 320792,
-    "graphStatements": 2285555
+    "graphEntities": 320861,
+    "graphStatements": 2286434
   },
   "labels": {
     "publicMaps": "public maps",
@@ -35,7 +35,7 @@
   "provenance": {
     "publicMaps": "data/catalogue/catalogue.json :: series[].members[] + series[].local[], distinct ids (src/public-map.mjs catalogueMapIds)",
     "mapsToBeAdded": "data/catalogue/catalogue.json :: series[].todo[] not shown as a map (src/public-map.mjs catalogueToBeAddedIds)",
-    "electionContests": "tmp/records/elections/*.json :: count of results[] across 2683 elections",
+    "electionContests": "tmp/records/elections/*.json :: count of results[] across 2682 elections",
     "candidacies": "tmp/records/elections/*.json :: total results[].candidates[] entries",
     "people": "data/browse/persons.json :: total",
     "scannedBooks": "data/database/books.json :: books[]",
