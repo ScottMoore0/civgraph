@@ -548,7 +548,13 @@
      "underReview": {
       "from": "1921-01-01",
       "to": "1967-12-31",
-      "why": "Owner decision O10, 29 Nov 2026: the councils' 1921-67 results launch with a note that they are under review, until the fixes of D:/civgraph-intake/wave19-2026-11-18/landing/ni-councils-fix-worklist.md land; narrow or drop these dates as bodies are cleared."
+      "why": "Owner decision O10, 29 Nov 2026: the councils' 1921-67 results launch with a note that they are under review, until the fixes of D:/civgraph-intake/wave19-2026-11-18/landing/ni-councils-fix-worklist.md land; narrow or drop these dates as bodies are cleared.",
+      "cleared": [
+       {
+        "body": "enniskillen-borough-council-aldermen",
+        "why": "Owner decision #11, 30 Nov 2026: the note is lifted council by council once all of that council's rounds pass (the source archive passed its image sample; no open review or unresolved data flag; every shortfall in winners explained). Its one round, 1949-05-18, passes: both contests read on the Irish Newspaper Archives (passed sample), no review, no flag (the per-round list is in the w40-decisions landing note)."
+       }
+      ]
      }
     },
     {

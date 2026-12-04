@@ -25,14 +25,18 @@ export const UNDER_REVIEW_TEXT = Object.freeze({
 /**
  * Whether an election's results carry the under-review note (owner, 29 Nov 2026, O10): its body's
  * Elections home group has an `underReview` span (the registry: Northern Ireland councils
- * 1921-67) and the election's date is in it.
+ * 1921-67), the election's date is in it, and the body is not one the span lists as `cleared`
+ * (owner decision #11, 30 Nov 2026: the note is lifted council by council once all of that
+ * council's rounds pass).
  * @param {unknown} slug  the election's body
  * @param {unknown} date  the election's date (YYYY-MM-DD)
  */
 export function electionUnderReview(slug, date) {
-  const span = /** @type {{ underReview?: { from: string, to: string } } | null} */ (firstGroup(electionGroups.electionsHome.groups, String(slug ?? '')))?.underReview;
+  const body = String(slug ?? '');
+  const span = /** @type {{ underReview?: { from: string, to: string, cleared?: Array<{ body: string }> } } | null} */ (firstGroup(electionGroups.electionsHome.groups, body))?.underReview;
   const d = String(date ?? '').slice(0, 10);
-  return !!span && /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= span.from && d <= span.to;
+  if (!span || (span.cleared || []).some((c) => c.body === body)) return false;
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= span.from && d <= span.to;
 }
 
 /** The groups of a person's or party's election history, in display order. @type {readonly string[]} */
