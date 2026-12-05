@@ -21,7 +21,7 @@ code	browse	site/browse/browse.js	, detailDir: null, layer:
 part	catalogue	packages/map/src/catalogue/view-maps.js	, found by
 prose	pages	site/index.html	, how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and at Westminster.
 prose	pages	site/pages/about.html	, line up with some ward edges exactly, so those edges can be reused instead of traced.
-data	app	packages/map/src/ui-controller.js	, Northern Ireland, UK
+data	app	packages/map/src/ui/search-box.js	, Northern Ireland, UK
 part	browse	site/browse/browse.js	, plus raw JSON
 code	words	site/apps/words/words.js	, text: row[1], translate:
 part	browse	site/browse/browse.js	, the first {x} rows
@@ -36,17 +36,17 @@ prose	search	site/apps/qub-catalogue/views.js	“Within Civgraph scope” is Civ
 part	catalogue	packages/map/src/catalogue/view-elections.js	({x} hidden by the filters)
 part	app	packages/map/src/entity-detail-data.mjs	(aldermen)
 part	app	packages/map/src/entity-detail-data.mjs	(counties)
-part	app	packages/map/src/ui-controller.js	(English)
+part	app	packages/map/src/ui/map-details.js	(English)
 data	catalogue	packages/map/src/catalogue/view-maps.js	(ONS, Royal Mail and OS data © Crown copyright and database right)
 part	app	packages/map/app/election-manager.js	{x} {x} returned unopposed. {x}
 part	browse	site/browse/browse.js	{x} {x}, each with its source
 part	app	packages/map/src/app/entity-bridge.js	{x} could not be {x}.
 part	browse	site/browse/browse.js	{x} in {x}. “Against own party” counts votes on the other side from most of the member's party (the party they were elected for).
 code	pages	scripts/build/build-status.mjs	{x} map shelves ({x} known editions)
-part	app	packages/map/src/ui-controller.js	{x} map{x} in this category
-part	app	packages/map/src/ui-controller.js	{x} map{x} in this class
+part	app	packages/map/src/ui/explore-tab.js	{x} map{x} in this category
+part	app	packages/map/src/ui/explore-tab.js	{x} map{x} in this class
 part	pages	scripts/build/build-status.mjs	{x} on the site
-part	app	packages/map/src/ui-controller.js	{x} party-list {x} (such as the 1996 Forum's regional lists) {x} not a person and {x} left out.
+part	app	packages/map/src/ui/entity-pages.js	{x} party-list {x} (such as the 1996 Forum's regional lists) {x} not a person and {x} left out.
 part	app	packages/map/src/views/election-renderer.mjs	{x} result {x} not styled on the map because no exact converted geography match is available yet.
 part	app	packages/map/src/app/timeline/since.mjs	{x}, no boundary changes.
 part	browse	site/browse/browse.js	{x}: {x}, in the Civgraph semantic graph.
@@ -58,14 +58,14 @@ prose	pages	site/pages/about.html	58 organisations
 prose	pages	site/apps/index.html	A faster, independent interface to search all
 prose	words	site/apps/words/index.html	A gap means no sittings, or no members in scope, that year. A dotted stretch means fewer than 100,000 words were spoken that year in the chambers shown, so one speech can swing the rate. Older reports were scanned, so expect some misread words before the 1990s.
 prose	words	site/apps/words/index.html	A rate is uses per million words spoken in the same chamber, year, party and language. When lines combine chambers or parties, the uses and the words are each added up first, so the rate is never an average of rates. Smoothing does the same over a window of years.
-data	app	packages/map/src/ui-controller.js	ABC Council
+data	app	packages/map/src/ui/catalogue-filters.js	ABC Council
 part	browse	site/browse/browse.js	Add {x}
-data	app	packages/map/src/ui-controller.js	Administrative Areas (Northern Ireland) (1920-1973)
-data	app	packages/map/src/ui-controller.js	Administrative Regions
+data	app	packages/map/src/ui/flat-view-render.js	Administrative Areas (Northern Ireland) (1920-1973)
+data	app	packages/map/src/ui/flat-view-render.js	Administrative Regions
 part	browse	site/browse/browse.js	All {x}
 data	words	site/apps/words/words.js	all selected chambers
-data	app	packages/map/src/ui-controller.js	An Garda Síochána Areas
-data	app	packages/map/src/ui-controller.js	An Garda Síochána Areas (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	An Garda Síochána Areas
+data	app	packages/map/src/ui/flat-view-render.js	An Garda Síochána Areas (Republic of Ireland)
 part	app	packages/map/app/election-manager.js	and are drawn without results.{x}
 prose	words	site/apps/words/index.html	are as each source records them at the date of the speech, grouped under Civgraph's party records where one exists (so
 prose	words	site/apps/words/index.html	are different terms. Two-word phrases are counted within a paragraph.
@@ -76,35 +76,35 @@ code	app	packages/map/app/election-manager.js	armagh city banbridge and craigavo
 data	app	packages/map/app/election-manager.js	Armagh City Banbridge Craigavon
 data	app	packages/map/app/election-manager.js	Armagh City, Banbridge and Craigavon
 data	app	packages/map/app/election-manager.js	Armagh, Banbridge and Craigavon
-data	app	packages/map/src/ui-controller.js	Assembly Areas (1998-)
-data	app	packages/map/src/ui-controller.js	Assembly Constituencies (1973)
-data	app	packages/map/src/ui-controller.js	Assembly Constituencies (1982)
+data	app	packages/map/src/ui/flat-view-render.js	Assembly Areas (1998-)
+data	app	packages/map/src/ui/flat-view-render.js	Assembly Constituencies (1973)
+data	app	packages/map/src/ui/flat-view-render.js	Assembly Constituencies (1982)
 data	catalogue	packages/map/src/catalogue/search.js	Assembly NI Assembly Stormont MLA
 data	pages	scripts/build/build-status.mjs	B. M. Walker, Parliamentary Election Results in Ireland, 1801–1922 (Royal Irish Academy, 1978)
 data	app	packages/map/src/app/url-compat.mjs	Bangor Borough Council
 prose	pages	site/index.html,site/pages/about.html	baronies of Ireland
-data	app	packages/map/src/ui-controller.js	Belfast Cycle Network
+data	app	packages/map/src/ui/flat-view-render.js	Belfast Cycle Network
 code	app	packages/map/src/election/results-model.mjs	block vote
 data	words	site/apps/words/words.js	border, brexit
 code	app	packages/map/src/entity-detail-data.mjs	Borough
 prose	pages	site/pages/census-explorer.html	Boundaries move between censuses, so a figure for "the same place" in two years often needs re-basing. Northern Ireland as a whole needs none. The council and small-area comparisons below say which values are as published and which are
-data	app	packages/map/src/ui-controller.js	Britain and Ireland
-data	app	packages/map/src/ui-controller.js	Britain and Ireland Hills and Mountains
+data	app	packages/map/src/ui/flat-view-render.js	Britain and Ireland
+data	app	packages/map/src/ui/flat-view-render.js	Britain and Ireland Hills and Mountains
 code	app	packages/map/src/app/performance.js	Budgets
 code	app	packages/map/src/election/transport.mjs	bundle fetch returned {x}
-code	app	packages/map/src/ui-controller.js	button, input, select, textarea, a, label, .active-layer-item__opacity-panel, .active-layer-item__feature-list
+code	app	packages/map/src/ui/active-layers.js	button, input, select, textarea, a, label, .active-layer-item__opacity-panel, .active-layer-item__feature-list
 part	app	packages/map/app/election-manager.js	by council
 code	app	packages/map/src/app/performance.js	Cache entries
 code	search	packages/api/src/handlers/proni/shell.js,packages/api/src/handlers/qub/page.js,packages/api/src/handlers/libraries/page.js	Cache-Control
 prose	pages	site/pages/census-explorer.html	can be read on this page from Civgraph's copy.
 code	app	packages/map/app/election-manager.js	Candidate_Id
 code	app	packages/map/src/election/results-model.mjs	Candidate_Name
-data	app	packages/map/src/ui-controller.js	Carriageway and Footway Surface Defects
+data	app	packages/map/src/ui/flat-view-render.js	Carriageway and Footway Surface Defects
 prose	pages	site/pages/about.html	catalogue entries and
 part	app	packages/map/src/app/url-state.js	Catalogue: {x}{x}
 data	pages	site/pages/about.html	CC BY 4.0
 data	app	packages/map/src/views/election-renderer.mjs	CC BY-SA 4.0
-data	app	packages/map/src/ui-controller.js	Census Grid (2021) (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Census Grid (2021) (Northern Ireland)
 part	app	packages/map/src/app/timeline/since.mjs	Changes since {x}: {x} step{x}
 prose	pages	site/apps/index.html	Chart how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and by Irish and Northern Ireland members at Westminster, from 1803 to 2026, by chamber and party, and see who said them most.
 part	app	packages/map/src/election/source-list.mjs	cited for {x}
@@ -120,10 +120,10 @@ data	search	site/apps/proni-search/index.html	Closed
 prose	words	site/apps/words/index.html	Common words such as
 part	app	packages/map/app/election-manager.js	comparable elections
 code	app	packages/map/src/election/transport.mjs	constituency fetch returned {x}
-data	app	packages/map/src/ui-controller.js	Constitutional Convention Constituencies (1975)
+data	app	packages/map/src/ui/flat-view-render.js	Constitutional Convention Constituencies (1975)
 part	browse	site/browse/browse.js	Contains {x} {x}
-data	app	packages/map/src/ui-controller.js	Copernicus 30m DEM
-data	app	packages/map/src/ui-controller.js	Copernicus 30m DEM (Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Copernicus 30m DEM
+data	app	packages/map/src/ui/flat-view-render.js	Copernicus 30m DEM (Ireland)
 prose	pages	site/pages/about.html	Copernicus and the European Space Agency, Eurostat, the British Geological Survey, OpenTopography, the International Hydrographic Organization and Trinity College Dublin.
 code	app	packages/map/src/app/lazy-runtime.js	Could not load {x}
 part	catalogue	packages/map/src/catalogue/view-maps.js	council map
@@ -131,53 +131,53 @@ part	catalogue	packages/map/src/catalogue/view-elections.js	count area
 part	catalogue	packages/map/src/catalogue/view-elections.js	count areas
 code	app	packages/map/app/election-manager.js	Count_Number
 code	app	packages/map/src/election/results-model.mjs	counted as elected
-data	app	packages/map/src/ui-controller.js	Counties (Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Counties (Ireland)
 code	app	packages/map/src/entity-detail-data.mjs	County Borough
-data	app	packages/map/src/ui-controller.js	County Electoral Divisions (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	County Electoral Divisions (Northern Ireland)
 data	pages	site/pages/census-explorer.html	Creative Commons Attribution 4.0 International (CC BY 4.0)
-data	app	packages/map/src/ui-controller.js	CSO Electoral Divisions (Republic of Ireland) (2006-)
-data	app	packages/map/src/ui-controller.js	CSO Urban Areas (2022)
+data	app	packages/map/src/ui/flat-view-render.js	CSO Electoral Divisions (Republic of Ireland) (2006-)
+data	app	packages/map/src/ui/flat-view-render.js	CSO Urban Areas (2022)
 code	app	packages/map/app/election-manager.js	DÃ¡il Ã‰ireann
 data	catalogue,app,browse,words	packages/map/src/catalogue/view-elections.js,packages/map/src/app/helpers.mjs,packages/map/app/election-manager.js,packages/map/src/entity-detail-data.mjs,site/browse/browse.js,site/apps/words/words.js	Dáil
 data	catalogue	packages/map/src/catalogue/search.js	Dáil Dail Irish TD Oireachtas
-data	app	packages/map/src/ui-controller.js	Dáil Éireann Constituencies (1923-)
+data	app	packages/map/src/ui/flat-view-render.js	Dáil Éireann Constituencies (1923-)
 data	words	site/apps/words/index.html	Dáil Éireann, Seanad Éireann (1919–2026)
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Average household size
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Born in Northern Ireland
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Catholic community background
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Day-to-day activities limited
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Female population share
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Households with no car or van
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Level 4+ qualifications
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: No qualifications
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Owner-occupied households
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Population density
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Private-rented households
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Provides unpaid care
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Religion (% Catholic)
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Social-rented households
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Some ability in Irish
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Some ability in Ulster-Scots
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Total households
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Unemployed
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Usual resident population
-data	app	packages/map/src/ui-controller.js	Data - Census 2021: Work mainly at or from home
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Average household size
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Born in Northern Ireland
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Catholic community background
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Day-to-day activities limited
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Female population share
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Households with no car or van
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Level 4+ qualifications
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: No qualifications
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Owner-occupied households
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Population density
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Private-rented households
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Provides unpaid care
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Religion (% Catholic)
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Social-rented households
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Some ability in Irish
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Some ability in Ulster-Scots
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Total households
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Unemployed
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Usual resident population
+data	app	packages/map/src/ui/flat-view-render.js	Data - Census 2021: Work mainly at or from home
 part	pages	scripts/build/build-status.mjs	dataset that is
 part	pages	scripts/build/build-status.mjs	datasets that are
 code	app	packages/map/src/election/results-model.mjs	deemed elected
 data	words	site/apps/words/index.html	Democratic Unionist Party
-data	app	packages/map/src/ui-controller.js	Designated & Protected Sites (NIEA)
+data	app	packages/map/src/ui/flat-view-render.js	Designated & Protected Sites (NIEA)
 part	app	packages/map/app/election-manager.js	devolved elections
 code	app	packages/map/src/app/sources.js	Directory tile fallback
-data	app	packages/map/src/ui-controller.js	District Electoral Areas (1973-)
-data	app	packages/map/src/ui-controller.js	District Electoral Divisions (Northern Ireland) (1920-1973)
-data	app	packages/map/src/ui-controller.js	District Electoral Divisions/Wards (Ireland, pre-partition)
-data	app	packages/map/src/ui-controller.js	District-level Electoral Units
-data	app	packages/map/src/ui-controller.js	Dublin City Council - Open Data
-data	app	packages/map/src/ui-controller.js	Dublin Electoral Counties (1985)
-data	app	packages/map/src/ui-controller.js	Dún Laoghaire-Rathdown - Open Data
+data	app	packages/map/src/ui/flat-view-render.js	District Electoral Areas (1973-)
+data	app	packages/map/src/ui/flat-view-render.js	District Electoral Divisions (Northern Ireland) (1920-1973)
+data	app	packages/map/src/ui/flat-view-render.js	District Electoral Divisions/Wards (Ireland, pre-partition)
+data	app	packages/map/src/ui/flat-view-render.js	District-level Electoral Units
+data	app	packages/map/src/ui/flat-view-render.js	Dublin City Council - Open Data
+data	app	packages/map/src/ui/flat-view-render.js	Dublin Electoral Counties (1985)
+data	app	packages/map/src/ui/flat-view-render.js	Dún Laoghaire-Rathdown - Open Data
 prose	search	site/apps/library-search/views.js	Each record is the library’s own catalogue record, harvested from its public catalogue, with a link to the record in that catalogue. Holdings are as harvested, not live availability.
-data	app	packages/map/src/ui-controller.js	Education and Library Boards (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Education and Library Boards (Northern Ireland)
 code	browse	site/browse/browse.js	elected body
 code	app	packages/map/app/election-manager.js	election count detail
 code	app	packages/map/app/election-manager.js	election count paper values
@@ -191,53 +191,53 @@ code	app	packages/map/app/election-manager.js	Election overlay worker timed out
 code	app	packages/map/app/election-manager.js	Election overlay worker unavailable
 code	app	packages/map/src/election/panel-model.mjs	election pane size
 code	browse	site/browse/browse.js	elections: the whole index is not read
-data	app	packages/map/src/ui-controller.js	England and Wales
-data	app	packages/map/src/ui-controller.js	England and Wales Hills and Mountains
+data	app	packages/map/src/ui/flat-view-render.js	England and Wales
+data	app	packages/map/src/ui/flat-view-render.js	England and Wales Hills and Mountains
 prose	pages	site/pages/about.html	entities and
-data	app	packages/map/src/ui-controller.js	Environment, Water & Geology
-data	app	packages/map/src/ui-controller.js	Environmental Noise (END 2017)
-data	app	packages/map/src/ui-controller.js	EONI Polling Stations
+data	app	packages/map/src/ui/flat-view-render.js	Environment, Water & Geology
+data	app	packages/map/src/ui/flat-view-render.js	Environmental Noise (END 2017)
+data	app	packages/map/src/ui/flat-view-render.js	EONI Polling Stations
 data	app	packages/map/app/election-manager.js	European (Republic of Ireland)
-data	app	packages/map/src/ui-controller.js	European Commission
+data	app	packages/map/src/ui/catalogue-filters.js	European Commission
 data	catalogue	packages/map/src/catalogue/search.js	European Euro EU MEP European Parliament Irish
 data	catalogue	packages/map/src/catalogue/search.js	European Euro EU MEP European Parliament NI
 code	app	packages/map/src/election/palette.mjs	european parliament
-data	app	packages/map/src/ui-controller.js	European Parliament Constituencies (1979-)
+data	app	packages/map/src/ui/flat-view-render.js	European Parliament Constituencies (1979-)
 code	app	packages/map/src/election/palette.mjs	european parliament ireland
-data	app	packages/map/src/ui-controller.js	Eurostat
+data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	Eurostat
 prose	pages	site/pages/about.html	Every catalogued entity, with its count, at
 prose	pages	site/pages/census-explorer.html	Every table in NISRA's 2001 and 2011 bulk releases and the 2021 ready-made tables, with the titles NISRA gave them. Tables marked
 code	app	packages/map/src/app/export-context-state.mjs	export context outline load
 code	app	packages/map/src/app/performance.js	Fallbacks
-part	app	packages/map/app/maplibre-main-adapter.js,packages/map/src/ui-controller.js	Feature {x}
+part	app	packages/map/app/maplibre-main-adapter.js,packages/map/src/ui/tables-tab.js	Feature {x}
 prose	pages	site/apps/index.html	Find census tables for Northern Ireland (1926 to 2021) and the Republic of Ireland (1841 to 2022), read and download the figures, chart them across censuses, and open the boundaries they were counted on in the map.
 prose	pages	site/pages/census-explorer.html	Find census tables for Northern Ireland (1926 to 2021) and the Republic of Ireland (1841 to 2022), see the figures here, download them, follow them across censuses, and open the boundaries they were counted on in the map.
 prose	pages	site/pages/census-explorer.html	finds every cube with a religion breakdown.
-data	app	packages/map/src/ui-controller.js	Fingal - Open Data
+data	app	packages/map/src/ui/flat-view-render.js	Fingal - Open Data
 code	app	packages/map/src/election/results-model.mjs	first past post
 code	app	packages/map/app/election-manager.js	Firstname
 code	app	packages/map/src/ui-controller.js	flat catalogue render scheduled
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Fond
 part	app	packages/map/app/election-manager.js	For example: {x}.
-data	app	packages/map/src/ui-controller.js	Forum Constituencies (1996)
+data	app	packages/map/src/ui/flat-view-render.js	Forum Constituencies (1996)
 prose	pages	site/index.html	Four specific pieces of work need someone to take them on - historic Local Electoral Areas, town and urban districts, nineteenth-century Electoral Divisions, and Dáil election data - each with an experienced contributor to guide you. They are listed on the
 data	words	site/apps/words/index.html	Gaeilge
-data	app	packages/map/src/ui-controller.js	Gaeltacht Areas (Republic of Ireland)
-data	app	packages/map/src/ui-controller.js	Geological Survey Ireland - Bedrock & Karst
+data	app	packages/map/src/ui/flat-view-render.js	Gaeltacht Areas (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Geological Survey Ireland - Bedrock & Karst
 prose	pages	site/pages/about.html	gives citations for a record, a map, a dataset snapshot or the API.
-data	app	packages/map/src/ui-controller.js	Global Watersheds
-data	app	packages/map/src/ui-controller.js	GSNI Bedrock and Surface Geology
-data	app	packages/map/src/ui-controller.js	Habitat Networks
-data	app	packages/map/src/ui-controller.js	Habitat Networks (Ulster Wildlife)
+data	app	packages/map/src/ui/catalogue-filters.js	Global Watersheds
+data	app	packages/map/src/ui/flat-view-render.js	GSNI Bedrock and Surface Geology
+data	app	packages/map/src/ui/flat-view-render.js	Habitat Networks
+data	app	packages/map/src/ui/flat-view-render.js	Habitat Networks (Ulster Wildlife)
 code	app	packages/map/src/app/url-sync.mjs	hash listen
-data	app	packages/map/src/ui-controller.js	Health and Social Care Trusts (Northern Ireland) (2007)
+data	app	packages/map/src/ui/flat-view-render.js	Health and Social Care Trusts (Northern Ireland) (2007)
 code	app	packages/map/src/app/performance.js	Heap
-data	app	packages/map/src/ui-controller.js	Heritage & Built Environment
-data	app	packages/map/src/ui-controller.js	Heritage & Infrastructure (Republic of Ireland, Tailte Éireann)
-data	app	packages/map/src/ui-controller.js	High Value Datasets (Republic of Ireland, Tailte Éireann)
+data	app	packages/map/src/ui/flat-view-render.js	Heritage & Built Environment
+data	app	packages/map/src/ui/flat-view-render.js	Heritage & Infrastructure (Republic of Ireland, Tailte Éireann)
+data	app	packages/map/src/ui/flat-view-render.js	High Value Datasets (Republic of Ireland, Tailte Éireann)
 prose	words	site/apps/words/index.html	Historic Hansard, from the UK Parliament Hansard archive (hansard-archive.parliament.uk). Contains Parliamentary information licensed under the
 prose	pages	site/pages/about.html	Historic parliamentary constituency maps, such as those at
-data	app	packages/map/src/ui-controller.js	Historic Sites
+data	app	packages/map/src/ui/flat-view-render.js	Historic Sites
 data	words	site/apps/words/index.html	House of Commons (1803–1918)
 data	words	site/apps/words/index.html	House of Commons, House of Lords (1919–2026)
 data	words	site/apps/words/words.js	housing, health
@@ -250,8 +250,8 @@ prose	search	site/apps/qub-catalogue/index.html	Independent QUB Library Search i
 prose	pages	site/pages/about.html	individual contributors, credited by name on the maps they made, among them Phelim Birch, Paddy Matthews and Scott Moore.
 prose	pages	site/maps/index.html	Interactive maps of the administrative geography and history of Ireland. The map viewer needs JavaScript (it renders with MapLibre GL / WebGL).
 part	browse	site/browse/browse.js	Internal IDs and source-map wiring{x}
-data	app	packages/map/src/ui-controller.js	Ireland / Northern Ireland
-data	app	packages/map/src/ui-controller.js	Ireland Hills and Mountains
+data	app	packages/map/src/ui/flat-view-render.js	Ireland / Northern Ireland
+data	app	packages/map/src/ui/flat-view-render.js	Ireland Hills and Mountains
 code	app	packages/map/src/election/palette.mjs	irish local
 prose	words	site/apps/words/index.html	Irish members' words before 1919 are a lower bound
 prose	words	site/apps/words/index.html	Irish.
@@ -263,21 +263,21 @@ part	app	packages/map/app/election-manager.js	its results did not arrive
 part	app	packages/map/src/election/election-group-methods.js,packages/map/src/election/grouped-year-methods.js	its results or map did not arrive
 prose	pages	site/pages/about.html	Its scope is the island of Ireland, its seas and outlying islands, and openly available civic data about it, whether that comes from governments and public bodies or from private organisations, groups and individuals. It is meant as a factual work of reference on Irish civic life, released under open licences and built to be easy for anyone to use.
 part	pages	scripts/build/build-status.mjs	Known rounds so far: {x} on the site and {x} documented as not held.
-part	app	packages/map/src/ui-controller.js	latest election
-data	app	packages/map/src/ui-controller.js	Legal Towns and Cities (Republic of Ireland)
-data	app	packages/map/src/ui-controller.js	LiDAR & 3D
-data	app	packages/map/src/ui-controller.js	LiDAR Point Clouds
-data	app	packages/map/src/ui-controller.js	LiDAR Point Clouds (3D)
+part	app	packages/map/src/ui/entity-pages.js	latest election
+data	app	packages/map/src/ui/flat-view-render.js	Legal Towns and Cities (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	LiDAR & 3D
+data	app	packages/map/src/ui/flat-view-render.js	LiDAR Point Clouds
+data	app	packages/map/src/ui/flat-view-render.js	LiDAR Point Clouds (3D)
 part	app	packages/map/src/views/timeline-view.mjs	line gone{x}
 data	app	packages/map/src/app/url-compat.mjs	Lisburn Borough Council
-data	app	packages/map/src/ui-controller.js	Local Authorities (Ireland, pre-partition)
-data	app	packages/map/src/ui-controller.js	Local Authorities (Northern Ireland) (1921)
-data	app	packages/map/src/ui-controller.js	Local Authorities (Republic of Ireland)
-data	app	packages/map/src/ui-controller.js	Local Authority Open Data
+data	app	packages/map/src/ui/flat-view-render.js	Local Authorities (Ireland, pre-partition)
+data	app	packages/map/src/ui/flat-view-render.js	Local Authorities (Northern Ireland) (1921)
+data	app	packages/map/src/ui/flat-view-render.js	Local Authorities (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Local Authority Open Data
 part	app	packages/map/app/election-manager.js	local elections
-data	app	packages/map/src/ui-controller.js	Local Electoral Areas (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Local Electoral Areas (Republic of Ireland)
 data	app	packages/map/src/app/helpers.mjs	Local Government (Ireland)
-data	app	packages/map/src/ui-controller.js	Local Government Districts (Northern Ireland) (1973-)
+data	app	packages/map/src/ui/flat-view-render.js	Local Government Districts (Northern Ireland) (1973-)
 part	catalogue	packages/map/src/catalogue/view-maps.js	Looking for {x}people…
 data	pages	scripts/build/build-status.mjs	M. Gallagher, Irish Elections 1922–44: Results and Analysis (PSAI Press, 1993)
 code	app	packages/map/src/election/results-model.mjs	made quota
@@ -285,33 +285,33 @@ prose	pages	site/pages/about.html	Many historic wards are simply stacks of townl
 prose	pages	site/index.html,site/pages/about.html	Map submissions go through an approved-contributor list, so the submission form only opens once an email address has been given access. If you would like to submit a map, email
 part	browse	site/browse/browse.js	map's record
 prose	pages	site/pages/about.html	Maps, scans, corrections and sources are all welcome. Contributed maps are credited to their creators, and our submission route records the contributor alongside the original's rights holder.
-data	app	packages/map/src/ui-controller.js	Markdown
+data	app	packages/map/src/ui/books.js	Markdown
 data	search	packages/ui/search-app/catalogue-views.js	MMS ID
 code	app	packages/map/src/ui-controller.js	mobile catalogue expanded
 part	search	site/apps/library-search/views.js	more than
 part	search	packages/ui/search-app/templates.js	More than
-data	app	packages/map/src/ui-controller.js	Municipal Districts (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Municipal Districts (Republic of Ireland)
 code	app	packages/map/src/app/url-sync.mjs	navigation push
-data	app	packages/map/src/ui-controller.js	Neighbourhood Renewal Areas (Northern Ireland)
-data	app	packages/map/src/ui-controller.js	NI Border Crossings & Pedestrian Crossings
-data	app	packages/map/src/ui-controller.js	NI Border Crossings & Pedestrian Crossings (DfI)
+data	app	packages/map/src/ui/flat-view-render.js	Neighbourhood Renewal Areas (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	NI Border Crossings & Pedestrian Crossings
+data	app	packages/map/src/ui/flat-view-render.js	NI Border Crossings & Pedestrian Crossings (DfI)
 data	catalogue	packages/map/src/catalogue/search.js	NI Convention Constitutional Convention
-data	app	packages/map/src/ui-controller.js	NI Devolved Constituencies
-data	app	packages/map/src/ui-controller.js	NI DfI Pothole Enquiries
-data	app	packages/map/src/ui-controller.js	NI DfI Pothole Enquiries (2014/15-2021/22)
-data	app	packages/map/src/ui-controller.js	NI DfI Road Surface Defects
-data	app	packages/map/src/ui-controller.js	NI DfI Road Surface Defects (2008/09-2021/22)
+data	app	packages/map/src/ui/flat-view-render.js	NI Devolved Constituencies
+data	app	packages/map/src/ui/flat-view-render.js	NI DfI Pothole Enquiries
+data	app	packages/map/src/ui/flat-view-render.js	NI DfI Pothole Enquiries (2014/15-2021/22)
+data	app	packages/map/src/ui/flat-view-render.js	NI DfI Road Surface Defects
+data	app	packages/map/src/ui/flat-view-render.js	NI DfI Road Surface Defects (2008/09-2021/22)
 data	catalogue	packages/map/src/catalogue/search.js	NI Forum Forum
-data	app	packages/map/src/ui-controller.js	NI Government Land & Property Register (snapshots)
+data	app	packages/map/src/ui/flat-view-render.js	NI Government Land & Property Register (snapshots)
 code	app	packages/map/src/election/ni-local-state.mjs	NI grouped local view
-data	app	packages/map/src/ui-controller.js	NI LiDAR Elevation Models
-data	app	packages/map/src/ui-controller.js	NI LiDAR Elevation Models (3D)
-data	app	packages/map/src/ui-controller.js	NI Livestock Density
-data	app	packages/map/src/ui-controller.js	NI Livestock Density (DAERA)
+data	app	packages/map/src/ui/flat-view-render.js	NI LiDAR Elevation Models
+data	app	packages/map/src/ui/flat-view-render.js	NI LiDAR Elevation Models (3D)
+data	app	packages/map/src/ui/flat-view-render.js	NI Livestock Density
+data	app	packages/map/src/ui/flat-view-render.js	NI Livestock Density (DAERA)
 data	catalogue	packages/map/src/catalogue/search.js	NI local council councils district council LGD local elections
-data	app	packages/map/src/ui-controller.js	NI Mineral & Mining Licences
+data	app	packages/map/src/ui/flat-view-render.js	NI Mineral & Mining Licences
 data	browse	site/browse/browse.js	NI MP CSV
-data	app	packages/map/src/ui-controller.js	NIEA Catchments, Waste & Water Bodies
+data	app	packages/map/src/ui/flat-view-render.js	NIEA Catchments, Waste & Water Bodies
 part	catalogue	packages/map/src/catalogue/view-books.js	No books match “{x}”.{x}
 code	app	packages/map/src/app/performance.js	No budget report
 code	app	packages/map/app/app.js	no map
@@ -325,7 +325,7 @@ data	app	packages/map/src/entity-detail-data.mjs	Northern Ireland (Europe)
 data	words	site/apps/words/index.html	Northern Ireland Assembly (1998–August 2012)
 data	words	site/apps/words/index.html	Northern Ireland Assembly (September 2012–2026)
 prose	words	site/apps/words/index.html	Northern Ireland Assembly open data
-data	app	packages/map/src/ui-controller.js	Northern Ireland Office
+data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	Northern Ireland Office
 prose	pages	site/pages/census-explorer.html	Northern Ireland: census reports and tables of the General Register Office for Northern Ireland and NISRA, Crown copyright, used under the
 code	app	packages/map/src/app/performance.js	not active
 code	app	packages/map/src/app/performance.js	not controlling this page yet
@@ -335,8 +335,8 @@ code	words	site/apps/words/words.js	notice err
 code	words	site/apps/words/words.js	notice warn
 code	words	site/apps/words/words.js	num over
 code	app	packages/map/app/election-manager.js,packages/map/src/election/results-model.mjs	Number_Of_Seats
-data	app	packages/map/src/ui-controller.js	NUTS 2 Regions (Ireland)
-data	app	packages/map/src/ui-controller.js	NUTS 3 Regions (2003) (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	NUTS 2 Regions (Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	NUTS 3 Regions (2003) (Northern Ireland)
 data	words	site/apps/words/index.html	O'Brien
 data	pages	site/pages/about.html	ODbL and CC BY-SA 4.0
 part	pages	scripts/build/build-status.mjs	of {x} known editions on the site, in {x}.
@@ -352,57 +352,57 @@ data	words	site/apps/words/index.html	Open Parliament Licence v3.0
 data	catalogue	packages/map/src/catalogue/view-maps.js	OpenStreetMap contributors
 data	pages	site/maps/index.html	OpenStreetMap Humanitarian
 prose	pages	site/pages/about.html	OpenStreetMap, parlconst.org, the Database of British and Irish Hills, Ulster Wildlife and the National Inventory of Architectural Heritage.
-data	app	packages/map/src/ui-controller.js	OPW Flood Extents
-data	app	packages/map/src/ui-controller.js	OSi
+data	app	packages/map/src/ui/flat-view-render.js	OPW Flood Extents
+data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	OSi
 prose	pages	site/pages/about.html	OSNI and Land & Property Services, NISRA, DAERA, the Northern Ireland Environment Agency, the Geological Survey of Northern Ireland, the Tellus survey, the Department for Infrastructure, the Department for Communities, the Police Service of Northern Ireland, Translink, NI Water and the Department of Health.
-data	app	packages/map/src/ui-controller.js	OSNI Map Sheet Coverage Grids and Benchmarks
-data	app	packages/map/src/ui-controller.js	OSNI Open Data
-data	app	packages/map/src/ui-controller.js	OSNI Printed Raster Maps
+data	app	packages/map/src/ui/flat-view-render.js	OSNI Map Sheet Coverage Grids and Benchmarks
+data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	OSNI Open Data
+data	app	packages/map/src/ui/flat-view-render.js	OSNI Printed Raster Maps
 part	pages	scripts/build/build-status.mjs	other version or local copy
 part	pages	scripts/build/build-status.mjs	other versions or local copies
 prose	pages	site/pages/about.html	Our data is also mirrored to the Internet Archive, so it stays available independently of this site. Civgraph holds a mirror of all data from Open Data NI and the Open Data Portal Ireland. Where a rights position hasn't been established, we record it as unestablished and the material stays unpublished until it's settled.
 part	pages	scripts/build/build-status.mjs	over 99.9%
 part	app	packages/map/app/election-manager.js	overall results
-data	app	packages/map/src/ui-controller.js	Paddy Matthews
-data	app	packages/map/src/ui-controller.js	Parlconst.org
-data	app	packages/map/src/ui-controller.js	Parliament of Northern Ireland Constituencies (1920-1973)
+data	app	packages/map/src/ui/catalogue-filters.js	Paddy Matthews
+data	app	packages/map/src/ui/catalogue-filters.js,packages/map/src/ui/map-cards.js	Parlconst.org
+data	app	packages/map/src/ui/flat-view-render.js	Parliament of Northern Ireland Constituencies (1920-1973)
 code	app	packages/map/src/app/entity-bridge.js	parties index {x}
 data	words	site/apps/words/words.js	partition, home rule
 code	app	packages/map/app/election-manager.js	Party_Name
-data	app	packages/map/src/ui-controller.js	Peacelines (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Peacelines (Northern Ireland)
 code	app	packages/map/src/app/performance.js	Performance status unavailable: {x}
 data	catalogue	packages/map/src/catalogue/view-maps.js	Photon
-data	app	packages/map/src/ui-controller.js	Physical Features (Republic of Ireland, Tailte Éireann)
-data	app	packages/map/src/ui-controller.js	Place Names (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Physical Features (Republic of Ireland, Tailte Éireann)
+data	app	packages/map/src/ui/flat-view-render.js	Place Names (Northern Ireland)
 part	catalogue	packages/map/src/catalogue/view-maps.js	places and
 part	catalogue	packages/map/src/catalogue/view-maps.js	Postcode from
 code	app	packages/map/src/election/palette.mjs	president of ireland
 data	catalogue	packages/map/src/catalogue/search.js	presidential president Uachtaran Irish
 part	search	site/apps/proni-search/index.html	PRONI data is held under Crown copyright and used under the
 part	search	site/apps/proni-search/index.html,site/apps/qub-catalogue/index.html,site/apps/library-search/index.html	provided by
-data	app	packages/map/src/ui-controller.js	PSNI Collisions
-data	app	packages/map/src/ui-controller.js	PSNI Collisions (2013-2018)
+data	app	packages/map/src/ui/flat-view-render.js	PSNI Collisions
+data	app	packages/map/src/ui/flat-view-render.js	PSNI Collisions (2013-2018)
 data	search	site/apps/proni-search/app.js	Public Record Office of Northern Ireland
 prose	words	site/apps/words/index.html	Rates.
 prose	words	site/apps/words/index.html	Reading the chart.
 part	search	site/apps/qub-catalogue/views.js	Record {x} is not among the records within Civgraph scope. If it is a QUB record, it is in the full catalogue file, and
 prose	search	site/apps/library-search/views.js	Records with the same OCLC number, ISBN, LCCN or ISSN, or else the same title, first author, year, format and page count, are shown as one title.
 part	search	site/apps/proni-search/app.js	Reference {x} - {x} record{x}: {x}
-data	app	packages/map/src/ui-controller.js	Referendum Counting Areas (1975-)
+data	app	packages/map/src/ui/flat-view-render.js	Referendum Counting Areas (1975-)
 code	app	packages/map/src/election/palette.mjs	referendum ireland
 data	catalogue	packages/map/src/catalogue/search.js	referendum referenda Irish
 data	catalogue	packages/map/src/catalogue/search.js	referendum referenda NI
-data	app	packages/map/src/ui-controller.js	Regions & Boundaries (Republic of Ireland, Tailte Éireann)
+data	app	packages/map/src/ui/flat-view-render.js	Regions & Boundaries (Republic of Ireland, Tailte Éireann)
 code	app	packages/map/src/app/performance.js	registered but not yet controlling this page
 part	app	packages/map/app/election-manager.js	renamed and redrawn, and a predecessor under a different name is not yet linked to it.
 code	app	packages/map/src/election/palette.mjs	republic of ireland
-data	app	packages/map/src/ui-controller.js	River Basin Districts
-data	app	packages/map/src/ui-controller.js	River Basin Districts (2016) (Northern Ireland)
-data	app	packages/map/src/ui-controller.js	River Basins
-data	app	packages/map/src/ui-controller.js	River Basins (2016) (Northern Ireland)
-data	app	packages/map/src/ui-controller.js	River Water Quality 1990–2018 - by parameter
-data	app	packages/map/src/ui-controller.js	Rivers (2016) (Northern Ireland)
-data	app	packages/map/src/ui-controller.js	Roads, Transport & Public Safety
+data	app	packages/map/src/ui/flat-view-render.js	River Basin Districts
+data	app	packages/map/src/ui/flat-view-render.js	River Basin Districts (2016) (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	River Basins
+data	app	packages/map/src/ui/flat-view-render.js	River Basins (2016) (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	River Water Quality 1990–2018 - by parameter
+data	app	packages/map/src/ui/flat-view-render.js	Rivers (2016) (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Roads, Transport & Public Safety
 part	pages	scripts/build/build-status.mjs	Rounds
 part	app	packages/map/src/views/election-renderer.mjs	row is
 part	app	packages/map/src/views/election-renderer.mjs	rows are
@@ -410,12 +410,12 @@ code	app	packages/map/src/app/performance.js	Runtime
 code	app	packages/map/src/entity-detail-data.mjs	Rural District
 part	catalogue	packages/map/src/catalogue/view-maps.js	s here
 part	browse	site/browse/browse.js	s record
-data	app	packages/map/src/ui-controller.js	Scotland
-data	app	packages/map/src/ui-controller.js	Scotland Hills and Mountains
-data	chrome,pages,app,words	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui-controller.js,site/apps/words/index.html	Scott Moore
+data	app	packages/map/src/ui/flat-view-render.js	Scotland
+data	app	packages/map/src/ui/flat-view-render.js	Scotland Hills and Mountains
+data	chrome,pages,app,words	packages/ui/src/templates/shell.js,site/index.html,site/pages/about.html,site/pages/census-explorer.html,site/pages/status.html,site/pages/api.html,site/apps/index.html,site/maps/index.html,site/404.html,packages/map/src/ui/catalogue-filters.js,site/apps/words/index.html	Scott Moore
 data	catalogue	packages/map/src/catalogue/search.js	Seanad Senate senator Oireachtas
 code	app	packages/map/app/app.js	search worker ready
-data	app	packages/map/src/ui-controller.js	Seas (2023) (These islands)
+data	app	packages/map/src/ui/flat-view-render.js	Seas (2023) (These islands)
 part	app	packages/map/app/election-manager.js	seat was
 part	app	packages/map/app/election-manager.js	seats were
 part	app	packages/map/app/election-manager.js	selected constituency
@@ -423,26 +423,26 @@ code	app	packages/map/src/app/performance.js	Service worker
 code	app	packages/map/src/app/service-worker-state.mjs	service worker registration
 code	app	packages/map/src/app/performance.js	service-worker API unavailable
 prose	words	site/apps/words/index.html	service. Contains Parliamentary information licensed under the
-data	app	packages/map/src/ui-controller.js	Settlements & Built-Up Areas
-data	app	packages/map/src/ui-controller.js	Settlements & Names (Republic of Ireland, Tailte Éireann)
-code	app	packages/map/src/ui-controller.js	Shape__Area
-code	app	packages/map/src/ui-controller.js	Shape_Area
+data	app	packages/map/src/ui/flat-view-render.js	Settlements & Built-Up Areas
+data	app	packages/map/src/ui/flat-view-render.js	Settlements & Names (Republic of Ireland, Tailte Éireann)
+code	app	packages/map/src/ui/feature-info.js	Shape__Area
+code	app	packages/map/src/ui/feature-info.js	Shape_Area
 part	app	packages/map/app/election-manager.js	Share of the vote at {x}{x}.
 part	catalogue	packages/map/src/catalogue/view-elections.js	Show {x} too
 part	app	packages/map/app/election-manager.js	Showing {x} of {x} comparable elections.
 part	browse	site/browse/browse.js	Showing {x} of {x} features.
 part	browse	site/browse/browse.js	Showing the first {x} of {x} features.
-data	app	packages/map/src/ui-controller.js	Small Census Units
-data	app	packages/map/src/ui-controller.js	Small Census Units (Northern Ireland) (2001-present)
-data	app	packages/map/src/ui-controller.js	Small Census Units (Republic of Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Small Census Units
+data	app	packages/map/src/ui/flat-view-render.js	Small Census Units (Northern Ireland) (2001-present)
+data	app	packages/map/src/ui/flat-view-render.js	Small Census Units (Republic of Ireland)
 prose	pages	site/index.html	So the boundaries were drawn in QGIS, by combining townlands and copying across identical wards from later time periods, and manually digitised along streets, fences, field edges and rail lines, checked against the scanned maps. That’s where Civgraph started.
 code	app	packages/map/app/maplibre-main-adapter.js	so unless you generated them locally every tile request will 404. Unset the flag to
 prose	pages	site/pages/about.html	Some boundaries do not change between reviews. Several 1992 wards were unchanged from 1985, so they can be copied across from a later digital map rather than redrawn.
 prose	pages	site/pages/about.html	Some of those tools exist today. The longer aim is that the whole linked record can be queried and analysed by anyone, and that any practically possible tool can be built on it.
 code	browse	site/browse/browse.js	Source detail {x} was not found in {x}
 part	browse	site/browse/browse.js	Source: {x}.
-part	app	packages/map/src/views/legend-view.mjs,packages/map/src/ui-controller.js	Source: {x}{x}{x}
-data	app	packages/map/src/ui-controller.js	South Dublin County Council - Open Data
+part	app	packages/map/src/views/legend-view.mjs,packages/map/src/ui/feature-info.js	Source: {x}{x}{x}
+data	app	packages/map/src/ui/flat-view-render.js	South Dublin County Council - Open Data
 data	pages	site/pages/about.html	Spatial NI
 data	browse	site/browse/browse.js	Staon
 prose	pages	site/pages/about.html	statements linking them
@@ -452,7 +452,7 @@ part	catalogue	packages/map/src/catalogue/view-elections.js	stood in {x} here an
 prose	words	site/apps/words/index.html	Stop words and cut-offs.
 code	app	packages/map/src/app/performance.js	Storage
 data	catalogue	packages/map/src/catalogue/search.js	Stormont NI Parliament Northern Ireland Parliament
-data	app	packages/map/src/ui-controller.js	Street Names (Northern Ireland)
+data	app	packages/map/src/ui/flat-view-render.js	Street Names (Northern Ireland)
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-fond
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-series
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-sub-series
@@ -460,19 +460,19 @@ data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-sub-sub-sub-series
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-sub-sub-sub-sub-series
 data	search	site/apps/proni-search/index.html,site/apps/proni-search/app.js	Sub-sub-sub-sub-sub-sub-series
-data	app	packages/map/src/ui-controller.js	Super Census Units
-data	app	packages/map/src/ui-controller.js	Super Census Units (Northern Ireland) (2001-present)
-data	app	packages/map/src/ui-controller.js	Surveys & Reference Maps
-data	app	packages/map/src/ui-controller.js	Tailte Eireann
-data	app	packages/map/src/ui-controller.js	Tailte Éireann
-data	app	packages/map/src/ui-controller.js	Tailte Éireann (OSI)
+data	app	packages/map/src/ui/flat-view-render.js	Super Census Units
+data	app	packages/map/src/ui/flat-view-render.js	Super Census Units (Northern Ireland) (2001-present)
+data	app	packages/map/src/ui/flat-view-render.js	Surveys & Reference Maps
+data	app	packages/map/src/ui/map-cards.js	Tailte Eireann
+data	app	packages/map/src/ui/map-cards.js	Tailte Éireann
+data	app	packages/map/src/ui/map-cards.js	Tailte Éireann (OSI)
 prose	pages	site/pages/about.html	Tailte Éireann, the Central Statistics Office, Geological Survey Ireland, Transport Infrastructure Ireland, the Office of Public Works, the National Parks and Wildlife Service, the Environmental Protection Agency, and the Department of Housing, Local Government and Heritage.
 data	browse	site/browse/browse.js	Taoiseach
-data	app	packages/map/src/ui-controller.js	TÉ Built-Up Areas
-data	app	packages/map/src/ui-controller.js	Tellus Airborne - raw flight-line data
-data	app	packages/map/src/ui-controller.js	Tellus Airborne Geophysics
-data	app	packages/map/src/ui-controller.js	Tellus Airborne Survey - Flight Lines
-data	app	packages/map/src/ui-controller.js	Tellus Stream Sediments and Soils
+data	app	packages/map/src/ui/flat-view-render.js	TÉ Built-Up Areas
+data	app	packages/map/src/ui/flat-view-render.js	Tellus Airborne - raw flight-line data
+data	app	packages/map/src/ui/flat-view-render.js	Tellus Airborne Geophysics
+data	app	packages/map/src/ui/flat-view-render.js	Tellus Airborne Survey - Flight Lines
+data	app	packages/map/src/ui/flat-view-render.js	Tellus Stream Sediments and Soils
 prose	pages	site/pages/about.html	That breadth is the point. The catalogue draws on
 prose	pages	site/index.html,site/pages/about.html	The
 prose	pages	site/index.html	The 1984 council wards - 552 boundaries, hand-digitised in QGIS for Civgraph because no digital version existed. The date slider sets the map to 1984, and the panel lists the same geography at 1972, 1993, 2012 and 2023.
@@ -502,26 +502,26 @@ prose	pages	site/pages/about.html	These are concrete pieces of work that would e
 part	app	packages/map/src/app/url-state.js	they were
 prose	search	site/apps/qub-catalogue/index.html	this app is not an official QUB service. Its catalogue records are reused under QUB’s metadata reuse policy, each with a link back to its record in QUB Library’s catalogue.
 prose	search	site/apps/library-search/index.html	this app is not an official service of any of them. Each record is the library’s own catalogue record, with a link back to it in that library’s catalogue.
-part	app	packages/map/src/ui-controller.js	this column
+part	app	packages/map/src/ui/map-details.js	this column
 part	app	packages/map/src/app/url-state.js	This link asks for {x} not found here, so {x} left out: {x}.
-data	app	packages/map/src/ui-controller.js	TII Transport Infrastructure
-data	app	packages/map/src/ui-controller.js	TII Transport Infrastructure (ROI National Roads)
+data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure
+data	app	packages/map/src/ui/flat-view-render.js	TII Transport Infrastructure (ROI National Roads)
 code	app	packages/map/app/app.js	timeline apply
 code	app	packages/map/src/app/timeline/playback.mjs	timeline playback
 code	app	packages/map/app/election-manager.js,packages/map/src/election/results-model.mjs	Total_Electorate
 code	app	packages/map/app/election-manager.js,packages/map/src/election/results-model.mjs	Total_Poll
 code	app	packages/map/src/election/results-model.mjs	Total_Votes
 code	app	packages/map/src/election/transfers-playback-state.mjs	transfers playback
-code	app	packages/map/src/ui-controller.js	transform {x}ms ease
-data	app	packages/map/src/ui-controller.js	Translink
-data	app	packages/map/src/ui-controller.js	Translink (NI Public Transport)
-data	app	packages/map/src/ui-controller.js	Transport Lines
-data	app	packages/map/src/ui-controller.js	Transport Network (Republic of Ireland, Tailte Éireann)
-data	app	packages/map/src/ui-controller.js	Travel To Work Areas (Northern Ireland) (2007-present)
+code	app	packages/map/src/ui/active-layers.js	transform {x}ms ease
+data	app	packages/map/src/ui/flat-view-render.js,packages/map/src/ui/map-cards.js	Translink
+data	app	packages/map/src/ui/flat-view-render.js	Translink (NI Public Transport)
+data	app	packages/map/src/ui/flat-view-render.js	Transport Lines
+data	app	packages/map/src/ui/flat-view-render.js	Transport Network (Republic of Ireland, Tailte Éireann)
+data	app	packages/map/src/ui/flat-view-render.js	Travel To Work Areas (Northern Ireland) (2007-present)
 prose	pages	site/pages/about.html	Turning the legal documents that define Local Electoral Area boundaries in the Republic - most of them freely available online - into digital boundaries, so local election results can be mapped to the areas that were actually in use. No scanned LEA maps exist, so the boundaries have to be built from the statutory descriptions.
 code	app	packages/map/src/election/results-model.mjs	Turnout_Pct
-data	app	packages/map/src/ui-controller.js	UK Parliamentary Constituencies
-data	app	packages/map/src/ui-controller.js	UK Parliamentary Constituencies (1885-)
+data	app	packages/map/src/ui/flat-view-render.js	UK Parliamentary Constituencies
+data	app	packages/map/src/ui/flat-view-render.js	UK Parliamentary Constituencies (1885-)
 part	pages	scripts/build/build-status.mjs	under 0.1%
 code	app	packages/map/src/entity-detail-data.mjs	Urban District
 code	app	packages/map/src/app/url-sync.mjs	URL restore
@@ -529,9 +529,9 @@ code	app	packages/map/src/app/url-sync.mjs	URL suspend
 data	pages	site/maps/index.html	USGS US Topo
 part	search	site/apps/proni-search/index.html	using PRONI data
 code	app	packages/map/app/election-manager.js,packages/map/src/election/results-model.mjs	Valid_Poll
-data	app	packages/map/src/ui-controller.js	Wards (Northern Ireland) (1973-)
+data	app	packages/map/src/ui/flat-view-render.js	Wards (Northern Ireland) (1973-)
 prose	pages	site/pages/about.html	Wards, DEAs, councils, constituencies, settlements and census data zones all have data attached to them: census and demographic statistics, election results, deprivation indicators, who stood and who won, public spending, geology, rivers, and distance to a hospital or a railway station.
-data	app	packages/map/src/ui-controller.js	Water Quality and Hydrology
+data	app	packages/map/src/ui/flat-view-render.js	Water Quality and Hydrology
 prose	pages	site/pages/about.html	We aim to record where every item came from. That's the discipline Civgraph runs on, and automated checks enforce it rather than leaving it to memory.
 prose	pages	site/index.html	We aim to update every layer with its provenance: the author, licence, and original source. Open Government Licence material from OSNI and NISRA in the north, CC BY 4.0 material from Tailte Éireann and the Central Statistics Office in the south, Crown copyright records, volunteer digitisation, and third-party datasets with attribution. Our data is also mirrored to the Internet Archive.
 data	catalogue	packages/map/src/catalogue/search.js	Westminster House of Commons UK parliament MP

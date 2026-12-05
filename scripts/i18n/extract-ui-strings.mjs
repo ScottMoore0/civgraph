@@ -24,13 +24,13 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { electionManagerSourceFiles, mapAppSourceFiles } from '../lib/map-app-source.mjs';
+import { electionManagerSourceFiles, mapAppSourceFiles, uiControllerSourceFiles } from '../lib/map-app-source.mjs';
 
 export const SURFACES = {
   chrome: ['packages/ui/src/templates/shell.js', 'site/partials/browse-shell.html', 'site/assets/site/site-chrome.js'],
   pages: ['site/index.html', 'site/pages/about.html', 'site/pages/census-explorer.html', 'site/pages/status.html', 'site/pages/api.html', 'site/apps/index.html', 'site/maps/index.html', 'site/404.html', 'site/offline.html', 'site/assets/pages/js/06-fallback-shell.js', 'site/assets/pages/js/07-fallback-stats.js'],
   catalogue: ['packages/map/src/catalogue/index.js', 'packages/map/src/catalogue/view-maps.js', 'packages/map/src/catalogue/view-elections.js', 'packages/map/src/catalogue/view-books.js', 'packages/map/src/catalogue/search.js', 'packages/map/src/catalogue/menu.js', 'packages/map/src/catalogue/split.js', 'packages/map/src/catalogue/slider.js', 'packages/map/src/catalogue/edit.js', 'packages/map/src/catalogue/geocoder.js', 'packages/map/src/catalogue/util.js'],
-  app: [...mapAppSourceFiles(), 'packages/map/app/boot.js', ...electionManagerSourceFiles(), 'packages/map/app/maplibre-main-adapter.js', 'packages/map/src/ui-controller.js', 'packages/map/src/entity-detail-data.mjs', 'packages/map/src/views/election-renderer.mjs', 'packages/core/src/election-view-model.mjs', 'packages/map/src/views/election-trend-chart.mjs', 'packages/map/src/election-trend-chart.mjs', 'packages/map/src/feature-loader.js'],
+  app: [...mapAppSourceFiles(), 'packages/map/app/boot.js', ...electionManagerSourceFiles(), 'packages/map/app/maplibre-main-adapter.js', ...uiControllerSourceFiles(), 'packages/map/src/entity-detail-data.mjs', 'packages/map/src/views/election-renderer.mjs', 'packages/core/src/election-view-model.mjs', 'packages/map/src/views/election-trend-chart.mjs', 'packages/map/src/election-trend-chart.mjs', 'packages/map/src/feature-loader.js'],
   browse: ['site/browse/browse.js'],
   // The search apps, /proni, /qub and /libraries, and the code they share (28 Nov 2026).
   search: ['packages/ui/search-app/controller.js', 'packages/ui/search-app/templates.js', 'site/apps/proni-search/index.html', 'site/apps/proni-search/app.js', 'packages/api/src/handlers/proni/shell.js', 'site/apps/qub-catalogue/index.html', 'site/apps/qub-catalogue/app.js', 'site/apps/qub-catalogue/views.js', 'site/apps/qub-catalogue/config.js', 'packages/api/src/handlers/qub/page.js', 'packages/ui/search-app/catalogue-views.js', 'site/apps/library-search/index.html', 'site/apps/library-search/app.js', 'site/apps/library-search/views.js', 'packages/api/src/handlers/libraries/page.js'],
