@@ -148,6 +148,9 @@ jobs:
       - name: Python for the test server
         run: apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python-is-python3 > /dev/null
       - run: npm ci --ignore-scripts
+      # The pages built from templates (proni-search among them), with their partials, import
+      # maps and cache tokens: they are not committed (scripts/lib/page-templates.mjs).
+      - run: npm run build:pages
       # No records build here: the gate's pages and specimens do not follow the data.
       - name: Compare or make the Linux baselines?
         id: baselines

@@ -38,6 +38,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TEMPLATE_PAGES, isTemplate } from '../lib/page-templates.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUT_DIR = 'dist';
@@ -66,9 +67,12 @@ export const BUILD_DIRS = ['app/build', 'build'];
  *   sw.js                    site/sw.source.js with its VERSION stamped (scripts/build/app-bundle.mjs)
  *   maps/classic/index.html  written from maps/index.html (scripts/build/app-bundle.mjs)
  *   app/js/...               copies of packages/map/src/jquery-shim.js and src/libs/ (app-bundle.mjs)
+ *   TEMPLATE_PAGES           pages written from their <name>.template.html, then stamped
+ *                            (scripts/build/page-templates.mjs); templates are never published
  */
 export const GENERATED_FILES = [
   'sw.js', 'maps/classic/index.html', 'app/js/jquery-shim.js', 'app/js/libs/flatgeobuf-geojson.min.js',
+  ...TEMPLATE_PAGES,
 ];
 
 /**
@@ -167,6 +171,7 @@ export function servedOf(rel) {
 export function isSiteFile(rel) {
   const p = toPosix(rel);
   if (INCLUDE_ANYWAY.includes(p)) return true;
+  if (isTemplate(p)) return false;
   if (!p.includes('/')) return ROOT_FILES.includes(p);
   const top = p.slice(0, p.indexOf('/'));
   // /pkg/ serves exactly the allowlisted package modules, nothing else under it.
