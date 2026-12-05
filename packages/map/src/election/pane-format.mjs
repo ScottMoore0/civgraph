@@ -120,13 +120,5 @@ export function formatElectionDate(value) {
   return formatDisplayDate(match[0]);
 }
 
-/** @param {unknown} value */
-export function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (char) => /** @type {string} */ (/** @type {Record<string, string>} */ ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]));
-}
+// The pane's escaping is core's (R2: use the package; w42-cleanup removed the copy).
+export { escapeHtml } from '../../../core/src/html.js';
