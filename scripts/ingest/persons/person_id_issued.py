@@ -340,12 +340,12 @@ def curated_name_refusal(pid, was_person, published, retired, declared_key, kept
     An id that was no person before and was published (a page from a source's own person id) or
     retired by a merge (a redirect) means somebody else. A declared key or a kept-apart row says
     the group is not the person of the name. Pure."""
-    if kept_apart:
-        return 'kept apart from the prior person of that id (person_id_kept_apart.csv)'
-    if declared_key:
-        return 'the group holds a declared identity key (label-blanked-identity-keys.csv), which joins nothing on the name'
     if not was_person and pid in (retired or ()):
         return 'retired by a merge (a redirect)'
     if not was_person and pid in (published or ()):
         return 'published for someone else (a page from a source\'s own person id)'
+    if kept_apart:
+        return 'kept apart from the prior person of that id (person_id_kept_apart.csv)'
+    if declared_key:
+        return 'the group holds a declared identity key (label-blanked-identity-keys.csv), which joins nothing on the name'
     return ''
