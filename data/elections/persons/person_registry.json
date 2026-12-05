@@ -1121706,29 +1121706,6 @@
    "provisional": false
   },
   {
-   "id": "p901077",
-   "personId": 901077,
-   "displayName": "Robert Loftus",
-   "aliases": [
-    "Robert Loftus"
-   ],
-   "matchKeys": [
-    "robert loftus"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
    "id": "p901078",
    "personId": 901078,
    "displayName": "Robert Lyndsey",
@@ -1125330,9 +1125307,11 @@
    "personId": 901243,
    "displayName": "Sir Robert Loftus",
    "aliases": [
-    "Sir Robert Loftus"
+    "Sir Robert Loftus",
+    "Robert Loftus"
    ],
    "matchKeys": [
+    "robert loftus",
     "sir robert loftus"
    ],
    "sourceIds": [],
@@ -1125346,7 +1125325,10 @@
    "parties": [],
    "keyedBy": "registered",
    "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
+   "provisional": false,
+   "mergedFrom": [
+    901077
+   ]
   },
   {
    "id": "p901244",
