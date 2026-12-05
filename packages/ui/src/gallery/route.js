@@ -28,7 +28,8 @@ import { recordHtml, refWidget } from '../templates/proni/record-view.js';
 import { legendBodyHtml, legendShellHtml, legendSummaryText } from '@civgraph/map/views/legend-view.mjs';
 import { partyStripHtml } from '@civgraph/map/views/party-strip-view.mjs';
 import { constituencyCardHtml } from '@civgraph/map/views/election-hover-card.mjs';
-import { renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
+import { createElectionRenderer, renderElectionSummaryFromViewModel } from '@civgraph/map/views/election-renderer.mjs';
+import { VIEWER_COLOURS } from '@civgraph/map/views/colours.mjs';
 import { buildTrendChartModel, layoutTrendChart, renderTrendChartSvg, trendLegendHtml } from '@civgraph/map/views/election-trend-chart.mjs';
 import { timelineChangesPanelHtml, timelineTicksHtml } from '@civgraph/map/views/timeline-view.mjs';
 import { buildTransfersModel } from '@civgraph/map/views/stv-transfers-model.mjs';
@@ -305,6 +306,8 @@ const MAP_SHEETS = ['assets/css/main.css', 'app/src/test2.css'];
  */
 const MAP_TRENDS_SHEETS = [...MAP_SHEETS, 'app/src/election-trends.css'];
 const MAP_TRANSFERS_SHEETS = [...MAP_SHEETS, 'app/src/stv-transfers.css'];
+/** The STV count viewer's own stylesheets (packages/map/stv-viewer/), which the map page links. */
+const MAP_VIEWER_SHEETS = [...MAP_SHEETS, 'app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'];
 
 /**
  * The frame's stand-ins for what surrounds a map component on its page (`frameStyle`, rules for the
@@ -370,6 +373,24 @@ function mapTransfersMarkup() {
 }
 
 /**
+ * The STV count viewer (packages/map/stv-viewer/stages2.js, the classic scripts): the markup the map
+ * app puts the count in (election-renderer.mjs renderAnimationNotice), and what its module
+ * (assets/ui/gallery/stv-viewer-specimen.js) hands the scripts: the Transfers specimen's count, the
+ * selection the app passes animateStages, and the viewer colours (views/colours.mjs), which the app
+ * hands them as globalThis.civgraphViewerColours.
+ */
+const STV_VIEWER_SAMPLE = {
+  payload: TRANSFERS_SAMPLE.payload,
+  colours: VIEWER_COLOURS,
+  selection: { date: 'sample', electedBody: TRANSFERS_SAMPLE.bodySlug, constituency: TRANSFERS_SAMPLE.constituency },
+};
+
+function mapStvViewerMarkup() {
+  const renderer = createElectionRenderer({ activeBundle: {}, currentResults: () => [], isLocalGovernmentElection: () => false, localBodyCount: () => 0 });
+  return renderer.renderAnimationNotice({ hasCountDetail: true, animationPayload: TRANSFERS_SAMPLE.payload, constituency: TRANSFERS_SAMPLE.constituency });
+}
+
+/**
  * The apps' own components (REFACTOR-PLAN.md G-4), each drawn in a frame of its own that loads the
  * shell's token, base and component sheets and its app's stylesheet, so the app's rules apply as on
  * its pages (dark rules on :root included), while its element rules (the Elections app styles every
@@ -395,8 +416,11 @@ function mapTransfersMarkup() {
  * LANDING rf10-gallery).
  *
  * The STV count viewer: the SVG transfers view (map-transfers, w29-transfers-svg) is drawn from
- * views/stv-transfers-*.mjs; the classic scripts of packages/map/stv-viewer/, which it
- * replaces behind a switch, build their drawing with DOM calls from page globals and have no specimen.
+ * views/stv-transfers-*.mjs; the classic scripts of packages/map/stv-viewer/, which it replaces
+ * behind a switch, build their drawing with DOM calls from page globals, so their specimen
+ * (map-stv-viewer, w41-r7-stv) loads them into its frame by URL and plays the same sample count to
+ * its last stage (assets/ui/gallery/stv-viewer-specimen.js). `sample` is the JSON a module is
+ * handed when it is not the shared SAMPLE.
  */
 export const APP_SPECIMENS = [
   {
@@ -493,6 +517,11 @@ export const APP_SPECIMENS = [
     render: mapTransfersMarkup,
   },
   {
+    id: 'map-stv-viewer', title: 'Map: an STV count, animated (the count viewer, at its last stage)', app: 'map', source: 'packages/map/stv-viewer/stages2.js', functions: ['animateStages'],
+    stylesheets: MAP_VIEWER_SHEETS, frameClass: 'election-pane__content', module: 'assets/ui/gallery/stv-viewer-specimen.js', sample: STV_VIEWER_SAMPLE,
+    render: mapStvViewerMarkup,
+  },
+  {
     id: 'map-timeline', title: 'Map: the timeline\'s ticks and years', app: 'map', source: 'packages/map/src/views/timeline-view.mjs', functions: ['timelineTicksHtml'],
     stylesheets: MAP_SHEETS, frameStyle: MAP_FRAME.timelineBar,
     render: mapTimelineTicksMarkup,
@@ -511,7 +540,7 @@ function appSpecimenSection(s) {
   return html`<section class="cg-gallery__specimen" id="${s.id}" aria-labelledby="${s.id}-h">
 <h3 id="${s.id}-h">${s.title}</h3>
 <p class="cg-gallery__source"><code>${s.source}</code> · ${s.functions.map((f, i) => html`${i ? ', ' : ''}<code>${f}()</code>`)}${s.app === 'browse' ? ' · markup only so far' : ''}</p>
-<div class="cg-gallery__example" data-gallery-island="${s.id}" data-stylesheets="${sheets}"${s.frameClass ? html` data-frame-class="${s.frameClass}"` : ''}${s.bodyAttributes ? html` data-body-attributes="${JSON.stringify(s.bodyAttributes)}"` : ''}${s.frameStyle ? html` data-frame-style="${s.frameStyle}"` : ''}${s.module ? html` data-module="/${s.module}" data-sample="${JSON.stringify(SAMPLE)}"` : ''}>${markup ? html`<template>${raw(markup)}</template>` : ''}</div>
+<div class="cg-gallery__example" data-gallery-island="${s.id}" data-stylesheets="${sheets}"${s.frameClass ? html` data-frame-class="${s.frameClass}"` : ''}${s.bodyAttributes ? html` data-body-attributes="${JSON.stringify(s.bodyAttributes)}"` : ''}${s.frameStyle ? html` data-frame-style="${s.frameStyle}"` : ''}${s.module ? html` data-module="/${s.module}" data-sample="${JSON.stringify(s.sample ?? SAMPLE)}"` : ''}>${markup ? html`<template>${raw(markup)}</template>` : ''}</div>
 ${markup ? code(markup) : ''}
 </section>`;
 }

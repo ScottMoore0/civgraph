@@ -3,10 +3,10 @@
  * (packages/core/src/state-machine.mjs). The viewer's classic scripts cannot import a module, so
  * the host page hands them VIEWER_MACHINES as globalThis.civgraphViewerMachines before it loads
  * them (packages/map/app/election-manager.js ensureElectionAnimationRuntime, beside
- * civgraphFormat and civgraphViewerColours). tests/unit/stv-viewer-machines.test.mjs walks every
+ * civgraphFormat and civgraphViewerColours). The unit test stv-viewer-machines.test.mjs walks every
  * move, the listed ones and the forbidden ones.
  */
-import { defineMachine } from '../../core/src/state-machine.mjs';
+import { defineMachine } from '@civgraph/core/state-machine.mjs';
 
 /**
  * A forum (list) count's playback, in stages2.js animateForumElection. Stopped: the step and

@@ -120,6 +120,7 @@
 
   <!-- Dependencies. The scripts read their state machines from this global when they run (the map
        app's election-manager.js hands it over the same way). -->
+  <script type="importmap">{ "imports": { "@civgraph/core/": "../../packages/core/src/" } }</script>
   <script type="module">
     import { VIEWER_MACHINES } from '../../packages/map/stv-viewer/state-machines.mjs';
     globalThis.civgraphViewerMachines = VIEWER_MACHINES;
