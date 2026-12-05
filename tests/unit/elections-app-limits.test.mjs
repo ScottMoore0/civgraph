@@ -131,8 +131,8 @@ test('every note is keyed for translation in en.json (R10)', () => {
 test('decision #11: a council cleared round by round loses the note; its neighbours keep it', async () => {
   const { electionUnderReview } = await import('@civgraph/registries/browser/election-group-lists.mjs');
   const registry = JSON.parse(readFileSync(new URL('../../data/registries/election-bodies.json', import.meta.url), 'utf8'));
-  const spans = JSON.stringify(registry).match(/"cleared":\[[^\]]*\]/g) || [];
-  assert.ok(spans.length > 0, 'the registry lists cleared councils');
+  const span = registry.groups.electionsHome.groups.find((/** @type {any} */ g) => g.underReview).underReview;
+  assert.ok(span.cleared.length > 0, 'the registry lists cleared councils');
   assert.equal(underReviewLimit({ bodySlug: 'enniskillen-borough-council-aldermen', date: '1949-05-18' }), null);
   assert.equal(electionUnderReview('enniskillen-borough-council-aldermen', '1949-05-18'), false);
   assert.equal(electionUnderReview('enniskillen-borough-council', '1958-05-21'), true, 'the borough council itself is not cleared whole');
@@ -147,11 +147,50 @@ test('decision #11: a council cleared round by round loses the note; its neighbo
     assert.equal(electionUnderReview(body, date), false, `${body} ${date}`);
   }
   assert.equal(electionUnderReview('dromore-urban-district-council', '1955-05-18'), true);
-  assert.equal(electionUnderReview('londonderry-county-borough-council', '1946-10-16'), true, 'the aldermen body is cleared, not the councillors');
-  // Each cleared body is a body with elections on file.
-  for (const body of [...spans.join('').matchAll(/"body":"([^"]+)"/g)].map((m) => m[1])) {
+  assert.equal(electionUnderReview('belfast-county-borough-council', '1923-01-15'), true, 'the aldermen body is cleared, not the councillors');
+  assert.equal(electionUnderReview('belfast-county-borough-council-aldermen', '1923-01-15'), false);
+  // 5 Dec 2026 (w42-council-review, item 17): eight more councils pass whole on the full ledger set.
+  for (const [body, date] of [['down-county-council', '1949-06-02'], ['londonderry-county-borough-council', '1946-10-16'], ['whitehead-urban-district-council', '1967-05-17']]) {
+    assert.equal(electionUnderReview(body, date), false, `${body} ${date}`);
+  }
+  // Each cleared body is a body with elections on file, and each round it lists is a round on file in the span.
+  for (const { body, rounds } of span.cleared) {
     assert.ok(existsSync(new URL(`../../data/elections-source/data/elections/${body}/`, import.meta.url)), `${body} has elections`);
-    assert.equal(electionUnderReview(body, '1949-05-18'), false, body);
+    assert.ok(rounds.length > 0, `${body} lists its reviewed rounds`);
+    assert.equal(new Set(rounds).size, rounds.length, `${body} lists a round twice`);
+    for (const date of rounds) {
+      assert.ok(existsSync(new URL(`../../data/elections-source/data/elections/${body}/${date}/`, import.meta.url)), `${body} ${date} is a round on file`);
+      assert.ok(date.slice(0, 4) >= span.from.slice(0, 4) && date.slice(0, 4) <= span.to.slice(0, 4), `${body} ${date} is in the span`);
+      assert.equal(electionUnderReview(body, date), false, `${body} ${date}`);
+    }
+  }
+});
+
+test('owner, 5 Dec 2026, item 19: a cleared council loses the note only on its reviewed rounds; a round added later is under review', async () => {
+  const { electionUnderReview } = await import('@civgraph/registries/browser/election-group-lists.mjs');
+  const registry = JSON.parse(readFileSync(new URL('../../data/registries/election-bodies.json', import.meta.url), 'utf8'));
+  const span = registry.groups.electionsHome.groups.find((/** @type {any} */ g) => g.underReview).underReview;
+  const listed = new Map(span.cleared.map((/** @type {{ body: string, rounds: string[] }} */ c) => [c.body, c.rounds]));
+  // Down CC's reviewed rounds are the 14 county polls 1924-67; a by-election or a round filed later on any
+  // other date in the span (here 1950-03-01, and a year-only key) is not among them, so it keeps the note.
+  assert.ok(listed.get('down-county-council')?.includes('1949-06-02'));
+  assert.equal(electionUnderReview('down-county-council', '1949-06-02'), false, 'a reviewed round');
+  for (const date of ['1950-03-01', '1950']) {
+    assert.ok(!listed.get('down-county-council')?.includes(date));
+    assert.equal(electionUnderReview('down-county-council', date), true, `a round added later (${date}) starts under review`);
+  }
+  // Strabane's reviewed rounds include year-only keys; another year in the span is not reviewed.
+  assert.equal(electionUnderReview('strabane-urban-district-council', '1926'), false);
+  assert.equal(electionUnderReview('strabane-urban-district-council', '1927'), true);
+  // Rounds before 1921-01-01 (and after 1967) are outside the window whatever the lists say.
+  assert.equal(electionUnderReview('down-county-council', '1920-06-03'), false);
+  assert.equal(electionUnderReview('strabane-urban-district-council', '1920'), false);
+  assert.equal(electionUnderReview('down-county-council', '1973-05-30'), false);
+  // Every cleared council lists rounds, and no council is both cleared and listed round by round.
+  const byRound = new Set(span.clearedRounds.bodies.map((/** @type {{ body: string }} */ c) => c.body));
+  for (const [body, rounds] of listed) {
+    assert.ok(Array.isArray(rounds) && rounds.length > 0, `${body} lists its rounds`);
+    assert.ok(!byRound.has(body), `${body} is cleared whole and round by round`);
   }
 });
 
