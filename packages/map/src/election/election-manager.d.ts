@@ -1,9 +1,12 @@
 /**
  * The election manager (Test2ElectionManager, packages/map/app/election-manager.js) and what it
  * holds, as the type check sees them. The manager is one class written as several modules:
- * installMethods puts GroupedYearMethods (grouped-year-methods.js) on its prototype, so the
- * manager a method module, the NI local view (packages/map/app/ni-local-view.js) or the class
- * itself sees is ElectionManager, the class with those methods.
+ * installMethods puts the methods of the method classes under packages/map/src/election/
+ * (*-methods.js) on its prototype, so the manager a method module, the NI local view
+ * (packages/map/app/ni-local-view.js) or the class itself sees is ElectionManager, the class with
+ * those methods. Every method of a method module, and every method left in the class that uses
+ * one, types `this` as ElectionManager (`@this`); a `this` in a parameter's default, which `@this`
+ * does not reach, carries a JSDoc cast.
  *
  * Declarations only, nothing at run time. ElectionHost is what the manager uses of the map app
  * (Test2App: `app` in its constructor), ElectionMapController what it uses of the main map's

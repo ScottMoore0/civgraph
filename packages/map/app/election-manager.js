@@ -38,30 +38,30 @@ import {
 import { GroupedYearMethods } from '../src/election/grouped-year-methods.js';
 import { ElectionGroupMethods } from '../src/election/election-group-methods.js';
 import { TransfersSvgMethods } from '../src/election/transfers-svg-methods.js';
-import { addElectionGroups, withoutGroupMembers } from '../src/election-groups.mjs';
-import { ELECTION_LOAD } from '../src/election/load-state.mjs';
-import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
-import { installMethods } from '../src/app/install-methods.mjs';
-import { GeographyMethods } from '../src/election/geography-methods.js';
-import { UrlStateMethods } from '../src/election/url-state-methods.js';
-import { OverlayMethods } from '../src/election/overlay-methods.js';
-import { SeatCircleMethods } from '../src/election/seat-circle-methods.js';
-import { TrendsMethods } from '../src/election/trends-methods.js';
-import { PaneMethods } from '../src/election/pane-methods.js';
-import { AnimationMethods } from '../src/election/animation-methods.js';
-import { EntityPanelMethods } from '../src/election/entity-panel-methods.js';
-import { HoverCardMethods } from '../src/election/hover-card-methods.js';
+import { BundleMethods } from '../src/election/bundle-methods.js';
+import { MapStyleMethods } from '../src/election/map-style-methods.js';
+import { PaletteMethods } from '../src/election/palette-methods.js';
+import { ResultsModelMethods } from '../src/election/results-model-methods.js';
+import { LegendMethods } from '../src/election/legend-methods.js';
 import { PartyTablesMethods } from '../src/election/party-tables-methods.js';
 import { ReferendumTablesMethods } from '../src/election/referendum-tables-methods.js';
 import { TableCellsMethods } from '../src/election/table-cells-methods.js';
 import { TableControlsMethods } from '../src/election/table-controls-methods.js';
 import { CouncilTablesMethods } from '../src/election/council-tables-methods.js';
 import { CountTableMethods } from '../src/election/count-table-methods.js';
-import { BundleMethods } from '../src/election/bundle-methods.js';
-import { MapStyleMethods } from '../src/election/map-style-methods.js';
-import { PaletteMethods } from '../src/election/palette-methods.js';
-import { ResultsModelMethods } from '../src/election/results-model-methods.js';
-import { LegendMethods } from '../src/election/legend-methods.js';
+import { TrendsMethods } from '../src/election/trends-methods.js';
+import { PaneMethods } from '../src/election/pane-methods.js';
+import { AnimationMethods } from '../src/election/animation-methods.js';
+import { EntityPanelMethods } from '../src/election/entity-panel-methods.js';
+import { HoverCardMethods } from '../src/election/hover-card-methods.js';
+import { GeographyMethods } from '../src/election/geography-methods.js';
+import { UrlStateMethods } from '../src/election/url-state-methods.js';
+import { OverlayMethods } from '../src/election/overlay-methods.js';
+import { SeatCircleMethods } from '../src/election/seat-circle-methods.js';
+import { addElectionGroups, withoutGroupMembers } from '../src/election-groups.mjs';
+import { ELECTION_LOAD } from '../src/election/load-state.mjs';
+import { createFlag, createState, defineFlagFields } from '../src/state-helpers.mjs';
+import { installMethods } from '../src/app/install-methods.mjs';
 import { shortElectionBody } from '../src/election/pane-format.mjs';
 import { withMethods } from '../src/election/manager-this.mjs';
 import { countNoun } from '../../core/src/format.js';
@@ -588,8 +588,18 @@ export class Test2ElectionManager {
   }
 }
 
-// Opening a grouped year (packages/map/src/election/grouped-year-methods.js).
-installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods, BundleMethods, MapStyleMethods, PaletteMethods, ResultsModelMethods, LegendMethods, PartyTablesMethods, ReferendumTablesMethods, TableCellsMethods, TableControlsMethods, CouncilTablesMethods, CountTableMethods, TrendsMethods, PaneMethods, AnimationMethods, EntityPanelMethods, HoverCardMethods, GeographyMethods, UrlStateMethods, OverlayMethods, SeatCircleMethods]);
+// The manager is one class written as several modules (R8b; the frontend plan's seams E1-E12). The class
+// keeps the controller (E12): construction, the catalogue, load and unload, the style and the results.
+// installMethods puts each method module's methods on its prototype, one concern each, all under
+// packages/map/src/election/: grouped years, grouped entries and the SVG transfers view; the bundles
+// (E3), the map's style and palette (E2), the result model's delegates (E1), the legend; the results
+// tables (E4) and their controls (E5); Trends (E7), the pane (E6), the transfers animation (E8), the
+// party and candidate pages, the hover cards; geography (E10), URL state (E11) and the overlays (E9).
+installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods,
+  BundleMethods, MapStyleMethods, PaletteMethods, ResultsModelMethods, LegendMethods,
+  PartyTablesMethods, ReferendumTablesMethods, TableCellsMethods, TableControlsMethods, CouncilTablesMethods, CountTableMethods,
+  TrendsMethods, PaneMethods, AnimationMethods, EntityPanelMethods, HoverCardMethods,
+  GeographyMethods, UrlStateMethods, OverlayMethods, SeatCircleMethods]);
 
 /** @returns {Promise<void>} */
 function nextFrame() {

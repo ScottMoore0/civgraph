@@ -117,6 +117,11 @@ test('the manager, its method module, the NI local view and the declaration stay
     'src/election/election-group-methods.js',
     'src/election/transfers-svg-methods.js',
     'app/ni-local-view.js',
-    'app/election-manager.js'
+    'app/election-manager.js',
+    // R8b (5 Dec 2026): the modules split out of the manager, and the helpers they share.
+    ...readdirSync(path.join(ROOT, 'packages/map/src/election')).filter((name) => name.endsWith('-methods.js')).map((name) => `src/election/${name}`),
+    'src/election/pane-format.mjs',
+    'src/election/result-match.mjs',
+    'src/election/manager-this.mjs'
   ]) assert.ok(checked.has(`packages/map/${entry}`), `packages/map/tsconfig.project.json lost ${entry}`);
 });
