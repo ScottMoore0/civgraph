@@ -28,15 +28,17 @@ test('OT0-01 the name-joined council careers are split by council (C4-C10)', () 
     // (w32-ni-person-merges, owner approved; w31 proposal pair 446).
     ['William Campbell|', 142799, 7, [['clogher-augher-1908', 1], ['antrim-cc-killoquin-1967', 1]]],
     // The Newcastle piece holds W. Porter's Newcastle rows of 1923-61 too since the initials joins of 19 Nov 2026 (w19-initials2:
-    // the Irish News of 4 May 1961 names the 1961 candidate 'William Porter, a former councillor, who lost his seat at last election').
-    ['William Porter|', 142881, 2, [['clogher-aughentaine-1908', 1], ['lisburn-rural-malone-1939-1949', 2], ['newcastle-1964', 7]]],
+    // the Irish News of 4 May 1961 names the 1961 candidate 'William Porter, a former councillor, who lost his seat at last election'),
+    // and his North Area row of January 1920, a retiring member re-elected (Banbridge Chronicle 10 Jan 1920 p1; w41-missing-rounds).
+    ['William Porter|', 142881, 2, [['clogher-aughentaine-1908', 1], ['lisburn-rural-malone-1939-1949', 2], ['newcastle-1964', 8]]],
     // The Kilmore piece holds P. Hughes's Kilmore row too since the initials joins of 19 Nov 2026 (w19-merges).
     ['Patrick Hughes|', 144657, 2, [['lisnaskea-kulmore-1955', 2], ['dungannon-meenagh-1958', 1]]],
     ['John Porter|', 146350, 1, [['banbridge-loughbrickland-1952', 1]]],
     ['Robert Jones|', 137430, 2, [['lurgan-carrowbrack-1964', 1]]],
     // The Newcastle piece holds J. Smith's South Ward rows of 1923-26 too since 19 Nov 2026 (w19-initials2: the News-Letter of
-    // 6 Jan 1926 prints 'John Smith' for South Ward and of 7 Jan 1929 'John Smith (retiring)').
-    ['John Smith|', 137081, 2, [['clogher-cecil-1908', 1], ['newry-2-forkhill-1911', 1], ['newcastle-1929', 3]]],
+    // 6 Jan 1926 prints 'John Smith' for South Ward and of 7 Jan 1929 'John Smith (retiring)'), and 'John Smith (Quay)' of the
+    // South Area in January 1920 (Belfast News-Letter 17 Jan 1920 p6; w41-missing-rounds).
+    ['John Smith|', 137081, 2, [['clogher-cecil-1908', 1], ['newry-2-forkhill-1911', 1], ['newcastle-1929', 4]]],
   ];
   for (const [key, id, left, pieces] of splits) {
     assert.equal(holder(key), id, key);
