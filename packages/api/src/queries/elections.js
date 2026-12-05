@@ -1,7 +1,7 @@
 /**
  * Named queries: elections, contests, candidacies, their animation payloads and aggregates
  * (storage slice ST-6). Every SQL string the Functions run lives in packages/api/src/queries/, one
- * module per table group; tests/functions/named-queries.test.mjs prepares each one on the records
+ * module per table group; named-queries.test.mjs prepares each one on the records
  * build and lists the SQLite-only features they use, which is what a database swap would have to
  * replace. Parameters are numbered (?1, ?2) and passed as arrays to the RecordStore.
  */

@@ -2,7 +2,7 @@
  * The Elections app's view lifecycle (11 Nov 2026 arch audit P1; site/apps/elections/lib/lifecycle.js):
  * a view's listeners and cleanups end with it, superseded runs draw nothing, the DuckDB lock never
  * interleaves two tasks, a pivot run keeps the settings it started with, and the swingometer's URL
- * and sliders share one limit. The pages are driven by tests/browser/elections-app.spec.cjs.
+ * and sliders share one limit. The pages are driven by elections-app.spec.cjs.
  *
  *   node --test tests/unit/elections-app-lifecycle.test.mjs
  */

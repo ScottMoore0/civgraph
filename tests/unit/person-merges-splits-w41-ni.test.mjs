@@ -49,8 +49,10 @@ test("W41NI-02 John M'Loughlin: 136208 is the Belleek man of 1899-1908; the Faug
   assert.equal(redirect.get(162745), 136208);
   const faughanvale = holder("John M'Loughlin|Nationalist Party|Londonderry County Faughanvale");
   assert.notEqual(faughanvale, 136208);
-  assert.equal(byId.get(faughanvale).candidacies, 1);
-  assert.equal(byId.get(faughanvale).firstYear, 1961);
+  // w42-ni-splits (owner approval of 5 Dec 2026, item 4) joined his 1958 Faughanvale row to him.
+  assert.equal(byId.get(faughanvale).candidacies, 2);
+  assert.equal(byId.get(faughanvale).firstYear, 1958);
+  assert.equal(byId.get(faughanvale).lastYear, 1961);
 });
 
 test('W41NI-03 every confirmed join retires its drop id with a redirect to a live keep', () => {
@@ -77,8 +79,12 @@ test('W41NI-04 the renamed candidacies: C. Patton (Dungannon 1946) and E. Caulfi
   assert.equal(redirect.get(140408), 138962);
 });
 
+// Golding (140959/143306), Annett (144203/146402) and M'Clure (147733/150756) were settled by
+// w42-ni-pairs (person-merges-w42-ni-pairs.test.mjs, beside this file) and are merged now.
 test('W41NI-05 the leads research did not settle stay two people', () => {
-  for (const [a, b] of [[133999, 134272], [136460, 136461], [135586, 135871], [133968, 144059], [140959, 143306], [144203, 146402], [147733, 150756]]) {
+  // L39 (133999/134272) and L55 (133968/144059) were settled by w42-ni-splits after the owner approved their
+  // splits (5 Dec 2026): person-merges-splits-w42-ni.test.mjs.
+  for (const [a, b] of [[136460, 136461], [135586, 135871]]) {
     assert.ok(byId.has(a) && byId.has(b), `${a} and ${b} are both live`);
     assert.ok(!redirect.has(a) && !redirect.has(b), `${a} and ${b} redirect nowhere`);
   }

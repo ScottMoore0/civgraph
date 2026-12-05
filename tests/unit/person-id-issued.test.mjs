@@ -286,3 +286,150 @@ test('the committed registry: every id in a survivor\'s mergedFrom has its merge
   }
   assert.deepEqual(missing, []);
 });
+
+// w42-persons-tooling (5 Dec 2026). The gate stopped w41-missing-rounds' re-stamp twice over.
+// 1. A merged-away half is found by the keys its confirmed merge recorded, not only by its logged years:
+//    the Warrenpoint 1920 row of Charles S. O'Hare carries the key of his Newry 1926 row (merged
+//    139768 -> 139767), so the half spans 1920-1926 and the years alone no longer found it.
+function heldBackByKeys(t, cases) {
+  const code = [
+    'import json, runpy',
+    "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+    `cases = json.loads(${JSON.stringify(JSON.stringify(cases))})`,
+    'out = []',
+    'for c in cases:',
+    '    claimed = set(c.get("claimed", []))',
+    '    dk = {int(d): (set(v[0]), set(v[1])) for d, v in c["dropKeys"].items()}',
+    '    got = m["held_back_drops_by_keys"]([(g, set(ks), ys) for g, ks, ys in c["groups"]], [tuple(d) for d in c["drops"]], dk, claimed)',
+    '    out.append({"held": {g: d for g, d in sorted(got.items())}, "claimed": sorted(claimed)})',
+    'print(json.dumps(out))',
+  ].join('\n');
+  return runPython(t, code);
+}
+
+test('held_back_drops_by_keys: a half that gained a row is still found by its confirmed keys', (t) => {
+  const oHare = {
+    groups: [["Charles S. O'Hare|", ["Charles S. O'Hare|"], [1923]],
+      ["Charles S. O'Hare|Nationalist Party", ["Charles S. O'Hare|Nationalist Party"], [1920, 1926]]],
+    drops: [[139768, '1926-1926']],
+    dropKeys: { 139768: [["Charles S. O'Hare|Nationalist Party"], ["Charles S. O'Hare|"]] },
+  };
+  const out = heldBackByKeys(t, [
+    oHare,
+    // A key both halves hold tells nothing: not held by keys (the years decide).
+    { ...oHare, dropKeys: { 139768: [['name:charles s o hare'], ['name:charles s o hare']] } },
+    // A group holding a key of the survivor too is not the half.
+    { ...oHare, groups: [oHare.groups[0], ['x', ["Charles S. O'Hare|Nationalist Party", "Charles S. O'Hare|"], [1926]]] },
+    // No year inside the drop's logged years: not the half.
+    { ...oHare, groups: [oHare.groups[0], ['late', ["Charles S. O'Hare|Nationalist Party"], [1950]]] },
+    // Blank logged years (a restored CONFIRMED-REDIRECT row): left alone.
+    { ...oHare, drops: [[139768, '']] },
+    // No keys recorded, or the drop already held: nothing.
+    { ...oHare, dropKeys: {} },
+    { ...oHare, claimed: [139768] },
+    // The survivor keeps a group, even when every group holds the drop's keys.
+    { ...oHare, groups: [oHare.groups[1]] },
+    // Two drops naming one group: the drop whose years hold more of it takes it.
+    { groups: [['k', ['k'], [1990]], ['g', ['a'], [2001, 2005, 2011]]], drops: [[10, '2011-2011'], [11, '2001-2011']],
+      dropKeys: { 10: [['a'], ['k']], 11: [['a'], ['k']] } },
+  ]);
+  if (out === null) return;
+  assert.deepEqual(out.map((o) => o.held), [
+    { "Charles S. O'Hare|Nationalist Party": 139768 }, {}, {}, {}, {}, {}, {}, {}, { g: 11 },
+  ]);
+  assert.deepEqual(out[0].claimed, [139768]);
+});
+
+test('held_back_drops alone misses the O\'Hare half (why the keys come first)', (t) => {
+  const out = heldBack(t, [{ groups: [["Charles S. O'Hare|", [1923]], ["Charles S. O'Hare|Nationalist Party", [1920, 1926]]],
+    drops: [[139768, '1926-1926']], keepYears: { 139768: '1923-1923' } }]);
+  if (out === null) return;
+  assert.deepEqual(out[0].held, {});
+});
+
+test('keys_of_drops reads drop_keys and keep_keys of person_id_confirmed_merges.csv, all rows of a drop', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'person-id-drop-keys-'));
+  try {
+    const p = join(dir, 'person_id_confirmed_merges.csv');
+    writeFileSync(p, 'keep,drop,name,keep_years,drop_years,article,evidence_keep,evidence_drop,keep_keys,drop_keys,override_vetoes\n'
+      + "139767,139768,O'Hare,1923-1923,1926-1926,,,,\"Charles S. O'Hare|\",\"Charles S. O'Hare|Nationalist Party\",\n"
+      + '9619,52824,Mitchell,,,,,,14317041 ; 9619,Robert Mitchell| ; T3807260447,\n'
+      + '9619,52824,Mitchell,,,,,,,ei:1,\n');
+    const code = [
+      'import json, runpy',
+      "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+      `got = m['keys_of_drops'](${JSON.stringify(p)})`,
+      "print(json.dumps({str(d): [sorted(a), sorted(b)] for d, (a, b) in sorted(got.items())}))",
+    ].join('\n');
+    const out = runPython(t, code);
+    if (out === null) return;
+    assert.deepEqual(out, {
+      139768: [["Charles S. O'Hare|Nationalist Party"], ["Charles S. O'Hare|"]],
+      52824: [['Robert Mitchell|', 'T3807260447', 'ei:1'], ['14317041', '9619']],
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the registry build asks the keys before the years, in the prior-join loop', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/build_person_registry_v2.py', REPO), 'utf8');
+  const at = (re) => src.search(re);
+  assert.ok(at(/held = held_back_by_keys\(/) > 0, 'the prior-join loop asks held_back_by_keys');
+  assert.ok(at(/held = held_back_by_keys\(/) < at(/held\.update\(person_id_issued\.held_back_drops\(/),
+    'the keys first, then the years for the groups the keys left');
+  assert.match(src, /for k in keys if k not in held\]/, 'the years see only the groups the keys did not hold');
+});
+
+// 2. A new person never takes, by name alone, a curated id published for somebody else or retired by a
+//    merge: Samuel Stevenson of Ballyclare 1920 took 43948 (the 1996 Forum's Samuel Stevenson, a page)
+//    and Robert Mitchell of Larne 1920 took 52824 (the Forum's Robert Mitchell, merged into 9619).
+test('curated_name_refusal: published or retired ids, declared keys and kept-apart rows refuse a name hit', (t) => {
+  const code = [
+    'import json, runpy',
+    "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+    'r = m["curated_name_refusal"]',
+    'pub, ret = {43948, 52824}, {52824}',
+    'print(json.dumps([',
+    '    r(43948, False, pub, ret, False, False),',
+    '    r(52824, False, pub, ret, False, False),',
+    '    r(4876, False, pub, ret, False, False),',
+    '    r(43948, True, pub, ret, False, False),',
+    '    r(4876, False, pub, ret, True, False),',
+    '    r(4876, True, pub, ret, False, True),',
+    ']))',
+  ].join('\n');
+  const out = runPython(t, code);
+  if (out === null) return;
+  assert.match(out[0], /published for someone else/);
+  assert.match(out[1], /retired by a merge/);
+  assert.equal(out[2], '', 'a curated id nobody else had stays free');
+  assert.equal(out[3], '', 'the prior person of that id keeps it (a name hit on a live person is the old rule)');
+  assert.match(out[4], /declared identity key/);
+  assert.match(out[5], /kept apart/);
+});
+
+test('the registry build refuses 43948 and 52824 to the 1920 namesakes, on the committed ledgers and logs', (t) => {
+  const code = [
+    'import json, os, runpy, sys',
+    "sys.path.insert(0, os.path.abspath('scripts/ingest/persons'))",
+    "b = runpy.run_path('scripts/ingest/persons/build_person_registry_v2.py')",
+    "reg = json.load(open('data/elections/persons/person_registry.json', encoding='utf-8'))",
+    "prev = {e['personId']: e for e in reg['entities'] if e.get('keyedBy') != 'registered'}",
+    "row = lambda cid, name: {'id': cid, 'src': '', 'name': name}",
+    "refuse = b['curated_name_guard'](reg, prev, set(), [])",
+    'print(json.dumps([',
+    "    refuse(43948, [row('Samuel Stevenson|ballyclare-1920', 'Samuel Stevenson')]),",
+    "    refuse(52824, [row('Robert Mitchell|larne-central-1920', 'Robert Mitchell')]),",
+    "    b['curated_name_guard'](reg, prev, {'Samuel Stevenson|ballyclare-1920'}, [])(9619, [row('Samuel Stevenson|ballyclare-1920', 'Samuel Stevenson')]),",
+    ']))',
+  ].join('\n');
+  const out = runPython(t, code);
+  if (out === null) return;
+  assert.match(out[0], /published for someone else/, '43948 is the Forum\'s Samuel Stevenson');
+  assert.match(out[1], /retired by a merge/, '52824 redirects into 9619');
+  assert.match(out[2], /declared identity key/);
+  const src = readFileSync(new URL('scripts/ingest/persons/build_person_registry_v2.py', REPO), 'utf8');
+  assert.match(src, /if hit and k not in by_evidence and hit\[0\] not in seen_pid:\n\s+why = refuse_curated\(hit\[0\], v\)/,
+    'the curated name hit asks the guard');
+});

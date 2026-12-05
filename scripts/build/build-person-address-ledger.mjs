@@ -11,7 +11,7 @@
  *
  * Run it after each records build and before the publish, then commit the ledger with the
  * rebuild: the next build then gives every key back to its person. It only adds entries.
- * The same check runs in the records check (tests/records/published-person-addresses.test.mjs).
+ * The same check runs in the records check (published-person-addresses.test.mjs).
  */
 import { existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

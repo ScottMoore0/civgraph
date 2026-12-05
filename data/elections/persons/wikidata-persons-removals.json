@@ -2,5 +2,16 @@
  "schemaVersion": 1,
  "description": "Wikidata items the crosswalk (wikidata-persons.json) once linked or listed as a merge lead and no longer does, each with its reason. `conflicts` are for the owner: a merge joined a person holding one item to a person holding another (the kept person keeps its own), or a merge joined records the Wikidata review called different people. `removals` are the rest, each with its reason: a person id that left the registry without a redirect (`vanished`; the id rule says that should not happen, so look), or an item a person removed (`reviewed`). check:wikidata-persons fails when an item leaves the crosswalk without an entry here. Written by scripts/ingest/persons/rekey-wikidata-persons.mjs; a removal made by hand is added with kind \"reviewed\" and its reason.",
  "conflicts": [],
- "removals": []
+ "removals": [
+  {
+   "qid": "Q5539338",
+   "personId": "125470",
+   "name": "Viscount Forbes (George John Forbes)",
+   "kind": "reviewed",
+   "reason": "Q5539338 is George Forbes, 6th Earl of Granard, the father; the member for Co. Longford 1806-1818 was his son George John, Viscount Forbes (1785-1836), as the History of Parliament gives (House of Commons 1790-1820 and 1820-1832, 'FORBES, George John, Visct. Forbes (1785-1836)'). Wikipedia's member lists of 1806-1818 link the father's article, which is how 125470 was keyed and linked. 125470 is merged into 125092, which keeps Q24568590 (w42-merges-labels, owner approval of 5 Dec 2026, item 8).",
+   "keptPersonId": "125092",
+   "keptQid": "Q24568590",
+   "date": "2026-12-05"
+  }
+ ]
 }

@@ -2,7 +2,7 @@
 /**
  * Party profiles for Browse: data/browse/party-profiles/<slug>.json, one per party record.
  *
- * Browse shows them on a party's page (browse/browse.js renderPartyProfilePanels): a summary
+ * Browse shows them on a party's page (site/browse/party.js renderPartyProfilePanels): a summary
  * with the founding and lineage timeline, the leaders, a seats-and-votes chart and table for
  * every body the party contested, its most-elected members and the sources.
  *

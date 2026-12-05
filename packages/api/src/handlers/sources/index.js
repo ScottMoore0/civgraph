@@ -9,7 +9,7 @@
  *
  * An election's source under a retired election or contest slug (election-source-<old>,
  * packages/core/src/election-slug-aliases.js) answers 301 to the same request with the slug that
- * replaced it, as the elections API does: browse.js follows it for an old #/ address.
+ * replaced it, as the elections API does: Browse (site/browse/) follows it for an old #/ address.
  *
  * The largest of the three indexes: 40,327 records, 51 MB across nine shards. Opening a
  * single source in Browse required all of it, because findItem() searches an in-memory
@@ -21,7 +21,7 @@ import { parseJson } from '../_records.js';
 import { SOURCES } from '../../queries/cards.js';
 
 /**
- * ?slug=&view=detail: { schemaVersion, item } as browse.js loadShardDetail builds it from a
+ * ?slug=&view=detail: { schemaVersion, item } as Browse (site/browse/data.js loadShardDetail) builds it from a
  * details/source-shards file, the card with the shard record over it.
  * @param {import('../_browse-index.js').ViewContext} view
  */

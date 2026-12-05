@@ -19,6 +19,7 @@ import {
 import { basename, dirname, extname, relative, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { SITE } from '@civgraph/config/node';
+import { OLD_PMTILES_PREFIX } from '@civgraph/core/layer-renames.mjs';
 
 const ROOT = resolve(process.cwd());
 const DOWNLOAD_ROOT = resolve(ROOT, 'tmp/hill-bagging/downloads');
@@ -54,7 +55,7 @@ const IA_ITEM_ID = 'civgraph-dobih-v18-4-source-files';
 const IA_ITEM_URL = `https://archive.org/details/${IA_ITEM_ID}`;
 const IA_DOWNLOAD_BASE = `https://archive.org/download/${IA_ITEM_ID}`;
 const CDN_BASE = `${SITE.dataOrigin}/data/maps/physical`;
-const TEST_PM_BASE = `${SITE.dataOrigin}/data/maps/test/pmtiles/generated`;
+const TEST_PM_BASE = `${SITE.dataOrigin}/${OLD_PMTILES_PREFIX}`;
 const GENERATED_AT = new Date().toISOString();
 
 /**
@@ -739,7 +740,7 @@ function updateMapLibreMetadata(datasets, sourceInventory) {
         featureCount: dataset.featureCount,
         generatedAt: GENERATED_AT
       },
-      tileUrl: `${TEST_PM_BASE}/${layerId}.pmtiles`,
+      tileUrl: `${TEST_PM_BASE}${layerId}.pmtiles`,
       tilesFallback: `/render/tiles/generated/${dataset.id}/{z}/{x}/{y}.pbf`,
       tilePackage: {
         preferred: true,
@@ -747,8 +748,8 @@ function updateMapLibreMetadata(datasets, sourceInventory) {
         url: `/render/pmtiles/generated/${layerId}.pmtiles`,
         fallback: `/render/tiles/generated/${dataset.id}/{z}/{x}/{y}.pbf`,
         serving: 'cdn',
-        cdnUrl: `${TEST_PM_BASE}/${layerId}.pmtiles`,
-        r2Key: `data/maps/test/pmtiles/generated/${layerId}.pmtiles`,
+        cdnUrl: `${TEST_PM_BASE}${layerId}.pmtiles`,
+        r2Key: `${OLD_PMTILES_PREFIX}${layerId}.pmtiles`,
         localUrl: `/render/pmtiles/generated/${layerId}.pmtiles`,
         byteRangeVerifiedAt: rangeVerified ? rangeReport.generatedAt : undefined
       }

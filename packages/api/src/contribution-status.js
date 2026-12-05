@@ -5,7 +5,7 @@
  * module re-exports a plain .data.mjs, not a JSON import: Cloudflare's build image bundles Functions
  * with wrangler 3.114.17, which rejects `with { type: 'json' }` (it broke the build of 4da15fa5c2).
  * Check Functions changes with `npx wrangler@3.114.17 pages functions build`.
- * tests/functions/state-machines.test.mjs holds it equal to the registry's runnable machine.
+ * state-machines.test.mjs holds it equal to the registry's runnable machine.
  *
  *   pending-review  set by POST /_api/contributions/submit, never by anything else
  *   approved        POST /_api/contributions/decide (admin), from pending-review only
@@ -18,7 +18,7 @@
  * something already enacted), and a rejected one approved. Those now answer 409; a submission
  * decided wrongly is resubmitted. Every decision is still appended to the `decisions` log.
  *
- * tests/functions/state-machines.test.mjs builds the machine from this table with the shared
+ * state-machines.test.mjs builds the machine from this table with the shared
  * helper (packages/core/src/state-machine.mjs) and walks every forbidden move.
  */
 

@@ -3,7 +3,7 @@
  *
  * C5 (R6, R4): no origin, research User-Agent or records-build path spelled out in site/ or
  *     scripts/ code (they come from @civgraph/config; an app's own settings from its config.js).
- *     It widens tests/unit/config-adoption.test.mjs and pipeline-config-adoption.test.mjs, which
+ *     It widens config-adoption.test.mjs and pipeline-config-adoption.test.mjs, which
  *     hold scripts/records, scripts/lib and six scripts/ folders, to the rest.
  * C8 (R9): no colour literal (hex, rgb(), hsl()) in a stylesheet outside the token files, or in a
  *     string in served JS outside the colour registry's palette parts: the generated browser modules

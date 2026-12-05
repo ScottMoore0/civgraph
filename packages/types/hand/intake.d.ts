@@ -158,7 +158,7 @@ export interface IntakeSource {
   publisher?: string;
   url?: string;
   licence?: string;
-  rights?: 'OGL' | 'CC-BY' | 'CC-BY-SA' | 'public-domain' | 'facts-with-citation' | 'owner-permission' | 'unknown';
+  rights?: 'OGL' | 'CC-BY' | 'CC-BY-SA' | 'public-domain' | 'facts-with-citation' | 'linked-only' | 'owner-permission' | 'unknown';
   citation?: string;
   accessed?: string;
   note?: string;

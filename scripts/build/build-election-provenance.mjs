@@ -142,7 +142,8 @@ const CHECK = process.argv.includes('--check');
  * overlay reads.
  * @typedef {{ status?: string, sourceFile?: string, source?: { title?: string }, proposedValue: number, currentValue: number, electorate: number,
  *   resolvedBy?: { author?: string, title?: string, year?: number | string, locator?: string }, field?: string, candidate?: string, page?: unknown,
- *   walkerCode?: string, imported?: string, gallagher?: GallagherFigures, site?: { validVotes?: number, electorate?: unknown }, decision?: string }} CorrectionRecord
+ *   walkerCode?: string, imported?: string, gallagher?: GallagherFigures, site?: { validVotes?: number, electorate?: unknown }, decision?: string,
+ *   heldAgrees?: boolean }} CorrectionRecord
  */
 /** @typedef {{ validVotes?: number, electorate: number }} GallagherFigures */
 /** @typedef {{ records?: CorrectionRecord[], provenance?: { source?: { title?: string } }, source?: { title?: string } }} CorrectionsFile */
@@ -355,7 +356,12 @@ function bibliographyLayer() {
   }
   const pre1918 = corrections('walker-pre1918-electorates.json');
   // each loop below runs only over a file that was read
-  for (const r of pre1918?.records ?? []) note(r.sourceFile, /** @type {CorrectionsFile} */ (pre1918).provenance?.source?.title, `electorate ${r.electorate.toLocaleString('en-GB')} taken from this volume`);
+  // A record names its own volume where it is not the file's (Belfast East 1931, from the 1918-92 volume);
+  // where the import already holds the same figure (the Dail 1918 files), the volume agrees rather than supplies it.
+  for (const r of pre1918?.records ?? []) {
+    note(r.sourceFile, r.source?.title ?? /** @type {CorrectionsFile} */ (pre1918).provenance?.source?.title,
+      `electorate ${r.electorate.toLocaleString('en-GB')} ${r.heldAgrees ? 'agrees with' : 'taken from'} this volume`);
+  }
   const seats = corrections('walker-seat-corrections.json');
   for (const r of seats?.records ?? []) {
     if (r.status === 'applied') note(r.sourceFile, /** @type {CorrectionsFile} */ (seats).provenance?.source?.title, `seat count (${r.proposedValue}) taken from this volume`);

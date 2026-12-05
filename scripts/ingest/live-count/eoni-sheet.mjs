@@ -20,7 +20,7 @@
  *       <origin>/_api/contributions/live-count (a local server with the dev identity; on the
  *       night the operator signs in through the entry form instead and pastes the --json output)
  *
- * Tested against the held 2022 sheets: tests/unit/live-count-eoni.test.mjs (a sheet built in the
+ * Tested against the held 2022 sheets: live-count-eoni.test.mjs (a sheet built in the
  * test in the same layout).
  */
 import path from 'node:path';

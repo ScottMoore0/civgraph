@@ -16,7 +16,7 @@
  * /data/browse/...) are public addresses and stay as they are wherever they are written into
  * a document; the compatibility Functions answer them from D1.
  *
- * scripts/records/paths.py holds the same names for the Python scripts; tests/records/paths.test.mjs
+ * scripts/records/paths.py holds the same names for the Python scripts; paths.test.mjs
  * holds the two equal.
  */
 import path from 'node:path';

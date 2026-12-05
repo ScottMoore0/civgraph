@@ -15,7 +15,7 @@
  *   node packages/registries/src/browser/build.mjs           rewrite the slices
  *   node packages/registries/src/browser/build.mjs --check   exit 1 if a slice differs from a fresh build
  *
- * tests/unit/registries-browser.test.mjs fails when a slice is stale.
+ * registries-browser.test.mjs fails when a slice is stale.
  *
  *   councils.json        src/ni-local-groups.mjs (NI_COUNCIL_SLUGS, NI_LOCAL_TIERS)
  *   council-search.json  src/catalogue/search.js (council names by generation, council aliases),
@@ -34,13 +34,13 @@
  *   layer-types.json     packages/map/src/renderer/map-controller.js (the behaviour flags' source types)
  *   election-bodies.json src/catalogue/view-elections.js and search.js (row label, shelf, search words),
  *                        packages/map/src/app/helpers.mjs (an election's kind): by body id
- *   election-types.json  site/apps/elections/lib/format.js (systemName), site/browse/browse.js (the Type
+ *   election-types.json  site/apps/elections/lib/format.js (systemName), site/browse/list-render.js (the Type
  *                        filter's labels); both served pages reach it at /pkg/ (packages/served.json)
  *   catalogue-kinds.json packages/map/src/catalogue/index.js (SECTIONS) and util.js (KINDS): the kinds of
  *                        map series, their sections and filter labels
  *   providers.json       packages/map/src/catalogue/util.js (shortProvider) and index.js (the provider
  *                        filter): each provider's id, full and short names and the strings it stands for
- *   source-kinds.json    site/browse/browse.js (citationHtml: the label after a contest source's title), at
+ *   source-kinds.json    site/browse/graph.js (citationHtml: the label after a contest source's title), at
  *                        /pkg/ through source-kind-labels.mjs (packages/served.json)
  *   election-groups.json packages/map/src/catalogue/view-elections.js (the shelves, with the elections
  *                        also listed on them), packages/map/src/entity-detail-data.mjs (election-history

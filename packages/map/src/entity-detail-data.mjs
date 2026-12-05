@@ -42,7 +42,7 @@ export function hasNumber(value) {
 }
 
 /**
- * A count the summary may not have carried. Browse's rule (browse.js knownCount): a 0 beside
+ * A count the summary may not have carried. Browse's rule (site/browse/util.js knownCount): a 0 beside
  * seats won is an unopposed return or an older file with no candidate counts, not a real zero,
  * so "Stood 0, Seats 1" becomes "Stood -, Seats 1".
  * @param {unknown} value

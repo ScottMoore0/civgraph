@@ -12,7 +12,7 @@
  * published-address ledgers accept a retired id or key as answered (scripts/lib/
  * person-address-ledger.mjs, graph-id-ledger.mjs, whose graph alias is the Forum election). A
  * retired id is never issued again (the registry's idHighWater). This module is the only copy
- * of the list (tests/unit/retired-person-ids.test.mjs).
+ * of the list (retired-person-ids.test.mjs).
  *
  * Each entry is [person id, the name the page had, the addresses it was published at (its slug,
  * then its name keys), the page it answers with now (<type>/<slug> under /browse/)].

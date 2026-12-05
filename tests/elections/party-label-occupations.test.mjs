@@ -308,7 +308,7 @@ test('Browse lists no such label as a party, and each old address opens its part
     const party = partyIds.party_ids.find((entry) => entry.canonical_name === label);
     if (!party) continue;
     const oldSlug = party.party_id.replace(/^party:/, '');
-    // The in-app address: the target lists the old slug, which browse.js findItem matches.
+    // The in-app address: the target lists the old slug, which Browse (site/browse/util.js findItem) matches.
     assert.ok((bySlug.get(target)?.previousSlugs || []).includes(oldSlug), `#/parties/${oldSlug} opens ${target}`);
     // The path address: its detail file holds the party, and the page answers 301.
     const detailPath = path.join(BROWSE_DIR, 'details', 'parties', `${oldSlug}.json`);

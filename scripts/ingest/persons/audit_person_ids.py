@@ -170,8 +170,17 @@ def gate_published_ids():
     """Fail the persons step when a published id is handed to another identity, or a published id that
     redirected stops redirecting (published_person_ids.py)."""
     fails, checked, note = published_person_ids.check_files(REPO)
+    unlogged = [f for f in fails if ': confirmed merge unlogged:' in f]
+    fails = [f for f in fails if ': confirmed merge unlogged:' not in f]
+    if unlogged:
+        print(f"\nCONFIRMED MERGES MISSING FROM THE MERGE LOG: {len(unlogged)} id(s) a confirmed merge retired:")
+        for line in unlogged:
+            print(f"  {line}")
+        print("  Restore them, no id changes: python scripts/ingest/persons/confirmed_merge_log.py")
     if note:
         print(f"\n  published person ids: {note}")
+        if unlogged:
+            sys.exit(1)
         return
     changed = [f for f in fails if ': redirect lost:' not in f]
     lost = [f for f in fails if ': redirect lost:' in f]
@@ -185,10 +194,10 @@ def gate_published_ids():
         for line in lost:
             print(f"  {line}")
         print("  A retired id keeps its redirect; a split needs the owner's approval and a person_id_kept_apart.csv row.")
-    if fails:
+    if fails or unlogged:
         sys.exit(1)
     print(f"\n  published person ids: OK ({checked:,} published ids that are persons keep their identity; "
-          "every published id merged away still redirects)")
+          "every published id merged away still redirects; every confirmed merge is in the merge log)")
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 /**
  * Office pages for Browse: data/browse/offices.json (the list) and
  * data/browse/details/offices/<office id>.json (one page per office: who held it, when, how the
- * tenure began and ended, each cited). browse/browse.js renders them at /browse/offices/<id>.
+ * tenure began and ended, each cited). Browse (site/browse/person.js) renders them at /browse/offices/<id>.
  *
  * Built from the facts model (docs/facts-model.md): data/offices/offices.json and
  * data/offices/tenures/*.json, with the people from data/browse/persons.json and the parties

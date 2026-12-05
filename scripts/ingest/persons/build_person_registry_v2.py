@@ -336,6 +336,53 @@ COUNTIES = os.path.join(OUT, 'ni-council-counties.json')
 NONCANDIDATE_BLOCK = (900001, 999999)
 
 
+def group_identity_keys(k, rows, bad_ids):
+    """A group's keys as person_id_confirmed_merges.csv records a person's (find_split_persons.stable_keys):
+    its source person ids and candidacy ids, and "name:<match key>" for a group keyed by name or with
+    neither."""
+    keys = {r['id'] for r in rows if r['id'] and r['id'] not in bad_ids} | {r['src'] for r in rows if r['src']}
+    if k[0] == 'name' or not keys:
+        keys |= {'name:' + matchkey(r['name']) for r in rows}
+    return keys
+
+
+def held_back_by_keys(keys, merged, drops_of_keep, drop_keys, claimed, bad_ids):
+    """THE HALF A CONFIRMED MERGE RETIRED IS FOUND BY ITS KEYS, NOT ONLY ITS YEARS. held_back_drops matched
+    a merged-away half by the years the merge log recorded for it; a new row with the half's key widened
+    them (Warrenpoint 1920 joined Charles S. O'Hare's Newry 1926 row, merged 139768 -> 139767), the half
+    was not recognised, was joined back into its survivor, and the 139768 redirect was lost. The confirmed
+    merge's drop_keys find it whatever its years (person_id_issued.held_back_drops_by_keys); the caller
+    then tries the years for the drops no keys found. Returns {group key: drop id}."""
+    return person_id_issued.held_back_drops_by_keys(
+        [(k, group_identity_keys(k, merged[k], bad_ids), [r['year'] for r in merged[k] if r['year']]) for k in keys],
+        drops_of_keep, drop_keys, claimed)
+
+
+def curated_name_guard(old_reg, prev, declared, apart_rules):
+    """A NEW PERSON NEVER TAKES SOMEBODY ELSE'S PUBLISHED OR RETIRED ID BY NAME. A group with no prior
+    evidence took the curated id of its name (person_registry.json beside this script) whenever it was
+    free in this build. Some curated ids were never registry persons but had pages, stamped from a
+    source's own person ids (the 1996 Forum candidates), and some were merged away (redirects): on
+    5 Dec 2026 w41-missing-rounds' Samuel Stevenson of Ballyclare 1920 took 43948, the Forum's Samuel
+    Stevenson, and Robert Mitchell of Larne 1920 took 52824, a redirect into 9619. Returns
+    refuse(pid, rows) -> reason or '' (person_id_issued.curated_name_refusal): the published ids are
+    the person-address and graph-id ledgers', the retired ids those of the merge logs, the confirmed
+    merges, the IE-EI crosswalk and the prior registry's mergedFrom."""
+    published = person_id_issued.published_ids(os.path.join(OUT, 'published-person-addresses.json'),
+                                               os.path.join(REPO, 'data', 'elections', 'published-graph-ids.json'))
+    retired = person_id_issued.retired_ids(old_reg, [os.path.join(OUT, f) for f in (
+        'person_id_merges.csv', 'person_id_confirmed_merges.csv', 'ie-ei-crosswalk.csv')])
+
+    def refuse(pid, rows):
+        prior = prev.get(pid)
+        theirs = set((prior or {}).get('sourceIds') or []) | set((prior or {}).get('sourcePersonIds') or [])
+        return person_id_issued.curated_name_refusal(
+            pid, prior is not None, published, retired,
+            any(r['id'] in declared for r in rows if r.get('id')),
+            bool(prior) and kept_apart.apart(apart_rules, kept_apart.group_keys(rows), theirs))
+    return refuse
+
+
 def registered_persons(candidate_entities):
     """People who never stood (Northern Ireland Office ministers, civil servants, party
     officers), registered so offices and affiliations can name them. They keep the ids written
@@ -880,15 +927,18 @@ def main():
     # again at every re-stamp (person_id_issued.held_back_drops).
     drops = person_id_issued.last_drops(old_reg, os.path.join(OUT, 'person_id_merges.csv'))
     drop_keep_years = person_id_issued.keep_years_of_drops(os.path.join(OUT, 'person_id_merges.csv'))
+    drop_keys = person_id_issued.keys_of_drops(os.path.join(OUT, 'person_id_confirmed_merges.csv'))
     held_back, held_drops = {}, set()
     for pid, keys in by_prior.items():
         if len(keys) < 2:
             continue
         keys.sort(key=lambda k: (career_half(k), -len(merged[k]), str(k)))
         if drops.get(pid):
-            held = person_id_issued.held_back_drops(
-                [(k, [r['year'] for r in merged[k] if r['year']]) for k in keys],
-                [(d, y) for d, y in drops[pid] if d not in prev], drop_keep_years, held_drops)
+            held = held_back_by_keys(keys, merged, [(d, y) for d, y in drops[pid] if d not in prev],
+                                     drop_keys, held_drops, bad_ids)
+            held.update(person_id_issued.held_back_drops(
+                [(k, [r['year'] for r in merged[k] if r['year']]) for k in keys if k not in held],
+                [(d, y) for d, y in drops[pid] if d not in prev], drop_keep_years, held_drops))
             # A drop held as several groups is the one person the last build merged: joined again.
             first = {}
             for k in keys:
@@ -1109,11 +1159,19 @@ def main():
         by_evidence[k] = pid
     curated_by_pid = {pid: p for pid, p in curated.values()}
 
+    refuse_curated = curated_name_guard(old_reg, prev, declared, apart_rules)
+    refused_curated = []
+
     entities, matched, reclaimed, seen_pid = [], 0, 0, set(by_evidence.values()) | set(held_back.values())
     for k, v in sorted(merged.items(), key=lambda kv: (-len(kv[1]), str(kv[0]))):
         names = sorted({r['name'] for r in v}, key=lambda s: (-len(s), s))
         mks = {matchkey(n) for n in names}
         hit = next((curated[m] for m in mks if m in curated), None)
+        if hit and k not in by_evidence and hit[0] not in seen_pid:
+            why = refuse_curated(hit[0], v)
+            if why:
+                refused_curated.append((hit[0], names[0], why))
+                hit = None
         if k in by_evidence:
             owned = by_evidence[k]
             hit = (owned, curated_by_pid[owned]) if owned in curated_by_pid else None
@@ -1255,6 +1313,9 @@ def main():
     print(f'  newly derived (provisional): {sum(1 for e in entities if e["provisional"]):,}')
     print(f'  ids carried from prior build: {reclaimed:,}')
     print(f'  drop ids taken back         : {drops_reclaimed:,} (groups the last build merged away; idHighWater {next_id - 1})')
+    print(f'  curated ids refused by name : {len(refused_curated):,} (published or retired for someone else, or the group is declared or kept apart)')
+    for pid, name, why in sorted(refused_curated):
+        print(f'    {pid} not given to "{name}": {why}')
     print(f'  keyed by SOURCE person id  : {sum(1 for e in entities if e["keyedBy"]=="src"):,}')
     print(f'  keyed by candidate id      : {sum(1 for e in entities if e["keyedBy"]=="id"):,}')
     print(f'  keyed by name only         : {sum(1 for e in entities if e["keyedBy"]=="name"):,}')

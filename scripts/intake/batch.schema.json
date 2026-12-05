@@ -79,7 +79,7 @@
         "publisher": { "type": "string" },
         "url": { "type": "string" },
         "licence": { "type": "string" },
-        "rights": { "enum": ["OGL", "CC-BY", "CC-BY-SA", "public-domain", "facts-with-citation", "owner-permission", "unknown"], "description": "unknown fails validate: ask the owner instead" },
+        "rights": { "enum": ["OGL", "CC-BY", "CC-BY-SA", "public-domain", "facts-with-citation", "linked-only", "owner-permission", "unknown"], "description": "linked-only: an archive Civgraph links to and takes no facts from; unknown fails validate: ask the owner instead" },
         "citation": { "type": "string" },
         "accessed": { "type": "string" },
         "note": { "type": "string" }
