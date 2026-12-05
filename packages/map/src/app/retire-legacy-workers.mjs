@@ -13,7 +13,7 @@
  *
  * Pure apart from the container it is given (navigator.serviceWorker): tested in
  * tests/unit/retire-legacy-workers.test.mjs and, in Chromium, by
- * tests/browser/retired-service-worker.spec.js.
+ * tests/browser/retired-service-worker.spec.cjs.
  */
 
 /** Scopes the retired apps registered workers under. */

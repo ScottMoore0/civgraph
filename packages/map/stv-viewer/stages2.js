@@ -1107,7 +1107,7 @@ function normalisePartyKey(label) {
 }
 
 // copy-of: packages/core/src/html.js (a classic script cannot import it; tests/unit/viewer-package-copies.test.mjs keeps it identical)
-/** @param {unknown} value */
+/** @param {unknown} value */ // arch-ok R2: a classic script cannot import core's escapeHtml; the copy is held to it by its parity test
 function escapeHtml(value) {
     if (value === null || typeof value === 'undefined') {
         return '';

@@ -16,7 +16,7 @@
  * The retirement of the workers the retired /test/, /render/ and /test2/ apps left
  * (retire-legacy-workers.mjs) has two outcomes per registration, updated (the browser fetched
  * the kill switch) or unregistered (the update failed), and is not a machine here: that module is
- * served on its own, without imports, by tests/browser/retired-service-worker.spec.js.
+ * served on its own, without imports, by tests/browser/retired-service-worker.spec.cjs.
  */
 import { defineMachine } from '../../../core/src/state-machine.mjs';
 

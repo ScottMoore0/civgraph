@@ -16,7 +16,7 @@
  * and nothing personal (no email address, no account) is ever sent.
  *
  * Results: { name, detail, lat, lon, source } with source 'photon' | 'nominatim' | 'postcodes.io'.
- * Tested by tests/browser/address-search.spec.js with the network mocked.
+ * Tested by tests/browser/address-search.spec.cjs with the network mocked.
  */
 
 // The island of Ireland, west, south, east, north.

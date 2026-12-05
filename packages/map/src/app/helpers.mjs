@@ -4,16 +4,8 @@
  */
 import electionBodies from '../../../registries/src/browser/election-bodies.mjs';
 
-/** @param {unknown} value */
-export function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (ch) => (/** @type {string} */ (/** @type {Record<string, string>} */ ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[ch])));
-}
+// The map app's escaping is core's (R2: use the package; w42b-code removed the copy).
+export { escapeHtml } from '../../../core/src/html.js';
 
 /** @param {unknown} value */
 export function slugifyEntityKey(value) {

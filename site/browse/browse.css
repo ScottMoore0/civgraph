@@ -254,40 +254,6 @@ a:hover {
   margin: var(--space-1) 0 0;
 }
 
-.browse-portal-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-  gap: var(--space-2);
-  max-width: 980px;
-  margin-top: var(--space-5);
-}
-
-.browse-portal-stat {
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-elevated);
-}
-
-.browse-portal-stat strong {
-  display: block;
-  color: var(--color-primary);
-  font-family: var(--font-display);
-  font-size: 1.18rem;
-  line-height: 1.1;
-}
-
-.browse-portal-stat span {
-  display: block;
-  margin-top: 3px;
-  color: var(--color-text-muted);
-  font-size: .78rem;
-  font-weight: 700;
-  line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-}
-
 .browse-portal-jump {
   display: flex;
   flex-wrap: wrap;

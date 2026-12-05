@@ -4,7 +4,7 @@
  * copy of packages/core/src/state-machine.mjs).
  *
  * app.js runs them; tests/unit/ui-state-machines.test.mjs walks the tables, including every
- * forbidden move, and tests/browser/ui-state-machines.spec.js drives the page.
+ * forbidden move, and tests/browser/ui-state-machines.spec.cjs drives the page.
  */
 import { defineMachine, defineToggle } from '../../assets/ui/state/machine.js';
 // The tables the search apps share (results, view, dialog, copy confirmation): written once in

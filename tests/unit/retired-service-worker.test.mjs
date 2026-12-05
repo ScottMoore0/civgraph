@@ -13,7 +13,7 @@ import { matchRedirect, parseRedirects } from '../../scripts/lib/pages-redirects
 // Pinned. A browser compares a worker byte for byte, and these bytes are what retire every legacy
 // worker still installed in the field, so a change here must be deliberate: update the pin, run the
 // browser spec, and keep both copies identical.
-const KILL_SWITCH_SHA256 = 'da1d26a0d1f71824165491f3c00f7252b3c04e430eb865b008159ca3d815d253';
+const KILL_SWITCH_SHA256 = '23d2397161bf009bfd55cbcd4cad0786c738a2b873e0cf42ed6f258220ee383c';
 const COPIES = ['render/sw.js', 'site/test2/sw.js'];
 
 const source = readFileSync('render/sw.js', 'utf8');

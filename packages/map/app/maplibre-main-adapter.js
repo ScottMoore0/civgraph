@@ -19,6 +19,7 @@ import {
   statisticFor
 } from '../src/census-overlay.mjs';
 import layerTypes from '../../registries/src/browser/layer-types.mjs';
+import { escapeHtml } from '../../core/src/html.js';
 
 /** @typedef {import('../src/renderer/map-controller.js').ControllerLayer} ControllerLayer */
 /** @typedef {import('../src/renderer/map-controller.js').LayerRecord} LayerRecord */
@@ -2291,17 +2292,6 @@ function featureDedupeKey(feature) {
   if (feature?.id !== undefined && feature?.id !== null && feature?.id !== '') return `${feature.mapId}:${feature.id}`;
   const geometryKey = JSON.stringify(/** @type {{ coordinates?: unknown } | null | undefined} */ (feature?.geometry)?.coordinates || '').slice(0, 120);
   return `${feature?.mapId}:${feature?.featureName || feature?.name || 'feature'}:${geometryKey}`;
-}
-
-/** @param {unknown} value */
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (ch) => /** @type {string} */ (/** @type {Record<string, string>} */ ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[ch]));
 }
 
 /** The page's theme: the site sets data-theme on <html>. @returns {'light' | 'dark'} */
