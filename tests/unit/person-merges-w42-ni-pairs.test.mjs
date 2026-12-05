@@ -18,7 +18,7 @@ const keptApart = readFileSync(at('person_id_kept_apart.csv'), 'utf8').split(/\r
 const MERGED = [
   [139560, 142080, 1961, 1967, 3], // R. Nicholl, Limavady UD: outgoing member in the 1964 nominations
   [140959, 143306, 1964, 1967, 2], // H. Golding, Newry UD West Ward: breadserver/bread salesman, the household's move
-  [144203, 146402, 1930, 1946, 4], // Joseph Annett, South Down RD Ballymartin: 'outgoing member' in 1933
+  [144203, 146402, 1930, 1949, 5], // Joseph Annett, South Down RD Ballymartin: 'outgoing member' in 1933 (1949 joined by w42b-research)
   [147733, 150756, 1933, 1936, 2] // D. M'Clure, Magherafelt RD Salterstown: a sitting member in 1935
 ];
 
