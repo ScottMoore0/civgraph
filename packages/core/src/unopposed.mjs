@@ -1,7 +1,7 @@
 /**
  * Seats returned without a poll (QA H4, 11 Nov 2026), in one small module with no imports so
  * the server-rendered record pages (packages/ui) can use it without loading election-domain.mjs.
- * site/browse/browse.js, which loads no package code, keeps a copy of candidateReturnWithoutPoll.
+ * Browse (site/browse/detail.js, elections.js) imports candidateReturnWithoutPoll through /pkg/.
  *
  * How the data says it: a contest file's candidate carries `unopposed: true`; every built
  * candidacy (election bundle, records database `candidacies.status`, Browse) carries the status

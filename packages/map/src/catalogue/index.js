@@ -1182,9 +1182,19 @@ export class CatalogueNext {
     // listed sixty parties and "Dáil 2020" put Renua above the election. Here every word but a
     // year must start a word of the record; a year alone names no party, person or source.
     const words = terms.filter((t) => !/^(1[5-9]\d\d|20\d\d)s?$/.test(t) && !STOP_WORDS.has(t));
+    // A party's words are its own names (name, short name, other names), not its subtitle: every
+    // party's subtitle says "linked elections", so "general election 2020" listed the Irish
+    // Transport and General Workers' Union (wave 42 lander, 5 Dec 2026).
+    /** @param {CatalogueSearchRecord} r */
+    const ownText = (r) => {
+      if (r.type !== 'party') return r.searchText || '';
+      const aliases = Array.isArray(r['knownAliases']) ? r['knownAliases'].map(String) : [];
+      const raw = [r.title, r['shortName'] ? String(r['shortName']) : '', ...aliases].join(' ');
+      return ui.normalizeCatalogueSearchText ? ui.normalizeCatalogueSearchText(raw) : normalise(raw);
+    };
     /** @param {CatalogueSearchRecord} r */
     const allWords = (r) => {
-      const text = ` ${r.searchText || ''}`;
+      const text = ` ${ownText(r)}`;
       return words.length > 0 && words.every((w) => text.includes(` ${w}`));
     };
     // Parties rank by how many elections they are linked to, after how well they match: "Ulster

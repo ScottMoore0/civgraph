@@ -1,6 +1,6 @@
 # Test2 Election Data Audit
 
-Generated: 2026-12-05T08:45:18.498Z
+Generated: 2026-12-05T18:41:35.849Z
 
 This is a repeatable repository-local audit of the generated /test2 election data, Browse election entries, source/reference records, transfer/count payload availability, and saved Wikipedia party-colour comparison outputs. It intentionally does not fetch live web pages, so CI can run it deterministically.
 
@@ -8,25 +8,25 @@ This is a repeatable repository-local audit of the generated /test2 election dat
 
 |area|value|
 |---|---:|
-|parent elections in manifest|2683|
+|parent elections in manifest|2705|
 |manifest loadable elections|767|
 |manifest placeholders|661|
-|Browse parent election entries|2745|
-|Browse constituency/DEA sub-entries|22532|
-|Browse overall sub-entries|2683|
-|source detail records|2745|
-|result bundles loaded|2683|
-|result rows audited|22532|
-|candidate rows audited|85560|
-|rows with count detail|22511|
-|rows with animation payload|22511|
-|rows expected to have transfer/count data|4557|
+|Browse parent election entries|2767|
+|Browse constituency/DEA sub-entries|22581|
+|Browse overall sub-entries|2705|
+|source detail records|2767|
+|result bundles loaded|2705|
+|result rows audited|22581|
+|candidate rows audited|85929|
+|rows with count detail|22560|
+|rows with animation payload|22560|
+|rows expected to have transfer/count data|4581|
 |expected transfer/count rows missing detail|1|
 |valid-poll review sidecar records|0|
 |candidate-row review sidecar records|0|
 |party-colour review sidecar records|10|
 |blocking issues|0|
-|warnings|2493|
+|warnings|2522|
 
 ## Blocking Structural Issues
 
@@ -36,7 +36,7 @@ _None._
 
 |severity|category|key|message|
 |---|---|---|---|
-|warning|browse-parent-count|data/browse/elections.json|Browse has 2745 parent elections, manifest has 2683.|
+|warning|browse-parent-count|data/browse/elections.json|Browse has 2767 parent elections, manifest has 2705.|
 |warning|source-record-single-reference|seanad-eireann__2026-11-06|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|seanad-eireann__2024-04-08|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 |warning|source-record-single-reference|seanad-eireann__2022-04-04|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
@@ -117,17 +117,17 @@ _None._
 |warning|candidate-party-missing|local-government-castlereagh__1987-03-19|1 candidate rows have no party/label. Examples: Timothy William Morrow in Castlereagh East.|
 |warning|source-record-single-reference|local-government-belfast__1987-01-08|Election source detail record has only one reference; multiple corroborating sources are preferred where available.|
 
-_2413 more not shown; see JSON report._
+_2442 more not shown; see JSON report._
 
 ## Source And Reference Coverage
 
 |metric|value|
 |---|---:|
 |parent source records missing|0|
-|source records with no references|1412|
+|source records with no references|1434|
 |source records with one reference|133|
 |source records with multiple references|1138|
-|Browse sub-entries with no references|13111|
+|Browse sub-entries with no references|13182|
 |Browse sub-entries with one reference|170|
 |Browse sub-entries with multiple references|11934|
 

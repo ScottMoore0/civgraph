@@ -67,7 +67,7 @@ test.describe('Browse share addresses', () => {
 
   // A retired election slug (packages/core/src/election-slug-aliases.js): browse.js keeps no copy of
   // the list. It asks the API for the old slug as for any record, fetch follows the 301 the API
-  // answers with (tests/functions/election-slug-aliases.test.mjs), and browse.js shows the record
+  // answers with (election-slug-aliases.test.mjs), and browse.js shows the record
   // at its own address. page.route sees only the first request of a redirect, so the stub answers
   // the old slug as the followed 301 does: with the current record.
   // Since Browse phase 2 a record's page is the server's: an old #/ address is replaced by its

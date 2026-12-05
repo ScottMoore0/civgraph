@@ -15,7 +15,7 @@
  *   node scripts/build/elections-app/polls-data.mjs   exit 1 if the files fail a check; says so and
  *                                                     exits 0 when CIVGRAPH_POLLS_DIR is not set
  *
- * tests/unit/elections-polls-data.test.mjs runs the checks on the files when the folder is there.
+ * elections-polls-data.test.mjs runs the checks on the files when the folder is there.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';

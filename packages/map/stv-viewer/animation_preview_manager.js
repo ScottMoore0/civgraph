@@ -71,7 +71,7 @@
       data.triggerCleanup.forEach((fn) => {
         try {
           if (typeof fn === 'function') fn();
-        } catch (err) {
+        } catch {
           // Ignore cleanup errors.
         }
       });
@@ -84,7 +84,7 @@
       if (typeof data.stopCleanup === 'function') {
         try {
           data.stopCleanup();
-        } catch (err) {
+        } catch {
           // Ignore cleanup errors.
         }
       }
@@ -100,7 +100,7 @@
       if (typeof container.innerHTML === 'string') {
         try {
           container.innerHTML = '';
-        } catch (err) {
+        } catch {
           while (container.firstChild) {
             container.removeChild(container.firstChild);
           }
@@ -226,7 +226,7 @@
       if (typeof container.innerHTML === 'string') {
         try {
           container.innerHTML = '';
-        } catch (err) {
+        } catch {
           while (container.firstChild) {
             container.removeChild(container.firstChild);
           }

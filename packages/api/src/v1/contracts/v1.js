@@ -9,7 +9,7 @@
  * the identifying fields of each item, not every field of every record.
  *
  * How it is held:
- *   - tests/functions/api-v1-contracts.test.mjs validates real answers of every variant (over
+ *   - api-v1-contracts.test.mjs validates real answers of every variant (over
  *     the records build when present, over fixtures otherwise) and every route's error answers;
  *   - the same test compares these schemas with tests/functions/api-v1-contracts.baseline.json
  *     by incompatibilities() (packages/api/src/v1/json-schema.js): a dropped required field, a

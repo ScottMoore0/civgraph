@@ -3,7 +3,7 @@
  * check C7; rf8-frontend, 12 Nov 2026). A fake document and window count the listeners that are
  * live, honouring removeEventListener and an aborted { signal } as a browser does; each owner is
  * set up, set up again where the code allows it, and disposed, and the count must come back to
- * where it started. tests/browser/listener-lifecycle.spec.cjs does the same in Chromium while
+ * where it started. listener-lifecycle.spec.cjs does the same in Chromium while
  * moving between views of Browse and the map.
  */
 import assert from 'node:assert/strict';

@@ -392,7 +392,7 @@ check('types: the sitemap and the pages route the same types',
   check('sitemap: URLs are XML-escaped', xml.includes('<loc>https://civgraph.net/browse/sources/a&amp;b</loc>'));
   check('sitemap: urlset namespace', xml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
   check('sitemap: index lists absolute sitemap URLs', sitemapIndexXml(['sitemaps/pages.xml']).includes('<loc>https://civgraph.net/sitemaps/pages.xml</loc>'));
-  // <lastmod> is derived (tests/unit/sitemap-lastmod.test.mjs); a register entry's own date is its first date.
+  // <lastmod> is derived (sitemap-lastmod.test.mjs); a register entry's own date is its first date.
   const dated = urlsetXml(['https://civgraph.net/browse/persons/a-1', { loc: 'https://civgraph.net/browse/register-interests/r-1', lastmod: '2026-06-15' }, { loc: 'https://civgraph.net/browse/x', lastmod: null }]);
   check('sitemap: a URL with a known date carries <lastmod>', dated.includes('<url><loc>https://civgraph.net/browse/register-interests/r-1</loc><lastmod>2026-06-15</lastmod></url>'));
   check('sitemap: a URL without one has none', dated.includes('<url><loc>https://civgraph.net/browse/persons/a-1</loc></url>') && dated.includes('<url><loc>https://civgraph.net/browse/x</loc></url>'));

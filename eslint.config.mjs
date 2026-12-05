@@ -35,9 +35,6 @@ export default [
       'archive/**',                        // left the repository (docs/ARCHIVE.md); ignored so a
                                            // temporarily restored copy is never linted.
       'data/elections-source/**',
-      'packages/map/stv-viewer/**',    // the STV viewer's classic scripts (was
-                                           // site/app/election-viewer-package/), typed by its
-                                           // strict project, not linted yet.
       'synth-osm/**',
       'tmp/**',
       'test-results/**',
@@ -71,6 +68,23 @@ export default [
       // map/event code; unused *variables* are the real signal.
       'no-unused-vars': ['warn', { args: 'none', varsIgnorePattern: '^_' }],
       'no-undef': 'warn',
+    },
+  },
+  // The STV viewer's classic scripts (packages/map/stv-viewer/, served at
+  // /app/election-viewer-package/js/; w41-r7-stv made them one owned unit, w42-cleanup lints them).
+  // They load as classic scripts in sloppy mode (stages2.js relies on it), so they parse as
+  // scripts. Their globals: `$` is the map app's jQuery shim (packages/map/src/jquery-shim.js, served at /app/js/,
+  // loaded before them); `module` is read only behind the `typeof module === 'object'` export
+  // guard of the two UMD wrappers. Their top-level declarations are the page globals the other
+  // scripts and the map app call (animateStages, ...), so only local variables are checked.
+  {
+    files: ['packages/map/stv-viewer/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: { $: 'readonly', module: 'readonly' },
+    },
+    rules: {
+      'no-unused-vars': ['warn', { args: 'none', vars: 'local', varsIgnorePattern: '^_' }],
     },
   },
   // The Elections app (site/apps/elections/, 11 Nov 2026 arch audit P0) and the /pkg/ shims it

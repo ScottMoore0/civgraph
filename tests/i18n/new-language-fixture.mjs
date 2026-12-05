@@ -4,7 +4,7 @@
  * one, as a registry entry and a column, and nothing else. The map-name overlay is copied as it
  * is. scripts/i18n/build-i18n.mjs --root <dir> then builds the tree with no code change.
  *
- * Used by tests/unit/i18n-new-language.test.mjs (the build) and tests/i18n/new-language.spec.cjs
+ * Used by i18n-new-language.test.mjs (the build) and new-language.spec.cjs
  * (the page).
  */
 import { execFileSync } from 'node:child_process';

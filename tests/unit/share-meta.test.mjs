@@ -9,7 +9,7 @@
  *   - the share image itself: 1200x630, as the tags declare.
  *
  * The Browse record pages (packages/api/src/pages/browse-page.js) are held to the same set in
- * tests/functions/browse-pages.test.mjs, over the records schema.
+ * browse-pages.test.mjs, over the records schema.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

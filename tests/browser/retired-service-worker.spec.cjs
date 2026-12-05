@@ -9,7 +9,7 @@ const path = require('node:path');
  * /test/ (until August 2026), /render/ and /test2/ each registered a worker scoped to its own
  * path. Those pages now answer 301 to /maps/ (_redirects), and a redirect cannot remove a worker
  * that is already installed. render/sw.js and test2/sw.js are a kill switch instead (see the file;
- * its bytes and its logic are unit-tested in tests/unit/retired-service-worker.test.mjs).
+ * its bytes and its logic are unit-tested in retired-service-worker.test.mjs).
  *
  * Each test serves one origin of its own, in two phases:
  *   legacy  -- the worker that address served before (tests/browser/fixtures/legacy-service-workers,

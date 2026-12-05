@@ -9,7 +9,7 @@
  *   databaseFileErrors(name, root)   every error of that file (or each of its files), [] when valid
  *
  * `node packages/registries/src/check-database.mjs` checks them all (npm run check:database-schemas);
- * tests/unit/registries-database.test.mjs runs the same in test:unit.
+ * registries-database.test.mjs runs the same in test:unit.
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';

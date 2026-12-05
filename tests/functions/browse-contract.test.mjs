@@ -18,7 +18,7 @@
  *
  * So this checks the CONTRACT rather than the authorship:
  *
- *   1. every index named in browse.js's ENTITY_CONFIG exists
+ *   1. every index named in Browse's ENTITY_CONFIG (site/browse/context.js) exists
  *   2. each one is readable and carries entries -- either `items`, or the sharded
  *      manifest shape (`indexLayout: "sharded"` with a `shards` array) that browse.js
  *      knows how to expand
@@ -27,7 +27,7 @@
  *      loadDetail() prefers detailUrl and only falls back to the directory, so a mix of
  *      the two is the dangerous case and is the one that fails here
  *
- * ENTITY_CONFIG is parsed out of browse.js itself, so adding an entity to the app without
+ * ENTITY_CONFIG is parsed out of site/browse/context.js itself, so adding an entity to the app without
  * generating its index fails here.
  *
  * Offline, so it belongs to `check:` rather than `verify:`.

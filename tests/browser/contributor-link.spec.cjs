@@ -1,6 +1,6 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 
-// Browse's contributor sign-in (site/browse/browse.js renderContributorPanel; QA 2026-11-11, M14):
+// Browse's contributor sign-in (site/browse/contributor.js renderContributorPanel; QA 2026-11-11, M14):
 // not offered to every visitor, whom it sent to a Cloudflare Access sign-in they cannot use, but
 // on an address carrying ?contribute and from then on in that browser.
 

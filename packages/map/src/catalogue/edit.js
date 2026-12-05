@@ -43,7 +43,7 @@ export const CONTRIBUTOR_FLAG = 'civgraph.contributor';
 /**
  * Whether to offer the signed-out contributor sign-in: on an address carrying ?contribute, and
  * from then on in that browser. The same rule, and the same remembered flag, as Browse's
- * (site/browse/browse.js contributorLinkWanted; QA 2026-11-11, M14): offered to every visitor,
+ * (site/browse/contributor.js contributorLinkWanted; QA 2026-11-11, M14): offered to every visitor,
  * it sent the public to a Cloudflare Access sign-in they cannot use, which reads as phishing.
  * @param {{ search?: string, storage?: Pick<Storage, 'getItem' | 'setItem'> | null }} [where]
  */

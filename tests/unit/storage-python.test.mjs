@@ -2,7 +2,7 @@
 // open_sqlite_handle() opens exactly what the pipeline scripts' own sqlite3.connect() calls opened
 // (read-only by URI mode=ro, read-write and created otherwise, the timeout passed through), the
 // scripts load it by path under `python -I`, and none of them imports sqlite3 any more
-// (check:boundaries' Python engine rule; tests/unit/boundaries.test.mjs holds the rule itself).
+// (check:boundaries' Python engine rule; boundaries.test.mjs holds the rule itself).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
