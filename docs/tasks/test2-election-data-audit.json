@@ -1,307 +1,66 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T21:37:33.622Z",
+  "generatedAt": "2026-12-05T06:17:29.020Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-04T21:24:33.396Z",
-      "entries": 2682,
+      "generatedAt": "2026-12-05T05:53:29.897Z",
+      "entries": 2683,
       "totals": {
-        "elections": 2682,
+        "elections": 2683,
         "loadable": 767,
         "placeholders": 661,
         "matchedConstituencies": 7797,
-        "unmatchedConstituencies": 14733
+        "unmatchedConstituencies": 14735
       }
     },
     "browse": {
-      "total": 27956,
-      "parents": 2744,
-      "subEntries": 25212,
-      "overallSubEntries": 2682,
-      "constituencySubEntries": 22530
+      "total": 27960,
+      "parents": 2745,
+      "subEntries": 25215,
+      "overallSubEntries": 2683,
+      "constituencySubEntries": 22532
     },
     "sources": {
-      "sourceDetailFiles": 2744,
+      "sourceDetailFiles": 2745,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
-      "sourceRecordsWithNoReferences": 1411,
+      "sourceRecordsWithNoReferences": 1412,
       "sourceRecordsWithOneReference": 133,
       "sourceRecordsWithMultipleReferences": 1138,
-      "subEntriesWithNoReferences": 13108,
+      "subEntriesWithNoReferences": 13111,
       "subEntriesWithOneReference": 170,
       "subEntriesWithMultipleReferences": 11934
     },
     "resultBundles": {
-      "loaded": 2682,
+      "loaded": 2683,
       "missing": 0,
-      "resultRows": 22530,
+      "resultRows": 22532,
       "matchedRows": 7797,
-      "unmatchedRows": 14733,
-      "candidateRows": 85557,
-      "electedRows": 49621,
-      "rowsWithCountDetail": 22509,
-      "rowsWithAnimationPayload": 22509,
+      "unmatchedRows": 14735,
+      "candidateRows": 85560,
+      "electedRows": 49624,
+      "rowsWithCountDetail": 22511,
+      "rowsWithAnimationPayload": 22511,
       "rowsExpectedTransferData": 4557,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 11132
+      "candidateRowsWithoutParty": 11084
     },
     "colours": {
-      "auditFilePresent": true,
-      "highConfidenceFilePresent": true,
+      "auditFilePresent": false,
+      "highConfidenceFilePresent": false,
       "reviewFilePresent": true,
-      "reviewedMismatches": 10,
-      "observations": 1032,
-      "matches": 73,
-      "mismatches": 135,
-      "highConfidenceMismatches": 85,
-      "noElectionColour": 777,
-      "noWikipediaMatch": 684,
-      "ambiguousWikipediaMatch": 31,
-      "examples": [
-        {
-          "party": "100% Redress",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "100% Redress",
-          "wikipediaColour": "#F90606",
-          "observations": 1,
-          "review": {
-            "party": "100% Redress",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "100% Redress",
-            "wikipediaColour": "#F90606",
-            "observations": 1,
-            "status": "needs-canonical-colour-decision",
-            "note": "Single-observation mismatch; verify whether Civgraph should keep a neutral local-label colour or adopt the saved Wikipedia colour."
-          }
-        },
-        {
-          "party": "An Rabharta Glas – Green Left",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Rabharta",
-          "wikipediaColour": "#488A89",
-          "observations": 4,
-          "review": {
-            "party": "An Rabharta Glas - Green Left",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Rabharta",
-            "wikipediaColour": "#488A89",
-            "observations": 4,
-            "status": "needs-canonical-colour-decision",
-            "note": "Verify label naming and whether the Wikipedia/Rabharta colour should be canonical for this election label."
-          }
-        },
-        {
-          "party": "Anti-Austerity Alliance",
-          "electionColour": "#E3170D",
-          "wikipediaName": "Anti-Austerity Alliance",
-          "wikipediaColour": "#FFFF00",
-          "observations": 46,
-          "review": {
-            "party": "Anti-Austerity Alliance",
-            "electionColour": "#E3170D",
-            "wikipediaName": "Anti-Austerity Alliance",
-            "wikipediaColour": "#FFFF00",
-            "observations": 46,
-            "status": "needs-canonical-colour-decision",
-            "note": "High-observation mismatch; decide whether historical Civgraph red or saved Wikipedia yellow is the canonical display colour."
-          }
-        },
-        {
-          "party": "Anti-Treaty Sinn Féin",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Sinn Féin (Anti-Treaty)",
-          "wikipediaColour": "#326760",
-          "observations": 57,
-          "review": {
-            "party": "Anti-Treaty Sinn Fein",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Sinn Fein (Anti-Treaty)",
-            "wikipediaColour": "#326760",
-            "observations": 57,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic Sinn Fein label mismatch; verify whether this should inherit modern Sinn Fein green or remain neutral."
-          }
-        },
-        {
-          "party": "Aontú",
-          "electionColour": "#C62828",
-          "wikipediaName": "Aontú",
-          "wikipediaColour": "#44532A",
-          "observations": 126,
-          "review": {
-            "party": "Aontu",
-            "electionColour": "#C62828",
-            "wikipediaName": "Aontu",
-            "wikipediaColour": "#44532A",
-            "observations": 126,
-            "status": "needs-canonical-colour-decision",
-            "note": "High-observation mismatch; likely canonical colour-map update candidate after checking existing Civgraph visual conventions."
-          }
-        },
-        {
-          "party": "Clann na Poblachta",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Clann na Poblachta",
-          "wikipediaColour": "#BBE549",
-          "observations": 111,
-          "review": {
-            "party": "Clann na Poblachta",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Clann na Poblachta",
-            "wikipediaColour": "#BBE549",
-            "observations": 111,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic party currently neutral; verify whether saved Wikipedia colour should be adopted."
-          }
-        },
-        {
-          "party": "Clann na Talmhan",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Clann na Talmhan",
-          "wikipediaColour": "#BDB76B",
-          "observations": 50,
-          "review": {
-            "party": "Clann na Talmhan",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Clann na Talmhan",
-            "wikipediaColour": "#BDB76B",
-            "observations": 50,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic party currently neutral; verify whether saved Wikipedia colour should be adopted."
-          }
-        },
-        {
-          "party": "Commonwealth Labour Party",
-          "electionColour": "#FF6666",
-          "wikipediaName": "Commonwealth Labour Party",
-          "wikipediaColour": "#B22222",
-          "observations": 6,
-          "review": {
-            "party": "Commonwealth Labour Party",
-            "electionColour": "#FF6666",
-            "wikipediaName": "Commonwealth Labour Party",
-            "wikipediaColour": "#B22222",
-            "observations": 6,
-            "status": "needs-canonical-colour-decision",
-            "note": "Low-observation historic label; verify whether to use the saved Wikipedia colour or existing Labour-family colour."
-          }
-        },
-        {
-          "party": "Communist Party of Ireland",
-          "electionColour": "#FF3300",
-          "wikipediaName": "Communist Party of Ireland",
-          "wikipediaColour": "#E3170D",
-          "observations": 6,
-          "review": {
-            "party": "Communist Party of Ireland",
-            "electionColour": "#FF3300",
-            "wikipediaName": "Communist Party of Ireland",
-            "wikipediaColour": "#E3170D",
-            "observations": 6,
-            "status": "needs-canonical-colour-decision",
-            "note": "Related red shades; verify whether exact Wikipedia shade should replace the existing display colour."
-          }
-        },
-        {
-          "party": "Communist Party of Ireland (Marxist-Leninist)",
-          "electionColour": "#E3170D",
-          "wikipediaName": "Communist Party of Ireland (Marxist–Leninist)",
-          "wikipediaColour": "#660000",
-          "observations": 3,
-          "review": {
-            "party": "Communist Party of Ireland (Marxist-Leninist)",
-            "electionColour": "#E3170D",
-            "wikipediaName": "Communist Party of Ireland (Marxist-Leninist)",
-            "wikipediaColour": "#660000",
-            "observations": 3,
-            "status": "needs-canonical-colour-decision",
-            "note": "Low-observation historic split label; verify before changing the canonical display colour."
-          }
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#0E7C42",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 61,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#1F4E8C",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 11,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#888888",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 13,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#9E9E9E",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 254,
-          "review": null
-        },
-        {
-          "party": "Cumann na nGaedheal",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Cumann na nGaedheal",
-          "wikipediaColour": "#87CEFA",
-          "observations": 360,
-          "review": null
-        },
-        {
-          "party": "Democracy First",
-          "electionColour": "#000000",
-          "wikipediaName": "Democracy First",
-          "wikipediaColour": "#FF8C00",
-          "observations": 2,
-          "review": null
-        },
-        {
-          "party": "Democratic Left",
-          "electionColour": "#DC241F",
-          "wikipediaName": "Democratic Left (Ireland)",
-          "wikipediaColour": "#C700C7",
-          "observations": 21,
-          "review": null
-        },
-        {
-          "party": "Democratic Partnership",
-          "electionColour": "#FF9800",
-          "wikipediaName": "Democratic Partnership",
-          "wikipediaColour": "#F0E68C",
-          "observations": 10,
-          "review": null
-        },
-        {
-          "party": "Direct Democracy Ireland",
-          "electionColour": "#FFFF00",
-          "wikipediaName": "Direct Democracy Ireland",
-          "wikipediaColour": "#87CEFA",
-          "observations": 41,
-          "review": null
-        },
-        {
-          "party": "Éirígí",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Éirígí",
-          "wikipediaColour": "#00A550",
-          "observations": 6,
-          "review": null
-        }
-      ]
+      "reviewedMismatches": 0,
+      "observations": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "highConfidenceMismatches": 0,
+      "noElectionColour": 0,
+      "noWikipediaMatch": 0,
+      "ambiguousWikipediaMatch": 0,
+      "examples": []
     },
     "reviewSidecars": {
       "validPollRecords": 0,
@@ -311,13 +70,13 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2517
+      "warning": 2513
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 133,
-      "candidate-party-missing": 972,
-      "source-record-no-references": 1411
+      "candidate-party-missing": 967,
+      "source-record-no-references": 1412
     }
   },
   "issues": [
@@ -325,7 +84,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2744 parent elections, manifest has 2682."
+      "message": "Browse has 2745 parent elections, manifest has 2683."
     },
     {
       "severity": "warning",
@@ -1231,7 +990,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "dungannon-rural-district-council__1967-06-01",
-      "message": "19 candidate rows have no party/label. Examples: W. R. Knox in Aghnahoe; P. J. Donnelly in Altmore; A. M. Reid in Benburb; R. Kempton in Bernagh; C. J. Burrowes in Bush."
+      "message": "18 candidate rows have no party/label. Examples: W. R. Knox in Aghnahoe; P. J. Donnelly in Altmore; A. M. Reid in Benburb; R. Kempton in Bernagh; C. J. Burrowes in Bush."
     },
     {
       "severity": "warning",
@@ -1255,7 +1014,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "fermanagh-county-council__1967-06-01",
-      "message": "11 candidate rows have no party/label. Examples: James J. Donnelly in Enniskillen North Ward; Thomas Crawford in Enniskillen Rural; R. A. Barton in Enniskillen South Ward; George Cathcart in Laragh; John Wilson in Laragh."
+      "message": "10 candidate rows have no party/label. Examples: Thomas Crawford in Enniskillen Rural; R. A. Barton in Enniskillen South Ward; George Cathcart in Laragh; John Wilson in Laragh; Thomas Morrow in Lisbellaw."
     },
     {
       "severity": "warning",
@@ -1303,7 +1062,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "lisburn-rural-district-council__1967-06-01",
-      "message": "10 candidate rows have no party/label. Examples: Thomas C. Wilson in Aghalee; Joseph Smyth in Andersonstown; William R. Yarr in Ballinderry; William R. Totten in Ballyscolly; John Maze in Islandkelly."
+      "message": "9 candidate rows have no party/label. Examples: Thomas C. Wilson in Aghalee; William R. Yarr in Ballinderry; William R. Totten in Ballyscolly; John Maze in Islandkelly; Mrs. Muriel G. Linton in Lissue."
     },
     {
       "severity": "warning",
@@ -1460,12 +1219,6 @@
       "category": "source-record-no-references",
       "key": "ballymena-borough-council__1967-05-17",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "ballymena-borough-council__1967-05-17",
-      "message": "3 candidate rows have no party/label. Examples: Robert McDonald in Market Ward; William Carson Craig in Town Hall Ward; William Dempster in Town Hall Ward."
     },
     {
       "severity": "warning",
@@ -2280,6 +2033,18 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "donaghadee-urban-district-council__1964-05-20",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "donaghadee-urban-district-council__1964-05-20",
+      "message": "3 candidate rows have no party/label. Examples: Dr. Elizabeth Long in North Ward; Mrs. G. M. Stone in South Ward; John Scott in South Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "downpatrick-urban-district-council__1964-05-20",
       "message": "Election source detail record has no references."
     },
@@ -2623,7 +2388,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "castlereagh-rural-district-council__1961-06-01",
-      "message": "4 candidate rows have no party/label. Examples: John Marks in Ballyhackamore; Reginald Taylor-Nobbs in Ballymiscaw; Thomas Gray in Craigavad; Mrs. Sarah Cunningham Cuthbertson in Dundonald."
+      "message": "3 candidate rows have no party/label. Examples: Reginald Taylor-Nobbs in Ballymiscaw; Thomas Gray in Craigavad; Mrs. Sarah Cunningham Cuthbertson in Dundonald."
     },
     {
       "severity": "warning",
@@ -2791,7 +2556,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-county-council__1961-06-01",
-      "message": "21 candidate rows have no party/label. Examples: George Haslett in Bellarena; Wm. Alexander Anderson in Castledawson; Charles O'Hara in Clady; Patrick J. Gormley in Claudy; Daniel H. Christie in Coleraine."
+      "message": "19 candidate rows have no party/label. Examples: George Haslett in Bellarena; Wm. Alexander Anderson in Castledawson; Charles O'Hara in Clady; Patrick J. Gormley in Claudy; Daniel H. Christie in Coleraine."
     },
     {
       "severity": "warning",
@@ -2851,7 +2616,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-1-rural-district-council__1961-06-01",
-      "message": "14 candidate rows have no party/label. Examples: Thomas A. Shilliday in Ballycoshone; Thomas David Maginnis in Ballyholland; Hugh P. Sands in Carrickcrossan; Thomas E. Treanor in Clonallan; John O'Hagan in Clonduff."
+      "message": "13 candidate rows have no party/label. Examples: Thomas A. Shilliday in Ballycoshone; Thomas David Maginnis in Ballyholland; Hugh P. Sands in Carrickcrossan; Thomas E. Treanor in Clonallan; John O'Hagan in Clonduff."
     },
     {
       "severity": "warning",
@@ -3085,7 +2850,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "dungannon-urban-district-council__1961-05-17",
-      "message": "15 candidate rows have no party/label. Examples: N. Sweeney in Central Ward; William Stewart in East Ward; Thomas H. M'Crea in East Ward; Raymond Carson in East Ward; W. J. Purdy in East Ward."
+      "message": "14 candidate rows have no party/label. Examples: William Stewart in East Ward; Thomas H. M'Crea in East Ward; Raymond Carson in East Ward; W. J. Purdy in East Ward; Joseph Howard in East Ward."
     },
     {
       "severity": "warning",
@@ -4693,7 +4458,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "carrickfergus-borough-council__1955-05-18",
-      "message": "13 candidate rows have no party/label. Examples: Daniel Blair in East Central Ward (Alderman); T. J. Patterson in East Ward (Alderman); Martha Beattie in East Ward (Councillors); Alice Doherty in East Ward (Councillors); K. G. Hogsett in Eden Ward (Alderman)."
+      "message": "10 candidate rows have no party/label. Examples: Daniel Blair in East Central Ward (Alderman); T. J. Patterson in East Ward (Alderman); Martha Beattie in East Ward (Councillors); Alice Doherty in East Ward (Councillors); K. G. Hogsett in Eden Ward (Alderman)."
     },
     {
       "severity": "warning",
@@ -4736,12 +4501,6 @@
       "category": "source-record-no-references",
       "key": "dromore-urban-district-council__1955-05-18",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "dromore-urban-district-council__1955-05-18",
-      "message": "2 candidate rows have no party/label. Examples: A. Russell in Dromore; D. Gamble in Dromore."
     },
     {
       "severity": "warning",
@@ -5371,7 +5130,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "south-down-rural-district-council__1952-06-05",
-      "message": "14 candidate rows have no party/label. Examples: William Heaney in Annalong; Peter Sloan in Attical; George Forsythe in Ballinran; William Moore in Ballykeel; John F. Speers in Ballymartin."
+      "message": "13 candidate rows have no party/label. Examples: William Heaney in Annalong; Peter Sloan in Attical; George Forsythe in Ballinran; William Moore in Ballykeel; John F. Speers in Ballymartin."
     },
     {
       "severity": "warning",
@@ -5497,7 +5256,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "carrickfergus-borough-council__1952-05-21",
-      "message": "12 candidate rows have no party/label. Examples: Matthew Gillespie in East Central Ward; Jas. M'Callion in East Central Ward; T. J. Patterson in East Ward; Theodore Beggs in East Ward; Hugh M'Lean in Eden Ward."
+      "message": "10 candidate rows have no party/label. Examples: Matthew Gillespie in East Central Ward; Jas. M'Callion in East Central Ward; T. J. Patterson in East Ward; Theodore Beggs in East Ward; Hugh M'Lean in Eden Ward."
     },
     {
       "severity": "warning",
@@ -6719,12 +6478,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "coleraine-rural-district-council__1946-10-31",
-      "message": "1 candidate rows have no party/label. Examples: George H. Simpson in Portstewart Rural."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "limavady-rural-district-council__1946-10-31",
       "message": "Election source detail record has no references."
@@ -7202,12 +6955,6 @@
       "category": "source-record-no-references",
       "key": "belfast-county-borough-council-aldermen__1946-09-18",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "belfast-county-borough-council-aldermen__1946-09-18",
-      "message": "2 candidate rows have no party/label. Examples: Thomas Ferran in Falls; Thomas Connor in Woodvale."
     },
     {
       "severity": "warning",
@@ -11419,7 +11166,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballymena-borough-council__1929-01-15",
-      "message": "20 candidate rows have no party/label. Examples: James N. Lamont in Harryville Ward; William Aiken in Harryville Ward; John Morrow in Harryville Ward; James S. M'Ilhagga in Harryville Ward; David Henry in Harryville Ward."
+      "message": "17 candidate rows have no party/label. Examples: James N. Lamont in Harryville Ward; John Morrow in Harryville Ward; James S. M'Ilhagga in Harryville Ward; David Henry in Harryville Ward; Robert Craig in Harryville Ward."
     },
     {
       "severity": "warning",
@@ -11431,7 +11178,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballymoney-urban-district-council__1929-01-15",
-      "message": "17 candidate rows have no party/label. Examples: D. M'Kenna in Ballymoney; W. M'K. Dunlop in Ballymoney; Hugh Doherty in Ballymoney; Jackson Greene in Ballymoney; R. Macafee in Ballymoney."
+      "message": "16 candidate rows have no party/label. Examples: D. M'Kenna in Ballymoney; W. M'K. Dunlop in Ballymoney; Hugh Doherty in Ballymoney; R. Macafee in Ballymoney; James Anderson in Ballymoney."
     },
     {
       "severity": "warning",
@@ -11653,7 +11400,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1929-01-15",
-      "message": "12 candidate rows have no party/label. Examples: Hugh J. M'Conville in West Ward; Myles Connell in West Ward; John Kelly in West Ward; John Callery in West Ward; Thomas Burns in West Ward."
+      "message": "6 candidate rows have no party/label. Examples: Myles Connell in West Ward; John Kelly in West Ward; John Callery in West Ward; Thomas Burns in West Ward; Michael Mackin in West Ward."
     },
     {
       "severity": "warning",
@@ -12145,7 +11892,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "clogher-rural-district-council__1927-06-01",
-      "message": "2 candidate rows have no party/label. Examples: James Welsh in Augher; Francis M'Carroll in Foremass."
+      "message": "1 candidate rows have no party/label. Examples: Francis M'Carroll in Foremass."
     },
     {
       "severity": "warning",
@@ -12187,7 +11934,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "tyrone-county-council__1927-06-01",
-      "message": "2 candidate rows have no party/label. Examples: James Welsh in Aughnacloy; Joseph Newell in Dungannon."
+      "message": "1 candidate rows have no party/label. Examples: Joseph Newell in Dungannon."
     },
     {
       "severity": "warning",
@@ -12313,19 +12060,13 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "enniskillen-rural-district-council__1927-05-25",
-      "message": "24 candidate rows have no party/label. Examples: R. Irwin in Aghnaglack; Colonel H. C. Richardson in Ballycassidy; Wm. Watson in Ballyreagh; Hon. C. L. Corry, J.P. in Castlecoole; S. Savage in Clabby."
+      "message": "23 candidate rows have no party/label. Examples: R. Irwin in Aghnaglack; Colonel H. C. Richardson in Ballycassidy; Wm. Watson in Ballyreagh; Hon. C. L. Corry, J.P. in Castlecoole; S. Savage in Clabby."
     },
     {
       "severity": "warning",
       "category": "source-record-no-references",
       "key": "fermanagh-county-council__1927-05-25",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "fermanagh-county-council__1927-05-25",
-      "message": "2 candidate rows have no party/label. Examples: John Charles Connor in Holywell; Frederick Houston in Monea."
     },
     {
       "severity": "warning",
@@ -12725,12 +12466,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "enniskillen-borough-council__1926-01-15",
-      "message": "1 candidate rows have no party/label. Examples: Joseph P. Gillin in North Ward."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "gilford-town-commissioners__1926-01-15",
       "message": "Election source detail record has no references."
@@ -13123,7 +12858,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballycastle-rural-district-council__1924-06-05",
-      "message": "4 candidate rows have no party/label. Examples: Denis Black in Glenariff; Francis O'Neill in Glenarm; John M'Laughlin in Glendun; John M'Neill in Glenmakeeran."
+      "message": "1 candidate rows have no party/label. Examples: John M'Laughlin in Glendun."
     },
     {
       "severity": "warning",
@@ -13663,7 +13398,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballymena-borough-council__1923-01-15",
-      "message": "20 candidate rows have no party/label. Examples: John Morrow in Harryville Ward; Andrew M'Quiston in Harryville Ward; James Nevin Lamont in Harryville Ward; Samuel Kane in Harryville Ward; George Bellis in Harryville Ward."
+      "message": "15 candidate rows have no party/label. Examples: John Morrow in Harryville Ward; James Nevin Lamont in Harryville Ward; Samuel Kane in Harryville Ward; George Bellis in Harryville Ward; James Christie in Harryville Ward."
     },
     {
       "severity": "warning",
@@ -14959,7 +14694,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-2-rural-district-council__1905-05-25",
-      "message": "7 candidate rows have no party/label. Examples: John M'Parland in Ballymoyer; John Cowan in Ballymoyer; P. Rice in Forkhill; Daniel Finnegan in Jonesborough; M. P. Rice in Jonesborough."
+      "message": "2 candidate rows have no party/label. Examples: M. P. Rice in Jonesborough; Edward Kinney in Killeavy."
     },
     {
       "severity": "warning",

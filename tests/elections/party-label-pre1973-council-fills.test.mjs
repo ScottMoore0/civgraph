@@ -5,8 +5,9 @@
 // label as printed in Party_As_Printed, reads it as a party-registry label in Party_Name, cites the
 // report in source.title and source.urls, and names each fill with its citation in correctionNote.
 // A label printed with no settled reading ("Labour", where the Labour party is not named) is kept
-// as printed with Party_Name blank. Labels with no registry entry wait for the owner and are not
-// filled, nor are the candidacies held because a reading would retire a published person id.
+// as printed with Party_Name blank. The candidacies held because a reading would retire a published
+// person id are not filled. The rows whose labels had no registry entry were filled by
+// w41-party-labels (owner approval, 5 Dec 2026; party-label-w41-new-labels.test.mjs, beside this file).
 // A pre-1973 council row's identity key is its name and party ("James Blane|UUP"), so each filled
 // row is listed in data/elections/persons/label-blanked-identity-keys.csv with the key it had
 // before ("James Blane|"): a corrected label is not a new man.
@@ -89,12 +90,8 @@ const NOT_FILLED = [
   ['newry-urban-district-council', '1967-05-17', 'H. Golding', 'held: the same-seat join would retire published id 143306'],
   ['south-down-rural-district-council', '1930-05-30', 'Joseph Annett', 'held: the same-seat join would retire published id 146402'],
   ['magherafelt-rural-district-council', '1933-06-02', "D. M'Clure", 'held: the same-seat join would retire published id 150756'],
-  ['ballymena-borough-council', '1929-01-15', 'William Aiken', "the label 'ex-Service' has no registry entry"],
-  ['ballymena-borough-council', '1923-01-15', 'John A. Woodside', 'the Chamber of Commerce has no registry entry'],
-  ['newry-no-2-rural-district-council', '1905-05-25', 'P. Rice', 'the United Irish League has no registry entry'],
   ['belfast-county-borough-council', '1929-01-15', 'Charles E. Bourke', 'held: the same-seat join would retire published id 140470'],
-  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745'],
-  ['londonderry-county-council', '1961-06-01', 'D. J. Farren', "the label 'Unofficial Nationalist' has no registry entry"]
+  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745']
 ];
 
 test('the filled candidacies carry the registry label, the printed label and the citation', () => {
@@ -111,7 +108,7 @@ test('the filled candidacies carry the registry label, the printed label and the
   }
 });
 
-test('the held and unregistered candidacies stay blank', () => {
+test('the held candidacies stay blank', () => {
   for (const [body, date, name, why] of NOT_FILLED) {
     const rows = round(body, date).filter((r) => r.name === name);
     assert.ok(rows.length > 0, `${body} ${date}: ${name} is on file`);
@@ -167,3 +164,7 @@ test('every fill named in a correction note reads a registry label, is cited and
   }
   assert.ok(fills >= 400, `the fills are found (${fills})`);
 });
+
+// The rows these fills left for want of a registry label, filled by w41-party-labels (owner approval,
+// 5 Dec 2026), run with this file in test:elections-unit.
+import './party-label-w41-new-labels.test.mjs';

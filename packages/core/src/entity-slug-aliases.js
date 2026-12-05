@@ -20,6 +20,9 @@ export const ENTITY_SLUG_ALIASES = /** @type {const} */ ([
   // The publisher page of the OpenDataNI account went when system-account publishers were dropped
   // (Browse decisions of 29 Nov 2026): the account spells the registered publisher Open Data NI.
   ['publishers', 'opendatani', 'open-data-ni'],
+  // Antrim's 1977 Area B was listed under its import spreadsheet name ("Lg77-ANT-Area-B"), and so had
+  // a constituency page of its own, until it took its name (owner approval, 5 Dec 2026).
+  ['constituencies', 'local-government-lg77-ant-area-b', 'local-government-antrim-area-b'],
 ]);
 
 /**

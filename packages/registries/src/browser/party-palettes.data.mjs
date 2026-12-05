@@ -494,6 +494,62 @@ export default {
    "#7f8c8d"
   ],
   [
+   "ancient order of hibernians",
+   "#3a9d5d"
+  ],
+  [
+   "chamber of commerce",
+   "#8e7cc3"
+  ],
+  [
+   "farmers union",
+   "#6b8e23"
+  ],
+  [
+   "ulster loyalist",
+   "#f2c94c"
+  ],
+  [
+   "unofficial nationalist",
+   "#a8e07a"
+  ],
+  [
+   "unofficial labour",
+   "#f4a6a6"
+  ],
+  [
+   "mid antrim labour party",
+   "#e05a47"
+  ],
+  [
+   "shankill redevelopment",
+   "#7d5ba6"
+  ],
+  [
+   "comrades of the great war",
+   "#4f6d7a"
+  ],
+  [
+   "tenants association",
+   "#a569bd"
+  ],
+  [
+   "business",
+   "#b8860b"
+  ],
+  [
+   "catholic representative",
+   "#2f9e75"
+  ],
+  [
+   "democratic nationalist",
+   "#5cb85c"
+  ],
+  [
+   "workers candidate",
+   "#b03a2e"
+  ],
+  [
    "no label",
    "#d4d4d4"
   ]
@@ -553,6 +609,10 @@ export default {
    "#f6cb2f"
   ],
   [
+   "ancient-order-of-hibernians",
+   "#3a9d5d"
+  ],
+  [
    "anti-austerity-alliance",
    "#e3170d"
   ],
@@ -585,12 +645,24 @@ export default {
    "#4b6584"
   ],
   [
+   "business",
+   "#b8860b"
+  ],
+  [
    "campaign-for-social-justice",
    "#2e8b57"
   ],
   [
+   "catholic-representative",
+   "#2f9e75"
+  ],
+  [
    "ceann-comhairle",
    "#dcdcdc"
+  ],
+  [
+   "chamber-of-commerce",
+   "#8e7cc3"
   ],
   [
    "clann-na-poblachta",
@@ -599,6 +671,10 @@ export default {
   [
    "clann-na-talmhan",
    "#bdb76b"
+  ],
+  [
+   "comrades-of-the-great-war",
+   "#4f6d7a"
   ],
   [
    "conservative",
@@ -611,6 +687,10 @@ export default {
   [
    "democratic-left",
    "#c700c7"
+  ],
+  [
+   "democratic-nationalist",
+   "#5cb85c"
   ],
   [
    "derry-labour-party",
@@ -631,6 +711,10 @@ export default {
   [
    "expelled-workers",
    "#8b4513"
+  ],
+  [
+   "farmers-union",
+   "#6b8e23"
   ],
   [
    "fianna-fail",
@@ -813,6 +897,10 @@ export default {
    "#ffd700"
   ],
   [
+   "mid-antrim-labour-party",
+   "#e05a47"
+  ],
+  [
    "national-amalgamated-union-of-labour",
    "#c0392b"
   ],
@@ -913,6 +1001,10 @@ export default {
    "#2aa82c"
   ],
   [
+   "shankill-redevelopment",
+   "#7d5ba6"
+  ],
+  [
    "sinn-fein",
    "#326760"
   ],
@@ -931,6 +1023,10 @@ export default {
   [
    "solidarity-pbp",
    "#8e2420"
+  ],
+  [
+   "tenants-association",
+   "#a569bd"
   ],
   [
    "town-tenants-association",
@@ -963,6 +1059,10 @@ export default {
   [
    "ulster-liberal",
    "#daa520"
+  ],
+  [
+   "ulster-loyalist",
+   "#f2c94c"
   ],
   [
    "ulster-popular-unionist-party",
@@ -1013,6 +1113,14 @@ export default {
    "#90ee90"
   ],
   [
+   "unofficial-labour",
+   "#f4a6a6"
+  ],
+  [
+   "unofficial-nationalist",
+   "#a8e07a"
+  ],
+  [
    "uup",
    "#48a5ee"
   ],
@@ -1023,6 +1131,10 @@ export default {
   [
    "vanguard-unionist-progressive-party",
    "#ff8c00"
+  ],
+  [
+   "workers-candidate",
+   "#b03a2e"
   ],
   [
    "workers-party",

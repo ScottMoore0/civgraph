@@ -4,8 +4,8 @@
 // existing party labels, each scoped as narrowly as its evidence (a bare "U." or "N." only in the
 // rounds whose own lists print the other members' labels the same way). The printed label is never
 // changed. Four more are held blank (HELD below): their reading would join a published person id to
-// another by the same-seat rule, which waits for the owner. The 21 left blank are listed at the end
-// with the reason each stays so.
+// another by the same-seat rule, which waits for the owner. Of the 21 left blank, 20 read the labels
+// w41-party-labels added for them (owner approval, 5 Dec 2026); V.S., an occupation, stays blank.
 //
 //   node --test tests/elections/party-label-pre1973-councils.test.mjs
 import assert from 'node:assert/strict';
@@ -121,27 +121,50 @@ test('the bare abbreviations are read only in the rounds whose sources settle th
 });
 
 /**
- * The 21 left blank: no existing label fits, or the source does not settle one.
+ * The 21 left blank on 4 Dec 2026, read by w41-party-labels (owner approval, 5 Dec 2026): each now
+ * reads a label the party registry gained for it, or the existing label of its kind.
+ * [body, date, printed label, reading]
+ */
+const READ_W41 = [
+  ['ballycastle-rural-district-council', '1924-06-05', "Farmers' Union", "Farmers' Union"],
+  ['fermanagh-county-council', '1927-05-25', "Farmers' Union", "Farmers' Union"],
+  ['tyrone-county-council', '1927-06-01', "Farmers' Union", "Farmers' Union"],
+  ['clogher-rural-district-council', '1927-06-01', "Farmers' nominee", "Farmers' Union"],
+  ['enniskillen-rural-district-council', '1927-05-25', "Nat. Farmers' U.", "Farmers' Union"],
+  ['dungannon-rural-district-council', '1967-06-01', 'Dem. Nat.', 'Democratic Nationalist'],
+  ['dromore-urban-district-council', '1955-05-18', 'Ulster Loyalist', 'Ulster Loyalist'],
+  ['enniskillen-borough-council', '1926-01-15', 'Business', 'Business'],
+  ['fermanagh-county-council', '1967-06-01', 'Catholic Representative', 'Catholic Representative'],
+  ['coleraine-rural-district-council', '1946-10-31', "Coast Road Ratepayers' Association and ex-Servicemen", "Ratepayers' Association"],
+  ['lisburn-rural-district-council', '1967-06-01', "Housing Trusts Tenants' Association", "Tenants' Association"],
+  ['castlereagh-rural-district-council', '1961-06-01', 'Tenants Association', "Tenants' Association"],
+  ['south-down-rural-district-council', '1952-06-05', "Tenants' Association", "Tenants' Association"],
+  ['dungannon-urban-district-council', '1961-05-17', 'Independent and ex-Service', 'Ex-servicemen'],
+  ['belfast-county-borough-council-aldermen', '1946-09-18', 'Workers', "Workers' candidate"],
+  ['belfast-county-borough-council-aldermen', '1946-09-18', "Workers' candidate", "Workers' candidate"]
+];
+
+test('the labels left blank on 4 Dec read the labels added for them (w41-party-labels)', () => {
+  for (const [body, date, printed, reading] of READ_W41) {
+    const rows = readRound(body, date, printed);
+    assert.ok(rows.length > 0, `${body} ${date} prints '${printed}'`);
+    for (const row of rows) {
+      assert.equal(row.reading, reading, `${body} ${date} ${row.name} ('${printed}') reads ${reading}`);
+      assert.equal(row.printed, printed, 'the printed label is unchanged');
+    }
+  }
+  // Each rule is confined to its round: the same printed label elsewhere stays blank.
+  assert.equal(readAs('fermanagh-county-council', '1930-05-28', "Farmers' Union"), '');
+  assert.equal(readAs('belfast-county-borough-council', '1946-09-18', 'Workers'), '');
+  assert.equal(readAs('dromore-urban-district-council', '1958-05-21', 'Ulster Loyalist'), '');
+});
+
+/**
+ * Still blank: an occupation, not a label.
  * [body, date, printed label]
  */
 const LEFT_BLANK = [
-  ['ballycastle-rural-district-council', '1924-06-05', "Farmers' Union"], // no farmers' label for NI; the Republic's Farmers' Party is another body
-  ['fermanagh-county-council', '1927-05-25', "Farmers' Union"],
-  ['tyrone-county-council', '1927-06-01', "Farmers' Union"],
-  ['clogher-rural-district-council', '1927-06-01', "Farmers' nominee"],
-  ['enniskillen-rural-district-council', '1927-05-25', "Nat. Farmers' U."], // Nationalist or National Farmers' Union: not settled
-  ['dungannon-rural-district-council', '1967-06-01', 'Dem. Nat.'], // no Democratic Nationalist label; not shown to be the N.D.P.
-  ['dromore-urban-district-council', '1955-05-18', 'Ulster Loyalist'], // the site's Loyalist labels are post-1973 groupings
-  ['enniskillen-borough-council', '1926-01-15', 'Business'],
-  ['fermanagh-county-council', '1967-06-01', 'Catholic Representative'],
-  ['coleraine-rural-district-council', '1946-10-31', "Coast Road Ratepayers' Association and ex-Servicemen"],
-  ['lisburn-rural-district-council', '1967-06-01', "Housing Trusts Tenants' Association"],
-  ['castlereagh-rural-district-council', '1961-06-01', 'Tenants Association'],
-  ['south-down-rural-district-council', '1952-06-05', "Tenants' Association"],
-  ['dungannon-urban-district-council', '1961-05-17', 'Independent and ex-Service'],
-  ['downpatrick-urban-district-council', '1923-01-15', 'V.S.'], // an occupation (noLabel)
-  ['belfast-county-borough-council-aldermen', '1946-09-18', 'Workers'], // listed as unresolved
-  ['belfast-county-borough-council-aldermen', '1946-09-18', "Workers' candidate"]
+  ['downpatrick-urban-district-council', '1923-01-15', 'V.S.'] // an occupation (noLabel)
 ];
 
 test('the labels no source settles stay blank', () => {
