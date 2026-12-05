@@ -1,307 +1,66 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T21:37:33.622Z",
+  "generatedAt": "2026-12-05T03:45:30.577Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-04T21:24:33.396Z",
-      "entries": 2682,
+      "generatedAt": "2026-12-05T03:02:19.054Z",
+      "entries": 2703,
       "totals": {
-        "elections": 2682,
+        "elections": 2703,
         "loadable": 767,
         "placeholders": 661,
         "matchedConstituencies": 7797,
-        "unmatchedConstituencies": 14733
+        "unmatchedConstituencies": 14780
       }
     },
     "browse": {
-      "total": 27956,
-      "parents": 2744,
-      "subEntries": 25212,
-      "overallSubEntries": 2682,
-      "constituencySubEntries": 22530
+      "total": 28045,
+      "parents": 2765,
+      "subEntries": 25280,
+      "overallSubEntries": 2703,
+      "constituencySubEntries": 22577
     },
     "sources": {
-      "sourceDetailFiles": 2744,
+      "sourceDetailFiles": 2765,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
-      "sourceRecordsWithNoReferences": 1411,
+      "sourceRecordsWithNoReferences": 1432,
       "sourceRecordsWithOneReference": 133,
       "sourceRecordsWithMultipleReferences": 1138,
-      "subEntriesWithNoReferences": 13108,
+      "subEntriesWithNoReferences": 13176,
       "subEntriesWithOneReference": 170,
       "subEntriesWithMultipleReferences": 11934
     },
     "resultBundles": {
-      "loaded": 2682,
+      "loaded": 2703,
       "missing": 0,
-      "resultRows": 22530,
+      "resultRows": 22577,
       "matchedRows": 7797,
-      "unmatchedRows": 14733,
-      "candidateRows": 85557,
-      "electedRows": 49621,
-      "rowsWithCountDetail": 22509,
-      "rowsWithAnimationPayload": 22509,
-      "rowsExpectedTransferData": 4557,
+      "unmatchedRows": 14780,
+      "candidateRows": 85916,
+      "electedRows": 49912,
+      "rowsWithCountDetail": 22556,
+      "rowsWithAnimationPayload": 22556,
+      "rowsExpectedTransferData": 4580,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 11132
+      "candidateRowsWithoutParty": 11173
     },
     "colours": {
-      "auditFilePresent": true,
-      "highConfidenceFilePresent": true,
+      "auditFilePresent": false,
+      "highConfidenceFilePresent": false,
       "reviewFilePresent": true,
-      "reviewedMismatches": 10,
-      "observations": 1032,
-      "matches": 73,
-      "mismatches": 135,
-      "highConfidenceMismatches": 85,
-      "noElectionColour": 777,
-      "noWikipediaMatch": 684,
-      "ambiguousWikipediaMatch": 31,
-      "examples": [
-        {
-          "party": "100% Redress",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "100% Redress",
-          "wikipediaColour": "#F90606",
-          "observations": 1,
-          "review": {
-            "party": "100% Redress",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "100% Redress",
-            "wikipediaColour": "#F90606",
-            "observations": 1,
-            "status": "needs-canonical-colour-decision",
-            "note": "Single-observation mismatch; verify whether Civgraph should keep a neutral local-label colour or adopt the saved Wikipedia colour."
-          }
-        },
-        {
-          "party": "An Rabharta Glas – Green Left",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Rabharta",
-          "wikipediaColour": "#488A89",
-          "observations": 4,
-          "review": {
-            "party": "An Rabharta Glas - Green Left",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Rabharta",
-            "wikipediaColour": "#488A89",
-            "observations": 4,
-            "status": "needs-canonical-colour-decision",
-            "note": "Verify label naming and whether the Wikipedia/Rabharta colour should be canonical for this election label."
-          }
-        },
-        {
-          "party": "Anti-Austerity Alliance",
-          "electionColour": "#E3170D",
-          "wikipediaName": "Anti-Austerity Alliance",
-          "wikipediaColour": "#FFFF00",
-          "observations": 46,
-          "review": {
-            "party": "Anti-Austerity Alliance",
-            "electionColour": "#E3170D",
-            "wikipediaName": "Anti-Austerity Alliance",
-            "wikipediaColour": "#FFFF00",
-            "observations": 46,
-            "status": "needs-canonical-colour-decision",
-            "note": "High-observation mismatch; decide whether historical Civgraph red or saved Wikipedia yellow is the canonical display colour."
-          }
-        },
-        {
-          "party": "Anti-Treaty Sinn Féin",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Sinn Féin (Anti-Treaty)",
-          "wikipediaColour": "#326760",
-          "observations": 57,
-          "review": {
-            "party": "Anti-Treaty Sinn Fein",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Sinn Fein (Anti-Treaty)",
-            "wikipediaColour": "#326760",
-            "observations": 57,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic Sinn Fein label mismatch; verify whether this should inherit modern Sinn Fein green or remain neutral."
-          }
-        },
-        {
-          "party": "Aontú",
-          "electionColour": "#C62828",
-          "wikipediaName": "Aontú",
-          "wikipediaColour": "#44532A",
-          "observations": 126,
-          "review": {
-            "party": "Aontu",
-            "electionColour": "#C62828",
-            "wikipediaName": "Aontu",
-            "wikipediaColour": "#44532A",
-            "observations": 126,
-            "status": "needs-canonical-colour-decision",
-            "note": "High-observation mismatch; likely canonical colour-map update candidate after checking existing Civgraph visual conventions."
-          }
-        },
-        {
-          "party": "Clann na Poblachta",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Clann na Poblachta",
-          "wikipediaColour": "#BBE549",
-          "observations": 111,
-          "review": {
-            "party": "Clann na Poblachta",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Clann na Poblachta",
-            "wikipediaColour": "#BBE549",
-            "observations": 111,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic party currently neutral; verify whether saved Wikipedia colour should be adopted."
-          }
-        },
-        {
-          "party": "Clann na Talmhan",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Clann na Talmhan",
-          "wikipediaColour": "#BDB76B",
-          "observations": 50,
-          "review": {
-            "party": "Clann na Talmhan",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Clann na Talmhan",
-            "wikipediaColour": "#BDB76B",
-            "observations": 50,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic party currently neutral; verify whether saved Wikipedia colour should be adopted."
-          }
-        },
-        {
-          "party": "Commonwealth Labour Party",
-          "electionColour": "#FF6666",
-          "wikipediaName": "Commonwealth Labour Party",
-          "wikipediaColour": "#B22222",
-          "observations": 6,
-          "review": {
-            "party": "Commonwealth Labour Party",
-            "electionColour": "#FF6666",
-            "wikipediaName": "Commonwealth Labour Party",
-            "wikipediaColour": "#B22222",
-            "observations": 6,
-            "status": "needs-canonical-colour-decision",
-            "note": "Low-observation historic label; verify whether to use the saved Wikipedia colour or existing Labour-family colour."
-          }
-        },
-        {
-          "party": "Communist Party of Ireland",
-          "electionColour": "#FF3300",
-          "wikipediaName": "Communist Party of Ireland",
-          "wikipediaColour": "#E3170D",
-          "observations": 6,
-          "review": {
-            "party": "Communist Party of Ireland",
-            "electionColour": "#FF3300",
-            "wikipediaName": "Communist Party of Ireland",
-            "wikipediaColour": "#E3170D",
-            "observations": 6,
-            "status": "needs-canonical-colour-decision",
-            "note": "Related red shades; verify whether exact Wikipedia shade should replace the existing display colour."
-          }
-        },
-        {
-          "party": "Communist Party of Ireland (Marxist-Leninist)",
-          "electionColour": "#E3170D",
-          "wikipediaName": "Communist Party of Ireland (Marxist–Leninist)",
-          "wikipediaColour": "#660000",
-          "observations": 3,
-          "review": {
-            "party": "Communist Party of Ireland (Marxist-Leninist)",
-            "electionColour": "#E3170D",
-            "wikipediaName": "Communist Party of Ireland (Marxist-Leninist)",
-            "wikipediaColour": "#660000",
-            "observations": 3,
-            "status": "needs-canonical-colour-decision",
-            "note": "Low-observation historic split label; verify before changing the canonical display colour."
-          }
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#0E7C42",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 61,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#1F4E8C",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 11,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#888888",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 13,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#9E9E9E",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 254,
-          "review": null
-        },
-        {
-          "party": "Cumann na nGaedheal",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Cumann na nGaedheal",
-          "wikipediaColour": "#87CEFA",
-          "observations": 360,
-          "review": null
-        },
-        {
-          "party": "Democracy First",
-          "electionColour": "#000000",
-          "wikipediaName": "Democracy First",
-          "wikipediaColour": "#FF8C00",
-          "observations": 2,
-          "review": null
-        },
-        {
-          "party": "Democratic Left",
-          "electionColour": "#DC241F",
-          "wikipediaName": "Democratic Left (Ireland)",
-          "wikipediaColour": "#C700C7",
-          "observations": 21,
-          "review": null
-        },
-        {
-          "party": "Democratic Partnership",
-          "electionColour": "#FF9800",
-          "wikipediaName": "Democratic Partnership",
-          "wikipediaColour": "#F0E68C",
-          "observations": 10,
-          "review": null
-        },
-        {
-          "party": "Direct Democracy Ireland",
-          "electionColour": "#FFFF00",
-          "wikipediaName": "Direct Democracy Ireland",
-          "wikipediaColour": "#87CEFA",
-          "observations": 41,
-          "review": null
-        },
-        {
-          "party": "Éirígí",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Éirígí",
-          "wikipediaColour": "#00A550",
-          "observations": 6,
-          "review": null
-        }
-      ]
+      "reviewedMismatches": 0,
+      "observations": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "highConfidenceMismatches": 0,
+      "noElectionColour": 0,
+      "noWikipediaMatch": 0,
+      "ambiguousWikipediaMatch": 0,
+      "examples": []
     },
     "reviewSidecars": {
       "validPollRecords": 0,
@@ -311,13 +70,13 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2517
+      "warning": 2547
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 133,
-      "candidate-party-missing": 972,
-      "source-record-no-references": 1411
+      "candidate-party-missing": 981,
+      "source-record-no-references": 1432
     }
   },
   "issues": [
@@ -325,7 +84,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2744 parent elections, manifest has 2682."
+      "message": "Browse has 2765 parent elections, manifest has 2703."
     },
     {
       "severity": "warning",
@@ -14064,13 +13823,55 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "antrim-town-commissioners__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "armagh-urban-district-council__1920-01-15",
       "message": "Election source detail record has no references."
     },
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "aughnacloy-town-commissioners__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "ballyclare-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "ballyclare-urban-district-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: Nathaniel B. Warwick in Ballyclare; James G. Armour in Ballyclare; Samuel Stevenson in Ballyclare; William M. Boyd in Ballyclare."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "ballymena-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "ballymoney-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "ballymoney-urban-district-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: James Hanna in North Ward; William Stuart in North Ward; John M'Master in South Ward; James Anderson in South Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "banbridge-urban-district-council__1920-01-15",
       "message": "Election source detail record has no references."
     },
     {
@@ -14088,8 +13889,80 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "carrickfergus-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "carrickfergus-borough-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: John Weatherup in East Ward; William M'Clelland English in East Ward; William Henry Elliott in East Ward; Charles M'F. Legg in West Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "coleraine-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "cookstown-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "cookstown-urban-district-council__1920-01-15",
+      "message": "1 candidate rows have no party/label. Examples: James Bell in North Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "downpatrick-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "downpatrick-urban-district-council__1920-01-15",
+      "message": "1 candidate rows have no party/label. Examples: John Taylor in South Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "dromore-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "dungannon-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "enniskillen-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "gilford-town-commissioners__1920-01-15",
       "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "holywood-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "holywood-urban-district-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: Jonathan Jefferson in Holywood; Frederick Fry Graham in Holywood; Wm. Edward Maginnis in Holywood; James Savage in Holywood."
     },
     {
       "severity": "warning",
@@ -14102,6 +13975,18 @@
       "category": "candidate-party-missing",
       "key": "keady-urban-district-council__1920-01-15",
       "message": "1 candidate rows have no party/label. Examples: M. Smyth in Keady."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "larne-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "larne-borough-council__1920-01-15",
+      "message": "7 candidate rows have no party/label. Examples: Samuel John Kirkwood in Central Ward; Robert Mitchell in Central Ward; James A. Liggate in Central Ward; James Gore in Central Ward; Samuel M. Bailie in Curran Ward."
     },
     {
       "severity": "warning",
@@ -14130,8 +14015,56 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "newcastle-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "newry-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "newtownards-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "omagh-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "omagh-urban-district-council__1920-01-15",
+      "message": "3 candidate rows have no party/label. Examples: A. H. R. Duncan in South Ward; Robert Rodgers in South Ward; Charles O'Neill in West Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "portadown-borough-council__1920-01-15",
       "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "portrush-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "portstewart-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "portstewart-urban-district-council__1920-01-15",
+      "message": "13 candidate rows have no party/label. Examples: William R. Wilson in East Ward; John Knox in East Ward; Henry O'H. O'Neill in West Ward; Peter Doherty in West Ward; Alice M. Austin in West Ward."
     },
     {
       "severity": "warning",
@@ -14144,6 +14077,12 @@
       "category": "candidate-party-missing",
       "key": "tandragee-urban-district-council__1920-01-15",
       "message": "7 candidate rows have no party/label. Examples: J. Cassidy in Tandragee; William Davison in Tandragee; D. Kane in Tandragee; C. Maginnis in Tandragee; Mary M'Cann in Tandragee."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "warrenpoint-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
     },
     {
       "severity": "warning",
