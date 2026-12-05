@@ -109,6 +109,13 @@ export const RIGHTS = {
     may: 'Not an open licence. Civgraph uses these results with credit to their compiler; each contest that uses them names them among its sources. Ask the compiler before you reuse their compilation.',
     credit: 'Source: {publisher}.',
   },
+  // An archive Civgraph links to and takes no facts from (owner, 5 Dec 2026): its items are not
+  // Civgraph's to license, and a link to one is not a citation.
+  'linked-only': {
+    title: 'Linked to, not a source of facts',
+    may: 'Not a licence. Civgraph links to the items these archives hold and keeps no copy; it takes no results, names or dates from them. The items stay under the archive\'s and their makers\' own terms: ask the archive before you reuse them.',
+    credit: 'Link to the item on {publisher}.',
+  },
   'own-work': {
     title: 'Civgraph\'s own work and contributed work',
     may: 'CC BY 4.0, unless the map or record names another licence: see "Civgraph\'s own work" and "Where a record says otherwise" above.',

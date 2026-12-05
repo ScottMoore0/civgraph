@@ -9,7 +9,7 @@
 export const RECORDS_TEXT = Object.freeze({
   title: 'Closest results and records',
   lead: 'Records across every election Civgraph holds, worked out from the results on file. Each figure links to its contest, whose page lists all its sources; the first source is named beside it.',
-  underReview: 'Results under review (Northern Ireland councils, 1921-1967) are left out.',
+  underReview: 'Rounds of Northern Ireland\'s councils still under review (1921-1967) are left out; rounds that have passed review are included.',
   none: 'The records are read from the app\'s data files, which are not available here.',
   rank: 'Rank',
   contest: 'Contest',

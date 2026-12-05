@@ -146,6 +146,22 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('[data-limit="losers"]')).toHaveCount(0);
   });
 
+  // O10's under-review note, lifted round by round (owner, 5 Dec 2026): Enniskillen Borough's 1949
+  // round passes review, its 1958 round is still held, so only the 1958 election and its contests
+  // carry the note.
+  test('the under-review note: a passing round of a council with held rounds has none; a held round keeps it', async ({ page }) => {
+    await page.goto('/elections/enniskillen-borough-council-1949-05-18/');
+    await expect(page.locator('table.el-contests')).toBeVisible();
+    await expect(page.locator('#el-view [data-limit="review"]')).toHaveCount(0);
+    await page.goto('/elections/enniskillen-borough-council-1949-05-18/enniskillen-borough/');
+    await expect(page.locator('ol.el-cites li')).not.toHaveCount(0);
+    await expect(page.locator('#el-view [data-limit="review"]')).toHaveCount(0);
+    await page.goto('/elections/enniskillen-borough-council-1958-05-21/');
+    await expect(page.locator('#el-view [data-limit="review"]')).toContainText('These results are under review');
+    await page.goto('/elections/enniskillen-borough-council-1958-05-21/east-ward/');
+    await expect(page.locator('#el-view [data-limit="review"]')).toContainText('These results are under review');
+  });
+
   test('data limits: a complete contest and its election carry no data note', async ({ page }) => {
     await page.goto('/elections/northern-ireland-assembly-2022-05-05/belfast-east/');
     await expect(page.locator('h2#el-result')).toHaveText('Count sheet');
