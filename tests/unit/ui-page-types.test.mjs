@@ -7,8 +7,6 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { PAGE_TYPES, PAGE_TYPE_IDS, pageType, recordPagePath } from '@civgraph/ui/page-types.mjs';
 import { SSR_RECORD_TYPES } from '@civgraph/ui/templates/records/index.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
@@ -24,8 +22,7 @@ import { mapBody } from '@civgraph/ui/templates/records/map.js';
 import { officeBody } from '@civgraph/ui/templates/records/office.js';
 import { BROWSE_PAGE_TYPES } from '@civgraph/api/pages/browse-page.js';
 import { BROWSE_SITEMAP_TYPES } from '../../scripts/build/build-sitemap.mjs';
-
-const ROOT = path.resolve(import.meta.dirname, '../..');
+import { readBrowseSource } from '../../scripts/lib/browse-source.mjs';
 
 /** The types added since: the entity pages, each a browse_entities type, server-rendered. */
 const ADDED = ['constituencies', 'bodies', 'publishers', 'places'];
@@ -78,8 +75,10 @@ test('page types: SSR_RECORD_TYPES is the literal it replaced', () => {
 
 test('page types: the sitemap and Browse list the same types as before', () => {
   assert.deepEqual(BROWSE_SITEMAP_TYPES, ['bodies', 'constituencies', 'elections', 'maps', 'offices', 'parties', 'persons', 'places', 'publishers', 'register-interests', 'sources']);
-  const browse = readFileSync(path.join(ROOT, 'site/browse/browse.js'), 'utf8');
-  assert.ok(browse.includes("import { PAGE_TYPES, PAGE_TYPE_IDS } from '../pkg/ui/src/page-types.mjs';"));
+  const browse = readBrowseSource();
+  for (const name of ['PAGE_TYPES', 'PAGE_TYPE_IDS']) {
+    assert.match(browse, new RegExp(`import \\{[^}]*\\b${name}\\b[^}]*\\} from '\\.\\./pkg/ui/src/page-types\\.mjs';`), name);
+  }
   assert.ok(browse.includes('const PATH_ROUTE_TYPES = new Set(PAGE_TYPE_IDS);'));
   assert.deepEqual(new Set(PAGE_TYPE_IDS), new Set(['elections', 'maps', 'offices', 'parties', 'persons', 'register-interests', 'sources', ...ADDED]));
 });

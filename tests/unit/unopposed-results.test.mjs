@@ -2,7 +2,7 @@
 // "Unopposed", never "0" votes and "0.00%"; a contest with no poll shows no valid poll or turnout;
 // party summaries count unopposed seats as seats and never as votes, and say so. Covers the
 // shared rule (packages/core/src/unopposed.mjs), the party summaries (election-domain.mjs), the
-// Browse contest and party panels (site/browse/browse.js, run in a sandbox) and the
+// Browse contest and party panels (site/browse/, run in a sandbox) and the
 // server-rendered contest and person pages (packages/ui/src/templates/records).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -15,6 +15,7 @@ import { buildMainLikePartySummaryFromRawResults, buildPartySummary } from '@civ
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { toHtmlString } from '@civgraph/core/html.js';
+import { browseSourceFiles } from '../../scripts/lib/browse-source.mjs';
 
 // Falls ward, Belfast County Borough Council, 18 September 1946, as the records database holds
 // it: three candidacies with status "Elected unopposed" and no votes (data/elections-source/
@@ -107,16 +108,28 @@ async function loadBrowse() {
   };
   ctx.window = ctx;
   ctx.self = ctx;
+  // Browse is the entry script and the modules split out of it (refactor R8c): run as one script,
+  // in the order the browser evaluates them, so a test can replace one of its functions. Their
+  // imports of each other are dropped; each name imported from any other module is declared once.
+  const own = new Set(browseSourceFiles().map((file) => `./${file.split('/').pop()}`));
   const imports = {};
-  let source = readFileSync('site/browse/browse.js', 'utf8');
-  for (const [, , spec] of source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm)) {
-    imports[spec] = await import(new URL(spec, new URL('../../site/browse/browse.js', import.meta.url)).href);
+  /** @type {Map<string, string>} name -> the module it comes from */
+  const names = new Map();
+  let source = '';
+  for (const file of browseSourceFiles()) {
+    let text = readFileSync(file, 'utf8');
+    for (const [, list, spec] of text.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm)) {
+      if (own.has(spec)) continue;
+      imports[spec] ??= await import(new URL(spec, new URL(`../../${file}`, import.meta.url)).href);
+      for (const name of list.split(',').map((n) => n.trim()).filter(Boolean)) names.set(name, spec);
+    }
+    text = text.replace(/^import\s*\{[^}]*\}\s*from\s*'[^']+';\n/gm, '').replace(/^export (?=(?:async )?function|const |let |class )/gm, '');
+    source += `${text}\n`;
   }
-  source = source.replace(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm,
-    (_match, names, spec) => `const {${names}} = __imports[${JSON.stringify(spec)}];`);
+  const declarations = [...names].map(([name, spec]) => `const { ${name} } = __imports[${JSON.stringify(spec)}];`).join('\n');
   ctx.__imports = imports;
   vm.createContext(ctx);
-  vm.runInContext(source, ctx, { filename: 'browse.js' });
+  vm.runInContext(`${declarations}\n${source}`, ctx, { filename: 'browse.js' });
   return (/** @type {string} */ code) => vm.runInContext(code, ctx);
 }
 

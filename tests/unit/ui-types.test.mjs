@@ -14,6 +14,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { BROWSE_MODULES } from '../../scripts/lib/browse-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CONFIG = JSON.parse(readFileSync(path.join(ROOT, 'config', 'tsconfig.ui.json'), 'utf8').replaceAll('"../', '"'));
@@ -87,6 +88,8 @@ const STRICT_SINCE_R2_UI = ['packages/ui/assets/state/machine.js', 'packages/ui/
 const STRICT_SINCE_NIA_S5C = ['site/apps/proni-search/app.js', 'site/apps/words/words.js'];
 // Browse joined on 12 Nov 2026 (stream rf8-types).
 const STRICT_SINCE_RF8 = ['site/browse/browse.js'];
+// The modules refactor R8c split out of browse.js (5 Dec 2026), and its JSDoc types module.
+const STRICT_SINCE_R8C = [...BROWSE_MODULES, 'site/browse/browse-types.js'];
 
 // Full strict on tsconfig.ui.json itself since 12 Nov 2026 (stream rf8-types).
 const FLAGS_SINCE_RF8 = ['strict', 'strictPropertyInitialization', 'strictBuiltinIteratorReturn'];
@@ -157,7 +160,7 @@ test('the strictness the UI has reached stays', () => {
   for (const flag of [...FLAGS_SINCE_R2_UI, ...FLAGS_SINCE_RF8, ...FLAGS_SINCE_W19, ...FLAGS_SINCE_W20]) assert.equal(CONFIG.compilerOptions[flag], true, `tsconfig.ui.json ${flag} was turned off`);
   assert.equal(CONFIG.extends, undefined, 'tsconfig.ui.json must not inherit its flags');
   assert.equal(existsSync(path.join(ROOT, 'config', 'tsconfig.ui-strict.json')), false, 'config/tsconfig.ui-strict.json is retired: tsconfig.ui.json is strict');
-  for (const rel of [...STRICT_SINCE_R2_UI, ...STRICT_SINCE_NIA_S5C, ...STRICT_SINCE_RF8, ...RETIRED_UI_STRICT]) {
+  for (const rel of [...STRICT_SINCE_R2_UI, ...STRICT_SINCE_NIA_S5C, ...STRICT_SINCE_RF8, ...STRICT_SINCE_R8C, ...RETIRED_UI_STRICT]) {
     assert.ok(included(rel), `${rel} left tsconfig.ui.json include (it checks under strict)`);
     assert.ok(!/@ts-nocheck|@ts-ignore|@ts-expect-error/.test(readFileSync(path.join(ROOT, rel), 'utf8')), `${rel} silences the checker`);
   }

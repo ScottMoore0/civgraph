@@ -1,12 +1,12 @@
 // The map catalogue's contributor sign-in (src/catalogue/edit.js): offered signed out only on an
 // address carrying ?contribute and from then on in that browser, with Browse's remembered flag
-// (site/browse/browse.js contributorLinkWanted; QA 2026-11-11, M14).
+// (site/browse/contributor.js contributorLinkWanted; QA 2026-11-11, M14).
 //
 //   node --test tests/unit/catalogue-contributor-link.test.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { CONTRIBUTOR_FLAG, contributorLinkWanted, suggestEditOffered } from '@civgraph/map/catalogue/edit.js';
+import { readBrowseSource } from '../../scripts/lib/browse-source.mjs';
 
 function memoryStorage(initial = {}) {
   const data = new Map(Object.entries(initial));
@@ -36,7 +36,7 @@ test('Suggest an edit: signed-in readers always, signed-out ones only as contrib
 });
 
 test('the catalogue and Browse remember the same flag', () => {
-  const browse = readFileSync(new URL('../../site/browse/browse.js', import.meta.url), 'utf8');
+  const browse = readBrowseSource();
   assert.match(browse, new RegExp(`const CONTRIBUTOR_FLAG = '${CONTRIBUTOR_FLAG.replace(/\./g, '\\.')}';`));
   assert.match(browse, /new URLSearchParams\(location\.search\)\.has\('contribute'\)/);
 });
