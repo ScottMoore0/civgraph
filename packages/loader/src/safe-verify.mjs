@@ -22,7 +22,10 @@
  *    (row values for a composite key), the same statement on the local build and on D1: a primary-key
  *    index range read, never more than rows+1 rows whatever D1 holds. Before any statement is sent
  *    its plan is read locally (EXPLAIN QUERY PLAN on the build, whose schema step 1 proved equal):
- *    a statement that would SCAN a table is refused, except a whole small table under its LIMIT.
+ *    a statement that would SCAN a table is refused, except a whole small table under its LIMIT, and so
+ *    is one that would SEARCH a table other than on its whole primary key (another index, or fewer
+ *    key columns: such a search reads every row of its looser bound). Each statement orders by the
+ *    key, which holds SQLite to the primary key's index.
  * 3. Which ranges: by default every small table whole (one range: an exact count and checksum), up
  *    to --delta-ranges of the ranges the last delta touched (below; default 30, drawn at random;
  *    `all` for every one) and --sample random ranges (default 20; --seed repeats a draw). --full
@@ -138,6 +141,8 @@ const DATASET_SQL = 'SELECT key, value FROM dataset ORDER BY key LIMIT 100';
 /** Dataset keys a load writes that are not the build's own. */
 const LOAD_KEYS = new Set([LOADING_KEY, 'loaded_at']);
 const DATA_TABLES = new Set(HASHED_TABLES.map((t) => t.name));
+/** Each records table's primary-key columns. */
+const PK_OF = new Map(HASHED_TABLES.map((t) => [t.name, t.pk]));
 /** Bump when the plan's shape changes, so a cached plan of the old shape is recomputed. */
 const PLAN_FORMAT = 2;
 
@@ -177,7 +182,13 @@ export function rangeWhere(pk, lo, hi, lit = q) {
  */
 export function rangeChecksumSql(t, r) {
   const where = rangeWhere(t.pk, r.lo, r.hi);
-  return `SELECT COUNT(*) AS n, COALESCE(SUM(row_hash_n), 0) AS s FROM (SELECT row_hash_n FROM ${t.name}${where ? ` WHERE ${where}` : ''} LIMIT ${r.rows + 1})`;
+  // ORDER BY the key holds the planner to the primary key. Without it SQLite may answer a composite
+  // key's row-value range through another index that bounds only the leading column: on 4 Dec 2026
+  // browse_entities' (type, slug) range of 1,445 rows went through browse_entities_type_ord
+  // (type > ? AND type < ?), D1 read 15,064 rows (every constituency and place) and the read guard
+  // stopped the publish's verify. The order changes nothing in the count or the sum. A whole small
+  // table (no bound) is read as before, in table order.
+  return `SELECT COUNT(*) AS n, COALESCE(SUM(row_hash_n), 0) AS s FROM (SELECT row_hash_n FROM ${t.name}${where ? ` WHERE ${where} ORDER BY ${t.pk.join(', ')}` : ''} LIMIT ${r.rows + 1})`;
 }
 
 /**
@@ -212,7 +223,9 @@ export function boundsSql(tables, maxBytes = BOUNDS.statementBytes - 512, maxTer
   const flush = () => { if (parts.length) out.push({ sql: parts.join(' UNION ALL '), tables: names }); parts = []; names = []; };
   for (const t of tables) {
     if (!t.first || !t.last) continue;
-    const one = (/** @type {string} */ where) => `(SELECT COUNT(*) FROM (SELECT 1 FROM ${t.name} WHERE ${where} LIMIT 1))`;
+    // ORDER BY the key, as in rangeChecksumSql: a seek on the primary key, not a walk of the
+    // leading column's rows through another index.
+    const one = (/** @type {string} */ where) => `(SELECT COUNT(*) FROM (SELECT 1 FROM ${t.name} WHERE ${where} ORDER BY ${t.pk.join(', ')} LIMIT 1))`;
     const below = t.pk.length === 1 ? `${t.pk[0]} < ${q(t.first[0])}` : `(${t.pk.join(', ')}) < (${t.first.map(q).join(', ')})`;
     const above = t.pk.length === 1 ? `${t.pk[0]} > ${q(t.last[0])}` : `(${t.pk.join(', ')}) > (${t.last.map(q).join(', ')})`;
     const part = `SELECT '${t.name}' AS t, ${one(below)} AS below, ${one(above)} AS above`;
@@ -236,6 +249,50 @@ export function scannedTables(db, sql) {
 }
 
 /**
+ * The searches of a statement's plan (EXPLAIN QUERY PLAN on `db`) that do not bound a records
+ * table's whole primary key: a SEARCH through another index, or through the primary key on fewer of
+ * its columns. Such a search reads every row its looser bound admits, however few the range holds
+ * (the browse_entities read of 4 Dec 2026: 1,445 rows asked, 15,064 read). Each is described as
+ * `table via index (constraint)`.
+ * @param {SqliteHandle} db
+ * @param {string} sql
+ */
+export function looseSearches(db, sql) {
+  /** @type {string[]} */
+  const out = [];
+  for (const r of db.prepare(`EXPLAIN QUERY PLAN ${sql}`).all()) {
+    const m = /^SEARCH (\w+) USING (?:(INTEGER PRIMARY KEY|PRIMARY KEY)|(?:COVERING )?INDEX (\w+)) \((.*)\)$/.exec(String(r['detail']));
+    const pk = m && PK_OF.get(String(m[1]));
+    if (!m || !pk) continue;
+    const [, table, builtIn, index, constraint] = m;
+    const named = new Set(String(constraint).match(/\w+/g) || []);
+    // A rowid table's INTEGER PRIMARY KEY is the rowid, so its plan names "rowid".
+    const viaKey = builtIn === 'INTEGER PRIMARY KEY'
+      ? pk.length === 1 && named.has('rowid')
+      : (builtIn === 'PRIMARY KEY' || index === primaryKeyIndex(db, String(table))) && pk.every((c) => named.has(c));
+    if (!viaKey) out.push(`${table} via ${builtIn || index} (${constraint})`);
+  }
+  return out;
+}
+
+/** @type {WeakMap<object, Map<string, string | null>>} */
+const PK_INDEX = new WeakMap();
+/**
+ * The name of the index SQLite made for a table's PRIMARY KEY (sqlite_autoindex_<table>_N), or null.
+ * @param {SqliteHandle} db
+ * @param {string} table
+ */
+function primaryKeyIndex(db, table) {
+  let byTable = PK_INDEX.get(db);
+  if (!byTable) PK_INDEX.set(db, byTable = new Map());
+  if (!byTable.has(table)) {
+    const row = db.prepare(`SELECT name FROM pragma_index_list(?) WHERE origin = 'pk' LIMIT 1`).get(table);
+    byTable.set(table, row ? String(row['name']) : null);
+  }
+  return byTable.get(table) ?? null;
+}
+
+/**
  * The terms of a statement's compound SELECTs (UNION [ALL], INTERSECT, EXCEPT), string literals aside.
  * @param {string} sql
  */
@@ -243,7 +300,8 @@ export const compoundTerms = (sql) => 1 + (sql.replace(/'(?:[^']|'')*'/g, "''").
 
 /**
  * Refuse a statement that would scan a records table (other than `wholeTable`, a small table read
- * whole under its LIMIT) or that has no LIMIT. Thrown before anything is sent.
+ * whole under its LIMIT), search one other than on its whole primary key (looseSearches), or that
+ * has no LIMIT. Thrown before anything is sent.
  * @param {SqliteHandle} db the local build, whose schema equals D1's (the cheap checks)
  * @param {string} sql
  * @param {string | null} [wholeTable]
@@ -255,6 +313,8 @@ export function assertBounded(db, sql, wholeTable = null) {
   if (terms > BOUNDS.compoundTerms) throw new StopRun('guard', `refused: a compound SELECT of ${terms} terms (D1 allows ${BOUNDS.compoundTerms})`);
   const scans = scannedTables(db, sql).filter((name) => name !== wholeTable);
   if (scans.length) throw new StopRun('guard', `refused: the statement would scan ${scans.join(', ')}: ${sql.slice(0, 160)}`);
+  const loose = looseSearches(db, sql);
+  if (loose.length) throw new StopRun('guard', `refused: the statement would read ${loose.join(', ')}, not a range of the primary key: ${sql.slice(0, 160)}`);
 }
 
 // ------------------------------------------------------------------ the plan
@@ -589,7 +649,6 @@ export function parseDeltaSql(text, sink) {
   return { loading, statements, unknown };
 }
 
-const PK_OF = new Map(HASHED_TABLES.map((t) => [t.name, t.pk]));
 const pkOf = (/** @type {string} */ table) => PK_OF.get(table) || null;
 
 /**

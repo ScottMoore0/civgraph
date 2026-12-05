@@ -20,8 +20,8 @@ import {
   BOUNDS, isOverloaded, isTransientAuth, isWranglerCrash, parseWranglerOutput, WINDOWS_ABORT_STATUS, WranglerError,
 } from '@civgraph/loader/verify-load.mjs';
 import {
-  assertBounded, boundsSql, compoundTerms, computePlan, formatReport, loadPlan, parseDeltaSql, publishInProgress, rangeChecksumSql, rangeKeysSql,
-  reportFileFor, resolveDelta, safeVerify, scannedTables, selectRanges, TouchedKeys, touchedFromDeltaDir, touchedFromSnapshot,
+  assertBounded, boundsSql, compoundTerms, computePlan, formatReport, loadPlan, looseSearches, parseDeltaSql, publishInProgress, rangeChecksumSql, rangeCost, rangeKeysSql,
+  reportFileFor, resolveDelta, SAFE, safeVerify, scannedTables, selectRanges, TouchedKeys, touchedFromDeltaDir, touchedFromSnapshot,
 } from '@civgraph/loader/safe-verify.mjs';
 
 const SCRIPT = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'safe-verify.mjs');
@@ -174,10 +174,82 @@ test('every statement is a primary-key range read under a LIMIT; the guard refus
     assert.throws(() => assertBounded(db, 'SELECT COUNT(*) AS n FROM (SELECT row_hash_n FROM candidacies LIMIT 5)'), /would scan candidacies/);
     assert.throws(() => assertBounded(db, "SELECT COUNT(*) AS n FROM (SELECT row_hash_n FROM candidacies WHERE name = 'x' LIMIT 5)"), /would scan candidacies/);
     const mid = plan.tables.find((x) => x.name === 'candidacies').ranges[5];
-    assert.match(rangeChecksumSql({ name: 'candidacies', pk: TABLE.candidacies.pk }, mid), /\(election_key, contest_seq, ord\) >= \('a__2020-01-01', 1, 100\) AND \(election_key, contest_seq, ord\) < \('a__2020-01-01', 1, 200\) LIMIT 101\)$/);
+    assert.match(rangeChecksumSql({ name: 'candidacies', pk: TABLE.candidacies.pk }, mid), /\(election_key, contest_seq, ord\) >= \('a__2020-01-01', 1, 100\) AND \(election_key, contest_seq, ord\) < \('a__2020-01-01', 1, 200\) ORDER BY election_key, contest_seq, ord LIMIT 101\)$/);
   } finally {
     db.close();
   }
+});
+
+test('a composite key with another index on its leading column is read through the primary key, and a looser search is refused', (t) => {
+  // 4 Dec 2026: browse_entities' (type, slug) range of 1,445 rows went through browse_entities_type_ord
+  // (type > ? AND type < ?), D1 read 15,064 rows and the read guard stopped the publish's verify.
+  const dir = tmp(t);
+  const BUILD = path.join(dir, 'build.sqlite');
+  const D1 = path.join(dir, 'd1.sqlite');
+  const db = createDatabase(BUILD);
+  transaction(db, () => {
+    const w = new TableWriter(db, 'browse_entities');
+    for (const [type, n] of [['bodies', 30], ['constituencies', 250], ['places', 900], ['publishers', 20]]) {
+      for (let i = 0; i < n; i += 1) {
+        w.add({ type, slug: `${type}-${String(i).padStart(4, '0')}`, title: `T ${i}`, ord: (i * 7919) % n, year_from: null, year_to: null, card: '{}', detail: '{}' });
+      }
+    }
+  });
+  db.exec("INSERT INTO dataset (key, value) VALUES ('version', 'v1'), ('git_commit', 'abc')");
+  db.close();
+  copyFileSync(BUILD, D1);
+  const plan = computePlan(BUILD, LIMITS);
+  const tp = plan.tables.find((x) => x.name === 'browse_entities');
+  assert.equal(tp.rows, 1200);
+  const local = openSqliteHandle(BUILD, { readOnly: true });
+  try {
+    const crossing = tp.ranges.find((r) => r.lo && r.hi && r.lo[0] !== r.hi[0]);
+    assert.ok(crossing, 'a range that crosses from one type into the next');
+    for (const r of tp.ranges.filter((x) => x.lo || x.hi)) {
+      const sql = rangeChecksumSql(tp, r);
+      assert.deepEqual(looseSearches(local, sql), [], `${r.id}: ${sql}`);
+      assert.doesNotThrow(() => assertBounded(local, sql));
+      const detail = local.prepare(`EXPLAIN QUERY PLAN ${sql}`).all().map((x) => String(x['detail'])).join(' | ');
+      assert.match(detail, /SEARCH browse_entities USING INDEX sqlite_autoindex_browse_entities_1 \(\(type,slug\)/, `${r.id}: ${detail}`);
+      // The statement as it was before the fix: SQLite picks the (type, ord) index, bounded on type alone.
+      const unordered = sql.replace(/ ORDER BY type, slug LIMIT/, ' LIMIT');
+      assert.notEqual(unordered, sql);
+      assert.match(looseSearches(local, unordered).join(), /^browse_entities via browse_entities_type_ord \(type/, `${r.id}: ${unordered}`);
+      assert.throws(() => assertBounded(local, unordered), /refused: the statement would read browse_entities via browse_entities_type_ord .*not a range of the primary key/);
+    }
+    for (const b of boundsSql(plan.tables)) assert.doesNotThrow(() => assertBounded(local, b.sql));
+    // A search on the leading key column alone is refused through either index.
+    assert.throws(() => assertBounded(local, "SELECT row_hash_n FROM browse_entities WHERE type = 'places' LIMIT 5"), /not a range of the primary key/);
+    assert.throws(() => assertBounded(local, "SELECT row_hash_n FROM browse_entities WHERE type = 'places' ORDER BY type, slug LIMIT 5"), /via sqlite_autoindex_browse_entities_1 \(type=\?\)/);
+    // An equality on the whole key is a primary-key read.
+    assert.doesNotThrow(() => assertBounded(local, "SELECT row_hash_n FROM browse_entities WHERE type = 'places' AND slug = 'places-0001' LIMIT 1"));
+  } finally {
+    local.close();
+  }
+
+  // A full walk reads each range through its key: with D1 counting what the plan visits (every row
+  // of the leading column's bound for a loose search), no statement comes near the read guard.
+  const counter = openSqliteHandle(BUILD, { readOnly: true });
+  const visited = (sql) => {
+    if (!sql.includes('FROM browse_entities WHERE')) return 1;
+    const loose = looseSearches(counter, sql);
+    const where = /WHERE (.*?) (?:ORDER BY .*? )?LIMIT/.exec(sql)[1];
+    const bound = loose.length ? where.replace(/\(type, slug\) (>=|<|>) \(('[^']*'), '[^']*'\)/g, (_m, op, v) => `type ${op === '<' ? '<=' : '>='} ${v}`) : where;
+    return 2 * Number(counter.prepare(`SELECT COUNT(*) AS n FROM browse_entities WHERE ${bound}`).get()['n']) + 2;
+  };
+  // The range that crosses from constituencies into places: before the fix it read both types whole,
+  // past the read guard's limit, as on 4 Dec; through the key it reads its own rows.
+  const crossing = tp.ranges.find((r) => r.lo && r.hi && r.lo[0] === 'constituencies' && r.hi[0] === 'places');
+  const limit = SAFE.scanFactor * rangeCost(crossing) + SAFE.scanSlack;
+  const keyed = rangeChecksumSql(tp, crossing);
+  assert.ok(visited(keyed.replace(/ ORDER BY type, slug LIMIT/, ' LIMIT')) > limit, 'the old statement trips the guard');
+  assert.ok(visited(keyed) <= rangeCost(crossing), 'the keyed statement reads its range');
+  const d1 = fakeD1(D1, { rowsRead: (sql) => visited(sql) });
+  const report = run(dir, BUILD, d1, { full: true });
+  d1.close();
+  counter.close();
+  assert.equal(report.outcome, 'PASS', formatReport(report));
+  assert.ok(d1.seen.some((sql) => sql.includes('FROM browse_entities WHERE') && sql.includes('ORDER BY type, slug LIMIT')));
 });
 
 test('identical copies: --full passes, every range read once, one statement at a time with a pause between', (t) => {
