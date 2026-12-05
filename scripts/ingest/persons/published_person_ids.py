@@ -56,7 +56,7 @@ retired() fails both:
                                 LGR-2014, STRAY-INTO-CURATED, FORUM-DUPLICATE, IE-EI-CROSSWALK, ...).
 Merges published before this re-stamp are not re-judged: an id that was no person before is the business
 of lost_redirects(). So no baseline is needed: on 6 Dec 2026 every published redirect runs through a
-confirmed pair except 934 of class IE-EI-CROSSWALK (the committed crosswalk of 11 Nov), and those ids are
+confirmed pair except 935 with a step of class IE-EI-CROSSWALK (the committed crosswalk of 11 Nov), and those ids are
 no persons before any re-stamp.
 
 The registry before the re-stamp is the one the gate last passed (build_person_registry_v2.py keeps its
