@@ -88,8 +88,9 @@ const FILLED = [
 // H. Golding (Newry 1967), Joseph Annett (South Down RD 1930) and D. M'Clure (Magherafelt RD 1933)
 // were held here until w42-ni-pairs confirmed their same-seat joins (owner's research rule, 5 Dec 2026).
 const NOT_FILLED = [
-  ['newry-no-2-rural-district-council', '1908-05-27', 'James Lockhart', 'held: the 1908-20 member is of Derrywilligan, the 1899-1902 one of Alderside (w41-ni-merges, w42-ni-pairs)'],
-  ['newry-no-2-rural-district-council', '1908-05-27', 'Daniel Finegan', 'held: no independent fact ties him to the 1899 member (w41-ni-merges, w42-ni-pairs)']
+// Daniel Finegan (Jonesborough 1908) was held here too; the owner decided on 6 Dec 2026 "Yes, file as
+// Nationalist" (printed "N.", Irish News, 29 April 1908, p. 6), keeping his identity key 'Daniel Finegan|'.
+  ['newry-no-2-rural-district-council', '1908-05-27', 'James Lockhart', 'held: the 1908-20 member is of Derrywilligan, the 1899-1902 one of Alderside (w41-ni-merges, w42-ni-pairs)']
 ];
 
 test('the filled candidacies carry the registry label, the printed label and the citation', () => {

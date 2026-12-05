@@ -80,6 +80,15 @@ test('W42B-05 Daniel Finegan 136460 (1908) joins Daniel Finnegan 135765; the 189
   assert.equal(e?.firstYear, 1905);
   assert.equal(e?.lastYear, 1911);
   assert.ok(byId.has(136461) && !redirect.has('136461'));
+  // The owner, 6 Dec 2026: "Yes, file as Nationalist". The 1908 row is filed Nationalist as printed ("N.")
+  // and keeps the identity key it had, so it stays with 135765 and does not join the 1899 member.
+  const doc = json(`${SRC}newry-no-2-rural-district-council/1908-05-27/jonesborough.json`);
+  const row = doc.Constituency.countGroup.find((/** @type {any} */ c) => c.candidateName === 'Daniel Finegan');
+  assert.equal(row?.Party_Name, 'Nationalist Party');
+  assert.equal(row?.Party_As_Printed, 'N.');
+  assert.match(doc.correctionNote, /Yes, file as Nationalist/);
+  const key = blanked.find((r) => r['election'] === 'newry-no-2-rural-district-council__1908-05-27' && r['name'] === 'Daniel Finegan');
+  assert.equal(key?.['identity_key'], 'Daniel Finegan|');
 });
 
 test('W42B-06 Newry UD 1964 West Ward: the I.L. candidates are Irish Labour, keeping their identity keys', () => {
