@@ -49,7 +49,7 @@ test('every local file the pages, the service worker and llms.txt name is publis
   for (const page of pages) {
     for (const m of read(page).matchAll(/(?:src|href)="(\/[^"?#]+\.[a-z0-9]+)(?:[?#][^"]*)?"/gi)) refs.add(m[1]);
   }
-  for (const m of read('sw.js').matchAll(/'(\/[^'?#]*\.(?:html|js|css|json))'/g)) refs.add(m[1]);
+  for (const m of read('sw.source.js').matchAll(/'(\/[^'?#]*\.(?:html|js|css|json))'/g)) refs.add(m[1]);
   for (const m of read('llms.txt').matchAll(/https:\/\/civgraph\.net(\/[^\s)"'>]+\.[a-z0-9]+)/gi)) refs.add(m[1]);
   assert.ok(refs.size > 20, `${refs.size} references`);
   const missing = [...refs].filter((url) => !byFunction(url) && !isSiteFile(decodeURIComponent(url.slice(1))));

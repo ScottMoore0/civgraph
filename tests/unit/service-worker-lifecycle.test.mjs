@@ -10,7 +10,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import { defineMachine } from '@civgraph/ui/assets/state/machine.js';
 
-const SOURCE = readFileSync('site/sw.js', 'utf8');
+const SOURCE = readFileSync('site/sw.source.js', 'utf8'); // site/sw.js is this with VERSION stamped by the build
 const VERSION = SOURCE.match(/const VERSION = '([^']+)';/)?.[1];
 const literal = SOURCE.match(/const LIFECYCLE_TRANSITIONS = (\{[^\n]*\});/)?.[1];
 

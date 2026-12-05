@@ -60,7 +60,7 @@ export const GENERATED = [
   /^data\/database\/sitemap-lastmod\.tsv$/
 ];
 export const APP = [
-  /^packages\/map\/app\//, /^packages\/map\/src\//, /^render\/src\//, /^site\/sw\.js$/,
+  /^packages\/map\/app\//, /^packages\/map\/src\//, /^render\/src\//, /^site\/sw(?:\.source)?\.js$/,
   /^site\/assets\/(css|site|js)\//, /^tests\//, /^scripts\/check\/run\.mjs$/, /^scripts\/build\/rebuild-changed\.mjs$/,
   // The check machinery itself (CHECKS.md): CI, the clean-export harness, the test server.
   /^\.github\/workflows\//, /^CHECKS\.md$/, /^scripts\/check\/(rules\/ci-workflow|clean)\.mjs$/, /^scripts\/dev\/test-server\.py$/

@@ -229,16 +229,18 @@ function writeCatalogueTestPage() {
   page('classic', 'classic');
 }
 
+// The root service worker: site/sw.source.js is the tracked source, site/sw.js (served at /sw.js,
+// gitignored since w44-untrack-generated) is written from it here with its VERSION stamped.
 function updateServiceWorkerVersion(/** @type {string} */ jsVersion) {
-  const swPath = 'site/sw.js';
-  if (!existsSync(swPath)) return;
+  const SW_SOURCE = 'site/sw.source.js';
+  const SW_OUTPUT = 'site/sw.js';
   const nextVersion = `root-maplibre-sw-${jsVersion}`;
-  const source = readFileSync(swPath, 'utf8');
+  const source = readFileSync(SW_SOURCE, 'utf8');
   const nextSource = source.replace(/const VERSION = 'root-maplibre-sw-[^']+';/, `const VERSION = '${nextVersion}';`);
-  if (nextSource === source && !source.includes(`const VERSION = '${nextVersion}';`)) {
-    throw new Error('Could not update root service worker version');
+  if (!nextSource.includes(`const VERSION = '${nextVersion}';`)) {
+    throw new Error(`Could not stamp the root service worker's VERSION (${SW_SOURCE})`);
   }
-  writeFileSync(swPath, nextSource);
+  if (!existsSync(SW_OUTPUT) || readFileSync(SW_OUTPUT, 'utf8') !== nextSource) writeFileSync(SW_OUTPUT, nextSource);
 }
 
 function copyAnimationRuntimeAssets() {
