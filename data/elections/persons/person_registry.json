@@ -488921,29 +488921,37 @@
    "personId": 121970,
    "displayName": "Fred Leavy",
    "aliases": [
+    "Frederick Leavy",
     "Fred Leavy"
    ],
    "matchKeys": [
-    "fred leavy"
+    "fred leavy",
+    "frederick leavy"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
+    "ei:3696",
     "ei:7804"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1991,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1987,
    "lastYear": 1991,
    "bodies": [
+    "dail-eireann",
     "ireland-local"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Non party/Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:7804)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    128022
+   ]
   },
   {
    "id": "p121971",
@@ -590048,35 +590056,6 @@
    "provisional": true
   },
   {
-   "id": "p128022",
-   "personId": 128022,
-   "displayName": "Frederick Leavy",
-   "aliases": [
-    "Frederick Leavy"
-   ],
-   "matchKeys": [
-    "frederick leavy"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ei:3696"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1987,
-   "lastYear": 1987,
-   "bodies": [
-    "dail-eireann"
-   ],
-   "parties": [
-    "Non party/Independent"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ei:3696)",
-   "provisional": true
-  },
-  {
    "id": "p128023",
    "personId": 128023,
    "displayName": "Thomas Phelan",
@@ -689680,9 +689659,9 @@
   {
    "id": "p134158",
    "personId": 134158,
-   "displayName": "Francis Willis Watson",
+   "displayName": "Francis Wills Watson",
    "aliases": [
-    "Francis Willis Watson",
+    "Francis Wills Watson",
     "Francis W. Watson",
     "F. W. Watson",
     "F. Watson"
@@ -689691,7 +689670,7 @@
     "f w watson",
     "f watson",
     "francis w watson",
-    "francis willis watson"
+    "francis wills watson"
    ],
    "sourceIds": [
     "F. W. Watson|UUP",
@@ -881896,18 +881875,20 @@
    ],
    "sourceIds": [
     "Joseph Annett|",
+    "Joseph Annett|Anti-Partitionist",
     "Joseph Annett|Nationalist Party"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1930,
-   "lastYear": 1946,
+   "lastYear": 1949,
    "bodies": [
     "south-down-rural-district-council"
    ],
    "parties": [
+    "Anti-Partitionist",
     "Nationalist Party"
    ],
    "keyedBy": "id",
@@ -881915,7 +881896,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    146402
+    146402,
+    148184
    ]
   },
   {
@@ -963855,36 +963837,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p148184",
-   "personId": 148184,
-   "displayName": "Joseph Annett",
-   "aliases": [
-    "Joseph Annett"
-   ],
-   "matchKeys": [
-    "joseph annett"
-   ],
-   "sourceIds": [
-    "Joseph Annett|Anti-Partitionist"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1949,
-   "lastYear": 1949,
-   "bodies": [
-    "south-down-rural-district-council"
-   ],
-   "parties": [
-    "Anti-Partitionist"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p148185",
@@ -1133741,9 +1133693,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 91,
+  "mergedIds": 93,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 16,
+   "WIKIPEDIA-BIOGRAPHY": 18,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 66,
