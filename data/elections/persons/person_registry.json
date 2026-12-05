@@ -90796,14 +90796,15 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:2782"
+    "ei:2782",
+    "ie:1812"
    ],
    "officialPersonIds": [
     "oireachtas:Robert-Molloy.D.1965-04-21",
     "wikidata:Q888629"
    ],
-   "candidacies": 15,
-   "contests": 14,
+   "candidacies": 18,
+   "contests": 16,
    "firstYear": 1965,
    "lastYear": 1997,
    "bodies": [
@@ -90822,7 +90823,8 @@
     "robert molloy"
    ],
    "mergedFrom": [
-    138270
+    138270,
+    155551
    ]
   },
   {
@@ -487129,7 +487131,7 @@
     "ireland-local"
    ],
    "parties": [
-    "National Party"
+    "Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:7804)",
@@ -554864,14 +554866,15 @@
     "Viscount George Forbes|Conservative"
    ],
    "sourcePersonIds": [
+    "wikipedia:George Forbes, 6th Earl of Granard",
     "wikipedia:George Forbes, Viscount Forbes"
    ],
    "officialPersonIds": [
     "wikidata:Q24568590"
    ],
-   "candidacies": 7,
-   "contests": 7,
-   "firstYear": 1820,
+   "candidacies": 11,
+   "contests": 11,
+   "firstYear": 1806,
    "lastYear": 1835,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
@@ -554883,7 +554886,10 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:George Forbes, Viscount Forbes)",
    "provisional": true,
-   "nameVariants": true
+   "nameVariants": true,
+   "mergedFrom": [
+    125470
+   ]
   },
   {
    "id": "p125093",
@@ -558745,35 +558751,6 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:George Canning, 1st Baron Garvagh)",
    "provisional": true,
    "nameVariants": true
-  },
-  {
-   "id": "p125470",
-   "personId": 125470,
-   "displayName": "Viscount Forbes (George John Forbes)",
-   "aliases": [
-    "Viscount Forbes (George John Forbes)"
-   ],
-   "matchKeys": [
-    "viscount forbes george john forbes"
-   ],
-   "sourceIds": [
-    "Viscount Forbes (George John Forbes)|"
-   ],
-   "sourcePersonIds": [
-    "wikipedia:George Forbes, 6th Earl of Granard"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1806,
-   "lastYear": 1818,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (wikipedia:George Forbes, 6th Earl of Granard)",
-   "provisional": true
   },
   {
    "id": "p125471",
@@ -732683,7 +732660,9 @@
     "armagh-rural-district-council",
     "newry-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Transport and General Workers' Union"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -794266,7 +794245,8 @@
     "newry-urban-district-council"
    ],
    "parties": [
-    "Irish Labour"
+    "Irish Labour",
+    "Irish Transport and General Workers' Union"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -824233,7 +824213,8 @@
     "newry-urban-district-council"
    ],
    "parties": [
-    "Irish Labour"
+    "Irish Labour",
+    "Irish Transport and General Workers' Union"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -1016218,35 +1016199,6 @@
    "provisional": true
   },
   {
-   "id": "p155551",
-   "personId": 155551,
-   "displayName": "Bobby Molloy",
-   "aliases": [
-    "Bobby Molloy"
-   ],
-   "matchKeys": [
-    "bobby molloy"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:1812"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 2,
-   "firstYear": 1967,
-   "lastYear": 1974,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:1812)",
-   "provisional": true
-  },
-  {
    "id": "p155552",
    "personId": 155552,
    "displayName": "Michael Connolly",
@@ -1116520,9 +1116472,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 82,
+  "mergedIds": 84,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 11,
+   "WIKIPEDIA-BIOGRAPHY": 13,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 62,
