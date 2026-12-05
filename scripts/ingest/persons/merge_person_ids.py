@@ -58,6 +58,7 @@ Usage:  python scripts/ingest/persons/merge_person_ids.py [--check]
 """
 import os, re, sys, json, glob, csv, argparse, collections, unicodedata
 
+import confirmed_merge_log
 import display_names
 import ei_relatives
 import kept_apart
@@ -756,8 +757,16 @@ def main():
     reg['corrections']['classes'] = dict(collections.Counter(m['class'] for m in merges))
     reg['corrections']['note'] = ('Only the two mechanically-caused classes were merged; '
                                   'see scripts/ingest/persons/merge_person_ids.py for the tests applied.')
-    write_json_retrying(REG, reg)
     merges += crosswalk_redirects(xwalk, merges, final, ents)
+    # Every id a confirmed merge retired keeps its log row and its survivor's mergedFrom, where it
+    # already answers, though the registry build joined the halves itself (confirmed_merge_log.py).
+    restored, left = confirmed_merge_log.restore(ents, confirmed_merge_log.read_rows(CONFIRMED), merges,
+                                                 confirmed_merge_log.read_rows(IE_EI_CROSSWALK))
+    merges += restored
+    print(f"  confirmed drops kept in the log and mergedFrom: {len(restored):,}")
+    for drop, why in left:
+        print(f"        LEFT ALONE confirmed drop {drop}: {why}")
+    write_json_retrying(REG, reg)
     if os.path.exists(LOG):
         with open(LOG, encoding='utf-8', newline='') as fh:
             merges += carried_rows(list(csv.DictReader(fh)), merges, ents)

@@ -32,11 +32,16 @@ ids kept their identities. A published id that was merged away (a drop in the me
 re-stamp, or in a survivor's mergedFrom) must still have its merge-log row, still be in a survivor's
 mergedFrom if it was before, and still lead to a person; or, revived as a person of its own, be a
 split the papers settled (person_id_kept_apart.csv holds the two halves apart).
+
+And every id a confirmed merge retired (person_id_confirmed_merges.csv) that is no person must have
+its merge-log row and be in its survivor's mergedFrom (confirmed_merge_log.unlogged): until 5 Dec
+2026 4,185 of them had neither, lost by earlier re-stamps, and nothing said so.
 """
 import csv
 import json
 import os
 
+import confirmed_merge_log
 import kept_apart
 import person_id_issued
 
@@ -208,13 +213,25 @@ def merged_into_from_logs(paths):
     return out
 
 
+def confirmed_unlogged(repo):
+    """One line per id a confirmed merge retired that the merge log and the mergedFrom lists have lost
+    (confirmed_merge_log.unlogged), checked on the files as they stand, re-stamp or not."""
+    pers = os.path.join(repo, 'data', 'elections', 'persons')
+    doc = json.load(open(os.path.join(pers, 'person_registry.json'), encoding='utf-8'))
+    ents = {e['personId']: e for e in doc.get('entities') or []}
+    return confirmed_merge_log.unlogged(ents, _rows(os.path.join(pers, 'person_id_confirmed_merges.csv')),
+                                        _rows(os.path.join(pers, 'person_id_merges.csv')),
+                                        _rows(os.path.join(pers, 'ie-ei-crosswalk.csv')))
+
+
 def check_files(repo):
     """Run the check on the files of a re-stamp. Returns (failures, checked, note)."""
     pers = os.path.join(repo, 'data', 'elections', 'persons')
     snap = os.path.join(repo, 'tmp', 'persons')
     before_file = os.path.join(snap, 'person_registry.before.json')
+    unlogged = confirmed_unlogged(repo)
     if not os.path.exists(before_file):
-        return [], 0, 'no registry snapshot from a re-stamp (tmp/persons/person_registry.before.json): not checked'
+        return unlogged, 0, 'no registry snapshot from a re-stamp (tmp/persons/person_registry.before.json): not checked'
     before = json.load(open(before_file, encoding='utf-8'))
     after = json.load(open(os.path.join(pers, 'person_registry.json'), encoding='utf-8'))
     ledger_file = os.path.join(pers, 'published-person-addresses.json')
@@ -231,5 +248,6 @@ def check_files(repo):
     fails = failures(before, after, ids, drops, published_as, merged, curated)
     fails += lost_redirects(before, after, ids, _rows(os.path.join(snap, 'person_id_merges.before.csv')),
                             _rows(os.path.join(pers, 'person_id_merges.csv')), kept_apart.load())
+    fails += unlogged
     persons_after = _persons(after)
     return fails, sum(1 for i in ids if person_id_issued._candidate_id(i) in persons_after), None
