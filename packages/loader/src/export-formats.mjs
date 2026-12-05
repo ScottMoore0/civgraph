@@ -6,7 +6,7 @@
  * registry holds, in its order (the manifest's order).
  *
  * The legacy /data/graph/ redirects (functions/data/graph/[[path]].js) point at these files by
- * name; tests/unit/loader-export-formats.test.mjs holds them together.
+ * name; loader-export-formats.test.mjs holds them together.
  */
 import { spawnSync } from 'node:child_process';
 import { copyFileSync, createReadStream, createWriteStream, existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';

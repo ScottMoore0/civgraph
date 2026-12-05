@@ -8,7 +8,7 @@
  *
  * It replaces the constants scattered through scripts/ (the data origin, the User-Agent,
  * CIVGRAPH_* defaults). Switched over so far: packages/loader/src/paths.mjs re-exports recordPaths()
- * from here (CFG-2; paths.py stays the Python twin, held equal by tests/records/paths.test.mjs),
+ * from here (CFG-2; paths.py stays the Python twin, held equal by paths.test.mjs),
  * and scripts/records and scripts/lib take the origins, the User-Agent and their CIVGRAPH_*
  * variables from here (CFG-4 for those folders). Requests to other services take crawlHeaders()
  * below.

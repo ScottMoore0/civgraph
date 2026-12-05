@@ -5,7 +5,7 @@ import { describeSchema, VALID_KINDS } from './_schema.js';
 /**
  * The editable-field list, served from the module that enforces it.
  *
- * browse/browse.js builds its edit form from this, so the fields a contributor
+ * Browse (site/browse/contributor.js) builds its edit form from this, so the fields a contributor
  * is offered and the fields the server accepts cannot drift apart. Copying the
  * list into the client would have meant a mismatch showing up only as somebody
  * else's rejected submission, which is the slowest possible way to find out.
@@ -19,7 +19,7 @@ import { describeSchema, VALID_KINDS } from './_schema.js';
  * this sibling route, and an anonymous request gets a 302 to the Access login
  * rather than the 200 the comment above once promised.
  *
- * That is harmless, and deliberately left alone. browse.js only calls this from
+ * That is harmless, and deliberately left alone. Browse only calls this from
  * openEditSubmissionForm, and the contributor panel that opens it is gated on
  * auth.allowed -- so the only callers are already signed in and carry the Access
  * cookie. An anonymous visitor never reaches the fetch.

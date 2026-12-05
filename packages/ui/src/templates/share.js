@@ -10,7 +10,7 @@
  * About, Words and every PRONI record with no Open Graph, and the homepage and map page each
  * with their own partial set. Every server-rendered head (packages/api/src/pages/browse-page.js,
  * packages/api/src/handlers/proni/shell.js, page() in shell.js) now takes its tags from here, and
- * tests/unit/share-meta.test.mjs holds the static pages to the same set.
+ * share-meta.test.mjs holds the static pages to the same set.
  *
  * No file system, no DOM: this runs in Pages Functions and in Node.
  */
@@ -22,7 +22,7 @@ import { SITE } from '@civgraph/config';
  *
  * ?v= is the first 12 hex digits of the file's SHA-256. Facebook, X, LinkedIn and Slack keep a
  * shared image by its URL for days, so a new picture needs a new URL; after rebuilding the image,
- * set SHARE_IMAGE_VERSION to the hash og-preview.mjs prints (tests/unit/share-meta.test.mjs fails
+ * set SHARE_IMAGE_VERSION to the hash og-preview.mjs prints (share-meta.test.mjs fails
  * until it matches) and re-stamp the static pages' heads.
  */
 export const SHARE_IMAGE_VERSION = '96771fe39997';

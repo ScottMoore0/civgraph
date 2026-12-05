@@ -6,7 +6,7 @@
  */
 
 /**
- * The same slug rule as browse.js and scripts/build/build-browse-indexes.mjs.
+ * The slug rule of Browse (site/browse/, which imports this through /pkg/) and scripts/build/build-browse-indexes.mjs.
  * @param {unknown} value
  * @returns {string}
  */

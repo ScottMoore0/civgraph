@@ -7,7 +7,7 @@
           <path d="m21 21-4.35-4.35"></path>
         </svg>
         <input id="browseSearch" class="browse-search__field" type="search" placeholder="Search maps, elections, people..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="browseSuggest" autocomplete="off">
-        <!-- The typeahead (browse.js showSuggestions): records of every kind as the reader types. -->
+        <!-- The typeahead (search.js showSuggestions): records of every kind as the reader types. -->
         <ul id="browseSuggest" class="browse-suggest" role="listbox" aria-label="Suggestions" hidden></ul>
       </div>
       <nav id="browseGroups" class="browse-groups" aria-label="Browse data groups"></nav>
@@ -32,7 +32,7 @@
       </section>
 
       <!-- Not a live region: every list and record replaced its whole content, so a screen
-           reader read out up to 200 cards on each view. browse.js announces a short summary
+           reader read out up to 200 cards on each view. lists.js announces a short summary
            ("Persons: 7 records matching Paisley", "Loaded Ian Paisley") through #announcer. -->
       <div id="browseResults" class="browse-results"></div>
     </section>

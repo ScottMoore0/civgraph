@@ -4,7 +4,7 @@
  * a record page asks one question and gets its facts.
  *
  *   GET /_api/graph?browse=<type>:<key>[&browse=...]  -> { entityId, summary, statements }
- *        the first key that names an entity wins (browse.js tries slug, id, key, title, name)
+ *        the first key that names an entity wins (site/browse/graph.js graphBrowseKeys tries slug, id, key, title, name)
  *   GET /_api/graph?entity=<id>[&related=1]           -> { entityId, summary, statements[, reverse, sourceStatements] }
  *        an id the graph published and no longer has (a renamed contest, a merged person)
  *        answers with the entity it became, and retiredId names the id asked for

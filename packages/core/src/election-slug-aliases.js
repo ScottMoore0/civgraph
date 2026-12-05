@@ -8,8 +8,8 @@
  * _redirects cannot do this, because Pages does not apply redirects to routes a Function serves.
  * This module is the only copy of the list: an in-app #/ link that never reaches the Browse page
  * Function still asks the API for its record, follows the 301, and browse.js then shows the
- * record's own address (tests/functions/election-slug-aliases.test.mjs, and
- * tests/browser/browse-share-urls.spec.cjs for one old #/ route).
+ * record's own address (election-slug-aliases.test.mjs, and
+ * browse-share-urls.spec.cjs for one old #/ route).
  *
  * ELECTION_SLUG_ALIASES maps an old slug, or an old prefix of slugs, to the new: an entry
  * matches the slug itself and any slug that continues it after a hyphen (an election's

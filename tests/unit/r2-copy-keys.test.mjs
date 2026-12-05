@@ -25,7 +25,7 @@ test('layer ids lose their -test suffix, and the rule reverses', () => {
   // The scanned-map image overlays, renamed 29 Nov 2026 (launch decision D6).
   assert.equal(renameLayerId('wards-1984-wards85-antrim-1-raster-image-test'), 'wards-1984-wards85-antrim-1-raster-image');
   assert.equal(legacyLayerId('lgd-1984-raster-image'), 'lgd-1984-raster-image-test');
-  assert.equal(renamePmtilesKey('data/maps/test/pmtiles/generated/lgd-1984-raster-image-test.pmtiles')?.to, 'data/maps/pmtiles/lgd-1984-raster-image.pmtiles');
+  assert.equal(renamePmtilesKey(`${LEGACY_DIR}lgd-1984-raster-image-test.pmtiles`)?.to, 'data/maps/pmtiles/lgd-1984-raster-image.pmtiles');
 });
 
 test('a feature id numbered under an old layer id, or a slug ending in one, takes the new spelling; nothing else changes', () => {
@@ -45,16 +45,16 @@ test('PMTiles keys and CDN URLs map to the new prefix; anything else is not cove
     { from: `${LEGACY_DIR}eds-leinster-1910-vector-2026-11-23.pmtiles`, to: 'data/maps/pmtiles/eds-leinster-1910-vector-2026-11-23.pmtiles' });
   assert.equal(renamePmtilesKey(`${LEGACY_DIR}x-2026-11-23.pmtiles`), null);
   assert.equal(renamePmtilesKey('/render/pmtiles/generated/wards-1984-vector-test.pmtiles'), null);
-  assert.equal(renamePmtilesKey('data/maps/test/pmtiles/generated/sub/x-vector-test.pmtiles'), null);
-  assert.equal(renamePmtilesKey('data/maps/test/pmtiles/generated/x.pmtiles'), null);
-  assert.equal(renamePmtilesKey('data/maps/test/pmtiles/generated/x-vector-test.json'), null);
+  assert.equal(renamePmtilesKey(`${LEGACY_DIR}sub/x-vector-test.pmtiles`), null);
+  assert.equal(renamePmtilesKey(`${LEGACY_DIR}x.pmtiles`), null);
+  assert.equal(renamePmtilesKey(`${LEGACY_DIR}x-vector-test.json`), null);
 });
 
 test('plan: one pair per distinct object, aliases share their target, the rest is listed', () => {
   const doc = { layers: [
-    { id: 'a-vector-test', tileUrl: 'https://data.civgraph.net/data/maps/test/pmtiles/generated/a-vector-test.pmtiles' },
-    { id: 'a-alias-test', tileUrl: 'https://data.civgraph.net/data/maps/test/pmtiles/generated/a-vector-test.pmtiles' },
-    { id: 'b-vector-test', nested: { tileUrl: 'https://data.civgraph.net/data/maps/test/pmtiles/generated/b-vector-test.pmtiles' } },
+    { id: 'a-vector-test', tileUrl: `https://data.civgraph.net/${LEGACY_DIR}a-vector-test.pmtiles` },
+    { id: 'a-alias-test', tileUrl: `https://data.civgraph.net/${LEGACY_DIR}a-vector-test.pmtiles` },
+    { id: 'b-vector-test', nested: { tileUrl: `https://data.civgraph.net/${LEGACY_DIR}b-vector-test.pmtiles` } },
     { id: 'c-vector-test', tileUrl: '/render/pmtiles/generated/c-vector-test.pmtiles' },
   ] };
   const m = planManifest(doc, { today: new Date('2026-11-06T00:00:00Z') });
@@ -70,15 +70,15 @@ test('plan over the real layer registry is valid and covers every CDN PMTiles UR
   const m = planManifest(doc);
   assert.deepEqual(validateManifest(m), []);
   assert.ok(m.pairs.length > 800, `${m.pairs.length} pairs`);  // 873 distinct archives on 2026-11-06: alias layers share their target's file
-  assert.ok(m.notCovered.every((n) => !n.url.includes('data/maps/test/pmtiles/generated/')), 'every old-prefix URL is renamed');
+  assert.ok(m.notCovered.every((n) => !n.url.includes(LEGACY_DIR)), 'every old-prefix URL is renamed');
 });
 
 test('validateManifest refuses keys outside the two prefixes and duplicate destinations', () => {
   const base = { kind: 'r2-key-renames', schemaVersion: 1 };
-  assert.match(validateManifest({ ...base, pairs: [{ from: 'data/maps/test/pmtiles/generated/a.pmtiles', to: 'data/browse/a.pmtiles' }] }).join(), /outside/);
+  assert.match(validateManifest({ ...base, pairs: [{ from: `${LEGACY_DIR}a.pmtiles`, to: 'data/browse/a.pmtiles' }] }).join(), /outside/);
   assert.match(validateManifest({ ...base, pairs: [
-    { from: 'data/maps/test/pmtiles/generated/a.pmtiles', to: 'data/maps/pmtiles/x.pmtiles' },
-    { from: 'data/maps/test/pmtiles/generated/b.pmtiles', to: 'data/maps/pmtiles/x.pmtiles' },
+    { from: `${LEGACY_DIR}a.pmtiles`, to: 'data/maps/pmtiles/x.pmtiles' },
+    { from: `${LEGACY_DIR}b.pmtiles`, to: 'data/maps/pmtiles/x.pmtiles' },
   ] }).join(), /destination twice/);
   assert.match(validateManifest({ ...base, pairs: [] }).join(), /no pairs/);
 });
@@ -108,7 +108,7 @@ function fakeS3(objects) {
   };
 }
 
-const OLD = 'data/maps/test/pmtiles/generated/a-vector-test.pmtiles';
+const OLD = `${LEGACY_DIR}a-vector-test.pmtiles`;
 const NEW = 'data/maps/pmtiles/a-vector.pmtiles';
 
 test('a dry run sends nothing', async () => {
@@ -134,11 +134,11 @@ test('apply copies server-side with metadata, confirms, and is idempotent', asyn
 });
 
 test('apply never overwrites a different destination and reports a missing or oversized source', async () => {
-  const s3 = fakeS3(new Map([[OLD, { size: 10, etag: '"e"' }], [NEW, { size: 9, etag: '"x"' }], ['data/maps/test/pmtiles/generated/big-vector-test.pmtiles', { size: MAX_SINGLE_COPY_BYTES + 1, etag: '"b"' }]]));
+  const s3 = fakeS3(new Map([[OLD, { size: 10, etag: '"e"' }], [NEW, { size: 9, etag: '"x"' }], [`${LEGACY_DIR}big-vector-test.pmtiles`, { size: MAX_SINGLE_COPY_BYTES + 1, etag: '"b"' }]]));
   const results = await copyPairs([
     { from: OLD, to: NEW },
-    { from: 'data/maps/test/pmtiles/generated/none-vector-test.pmtiles', to: 'data/maps/pmtiles/none-vector.pmtiles' },
-    { from: 'data/maps/test/pmtiles/generated/big-vector-test.pmtiles', to: 'data/maps/pmtiles/big-vector.pmtiles' },
+    { from: `${LEGACY_DIR}none-vector-test.pmtiles`, to: 'data/maps/pmtiles/none-vector.pmtiles' },
+    { from: `${LEGACY_DIR}big-vector-test.pmtiles`, to: 'data/maps/pmtiles/big-vector.pmtiles' },
   ], { store: storeOver(s3), apply: true, log: () => {} });
   assert.deepEqual(results.map((r) => r.status), ['error', 'error', 'error']);
   assert.match(results[0].detail, /not overwritten/);

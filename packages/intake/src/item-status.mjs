@@ -2,7 +2,7 @@
 /**
  * The item statuses and run modes the ingest scripts write (state-machine catalogue IN-L, light
  * weight): one frozen union per vocabulary, shared by the plugin framework, and the fields of
- * each script that carry it. tests/intake/item-status.test.mjs reads every script named here and
+ * each script that carry it. item-status.test.mjs reads every script named here and
  * fails on a quoted literal for one of those fields and on a name its vocabulary lacks. The
  * scripts write each value through the vocabulary's name map (MIRROR.uploaded, not 'uploaded'),
  * which holds every value under its own name, so the strings they write are unchanged.

@@ -1085,7 +1085,7 @@ function parseNumeric(value) {
         try {
             var numeric = Number(value.valueOf());
             return isFinite(numeric) ? numeric : null;
-        } catch (err) {
+        } catch {
             return null;
         }
     }

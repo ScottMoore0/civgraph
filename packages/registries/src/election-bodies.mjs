@@ -147,7 +147,7 @@ export function checkElectionBodies(registry) {
   }
   // A grouped entry stands for two or more elections, each in no other entry, under an id no other
   // entry has (packages/map/src/election-groups.mjs). That each member exists is the elections
-  // index's to say (tests/unit/election-groups.test.mjs), not this registry's.
+  // index's to say (election-groups.test.mjs), not this registry's.
   const groupIds = new Set();
   /** @type {Map<string, string>} */
   const groupOf = new Map();

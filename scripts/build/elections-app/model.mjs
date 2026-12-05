@@ -1,7 +1,7 @@
 /**
  * The Civgraph Elections app's data model at build time: pure functions over the records build's
  * rows (contests, candidacies, r_elections), shared by the Phase 0 audit and the pivot extracts
- * (scripts/build/elections-app/data.mjs). No I/O here; tests/unit/elections-app-model.test.mjs.
+ * (scripts/build/elections-app/data.mjs). No I/O here; elections-app-model.test.mjs.
  *
  * Conventions read from the records (audit, 11 Nov 2026):
  * - an unopposed return is a candidacy whose status is "Elected unopposed" (the `unopposed`

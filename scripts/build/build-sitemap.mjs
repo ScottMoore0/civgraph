@@ -166,7 +166,7 @@ const xmlEscape = (/** @type {unknown} */ value) => String(value)
   .replace(/"/g, '&quot;')
   .replace(/'/g, '&apos;');
 
-/** The same slug rule as browse.js and build-browse-indexes.mjs. */
+/** The same slug rule as Browse (core's slugify) and build-browse-indexes.mjs. */
 function slugify(/** @type {unknown} */ value) {
   return String(value ?? '')
     .normalize('NFKD')
@@ -235,7 +235,7 @@ function readJson(/** @type {string} */ file) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
-/** A Browse index's items, following a sharded layout as browse.js does; null if absent. */
+/** A Browse index's items, following a sharded layout as Browse (site/browse/data.js) does; null if absent. */
 /**
  * @param {string} type
  * @returns {BrowseItem[] | null}

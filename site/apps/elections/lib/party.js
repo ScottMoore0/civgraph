@@ -58,7 +58,7 @@ export const NAME_TEXT = Object.freeze({ asPrinted: '(as printed: {name})' });
 
 /**
  * A candidate's name as printed beside the name shown, as HTML: '' when there is none or it is the
- * name shown, as Browse decides it (site/browse/browse.js printedNameHtml).
+ * name shown, as Browse decides it (site/browse/elections.js printedNameHtml).
  * @param {unknown} shown  the name the page shows (the cleaned name where the build made one)
  * @param {unknown} printed  the name as the source printed it
  * @param {(s: string) => string} esc

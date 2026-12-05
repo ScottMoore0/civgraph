@@ -3,7 +3,7 @@
  * which contests and values may go into the downloads, and into which set of files, and shape
  * their rows. The terms are data (data/elections/open-data-terms.json); the walk over the records
  * build and the files are scripts/build/elections-app/open-data.mjs. No I/O here;
- * tests/unit/election-open-data.test.mjs.
+ * election-open-data.test.mjs.
  *
  * The rule, from the terms file: a contest is in the CC BY 4.0 files when at least one of its
  * supporting sources is in a class whose set is "cc-by"; otherwise, when one is share-alike, in

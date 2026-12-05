@@ -7,7 +7,7 @@
  * (false or a schema), propertyNames, items, minItems, uniqueItems, minLength, pattern, minimum,
  * maximum, oneOf, anyOf, allOf and if/then/else. A keyword outside the
  * subset is reported as an error, not ignored, so a schema cannot ask for a rule that silently
- * does not run (tests/unit/registries.test.mjs covers it).
+ * does not run (registries.test.mjs covers it).
  *
  * Pure: no I/O, so the same checker runs in Node, a Worker or a browser.
  */

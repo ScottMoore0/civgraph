@@ -8,7 +8,7 @@
  *   node scripts/build/api-v1-documents.mjs           write the files (and remove stale ones)
  *   node scripts/build/api-v1-documents.mjs --check   exit 1 when a file is missing, stale or extra
  *
- * tests/functions/api-v1-contracts.test.mjs runs the same comparison in test:unit.
+ * api-v1-contracts.test.mjs runs the same comparison in test:unit.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

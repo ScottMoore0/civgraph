@@ -3,7 +3,7 @@
  * The records API answered on this machine: the real Pages Functions (functions/_api/elections,
  * parties, persons, sources, register-interests, graph, stats, votes) run against the records
  * build's database (tmp/records/civgraph-records.sqlite) through the storage adapter: the D1
- * binding shape (toD1) over the SQLite record store (openSqlite), as tests/unit/storage.test.mjs
+ * binding shape (toD1) over the SQLite record store (openSqlite), as storage.test.mjs
  * runs the real handlers. Production is untouched: there the same Functions read D1.
  *
  * The local servers are static, so without this the map app's party and person pages

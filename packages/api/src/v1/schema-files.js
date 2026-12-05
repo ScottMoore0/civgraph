@@ -3,7 +3,7 @@
  * file per route under packages/api/schemas/v1/ (`proni/node` -> proni/node.schema.json), plus
  * the OpenAPI 3.1 document openapi.json beside them, built from the route table (v1.js) and the
  * contracts (contracts/v1.js). Pure: scripts/build/api-v1-documents.mjs writes them, and
- * tests/functions/api-v1-contracts.test.mjs fails when a file differs from what this builds and
+ * api-v1-contracts.test.mjs fails when a file differs from what this builds and
  * validates every real answer against the committed file.
  *
  * Each route file is a JSON Schema 2020-12 document: the 200 answer is `anyOf` the JSON variants

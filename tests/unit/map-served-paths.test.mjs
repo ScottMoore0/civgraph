@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 
 // Every file the move took out of src/, by its served (old) path. Add to it; never take one out, except
 // a module retired with a permanent redirect: src/election-renderer.mjs moved to views/ (rf10-gallery)
-// and its old address answers 301 since 19 Nov 2026 (tests/unit/map-views.test.mjs holds it).
+// and its old address answers 301 since 19 Nov 2026 (map-views.test.mjs holds it).
 const MOVED = [
   'src/catalogue/custom-icons.js', 'src/catalogue/edit.js', 'src/catalogue/flag.js', 'src/catalogue/geocoder.js',
   'src/catalogue/icons.js', 'src/catalogue/index.js', 'src/catalogue/lang-reveal.js', 'src/catalogue/menu.js',

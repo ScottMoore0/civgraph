@@ -9,7 +9,7 @@
  * THE CONTRACT. A v1 route's parameters and answer shape do not change incompatibly. Adding a
  * parameter, a view or a field is compatible; removing or renaming one, or changing a type or a
  * meaning, is a v2 (a new file beside this one, with its own table), and v1 keeps answering.
- * tests/functions/api-v1.test.mjs holds every route here to its legacy handler and every /_api
+ * api-v1.test.mjs holds every route here to its legacy handler and every /_api
  * route file to a decision: in v1, or in EXCLUDED with a reason.
  *
  * Adding a route: import the handler module, add a row (legacy path, summary, parameters), and

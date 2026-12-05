@@ -66,7 +66,7 @@ export function buildParties(partyIds, electionDetails) {
 
   // Each folded label becomes one of its party's spellings: its candidacies are counted there,
   // its names find the party in search and in the election summaries below, and its old
-  // address opens the party (previousSlugs, matched by browse.js findItem and by the detail
+  // address opens the party (previousSlugs, matched by Browse (site/browse/util.js findItem) and by the detail
   // stub main() writes under the old slug).
   for (const party of partyIds.party_ids || []) {
     const fold = folds.get(partyIdOf(party));
@@ -189,7 +189,7 @@ export function buildParties(partyIds, electionDetails) {
     type: 'party',
     title: party.title,
     subtitle: party.subtitle,
-    // Searched by the list filter (browse.js searchableText), so the initials, the full name
+    // Searched by the list filter (site/browse/util.js searchableText), so the initials, the full name
     // and the ballot-paper spellings all find the party.
     shortName: party.shortName,
     knownAliases: party.knownAliases?.length ? party.knownAliases : undefined,
@@ -205,7 +205,7 @@ export function buildParties(partyIds, electionDetails) {
     browseUrl: party.browseUrl
   })).sort((a, b) => (b.occurrenceCount - a.occurrenceCount) || (b.relatedElectionCount - a.relatedElectionCount) || a.title.localeCompare(b.title));
 
-  // Every name a party is known by, folded, to its slug: browse.js links the party names in a
+  // Every name a party is known by, folded, to its slug: Browse (site/browse/printed-labels.js partyLinkHtml) links the party names in a
   // person's elections and a contest's candidates with it (one small file, not parties.json).
   /** @type {Record<string, string>} */
   const partyNames = {};
