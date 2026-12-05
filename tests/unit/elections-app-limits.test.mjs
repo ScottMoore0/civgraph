@@ -141,6 +141,13 @@ test('decision #11: a council cleared round by round loses the note; its neighbo
   // rounds cite the Impartial Reporter) is cleared; Lisnaskea RD still has undecided data flags.
   assert.equal(electionUnderReview('clogher-rural-district-council', '1955-06-02'), false);
   assert.equal(electionUnderReview('lisnaskea-rural-district-council', '1958-06-05'), true);
+  // 5 Dec 2026 (w41-one-short): ten councils one held round short were settled and cleared; Dromore UD's
+  // 1955 round (its ninth member is named in no source found) keeps the note.
+  for (const [body, date] of [['armagh-county-council', '1924-05-29'], ['strabane-urban-district-council', '1923-01-05'], ['larne-rural-district-council', '1927-06-02'], ['londonderry-county-borough-council-aldermen', '1946-10-16']]) {
+    assert.equal(electionUnderReview(body, date), false, `${body} ${date}`);
+  }
+  assert.equal(electionUnderReview('dromore-urban-district-council', '1955-05-18'), true);
+  assert.equal(electionUnderReview('londonderry-county-borough-council', '1946-10-16'), true, 'the aldermen body is cleared, not the councillors');
   // Each cleared body is a body with elections on file.
   for (const body of [...spans.join('').matchAll(/"body":"([^"]+)"/g)].map((m) => m[1])) {
     assert.ok(existsSync(new URL(`../../data/elections-source/data/elections/${body}/`, import.meta.url)), `${body} has elections`);
