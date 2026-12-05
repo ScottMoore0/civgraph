@@ -20,6 +20,7 @@ import { createState } from '../src/state-helpers.mjs';
 import statuses from '../../registries/src/browser/statuses.mjs';
 import { summaryPollStatus } from '../../core/src/unopposed.mjs';
 import { siteNumber } from '../../core/src/format.js';
+import { escapeHtml } from '../../core/src/html.js';
 import { MAP_COLOURS } from '../src/views/colours.mjs';
 import { areaStyleExpressions, itemByAddressKey, itemForFeature } from '../src/election/area-join.mjs';
 
@@ -87,11 +88,6 @@ const STYLE = Object.freeze({
   strokeOpacity: 0.8,
   strokeWidth: 1.2
 });
-
-/** @param {unknown} value */
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (ch) => /** @type {string} */ (/** @type {Record<string, string>} */ ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]));
-}
 
 /** @param {unknown} value */
 function formatNumber(value) {

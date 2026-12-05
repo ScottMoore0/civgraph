@@ -7,6 +7,7 @@ import '../../ui/assets/components/button.css';
 import '../../ui/assets/components/columns.css';
 // A person's portrait with its credit line (cg-portrait), at the head of their page.
 import '../../ui/assets/components/portrait.css';
+import { escapeHtml } from '../../core/src/html.js';
 
 const start = () => {
   if (window.__civgraphTest2BootStarted) return;
@@ -44,13 +45,3 @@ if (document.readyState === 'loading') {
   startAfterFirstPaint();
 }
 
-/** @param {unknown} value */
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (ch) => /** @type {string} */ (/** @type {Record<string, string>} */ ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[ch]));
-}

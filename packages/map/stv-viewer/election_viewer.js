@@ -51,7 +51,7 @@
 
     // copy-of: packages/core/src/html.js (a classic script cannot import it; tests/unit/viewer-package-copies.test.mjs keeps it identical)
     const ESCAPES = /** @type {Record<string, string>} */ ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' });
-    /** @param {unknown} value */
+    /** @param {unknown} value */ // arch-ok R2: a classic script cannot import core's escapeHtml; the copy is held to it by its parity test
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, (ch) => /** @type {string} */ (ESCAPES[ch]));
     }

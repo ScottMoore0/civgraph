@@ -11,16 +11,8 @@ export function clamp(value, min, max) {
   return Math.max(min, Math.min(max, number));
 }
 
-/** @param {unknown} value */
-export function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (char) => (/** @type {string} */ (/** @type {Record<string, string>} */ ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char])));
-}
+// The renderer's escaping is core's (R2: use the package; w42b-code removed the copy).
+export { escapeHtml } from '../../../core/src/html.js';
 
 /**
  * @template T
