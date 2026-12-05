@@ -318,14 +318,16 @@ export class ElectionPaneMethods {
     // the manager's code so its first render is styled.
     const [{ Test2ElectionManager }] = await Promise.all([this.electionModulePromise, loadLazyStylesheet('election-trends')]);
     if (!this.elections) {
+      // The manager's methods are partly installed from its method modules (installMethods), so the
+      // class alone does not show them to the type check: ElectionManager is the class with them.
       /** @type {import('./map-app').ElectionsView | null} */
-      this.elections = new Test2ElectionManager({
+      this.elections = /** @type {import('../election/election-manager').ElectionManager} */ (new Test2ElectionManager({
         // The map controller and the metadata service are made by init before anything opens an
         // election (scheduleElectionCatalogueWarm waits for the controller).
         app: /** @type {ElectionHost} */ (this),
         mapController: /** @type {MapControllerView} */ (this.mapController),
         onError: (error) => this.showMapError(error)
-      });
+      }));
       if (window.__civgraphTest2) window.__civgraphTest2['elections'] = this.elections;
     }
     if (!this.electionLoadPromise) {

@@ -86,7 +86,26 @@ test('every method of the manager\'s method modules types `this` as the manager'
     assert.ok(methods >= least, file);
   }
   const manager = read('packages/map/app/election-manager.js');
-  assert.match(manager, /installMethods\(Test2ElectionManager, \[GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods\]\)/, 'the modules are installed on the manager');
+  assert.match(manager, /installMethods\(Test2ElectionManager, \[GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods[,\]]/, 'the modules are installed on the manager');
+});
+
+test('every method module split out of the manager (R8b) is installed, and each of its methods types `this`', () => {
+  const manager = read('packages/map/app/election-manager.js');
+  const installed = /installMethods\(Test2ElectionManager, \[([^\]]*)\]\)/.exec(manager)?.[1].split(',').map((name) => name.trim()) || [];
+  const files = readdirSync(path.join(ROOT, 'packages/map/src/election')).filter((name) => name.endsWith('-methods.js'));
+  assert.ok(files.length >= 4, `${files.length} method modules`);
+  for (const name of files) {
+    const source = read(`packages/map/src/election/${name}`);
+    const cls = /^export class (\w+Methods) \{$/m.exec(source)?.[1];
+    assert.ok(cls && installed.includes(cls), `${name}: its class is not installed on the manager`);
+    const lines = source.split('\n');
+    lines.forEach((line, i) => {
+      // A method (two spaces in, a name and its parameters); a parameter's default may hold a JSDoc cast.
+      if (!/^ {2}(?:async )?[A-Za-z_$][\w$]*\(.*\) \{$/.test(line)) return;
+      const doc = lines.slice(Math.max(0, i - 40), i).join('\n');
+      assert.match(doc.slice(doc.lastIndexOf('/**')), /@this \{ElectionManager\}/, `${name}:${i + 1} ${line.trim()} has no @this`);
+    });
+  }
 });
 
 test('the manager, its method module, the NI local view and the declaration stay in the map type check', () => {
@@ -98,6 +117,11 @@ test('the manager, its method module, the NI local view and the declaration stay
     'src/election/election-group-methods.js',
     'src/election/transfers-svg-methods.js',
     'app/ni-local-view.js',
-    'app/election-manager.js'
+    'app/election-manager.js',
+    // R8b (5 Dec 2026): the modules split out of the manager, and the helpers they share.
+    ...readdirSync(path.join(ROOT, 'packages/map/src/election')).filter((name) => name.endsWith('-methods.js')).map((name) => `src/election/${name}`),
+    'src/election/pane-format.mjs',
+    'src/election/result-match.mjs',
+    'src/election/manager-this.mjs'
   ]) assert.ok(checked.has(`packages/map/${entry}`), `packages/map/tsconfig.project.json lost ${entry}`);
 });

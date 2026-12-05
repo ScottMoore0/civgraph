@@ -160,8 +160,15 @@ export interface MapControllerView extends Pick<MainAdapter,
 export type LayerOrGroupState = import('../../app/maplibre-main-adapter.js').GroupState
   | (import('../../app/maplibre-main-adapter.js').MainLayerState & { isGroup?: undefined; childIds?: undefined });
 
+/**
+ * A view of an object whose methods are called on it: each method without its `this` parameter. The
+ * election manager's methods type `this` as the whole manager (`@this {ElectionManager}`), which a
+ * Pick of it is not; the object these are read from is the manager itself.
+ */
+type Unbound<T> = { [K in keyof T]: OmitThisParameter<T[K]> };
+
 /** What the method modules use of the election manager (packages/map/app/election-manager.js), typed as the manager types it. */
-export interface ElectionsView extends Pick<ElectionManager,
+export interface ElectionsView extends Unbound<Pick<ElectionManager,
   | 'activeBundle'
   | 'activeEntry'
   | 'activeGroup'
@@ -196,7 +203,7 @@ export interface ElectionsView extends Pick<ElectionManager,
   | 'paneSize'
   | 'showFeatureResults'
   | 'unloadElection'
-  | 'updateElectionTimeline'> {
+  | 'updateElectionTimeline'>> {
 }
 
 export interface MapApp {

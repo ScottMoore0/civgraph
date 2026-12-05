@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { createFlag, defineChoice } from '@civgraph/map/state-helpers.mjs';
 import { TIMELINE_PLAYBACK, createTimelineAnimationState } from '@civgraph/map/src/app/timeline/playback.mjs';
 import { URL_RESTORE, createUrlRestore, createUrlSuspend } from '@civgraph/map/src/app/url-sync.mjs';
-import { mapAppSourceFiles } from '../../scripts/lib/map-app-source.mjs';
+import { electionManagerSourceFiles, mapAppSourceFiles, readElectionManagerSource } from '../../scripts/lib/map-app-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (file) => readFileSync(path.join(ROOT, file), 'utf8');
@@ -144,7 +144,7 @@ test('URL restore: a hashchange during a restore is replayed once, after it', ()
 
 test('the map-app sources use the URL machines, not the old flags', () => {
   // url-sync.mjs names the old flags in its history note.
-  const files = [...mapAppSourceFiles(), 'packages/map/app/election-manager.js'].filter((file) => !file.endsWith('/url-sync.mjs'));
+  const files = [...mapAppSourceFiles(), ...electionManagerSourceFiles()].filter((file) => !file.endsWith('/url-sync.mjs'));
   for (const file of files) {
     assert.doesNotMatch(read(file), /_restoringURLState|_hashRestorePending|_suspendURLState/, file);
   }
@@ -160,7 +160,7 @@ test('election pane toggles: overlay and local level assignments go through thei
   assert.deepEqual(LOCAL_MODE.values, ['dea', 'district', 'constituency']);
   assert.equal(freshPanelState({ bodyGroup: 'local-government' }).activeLocalMode, 'dea');
   assert.equal(freshPanelState({ bodyGroup: 'westminster' }).activeLocalMode, 'constituency');
-  const manager = read('packages/map/app/election-manager.js');
+  const manager = readElectionManagerSource();
   const assignments = manager.match(/this\.(overlayMode|activeLocalMode) = [^;]+;/g) || [];
   assert.ok(assignments.length >= 8, `found ${assignments.length}`);
   for (const line of assignments) assert.match(line, /= (OVERLAY_MODE|LOCAL_MODE)\.check\(/, line);
@@ -188,7 +188,7 @@ test('election load (MA-03) and layer load (MA-06): the whole tables', async () 
 });
 
 test('the election and layer loads move only through their machines', () => {
-  const manager = read('packages/map/app/election-manager.js');
+  const manager = readElectionManagerSource();
   assert.match(manager, /if \(!options\?\.keepLoad\) this\.cancelPendingLoad\(/);
   assert.match(manager, /this\.loadRun\.to\('open'\)/);
   const renderer = read('packages/map/src/renderer/map-controller.js');
