@@ -11,7 +11,7 @@
  * The behaviour flags say how the map app treats each type. They were first read from its
  * branches on sourceType (packages/map/src/renderer/map-controller.js); since 8 Nov 2026 the app reads them
  * (registries/browser/layer-types.json, one Set per flag), so the file itself is their source and a
- * fresh seed keeps each flag's types as the file has them. tests/unit/registries-layers.test.mjs
+ * fresh seed keeps each flag's types as the file has them. registries-layers.test.mjs
  * checks that the app builds each flag's Set from the registry. Two types never appear in the index: `mvt`, the z/x/y fallback the app builds for a
  * PMTiles layer, and `unconverted`, a catalogue entry with no tiles yet.
  */
@@ -95,7 +95,7 @@ export function seedLayerTypes(root = REPO_ROOT) {
     /** @type {LayerType} */
     const entry = { tileFormat: /** @type {string} every layer type has a tile format */ (TILE_FORMAT[type]) };
     // The renderer module (the layer-type code registry, packages/map/src/renderer/layer-kinds/) is
-    // kept as the file has it, as the behaviour flags are: tests/unit/map-layer-kinds.test.mjs holds
+    // kept as the file has it, as the behaviour flags are: map-layer-kinds.test.mjs holds
     // it to the code.
     const drawnBy = current.types[type]?.drawnBy;
     if (drawnBy) entry.drawnBy = drawnBy;

@@ -4,7 +4,7 @@
  * the string files, as an entry and a column and nothing else, and scripts/i18n/build-i18n.mjs
  * builds it unchanged: its language file, its names file, its review list and the runtime's table
  * all appear, and English, Irish and Ulster-Scots come out byte for byte as committed. The page
- * half (it renders) is tests/i18n/new-language.spec.cjs.
+ * half (it renders) is new-language.spec.cjs.
  *
  *   node --test tests/unit/i18n-new-language.test.mjs
  */

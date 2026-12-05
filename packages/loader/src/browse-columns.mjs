@@ -29,9 +29,9 @@ import { foldSearchText } from '@civgraph/core/format.js';
  *   facets?: Record<string, (item: BrowseItem) => unknown[]> }} EntitySpec
  */
 /**
- * Flattened searchable text, mirroring searchableText() in browse/browse.js.
+ * Flattened searchable text, mirroring searchableText() in site/browse/util.js.
  *
- * browse.js filters a list with a substring match over ~32 fields, several of them
+ * Browse filters a list with a substring match over ~32 fields, several of them
  * arrays. Server-side search has to match the SAME fields or the results change meaning
  * -- a search that silently stops looking at `knownAliases` finds fewer people and says
  * nothing about it. Kept as one list so the two can be diffed by eye.
@@ -104,7 +104,7 @@ export const ENTITIES = {
       // Only a date sorts as one: two entries carry the word "undated", which sorted above
       // every real date under Newest first. NULL goes last either way (_browse-index.js).
       date: (item) => (/^\d{4}(-\d{2}){0,2}$/.test(String(item['date'] || '')) ? item['date'] : null),
-      // The six sort keys browse.js offers. Lifted into columns because ORDER BY cannot
+      // The six sort keys Browse offers (site/browse/lists.js LIST_SORTS). Lifted into columns because ORDER BY cannot
       // reach into the JSON blob without a scan.
       constituency: (item) => text(normaliseOne(item['constituencies'] || item['constituency'])),
       member_type: (item) => text(item['memberType']),
@@ -114,7 +114,7 @@ export const ENTITIES = {
       nil_status: (item) => (item['isNone'] === true ? 'nil-only'
         : Number(item['nonNilInterestCount'] || 0) > 0 ? 'has-registrable' : 'includes-nil'),
     },
-    // Facet dropdowns. browse.js builds these by scanning the item list for distinct
+    // Facet dropdowns. Browse (site/browse/lists.js) builds these by scanning the item list for distinct
     // values, which server-side would mean a SELECT DISTINCT per facet per request.
     // Precomputed at import instead: the values only change when the index is rebuilt.
     facets: {

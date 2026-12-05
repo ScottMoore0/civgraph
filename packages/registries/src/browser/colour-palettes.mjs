@@ -1,5 +1,5 @@
 // The colours slice's palettes as named exports, for the served pages that import it from /pkg/
-// (site/apps/elections/lib/, site/browse/browse.js): a page reaches a package module through a site/pkg/
+// (site/apps/elections/lib/, site/browse/maps.js): a page reaches a package module through a site/pkg/
 // shim, which is `export *` and so carries no default export (tests/unit/served-pkg.test.mjs).
 import colours from './colours.mjs';
 

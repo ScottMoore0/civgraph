@@ -19,7 +19,11 @@
 > **`tests/` stays too.** It is the Playwright suite; the name is accurate. The
 > ambiguity that motivated this runbook was `test/` sitting beside it, and that is gone.
 >
-> The reference count remains ratcheted by `npm run check:dir-names`.
+> The reference count remains ratcheted by `npm run check:dir-names`. Since 5 December 2026
+> it counts tracked files only (so a local checkout counts what CI counts), the baseline only
+> shrinks (`--update-baseline` refuses to raise it; owner, 5 Dec 2026), and `--fix` rewrites a
+> comment that names a test file by its full path to name it by its file name (wave 42 item 23:
+> 483 to 388 references).
 
 Written 2026-08-11 as preparation, while the evidence was fresh. Executed 2026-08-22 for
 `test/` only. What follows is the original plan; the outcome is recorded above and in the

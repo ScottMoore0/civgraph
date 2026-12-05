@@ -45,7 +45,7 @@ export const onRequestGet = browseIndexHandler({
     constituency: 'constituency',
     nilStatus: 'nil_status',
   },
-  // The six sort options browse.js offers, mapped to real columns. An unknown ?sort=
+  // The six sort options Browse offers (site/browse/register-interests.js), mapped to real columns. An unknown ?sort=
   // falls back to `ord` rather than erroring -- a bad sort key should not blank the page.
   sorts: {
     date: 'date',

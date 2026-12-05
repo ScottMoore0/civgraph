@@ -2,7 +2,7 @@
 /**
  * Writes tests/records/fixtures/records-mini.jsonl: a small, coherent slice of a records build
  * (packages/schema/src/schema.mjs tables), so the /api/v1 contract test can run every records
- * variant without the 4 GB build (tests/functions/api-v1-contracts.test.mjs; loaded by
+ * variant without the 4 GB build (api-v1-contracts.test.mjs; loaded by
  * ./records-mini.mjs).
  *
  *   node tests/records/fixtures/build-records-mini.mjs [--from tmp/records/civgraph-records.sqlite]

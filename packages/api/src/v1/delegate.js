@@ -5,7 +5,7 @@
  * the handler module of the original `/_api/*` route and that route's path. A request for
  * `/api/v1/<route>[/<rest>]?<query>` is handed to that module as a GET of
  * `/_api/<route>[/<rest>]?<query>`, so:
- *   - the answer is the legacy answer, byte for byte (tests/functions/api-v1.test.mjs);
+ *   - the answer is the legacy answer, byte for byte (api-v1.test.mjs);
  *   - the records cache (packages/api/src/handlers/_records.js, keyed on the request URL) is shared by both
  *     spellings, and D1 is read once for either;
  *   - a redirect to another legacy API path comes back as the versioned path.

@@ -4,7 +4,7 @@
  *
  *   packages/api/src/pages/browse-page.js        BROWSE_PAGE_TYPES: the head, title and redirects of a record page
  *   packages/ui/src/templates/records/index.js  SSR_RECORD_TYPES: the types rendered on the server (`ssr`)
- *   site/browse/browse.js            PATH_ROUTE_TYPES: the Browse app's records that navigate to their path
+ *   site/browse/context.js           PATH_ROUTE_TYPES: the Browse app's records that navigate to their path
  *   scripts/build/build-sitemap.mjs  the record pages in the sitemaps
  *   the map app                      its links to a record's page (recordPagePath)
  *

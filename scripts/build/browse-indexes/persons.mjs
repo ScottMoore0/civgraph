@@ -289,7 +289,7 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
             ...context,
             party,
             // The label as printed (a newspaper's or report's) and the ballot paper description:
-            // browse.js shows them in its "As printed" column when the reader asks for it. An
+            // Browse shows them in its "As printed" column when the reader asks for it. An
             // inferred label carries its flag and evidence in both views.
             partyAsPrinted: cleanText(candidate.partyAsPrinted || candidate.Party_As_Printed || '') || undefined,
             // The candidacy's own cleaned name and its name as printed, where they differ from what

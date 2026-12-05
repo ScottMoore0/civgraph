@@ -11317,6 +11317,21 @@ kbd {
   color: var(--color-text-muted, var(--map-ink-1));
 }
 
+/* Its links are told from the text around them by more than colour (WCAG 1.4.1, axe
+   link-in-text-block; owner 5 Dec 2026, item 21). */
+.election-animation-credit a {
+  text-decoration: underline;
+}
+
+/* The seat count beside the stage numbers (election-renderer.mjs renderAnimationNotice). It was an
+   inline grey (#888, under 4.5:1 on the panel: axe color-contrast) until the gallery's axe exception was
+   narrowed to the outlined figures (w42-cleanup, owner 5 Dec 2026, item 21). */
+.election-animation-seats {
+  float: right;
+  font-size: 14px;
+  color: var(--color-text-muted, var(--map-ink-1));
+}
+
 .election-animation-container {
   margin: 0;
   padding: 0;

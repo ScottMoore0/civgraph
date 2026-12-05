@@ -69,7 +69,7 @@ const ENTITY_SEARCH = {
   places: { boost: 10, aliases: () => [], detail: (item) => [item['kind']] },
 };
 
-/** An election list entry's kind, as browse.js electionKind reads it. @param {Card} item @param {Set<string>} kinds */
+/** An election list entry's kind, as Browse (site/browse/) reads it. @param {Card} item @param {Set<string>} kinds */
 function electionKind(item, kinds) {
   if (item['kind'] && kinds.has(String(item['kind']))) return String(item['kind']);
   return /referendum/i.test(`${item['body'] || ''} ${item['title'] || ''}`) ? 'referendum' : 'other';

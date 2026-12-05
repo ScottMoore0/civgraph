@@ -162,6 +162,27 @@ test('the switch: without ?transfers the SVG view draws the Transfers tab; ?tran
   await expect(page.locator('.stv-transfers')).toHaveCount(0);
 });
 
+test('the classic engine on a phone stays inside its panel and the pane (owner, 5 Dec 2026, item 24)', async ({ page }) => {
+  // Its container is an item of the results pane's grid, which widened to its content and cut off
+  // its right-hand edge (11px past a 375px pane) until stages.css gave it min-width: 0.
+  await page.setViewportSize({ width: 375, height: 812 });
+  await openTransfers(page, BELFAST_EAST, '?transfers=legacy');
+  await page.waitForSelector('#electionAnimationContainer.ev-compact #animation .candidateLabel', { timeout: 60000 });
+  const fit = () => page.evaluate(() => {
+    const container = document.getElementById('electionAnimationContainer').getBoundingClientRect();
+    const panel = document.getElementById('electionAnimationContainer').parentElement;
+    const box = panel.getBoundingClientRect();
+    const style = getComputedStyle(panel);
+    const pane = document.getElementById('electionPaneContent');
+    return {
+      pastPanel: container.right - (box.right - (parseFloat(style.paddingRight) || 0) - (parseFloat(style.borderRightWidth) || 0)),
+      paneOverflow: pane.scrollWidth - pane.clientWidth,
+    };
+  });
+  await expect.poll(async () => (await fit()).pastPanel, { timeout: 10000 }).toBeLessThanOrEqual(1);
+  expect((await fit()).paneOverflow).toBeLessThanOrEqual(1);
+});
+
 test('a resized pane lays the drawing out again at its new width, keeping the stage', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await openTransfers(page, BELFAST_EAST);

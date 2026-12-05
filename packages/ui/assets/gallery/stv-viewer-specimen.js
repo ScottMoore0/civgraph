@@ -36,6 +36,17 @@ const STILL_MS = 400;
 const POLL_MS = 50;
 /** The most it waits for that (real time; the sample's count takes under 2 s at SPEED, the same last frame as at its own pace). */
 const LIMIT_MS = 15000;
+/**
+ * The specimen draws the count as the map app lays it out to fit its pane
+ * (packages/map/src/election/animation-fit.mjs, ElectionManager.layoutAnimation): fitted to the room
+ * it has, its text kept inside it; narrower than PHONE_WIDTH of room (a phone), compact (no
+ * percentage column, no "+ transfer" figures) and at the smallest readable scale, the scale a
+ * phone's room comes to (0.55 on a 375px phone). The engine's own layout, which the app shows only
+ * until it fits it, leaves 420px beside the bars for text and ran past the frame (w42-cleanup, owner
+ * 5 Dec 2026, item 24).
+ */
+const PHONE_WIDTH = 480;
+const PHONE_SCALE = 0.55;
 
 /**
  * Run the frame's clock `speed` times fast: what its scripts wait for (setTimeout, setInterval),
@@ -70,6 +81,35 @@ function loadScript(doc, src) {
 const realWait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 /**
+ * Scale a count still wider than its room to fit it, from the top left, as the map app scales a
+ * drawing wider than its pane (ElectionManager.scaleAnimation): the container takes its drawn width
+ * and a transform, and gives back the space the transform saves with negative margins. The
+ * gallery's frames are narrower than the app's pane (its phone-width frame narrower than a phone's
+ * pane), so without this the frame cut the count off on the right.
+ * @param {HTMLElement} container @param {HTMLElement} stage the count's #animation @param {number} room
+ */
+function fitToRoom(container, stage, room) {
+  // The drawn width as the app measures it (ElectionManager.animationNaturalSize): the stage's box
+  // and the right-hand edge of every row's text, which runs past its bar.
+  const left = stage.getBoundingClientRect().left;
+  let natural = stage.offsetWidth;
+  for (const el of /** @type {NodeListOf<HTMLElement>} */ (stage.querySelectorAll(':scope > .candidateLabel, :scope > .pctLabel, :scope > [id^="candidate"], :scope > .static-text-label, :scope > .static-info-bar, :scope > #quota-header-label'))) {
+    natural = Math.max(natural, el.getBoundingClientRect().left - left + Math.max(el.scrollWidth, el.offsetWidth));
+  }
+  if (natural <= room + 1) return;
+  const chrome = container.offsetWidth - room;
+  const width = Math.ceil(natural + chrome);
+  const scale = container.offsetWidth / width;
+  container.style.width = `${width}px`;
+  container.style.maxWidth = 'none';
+  const height = container.offsetHeight;
+  container.style.transformOrigin = '0 0';
+  container.style.transform = `scale(${scale})`;
+  container.style.marginRight = `${-width * (1 - scale)}px`;
+  container.style.marginBottom = `${-height * (1 - scale)}px`;
+}
+
+/**
  * @param {string} _id
  * @param {HTMLElement} root  the frame's #specimen, holding the app's animation markup (route.js)
  * @param {StvViewerSample} sample
@@ -84,9 +124,19 @@ export async function drawSpecimen(_id, root, sample) {
   if (!$ || !animateStages) throw new Error('gallery: the STV viewer did not load');
   const container = /** @type {HTMLElement} */ (root.querySelector('#electionAnimationContainer'));
   container.style.display = 'block';
+  // The room the count has: the container's content width, as the map app measures it
+  // (ElectionManager.animationRoom takes the container's padding and border off), so the drawing
+  // stays inside the container's edge.
+  const style = win.getComputedStyle(container);
+  const room = Math.floor(container.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0));
+  const phone = room < PHONE_WIDTH;
+  const scale = phone ? PHONE_SCALE : 1;
+  container.style.setProperty('--ev-k', String(scale));
+  container.classList.add('ev-fit');
+  container.classList.toggle('ev-compact', phone);
   try {
     $.preloadElectionData(sample.payload);
-    animateStages({ ...sample.selection, maxWidth: Math.max(160, container.clientWidth) });
+    animateStages({ ...sample.selection, maxWidth: Math.max(160, room), scale, fit: true, compact: phone });
   } finally {
     $.clearPreloadedData();
   }
@@ -100,4 +150,5 @@ export async function drawSpecimen(_id, root, sample) {
     stillFor = now === last && button.classList.contains('fa-repeat') ? stillFor + POLL_MS : 0;
     last = now;
   }
+  fitToRoom(container, animation, room);
 }
