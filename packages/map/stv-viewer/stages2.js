@@ -484,6 +484,15 @@ function buildForumAnimationDataset(constituency) {
     };
 }
 
+/** The viewer's state machines (state-machines.mjs), which the host page hands over. */
+function viewerMachines() {
+    var machines = globalThis.civgraphViewerMachines;
+    if (!machines) {
+        throw new Error('STV viewer: the page did not hand over globalThis.civgraphViewerMachines (packages/map/stv-viewer/state-machines.mjs)');
+    }
+    return machines;
+}
+
 /** @param {ForumSource | null | undefined} constituency */
 function animateForumElection(constituency) {
     window.__evAnimationPaused = false;
@@ -547,9 +556,7 @@ function animateForumElection(constituency) {
         parties: parties,
         maxVote: dataset.maxVote,
         currentIndex: 0,
-        playing: false,
-        isPaused: false,
-        pausedMidFrame: false,
+        playback: viewerMachines().forumPlayback.start(),
         stageNodes: stageNodes,
     };
 
@@ -655,7 +662,7 @@ function animateForumElection(constituency) {
         stepBtn.attr('aria-disabled', atEnd ? 'true' : 'false');
         var pauseBtn = $("#pause-replay");
         pauseBtn.removeClass('fa-repeat');
-        if (state.playing) {
+        if (state.playback.state() === 'playing') {
             pauseBtn.removeClass('fa-play').addClass('fa-pause');
         } else {
             pauseBtn.removeClass('fa-pause').addClass('fa-play');
@@ -759,16 +766,8 @@ function animateForumElection(constituency) {
             clearInterval(loop);
         }
         loop = undefined;
-        state.playing = false;
-        if (freezeFrame) {
-            window.__evAnimationPaused = true;
-            state.pausedMidFrame = true;
-            state.isPaused = true;
-        } else {
-            window.__evAnimationPaused = false;
-            state.pausedMidFrame = false;
-            state.isPaused = false;
-        }
+        state.playback.to(freezeFrame ? 'frozen' : 'stopped');
+        window.__evAnimationPaused = freezeFrame;
         updateControls();
     }
 
@@ -777,12 +776,11 @@ function animateForumElection(constituency) {
             clearInterval(loop);
         }
         window.__evAnimationPaused = false;
-        state.playing = true;
-        state.isPaused = false;
-        if (state.pausedMidFrame) {
+        var resumeFrozenFrame = state.playback.state() === 'frozen';
+        state.playback.to('playing');
+        if (resumeFrozenFrame) {
             // Resume the interrupted frame from its frozen midpoint first.
             renderFrame(state.currentIndex, { immediate: false });
-            state.pausedMidFrame = false;
         }
         updateControls();
         loop = window.setInterval(function () {
@@ -792,7 +790,7 @@ function animateForumElection(constituency) {
 
     $("#pause-replay").off('click').on('click', function (event) {
         event.preventDefault();
-        if (!state.isPaused) {
+        if (state.playback.state() !== 'frozen') {
             stopAuto({ freezeFrame: true });
         } else {
             startAuto();

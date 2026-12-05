@@ -25,6 +25,10 @@
   },
   "include": [
     "stv-viewer/*.js",
+    "stv-viewer/*.mjs",
     "stv-viewer/*.d.ts"
+  ],
+  "references": [
+    { "path": "../core/tsconfig.project.json" }
   ]
 }

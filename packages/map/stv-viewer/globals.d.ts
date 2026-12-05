@@ -77,7 +77,7 @@ interface PreviewData {
   stopCleanup: (() => void) | null;
   toggleState: ToggleState | null;
   isActive: boolean;
-  restoring: boolean;
+  restore: PreviewRestoreRun;
 }
 type PreviewContainer = HTMLElement & { __animationPreviewData?: PreviewData };
 /** Starts the animation in the container: false (or a promise of false) when it could not. */
@@ -135,6 +135,13 @@ type StvViewerRoot = typeof globalThis & {
 
 declare var civgraphFormat: ViewerFormat | undefined;
 declare var civgraphViewerColours: ViewerColours | undefined;
+/** The viewer's state machines (state-machines.mjs), handed over by the host like the two above. */
+type ViewerMachines = typeof import('./state-machines.mjs').VIEWER_MACHINES;
+declare var civgraphViewerMachines: ViewerMachines | undefined;
+/** A forum count's playback (FORUM_PLAYBACK): stopped, playing or frozen. */
+type ForumPlaybackRun = ReturnType<ViewerMachines['forumPlayback']['start']>;
+/** A preview card's restore (PREVIEW_RESTORE): idle, restoring, restored or empty. */
+type PreviewRestoreRun = ReturnType<ViewerMachines['previewRestore']['start']>;
 
 // ---- animation_preview.js ----
 

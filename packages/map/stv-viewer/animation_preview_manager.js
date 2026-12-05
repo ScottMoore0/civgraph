@@ -30,6 +30,15 @@
 
     const dataKey = '__animationPreviewData';
 
+    /** The viewer's state machines (state-machines.mjs), which the host page hands over. */
+    function viewerMachines() {
+      const machines = globalThis.civgraphViewerMachines;
+      if (!machines) {
+        throw new Error('STV viewer: the page did not hand over globalThis.civgraphViewerMachines (packages/map/stv-viewer/state-machines.mjs)');
+      }
+      return machines;
+    }
+
     /** @param {PreviewContainer} container */
     function getData(container) {
       if (!container) return null;
@@ -41,7 +50,7 @@
           stopCleanup: null,
           toggleState: null,
           isActive: false,
-          restoring: false,
+          restore: viewerMachines().previewRestore.start(),
         };
         container[dataKey] = data;
       }
@@ -84,8 +93,8 @@
 
     /** @param {PreviewContainer} container @param {PreviewData} data */
     function restorePreview(container, data) {
-      if (!container || !data || data.restoring) return;
-      data.restoring = true;
+      if (!container || !data || data.restore.state() === 'restoring') return;
+      data.restore.to('restoring');
       cleanupTriggerHandlers(data);
       cleanupStopListener(data);
       if (typeof container.innerHTML === 'string') {
@@ -122,7 +131,7 @@
         container.hidden = true;
       }
       data.isActive = false;
-      data.restoring = false;
+      data.restore.to(Array.isArray(data.clones) && data.clones.length ? 'restored' : 'empty');
     }
 
     /** @param {PreviewContainer} container @param {PreviewData} data @param {number} index */

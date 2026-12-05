@@ -262,11 +262,13 @@ declare global {
   /** The animation runtime's files by served path, each with its content hash (scripts/build/app-bundle.mjs defines it). */
   const __VIEWER_ASSET_VERSIONS__: Record<string, string>;
   /**
-   * The site's number formatter and the viewer colours, which the classic viewer scripts
-   * (site/app/election-viewer-package/) cannot import: ensureElectionAnimationRuntime hands them over.
+   * The site's number formatter, the viewer colours and the viewer's state machines, which the
+   * classic viewer scripts (packages/map/stv-viewer/) cannot import: ensureElectionAnimationRuntime
+   * hands them over.
    */
   var civgraphFormat: { siteNumber: typeof import('../../../core/src/format.js').siteNumber } | undefined;
   var civgraphViewerColours: unknown;
+  var civgraphViewerMachines: typeof import('../../stv-viewer/state-machines.mjs').VIEWER_MACHINES | undefined;
   interface Window {
     /** The jQuery shim (site/app/js/jquery-shim.js), loaded with the animation runtime. */
     $?: ViewerJQuery;
