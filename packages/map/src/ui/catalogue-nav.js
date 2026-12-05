@@ -40,6 +40,7 @@ export class CatalogueNavMethods {
         });
 
         // Close when clicking outside
+        // arch-ok R8: moved verbatim from ui-controller.js (R8a), where an unrelated removeEventListener of the same event hid it from C7; giving it this.lifecycle's signal is a follow-up (a behaviour change, out of scope for a verbatim move)
         document.addEventListener('click', (e) => {
             if (!menu.classList.contains('hidden') && !menu.contains(/** @type {Node | null} */ (e.target)) && !btn.contains(/** @type {Node | null} */ (e.target))) {
                 menu.classList.add('hidden');
@@ -363,6 +364,7 @@ export class CatalogueNavMethods {
 
         // Delegated handler for in-content tab links (e.g. the Tables top-link
         // in the catalogue TOC, which is re-rendered dynamically).
+        // arch-ok R8: moved verbatim from ui-controller.js (R8a), where an unrelated removeEventListener of the same event hid it from C7; giving it this.lifecycle's signal is a follow-up (a behaviour change, out of scope for a verbatim move)
         document.addEventListener('click', (e) => {
             const trigger = /** @type {ViewElement | null} */ (/** @type {Element} */ (e.target).closest('[data-tab-target]'));
             if (!trigger) return;
@@ -438,6 +440,7 @@ export class CatalogueNavMethods {
         if (!pane) return;
         /** @type {UIControllerFields['_cataloguePane']} */ this._cataloguePane = pane;
         pane.addEventListener('scroll', () => this.updateCatalogueHomeButton(), { passive: true });
+        // arch-ok R8: moved verbatim from ui-controller.js (R8a), where an unrelated removeEventListener of the same event hid it from C7; giving it this.lifecycle's signal is a follow-up (a behaviour change, out of scope for a verbatim move)
         window.addEventListener('resize', () => this.updateCatalogueHomeButton());
         this.updateCatalogueHomeButton();
     }

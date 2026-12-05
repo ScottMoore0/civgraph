@@ -50,7 +50,6 @@ import { ExploreTabMethods } from './ui/explore-tab.js';
 
 // Derived kinds, not state (architecture rule R7): each is worked out from data where it is read.
 /** @typedef {'candidate' | 'party' | 'constituency' | 'dea' | 'lgd'} EntityKind the kind of record an entity page shows (an entry's `kind`) */
-/** @typedef {'election-decade' | 'map-card' | 'books'} CatalogueTargetKind what a deferred catalogue anchor stands for (data-catalogue-target-kind) */
 
 /**
  * The controller as its methods see it: UIController with every method module's methods (installMethods, below).

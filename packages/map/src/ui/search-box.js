@@ -112,6 +112,7 @@ export class SearchBoxMethods {
         }
 
         // Close autocomplete on outside click
+        // arch-ok R8: moved verbatim from ui-controller.js (R8a), where an unrelated removeEventListener of the same event hid it from C7; giving it this.lifecycle's signal is a follow-up (a behaviour change, out of scope for a verbatim move)
         document.addEventListener('click', (e) => {
             if (!/** @type {Element} */ (e.target).closest('.search-input')) {
                 this.hideAutocomplete();

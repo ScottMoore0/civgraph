@@ -731,6 +731,7 @@ export class FlatViewMethods {
                 stickyThresholdCache = containerRect.top + paddingTop + 96;
             };
             refreshStickyThreshold();
+            // arch-ok R8: moved verbatim from ui-controller.js (R8a), where an unrelated removeEventListener of the same event hid it from C7; giving it this.lifecycle's signal is a follow-up (a behaviour change, out of scope for a verbatim move)
             window.addEventListener('resize', refreshStickyThreshold, { passive: true });
             const getStickyThreshold = () => stickyThresholdCache;
 

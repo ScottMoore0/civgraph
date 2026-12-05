@@ -12,6 +12,8 @@ import { countNoun } from '../../../core/src/format.js';
 import { BODY_COLOURS, MAP_COLOURS } from '../views/colours.mjs';
 import { lucideIcon, bookCategoryIcon } from './lucide-icons.mjs';
 /** @typedef {import('../ui-controller.js').UIControllerThis} UIControllerThis */
+// A derived kind, not state (architecture rule R7): written on each deferred anchor renderFlatView makes.
+/** @typedef {'election-decade' | 'map-card' | 'books'} CatalogueTargetKind what a deferred catalogue anchor stands for (data-catalogue-target-kind) */
 /** @typedef {import('../ui-controller.js').UIControllerFields} UIControllerFields */
 /** @typedef {import('../data-service.js').Book} Book */
 /** @typedef {import('../ui-controller-types.d.ts').MapRecord} MapRecord */
