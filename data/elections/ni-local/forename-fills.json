@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 2993,
-  "reviewed": 532
+  "filled": 3005,
+  "reviewed": 1224
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -178,6 +178,14 @@
       "ward": "aghalee"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/antrim-county-council/1946-10-03/ballycastle.json": {
+   "J. B. Ekin": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 148052,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/antrim-county-council/1946-10-03/ballyclare.json": {
@@ -657,6 +665,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/antrim-county-council/1955-06-02/ballygomartin.json": {
+   "R. J. Simms": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 146756,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/antrim-county-council/1955-06-02/ballymena.json": {
    "A. J. Gillespie": {
     "first": "Alfred",
@@ -924,6 +940,20 @@
     ]
    }
   },
+  "data/elections-source/data/elections/antrim-county-council/1967-06-01/finaghy.json": {
+   "J. Cassells": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 145922,
+    "evidence": []
+   },
+   "J. O'Brien": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 144988,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/antrim-rural-district-council/1927-06-02/antrim-urban.json": {
    "F. T. Smith": {
     "first": "Fred",
@@ -937,6 +967,14 @@
       "ward": "antrim urban"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/antrim-rural-district-council/1927-06-02/ballyrobin.json": {
+   "W. P. Dickie": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 149159,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/antrim-rural-district-council/1927-06-02/seacash.json": {
@@ -1526,6 +1564,12 @@
       "sourceFile": "data/elections-source/data/elections/antrim-county-council/1952-06-05/antrim.json"
      }
     ]
+   },
+   "S. M. Anketell": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139597,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/antrim-town-commissioners/1952-05-21/antrim.json": {
@@ -1572,6 +1616,12 @@
       "sourceFile": "data/elections-source/data/elections/antrim-rural-district-council/1949-06-02/antrim-urban.json"
      }
     ]
+   },
+   "S. M. Anketell": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139597,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/armagh-county-council/1905-05-25/crossmaglen.json": {
@@ -7047,6 +7097,27 @@
     ]
    }
   },
+  "data/elections-source/data/elections/aughnacloy-town-commissioners/1955-05-18/aughnacloy.json": {
+   "H. Mercer": {
+    "first": "Harold",
+    "rule": "reviewed-directory",
+    "personId": 171285,
+    "evidence": []
+   },
+   "R. Elliott": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 142015,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/aughnacloy-town-commissioners/1949-05-18/aughnacloy.json",
+      "name": "Robert Elliott",
+      "year": 1949,
+      "ward": "aughnacloy"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/ballycastle-rural-district-council/1930-06-05/glenshesk.json": {
    "C. F. Molloy": {
     "first": "Charles",
@@ -7698,6 +7769,12 @@
       "sourceFile": "data/elections-source/data/elections/ballycastle-urban-district-council/1932-01-15/south.json"
      }
     ]
+   },
+   "W. M'Kinney": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139221,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballycastle-urban-district-council/1949-05-18/north-ward.json": {
@@ -7825,6 +7902,14 @@
       "sourceFile": "data/elections-source/data/elections/ballycastle-urban-district-council/1967-05-17/north.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/ballycastle-urban-district-council/1961-05-17/south.json": {
+   "P. J. M'Ilroy": {
+    "first": "Patrick",
+    "rule": "reviewed-directory",
+    "personId": 139187,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1929-01-15/ballyclare.json": {
@@ -7984,6 +8069,12 @@
      }
     ]
    },
+   "R. D. Fleming": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 102845,
+    "evidence": []
+   },
    "S. Coleman": {
     "first": "Samuel",
     "rule": "same-person-forename",
@@ -8028,6 +8119,12 @@
       "ward": "ballyclare"
      }
     ]
+   },
+   "W. Holmes": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142659,
+    "evidence": []
    },
    "W. J. Workman": {
     "first": "William",
@@ -8177,6 +8274,12 @@
      }
     ]
    },
+   "C. Sansom": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139269,
+    "evidence": []
+   },
    "Dr. F. V. Hill": {
     "first": "Frederick",
     "rule": "same-person-forename",
@@ -8276,6 +8379,18 @@
      }
     ]
    },
+   "C. M'Auley": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139133,
+    "evidence": []
+   },
+   "C. Sansom": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139269,
+    "evidence": []
+   },
    "J. Craig": {
     "first": "James",
     "rule": "same-person-forename",
@@ -8294,6 +8409,12 @@
       "ward": "ballyclare"
      }
     ]
+   },
+   "J. Grange": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141170,
+    "evidence": []
    },
    "R. Blair": {
     "first": "Robert",
@@ -8339,6 +8460,18 @@
       "ward": "ballyclare"
      }
     ]
+   },
+   "T. Harvey": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 139625,
+    "evidence": []
+   },
+   "W. Holmes": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139670,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1961-05-17/ballyclare.json": {
@@ -8418,6 +8551,12 @@
       "ward": "ballyclare"
      }
     ]
+   },
+   "T. Harvey": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 139625,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1964-05-20/ballyclare.json": {
@@ -8478,6 +8617,12 @@
    }
   },
   "data/elections-source/data/elections/ballymena-borough-council/1932-01-15/market-ward.json": {
+   "R. G. Johnston": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142023,
+    "evidence": []
+   },
    "W. W. M'Fetridge": {
     "first": "William",
     "rule": "reviewed-same-person",
@@ -8502,6 +8647,22 @@
       "sourceFile": "data/elections-source/data/elections/ballymena-borough-council/1926-01-15/market-ward.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/ballymena-borough-council/1936-05-15/market-ward.json": {
+   "R. G. Johnston": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142023,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/ballymena-borough-council/1936-05-15/town-hall-ward.json": {
+   "W. A. Fullerton": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142554,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballymena-borough-council/1939-05-15/harryville-ward.json": {
@@ -8529,6 +8690,14 @@
       "sourceFile": "data/elections-source/data/elections/ballymena-borough-council/1929-01-15/harryville-ward.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/ballymena-borough-council/1939-05-15/market-ward.json": {
+   "R. G. Johnston": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142023,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballymena-borough-council/1939-05-15/town-hall-ward.json": {
@@ -8921,6 +9090,24 @@
    }
   },
   "data/elections-source/data/elections/ballymena-borough-council/1958-05-21/town-hall-ward.json": {
+   "I. N. Lamont": {
+    "first": "Ian",
+    "rule": "reviewed-newspaper",
+    "personId": 141059,
+    "evidence": []
+   },
+   "J. G. Kane": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139396,
+    "evidence": []
+   },
+   "S. D. Barr": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142237,
+    "evidence": []
+   },
    "T. H. Dowzer": {
     "first": "Thomas",
     "rule": "reviewed-same-ward-record",
@@ -8948,6 +9135,12 @@
       "ward": "town hall ward"
      }
     ]
+   },
+   "J. G. Kane": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139396,
+    "evidence": []
    },
    "R. M'Cosh": {
     "first": "Robert",
@@ -9805,6 +9998,14 @@
       "ward": "the vow"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/ballymoney-rural-district-council/1958-06-05/enagh.json": {
+   "W. J. M'Clure": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 145183,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/ballymoney-urban-district-council/1923-01-15/ballymoney.json": {
@@ -12577,9 +12778,27 @@
       "ward": "east ward"
      }
     ]
+   },
+   "W. M. Sands": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139114,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/banbridge-urban-district-council/1939-05-15/west-ward.json": {
+   "H. J. Watson": {
+    "first": "Herbert",
+    "rule": "reviewed-newspaper",
+    "personId": 140964,
+    "evidence": []
+   },
+   "W. J. Walsh": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142696,
+    "evidence": []
+   },
    "W. Logan, J.P.": {
     "first": "William",
     "rule": "reviewed-same-person",
@@ -12676,6 +12895,12 @@
       "ward": "east ward"
      }
     ]
+   },
+   "W. M. Sands": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139114,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/banbridge-urban-district-council/1946-09-18/west-ward.json": {
@@ -12884,6 +13109,12 @@
       "ward": "east ward"
      }
     ]
+   },
+   "W. M. Sands": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139114,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/banbridge-urban-district-council/1949-05-18/west-ward.json": {
@@ -13495,6 +13726,12 @@
    }
   },
   "data/elections-source/data/elections/banbridge-urban-district-council/1967-05-17/west-ward.json": {
+   "J. H. Rea": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 107070,
+    "evidence": []
+   },
    "W. E. Holton": {
     "first": "William",
     "rule": "same-person-forename",
@@ -13768,6 +14005,20 @@
       "ward": "clifton ward"
      }
     ]
+   },
+   "Thomson": {
+    "first": "Mitchell",
+    "rule": "reviewed-newspaper",
+    "personId": 142531,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/bangor-borough-council/1926-01-15/dufferin-ward.json": {
+   "Eddis": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 140679,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1927-01-15/ballyholme-ward.json": {
@@ -13811,6 +14062,32 @@
       "sourceFile": "data/elections-source/data/elections/down-county-council/1927-06-02/bangor.json"
      }
     ]
+   },
+   "S. M. Claney": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142260,
+    "evidence": []
+   },
+   "W. J. Bailie": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139672,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/bangor-borough-council/1928-01-16/castle-ward.json": {
+   "C. Carter": {
+    "first": "Christopher",
+    "rule": "reviewed-newspaper",
+    "personId": 140407,
+    "evidence": []
+   },
+   "J. M'Quoid": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139894,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1928-01-16/clifton-ward.json": {
@@ -13832,6 +14109,12 @@
       "ward": "clifton ward"
      }
     ]
+   },
+   "J. M. Thomson, J.P.": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141238,
+    "evidence": []
    },
    "J. Neill": {
     "first": "John",
@@ -13893,6 +14176,12 @@
      }
     ]
    },
+   "P. S. Bell": {
+    "first": "Philip",
+    "rule": "reviewed-newspaper",
+    "personId": 141949,
+    "evidence": []
+   },
    "W. J. M'Millan": {
     "first": "William",
     "rule": "same-person-forename",
@@ -13920,6 +14209,12 @@
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1931-01-15/ballyholme-ward.json": {
+   "A. M'Cullagh": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 139126,
+    "evidence": []
+   },
    "E. H. Thornton": {
     "first": "Edward",
     "rule": "same-person-forename",
@@ -13932,6 +14227,12 @@
       "ward": "ballyholme ward"
      }
     ]
+   },
+   "W. Douglas": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142595,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1931-01-15/castle-ward.json": {
@@ -13960,6 +14261,12 @@
       "ward": "castle ward"
      }
     ]
+   },
+   "S. A. M'Cleery": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139199,
+    "evidence": []
    },
    "S. Miller": {
     "first": "Samuel",
@@ -14033,6 +14340,12 @@
       "ward": "clifton ward"
      }
     ]
+   },
+   "T. Bailie": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142377,
+    "evidence": []
    },
    "W. Malcolm": {
     "first": "Walter",
@@ -14114,6 +14427,18 @@
       "ward": "princetown ward"
      }
     ]
+   },
+   "S. D. Millar": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142240,
+    "evidence": []
+   },
+   "W. Pollock": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142735,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1932-01-15/ballyholme-ward.json": {
@@ -14171,6 +14496,14 @@
       "ward": "clifton ward"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/bangor-borough-council/1933-01-16/castle-ward.json": {
+   "S. A. M'Cleery": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139199,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1936-05-15/ballyholme-ward.json": {
@@ -14415,6 +14748,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/bangor-borough-council/1949-05-18/castle-ward.json": {
+   "W. Fitzsimmons": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142618,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/bangor-borough-council/1949-05-18/princetown-ward.json": {
    "W. H. M'Millan": {
     "first": "William",
@@ -14555,6 +14896,14 @@
       "ward": "clifton ward"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/bangor-borough-council/1952-05-21/dufferin-ward-councillors.json": {
+   "R. V. Campbell": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 47167,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1955-05-18/ballyholme-ward.json": {
@@ -14719,6 +15068,12 @@
       "sourceFile": "data/elections-source/data/elections/bangor-borough-council/1967-05-17/dufferin-ward.json"
      }
     ]
+   },
+   "R. V. Campbell": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 47167,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1958-05-21/princetown-ward-alderman.json": {
@@ -14812,6 +15167,12 @@
       "sourceFile": "data/elections-source/data/elections/bangor-borough-council/1955-05-18/clifton-ward.json"
      }
     ]
+   },
+   "J. H. Dougan": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141176,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/bangor-borough-council/1961-05-17/dufferin-ward.json": {
@@ -15054,6 +15415,20 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1923-01-15/falls.json": {
+   "F. M'Ardle": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139800,
+    "evidence": []
+   },
+   "J. O'Hare": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139898,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1923-01-15/ormeau.json": {
    "J. D. Williamson": {
     "first": "James",
@@ -15103,6 +15478,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1923-01-15/smithfield.json": {
+   "C. M'Kay": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139753,
+    "evidence": []
+   },
    "R. Byrne": {
     "first": "Richard",
     "rule": "same-person-forename",
@@ -15154,6 +15535,14 @@
       "ward": "ormeau"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1926-01-15/pottinger.json": {
+   "G. Corcoran": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140826,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1935-11-20/cromac.json": {
@@ -15290,6 +15679,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1955-05-18/dock.json": {
+   "P. Kelly": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 141941,
+    "evidence": []
+   },
    "W. Oliver": {
     "first": "William",
     "rule": "same-person-forename",
@@ -15326,6 +15721,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1955-05-18/shankill.json": {
+   "S. Cree": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139589,
+    "evidence": []
+   },
    "T. G. Henderson": {
     "first": "Thomas",
     "rule": "reviewed-same-ward-record",
@@ -15620,6 +16021,14 @@
       "ward": "shankill"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/st-annes.json": {
+   "J. Stewart": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 134246,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/woodvale.json": {
@@ -16198,6 +16607,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/court.json": {
+   "W. C. BICKERSTAFF": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142576,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/falls.json": {
    "H. M'Alevey": {
     "first": "Hugh",
@@ -16217,6 +16634,12 @@
       "ward": "falls"
      }
     ]
+   },
+   "J. Hanna": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141193,
+    "evidence": []
    },
    "M. Hopkins": {
     "first": "Martin",
@@ -16242,6 +16665,12 @@
       "ward": "falls"
      }
     ]
+   },
+   "M. M'Keown": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139986,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/ormeau.json": {
@@ -16286,6 +16715,24 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/smithfield.json": {
+   "C. L. M'Lorinan": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139746,
+    "evidence": []
+   },
+   "J. Monaghan": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 141270,
+    "evidence": []
+   },
+   "M. M'Donald": {
+    "first": "Matthew",
+    "rule": "reviewed-newspaper",
+    "personId": 139984,
+    "evidence": []
+   },
    "T. Agnew": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -16354,6 +16801,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/windsor.json": {
+   "T. Kennedy": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142426,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council/1925-01-15/ormeau.json": {
    "J. W. T. Watters": {
     "first": "John",
@@ -16399,6 +16854,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council/1926-01-15/victoria.json": {
+   "Johnston": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141651,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council/1926-01-15/windsor.json": {
    "F. J. Holland": {
     "first": "Francis",
@@ -16412,6 +16875,14 @@
       "ward": "windsor"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council/1926-01-15/woodvale.json": {
+   "F. Stewart": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 140749,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1929-01-15/cromac.json": {
@@ -16598,6 +17069,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/clifton.json": {
+   "H. Logan": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140969,
+    "evidence": []
+   },
    "J. Mitchell": {
     "first": "James",
     "rule": "same-person-forename",
@@ -16625,7 +17102,27 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/dock.json": {
+   "F. S. Clegg": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139324,
+    "evidence": []
+   },
+   "W. H. Campbell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142639,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/duncairn.json": {
+   "E. J. Brown": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140664,
+    "evidence": []
+   },
    "J. Lindsay": {
     "first": "John",
     "rule": "same-person-forename",
@@ -16697,6 +17194,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/falls.json": {
+   "Dr. J. Montgomery": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 140625,
+    "evidence": []
+   },
    "J. G. M'Kearney": {
     "first": "James",
     "rule": "same-person-forename",
@@ -16756,6 +17259,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/ormeau.json": {
+   "R. M'Brinn": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139193,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/pottinger.json": {
    "A. Cleland": {
     "first": "Arthur",
@@ -16810,6 +17321,12 @@
       "ward": "smithfield"
      }
     ]
+   },
+   "W. Kearney": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142701,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/victoria.json": {
@@ -16888,6 +17405,18 @@
       "ward": "victoria"
      }
     ]
+   },
+   "W. Morrison": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142723,
+    "evidence": []
+   },
+   "W. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142746,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1949-05-18/woodvale.json": {
@@ -16916,9 +17445,27 @@
       "ward": "woodvale"
      }
     ]
+   },
+   "T. Stitt": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142444,
+    "evidence": []
+   },
+   "W. B. Brown": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142566,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/clifton.json": {
+   "H. Cranston": {
+    "first": "Hubert",
+    "rule": "reviewed-newspaper",
+    "personId": 107647,
+    "evidence": []
+   },
    "J. F. Cairns": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -16944,6 +17491,18 @@
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1961-05-17/clifton.json"
      }
     ]
+   },
+   "R. Getgood": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142027,
+    "evidence": []
+   },
+   "R. R. Hanna": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139561,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/court.json": {
@@ -17031,6 +17590,12 @@
      }
     ]
    },
+   "W. Blease": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142572,
+    "evidence": []
+   },
    "W. J. Lawther": {
     "first": "William",
     "rule": "same-person-forename",
@@ -17055,6 +17620,38 @@
       "ward": "cromac"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/dock.json": {
+   "F. S. Clegg": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139324,
+    "evidence": []
+   },
+   "J. J. Regan": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141213,
+    "evidence": []
+   },
+   "M. Ferran": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139502,
+    "evidence": []
+   },
+   "M. Morgan": {
+    "first": "Murtagh",
+    "rule": "reviewed-newspaper",
+    "personId": 141763,
+    "evidence": []
+   },
+   "W. F. Headley": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142613,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/duncairn.json": {
@@ -17123,6 +17720,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/falls.json": {
+   "J. Caughey": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141111,
+    "evidence": []
+   },
    "J. M'Allister": {
     "first": "James",
     "rule": "same-person-forename",
@@ -17148,6 +17751,18 @@
       "ward": "falls"
      }
     ]
+   },
+   "J. Murray": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141276,
+    "evidence": []
+   },
+   "V. Halley": {
+    "first": "Victor",
+    "rule": "reviewed-newspaper",
+    "personId": 142548,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/ormeau.json": {
@@ -17163,6 +17778,24 @@
       "ward": "ormeau"
      }
     ]
+   },
+   "D. L. Walker": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 140546,
+    "evidence": []
+   },
+   "J. P. Tougher": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141289,
+    "evidence": []
+   },
+   "R. M'Brinn": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139193,
+    "evidence": []
    },
    "T. M'Mullan": {
     "first": "Thomas",
@@ -17182,9 +17815,33 @@
       "ward": "ormeau"
      }
     ]
+   },
+   "W. Hamill": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142654,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/pottinger.json": {
+   "E. A. Menzies": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140645,
+    "evidence": []
+   },
+   "E. Girvan": {
+    "first": "Elizabeth",
+    "rule": "reviewed-newspaper",
+    "personId": 140660,
+    "evidence": []
+   },
+   "H. Holmes": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 140962,
+    "evidence": []
+   },
    "J. Graham": {
     "first": "James",
     "rule": "same-person-forename",
@@ -17203,6 +17860,12 @@
       "ward": "pottinger"
      }
     ]
+   },
+   "J. Petrie": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141294,
+    "evidence": []
    },
    "J. S. Gardner": {
     "first": "James",
@@ -17229,6 +17892,12 @@
      }
     ]
    },
+   "R. Millar": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142075,
+    "evidence": []
+   },
    "W. J. M'Callum": {
     "first": "William",
     "rule": "same-person-forename",
@@ -17244,6 +17913,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1952-05-21/shankill.json": {
+   "G. Mapleston": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140853,
+    "evidence": []
+   },
    "J. H. Norritt": {
     "first": "James",
     "rule": "reviewed-same-ward-record",
@@ -17294,6 +17969,12 @@
      }
     ]
    },
+   "S. Cree": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139589,
+    "evidence": []
+   },
    "S. H. Walsh": {
     "first": "Samuel",
     "rule": "reviewed-same-ward-record",
@@ -17334,6 +18015,12 @@
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/smithfield.json"
      }
     ]
+   },
+   "T. H. Magee": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142407,
+    "evidence": []
    },
    "T. J. O'Sullivan": {
     "first": "Timothy",
@@ -17421,6 +18108,12 @@
      }
     ]
    },
+   "E. Gilmore": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140659,
+    "evidence": []
+   },
    "J. G. Armstrong": {
     "first": "John",
     "rule": "same-person-forename",
@@ -17467,6 +18160,18 @@
      }
     ]
    },
+   "H. A. Bell": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140937,
+    "evidence": []
+   },
+   "H. Fair": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 139352,
+    "evidence": []
+   },
    "H. Jefferson": {
     "first": "Herbert",
     "rule": "same-person-forename",
@@ -17500,6 +18205,12 @@
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1954-06-03/court.json"
      }
     ]
+   },
+   "W. R. Hull": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142742,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/clifton.json": {
@@ -17553,6 +18264,24 @@
       "ward": "clifton"
      }
     ]
+   },
+   "R. R. Hanna": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139561,
+    "evidence": []
+   },
+   "T. G. Kitchen": {
+    "first": "Trevor",
+    "rule": "reviewed-newspaper",
+    "personId": 142394,
+    "evidence": []
+   },
+   "W. J. Blease": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142666,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/court.json": {
@@ -17593,6 +18322,12 @@
       "sourceFile": "data/elections-source/data/elections/belfast-county-borough-council/1956-05-09/smithfield.json"
      }
     ]
+   },
+   "J. D. Barbour": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141123,
+    "evidence": []
    },
    "S. H. Walsh": {
     "first": "Samuel",
@@ -17725,6 +18460,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/dock.json": {
+   "J. A. Toner": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141078,
+    "evidence": []
+   },
    "J. Cardwell": {
     "first": "Joshua",
     "rule": "reviewed-same-person",
@@ -17750,6 +18491,12 @@
      }
     ]
    },
+   "M. Ferran": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139502,
+    "evidence": []
+   },
    "W. Atcheson": {
     "first": "William",
     "rule": "same-person-forename",
@@ -17765,6 +18512,18 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/ormeau.json": {
+   "A. Holmes": {
+    "first": "Andrew",
+    "rule": "reviewed-newspaper",
+    "personId": 104834,
+    "evidence": []
+   },
+   "C. Allen": {
+    "first": "Cecil",
+    "rule": "reviewed-newspaper",
+    "personId": 134109,
+    "evidence": []
+   },
    "T. M'Mullan": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -17805,6 +18564,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/pottinger.json": {
+   "A. Barr": {
+    "first": "Andrew",
+    "rule": "reviewed-newspaper",
+    "personId": 140201,
+    "evidence": []
+   },
    "A. E. Quinn": {
     "first": "Albert",
     "rule": "same-person-forename",
@@ -17848,9 +18613,21 @@
       "ward": "pottinger"
      }
     ]
+   },
+   "J. C. M'Intyre": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139850,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/shankill.json": {
+   "J. M'Allister": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139160,
+    "evidence": []
+   },
    "J. Ross": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -17934,6 +18711,12 @@
       "ward": "st george s"
      }
     ]
+   },
+   "J. R. M'Clurg": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139167,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/victoria.json": {
@@ -17961,6 +18744,12 @@
       "ward": "victoria"
      }
     ]
+   },
+   "H. Fair": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 139352,
+    "evidence": []
    },
    "H. Jefferson": {
     "first": "Herbert",
@@ -18009,6 +18798,30 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1955-05-18/woodvale.json": {
+   "A. F. Wilson": {
+    "first": "Archibald",
+    "rule": "reviewed-newspaper",
+    "personId": 140220,
+    "evidence": []
+   },
+   "A. Miller": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 139234,
+    "evidence": []
+   },
+   "A. T. Hull": {
+    "first": "Arthur",
+    "rule": "reviewed-newspaper",
+    "personId": 139242,
+    "evidence": []
+   },
+   "V. S. M'Vea": {
+    "first": "Victor",
+    "rule": "reviewed-newspaper",
+    "personId": 140123,
+    "evidence": []
+   },
    "W. Boucher": {
     "first": "William",
     "rule": "same-person-forename",
@@ -18030,6 +18843,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1958-05-21/clifton.json": {
+   "E. Thompson": {
+    "first": "Edwin",
+    "rule": "reviewed-newspaper",
+    "personId": 140673,
+    "evidence": []
+   },
    "F. Hynds": {
     "first": "Frederick",
     "rule": "same-person-forename",
@@ -18093,9 +18912,27 @@
       "ward": "clifton"
      }
     ]
+   },
+   "R. M'Dowell": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 140051,
+    "evidence": []
+   },
+   "T. Packenham": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142435,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1958-05-21/court.json": {
+   "J. M'Allister": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139160,
+    "evidence": []
+   },
    "S. H. Walsh": {
     "first": "Samuel",
     "rule": "same-person-forename",
@@ -18108,6 +18945,12 @@
       "ward": "court"
      }
     ]
+   },
+   "W. Dunlop": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139659,
+    "evidence": []
    },
    "W. M. Wilton": {
     "first": "William",
@@ -18161,6 +19004,12 @@
       "ward": "cromac"
      }
     ]
+   },
+   "W. Kennedy": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134462,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1958-05-21/dock.json": {
@@ -18202,6 +19051,12 @@
      }
     ]
    },
+   "J. O'Kane": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139899,
+    "evidence": []
+   },
    "W. Atcheson": {
     "first": "William",
     "rule": "same-person-forename",
@@ -18236,6 +19091,12 @@
      }
     ]
    },
+   "A. Scott": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 140257,
+    "evidence": []
+   },
    "J. Cunningham": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -18248,6 +19109,12 @@
       "ward": "duncairn"
      }
     ]
+   },
+   "N. Porter": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 141894,
+    "evidence": []
    },
    "R. Stewart": {
     "first": "Robert",
@@ -18439,6 +19306,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1958-05-21/shankill.json": {
+   "A. Miller": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 139234,
+    "evidence": []
+   },
    "J. Ross": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -18601,9 +19474,51 @@
       "ward": "st george s"
      }
     ]
+   },
+   "J. R. M'Clurg": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139167,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1958-05-21/woodvale.json": {
+   "A. T. Hull": {
+    "first": "Arthur",
+    "rule": "reviewed-newspaper",
+    "personId": 139242,
+    "evidence": []
+   },
+   "C. M'Cullough": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139748,
+    "evidence": []
+   },
+   "D. Kidd": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 140544,
+    "evidence": []
+   },
+   "H. A. Hobson": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140938,
+    "evidence": []
+   },
+   "R. S. Hanna": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142090,
+    "evidence": []
+   },
+   "V. M'Vea": {
+    "first": "Victor",
+    "rule": "reviewed-newspaper",
+    "personId": 140122,
+    "evidence": []
+   },
    "W. Boucher": {
     "first": "William",
     "rule": "same-person-forename",
@@ -18625,6 +19540,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1958-06-19/victoria.json": {
+   "D. Purdy": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 140562,
+    "evidence": []
+   },
    "G. Hooley": {
     "first": "George",
     "rule": "same-person-forename",
@@ -18720,6 +19641,12 @@
      }
     ]
    },
+   "M. Holmes": {
+    "first": "Margaret",
+    "rule": "reviewed-newspaper",
+    "personId": 134312,
+    "evidence": []
+   },
    "T. Pakenham": {
     "first": "Thomas",
     "rule": "reviewed-same-person",
@@ -18741,6 +19668,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/court.json": {
+   "J. Hoy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 134238,
+    "evidence": []
+   },
    "W. Elliott": {
     "first": "William",
     "rule": "same-person-forename",
@@ -18753,6 +19686,12 @@
       "ward": "court"
      }
     ]
+   },
+   "W. Oliver": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134464,
+    "evidence": []
    },
    "W. Spence": {
     "first": "William",
@@ -18769,6 +19708,30 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/cromac.json": {
+   "A. Cassidy": {
+    "first": "Agnes",
+    "rule": "reviewed-newspaper",
+    "personId": 134080,
+    "evidence": []
+   },
+   "B. Morton": {
+    "first": "Brian",
+    "rule": "reviewed-newspaper",
+    "personId": 134103,
+    "evidence": []
+   },
+   "C. Allen": {
+    "first": "Cecil",
+    "rule": "reviewed-newspaper",
+    "personId": 134109,
+    "evidence": []
+   },
+   "S. Woods": {
+    "first": "Stanley",
+    "rule": "reviewed-newspaper",
+    "personId": 134378,
+    "evidence": []
+   },
    "T. Rea": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -18793,9 +19756,45 @@
       "ward": "cromac"
      }
     ]
+   },
+   "W. Kennedy": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134462,
+    "evidence": []
+   },
+   "W. Stevenson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134467,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/dock.json": {
+   "P. Kelly": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 134341,
+    "evidence": []
+   },
+   "P. Kennedy": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 20432,
+    "evidence": []
+   },
+   "R. Fenton": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 134361,
+    "evidence": []
+   },
+   "S. Duff": {
+    "first": "Stanley",
+    "rule": "reviewed-newspaper",
+    "personId": 134374,
+    "evidence": []
+   },
    "T. Fitzpatrick": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -18811,6 +19810,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/duncairn.json": {
+   "C. Toman": {
+    "first": "Cyril",
+    "rule": "reviewed-newspaper",
+    "personId": 134112,
+    "evidence": []
+   },
    "H. Smith": {
     "first": "Harold",
     "rule": "same-person-forename",
@@ -18823,6 +19828,12 @@
       "ward": "duncairn"
      }
     ]
+   },
+   "M. Humphreys": {
+    "first": "Myles",
+    "rule": "reviewed-newspaper",
+    "personId": 134313,
+    "evidence": []
    },
    "W. Shannon": {
     "first": "Walter",
@@ -18851,6 +19862,30 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/falls.json": {
+   "H. Donaghy": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 134194,
+    "evidence": []
+   },
+   "J. Deery": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 134234,
+    "evidence": []
+   },
+   "J. Lavelle": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 107426,
+    "evidence": []
+   },
+   "J. McCann": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 134239,
+    "evidence": []
+   },
    "J. McGivern": {
     "first": "John",
     "rule": "same-person-forename",
@@ -18863,6 +19898,18 @@
       "ward": "falls"
      }
     ]
+   },
+   "N. Thompson": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 134328,
+    "evidence": []
+   },
+   "P. Wilson": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 134344,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/ormeau.json": {
@@ -18903,6 +19950,18 @@
       "ward": "ormeau"
      }
     ]
+   },
+   "J. Andrews": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 134230,
+    "evidence": []
+   },
+   "R. McBrinn": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 134364,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/pottinger.json": {
@@ -18950,6 +20009,12 @@
      }
     ]
    },
+   "G Hooley": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 134168,
+    "evidence": []
+   },
    "J Morrissey": {
     "first": "John",
     "rule": "same-person-forename",
@@ -18962,6 +20027,12 @@
       "ward": "pottinger"
      }
     ]
+   },
+   "J. Murray": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 134243,
+    "evidence": []
    },
    "W. Gunning": {
     "first": "William",
@@ -19003,6 +20074,12 @@
      }
     ]
    },
+   "D. Overend": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 134130,
+    "evidence": []
+   },
    "J. Ross": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -19021,6 +20098,12 @@
       "ward": "shankill"
      }
     ]
+   },
+   "R. Graham": {
+    "first": "Richard",
+    "rule": "reviewed-newspaper",
+    "personId": 134362,
+    "evidence": []
    },
    "W. Christie": {
     "first": "William",
@@ -19043,6 +20126,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/smithfield.json": {
+   "F. McMullan": {
+    "first": "Frances",
+    "rule": "reviewed-newspaper",
+    "personId": 134155,
+    "evidence": []
+   },
    "J. O'Hare": {
     "first": "John",
     "rule": "same-person-forename",
@@ -19055,6 +20144,24 @@
       "ward": "smithfield"
      }
     ]
+   },
+   "K. Floyd": {
+    "first": "Kevin",
+    "rule": "reviewed-newspaper",
+    "personId": 134304,
+    "evidence": []
+   },
+   "L. Hughes": {
+    "first": "Laurence",
+    "rule": "reviewed-newspaper",
+    "personId": 134307,
+    "evidence": []
+   },
+   "R McCartney": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 134360,
+    "evidence": []
    },
    "S. McKearney": {
     "first": "Stephen",
@@ -19095,6 +20202,12 @@
       "ward": "st anne s"
      }
     ]
+   },
+   "J. Murphy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 134242,
+    "evidence": []
    },
    "M Laird": {
     "first": "Margaret",
@@ -19148,6 +20261,12 @@
       "ward": "st george s"
      }
     ]
+   },
+   "D. Smylie": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 134131,
+    "evidence": []
    },
    "E. Paisley": {
     "first": "Eileen",
@@ -19234,9 +20353,27 @@
       "ward": "victoria"
      }
     ]
+   },
+   "N. Joseph": {
+    "first": "Nathan",
+    "rule": "reviewed-newspaper",
+    "personId": 134326,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/windsor.json": {
+   "A. Lyttle": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 134082,
+    "evidence": []
+   },
+   "B. Boyd": {
+    "first": "Brian",
+    "rule": "reviewed-newspaper",
+    "personId": 134100,
+    "evidence": []
+   },
    "H. Brown": {
     "first": "Hugh",
     "rule": "same-person-forename",
@@ -19262,6 +20399,24 @@
      }
     ]
    },
+   "J. Brett": {
+    "first": "Joyce",
+    "rule": "reviewed-newspaper",
+    "personId": 134231,
+    "evidence": []
+   },
+   "J. T. Spence": {
+    "first": "Josias",
+    "rule": "reviewed-newspaper",
+    "personId": 134247,
+    "evidence": []
+   },
+   "M. Blevins": {
+    "first": "Martha",
+    "rule": "reviewed-newspaper",
+    "personId": 134310,
+    "evidence": []
+   },
    "M. Orr": {
     "first": "Matthew",
     "rule": "same-person-forename",
@@ -19280,6 +20435,50 @@
       "ward": "windsor"
      }
     ]
+   },
+   "W. Copley": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134457,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/woodvale.json": {
+   "F. Quigley": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 134157,
+    "evidence": []
+   },
+   "H. Kidd": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 134197,
+    "evidence": []
+   },
+   "N. Shannon": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 134327,
+    "evidence": []
+   },
+   "R. Millar": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 134365,
+    "evidence": []
+   },
+   "W. Henderson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134461,
+    "evidence": []
+   },
+   "W. Millar": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 134463,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-rural-district-council/1927-06-02/ballygomartin.json": {
@@ -19562,6 +20761,30 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-rural-district-council/1955-06-02/ballyduff.json": {
+   "J. Gibson": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 169822,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/belfast-rural-district-council/1955-06-02/ballygolan.json": {
+   "O. O'Hara": {
+    "first": "Owen",
+    "rule": "reviewed-newspaper",
+    "personId": 145089,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/belfast-rural-district-council/1955-06-02/carnmoney.json": {
+   "T. Kerr": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 147070,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/belfast-rural-district-council/1955-06-02/monkstown.json": {
    "R. H. Kirkpatrick": {
     "first": "Robert",
@@ -19742,6 +20965,22 @@
     ]
    }
   },
+  "data/elections-source/data/elections/carrickfergus-borough-council/1936-05-15/carrickfergus-6-seats.json": {
+   "W. J. M'Cune": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 140132,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/carrickfergus-borough-council/1937-10-15/carrickfergus-6-seats.json": {
+   "J. L. Simms": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141225,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/carrickfergus-borough-council/1938-05-16/carrickfergus-6-seats.json": {
    "W. M'Cullough": {
     "first": "William",
@@ -19795,6 +21034,12 @@
      }
     ]
    },
+   "F. V. Simpson": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 140754,
+    "evidence": []
+   },
    "J. M'Callion": {
     "first": "James",
     "rule": "same-person-forename",
@@ -19829,6 +21074,12 @@
      }
     ]
    },
+   "W. Irons": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142660,
+    "evidence": []
+   },
    "W. M'Cullough": {
     "first": "William",
     "rule": "reviewed-same-person",
@@ -19844,6 +21095,12 @@
    }
   },
   "data/elections-source/data/elections/carrickfergus-borough-council/1946-09-18/north-ward.json": {
+   "A. T. Thomson": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 140264,
+    "evidence": []
+   },
    "G. Holmes": {
     "first": "Gordon",
     "rule": "reviewed-same-person",
@@ -19967,6 +21224,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/carrickfergus-borough-council/1955-05-18/north-ward-alderman.json": {
+   "H. E. Aitken": {
+    "first": "Harold",
+    "rule": "reviewed-newspaper",
+    "personId": 148011,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/carrickfergus-borough-council/1955-05-18/north-ward-councillors.json": {
    "D. Allen": {
     "first": "David",
@@ -19980,6 +21245,12 @@
       "ward": "north ward councillors"
      }
     ]
+   },
+   "W. J. M'Cann": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 147825,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/carrickfergus-borough-council/1955-05-18/west-central-ward-alderman.json": {
@@ -20038,6 +21309,12 @@
    }
   },
   "data/elections-source/data/elections/carrickfergus-borough-council/1955-05-18/west-ward.json": {
+   "D. M'William": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 147631,
+    "evidence": []
+   },
    "P. Armstrong": {
     "first": "Patrick",
     "rule": "reviewed-same-person",
@@ -21742,6 +23019,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/castlereagh-rural-district-council/1961-06-01/holywood-rural.json": {
+   "F. J. Lavery": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 145617,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/castlereagh-rural-district-council/1964-06-04/ballyhackamore.json": {
    "J. Marks": {
     "first": "John",
@@ -21884,6 +23169,14 @@
       "sourceFile": "data/elections-source/data/elections/clogher-rural-district-council/1924-05-28/aghintain.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/clogher-rural-district-council/1927-06-01/augher.json": {
+   "R. M'Neill": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 145129,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/clogher-rural-district-council/1927-06-01/cullamore.json": {
@@ -23010,6 +24303,12 @@
      }
     ]
    },
+   "E. Walker": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140677,
+    "evidence": []
+   },
    "H. B. Gribbon": {
     "first": "Howard",
     "rule": "same-person-forename",
@@ -23034,6 +24333,12 @@
       "ward": "coleraine"
      }
     ]
+   },
+   "H. Kennedy": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140967,
+    "evidence": []
    },
    "R. F. M'Cartney": {
     "first": "Robert",
@@ -23078,6 +24383,12 @@
       "ward": "coleraine"
      }
     ]
+   },
+   "S. Black": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142229,
+    "evidence": []
    },
    "S. Stirling": {
     "first": "Samuel",
@@ -23319,6 +24630,12 @@
      }
     ]
    },
+   "J. D. Murphy": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139386,
+    "evidence": []
+   },
    "R. F. M'Cartney": {
     "first": "Robert",
     "rule": "reviewed-same-person",
@@ -23334,6 +24651,12 @@
    }
   },
   "data/elections-source/data/elections/coleraine-borough-council/1946-09-18/coleraine.json": {
+   "D. J. M'Kenna": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 139771,
+    "evidence": []
+   },
    "J. K. M'Candless": {
     "first": "John",
     "rule": "same-person-forename",
@@ -23359,6 +24682,12 @@
       "ward": "coleraine"
      }
     ]
+   },
+   "W. G. Courtney": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142620,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-borough-council/1949-05-18/coleraine.json": {
@@ -23374,6 +24703,18 @@
       "ward": "coleraine"
      }
     ]
+   },
+   "G. W. Wilson": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 139338,
+    "evidence": []
+   },
+   "J. J. Lundy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141209,
+    "evidence": []
    },
    "J. K. McCandless": {
     "first": "John",
@@ -23488,6 +24829,12 @@
      }
     ]
    },
+   "G. W. Wilson": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 139338,
+    "evidence": []
+   },
    "J. R. Patterson": {
     "first": "John",
     "rule": "same-person-forename",
@@ -23595,6 +24942,12 @@
       "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1946-09-18/coleraine.json"
      }
     ]
+   },
+   "S. J. Walker": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 107083,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-borough-council/1958-05-21/coleraine.json": {
@@ -23662,6 +25015,12 @@
      }
     ]
    },
+   "J. E. Sherrard": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141147,
+    "evidence": []
+   },
    "J. Fisher": {
     "first": "John",
     "rule": "same-person-forename",
@@ -23687,6 +25046,40 @@
       "ward": "coleraine"
      }
     ]
+   },
+   "T. K. Caldwell": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138814,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/coleraine-borough-council/1961-05-17/coleraine.json": {
+   "E. A. Diamond": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140643,
+    "evidence": []
+   },
+   "T. K. Caldwell": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138814,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/coleraine-borough-council/1964-05-20/aldermen.json": {
+   "S. J. Henry": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 138809,
+    "evidence": []
+   },
+   "S. J. Walker": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 107083,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-borough-council/1964-05-20/coleraine.json": {
@@ -23728,6 +25121,24 @@
       "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1961-05-17/coleraine.json"
      }
     ]
+   },
+   "S. McFeely": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139598,
+    "evidence": []
+   },
+   "S. W. Gordon": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142281,
+    "evidence": []
+   },
+   "T. K. Caldwell": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138814,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-borough-council/1967-05-17/coleraine.json": {
@@ -23743,6 +25154,12 @@
       "ward": "coleraine"
      }
     ]
+   },
+   "I. Wilson": {
+    "first": "Ivan",
+    "rule": "reviewed-newspaper",
+    "personId": 107901,
+    "evidence": []
    },
    "J. Christie": {
     "first": "John",
@@ -23781,6 +25198,30 @@
       "sourceFile": "data/elections-source/data/elections/coleraine-borough-council/1961-05-17/coleraine.json"
      }
     ]
+   },
+   "J. White": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139425,
+    "evidence": []
+   },
+   "M. Adams": {
+    "first": "Matthew",
+    "rule": "reviewed-newspaper",
+    "personId": 141740,
+    "evidence": []
+   },
+   "R. Smyth": {
+    "first": "Ronald",
+    "rule": "reviewed-newspaper",
+    "personId": 139563,
+    "evidence": []
+   },
+   "S. McFeely": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139598,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-rural-district-council/1927-05-27/bovagh.json": {
@@ -24654,6 +26095,12 @@
       "sourceFile": "data/elections-source/data/elections/coleraine-rural-district-council/1958-06-05/articlave.json"
      }
     ]
+   },
+   "W. A. Walmsley": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 147234,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-rural-district-council/1952-06-05/ballylagan.json": {
@@ -24837,6 +26284,12 @@
       "ward": "hervey hill"
      }
     ]
+   },
+   "J. Patterson": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141290,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/coleraine-rural-district-council/1955-06-02/kilrea.json": {
@@ -26278,6 +27731,12 @@
      }
     ]
    },
+   "J. M'D. Scott": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 138821,
+    "evidence": []
+   },
    "S. J. Harkness": {
     "first": "Samuel",
     "rule": "same-person-forename",
@@ -26698,6 +28157,12 @@
      }
     ]
    },
+   "Dr. D. Elliott": {
+    "first": "Denis",
+    "rule": "reviewed-newspaper",
+    "personId": 140622,
+    "evidence": []
+   },
    "G. Ferguson": {
     "first": "George",
     "rule": "reviewed-same-person",
@@ -26736,6 +28201,12 @@
      }
     ]
    },
+   "J. N. Clements": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141282,
+    "evidence": []
+   },
    "N. Watson": {
     "first": "Noble",
     "rule": "same-person-forename",
@@ -26754,6 +28225,12 @@
       "ward": "cookstown"
      }
     ]
+   },
+   "R. Vaughan": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 106195,
+    "evidence": []
    },
    "W. Graham": {
     "first": "William",
@@ -26917,6 +28394,12 @@
    }
   },
   "data/elections-source/data/elections/donaghadee-urban-district-council/1926-01-15/donaghadee.json": {
+   "G. L. Delacherois": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140846,
+    "evidence": []
+   },
    "J. T. Stronge": {
     "first": "James",
     "rule": "same-person-forename",
@@ -27002,6 +28485,12 @@
       "ward": "north ward"
      }
     ]
+   },
+   "G. E. Taylor": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140828,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/donaghadee-urban-district-council/1939-05-15/south-ward.json": {
@@ -27658,6 +29147,14 @@
       "sourceFile": "data/elections-source/data/elections/banbridge-rural-district-council/1924-06-05/loughbrickland.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/down-county-council/1933-05-25/bangor.json": {
+   "W. Malcolm": {
+    "first": "Walter",
+    "rule": "reviewed-newspaper",
+    "personId": 139686,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/down-county-council/1933-05-25/comber.json": {
@@ -28557,6 +30054,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/down-county-council/1946-10-03/hillsborough.json": {
+   "H. Ginn": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 145782,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/down-county-council/1946-10-03/holywood.json": {
    "R. Workman": {
     "first": "Robert",
@@ -28576,6 +30081,14 @@
       "ward": "holywood"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/down-county-council/1946-10-03/kilkeel.json": {
+   "F. G. White": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 144043,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/down-county-council/1946-10-03/newtownards.json": {
@@ -29137,6 +30650,12 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "J. Rea": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139420,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1929-01-15/downpatrick.json": {
@@ -29153,6 +30672,12 @@
      }
     ]
    },
+   "G. Breen": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140816,
+    "evidence": []
+   },
    "J. Bailie": {
     "first": "John",
     "rule": "same-person-forename",
@@ -29179,6 +30704,24 @@
      }
     ]
    },
+   "J. Rea": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139420,
+    "evidence": []
+   },
+   "J. Skeffington": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141326,
+    "evidence": []
+   },
+   "P. Forde": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141926,
+    "evidence": []
+   },
    "W. Moore": {
     "first": "William",
     "rule": "same-person-forename",
@@ -29191,6 +30734,12 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "W. Mullan": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142725,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1932-01-15/downpatrick.json": {
@@ -29207,6 +30756,12 @@
      }
     ]
    },
+   "G. Breen": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140816,
+    "evidence": []
+   },
    "J. Bailie": {
     "first": "John",
     "rule": "same-person-forename",
@@ -29233,6 +30788,30 @@
      }
     ]
    },
+   "J. Gibson": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 106558,
+    "evidence": []
+   },
+   "J. Rea": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139420,
+    "evidence": []
+   },
+   "J. Skeffington": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141326,
+    "evidence": []
+   },
+   "P. Forde": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141926,
+    "evidence": []
+   },
    "W. Moore": {
     "first": "William",
     "rule": "same-person-forename",
@@ -29245,9 +30824,27 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "W. Mullan": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142725,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1936-05-15/downpatrick.json": {
+   "C. M'Grady": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139750,
+    "evidence": []
+   },
+   "F. Rea": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 140747,
+    "evidence": []
+   },
    "J. Dixon": {
     "first": "John",
     "rule": "same-person-forename",
@@ -29287,6 +30884,24 @@
      }
     ]
    },
+   "J. Gibson": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 169821,
+    "evidence": []
+   },
+   "P. Dorrian": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141921,
+    "evidence": []
+   },
+   "P. Skeffington": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141950,
+    "evidence": []
+   },
    "T. Breen": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -29314,6 +30929,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/downpatrick-urban-district-council/1939-05-15/downpatrick.json": {
+   "P. J. Skeffington": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141940,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1946-09-18/downpatrick.json": {
    "D. Perry": {
     "first": "David",
@@ -29328,6 +30951,12 @@
      }
     ]
    },
+   "E. K. M'Grady": {
+    "first": "Edward",
+    "rule": "reviewed-directory",
+    "personId": 138820,
+    "evidence": []
+   },
    "G. E. Press": {
     "first": "George",
     "rule": "same-person-forename",
@@ -29340,6 +30969,12 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "H. Mullan": {
+    "first": "Hugh",
+    "rule": "reviewed-directory",
+    "personId": 143308,
+    "evidence": []
    },
    "J. Bailie": {
     "first": "John",
@@ -29392,6 +31027,18 @@
      }
     ]
    },
+   "S. J. Stevenson": {
+    "first": "Samuel",
+    "rule": "reviewed-directory",
+    "personId": 143484,
+    "evidence": []
+   },
+   "T. J. Lowry": {
+    "first": "Thomas",
+    "rule": "reviewed-directory",
+    "personId": 143504,
+    "evidence": []
+   },
    "W. Laverty": {
     "first": "William",
     "rule": "same-person-forename",
@@ -29426,6 +31073,12 @@
      }
     ]
    },
+   "E. K. M'Grady": {
+    "first": "Edward",
+    "rule": "reviewed-directory",
+    "personId": 138820,
+    "evidence": []
+   },
    "J. Gray": {
     "first": "John",
     "rule": "same-person-forename",
@@ -29457,6 +31110,12 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "W. M'Laughlin": {
+    "first": "Wilfred",
+    "rule": "reviewed-newspaper",
+    "personId": 140151,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1952-05-21/downpatrick.json": {
@@ -29586,6 +31245,12 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "W. M'Laughlin": {
+    "first": "Wilfred",
+    "rule": "reviewed-newspaper",
+    "personId": 140151,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1955-05-18/downpatrick.json": {
@@ -29776,6 +31441,12 @@
      }
     ]
    },
+   "E. Quinn": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 143267,
+    "evidence": []
+   },
    "J. Bryce": {
     "first": "John",
     "rule": "same-person-forename",
@@ -29852,6 +31523,12 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "W. M'Laughlin": {
+    "first": "Wilfred",
+    "rule": "reviewed-newspaper",
+    "personId": 140151,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/downpatrick-urban-district-council/1964-05-20/downpatrick.json": {
@@ -29944,6 +31621,12 @@
      }
     ]
    },
+   "J. Carville": {
+    "first": "James",
+    "rule": "reviewed-directory",
+    "personId": 141107,
+    "evidence": []
+   },
    "J. Clements": {
     "first": "James",
     "rule": "same-person-forename",
@@ -29994,6 +31677,47 @@
       "ward": "downpatrick"
      }
     ]
+   },
+   "W. M'Laughlin": {
+    "first": "Wilfred",
+    "rule": "reviewed-newspaper",
+    "personId": 140151,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/dromore-urban-district-council/1920-01-15/dromore.json": {
+   "R. J. Poots": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 139576,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/dromore-urban-district-council/1923-01-15/dromore.json",
+      "name": "Robert J. Poots",
+      "year": 1923,
+      "ward": "dromore"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/dromore-urban-district-council/1926-01-15/dromore.json",
+      "name": "Robt. J. Poots",
+      "year": 1926,
+      "ward": "dromore"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/dromore-urban-district-council/1929-01-15/dromore.json",
+      "name": "Robert J. Poots",
+      "year": 1929,
+      "ward": "dromore"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/dromore-urban-district-council/1923-01-15/dromore.json": {
+   "F. R. Hamilton": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139323,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/dromore-urban-district-council/1926-01-15/dromore.json": {
@@ -30089,6 +31813,12 @@
      }
     ]
    },
+   "F. R. Hamilton": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139323,
+    "evidence": []
+   },
    "J. Boyle": {
     "first": "James",
     "rule": "same-person-forename",
@@ -30114,6 +31844,12 @@
       "ward": "dromore"
      }
     ]
+   },
+   "J. M'Carthy": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139866,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/dromore-urban-district-council/1932-01-15/dromore.json": {
@@ -30584,6 +32320,12 @@
       "ward": "dromore"
      }
     ]
+   },
+   "S. Cherry": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142232,
+    "evidence": []
    },
    "T. Castles": {
     "first": "Thomas",
@@ -31292,6 +33034,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/dungannon-rural-district-council/1967-06-01/altmore.json": {
+   "P. J. Donnelly": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 146622,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/dungannon-rural-district-council/1967-06-01/bernagh.json": {
    "R. Kempton": {
     "first": "Robert",
@@ -31504,12 +33254,24 @@
       "ward": "central ward"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1932-01-15/central-ward.json",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1920-01-15/central-ward.json",
       "name": "James Davis",
-      "year": 1932,
+      "year": 1920,
       "ward": "central ward"
      }
     ]
+   },
+   "J. Douglas": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141141,
+    "evidence": []
+   },
+   "J. Elliott": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141150,
+    "evidence": []
    },
    "T. H. Beattie": {
     "first": "Thomas",
@@ -31614,9 +33376,9 @@
       "ward": "east ward"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1932-01-15/east-ward.json",
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1920-01-15/east-ward.json",
       "name": "Robert Leith",
-      "year": 1932,
+      "year": 1920,
       "ward": "east ward"
      }
     ]
@@ -31913,6 +33675,19 @@
    }
   },
   "data/elections-source/data/elections/dungannon-urban-district-council/1946-09-18/east-ward.json": {
+   "C. Patton": {
+    "first": "Charles",
+    "rule": "same-person-forename",
+    "personId": 140440,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1939-05-15/east-ward.json",
+      "name": "Charles Patton",
+      "year": 1939,
+      "ward": "east ward"
+     }
+    ]
+   },
    "R. Newton": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -31984,6 +33759,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "J. Murphy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 168560,
+    "evidence": []
    },
    "P. M'Nally": {
     "first": "Patrick",
@@ -32075,6 +33856,12 @@
       "ward": "central ward"
      }
     ]
+   },
+   "R. Courtney": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 148286,
+    "evidence": []
    },
    "T. Neill": {
     "first": "Thomas",
@@ -32498,6 +34285,12 @@
      }
     ]
    },
+   "J. Murphy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139002,
+    "evidence": []
+   },
    "J. Quinn": {
     "first": "James",
     "rule": "same-person-forename",
@@ -32529,6 +34322,14 @@
       "ward": "west ward"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/dungannon-urban-district-council/1955-05-18/central-ward.json": {
+   "W. M'Kinstry": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 140150,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/dungannon-urban-district-council/1955-05-18/east-ward.json": {
@@ -32605,6 +34406,12 @@
      }
     ]
    },
+   "J. Shaw": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 134887,
+    "evidence": []
+   },
    "M. Johnston": {
     "first": "Matthew",
     "rule": "same-person-forename",
@@ -32638,7 +34445,36 @@
     ]
    }
   },
+  "data/elections-source/data/elections/dungannon-urban-district-council/1961-05-17/east-ward.json": {
+   "W. J. Purdy": {
+    "first": "William",
+    "rule": "same-person-forename",
+    "personId": 142692,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/east-ward.json",
+      "name": "William J. Purdy",
+      "year": 1958,
+      "ward": "east ward"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/dungannon-urban-district-council/1961-05-17/west-ward.json": {
+   "J. McCrea": {
+    "first": "John",
+    "rule": "reviewed-directory",
+    "personId": 148941,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/dungannon-urban-district-council/1964-05-20/central-ward.json": {
+   "H. Dickson": {
+    "first": "Herbert",
+    "rule": "reviewed-newspaper",
+    "personId": 140951,
+    "evidence": []
+   },
    "H. Ferguson": {
     "first": "Harold",
     "rule": "same-person-forename",
@@ -32703,6 +34539,12 @@
      }
     ]
    },
+   "J. Shaw": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 134887,
+    "evidence": []
+   },
    "M. Johnston": {
     "first": "Matthew",
     "rule": "same-person-forename",
@@ -32734,6 +34576,12 @@
       "ward": "central ward"
      }
     ]
+   },
+   "W. Williamson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142765,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/dungannon-urban-district-council/1964-05-20/east-ward.json": {
@@ -32742,6 +34590,12 @@
     "rule": "same-person-forename",
     "personId": 141200,
     "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1961-05-17/east-ward.json",
+      "name": "Joseph Howard",
+      "year": 1961,
+      "ward": "east ward"
+     },
      {
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/east-ward.json",
       "name": "Joseph Howard",
@@ -32755,6 +34609,18 @@
       "ward": "east ward"
      }
     ]
+   },
+   "N. Abernethy": {
+    "first": "Noel",
+    "rule": "reviewed-newspaper",
+    "personId": 139524,
+    "evidence": []
+   },
+   "R. Carson": {
+    "first": "Raymond",
+    "rule": "reviewed-newspaper",
+    "personId": 142008,
+    "evidence": []
    },
    "S. McKinney": {
     "first": "Stewart",
@@ -32774,6 +34640,12 @@
     "rule": "same-person-forename",
     "personId": 139208,
     "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1961-05-17/east-ward.json",
+      "name": "Thomas H. M'Crea",
+      "year": 1961,
+      "ward": "east ward"
+     },
      {
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/east-ward.json",
       "name": "Thomas H. M'Crea",
@@ -32800,6 +34672,12 @@
       "ward": "east ward"
      }
     ]
+   },
+   "W. Moore": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 161584,
+    "evidence": []
    },
    "W. Stewart": {
     "first": "William",
@@ -32840,6 +34718,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "J. Murphy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139002,
+    "evidence": []
    },
    "P. G. McQuaid": {
     "first": "Patrick",
@@ -32887,6 +34771,12 @@
       "ward": "central ward"
      }
     ]
+   },
+   "J. Shaw": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 134887,
+    "evidence": []
    },
    "M. Johnston": {
     "first": "Matthew",
@@ -32941,6 +34831,12 @@
     "personId": 139208,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1961-05-17/east-ward.json",
+      "name": "Thomas H. M'Crea",
+      "year": 1961,
+      "ward": "east ward"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/east-ward.json",
       "name": "Thomas H. M'Crea",
       "year": 1958,
@@ -32953,6 +34849,12 @@
       "ward": "east ward"
      }
     ]
+   },
+   "W. Moore": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 161584,
+    "evidence": []
    },
    "W. Purdy": {
     "first": "William",
@@ -32988,6 +34890,12 @@
    }
   },
   "data/elections-source/data/elections/dungannon-urban-district-council/1967-05-17/west-ward.json": {
+   "C. B. M'Kenna": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139745,
+    "evidence": []
+   },
    "J. Donnelly": {
     "first": "James",
     "rule": "same-person-forename",
@@ -33006,6 +34914,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "N. Abernethy": {
+    "first": "Noel",
+    "rule": "reviewed-newspaper",
+    "personId": 139524,
+    "evidence": []
    },
    "P. Woods": {
     "first": "Patrick",
@@ -33120,6 +35034,28 @@
     ]
    }
   },
+  "data/elections-source/data/elections/east-down-rural-district-council/1949-06-02/ardglass.json": {
+   "R. Magee": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 146759,
+    "evidence": []
+   },
+   "W. Burns": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 167913,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/east-down-rural-district-council/1949-06-02/ballynahinch.json": {
+   "E. M'Veigh": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 144912,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/east-down-rural-district-council/1952-06-05/ardglass.json": {
    "R. Magee": {
     "first": "Robert",
@@ -33136,6 +35072,12 @@
    }
   },
   "data/elections-source/data/elections/east-down-rural-district-council/1955-06-02/downpatrick-rural.json": {
+   "H. Taggart": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 145810,
+    "evidence": []
+   },
    "W. Chambers": {
     "first": "William",
     "rule": "same-person-forename",
@@ -33165,7 +35107,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/enniskillen-borough-council/1923-01-15/south-ward.json": {
+   "T. E. Kirkpatrick": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142389,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/enniskillen-borough-council/1926-01-15/east-ward.json": {
+   "F. R. Browne": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 143280,
+    "evidence": []
+   },
    "W. E. Trimble": {
     "first": "William",
     "rule": "same-person-forename",
@@ -33178,6 +35134,20 @@
       "ward": "east ward"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/enniskillen-borough-council/1926-01-15/south-ward.json": {
+   "T. E. Kirkpatrick": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142389,
+    "evidence": []
+   },
+   "W. Hamilton": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 169893,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1929-01-15/east-ward.json": {
@@ -33242,6 +35212,12 @@
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1929-01-15/south-ward.json": {
+   "W. E. Johnston": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142603,
+    "evidence": []
+   },
    "W. Egbert Trimble": {
     "first": "William",
     "rule": "reviewed-same-person",
@@ -33260,7 +35236,7 @@
    "W. F. Dewane": {
     "first": "William",
     "rule": "reviewed-same-person",
-    "personId": 143544,
+    "personId": 142612,
     "evidence": [
      {
       "name": "William F. Dewane",
@@ -33309,6 +35285,22 @@
       "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1923-01-15/east-ward.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/enniskillen-borough-council/1936-05-15/east-ward.json": {
+   "W. E. Johnston": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139104,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/enniskillen-borough-council/1936-05-15/south-ward.json": {
+   "W. H. Creighton": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139106,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1939-05-15/east-ward.json": {
@@ -33711,6 +35703,12 @@
       "sourceFile": "data/elections-source/data/elections/enniskillen-borough-council/1952-05-21/north-ward.json"
      }
     ]
+   },
+   "M. J. Love": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 149002,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1958-05-21/south-ward.json": {
@@ -33739,9 +35737,21 @@
       "ward": "south ward"
      }
     ]
+   },
+   "T. Irvine": {
+    "first": "Thompson",
+    "rule": "reviewed-newspaper",
+    "personId": 139626,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1961-05-17/enniskillen-borough.json": {
+   "C. E. Patterson": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 140416,
+    "evidence": []
+   },
    "G. Crawford": {
     "first": "George",
     "rule": "same-person-forename",
@@ -33774,6 +35784,24 @@
      }
     ]
    },
+   "J. Lunny": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139414,
+    "evidence": []
+   },
+   "J. Richardson": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141307,
+    "evidence": []
+   },
+   "M. R. Donnelly": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 141766,
+    "evidence": []
+   },
    "W. Cooper": {
     "first": "Walter",
     "rule": "same-person-forename",
@@ -33789,6 +35817,18 @@
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/east-ward.json": {
+   "J. Morrell": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141273,
+    "evidence": []
+   },
+   "M. Burns": {
+    "first": "Martin",
+    "rule": "reviewed-newspaper",
+    "personId": 141744,
+    "evidence": []
+   },
    "W. Cooper": {
     "first": "Walter",
     "rule": "same-person-forename",
@@ -33801,9 +35841,33 @@
       "ward": "east ward"
      }
     ]
+   },
+   "W. Nixon": {
+    "first": "Wesley",
+    "rule": "reviewed-newspaper",
+    "personId": 142730,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/north-ward.json": {
+   "E. McCrory": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140667,
+    "evidence": []
+   },
+   "G. Breen": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140817,
+    "evidence": []
+   },
+   "G. Brock": {
+    "first": "Gabriel",
+    "rule": "reviewed-newspaper",
+    "personId": 140819,
+    "evidence": []
+   },
    "H. Morris": {
     "first": "Harry",
     "rule": "reviewed-same-person",
@@ -33863,11 +35927,35 @@
    }
   },
   "data/elections-source/data/elections/enniskillen-borough-council/1964-05-20/south-ward.json": {
+   "A. Elliott": {
+    "first": "Albert",
+    "rule": "reviewed-newspaper",
+    "personId": 139230,
+    "evidence": []
+   },
+   "C. Gillen": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 140423,
+    "evidence": []
+   },
    "C. Patterson": {
     "first": "Irvine",
     "initialIs": "Charles",
     "rule": "reviewed-newspaper",
     "personId": 139268,
+    "evidence": []
+   },
+   "G. Gault": {
+    "first": "Gabriel",
+    "rule": "reviewed-newspaper",
+    "personId": 140834,
+    "evidence": []
+   },
+   "J. Baker": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141089,
     "evidence": []
    },
    "J. Glennie": {
@@ -33882,6 +35970,20 @@
       "ward": "south ward"
      }
     ]
+   },
+   "T. Irvine": {
+    "first": "Thompson",
+    "rule": "reviewed-newspaper",
+    "personId": 139626,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/enniskillen-rural-district-council/1927-05-25/corraglass.json": {
+   "F. R. Carson": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 145624,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-rural-district-council/1927-05-25/derrybrusk.json": {
@@ -34252,6 +36354,14 @@
       "ward": "castlecoole"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/enniskillen-rural-district-council/1936-06-03/monea.json": {
+   "W. T. Elliott": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 147330,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/enniskillen-rural-district-council/1946-10-03/castlecoole.json": {
@@ -35092,7 +37202,7 @@
    "W. F. Dewane": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 143544,
+    "personId": 142612,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/fermanagh-county-council/1927-05-25/enniskillen-rural.json",
@@ -35182,7 +37292,7 @@
    "W. F. Dewane": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 143544,
+    "personId": 142612,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/fermanagh-county-council/1927-05-25/enniskillen-rural.json",
@@ -35288,7 +37398,7 @@
    "W. F. Dewane": {
     "first": "William",
     "rule": "same-person-forename",
-    "personId": 143544,
+    "personId": 142612,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/fermanagh-county-council/1927-05-25/enniskillen-rural.json",
@@ -36253,6 +38363,28 @@
     ]
    }
   },
+  "data/elections-source/data/elections/fermanagh-county-council/1967-06-01/enniskillen-east-ward.json": {
+   "G. Crawford": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 145694,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/fermanagh-county-council/1967-06-01/enniskillen-south-ward.json": {
+   "C. E. Patterson": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 140415,
+    "evidence": []
+   },
+   "R. A. Barton": {
+    "first": "Richard",
+    "rule": "reviewed-newspaper",
+    "personId": 141988,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/gilford-town-commissioners/1926-01-15/gilford.json": {
    "J. M. Heaney": {
     "first": "Joseph",
@@ -36329,6 +38461,14 @@
       "ward": "ballymacbrennan"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/hillsborough-rural-district-council/1927-06-02/ballyskeagh.json": {
+   "R. Simpson": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 146771,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/hillsborough-rural-district-council/1927-06-02/ballyworfy.json": {
@@ -36722,6 +38862,12 @@
    }
   },
   "data/elections-source/data/elections/hillsborough-rural-district-council/1949-06-02/maze.json": {
+   "A. S. Martin": {
+    "first": "Annie",
+    "rule": "reviewed-newspaper",
+    "personId": 144209,
+    "evidence": []
+   },
    "D. Campbell Fullerton": {
     "first": "David",
     "rule": "same-person-forename",
@@ -36881,6 +39027,12 @@
      }
     ]
    },
+   "J. Middleton": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141267,
+    "evidence": []
+   },
    "R. Ardis": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -36893,9 +39045,21 @@
       "ward": "holywood"
      }
     ]
+   },
+   "W. S. Parvin": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142749,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1928-01-16/holywood.json": {
+   "E. Dunlop": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 139310,
+    "evidence": []
+   },
    "J. H. M'Clenaghan": {
     "first": "John",
     "rule": "reviewed-same-ward-record",
@@ -36908,6 +39072,30 @@
       "sourceFile": "data/elections-source/data/elections/holywood-urban-district-council/1926-01-15/holywood.json"
      }
     ]
+   },
+   "Middleton": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141824,
+    "evidence": []
+   },
+   "R. M'Crea": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 140050,
+    "evidence": []
+   },
+   "W. F. Parvin": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142615,
+    "evidence": []
+   },
+   "W. M'Donald": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 140146,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1929-01-15/holywood.json": {
@@ -37069,6 +39257,12 @@
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1946-09-18/holywood.json": {
+   "E. J. M'Cavana": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 138819,
+    "evidence": []
+   },
    "F. F. Graham": {
     "first": "Fred",
     "rule": "reviewed-same-person",
@@ -37122,6 +39316,18 @@
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1949-05-18/holywood.json": {
+   "E. Reid": {
+    "first": "Ernest",
+    "rule": "reviewed-newspaper",
+    "personId": 140670,
+    "evidence": []
+   },
+   "Ed. M'Cavana": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 138819,
+    "evidence": []
+   },
    "Fred. F. Graham": {
     "first": "Fred",
     "rule": "reviewed-same-person",
@@ -37175,6 +39381,24 @@
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1952-05-21/holywood.json": {
+   "Dr. H. L. Donnan": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 138960,
+    "evidence": []
+   },
+   "E. J. M'Cavana": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 138819,
+    "evidence": []
+   },
+   "E. Reid": {
+    "first": "Ernest",
+    "rule": "reviewed-newspaper",
+    "personId": 140670,
+    "evidence": []
+   },
    "F. F. Graham": {
     "first": "Fred",
     "rule": "reviewed-same-person",
@@ -37187,6 +39411,12 @@
       "sourceFile": "data/elections-source/data/elections/holywood-urban-district-council/1939-05-15/holywood.json"
      }
     ]
+   },
+   "W. E. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139661,
+    "evidence": []
    },
    "W. M. Dunn": {
     "first": "William",
@@ -37203,6 +39433,12 @@
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1955-05-18/holywood.json": {
+   "Dr. H. L. Donnan": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 138960,
+    "evidence": []
+   },
    "Dr. R. C. Turner": {
     "first": "Royston",
     "rule": "reviewed-same-ward-record",
@@ -37215,6 +39451,24 @@
       "sourceFile": "data/elections-source/data/elections/holywood-urban-district-council/1952-05-21/holywood.json"
      }
     ]
+   },
+   "E. M'Cavana": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 138819,
+    "evidence": []
+   },
+   "R. M'Carty": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 138826,
+    "evidence": []
+   },
+   "W. E. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139661,
+    "evidence": []
    },
    "W. P. M. Dunn": {
     "first": "William",
@@ -37231,6 +39485,24 @@
    }
   },
   "data/elections-source/data/elections/holywood-urban-district-council/1958-05-21/holywood.json": {
+   "Dr. H. L. Donnan": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 138960,
+    "evidence": []
+   },
+   "E. J. M'Cavana": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 138819,
+    "evidence": []
+   },
+   "W. E. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139661,
+    "evidence": []
+   },
    "W. M. Dunn": {
     "first": "William",
     "rule": "same-person-forename",
@@ -37245,7 +39517,27 @@
     ]
    }
   },
+  "data/elections-source/data/elections/holywood-urban-district-council/1961-05-17/holywood.json": {
+   "Ed. M'Cavana": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 138819,
+    "evidence": []
+   },
+   "W. E. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139661,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/holywood-urban-district-council/1964-05-20/holywood.json": {
+   "W. E. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139661,
+    "evidence": []
+   },
    "W. P. M. Dunn": {
     "first": "William",
     "rule": "reviewed-same-ward-record",
@@ -37258,6 +39550,62 @@
       "sourceFile": "data/elections-source/data/elections/holywood-urban-district-council/1961-05-17/holywood.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/holywood-urban-district-council/1967-05-17/holywood.json": {
+   "A. M. Weaire": {
+    "first": "Alan",
+    "rule": "reviewed-newspaper",
+    "personId": 143210,
+    "evidence": []
+   },
+   "F. C. M'Keag": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 143128,
+    "evidence": []
+   },
+   "H. M'Court": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 143131,
+    "evidence": []
+   },
+   "J. I. Mullan": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 143340,
+    "evidence": []
+   },
+   "J. Y. Thompson": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 143367,
+    "evidence": []
+   },
+   "N. L. Williamson": {
+    "first": "Noel",
+    "rule": "reviewed-newspaper",
+    "personId": 143442,
+    "evidence": []
+   },
+   "P. J. Barrett": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 143452,
+    "evidence": []
+   },
+   "R. G. White": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 143466,
+    "evidence": []
+   },
+   "W. E. Russell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139661,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/irvinestown-rural-district-council/1927-05-25/brookhill.json": {
@@ -38588,6 +40936,12 @@
       "ward": "kilkeel"
      }
     ]
+   },
+   "R. J. Sloane": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 143467,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/kilkeel-urban-district-council/1946-09-18/kilkeel.json": {
@@ -38718,6 +41072,12 @@
      }
     ]
    },
+   "S. J. D. Neely": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139074,
+    "evidence": []
+   },
    "T. Kenmuir": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -38763,6 +41123,12 @@
       "ward": "kilkeel"
      }
     ]
+   },
+   "S. J. D. Neely": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139074,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/kilkeel-urban-district-council/1952-05-21/kilkeel.json": {
@@ -38828,6 +41194,12 @@
       "ward": "kilkeel"
      }
     ]
+   },
+   "S. J. D. Neely": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 139074,
+    "evidence": []
    },
    "T. Kenmuir": {
     "first": "Thomas",
@@ -39002,7 +41374,27 @@
     ]
    }
   },
+  "data/elections-source/data/elections/kilkeel-urban-district-council/1961-05-17/kilkeel.json": {
+   "F. S. Annett": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 157326,
+    "evidence": []
+   },
+   "G. M'Veigh": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 157299,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/kilkeel-urban-district-council/1964-05-20/kilkeel.json": {
+   "G. M'Veigh": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 139147,
+    "evidence": []
+   },
    "R. A. Linton": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -39106,6 +41498,36 @@
    }
   },
   "data/elections-source/data/elections/kilkeel-urban-district-council/1967-05-17/kilkeel.json": {
+   "A. Coulter": {
+    "first": "Arthur",
+    "rule": "reviewed-newspaper",
+    "personId": 147845,
+    "evidence": []
+   },
+   "A. Graham": {
+    "first": "Alfred",
+    "rule": "reviewed-newspaper",
+    "personId": 147849,
+    "evidence": []
+   },
+   "C. Stevenson": {
+    "first": "Cyril",
+    "rule": "reviewed-newspaper",
+    "personId": 147910,
+    "evidence": []
+   },
+   "J. Stevenson": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 148099,
+    "evidence": []
+   },
+   "L. Newell": {
+    "first": "Leslie",
+    "rule": "reviewed-newspaper",
+    "personId": 148201,
+    "evidence": []
+   },
    "R. G. Hanna": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -39124,6 +41546,24 @@
       "ward": "kilkeel"
      }
     ]
+   },
+   "S. Forsythe": {
+    "first": "Stanley",
+    "rule": "reviewed-newspaper",
+    "personId": 148346,
+    "evidence": []
+   },
+   "S. M'Kee": {
+    "first": "Stanley",
+    "rule": "reviewed-newspaper",
+    "personId": 147813,
+    "evidence": []
+   },
+   "T. Newell": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 148392,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/larne-borough-council/1923-01-15/townparks-ward.json": {
@@ -39934,6 +42374,12 @@
       "sourceFile": "data/elections-source/data/elections/larne-borough-council/1964-05-20/townparks-ward-alderman.json"
      }
     ]
+   },
+   "H. K. Ferris": {
+    "first": "Herbert",
+    "rule": "reviewed-newspaper",
+    "personId": 148912,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/larne-borough-council/1961-05-17/central-ward.json": {
@@ -39992,6 +42438,12 @@
    }
   },
   "data/elections-source/data/elections/larne-borough-council/1961-05-17/gardenmore-ward.json": {
+   "A. Ringland": {
+    "first": "Alfred",
+    "rule": "reviewed-newspaper",
+    "personId": 152705,
+    "evidence": []
+   },
    "T. D. M'Keever": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -40062,6 +42514,12 @@
       "ward": "inver ward"
      }
     ]
+   },
+   "W. R. Orr": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142743,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/larne-rural-district-council/1927-06-02/islandmagee-south.json": {
@@ -40573,6 +43031,12 @@
    }
   },
   "data/elections-source/data/elections/larne-rural-district-council/1946-10-03/templecorran.json": {
+   "J. A. Erskine": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 148046,
+    "evidence": []
+   },
    "R. D. Johnston": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -40836,6 +43300,12 @@
    }
   },
   "data/elections-source/data/elections/larne-rural-district-council/1961-06-01/ardclinis.json": {
+   "C. J. M'Allister": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 144887,
+    "evidence": []
+   },
    "F. J. O'Neill": {
     "first": "Francis",
     "rule": "same-person-forename",
@@ -41126,6 +43596,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/limavady-rural-district-council/1946-10-31/scriggan.json": {
+   "Dr. E. J. M'Flynn": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 147736,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/limavady-rural-district-council/1949-06-02/drum.json": {
    "J. C. McLaughlin": {
     "first": "Joseph",
@@ -41358,6 +43836,14 @@
       "ward": "aghanloo"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/limavady-rural-district-council/1958-06-05/drum.json": {
+   "T. McCaul": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 147075,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/limavady-rural-district-council/1961-06-01/ballyharigan.json": {
@@ -41670,6 +44156,20 @@
       "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1952-06-05/ballyharigan.json"
      }
     ]
+   },
+   "P. O'Neill": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 169876,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/limavady-rural-district-council/1964-06-04/bellarena.json": {
+   "W. Canning": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 147239,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/limavady-rural-district-council/1964-06-04/benone.json": {
@@ -41718,6 +44218,12 @@
       "ward": "dungiven"
      }
     ]
+   },
+   "J. O'Hara": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 144989,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/limavady-rural-district-council/1964-06-04/scriggan.json": {
@@ -41766,6 +44272,14 @@
       "ward": "ballyharigan"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/limavady-rural-district-council/1967-06-01/drum.json": {
+   "P. J. McLaughlin": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 153295,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/limavady-rural-district-council/1967-06-01/owenreagh.json": {
@@ -41842,7 +44356,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/limavady-urban-district-council/1929-01-15/limavady.json": {
+   "B. M. Hunter": {
+    "first": "Benjamin",
+    "rule": "reviewed-newspaper",
+    "personId": 138835,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/limavady-urban-district-council/1932-01-15/limavady.json": {
+   "B. M. Hunter": {
+    "first": "Benjamin",
+    "rule": "reviewed-newspaper",
+    "personId": 138835,
+    "evidence": []
+   },
    "F. J. Coghlan": {
     "first": "Francis",
     "rule": "same-person-forename",
@@ -41888,6 +44416,22 @@
     ]
    }
   },
+  "data/elections-source/data/elections/limavady-urban-district-council/1936-05-15/limavady.json": {
+   "B. M. Hunter": {
+    "first": "Benjamin",
+    "rule": "reviewed-newspaper",
+    "personId": 138835,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/limavady-urban-district-council/1939-05-15/limavady.json": {
+   "B. M. Hunter": {
+    "first": "Benjamin",
+    "rule": "reviewed-newspaper",
+    "personId": 138835,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/limavady-urban-district-council/1946-09-18/limavady.json": {
    "A. Smyth": {
     "first": "Alexander",
@@ -41914,6 +44458,12 @@
      }
     ]
    },
+   "C. M'Elwee, sen.": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 139749,
+    "evidence": []
+   },
    "H. P. M'Laughlin": {
     "first": "Henry",
     "rule": "same-person-forename",
@@ -41938,9 +44488,69 @@
       "ward": "limavady"
      }
     ]
+   },
+   "J. L. Ritter": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141224,
+    "evidence": []
+   },
+   "J. Marshall": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141253,
+    "evidence": []
+   },
+   "R. M'Dowell": {
+    "first": "Richard",
+    "rule": "reviewed-newspaper",
+    "personId": 140052,
+    "evidence": []
+   },
+   "S. N. Kyle": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142271,
+    "evidence": []
+   },
+   "W. Alcorn": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142562,
+    "evidence": []
+   },
+   "W. Deddis": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 153333,
+    "evidence": []
+   },
+   "W. Fulton": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142619,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/limavady-urban-district-council/1949-05-18/limavady.json": {
+   "C. McElwee, sen.": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 140435,
+    "evidence": []
+   },
+   "J. Guy": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141172,
+    "evidence": []
+   },
+   "J. Marshall": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141252,
+    "evidence": []
+   },
    "J. McKay": {
     "first": "James",
     "rule": "same-person-forename",
@@ -41966,9 +44576,33 @@
       "sourceFile": "data/elections-source/data/elections/limavady-urban-district-council/1955-05-18/limavady.json"
      }
     ]
+   },
+   "S. N. Kyle": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142270,
+    "evidence": []
+   },
+   "W. Alcorn": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142561,
+    "evidence": []
+   },
+   "W. G. Mackerell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142623,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/limavady-urban-district-council/1952-05-21/limavady.json": {
+   "G. H. P. Buchanan": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140837,
+    "evidence": []
+   },
    "H. P. M'Laughlin": {
     "first": "Henry",
     "rule": "same-person-forename",
@@ -42045,6 +44679,12 @@
      }
     ]
    },
+   "L. E. Holmes": {
+    "first": "Laurence",
+    "rule": "reviewed-newspaper",
+    "personId": 153277,
+    "evidence": []
+   },
    "M. J. C. Walker": {
     "first": "Marcus",
     "rule": "same-person-forename",
@@ -42070,6 +44710,12 @@
       "sourceFile": "data/elections-source/data/elections/limavady-urban-district-council/1955-05-18/limavady.json"
      }
     ]
+   },
+   "W. Alcorn": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142562,
+    "evidence": []
    },
    "W. J. Barbour": {
     "first": "William",
@@ -42120,6 +44766,12 @@
      }
     ]
    },
+   "R. Nicholl": {
+    "first": "Ronald",
+    "rule": "reviewed-newspaper",
+    "personId": 139560,
+    "evidence": []
+   },
    "W. J. Barbour": {
     "first": "William",
     "rule": "same-person-forename",
@@ -42165,6 +44817,12 @@
       "ward": "limavady"
      }
     ]
+   },
+   "R. Nicholl": {
+    "first": "Ronald",
+    "rule": "reviewed-newspaper",
+    "personId": 139560,
+    "evidence": []
    },
    "W. J. Barbour": {
     "first": "William",
@@ -42212,6 +44870,24 @@
       "ward": "limavady"
      }
     ]
+   },
+   "B. Wooster": {
+    "first": "Benjamin",
+    "rule": "reviewed-newspaper",
+    "personId": 140373,
+    "evidence": []
+   },
+   "Dr. C. Charlton": {
+    "first": "Cecil",
+    "rule": "reviewed-newspaper",
+    "personId": 140620,
+    "evidence": []
+   },
+   "Dr. J. A. Robertson": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 140624,
+    "evidence": []
    },
    "H. W. Hull": {
     "first": "Henry",
@@ -42269,6 +44945,24 @@
       "ward": "limavady"
      }
     ]
+   },
+   "R. Nicholl": {
+    "first": "Ronald",
+    "rule": "reviewed-newspaper",
+    "personId": 139560,
+    "evidence": []
+   },
+   "T. Callaghan": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142382,
+    "evidence": []
+   },
+   "T. McLaughlin": {
+    "first": "Terence",
+    "rule": "reviewed-newspaper",
+    "personId": 153313,
+    "evidence": []
    },
    "W. J. Barbour": {
     "first": "William",
@@ -42358,6 +45052,18 @@
       "ward": "central ward"
      }
     ]
+   },
+   "Crothers": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 140514,
+    "evidence": []
+   },
+   "Hanna": {
+    "first": "Albert",
+    "rule": "reviewed-newspaper",
+    "personId": 135241,
+    "evidence": []
    },
    "Jamison": {
     "first": "John",
@@ -42646,6 +45352,12 @@
      }
     ]
    },
+   "J. M. Cumins": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 154836,
+    "evidence": []
+   },
    "S. D. B. Hanna": {
     "first": "Samuel",
     "rule": "same-person-forename",
@@ -42679,6 +45391,20 @@
       "ward": "north ward"
      }
     ]
+   },
+   "J. J. Hazlett": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 105742,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/lisburn-borough-council/1939-05-15/south-ward.json": {
+   "F. Walker": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 154826,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/lisburn-borough-council/1946-09-18/central-ward.json": {
@@ -42872,6 +45598,12 @@
       "ward": "north ward"
      }
     ]
+   },
+   "J. Kelly": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139000,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/lisburn-borough-council/1946-09-18/south-ward.json": {
@@ -43528,9 +46260,27 @@
       "ward": "north ward"
      }
     ]
+   },
+   "N. Hill": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 141891,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/lisburn-borough-council/1964-05-20/south-ward.json": {
+   "G. Dowds": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140827,
+    "evidence": []
+   },
+   "J. Boyle": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141094,
+    "evidence": []
+   },
    "J. McKeown": {
     "first": "James",
     "rule": "same-person-forename",
@@ -43687,6 +46437,14 @@
       "ward": "magheragall"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/lisburn-rural-district-council/1927-06-02/magheramesk.json": {
+   "J. Culbert": {
+    "first": "Jacob",
+    "rule": "reviewed-newspaper",
+    "personId": 145927,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/lisburn-rural-district-council/1927-06-02/malone.json": {
@@ -45209,12 +47967,24 @@
    "J. Mark": {
     "first": "James",
     "rule": "same-person-forename",
-    "personId": 141251,
+    "personId": 139019,
     "evidence": [
      {
       "sourceFile": "data/elections-source/data/elections/londonderry-county-borough-council-aldermen/1926-01-15/east.json",
       "name": "James Mark",
       "year": 1926,
+      "ward": "east"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-borough-council-aldermen/1929-01-15/east.json",
+      "name": "James Mark",
+      "year": 1929,
+      "ward": "east"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/londonderry-county-borough-council-aldermen/1936-05-15/east.json",
+      "name": "James Mark",
+      "year": 1936,
       "ward": "east"
      }
     ]
@@ -45290,6 +48060,12 @@
       "ward": "north"
      }
     ]
+   },
+   "R. Watson": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142104,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/londonderry-county-borough-council/1923-01-15/south.json": {
@@ -45332,6 +48108,12 @@
       "ward": "waterside"
      }
     ]
+   },
+   "D. Semple": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 140564,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/londonderry-county-borough-council/1926-01-15/east.json": {
@@ -45537,6 +48319,12 @@
       "ward": "waterside"
      }
     ]
+   },
+   "W. Pollock": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142736,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/londonderry-county-borough-council/1926-01-15/west.json": {
@@ -46329,6 +49117,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/londonderry-county-borough-council/1958-05-21/south.json": {
+   "J. Doherty": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139012,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/londonderry-county-council/1924-05-30/ballymagowan.json": {
    "W. J. Hanna": {
     "first": "William",
@@ -46603,6 +49399,14 @@
       "ward": "coleraine"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/londonderry-county-council/1936-06-02/liberties-and-glendermott.json": {
+   "G. B. M'Caul": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 144947,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/londonderry-county-council/1936-06-02/portstewart.json": {
@@ -50445,32 +53249,45 @@
       "ward": "north ward"
      }
     ]
+   },
+   "W. Porter": {
+    "first": "William",
+    "rule": "same-person-forename",
+    "personId": 138818,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1920-01-15/north-ward.json",
+      "name": "William Porter",
+      "year": 1920,
+      "ward": "north ward"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/newcastle-urban-district-council/1923-01-15/south-ward.json": {
    "E. Beatty": {
     "first": "Edmund",
-    "rule": "reviewed-same-person",
+    "rule": "same-person-forename",
     "personId": 139307,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1920-01-15/south-ward.json",
       "name": "Edmund Beatty",
-      "year": 1929,
-      "ward": "newcastle south",
-      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1929-01-15/newcastle-south-ward.json"
+      "year": 1920,
+      "ward": "south ward"
      }
     ]
    },
    "J. Smith": {
     "first": "John",
-    "rule": "reviewed-same-person",
+    "rule": "same-person-forename",
     "personId": 139422,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1920-01-15/south-ward.json",
       "name": "John Smith",
-      "year": 1929,
-      "ward": "newcastle south",
-      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1929-01-15/newcastle-south-ward.json"
+      "year": 1920,
+      "ward": "south ward"
      }
     ]
    }
@@ -50488,6 +53305,12 @@
       "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1923-01-15/north-ward.json"
      }
     ]
+   },
+   "J. M'Clafferty": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 153190,
+    "evidence": []
    },
    "J. M'Manus": {
     "first": "John",
@@ -50528,6 +53351,12 @@
      }
     ]
    },
+   "R. V. Williams": {
+    "first": "Richard",
+    "rule": "reviewed-newspaper",
+    "personId": 142099,
+    "evidence": []
+   },
    "W. Gilmore": {
     "first": "William",
     "rule": "same-person-forename",
@@ -50540,6 +53369,12 @@
       "ward": "newcastle north ward"
      }
     ]
+   },
+   "W. Porter": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138818,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newcastle-urban-district-council/1926-01-15/newcastle-south-ward.json": {
@@ -50582,6 +53417,12 @@
      }
     ]
    },
+   "P. Cleary": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141917,
+    "evidence": []
+   },
    "R. Thornton": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -50607,6 +53448,12 @@
       "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1923-01-15/south-ward.json"
      }
     ]
+   },
+   "S. M'Caughey": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 140075,
+    "evidence": []
    },
    "W. Beatty": {
     "first": "William",
@@ -50638,6 +53485,18 @@
    }
   },
   "data/elections-source/data/elections/newcastle-urban-district-council/1932-01-15/newcastle-north-ward.json": {
+   "E. O. Richardson": {
+    "first": "Edith",
+    "rule": "reviewed-newspaper",
+    "personId": 140669,
+    "evidence": []
+   },
+   "J. Currie": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141121,
+    "evidence": []
+   },
    "J. M'Manus": {
     "first": "John",
     "rule": "reviewed-same-person",
@@ -50721,9 +53580,33 @@
       "ward": "newcastle north ward"
      }
     ]
+   },
+   "W. Martin": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139687,
+    "evidence": []
+   },
+   "W. Porter": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138818,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newcastle-urban-district-council/1932-01-15/newcastle-south-ward.json": {
+   "A. Neill": {
+    "first": "Albert",
+    "rule": "reviewed-newspaper",
+    "personId": 140254,
+    "evidence": []
+   },
+   "F. G. Neill": {
+    "first": "Frederick",
+    "rule": "reviewed-newspaper",
+    "personId": 140725,
+    "evidence": []
+   },
    "H. Reid": {
     "first": "Hugh",
     "rule": "reviewed-same-person",
@@ -50866,6 +53749,12 @@
      }
     ]
    },
+   "S. Armstrong": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 143482,
+    "evidence": []
+   },
    "W. Gilmore": {
     "first": "William",
     "rule": "same-person-forename",
@@ -50878,6 +53767,12 @@
       "ward": "newcastle"
      }
     ]
+   },
+   "W. R. Boyd": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 143556,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newcastle-urban-district-council/1955-05-18/newcastle.json": {
@@ -50932,6 +53827,12 @@
       "ward": "newcastle"
      }
     ]
+   },
+   "W. Gilmore": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138816,
+    "evidence": []
    },
    "W. Hunter": {
     "first": "William",
@@ -51743,6 +54644,26 @@
     "rule": "reviewed-newspaper",
     "personId": 134864,
     "evidence": []
+   },
+   "W. Wright": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 147333,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newry-no-1-rural-district-council/1936-06-04/rathfriland-south.json": {
+   "Murray": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 146592,
+    "evidence": []
+   },
+   "S. A. Peters": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 146924,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-no-1-rural-district-council/1939-06-01/ballycoshone.json": {
@@ -51781,7 +54702,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newry-no-1-rural-district-council/1958-06-05/ballyholland.json": {
+   "D. Magennis": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 145484,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newry-no-1-rural-district-council/1958-06-05/glen.json": {
+   "G. M'Parland": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 144948,
+    "evidence": []
+   },
    "H. Brooks": {
     "first": "Hugh",
     "rule": "same-person-forename",
@@ -52040,6 +54975,18 @@
    }
   },
   "data/elections-source/data/elections/newry-no-2-rural-district-council/1939-05-25/ballybot.json": {
+   "F. J. M'Cann": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 136119,
+    "evidence": []
+   },
+   "J. J. White": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 136821,
+    "evidence": []
+   },
    "J. Reid": {
     "first": "John",
     "rule": "same-person-forename",
@@ -53022,6 +55969,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newry-urban-district-council/1926-01-15/west-ward.json": {
+   "P. H. McCann": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141930,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newry-urban-district-council/1929-01-15/north-ward.json": {
    "W. J. Wylie": {
     "first": "William",
@@ -53163,6 +56118,12 @@
      }
     ]
    },
+   "J. Campbell": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139407,
+    "evidence": []
+   },
    "J. Poucher": {
     "first": "James",
     "rule": "reviewed-same-person",
@@ -53175,6 +56136,12 @@
       "sourceFile": "data/elections-source/data/elections/newry-urban-district-council/1939-05-15/west-ward.json"
      }
     ]
+   },
+   "J. Ruddy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143362,
+    "evidence": []
    },
    "J. Y. Thompson": {
     "first": "John",
@@ -53221,6 +56188,12 @@
      }
     ]
    },
+   "T. Reilly": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 143508,
+    "evidence": []
+   },
    "W. Baird": {
     "first": "William",
     "rule": "same-person-forename",
@@ -53260,6 +56233,12 @@
       "ward": "south ward"
      }
     ]
+   },
+   "J. M'Donnell": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 143143,
+    "evidence": []
    },
    "M. Keogh": {
     "first": "Michael",
@@ -53424,6 +56403,12 @@
      }
     ]
    },
+   "H. Taylor": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 143311,
+    "evidence": []
+   },
    "J. Brady": {
     "first": "James",
     "rule": "same-person-forename",
@@ -53539,6 +56524,12 @@
      }
     ]
    },
+   "T. Markey": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 143100,
+    "evidence": []
+   },
    "W. Burns": {
     "first": "William",
     "rule": "same-person-forename",
@@ -53588,6 +56579,12 @@
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1955-05-18/south-ward.json": {
+   "E. Ruddy": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 140671,
+    "evidence": []
+   },
    "F. G. Mulligan": {
     "first": "Francis",
     "rule": "reviewed-same-person",
@@ -53632,6 +56629,12 @@
       "sourceFile": "data/elections-source/data/elections/newry-urban-district-council/1952-05-21/south-ward.json"
      }
     ]
+   },
+   "J. O'Hare": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139897,
+    "evidence": []
    },
    "J. Poucher": {
     "first": "James",
@@ -53731,6 +56734,12 @@
      }
     ]
    },
+   "G. Rankin": {
+    "first": "Gerard",
+    "rule": "reviewed-newspaper",
+    "personId": 140861,
+    "evidence": []
+   },
    "J. Brown": {
     "first": "John",
     "rule": "same-person-forename",
@@ -53776,6 +56785,12 @@
      }
     ]
    },
+   "M. M'Guigan": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139985,
+    "evidence": []
+   },
    "T. Kelly": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -53797,6 +56812,30 @@
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1958-05-21/south-ward.json": {
+   "B. Burns": {
+    "first": "Brian",
+    "rule": "reviewed-newspaper",
+    "personId": 143227,
+    "evidence": []
+   },
+   "B. Maguire": {
+    "first": "Bernard",
+    "rule": "reviewed-newspaper",
+    "personId": 143230,
+    "evidence": []
+   },
+   "J. O'Hare": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139897,
+    "evidence": []
+   },
+   "J. Pearce": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 143355,
+    "evidence": []
+   },
    "M. Keogh": {
     "first": "Michael",
     "rule": "same-person-forename",
@@ -53834,6 +56873,18 @@
       "ward": "south ward"
      }
     ]
+   },
+   "O. McKevitt": {
+    "first": "Owen",
+    "rule": "reviewed-newspaper",
+    "personId": 143445,
+    "evidence": []
+   },
+   "T. Hogan": {
+    "first": "Terence",
+    "rule": "reviewed-newspaper",
+    "personId": 143098,
+    "evidence": []
    },
    "T. Morgan": {
     "first": "Thomas",
@@ -53876,6 +56927,24 @@
      }
     ]
    },
+   "E. Ruddy": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 143268,
+    "evidence": []
+   },
+   "G. Hand": {
+    "first": "Gerard",
+    "rule": "reviewed-newspaper",
+    "personId": 143288,
+    "evidence": []
+   },
+   "G. Rankin": {
+    "first": "Gerard",
+    "rule": "reviewed-newspaper",
+    "personId": 140861,
+    "evidence": []
+   },
    "J. Campbell": {
     "first": "James",
     "rule": "same-person-forename",
@@ -53888,6 +56957,18 @@
       "ward": "west ward"
      }
     ]
+   },
+   "J. McCrudden": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 143349,
+    "evidence": []
+   },
+   "R. Dixon": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 143464,
+    "evidence": []
    },
    "T. Kelly": {
     "first": "Thomas",
@@ -53907,6 +56988,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "T. Markey": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 143100,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1961-05-17/north-ward.json": {
@@ -54100,6 +57187,18 @@
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1964-05-20/south-ward.json": {
+   "B. Maguire": {
+    "first": "Bernard",
+    "rule": "reviewed-newspaper",
+    "personId": 140366,
+    "evidence": []
+   },
+   "D. Mulholland": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 140559,
+    "evidence": []
+   },
    "F. G. Mulligan": {
     "first": "Francis",
     "rule": "reviewed-same-ward-record",
@@ -54118,9 +57217,51 @@
       "sourceFile": "data/elections-source/data/elections/newry-urban-district-council/1952-05-21/south-ward.json"
      }
     ]
+   },
+   "J. Magill": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141246,
+    "evidence": []
+   },
+   "J. McKevitt": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141264,
+    "evidence": []
+   },
+   "J. Patterson": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 141290,
+    "evidence": []
+   },
+   "M. McAteer": {
+    "first": "Matthew",
+    "rule": "reviewed-newspaper",
+    "personId": 141760,
+    "evidence": []
+   },
+   "O. McKevitt": {
+    "first": "Owen",
+    "rule": "reviewed-newspaper",
+    "personId": 141909,
+    "evidence": []
+   },
+   "P. McMahon": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141945,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1964-05-20/west-ward.json": {
+   "H. Golding": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140959,
+    "evidence": []
+   },
    "J. J. Campbell": {
     "first": "James",
     "rule": "same-person-forename",
@@ -54134,6 +57275,24 @@
      }
     ]
    },
+   "J. Maney": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 141249,
+    "evidence": []
+   },
+   "J. O'Neill": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139900,
+    "evidence": []
+   },
+   "R. Dixon": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142011,
+    "evidence": []
+   },
    "T. Kelly": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -54146,9 +57305,45 @@
       "ward": "west ward"
      }
     ]
+   },
+   "T. Markey": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142429,
+    "evidence": []
+   },
+   "T. McGrath": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142431,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1967-05-17/north-ward.json": {
+   "E. Clarke": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 143265,
+    "evidence": []
+   },
+   "J. Dalzell": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143333,
+    "evidence": []
+   },
+   "J. Fisher": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143335,
+    "evidence": []
+   },
+   "J. Pearse": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 143356,
+    "evidence": []
+   },
    "J. S. M'Cullough": {
     "first": "Joseph",
     "rule": "reviewed-same-person",
@@ -54173,6 +57368,12 @@
       "sourceFile": "data/elections-source/data/elections/newry-urban-district-council/1955-05-18/north-ward.json"
      }
     ]
+   },
+   "S. Milligan": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 143485,
+    "evidence": []
    },
    "W. A. Wylie": {
     "first": "William",
@@ -54220,6 +57421,12 @@
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1967-05-17/south-ward.json": {
+   "J. M'Kevitt": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143144,
+    "evidence": []
+   },
    "M. Murphy": {
     "first": "Michael",
     "rule": "same-person-forename",
@@ -54232,6 +57439,24 @@
       "ward": "south ward"
      }
     ]
+   },
+   "O. M'Kevitt": {
+    "first": "Owen",
+    "rule": "reviewed-newspaper",
+    "personId": 143174,
+    "evidence": []
+   },
+   "P. M'Dermott": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 143176,
+    "evidence": []
+   },
+   "S. Ruddy": {
+    "first": "Stephen",
+    "rule": "reviewed-newspaper",
+    "personId": 143486,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1967-05-17/west-ward.json": {
@@ -54247,6 +57472,36 @@
       "ward": "west ward"
      }
     ]
+   },
+   "H. Golding": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140959,
+    "evidence": []
+   },
+   "J. O'Neill": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139900,
+    "evidence": []
+   },
+   "M. M'Keown": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 143169,
+    "evidence": []
+   },
+   "T. Markey": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142429,
+    "evidence": []
+   },
+   "T. McGrath": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142431,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newtownabbey-urban-district-council/1964-05-20/carnmoney.json": {
@@ -54262,6 +57517,14 @@
       "ward": "carnmoney"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/newtownabbey-urban-district-council/1964-05-20/cavehill.json": {
+   "R. McMurtry": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142072,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newtownabbey-urban-district-council/1964-05-20/glengormley.json": {
@@ -54404,6 +57667,19 @@
    }
   },
   "data/elections-source/data/elections/newtownards-borough-council/1923-01-15/castle-ward.json": {
+   "R. J. Beckett": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 138805,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newtownards-borough-council/1920-01-15/castle-ward.json",
+      "name": "Robert J. Beckett",
+      "year": 1920,
+      "ward": "castle ward"
+     }
+    ]
+   },
    "W. J. Stevenson": {
     "first": "William",
     "rule": "same-person-forename",
@@ -54434,6 +57710,12 @@
    }
   },
   "data/elections-source/data/elections/newtownards-borough-council/1923-01-15/scrabo-ward.json": {
+   "D. Jamison": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 140543,
+    "evidence": []
+   },
    "J. M'Cutcheon": {
     "first": "James",
     "rule": "same-person-forename",
@@ -54452,6 +57734,12 @@
       "ward": "scrabo ward"
      }
     ]
+   },
+   "T. A. Brett": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138813,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newtownards-borough-council/1925-01-15/glen-ward.json": {
@@ -54568,6 +57856,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newtownards-borough-council/1929-01-15/castle-ward.json": {
+   "R. J. Beckett": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 138805,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newtownards-borough-council/1920-01-15/castle-ward.json",
+      "name": "Robert J. Beckett",
+      "year": 1920,
+      "ward": "castle ward"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/newtownards-borough-council/1929-01-15/glen-ward.json": {
    "R. George": {
     "first": "Robert",
@@ -54585,6 +57888,29 @@
       "name": "Robert George",
       "year": 1936,
       "ward": "glen ward"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1930-01-15/newtownards.json": {
+   "T. A. Brett": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138813,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1932-01-15/castle-ward.json": {
+   "R. J. Beckett": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 138805,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newtownards-borough-council/1920-01-15/castle-ward.json",
+      "name": "Robert J. Beckett",
+      "year": 1920,
+      "ward": "castle ward"
      }
     ]
    }
@@ -54650,6 +57976,34 @@
       "ward": "scrabo ward"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1933-01-16/scrabo-ward.json": {
+   "T. A. Brett": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138813,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1938-05-16/newtownards.json": {
+   "Senator T. R. Lavery": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 142346,
+    "evidence": []
+   },
+   "T. A. Brett": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138813,
+    "evidence": []
+   },
+   "W. H. Simms": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138817,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newtownards-borough-council/1946-09-18/castle-ward-aldermanship.json": {
@@ -54736,6 +58090,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newtownards-borough-council/1946-09-18/scrabo-ward.json": {
+   "T. A. Brett": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138813,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newtownards-borough-council/1946-09-18/victoria-ward.json": {
    "J. M'Morran": {
     "first": "James",
@@ -54763,6 +58125,80 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newtownards-borough-council/1949-05-18/castle-ward.json": {
+   "J. Algie": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143025,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1949-05-18/scrabo-ward.json": {
+   "J. M'Cullough": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 169829,
+    "evidence": []
+   },
+   "J. Smyth": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141328,
+    "evidence": []
+   },
+   "R. B. M'Gimpsey": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 140043,
+    "evidence": []
+   },
+   "W. Todd": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142761,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1952-05-21/castle-ward.json": {
+   "J. Algie": {
+    "first": "John",
+    "rule": "reviewed-directory",
+    "personId": 148050,
+    "evidence": []
+   },
+   "J. White": {
+    "first": "James",
+    "rule": "reviewed-directory",
+    "personId": 169838,
+    "evidence": []
+   },
+   "T. Palmer": {
+    "first": "Thomas",
+    "rule": "reviewed-directory",
+    "personId": 148394,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1952-05-21/scrabo-ward.json": {
+   "A. Edgar": {
+    "first": "Augustus",
+    "rule": "reviewed-newspaper",
+    "personId": 147640,
+    "evidence": []
+   },
+   "J. M'Cullough": {
+    "first": "Joseph",
+    "rule": "reviewed-directory",
+    "personId": 139875,
+    "evidence": []
+   },
+   "W. Todd": {
+    "first": "William",
+    "rule": "reviewed-directory",
+    "personId": 142761,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newtownards-borough-council/1952-05-21/victoria-ward.json": {
    "J. S. Corry": {
     "first": "Joseph",
@@ -54776,6 +58212,14 @@
       "ward": "victoria ward"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1955-05-18/castle-ward.json": {
+   "S. Gracey": {
+    "first": "Samuel",
+    "rule": "reviewed-directory",
+    "personId": 142245,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newtownards-borough-council/1955-05-18/glen-ward.json": {
@@ -54797,6 +58241,18 @@
       "ward": "glen ward"
      }
     ]
+   },
+   "H. Martin": {
+    "first": "Henry",
+    "rule": "reviewed-directory",
+    "personId": 139354,
+    "evidence": []
+   },
+   "W. M'Gimpsey": {
+    "first": "William",
+    "rule": "reviewed-directory",
+    "personId": 139220,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newtownards-borough-council/1955-05-18/victoria-ward.json": {
@@ -54839,6 +58295,28 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newtownards-borough-council/1958-05-21/castle-ward-aldermanship.json": {
+   "J. Algie": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141080,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1958-05-21/castle-ward.json": {
+   "H. M'Roberts": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 139829,
+    "evidence": []
+   },
+   "S. Gracey": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142245,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newtownards-borough-council/1958-05-21/glen-ward-aldermanship.json": {
    "R. Morrow": {
     "first": "Robert",
@@ -54854,7 +58332,43 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newtownards-borough-council/1958-05-21/glen-ward.json": {
+   "H. Martin": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 139354,
+    "evidence": []
+   },
+   "W. M'Gimpsey": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139220,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1958-05-21/scrabo-ward.json": {
+   "J. M'Cullough": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 139163,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1961-05-17/glen-ward.json": {
+   "W. M'Gimpsey": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139220,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newtownards-borough-council/1964-05-20/glen-ward.json": {
+   "A. Baillie": {
+    "first": "Alexander",
+    "rule": "reviewed-directory",
+    "personId": 147843,
+    "evidence": []
+   },
    "G. Foulis": {
     "first": "Georgina",
     "rule": "same-person-forename",
@@ -54875,6 +58389,36 @@
     ]
    }
   },
+  "data/elections-source/data/elections/newtownards-borough-council/1964-05-20/scrabo-ward-aldermanship.json": {
+   "A. Dunlop": {
+    "first": "Archibald",
+    "rule": "reviewed-newspaper",
+    "personId": 147847,
+    "evidence": []
+   },
+   "A. Edgar": {
+    "first": "Augustus",
+    "rule": "reviewed-newspaper",
+    "personId": 147640,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1964-05-20/scrabo-ward.json": {
+   "H. R. Drysdale": {
+    "first": "Hugh",
+    "rule": "reviewed-directory",
+    "personId": 148018,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1964-05-20/victoria-ward-aldermanship.json": {
+   "W. Spratt": {
+    "first": "William",
+    "rule": "reviewed-directory",
+    "personId": 148465,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/newtownards-borough-council/1964-05-20/victoria-ward.json": {
    "M. Doggart": {
     "first": "Mabel",
@@ -54888,6 +58432,26 @@
       "ward": "victoria ward"
      }
     ]
+   },
+   "T. J. Beattie": {
+    "first": "Thomas",
+    "rule": "reviewed-directory",
+    "personId": 148385,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newtownards-borough-council/1967-05-17/castle-ward.json": {
+   "J. D. Beckett": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 148061,
+    "evidence": []
+   },
+   "J. M. Paden": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 108126,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/north-down-rural-district-council/1927-06-02/grey-abbey.json": {
@@ -54932,6 +58496,20 @@
     ]
    }
   },
+  "data/elections-source/data/elections/north-down-rural-district-council/1939-06-01/ballywalter.json": {
+   "J. G. Hamilton": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 145946,
+    "evidence": []
+   },
+   "J. S. Fowler": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 144523,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/north-down-rural-district-council/1946-10-03/ballygowan.json": {
    "H. J. Cromie": {
     "first": "Henry",
@@ -54962,7 +58540,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/north-down-rural-district-council/1946-10-03/ballywalter.json": {
+   "H. T. Gibson": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 145809,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/north-down-rural-district-council/1946-10-03/crawfordsburn.json": {
+   "J. Adamson": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 145906,
+    "evidence": []
+   },
    "W. Henderson": {
     "first": "William",
     "rule": "same-person-forename",
@@ -55166,6 +58758,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/north-down-rural-district-council/1955-06-02/ardkeen.json": {
+   "T. N. M'Lay": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 150284,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/north-down-rural-district-council/1955-06-02/kilmood.json": {
    "J. Galbraith": {
     "first": "John",
@@ -55287,6 +58887,12 @@
    }
   },
   "data/elections-source/data/elections/north-down-rural-district-council/1961-06-01/ardkeen.json": {
+   "S. Gilmore": {
+    "first": "Sydney",
+    "rule": "reviewed-newspaper",
+    "personId": 146941,
+    "evidence": []
+   },
    "W. M'Dowell": {
     "first": "William",
     "rule": "same-person-forename",
@@ -55563,6 +59169,14 @@
       "ward": "ecclesville"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/omagh-rural-district-council/1939-05-31/fallagh.json": {
+   "R. J. Johnston": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 146751,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-rural-district-council/1946-10-03/corlea.json": {
@@ -56349,6 +59963,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/omagh-rural-district-council/1952-06-05/moorfield.json": {
+   "E. Montague": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 145559,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/omagh-rural-district-council/1952-06-05/mountjoy-forest-east.json": {
    "J. K. McCollum": {
     "first": "James",
@@ -56928,6 +60550,42 @@
     ]
    }
   },
+  "data/elections-source/data/elections/omagh-urban-district-council/1920-01-15/north-ward.json": {
+   "D. A. Clements": {
+    "first": "David",
+    "rule": "same-person-forename",
+    "personId": 139282,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1923-01-15/north-ward.json",
+      "name": "David Alexander Clements",
+      "year": 1923,
+      "ward": "north ward"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1929-01-15/north-ward.json",
+      "name": "David A. Clements",
+      "year": 1929,
+      "ward": "north ward"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/omagh-urban-district-council/1920-01-15/south-ward.json": {
+   "A. E. Donnelly": {
+    "first": "Alexander",
+    "rule": "same-person-forename",
+    "personId": 138930,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1929-01-15/south-ward.json",
+      "name": "Alexander E. Donnelly",
+      "year": 1929,
+      "ward": "south ward"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/omagh-urban-district-council/1926-01-15/north-ward.json": {
    "D. A. Clements": {
     "first": "David",
@@ -56979,9 +60637,9 @@
       "ward": "north ward"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1932-01-15/north-ward.json",
+      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1920-01-15/north-ward.json",
       "name": "Thomas Johnston",
-      "year": 1932,
+      "year": 1920,
       "ward": "north ward"
      }
     ]
@@ -57028,6 +60686,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "P. M'Aleer": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 147798,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1929-01-15/south-ward.json": {
@@ -57046,26 +60710,14 @@
    },
    "M. Lynch": {
     "first": "Michael",
-    "rule": "reviewed-same-person",
+    "rule": "same-person-forename",
     "personId": 144635,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1920-01-15/south-ward.json",
       "name": "Michael Lynch",
-      "year": 1930,
-      "ward": "omagh urban",
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1930-06-04/omagh-urban.json"
-     },
-     {
-      "name": "Michael Lynch",
-      "year": 1927,
-      "ward": "plumbridge",
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1927-06-01/plumbridge.json"
-     },
-     {
-      "name": "Michael Lynch",
-      "year": 1926,
-      "ward": "west",
-      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1926-01-15/west-ward.json"
+      "year": 1920,
+      "ward": "south ward"
      }
     ]
    }
@@ -57120,6 +60772,48 @@
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1932-01-15/west-ward.json": {
+   "F. J. Nugent": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139321,
+    "evidence": []
+   },
+   "F. Kearney": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 140733,
+    "evidence": []
+   },
+   "G. Shannon": {
+    "first": "Gerald",
+    "rule": "reviewed-newspaper",
+    "personId": 140862,
+    "evidence": []
+   },
+   "J. Devine": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141137,
+    "evidence": []
+   },
+   "J. Given": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141165,
+    "evidence": []
+   },
+   "J. Gunn": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141171,
+    "evidence": []
+   },
+   "P. Connolly": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141918,
+    "evidence": []
+   },
    "W. F. Townsend": {
     "first": "William",
     "rule": "same-person-forename",
@@ -57232,6 +60926,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "F. J. Nugent": {
+    "first": "Francis",
+    "rule": "reviewed-newspaper",
+    "personId": 139321,
+    "evidence": []
    },
    "F. P. Cassidy": {
     "first": "Francis",
@@ -57637,6 +61337,12 @@
      }
     ]
    },
+   "J. Sharkey": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 162813,
+    "evidence": []
+   },
    "R. H. O'Connor": {
     "first": "Roderick",
     "rule": "reviewed-same-ward-record",
@@ -57655,6 +61361,12 @@
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1936-05-15/west-ward.json"
      }
     ]
+   },
+   "T. Donnelly": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 149099,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1952-05-21/north-ward.json": {
@@ -57746,6 +61458,12 @@
      }
     ]
    },
+   "F. M'Crory": {
+    "first": "Felix",
+    "rule": "reviewed-newspaper",
+    "personId": 139144,
+    "evidence": []
+   },
    "R. H. O'Connor": {
     "first": "Roderick",
     "rule": "reviewed-same-ward-record",
@@ -57758,6 +61476,12 @@
       "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1939-05-15/west-ward.json"
      }
     ]
+   },
+   "W. Drumm": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138890,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1955-05-18/north-ward.json": {
@@ -57887,6 +61611,12 @@
      }
     ]
    },
+   "F. M'Crory": {
+    "first": "Felix",
+    "rule": "reviewed-newspaper",
+    "personId": 139144,
+    "evidence": []
+   },
    "M. Gorman": {
     "first": "Michael",
     "rule": "same-person-forename",
@@ -57918,6 +61648,18 @@
       "ward": "west ward"
      }
     ]
+   },
+   "R. H. O'Connor": {
+    "first": "Roderick",
+    "rule": "reviewed-newspaper",
+    "personId": 138776,
+    "evidence": []
+   },
+   "W. Drumm": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138890,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1958-05-21/omagh.json": {
@@ -58013,6 +61755,18 @@
      }
     ]
    },
+   "G. L. Beattie": {
+    "first": "George",
+    "rule": "reviewed-newspaper",
+    "personId": 140845,
+    "evidence": []
+   },
+   "J. MacKenzie": {
+    "first": "Jean",
+    "rule": "reviewed-newspaper",
+    "personId": 141242,
+    "evidence": []
+   },
    "S. S. Wilson": {
     "first": "Stanley",
     "rule": "same-person-forename",
@@ -58072,6 +61826,12 @@
       "ward": "south ward"
      }
     ]
+   },
+   "J. Lannigan": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139412,
+    "evidence": []
    },
    "N. R. J. Wilson": {
     "first": "Norman",
@@ -58146,6 +61906,18 @@
      }
     ]
    },
+   "J. Donnelly": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 138990,
+    "evidence": []
+   },
+   "L. O'Sullivan": {
+    "first": "Leo",
+    "rule": "reviewed-newspaper",
+    "personId": 139178,
+    "evidence": []
+   },
    "M. Hackett": {
     "first": "Maurice",
     "rule": "same-person-forename",
@@ -58164,6 +61936,18 @@
       "ward": "west ward"
      }
     ]
+   },
+   "M. O'Kane": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139991,
+    "evidence": []
+   },
+   "R. H. O'Connor": {
+    "first": "Roderick",
+    "rule": "reviewed-newspaper",
+    "personId": 138776,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1964-05-20/north-ward.json": {
@@ -58192,6 +61976,12 @@
       "ward": "north ward"
      }
     ]
+   },
+   "J. MacKenzie": {
+    "first": "Jean",
+    "rule": "reviewed-newspaper",
+    "personId": 141242,
+    "evidence": []
    },
    "N. Anderson": {
     "first": "Norman",
@@ -58231,9 +62021,21 @@
       "ward": "north ward"
      }
     ]
+   },
+   "W. Hall": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142653,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1964-05-20/south-ward.json": {
+   "A. Reid": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 140256,
+    "evidence": []
+   },
    "C. Walker": {
     "first": "Cecil",
     "rule": "same-person-forename",
@@ -58278,6 +62080,12 @@
       "ward": "south ward"
      }
     ]
+   },
+   "J. Lannigan": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139412,
+    "evidence": []
    },
    "J. P. Jamison": {
     "first": "James",
@@ -58339,21 +62147,12 @@
      }
     ]
    },
-   "J. Cunningham": {
-    "first": "Joseph",
-    "rule": "same-person-forename",
-    "personId": 139384,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1955-05-18/west-ward.json",
-      "name": "Joseph Cunningham",
-      "year": 1955,
-      "ward": "west ward"
-     }
-    ]
-   }
-  },
-  "data/elections-source/data/elections/omagh-urban-district-council/1967-05-17/west-ward.json": {
+   "D. McGrath": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 140555,
+    "evidence": []
+   },
    "J. Cunningham": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -58367,6 +62166,111 @@
      }
     ]
    },
+   "J. Donnelly": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 138990,
+    "evidence": []
+   },
+   "L. Nugent": {
+    "first": "Linus",
+    "rule": "reviewed-newspaper",
+    "personId": 141715,
+    "evidence": []
+   },
+   "L. O'Sullivan": {
+    "first": "Leo",
+    "rule": "reviewed-newspaper",
+    "personId": 139178,
+    "evidence": []
+   },
+   "M. McRory": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 141761,
+    "evidence": []
+   },
+   "M. O'Kane": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139991,
+    "evidence": []
+   },
+   "P. O'Neill": {
+    "first": "Phelim",
+    "rule": "reviewed-newspaper",
+    "personId": 139189,
+    "evidence": []
+   },
+   "R. Chesters": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139546,
+    "evidence": []
+   },
+   "R. H. O'Connor": {
+    "first": "Roderick",
+    "rule": "reviewed-newspaper",
+    "personId": 138776,
+    "evidence": []
+   },
+   "W. Drumm": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138890,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/omagh-urban-district-council/1967-05-17/west-ward.json": {
+   "A. C. Reid": {
+    "first": "Alexander",
+    "rule": "reviewed-newspaper",
+    "personId": 140205,
+    "evidence": []
+   },
+   "D. M'Grath": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 139773,
+    "evidence": []
+   },
+   "D. M'Lernon": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 139774,
+    "evidence": []
+   },
+   "F. M'Rory": {
+    "first": "Felix",
+    "rule": "reviewed-newspaper",
+    "personId": 139803,
+    "evidence": []
+   },
+   "J. Cunningham": {
+    "first": "Joseph",
+    "rule": "same-person-forename",
+    "personId": 139384,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/omagh-urban-district-council/1955-05-18/west-ward.json",
+      "name": "Joseph Cunningham",
+      "year": 1955,
+      "ward": "west ward"
+     }
+    ]
+   },
+   "J. J. M'Keown": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139855,
+    "evidence": []
+   },
+   "L. O'Sullivan": {
+    "first": "Leo",
+    "rule": "reviewed-newspaper",
+    "personId": 139178,
+    "evidence": []
+   },
    "M. Hackett": {
     "first": "Maurice",
     "rule": "same-person-forename",
@@ -58379,6 +62283,42 @@
       "ward": "west ward"
      }
     ]
+   },
+   "M. J. O'Kane": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139982,
+    "evidence": []
+   },
+   "P. J. Bradley": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 143930,
+    "evidence": []
+   },
+   "P. O'Neill": {
+    "first": "Phelim",
+    "rule": "reviewed-newspaper",
+    "personId": 140031,
+    "evidence": []
+   },
+   "R. Chesters": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139546,
+    "evidence": []
+   },
+   "R. H. O'Connor": {
+    "first": "Roderick",
+    "rule": "reviewed-newspaper",
+    "personId": 138776,
+    "evidence": []
+   },
+   "W. Gilmour": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142630,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portadown-borough-council/1902-01-15/portadown.json": {
@@ -59741,6 +63681,12 @@
      }
     ]
    },
+   "R. J. Kelly": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139556,
+    "evidence": []
+   },
    "T. Johnston": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -59825,6 +63771,12 @@
       "ward": "portrush"
      }
     ]
+   },
+   "R. J. Kelly": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139556,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portrush-urban-district-council/1929-01-15/portrush.json": {
@@ -59890,6 +63842,18 @@
       "ward": "portrush"
      }
     ]
+   },
+   "M. Keenan": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139506,
+    "evidence": []
+   },
+   "W. R. Knox": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138766,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portrush-urban-district-council/1930-01-15/portrush.json": {
@@ -59905,6 +63869,18 @@
       "ward": "portrush"
      }
     ]
+   },
+   "H. Simpson": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140987,
+    "evidence": []
+   },
+   "J. H. Bamford": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 139401,
+    "evidence": []
    },
    "J. H. Seery": {
     "first": "Joseph",
@@ -60022,6 +63998,12 @@
       "ward": "portrush"
      }
     ]
+   },
+   "W. E. Arnott": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 143542,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portrush-urban-district-council/1932-01-15/portrush.json": {
@@ -60075,6 +64057,12 @@
      }
     ]
    },
+   "M. Keenan": {
+    "first": "Michael",
+    "rule": "reviewed-newspaper",
+    "personId": 139506,
+    "evidence": []
+   },
    "R. B. Adams": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -60093,6 +64081,12 @@
       "ward": "portrush"
      }
     ]
+   },
+   "W. R. Knox": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138766,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portrush-urban-district-council/1933-01-16/portrush.json": {
@@ -60149,6 +64143,12 @@
       "ward": "portrush"
      }
     ]
+   },
+   "I. A. Clarke": {
+    "first": "Ian",
+    "rule": "reviewed-newspaper",
+    "personId": 141056,
+    "evidence": []
    },
    "J. Fox": {
     "first": "Joseph",
@@ -60307,6 +64307,12 @@
      }
     ]
    },
+   "H. M'Allister": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 139824,
+    "evidence": []
+   },
    "J. Fox": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -60332,6 +64338,18 @@
       "ward": "portrush"
      }
     ]
+   },
+   "S. Stanfield": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 138879,
+    "evidence": []
+   },
+   "W. H. Bruce": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142638,
+    "evidence": []
    },
    "W. R. Knox": {
     "first": "William",
@@ -60412,6 +64430,12 @@
      }
     ]
    },
+   "S. Stanfield": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 138879,
+    "evidence": []
+   },
    "T. M'Candless": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -60446,6 +64470,12 @@
    }
   },
   "data/elections-source/data/elections/portrush-urban-district-council/1952-05-21/portrush.json": {
+   "A. Russell": {
+    "first": "Alfred",
+    "rule": "reviewed-newspaper",
+    "personId": 135739,
+    "evidence": []
+   },
    "H. Carson": {
     "first": "Hugh",
     "rule": "same-person-forename",
@@ -60472,48 +64502,11 @@
      }
     ]
    },
-   "W. R. Knox": {
-    "first": "William",
-    "rule": "reviewed-same-person",
-    "personId": 138766,
-    "evidence": [
-     {
-      "name": "William R. Knox",
-      "year": 1949,
-      "ward": "portrush",
-      "sourceFile": "data/elections-source/data/elections/antrim-county-council/1949-06-02/portrush.json"
-     }
-    ]
-   }
-  },
-  "data/elections-source/data/elections/portrush-urban-district-council/1955-05-18/portrush.json": {
-   "W. R. Knox": {
-    "first": "William",
-    "rule": "reviewed-same-person",
-    "personId": 138766,
-    "evidence": [
-     {
-      "name": "William R. Knox",
-      "year": 1949,
-      "ward": "portrush",
-      "sourceFile": "data/elections-source/data/elections/antrim-county-council/1949-06-02/portrush.json"
-     }
-    ]
-   }
-  },
-  "data/elections-source/data/elections/portrush-urban-district-council/1958-05-21/portrush.json": {
-   "E. Duke": {
-    "first": "Erasmus",
-    "rule": "same-person-forename",
-    "personId": 138841,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/portrush-urban-district-council/1955-05-18/portrush.json",
-      "name": "Erasmus Rossle Duke",
-      "year": 1955,
-      "ward": "portrush"
-     }
-    ]
+   "S. Stanfield": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 138879,
+    "evidence": []
    },
    "W. R. Knox": {
     "first": "William",
@@ -60527,9 +64520,72 @@
       "sourceFile": "data/elections-source/data/elections/antrim-county-council/1949-06-02/portrush.json"
      }
     ]
+   },
+   "W. Trotter": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139694,
+    "evidence": []
    }
   },
-  "data/elections-source/data/elections/portrush-urban-district-council/1961-05-17/portrush.json": {
+  "data/elections-source/data/elections/portrush-urban-district-council/1955-05-18/portrush.json": {
+   "A. Taggart": {
+    "first": "Alan",
+    "rule": "reviewed-newspaper",
+    "personId": 138791,
+    "evidence": []
+   },
+   "N. V. Duke": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 139050,
+    "evidence": []
+   },
+   "R. J. Lamrock": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142051,
+    "evidence": []
+   },
+   "S. Stanfield": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 138879,
+    "evidence": []
+   },
+   "T. Walkington": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 139632,
+    "evidence": []
+   },
+   "W. R. Knox": {
+    "first": "William",
+    "rule": "reviewed-same-person",
+    "personId": 138766,
+    "evidence": [
+     {
+      "name": "William R. Knox",
+      "year": 1949,
+      "ward": "portrush",
+      "sourceFile": "data/elections-source/data/elections/antrim-county-council/1949-06-02/portrush.json"
+     }
+    ]
+   },
+   "W. Trotter": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139694,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/portrush-urban-district-council/1958-05-21/portrush.json": {
+   "A. Taggart": {
+    "first": "Alan",
+    "rule": "reviewed-newspaper",
+    "personId": 138791,
+    "evidence": []
+   },
    "E. Duke": {
     "first": "Erasmus",
     "rule": "same-person-forename",
@@ -60542,6 +64598,88 @@
       "ward": "portrush"
      }
     ]
+   },
+   "J. Campbell": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 162806,
+    "evidence": []
+   },
+   "J. M'Nicholl": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 138910,
+    "evidence": []
+   },
+   "N. V. Duke": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 139050,
+    "evidence": []
+   },
+   "R. A. Rosborough": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 141996,
+    "evidence": []
+   },
+   "S. Stanfield": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 138879,
+    "evidence": []
+   },
+   "T. Walkington": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 139632,
+    "evidence": []
+   },
+   "W. R. Knox": {
+    "first": "William",
+    "rule": "reviewed-same-person",
+    "personId": 138766,
+    "evidence": [
+     {
+      "name": "William R. Knox",
+      "year": 1949,
+      "ward": "portrush",
+      "sourceFile": "data/elections-source/data/elections/antrim-county-council/1949-06-02/portrush.json"
+     }
+    ]
+   },
+   "W. Trotter": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139694,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/portrush-urban-district-council/1961-05-17/portrush.json": {
+   "A. Taggart": {
+    "first": "Alan",
+    "rule": "reviewed-newspaper",
+    "personId": 138791,
+    "evidence": []
+   },
+   "E. Duke": {
+    "first": "Erasmus",
+    "rule": "same-person-forename",
+    "personId": 138841,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/portrush-urban-district-council/1955-05-18/portrush.json",
+      "name": "Erasmus Rossle Duke",
+      "year": 1955,
+      "ward": "portrush"
+     }
+    ]
+   },
+   "N. V. Duke": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 139050,
+    "evidence": []
    },
    "W. R. Knox": {
     "first": "William",
@@ -60570,6 +64708,12 @@
       "ward": "portrush"
      }
     ]
+   },
+   "A. Taggart": {
+    "first": "Alan",
+    "rule": "reviewed-newspaper",
+    "personId": 138791,
+    "evidence": []
    },
    "E. Duke": {
     "first": "Erasmus",
@@ -60625,6 +64769,24 @@
    }
   },
   "data/elections-source/data/elections/portrush-urban-district-council/1967-05-17/portrush.json": {
+   "A. J. Ritchie": {
+    "first": "Alfred",
+    "rule": "reviewed-newspaper",
+    "personId": 140235,
+    "evidence": []
+   },
+   "A. Laird": {
+    "first": "Archibald",
+    "rule": "reviewed-newspaper",
+    "personId": 140242,
+    "evidence": []
+   },
+   "A. M. Irwin": {
+    "first": "Anna",
+    "rule": "reviewed-newspaper",
+    "personId": 140244,
+    "evidence": []
+   },
    "A. N. Clarke": {
     "first": "Albert",
     "rule": "same-person-forename",
@@ -60638,6 +64800,18 @@
      }
     ]
    },
+   "A. Taggart": {
+    "first": "Alan",
+    "rule": "reviewed-newspaper",
+    "personId": 138791,
+    "evidence": []
+   },
+   "D. Hassan": {
+    "first": "Desmond",
+    "rule": "reviewed-newspaper",
+    "personId": 140537,
+    "evidence": []
+   },
    "E. Duke": {
     "first": "Erasmus",
     "rule": "same-person-forename",
@@ -60650,6 +64824,18 @@
       "ward": "portrush"
      }
     ]
+   },
+   "J. H. Knox": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 141179,
+    "evidence": []
+   },
+   "J. Hasson": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141196,
+    "evidence": []
    },
    "R. Aiken": {
     "first": "Robert",
@@ -60676,6 +64862,24 @@
       "ward": "portrush"
      }
     ]
+   },
+   "R. Millar": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139059,
+    "evidence": []
+   },
+   "R. Stewart": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142094,
+    "evidence": []
+   },
+   "S. P. Stewart": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142273,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portstewart-urban-district-council/1925-01-15/portstewart.json": {
@@ -60718,6 +64922,12 @@
       "ward": "portstewart"
      }
     ]
+   },
+   "R. Martin": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142068,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portstewart-urban-district-council/1929-01-15/portstewart.json": {
@@ -60796,6 +65006,20 @@
       "sourceFile": "data/elections-source/data/elections/portstewart-urban-district-council/1923-01-15/portstewart.json"
      }
     ]
+   },
+   "W. J. Wilson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139113,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/portstewart-urban-district-council/1930-01-15/portstewart.json": {
+   "W. J. Wilson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139113,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portstewart-urban-district-council/1931-01-15/portstewart.json": {
@@ -60836,6 +65060,12 @@
       "ward": "portstewart"
      }
     ]
+   },
+   "R. Ardrey": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 143463,
+    "evidence": []
    },
    "R. M’Bride": {
     "first": "Robert",
@@ -60940,6 +65170,20 @@
       "sourceFile": "data/elections-source/data/elections/portstewart-urban-district-council/1923-01-15/portstewart.json"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/portstewart-urban-district-council/1933-01-16/portstewart.json": {
+   "R. W. Lusk": {
+    "first": "Richard",
+    "rule": "reviewed-newspaper",
+    "personId": 142100,
+    "evidence": []
+   },
+   "W. J. Wilson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139113,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portstewart-urban-district-council/1936-05-15/portstewart.json": {
@@ -61145,6 +65389,12 @@
      }
     ]
    },
+   "R. A. Stewart": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139058,
+    "evidence": []
+   },
    "R. Millar": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -61197,9 +65447,27 @@
       "sourceFile": "data/elections-source/data/elections/portstewart-urban-district-council/1946-10-16/portstewart.json"
      }
     ]
+   },
+   "R. A. Stewart": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139058,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portstewart-urban-district-council/1958-05-21/portstewart.json": {
+   "C. E. Smith": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 140418,
+    "evidence": []
+   },
+   "D. R. O’Neill": {
+    "first": "Desmond",
+    "rule": "reviewed-newspaper",
+    "personId": 140563,
+    "evidence": []
+   },
    "J. Gordon": {
     "first": "James",
     "rule": "same-person-forename",
@@ -61239,6 +65507,12 @@
      }
     ]
    },
+   "R. A. Stewart": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139058,
+    "evidence": []
+   },
    "S. A. Moss": {
     "first": "Samuel",
     "rule": "reviewed-same-ward-record",
@@ -61251,6 +65525,12 @@
       "sourceFile": "data/elections-source/data/elections/portstewart-urban-district-council/1952-05-21/portstewart.json"
      }
     ]
+   },
+   "S. Bell": {
+    "first": "Samuel",
+    "rule": "reviewed-newspaper",
+    "personId": 142228,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/portstewart-urban-district-council/1961-05-17/portstewart.json": {
@@ -61361,6 +65641,14 @@
       "ward": "portstewart"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/south-down-rural-district-council/1924-06-05/brackenagh.json": {
+   "H. H. Stevenson": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 145784,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/south-down-rural-district-council/1924-06-05/kilkeel-south.json": {
@@ -61489,7 +65777,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/south-down-rural-district-council/1933-05-25/maghera.json": {
+   "P. Rooney": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 146642,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/south-down-rural-district-council/1933-05-25/rostrevor.json": {
+   "J. Cunningham": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 169820,
+    "evidence": []
+   },
    "P. M'Govern": {
     "first": "Peter",
     "rule": "same-person-forename",
@@ -62183,6 +66485,14 @@
       "ward": "clady"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/strabane-rural-district-council/1961-06-01/leckpatrick.json": {
+   "J. K. Stevenson": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 145988,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/strabane-rural-district-council/1961-06-01/lislea.json": {
@@ -64074,6 +68384,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/tyrone-county-council/1930-06-04/aughnacloy.json": {
+   "J. J. Rea": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 144517,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/tyrone-county-council/1930-06-04/carrickmore.json": {
    "H. K. M'Aleer": {
     "first": "Hugh",
@@ -64102,6 +68420,12 @@
       "ward": "castlecaulfield"
      }
     ]
+   },
+   "W. J. M'Mullan": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 145190,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/tyrone-county-council/1930-06-04/coagh.json": {
@@ -64153,6 +68477,14 @@
       "ward": "trillick"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/tyrone-county-council/1933-05-31/aughnacloy.json": {
+   "J. J. Rea": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 144517,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/tyrone-county-council/1933-05-31/carrickmore.json": {
@@ -65481,33 +69813,6 @@
     ]
    }
   },
-  "data/elections-source/data/elections/tyrone-county-council/1952-06-05/omagh-urban.json": {
-   "B. O'Reilly": {
-    "first": "Bernard",
-    "rule": "same-person-forename",
-    "personId": 139130,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1955-06-02/omagh-urban.json",
-      "name": "Bernard O'Reilly",
-      "year": 1955,
-      "ward": "omagh urban"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1958-06-05/omagh-urban.json",
-      "name": "Bernard O'Reilly",
-      "year": 1958,
-      "ward": "omagh urban"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1961-06-01/omagh-urban.json",
-      "name": "Bernard O'Reilly",
-      "year": 1961,
-      "ward": "omagh urban"
-     }
-    ]
-   }
-  },
   "data/elections-source/data/elections/tyrone-county-council/1952-06-05/plumbridge.json": {
    "F. McConnell": {
     "first": "Francis",
@@ -66249,33 +70554,6 @@
     ]
    }
   },
-  "data/elections-source/data/elections/tyrone-county-council/1967-06-01/omagh-urban.json": {
-   "O'Reilly": {
-    "first": "Bernard",
-    "rule": "same-person-forename",
-    "personId": 139130,
-    "evidence": [
-     {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1964-06-04/omagh-urban.json",
-      "name": "Bernard O'Reilly",
-      "year": 1964,
-      "ward": "omagh urban"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1961-06-01/omagh-urban.json",
-      "name": "Bernard O'Reilly",
-      "year": 1961,
-      "ward": "omagh urban"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/tyrone-county-council/1958-06-05/omagh-urban.json",
-      "name": "Bernard O'Reilly",
-      "year": 1958,
-      "ward": "omagh urban"
-     }
-    ]
-   }
-  },
   "data/elections-source/data/elections/tyrone-county-council/1967-06-01/plumbridge.json": {
    "F. McConnell": {
     "first": "Francis",
@@ -66346,6 +70624,12 @@
    }
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1926-01-15/east-ward.json": {
+   "C. J. Slade": {
+    "first": "Charles",
+    "rule": "reviewed-newspaper",
+    "personId": 140432,
+    "evidence": []
+   },
    "D. D. Persse": {
     "first": "Dominic",
     "rule": "same-person-forename",
@@ -66374,6 +70658,18 @@
    }
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1926-01-15/west-ward.json": {
+   "C. O'Boyle": {
+    "first": "Christopher",
+    "rule": "reviewed-newspaper",
+    "personId": 139755,
+    "evidence": []
+   },
+   "D. O'Neill": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 139138,
+    "evidence": []
+   },
    "J. Williams": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -66389,6 +70685,12 @@
    }
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1929-01-15/west-ward.json": {
+   "D. O'Neill": {
+    "first": "Daniel",
+    "rule": "reviewed-newspaper",
+    "personId": 139138,
+    "evidence": []
+   },
    "E. Caulfield": {
     "first": "Edward",
     "rule": "same-person-forename",
@@ -66459,6 +70761,12 @@
      }
     ]
    },
+   "H. Carr": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 140950,
+    "evidence": []
+   },
    "J. Williams": {
     "first": "Joseph",
     "rule": "same-person-forename",
@@ -66481,6 +70789,12 @@
       "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1923-01-15/west-ward.json",
       "name": "Thomas H. Caulfield",
       "year": 1923,
+      "ward": "west ward"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1920-01-15/west-ward.json",
+      "name": "Thomas H. Caulfield",
+      "year": 1920,
       "ward": "west ward"
      }
     ]
@@ -66550,6 +70864,12 @@
       "ward": "east ward"
      }
     ]
+   },
+   "J. Toombs": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 148944,
+    "evidence": []
    },
    "R. Linden": {
     "first": "Robert",
@@ -66661,6 +70981,12 @@
      }
     ]
    },
+   "P. Fitzsimmons": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 141924,
+    "evidence": []
+   },
    "T. H. Caulfield": {
     "first": "Thomas",
     "rule": "same-person-forename",
@@ -66748,6 +71074,31 @@
    }
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1939-05-15/west-ward.json": {
+   "E. Caulfield": {
+    "first": "Edward",
+    "rule": "same-person-forename",
+    "personId": 138962,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1932-01-15/west-ward.json",
+      "name": "Edward Caulfield",
+      "year": 1932,
+      "ward": "west ward"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1946-09-18/west-ward.json",
+      "name": "Edward Caulfield",
+      "year": 1946,
+      "ward": "west ward"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/warrenpoint-urban-district-council/1926-01-15/west-ward.json",
+      "name": "Edward Caulfield",
+      "year": 1926,
+      "ward": "west ward"
+     }
+    ]
+   },
    "F. P. Connolly": {
     "first": "Francis",
     "rule": "same-person-forename",
@@ -66798,6 +71149,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "S. T. Chew": {
+    "first": "Sydney",
+    "rule": "reviewed-newspaper",
+    "personId": 142278,
+    "evidence": []
    },
    "W. J. Hourican": {
     "first": "William",
@@ -66936,6 +71293,12 @@
      }
     ]
    },
+   "P. Barry": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141913,
+    "evidence": []
+   },
    "W. J. Hourican": {
     "first": "William",
     "rule": "same-person-forename",
@@ -67003,6 +71366,12 @@
       "ward": "east ward"
      }
     ]
+   },
+   "P. Magennis": {
+    "first": "Peter",
+    "rule": "reviewed-newspaper",
+    "personId": 141942,
+    "evidence": []
    },
    "S. Tate": {
     "first": "Samuel",
@@ -67158,6 +71527,24 @@
      }
     ]
    },
+   "P. Daly": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 139528,
+    "evidence": []
+   },
+   "P. Hughes": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141932,
+    "evidence": []
+   },
+   "T. Duffy": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 139623,
+    "evidence": []
+   },
    "W. J. Hourican": {
     "first": "William",
     "rule": "same-person-forename",
@@ -67217,6 +71604,18 @@
       "ward": "east ward"
      }
     ]
+   },
+   "T. Duffy": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 139623,
+    "evidence": []
+   },
+   "W. Gray": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142634,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1958-05-21/west-ward.json": {
@@ -67295,6 +71694,18 @@
       "ward": "west ward"
      }
     ]
+   },
+   "P. Daly": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 139528,
+    "evidence": []
+   },
+   "P. Finnison": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141923,
+    "evidence": []
    },
    "P. O'Neill": {
     "first": "Patrick",
@@ -67453,6 +71864,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "P. Finnison": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 141923,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/warrenpoint-urban-district-council/1964-05-20/west-ward.json": {
@@ -67557,6 +71974,12 @@
      }
     ]
    },
+   "J. Caulfield": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 153255,
+    "evidence": []
+   },
    "J. M'Cart": {
     "first": "James",
     "rule": "same-person-forename",
@@ -67569,6 +71992,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "S. Carr": {
+    "first": "Seamus",
+    "rule": "reviewed-newspaper",
+    "personId": 153305,
+    "evidence": []
    },
    "V. Havern": {
     "first": "Vincent",
@@ -67752,6 +72181,12 @@
       "ward": "whitehead"
      }
     ]
+   },
+   "W. E. Morgan": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142606,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/whitehead-urban-district-council/1936-05-15/whitehead.json": {
@@ -67770,6 +72205,12 @@
    }
   },
   "data/elections-source/data/elections/whitehead-urban-district-council/1946-09-18/whitehead.json": {
+   "Dr. W. Calwell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138961,
+    "evidence": []
+   },
    "H. J. Smyth": {
     "first": "Herbert",
     "rule": "same-person-forename",
@@ -67783,6 +72224,18 @@
      }
     ]
    },
+   "J. Dalton": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141132,
+    "evidence": []
+   },
+   "J. H. West": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141186,
+    "evidence": []
+   },
    "J. Hay": {
     "first": "John",
     "rule": "same-person-forename",
@@ -67795,6 +72248,12 @@
       "ward": "whitehead"
      }
     ]
+   },
+   "R. B. Wilson": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139545,
+    "evidence": []
    },
    "W. E. Black": {
     "first": "William",
@@ -67815,6 +72274,18 @@
      }
     ]
    },
+   "W. H. Laverty": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 142644,
+    "evidence": []
+   },
+   "W. J. G. Mowatt": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139677,
+    "evidence": []
+   },
    "W. J. Russell": {
     "first": "William",
     "rule": "same-person-forename",
@@ -67827,6 +72298,12 @@
       "ward": "whitehead"
      }
     ]
+   },
+   "W. J. Williamson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138773,
+    "evidence": []
    },
    "W. T. Devenny": {
     "first": "William",
@@ -67843,6 +72320,30 @@
    }
   },
   "data/elections-source/data/elections/whitehead-urban-district-council/1949-05-18/whitehead.json": {
+   "C. O. Wylie": {
+    "first": "Cecil",
+    "rule": "reviewed-newspaper",
+    "personId": 140438,
+    "evidence": []
+   },
+   "J. H. Reilly": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141184,
+    "evidence": []
+   },
+   "N. Monteith": {
+    "first": "Neil",
+    "rule": "reviewed-newspaper",
+    "personId": 141893,
+    "evidence": []
+   },
+   "R. B. Wilson": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 139545,
+    "evidence": []
+   },
    "W. E. Black": {
     "first": "William",
     "rule": "same-person-forename",
@@ -67862,6 +72363,12 @@
      }
     ]
    },
+   "W. J. G. Mowat": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 139677,
+    "evidence": []
+   },
    "W. J. Russell": {
     "first": "William",
     "rule": "same-person-forename",
@@ -67874,6 +72381,34 @@
       "ward": "whitehead"
      }
     ]
+   },
+   "W. J. Williamson": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138773,
+    "evidence": []
+   },
+   "W. M'Farlane": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138921,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/whitehead-urban-district-council/1955-05-18/whitehead.json": {
+   "Dr. W. Calwell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138961,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/whitehead-urban-district-council/1958-05-21/whitehead.json": {
+   "Dr. W. Calwell": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 138961,
+    "evidence": []
    }
   }
  }
