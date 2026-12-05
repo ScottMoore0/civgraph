@@ -176,7 +176,7 @@ function main() {
   writeJson('parties.json', { schemaVersion: 1, generatedAt: GENERATED_AT, total: parties.length, items: parties });
   // Sharded for the same reason as the source index: a single persons.json reached
   // 25.18 MB across 13,113 people and breached Cloudflare Pages' 25 MB per-file limit,
-  // failing the deploy gate. The runtime loader (browse.js loadIndex) and the graph
+  // failing the deploy gate. The runtime loader (site/browse/data.js loadIndex) and the graph
   // build/validators resolve shards generically via indexLayout === 'sharded', so no
   // consumer needed changing.
   const personIndexShards = writePersonIndexShards(persons);

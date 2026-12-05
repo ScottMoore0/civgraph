@@ -38,7 +38,7 @@ for (const f of ['data/browse/party-names.json', 'data/browse/parties.json']) {
   if (!existsSync(f)) { console.error(`Missing ${f}: build the Browse indexes first.`); process.exit(2); }
 }
 
-// Folded exactly as browse.js partyLinkHtml and build-browse-indexes normalizeName fold.
+// Folded exactly as site/browse/printed-labels.js partyLinkHtml and build-browse-indexes normalizeName fold.
 const fold = (/** @type {unknown} */ s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 const meta = JSON.parse(readFileSync(META, 'utf8'));

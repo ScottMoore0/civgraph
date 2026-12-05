@@ -11,7 +11,7 @@
  *
  * WHY THEY MOVED. All three were sharded because a single file breached Cloudflare Pages'
  * 25 MB per-file limit -- a scaling response that kept them deployable without changing
- * what they are: blobs you scan. browse.js resolves a deep link with
+ * what they are: blobs you scan. Browse (site/browse/util.js) resolves a deep link with
  * findItem(data.items, id), so opening ONE source at #/sources/<slug> required all 51 MB
  * first. For persons the same shape failed outright on 2026-08-23: the reader still
  * expected `payload.items` after the index became a manifest, silently resolved to [],
@@ -173,7 +173,7 @@ export function browseIndexHandler({
         return json({ [key.replace(/s$/, '')]: record, record }, 200, true, version);
       }
 
-      // Facet options for the filter dropdowns, precomputed at import. browse.js used to
+      // Facet options for the filter dropdowns, precomputed at import. Browse used to
       // derive these by scanning the whole loaded list; server-side that would be a
       // SELECT DISTINCT per facet per request.
       if (facets && url.searchParams.get('facets') === '1') {
@@ -216,7 +216,7 @@ export function browseIndexHandler({
           applied.push(clause.param);
         }
 
-        // search_norm, not title_norm: browse.js's filter looks at ~32 fields including
+        // search_norm, not title_norm: Browse's filter (site/browse/util.js) looks at ~32 fields including
         // aliases, categories and party names. Matching the title alone would return
         // fewer results than the client did and report nothing about the difference.
         // Folded like the column (as packages/loader/src/browse-columns.mjs folds it) and matched word by word, so

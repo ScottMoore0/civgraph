@@ -40,7 +40,9 @@ import { changesSince, dispose, hashPaths, restore, sha256File, snapshot } from 
 
 /** @typedef {'maps' | 'elections' | 'persons' | 'parties' | 'sources' | 'catalogue' | 'census' | 'votes' | 'interests' | 'contribution' | 'research-only'} Kind */
 export const KINDS = Object.freeze(['maps', 'elections', 'persons', 'parties', 'sources', 'catalogue', 'census', 'votes', 'interests', 'contribution', 'research-only']);
-const RIGHTS = new Set(['OGL', 'CC-BY', 'CC-BY-SA', 'public-domain', 'facts-with-citation', 'owner-permission', 'unknown']);
+// 'linked-only': an archive Civgraph links to and takes no facts from (the source ledger's value of the same name,
+// scripts/check/rules/source-ledger.mjs LINK_RIGHTS; Irish Election Literature, owner 5 Dec 2026).
+const RIGHTS = new Set(['OGL', 'CC-BY', 'CC-BY-SA', 'public-domain', 'facts-with-citation', 'linked-only', 'owner-permission', 'unknown']);
 const HANDLING = new Set(['none', 'names-only', 'addresses-to-census-unit', 'private-not-published']);
 const PROGRAMS = new Set(['node', 'python', 'bash', 'powershell']);
 const ID = /^[a-z0-9][a-z0-9-]*$/;
@@ -64,7 +66,7 @@ const ID = /^[a-z0-9][a-z0-9-]*$/;
  * @property {string} [publisher]
  * @property {string} [url]
  * @property {string} [licence]
- * @property {'OGL' | 'CC-BY' | 'CC-BY-SA' | 'public-domain' | 'facts-with-citation' | 'owner-permission' | 'unknown'} [rights]
+ * @property {'OGL' | 'CC-BY' | 'CC-BY-SA' | 'public-domain' | 'facts-with-citation' | 'linked-only' | 'owner-permission' | 'unknown'} [rights]
  * @property {string} [citation]
  * @property {string} [note]
  */

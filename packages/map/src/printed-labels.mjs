@@ -13,7 +13,7 @@
  * descriptions before the late 1960s, so a historical label is the newspaper's or the report's,
  * not the ballot paper's.
  *
- * Browse (browse/browse.js) is not bundled and carries its own copy of the few lines below;
+ * Browse (site/browse/printed-labels.js) is not bundled and carries its own copy of the few lines below;
  * the storage key and the root attribute are the same, so one choice serves both.
  */
 

@@ -36,7 +36,7 @@ import { localPathForUrl, recordPaths } from './paths.mjs';
 const readDocument = (file, fallback) => /** @type {BrowseDocument | F} */ (readJson(file, fallback));
 
 /**
- * Read a sharded index the way browse.js does (its readIndex).
+ * Read a sharded index the way Browse does (site/browse/data.js loadIndex).
  * @param {string} file
  * @param {RecordPaths} paths
  * @returns {{ manifest: Record<string, unknown>, items: BrowseItem[] }}

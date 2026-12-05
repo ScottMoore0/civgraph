@@ -128,13 +128,21 @@ for (const pageDef of PAGES) {
  * Functions, so the page is the Function's own render, served at its path.
  */
 /*
- * Specimens whose axe findings the app shares, by specimen id: the rules allowed there until the
- * app is fixed, and nothing else. map-stv-viewer (the classic STV count viewer, w41-r7-stv): its
- * figures are outlined (text-shadow, text-stroke), which axe does not see, so it reads black on a dark bar
- * (color-contrast), and the credit line's links are told from its text by colour alone
- * (link-in-text-block). Fixing either changes the app (LANDING w41-r7-stv, for the owner).
+ * One narrow, documented axe exception (owner, 5 Dec 2026, item 21): color-contrast on the figures
+ * of the classic STV count viewer's specimen (map-stv-viewer, w41-r7-stv), and nowhere else. The
+ * figures (the stage numbers, the quota and the running totals with their status over the bars, and
+ * in the dark theme the percentages) are white or gold text outlined in black with text-shadow and
+ * -webkit-text-stroke (packages/map/stv-viewer/stages.css, election-viewer.css; the dark percentages
+ * in site/assets/css/main.css). axe measures the text colour against
+ * the panel or bar behind it and does not see the outline, which is what makes them readable. Every
+ * other rule still runs on the figures, and every rule, color-contrast included, on the rest of the
+ * specimen: its credit links are underlined (site/assets/css/main.css), so link-in-text-block holds.
  */
-const KNOWN_FINDINGS = { 'map-stv-viewer': ['color-contrast', 'link-in-text-block'] };
+const OUTLINED_FIGURES = {
+  frame: '[data-gallery-island="map-stv-viewer"] iframe',
+  selectors: ['.votes', '.stageNumber', '.inline-quota', '#quota-header-label', ':root[data-theme="dark"] .pctLabel'],
+  rule: 'color-contrast',
+};
 
 for (const size of SIZES) {
   for (const theme of ['light', 'dark']) {
@@ -157,14 +165,15 @@ for (const size of SIZES) {
       const AxeBuilder = require('@axe-core/playwright').default;
       // The apps' components draw themselves into frames (gallery.js drawIslands); axe reads them drawn.
       await expect(page.locator('[data-gallery-island]:not([data-ready="true"])')).toHaveCount(0);
-      const results = await new AxeBuilder({ page }).include('main').exclude(Object.keys(KNOWN_FINDINGS).map((id) => `[data-gallery-island="${id}"]`)).withTags(['wcag2a', 'wcag2aa']).analyze();
-      const found = results.violations.map((v) => `${v.id}: ${v.nodes.length} (${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')})`);
-      expect(found).toEqual([]);
-      // A specimen with findings the app has too, held for the owner: only those rules, nothing new.
-      for (const [id, rules] of Object.entries(KNOWN_FINDINGS)) {
-        const held = await new AxeBuilder({ page }).include(`[data-gallery-island="${id}"]`).withTags(['wcag2a', 'wcag2aa']).analyze();
-        expect(held.violations.map((v) => v.id).filter((rule) => !rules.includes(rule)), id).toEqual([]);
-      }
+      const figures = OUTLINED_FIGURES.selectors.map((selector) => [OUTLINED_FIGURES.frame, selector]);
+      const describe = (violations) => violations.map((v) => `${v.id}: ${v.nodes.length} (${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(', ')})`);
+      let everything = new AxeBuilder({ page }).include('main');
+      for (const figure of figures) everything = everything.exclude(figure);
+      expect(describe((await everything.withTags(['wcag2a', 'wcag2aa']).analyze()).violations)).toEqual([]);
+      // The outlined figures: every rule but the one the outline defeats.
+      let outlined = new AxeBuilder({ page });
+      for (const figure of figures) outlined = outlined.include(figure);
+      expect(describe((await outlined.withTags(['wcag2a', 'wcag2aa']).disableRules([OUTLINED_FIGURES.rule]).analyze()).violations), 'map-stv-viewer figures').toEqual([]);
 
       await page.waitForTimeout(300);
       await page.screenshot({ path: path.join(OUT, `design-system-${size.width}-${theme}.png`), fullPage: true });

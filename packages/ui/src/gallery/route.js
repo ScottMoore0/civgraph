@@ -407,8 +407,8 @@ function mapStvViewerMarkup() {
  * its pages (dark rules on :root included), while its element rules (the Elections app styles every
  * h2) cannot restyle the gallery.
  * `render` is markup written here by the app's real code where that code is a package module (the
- * PRONI record view), or, for Browse, the markup its templates in browse.js write (markup only so
- * far: browse.js exports none of them); `module` is a served module whose
+ * PRONI record view), or, for Browse, the markup its templates in site/browse/ write (markup only so
+ * far: the gallery, a package, does not import served pages' code); `module` is a served module whose
  * drawSpecimen(id, root, sample) draws the specimen in the browser with the app's own functions (the
  * Elections charts). `frameClass` is the class of the element the specimen sits in, as on its page
  * (the Elections app's main column), `bodyAttributes` those of the app's own <body>, `frameStyle` rules
@@ -483,15 +483,17 @@ export const APP_SPECIMENS = [
     id: 'libraries-record', title: 'Irish University Libraries Search: a record page (Held by, sections, pager)', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['recordPage', 'heldBySection'],
     stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
   },
+  // The totals row's renderer (renderPortalStat) left Browse on 28 Nov 2026 (3f0c89ba07, Browse
+  // phase 0); its markup stays here, with its baseline, until the owner decides (LANDING w42-cleanup).
   {
-    id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/browse.js', functions: ['renderPortalStat', 'renderListFilterControls'],
+    id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/lists.js', functions: ['renderListFilterControls'],
     stylesheets: ['browse/browse.css'],
     render: () => `<div class="browse-portal-stats" aria-label="Sample totals"><div class="browse-portal-stat"><strong>${siteNumber(22067)}</strong><span>Elections</span></div><div class="browse-portal-stat"><strong>${siteNumber(81540)}</strong><span>Candidacies</span></div><div class="browse-portal-stat"><strong>${siteNumber(38219)}</strong><span>People</span></div></div>`
       + '<section class="browse-controls" aria-label="Sample filters"><div class="browse-filter-grid"><label class="browse-filter"><span>Body</span><select><option value="">All</option><option>Sample council (12)</option></select></label><label class="browse-filter"><span>Sort by</span><select><option>Newest first</option></select></label></div>'
       + '<div class="browse-control-footer"><span>1 active filter.</span><button type="button" class="browse-btn">Clear filters</button></div></section>',
   },
   {
-    id: 'browse-table', title: 'Browse: compact record table', app: 'browse', source: 'site/browse/browse.js', functions: ['renderRegisterSourcePanel'],
+    id: 'browse-table', title: 'Browse: compact record table', app: 'browse', source: 'site/browse/detail.js', functions: ['renderRegisterSourcePanel'],
     stylesheets: ['browse/browse.css'],
     render: () => '<div class="browse-table-wrap" tabindex="0" role="region" aria-label="Sample provenance records"><table class="browse-table browse-table--compact"><caption class="visually-hidden">Sample provenance records</caption>'
       + '<thead><tr><th scope="col">Date</th><th scope="col">Category</th><th scope="col">Source</th><th scope="col">Method</th><th scope="col">Confidence</th></tr></thead>'
