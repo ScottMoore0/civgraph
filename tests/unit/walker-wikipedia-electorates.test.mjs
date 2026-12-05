@@ -9,7 +9,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,7 +18,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const read = (rel) => JSON.parse(readFileSync(path.join(ROOT, rel), 'utf8'));
 const DIR = 'data/elections/corrections/';
 const SRC = 'data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/';
-/** @typedef {{ sourceFile: string, date: string, constituency: string, electorate: number, page?: number }} WalkerRecord */
+/** @typedef {{ sourceFile: string, date: string, constituency: string, electorate: number, page?: number, heldAgrees?: boolean }} WalkerRecord */
 /** @type {{ records: WalkerRecord[], counts: { figures: number, byElection: Record<string, number> } }} */
 const PRE1918 = read(`${DIR}walker-pre1918-electorates.json`);
 /** @type {Array<{ sourceFile: string, electorate: number }>} */
@@ -78,4 +78,33 @@ test('the audit of 5 Dec 2026 settles these electorates', () => {
     const fix = FIXES.find((/** @type {{ sourceFile: string }} */ r) => r.sourceFile === file);
     assert.deepEqual(fix?.operations, [{ op: 'set', path: 'Constituency.countInfo.Total_Electorate', value: '695' }]);
   }
+});
+
+// Stream w42-electorates2 (5 Dec 2026, owner's item 25). Civgraph builds the 1918 general election in
+// Ireland from the Dail 1918 import, so Walker's 1918 records point at those files (they had pointed at
+// house-of-commons files that are never built, so none applied); each was read on the page.
+const DAIL_1918 = 'data/elections-source/data/elections/dail-eireann/1918-12-14/';
+test("Walker's 1918 records point at the built Dail 1918 files", () => {
+  const r1918 = PRE1918.records.filter((r) => r.date === '1918-12-14');
+  assert.equal(r1918.length, 67);
+  assert.deepEqual(r1918.filter((r) => !r.sourceFile.startsWith(DAIL_1918)).map((r) => r.sourceFile), []);
+  for (const r of PRE1918.records) assert.ok(existsSync(path.join(ROOT, r.sourceFile)), r.sourceFile);
+  const at = (/** @type {string} */ f) => walker.get(`${DAIL_1918}${f}.json`);
+  assert.equal(at('dublin-st-jamess'), 13121, "Dublin St James's 1918: 17,642 was St Michan's figure");
+  assert.equal(at('kings-county'), 25702);
+  assert.equal(at('monaghan-north'), 16175, "Monaghan North 1918: 16,164 was Monaghan South's figure");
+  assert.equal(at('galway-east'), 17777);
+});
+
+test('the 79 Wikipedia-only electorates of the audit: what changed', () => {
+  // Belfast East 1931: Walker 1918-92, p. 18 (the same figure as Wikipedia, which no longer supplies it)
+  const belfast = PRE1918.records.find((r) => r.sourceFile === `${SRC}1931-10-27/belfast-east.json`);
+  assert.equal(belfast?.electorate, 57166);
+  // Wicklow 1848: Wikipedia's "1,386 (1847 figure)" transposes Walker's 1847 figure, 1,836
+  const wicklow = `${SRC}1848-04-27/wicklow.json`;
+  assert.ok(!WIKIPEDIA.some((r) => r.sourceFile === wicklow));
+  const fix = FIXES.find((/** @type {{ sourceFile: string }} */ r) => r.sourceFile === wicklow);
+  assert.deepEqual(fix?.operations, [{ op: 'set', path: 'Constituency.countInfo.Total_Electorate', value: '1836' }]);
+  // Newry and Armagh 2010: the Electoral Office's 74,308 comes from the official-records fix
+  assert.ok(!WIKIPEDIA.some((r) => r.sourceFile === `${SRC}2010-05-06/newry-and-armagh.json`));
 });
