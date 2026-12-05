@@ -14,6 +14,7 @@ import { loadElectionPage, loadPersonContestSources } from '@civgraph/api/pages/
 import { electionBody } from '@civgraph/ui/templates/records/election.js';
 import { personBody } from '@civgraph/ui/templates/records/person.js';
 import { toHtmlString } from '@civgraph/core/html.js';
+import { browseScript } from '../../scripts/lib/browse-source.mjs';
 
 const PREFIX = 'data/elections-source/data/elections/';
 const sqlite = new DatabaseSync(':memory:');
@@ -136,12 +137,8 @@ async function loadBrowse(fetchJson) {
   };
   ctx.window = ctx;
   ctx.self = ctx;
-  const imports = {};
-  let source = readFileSync('site/browse/browse.js', 'utf8');
-  for (const [, , spec] of source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm)) {
-    imports[spec] = await import(new URL(spec, new URL('../../site/browse/browse.js', import.meta.url)).href);
-  }
-  source = source.replace(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm, (_m, names, spec) => `const {${names}} = __imports[${JSON.stringify(spec)}];`);
+  // Browse is its entry script and the modules split out of it (refactor R8c), run as one script.
+  const { source, imports } = await browseScript();
   ctx.__imports = imports;
   vm.createContext(ctx);
   vm.runInContext(source, ctx, { filename: 'browse.js' });

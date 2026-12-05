@@ -38,7 +38,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { BROWSE_DIR, localPathForUrl } from '@civgraph/loader/paths.mjs';
 
-const BROWSE_JS = 'site/browse/browse.js';
+// Browse's record types, ENTITY_CONFIG, in the module the R8c split put them in (5 Dec 2026).
+const BROWSE_JS = 'site/browse/context.js';
 // The Browse tree the record build wrote (tmp/records/browse under CIVGRAPH_BUILD_DIR, else
 // data/browse); its shard URLs resolve into the same tree.
 const DATA_ROOT = BROWSE_DIR;
@@ -48,7 +49,7 @@ if (!existsSync(path.join(DATA_ROOT, 'index.json'))) {
 }
 
 const source = readFileSync(BROWSE_JS, 'utf8');
-const start = source.indexOf('const ENTITY_CONFIG = {');
+const start = source.indexOf('const ENTITY_CONFIG = {'); // exported: `export const ENTITY_CONFIG = {`
 if (start === -1) {
   console.error(`FAIL: ENTITY_CONFIG not found in ${BROWSE_JS}. If it was renamed, update this validator --`);
   console.error('  a validator that cannot find what it checks must fail, not pass.');
