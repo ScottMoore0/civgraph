@@ -8,7 +8,7 @@
 // added the Newtownards Castle Area (two nominees for three seats, one seat recorded short) and Donaghadee
 // (the one contested area, filed as partial).
 //
-//   node --test tests/elections/ni-council-rounds-1920.test.mjs
+//   npm run test:elections-unit (this file is in its list)
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
