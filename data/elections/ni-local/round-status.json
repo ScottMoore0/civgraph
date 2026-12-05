@@ -6107,11 +6107,8 @@
    "calendar": "held",
    "kind": "annual thirds",
    "workRound": "1924-01-15",
-   "work": "held",
-   "heldAreas": [
-    "Carrickfergus (4 of 6 seats)"
-   ],
-   "excluded": "1 contest(s) whose names were not found on the cited page or any cached page nearby (citation unconfirmed)"
+   "work": "done",
+   "expectedAreas": 1
   },
   {
    "slug": "coleraine-borough-council",
@@ -7759,11 +7756,8 @@
    "calendar": "held",
    "kind": "annual thirds",
    "workRound": "1928-01-16",
-   "work": "held",
-   "heldAreas": [
-    "Ballyclare"
-   ],
-   "excluded": "status held"
+   "work": "partial",
+   "expectedAreas": 1
   },
   {
    "slug": "ballymena-borough-council",
@@ -12236,7 +12230,7 @@
    "kind": "triennial",
    "workRound": "1939-06-01",
    "work": "partial",
-   "excluded": "status partial"
+   "expectedAreas": 7
   },
   {
    "slug": "newry-no-1-rural-district-council",
@@ -13711,13 +13705,8 @@
    "pollDate": "1952-05-21",
    "calendar": "held",
    "kind": "triennial",
-   "work": "held",
-   "heldAreas": [
-    "South Ward",
-    "North Ward"
-   ],
-   "expectedAreas": 2,
-   "excluded": "2 contest(s) whose names were not found on the cited page or any cached page nearby (citation unconfirmed)"
+   "work": "partial",
+   "expectedAreas": 2
   },
   {
    "slug": "ballyclare-urban-district-council",
@@ -13930,8 +13919,8 @@
    "pollDate": "1952-05-21",
    "calendar": "held",
    "kind": "triennial",
-   "work": "held",
-   "excluded": "status held"
+   "work": "partial",
+   "expectedAreas": 1
   },
   {
    "slug": "newry-urban-district-council",
@@ -15392,7 +15381,7 @@
    "pollDate": "1958-06-05",
    "calendar": "held",
    "kind": "triennial",
-   "work": "done"
+   "work": "partial"
   },
   {
    "slug": "enniskillen-rural-district-council",
@@ -16272,8 +16261,8 @@
    "pollDate": "1964-05-20",
    "calendar": "held",
    "kind": "triennial",
-   "work": "held",
-   "excluded": "status held"
+   "work": "partial",
+   "expectedAreas": 1
   },
   {
    "slug": "banbridge-urban-district-council",
@@ -16530,7 +16519,9 @@
    "round": "1964-06-04",
    "pollDate": "1964-06-04",
    "calendar": "held",
-   "kind": "triennial"
+   "kind": "triennial",
+   "work": "partial",
+   "expectedAreas": 14
   },
   {
    "slug": "ballymena-rural-district-council",
