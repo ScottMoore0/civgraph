@@ -1,0 +1,469 @@
+// Stage: the election manifest -> Browse election, contest and NI local-group records.
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { canonicalElectionTitle, compareElectionsNewestFirst, electionResultEntryLabel } from '../../lib/election-names.mjs';
+import { localPathForUrl } from '@civgraph/loader/paths.mjs';
+import { buildNiLocalGroupEntry, groupNiLocalRounds, isIrelandLocalYear } from '@civgraph/map/ni-local-groups.mjs';
+import { ROOT, SAMPLE_RELATED_LIMIT } from './context.mjs';
+import { cleanText, normalizeArray, normalizeReferences, electionGeographyLabel, compactJoin, compactObject, slugify, mainElectionLayerId, interactiveLayerUrl, sumNumbers } from './records.mjs';
+import { readJson } from './json-io.mjs';
+import { thumbnailForCandidates } from './thumbnails.mjs';
+import { isNorthernIrelandForumRegionalList, buildElectionReferences, buildElectionResultReferences, resolvedElectionArticle } from './election-references.mjs';
+/** @typedef {import('./types.mjs').ManifestEntry} ManifestEntry */
+/** @typedef {import('./types.mjs').ElectionDetail} ElectionDetail */
+/** @typedef {import('./types.mjs').ElectionAbout} ElectionAbout */
+/** @typedef {import('./types.mjs').ElectionArticle} ElectionArticle */
+/** @typedef {import('./types.mjs').NiElectionRecord} NiElectionRecord */
+/** @typedef {import('./types.mjs').AboutCache} AboutCache */
+/** @typedef {import('./types.mjs').BrowseElection} BrowseElection */
+
+// What an election is, in a few sentences with links (Phelim Birch's descriptions document,
+// data/catalogue/descriptions.json): the election page's lede, its links among the references.
+// (A function, read on first use: main() runs before this module's later constants exist.)
+/**
+ * @param {string} key
+ * @returns {ElectionAbout | undefined}
+ */
+function electionAboutFor(key) {
+  if (!/** @type {AboutCache} */ (electionAboutFor).all) {
+    try {
+      const doc = JSON.parse(readFileSync(path.join(ROOT, 'data/catalogue/descriptions.json'), 'utf8'));
+      /** @type {AboutCache} */ (electionAboutFor).all = doc.elections || {};
+      // Who wrote them, credited under the description (citations review P07, 24 Nov 2026).
+      /** @type {AboutCache} */ (electionAboutFor).author = typeof doc.author === 'string' ? doc.author.trim() : '';
+    } catch { /** @type {AboutCache} */ (electionAboutFor).all = {}; }
+  }
+  // set just above
+  return /** @type {Record<string, ElectionAbout>} */ (/** @type {AboutCache} */ (electionAboutFor).all)[key];
+}
+
+/**
+ * A national contest's results by area (the presidential elections by Dáil constituency), from the
+ * manifest entry's geography modes: the area geography's label, map and size, and the map link
+ * that opens the election on it. The table itself comes from /_api/elections?view=areas.
+ * @param {ManifestEntry} entry
+ * @param {string} layerId
+ */
+function areaResultsOf(entry, layerId) {
+  const mode = (entry.geographyModes || []).find((m) => m?.dataKind === 'area-results');
+  if (!mode) return undefined;
+  return compactObject({
+    modeId: mode.id,
+    label: mode.label,
+    sourceMapId: mode.sourceMapId,
+    areas: mode.totalConstituencies,
+    matched: mode.matchedCount,
+    counts: mode.numCounts,
+    interactiveUrl: interactiveLayerUrl(layerId, { electionGeographyMode: mode.id })
+  });
+}
+
+/**
+ * @param {{ elections?: ManifestEntry[] }} manifest
+ * @param {Set<string>} thumbnailIds
+ * @returns {BrowseElection[]}
+ */
+export function buildElections(manifest, thumbnailIds) {
+  return (manifest.elections || []).map((entry) => {
+    const about = electionAboutFor(entry.key);
+    const title = cleanText(entry.displayTitle || canonicalElectionTitle(entry) || entry.body || entry.bodySlug || entry.key);
+    const layerId = mainElectionLayerId(entry);
+    // A date whose first four characters are a number is there.
+    const decade = Number.isFinite(Number(entry.date?.slice(0, 4))) ? `${Math.floor(Number(/** @type {string} */ (entry.date).slice(0, 4)) / 10) * 10}s` : null;
+    return compactObject({
+      id: entry.key,
+      key: entry.key,
+      type: 'election',
+      entryKind: 'election',
+      title,
+      body: cleanText(entry.body || title),
+      bodySlug: entry.bodySlug || slugify(title),
+      date: entry.date || null,
+      year: entry.year || Number(entry.date?.slice(0, 4)) || null,
+      decade,
+      subtitle: cleanText(entry.displaySubtitle || ''),
+      description: about ? about.text.join(' ') : undefined,
+      descriptionBy: about ? /** @type {AboutCache} */ (electionAboutFor).author || undefined : undefined,
+      provider: cleanText(entry.displayProvider || entry.body || ''),
+      category: 'Elections',
+      geography: electionGeographyLabel(entry),
+      contestType: entry.contestType || null,
+      kind: entry.kind || null,
+      votingSystem: entry.votingSystem || null,
+      contestStatus: entry.contestStatus || null,
+      candidateRowsExpected: entry.candidateRowsExpected,
+      transferDataExpected: entry.transferDataExpected,
+      votesPerElector: entry.votesPerElector,
+      constituencies: normalizeArray(entry.constituencies).slice(0, SAMPLE_RELATED_LIMIT),
+      totalConstituencies: entry.totalConstituencies || entry.constituencies?.length || 0,
+      matchedCount: entry.matchedCount || 0,
+      unmatchedCount: entry.unmatchedCount || 0,
+      sourceMapId: entry.sourceMapId || null,
+      layerId: entry.layerId || null,
+      labelProperty: entry.labelProperty || null,
+      areaResults: areaResultsOf(entry, layerId),
+      loadable: Boolean(entry.loadable),
+      placeholder: Boolean(entry.placeholder),
+      status: entry.placeholder ? 'not yet converted' : entry.loadable ? 'available' : 'metadata only',
+      resultUrl: entry.resultUrl || null,
+      anchorUrl: entry.anchorUrl || null,
+      references: normalizeReferences([
+        ...(entry.references || []),
+        ...(about?.links || []),
+        // The election's Wikidata item, where Wikipedia has an article for it (2026-10-13); the
+        // guard found the article, so the lookups after it do too.
+        ...(resolvedElectionArticle(entry.key)?.qid ? [{ label: `Wikidata: ${/** @type {ElectionArticle} */ (resolvedElectionArticle(entry.key)).qid}`, url: `https://www.wikidata.org/wiki/${/** @type {ElectionArticle} */ (resolvedElectionArticle(entry.key)).qid}`, source: 'Wikidata' }] : []),
+      ]),
+      previousKey: entry.previousKey || null,
+      thumbnail: thumbnailForCandidates(thumbnailIds, [entry.sourceMapId, entry.layerId], title, 'election'),
+      interactiveUrl: interactiveLayerUrl(layerId),
+      browseUrl: `/browse/elections/${encodeURIComponent(entry.key)}`
+    });
+  // Every election has a title (its key at worst).
+  }).filter((entry) => entry.key).sort((a, b) => compareElectionsNewestFirst(a, b) || /** @type {string} */ (a.title).localeCompare(/** @type {string} */ (b.title)));
+}
+
+/**
+ * A year of pre-1973 Northern Ireland council elections as one Browse record: the councils that
+ * polled (each linking to its own round's page), the parties' seats and votes over all of them,
+ * and the map link that opens the year grouped (packages/map/app/ni-local-view.js).
+ * @param {BrowseElection[]} parentElections
+ * @returns {BrowseElection[]}
+ */
+export function buildNiLocalGroupRecords(parentElections) {
+  // groupNiLocalRounds reads a round's key, date, body and bodySlug; its ElectionRecord asks for
+  // whole party-table rows, which a Browse record's compacted rows need not have.
+  const groups = groupNiLocalRounds(/** @type {(BrowseElection & NiElectionRecord)[]} */ (parentElections));
+  return [...groups].map(([year, rounds]) => {
+    const group = buildNiLocalGroupEntry(year, rounds);
+    const parties = new Map();
+    for (const round of rounds) {
+      for (const row of round.partySummary || []) {
+        if (!row.party) continue;
+        if (!parties.has(row.party)) parties.set(row.party, { party: row.party, stood: 0, seats: 0, votes: 0, unopposedSeats: 0, colour: row.colour });
+        const sum = parties.get(row.party);
+        sum.stood += Number(row.stood) || 0;
+        sum.seats += Number(row.seats) || 0;
+        sum.votes += Number(row.votes) || 0;
+        // Seats returned unopposed: counted as seats, never as votes (election-domain buildPartySummary).
+        sum.unopposedSeats += Number(row.unopposedSeats) || 0;
+      }
+    }
+    const totalVotes = [...parties.values()].reduce((n, row) => n + row.votes, 0);
+    const partySummary = [...parties.values()]
+      .sort((a, b) => b.seats - a.seats || b.votes - a.votes)
+      .map((row) => compactObject({ ...row, unopposedSeats: row.unopposedSeats || undefined, share: totalVotes && row.votes ? Math.round((row.votes / totalVotes) * 10000) / 100 : undefined }));
+    const councils = rounds.map((round) => compactObject({
+      key: round.key,
+      title: round.title,
+      body: round.body,
+      date: round.date,
+      subtitle: round.subtitle,
+      browseUrl: round.browseUrl
+    }));
+    const thumbnail = rounds.find((round) => round.thumbnail)?.thumbnail;
+    const params = new URLSearchParams({ electionBody: group.body, electionDate: group.date });
+    return compactObject({
+      id: group.key,
+      key: group.key,
+      slug: slugify(group.key),
+      // A pre-1921 year was briefly ni-local-YYYY (never published): that address still finds it.
+      previousSlugs: (group.previousKeys || []).flatMap((key) => [slugify(key), key]),
+      type: 'election',
+      entryKind: 'election',
+      title: group.displayTitle,
+      body: group.body,
+      bodySlug: group.bodySlug,
+      date: group.date,
+      year: Number(year),
+      decade: `${Math.floor(Number(year) / 10) * 10}s`,
+      subtitle: group.displaySubtitle,
+      description: `The council elections held ${isIrelandLocalYear(year) ? 'in Ireland' : 'in Northern Ireland'} in ${year} for which Civgraph holds results: ${group.councilCount} council${group.councilCount === 1 ? '' : 's'}${group.hasAldermen ? ' and their aldermanic polls' : ''}. Open it on the map to see the results by ward and DED, county electoral division, town, district or county.`,
+      provider: group.body,
+      category: 'Elections',
+      geography: isIrelandLocalYear(year) ? 'Ireland' : 'Northern Ireland',
+      contestType: 'election',
+      kind: 'general',
+      // Searched: a council's name finds its year.
+      constituencies: [...new Set(rounds.map((round) => round.body))],
+      totalConstituencies: group.councilCount,
+      loadable: true,
+      status: 'available',
+      partySummary: partySummary.slice(0, 24),
+      councils,
+      roundKeys: group.roundKeys,
+      thumbnail,
+      interactiveUrl: `/maps/#${params.toString()}`,
+      browseUrl: `/browse/elections/${encodeURIComponent(group.key)}`
+    });
+  }).sort((a, b) => compareElectionsNewestFirst(a, b));
+}
+
+// Corrections to an election's title that the source files cannot carry. The fifteen
+// by-elections of 23 January 1986, held on one day when the unionist MPs resigned their seats
+// over the Anglo-Irish Agreement, are filed as a general election and were titled "1986 UK
+// general election in Northern Ireland" on every Browse page that named them.
+// (A function, not a module const: main() runs on import, before a later const is initialised.)
+/**
+ * @param {string | undefined} key
+ */
+function electionTitleOverride(key) {
+  // An undefined key finds no override.
+  return /** @type {Record<string, { title: string, kind: string } | undefined>} */ ({
+    'house-of-commons-of-the-united-kingdom__1986-01-23': { title: '1986 Northern Ireland by-elections', kind: 'by-election' }
+  })[/** @type {string} */ (key)];
+}
+
+/**
+ * One spelling for one thing: the sources mix "bye-election" (Irish usage) and "by-election".
+ * @param {unknown} title
+ */
+function readerElectionTitle(title) {
+  return cleanText(title).replace(/\b([Bb])ye-election/g, '$1y-election');
+}
+
+/**
+ * Titles and dates as a reader sees them, applied before contests, parties and people copy the
+ * title. The detail's displayTitle is set too, because buildParties and buildPersons read it.
+ * A referendum's `date` arrives with its question appended ("2024-03-08-care", from the key),
+ * which the cards printed as the date; only the date part is kept. The detail's own date is
+ * left alone: the map layer ids are made from it.
+ * @param {BrowseElection[]} elections
+ * @param {Map<string | undefined, ElectionDetail>} details
+ */
+export function applyElectionReaderFixes(elections, details) {
+  for (const election of elections) {
+    const override = electionTitleOverride(election.key);
+    const title = override?.title || readerElectionTitle(election.title);
+    election.title = title;
+    if (override?.kind) election.kind = override.kind;
+    const isoDate = /^\d{4}(?:-\d{2}(?:-\d{2})?)?/.exec(String(election.date || ''))?.[0] || null;
+    if (election.date && isoDate !== election.date) election.date = isoDate;
+    const detail = details.get(election.key);
+    if (detail) {
+      detail.displayTitle = title;
+      if (override?.kind) detail.kind = override.kind;
+    }
+  }
+}
+
+/**
+ * @param {BrowseElection[]} elections
+ * @returns {Map<string, ElectionDetail>}
+ */
+export function readElectionDetails(elections) {
+  const detailFiles = new Map();
+  for (const election of elections) {
+    const fullPath = localPathForUrl(election.resultUrl || `/render/metadata/elections-test2/${election.key}.json`);
+    // existsSync(null) is false: past this line the path is a string.
+    if (!existsSync(/** @type {string} */ (fullPath))) continue;
+    try {
+      const detail = /** @type {ElectionDetail} */ (JSON.parse(readFileSync(/** @type {string} */ (fullPath), 'utf8')));
+      detailFiles.set(election.key, detail);
+      Object.assign(election, compactObject({
+        title: cleanText(detail.displayTitle || canonicalElectionTitle(detail) || detail.body || election.title),
+        body: cleanText(detail.body || election.body),
+        provider: cleanText(detail.displayProvider || election.provider),
+        subtitle: cleanText(detail.displaySubtitle || election.subtitle),
+        availableStyleModes: normalizeArray(detail.availableStyleModes),
+        partySummary: normalizeArray(detail.mainLikePartySummary || detail.partySummary).slice(0, 16).map((party) => compactObject({
+          party: party.party,
+          // The party's id and the labels as printed it counts (the one party resolver).
+          partyId: party.partyId,
+          labels: party.labels?.length ? party.labels : undefined,
+          seats: party.seats ?? party.elected,
+          stood: party.stood,
+          votes: party.votes ?? party.firstPrefs,
+          share: party.share,
+          unopposedSeats: party.unopposedSeats || undefined,
+          colour: party.colour || party.color
+        })),
+        totals: compactObject({
+          seats: detail.mainLikeTotals?.seats || sumNumbers(detail.partySummary, 'seats'),
+          validPoll: detail.mainLikeTotals?.validPoll || sumNumbers(detail.partySummary, 'votes'),
+          constituencies: detail.totalConstituencies || detail.constituencies?.length || election.totalConstituencies
+        }),
+        references: buildElectionReferences(election, detail)
+      }));
+    } catch (error) {
+      // the read, the parse and the builders above throw Errors
+      console.warn(`Could not read election detail ${fullPath}: ${/** @type {Error} */ (error).message}`);
+    }
+  }
+  return detailFiles;
+}
+
+/**
+ * @param {BrowseElection[]} parentElections
+ * @param {Map<string, ElectionDetail>} electionDetails
+ * @returns {BrowseElection[]}
+ */
+export function buildElectionResultSubEntries(parentElections, electionDetails) {
+  const byKey = new Map(parentElections.map((election) => [election.key, election]));
+  /** @type {BrowseElection[]} */
+  const entries = [];
+  for (const [key, detail] of electionDetails) {
+    const parent = byKey.get(key);
+    if (!parent) continue;
+    const parentTitle = cleanText(detail.displayTitle || parent.title || canonicalElectionTitle(detail));
+    const common = {
+      parentElectionKey: parent.key,
+      parentTitle,
+      // the parent was found by its key
+      parentBrowseUrl: `/browse/elections/${encodeURIComponent(/** @type {string} */ (parent.slug || parent.key))}`,
+      body: parent.body,
+      bodySlug: parent.bodySlug,
+      bodyGroup: parent.bodyGroup,
+      date: parent.date,
+      year: parent.year,
+      decade: parent.decade,
+      provider: parent.provider,
+      category: parent.category,
+      geography: parent.geography,
+      sourceMapId: parent.sourceMapId,
+      layerId: parent.layerId,
+      contestType: parent.contestType || detail.contestType || null,
+      kind: parent.kind || detail.kind || null,
+      votingSystem: parent.votingSystem || detail.votingSystem || null,
+      contestStatus: parent.contestStatus || detail.contestStatus || null,
+      candidateRowsExpected: parent.candidateRowsExpected ?? detail.candidateRowsExpected,
+      transferDataExpected: parent.transferDataExpected ?? detail.transferDataExpected,
+      votesPerElector: parent.votesPerElector || detail.votesPerElector || null,
+      loadable: parent.loadable,
+      placeholder: parent.placeholder,
+      status: parent.status,
+      resultUrl: parent.resultUrl,
+      anchorUrl: parent.anchorUrl,
+      references: parent.references,
+      thumbnail: parent.thumbnail,
+      interactiveUrl: parent.interactiveUrl
+    };
+    entries.push(compactObject({
+      ...common,
+      id: `${parent.key}::overall`,
+      key: `${parent.key}::overall`,
+      slug: `${slugify(parent.key)}-overall-results`,
+      type: 'election',
+      entryKind: 'election-overall-result',
+      resultKind: 'overall',
+      resultName: 'Overall results',
+      title: electionResultEntryLabel(parentTitle, null, { overall: true }),
+      subtitle: compactJoin(['Overall election result', parent.subtitle]),
+      description: `Overall results for ${parentTitle}.`,
+      totalConstituencies: detail.totalConstituencies || parent.totalConstituencies,
+      matchedCount: detail.matchedCount ?? parent.matchedCount,
+      unmatchedCount: detail.unmatchedCount ?? parent.unmatchedCount,
+      partySummary: parent.partySummary,
+      totals: parent.totals,
+      references: buildElectionResultReferences(parent, detail, null, { overall: true }),
+      resultMetadata: compactObject({
+        kind: 'overall',
+        partySummaryRows: normalizeArray(detail.mainLikePartySummary || detail.partySummary).length,
+        constituencyResults: normalizeArray(detail.results).length
+      }),
+      browseUrl: `/browse/elections/${encodeURIComponent(`${slugify(parent.key)}-overall-results`)}`
+    }));
+
+    for (const result of normalizeArray(detail.results)) {
+      const resultName = cleanText(result.constituency || result.featureName || result.matchName);
+      if (!resultName) continue;
+      const regionalList = isNorthernIrelandForumRegionalList(detail, resultName);
+      const displayResultName = regionalList ? 'Regional List' : resultName;
+      const slug = `${slugify(parent.key)}-${slugify(displayResultName)}`;
+      entries.push(compactObject({
+        ...common,
+        id: `${parent.key}::${slugify(displayResultName)}`,
+        key: `${parent.key}::${slugify(displayResultName)}`,
+        slug,
+        type: 'election',
+        entryKind: 'election-constituency-result',
+        resultKind: regionalList ? 'regional-list' : parent.bodyGroup === 'local-government' ? 'dea-result' : 'constituency-result',
+        resultName: displayResultName,
+        sourceResultName: resultName,
+        title: electionResultEntryLabel(parentTitle, displayResultName, { regionalList }),
+        subtitle: compactJoin([regionalList ? 'Regional List result' : 'Constituency / DEA result', parentTitle]),
+        description: `${displayResultName} result in ${parentTitle}.`,
+        constituency: resultName,
+        featureId: result.featureId || null,
+        featureName: result.featureName || null,
+        matched: Boolean(result.matched),
+        localBody: result.localBody || null,
+        contestType: result.contestType || parent.contestType || detail.contestType || null,
+        kind: result.kind || parent.kind || detail.kind || null,
+        votingSystem: result.votingSystem || parent.votingSystem || detail.votingSystem || null,
+        contestStatus: result.contestStatus || parent.contestStatus || detail.contestStatus || null,
+        candidateRowsExpected: result.candidateRowsExpected ?? parent.candidateRowsExpected ?? detail.candidateRowsExpected,
+        transferDataExpected: result.transferDataExpected ?? parent.transferDataExpected ?? detail.transferDataExpected,
+        votesPerElector: result.votesPerElector || parent.votesPerElector || detail.votesPerElector || null,
+        partySummary: normalizeArray(result.partySummary || result.summary || result.parties).slice(0, 16),
+        references: buildElectionResultReferences(parent, detail, result),
+        resultMetadata: compactObject({
+          kind: regionalList ? 'regional-list' : 'constituency',
+          constituency: resultName,
+          featureName: result.featureName,
+          matched: Boolean(result.matched),
+          localBody: result.localBody,
+          sourceFile: result.sourceFile
+        }),
+        browseUrl: `/browse/elections/${encodeURIComponent(slug)}`
+      }));
+    }
+  }
+  return entries.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(a.title || '').localeCompare(String(b.title || '')));
+}
+
+/**
+ * Belfast Gazette polling-district schedules and an election's "Rules and costs" (returning
+ * officers' charges, candidates' expense limits, Exchequer issues for returning officers'
+ * expenses), each with its Gazette citation. The committed file is built from the Gazette
+ * extracts by scripts/ingest/gazette-spn/build_gazette_election_extras.py, so this build never needs the
+ * Gazette folder. Fields are added only where there is data.
+ * @param {BrowseElection[]} parents
+ * @param {BrowseElection[]} contests
+ */
+export function applyGazetteElectionExtras(parents, contests) {
+  const extras = readJson('data/elections/gazette-election-extras.json', { elections: {}, contests: {} });
+  const electionExtras = extras.elections || {};
+  const contestExtras = extras.contests || {};
+  const seen = new Set();
+  for (const parent of parents) {
+    const extra = electionExtras[/** @type {string} */ (parent.key)];   // an election record has its key
+    if (!extra) continue;
+    seen.add(parent.key);
+    if (extra.pollingDistricts?.rows?.length) parent.gazettePollingDistricts = extra.pollingDistricts;
+    if (extra.rulesAndCosts?.length) parent.gazetteRulesAndCosts = extra.rulesAndCosts;
+  }
+  for (const contest of contests) {
+    const extra = contestExtras[/** @type {string} */ (contest.key)];
+    if (!extra) continue;
+    seen.add(contest.key);
+    if (extra.pollingDistricts?.rows?.length) contest.gazettePollingDistricts = extra.pollingDistricts;
+  }
+  const missing = [...Object.keys(electionExtras), ...Object.keys(contestExtras)].filter((key) => !seen.has(key));
+  if (missing.length) console.warn(`Gazette election extras with no Browse record: ${missing.join(', ')}`);
+}
+
+/**
+ * Northern Ireland council rounds 1921-67 that hold only some of the council's divisions or
+ * wards (data/elections/round-completeness.json): the election page and each of its results
+ * carry the round's one line, "Results for 3 of 22 district electoral divisions. ...", so a
+ * partial round is not read as the whole result. The map panel shows the same line.
+ * @param {BrowseElection[]} parents
+ * @param {BrowseElection[]} contests
+ */
+export function applyRoundCompleteness(parents, contests) {
+  const rounds = readJson('data/elections/round-completeness.json', { rounds: {} }).rounds || {};
+  const seen = new Set();
+  for (const parent of parents) {
+    const text = rounds[/** @type {string} */ (parent.key)]?.text;   // an election record has its key
+    if (!text) continue;
+    seen.add(parent.key);
+    parent.completenessNote = text;
+  }
+  for (const contest of contests) {
+    const text = rounds[/** @type {string} */ (contest.parentElectionKey)]?.text;   // a contest names its election
+    if (text) contest.completenessNote = text;
+  }
+  const missing = Object.keys(rounds).filter((key) => !seen.has(key));
+  if (missing.length) console.warn(`Round completeness lines with no Browse election: ${missing.join(', ')}`);
+}

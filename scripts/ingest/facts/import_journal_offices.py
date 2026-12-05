@@ -245,14 +245,15 @@ PARTY_NOT = {
 EVENTS = [
     {'party': 'aontu', 'type': 'founded', 'date': '2019', 'fact': '2047-8852.12284#2'},
     {'party': 'democratic-left', 'type': 'founded', 'date': '1992', 'fact': 'j.1475-6765.1993.tb00398.x#41'},
+    # Nora Bennis's National Party, split from Justin Barrett's of 2016 (owner approved 5 Dec 2026, w41-offices-merges)
+    {'party': 'national-party-1995', 'type': 'founded', 'date': '1995-12', 'fact': '07907189608406568#101'},
+    {'party': 'national-party-1995', 'type': 'launched', 'date': '1996-02', 'fact': '07907189708406579#87'},
     {'party': 'renua', 'type': 'launched', 'date': '2015-03-13', 'fact': '2047-8852.12127#1'},
     {'party': 'social-democrats', 'type': 'launched', 'date': '2015-07-15', 'fact': '2047-8852.12127#4'},
 ]
 EVENTS_NOT = {
     'j.1475-6765.1993.tb00398.x#43': 'Christian Centrist Party: not a party Civgraph holds',
     '07907189808406595#121': 'a government (Fianna Fáil-Progressive Democrats), not a party',
-    '07907189608406568#101': 'National Party (1995): Nora Bennis\'s party (Wikipedia, "Catholic Democrats (Ireland)": founded December 1995 as the National Party; the 1996 yearbook names her leader); Civgraph\'s national-party also holds the National Party of 2016 (its 2016-2024 candidacies): a split for the owner',
-    '07907189708406579#87': 'National Party (1996): as above (owner question 2)',
     '07907189308406519#96': 'New Agenda, the provisional name of Democratic Left: Civgraph has its renaming of 28 Mar 1992',
     '2047-8852.12053#4': 'Reform Alliance: a parliamentary group, not a party',
     '07907189508406552#104': 'Solidarity (Nora Bennis, 1994): not a party Civgraph holds',
@@ -274,6 +275,7 @@ PG_NOTES = {7: 'The Provisional Government took office and held its first meetin
 # ---------------------------------------------------------------- the seats and Speakers of the stage-4 articles before 1801
 K, H, M = 's0021121400028534#', 's0021121400024901#', 's0021121400034817#'
 UNION_END = {'end': '1800-12-31', 'ended': 'office-abolished'}
+B, P = '1750-0206.12438#', '1750-0206.12531#'   # the Parliamentary History appendices (stage3-irish-parliament)
 SEATS = [
     {'facts': [K + '4', K + '3'], 'person': '901394', 'seat': 'Maryborough', 'start': '1734', 'end': '1760',
      'evidence': 'the only person Civgraph holds as Warner Westenra, member for Maryborough by 18 March 1736'},
@@ -325,16 +327,65 @@ SEATS = [
      'evidence': 'the Speaker of 1703 Civgraph holds (person 900175), whom the article names as the whig leader'},
     {'facts': [M + '10'], 'person': '900779', 'office': 'irish-commons-speaker', 'start': '1756',
      'evidence': 'the Speaker Civgraph holds in office in 1758 (person 900779)'},
+    # w41-ip-research (owner approval of 5 Dec 2026: the stage-4 rows that fit the Irish Parliament model)
+    {'facts': [K + '41', K + '42'], 'with': 'John Pigott', 'seat': 'Maryborough', 'start': '1755-11', 'end': '1755-12-17',
+     'note': 'Returned at the by-election of November 1755 on the death of William Wall; declared not duly elected on '
+             '17 December 1755, when Bartholomew William Gilbert was seated.',
+     'evidence': "the same article's John Pigott, member for Banagher from 1761"},
+    {'facts': [H + '12'], 'decided': 'Sir Richard Cox', 'office': 'chief-justice-of-the-irish-kings-bench', 'startBy': '1712',
+     'stillInPostOn': '1713',
+     'note': "The article names him Chief Justice, in office 1712-13, without naming the court. The Dictionary of National "
+             "Biography ('Cox, Richard (1650-1733)') and Wikipedia ('Sir Richard Cox, 1st Baronet') both have him Lord Chief "
+             "Justice of the Queen's Bench for Ireland, appointed in 1711 and removed in 1714.",
+     'evidence': "Sir Richard Cox, 1st Baronet (1650-1733), registered by this import (decided by research, 4 Dec 2026); the court "
+                 "is the Queen's Bench in two sources: Dictionary of National Biography (1885-1900), 'Cox, Richard (1650-1733)' "
+                 "(appointed chief justice of the queen's bench 1711, removed on Anne's death); Wikipedia, 'Sir Richard Cox, 1st "
+                 "Baronet' (Lord Chief Justice of the Queen's Bench for Ireland 1711-1714)"},
+    {'facts': [M + '45'], 'person': '900217', 'office': 'irish-revenue-commissioner', 'start': '1755', 'began': 'appointed',
+     'note': 'Given a place at the revenue board in 1755, when Henry Boyle was restored as Chancellor of the Exchequer.',
+     'evidence': "the same article's Arthur Hill, Chancellor of the Exchequer 1754-55 (person 900217)"},
+    # members whose seat the article does not state: the Irish Parliament import's seat-not-recorded office
+    {'facts': [H + '33'], 'new': 'John Staunton', 'office': 'irish-commons-member', 'start': '1713',
+     'note': "The article names him returned for Galway in 1713 without saying borough or county. Wikipedia's list of "
+             "members has him member for Galway borough from 1703, declared not duly elected in 1715."},
+    {'facts': [H + '30'], 'new': 'Sir Redmond Everard', 'office': 'irish-commons-member', 'start': '1713',
+     'note': "The article names him returned in Tipperary at the general election of 1713; the defeated whig's petition "
+             "failed. Wikipedia's list of members has him member for Fethard (County Tipperary) 1713-15."},
+    # w41-ip-research follow-up: the Queen's and King's County rows the Irish Parliament import could not map (w41-tooling's
+    # list); joined to a held man only where two sources agree, and stage3-irish-parliament facts cited
+    {'facts': [K + '12', P + '126'], 'new': 'Ephraim Dawson', 'seat': "County Queen's County", 'start': '1715', 'end': '1746-08',
+     'ended': 'died', 'died': '1746',
+     'note': "Kearney names him the first of his family to sit for Queen's County or one of its boroughs, from 1715; the 1721 "
+             "division list has him member for Queen's County. Lodge (1789, vol. 3, Portarlington) has him chosen for the county "
+             "at the accession of George I and sitting until his death on 23 August 1746; Wikipedia has 27 August 1746."},
+    {'facts': [B + '732'], 'person': '900768', 'seat': "County King's County", 'start': '1713', 'end': '1714',
+     'evidence': "the same printed entry (Appendix 2, p. 336) as his Philipstown seat, which the Irish Parliament import "
+                 "registered as 900768; Wikipedia's list of members has John Moore, 1st Baron Moore, for King's County from 1713"},
+    {'facts': ['s0021121400016825#86'], 'person': '900724', 'seat': "County Queen's County", 'startBy': '1769-05-19',
+     'note': "Returned for both Queen's County and Portarlington (a double return, list no. 75). Wikipedia's list of members "
+             "has him member for Queen's County from 1768.",
+     'evidence': "the same list entry (no. 75, a double return) as his Portarlington seat (person 900724); Lodge (1789, vol. 3, "
+                 "Portarlington) and Wikipedia both have John Dawson, later 1st Earl of Portarlington, sitting for Portarlington "
+                 "and then for Queen's County"},
+    {'facts': [B + '149'], 'new': 'Sir Francis Blundell', 'seat': "County King's County", 'start': '1692', 'end': '1707',
+     'ended': 'died', 'born': '1643', 'died': '1707'},
+    {'facts': [P + '124'], 'new': 'Dudley Cosby', 'seat': "County Queen's County", 'startBy': '1721-10-14',
+     'note': "Wikipedia's list of members has him member for Queen's County from 1703."},
+    {'facts': ['S0021121400001140#158'], 'new': 'Richard Warburton', 'seat': "County Queen's County", 'startBy': '1736-03-18',
+     'note': "Wikipedia's list of members has Richard Warburton (1696-1771) member for Queen's County from 1729; another "
+             "Richard Warburton (person 901042) sat for Ballynakill 1727-47."},
+    {'facts': ['S0021121400001140#77'], 'new': 'Colley Lyons', 'seat': "County King's County", 'startBy': '1736-03-18',
+     'note': "Wikipedia's list of members has him member for King's County from 1727."},
 ]
+# w41-ip-research: a death the stage-4 articles give for a person this import registers (person id -> fact, year)
+LIFE = {'902022': (K + '98', '1782'), '902090': (M + '56', '1755')}
 # the stage-4 seat and office rows before 1801 not taken, and why (in the report)
 SEATS_NOT = {
     K + '1': 'agrees: William Wall, member for Maryborough 1713-1755, is held (person 901503)',
     K + '5': 'conflict, settled by research: the article has Robert Pigott in the seat to 1734 (inferred from Westenra\'s succession); Civgraph (901089) has him to his death in 1730, and Wikipedia\'s list of members (from Johnston-Liik) has Warner Westenra returned in 1730: Civgraph\'s date is kept',
-    K + '12': 'the seat is not stated (Queen\'s County or one of its boroughs)',
     K + '20': 'low confidence (the article cannot say which John Rochfort)',
     K + '35': 'low confidence (dates read from a garbled footnote)',
     H + '31': 'agrees: Thomas Bellew, member for Mullingar from 1713, is held (person 901299)',
-    H + '33': 'the seat is not stated (Galway borough or county)',
     H + '34': 'agrees: Henry Maxwell, member for Killybegs 1713-1714, is held (person 900585)',
     M + '9': 'agrees: Henry Boyle, Speaker 1733-1756, is held (person 900560)',
     M + '36': 'agrees: Lord George Sackville, Chief Secretary from 15 December 1750, is held (person 900850)',
@@ -563,6 +614,8 @@ def main():
     f4 = {r['fact_id']: r for r in csv.DictReader(open(os.path.join(a.stage4, 'facts.csv'), encoding='utf-8-sig'))}
     pf = {r['fact_id']: r for r in csv.DictReader(open(os.path.join(a.stage3, 'import', 'party-facts.csv'), encoding='utf-8-sig'))}
     facts = {**f3, **f4}
+    for r in csv.DictReader(open(os.path.join(a.irish_parliament, 'facts.csv'), encoding='utf-8-sig')):
+        facts.setdefault(r['fact_id'], r)     # the Irish Parliament extraction's rows a SEATS row cites (w41)
     for fid, r in pf.items():
         facts.setdefault(fid, {**r, 'fname': '', 'note': r['note']})
     cite = Cite(a.catalogue, facts)
@@ -872,6 +925,13 @@ def main():
             t['matchedBy'] = s['evidence']
             decided_regs[s['decided']]['tenures'].append(t)
             continue
+        if 'with' in s:         # joined to the registration an earlier row of the same article makes (w41)
+            hosts = [r for r in registrations if r['display'] == s['with']]
+            if len(hosts) != 1:
+                sys.exit(f"FAIL: {s['with']}: {len(hosts)} registrations of that name to join")
+            t['matchedBy'] = s['evidence']
+            hosts[0]['tenures'].append(t)
+            continue
         if 'person' in s:
             t['personId'], t['matchedBy'] = s['person'], s['evidence']
         elif 'union' in s:
@@ -886,7 +946,8 @@ def main():
             t['id'] = tenure_id(t, taken)
             preunion.append(t)
         else:
-            registrations.append({'display': s['new'], 'aliases': sorted({s['new'], *s.get('aliases', [])}), 'born': None, 'died': None,
+            registrations.append({'display': s['new'], 'aliases': sorted({s['new'], *s.get('aliases', [])}),
+                                  'born': s.get('born'), 'died': s.get('died'),
                                   'tenures': [t], 'first': s.get('start') or s.get('startBy'),
                                   'evidence': 'new person: the article names him in the seat'})
     for fid, why in SEATS_NOT.items():
@@ -941,6 +1002,10 @@ def main():
             p['died'] = r['died']
         if r['born'] or r['died']:
             p['lifeSource'] = 'the cited sources'
+        if pid in LIFE:         # a death an article gives (w41), cited to its page
+            fid, died = LIFE[pid]
+            p['died'], p['lifeSource'] = died, 'the cited sources'
+            p['citations'] += [c for c in cite([fid]) if (c['title'], c.get('page')) not in {(x['title'], x.get('page')) for x in p['citations']}]
         reg_list.append(p)
         report['new persons'].append({'person': pid, 'name': r['display'], 'aliases': ' | '.join(r['aliases']), 'offices': ', '.join(basis),
                                       'first': r['first']})
@@ -1024,15 +1089,13 @@ def main():
 
 def union_members(con):
     """The members Civgraph files for each Irish seat of the UK House of Commons on 1 January 1801, by the
-    Irish Parliament import's seat name. (Its own lookup misses King's County and Queen's County, whose
-    Westminster names "King's County" and "Queen's County" its resolver does not read.)"""
+    Irish Parliament import's seat name (its resolver reads Westminster's "King's County" and "Queen's
+    County" since 5 Dec 2026; the work-around this function carried for them is gone)."""
     out = collections.defaultdict(list)
     q = ("select c.person_id, c.name, ct.name from candidacies c join contests ct on ct.election_key = c.election_key and ct.seq = c.contest_seq "
          "where c.elected = 1 and c.election_key = 'house-of-commons-of-the-united-kingdom__1801-01-01'")
     for pid, name, seat in con.execute(q):
         canon, _ = resolve_constituency(seat)
-        if not canon and re.match(r"^(King|Queen)'s County$", fold(seat).title().replace("'S", "'s")):
-            canon = 'County ' + seat
         if canon and pid:
             out[canon].append((str(pid), name))
     return out

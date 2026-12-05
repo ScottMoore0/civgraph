@@ -356,7 +356,6 @@
     "//": "Tracked scripts that belong to no unit, each with its reason (architecture rule R1; check C2 in npm run check:architecture fails on a script in no unit and not listed here, and on an entry here that matches nothing). A key ending in / covers a folder.",
     "eslint.config.mjs": "the linter's own configuration, read only by eslint",
     "config/playwright.config.cjs": "the browser-test runner's configuration, read only by Playwright",
-    "data/elections-source/js/": "the election viewer's source copy (classic scripts, no imports); check:viewer-parity holds site/app/election-viewer-package/ to it",
     "data/review-inputs/": "one-off review tools kept with the review inputs they read; never imported or served",
     "docs/": "example and handoff scripts quoted by documents; never imported, served or run by the build"
   }

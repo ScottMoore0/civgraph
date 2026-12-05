@@ -18,7 +18,7 @@
  * Run: node tests/unit/settle-outcome.test.mjs
  */
 import { readFileSync } from 'node:fs';
-import { readMapAppSource } from '../../scripts/lib/map-app-source.mjs';
+import { readMapAppSource, readUiControllerSource } from '../../scripts/lib/map-app-source.mjs';
 import {
   waitForMapSettle, SETTLE_SETTLED, SETTLE_TIMEOUT, SETTLE_UNAVAILABLE
 } from '@civgraph/map/app/settle.js';
@@ -107,7 +107,8 @@ check('map without on/off -> unavailable', await waitForMapSettle({}), SETTLE_UN
 console.log('wiring:');
 // app.js and the modules split out of it under packages/map/src/app/.
 const appSrc = readMapAppSource();
-const uiSrc = readFileSync('packages/map/src/ui-controller.js', 'utf8');
+// ui-controller.js and the method modules split out of it under packages/map/src/ui/ (R8a).
+const uiSrc = readUiControllerSource();
 // The add path now waits through waitForMapOutcome(), which also reports a layer that failed
 // outright; either wait is fine as long as its outcome is recorded.
 check('app.js records the outcome', /recordSettleOutcome\(mapId, await this\.(?:mapController\.waitUntilSettled|waitForMapOutcome)\(/.test(appSrc), true);

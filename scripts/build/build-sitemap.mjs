@@ -46,7 +46,9 @@
  * separate database loaded by hand and re-imported as a whole, and each load is recorded there
  * (docs/proni-search-deploy.md); a new load dates every root on its load day.
  * Record groups are rewritten (and dated) only when the records build is present; without it they
- * keep their committed files, as above.
+ * keep their committed files, as above. So does the persons group of a build made without the
+ * division dataset (dataset votes_from 'none': a clean checkout, CI, check:clean), since a person's
+ * fingerprint includes their votes (recordFingerprints returns null for it).
  *
  *   node scripts/build/build-sitemap.mjs           write
  *   node scripts/build/build-sitemap.mjs --check   fail if the files on disk are invalid or stale

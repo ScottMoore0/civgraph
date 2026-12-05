@@ -762,7 +762,7 @@ def main():
         with open(LOG, encoding='utf-8', newline='') as fh:
             merges += carried_rows(list(csv.DictReader(fh)), merges, ents)
     with open(LOG, 'w', encoding='utf-8', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=list(merges[0].keys()))
+        w = csv.DictWriter(fh, fieldnames=list(merges[0].keys()), lineterminator='\n')
         w.writeheader(); w.writerows(merges)
     print(f"\n  entities {len(reg['entities']):,} (was {len(reg['entities']) + len(final):,})")
     print(f"  wrote {REG}\n  wrote {LOG}")

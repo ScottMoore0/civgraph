@@ -20,7 +20,7 @@ const clone = () => structuredClone(registry);
 
 test('parties: the registry passes its schema and cross-file checks', () => {
   assert.deepEqual(registryErrors('parties', registry), []);
-  assert.equal(registry.entities.entities.length, 257);
+  assert.equal(registry.entities.entities.length, 273); // 257 + the 16 labels of w41-party-labels (owner approval, 5 Dec 2026)
 });
 
 test('parties: data/registries/parties.json names every party file, and party-names reads its abbreviations', () => {

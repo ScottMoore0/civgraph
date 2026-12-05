@@ -1585,7 +1585,30 @@
           "dail-eireann": 23,
           "ireland-european": 5
         }
-      }
+      },
+      "notes": "Justin Barrett's National Party, founded 16 November 2016 (Wikipedia, 'National Party (Ireland, 2016)'). The label 'National Party' from December 1995 to 15 November 2016 is Nora Bennis's party (national-party-1995): the split of 5 Dec 2026 (owner approved, w41-offices-merges)."
+    },
+    {
+      "id": "national-party-1995",
+      "type": "party",
+      "name": "National Party (1995)",
+      "shortName": "National Party",
+      "aliases": [
+        {
+          "string": "National Party",
+          "from": "1995-12-01",
+          "until": "2016-11-16"
+        },
+        "National Party (1995)"
+      ],
+      "founded": "1995-12",
+      "foundedPrecision": "month",
+      "dissolved": null,
+      "status": "historical",
+      "source": "Irish political data 1995, Irish Political Studies 11 (1996), p. 308 (founded in Limerick, December 1995); Wikipedia, 'Catholic Democrats (Ireland)'",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Nora Bennis's party, founded in Limerick in December 1995 as the National Party; renamed the Christian Democrats in 1998 and the Catholic Democrats in 2012, registered in 2016 as 'Catholic Democrats (The National Party)' (Wikipedia, 'Catholic Democrats (Ireland)'). Split from national-party (Justin Barrett's party of 2016), owner approved 5 Dec 2026 (w41-offices-merges): it takes the label 'National Party' from 1 December 1995 to 15 November 2016."
     },
     {
       "id": "ulster-independence-movement",
@@ -1762,7 +1785,11 @@
           "house-of-commons-of-the-united-kingdom": 2,
           "ireland-european": 2
         }
-      }
+      },
+      "formerIds": [
+        "democratic-left-ireland"
+      ],
+      "notes": "democratic-left-ireland, a provisional entry under the party's Wikipedia title (its 11 Northern Ireland council candidacies of 1993 and 1997), is this party (Wikipedia, 'Democratic Left (Ireland)': the party of 1992-1999, which also contested elections in Northern Ireland): merged here (its label resolves here through the label-folds merge, and its old address stays a previousSlug), owner approved 5 Dec 2026 (w41-offices-merges)."
     },
     {
       "id": "socialist",
@@ -2259,29 +2286,6 @@
         ],
         "bodies": {
           "local-government": 12
-        }
-      }
-    },
-    {
-      "id": "democratic-left-ireland",
-      "type": "party",
-      "name": "Democratic Left (Ireland)",
-      "shortName": "Democratic Left (Ireland)",
-      "aliases": [
-        "Democratic Left (Ireland)"
-      ],
-      "status": "unknown",
-      "source": null,
-      "confidence": "unreviewed",
-      "provisional": true,
-      "observed": {
-        "candidacies": 11,
-        "years": [
-          1993,
-          1997
-        ],
-        "bodies": {
-          "local-government": 11
         }
       }
     },
@@ -5950,6 +5954,263 @@
       "confidence": "high",
       "provisional": false,
       "notes": "The coalition of the UUP, Vanguard and the DUP against the Sunningdale Agreement; candidacies carry the member parties' labels."
+    },
+    {
+      "id": "united-irish-league",
+      "type": "party",
+      "name": "United Irish League",
+      "shortName": "UIL",
+      "aliases": [
+        "United Irish League"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "The nationalist organisation of 1898 onwards. Its candidates are printed 'U.I.L.' in Newry No. 2 Rural District, 1905 (Irish News, 27 May 1905, p. 6); one Westminster candidacy of January 1910 carries the label."
+    },
+    {
+      "id": "ancient-order-of-hibernians",
+      "type": "party",
+      "name": "Ancient Order of Hibernians",
+      "shortName": "AOH",
+      "aliases": [
+        "Ancient Order of Hibernians"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Candidates printed as Hibernians: Keady Urban District 1908 and Clogher Rural District 1911 (Belfast News-Letter, 27 May 1911, p. 7)."
+    },
+    {
+      "id": "radical",
+      "type": "party",
+      "name": "Radical",
+      "shortName": "Radical",
+      "aliases": [
+        "Radical"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "The label 'Radical' as the sources print it: House of Commons returns of the 1830s on, and Clogher Rural District 1911, printed 'R.' (Belfast News-Letter, 27 May 1911, p. 7)."
+    },
+    {
+      "id": "chamber-of-commerce",
+      "type": "party",
+      "name": "Chamber of Commerce",
+      "shortName": "Chamber of Commerce",
+      "aliases": [
+        "Chamber of Commerce"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Nominees of a town's chamber of commerce: Ballymena 1923 (Belfast News-Letter, 17 January 1923, p. 6) and the Republic's local elections of 1967. Separate local bodies, filed under one label."
+    },
+    {
+      "id": "farmers-union",
+      "type": "party",
+      "name": "Farmers' Union",
+      "shortName": "Farmers' Union",
+      "aliases": [
+        "Farmers' Union"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Candidates printed as the Farmers' Union's, or its nominees: Ballycastle Rural 1924, Fermanagh and Tyrone County Councils 1927, Clogher and Enniskillen Rural 1927 (printed 'Farmers' nominee' and 'Nat. Farmers' U.')."
+    },
+    {
+      "id": "ulster-loyalist",
+      "type": "independent-label",
+      "name": "Ulster Loyalist",
+      "shortName": "Ulster Loyalist",
+      "aliases": [
+        "Ulster Loyalist"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Printed for two candidates at Dromore Urban District, 1955. Not the Loyalist labels of 1973 on."
+    },
+    {
+      "id": "unofficial-nationalist",
+      "type": "independent-label",
+      "name": "Unofficial Nationalist",
+      "shortName": "Unofficial Nationalist",
+      "aliases": [
+        "Unofficial Nationalist"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Nationalists standing against the official ones: Newry West Ward 1929 (Belfast News-Letter, 18 January 1929, p. 14) and Londonderry County Council 1961, Dungiven (Irish News, 3 June 1961, p. 5)."
+    },
+    {
+      "id": "unofficial-labour",
+      "type": "independent-label",
+      "name": "Unofficial Labour",
+      "shortName": "Unofficial Labour",
+      "aliases": [
+        "Unofficial Labour"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Londonderry County Council 1961, Faughanvale (Irish News, 3 June 1961, p. 5)."
+    },
+    {
+      "id": "mid-antrim-labour-party",
+      "type": "party",
+      "name": "Mid-Antrim Labour Party",
+      "shortName": "Mid-Antrim Labour Party",
+      "aliases": [
+        "Mid-Antrim Labour Party"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Its six nominees, printed 'Lab.', at Ballymena 1967 (Belfast News-Letter, 4 May 1967, p. 7)."
+    },
+    {
+      "id": "shankill-redevelopment",
+      "type": "party",
+      "name": "Shankill Redevelopment",
+      "shortName": "Shankill Redevelopment",
+      "aliases": [
+        "Shankill Redevelopment"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Printed 'Shankill Re-development' for two candidates in Belfast's Shankill ward, 1970 (Irish News, 9 October 1970, p. 10)."
+    },
+    {
+      "id": "comrades-of-the-great-war",
+      "type": "party",
+      "name": "Comrades of the Great War",
+      "shortName": "Comrades",
+      "aliases": [
+        "Comrades of the Great War"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "The ex-servicemen's association of 1917-21; its candidate at Limavady 1920 is printed 'Comrades' (Irish Weekly and Ulster Examiner, 24 January 1920, p. 6)."
+    },
+    {
+      "id": "tenants-association",
+      "type": "party",
+      "name": "Tenants' Association",
+      "shortName": "Tenants' Association",
+      "aliases": [
+        "Tenants' Association"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Nominees of local tenants' associations: Carrickfergus 1952 and 1955 (Sunnylands), South Down Rural 1952, Castlereagh Rural 1961 and Lisburn Rural 1967 (Housing Trusts tenants). Separate local bodies, filed under one label; not the Town Tenants' Association of 1911-29."
+    },
+    {
+      "id": "business",
+      "type": "independent-label",
+      "name": "Business",
+      "shortName": "Business",
+      "aliases": [
+        "Business"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Printed for one candidate at Enniskillen 1926."
+    },
+    {
+      "id": "catholic-representative",
+      "type": "independent-label",
+      "name": "Catholic Representative",
+      "shortName": "Catholic Representative",
+      "aliases": [
+        "Catholic Representative"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Printed for one candidate in Fermanagh County Council's Enniskillen North Ward, 1967."
+    },
+    {
+      "id": "democratic-nationalist",
+      "type": "independent-label",
+      "name": "Democratic Nationalist",
+      "shortName": "Dem. Nat.",
+      "aliases": [
+        "Democratic Nationalist",
+        "Dem. Nat."
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "Printed 'Dem. Nat.' for one candidate at Dungannon Rural 1967, Meenagh. The source does not show that he was of the National Democratic Party."
+    },
+    {
+      "id": "workers-candidate",
+      "type": "independent-label",
+      "name": "Workers' candidate",
+      "shortName": "Workers' candidate",
+      "aliases": [
+        "Workers' candidate"
+      ],
+      "founded": null,
+      "dissolved": null,
+      "status": "historical",
+      "source": "NI council election reports 1905-1970 (Irish Newspaper Archives and British Newspaper Archive; each candidacy cites its report); label added on owner approval, 5 Dec 2026 (w41-party-labels)",
+      "confidence": "medium",
+      "provisional": false,
+      "notes": "The Belfast aldermanic candidates of September 1946 printed as the 'Workers' Candidate' (Belfast News-Letter, 5 and 19 September 1946); no organisation is named. Not the Workers' Party."
     }
   ]
 }

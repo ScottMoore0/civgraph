@@ -4,6 +4,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
@@ -122,7 +123,7 @@ test('RG-05 correction: every walker correction record has a registered status; 
   // The manifest builder reads the applied value from the registry (r2-pipeline adoption).
   // Bracket index-signature reads (noPropertyAccessFromIndexSignature, w20-refactor2) are read as dot access.
   const dotted = (text) => text.replace(/(?<=[\w$)\]])(\?\.)?\['([A-Za-z_$][\w$]*)'\]/g, (_m, optional, name) => `${optional ? '?.' : '.'}${name}`);
-  const builder = dotted(read('scripts/build/build-test2-election-manifest.mjs'));
+  const builder = dotted(readBuilderSource('scripts/build/build-test2-election-manifest.mjs'));
   assert.ok(builder.includes('machines.correction.appliedValue'));
   assert.ok(!builder.includes(`r.status === '${registry.machines.correction.appliedValue}'`));
 });

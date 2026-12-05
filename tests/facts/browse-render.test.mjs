@@ -3,9 +3,9 @@
 // is run in a sandbox with an inert document and its render functions called directly. Its
 // static imports (browse/state-machines.js) are loaded here and handed to it as constants.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { browseScript } from '../../scripts/lib/browse-source.mjs';
 
 async function loadBrowse() {
   const handler = {
@@ -37,13 +37,8 @@ async function loadBrowse() {
   };
   ctx.window = ctx;
   ctx.self = ctx;
-  const imports = {};
-  let source = readFileSync('site/browse/browse.js', 'utf8');
-  for (const [, , spec] of source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm)) {
-    imports[spec] = await import(new URL(spec, new URL('../../site/browse/browse.js', import.meta.url)).href);
-  }
-  source = source.replace(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm,
-    (_match, names, spec) => `const {${names}} = __imports[${JSON.stringify(spec)}];`);
+  // Browse is its entry script and the modules split out of it (refactor R8c), run as one script.
+  const { source, imports } = await browseScript();
   ctx.__imports = imports;
   vm.createContext(ctx);
   vm.runInContext(source, ctx, { filename: 'browse.js' });

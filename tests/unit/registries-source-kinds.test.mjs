@@ -1,6 +1,6 @@
 /**
  * The source-kinds registry (data/registries/source-kinds.json) against the literal it replaced
- * (Browse's CITATION_KIND_LABELS in site/browse/browse.js), the "directory" kind the Belfast and
+ * (Browse's CITATION_KIND_LABELS, now in site/browse/graph.js), the "directory" kind the Belfast and
  * Ulster Directory fills carry, and the provenance build's refusal of an unregistered kind.
  */
 import test from 'node:test';
@@ -10,6 +10,7 @@ import path from 'node:path';
 import { REPO_ROOT, loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
 import { browserSourceKinds, sourceKindIds, unregisteredSourceKinds } from '@civgraph/registries/source-kinds.mjs';
 import { sourceKindLabels } from '../../site/pkg/registries/src/browser/source-kind-labels.mjs';
+import { readBrowseSource } from '../../scripts/lib/browse-source.mjs';
 
 const registry = loadRegistry('source-kinds');
 
@@ -47,7 +48,7 @@ test('source kinds: every label Browse showed is unchanged, and a directory show
   assert.deepEqual(Object.keys(labels).sort(), [...Object.keys(BEFORE), 'directory', 'official-count-sheets'].sort());
   // Browse reads the generated slice, which matches the registry.
   assert.deepEqual({ ...sourceKindLabels }, labels);
-  const browse = readFileSync(path.join(REPO_ROOT, 'site/browse/browse.js'), 'utf8');
+  const browse = readBrowseSource();
   assert.ok(browse.includes('const CITATION_KIND_LABELS = sourceKindLabels;'));
 });
 

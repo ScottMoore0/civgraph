@@ -9,6 +9,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
@@ -34,7 +35,7 @@ test('councils: the registry passes its schema and checks', () => {
 });
 
 test('councils: the manifest builder and election-names read the registry', () => {
-  const manifest = read('scripts/build/build-test2-election-manifest.mjs');
+  const manifest = readBuilderSource('scripts/build/build-test2-election-manifest.mjs');
   assert.match(manifest, /manifestCouncilSets\(loadRegistry\('councils'\)\)/);
   assert.ok(!manifest.includes("'aghalee-rural-district-council'"), 'no council slug literal left in the manifest builder');
   const names = read('scripts/lib/election-names.mjs');

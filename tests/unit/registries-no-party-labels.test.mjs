@@ -4,6 +4,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { REPO_ROOT, loadRegistry, registryErrors } from '@civgraph/registries/index.mjs';
@@ -22,7 +23,7 @@ test('no-party labels: each reader gets the set it held', () => {
   assert.ok(read('packages/api/src/pages/browse-page.js').includes("const NOT_A_PARTY = notAPartyLabels('candidacies');"));
   // scripts/build/graph/build-semantic-graph.mjs: summary labels and a person record's "Unknown".
   assert.deepEqual(sorted(notAPartyLabels('candidacies', 'persons')), sorted(new Set(['No party recorded', 'No label', 'Unknown'])));
-  assert.ok(read('scripts/build/graph/build-semantic-graph.mjs').includes("const NOT_A_PARTY = notAPartyLabels('candidacies', 'persons');"));
+  assert.ok(readBuilderSource('scripts/build/graph/build-semantic-graph.mjs').includes("const NOT_A_PARTY = notAPartyLabels('candidacies', 'persons');"));
   // scripts/build/words-parties.mjs: Words in parliament's labels.
   assert.deepEqual(sorted(notAPartyLabels('words')), sorted(new Set(['(none)', 'No party recorded'])));
   assert.ok(read('scripts/build/words-parties.mjs').includes("const NO_PARTY = notAPartyLabels('words');"));

@@ -4,7 +4,7 @@
  *
  * WHY. The catalogue pane a user actually browses is not built from data/database/maps.json.
  * It is built from `const c1Cards = [...]`, a hand-maintained array of ~127 card definitions
- * inside packages/map/src/ui-controller.js, each naming its rows explicitly via mapIds[] or classIds[].
+ * inside packages/map/src/ui/flat-view-render.js (the UI controller's renderFlatView), each naming its rows explicitly via mapIds[] or classIds[].
  * Nothing connects that array to the catalogue, so adding a map to maps.json -- correctly
  * categorised, tiled, served from the CDN, passing every other check -- puts it nowhere a
  * user can click. It is present, healthy, and invisible.
@@ -44,7 +44,8 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve(process.cwd());
-const UI = resolve(ROOT, 'packages/map/src/ui-controller.js');
+// The flat view's render (renderFlatView), split out of packages/map/src/ui-controller.js (R8a, 5 Dec 2026).
+const UI = resolve(ROOT, 'packages/map/src/ui/flat-view-render.js');
 const CATALOGUE = resolve(ROOT, 'data/database/maps.json');
 const INDEX = resolve(ROOT, 'render/metadata/maps-test-index.json');
 const BASELINE = resolve(ROOT, 'data/database/c1-coverage-baseline.json');
@@ -65,7 +66,7 @@ for (const p of [UI, CATALOGUE, INDEX]) {
 // how we read it without duplicating the definitions here and letting the copy drift.
 function readC1Cards(/** @type {string} */ source) {
   const marker = /const\s+c1Cards\s*=\s*\[/.exec(source);
-  if (!marker) throw new Error('Could not find `const c1Cards = [` in packages/map/src/ui-controller.js');
+  if (!marker) throw new Error('Could not find `const c1Cards = [` in packages/map/src/ui/flat-view-render.js');
   const open = source.indexOf('[', marker.index);
   let depth = 0;
   for (let i = open; i < source.length; i += 1) {
@@ -128,7 +129,7 @@ const isRenderable = (/** @type {CatalogueMap} */ m) => {
 /** @type {CatalogueMap[]} */
 const visible = (catalogue.maps || []).filter((/** @type {CatalogueMap} */ m) => !m.hidden);
 
-// Mirrors the generated-card rule in ui-controller.js exactly: a visible, non-variant
+// Mirrors the generated-card rule in ui/flat-view-render.js exactly: a visible, non-variant
 // layer that owns data gets a category card. Renderable implies it owns data, so with the
 // fallback in place nothing renderable can be unreachable -- which is the point.
 const claimedByFallback = (/** @type {CatalogueMap} */ m) => hasGeneratedFallback
@@ -187,7 +188,7 @@ if (AS_JSON) {
   console.log(`  renderable layers with no card row at all: ${uncovered.length} (${baseline.size} baselined)`);
 
   if (!hasGeneratedFallback) {
-    console.error('\nThe generated per-category card block is gone from packages/map/src/ui-controller.js.');
+    console.error('\nThe generated per-category card block is gone from packages/map/src/ui/flat-view-render.js.');
     console.error('  Without it, only explicitly listed layers appear in the catalogue.');
   }
 
@@ -195,7 +196,7 @@ if (AS_JSON) {
     console.error(`\nFAIL: ${newGaps.length} renderable layer(s) are in the catalogue but no card shows them, so no user can reach them.`);
     for (const id of newGaps.slice(0, 25)) console.error(`    ${id}`);
     if (newGaps.length > 25) console.error(`    ... and ${newGaps.length - 25} more`);
-    console.error('  Add each to a card\'s mapIds[] in the c1Cards array in packages/map/src/ui-controller.js,');
+    console.error('  Add each to a card\'s mapIds[] in the c1Cards array in packages/map/src/ui/flat-view-render.js,');
     console.error('  or to a class already named by a card\'s classIds[].');
   }
 

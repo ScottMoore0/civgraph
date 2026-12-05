@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "asOf": "2026-11-29",
+ "asOf": "2026-12-05",
  "description": "Civgraph source ledger: each source Civgraph holds or plans to hold, whether it is mirrored and where, what has been extracted from it, and what remains. Validated by npm run check:source-ledger; docs/source-ledger.md is generated from it.",
- "policy": "Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). Sources held or consulted under any other terms are tracked privately and are not listed here.",
+ "policy": "Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). An archive Civgraph only links to, and takes no facts from, is listed as such, with the date that listing was decided; a link to it is not a citation. Sources held or consulted under any other terms are tracked privately and are not listed here.",
  "liveStores": {
   "measuredAt": "2026-11-09 (the three data/sources/ prefixes for EONI, the Electoral Commission and the Irish boundary reports added 2026-11-11)",
   "r2": {
@@ -973,6 +973,40 @@
      "proni.gov.uk",
      "apps.proni.gov.uk"
     ]
+   }
+  },
+  {
+   "id": "irish-election-literature",
+   "name": "Irish Election Literature",
+   "category": "archives",
+   "publisher": "Irish Election Literature",
+   "url": "https://irishelectionliterature.com/",
+   "rights": "linked-only",
+   "access": "open",
+   "mirrored": {
+    "status": "none",
+    "where": [],
+    "approxSize": null,
+    "asOf": null
+   },
+   "extracted": {
+    "status": "reference-only",
+    "what": "Links only, not a source of facts: each matched item's address and the archive's own title for it, listed as election literature on contest, election and person pages. No result, name or date is taken from it, and no image or post text is copied.",
+    "counts": {
+     "links": 4416,
+     "posts": 4398
+    },
+    "targets": [
+     "D1 civgraph-records"
+    ]
+   },
+   "remaining": "1,867 posts are not matched to an election Civgraph holds; about 300 low-confidence matches and 23 ties are not linked.",
+   "nextStep": "Re-read the post index for new posts and match them.",
+   "lastChecked": "2026-12-04",
+   "permission": {
+    "decided": "2026-12-05",
+    "by": "owner",
+    "terms": "Listed as an archive Civgraph links to (its leaflets, posters and manifestos), not as a source of facts; links to it are not citations."
    }
   },
   {

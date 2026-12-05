@@ -246,8 +246,1023 @@ export default {
       {
        "body": "tyrone-county-council",
        "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 14 of its 1921-67 rounds (1924-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 368 on the Irish Newspaper Archives (sample passed, w33); 4 on the British Newspaper Archive (counted as checked, owner 4 Dec 2026). The per-round list is in the w40-decisions landing note."
+      },
+      {
+       "body": "armagh-county-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 14 of its 1921-67 rounds (1924-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 2 on the Irish Newspaper Archives (sample passed, w33); 256 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): Hockley 1924, the surname Running confirmed by the Irish News, 31 May 1924, p. 5 (same votes). The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "armagh-urban-district-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 11 of its 1921-67 rounds (1923-1964) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 3 on the Irish Newspaper Archives (sample passed, w33); 44 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): 1964, G. Mackie and J. Lenny read on the cited Belfast Telegraph page image (21 May 1964, p. 4). The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "cookstown-urban-district-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 24 of its 1921-67 rounds (1923-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 8 on the Irish Newspaper Archives (sample passed, w33); 16 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): 1964, the review of missing defeated candidates closed (all 24 on the returning officer's notice, Mid-Ulster Mail, 23 May 1964, p. 10); the 1923, 1931, 1958 and 1961 name flags read on the cited pages. The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "irvinestown-rural-district-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 13 of its 1921-67 rounds (1924-1964) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 94 on the Irish Newspaper Archives (sample passed, w33); 50 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026); 75 in the Impartial Reporter on newspapers.com (sample passed 4 Dec 2026; its 1933 and 1936 rounds were not read, as the pages are not held). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): 1927, J. Earls, W. J. Hicks and D. I. Johnston read on the cited Northern Whig page image (7 May 1927, p. 2). The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "keady-urban-district-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 12 of its 1921-67 rounds (1923-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 0 on the Irish Newspaper Archives (sample passed, w33); 12 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): 1958, William Frater as printed in the cited result (Armagh Guardian, 30 May 1958, p. 2). The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "larne-rural-district-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 14 of its 1921-67 rounds (1924-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 31 on the Irish Newspaper Archives (sample passed, w33); 187 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): 1927, the Cairncastle and Ardclinis names confirmed in the Belfast News-Letter, 4 June 1927, p. 8, and the Northern Whig link corrected; the 1955 Templecorran review closed on the Larne Times notice of result (9 June 1955, p. 5). The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "londonderry-county-borough-council-aldermen",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 10 of its 1921-67 rounds (1926-1964) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 31 on the Irish Newspaper Archives (sample passed, w33); 5 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): North 1946, Cooke confirmed in the notice of result (Derry Journal, 18 October 1946, p. 7) and the Belfast News-Letter, 3 October 1946, p. 6. The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "londonderry-county-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 14 of its 1921-67 rounds (1924-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 151 on the Irish Newspaper Archives (sample passed, w33); 113 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): Garvagh 1924, William J. Hilton read on the cited page image (Belfast News-Letter, 25 April 1924, p. 7). The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "lurgan-borough-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 24 of its 1921-67 rounds (1923-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 2 on the Irish Newspaper Archives (sample passed, w33); 26 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): 1949, W. D. Hancock confirmed by the Belfast News-Letter and the Irish News of 17 June 1949; the 1946 name flags read on the cited News-Letter page. The per-round list is in the w41-one-short landing note."
+      },
+      {
+       "body": "strabane-urban-district-council",
+       "why": "Owner decision #11 (30 Nov 2026; applied 4 Dec 2026: contests from the British Newspaper Archive count as checked, the flag band stays at 0.05, the Impartial Reporter frame was measured): all 14 of its 1921-67 rounds (1923-1967) pass, with no open review, no undecided data flag and every shortfall in winners explained. Contests by source: 19 on the Irish Newspaper Archives (sample passed, w33); 37 on the British Newspaper Archive or in print without a link (counted as checked, owner 4 Dec 2026). Its last held round was settled by w41-one-short (owner, 5 Dec 2026): East Ward 1923, the surname corrected to McGuinness from the cited Derry Journal page image (8 January 1923, p. 6); the 1929 and 1936 name flags read on the cited pages (links added). The per-round list is in the w41-one-short landing note."
       }
-     ]
+     ],
+     "clearedRounds": {
+      "why": "Owner, 5 Dec 2026: the note is lifted round by round, so a round that passes shows no note while other rounds of its council are still held. A round passes on decision #11's rule as applied 4 Dec 2026 (its sources' archives passed their sample or count as checked; no open review; no undecided data flag; every shortfall in winners explained). Listed: the passing rounds of the councils with some rounds still held, from the w40-decisions per-round list of 4 Dec 2026 (1,009 of 1,249 rounds pass); a council whose every round passes is under `cleared` instead.",
+      "bodies": [
+       {
+        "body": "antrim-county-council",
+        "rounds": [
+         "1927-06-02",
+         "1930-06-05",
+         "1933-06-01",
+         "1936-06-04",
+         "1939-06-01",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1958-06-05",
+         "1961-06-01",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "antrim-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1930-06-05",
+         "1933-06-01",
+         "1936-06-04",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1961-06-01",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "antrim-town-commissioners",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1949-05-18",
+         "1952-05-21"
+        ]
+       },
+       {
+        "body": "armagh-rural-district-council",
+        "rounds": [
+         "1924-05-29",
+         "1927-05-26",
+         "1930-05-29",
+         "1933-05-25",
+         "1936-05-28",
+         "1939-05-25",
+         "1949-06-02",
+         "1955-06-02",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "aughnacloy-town-commissioners",
+        "rounds": [
+         "1923-01-15",
+         "1929-01-15",
+         "1936-05-15",
+         "1949-05-18"
+        ]
+       },
+       {
+        "body": "ballycastle-rural-district-council",
+        "rounds": [
+         "1927-06-02",
+         "1933-06-01",
+         "1936-06-04",
+         "1939-06-01",
+         "1946-10-03",
+         "1952-06-05",
+         "1955-06-02",
+         "1961-06-01"
+        ]
+       },
+       {
+        "body": "ballymena-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1952-05-21",
+         "1955-05-18",
+         "1961-05-17",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "ballymena-rural-district-council",
+        "rounds": [
+         "1933-06-01",
+         "1936-06-04",
+         "1939-06-01",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "ballymoney-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18"
+        ]
+       },
+       {
+        "body": "banbridge-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1930-05-30",
+         "1949-06-02",
+         "1955-06-02",
+         "1961-06-01",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "banbridge-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1929-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1955-05-18",
+         "1958-05-21",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "bangor-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1924-01-15",
+         "1925-01-15",
+         "1927-01-15",
+         "1928-05-23",
+         "1928-12-21",
+         "1929-10-10",
+         "1931-06-17",
+         "1932-01-15",
+         "1932-10-31",
+         "1933-01-16",
+         "1933-06-16",
+         "1934-01-15",
+         "1935-03-15",
+         "1936-05-15",
+         "1936-06-24",
+         "1936-07-27",
+         "1937-06-04",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-03-30",
+         "1939-04-28",
+         "1939-05-15",
+         "1939-06-26",
+         "1950-10-19",
+         "1952-05-21",
+         "1955-05-18",
+         "1957-10-07",
+         "1957-12-19",
+         "1961-05-17",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "belfast-county-borough-council",
+        "rounds": [
+         "1921-01-20",
+         "1921-11-23",
+         "1923-02-07",
+         "1924-01-15",
+         "1924-04-28",
+         "1925-01-15",
+         "1925-03-25",
+         "1925-08-31",
+         "1926-03-31",
+         "1926-08-30",
+         "1927-01-15",
+         "1928-01-16",
+         "1928-05-18",
+         "1928-07-04",
+         "1929-01-15",
+         "1929-02-19",
+         "1929-03-06",
+         "1930-01-15",
+         "1930-10-09",
+         "1931-01-15",
+         "1931-02-25",
+         "1931-03-28",
+         "1931-04-24",
+         "1932-02-09",
+         "1932-05-12",
+         "1933-01-16",
+         "1933-03-10",
+         "1934-01-15",
+         "1934-12-11",
+         "1934-12-12",
+         "1935-07-11",
+         "1935-11-13",
+         "1936-01-25",
+         "1936-09-17",
+         "1936-09-25",
+         "1937-02-26",
+         "1937-03-31",
+         "1937-06-16",
+         "1937-10-15",
+         "1937-11-02",
+         "1938-04-27",
+         "1938-05-16",
+         "1938-06-28",
+         "1938-09-29",
+         "1939-05-15",
+         "1940-02-02",
+         "1946-09-18",
+         "1946-12-06",
+         "1947-05-28",
+         "1947-08-14",
+         "1949-05-18",
+         "1949-11-17",
+         "1949-12-22",
+         "1950-01-25",
+         "1950-03-23",
+         "1950-03-30",
+         "1951-07-18",
+         "1951-08-15",
+         "1951-10-11",
+         "1951-11-29",
+         "1952-05-21",
+         "1953-08-22",
+         "1954-04-07",
+         "1954-05-05",
+         "1954-06-03",
+         "1954-11-03",
+         "1955-05-18",
+         "1956-05-09",
+         "1957-01-09",
+         "1957-01-16",
+         "1957-03-13",
+         "1958-06-19",
+         "1958-10-30",
+         "1959-03-12",
+         "1959-09-10",
+         "1960-03-02",
+         "1960-10-06",
+         "1961-05-17",
+         "1961-06-29",
+         "1966-10-05"
+        ]
+       },
+       {
+        "body": "belfast-rural-district-council",
+        "rounds": [
+         "1930-06-05",
+         "1933-06-01",
+         "1936-06-04",
+         "1939-06-01",
+         "1949-06-02",
+         "1952-06-05"
+        ]
+       },
+       {
+        "body": "carrickfergus-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1925-01-15",
+         "1927-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1952-05-21",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "castlederg-rural-district-council",
+        "rounds": [
+         "1924-05-28",
+         "1927-06-01",
+         "1930-06-04",
+         "1933-05-31",
+         "1939-05-31",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1961-06-01",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "coleraine-rural-district-council",
+        "rounds": [
+         "1924-05-30",
+         "1927-05-27",
+         "1933-06-02",
+         "1936-06-02",
+         "1939-06-02",
+         "1946-10-31",
+         "1952-06-05",
+         "1958-06-05",
+         "1961-06-01",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "cookstown-rural-district-council",
+        "rounds": [
+         "1924-05-28",
+         "1927-06-01",
+         "1930-06-04",
+         "1933-05-31",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1958-06-05"
+        ]
+       },
+       {
+        "body": "donaghadee-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1924-01-15",
+         "1925-01-15",
+         "1926-01-15",
+         "1927-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "down-county-council",
+        "rounds": [
+         "1924-06-05",
+         "1927-06-02",
+         "1930-05-30",
+         "1933-05-25",
+         "1936-06-04",
+         "1939-06-01",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "dromore-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1961-05-17",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "dungannon-rural-district-council",
+        "rounds": [
+         "1924-05-28",
+         "1939-05-31",
+         "1955-06-02",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "dungannon-urban-district-council",
+        "rounds": [
+         "1926-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1955-05-18",
+         "1958-05-21",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "east-down-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1927-06-02",
+         "1930-05-30",
+         "1933-05-25",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "enniskillen-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1961-05-17",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "enniskillen-rural-district-council",
+        "rounds": [
+         "1924-05-28",
+         "1930-06-04",
+         "1933-05-31",
+         "1936-06-03",
+         "1939-05-31",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1961-06-01",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "fermanagh-county-council",
+        "rounds": [
+         "1924-05-28",
+         "1927-05-25",
+         "1933-05-31",
+         "1939-05-31",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1961-06-01",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "gilford-town-commissioners",
+        "rounds": [
+         "1946-09-18",
+         "1949-05-18"
+        ]
+       },
+       {
+        "body": "hillsborough-rural-district-council",
+        "rounds": [
+         "1927-06-02",
+         "1933-05-25",
+         "1936-06-04",
+         "1939-06-01",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "holywood-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1927-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "kilkeel-urban-district-council",
+        "rounds": [
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "larne-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1924-01-15",
+         "1925-01-15",
+         "1926-01-15",
+         "1927-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17"
+        ]
+       },
+       {
+        "body": "limavady-rural-district-council",
+        "rounds": [
+         "1933-06-02",
+         "1936-06-02",
+         "1939-06-02",
+         "1946-10-31",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "limavady-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "lisburn-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1946-09-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "lisburn-rural-district-council",
+        "rounds": [
+         "1930-06-05",
+         "1933-06-01",
+         "1936-06-04",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "lisnaskea-rural-district-council",
+        "rounds": [
+         "1930-06-04",
+         "1933-05-31",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "londonderry-county-borough-council",
+        "rounds": [
+         "1926-01-15",
+         "1927-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "londonderry-rural-district-council",
+        "rounds": [
+         "1933-06-02",
+         "1936-06-02",
+         "1939-06-02",
+         "1946-10-31",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1961-06-01",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "magherafelt-rural-district-council",
+        "rounds": [
+         "1927-05-27",
+         "1930-06-05",
+         "1936-06-02",
+         "1946-10-31",
+         "1949-06-02",
+         "1955-06-02"
+        ]
+       },
+       {
+        "body": "moira-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1927-06-02",
+         "1930-05-30",
+         "1933-05-25",
+         "1936-06-04",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1961-06-01",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "newcastle-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1949-05-18",
+         "1955-05-18",
+         "1958-05-21",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "newry-no-1-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1927-06-02",
+         "1930-05-30",
+         "1933-05-25",
+         "1936-06-04",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1961-06-01",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "newry-no-2-rural-district-council",
+        "rounds": [
+         "1924-05-29",
+         "1930-05-29",
+         "1933-05-25",
+         "1939-05-25",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1955-06-02",
+         "1958-06-05",
+         "1961-06-01",
+         "1964-06-04"
+        ]
+       },
+       {
+        "body": "newry-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "newtownabbey-urban-district-council",
+        "rounds": [
+         "1961-05-17",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "newtownards-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1925-01-15",
+         "1926-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1946-09-18",
+         "1949-05-18",
+         "1952-05-21",
+         "1961-05-17"
+        ]
+       },
+       {
+        "body": "north-down-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1927-06-02",
+         "1930-05-30",
+         "1933-05-25",
+         "1939-06-01",
+         "1949-06-02",
+         "1961-06-01"
+        ]
+       },
+       {
+        "body": "omagh-rural-district-council",
+        "rounds": [
+         "1924-05-28",
+         "1930-06-04",
+         "1939-05-31",
+         "1949-06-02",
+         "1952-06-05",
+         "1958-06-05",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "omagh-urban-district-council",
+        "rounds": [
+         "1926-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20"
+        ]
+       },
+       {
+        "body": "portadown-borough-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1929-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1947-09-25",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       },
+       {
+        "body": "portrush-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1924-01-15",
+         "1925-01-15",
+         "1926-01-15",
+         "1927-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1946-09-18",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17"
+        ]
+       },
+       {
+        "body": "portstewart-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1924-01-15",
+         "1925-01-15",
+         "1926-01-15",
+         "1927-01-15",
+         "1928-01-16",
+         "1929-01-15",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1934-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1949-05-18",
+         "1952-05-21",
+         "1958-05-21"
+        ]
+       },
+       {
+        "body": "south-down-rural-district-council",
+        "rounds": [
+         "1924-06-05",
+         "1930-05-30",
+         "1933-05-25",
+         "1936-06-04",
+         "1939-06-01",
+         "1946-10-03",
+         "1949-06-02",
+         "1955-06-02",
+         "1958-06-05",
+         "1961-06-01",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "strabane-rural-district-council",
+        "rounds": [
+         "1924-05-28",
+         "1930-06-04",
+         "1933-05-31",
+         "1936-06-03",
+         "1939-05-31",
+         "1946-10-03",
+         "1949-06-02",
+         "1952-06-05",
+         "1958-06-05",
+         "1964-06-04",
+         "1967-06-01"
+        ]
+       },
+       {
+        "body": "warrenpoint-urban-district-council",
+        "rounds": [
+         "1923-01-15",
+         "1926-01-15",
+         "1929-01-15",
+         "1932-01-15",
+         "1936-05-15",
+         "1939-05-15",
+         "1946-09-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1961-05-17"
+        ]
+       },
+       {
+        "body": "whitehead-urban-district-council",
+        "rounds": [
+         "1927-01-15",
+         "1928-01-16",
+         "1930-01-15",
+         "1931-01-15",
+         "1932-01-15",
+         "1933-01-16",
+         "1934-01-15",
+         "1936-05-15",
+         "1937-10-15",
+         "1938-05-16",
+         "1939-05-15",
+         "1949-05-18",
+         "1952-05-21",
+         "1955-05-18",
+         "1958-05-21",
+         "1961-05-17",
+         "1964-05-20",
+         "1967-05-17"
+        ]
+       }
+      ]
+     }
     }
    },
    {

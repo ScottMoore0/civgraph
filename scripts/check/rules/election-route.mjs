@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { mapAppSourceFiles, readElectionManagerSource, readMapAppSource } from '../../lib/map-app-source.mjs';
+import { mapAppSourceFiles, readElectionManagerSource, readMapAppSource, readUiControllerSource } from '../../lib/map-app-source.mjs';
+import { readBuilderSource } from '../../lib/builder-source.mjs';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_REPORT } from '@civgraph/loader/paths.mjs';
 // The map's fixed colours are the colours registry's (data/registries/colours.json), read through this view.
 import { MAP_COLOURS } from '@civgraph/map/views/colours.mjs';
@@ -100,7 +101,7 @@ const tableColumnMenuSource = readFileSync('packages/map/src/table-column-menu.m
 const electionDomainSource = dotted(readFileSync('packages/core/src/election-domain.mjs', 'utf8'));
 const electionViewModelSource = dotted(readFileSync('packages/core/src/election-view-model.mjs', 'utf8'));
 const electionRendererSource = dotted(readFileSync('packages/map/src/views/election-renderer.mjs', 'utf8'));
-const electionManifestBuilderSource = readFileSync('scripts/build/build-test2-election-manifest.mjs', 'utf8');
+const electionManifestBuilderSource = readBuilderSource('scripts/build/build-test2-election-manifest.mjs');
 // Boundary changes between consecutive timeline editions (scripts/build/timeline-changes.py,
 // data/timeline-changes/). They replace the Play-only transition overlays of
 // data/timeline-transition-overlays/, whose source sidecars were untracked: a clean checkout
@@ -117,9 +118,10 @@ const readTimelineChangePair = (id) => {
   const entry = timelineChangePairs[id] || null;
   return { entry, data: entry?.path ? JSON.parse(readFileSync(entry.path, 'utf8')) : null };
 };
-const browseIndexBuilderSource = readFileSync('scripts/build/build-browse-indexes.mjs', 'utf8');
+const browseIndexBuilderSource = readBuilderSource('scripts/build/build-browse-indexes.mjs');
 const electionDataAuditSource = readFileSync('scripts/check/rules/election-data-audit.mjs', 'utf8');
-const uiControllerSource = dotted(readFileSync('packages/map/src/ui-controller.js', 'utf8'));
+// ui-controller.js and the method modules split out of it under packages/map/src/ui/ (R8a).
+const uiControllerSource = dotted(readUiControllerSource());
 const mapControllerSource = dotted(readFileSync('packages/map/src/renderer/map-controller.js', 'utf8'));
 // The map's Republic of Ireland party palette is registry data since 12 Nov 2026 (rf8-registries,
 // data/registries/parties/palettes.json mapRoi), read by packages/map/src/election/palette.mjs.
@@ -586,8 +588,9 @@ assert(/from '(?:\.\.\/)+(?:packages\/)?core\/src\/election-domain\.mjs'/.test(e
 assert(electionViewModelSource.includes('buildElectionViewModel') && electionViewModelSource.includes('buildElectionViewModelFromMainController') && electionViewModelSource.includes('buildElectionViewModelFromTest2Manager'), 'main and /test2 must share an engine-neutral election view-model contract');
 assert(electionRendererSource.includes('class SharedElectionRenderer') && electionRendererSource.includes('data-election-renderer="shared"') && electionRendererSource.includes('renderElectionSummaryFromViewModel'), 'main and /test2 must share an engine-neutral election renderer/mirror');
 assert(electionRendererSource.includes('renderMainCompatibleOverallResults') && electionRendererSource.includes('renderMainCompatibleConstituencyResults'), 'shared election renderer must support main-compatible host adapters for visible pane parity');
-// The manager hands itself over typed as each host (a JSDoc cast, rf10-map-election), so the cast may stand between the parentheses.
-const handsItself = (/** @type {string} */ call, /** @type {string} */ host) => new RegExp(`${call}\\((?:/\\*\\* @type \\{${host}\\} \\*/ \\()?this\\)?\\)`).test(electionManagerSource);
+// The manager hands itself over typed as each host (a JSDoc cast, rf10-map-election), so the cast may stand between the parentheses;
+// since R8b (5 Dec 2026) it goes through ElectionManager, the class with its installed methods, so the casts may nest.
+const handsItself = (/** @type {string} */ call, /** @type {string} */ host) => new RegExp(`${call}\\((?:/\\*\\* @type \\{${host}\\} \\*/ \\()?(?:/\\*\\* @type \\{\\w+\\} \\*/ \\()*this\\)*\\)`).test(electionManagerSource);
 assert(handsItself('createElectionRenderer', 'RendererHost') && electionManagerSource.includes('this.sharedRenderer'), '/test2 must keep shared election renderer available for secondary fallback views');
 assert(mainElectionPaneContractSource.includes('class MainElectionPaneContract') && mainElectionPaneContractSource.includes('renderHeaderRight') && mainElectionPaneContractSource.includes('renderPanelContent'), '/test2 must expose an explicit shared main election pane contract for visible pane parity');
 assert(electionPaneContractSource.includes('MainElectionPaneContract as Test2MainElectionPaneContract') && electionPaneContractSource.includes('../src/election-main-pane-contract.mjs'), '/test2 local election pane contract must re-export the shared main election pane contract');
@@ -609,7 +612,9 @@ assert(/ELECTION_MANIFEST_URL = '\/render\/metadata\/elections-test2\.json\?v=te
 assert(/`\$\{entry\.resultUrl\}\?v=test-\d{3}`/.test(electionManagerSource), '/test2 election result bundle cache key must be bumped when generated constituency result JSON changes');
 assert(electionManagerSource.includes('election-delta--pos') && electionManagerSource.includes('election-delta--neg') && !electionManagerSource.includes('election-delta--up') && !electionManagerSource.includes('election-delta--down'), '/test2 election pane deltas must use the same pos/neg classes as main');
 const selectedPartyStart = electionManagerSource.indexOf('renderConstituencyPartyTable(candidates = [], result = {})');
-const selectedPartyEnd = electionManagerSource.indexOf('renderMainParityLeafTh', selectedPartyStart);
+// The group ends with renderSelectedPartySummaryRow (party-tables-methods.js since R8b; the slice ran to renderMainParityLeafTh before).
+const selectedPartyGroupLast = electionManagerSource.indexOf('\n  renderSelectedPartySummaryRow(', selectedPartyStart);
+const selectedPartyEnd = selectedPartyGroupLast >= 0 ? electionManagerSource.indexOf('\n  }\n', selectedPartyGroupLast) + 4 : -1;
 const selectedPartySource = selectedPartyStart >= 0 && selectedPartyEnd > selectedPartyStart
   ? electionManagerSource.slice(selectedPartyStart, selectedPartyEnd)
   : '';
@@ -635,7 +640,8 @@ assert(electionManagerSource.includes('numberOrZero(countInfo.Valid_Poll) || num
 assert(electionManagerSource.includes('renderConstituencyCandidateTable') && electionManagerSource.includes('election-party-table--candidate-sticky3'), '/test2 candidate panes must use the main grouped candidate-table contract');
 assert(electionManagerSource.includes('renderLocalPartySummaryTable') && electionManagerSource.includes('election-party-table--district-local-party-sticky4'), '/test2 local-party panes must use the main grouped local-party table contract');
 const resultHasAnimationStart = electionManagerSource.indexOf('resultHasAnimation(result = null)');
-const resultHasAnimationEnd = electionManagerSource.indexOf('\n  currentResults()', resultHasAnimationStart);
+// The method's own end (animation-methods.js since R8b; currentResults followed it in the manager before).
+const resultHasAnimationEnd = resultHasAnimationStart >= 0 ? electionManagerSource.indexOf('\n  }\n', resultHasAnimationStart) + 4 : -1;
 const resultHasAnimationSource = resultHasAnimationStart >= 0 && resultHasAnimationEnd > resultHasAnimationStart
   ? electionManagerSource.slice(resultHasAnimationStart, resultHasAnimationEnd)
   : '';
@@ -801,12 +807,12 @@ for (const path of [
   'site/app/build/app.bundle.js',
   'site/app/build/app.bundle.css',
   'site/app/js/jquery-shim.js',
-  'site/app/election-viewer-package/js/stages2.js',
-  'site/app/election-viewer-package/js/animation_preview.js',
-  'site/app/election-viewer-package/js/animation_preview_manager.js',
-  'site/app/election-viewer-package/js/election_viewer.js',
-  'site/app/election-viewer-package/css/stages.css',
-  'site/app/election-viewer-package/css/election-viewer.css',
+  'packages/map/stv-viewer/stages2.js',
+  'packages/map/stv-viewer/animation_preview.js',
+  'packages/map/stv-viewer/animation_preview_manager.js',
+  'packages/map/stv-viewer/election_viewer.js',
+  'packages/map/stv-viewer/stages.css',
+  'packages/map/stv-viewer/election-viewer.css',
   ...mapAppSourceFiles(),
   'packages/map/app/maplibre-main-adapter.js',
   'packages/map/app/election-manager.js',

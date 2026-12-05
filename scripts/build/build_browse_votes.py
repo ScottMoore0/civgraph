@@ -142,6 +142,25 @@ def slugify(v):
     return re.sub(r"^-+|-+$", "", re.sub(r"[^a-z0-9]+", "-", s)) or "entry"
 
 
+def prune_stale(folder, written):
+    """Remove the .json files in folder that this run did not write; returns their names, sorted.
+
+    The output folder is written into, not replaced, and the records build reads every file in it
+    (packages/loader/src/ingest-votes.mjs). A file an earlier run wrote for a person or party this
+    run no longer has (an id merged away, votes detached after a death, a party relabelled) would
+    otherwise stay in the build that ran the earlier run and in no clean build, so the two differ
+    (check:clean's check:sitemap, 5 Dec 2026: Michael Ferguson 37024 kept four votes dated after
+    his death in the main checkout only)."""
+    removed = []
+    if not os.path.isdir(folder):
+        return removed
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".json") and name not in written:
+            os.remove(os.path.join(folder, name))
+            removed.append(name)
+    return removed
+
+
 def shard_of(division_id):
     return int(hashlib.sha1(division_id.encode("utf-8")).hexdigest()[:6], 16) % SHARDS
 
@@ -373,6 +392,7 @@ def main():
         held_dates[b].sort()
 
     n_persons = 0
+    persons_written = set()
     for pid, rows in person_rows.items():
         rows.sort(key=lambda x: (x[1], x[0]), reverse=True)
         summary = defaultdict(lambda: {"voted": 0, "aye": 0, "no": 0, "abstain": 0, "againstParty": 0,
@@ -402,10 +422,13 @@ def main():
                     "columns": ["divisionId", "date", "body", "titleIndex", "vote", "teller", "result", "partyMajority"],
                     "divisions": compact},
                    ensure_ascii=False, separators=(",", ":"))
+        persons_written.add(f"{pid}.json")
         n_persons += 1
+    shards_written = set()
     for k, recs in div_shards.items():
         write_json(os.path.join(a.out, "divisions", f"{k:03d}.json"),
                    {"schemaVersion": 1, "shard": k, "divisions": recs}, ensure_ascii=False, separators=(",", ":"))
+        shards_written.add(f"{k:03d}.json")
     n_parties = 0
     written = set()
     for party, bt in party_stats.items():
@@ -441,6 +464,13 @@ def main():
                          "A vote's party is the party the member was elected for at the latest election of that body.",
                          f"Parliament of Northern Ireland (House of Commons) 1921-45: {n_stormont} divisions. " + STORMONT_NOTE]},
               open(os.path.join(a.out, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # What an earlier run left that this one did not write: gone, so this tree is what a clean build makes.
+    for sub, kept in (("persons", persons_written), ("divisions", shards_written),
+                      ("parties", {f"{slug}.json" for slug in written})):
+        stale = prune_stale(os.path.join(a.out, sub), kept)
+        if stale:
+            print(f"  removed {len(stale)} stale {sub} file(s) from an earlier run: {', '.join(stale[:20])}"
+                  + (" ..." if len(stale) > 20 else ""))
     print("persons", n_persons, "division shards", len(div_shards), "parties", n_parties, "stormont divisions", n_stormont)
     for did, date, name, pid, d in detached:
         print(f"  detached: {did} {date} {name!r} from person {pid} ({d})")

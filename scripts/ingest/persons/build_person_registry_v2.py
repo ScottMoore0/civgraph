@@ -32,7 +32,7 @@ Every candidacy carries an `id`, but it is not uniformly a person id:
 CONSERVATISM IS THE POINT. A wrong merge silently fuses two careers and is invisible; a
 wrong split is visible and fixable. Nothing is merged on name alone.
 """
-import os, re, sys, json, glob, argparse, collections, unicodedata
+import os, re, sys, json, glob, argparse, collections, shutil, unicodedata
 
 import display_names
 import ei_relatives
@@ -390,6 +390,15 @@ def main():
     old_reg = None
     if os.path.exists(REG):
         old_reg = json.load(open(REG, encoding='utf-8'))
+        # The registry and merge log as they were before this re-stamp: the persons step's gate
+        # (published_person_ids.py, run by audit_person_ids.py) checks that no published id is
+        # handed to another identity.
+        snap = os.path.join(REPO, 'tmp', 'persons')
+        os.makedirs(snap, exist_ok=True)
+        shutil.copyfile(REG, os.path.join(snap, 'person_registry.before.json'))
+        merges_log = os.path.join(OUT, 'person_id_merges.csv')
+        if os.path.exists(merges_log):
+            shutil.copyfile(merges_log, os.path.join(snap, 'person_id_merges.before.csv'))
         for e in old_reg.get('entities') or []:
             # Registered non-candidates are not built from candidacies and live in an id block
             # of their own: they never lend an id, a name or a match key to a candidate group.
@@ -865,10 +874,36 @@ def main():
     # A confirmed pair declared one man over the relatives and official-id vetoes (John Beirne,
     # ei_relatives.load_overrides) keeps its prior join; no other pair is affected.
     overrides = ei_relatives.load_overrides()
+    # The drop ids the last build merged away, by survivor (person_id_issued.last_drops). A group
+    # that was one of them is not joined back into its survivor here: it takes its drop id back and
+    # the merge pass merges it again, so its merge-log row and the survivor's mergedFrom are written
+    # again at every re-stamp (person_id_issued.held_back_drops).
+    drops = person_id_issued.last_drops(old_reg, os.path.join(OUT, 'person_id_merges.csv'))
+    drop_keep_years = person_id_issued.keep_years_of_drops(os.path.join(OUT, 'person_id_merges.csv'))
+    held_back, held_drops = {}, set()
     for pid, keys in by_prior.items():
         if len(keys) < 2:
             continue
         keys.sort(key=lambda k: (career_half(k), -len(merged[k]), str(k)))
+        if drops.get(pid):
+            held = person_id_issued.held_back_drops(
+                [(k, [r['year'] for r in merged[k] if r['year']]) for k in keys],
+                [(d, y) for d, y in drops[pid] if d not in prev], drop_keep_years, held_drops)
+            # A drop held as several groups is the one person the last build merged: joined again.
+            first = {}
+            for k in keys:
+                if k in held and held[k] not in first:
+                    first[held[k]] = k
+                    held_back[k] = held[k]
+                elif k in held:
+                    lead_k = first[held[k]]
+                    merged[lead_k].extend(merged.pop(k))
+                    for g in (lead_k, k):
+                        if g[0] == 'name':
+                            name_joined[lead_k].add(g[1])
+            keys = [k for k in keys if k not in held]
+            if len(keys) < 2:
+                continue
         lead = keys[0]
         contests = {r['key'] for r in merged[lead]}
         # A prior join the source now contradicts is not kept. Two groups naming different
@@ -981,6 +1016,9 @@ def main():
     issued = person_id_issued.issued_high_water(old_reg, [
         os.path.join(OUT, 'person_id_merges.csv'), os.path.join(OUT, 'person_id_confirmed_merges.csv')])
     next_id = max(next_id, prev_max + 1, issued + 1)
+    # A group merged away at the last build takes its drop id back rather than a new one, so a
+    # re-stamp with no input change changes nothing (person_id_issued.reclaim_drop).
+    drops_reclaimed = 0
 
     def reclaim(person_ids, source_ids, match_keys, claimed):
         """The id this group already had, if it still clearly belongs to it.
@@ -1037,6 +1075,8 @@ def main():
 
     evidence = []
     for k, v in merged.items():
+        if k in held_back:  # a half the last build merged away: its drop id, never its survivor's
+            continue
         persons = {r['src'] for r in v if r['src']}
         sources = {r['id'] for r in v if r['id'] and r['id'] not in bad_ids}
         # An official person id is evidence too: half of a career split by its official ids
@@ -1069,7 +1109,7 @@ def main():
         by_evidence[k] = pid
     curated_by_pid = {pid: p for pid, p in curated.values()}
 
-    entities, matched, reclaimed, seen_pid = [], 0, 0, set(by_evidence.values())
+    entities, matched, reclaimed, seen_pid = [], 0, 0, set(by_evidence.values()) | set(held_back.values())
     for k, v in sorted(merged.items(), key=lambda kv: (-len(kv[1]), str(kv[0]))):
         names = sorted({r['name'] for r in v}, key=lambda s: (-len(s), s))
         mks = {matchkey(n) for n in names}
@@ -1077,7 +1117,7 @@ def main():
         if k in by_evidence:
             owned = by_evidence[k]
             hit = (owned, curated_by_pid[owned]) if owned in curated_by_pid else None
-        if hit and (hit[0] not in seen_pid or by_evidence.get(k) == hit[0]):
+        if hit and k not in held_back and (hit[0] not in seen_pid or by_evidence.get(k) == hit[0]):
             pid, cur = hit
             seen_pid.add(pid)
             matched += 1
@@ -1088,10 +1128,31 @@ def main():
         else:
             group_sources = sorted({r['id'] for r in v if r['id'] and r['id'] not in bad_ids})
             group_persons = sorted({r['src'] for r in v if r['src']})
-            kept = by_evidence.get(k)
-            if kept is None:
+            # A half held back from its survivor's prior join takes the drop id it had (above).
+            back = held_back.get(k)
+            kept = None if back is not None else by_evidence.get(k)
+            if kept is None and back is None:
                 kept = reclaim(group_persons, group_sources, mks, seen_pid)
-            if kept is not None:
+            # No prior person is this group's own: if the last build merged it away, its drop id
+            # (person_id_issued.reclaim_drop), so a re-stamp with no input change is a no-op.
+            if back is None and kept is None and drops:
+                pointed = set()
+                for sp in group_persons:
+                    pointed |= prev_by_person.get(sp, set())
+                for sid in group_sources:
+                    pointed |= prev_by_source.get(sid, set())
+                for o in {o for r in v for o in r['off']}:
+                    pointed |= prev_by_official.get(o, set())
+                for mk in mks:
+                    pointed |= prev_by_key.get(mk, set()) | prev_by_namerows.get(mk, set())
+                back = person_id_issued.reclaim_drop(pointed, person_id_issued.group_years(r['year'] for r in v), drops, seen_pid)
+                if back in prev:  # a drop id is never a live id; refuse one that somehow is
+                    back = None
+            if back is not None:
+                pid, disp = back, names[0]
+                seen_pid.add(pid)
+                drops_reclaimed += 1
+            elif kept is not None:
                 # The name the person already goes by, while the group still uses it. Picking
                 # afresh (longest, then alphabetical) put "Sean Tubridy" for "Seán Tubridy"
                 # once a merge's evidence let the rebuild make the join itself; a name the
@@ -1193,6 +1254,7 @@ def main():
     print(f'  matched to curated registry: {matched:,} of 2,388 curated')
     print(f'  newly derived (provisional): {sum(1 for e in entities if e["provisional"]):,}')
     print(f'  ids carried from prior build: {reclaimed:,}')
+    print(f'  drop ids taken back         : {drops_reclaimed:,} (groups the last build merged away; idHighWater {next_id - 1})')
     print(f'  keyed by SOURCE person id  : {sum(1 for e in entities if e["keyedBy"]=="src"):,}')
     print(f'  keyed by candidate id      : {sum(1 for e in entities if e["keyedBy"]=="id"):,}')
     print(f'  keyed by name only         : {sum(1 for e in entities if e["keyedBy"]=="name"):,}')

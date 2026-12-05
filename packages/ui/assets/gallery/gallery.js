@@ -139,8 +139,8 @@ function wireSpecimens() {
  * The apps' own components (route.js APP_SPECIMENS): each host gets an iframe, a document of its
  * own with the shell's sheets and its app's, so the app's rules apply as on its pages (its element
  * rules and its `:root[data-theme]` dark rules) and never reach the gallery. The frame shows the
- * host's <template> markup, or what the host's module's drawSpecimen() draws, and follows the
- * gallery's theme. The host is marked data-ready="true" when drawn (the visual spec waits for it),
+ * host's <template> markup, or what the host's module's drawSpecimen() draws (awaited: the STV
+ * viewer's loads its scripts and plays its count to a still first), and follows the gallery's theme. The host is marked data-ready="true" when drawn (the visual spec waits for it),
  * or data-ready="failed".
  */
 async function drawIslands() {
@@ -167,7 +167,7 @@ async function drawIslands() {
       frames.push(frame);
       if (host.dataset['module']) {
         const mod = await import(String(host.dataset['module']));
-        mod.drawSpecimen(host.dataset['galleryIsland'], /** @type {HTMLElement} */ (doc.getElementById('specimen')), JSON.parse(host.dataset['sample'] || '{}'));
+        await mod.drawSpecimen(host.dataset['galleryIsland'], /** @type {HTMLElement} */ (doc.getElementById('specimen')), JSON.parse(host.dataset['sample'] || '{}'));
       }
       await doc.fonts.ready;
       fitFrame(frame);

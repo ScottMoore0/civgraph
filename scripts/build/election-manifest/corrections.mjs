@@ -1,0 +1,611 @@
+// Stage: corrections applied to raw result files (Walker, source-checked fixes, ballot descriptions, printed names, party labels).
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import * as ElectionDomain from '@civgraph/core/election-domain.mjs';
+import { createPartyLabelInterpreter } from '../../lib/party-label-interpretations.mjs';
+import { restoreStageFractions } from '../../lib/stage-fractions.mjs';
+import { subPanelIndex } from '../../lib/candidate-sub-panels.mjs';
+import { loadRegistry } from '@civgraph/registries/index.mjs';
+import { labelInterpretationRules } from '@civgraph/registries/parties.mjs';
+import { createPartyResolver } from '@civgraph/registries/party-resolver.mjs';
+import { nameWithoutTitles, personNameParts } from '@civgraph/core/person-name-parts.mjs';
+import { printedGeneration } from '@civgraph/core/name-suffixes.mjs';
+import { statesOf } from '@civgraph/registries/statuses.mjs';
+import { cleanedNameParts, cleanedWithFill, cleanPrintedName, fillText } from '@civgraph/core/printed-names.mjs';
+import { petitionsByContest } from '@civgraph/core/election-petitions.mjs';
+import { ROOT, ELECTION_ROOT, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
+import { normalizeName, parseNumber, readJson, slash } from './records.mjs';
+/** @typedef {import('./types.mjs').SourceRow} SourceRow */
+/** @typedef {import('./types.mjs').SourceConstituency} SourceConstituency */
+/** @typedef {import('./types.mjs').ScraperCandidate} ScraperCandidate */
+/** @typedef {import('./types.mjs').RawResult} RawResult */
+/** @typedef {import('./types.mjs').WalkerValues} WalkerValues */
+/** @typedef {import('./types.mjs').WalkerCorrection} WalkerCorrection */
+/** @typedef {import('./types.mjs').WalkerRecord} WalkerRecord */
+/** @typedef {import('./types.mjs').SourceCheckedFix} SourceCheckedFix */
+
+// Election source-backed corrections (generated from the 2026-06-28/30 Wikipedia gap audit).
+// - Source-file aliases reconnect manifest constituency rows to existing authoritative raw files whose
+//   names predate the current slugify: NI local-government (e.g. 'Area-G' -> belfast-area-g.json,
+//   "Giant's Causeway" -> giant-s-causeway.json) and Dáil combined 1921/1922 constituencies
+//   (e.g. "Cork East & North East" -> cork-east-north-east.json).
+// - Valid-poll corrections overlay a Wikipedia-sourced Valid_Poll where the imported aggregate is corrupt
+//   (negative/truncated) while the candidate first-preference rows are intact.
+const ELECTION_SOURCE_ALIASES = path.join(ROOT, 'data', 'elections', 'corrections', 'election-source-file-aliases.json');
+const NI_LOCAL_VALID_POLL_CORRECTIONS = path.join(ROOT, 'data', 'elections', 'corrections', 'ni-local-valid-poll-corrections.json');
+// Northern Ireland council rounds 1921-67 that hold fewer divisions or wards than the council
+// elected (often only the contested ones): one line each, "Results for 3 of 22 district electoral
+// divisions. ...", shown at the head of the map panel's results so a partial round is not read as
+// the whole result. Browse shows the same line (build-browse-indexes.mjs).
+const ROUND_COMPLETENESS = path.join(ROOT, 'data', 'elections', 'round-completeness.json');
+/** @type {Record<string, { text?: string }>} */
+export const roundCompleteness = existsSync(ROUND_COMPLETENESS) ? readJson(ROUND_COMPLETENESS).rounds || {} : {};
+/** @type {{ aliases?: Record<string, Record<string, string>> }} */
+const electionSourceAliasDoc = existsSync(ELECTION_SOURCE_ALIASES) ? readJson(ELECTION_SOURCE_ALIASES) : { aliases: {} };
+/** @type {{ records?: Array<{ electionKey: string, constituency: string, validPoll: number, spoilt?: number | null, electorate?: number | null }> }} */
+const niLocalValidPollDoc = existsSync(NI_LOCAL_VALID_POLL_CORRECTIONS) ? readJson(NI_LOCAL_VALID_POLL_CORRECTIONS) : { records: [] };
+const electionSourceAliasIndex = new Map(
+  Object.entries(electionSourceAliasDoc.aliases || {}).map(([electionKey, byConstituency]) => [
+    electionKey,
+    new Map(Object.entries(byConstituency).map(([constituency, file]) => [normalizeName(constituency), file]))
+  ])
+);
+const niLocalValidPollIndex = new Map(
+  (niLocalValidPollDoc.records || []).map((record) => [`${record.electionKey}::${normalizeName(record.constituency)}`, record])
+);
+
+/**
+ * @param {string} electionKey
+ * @param {string} constituency
+ * @param {string} dateDir
+ */
+export function electionSourceAliasFile(electionKey, constituency, dateDir) {
+  const byConstituency = electionSourceAliasIndex.get(electionKey);
+  if (!byConstituency) return null;
+  const file = byConstituency.get(normalizeName(constituency));
+  if (!file) return null;
+  const full = path.join(dateDir, file);
+  return existsSync(full) ? full : null;
+}
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string} electionKey
+ * @param {string} constituency
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyNiLocalValidPollCorrection(electionKey, constituency, rawResult) {
+  const info = rawResult?.Constituency?.countInfo;
+  if (!info) return rawResult;
+  const record = niLocalValidPollIndex.get(`${electionKey}::${normalizeName(constituency)}`)
+    || (info['Constituency_Name']
+      ? niLocalValidPollIndex.get(`${electionKey}::${normalizeName(info['Constituency_Name'])}`)
+      : null);
+  if (!record) return rawResult;
+  info['Valid_Poll'] = String(record.validPoll);
+  if (record.spoilt != null) info['Spoiled'] = String(record.spoilt);
+  if (record.electorate != null && !parseNumber(info['Total_Electorate'])) info['Total_Electorate'] = String(record.electorate);
+  const spoiled = parseNumber(info['Spoiled']) || 0;
+  const totalPoll = parseNumber(info['Total_Poll']);
+  if (totalPoll === null || totalPoll < record.validPoll) info['Total_Poll'] = String(record.validPoll + spoiled);
+  return rawResult;
+}
+
+// Walker corrections overlay electorate and seat figures read from Walker's two volumes (and, for
+// 1832-1880, each seat's own general-election date and party labels he prints), keyed by
+// the imported source file. Only records marked 'applied' in the review file are used; the
+// pre-1918 electorates fill a field every imported pre-1918 file leaves empty, so they never
+// overwrite a figure that is already held.
+const WALKER_CORRECTIONS_DIR = path.join(ROOT, 'data', 'elections', 'corrections');
+// The correction record statuses (statuses registry, RG-05): the value that marks a record applied,
+// and the others a review may give (records with those are not used).
+const CORRECTIONS = /** @type {import('@civgraph/types').StatusesRegistry & { machines: { correction: import('@civgraph/types').StatusesRegistry['machines'][string] } }} */ (loadRegistry('statuses'));
+const CORRECTION_APPLIED = CORRECTIONS.machines.correction['appliedValue'];
+const CORRECTION_STATES = new Set(statesOf(CORRECTIONS, 'correction'));
+/** @type {Map<string, WalkerCorrection>} */
+const walkerCorrectionIndex = new Map();
+/**
+ * @template {keyof WalkerValues} K
+ * @param {string | undefined} sourceFile
+ * @param {K} field
+ * @param {WalkerValues[K] | null | undefined} value
+ * @param {boolean} [onlyIfEmpty]
+ */
+function addWalkerCorrection(sourceFile, field, value, onlyIfEmpty = false) {
+  if (!sourceFile || value == null) return;
+  const key = sourceFile.replace(/\\/g, '/');
+  const record = walkerCorrectionIndex.get(key) || {};
+  // value is of field's own type (the parameter says so); TS cannot match a generic key's write.
+  record[field] = /** @type {WalkerCorrection[K]} */ ({ value, onlyIfEmpty });
+  walkerCorrectionIndex.set(key, record);
+}
+for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRecord[] }) => void]>} */ ([
+  ['walker-electorate-review.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED && r.field === 'electorate')
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.proposedValue))],
+  ['walker-pre1918-electorates.json', (doc) => (doc.records || [])
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true))],
+  // Gallagher's electorate for every 1922-44 Dail contest: supplied where the site has none,
+  // and put in place of the site's figure only where a recorded tiebreak decided for it.
+  ['gallagher-dail-electorates.json', (doc) => (doc.records || [])
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.gallagher?.electorate, r.decision !== 'gallagher'))],
+  // Electorates from Wikipedia's constituency election boxes, for contests whose files record none;
+  // the article is named in the panel's Electorate note. A printed compilation read above (Walker,
+  // Gallagher) wins: where one already gives the contest an electorate, the Wikipedia record is not
+  // applied (owner's rule of 5 Dec 2026: Walker's figure stands unless a second independent source
+  // backs Wikipedia's, and then the record belongs in the Walker review, citing both).
+  ['wikipedia-electorates.json', (doc) => (doc.records || []).forEach((r) => {
+    if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) return;
+    addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
+    addWalkerCorrection(r.sourceFile, 'electorateSource', `Wikipedia, ${r.source?.title || 'constituency article'}`, true);
+  })],
+  // NI House of Commons electorates 1921-69 printed by Elliott (1973) and given identically by
+  // Boothroyd's Stormont results site, for contests whose files record none.
+  ['elliott-stormont-electorates.json', (doc) => (doc.records || []).forEach((r) => {
+    addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
+    addWalkerCorrection(r.sourceFile, 'electorateSource', 'Sydney Elliott, Northern Ireland Parliamentary Election Results 1921-1972 (1973); the same figure in David Boothroyd, Northern Ireland House of Commons Election Results', true);
+  })],
+  // By-election causes from Wikipedia's lists, for contests whose files record none.
+  ['wikipedia-byelection-causes.json', (doc) => (doc.records || [])
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'cause', `${r.cause} (Wikipedia, ${r.source?.title || 'list of by-elections'})`, true))],
+  ['walker-seat-corrections.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED && r.field === 'seats')
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'seats', r.proposedValue))],
+  // Each seat's own date in the 1832-1880 general elections, as Walker prints it. The contest keeps
+  // the election's date (so the election stays whole); this only adds a note to the panel.
+  ['walker-constituency-dates-1832-1880.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED)
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'dateNote', {
+      label: r.dateKind === 'return' ? 'Date of return' : r.contested ? 'Polling day' : 'Returned unopposed',
+      date: r.date,
+      page: r.page
+    }))],
+  // Party labels Walker prints differently from the import (Wikipedia's "Peelite" where he prints L or C).
+  ['walker-party-corrections.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED && r.field === 'party')
+    .forEach((r) => {
+      const key = r.sourceFile.replace(/\\/g, '/');
+      const held = walkerCorrectionIndex.get(key)?.party?.value || [];
+      addWalkerCorrection(r.sourceFile, 'party', [...held, { candidate: r.candidate, party: r.proposedValue }]);
+    })],
+  // 1832-1880 figures Walker prints differently, settled for him: electorates replace the held figure
+  // (listed last, so they win over the fill-if-empty electorates above); votes go on the named candidate.
+  ['walker-1832-1880-figure-corrections.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED)
+    .forEach((r) => {
+      if (r.field === 'electorate') addWalkerCorrection(r.sourceFile, 'electorate', r.proposedValue);
+      if (r.field === 'votes') {
+        const held = walkerCorrectionIndex.get(r.sourceFile.replace(/\\/g, '/'))?.votes?.value || [];
+        addWalkerCorrection(r.sourceFile, 'votes', [...held, { candidate: r.candidate, votes: r.proposedValue }]);
+      }
+    })],
+  // 1818-1831 contests whose date is Walker's date of return, not the day polling began.
+  ['walker-1818-1831-return-dates.json', (doc) => (doc.records || [])
+    .filter((r) => r.status === CORRECTION_APPLIED)
+    .forEach((r) => addWalkerCorrection(r.sourceFile, 'pollDateKind', r.dateKind))]
+])) {
+  const full = path.join(WALKER_CORRECTIONS_DIR, file);
+  if (!existsSync(full)) continue;
+  /** @type {{ records?: WalkerRecord[] }} */
+  const doc = readJson(full);
+  // A Walker review status outside the registry's list is not applied, as before; the build names it.
+  const unknown = !file.startsWith('walker-') ? [] : [...new Set((doc.records || []).map((r) => r.status).filter((s) => s != null && !CORRECTION_STATES.has(s)))];
+  if (unknown.length) console.warn(`WARNING: ${file}: unknown correction status(es) ${unknown.join(', ')} (known: ${[...CORRECTION_STATES].join(', ')}); those records are not applied`);
+  read(doc);
+}
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyWalkerCorrections(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const record = walkerCorrectionIndex.get(slash(path.relative(ROOT, resultPath)));
+  if (!record) return rawResult;
+  const info = rawResult.Constituency?.countInfo;
+  const meta = !info && rawResult.meta ? rawResult.meta : null;
+  if (record.electorate) {
+    const { value, onlyIfEmpty } = record.electorate;
+    const held = parseNumber(info?.['Total_Electorate']) || parseNumber(meta?.['Total_Electorate'] ?? meta?.['electorate']);
+    if (!held && record.electorateSource && !rawResult.electorateSource) rawResult.electorateSource = record.electorateSource.value;
+    if (info && !(onlyIfEmpty && parseNumber(info['Total_Electorate']))) info['Total_Electorate'] = String(value);
+    if (meta && !(onlyIfEmpty && parseNumber(meta['Total_Electorate'] ?? meta['electorate']))) {
+      meta['electorate'] = value;
+      if ('Total_Electorate' in meta) meta['Total_Electorate'] = value;
+    }
+  }
+  if (record.cause && !(typeof rawResult.cause === 'string' && rawResult.cause.trim())) rawResult.cause = record.cause.value;
+  if (record.dateNote && !rawResult.pollDate) rawResult.dateNote = record.dateNote.value;
+  for (const { candidate, party } of record.party?.value || []) {
+    const rows = (rawResult.Constituency?.countGroup || []).filter((row) => fixCandidateName(row) === normalizeName(candidate));
+    if (!rows.length) throw new Error(`walker-party-corrections: ${slash(path.relative(ROOT, resultPath))} has no candidate "${candidate}"`);
+    for (const row of rows) row['Party_Name'] = party;
+  }
+  for (const { candidate, votes } of record.votes?.value || []) {
+    const rows = (rawResult.Constituency?.countGroup || []).filter((row) => fixCandidateName(row) === normalizeName(candidate));
+    if (!rows.length) throw new Error(`walker-1832-1880-figure-corrections: ${slash(path.relative(ROOT, resultPath))} has no candidate "${candidate}"`);
+    for (const row of rows) {
+      row['Total_Votes'] = String(votes);
+      if ('Candidate_First_Pref_Votes' in row) row['Candidate_First_Pref_Votes'] = String(votes);
+    }
+  }
+  if (record.pollDateKind && rawResult.pollDate && !rawResult.pollDateKind) rawResult.pollDateKind = record.pollDateKind.value;
+  if (record.seats && info) {
+    // walker-seat-corrections.json gives each seat count as a number.
+    const seats = /** @type {number} */ (record.seats.value);
+    info['Number_Of_Seats'] = String(seats);
+    // The second member was imported as defeated. Top the poll by votes; an unopposed double
+    // return carries no votes, and then every candidate returned was elected.
+    // info is this Constituency's countInfo, so the Constituency is there.
+    const rows = /** @type {SourceConstituency} */ (rawResult.Constituency).countGroup || [];
+    const isElected = (/** @type {SourceRow} */ row) => /^elected$/i.test(String(row['Status'] || '').trim());
+    if (rows.filter(isElected).length < seats) {
+      // A row with no figure (null) compares as no votes.
+      const polled = rows.filter((row) => /** @type {number} */ (parseNumber(row['Total_Votes'])) > 0);
+      // Every polled row has a figure.
+      const winners = polled.length
+        ? [...polled].sort((a, b) => /** @type {number} */ (parseNumber(b['Total_Votes'])) - /** @type {number} */ (parseNumber(a['Total_Votes']))).slice(0, seats)
+        : (rows.length <= seats ? rows : []);
+      for (const row of winners) row['Status'] = 'Elected';
+    }
+  }
+  return rawResult;
+}
+
+// Source-checked fixes: corrections found by comparing contests with a named source
+// (data/elections/corrections/source-checked-fixes.json). Each record names the imported file,
+// the source page that shows the right figure, and why; the raw file is left as imported and the
+// fix is laid over it at build time, so every changed figure traces to its source. Operations:
+//   set              { path: 'meta.quota' | 'Constituency.countInfo.Valid_Poll', value }
+//   candidate        { name, set: { field: value } } -- every row of that candidate
+//   candidateById    { candidateId, set } -- every row with that Candidate_Id (unnamed rows)
+//   candidateCount   { name, count, set } -- that candidate's row for one count only
+//   addCandidate     { row } -- a row in the file's own format; skipped if the name is present
+//   addCandidateRows { rows } -- every count row of one missing candidate, in the file's own
+//                    format (one row per count stage); skipped if the name is present
+//   replaceCandidates{ candidates } -- the whole list (scraper format), for contests imported empty
+//   replaceCountRows { rows } -- every count row of the contest, in the file's own format, for a
+//                    contest whose counts were rebuilt from a complete source
+//   restoreStageFractions {} -- stage totals the import cut to whole votes, rebuilt from the
+//                    transfers (scripts/lib/stage-fractions.mjs); after the other operations
+const SOURCE_CHECKED_FIXES = path.join(ROOT, 'data', 'elections', 'corrections', 'source-checked-fixes.json');
+/** @type {Map<string, SourceCheckedFix>} */
+const sourceCheckedFixIndex = new Map(
+  (existsSync(SOURCE_CHECKED_FIXES) ? readJson(SOURCE_CHECKED_FIXES).records || [] : [])
+    .map((/** @type {SourceCheckedFix} */ record) => [String(record.sourceFile).replace(/\\/g, '/'), record])
+);
+
+/** @param {SourceRow | null | undefined} row */
+function fixCandidateName(row) {
+  return normalizeName(row?.['candidateName'] || row?.['name'] || `${row?.['Firstname'] || ''} ${row?.['Surname'] || ''}`);
+}
+
+// `lenient` is for the copy the national totals are built from when a Wikipedia count sidecar
+// has replaced a Dáil contest's rows: a fix written against the sidecar's spelling of a name may
+// not find the flat file's row, and the totals should then keep the row as it is, not fail.
+// The national party and candidate totals are built from each contest's flat rows. Where no
+// count sidecar replaced them, the source-checked fixes have already corrected those same rows
+// in place; where one did, the fixes landed on the sidecar's copy, so apply them to a copy of the
+// flat rows as well, or the totals keep figures the contest itself no longer shows.
+/**
+ * @param {string | null} resultPath
+ * @param {RawResult | null} officialRawResult
+ * @param {RawResult | null} wikiEnrichedRawResult
+ */
+export function rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) {
+  if (!officialRawResult || wikiEnrichedRawResult === officialRawResult) return officialRawResult;
+  return applyPartyLabelInterpretations(resultPath,
+    applySourceCheckedFixes(resultPath, structuredClone(officialRawResult), { lenient: true }));
+}
+
+// Printed party labels -> the party or independent label the site reads them as
+// (data/elections/party-label-interpretations.json, applied by scripts/lib/party-label-interpretations.mjs).
+// Applied to every contest after the source-checked fixes, so a fix that names a candidate's
+// party wins; the printed label (Party_As_Printed) is never changed. Honours (J.P., M.B.E.) and
+// anything no rule settles stay blank, which the site shows as "No label".
+// The file is part of the parties registry (data/registries/parties.json parts.labelInterpretations).
+const partyLabelInterpreter = createPartyLabelInterpreter(labelInterpretationRules(loadRegistry('parties')));
+// The one party resolver (Elections review of 28 Nov 2026, phase 0.1): every candidacy carries the
+// party it is counted under, however its label was printed.
+const PARTY_RESOLVER = createPartyResolver(/** @type {import('@civgraph/registries/party-resolver.mjs').PartyResolverRegistry} */ (/** @type {unknown} */ (loadRegistry('parties'))));
+
+/**
+ * Each candidate's partyId and partyName (party-resolver.mjs) and nameParts, in place; `party`
+ * stays the label as the source prints it. The body and date pick the registry's narrowed aliases ("Republican" is
+ * Sinn Féin in the Dáil of 1923-27).
+ *
+ * The parts are read by one rule set per candidacy: a pre-1973 NI council's are those of its
+ * cleaned name (printed-names.mjs: the contest's candidacies carry them from applyPrintedNames,
+ * fill and all; a summary row, which no fill is keyed to, takes the table's cleaning of its name),
+ * never a second reading by personNameParts; every other candidacy's are personNameParts' reading.
+ * @param {Array<{ candidates?: Array<Record<string, unknown>> }>} results
+ * @param {{ bodySlug?: string | null, bodyGroup?: string | null, date?: string | null }} entry
+ */
+export function stampCandidateParties(results, entry) {
+  const context = { body: entry.bodySlug || null, bodyGroup: entry.bodyGroup || null, date: entry.date || null };
+  const printedNames = printedNamesApply(entry);
+  for (const result of results) {
+    for (const candidate of result.candidates || []) {
+      const party = PARTY_RESOLVER.resolve(candidate['party'], context);
+      candidate['partyId'] = party.id;
+      candidate['partyName'] = party.name;
+      // The cleaned name in its parts (owner decision O5); nameAsPrinted stays verbatim, titles and all.
+      if (printedNames) {
+        if (!candidate['nameParts'] && candidate['name'] && candidate['name'] !== 'Non-transferable') {
+          const parts = cleanedNameParts(cleanPrintedName(String(candidate['name']), /** @type {NonNullable<typeof nameTable>} */ (nameTable)));
+          if (parts.last) candidate['nameParts'] = parts;
+        }
+      } else {
+        // A source-checked fix that names a candidate in full (Name_Parts, beside Name_Display and
+        // Name_As_Printed) keeps its parts; the rest are read from the name.
+        const parts = personNameParts(candidate['name']);
+        if (parts.last && !candidate['nameParts']) candidate['nameParts'] = parts;
+      }
+      // A generation the print shows and the cleaned name lost ("S. Moore (sen.)"): the parts carry it too
+      // (packages/core/src/name-suffixes.mjs); the name as printed is never changed.
+      const shownParts = /** @type {Record<string, string> | undefined} */ (candidate['nameParts']);
+      if (shownParts?.['last'] && !shownParts['suffix']) {
+        const generation = printedGeneration(String(candidate['nameAsPrinted'] || candidate['Name_As_Printed'] || ''));
+        if (generation) candidate['nameParts'] = { ...shownParts, suffix: generation };
+      }
+      if (printedNames) continue;
+      // Honorifics and ranks are left to the name as printed (Elections plan 2.12; the pre-1973
+      // councils' table does the same): the shown name is the name without them. `name`, which the
+      // person ids are keyed on, is unchanged.
+      const shown = typeof candidate['name'] === 'string' ? nameWithoutTitles(candidate['name']) : '';
+      if (shown && shown !== candidate['name'] && !candidate['displayName']) {
+        candidate['displayName'] = shown;
+        if (!candidate['nameAsPrinted']) candidate['nameAsPrinted'] = candidate['name'];
+      }
+    }
+  }
+}
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyPartyLabelInterpretations(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const [body = '', date = ''] = slash(path.relative(ELECTION_ROOT, resultPath)).split('/');
+  return partyLabelInterpreter.apply({ body, date }, rawResult);
+}
+
+// A flat contest file whose candidate list a replaceCandidates fix replaces -- one imported empty,
+// or with another contest's rows (a 1927 file holding the later by-election) -- takes the new list
+// as soon as it is read, before anything else looks at it. A Dáil contest's Wikipedia count
+// sidecar then finds the candidates it matches its rows to, and the national totals, built from
+// the flat rows, count the right votes; replaced later, the list would overwrite the sidecar's
+// count-by-count rows instead.
+/** @type {Set<string>} */
+const prefilledImports = new Set();
+/**
+ * @param {string} resultPath
+ * @param {RawResult} rawResult
+ * @returns {RawResult}
+ */
+export function fillReplacedImport(resultPath, rawResult) {
+  if (!resultPath || !rawResult || rawResult.Constituency?.countGroup) return rawResult;
+  if (!Array.isArray(rawResult.candidates)) return rawResult;
+  const key = slash(path.relative(ROOT, resultPath));
+  const fill = sourceCheckedFixIndex.get(key)?.operations?.find((op) => op.op === 'replaceCandidates');
+  if (!fill) return rawResult;
+  prefilledImports.add(key);
+  // A replaceCandidates operation carries its list.
+  return { ...rawResult, candidates: /** @type {ScraperCandidate[]} */ (fill.candidates).map((candidate) => ({ ...candidate })) };
+}
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @param {{ lenient?: boolean }} [options]
+ * @returns {R}
+ */
+export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false } = {}) {
+  if (!resultPath || !rawResult) return rawResult;
+  const record = sourceCheckedFixIndex.get(slash(path.relative(ROOT, resultPath)));
+  if (!record) return rawResult;
+  const rows = () => rawResult.Constituency?.countGroup || rawResult.candidates || [];
+  for (const op of record.operations || []) {
+    // A totalsOnly op corrects the flat rows the national totals are built from, for a contest
+    // whose displayed rows come from a count sidecar that already carries the right figures.
+    if (op.totalsOnly && !lenient) continue;
+    // The totals' copy takes only fixes to a candidate's own row; structural ops (paths, added or
+    // replaced rows) are written against the displayed rows' shape and would misread the flat file.
+    if (lenient && !['candidate', 'candidateById', 'candidateCount'].includes(op.op)) continue;
+    // A list that filled an empty import has already been laid in by fillReplacedImport.
+    if (op.op === 'replaceCandidates' && prefilledImports.has(slash(path.relative(ROOT, resultPath)))) continue;
+    if (op.op === 'set') {
+      const keys = String(op.path).split('.');
+      /** @type {SourceRow} */
+      let target = rawResult;
+      // Each step of the path is an object, or is made one.
+      for (const key of keys.slice(0, -1)) target = /** @type {SourceRow} */ (target[key] ??= {});
+      // split() returns at least one part.
+      target[/** @type {string} */ (keys.at(-1))] = op.value;
+    } else if (op.op === 'candidate') {
+      const want = normalizeName(op.name);
+      const matched = rows().filter((row) => fixCandidateName(row) === want);
+      if (!matched.length && lenient) continue;
+      if (!matched.length) throw new Error(`source-checked-fixes: ${record.sourceFile} has no candidate "${op.name}"`);
+      for (const row of matched) Object.assign(row, op.set);
+    } else if (op.op === 'candidateCount') {
+      const matched = rows().filter((row) => fixCandidateName(row) === normalizeName(op.name) && String(row['Count_Number']) === String(op.count));
+      if (!matched.length && lenient) continue;
+      if (!matched.length) throw new Error(`source-checked-fixes: ${record.sourceFile} has no count ${op.count} row for "${op.name}"`);
+      for (const row of matched) Object.assign(row, op.set);
+    } else if (op.op === 'candidateById') {
+      // Rows the source left without a usable name ("Party") are told apart by their id.
+      const matched = rows().filter((row) => String(row['Candidate_Id'] ?? row['candidateId'] ?? '') === String(op.candidateId));
+      if (!matched.length && lenient) continue;
+      if (!matched.length) throw new Error(`source-checked-fixes: ${record.sourceFile} has no candidate id "${op.candidateId}"`);
+      for (const row of matched) Object.assign(row, op.set);
+    } else if (op.op === 'addCandidate') {
+      const list = rawResult.Constituency?.countGroup || (rawResult.candidates ??= []);
+      if (!list.some((row) => fixCandidateName(row) === fixCandidateName(op.row))) list.push({ ...op.row });
+    } else if (op.op === 'addCandidateRows') {
+      const list = rawResult.Constituency?.countGroup || (rawResult.candidates ??= []);
+      if (!op.rows?.length) throw new Error(`source-checked-fixes: ${record.sourceFile} addCandidateRows has no rows`);
+      // op.rows was found non-empty on the line above.
+      if (!list.some((row) => fixCandidateName(row) === fixCandidateName(/** @type {SourceRow[]} */ (op.rows)[0]))) list.push(...op.rows.map((row) => ({ ...row })));
+    } else if (op.op === 'replaceCandidates') {
+      // A replaceCandidates operation carries its list.
+      rawResult.candidates = /** @type {ScraperCandidate[]} */ (op.candidates).map((candidate) => ({ ...candidate }));
+    } else if (op.op === 'replaceCountRows') {
+      if (!rawResult.Constituency?.countGroup) throw new Error(`source-checked-fixes: ${record.sourceFile} has no count rows to replace`);
+      if (!op.rows?.length) throw new Error(`source-checked-fixes: ${record.sourceFile} replaceCountRows has no rows`);
+      rawResult.Constituency.countGroup = op.rows.map((row) => ({ ...row }));
+    } else if (op.op === 'restoreStageFractions') {
+      if (!rawResult.Constituency?.countGroup) throw new Error(`source-checked-fixes: ${record.sourceFile} has no count rows to restore`);
+      restoreStageFractions(rawResult.Constituency.countGroup);
+    } else {
+      throw new Error(`source-checked-fixes: unknown operation ${op.op} for ${record.sourceFile}`);
+    }
+  }
+  const source = record.source || {};
+  const named = [source.publisher, source.title].filter(Boolean).join(', ');
+  // A record may also carry a sourceNote: something about the source's own figures (an official
+  // sheet that does not add up), shown as a source note, not as a correction. A record with
+  // only a sourceNote changes nothing and adds no correction note.
+  if (record.reason) {
+    const note = `${record.reason}${named ? ` (${named})` : ''}`;
+    rawResult.correctionNote = rawResult.correctionNote ? `${rawResult.correctionNote} ${note}` : note;
+  }
+  if (record.sourceNote) rawResult.sourceNote = record.sourceNote;
+  return rawResult;
+}
+
+// Ballot paper descriptions (data/elections/ballot-descriptions.json): what a candidate's ballot
+// paper said, kept apart from the party they stood for (the All Night Party's joke descriptions,
+// "Democratic Unionist Party - D.U.P."). Each contest names the sheet the descriptions come from;
+// candidates are matched by name as the contest finally reads, after the source-checked fixes.
+const BALLOT_DESCRIPTIONS = path.join(ROOT, 'data', 'elections', 'ballot-descriptions.json');
+// Election petition outcomes as dated facts on the contests petitioned against (owner decision #6,
+// 30 Nov 2026; packages/core/src/election-petitions.mjs), keyed by contest file.
+const WESTMINSTER_PETITIONS = path.join(ROOT, 'data', 'elections', 'westminster-petitions.json');
+export const PETITIONS_BY_CONTEST = petitionsByContest(existsSync(WESTMINSTER_PETITIONS) ? JSON.parse(readFileSync(WESTMINSTER_PETITIONS, 'utf8')) : null);
+/** @type {Map<string, { candidates?: Record<string, string> }>} */
+const ballotDescriptionIndex = new Map(
+  Object.entries(existsSync(BALLOT_DESCRIPTIONS) ? readJson(BALLOT_DESCRIPTIONS).contests || {} : {})
+    .map(([sourceFile, contest]) => [sourceFile.replace(/\\/g, '/'), contest])
+);
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyBallotDescriptions(resultPath, rawResult) {
+  if (!resultPath || !rawResult) return rawResult;
+  const contest = ballotDescriptionIndex.get(slash(path.relative(ROOT, resultPath)));
+  if (!contest) return rawResult;
+  // The file keeps every description as the sheet gives it. All are carried, including those a
+  // contest's sameAsParty lists as only restating the party ("Democratic Unionist Party - D.U.P."):
+  // they are the verbatim label the "Show labels as printed" column shows; the default view shows
+  // the party alone.
+  const byName = new Map(Object.entries(contest.candidates || {})
+    .map(([name, text]) => [normalizeName(name), text]));
+  for (const row of rawResult.Constituency?.countGroup || []) {
+    const text = byName.get(fixCandidateName(row));
+    if (text) row['Ballot_Description'] = text;
+  }
+  for (const candidate of rawResult.candidates || []) {
+    const text = byName.get(normalizeName(candidate.name || ''));
+    if (text) candidate['ballotDescription'] = text;
+  }
+  return rawResult;
+}
+
+// The cleaned names of the pre-1973 Northern Ireland council candidates (owner approval of 28 Nov
+// 2026): the printer's conventions read by the table (data/elections/ni-local/name-abbreviations.json)
+// and the forenames the same person's other candidacies write out (forename-fills.json, written by
+// scripts/ingest/ni-local/build-forename-fills.mjs), by packages/core/src/printed-names.mjs. Each
+// count row gains Name_Display, Name_Parts, Name_Changes and (for a fill) Name_Fill_Evidence; the
+// candidacy carries them as displayName, nameParts, nameChanges and nameFillEvidence. candidateName
+// and Name_As_Printed are untouched: the person ids are keyed on the one, and the other is verbatim.
+const NAME_TABLE = path.join(ROOT, 'data', 'elections', 'ni-local', 'name-abbreviations.json');
+const FORENAME_FILLS = path.join(ROOT, 'data', 'elections', 'ni-local', 'forename-fills.json');
+const nameTable = existsSync(NAME_TABLE) ? readJson(NAME_TABLE) : null;
+/** @type {Map<string, Record<string, import('@civgraph/core/printed-names.mjs').ForenameFill>>} */
+const forenameFillIndex = new Map(Object.entries(existsSync(FORENAME_FILLS) ? readJson(FORENAME_FILLS).fills || {} : {}));
+
+/**
+ * Whether a body's candidates are named by the printed-names cleaning (the pre-1973 NI councils).
+ * @param {{ bodySlug?: string | null }} entry
+ */
+const printedNamesApply = (entry) => Boolean(nameTable && entry.bodySlug && PRE1973_COUNCIL_BODY_SLUGS.has(entry.bodySlug));
+
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {{ bodySlug: string }} entry
+ * @param {string | null | undefined} resultPath
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function applyPrintedNames(entry, resultPath, rawResult) {
+  if (!resultPath || !rawResult || !printedNamesApply(entry)) return rawResult;
+  const fills = forenameFillIndex.get(slash(path.relative(ROOT, resultPath))) || {};
+  for (const row of rawResult.Constituency?.countGroup || []) {
+    const name = ElectionDomain.candidateDisplayName(row);
+    if (!name || name === 'Non-transferable') continue;
+    const fill = fills[name];
+    const typed = cleanedWithFill(name, nameTable, fill);
+    // The generation the print shows where the name as typed left it out ("John Adrain" printed "John Adrain, jun."):
+    // the cleaned name carries it too (name-suffixes.mjs), so the display shows it; the name as printed is unchanged.
+    const printedSuffix = typed.parsed && typed.parts.last && !typed.parts.suffix ? printedGeneration(String(row['Name_As_Printed'] || '')) : '';
+    const cleaned = printedSuffix
+      ? { ...typed, parts: { ...typed.parts, suffix: printedSuffix }, display: `${typed.display} ${printedSuffix}`,
+        changes: [...typed.changes, { rule: 'suffix-as-printed', from: '', to: printedSuffix }] }
+      : typed;
+    row['Name_Display'] = cleaned.display;
+    const parts = cleanedNameParts(cleaned);
+    if (parts.last) row['Name_Parts'] = parts;
+    if (cleaned.changes.length) row['Name_Changes'] = cleaned.changes;
+    if (fill?.evidence?.length && cleaned.changes.some((c) => c.rule === fill.rule && c.to === fillText(fill))) row['Name_Fill_Evidence'] = fill.evidence;
+  }
+  return rawResult;
+}
+
+// The sub-panel each Seanad panel candidate stood on (data/elections/seanad-sub-panels.json, from the
+// Seanad Returning Officer's panels of candidates and statements of the candidates elected), carried
+// on the count rows as Sub_Panel and in the summaries as subPanel (scripts/lib/candidate-sub-panels.mjs).
+const SUB_PANELS = path.join(ROOT, 'data', 'elections', 'seanad-sub-panels.json');
+export const subPanels = subPanelIndex(existsSync(SUB_PANELS) ? readJson(SUB_PANELS) : null, (name) => normalizeName(name));
+
+// An unopposed return was imported with its columns shifted: the member's name in the vote
+// columns and the party split across Firstname and Surname, so the pane named "Irish Unionist"
+// as the MP. 446 of 1,355 pre-1918 Westminster rows came in this way. Restore name and party;
+// an unopposed return has no vote. Checked against Wikipedia's lists of MPs elected: 410 of the
+// 411 restored names that could be matched to a seat name the member Wikipedia gives.
+/**
+ * @template {RawResult | null | undefined} R
+ * @param {R} rawResult
+ * @returns {R}
+ */
+export function repairShiftedUnopposedRows(rawResult) {
+  const rows = rawResult?.Constituency?.countGroup;
+  if (!Array.isArray(rows)) return rawResult;
+  for (const row of rows) {
+    const shifted = String(row['Total_Votes'] || '').trim();
+    if (!shifted || /^[\d,.\s]+$/.test(shifted) || !/[A-Za-z]{2}/.test(shifted)) continue;
+    if (String(row['Candidate_First_Pref_Votes'] || '').trim() !== shifted) continue;
+    const party = String(row['candidateName'] || `${row['Firstname'] || ''} ${row['Surname'] || ''}`).trim();
+    const member = shifted.replace(/\s*\[[^\]]*\]/g, '').trim();   // "J. J. Shee [ n 1 ]"
+    const parts = member.split(/\s+/);
+    row['Party_Name'] = row['Party_Name'] || party;
+    row['candidateName'] = member;
+    row['Surname'] = parts.pop();
+    row['Firstname'] = parts.join(' ');
+    row['Total_Votes'] = '';
+    row['Candidate_First_Pref_Votes'] = '';
+    row['unopposed'] = true;
+  }
+  return rawResult;
+}

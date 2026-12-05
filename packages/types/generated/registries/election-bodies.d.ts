@@ -76,7 +76,7 @@ export interface LabelledGroups {
   groups: {
     label: string;
     match: Match;
-    /** The group's elections dated from `from` to `to` carry a note on their pages that the results are under review, except a body listed under `cleared` (lifted council by council, owner decision #11). */
+    /** The group's elections dated from `from` to `to` carry a note on their pages that the results are under review, except a body listed under `cleared` (every round passes, owner decision #11) and a round listed under `clearedRounds` (lifted round by round, owner 5 Dec 2026). */
     underReview?: {
       from: Date;
       to: Date;
@@ -86,6 +86,15 @@ export interface LabelledGroups {
         body: Slug;
         why: string;
       }[];
+      /** Rounds that have passed review in councils with other rounds still held: these elections carry no note; the council's other rounds keep it. */
+      clearedRounds?: {
+        why: string;
+        bodies: {
+          body: Slug;
+          /** The rounds' election dates, as the election keys give them (YYYY-MM-DD, or YYYY where only the year is known). */
+          rounds: string[];
+        }[];
+      };
     };
   }[];
   /** The group of a value no group takes. */

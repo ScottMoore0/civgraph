@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createFlag, createState } from '@civgraph/map/state-helpers.mjs';
 import { HASH_LISTEN, NAVIGATION_PUSH, createHashListen, createNavigationPush } from '@civgraph/map/src/app/url-sync.mjs';
-import { mapAppSourceFiles } from '../../scripts/lib/map-app-source.mjs';
+import { electionManagerSourceFiles, mapAppSourceFiles, readElectionManagerSource, readUiControllerSource } from '../../scripts/lib/map-app-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (file) => readFileSync(path.join(ROOT, file), 'utf8');
@@ -73,7 +73,7 @@ test('MA-02 hash listen: holds nest, and a stray release stays listening', () =>
 });
 
 test('MA-02: the sources use the push and listen machines, not the old fields', () => {
-  for (const file of [...mapAppSourceFiles(), 'packages/map/app/election-manager.js'].filter((f) => !f.endsWith('/url-sync.mjs'))) {
+  for (const file of [...mapAppSourceFiles(), ...electionManagerSourceFiles()].filter((f) => !f.endsWith('/url-sync.mjs'))) {
     assert.doesNotMatch(read(file), /_pushNextURL|_ignoreHashChanges/, file);
   }
   const urlState = read('packages/map/src/app/url-state.js');
@@ -93,7 +93,7 @@ test('MA-04 entity page: the table, the fields it writes, and the manager writin
   assert.equal(page.state(), 'open');
   assert.deepEqual(entityPageFields(page, null), { activeEntityKind: null, activeEntityKey: null }, 'the return view is kept when not given');
   assert.equal(page.state(), 'closed');
-  const manager = read('packages/map/app/election-manager.js');
+  const manager = readElectionManagerSource();
   assert.doesNotMatch(manager, /this\.activeEntity(Kind|Key) = /, 'kind and key are written only through setEntityPage');
   assert.match(manager, /set countDetailedView\(value\) \{ this\.countDetail\.set\(value\); \}/);
 });
@@ -134,7 +134,8 @@ test('MA-07 to MA-10: the catalogue pane machines and choices', async () => {
 
 test('MA-07 to MA-10: the sources write the pane state only through them', async () => {
   const { CATALOGUE_HISTORY_ENTRY, SPLIT_ALLOWED } = await import('@civgraph/map/ui-state-machines.mjs');
-  const ui = read('packages/map/src/ui-controller.js');
+  // ui-controller.js and the method modules split out of it under packages/map/src/ui/ (R8a).
+  const ui = readUiControllerSource();
   // The desktop order is the order splitStates lists the layouts in.
   const listed = [...ui.matchAll(/\{ id: '([a-z0-9-]+)', label: '[^']+'(?:, mobileLabel: '[^']+')? \}/g)].map((x) => x[1]);
   assert.deepEqual(listed, SPLIT_ALLOWED.desktop);

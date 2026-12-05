@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  LEDGER, LEDGER_MD, coveringEntry, forbiddenIn, privateIdMatch, renderMarkdown, tallyProvenance, validateLedger,
+  LEDGER, LEDGER_MD, PRIVATE_CITATION_HOSTS, coveringEntry, forbiddenIn, privateIdMatch, renderMarkdown, tallyProvenance, validateLedger,
 } from '../../scripts/check/rules/source-ledger.mjs';
 
 const entry = (over = {}) => ({
@@ -75,4 +75,33 @@ test('provenance tally counts covered citations and ignores private hosts and pr
   const { perEntry, uncovered } = tallyProvenance(ledger, provenance);
   assert.equal(perEntry.get('example-open-source'), 1);
   assert.deepEqual([...uncovered], [['uncovered.example.net', 1]]);
+});
+
+test('a linked-only archive (owner, 5 Dec 2026) is dated, has no match, and is neither mirrored nor extracted from', () => {
+  const linked = (over = {}) => entry({ id: 'example-archive', category: 'archives', rights: 'linked-only',
+    mirrored: { status: 'none', where: [], approxSize: null, asOf: null },
+    extracted: { status: 'reference-only', what: 'links only', counts: { links: 2 }, targets: [] },
+    match: undefined, permission: { decided: '2026-12-05', by: 'owner', terms: 'links only' }, ...over });
+  assert.deepEqual(validateLedger(ledgerOf(linked())), []);
+  const errorsOf = (/** @type {object} */ over) => validateLedger(ledgerOf(linked(over))).join('; ');
+  assert.match(errorsOf({ permission: undefined }), /needs permission/);
+  assert.match(errorsOf({ match: { hosts: ['example.org'] } }), /no match \(links are not citations\)/);
+  assert.match(errorsOf({ mirrored: { status: 'partial', where: ['local'], approxSize: null, asOf: null } }), /mirrored "none"/);
+  assert.match(errorsOf({ extracted: { status: 'partial', what: 'x', counts: {}, targets: [] } }), /extracted "reference-only"/);
+});
+
+test('Irish Election Literature is listed as an archive Civgraph links to, and its links stay uncounted as citations', () => {
+  const ledger = JSON.parse(readFileSync(LEDGER, 'utf8'));
+  const iel = ledger.sources.find((/** @type {{ id: string }} */ s) => s.id === 'irish-election-literature');
+  assert.ok(iel, 'the ledger lists it');
+  assert.equal(iel.rights, 'linked-only');
+  assert.equal(iel.category, 'archives');
+  assert.equal(iel.match, undefined);
+  assert.equal(iel.permission.decided, '2026-12-05');
+  for (const host of ['irishelectionliterature.com', 'irishelectionliterature.wordpress.com']) assert.ok(PRIVATE_CITATION_HOSTS.includes(host), host);
+  const provenance = { contests: [{ sources: [{ url: 'https://irishelectionliterature.com/2020/01/01/x/', host: 'irishelectionliterature.com' }] }] };
+  assert.equal(coveringEntry(ledger, provenance.contests[0].sources[0]), null);
+  const { perEntry, uncovered } = tallyProvenance(ledger, provenance);
+  assert.equal(perEntry.size, 0);
+  assert.equal(uncovered.size, 0);
 });

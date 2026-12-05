@@ -19,6 +19,7 @@ import { browsePageHandler, resolveElectionSlugAlias } from '@civgraph/api/pages
 import { ELECTION_SLUG_ALIASES, ELECTION_SOURCE_PREFIX, RETIRED_CONTEST_SLUGS, resolveElectionSourceSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { slugify } from '@civgraph/core/format.js';
 import { canonicalElectionTitle } from '../../scripts/lib/election-names.mjs';
+import { readBrowseSource } from '../../scripts/lib/browse-source.mjs';
 import { onRequestGet as electionsApi, retiredSlugRedirect } from '@civgraph/api/handlers/elections/index.js';
 import { onRequestGet as sourcesApi, retiredSourceRedirect } from '@civgraph/api/handlers/sources/index.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
@@ -84,7 +85,7 @@ test('the old contest slugs resolve to the new ones, and nothing else moves', ()
 });
 
 test('browse.js holds no copy of the retired slugs: the server resolves them', () => {
-  const source = readFileSync(path.join(ROOT, 'site', 'browse', 'browse.js'), 'utf8');
+  const source = readBrowseSource();
   assert.doesNotMatch(source, /RENAMED_RECORD_PREFIXES|RETIRED_CONTEST_SLUGS|ELECTION_SLUG_ALIASES/);
   for (const [from] of [...ELECTION_SLUG_ALIASES, ...RETIRED_CONTEST_SLUGS]) {
     assert.ok(!source.includes(`'${from}'`), `browse.js does not list ${from}`);

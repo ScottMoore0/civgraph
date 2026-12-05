@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given.",
+ "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed.",
  "records": [
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/2010-05-06/newry-and-armagh.json",
@@ -1116,17 +1116,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1900-09-26/wexford-s.json",
-   "election": "house-of-commons-of-the-united-kingdom__1900-09-26",
-   "constituency": "Wexford S",
-   "electorate": 9183,
-   "source": {
-    "title": "South Wexford",
-    "url": "https://en.wikipedia.org/wiki/South_Wexford",
-    "revid": 1370837203
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1900-09-26/wicklow-e.json",
    "election": "house-of-commons-of-the-united-kingdom__1900-09-26",
    "constituency": "Wicklow E",
@@ -1481,18 +1470,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1895-07-13/roscommon-n.json",
-   "election": "house-of-commons-of-the-united-kingdom__1895-07-13",
-   "constituency": "Roscommon N",
-   "electorate": 9739,
-   "turnoutPct": 65.2,
-   "source": {
-    "title": "North Roscommon",
-    "url": "https://en.wikipedia.org/wiki/North_Roscommon",
-    "revid": 1333116848
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1895-07-13/roscommon-s.json",
    "election": "house-of-commons-of-the-united-kingdom__1895-07-13",
    "constituency": "Roscommon S",
@@ -1815,18 +1792,6 @@
     "title": "Dublin St Patrick's",
     "url": "https://en.wikipedia.org/wiki/Dublin_St_Patrick's",
     "revid": 1374270949
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1892-07-04/dublin-st-stephen-s-green.json",
-   "election": "house-of-commons-of-the-united-kingdom__1892-07-04",
-   "constituency": "Dublin St Stephen's Green",
-   "electorate": 7261,
-   "turnoutPct": 87.9,
-   "source": {
-    "title": "Dublin St Stephen's Green",
-    "url": "https://en.wikipedia.org/wiki/Dublin_St_Stephen's_Green",
-    "revid": 1379503709
    }
   },
   {
@@ -3787,17 +3752,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-28/county-louth.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-09-28",
-   "constituency": "County Louth",
-   "electorate": 697,
-   "source": {
-    "title": "County Louth (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Louth_(UK_Parliament_constituency)",
-    "revid": 1379600633
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-27/county-wexford.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-09-27",
    "constituency": "County Wexford",
@@ -3995,17 +3949,6 @@
     "title": "Longford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Longford_(UK_Parliament_constituency)",
     "revid": 1370856316
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-louth.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "County Louth",
-   "electorate": 697,
-   "source": {
-    "title": "County Louth (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Louth_(UK_Parliament_constituency)",
-    "revid": 1379600633
    }
   },
   {

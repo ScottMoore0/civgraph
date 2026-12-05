@@ -148,6 +148,29 @@ function partDigests(db, part, type) {
 }
 
 /**
+ * Whether a fingerprint source reads a table of the schema's votes group (vote_persons and the
+ * rest), which only a build given the division dataset (CIVGRAPH_VOTES_DIR) fills. Pure.
+ * @param {FingerprintSource} source
+ */
+export function readsVotes(source) {
+  return source.parts.some((part) => TABLE[part.table]?.group === 'votes');
+}
+
+/**
+ * Whether the build was made with no votes at all (dataset votes_from 'none': no division
+ * dataset and no previous build to carry them from), so its votes tables are empty by absence,
+ * not by content. A build from before votes_from was recorded counts as having them.
+ * @param {SqliteHandle} db
+ */
+function lacksVotes(db) {
+  try {
+    return db.prepare("SELECT value FROM dataset WHERE key = 'votes_from'").get()?.['value'] === 'none';
+  } catch {
+    return false;
+  }
+}
+
+/**
  * A fingerprint of a record's part digests ('' for a part with no rows): 12 hex digits. Pure.
  * @param {readonly string[]} digests
  */
@@ -158,7 +181,9 @@ export function fingerprintOf(digests) {
 /**
  * Each record's fingerprint of one type, by slug: a function, since a slug the build does not hold
  * still has one (every part empty). Null when the type has no sources or a table is missing (a
- * build from before its migration): the caller then dates nothing.
+ * build from before its migration), or when the type reads the votes tables and the build was made
+ * without the division dataset (lacksVotes: a clean checkout, CI, check:clean): the caller then
+ * dates nothing and keeps the committed files.
  * @param {SqliteHandle} db
  * @param {string} type
  * @returns {((slug: string) => string) | null}
@@ -167,6 +192,7 @@ export function recordFingerprints(db, type) {
   const source = FINGERPRINT_SOURCES[type];
   if (!source) return null;
   try {
+    if (readsVotes(source) && lacksVotes(db)) return null;
     /** @type {Map<string, Record<string, unknown>>} */
     const keys = new Map();
     if (source.keys) for (const row of db.prepare(source.keys).all(...paramsFor(source.keys, type))) keys.set(String(row['slug']), row);

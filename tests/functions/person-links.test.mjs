@@ -18,6 +18,7 @@ import { onRequestGet as electionsApi } from '@civgraph/api/handlers/elections/i
 import { onRequestGet as personsApi } from '@civgraph/api/handlers/persons/index.js';
 import { resetDatasetVersionCache } from '@civgraph/api/respond.js';
 import { browsePageHandler } from '@civgraph/api/pages/browse-page.js';
+import { browseScript } from '../../scripts/lib/browse-source.mjs';
 
 const SHELL = readFileSync('site/browse/index.html', 'utf8');
 const KEY = 'dail-eireann__2024-11-29';
@@ -94,12 +95,8 @@ async function loadBrowse() {
   };
   ctx.window = ctx;
   ctx.self = ctx;
-  const imports = {};
-  let source = readFileSync('site/browse/browse.js', 'utf8');
-  for (const [, , spec] of source.matchAll(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm)) {
-    imports[spec] = await import(new URL(spec, new URL('../../site/browse/browse.js', import.meta.url)).href);
-  }
-  source = source.replace(/^import\s*\{([^}]*)\}\s*from\s*'([^']+)';/gm, (_m, names, spec) => `const {${names}} = __imports[${JSON.stringify(spec)}];`);
+  // Browse is its entry script and the modules split out of it (refactor R8c), run as one script.
+  const { source, imports } = await browseScript();
   ctx.__imports = imports;
   vm.createContext(ctx);
   vm.runInContext(source, ctx, { filename: 'browse.js' });

@@ -1,6 +1,7 @@
 /**
  * Put the methods of one or more method classes on a class's prototype, so a large class can be
- * written as several modules (packages/map/app/app.js and packages/map/src/app/*.js).
+ * written as several modules (packages/map/app/app.js and packages/map/src/app/*.js; the UI controller,
+ * packages/map/src/ui-controller.js and packages/map/src/ui/*.js).
  *
  * Each source is a class whose prototype methods are written exactly as they would be inside the
  * target class; they are copied with their property descriptors, so they stay non-enumerable,

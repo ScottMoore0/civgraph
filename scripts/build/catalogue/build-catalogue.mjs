@@ -12,7 +12,7 @@
  *   assets/thumbnails/manifest.json        which thumbnails exist
  *   data/database/spatial-index.json       named features with their bounding boxes
  *   render/metadata/elections-test2.json   every election
- *   packages/map/src/ui-controller.js                   the current pane's card ids, for redirects only
+ *   packages/map/src/ui/flat-view-render.js the current pane's card ids, for redirects only
  * Outputs
  *   data/catalogue/catalogue.json          what the pane loads: arrangement + derived fields
  *   data/catalogue/places.json             place names -> maps, loaded when a search needs it
@@ -708,11 +708,12 @@ for (const f of spatial.features || []) {
 
 // ------------------------------------------------------------------ redirects from today's cards
 // The current pane's anchors (#flat-card-<id>) keep working: each card points to the series that
-// holds most of its maps. Cards are read from ui-controller.js only for this.
+// holds most of its maps. Cards are read from the UI controller's flat view only for this.
 /** @type {Record<string, string>} */
 const redirects = {};
 try {
-  const ui = readFileSync(rel('packages/map/src/ui-controller.js'), 'utf8');
+  // The cards are in the flat view's render, split out of ui-controller.js (R8a, 5 Dec 2026).
+  const ui = readFileSync(rel('packages/map/src/ui/flat-view-render.js'), 'utf8');
   /** @type {Map<string, string[]>} */
   const classes = new Map((read('data/database/maps.json').classes || []).map((/** @type {{ id: string, maps?: string[] }} */ c) => [c.id, c.maps || []]));
   /** @type {Map<string, string>} */

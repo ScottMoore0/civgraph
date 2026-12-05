@@ -123,6 +123,23 @@ test('a person page links to their votes in the chamber, a table and filters tha
   await context.close();
 });
 
+test('the under-review note is lifted round by round: a passing round has none, a held round of the same council keeps it', async ({ page }) => {
+  // Owner, 5 Dec 2026: Enniskillen Borough's 1949 round passes review; its 1958 round is held.
+  await page.goto(`${BASE}/browse/elections/enniskillen-borough-council-1949-05-18`, { timeout: 120_000 });
+  await expect(page.locator('header.cg-record-header h1')).toBeVisible();
+  await expect(page.locator('[data-limit="review"]')).toHaveCount(0);
+  await page.goto(`${BASE}/browse/elections/enniskillen-borough-council-1958-05-21`, { timeout: 120_000 });
+  await expect(page.locator('[data-limit="review"]').first()).toContainText('These results are under review');
+});
+
+test('the Licence page lists Irish Election Literature as an archive Civgraph links to, not a source of facts', async ({ page }) => {
+  await page.goto(`${BASE}/pages/licence.html`, { timeout: 120_000 });
+  await expect(page.locator('#rights-linked-only')).toHaveText('Linked to, not a source of facts');
+  const list = page.locator('#rights-linked-only ~ ul.sources-list').first();
+  await expect(list).toContainText('Irish Election Literature');
+  await expect(page.locator('#rights-used-with-credit ~ ul.sources-list').first()).not.toContainText('Irish Election Literature');
+});
+
 test('an old #/ address of a record opens its server-rendered page', async ({ page }) => {
   await page.goto(`${BASE}/browse/#/persons/gerry-adams-27771`, { timeout: 120_000 });
   await expect(page).toHaveURL(/\/browse\/persons\/gerry-adams-27771$/, { timeout: 120_000 });

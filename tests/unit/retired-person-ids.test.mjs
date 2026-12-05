@@ -6,6 +6,7 @@
  * count a retired id as answered.
  */
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PARTY_LIST_CANDIDACY, isPartyListCandidacy, summarizeForumRows } from '@civgraph/core/election-domain.mjs';
@@ -56,7 +57,7 @@ test('a Forum list row is a party-list candidacy, not a person', () => {
   assert.equal(row?.candidacyKind, PARTY_LIST_CANDIDACY);
   assert.equal(isPartyListCandidacy(row), true);
   assert.equal(isPartyListCandidacy({ name: 'Peter Robinson' }), false);
-  const browse = readFileSync(new URL('../../scripts/build/build-browse-indexes.mjs', import.meta.url), 'utf8');
+  const browse = readBuilderSource('scripts/build/build-browse-indexes.mjs');
   assert.match(browse, /if \(isPartyListCandidacy\(candidate\)\) \{ partyLists \+= 1; continue; \}/);
   for (const file of ['build_person_registry_v2.py', 'apply_person_ids_v2.py']) {
     assert.match(readFileSync(new URL(`../../scripts/ingest/persons/${file}`, import.meta.url), 'utf8'), /party-list/, file);

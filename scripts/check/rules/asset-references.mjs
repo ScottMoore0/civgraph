@@ -16,7 +16,7 @@
  * MATCHING IS ANCHORED ON PURPOSE. While investigating the above I repeatedly
  * matched substrings and drew false conclusions: 'js/web-vitals-4.iife.js'
  * matched inside 'site/assets/js/web-vitals-4.iife.js' and invented a bug that did
- * not exist; 'js/stages2.js' matched inside 'data/elections-source/js/...'
+ * not exist; 'js/stages2.js' matched inside 'data/elections-source/js/...' (moved to packages/map/stv-viewer/ on 5 Dec 2026)
  * and implied the live app depended on the legacy directory. Every pattern here
  * captures a complete quoted path and resolves it, so a reference can never be
  * confused with a different file that merely ends the same way.
@@ -29,6 +29,7 @@ import path from 'node:path';
 import { sourceOf } from '../../build/site.mjs';
 import { fileURLToPath } from 'node:url';
 import { electionManagerSourceFiles, mapAppSourceFiles } from '../../lib/map-app-source.mjs';
+import { browseSourceFiles } from '../../lib/browse-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const JSON_OUT = process.argv.includes('--json');
@@ -36,8 +37,9 @@ const JSON_OUT = process.argv.includes('--json');
 // Entry points that describe what the browser will fetch.
 const HTML_FILES = ['site/index.html', 'site/404.html', 'site/browse/index.html', 'site/app/index.html'];
 // The map app is packages/map/app/app.js and the modules split out of it under packages/map/src/app/; the election
-// manager is packages/map/app/election-manager.js and the modules split out of it under packages/map/src/election/.
-const JS_FILES = [...mapAppSourceFiles(), ...electionManagerSourceFiles(), 'site/browse/browse.js'];
+// manager is packages/map/app/election-manager.js and the modules split out of it under packages/map/src/election/;
+// Browse is site/browse/browse.js and the modules split out of it beside it (scripts/lib/browse-source.mjs).
+const JS_FILES = [...mapAppSourceFiles(), ...electionManagerSourceFiles(), ...browseSourceFiles()];
 // sw.js is scanned with an extra pattern the others must NOT get -- see below.
 const PRECACHE_FILES = ['site/sw.js'];
 

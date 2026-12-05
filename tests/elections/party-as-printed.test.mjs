@@ -11,6 +11,7 @@ import test from 'node:test';
 import { buildPartySummary, NO_LABEL, normalizeScraperPayloadForMain, partyColour, summarizeCandidateRows, summarizeResult } from '@civgraph/core/election-domain.mjs';
 import { partyAsPrintedLabel } from '@civgraph/core/party-names.mjs';
 import { createPartyLabelInterpreter } from '../../scripts/lib/party-label-interpretations.mjs';
+import { readBrowseSource } from '../../scripts/lib/browse-source.mjs';
 import {
   PRINTED_LABELS_ROOT_ATTRIBUTE,
   PRINTED_LABELS_STORAGE_KEY,
@@ -19,6 +20,7 @@ import {
   printedLabelText,
   setPrintedLabelsShown
 } from '@civgraph/map/printed-labels.mjs';
+import { readElectionManagerSource } from '../../scripts/lib/map-app-source.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
@@ -181,9 +183,9 @@ test('the default view hides printed labels: the column is rendered but hidden b
     assert.match(css, new RegExp(`\\.${cls} \\{\\n  display: none;`), `${file} hides the column by default`);
     assert.match(css, new RegExp(`:root\\[data-show-printed-labels\\] \\.${cls} \\{\\n  display: table-cell;`), `${file} shows it on request`);
   }
-  const manager = read('packages/map/app/election-manager.js');
+  const manager = readElectionManagerSource();
   assert.doesNotMatch(manager, />printed \$\{/, 'no inline "printed X" under the party in the map app');
-  const browse = read('site/browse/browse.js');
+  const browse = readBrowseSource();
   assert.doesNotMatch(browse, /partyAsPrintedHtml\(/, 'no inline "printed X" in Browse');
   assert.match(browse, /browse-col-printed/);
 });
