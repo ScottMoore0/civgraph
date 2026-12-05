@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T21:37:33.622Z",
+  "generatedAt": "2026-12-05T04:00:07.084Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
@@ -46,262 +46,21 @@
       "rowsWithAnimationPayload": 22509,
       "rowsExpectedTransferData": 4557,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 11132
+      "candidateRowsWithoutParty": 11095
     },
     "colours": {
-      "auditFilePresent": true,
-      "highConfidenceFilePresent": true,
+      "auditFilePresent": false,
+      "highConfidenceFilePresent": false,
       "reviewFilePresent": true,
-      "reviewedMismatches": 10,
-      "observations": 1032,
-      "matches": 73,
-      "mismatches": 135,
-      "highConfidenceMismatches": 85,
-      "noElectionColour": 777,
-      "noWikipediaMatch": 684,
-      "ambiguousWikipediaMatch": 31,
-      "examples": [
-        {
-          "party": "100% Redress",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "100% Redress",
-          "wikipediaColour": "#F90606",
-          "observations": 1,
-          "review": {
-            "party": "100% Redress",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "100% Redress",
-            "wikipediaColour": "#F90606",
-            "observations": 1,
-            "status": "needs-canonical-colour-decision",
-            "note": "Single-observation mismatch; verify whether Civgraph should keep a neutral local-label colour or adopt the saved Wikipedia colour."
-          }
-        },
-        {
-          "party": "An Rabharta Glas – Green Left",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Rabharta",
-          "wikipediaColour": "#488A89",
-          "observations": 4,
-          "review": {
-            "party": "An Rabharta Glas - Green Left",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Rabharta",
-            "wikipediaColour": "#488A89",
-            "observations": 4,
-            "status": "needs-canonical-colour-decision",
-            "note": "Verify label naming and whether the Wikipedia/Rabharta colour should be canonical for this election label."
-          }
-        },
-        {
-          "party": "Anti-Austerity Alliance",
-          "electionColour": "#E3170D",
-          "wikipediaName": "Anti-Austerity Alliance",
-          "wikipediaColour": "#FFFF00",
-          "observations": 46,
-          "review": {
-            "party": "Anti-Austerity Alliance",
-            "electionColour": "#E3170D",
-            "wikipediaName": "Anti-Austerity Alliance",
-            "wikipediaColour": "#FFFF00",
-            "observations": 46,
-            "status": "needs-canonical-colour-decision",
-            "note": "High-observation mismatch; decide whether historical Civgraph red or saved Wikipedia yellow is the canonical display colour."
-          }
-        },
-        {
-          "party": "Anti-Treaty Sinn Féin",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Sinn Féin (Anti-Treaty)",
-          "wikipediaColour": "#326760",
-          "observations": 57,
-          "review": {
-            "party": "Anti-Treaty Sinn Fein",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Sinn Fein (Anti-Treaty)",
-            "wikipediaColour": "#326760",
-            "observations": 57,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic Sinn Fein label mismatch; verify whether this should inherit modern Sinn Fein green or remain neutral."
-          }
-        },
-        {
-          "party": "Aontú",
-          "electionColour": "#C62828",
-          "wikipediaName": "Aontú",
-          "wikipediaColour": "#44532A",
-          "observations": 126,
-          "review": {
-            "party": "Aontu",
-            "electionColour": "#C62828",
-            "wikipediaName": "Aontu",
-            "wikipediaColour": "#44532A",
-            "observations": 126,
-            "status": "needs-canonical-colour-decision",
-            "note": "High-observation mismatch; likely canonical colour-map update candidate after checking existing Civgraph visual conventions."
-          }
-        },
-        {
-          "party": "Clann na Poblachta",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Clann na Poblachta",
-          "wikipediaColour": "#BBE549",
-          "observations": 111,
-          "review": {
-            "party": "Clann na Poblachta",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Clann na Poblachta",
-            "wikipediaColour": "#BBE549",
-            "observations": 111,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic party currently neutral; verify whether saved Wikipedia colour should be adopted."
-          }
-        },
-        {
-          "party": "Clann na Talmhan",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Clann na Talmhan",
-          "wikipediaColour": "#BDB76B",
-          "observations": 50,
-          "review": {
-            "party": "Clann na Talmhan",
-            "electionColour": "#C0C0C0",
-            "wikipediaName": "Clann na Talmhan",
-            "wikipediaColour": "#BDB76B",
-            "observations": 50,
-            "status": "needs-canonical-colour-decision",
-            "note": "Historic party currently neutral; verify whether saved Wikipedia colour should be adopted."
-          }
-        },
-        {
-          "party": "Commonwealth Labour Party",
-          "electionColour": "#FF6666",
-          "wikipediaName": "Commonwealth Labour Party",
-          "wikipediaColour": "#B22222",
-          "observations": 6,
-          "review": {
-            "party": "Commonwealth Labour Party",
-            "electionColour": "#FF6666",
-            "wikipediaName": "Commonwealth Labour Party",
-            "wikipediaColour": "#B22222",
-            "observations": 6,
-            "status": "needs-canonical-colour-decision",
-            "note": "Low-observation historic label; verify whether to use the saved Wikipedia colour or existing Labour-family colour."
-          }
-        },
-        {
-          "party": "Communist Party of Ireland",
-          "electionColour": "#FF3300",
-          "wikipediaName": "Communist Party of Ireland",
-          "wikipediaColour": "#E3170D",
-          "observations": 6,
-          "review": {
-            "party": "Communist Party of Ireland",
-            "electionColour": "#FF3300",
-            "wikipediaName": "Communist Party of Ireland",
-            "wikipediaColour": "#E3170D",
-            "observations": 6,
-            "status": "needs-canonical-colour-decision",
-            "note": "Related red shades; verify whether exact Wikipedia shade should replace the existing display colour."
-          }
-        },
-        {
-          "party": "Communist Party of Ireland (Marxist-Leninist)",
-          "electionColour": "#E3170D",
-          "wikipediaName": "Communist Party of Ireland (Marxist–Leninist)",
-          "wikipediaColour": "#660000",
-          "observations": 3,
-          "review": {
-            "party": "Communist Party of Ireland (Marxist-Leninist)",
-            "electionColour": "#E3170D",
-            "wikipediaName": "Communist Party of Ireland (Marxist-Leninist)",
-            "wikipediaColour": "#660000",
-            "observations": 3,
-            "status": "needs-canonical-colour-decision",
-            "note": "Low-observation historic split label; verify before changing the canonical display colour."
-          }
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#0E7C42",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 61,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#1F4E8C",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 11,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#888888",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 13,
-          "review": null
-        },
-        {
-          "party": "Conservative",
-          "electionColour": "#9E9E9E",
-          "wikipediaName": "Conservative and Unionist Party (UK)",
-          "wikipediaColour": "#0087DC",
-          "observations": 254,
-          "review": null
-        },
-        {
-          "party": "Cumann na nGaedheal",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Cumann na nGaedheal",
-          "wikipediaColour": "#87CEFA",
-          "observations": 360,
-          "review": null
-        },
-        {
-          "party": "Democracy First",
-          "electionColour": "#000000",
-          "wikipediaName": "Democracy First",
-          "wikipediaColour": "#FF8C00",
-          "observations": 2,
-          "review": null
-        },
-        {
-          "party": "Democratic Left",
-          "electionColour": "#DC241F",
-          "wikipediaName": "Democratic Left (Ireland)",
-          "wikipediaColour": "#C700C7",
-          "observations": 21,
-          "review": null
-        },
-        {
-          "party": "Democratic Partnership",
-          "electionColour": "#FF9800",
-          "wikipediaName": "Democratic Partnership",
-          "wikipediaColour": "#F0E68C",
-          "observations": 10,
-          "review": null
-        },
-        {
-          "party": "Direct Democracy Ireland",
-          "electionColour": "#FFFF00",
-          "wikipediaName": "Direct Democracy Ireland",
-          "wikipediaColour": "#87CEFA",
-          "observations": 41,
-          "review": null
-        },
-        {
-          "party": "Éirígí",
-          "electionColour": "#C0C0C0",
-          "wikipediaName": "Éirígí",
-          "wikipediaColour": "#00A550",
-          "observations": 6,
-          "review": null
-        }
-      ]
+      "reviewedMismatches": 0,
+      "observations": 0,
+      "matches": 0,
+      "mismatches": 0,
+      "highConfidenceMismatches": 0,
+      "noElectionColour": 0,
+      "noWikipediaMatch": 0,
+      "ambiguousWikipediaMatch": 0,
+      "examples": []
     },
     "reviewSidecars": {
       "validPollRecords": 0,
@@ -311,12 +70,12 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2517
+      "warning": 2516
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 133,
-      "candidate-party-missing": 972,
+      "candidate-party-missing": 971,
       "source-record-no-references": 1411
     }
   },
@@ -2005,7 +1764,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-rural-district-council__1964-06-04",
-      "message": "16 candidate rows have no party/label. Examples: D. Farren in Ballyharigan; P. O'Neill in Ballyharigan; James Boylan in Bellarena; W. Canning in Bellarena; D. Deighan in Benone."
+      "message": "6 candidate rows have no party/label. Examples: D. Deighan in Benone; John C. O'Connor in Drumsurn; William Scott in Fruithill; John Hull in Keady; Marcus Gault in Lislane."
     },
     {
       "severity": "warning",
@@ -2755,7 +2514,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-rural-district-council__1961-06-01",
-      "message": "20 candidate rows have no party/label. Examples: William J. Thompson in Aghanloo; D. P. Farren in Ballyharigan; A. Barr in Ballykelly; J. Boylan in Bellarena; D. Deighan in Benone."
+      "message": "18 candidate rows have no party/label. Examples: William J. Thompson in Aghanloo; D. P. Farren in Ballyharigan; A. Barr in Ballykelly; J. Boylan in Bellarena; D. Deighan in Benone."
     },
     {
       "severity": "warning",
@@ -2803,7 +2562,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-rural-district-council__1961-06-01",
-      "message": "14 candidate rows have no party/label. Examples: Jack Buchanan in Ardmore; Francis J. O'Kane in Ballymullins; John Conway in Banagher; William A. Hawthorne in Bond's Glen; William John Eakin in Claudy."
+      "message": "10 candidate rows have no party/label. Examples: Jack Buchanan in Ardmore; Francis J. O'Kane in Ballymullins; John Conway in Banagher; William A. Hawthorne in Bond's Glen; Thomas M. Jamieson in Eglinton."
     },
     {
       "severity": "warning",
@@ -5341,7 +5100,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-2-rural-district-council__1952-06-05",
-      "message": "33 candidate rows have no party/label. Examples: John Reid in Ballybot; Joseph Lavelle in Ballymoyer; Bernard J. McVerry in Belleek; John Cartmill in Bessbrook North; Thomas Regan in Bessbrook North."
+      "message": "31 candidate rows have no party/label. Examples: John Reid in Ballybot; Joseph Lavelle in Ballymoyer; Bernard J. McVerry in Belleek; John Cartmill in Bessbrook North; Thomas Regan in Bessbrook North."
     },
     {
       "severity": "warning",
@@ -5653,7 +5412,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1952-05-21",
-      "message": "23 candidate rows have no party/label. Examples: Wm. Baird in North Ward; Brian Ingram in North Ward; Herbert McCullough in North Ward; Robert McGrann in North Ward; John Y. Thompson in North Ward."
+      "message": "11 candidate rows have no party/label. Examples: Wm. Baird in North Ward; Brian Ingram in North Ward; Herbert McCullough in North Ward; Robert McGrann in North Ward; John Y. Thompson in North Ward."
     },
     {
       "severity": "warning",
@@ -7321,7 +7080,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "kilkeel-urban-district-council__1946-09-18",
-      "message": "4 candidate rows have no party/label. Examples: Alexander M'Kee in Kilkeel; Arthur Doran in Kilkeel; Brendan Cunningham in Kilkeel; P. J. M'Conville in Kilkeel."
+      "message": "1 candidate rows have no party/label. Examples: P. J. M'Conville in Kilkeel."
     },
     {
       "severity": "warning",
@@ -8201,12 +7960,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "warrenpoint-urban-district-council__1939-05-15",
-      "message": "2 candidate rows have no party/label. Examples: H. C. O'Hagan in West Ward; M. Fay in West Ward."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "whitehead-urban-district-council__1939-05-15",
       "message": "Election source detail record has no references."
@@ -8797,7 +8550,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-1-rural-district-council__1936-06-04",
-      "message": "14 candidate rows have no party/label. Examples: W. J. McConnell in Ballycoshone; Patrick McAteer in Ballyholland; D. Higgins in Carrickcrossan; P. P. Fegan in Carrickcrossan; E. Byrne, J.P. in Clonallan."
+      "message": "13 candidate rows have no party/label. Examples: W. J. McConnell in Ballycoshone; Patrick McAteer in Ballyholland; D. Higgins in Carrickcrossan; P. P. Fegan in Carrickcrossan; E. Byrne, J.P. in Clonallan."
     },
     {
       "severity": "warning",
@@ -8929,7 +8682,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-rural-district-council__1936-06-02",
-      "message": "25 candidate rows have no party/label. Examples: John Cochrane in Aghanloo; James M'C. Fulton in Ballyharigan; William Selfridge in Ballykelly; William Deehan in Bellarena; James A. Morrison in Benone."
+      "message": "24 candidate rows have no party/label. Examples: John Cochrane in Aghanloo; James M'C. Fulton in Ballyharigan; William Selfridge in Ballykelly; William Deehan in Bellarena; James A. Morrison in Benone."
     },
     {
       "severity": "warning",
