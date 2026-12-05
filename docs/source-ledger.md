@@ -1,10 +1,10 @@
 # Civgraph source ledger
 
-> **Status:** generated from `data/database/source-ledger.json` by `node scripts/check/rules/source-ledger.mjs --write` (ledger as of 2026-11-29). Do not edit by hand.
+> **Status:** generated from `data/database/source-ledger.json` by `node scripts/check/rules/source-ledger.mjs --write` (ledger as of 2026-12-05). Do not edit by hand.
 
-Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). Sources held or consulted under any other terms are tracked privately and are not listed here.
+Published with the site, so it lists only sources whose content Civgraph may make public: open licences (OGL, OPL, Creative Commons, CC0, ODbL, Irish PSI open terms), Crown or state copyright that has expired, the public domain, Civgraph's own or contributed work, and the results compilations used with credit to their compilers (each with the date that use was decided). An archive Civgraph only links to, and takes no facts from, is listed as such, with the date that listing was decided; a link to it is not a citation. Sources held or consulted under any other terms are tracked privately and are not listed here.
 
-51 sources. Mirrored: complete 25, partial 18, none 8. Extracted: partial 27, complete 9, not-started 8, reference-only 7.
+52 sources. Mirrored: complete 25, partial 18, none 9. Extracted: partial 27, complete 9, reference-only 8, not-started 8.
 
 ## elections
 
@@ -68,6 +68,7 @@ Published with the site, so it lists only sources whose content Civgraph may mak
 | Source | Rights | Mirrored | Extracted | Remaining |
 |---|---|---|---|---|
 | [PRONI eCatalogue records](https://apps.proni.gov.uk/eCatNI_IE/) | OGL-3.0 | complete (local, d1, about 11 GB scrape; D1 proni-catalogue about 1.3 GB) | complete (records 1,538,177, provenanceCitations 0) | Document images cannot be captured (the image endpoint blocks automated access); extracted dates still need overrides review. |
+| [Irish Election Literature](https://irishelectionliterature.com/) | linked-only (owner, 2026-12-05) | none | reference-only (links 4,416, posts 4,398) | 1,867 posts are not matched to an election Civgraph holds; about 300 low-confidence matches and 23 ties are not linked. |
 
 ## open-data
 

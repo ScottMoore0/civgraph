@@ -9,13 +9,17 @@
  * expired, the public domain, and the owner's own or contributed work (owner, 9 Nov 2026); and
  * the results compilations the owner decided may be used with credit (rights 'used-with-credit',
  * each with the date of that decision in `permission`: ARK Northern Ireland Elections and
- * ElectionsIreland.org, owner, 29 Nov 2026). Sources held under any other terms (copyright books used for facts only, subscription or
+ * ElectionsIreland.org, owner, 29 Nov 2026); and the archives Civgraph only links to (rights
+ * 'linked-only', each with the date of the decision to list it in `permission`: Irish Election
+ * Literature, owner, 5 Dec 2026), which are not a source of facts: no `match`, since a link to one
+ * is not a citation, and nothing extracted or mirrored. Sources held under any other terms (copyright books used for facts only, subscription or
  * permission-based archives, restricted, personal or unclear-rights material) are tracked in the
  * private holdings register and must not appear here, not even by name.
  *
  * Fails when:
  *   - the shape or an enum is wrong (category, rights, access, mirrored/extracted status, where);
- *   - an entry's rights are not in the open list, or a 'used-with-credit' entry has no permission;
+ *   - an entry's rights are not in the open list, or a 'used-with-credit' or 'linked-only' entry has no permission;
+ *   - a 'linked-only' entry has a `match`, or says it is mirrored or extracted from;
  *   - an entry's id matches a source that is tracked privately only;
  *   - any text in the ledger or docs/source-ledger.md holds a local/Windows path or a word from
  *     the private-material list;
@@ -66,12 +70,19 @@ export const CATEGORIES = ['elections', 'parliaments', 'gazettes', 'newspapers',
 /**
  * The only rights a public entry may carry. 'used-with-credit' is not an open licence: it is a
  * compilation the owner decided Civgraph may use with credit to its compiler, and its entry says
- * when in `permission`.
+ * when in `permission`. Nor is 'linked-only': an archive Civgraph links to and takes no facts from
+ * (owner, 5 Dec 2026), its entry likewise dated in `permission`.
  */
 export const OPEN_RIGHTS = ['OGL-3.0', 'OPL-3.0', 'CC-BY-4.0', 'CC-BY-SA', 'CC0', 'ODbL', 'PSI-open',
-  'crown-copyright-expired', 'copyright-expired', 'public-domain', 'own-work', 'open-other', 'used-with-credit'];
+  'crown-copyright-expired', 'copyright-expired', 'public-domain', 'own-work', 'open-other', 'used-with-credit', 'linked-only'];
 /** Rights that need the owner's dated decision on the entry (`permission`). */
-export const CREDIT_RIGHTS = ['used-with-credit'];
+export const CREDIT_RIGHTS = ['used-with-credit', 'linked-only'];
+/**
+ * Rights of an archive Civgraph only links to: not a source of facts, so its entry has no `match`
+ * (a link is not a citation; its host stays in PRIVATE_CITATION_HOSTS), is mirrored 'none' and is
+ * extracted 'reference-only'.
+ */
+export const LINK_RIGHTS = ['linked-only'];
 export const ACCESS = ['open', 'subscription-with-permission', 'login', 'physical-visit', 'lending-only'];
 export const MIRRORED = ['none', 'partial', 'complete', 'not-permitted'];
 export const WHERE = ['r2', 'internet-archive', 'd1', 'local'];
@@ -187,6 +198,11 @@ export function validateLedger(ledger) {
         || typeof p.by !== 'string' || !p.by.trim() || typeof p.terms !== 'string' || !p.terms.trim()) {
         errors.push(`${at}: rights "${s.rights}" needs permission { decided: YYYY-MM-DD, by, terms }`);
       }
+    }
+    if (LINK_RIGHTS.includes(s.rights)) {
+      if (s.match !== undefined) errors.push(`${at}: rights "${s.rights}" is an archive Civgraph links to, not a source of facts: no match (links are not citations)`);
+      if (isObj(s.mirrored) && s.mirrored.status !== 'none') errors.push(`${at}: rights "${s.rights}" must be mirrored "none"`);
+      if (isObj(s.extracted) && s.extracted.status !== 'reference-only') errors.push(`${at}: rights "${s.rights}" must be extracted "reference-only"`);
     }
     if (!ACCESS.includes(s.access)) errors.push(`${at}: access "${s.access}" not in ${ACCESS.join('|')}`);
     if (typeof s.lastChecked === 'string' && !/^\d{4}-\d{2}-\d{2}$/.test(s.lastChecked)) errors.push(`${at}: lastChecked must be YYYY-MM-DD`);
