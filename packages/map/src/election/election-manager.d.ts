@@ -16,6 +16,12 @@ import type { Test2ElectionManager } from '../../app/election-manager.js';
 import type { GroupedYearMethods } from './grouped-year-methods.js';
 import type { ElectionGroupMethods } from './election-group-methods.js';
 import type { TransfersSvgMethods } from './transfers-svg-methods.js';
+import type { PartyTablesMethods } from './party-tables-methods.js';
+import type { ReferendumTablesMethods } from './referendum-tables-methods.js';
+import type { TableCellsMethods } from './table-cells-methods.js';
+import type { TableControlsMethods } from './table-controls-methods.js';
+import type { CouncilTablesMethods } from './council-tables-methods.js';
+import type { CountTableMethods } from './count-table-methods.js';
 import type { BundleMethods } from './bundle-methods.js';
 import type { MapStyleMethods } from './map-style-methods.js';
 import type { PaletteMethods } from './palette-methods.js';
@@ -35,7 +41,13 @@ export type ElectionManager = Test2ElectionManager & GroupedYearMethods & Electi
   & MethodsOf<MapStyleMethods>
   & MethodsOf<PaletteMethods>
   & MethodsOf<ResultsModelMethods>
-  & MethodsOf<LegendMethods>;
+  & MethodsOf<LegendMethods>
+  & MethodsOf<PartyTablesMethods>
+  & MethodsOf<ReferendumTablesMethods>
+  & MethodsOf<TableCellsMethods>
+  & MethodsOf<TableControlsMethods>
+  & MethodsOf<CouncilTablesMethods>
+  & MethodsOf<CountTableMethods>;
 
 /** What the manager uses of the map app (packages/map/app/app.js and its method modules). */
 export interface ElectionHost extends Pick<MapApp,

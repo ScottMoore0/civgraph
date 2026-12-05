@@ -19,6 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { contestPollStatus, POLL_STATUS_TEXT, summaryPollStatus } from '@civgraph/core/unopposed.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { areaRows } from '../../site/apps/elections/lib/scales.js';
+import { readElectionManagerSource } from '../../scripts/lib/map-app-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const RECORDS = path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite');
@@ -107,7 +108,7 @@ test('the app and the map app keep no rule of their own', () => {
   for (const file of ['lib/count.js', 'lib/format.js', 'lib/scales.js']) {
     assert.match(readFileSync(path.join(app, file), 'utf8'), /pkg\/core\/src\/unopposed\.mjs/, `${file} imports core's rule`);
   }
-  const manager = readFileSync(path.join(ROOT, 'packages/map/app/election-manager.js'), 'utf8');
+  const manager = readElectionManagerSource();
   assert.doesNotMatch(manager, /validPoll === 0 \|\|/, 'the map app: no poll is not "validPoll is 0"');
   assert.ok(readdirSync(app).length);
 });
