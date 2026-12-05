@@ -245,14 +245,15 @@ PARTY_NOT = {
 EVENTS = [
     {'party': 'aontu', 'type': 'founded', 'date': '2019', 'fact': '2047-8852.12284#2'},
     {'party': 'democratic-left', 'type': 'founded', 'date': '1992', 'fact': 'j.1475-6765.1993.tb00398.x#41'},
+    # Nora Bennis's National Party, split from Justin Barrett's of 2016 (owner approved 5 Dec 2026, w41-offices-merges)
+    {'party': 'national-party-1995', 'type': 'founded', 'date': '1995-12', 'fact': '07907189608406568#101'},
+    {'party': 'national-party-1995', 'type': 'launched', 'date': '1996-02', 'fact': '07907189708406579#87'},
     {'party': 'renua', 'type': 'launched', 'date': '2015-03-13', 'fact': '2047-8852.12127#1'},
     {'party': 'social-democrats', 'type': 'launched', 'date': '2015-07-15', 'fact': '2047-8852.12127#4'},
 ]
 EVENTS_NOT = {
     'j.1475-6765.1993.tb00398.x#43': 'Christian Centrist Party: not a party Civgraph holds',
     '07907189808406595#121': 'a government (Fianna Fáil-Progressive Democrats), not a party',
-    '07907189608406568#101': 'National Party (1995): Nora Bennis\'s party (Wikipedia, "Catholic Democrats (Ireland)": founded December 1995 as the National Party; the 1996 yearbook names her leader); Civgraph\'s national-party also holds the National Party of 2016 (its 2016-2024 candidacies): a split for the owner',
-    '07907189708406579#87': 'National Party (1996): as above (owner question 2)',
     '07907189308406519#96': 'New Agenda, the provisional name of Democratic Left: Civgraph has its renaming of 28 Mar 1992',
     '2047-8852.12053#4': 'Reform Alliance: a parliamentary group, not a party',
     '07907189508406552#104': 'Solidarity (Nora Bennis, 1994): not a party Civgraph holds',
