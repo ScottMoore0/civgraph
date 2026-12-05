@@ -56,7 +56,7 @@ export const GENERATED = [
   /^data\/timeline-changes\//,
   /^functions\/_api\/_public-prefixes\.js$/, /^render\/metadata\/(elections-test2|election-provenance|ni-local)/,
   /^site\/pages\/(about|status|licence)\.html$/,
-  /^site\/app\/election-viewer-package\/(css|js)\//, /^site\/app\/js\//, /^site\/sitemap\.xml$/, /^site\/sitemaps\//,
+  /^site\/app\/js\//, /^site\/sitemap\.xml$/, /^site\/sitemaps\//,
   /^data\/database\/sitemap-lastmod\.tsv$/
 ];
 export const APP = [
@@ -68,8 +68,9 @@ export const APP = [
 // Election source and the person registry: a change re-stamps person ids. data/elections/ni-local/
 // is the grouped-years snapshot (calendar, boundary features), and the two ledgers are outputs.
 export const ELECTION_DATA = [
-  // Only the source's data: its css/ and js/ (the STV animation engine), README and demo are code,
-  // and must not re-stamp person ids (28 Nov 2026: a Transfers fix to its js/ did).
+  // Only the source's data: its README and demo (and its css/ and js/, the STV animation engine,
+  // until they moved to packages/map/stv-viewer/ on 5 Dec 2026) are code, and must not
+  // re-stamp person ids (28 Nov 2026: a Transfers fix to its js/ did).
   /^data\/elections-source\/data\//,
   /^data\/elections\/(?!ni-local\/|published-graph-ids\.json$|persons\/published-person-addresses\.json$)/,
   /^scripts\/ingest\/persons\//,

@@ -13,7 +13,7 @@ almost certainly change something here.
 | `src/election-manager.js` | The election pane: `Test2ElectionManager`, its overlays and tables. Split out of it under `../src/map/election/`: `transport.mjs` (where the results come from: the API or the static bundles), `cache.mjs` (the in-memory caches and their limits), `panel-model.mjs` (the pane's view, selection and address state), `grouped-years.mjs` and `grouped-year-methods.js` (the pre-1973 council years), `results-model.mjs` and `palette.mjs`. |
 | `../src/map/renderer/` | The MapLibre renderer the app draws with (`map-controller.js`, `metadata-service.js`, labels and their helpers), moved from `render/src/`. |
 | `build/` | **Generated. Do not edit. Not in git.** esbuild output (`app.bundle.js`, `app.bundle.css`, `chunks/`, `metafile.json`) produced by `scripts/build/app-bundle.mjs`; the Pages build (`npm run build`) makes it on every deploy. |
-| `election-viewer-package/` | The STV count animation and election viewer. Derived from ElectionsNI's `stages.css` — see `data/database/external-sources.json` for the attribution that derivation requires. |
+| `election-viewer-package/` | Not a folder here since 5 Dec 2026: the STV count animation and election viewer, served at this path from `packages/map/stv-viewer/` through `packages/served.json`. Derived from ElectionsNI's `stages.css` — see `data/database/external-sources.json` for the attribution that derivation requires. |
 | `js/` | Two vendored shims (`jquery-shim.js`, a FlatGeobuf build) that the election viewer expects. |
 
 ## The trap

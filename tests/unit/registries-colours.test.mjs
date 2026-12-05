@@ -82,8 +82,7 @@ test('colours: the Elections app scales and the fallbacks are unchanged', () => 
 });
 
 test('colours: the STV viewer draws each party in its old colour from the colours its host hands it', () => {
-  const source = readFileSync(path.join(ROOT, 'site/app/election-viewer-package/js/stages2.js'), 'utf8');
-  assert.equal(source, readFileSync(path.join(ROOT, 'data/elections-source/js/stages2.js'), 'utf8'), 'the two copies');
+  const source = readFileSync(path.join(ROOT, 'packages/map/stv-viewer/stages2.js'), 'utf8');
   assert.doesNotMatch(source, /PARTY_COLOUR_BASE|PARTY_COLOUR_OVERRIDES/);
   /** @type {Record<string, unknown>} */
   const sandbox = { console, civgraphViewerColours: VIEWER_COLOURS };

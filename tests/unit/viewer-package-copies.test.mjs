@@ -1,6 +1,6 @@
 /**
  * The election viewer package's marked copies of package functions (architecture rule R2, check
- * C3). site/app/election-viewer-package/js/ are classic scripts (no import), so stages2.js and
+ * C3). packages/map/stv-viewer/ (served at /app/election-viewer-package/js/) are classic scripts (no import), so stages2.js and
  * election_viewer.js each keep a copy of packages/core/src/html.js escapeHtml, marked
  * `// copy-of: packages/core/src/html.js`. This test reads each copy out of its script and holds
  * it to the package's answers, so a copy cannot drift. Remove a copy (and its case here) when its
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { escapeHtml } from '@civgraph/core/html.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const VIEWER = 'site/app/election-viewer-package/js';
+const VIEWER = 'packages/map/stv-viewer';
 
 /**
  * The marked copy of `name` in a script: from its `copy-of:` line to the end of the function

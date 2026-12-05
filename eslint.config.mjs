@@ -35,7 +35,9 @@ export default [
       'archive/**',                        // left the repository (docs/ARCHIVE.md); ignored so a
                                            // temporarily restored copy is never linted.
       'data/elections-source/**',
-      'site/app/election-viewer-package/**',
+      'packages/map/stv-viewer/**',    // the STV viewer's classic scripts (was
+                                           // site/app/election-viewer-package/), typed by its
+                                           // strict project, not linted yet.
       'synth-osm/**',
       'tmp/**',
       'test-results/**',

@@ -43,7 +43,7 @@ export const SHELF_COLOURS = Object.freeze({ ...colours.catalogue.shelves });
 export const ELECTION_SHELF_COLOURS = Object.freeze({ ...colours.catalogue.electionShelves });
 
 /**
- * What the classic STV viewer scripts (site/app/election-viewer-package/js/) draw with, which they
+ * What the classic STV viewer scripts (packages/map/stv-viewer/, served at /app/election-viewer-package/js/) draw with, which they
  * cannot import: election-manager.js hands it to them as globalThis.civgraphViewerColours before it
  * loads them. The registry's `viewer` palette by role, and `parties`, the parties registry's viewer
  * table as [label, colour] rows in order (stages2.js folds each label; a later row wins).

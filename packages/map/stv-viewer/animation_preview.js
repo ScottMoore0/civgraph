@@ -1,4 +1,4 @@
-(function (window, document) {
+(/** @param {Window & typeof globalThis} window @param {Document} document */ function (window, document) {
   'use strict';
 
   const SELECTOR = '.election-animation-preview[data-animation-index]';
@@ -15,10 +15,12 @@
   // The preview's colours come from the host page, as a classic script cannot import the registries:
   // the map app sets globalThis.civgraphViewerColours (the colours registry's `viewer` palette,
   // data/registries/colours.json) before it loads this file.
+  /** @param {string} role @returns {string} */
   function viewerColour(role) {
-    return (globalThis.civgraphViewerColours || {})[role];
+    return /** @type {string} */ (/** @type {Record<string, unknown>} */ (globalThis.civgraphViewerColours || {})[role]);
   }
 
+  /** @param {unknown} results @returns {unknown[]} */
   function getResultsCollection(results) {
     if (Array.isArray(results)) {
       return results;
@@ -31,6 +33,7 @@
 
   // The viewer's number reading (stages2.js parseNumeric when it is loaded), not
   // packages/core/src/election-domain.mjs parseNumber: '' reads as 0 here and a '%' is not dropped.
+  /** @param {unknown} value @returns {number | null} */
   function readNumber(value) {
     if (typeof window.parseNumeric === 'function') {
       const parsed = window.parseNumeric(value);
@@ -43,6 +46,7 @@
     return Number.isFinite(num) ? num : null;
   }
 
+  /** @param {unknown} value */
   function formatVotes(value) {
     if (typeof window.formatNumberWithDash === 'function') {
       return window.formatNumberWithDash(value);
@@ -57,6 +61,7 @@
     return format ? format.siteNumber(Number(numeric)) : String(numeric);
   }
 
+  /** @param {PreviewDataSet['candidates'][number] | undefined} entry */
   function finalVoteValue(entry) {
     if (!entry || !Array.isArray(entry.votes)) {
       return null;
@@ -70,6 +75,7 @@
     return null;
   }
 
+  /** @param {PreviewDataSet['candidates'][number] | undefined} entry */
   function buildCandidateLabel(entry) {
     if (!entry) {
       return '';
@@ -84,14 +90,17 @@
     return pieces.join(' • ');
   }
 
+  /** @param {number} value @param {number} min @param {number} max */
   function clamp(value, min, max) {
     return Math.min(Math.max(value, min), max);
   }
 
+  /** @param {string} tag */
   function createSvgElement(tag) {
     return document.createElementNS(SVG_NS, tag);
   }
 
+  /** @param {Element} svg @param {{ quota: unknown, maxVote: number, barX: number, barY: number, barWidth: number, totalHeight: number }} config */
   function renderQuota(svg, config) {
     const quotaValue = readNumber(config.quota);
     if (quotaValue === null || !Number.isFinite(config.maxVote) || config.maxVote <= 0) {
@@ -119,6 +128,7 @@
     svg.appendChild(label);
   }
 
+  /** @param {PreviewDataSet} data */
   function renderPreviewSvg(data) {
     const rows = Array.isArray(data?.candidates) ? data.candidates.slice(0, MAX_ROWS) : [];
     const effectiveRows = rows.length || 1;
@@ -205,6 +215,7 @@
     return svg;
   }
 
+  /** @param {HTMLButtonElement} button */
   function setUnavailable(button) {
     button.classList.add('is-disabled');
     button.disabled = true;
@@ -217,6 +228,7 @@
     button.appendChild(message);
   }
 
+  /** @param {HTMLButtonElement} button @param {PreviewElection | null | undefined} election */
   function renderPreview(button, election) {
     if (!button) {
       return;
@@ -274,17 +286,18 @@
     button.appendChild(instruction);
   }
 
+  /** @param {ParentNode | null} [root] @param {unknown} [results] */
   function init(root, results) {
     const scope = root || document;
     const collection = getResultsCollection(results);
-    const nodes = scope.querySelectorAll(SELECTOR);
+    const nodes = /** @type {NodeListOf<HTMLButtonElement>} */ (scope.querySelectorAll(SELECTOR));
     nodes.forEach(button => {
       if (button.dataset.previewInit === '1') {
         return;
       }
       button.dataset.previewInit = '1';
       const index = Number(button.dataset.animationIndex);
-      const election = Number.isFinite(index) ? collection[index] : null;
+      const election = Number.isFinite(index) ? /** @type {PreviewElection | undefined} */ (collection[index]) : null;
       renderPreview(button, election);
       button.addEventListener('focus', () => button.classList.add('is-focused'));
       button.addEventListener('blur', () => button.classList.remove('is-focused'));

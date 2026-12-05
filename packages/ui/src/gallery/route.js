@@ -395,7 +395,7 @@ function mapTransfersMarkup() {
  * LANDING rf10-gallery).
  *
  * The STV count viewer: the SVG transfers view (map-transfers, w29-transfers-svg) is drawn from
- * views/stv-transfers-*.mjs; the classic scripts under site/app/election-viewer-package/, which it
+ * views/stv-transfers-*.mjs; the classic scripts of packages/map/stv-viewer/, which it
  * replaces behind a switch, build their drawing with DOM calls from page globals and have no specimen.
  */
 export const APP_SPECIMENS = [

@@ -1,0 +1,30 @@
+{
+  "//": "map-stv-viewer: the STV count viewer, packages/map/stv-viewer/ (w41-r7-stv, 5 Dec 2026; was site/app/election-viewer-package/js/ and its copy data/elections-source/js/). Classic scripts, loaded by URL in one page scope and sharing its globals (the jQuery shim's $, the host's civgraphFormat, civgraphViewerColours and civgraphViewerMachines), which stv-viewer/globals.d.ts declares; so they are a project of their own, not part of the map app's modules (tsconfig.project.json). One project of npm run check:types:packages (tsc -b config/tsconfig.packages.json, packages/README.md); not tsconfig.json, which esbuild would read.",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "../../tmp/tsbuild/map-stv-viewer",
+    "allowJs": true,
+    "checkJs": true,
+    "target": "es2023",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": [],
+    "skipLibCheck": true,
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true,
+    "noPropertyAccessFromIndexSignature": true
+  },
+  "include": [
+    "stv-viewer/*.js",
+    "stv-viewer/*.d.ts"
+  ]
+}
