@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { mapAppSourceFiles, readElectionManagerSource, readMapAppSource } from '../../lib/map-app-source.mjs';
+import { mapAppSourceFiles, readElectionManagerSource, readMapAppSource, readUiControllerSource } from '../../lib/map-app-source.mjs';
 import { readBuilderSource } from '../../lib/builder-source.mjs';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_REPORT } from '@civgraph/loader/paths.mjs';
 // The map's fixed colours are the colours registry's (data/registries/colours.json), read through this view.
@@ -120,7 +120,8 @@ const readTimelineChangePair = (id) => {
 };
 const browseIndexBuilderSource = readBuilderSource('scripts/build/build-browse-indexes.mjs');
 const electionDataAuditSource = readFileSync('scripts/check/rules/election-data-audit.mjs', 'utf8');
-const uiControllerSource = dotted(readFileSync('packages/map/src/ui-controller.js', 'utf8'));
+// ui-controller.js and the method modules split out of it under packages/map/src/ui/ (R8a).
+const uiControllerSource = dotted(readUiControllerSource());
 const mapControllerSource = dotted(readFileSync('packages/map/src/renderer/map-controller.js', 'utf8'));
 // The map's Republic of Ireland party palette is registry data since 12 Nov 2026 (rf8-registries,
 // data/registries/parties/palettes.json mapRoi), read by packages/map/src/election/palette.mjs.

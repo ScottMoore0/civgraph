@@ -119,7 +119,10 @@ const BASELINE = [
   'src/app/ui-wiring.js',
   // and the app itself, with its boot.
   'app/app.js',
-  'app/boot.js'
+  'app/boot.js',
+  // 5 Dec 2026 (R8a): the UI controller's method modules, split out of src/ui-controller.js.
+  'src/ui/*.js',
+  'src/ui/*.mjs'
 ];
 
 /** The files a simple include pattern names (a file, dir/*.ext, or dir/**\/*.ext). @param {string} pattern */

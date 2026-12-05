@@ -9,7 +9,7 @@
  *
  *   data/database/maps.json       provenance -- licence, attribution, downloads
  *   render/metadata/maps-test.json  rendering  -- tiles, zoom, styling, labels
- *   c1Cards in src/ui-controller.js  navigation -- what a user can click
+ *   c1Cards in packages/map/src/ui/flat-view-render.js  navigation -- what a user can click
  *
  * Two of those three edges are already guarded. `npm run check` asserts the
  * compact index matches the full metadata, and validate-c1-coverage.mjs asserts

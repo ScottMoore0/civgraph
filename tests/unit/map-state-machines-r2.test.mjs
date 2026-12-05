@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createFlag, createState } from '@civgraph/map/state-helpers.mjs';
 import { HASH_LISTEN, NAVIGATION_PUSH, createHashListen, createNavigationPush } from '@civgraph/map/src/app/url-sync.mjs';
-import { electionManagerSourceFiles, mapAppSourceFiles, readElectionManagerSource } from '../../scripts/lib/map-app-source.mjs';
+import { electionManagerSourceFiles, mapAppSourceFiles, readElectionManagerSource, readUiControllerSource } from '../../scripts/lib/map-app-source.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (file) => readFileSync(path.join(ROOT, file), 'utf8');
@@ -134,7 +134,8 @@ test('MA-07 to MA-10: the catalogue pane machines and choices', async () => {
 
 test('MA-07 to MA-10: the sources write the pane state only through them', async () => {
   const { CATALOGUE_HISTORY_ENTRY, SPLIT_ALLOWED } = await import('@civgraph/map/ui-state-machines.mjs');
-  const ui = read('packages/map/src/ui-controller.js');
+  // ui-controller.js and the method modules split out of it under packages/map/src/ui/ (R8a).
+  const ui = readUiControllerSource();
   // The desktop order is the order splitStates lists the layouts in.
   const listed = [...ui.matchAll(/\{ id: '([a-z0-9-]+)', label: '[^']+'(?:, mobileLabel: '[^']+')? \}/g)].map((x) => x[1]);
   assert.deepEqual(listed, SPLIT_ALLOWED.desktop);
