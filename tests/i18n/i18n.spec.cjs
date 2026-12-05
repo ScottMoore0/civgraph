@@ -7,9 +7,15 @@ const PHRASE = 'language toggle';
 const navLabels = (page) => page.locator('.app-header__nav .app-header__link span').allTextContents();
 const ready = (page) => page.waitForFunction(() => window.civgraphI18n && document.documentElement.dataset.uiLang);
 const flags = (page) => page.evaluate(() => [localStorage.getItem('civgraph.langPreview'), localStorage.getItem('civgraph.lang')]);
+// The map's place-name field list (packages/map/src/renderer/map-controller.js, since 57a60ca53c) is the one
+// file under /assets/i18n/ that is map data, not a language file: the Maps page always loads it.
+const MAP_PLACE_NAME_FIELDS = '/assets/i18n/place-name-fields.json';
 const i18nRequests = (page) => {
   const urls = [];
-  page.on('request', (r) => { if (r.url().includes('/assets/i18n/')) urls.push(r.url()); });
+  page.on('request', (r) => {
+    const url = r.url();
+    if (url.includes('/assets/i18n/') && new URL(url).pathname !== MAP_PLACE_NAME_FIELDS) urls.push(url);
+  });
   return urls;
 };
 
