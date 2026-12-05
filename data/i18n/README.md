@@ -98,7 +98,7 @@ node tools/dev-site/server.mjs --port 4177
 | `data/registries/languages.json` | **The languages**: code, own name, BCP-47 tag, locale, direction, reviewer. A new language is an entry here and a column in every string file (`node scripts/i18n/add-language-column.mjs <code>`); no code changes (acceptance test A5). |
 | `data/i18n/map-name-glossary.txt` | Phrase glossary for composing Irish map names. |
 | `data/i18n/map-names.overlay.json` | **Map-name overlay**, keyed by `maps.json` id (generated). `maps.json` itself is not touched. |
-| `assets/i18n/en.json`, `ga.json`, `sco.json` | Built language files (`_status: "draft"`). |
+| `assets/i18n/en.json`, `ga.json`, `sco.json` | Built language files (`_status: "draft"`). Like every `assets/i18n/*.json` and the review lists below but `untranslated-ui*`, `npm run build` (or `npm run i18n:build`) writes them; they are not committed (architecture rule R10, 6 Dec 2026). |
 | `assets/i18n/languages.json` | The runtime's table of the languages, built from the registry. |
 | `assets/i18n/names.ga.json` | English map / layer / Dáil constituency name to Irish, from the overlay. |
 | `assets/i18n/place-name-fields.json` | Layer id to the tile property holding its features' Irish names (generated). |

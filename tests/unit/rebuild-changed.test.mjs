@@ -121,7 +121,7 @@ test('the data chain runs each step after what it reads', () => {
   const ids = plan.map((s) => s.id);
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [
-    'map-mirror', 'persons', 'timeline-changes', 'ni-local', 'records', 'graph-ids', 'person-addresses', 'catalogue', 'catalogue-check',
+    'map-mirror', 'persons', 'timeline-changes', 'ni-local', 'records', 'graph-ids', 'person-addresses', 'i18n', 'catalogue', 'catalogue-check',
     'build', 'records-again', 'local-artefacts', 'stats-home', 'stats-about', 'sitemap', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
   ]);
   for (const reader of ['graph-ids', 'person-addresses', 'catalogue', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);
@@ -129,6 +129,8 @@ test('the data chain runs each step after what it reads', () => {
   for (const feeder of ['graph-ids', 'person-addresses', 'catalogue', 'build']) assert.ok(at(feeder) < at('records-again'), feeder);
   for (const reader of ['local-artefacts', 'elections-app', 'records-check']) assert.ok(at('records-again') < at(reader), reader);
   assert.ok(at('stats-home') > at('local-artefacts') && at('check-fast') > at('stats-about'));
+  // The catalogue reads the language files, which are built, not committed (R10, 6 Dec 2026).
+  assert.ok(at('i18n') < at('catalogue'));
   // The sitemaps fingerprint the pages: they are dated after the last step that stamps one, before the checks.
   assert.ok(at('sitemap') > at('stats-about') && at('sitemap') > at('stats-home') && at('sitemap') < at('check-fast'));
   // Both records builds skip themselves when tmp/records is already of these inputs, and read the votes.

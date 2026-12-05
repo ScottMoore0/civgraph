@@ -40,6 +40,15 @@ site/app/build/
 /site/apps/words/index.html
 /site/apps/elections/index.html
 /site/apps/lawmakers/index.html
+# The interface language files and their review lists, written by npm run build (its i18n steps,
+# the same as npm run i18n:build) from data/i18n/strings/ and the languages registry (R10 as
+# amended 6 Dec 2026). The overlay data/i18n/map-names.overlay.json stays committed: the
+# catalogue build reads it. review/untranslated-ui* come from extract-ui-strings and stay too.
+/site/assets/i18n/*.json
+/data/i18n/review/coverage.json
+/data/i18n/review/map-names.tsv
+/data/i18n/review/place-name-fields.tsv
+/data/i18n/review/strings-*.tsv
 # The election data audit's report, rewritten by check:test2 (scripts/check/rules/election-data-audit.mjs).
 /docs/tasks/test2-election-data-audit.json
 /docs/tasks/test2-election-data-audit.md

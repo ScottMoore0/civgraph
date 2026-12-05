@@ -11,10 +11,11 @@
  *   ROOT_FILES   the site's own top-level files
  *   SITE_DIRS    the directories of pages, assets and data the site serves, less EXCLUDE
  *   BUILD_DIRS   the gitignored output of `npm run build` (app/build/, build/)
- *   GENERATED_FILES  single gitignored files `npm run build` writes among the site's own (sw.js)
+ *   GENERATED_FILES  gitignored files `npm run build` writes among the site's own (sw.js, the pages
+ *                built from templates, the language files), and GENERATED_PATTERNS for folders of them
  *
  * Which files: with git, the tracked files (what a clean checkout holds, so a local run equals
- * the Pages build) plus BUILD_DIRS and GENERATED_FILES; without git, every file under the allowed paths. Then:
+ * the Pages build) plus BUILD_DIRS, GENERATED_FILES and GENERATED_PATTERNS; without git, every file under the allowed paths. Then:
  * files over 25 MiB are left out (Cloudflare's per-file limit, as clean-for-pages.sh did), and
  * the build FAILS above MAX_FILES (18,500; Cloudflare's hard limit is 20,000).
  *
@@ -73,6 +74,21 @@ export const BUILD_DIRS = ['app/build', 'build'];
 export const GENERATED_FILES = [
   'sw.js', 'maps/classic/index.html', 'app/js/jquery-shim.js', 'app/js/libs/flatgeobuf-geojson.min.js',
   ...TEMPLATE_PAGES,
+  // The interface language files (R10 as amended 6 Dec 2026): written by npm run build's i18n
+  // steps (scripts/i18n/build-i18n.mjs); the rest of each language's files come by
+  // GENERATED_PATTERNS, so a new language needs no change here.
+  'assets/i18n/en.json', 'assets/i18n/languages.json', 'assets/i18n/place-name-fields.json',
+  'data/i18n/review/coverage.json',
+];
+
+/**
+ * Served folders holding build output beside committed files, and which of their files (by name,
+ * not recursive) are the output: added to dist/ from disk, like GENERATED_FILES.
+ * @type {ReadonlyArray<{ dir: string, file: RegExp }>}
+ */
+export const GENERATED_PATTERNS = [
+  { dir: 'assets/i18n', file: /\.json$/ },
+  { dir: 'data/i18n/review', file: /^(?:coverage\.json|map-names\.tsv|place-name-fields\.tsv|strings-[a-z0-9-]+\.tsv)$/ },
 ];
 
 /**
@@ -214,6 +230,11 @@ export function siteFiles(root = REPO_ROOT) {
   if (candidates) {
     for (const d of BUILD_DIRS) walk(root, sourceOf(d), candidates);
     candidates.push(...GENERATED_FILES.map(sourceOf));
+    for (const { dir, file } of GENERATED_PATTERNS) {
+      const abs = path.join(root, sourceOf(dir));
+      if (!existsSync(abs)) continue;
+      for (const e of readdirSync(abs, { withFileTypes: true })) if (e.isFile() && file.test(e.name)) candidates.push(`${sourceOf(dir)}/${e.name}`);
+    }
   } else {
     candidates = ROOT_FILES.map(sourceOf);
     for (const d of [...SITE_DIRS, ...BUILD_DIRS.filter((b) => !SITE_DIRS.includes(/** @type {string} */ (b.split('/')[0])))]) walk(root, sourceOf(d), candidates);

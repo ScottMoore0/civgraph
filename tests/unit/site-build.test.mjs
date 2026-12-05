@@ -66,3 +66,12 @@ test('the agent index links its tables and geometries on the data host', () => {
   ].filter((url) => url && !url.startsWith('https://data.civgraph.net/'));
   assert.deepEqual(offHost, []);
 });
+
+test('the built, uncommitted files are in dist/: the worker, the template pages, the language files', () => {
+  const { files } = siteFiles(ROOT);
+  for (const f of ['sw.js', 'maps/index.html', 'maps/classic/index.html', 'apps/elections/index.html', 'assets/i18n/en.json',
+    'assets/i18n/ga.json', 'assets/i18n/names.ga.json', 'data/i18n/review/strings-ga.tsv', 'data/i18n/review/coverage.json']) {
+    assert.ok(files.includes(f), `${f} is missing from dist/`);
+  }
+  assert.ok(!files.some((f) => f.endsWith('.template.html') || f === 'sw.source.js'), 'a template or the worker source would be published');
+});
