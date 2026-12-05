@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Elector counts for pre-1918 Westminster contests, read from Walker and NOT held by Civgraph, which has none for this period. These are proposed additions, not corrections: no existing value is being changed. Each figure was kept only if it is at least the number of votes Civgraph records as cast in that contest, implies a turnout at or below 100%, and falls in a plausible range; a constituency read twice had to read the same both times. Stream w41-electorates (5 Dec 2026) added the figures for the contests whose electorate had been filled from Wikipedia, each read from the printed page (by eye, or by OCR where the reading matched exactly) and marked \"added\"; Walker's figure now wins over Wikipedia's wherever he prints one.",
+ "description": "Elector counts for pre-1918 Westminster contests, read from Walker and NOT held by Civgraph, which has none for this period. These are proposed additions, not corrections: no existing value is being changed. Each figure was kept only if it is at least the number of votes Civgraph records as cast in that contest, implies a turnout at or below 100%, and falls in a plausible range; a constituency read twice had to read the same both times. Stream w41-electorates (5 Dec 2026) added the figures for the contests whose electorate had been filled from Wikipedia, each read from the printed page (by eye, or by OCR where the reading matched exactly) and marked \"added\"; Walker's figure now wins over Wikipedia's wherever he prints one. Stream w42-electorates2 (5 Dec 2026): the 1918 records point at the Dail 1918 files (data/elections-source/.../dail-eireann/1918-12-14/), because Civgraph builds the 1918 general election in Ireland from that import and not from the house-of-commons one; each was read by eye on the page, three OCR misreads were corrected (marked \"corrected\"), the ten unopposed seats the harvest missed were added, and \"heldAgrees\" marks a figure the import already holds. One record (Belfast East 1931) comes from Walker's 1918-92 volume and names it in its own 'source'.",
  "provenance": {
   "method": "scripts/walker/harvest_electorates.py",
   "extractor": "scripts/walker/extract.py",
@@ -15,7 +15,7 @@
   "caveat": "OCR-derived. The checks above catch a figure that is too small, but a misread that leaves it plausible will pass. Treat as proposed until spot-checked against the page."
  },
  "counts": {
-  "figures": 478,
+  "figures": 489,
   "byElection": {
    "1885-11-24": 79,
    "1886-07-01": 57,
@@ -25,7 +25,8 @@
    "1906-01-12": 62,
    "1910-01-15": 27,
    "1910-12-03": 23,
-   "1918-12-14": 57
+   "1918-12-14": 67,
+   "1931-10-27": 1
   },
   "conflicts": 22,
   "rejected": 101,
@@ -4777,7 +4778,9 @@
    "turnoutPct": 69.9,
    "seats": 1,
    "page": 202,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/belfast-shankill.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-shankill.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 186 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4787,7 +4790,9 @@
    "turnoutPct": 65.5,
    "seats": 1,
    "page": 202,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/belfast-st-anne-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-st-annes.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 186 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4797,7 +4802,9 @@
    "turnoutPct": 68.3,
    "seats": 1,
    "page": 202,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/belfast-victoria.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-victoria.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 186 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4807,7 +4814,9 @@
    "turnoutPct": 68.1,
    "seats": 1,
    "page": 202,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/belfast-woodvale.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/belfast-woodvale.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 186 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4817,7 +4826,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 202,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/carlow.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/carlow.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 186 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -4827,7 +4837,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/cork-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -4837,7 +4848,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/cork-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -4847,7 +4859,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/cork-ne.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-north-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -4857,7 +4870,9 @@
    "turnoutPct": 77.7,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/donegal-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/donegal-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4867,7 +4882,9 @@
    "turnoutPct": 57.5,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/donegal-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/donegal-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4877,7 +4894,9 @@
    "turnoutPct": 62.4,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/donegal-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/donegal-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4887,7 +4906,9 @@
    "turnoutPct": 56.1,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/donegal-w.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/donegal-west.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4897,7 +4918,9 @@
    "turnoutPct": 79.8,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/down-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/down-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4907,7 +4930,9 @@
    "turnoutPct": 66.0,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/down-mid.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/down-mid.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4917,7 +4942,9 @@
    "turnoutPct": 61.7,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/down-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/down-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4927,7 +4954,9 @@
    "turnoutPct": 79.1,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/down-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/down-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4937,7 +4966,9 @@
    "turnoutPct": 68.3,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/down-w.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/down-west.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4947,17 +4978,22 @@
    "turnoutPct": 63.1,
    "seats": 1,
    "page": 203,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/dublin-clontarf.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/dublin-clontarf.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 187 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
    "constituency": "Dublin St James's",
-   "electorate": 17642,
+   "electorate": 13121,
    "votesCast": 7812,
-   "turnoutPct": 44.3,
+   "turnoutPct": 59.5,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/dublin-st-james-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/dublin-st-jamess.json",
+   "corrected": "the OCR harvest gave 17,642, the next row's figure (St Michan's); p. 188 as printed prints 13,121",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4967,7 +5003,9 @@
    "turnoutPct": 63.3,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/dublin-st-patrick-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/dublin-st-patricks.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4977,7 +5015,9 @@
    "turnoutPct": 65.1,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/dublin-university.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/dublin-university.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4987,7 +5027,9 @@
    "turnoutPct": 89.7,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/fermanagh-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/fermanagh-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -4997,7 +5039,9 @@
    "turnoutPct": 81.1,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/fermanagh-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/fermanagh-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5007,7 +5051,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kerry-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kerry-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5017,7 +5062,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kerry-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kerry-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5027,7 +5073,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kerry-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kerry-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5037,7 +5084,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kerry-w.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kerry-west.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5047,7 +5095,9 @@
    "turnoutPct": 65.5,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kildare-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kildare-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5057,7 +5107,8 @@
    "turnoutPct": 62.1,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kildare-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kildare-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5067,7 +5118,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kilkenny-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kilkenny-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5077,17 +5129,20 @@
    "turnoutPct": 64.2,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/kilkenny-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kilkenny-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
    "constituency": "King's County",
-   "electorate": 4601,
+   "electorate": 25702,
    "votesCast": null,
    "turnoutPct": null,
    "seats": 1,
-   "page": 201,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/king-s-county.json"
+   "page": 205,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/kings-county.json",
+   "corrected": "the OCR harvest gave 4,601, a misread; p. 189 as printed prints 25,702",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5097,7 +5152,9 @@
    "turnoutPct": 69.2,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/leitrim.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/leitrim.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5107,7 +5164,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/limerick-city.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/limerick.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5117,7 +5175,9 @@
    "turnoutPct": 77.5,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/limerick-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/limerick-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5127,7 +5187,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/limerick-w.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/limerick-west.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5137,7 +5198,9 @@
    "turnoutPct": 86.5,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/londonderry-city.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/londonderry.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5147,7 +5210,9 @@
    "turnoutPct": 74.8,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/longford.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/longford.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5157,17 +5222,22 @@
    "turnoutPct": 73.0,
    "seats": 1,
    "page": 205,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/louth.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/louth.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 189 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
    "constituency": "Monaghan N",
-   "electorate": 16164,
+   "electorate": 16175,
    "votesCast": 14048,
    "turnoutPct": 86.9,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/monaghan-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/monaghan-north.json",
+   "corrected": "the OCR harvest gave 16,164, the next row's figure (Monaghan South); p. 190 as printed prints 16,175",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5177,7 +5247,9 @@
    "turnoutPct": 72.8,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/pembroke.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/dublin-pembroke.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5187,7 +5259,9 @@
    "turnoutPct": 76.5,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/queen-s-county.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/queens-county.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5197,7 +5271,9 @@
    "turnoutPct": 78.3,
    "seats": 1,
    "page": 204,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/rathmines.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/dublin-rathmines.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 188 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5207,7 +5283,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/roscommon-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/roscommon-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5217,7 +5294,9 @@
    "turnoutPct": 67.5,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/roscommon-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/roscommon-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5227,7 +5306,8 @@
    "turnoutPct": 71.9,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/sligo-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/sligo-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5237,7 +5317,9 @@
    "turnoutPct": 61.6,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/sligo-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/sligo-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5247,7 +5329,9 @@
    "turnoutPct": 75.7,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/tipperary-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/tipperary-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5257,7 +5341,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/tipperary-mid.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/tipperary-mid.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5267,7 +5352,8 @@
    "turnoutPct": null,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/tipperary-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/tipperary-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)"
   },
   {
    "date": "1918-12-14",
@@ -5277,7 +5363,9 @@
    "turnoutPct": 77.8,
    "seats": 1,
    "page": 206,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/tipperary-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/tipperary-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 190 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5287,7 +5375,9 @@
    "turnoutPct": 77.5,
    "seats": 1,
    "page": 207,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/waterford-city.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/waterford.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 191 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5297,7 +5387,9 @@
    "turnoutPct": 68.7,
    "seats": 1,
    "page": 207,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/westmeath.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/westmeath.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 191 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5307,7 +5399,9 @@
    "turnoutPct": 75.4,
    "seats": 1,
    "page": 207,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/wexford-n.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/wexford-north.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 191 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5317,7 +5411,9 @@
    "turnoutPct": 73.1,
    "seats": 1,
    "page": 207,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/wexford-s.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/wexford-south.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 191 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5327,7 +5423,9 @@
    "turnoutPct": 72.1,
    "seats": 1,
    "page": 207,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/wicklow-e.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/wicklow-east.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 191 as printed)",
+   "heldAgrees": true
   },
   {
    "date": "1918-12-14",
@@ -5337,7 +5435,147 @@
    "turnoutPct": 65.2,
    "seats": 1,
    "page": 207,
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1918-12-14/wicklow-w.json"
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/wicklow-west.json",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2) (p. 191 as printed)",
+   "heldAgrees": true
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Cavan W",
+   "electorate": 22270,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 202,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cavan-west.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 186 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Cavan E",
+   "electorate": 21148,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 202,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cavan-east.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 186 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Clare E",
+   "electorate": 23511,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 202,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/clare-east.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 186 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Clare W",
+   "electorate": 21674,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 202,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/clare-west.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 186 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Cork Mid",
+   "electorate": 16638,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 203,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-mid.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 187 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Cork W",
+   "electorate": 16659,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 203,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-west.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 187 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Cork S",
+   "electorate": 17593,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 203,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-south.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 187 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Cork SE",
+   "electorate": 17419,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 203,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/cork-south-east.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 187 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Galway E",
+   "electorate": 17777,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 204,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/galway-east.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 188 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1918-12-14",
+   "constituency": "Mayo S",
+   "electorate": 21567,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 206,
+   "sourceFile": "data/elections-source/data/elections/dail-eireann/1918-12-14/mayo-south.json",
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 190 as printed; returned unopposed)",
+   "checked": "read by eye on the printed page, 5 Dec 2026 (stream w42-electorates2)"
+  },
+  {
+   "date": "1931-10-27",
+   "constituency": "Belfast East",
+   "electorate": 57166,
+   "votesCast": null,
+   "turnoutPct": null,
+   "seats": 1,
+   "page": 18,
+   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1931-10-27/belfast-east.json",
+   "source": {
+    "title": "Parliamentary Election Results in Ireland, 1918-92",
+    "editor": "Brian M. Walker (ed.)",
+    "publisher": "Royal Irish Academy",
+    "year": 1992
+   },
+   "added": "stream w42-electorates2, 5 Dec 2026 (p. 18 as printed, in the 1918-92 volume)",
+   "checked": "read by eye on the printed page; the same figure as Wikipedia gives"
   }
  ],
  "conflicts": [

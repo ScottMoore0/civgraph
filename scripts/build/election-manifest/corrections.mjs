@@ -124,8 +124,12 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
   ['walker-electorate-review.json', (doc) => (doc.records || [])
     .filter((r) => r.status === CORRECTION_APPLIED && r.field === 'electorate')
     .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.proposedValue))],
-  ['walker-pre1918-electorates.json', (doc) => (doc.records || [])
-    .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true))],
+  // A contest the review above already corrects keeps that correction (the 1918 records point at
+  // the Dail 1918 files, three of which the review replaces with the same Walker figure).
+  ['walker-pre1918-electorates.json', (doc) => (doc.records || []).forEach((r) => {
+    if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) return;
+    addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
+  })],
   // Gallagher's electorate for every 1922-44 Dail contest: supplied where the site has none,
   // and put in place of the site's figure only where a recorded tiebreak decided for it.
   ['gallagher-dail-electorates.json', (doc) => (doc.records || [])

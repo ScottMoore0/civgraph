@@ -1,19 +1,7 @@
 {
  "schemaVersion": 1,
- "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed.",
+ "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json).",
  "records": [
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/2010-05-06/newry-and-armagh.json",
-   "election": "house-of-commons-of-the-united-kingdom__2010-05-06",
-   "constituency": "Newry And Armagh",
-   "electorate": 74308,
-   "turnoutPct": 60.4,
-   "source": {
-    "title": "Newry and Armagh (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Newry_and_Armagh_(UK_Parliament_constituency)",
-    "revid": 1363158385
-   }
-  },
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/north-antrim.json",
    "election": "house-of-commons-of-the-united-kingdom__1951-10-25",
@@ -3667,18 +3655,6 @@
     "title": "Cork City (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Cork_City_(UK_Parliament_constituency)",
     "revid": 1372010814
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1848-04-27/wicklow.json",
-   "election": "house-of-commons-of-the-united-kingdom__1848-04-27",
-   "constituency": "Wicklow",
-   "electorate": 1386,
-   "turnoutPct": 52.2,
-   "source": {
-    "title": "Wicklow (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Wicklow_(UK_Parliament_constituency)",
-    "revid": 1329970268
    }
   },
   {

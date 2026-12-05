@@ -63,7 +63,8 @@
     "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note).",
     "ina-locals-1991-2026-12-04": "The four 1991 local electoral areas imported with no candidates (Athlone in Westmeath, Drogheda Urban, Kilmacthomas, Manorhamilton), transcribed from the county and national papers' count reports read in the Irish Newspaper Archives (OCR text), each checked against a second paper and against IrelandElection.com, whose person ids they carry. IrelandElection.com's own figures had failed the fill rule of roi-local-2026-10-18 for all four; the papers settle each difference. Facts and citations only.",
     "w41-party-labels-2026-12-05": "Antrim Area B (local elections of 1977), shown under its import spreadsheet name (\"Lg77-ANT-Area-B\"), named as ARK Northern Ireland Elections names it and as its sibling areas are (owner approval, 5 Dec 2026).",
-    "w41-electorates-2026-12-05": "Electorates settled by the Walker v Wikipedia audit (owner approval, 5 Dec 2026; stream w41-electorates): Co. Louth 1831, where Wikipedia's 697 (its 1830 figure carried forward) is backed by no second source and the History of Parliament, citing the parliamentary return, gives 695 registered freeholders in 1830; Walker prints no electorates before 1832."
+    "w41-electorates-2026-12-05": "Electorates settled by the Walker v Wikipedia audit (owner approval, 5 Dec 2026; stream w41-electorates): Co. Louth 1831, where Wikipedia's 697 (its 1830 figure carried forward) is backed by no second source and the History of Parliament, citing the parliamentary return, gives 695 registered freeholders in 1830; Walker prints no electorates before 1832.",
+    "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922."
   },
   "records": [
     {
@@ -360866,6 +360867,24 @@
           "op": "set",
           "path": "Constituency.countInfo.Total_Electorate",
           "value": "695"
+        }
+      ]
+    },
+    {
+      "batch": "w42-electorates2-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1848-04-27/wicklow.json",
+      "source": {
+        "title": "Parliamentary Election Results in Ireland, 1801-1922 (B. M. Walker, ed., 1978), p. 79: Wicklow county, general election of 1847",
+        "publisher": "Royal Irish Academy",
+        "accessed": "2026-12-05"
+      },
+      "reason": "Electorate for the by-election of 27 April 1848: 1,836, the register of the general election of August 1847 as Walker prints it (p. 79). Walker gives no electorate for the by-election. Wikipedia's box gives '1,386 (1847 figure)', the same 1847 figure with two digits transposed; its own 1847 box gives 1,836.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1836"
         }
       ]
     }
