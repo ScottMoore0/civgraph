@@ -169,3 +169,32 @@ test('with no record of the last load, the base is where HEAD meets origin/main,
   assert.equal(fallbackBase(failing).commit, 'HEAD');
   assert.equal(fallbackBase(() => []).commit, 'HEAD');
 });
+
+test('a data-only change is marked, so a stream runs check:stream and the lander rebuilds (w44, 6 Dec 2026)', () => {
+  assert.equal(planFor(['data/elections-source/data/elections/larne-borough-council/1946-09-18/a.json', 'data/elections/persons/person_id_merges.csv']).dataOnly, true);
+  assert.equal(planFor(['data/elections/ni-local/round-status.json', 'LANDING.md', 'docs/streams.md']).dataOnly, true, 'docs ride along');
+  assert.equal(planFor(['data/database/maps.json']).dataOnly, true);
+  // Code, or data that generates committed code, is not data-only: it still rebuilds what it affects.
+  assert.equal(planFor(['data/elections/ni-local/round-status.json', 'scripts/build/build-ni-local-grouped.mjs']).dataOnly, false);
+  assert.equal(planFor(['scripts/ingest/persons/apply_person_ids_v2.py']).dataOnly, false);
+  assert.equal(planFor(['data/registries/parties.json']).dataOnly, false);
+  assert.equal(planFor(['data/i18n/map-names.json']).dataOnly, false);
+  assert.equal(planFor(['docs/streams.md']).dataOnly, false, 'docs alone are code, not data');
+  assert.equal(planFor(['data/database/maps.json'], { full: true }).dataOnly, false, '--full builds whatever changed');
+  const source = readFileSync(path.join(ROOT, 'scripts', 'build', 'rebuild-changed.mjs'), 'utf8');
+  assert.match(source, /data-only change: run check:stream; the lander rebuilds/);
+});
+
+test('records:check builds its reversed-order copy except in a stream rebuild (w44 item 5)', () => {
+  const c = classifyChanges(files('data/database/maps.json'));
+  const step = (/** @type {boolean | undefined} */ orderCheck) => planRebuild({ ...c, noBrowser: true, orderCheck }).find((s) => s.id === 'records-check');
+  assert.equal(step(undefined)?.env, undefined, 'on unless asked: a landing, pre-publish or direct run keeps it');
+  assert.equal(step(true)?.env, undefined);
+  assert.deepEqual(step(false)?.env, { CIVGRAPH_RECORDS_ORDER_CHECK: 'skip' });
+  assert.match(String(step(false)?.after), /SKIPPED/);
+  const order = readFileSync(path.join(ROOT, 'tests', 'records', 'order.test.mjs'), 'utf8');
+  assert.match(order, /buildVar\('CIVGRAPH_RECORDS_ORDER_CHECK'\) === 'skip'/);
+  const source = readFileSync(path.join(ROOT, 'scripts', 'build', 'rebuild-changed.mjs'), 'utf8');
+  assert.match(source, /orderCheck: !stream/);
+  assert.match(source, /const stream = isLinkedWorktree\(REPO_ROOT\) && !landing && !full;/);
+});

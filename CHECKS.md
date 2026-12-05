@@ -22,6 +22,10 @@ In a linked worktree (`.git` is a file) a step whose generated artefact is absen
 reported as `skip ... needs <artefact>` instead of failing (`config/worktrees.json`
 `checkNeeds`); a worktree made by `npm run worktree:new` has those artefacts, so nothing is
 skipped there. In the main checkout every step runs, as before.
+`check:stream` (`scripts/check/stream.mjs`, 6 Dec 2026) is a stream's pre-landing check in this
+tier: only the checks the branch's touched files need, the person-id re-stamp as a dry run against
+the published ids, and `test:unit`, in a few minutes; a data-only stream runs it instead of
+`npm run rebuild`, and the lander rebuilds once (`docs/streams.md`).
 
 **2. Full local.**
 - `check:full` is tier 1, then `records:check` (the records database tests in

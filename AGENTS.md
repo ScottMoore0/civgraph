@@ -102,4 +102,10 @@ Settings: `config/worktrees.json`.
   at). An agent does not remove its own worktree; the lander does.
 - **Landing** (the coordinator): `npm run land -- <branch>...` rebases, regenerates, re-stamps,
   gates and fast-forwards main, one branch at a time, and removes each worktree. It never
-  pushes, and it refuses to run while a publish runs.
+  pushes, and it refuses to run while a publish runs. After the merges the lander rebuilds main
+  once (`npm run rebuild -- --landing`) and clears the finished worktrees' build output
+  (`npm run worktree:clear-outputs`; `land` runs it after its queue).
+- **Streams don't rebuild data-only changes** (`docs/streams.md`): they run
+  `npm run check:stream`, the fast check of the touched files (the person-id re-stamp as a dry
+  run against the published ids included), and the lander rebuilds. A stream that changes code
+  still rebuilds what the code affects.

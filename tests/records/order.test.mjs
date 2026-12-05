@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
+import { buildVar } from '@civgraph/config/node';
 import { createDatabase } from '@civgraph/loader/db.mjs';
 import { TABLES } from '@civgraph/schema';
 import { buildHasVotes, context, d1, installCaches } from './d1-shim.mjs';
@@ -81,7 +82,14 @@ async function body(mod, url, env, params = {}) {
   return `${res.status}\n${await res.text()}`;
 }
 
-test('every list route answers byte-identically from a reverse-loaded database', { skip: !existsSync(DB) && 'no records build', timeout: 1_800_000 }, async () => {
+// The reversed copy costs about 3.4 GB and several minutes, so it runs at landing and publish, not
+// in a stream: a stream's npm run rebuild sets CIVGRAPH_RECORDS_ORDER_CHECK=skip (rebuild-changed.mjs
+// planRebuild orderCheck); a landing rebuild (--landing), the main checkout's pre-publish rebuild,
+// check:full and a direct records:check leave it unset and run it.
+const ORDER_SKIP = buildVar('CIVGRAPH_RECORDS_ORDER_CHECK') === 'skip'
+  && 'the reversed-order copy runs only in a landing or pre-publish rebuild (CIVGRAPH_RECORDS_ORDER_CHECK=skip: a stream rebuild)';
+
+test('every list route answers byte-identically from a reverse-loaded database', { skip: (!existsSync(DB) && 'no records build') || ORDER_SKIP, timeout: 1_800_000 }, async () => {
   const a = { ELECTIONS_DB: d1(DB) };
   const b = { ELECTIONS_DB: d1(reversedCopy()) };
   const votesBuilt = buildHasVotes(DB);

@@ -36,6 +36,17 @@
  *   node scripts/build/rebuild-changed.mjs --full       the data chain whatever changed, every gate open
  *   node scripts/build/rebuild-changed.mjs --plan       print the plan and stop
  *   node scripts/build/rebuild-changed.mjs --no-browser skip the Playwright tests
+ *   node scripts/build/rebuild-changed.mjs --landing    a lander's rebuild (after the merges): builds a
+ *                                                       data-only change in a worktree too, and runs
+ *                                                       records:check's reversed-order copy
+ *
+ * Streams (docs/streams.md): in a linked worktree a data-only change (DATA_ONLY: data and
+ * docs, no code) is not rebuilt: the plan says "data-only change: run check:stream; the lander
+ * rebuilds" and stops, since the lander rebuilds once after all the merges. --landing or --full
+ * builds it anyway. A stream rebuild (a linked worktree, without --landing or --full) skips
+ * records:check's reversed-order copy of the database (CIVGRAPH_RECORDS_ORDER_CHECK=skip: about
+ * 3.4 GB and minutes) and says so; the landing rebuild, the main checkout's pre-publish rebuild and
+ * --full run it.
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -45,6 +56,7 @@ import { pathToFileURL } from 'node:url';
 import { recordPaths, REPO_ROOT } from '@civgraph/config/node';
 import { publishInputClass, staleReasons, workingTreeFiles } from '@civgraph/loader/publish-inputs.mjs';
 import { resolveBase } from '../publish/publish-path.mjs';
+import { isLinkedWorktree } from '../dev/worktree/lib.mjs';
 
 // Outputs the builds themselves write: a change here says nothing about what to rebuild.
 export const GENERATED = [
@@ -75,6 +87,15 @@ export const ELECTION_DATA = [
   /^data\/elections\/(?!ni-local\/|published-graph-ids\.json$|persons\/published-person-addresses\.json$)/,
   /^scripts\/ingest\/persons\//,
 ];
+// A data-only change: data files (and docs), no code and nothing a code generator reads. A stream
+// with only these does not rebuild (check:stream instead; the lander rebuilds once). The registries
+// and the interface-language data are left out: they generate committed code (the registry slices,
+// the generated types, the language files).
+export const DATA_ONLY = [/^data\/(?!registries\/|i18n\/)/, /^render\/metadata\//, /^boundary-gazette\//];
+const DOCS = [/^docs\//, /^[^/]+\.md$/, /(?:^|\/)README\.md$/];
+/** The message a data-only stream's plan gives instead of a build. */
+export const DATA_ONLY_NOTE = 'data-only change: run check:stream; the lander rebuilds';
+
 // The coordinator's review folders, untracked in the main checkout.
 const IGNORED = /^(review-for-phelim|review-ni-council-xref)\//;
 
@@ -111,7 +132,8 @@ export function votesDirFromWrapper(wrapperText) {
  * What the changes ask for.
  * @param {ChangedFile[]} changed
  * @param {{ full?: boolean }} [options]
- * @returns {{ meaningful: string[], mode: RebuildMode, persons: boolean }}
+ * @returns {{ meaningful: string[], mode: RebuildMode, persons: boolean, dataOnly: boolean }}
+ *   dataOnly: every meaningful file is data or a doc, and at least one is data (DATA_ONLY)
  */
 export function classifyChanges(changed, { full = false } = {}) {
   const meaningful = changed
@@ -123,7 +145,9 @@ export function classifyChanges(changed, { full = false } = {}) {
   const persons = full || meaningful.some((file) => ELECTION_DATA.some((re) => re.test(file)));
   /** @type {RebuildMode} */
   const mode = full || records ? 'data' : meaningful.length === 0 ? 'none' : meaningful.every((file) => APP.some((re) => re.test(file))) ? 'app' : 'code';
-  return { meaningful, mode, persons };
+  const dataOnly = mode === 'data' && !full && meaningful.some((file) => DATA_ONLY.some((re) => re.test(file)))
+    && meaningful.every((file) => DATA_ONLY.some((re) => re.test(file)) || DOCS.some((re) => re.test(file)));
+  return { meaningful, mode, persons, dataOnly };
 }
 
 const BROWSER_TESTS = [
@@ -142,10 +166,12 @@ const APP_CHECKS = 'check:root,check:asset-refs,check:app-shell-cache,check:page
 
 /**
  * The steps for a mode, in order. Pure.
- * @param {{ mode: RebuildMode, persons: boolean, meaningful: string[], noBrowser?: boolean, votesDir?: string, manifestArgs?: string | undefined }} input
+ * orderCheck: records:check builds its reversed-order copy (false in a stream rebuild: the step
+ * then runs with CIVGRAPH_RECORDS_ORDER_CHECK=skip).
+ * @param {{ mode: RebuildMode, persons: boolean, meaningful: string[], noBrowser?: boolean, votesDir?: string, manifestArgs?: string | undefined, orderCheck?: boolean }} input
  * @returns {Step[]}
  */
-export function planRebuild({ mode, persons, meaningful, noBrowser = false, votesDir = '', manifestArgs = '' }) {
+export function planRebuild({ mode, persons, meaningful, noBrowser = false, votesDir = '', manifestArgs = '', orderCheck = true }) {
   /** @type {Step[]} */
   const plan = [];
   const add = (/** @type {Step} */ step) => { plan.push(step); };
@@ -191,7 +217,9 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     add({ id: 'stats-about', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/pages/about.html'], after: 'the site figures' });
     add(sitemapStep('the final records build and every page stamped above'));
     add({ id: 'elections-app', cmd: 'npm', args: ['run', '-s', 'build:elections-app'], after: 'the final records build' });
-    add({ id: 'records-check', cmd: 'npm', args: ['run', '-s', 'records:check'], after: 'the final records build and the ledgers' });
+    add(orderCheck
+      ? { id: 'records-check', cmd: 'npm', args: ['run', '-s', 'records:check'], after: 'the final records build and the ledgers (with the reversed-order copy)' }
+      : { id: 'records-check', cmd: 'npm', args: ['run', '-s', 'records:check'], env: { CIVGRAPH_RECORDS_ORDER_CHECK: 'skip' }, after: 'the final records build and the ledgers (reversed-order copy SKIPPED: a stream rebuild; the landing and pre-publish rebuilds run it)' });
     add({ id: 'check-fast', cmd: 'node', args: ['scripts/check/run.mjs'], after: 'everything above (test:unit included)' });
     add({ id: 'catalogue-tests', cmd: 'npm', args: ['run', '-s', 'test:catalogue'], after: 'the catalogue and the bundle' });
   }
@@ -267,25 +295,32 @@ function main(args) {
   const planOnly = args.includes('--plan');
   const full = args.includes('--full');
   const noBrowser = args.includes('--no-browser');
+  const landing = args.includes('--landing');
+  const stream = isLinkedWorktree(REPO_ROOT) && !landing && !full;
 
   const base = baseFor(since);
   const tracked = new Set([...git('diff', '--name-only', '--no-renames', base.commit), ...(base.commit === 'HEAD' ? [] : git('diff', '--name-only', '--no-renames', 'HEAD'))]);
   const untracked = git('ls-files', '--others', '--exclude-standard');
   /** @type {ChangedFile[]} */
   const changed = [...[...tracked].map((p) => ({ path: p, tracked: true })), ...untracked.filter((p) => !tracked.has(p)).map((p) => ({ path: p, tracked: false }))];
-  const { meaningful, mode, persons } = classifyChanges(changed, { full });
+  const { meaningful, mode, persons, dataOnly } = classifyChanges(changed, { full });
 
   const wrapper = path.join(REPO_ROOT, '.claude', 'publish', 'publish.sh');
   let votesDir = process.env['CIVGRAPH_VOTES_DIR'] || '';
   let votesFrom = votesDir ? 'CIVGRAPH_VOTES_DIR' : '';
   if (!votesDir && existsSync(wrapper)) { votesDir = votesDirFromWrapper(readFileSync(wrapper, 'utf8')); votesFrom = votesDir ? 'the publish wrapper' : ''; }
-  const plan = planRebuild({ mode, persons, meaningful, noBrowser, votesDir, manifestArgs: process.env['MANIFEST_ARGS'] });
+  const plan = planRebuild({ mode, persons, meaningful, noBrowser, votesDir, manifestArgs: process.env['MANIFEST_ARGS'], orderCheck: !stream });
 
   console.log(`base: ${base.commit.slice(0, 10)} (${base.from}), plus uncommitted and untracked files`);
   console.log(`changed: ${changed.length} file(s), ${meaningful.length} not build output -> ${mode}${mode === 'data' && persons ? ' (election data: person ids re-stamped with --withhold-unmappable)' : ''}`);
   for (const file of meaningful.slice(0, 12)) console.log(`  ${file}`);
   if (meaningful.length > 12) console.log(`  ... and ${meaningful.length - 12} more`);
   if (mode === 'none') { console.log('Nothing to rebuild.'); return 0; }
+  if (stream && dataOnly) {
+    console.log(`${DATA_ONLY_NOTE} (npm run check:stream; docs/streams.md). --landing builds it anyway.`);
+    return 0;
+  }
+  if (mode === 'data' && stream) console.log('stream rebuild: records:check skips its reversed-order copy (the landing rebuild, --landing, and the pre-publish rebuild run it)');
   if (mode === 'data') console.log(votesDir ? `votes: ${votesDir} (from ${votesFrom})` : 'WARNING: no votes directory (CIVGRAPH_VOTES_DIR unset, none in the publish wrapper): the votes are carried over and the publish will build again');
   for (const step of plan) {
     const env = step.env ? `${Object.entries(step.env).map(([k, v]) => `${k}=${v}`).join(' ')} ` : '';
