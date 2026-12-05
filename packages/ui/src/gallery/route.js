@@ -483,13 +483,12 @@ export const APP_SPECIMENS = [
     id: 'libraries-record', title: 'Irish University Libraries Search: a record page (Held by, sections, pager)', app: 'libraries', source: 'site/apps/library-search/views.js', functions: ['recordPage', 'heldBySection'],
     stylesheets: ['assets/ui/search-app.css', 'apps/library-search/app.css'], bodyAttributes: { 'data-app': 'libraries' }, frameClass: 'qs-main', module: 'apps/library-search/gallery-specimens.js',
   },
-  // The totals row's renderer (renderPortalStat) left Browse on 28 Nov 2026 (3f0c89ba07, Browse
-  // phase 0); its markup stays here, with its baseline, until the owner decides (LANDING w42-cleanup).
+  // The id stays browse-portal (its baselines' names); the totals row it also showed left with its
+  // renderer (renderPortalStat, Browse phase 0, 28 Nov 2026, 3f0c89ba07) and was dropped (w42b-code).
   {
-    id: 'browse-portal', title: 'Browse: totals and filters', app: 'browse', source: 'site/browse/lists.js', functions: ['renderListFilterControls'],
+    id: 'browse-portal', title: 'Browse: list filters', app: 'browse', source: 'site/browse/lists.js', functions: ['renderListFilterControls'],
     stylesheets: ['browse/browse.css'],
-    render: () => `<div class="browse-portal-stats" aria-label="Sample totals"><div class="browse-portal-stat"><strong>${siteNumber(22067)}</strong><span>Elections</span></div><div class="browse-portal-stat"><strong>${siteNumber(81540)}</strong><span>Candidacies</span></div><div class="browse-portal-stat"><strong>${siteNumber(38219)}</strong><span>People</span></div></div>`
-      + '<section class="browse-controls" aria-label="Sample filters"><div class="browse-filter-grid"><label class="browse-filter"><span>Body</span><select><option value="">All</option><option>Sample council (12)</option></select></label><label class="browse-filter"><span>Sort by</span><select><option>Newest first</option></select></label></div>'
+    render: () => '<section class="browse-controls" aria-label="Sample filters"><div class="browse-filter-grid"><label class="browse-filter"><span>Body</span><select><option value="">All</option><option>Sample council (12)</option></select></label><label class="browse-filter"><span>Sort by</span><select><option>Newest first</option></select></label></div>'
       + '<div class="browse-control-footer"><span>1 active filter.</span><button type="button" class="browse-btn">Clear filters</button></div></section>',
   },
   {
