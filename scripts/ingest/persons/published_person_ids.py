@@ -18,7 +18,7 @@ for each published candidate id that is a person after it:
   re-attached   the id was a person before and is one now, but the two share no identity evidence: no
                 match key, candidate id, source person id, official person id or name-keyed row.
 
-What it allows: a merge (the merged-away id is no person after, and redirects; the ledger check holds
+What it allows: a merge (the merged-away id is no person after, and redirects; retired() below holds
 that), the person kept by a merge (it keeps its own keys), a label fill declared in
 label-blanked-identity-keys.csv (the declared key is the person's candidate id before and after), a
 split's kept half (its evidence), a rename (its match keys), and the drop ids a re-stamp takes back.
@@ -36,16 +36,46 @@ split the papers settled (person_id_kept_apart.csv holds the two halves apart).
 And every id a confirmed merge retired (person_id_confirmed_merges.csv) that is no person must have
 its merge-log row and be in its survivor's mergedFrom (confirmed_merge_log.unlogged): until 5 Dec
 2026 4,185 of them had neither, lost by earlier re-stamps, and nothing said so.
+
+Last, a published id that was a person before the re-stamp and is none after it (retired): until 6 Dec
+2026 none of the above looked at it. failures() skips ids that are no person after; lost_redirects()
+only ids that already redirected before. In wave 43's first pass the new "Joseph Lynn|" rows grouped
+with the 1946 row of published 146434, the registry build joined that group to 108284 (Moyle 1973),
+and 146434 vanished: no merge-log row, no redirect, and the persons step said OK; only records:check,
+a full records build later, found it. And George Proctor's 140907 was merged into 140906 by the merge
+pass (SAME-SEAT-SEQUENCE: a label fill gave both rows one party), on name, seat and party alone, which
+the owner's research rule (merge only with an independent confirming fact) does not allow.
+retired() fails both:
+  retired with no redirect      no row of person_id_confirmed_merges.csv or person_id_merges.csv, read
+                                the way the loader reads them (the confirmed file first), leads from
+                                the id to a person; a survivor's mergedFrom alone is not a redirect.
+  merged without a confirmed merge
+                                it leads to a person, but a step of the way merges an id that was a
+                                person before the re-stamp and is not a pair of
+                                person_id_confirmed_merges.csv (any merge-log class: SAME-SEAT-SEQUENCE,
+                                LGR-2014, STRAY-INTO-CURATED, FORUM-DUPLICATE, IE-EI-CROSSWALK, ...).
+Merges published before this re-stamp are not re-judged: an id that was no person before is the business
+of lost_redirects(). So no baseline is needed: on 6 Dec 2026 every published redirect runs through a
+confirmed pair except 934 of class IE-EI-CROSSWALK (the committed crosswalk of 11 Nov), and those ids are
+no persons before any re-stamp.
+
+The registry before the re-stamp is the one the gate last passed (build_person_registry_v2.py keeps its
+snapshot while tmp/persons/gate-pending stands, and audit_person_ids.py removes that file on a pass), so
+running the persons step again after a failure compares with the same registry and fails the same way,
+rather than taking the failed re-stamp's registry as the new "before".
 """
 import csv
 import json
 import os
+import shutil
 
 import confirmed_merge_log
 import kept_apart
 import person_id_issued
 
 NONCANDIDATE_FIRST = person_id_issued.NONCANDIDATE_FIRST
+# tmp/persons/<PENDING>: a re-stamp's snapshot the gate has not passed yet (snapshot_before, gate_passed).
+PENDING = 'gate-pending'
 EVIDENCE = ('matchKeys', 'sourceIds', 'sourcePersonIds', 'officialPersonIds', 'nameKeyedRows')
 
 
@@ -192,6 +222,72 @@ def lost_redirects(before, after, published_ids, log_before, log_after, apart_ru
     return out
 
 
+def _redirects(confirmed_rows, log_rows):
+    """{drop: (keep, 'confirmed' or the merge-log class)}: the redirects the loader reads
+    (packages/loader readPersonMerges): person_id_confirmed_merges.csv first, then person_id_merges.csv,
+    the first row naming a drop winning."""
+    out = {}
+    for rows, source in ((confirmed_rows, None), (log_rows, 'log')):
+        for row in rows or ():
+            d, k = person_id_issued._candidate_id(row.get('drop')), person_id_issued._candidate_id(row.get('keep'))
+            if d and k and d != k and d not in out:
+                out[d] = (k, 'confirmed' if source is None else (str(row.get('class') or '').strip() or 'no class'))
+    return out
+
+
+def retired(before, after, published_ids, confirmed_rows, log_rows):
+    """One line per published id that was a person before the re-stamp and is no person after it, and does
+    not redirect through confirmed merges (see the module docstring).
+
+    before, after: the registry documents before and after the re-stamp. published_ids: the ledger's ids.
+    confirmed_rows, log_rows: the rows of person_id_confirmed_merges.csv and person_id_merges.csv after it.
+    """
+    was, now = _persons(before), _persons(after)
+    steps = _redirects(confirmed_rows, log_rows)
+    absorbed_after = _absorbed(after)
+    holders = None
+
+    def holders_of(e):
+        """The persons after the re-stamp that hold some of the identity evidence of `e`."""
+        nonlocal holders
+        if holders is None:
+            holders = {}
+            for k, p in now.items():
+                for ev in _evidence(p):
+                    holders.setdefault(ev, set()).add(k)
+        return sorted({k for ev in _evidence(e) for k in holders.get(ev, ())})
+
+    out = []
+    for raw in published_ids:
+        pid = person_id_issued._candidate_id(raw)
+        if not pid or pid not in was or pid in now:
+            continue
+        at, seen, path = pid, set(), []
+        while at not in now and at not in seen and at in steps:
+            seen.add(at)
+            keep, source = steps[at]
+            path.append((at, keep, source))
+            at = keep
+        if at not in now:
+            where = []
+            if pid in absorbed_after:
+                where.append(f'it is in the mergedFrom of {absorbed_after[pid]} with no merge-log row, so the loader does not redirect it')
+            if path:
+                where.append(f'its rows lead to {path[-1][1]}, no person')
+            held = holders_of(was[pid])
+            where.append('its candidacies went to ' + '; '.join(f'{k} {describe(now[k])}' for k in held[:3])
+                         if held else 'no person holds its identity evidence now')
+            out.append(f'person {pid}: retired with no redirect: published as {describe(was[pid])}; '
+                       + '; '.join(where))
+            continue
+        unconfirmed = [(d, k, src) for d, k, src in path if src != 'confirmed' and d in was]
+        if unconfirmed:
+            how = ', '.join(f'{d} into {k} ({"person_id_merges.csv class " + src})' for d, k, src in unconfirmed)
+            out.append(f'person {pid}: merged without a confirmed merge: published as {describe(was[pid])}, now redirects to '
+                       f'{at} {describe(now[at])}; {how} is no pair of person_id_confirmed_merges.csv')
+    return out
+
+
 def _rows(path):
     if not path or not os.path.exists(path):
         return []
@@ -224,6 +320,33 @@ def confirmed_unlogged(repo):
                                         _rows(os.path.join(pers, 'ie-ei-crosswalk.csv')))
 
 
+def snapshot_before(snap, registry, merges_log):
+    """Copy the registry and merge log a re-stamp replaces into `snap` (person_registry.before.json,
+    person_id_merges.before.csv), unless the last snapshot is still pending: the gate has not passed
+    the re-stamp that made it. Returns None when copied, else a line saying the snapshot was kept."""
+    os.makedirs(snap, exist_ok=True)
+    before, pending = os.path.join(snap, 'person_registry.before.json'), os.path.join(snap, PENDING)
+    if os.path.exists(pending) and os.path.exists(before):
+        return ('persons gate: keeping tmp/persons/person_registry.before.json, the registry before a re-stamp '
+                'the gate has not passed yet (delete tmp/persons/gate-pending to compare with the registry as it stands)')
+    shutil.copyfile(registry, before)
+    log_before = os.path.join(snap, 'person_id_merges.before.csv')
+    if os.path.exists(merges_log):
+        shutil.copyfile(merges_log, log_before)
+    elif os.path.exists(log_before):
+        os.remove(log_before)
+    with open(pending, 'w', encoding='utf-8') as fh:
+        fh.write('the persons gate (audit_person_ids.py) has not passed the re-stamp since this snapshot' + chr(10))
+    return None
+
+
+def gate_passed(repo):
+    """The gate passed: the next re-stamp snapshots the registry as it stands."""
+    pending = os.path.join(repo, 'tmp', 'persons', PENDING)
+    if os.path.exists(pending):
+        os.remove(pending)
+
+
 def check_files(repo):
     """Run the check on the files of a re-stamp. Returns (failures, checked, note)."""
     pers = os.path.join(repo, 'data', 'elections', 'persons')
@@ -248,6 +371,8 @@ def check_files(repo):
     fails = failures(before, after, ids, drops, published_as, merged, curated)
     fails += lost_redirects(before, after, ids, _rows(os.path.join(snap, 'person_id_merges.before.csv')),
                             _rows(os.path.join(pers, 'person_id_merges.csv')), kept_apart.load())
+    fails += retired(before, after, ids, _rows(os.path.join(pers, 'person_id_confirmed_merges.csv')),
+                     _rows(os.path.join(pers, 'person_id_merges.csv')))
     fails += unlogged
     persons_after = _persons(after)
     return fails, sum(1 for i in ids if person_id_issued._candidate_id(i) in persons_after), None
