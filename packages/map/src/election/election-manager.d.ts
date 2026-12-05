@@ -32,6 +32,10 @@ import type { PaneMethods } from './pane-methods.js';
 import type { AnimationMethods } from './animation-methods.js';
 import type { EntityPanelMethods } from './entity-panel-methods.js';
 import type { HoverCardMethods } from './hover-card-methods.js';
+import type { GeographyMethods } from './geography-methods.js';
+import type { UrlStateMethods } from './url-state-methods.js';
+import type { OverlayMethods } from './overlay-methods.js';
+import type { SeatCircleMethods } from './seat-circle-methods.js';
 import type { ElectionRecord, ElectionResult } from '../../../core/src/election-view-model.mjs';
 
 /**
@@ -58,6 +62,10 @@ export type ElectionManager = Test2ElectionManager & GroupedYearMethods & Electi
   & Omit<AnimationMethods, 'animationLayout' | 'animationResizeObserver' | 'animationResult' | 'countDetailRequested'>
   & Omit<EntityPanelMethods, 'activeSelectedResultKey'>
   & Omit<HoverCardMethods, 'hoverCardKey' | 'hoverCardKind' | 'hoverCardsBound' | 'hoverPoint'>
+  & Omit<GeographyMethods, 'activeGeographyModeId' | 'activeMode' | 'activeSelectedResultKey'>
+  & Omit<UrlStateMethods, 'activeEntityReturnView' | 'activeLocalMode' | 'activeMode' | 'activeSelectedResultKey' | 'countDetailedView' | 'overlayMode'>
+  & Omit<OverlayMethods, 'overlayRefreshBound' | 'overlayRefreshPending' | 'overlayWorker' | 'overlayWorkerSeq' | 'recallLabelClickBound' | 'voteBarClickBound'>
+  & Omit<SeatCircleMethods, 'activeLocalMode' | 'lastSeatCircleRenderMs' | 'seatCircleMarkers' | 'seatCircleOverlay' | 'seatCircleOverlayState' | 'seatCirclePositionUpdatePending'>
   & ElectionManagerLateFields;
 
 /**
