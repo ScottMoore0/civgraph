@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173353,
+ "idHighWater": 173426,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -58,7 +58,7 @@
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
   "crossSystemMerges": 1054,
-  "sameNameLeftSplit": 3007
+  "sameNameLeftSplit": 3029
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -5756,9 +5756,11 @@
    "displayName": "Robert James Mitchell",
    "aliases": [
     "Robert James Mitchell",
-    "Robert Mitchell"
+    "Robert Mitchell",
+    "R. Mitchell"
    ],
    "matchKeys": [
+    "r mitchell",
     "robert james mitchell",
     "robert mitchell"
    ],
@@ -5770,8 +5772,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 8,
-   "contests": 8,
+   "candidacies": 9,
+   "contests": 9,
    "firstYear": 1961,
    "lastYear": 1993,
    "bodies": [
@@ -65823,7 +65825,8 @@
    ],
    "parties": [
     "Independent",
-    "National Democratic Party"
+    "National Democratic Party",
+    "Republican Labour"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -142597,7 +142600,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p102959",
@@ -179095,6 +179099,7 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Independent Unionist"
    ],
    "keyedBy": "id",
@@ -203840,6 +203845,7 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Independent Unionist",
     "Ratepayers' Association"
    ],
@@ -255944,7 +255950,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p108046",
@@ -256831,8 +256838,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1952,
    "lastYear": 1973,
    "bodies": [
@@ -257818,7 +257825,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p108111",
@@ -302117,7 +302125,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:8490)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p109707",
@@ -497461,7 +497470,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:9250)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p122262",
@@ -528224,7 +528234,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:1874)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p123737",
@@ -579342,7 +579353,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:3092)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p127570",
@@ -659697,7 +659709,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21560)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p132329",
@@ -685662,7 +685675,9 @@
     "newtownards-borough-council",
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -712726,7 +712741,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p135532",
@@ -713923,12 +713939,13 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1946,
    "lastYear": 1955,
    "bodies": [
-    "armagh-county-council"
+    "armagh-county-council",
+    "lisnaskea-rural-district-council"
    ],
    "parties": [],
    "keyedBy": "id",
@@ -731749,8 +731766,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 12,
-   "contests": 12,
+   "candidacies": 13,
+   "contests": 13,
    "firstYear": 1930,
    "lastYear": 1952,
    "bodies": [
@@ -732115,8 +732132,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 11,
-   "contests": 11,
+   "candidacies": 12,
+   "contests": 12,
    "firstYear": 1927,
    "lastYear": 1964,
    "bodies": [
@@ -738101,10 +738118,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 6,
+   "candidacies": 7,
+   "contests": 7,
    "firstYear": 1899,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ],
@@ -770587,7 +770604,9 @@
     "antrim-county-council",
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -770822,7 +770841,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -773287,7 +773308,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -773961,7 +773984,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -774239,8 +774264,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1923,
    "lastYear": 1930,
    "bodies": [
@@ -776003,7 +776028,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -776723,7 +776750,9 @@
     "lisburn-borough-council",
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -776785,7 +776814,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -777339,7 +777370,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -778294,7 +778327,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -778809,7 +778844,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -779128,8 +779165,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1923,
    "lastYear": 1946,
    "bodies": [
@@ -781424,10 +781461,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1926,
-   "lastYear": 1939,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
@@ -781947,8 +781984,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1923,
    "lastYear": 1931,
    "bodies": [
@@ -782107,7 +782144,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -782903,7 +782942,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -783396,7 +783437,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -785842,9 +785885,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1926,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1925,
    "lastYear": 1933,
    "bodies": [
     "whitehead-urban-district-council"
@@ -786405,7 +786448,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -786681,9 +786726,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1927,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1924,
    "lastYear": 1930,
    "bodies": [
     "carrickfergus-borough-council"
@@ -787813,7 +787858,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -787916,7 +787963,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -789399,7 +789448,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -790925,7 +790976,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -791210,7 +791263,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -791765,10 +791820,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1952,
-   "lastYear": 1961,
+   "lastYear": 1964,
    "bodies": [
     "ballymoney-urban-district-council"
    ],
@@ -792039,7 +792094,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -792252,9 +792309,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1926,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1925,
    "lastYear": 1934,
    "bodies": [
     "whitehead-urban-district-council"
@@ -793944,8 +794001,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 11,
-   "contests": 11,
+   "candidacies": 12,
+   "contests": 12,
    "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
@@ -795347,25 +795404,31 @@
    "sourceIds": [
     "W. M. Dunn|",
     "W. P. M. Dunn|",
+    "W. P. M. Dunn|UUP",
     "William M. Dunn|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1952,
    "lastYear": 1964,
    "bodies": [
+    "down-county-council",
     "holywood-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
     139688,
-    157376
+    148462,
+    157376,
+    173421
    ]
   },
   {
@@ -795924,8 +795987,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1927,
    "lastYear": 1949,
    "bodies": [
@@ -797446,9 +797509,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1926,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1925,
    "lastYear": 1931,
    "bodies": [
     "whitehead-urban-district-council"
@@ -798044,7 +798107,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -798259,7 +798324,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -798317,7 +798384,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -801343,7 +801412,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -803514,10 +803585,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1946,
-   "lastYear": 1946,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ],
@@ -806433,10 +806504,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1923,
-   "lastYear": 1923,
+   "lastYear": 1924,
    "bodies": [
     "carrickfergus-borough-council"
    ],
@@ -808315,7 +808386,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -810548,7 +810621,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p140388",
@@ -811083,7 +811157,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -818398,7 +818474,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -818578,6 +818656,7 @@
     "lisburn-borough-council"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Independent"
    ],
    "keyedBy": "id",
@@ -819971,7 +820050,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -821077,7 +821158,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -821275,7 +821358,9 @@
    "bodies": [
     "banbridge-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -821361,7 +821446,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -822846,7 +822933,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -822979,7 +823068,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -824198,7 +824289,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -825812,7 +825905,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ex-servicemen"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -825979,6 +826074,7 @@
     "lisburn-borough-council"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Independent"
    ],
    "keyedBy": "id",
@@ -826350,14 +826446,16 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1932,
-   "lastYear": 1939,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -828772,10 +828870,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1938,
-   "lastYear": 1949,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ],
@@ -830176,10 +830274,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1932,
-   "lastYear": 1939,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
@@ -830824,7 +830922,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -831008,7 +831108,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -832283,9 +832385,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 6,
-   "firstYear": 1958,
+   "candidacies": 7,
+   "contests": 7,
+   "firstYear": 1955,
    "lastYear": 1967,
    "bodies": [
     "dungannon-urban-district-council",
@@ -832413,9 +832515,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1926,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1925,
    "lastYear": 1949,
    "bodies": [
     "fermanagh-county-council",
@@ -832997,7 +833099,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -837897,7 +838001,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -842238,7 +842344,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -842931,7 +843039,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -844271,7 +844381,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -847600,7 +847712,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -853609,7 +853723,8 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "Irish Labour"
+    "Irish Labour",
+    "NI Labour"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -856309,7 +856424,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -857317,7 +857434,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -857430,7 +857549,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -858231,14 +858352,16 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1929,
-   "lastYear": 1939,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -862059,7 +862182,9 @@
     "belfast-county-borough-council",
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -862335,9 +862460,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1927,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1924,
    "lastYear": 1927,
    "bodies": [
     "carrickfergus-borough-council"
@@ -864173,9 +864298,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1927,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1925,
    "lastYear": 1927,
    "bodies": [
     "whitehead-urban-district-council"
@@ -864945,7 +865070,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -865614,9 +865741,11 @@
    "personId": 143240,
    "displayName": "Charles Neill",
    "aliases": [
-    "Charles Neill"
+    "Charles Neill",
+    "C. Neill"
    ],
    "matchKeys": [
+    "c neill",
     "charles neill"
    ],
    "sourceIds": [
@@ -865624,17 +865753,20 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1939,
-   "lastYear": 1939,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "nameVariants": true
   },
   {
    "id": "p143241",
@@ -867243,7 +867375,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p143346",
@@ -869924,7 +870057,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ratepayers' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -871061,7 +871196,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p143561",
@@ -875324,8 +875460,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 17,
-   "contests": 17,
+   "candidacies": 18,
+   "contests": 18,
    "firstYear": 1924,
    "lastYear": 1964,
    "bodies": [
@@ -876070,8 +876206,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 10,
+   "contests": 10,
    "firstYear": 1914,
    "lastYear": 1964,
    "bodies": [
@@ -876344,7 +876480,9 @@
     "belfast-county-borough-council",
     "larne-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -877893,10 +878031,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 6,
+   "candidacies": 7,
+   "contests": 7,
    "firstYear": 1924,
-   "lastYear": 1952,
+   "lastYear": 1958,
    "bodies": [
     "north-down-rural-district-council"
    ],
@@ -878466,9 +878604,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
-   "firstYear": 1952,
+   "candidacies": 10,
+   "contests": 10,
+   "firstYear": 1946,
    "lastYear": 1967,
    "bodies": [
     "fermanagh-county-council",
@@ -879445,10 +879583,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1924,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ],
@@ -879658,10 +879796,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1946,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ],
@@ -880528,8 +880666,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 6,
+   "candidacies": 7,
+   "contests": 7,
    "firstYear": 1949,
    "lastYear": 1967,
    "bodies": [
@@ -883229,10 +883367,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1924,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ],
@@ -885196,8 +885334,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1933,
    "lastYear": 1949,
    "bodies": [
@@ -885772,10 +885910,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1930,
-   "lastYear": 1933,
+   "lastYear": 1936,
    "bodies": [
     "omagh-rural-district-council"
    ],
@@ -885869,8 +886007,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 10,
+   "contests": 10,
    "firstYear": 1930,
    "lastYear": 1964,
    "bodies": [
@@ -888127,8 +888265,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1958,
    "lastYear": 1964,
    "bodies": [
@@ -889392,10 +889530,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1927,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ],
@@ -890761,10 +890899,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1924,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ],
@@ -890984,12 +891122,13 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1946,
    "lastYear": 1955,
    "bodies": [
-    "fermanagh-county-council"
+    "fermanagh-county-council",
+    "lisnaskea-rural-district-council"
    ],
    "parties": [
     "Anti-Partitionist"
@@ -891298,10 +891437,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1927,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ],
@@ -891859,8 +891998,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 6,
+   "candidacies": 7,
+   "contests": 7,
    "firstYear": 1927,
    "lastYear": 1952,
    "bodies": [
@@ -894147,8 +894286,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1939,
    "lastYear": 1958,
    "bodies": [
@@ -895361,8 +895500,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1939,
    "lastYear": 1949,
    "bodies": [
@@ -895730,8 +895869,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
+   "candidacies": 8,
+   "contests": 8,
    "firstYear": 1924,
    "lastYear": 1952,
    "bodies": [
@@ -896045,8 +896184,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1924,
    "lastYear": 1958,
    "bodies": [
@@ -899124,8 +899263,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1933,
    "lastYear": 1952,
    "bodies": [
@@ -901984,10 +902123,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1933,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -905349,10 +905488,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -907385,8 +907524,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
+   "candidacies": 8,
+   "contests": 8,
    "firstYear": 1936,
    "lastYear": 1961,
    "bodies": [
@@ -909292,7 +909431,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p145337",
@@ -912950,10 +913090,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1930,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ],
@@ -914065,10 +914205,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ],
@@ -915873,7 +916013,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p145673",
@@ -919996,10 +920137,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1924,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -921416,10 +921557,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1952,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ],
@@ -924610,9 +924751,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1961,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1939,
    "lastYear": 1967,
    "bodies": [
     "ballymoney-rural-district-council",
@@ -925037,12 +925178,13 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1967,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1952,
    "lastYear": 1967,
    "bodies": [
-    "antrim-county-council"
+    "antrim-county-council",
+    "ballycastle-urban-district-council"
    ],
    "parties": [
     "UUP"
@@ -925473,7 +925615,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p146147",
@@ -929427,7 +929570,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p146329",
@@ -930887,7 +931031,9 @@
     "belfast-county-borough-council",
     "omagh-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ulster Liberal"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -931569,9 +931715,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1952,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
     "lisnaskea-rural-district-council"
@@ -931889,10 +932035,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1946,
-   "lastYear": 1946,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -934499,7 +934645,8 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p146556",
@@ -948393,10 +948540,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1924,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -948565,8 +948712,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1933,
    "lastYear": 1949,
    "bodies": [
@@ -961678,12 +961825,13 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1946,
    "lastYear": 1946,
    "bodies": [
-    "enniskillen-rural-district-council"
+    "enniskillen-rural-district-council",
+    "lisnaskea-rural-district-council"
    ],
    "parties": [
     "UUP"
@@ -966458,7 +966606,7 @@
     "s j mcwatters"
    ],
    "sourceIds": [
-    "S. J. McWatters|"
+    "S. J. McWatters|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
@@ -966469,7 +966617,9 @@
    "bodies": [
     "newtownards-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -967844,35 +967994,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p148462",
-   "personId": 148462,
-   "displayName": "W. P. N. Dunn",
-   "aliases": [
-    "W. P. N. Dunn"
-   ],
-   "matchKeys": [
-    "w p n dunn"
-   ],
-   "sourceIds": [
-    "W. P. N. Dunn|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1961,
-   "lastYear": 1961,
-   "bodies": [
-    "down-county-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
   },
   {
    "id": "p148463",
@@ -977072,6 +977193,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
+    "Independent Labour",
     "Independent Unionist"
    ],
    "keyedBy": "id",
@@ -977482,7 +977604,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -977565,7 +977689,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "National Democratic Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -977734,7 +977860,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978470,7 +978598,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Republican Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978585,7 +978715,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978729,7 +978861,9 @@
    "bodies": [
     "belfast-county-borough-council-aldermen"
    ],
-   "parties": [],
+   "parties": [
+    "Local Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978952,7 +979086,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978979,7 +979115,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979062,7 +979200,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Protestant Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979089,7 +979229,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979145,7 +979287,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979227,7 +979371,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Individual Traders' Association"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -979826,7 +979972,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -980397,7 +980545,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -980679,7 +980829,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -981462,7 +981614,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Ulster Liberal"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -981572,7 +981726,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Irish Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -981626,7 +981782,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -982225,7 +982383,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "World Socialist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -1004926,7 +1005086,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -1005335,7 +1005497,8 @@
    "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p153198",
@@ -1055118,7 +1055281,8 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:21562)",
-   "provisional": true
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p156983",
@@ -1082467,7 +1082631,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Chamber of Commerce"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1083540,7 +1083706,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1097166,6 +1097334,1999 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
+  },
+  {
+   "id": "p173354",
+   "personId": 173354,
+   "displayName": "Andrew Price McConaghy",
+   "aliases": [
+    "Andrew Price McConaghy"
+   ],
+   "matchKeys": [
+    "andrew price mcconaghy"
+   ],
+   "sourceIds": [
+    "Andrew Price McConaghy|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173355",
+   "personId": 173355,
+   "displayName": "Frank McCarry",
+   "aliases": [
+    "Frank McCarry"
+   ],
+   "matchKeys": [
+    "frank mccarry"
+   ],
+   "sourceIds": [
+    "Frank McCarry|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173356",
+   "personId": 173356,
+   "displayName": "John McCaughan",
+   "aliases": [
+    "John McCaughan"
+   ],
+   "matchKeys": [
+    "john mccaughan"
+   ],
+   "sourceIds": [
+    "John McCaughan|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173357",
+   "personId": 173357,
+   "displayName": "John McGill",
+   "aliases": [
+    "John McGill"
+   ],
+   "matchKeys": [
+    "john mcgill"
+   ],
+   "sourceIds": [
+    "John McGill|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173358",
+   "personId": 173358,
+   "displayName": "Moore McConaghy",
+   "aliases": [
+    "Moore McConaghy"
+   ],
+   "matchKeys": [
+    "moore mcconaghy"
+   ],
+   "sourceIds": [
+    "Moore McConaghy|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173359",
+   "personId": 173359,
+   "displayName": "Alexander M'Curdy",
+   "aliases": [
+    "Alexander M'Curdy"
+   ],
+   "matchKeys": [
+    "alexander m curdy"
+   ],
+   "sourceIds": [
+    "Alexander M'Curdy|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173360",
+   "personId": 173360,
+   "displayName": "J. M'Cafferty",
+   "aliases": [
+    "J. M'Cafferty"
+   ],
+   "matchKeys": [
+    "j m cafferty"
+   ],
+   "sourceIds": [
+    "J. M'Cafferty|Nationalist Party"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173361",
+   "personId": 173361,
+   "displayName": "J. M'Kibben",
+   "aliases": [
+    "J. M'Kibben"
+   ],
+   "matchKeys": [
+    "j m kibben"
+   ],
+   "sourceIds": [
+    "J. M'Kibben||Newcastle 1946"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173362",
+   "personId": 173362,
+   "displayName": "J. P. M'Govern",
+   "aliases": [
+    "J. P. M'Govern"
+   ],
+   "matchKeys": [
+    "j p m govern"
+   ],
+   "sourceIds": [
+    "J. P. M'Govern|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173363",
+   "personId": 173363,
+   "displayName": "Jas. R. M'Vitty",
+   "aliases": [
+    "Jas. R. M'Vitty"
+   ],
+   "matchKeys": [
+    "jas r m vitty"
+   ],
+   "sourceIds": [
+    "Jas. R. M'Vitty|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173364",
+   "personId": 173364,
+   "displayName": "P. J. M'Veigh",
+   "aliases": [
+    "P. J. M'Veigh"
+   ],
+   "matchKeys": [
+    "p j m veigh"
+   ],
+   "sourceIds": [
+    "P. J. M'Veigh|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "east-down-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173365",
+   "personId": 173365,
+   "displayName": "P. M'Cambridge",
+   "aliases": [
+    "P. M'Cambridge"
+   ],
+   "matchKeys": [
+    "p m cambridge"
+   ],
+   "sourceIds": [
+    "P. M'Cambridge|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "ballycastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173366",
+   "personId": 173366,
+   "displayName": "Patrick G. M'Quade",
+   "aliases": [
+    "Patrick G. M'Quade"
+   ],
+   "matchKeys": [
+    "patrick g m quade"
+   ],
+   "sourceIds": [
+    "Patrick G. M'Quade|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173367",
+   "personId": 173367,
+   "displayName": "Thomas O'Hare",
+   "aliases": [
+    "Thomas O'Hare"
+   ],
+   "matchKeys": [
+    "thomas o hare"
+   ],
+   "sourceIds": [
+    "Thomas O'Hare||Lisnaskea Rural Mullynagowan"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173368",
+   "personId": 173368,
+   "displayName": "W. D. M'Keown",
+   "aliases": [
+    "W. D. M'Keown"
+   ],
+   "matchKeys": [
+    "w d m keown"
+   ],
+   "sourceIds": [
+    "W. D. M'Keown||Newcastle UDC"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173369",
+   "personId": 173369,
+   "displayName": "A. McSparran",
+   "aliases": [
+    "A. McSparran"
+   ],
+   "matchKeys": [
+    "a mcsparran"
+   ],
+   "sourceIds": [
+    "A. McSparran|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173370",
+   "personId": 173370,
+   "displayName": "A. Montague",
+   "aliases": [
+    "A. Montague"
+   ],
+   "matchKeys": [
+    "a montague"
+   ],
+   "sourceIds": [
+    "A. Montague|Nationalist Party"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1936,
+   "lastYear": 1936,
+   "bodies": [
+    "omagh-rural-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173371",
+   "personId": 173371,
+   "displayName": "Alexander McC. Dickson",
+   "aliases": [
+    "Alexander McC. Dickson"
+   ],
+   "matchKeys": [
+    "alexander mcc dickson"
+   ],
+   "sourceIds": [
+    "Alexander McC. Dickson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "down-county-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173372",
+   "personId": 173372,
+   "displayName": "Andrew Faith",
+   "aliases": [
+    "Andrew Faith"
+   ],
+   "matchKeys": [
+    "andrew faith"
+   ],
+   "sourceIds": [
+    "Andrew Faith|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "limavady-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173373",
+   "personId": 173373,
+   "displayName": "Archie McSparran",
+   "aliases": [
+    "Archie McSparran"
+   ],
+   "matchKeys": [
+    "archie mcsparran"
+   ],
+   "sourceIds": [
+    "Archie McSparran|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173374",
+   "personId": 173374,
+   "displayName": "Bernard Morrison",
+   "aliases": [
+    "Bernard Morrison"
+   ],
+   "matchKeys": [
+    "bernard morrison"
+   ],
+   "sourceIds": [
+    "Bernard Morrison|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173375",
+   "personId": 173375,
+   "displayName": "D. C. Reeves",
+   "aliases": [
+    "D. C. Reeves"
+   ],
+   "matchKeys": [
+    "d c reeves"
+   ],
+   "sourceIds": [
+    "D. C. Reeves|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173376",
+   "personId": 173376,
+   "displayName": "Daniel J. McAlister",
+   "aliases": [
+    "Daniel J. McAlister"
+   ],
+   "matchKeys": [
+    "daniel j mcalister"
+   ],
+   "sourceIds": [
+    "Daniel J. McAlister|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173377",
+   "personId": 173377,
+   "displayName": "Daniel McAllister",
+   "aliases": [
+    "Daniel McAllister"
+   ],
+   "matchKeys": [
+    "daniel mcallister"
+   ],
+   "sourceIds": [
+    "Daniel McAllister|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173378",
+   "personId": 173378,
+   "displayName": "Daniel McCouaig",
+   "aliases": [
+    "Daniel McCouaig"
+   ],
+   "matchKeys": [
+    "daniel mccouaig"
+   ],
+   "sourceIds": [
+    "Daniel McCouaig|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173379",
+   "personId": 173379,
+   "displayName": "E. Fearon",
+   "aliases": [
+    "E. Fearon"
+   ],
+   "matchKeys": [
+    "e fearon"
+   ],
+   "sourceIds": [
+    "E. Fearon|Irish Labour"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1967,
+   "lastYear": 1967,
+   "bodies": [
+    "warrenpoint-urban-district-council"
+   ],
+   "parties": [
+    "Irish Labour"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173380",
+   "personId": 173380,
+   "displayName": "Elizabeth Ferguson Montgomery",
+   "aliases": [
+    "Elizabeth Ferguson Montgomery"
+   ],
+   "matchKeys": [
+    "elizabeth ferguson montgomery"
+   ],
+   "sourceIds": [
+    "Elizabeth Ferguson Montgomery|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173381",
+   "personId": 173381,
+   "displayName": "Fedele Bonugli",
+   "aliases": [
+    "Fedele Bonugli"
+   ],
+   "matchKeys": [
+    "fedele bonugli"
+   ],
+   "sourceIds": [
+    "Fedele Bonugli|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173382",
+   "personId": 173382,
+   "displayName": "H. Bamford",
+   "aliases": [
+    "H. Bamford"
+   ],
+   "matchKeys": [
+    "h bamford"
+   ],
+   "sourceIds": [
+    "H. Bamford|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173383",
+   "personId": 173383,
+   "displayName": "H. M. Donaldson",
+   "aliases": [
+    "H. M. Donaldson"
+   ],
+   "matchKeys": [
+    "h m donaldson"
+   ],
+   "sourceIds": [
+    "H. M. Donaldson|UUP"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newtownards-borough-council"
+   ],
+   "parties": [
+    "UUP"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173384",
+   "personId": 173384,
+   "displayName": "H. Speedy",
+   "aliases": [
+    "H. Speedy"
+   ],
+   "matchKeys": [
+    "h speedy"
+   ],
+   "sourceIds": [
+    "H. Speedy|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173385",
+   "personId": 173385,
+   "displayName": "Hugh Atchinson",
+   "aliases": [
+    "Hugh Atchinson"
+   ],
+   "matchKeys": [
+    "hugh atchinson"
+   ],
+   "sourceIds": [
+    "Hugh Atchinson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173386",
+   "personId": 173386,
+   "displayName": "Hugh Campbell",
+   "aliases": [
+    "Hugh Campbell"
+   ],
+   "matchKeys": [
+    "hugh campbell"
+   ],
+   "sourceIds": [
+    "Hugh Campbell|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballymoney-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173387",
+   "personId": 173387,
+   "displayName": "Isaac Baxter",
+   "aliases": [
+    "Isaac Baxter"
+   ],
+   "matchKeys": [
+    "isaac baxter"
+   ],
+   "sourceIds": [
+    "Isaac Baxter|Independent"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newtownards-borough-council"
+   ],
+   "parties": [
+    "Independent"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173388",
+   "personId": 173388,
+   "displayName": "J. Dickson",
+   "aliases": [
+    "J. Dickson"
+   ],
+   "matchKeys": [
+    "j dickson"
+   ],
+   "sourceIds": [
+    "J. Dickson|UUP"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [
+    "UUP"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173389",
+   "personId": 173389,
+   "displayName": "J. Grant",
+   "aliases": [
+    "J. Grant"
+   ],
+   "matchKeys": [
+    "j grant"
+   ],
+   "sourceIds": [
+    "J. Grant|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173390",
+   "personId": 173390,
+   "displayName": "J. J. Mohan",
+   "aliases": [
+    "J. J. Mohan"
+   ],
+   "matchKeys": [
+    "j j mohan"
+   ],
+   "sourceIds": [
+    "J. J. Mohan|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173391",
+   "personId": 173391,
+   "displayName": "J. Keenan",
+   "aliases": [
+    "J. Keenan"
+   ],
+   "matchKeys": [
+    "j keenan"
+   ],
+   "sourceIds": [
+    "J. Keenan|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173392",
+   "personId": 173392,
+   "displayName": "J. Livingstone",
+   "aliases": [
+    "J. Livingstone"
+   ],
+   "matchKeys": [
+    "j livingstone"
+   ],
+   "sourceIds": [
+    "J. Livingstone|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173393",
+   "personId": 173393,
+   "displayName": "J. Martin",
+   "aliases": [
+    "J. Martin"
+   ],
+   "matchKeys": [
+    "j martin"
+   ],
+   "sourceIds": [
+    "J. Martin||North Down Rural Groomsport"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "north-down-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173394",
+   "personId": 173394,
+   "displayName": "James Clarke",
+   "aliases": [
+    "James Clarke"
+   ],
+   "matchKeys": [
+    "james clarke"
+   ],
+   "sourceIds": [
+    "James Clarke|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "ballycastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173395",
+   "personId": 173395,
+   "displayName": "James D. Hart",
+   "aliases": [
+    "James D. Hart"
+   ],
+   "matchKeys": [
+    "james d hart"
+   ],
+   "sourceIds": [
+    "James D. Hart|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173396",
+   "personId": 173396,
+   "displayName": "James Hamill Wilson",
+   "aliases": [
+    "James Hamill Wilson"
+   ],
+   "matchKeys": [
+    "james hamill wilson"
+   ],
+   "sourceIds": [
+    "James Hamill Wilson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173397",
+   "personId": 173397,
+   "displayName": "James Hogan",
+   "aliases": [
+    "James Hogan"
+   ],
+   "matchKeys": [
+    "james hogan"
+   ],
+   "sourceIds": [
+    "James Hogan|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173398",
+   "personId": 173398,
+   "displayName": "James Maguire",
+   "aliases": [
+    "James Maguire"
+   ],
+   "matchKeys": [
+    "james maguire"
+   ],
+   "sourceIds": [
+    "James Maguire|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173399",
+   "personId": 173399,
+   "displayName": "James McQuillan",
+   "aliases": [
+    "James McQuillan"
+   ],
+   "matchKeys": [
+    "james mcquillan"
+   ],
+   "sourceIds": [
+    "James McQuillan|Nationalist Party"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173400",
+   "personId": 173400,
+   "displayName": "John L. Stewart-Moore",
+   "aliases": [
+    "John L. Stewart-Moore"
+   ],
+   "matchKeys": [
+    "john l stewart moore"
+   ],
+   "sourceIds": [
+    "John L. Stewart-Moore|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173401",
+   "personId": 173401,
+   "displayName": "John McKay",
+   "aliases": [
+    "John McKay"
+   ],
+   "matchKeys": [
+    "john mckay"
+   ],
+   "sourceIds": [
+    "John McKay|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173402",
+   "personId": 173402,
+   "displayName": "John McKenna",
+   "aliases": [
+    "John McKenna"
+   ],
+   "matchKeys": [
+    "john mckenna"
+   ],
+   "sourceIds": [
+    "John McKenna|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173403",
+   "personId": 173403,
+   "displayName": "John William Adams",
+   "aliases": [
+    "John William Adams"
+   ],
+   "matchKeys": [
+    "john william adams"
+   ],
+   "sourceIds": [
+    "John William Adams|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173404",
+   "personId": 173404,
+   "displayName": "Joseph Campbell",
+   "aliases": [
+    "Joseph Campbell"
+   ],
+   "matchKeys": [
+    "joseph campbell"
+   ],
+   "sourceIds": [
+    "Joseph Campbell|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173405",
+   "personId": 173405,
+   "displayName": "Joseph Stewart",
+   "aliases": [
+    "Joseph Stewart"
+   ],
+   "matchKeys": [
+    "joseph stewart"
+   ],
+   "sourceIds": [
+    "Joseph Stewart||Dungannon Urban West Ward"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173406",
+   "personId": 173406,
+   "displayName": "Michl. Carson",
+   "aliases": [
+    "Michl. Carson"
+   ],
+   "matchKeys": [
+    "michl carson"
+   ],
+   "sourceIds": [
+    "Michl. Carson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173407",
+   "personId": 173407,
+   "displayName": "P. J. Marley",
+   "aliases": [
+    "P. J. Marley"
+   ],
+   "matchKeys": [
+    "p j marley"
+   ],
+   "sourceIds": [
+    "P. J. Marley|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173408",
+   "personId": 173408,
+   "displayName": "R. J. Johnston",
+   "aliases": [
+    "R. J. Johnston"
+   ],
+   "matchKeys": [
+    "r j johnston"
+   ],
+   "sourceIds": [
+    "R. J. Johnston||Lisnaskea Rural Newtownbutler"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [
+    "UUP"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173409",
+   "personId": 173409,
+   "displayName": "R. J. Vint",
+   "aliases": [
+    "R. J. Vint"
+   ],
+   "matchKeys": [
+    "r j vint"
+   ],
+   "sourceIds": [
+    "R. J. Vint|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1928,
+   "lastYear": 1928,
+   "bodies": [
+    "ballyclare-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173410",
+   "personId": 173410,
+   "displayName": "Robert G. Patterson",
+   "aliases": [
+    "Robert G. Patterson"
+   ],
+   "matchKeys": [
+    "robert g patterson"
+   ],
+   "sourceIds": [
+    "Robert G. Patterson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173411",
+   "personId": 173411,
+   "displayName": "Robert James Cotton",
+   "aliases": [
+    "Robert James Cotton"
+   ],
+   "matchKeys": [
+    "robert james cotton"
+   ],
+   "sourceIds": [
+    "Robert James Cotton|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173412",
+   "personId": 173412,
+   "displayName": "Samuel Adams",
+   "aliases": [
+    "Samuel Adams"
+   ],
+   "matchKeys": [
+    "samuel adams"
+   ],
+   "sourceIds": [
+    "Samuel Adams||Ballycastle Rural 1964"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173413",
+   "personId": 173413,
+   "displayName": "Thomas John Patterson",
+   "aliases": [
+    "Thomas John Patterson"
+   ],
+   "matchKeys": [
+    "thomas john patterson"
+   ],
+   "sourceIds": [
+    "Thomas John Patterson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1924,
+   "lastYear": 1924,
+   "bodies": [
+    "carrickfergus-borough-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173414",
+   "personId": 173414,
+   "displayName": "Thos. McPhillips",
+   "aliases": [
+    "Thos. McPhillips"
+   ],
+   "matchKeys": [
+    "thos mcphillips"
+   ],
+   "sourceIds": [
+    "Thos. McPhillips|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173415",
+   "personId": 173415,
+   "displayName": "Vincent Quinn",
+   "aliases": [
+    "Vincent Quinn"
+   ],
+   "matchKeys": [
+    "vincent quinn"
+   ],
+   "sourceIds": [
+    "Vincent Quinn|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173416",
+   "personId": 173416,
+   "displayName": "W. D. McKeown",
+   "aliases": [
+    "W. D. McKeown"
+   ],
+   "matchKeys": [
+    "w d mckeown"
+   ],
+   "sourceIds": [
+    "W. D. McKeown|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173417",
+   "personId": 173417,
+   "displayName": "W. Devenny",
+   "aliases": [
+    "W. Devenny"
+   ],
+   "matchKeys": [
+    "w devenny"
+   ],
+   "sourceIds": [
+    "W. Devenny|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173418",
+   "personId": 173418,
+   "displayName": "W. G. Wilson",
+   "aliases": [
+    "W. G. Wilson"
+   ],
+   "matchKeys": [
+    "w g wilson"
+   ],
+   "sourceIds": [
+    "W. G. Wilson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "moira-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173419",
+   "personId": 173419,
+   "displayName": "W. H. Brogan",
+   "aliases": [
+    "W. H. Brogan"
+   ],
+   "matchKeys": [
+    "w h brogan"
+   ],
+   "sourceIds": [
+    "W. H. Brogan|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173420",
+   "personId": 173420,
+   "displayName": "W. McPherson",
+   "aliases": [
+    "W. McPherson"
+   ],
+   "matchKeys": [
+    "w mcpherson"
+   ],
+   "sourceIds": [
+    "W. McPherson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173422",
+   "personId": 173422,
+   "displayName": "W. S. Corry",
+   "aliases": [
+    "W. S. Corry"
+   ],
+   "matchKeys": [
+    "w s corry"
+   ],
+   "sourceIds": [
+    "W. S. Corry|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173423",
+   "personId": 173423,
+   "displayName": "William Caldwell",
+   "aliases": [
+    "William Caldwell"
+   ],
+   "matchKeys": [
+    "william caldwell"
+   ],
+   "sourceIds": [
+    "William Caldwell|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173424",
+   "personId": 173424,
+   "displayName": "William McPherson",
+   "aliases": [
+    "William McPherson"
+   ],
+   "matchKeys": [
+    "william mcpherson"
+   ],
+   "sourceIds": [
+    "William McPherson|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173425",
+   "personId": 173425,
+   "displayName": "William Patton",
+   "aliases": [
+    "William Patton"
+   ],
+   "matchKeys": [
+    "william patton"
+   ],
+   "sourceIds": [
+    "William Patton|"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "north-down-rural-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true
+  },
+  {
+   "id": "p173426",
+   "personId": 173426,
+   "displayName": "William Smyth",
+   "aliases": [
+    "William Smyth"
+   ],
+   "matchKeys": [
+    "william smyth"
+   ],
+   "sourceIds": [
+    "William Smyth||Down County Banbridge"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "down-county-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",
@@ -1133693,9 +1135854,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 93,
+  "mergedIds": 94,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 18,
+   "WIKIPEDIA-BIOGRAPHY": 19,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 66,
