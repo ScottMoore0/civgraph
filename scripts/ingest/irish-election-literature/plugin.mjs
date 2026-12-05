@@ -9,7 +9,7 @@ export default definePlugin({
   kinds: ['elections'],
   personalData: { contains: true, handling: 'names-only', note: 'Candidates by name, as the archive titles its posts.' },
   sources: [
-    { id: 'irish-election-literature', title: 'Irish Election Literature', publisher: 'Irish Election Literature', url: 'https://irishelectionliterature.com/', rights: 'facts-with-citation' },
+    { id: 'irish-election-literature', title: 'Irish Election Literature', publisher: 'Irish Election Literature', url: 'https://irishelectionliterature.com/', rights: 'linked-only' },
   ],
   inputs: {
     harvestDir: { description: 'folder for the post index (outside the repository)' },
