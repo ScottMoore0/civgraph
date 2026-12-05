@@ -61,7 +61,8 @@
     "ei-seanad-2026-11-29": "Seanad general elections of 1993 and 1997, held with the winners only: every candidate's first preferences from ElectionsIreland.org (Christopher Took and Se\u00e1n Donnelly), used with credit (owner, 29 Nov 2026), filled only where the page's winners are the members the Houses of the Oireachtas seat.",
     "core-pdfs-2026-12-03": "Conflicts found by the core-PDFs pilot (journal articles read for facts, 3 Dec 2026, owner-approved) and settled by a second source: the 1925 Seanad election's polling day and two candidates' full names (Coakley, Irish Political Studies 2005, with Wikipedia). The articles are cited, never reproduced.",
     "withheld-ni39-2026-12-04": "The 39 Northern Ireland council contests withheld from the open-data downloads because their stage figures (or electorate) differed from the Electoral Office's official result sheets, corrected to those sheets (owner approval, 4 Dec 2026; stream C5). Each record cites the sheet (OGL); ARK's transcription is cited too where a faint handwritten figure was read with its help. No elected member changes. Newcastle 1985 keeps the valid poll of 6,120 (the sheet's TOTALS row; its header's 5,120 is a slip, recorded in the source note).",
-    "ina-locals-1991-2026-12-04": "The four 1991 local electoral areas imported with no candidates (Athlone in Westmeath, Drogheda Urban, Kilmacthomas, Manorhamilton), transcribed from the county and national papers' count reports read in the Irish Newspaper Archives (OCR text), each checked against a second paper and against IrelandElection.com, whose person ids they carry. IrelandElection.com's own figures had failed the fill rule of roi-local-2026-10-18 for all four; the papers settle each difference. Facts and citations only."
+    "ina-locals-1991-2026-12-04": "The four 1991 local electoral areas imported with no candidates (Athlone in Westmeath, Drogheda Urban, Kilmacthomas, Manorhamilton), transcribed from the county and national papers' count reports read in the Irish Newspaper Archives (OCR text), each checked against a second paper and against IrelandElection.com, whose person ids they carry. IrelandElection.com's own figures had failed the fill rule of roi-local-2026-10-18 for all four; the papers settle each difference. Facts and citations only.",
+    "w41-electorates-2026-12-05": "Electorates settled by the Walker v Wikipedia audit (owner approval, 5 Dec 2026; stream w41-electorates): Co. Louth 1831, where Wikipedia's 697 (its 1830 figure carried forward) is backed by no second source and the History of Parliament, citing the parliamentary return, gives 695 registered freeholders in 1830; Walker prints no electorates before 1832."
   },
   "records": [
     {
@@ -360820,6 +360821,44 @@
         }
       ],
       "sourceNote": "The Leitrim Observer's table heads 3,533 'Valid Poll'; that is the total poll: the Irish Independent prints total poll 3,533, spoiled 34, valid poll 3,499, the first preferences add up to 3,499, the quota of 584 is 3,499 / 6 + 1, Ferguson's surplus of 158 (742 - 584) is the sum of the second-count transfers, and the Observer's 74.1% turnout is 3,533 of 4,766. Flynn reached the quota on the fourth count (602), as the Irish Independent and the Observer's own report say; the Observer's list of members elected prints '6th Count'. Curneen is printed without a party in the table and as Republican Sinn F\u00e9in in the report; McGowan as 'Ind.' in the table and as an Independent Fianna F\u00e1il councillor in the report. Person ids from IrelandElection.com, whose figures agree count by count."
+    },
+    {
+      "batch": "w41-electorates-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/county-louth.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, Co. Louth (D. R. Fisher, ed., 2009)",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-louth",
+        "accessed": "2026-12-05"
+      },
+      "reason": "Electorate for the general election of 1831: 695 registered freeholders, the 1830 count the History of Parliament gives (citing PP 1830, xxix. 470), the latest count printed before the election and the figure Civgraph shows for 1830. Wikipedia gave 697, its own 1830 figure carried forward, with no source that prints it; Walker prints no electorate before 1832.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "695"
+        }
+      ]
+    },
+    {
+      "batch": "w41-electorates-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-28/county-louth.json",
+      "source": {
+        "title": "The History of Parliament: the House of Commons 1820-1832, Co. Louth (D. R. Fisher, ed., 2009)",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-louth",
+        "accessed": "2026-12-05"
+      },
+      "reason": "Electorate for the by-election of 28 September 1831: 695 registered freeholders, the 1830 count the History of Parliament gives (citing PP 1830, xxix. 470), the latest count printed before the election and the figure Civgraph shows for 1830. Wikipedia gave 697, its own 1830 figure carried forward, with no source that prints it; Walker prints no electorate before 1832.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "695"
+        }
+      ]
     }
   ]
 }

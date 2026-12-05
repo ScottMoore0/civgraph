@@ -427,8 +427,12 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
   ['gallagher-dail-electorates.json', (doc) => (doc.records || [])
     .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.gallagher?.electorate, r.decision !== 'gallagher'))],
   // Electorates from Wikipedia's constituency election boxes, for contests whose files record none;
-  // the article is named in the panel's Electorate note.
+  // the article is named in the panel's Electorate note. A printed compilation read above (Walker,
+  // Gallagher) wins: where one already gives the contest an electorate, the Wikipedia record is not
+  // applied (owner's rule of 5 Dec 2026: Walker's figure stands unless a second independent source
+  // backs Wikipedia's, and then the record belongs in the Walker review, citing both).
   ['wikipedia-electorates.json', (doc) => (doc.records || []).forEach((r) => {
+    if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) return;
     addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
     addWalkerCorrection(r.sourceFile, 'electorateSource', `Wikipedia, ${r.source?.title || 'constituency article'}`, true);
   })],
