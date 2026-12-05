@@ -537,7 +537,9 @@ export function decideForenameFill(target, pool) {
  * @property {string} [middle]         the written-out middle name a held abbreviation stands for (resolved only)
  * @property {string} [initialIs]      with `first`: the printed initial is this second forename, and `first` is a forename the
  *                                     print left out ("C. Patterson" is Irvine Charles Patterson); reviewed-newspaper only
- * @property {string} rule            reviewed-same-ward-record, reviewed-same-person, reviewed-newspaper, kept-woman-title, kept-as-printed
+ * @property {string} rule            reviewed-same-ward-record, reviewed-same-person, reviewed-newspaper, reviewed-directory,
+ *                                     kept-woman-title, kept-as-printed (reviewed-directory: a printed directory of the time, the
+ *                                     Belfast and Ulster Directory, lists him a member of that council in full; wave 43, 6 Dec 2026)
  * @property {'high' | 'medium'} confidence
  * @property {FillEvidence[]} [evidence] the Civgraph contests that write the forename out
  * @property {ReviewCitation[]} [citations]
@@ -546,7 +548,7 @@ export function decideForenameFill(target, pool) {
 
 /** The rules a reviewed decision may name, by its kind. */
 export const REVIEW_RULES = Object.freeze({
-  resolved: Object.freeze(['reviewed-same-ward-record', 'reviewed-same-person', 'reviewed-newspaper']),
+  resolved: Object.freeze(['reviewed-same-ward-record', 'reviewed-same-person', 'reviewed-newspaper', 'reviewed-directory']),
   kept: Object.freeze(['kept-woman-title', 'kept-as-printed']),
 });
 

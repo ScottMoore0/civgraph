@@ -195,8 +195,8 @@ test('the committed fills: each is written out, agrees with the initial it fills
         assert.ok(forenameMissing(cleaned) && !cleaned.female, `${file}: ${name}`);
         assert.ok(forenameConsistent(cleaned.parts.first, fill.first || ''), `${name} -> ${fill.first}`);
       }
-      // A reviewed newspaper fill may rest on its citations alone (they are in the decisions file).
-      if (fill.rule !== 'reviewed-newspaper') assert.ok(fill.evidence?.length, `${name}: evidence`);
+      // A reviewed newspaper or directory fill may rest on its citations alone (they are in the decisions file).
+      if (fill.rule !== 'reviewed-newspaper' && fill.rule !== 'reviewed-directory') assert.ok(fill.evidence?.length, `${name}: evidence`);
       for (const e of fill.evidence || []) {
         assert.notEqual(e.sourceFile, file);
         assert.ok(Math.abs(e.year - Number(file.split('/')[5]?.slice(0, 4))) <= FILL_MAX_YEARS);
