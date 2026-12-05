@@ -86,12 +86,11 @@ const FILLED = [
 
 /** Not filled: [body, date, candidate, why]. */
 const NOT_FILLED = [
-  ['omagh-rural-district-council', '1930-06-04', "Daniel M'Crea", 'held: the same-seat join would retire published id 144904'],
   ['newry-urban-district-council', '1967-05-17', 'H. Golding', 'held: the same-seat join would retire published id 143306'],
   ['south-down-rural-district-council', '1930-05-30', 'Joseph Annett', 'held: the same-seat join would retire published id 146402'],
   ['magherafelt-rural-district-council', '1933-06-02', "D. M'Clure", 'held: the same-seat join would retire published id 150756'],
-  ['belfast-county-borough-council', '1929-01-15', 'Charles E. Bourke', 'held: the same-seat join would retire published id 140470'],
-  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745']
+  ['newry-no-2-rural-district-council', '1908-05-27', 'James Lockhart', 'held: no independent fact ties him to the 1899-1902 member (w41-ni-merges)'],
+  ['newry-no-2-rural-district-council', '1908-05-27', 'Daniel Finegan', 'held: no independent fact ties him to the 1899 member (w41-ni-merges)']
 ];
 
 test('the filled candidacies carry the registry label, the printed label and the citation', () => {
