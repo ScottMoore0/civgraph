@@ -6,7 +6,7 @@
 // defined twice, a method class declares no constructor or field (installMethods copies only the prototype),
 // and each method module's methods type `this` as the whole controller.
 //
-//   node --test tests/unit/ui-controller-modules.test.mjs
+//   node --test <this file>   (also run by npm run test:unit)
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
