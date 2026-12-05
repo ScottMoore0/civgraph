@@ -17,8 +17,8 @@ import {
   rankLabel,
   shortElectionBody,
   valueWithChange
-} from '../../packages/map/src/election/pane-format.mjs';
-import { councilFeatureAliases, electionIdProperty, normalizeName, resultKeys } from '../../packages/map/src/election/result-match.mjs';
+} from '@civgraph/map/election/pane-format.mjs';
+import { councilFeatureAliases, electionIdProperty, normalizeName, resultKeys } from '@civgraph/map/election/result-match.mjs';
 
 test('numbers and percentages: empty stays empty, a non-number is printed as given', () => {
   assert.equal(formatNumber(''), '');
