@@ -141,6 +141,13 @@ test('decision #11: a council cleared round by round loses the note; its neighbo
   // rounds cite the Impartial Reporter) is cleared; Lisnaskea RD still has undecided data flags.
   assert.equal(electionUnderReview('clogher-rural-district-council', '1955-06-02'), false);
   assert.equal(electionUnderReview('lisnaskea-rural-district-council', '1958-06-05'), true);
+  // 5 Dec 2026 (w41-one-short): ten councils one held round short were settled and cleared; Dromore UD's
+  // 1955 round (its ninth member is named in no source found) keeps the note.
+  for (const [body, date] of [['armagh-county-council', '1924-05-29'], ['strabane-urban-district-council', '1923-01-05'], ['larne-rural-district-council', '1927-06-02'], ['londonderry-county-borough-council-aldermen', '1946-10-16']]) {
+    assert.equal(electionUnderReview(body, date), false, `${body} ${date}`);
+  }
+  assert.equal(electionUnderReview('dromore-urban-district-council', '1955-05-18'), true);
+  assert.equal(electionUnderReview('londonderry-county-borough-council', '1946-10-16'), true, 'the aldermen body is cleared, not the councillors');
   // Each cleared body is a body with elections on file.
   for (const body of [...spans.join('').matchAll(/"body":"([^"]+)"/g)].map((m) => m[1])) {
     assert.ok(existsSync(new URL(`../../data/elections-source/data/elections/${body}/`, import.meta.url)), `${body} has elections`);
@@ -161,10 +168,10 @@ test('owner, 5 Dec 2026: the note is lifted round by round; a council\'s held ro
   assert.equal(electionUnderReview('antrim-county-council', '1924-06-05'), true, 'held by an undecided data flag');
   assert.equal(electionUnderReview('belfast-county-borough-council', '1921-01-20'), false);
   assert.equal(electionUnderReview('belfast-county-borough-council', '1923-01-15'), true);
-  // A round known only by its year is in the span by its year: Strabane's 1926 passes, its 1923 round is held,
-  // and its 1920 round is before the span.
+  // A round known only by its year is in the span by its year: Strabane's 1926 passes, and its 1920 round is
+  // before the span. Its last held round (1923) was settled by w41-one-short, so Strabane is cleared whole.
   assert.equal(electionUnderReview('strabane-urban-district-council', '1926'), false);
-  assert.equal(electionUnderReview('strabane-urban-district-council', '1923-01-05'), true);
+  assert.equal(electionUnderReview('strabane-urban-district-council', '1923-01-05'), false);
   assert.equal(electionUnderReview('strabane-urban-district-council', '1920'), false);
   // The list's shape: no council both cleared whole and round by round; every listed round is a round on file
   // (an election folder of the council) inside the span, listed once.
