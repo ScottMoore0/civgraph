@@ -13,7 +13,7 @@
  *
  * Run it after each records build (with the graph) and before the publish, then commit the
  * ledger with the rebuild. It only adds entries. The same check runs in the records check
- * (tests/records/published-graph-ids.test.mjs).
+ * (published-graph-ids.test.mjs).
  */
 import { existsSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

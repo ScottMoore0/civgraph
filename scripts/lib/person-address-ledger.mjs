@@ -14,7 +14,7 @@
  *     person-id merges to the person kept), ahead of the key a fresh build would compute;
  *   - scripts/build/build-person-address-ledger.mjs adds what a build publishes (run after each
  *     records build, before the publish);
- *   - tests/records/published-person-addresses.test.mjs fails the records check when a key or
+ *   - published-person-addresses.test.mjs fails the records check when a key or
  *     id of the ledger no longer answers, or answers with another person.
  * A temporary id of the merge log (dropped in the rebuild that issued it) never had a page, so it
  * is never in the ledger.

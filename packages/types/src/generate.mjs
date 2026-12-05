@@ -14,7 +14,7 @@
  *   node packages/types/src/generate.mjs           write the files
  *   node packages/types/src/generate.mjs --check   exit 1 when a file differs from its sources
  *
- * tests/unit/types-package.test.mjs runs the --check comparison, so the declarations cannot
+ * types-package.test.mjs runs the --check comparison, so the declarations cannot
  * drift from their sources. Hand-written shapes live in packages/types/hand/ and are never
  * touched here.
  */

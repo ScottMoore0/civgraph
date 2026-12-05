@@ -13,7 +13,7 @@
  *   node scripts/lib/package-names.mjs            list the relative imports that should be names
  *   node scripts/lib/package-names.mjs --write    rewrite them (the specifier only)
  *
- * tests/unit/packages.test.mjs holds both rules; check:boundaries resolves the names to files.
+ * packages.test.mjs holds both rules; check:boundaries resolves the names to files.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';

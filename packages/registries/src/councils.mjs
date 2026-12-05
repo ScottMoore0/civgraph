@@ -4,7 +4,7 @@
  *
  * Pure (no I/O): pass it the parsed registry, from loadRegistry('councils') in Node or the
  * generated browser module. Each view below names the literal it replaces; the parity tests
- * (tests/unit/registries-councils.test.mjs) hold each view equal to that literal until the
+ * (registries-councils.test.mjs) hold each view equal to that literal until the
  * literal is gone.
  */
 

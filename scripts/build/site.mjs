@@ -30,7 +30,7 @@
  *   node scripts/build/site.mjs --check    count and size checks only (CI, check:pages-assets)
  *
  * Adding a page or a public data directory: add it to SITE_DIRS or ROOT_FILES here; a new
- * top-level folder is not published until it is listed. tests/unit/site-build.test.mjs holds
+ * top-level folder is not published until it is listed. site-build.test.mjs holds
  * the list to what the site serves.
  */
 import { execFileSync } from 'node:child_process';

@@ -4,7 +4,7 @@
 // is served in place of the committed language files: the unchanged runtime lists it, translates
 // the page into it, writes its <html lang> and dir, and it and the shared formatter
 // (packages/core/src/format.js) write its numbers and dates. The build half is
-// tests/unit/i18n-new-language.test.mjs.
+// i18n-new-language.test.mjs.
 //   npx playwright test --config tests/i18n/playwright.config.cjs new-language
 const fs = require('node:fs');
 const path = require('node:path');

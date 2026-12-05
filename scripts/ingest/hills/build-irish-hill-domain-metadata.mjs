@@ -8,6 +8,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { SITE } from '@civgraph/config/node';
+import { OLD_PMTILES_PREFIX } from '@civgraph/core/layer-renames.mjs';
 import { LAYER } from '@civgraph/intake/item-status.mjs';
 
 const ROOT = resolve(process.cwd());
@@ -27,7 +28,7 @@ const GROUP_NAME = 'Physical Geography';
 const FLAT_SUBHEADING = 'Environment, Water and Geology';
 const PARENT_MAP_ID = 'dobih-v18-4';
 const IRELAND_CLASS_ID = 'dobih-ireland-hills-and-mountains';
-const TEST_PM_BASE = `${SITE.dataOrigin}/data/maps/test/pmtiles/generated`;
+const TEST_PM_BASE = `${SITE.dataOrigin}/${OLD_PMTILES_PREFIX}`;
 const PHYSICAL_CDN_BASE = `${SITE.dataOrigin}/data/maps/physical`;
 const DOBIH_DOWNLOADS_URL = 'https://www.hill-bagging.co.uk/DoBIH/downloads.php';
 const DOBIH_ONLINE_URL = 'https://www.hill-bagging.co.uk/';
@@ -297,7 +298,7 @@ function updateMapLibreMetadata(outputs, report) {
         method: layer.method,
         generatedAt: report.generatedAt || GENERATED_AT
       },
-      tileUrl: `${TEST_PM_BASE}/${layerId}.pmtiles`,
+      tileUrl: `${TEST_PM_BASE}${layerId}.pmtiles`,
       tilesFallback: `/render/tiles/generated/${layer.id}/{z}/{x}/{y}.pbf`,
       tilePackage: {
         preferred: true,
@@ -305,8 +306,8 @@ function updateMapLibreMetadata(outputs, report) {
         url: `/render/pmtiles/generated/${layerId}.pmtiles`,
         fallback: `/render/tiles/generated/${layer.id}/{z}/{x}/{y}.pbf`,
         serving: 'cdn',
-        cdnUrl: `${TEST_PM_BASE}/${layerId}.pmtiles`,
-        r2Key: `data/maps/test/pmtiles/generated/${layerId}.pmtiles`,
+        cdnUrl: `${TEST_PM_BASE}${layerId}.pmtiles`,
+        r2Key: `${OLD_PMTILES_PREFIX}${layerId}.pmtiles`,
         localUrl: `/render/pmtiles/generated/${layerId}.pmtiles`,
         byteRangeVerifiedAt: rangeVerified ? rangeReport.generatedAt : undefined
       }

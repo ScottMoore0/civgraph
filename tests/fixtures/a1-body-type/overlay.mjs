@@ -1,5 +1,5 @@
 /**
- * The A1 acceptance test's stand-in for a committed config change (tests/unit/acceptance-a1-body-type.test.mjs).
+ * The A1 acceptance test's stand-in for a committed config change (acceptance-a1-body-type.test.mjs).
  * Preloaded with `node --import`, it makes the process read the fixture's registry files and
  * generated slices where it would read the repository's, as if the fixture had been committed to
  * data/registries/ and `node packages/registries/src/browser/build.mjs` run. No product code is

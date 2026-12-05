@@ -4,8 +4,8 @@
  * the schema-generated types describe validates against those schemas.
  *
  * Covered elsewhere: the /api/v1 contracts against real answers
- * (tests/functions/api-v1-contracts.test.mjs) and the records tables against the migrations
- * (tests/records/schema.test.mjs); the types generated from them follow by regeneration.
+ * (api-v1-contracts.test.mjs) and the records tables against the migrations
+ * (schema.test.mjs); the types generated from them follow by regeneration.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
