@@ -3,7 +3,7 @@
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
   "filled": 3005,
-  "reviewed": 1224
+  "reviewed": 1240
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -16787,6 +16787,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/victoria.json": {
+   "D. Thompson": {
+    "first": "David",
+    "rule": "reviewed-newspaper",
+    "personId": 140566,
+    "evidence": []
+   },
    "F. Workman": {
     "first": "Frank",
     "rule": "same-person-forename",
@@ -41566,6 +41572,14 @@
     "evidence": []
    }
   },
+  "data/elections-source/data/elections/larne-borough-council/1923-01-15/inver-ward.json": {
+   "W. J. J. Johnston": {
+    "first": "Walter",
+    "rule": "reviewed-newspaper",
+    "personId": 142677,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/larne-borough-council/1923-01-15/townparks-ward.json": {
    "S. M'Meekin": {
     "first": "Samuel",
@@ -42537,6 +42551,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/larne-rural-district-council/1930-06-05/raloo.json": {
+   "W. J. F. Donald": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 144009,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/larne-rural-district-council/1933-06-01/ardclinis.json": {
    "O. M'Auley": {
     "first": "Owen",
@@ -42667,6 +42689,14 @@
       "ward": "middle division"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/larne-rural-district-council/1933-06-01/raloo.json": {
+   "W. J. F. Donald": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 144009,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/larne-rural-district-council/1936-06-04/ballynure.json": {
@@ -42867,6 +42897,14 @@
     ]
    }
   },
+  "data/elections-source/data/elections/larne-rural-district-council/1936-06-04/raloo.json": {
+   "W. J. F. Donald": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 144009,
+    "evidence": []
+   }
+  },
   "data/elections-source/data/elections/larne-rural-district-council/1936-06-04/templecorran.json": {
    "R. D. Johnstone": {
     "first": "Robert",
@@ -42949,6 +42987,14 @@
       "ward": "islandmagee south"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/larne-rural-district-council/1939-06-01/raloo.json": {
+   "W. J. F. Donald": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 144009,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/larne-rural-district-council/1946-10-03/carrickfergus-rural.json": {
@@ -47777,6 +47823,18 @@
    }
   },
   "data/elections-source/data/elections/londonderry-county-borough-council-aldermen/1938-05-16/south.json": {
+   "J. G. M'Court": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 139852,
+    "evidence": []
+   },
+   "P. Healy": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 139529,
+    "evidence": []
+   },
    "P. Meenan": {
     "first": "Patrick",
     "rule": "reviewed-same-person",
@@ -48717,6 +48775,12 @@
      }
     ]
    },
+   "J. H. Welch": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 138851,
+    "evidence": []
+   },
    "R. J. Finlay": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -48744,6 +48808,12 @@
       "sourceFile": "data/elections-source/data/elections/londonderry-county-borough-council/1937-10-15/east.json"
      }
     ]
+   },
+   "J. H. Welch": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 138851,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/londonderry-county-borough-council/1949-05-18/north.json": {
@@ -49174,6 +49244,14 @@
       "ward": "portstewart"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/londonderry-county-council/1927-05-27/bellarena.json": {
+   "J. C. Drennan": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 145915,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/londonderry-county-council/1927-05-27/coleraine.json": {
@@ -55011,6 +55089,28 @@
       "ward": "ballybot"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/newry-no-2-rural-district-council/1939-05-25/bessbrook-north.json": {
+   "T. J. Lilley": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 137515,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/newry-no-2-rural-district-council/1939-05-25/camly.json": {
+   "B. Murphy": {
+    "first": "Bernard",
+    "rule": "reviewed-newspaper",
+    "personId": 136375,
+    "evidence": []
+   },
+   "J. Loughran": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 135845,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-no-2-rural-district-council/1939-05-25/creggan.json": {
@@ -61564,6 +61664,12 @@
       "ward": "south ward"
      }
     ]
+   },
+   "T. M'Clay": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138829,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1955-05-18/west-ward.json": {
@@ -61858,6 +61964,12 @@
       "ward": "south ward"
      }
     ]
+   },
+   "T. M'Clay": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 138829,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/omagh-urban-district-council/1961-05-17/west-ward.json": {
