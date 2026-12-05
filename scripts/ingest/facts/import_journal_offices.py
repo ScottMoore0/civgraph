@@ -1024,15 +1024,13 @@ def main():
 
 def union_members(con):
     """The members Civgraph files for each Irish seat of the UK House of Commons on 1 January 1801, by the
-    Irish Parliament import's seat name. (Its own lookup misses King's County and Queen's County, whose
-    Westminster names "King's County" and "Queen's County" its resolver does not read.)"""
+    Irish Parliament import's seat name (its resolver reads Westminster's "King's County" and "Queen's
+    County" since 5 Dec 2026; the work-around this function carried for them is gone)."""
     out = collections.defaultdict(list)
     q = ("select c.person_id, c.name, ct.name from candidacies c join contests ct on ct.election_key = c.election_key and ct.seq = c.contest_seq "
          "where c.elected = 1 and c.election_key = 'house-of-commons-of-the-united-kingdom__1801-01-01'")
     for pid, name, seat in con.execute(q):
         canon, _ = resolve_constituency(seat)
-        if not canon and re.match(r"^(King|Queen)'s County$", fold(seat).title().replace("'S", "'s")):
-            canon = 'County ' + seat
         if canon and pid:
             out[canon].append((str(pid), name))
     return out
