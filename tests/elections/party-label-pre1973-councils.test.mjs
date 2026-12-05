@@ -73,11 +73,12 @@ const MAPPED = [
 
 /**
  * Held blank until the owner approves the join each reading causes: [body, date, candidate].
- * Daniel M'Crea 144904 -> 139779, H. Golding 143306 -> 140959, Joseph Annett 146402 -> 144203,
- * D. M'Clure 150756 -> 147733 (SAME-SEAT-SEQUENCE, scripts/ingest/persons/merge_person_ids.py).
+ * H. Golding 143306 -> 140959, Joseph Annett 146402 -> 144203, D. M'Clure 150756 -> 147733
+ * (SAME-SEAT-SEQUENCE, scripts/ingest/persons/merge_person_ids.py): research found no
+ * independent confirming fact (w41-ni-merges, 5 Dec 2026). Daniel M'Crea's join (144904 -> 139779)
+ * was confirmed (owner's rule of 5 Dec 2026) and his reading is no longer held.
  */
 const HELD = [
-  ['omagh-rural-district-council', '1930-06-04', "Daniel M'Crea"],
   ['newry-urban-district-council', '1967-05-17', 'H. Golding'],
   ['south-down-rural-district-council', '1930-05-30', 'Joseph Annett'],
   ['magherafelt-rural-district-council', '1933-06-02', "D. M'Clure"]

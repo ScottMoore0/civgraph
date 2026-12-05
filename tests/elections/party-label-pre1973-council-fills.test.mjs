@@ -85,15 +85,14 @@ const FILLED = [
 
 /** Not filled: [body, date, candidate, why]. */
 const NOT_FILLED = [
-  ['omagh-rural-district-council', '1930-06-04', "Daniel M'Crea", 'held: the same-seat join would retire published id 144904'],
   ['newry-urban-district-council', '1967-05-17', 'H. Golding', 'held: the same-seat join would retire published id 143306'],
   ['south-down-rural-district-council', '1930-05-30', 'Joseph Annett', 'held: the same-seat join would retire published id 146402'],
   ['magherafelt-rural-district-council', '1933-06-02', "D. M'Clure", 'held: the same-seat join would retire published id 150756'],
+  ['newry-no-2-rural-district-council', '1908-05-27', 'James Lockhart', 'held: no independent fact ties him to the 1899-1902 member (w41-ni-merges)'],
+  ['newry-no-2-rural-district-council', '1908-05-27', 'Daniel Finegan', 'held: no independent fact ties him to the 1899 member (w41-ni-merges)'],
   ['ballymena-borough-council', '1929-01-15', 'William Aiken', "the label 'ex-Service' has no registry entry"],
   ['ballymena-borough-council', '1923-01-15', 'John A. Woodside', 'the Chamber of Commerce has no registry entry'],
   ['newry-no-2-rural-district-council', '1905-05-25', 'P. Rice', 'the United Irish League has no registry entry'],
-  ['belfast-county-borough-council', '1929-01-15', 'Charles E. Bourke', 'held: the same-seat join would retire published id 140470'],
-  ['newry-no-2-rural-district-council', '1908-05-27', "John M'Loughlin", 'held: the same-seat join would retire published id 162745'],
   ['londonderry-county-council', '1961-06-01', 'D. J. Farren', "the label 'Unofficial Nationalist' has no registry entry"]
 ];
 
