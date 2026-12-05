@@ -73,16 +73,13 @@ const MAPPED = [
 
 /**
  * Held blank until the owner approves the join each reading causes: [body, date, candidate].
- * H. Golding 143306 -> 140959, Joseph Annett 146402 -> 144203, D. M'Clure 150756 -> 147733
- * (SAME-SEAT-SEQUENCE, scripts/ingest/persons/merge_person_ids.py): research found no
- * independent confirming fact (w41-ni-merges, 5 Dec 2026). Daniel M'Crea's join (144904 -> 139779)
- * was confirmed (owner's rule of 5 Dec 2026) and his reading is no longer held.
+ * None is held now. Daniel M'Crea's join (144904 -> 139779) was confirmed by w41-ni-merges, and
+ * H. Golding 143306 -> 140959, Joseph Annett 146402 -> 144203 and D. M'Clure 150756 -> 147733
+ * (SAME-SEAT-SEQUENCE, scripts/ingest/persons/merge_person_ids.py) by w42-ni-pairs (owner's
+ * research rule of 5 Dec 2026, item 5), so their readings fill.
  */
-const HELD = [
-  ['newry-urban-district-council', '1967-05-17', 'H. Golding'],
-  ['south-down-rural-district-council', '1930-05-30', 'Joseph Annett'],
-  ['magherafelt-rural-district-council', '1933-06-02', "D. M'Clure"]
-];
+/** @type {Array<[string, string, string]>} */
+const HELD = [];
 const isHeld = (body, date, name) => HELD.some(([b, d, n]) => b === body && d === date && n === name);
 
 test('the pre-1973 council labels read as existing parties, the printed label kept', () => {

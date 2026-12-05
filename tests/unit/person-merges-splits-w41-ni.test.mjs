@@ -77,8 +77,10 @@ test('W41NI-04 the renamed candidacies: C. Patton (Dungannon 1946) and E. Caulfi
   assert.equal(redirect.get(140408), 138962);
 });
 
+// Golding (140959/143306), Annett (144203/146402) and M'Clure (147733/150756) were settled by
+// w42-ni-pairs (person-merges-w42-ni-pairs.test.mjs, beside this file) and are merged now.
 test('W41NI-05 the leads research did not settle stay two people', () => {
-  for (const [a, b] of [[133999, 134272], [136460, 136461], [135586, 135871], [133968, 144059], [140959, 143306], [144203, 146402], [147733, 150756]]) {
+  for (const [a, b] of [[133999, 134272], [136460, 136461], [135586, 135871], [133968, 144059]]) {
     assert.ok(byId.has(a) && byId.has(b), `${a} and ${b} are both live`);
     assert.ok(!redirect.has(a) && !redirect.has(b), `${a} and ${b} redirect nowhere`);
   }

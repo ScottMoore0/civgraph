@@ -58,7 +58,7 @@
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
   "crossSystemMerges": 1055,
-  "sameNameLeftSplit": 2950
+  "sameNameLeftSplit": 2949
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -787394,9 +787394,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1964,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1961,
    "lastYear": 1967,
    "bodies": [
     "limavady-urban-district-council"
@@ -787406,8 +787406,7 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "provisional": true
   },
   {
    "id": "p139561",
@@ -816913,14 +816912,15 @@
     "h golding"
    ],
    "sourceIds": [
+    "H. Golding|",
     "H. Golding|Independent Labour"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1964,
-   "lastYear": 1964,
+   "lastYear": 1967,
    "bodies": [
     "newry-urban-district-council"
    ],
@@ -816930,7 +816930,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    143306
+   ]
   },
   {
    "id": "p140960",
@@ -840157,34 +840160,6 @@
    "nameVariants": true
   },
   {
-   "id": "p142080",
-   "personId": 142080,
-   "displayName": "R. Nicholl",
-   "aliases": [
-    "R. Nicholl"
-   ],
-   "matchKeys": [
-    "r nicholl"
-   ],
-   "sourceIds": [
-    "R. Nicholl|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1961,
-   "lastYear": 1961,
-   "bodies": [
-    "limavady-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p142082",
    "personId": 142082,
    "displayName": "Robert Proctor",
@@ -860269,34 +860244,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p143306",
-   "personId": 143306,
-   "displayName": "H. Golding",
-   "aliases": [
-    "H. Golding"
-   ],
-   "matchKeys": [
-    "h golding"
-   ],
-   "sourceIds": [
-    "H. Golding|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1967,
-   "lastYear": 1967,
-   "bodies": [
-    "newry-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p143307",
    "personId": 143307,
    "displayName": "H. Macfarlane",
@@ -875130,13 +875077,14 @@
     "joseph annett"
    ],
    "sourceIds": [
+    "Joseph Annett|",
     "Joseph Annett|Nationalist Party"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1933,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1930,
    "lastYear": 1946,
    "bodies": [
     "south-down-rural-district-council"
@@ -875147,7 +875095,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    146402
+   ]
   },
   {
    "id": "p144204",
@@ -922836,34 +922787,6 @@
    "provisional": true
   },
   {
-   "id": "p146402",
-   "personId": 146402,
-   "displayName": "Joseph Annett",
-   "aliases": [
-    "Joseph Annett"
-   ],
-   "matchKeys": [
-    "joseph annett"
-   ],
-   "sourceIds": [
-    "Joseph Annett|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1930,
-   "lastYear": 1930,
-   "bodies": [
-    "south-down-rural-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p146403",
    "personId": 146403,
    "displayName": "Joseph Bell",
@@ -947270,13 +947193,14 @@
     "d m clure"
    ],
    "sourceIds": [
+    "D. M'Clure|",
     "D. M'Clure|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1936,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1933,
    "lastYear": 1936,
    "bodies": [
     "magherafelt-rural-district-council"
@@ -947287,7 +947211,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    150756
+   ]
   },
   {
    "id": "p147734",
@@ -977287,34 +977214,6 @@
    "parties": [
     "Nationalist Party"
    ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p150756",
-   "personId": 150756,
-   "displayName": "D. M'Clure",
-   "aliases": [
-    "D. M'Clure"
-   ],
-   "matchKeys": [
-    "d m clure"
-   ],
-   "sourceIds": [
-    "D. M'Clure|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1933,
-   "lastYear": 1933,
-   "bodies": [
-    "magherafelt-rural-district-council"
-   ],
-   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1116520,12 +1116419,12 @@
   }
  ],
  "corrections": {
-  "mergedIds": 82,
+  "mergedIds": 85,
   "classes": {
    "WIKIPEDIA-BIOGRAPHY": 11,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
-   "SAME-SEAT-SEQUENCE": 62,
+   "SAME-SEAT-SEQUENCE": 65,
    "STRAY-INTO-CURATED": 4
   },
   "note": "Only the two mechanically-caused classes were merged; see scripts/ingest/persons/merge_person_ids.py for the tests applied."
