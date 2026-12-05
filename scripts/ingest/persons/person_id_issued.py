@@ -199,3 +199,153 @@ def reclaim_drop(prior_ids, years, drops, claimed):
     """
     fits = sorted(d for pid in set(prior_ids) for d, y in drops.get(pid, ()) if y == years and d not in claimed)
     return fits[0] if fits else None
+
+
+# ---- A merged-away half found by its identity keys (5 Dec 2026, w42-persons-tooling) ----
+#
+# held_back_drops finds a half by the years the merge log recorded for it. When new data adds a row
+# with the half's own key, the half's years grow and it is no longer found: the Warrenpoint 1920
+# row of Charles S. O'Hare carries the candidacy id of his Newry 1926 row ("Charles S. O'Hare|
+# Nationalist Party"), the half merged 139768 -> 139767, so the half spans 1920-1926, not the
+# logged 1926-1926; it was joined back into 139767 with no merge, and the 139768 redirect was lost.
+# The confirmed merge recorded the half's keys (person_id_confirmed_merges.csv drop_keys), which do
+# not change when a row is added, so the half is found by them first, and by its years only where
+# no keys were recorded or they do not tell the halves apart.
+
+
+def keys_of_drops(confirmed_merges):
+    """{drop id: (drop keys, keep keys)}: the stable keys (source person ids, candidacy ids, "name:<key>")
+    person_id_confirmed_merges.csv recorded for each confirmed drop and its survivor, all rows of a drop
+    together. A missing file gives nothing."""
+    out = {}
+    if not confirmed_merges or not os.path.exists(confirmed_merges):
+        return out
+    with open(confirmed_merges, encoding='utf-8', newline='') as fh:
+        for row in csv.DictReader(fh):
+            drop = _candidate_id(row.get('drop'))
+            if not drop:
+                continue
+            dk, kk = out.setdefault(drop, (set(), set()))
+            for cell, into in ((row.get('drop_keys'), dk), (row.get('keep_keys'), kk)):
+                into.update(k.strip() for k in str(cell or '').split(' ; ') if k.strip())
+    return out
+
+
+def held_back_drops_by_keys(groups, drops_of_keep, drop_keys, claimed):
+    """{group key: drop id}: the groups of one prior person that hold a merged-away half's own keys.
+
+    groups: [(group key, identity keys, [years]), ...] of the groups a prior join would put back into
+    one prior person, in the build's lead order; identity keys as person_id_confirmed_merges.csv records
+    them (source person ids, candidacy ids, "name:<match key>" for a group keyed by name).
+    drops_of_keep: last_drops()[that person], [(drop, drop years)]. drop_keys: keys_of_drops().
+    claimed: drop ids already held back in this build (updated).
+
+    A group is the drop's when it holds one of the drop's keys that the survivor's keys do not also
+    hold, holds none of the survivor's own keys, and has a year inside the drop's logged years: the
+    half may have gained rows (its years grow), but it is still the half the merge log names. A drop
+    whose logged years are blank is left alone (the restored CONFIRMED-REDIRECT rows: those halves
+    stay joined). Where a group holds the keys of two drops, the drop whose years hold more of the
+    group's years, then the narrower, takes it. At least one group is always left to keep the person's
+    own id. A drop no group's keys name is left to held_back_drops (its years). Pure apart from
+    `claimed`."""
+    cands = {}
+    for drop, years in drops_of_keep or ():
+        span = _span(years)
+        if drop in claimed or not span or drop not in (drop_keys or {}):
+            continue
+        dk, kk = drop_keys[drop]
+        own = dk - kk
+        if not own:
+            continue
+        for g, keys, ys in groups:
+            keys = set(keys or ())
+            if not (keys & own) or (keys & kk) or not any(span[0] <= y <= span[1] for y in ys):
+                continue
+            inside = sum(1 for y in ys if span[0] <= y <= span[1])
+            cands.setdefault(g, []).append((-inside, span[1] - span[0], drop))
+    out = {}
+    order = [g for g, _keys, _ys in groups]
+    for g in order:
+        if g in cands:
+            out[g] = sorted(cands[g])[0][2]
+    # The survivor keeps at least one group: give back the last-in-lead-order picks first.
+    while out and len(out) >= len(order):
+        out.pop(next(g for g in reversed(order) if g in out))
+    claimed.update(out.values())
+    return out
+
+
+# ---- A curated id a new person may not take (5 Dec 2026, w42-persons-tooling) ----
+#
+# The registry build gives a group with no prior evidence the curated id of its name
+# (scripts/ingest/persons/person_registry.json). Curated ids that were never registry persons still
+# had pages: the 1996 Forum candidates are stamped from the Forum file's own person ids, so 43948 is
+# the Forum's Samuel Stevenson and 52824 the Forum's Robert Mitchell (since merged into 9619, a
+# redirect). w41-missing-rounds' Ballyclare and Larne rows of 1920 took them by name.
+
+
+def published_ids(address_ledger, graph_ledger=None):
+    """{int}: every candidate person id a build published: the ids of the person-address ledger
+    (published-person-addresses.json) and the trailing number of each person id of the graph-id
+    ledger (published-graph-ids.json, ids.person). Missing files give nothing."""
+    import json
+    import re
+    out = set()
+    if address_ledger and os.path.exists(address_ledger):
+        with open(address_ledger, encoding='utf-8') as fh:
+            for v in json.load(fh).get('ids') or []:
+                n = _candidate_id(v)
+                if n:
+                    out.add(n)
+    if graph_ledger and os.path.exists(graph_ledger):
+        with open(graph_ledger, encoding='utf-8') as fh:
+            for gid in ((json.load(fh).get('ids') or {}).get('person') or {}):
+                m = re.search(r'(\d+)$', str(gid))
+                n = _candidate_id(m.group(1)) if m else None
+                if n:
+                    out.add(n)
+    return out
+
+
+def retired_ids(registry_doc, merge_logs=()):
+    """{int}: every candidate id a merge retired: each drop of the merge logs (CSVs with a `drop`
+    column; missing files skipped) and each id in a survivor's mergedFrom."""
+    out = set()
+    for e in (registry_doc or {}).get('entities') or []:
+        if e.get('keyedBy') == 'registered':
+            continue
+        for d in e.get('mergedFrom') or []:
+            n = _candidate_id(d)
+            if n:
+                out.add(n)
+    for path in merge_logs:
+        if not path or not os.path.exists(path):
+            continue
+        with open(path, encoding='utf-8', newline='') as fh:
+            for row in csv.DictReader(fh):
+                n = _candidate_id(row.get('drop'))
+                if n:
+                    out.add(n)
+    return out
+
+
+def curated_name_refusal(pid, was_person, published, retired, declared_key, kept_apart):
+    """Why a group that matched a curated id by NAME alone (no prior evidence) may not take it, or ''.
+
+    pid: the curated id. was_person: it is a person of the registry before this build. published,
+    retired: published_ids() and retired_ids(). declared_key: the group holds an identity key that
+    label-blanked-identity-keys.csv declares (such a key joins nothing on the name). kept_apart: a
+    person_id_kept_apart.csv row holds the group apart from the prior person of that id.
+
+    An id that was no person before and was published (a page from a source's own person id) or
+    retired by a merge (a redirect) means somebody else. A declared key or a kept-apart row says
+    the group is not the person of the name. Pure."""
+    if kept_apart:
+        return 'kept apart from the prior person of that id (person_id_kept_apart.csv)'
+    if declared_key:
+        return 'the group holds a declared identity key (label-blanked-identity-keys.csv), which joins nothing on the name'
+    if not was_person and pid in (retired or ()):
+        return 'retired by a merge (a redirect)'
+    if not was_person and pid in (published or ()):
+        return 'published for someone else (a page from a source\'s own person id)'
+    return ''
