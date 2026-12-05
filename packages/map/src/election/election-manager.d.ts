@@ -16,38 +16,58 @@ import type { Test2ElectionManager } from '../../app/election-manager.js';
 import type { GroupedYearMethods } from './grouped-year-methods.js';
 import type { ElectionGroupMethods } from './election-group-methods.js';
 import type { TransfersSvgMethods } from './transfers-svg-methods.js';
+import type { BundleMethods } from './bundle-methods.js';
+import type { MapStyleMethods } from './map-style-methods.js';
+import type { PaletteMethods } from './palette-methods.js';
+import type { ResultsModelMethods } from './results-model-methods.js';
+import type { LegendMethods } from './legend-methods.js';
 import type { PartyTablesMethods } from './party-tables-methods.js';
 import type { ReferendumTablesMethods } from './referendum-tables-methods.js';
 import type { TableCellsMethods } from './table-cells-methods.js';
 import type { TableControlsMethods } from './table-controls-methods.js';
 import type { CouncilTablesMethods } from './council-tables-methods.js';
 import type { CountTableMethods } from './count-table-methods.js';
-import type { BundleMethods } from './bundle-methods.js';
-import type { MapStyleMethods } from './map-style-methods.js';
-import type { PaletteMethods } from './palette-methods.js';
-import type { ResultsModelMethods } from './results-model-methods.js';
-import type { LegendMethods } from './legend-methods.js';
+import type { TrendsMethods } from './trends-methods.js';
+import type { PaneMethods } from './pane-methods.js';
+import type { AnimationMethods } from './animation-methods.js';
+import type { EntityPanelMethods } from './entity-panel-methods.js';
+import type { HoverCardMethods } from './hover-card-methods.js';
 import type { ElectionRecord, ElectionResult } from '../../../core/src/election-view-model.mjs';
 
 /**
- * A method class's methods, without the fields its methods' `this.x = ...` writes would declare on it:
- * those fields are the manager's, declared in its constructor (or in ElectionManagerLateFields).
+ * The manager with the methods installMethods puts on its prototype. The method classes split out
+ * of it (R8b) join without the fields their methods write through `this`, which the type check would
+ * declare on those classes too: the fields are the manager's own (its constructor's, or
+ * ElectionManagerLateFields). Left out by name (Omit), not by type, so the manager's type does not
+ * depend on itself.
  */
-type MethodsOf<T> = { [K in keyof T as T[K] extends (...args: never[]) => unknown ? K : never]: T[K] };
-
-/** The manager with the methods installMethods puts on its prototype. */
 export type ElectionManager = Test2ElectionManager & GroupedYearMethods & ElectionGroupMethods & TransfersSvgMethods
-  & MethodsOf<BundleMethods>
-  & MethodsOf<MapStyleMethods>
-  & MethodsOf<PaletteMethods>
-  & MethodsOf<ResultsModelMethods>
-  & MethodsOf<LegendMethods>
-  & MethodsOf<PartyTablesMethods>
-  & MethodsOf<ReferendumTablesMethods>
-  & MethodsOf<TableCellsMethods>
-  & MethodsOf<TableControlsMethods>
-  & MethodsOf<CouncilTablesMethods>
-  & MethodsOf<CountTableMethods>;
+  & BundleMethods
+  & MapStyleMethods
+  & PaletteMethods
+  & ResultsModelMethods
+  & LegendMethods
+  & PartyTablesMethods
+  & ReferendumTablesMethods
+  & TableCellsMethods
+  & TableControlsMethods
+  & CouncilTablesMethods
+  & CountTableMethods
+  & Omit<TrendsMethods, 'trendChart'>
+  & Omit<PaneMethods, 'activeLocalMode' | 'activeMode' | 'activePanelView' | 'activeSelectedResultKey' | 'countDetailedView' | 'overlayMode' | 'paneSizeState' | 'trendChart'>
+  & Omit<AnimationMethods, 'animationLayout' | 'animationResizeObserver' | 'animationResult' | 'countDetailRequested'>
+  & Omit<EntityPanelMethods, 'activeSelectedResultKey'>
+  & Omit<HoverCardMethods, 'hoverCardKey' | 'hoverCardKind' | 'hoverCardsBound' | 'hoverPoint'>
+  & ElectionManagerLateFields;
+
+/**
+ * Fields a method module sets after construction, which the constructor does not declare (they
+ * were declared by their first write, in the method that moved out with it).
+ */
+export interface ElectionManagerLateFields {
+  /** Refits the transfers animation when the pane resizes (animation-methods.js fitAnimationToPane). */
+  animationResizeObserver?: ResizeObserver;
+}
 
 /** What the manager uses of the map app (packages/map/app/app.js and its method modules). */
 export interface ElectionHost extends Pick<MapApp,
