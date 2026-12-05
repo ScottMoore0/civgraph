@@ -11,6 +11,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { onRequestGet } from '../../functions/id/[[path]].js';
@@ -21,7 +22,7 @@ import { migrationFiles } from '@civgraph/loader/db.mjs';
 import { d1 } from '../records/d1-shim.mjs';
 
 const BUILD_FILE = 'scripts/build/graph/build-semantic-graph.mjs';
-const BUILD = readFileSync(BUILD_FILE, 'utf8');
+const BUILD = readBuilderSource(BUILD_FILE);
 /** Every kind of entity id the graph build mints. */
 const KINDS = [...new Set([...BUILD.matchAll(/makeEntityId\('([a-z-]+)'/g)].map((m) => /** @type {string} */ (m[1])))].sort();
 

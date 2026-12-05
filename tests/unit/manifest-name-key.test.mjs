@@ -7,6 +7,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import { fixText, manifestNameKey } from '../../scripts/lib/manifest-name-key.mjs';
 import { normalizeName as coreNormalizeName } from '@civgraph/core/election-domain.mjs';
@@ -49,8 +50,10 @@ test('every other part of the key is as before', () => {
 });
 
 test('the manifest builder keys names with this module, and keeps no copy of the old fold', () => {
-  const source = readFileSync(new URL('../../scripts/build/build-test2-election-manifest.mjs', import.meta.url), 'utf8');
-  assert.match(source, /import \{ fixText, manifestNameKey \} from '\.\.\/lib\/manifest-name-key\.mjs';/);
+  // The builder's stages (scripts/build/election-manifest/) import the helpers one module at a time.
+  const source = readBuilderSource('scripts/build/build-test2-election-manifest.mjs');
+  assert.match(source, /import \{ (?:[^}]*, )?fixText(?:, [^}]*)? \} from '(?:\.\.\/)+lib\/manifest-name-key\.mjs';/);
+  assert.match(source, /import \{ (?:[^}]*, )?manifestNameKey(?:, [^}]*)? \} from '(?:\.\.\/)+lib\/manifest-name-key\.mjs';/);
   assert.match(source, /function normalizeNameUncached\(value\) \{\n {2}return manifestNameKey\(value\);\n\}/);
   assert.doesNotMatch(source, /\.replace\(\/\['+`\]\/g/);
   assert.doesNotMatch(source, /^function fixText\(/m);

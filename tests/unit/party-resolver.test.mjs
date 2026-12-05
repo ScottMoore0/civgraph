@@ -3,6 +3,7 @@
 // party ids share a name, and Browse and the manifest read the same resolver.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import { loadRegistry } from '@civgraph/registries/index.mjs';
 import { createPartyResolver, partyLabelSlug, partyNameKey } from '@civgraph/registries/party-resolver.mjs';
@@ -80,7 +81,7 @@ test('the registry\'s narrowed aliases apply by body and date', () => {
 
 test('Browse and the election manifest read the one resolver', () => {
   for (const file of ['scripts/build/build-browse-indexes.mjs', 'scripts/build/build-test2-election-manifest.mjs']) {
-    const source = readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8');
+    const source = readBuilderSource(file);
     assert.match(source, /createPartyResolver\(/, file);
     assert.doesNotMatch(source, /function partyLabelFolds\(/, `${file} keeps no fold logic of its own`);
   }
