@@ -117,3 +117,78 @@ test('the persons step runs the gate: the registry build snapshots the registry 
   assert.match(audit, /published_person_ids\.check_files\(REPO\)/);
   assert.match(audit, /sys\.exit\(1\)/);
 });
+
+// A published id that redirected keeps redirecting (5 Dec 2026). The second re-stamp after
+// w41-offices-merges and w41-ni-merges deleted the merge-log rows of 66 confirmed merges and the
+// survivors' mergedFrom; the ids kept their identities, so the gate above said OK.
+function lost(t, { before, after, published, logBefore = [], logAfter = [], apart = [] }) {
+  const python = process.env.CIVGRAPH_PYTHON || 'python';
+  const code = [
+    'import json, sys',
+    "sys.path.insert(0, 'scripts/ingest/persons')",
+    'import published_person_ids as m',
+    'a = json.loads(sys.argv[1])',
+    "rules = [(frozenset(x), frozenset(y)) for x, y in a['apart']]",
+    "print(json.dumps(m.lost_redirects(a['before'], a['after'], a['published'], a['logBefore'], a['logAfter'], rules)))",
+  ].join('\n');
+  const res = spawnSync(python, ['-c', code, JSON.stringify({ before, after, published, logBefore, logAfter, apart })], { encoding: 'utf8', cwd: REPO });
+  if (res.error) {
+    t.skip(`no python (${res.error.message})`);
+    return null;
+  }
+  assert.equal(res.status, 0, res.stderr);
+  return JSON.parse(res.stdout);
+}
+
+const row = (keep, drop) => ({ class: 'SAME-SEAT-SEQUENCE', keep: String(keep), drop: String(drop) });
+// Leslie Stewart: 149473 (Victoria 1959) merged into 104753 by w41-ni-merges and published as a redirect.
+const keeper = (extra = {}) => person(104753, 'Leslie Stewart', { keyedBy: 'id', sourceIds: ['Leslie Stewart|UUP', 'Leslie Stewart|'], ...extra });
+
+test('a published redirect whose merge-log row and mergedFrom a re-stamp drops fails, naming both', (t) => {
+  const lines = lost(t, {
+    before: { entities: [keeper({ mergedFrom: [149473] })] },
+    after: { entities: [keeper()] },
+    published: ['104753', '149473'],
+    logBefore: [row(104753, 149473)],
+    logAfter: [],
+  });
+  if (lines === null) return;
+  assert.deepEqual(lines, [
+    'person 149473: redirect lost: its merge-log row (into 104753) is gone from person_id_merges.csv',
+    'person 149473: redirect lost: no longer in the mergedFrom of 104753 or of any person',
+  ]);
+});
+
+test('a published redirect revived as a person of its own fails unless person_id_kept_apart.csv holds the split', (t) => {
+  const before = { entities: [keeper({ mergedFrom: [149473] })] };
+  const after = { entities: [person(104753, 'Leslie Stewart', { keyedBy: 'id', sourceIds: ['Leslie Stewart|UUP'] }),
+    person(149473, 'Leslie Stewart', { keyedBy: 'id', sourceIds: ['Leslie Stewart|'] })] };
+  const args = { before, after, published: ['149473'], logBefore: [row(104753, 149473)], logAfter: [] };
+  const lines = lost(t, args);
+  if (lines === null) return;
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^person 149473: redirect lost: merged into 104753 before the re-stamp, now a person of its own, "Leslie Stewart"/);
+  assert.deepEqual(lost(t, { ...args, apart: [[['Leslie Stewart|UUP'], ['Leslie Stewart|']]] }), []);
+});
+
+test('redirects a re-stamp keeps, moves to a later survivor or never had pass; unpublished ids are not checked', (t) => {
+  const before = { entities: [keeper({ mergedFrom: [149473] }), person(100702, 'Joan Burton', { keyedBy: 'src', sourcePersonIds: ['ei:3781'] })] };
+  // Kept as it was.
+  assert.deepEqual(lost(t, { before, after: before, published: ['149473', '129739'], logBefore: [row(104753, 149473), row(100702, 129739)], logAfter: [row(104753, 149473), row(100702, 129739)] }), []);
+  // The survivor merged on into another person: the row and mergedFrom follow it, and the id still leads to a person.
+  const after = { entities: [person(100702, 'Joan Burton', { keyedBy: 'src', sourcePersonIds: ['ei:3781'] }),
+    person(9000, 'Leslie Stewart', { mergedFrom: [104753, 149473] })] };
+  assert.deepEqual(lost(t, { before, after, published: ['149473', '104753'], logBefore: [row(104753, 149473)], logAfter: [row(9000, 104753), row(9000, 149473)] }), []);
+  // An id never published, or published as a person and merged now, is outside this check.
+  assert.deepEqual(lost(t, { before, after: { entities: [keeper()] }, published: ['104753'], logBefore: [row(104753, 149473)], logAfter: [] }), []);
+  // A log row whose keep leads nowhere fails.
+  const nowhere = lost(t, { before, after: { entities: [person(100702, 'Joan Burton')] }, published: ['129739'], logBefore: [row(100702, 129739)], logAfter: [row(555, 129739)] });
+  assert.deepEqual(nowhere, ['person 129739: redirect lost: its merge-log row and mergedFrom lead to no person']);
+});
+
+test('the persons step checks lost redirects against the merge log before and after the re-stamp', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/published_person_ids.py', REPO), 'utf8');
+  assert.match(src, /fails \+= lost_redirects\(before, after, ids, _rows\(os\.path\.join\(snap, 'person_id_merges\.before\.csv'\)\),\s+_rows\(os\.path\.join\(pers, 'person_id_merges\.csv'\)\), kept_apart\.load\(\)\)/);
+  const audit = readFileSync(new URL('scripts/ingest/persons/audit_person_ids.py', REPO), 'utf8');
+  assert.match(audit, /PUBLISHED PERSON ID REDIRECTS LOST/);
+});
