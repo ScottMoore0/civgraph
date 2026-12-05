@@ -32,7 +32,7 @@ Every candidacy carries an `id`, but it is not uniformly a person id:
 CONSERVATISM IS THE POINT. A wrong merge silently fuses two careers and is invisible; a
 wrong split is visible and fixable. Nothing is merged on name alone.
 """
-import os, re, sys, json, glob, argparse, collections, unicodedata
+import os, re, sys, json, glob, argparse, collections, shutil, unicodedata
 
 import display_names
 import ei_relatives
@@ -390,6 +390,15 @@ def main():
     old_reg = None
     if os.path.exists(REG):
         old_reg = json.load(open(REG, encoding='utf-8'))
+        # The registry and merge log as they were before this re-stamp: the persons step's gate
+        # (published_person_ids.py, run by audit_person_ids.py) checks that no published id is
+        # handed to another identity.
+        snap = os.path.join(REPO, 'tmp', 'persons')
+        os.makedirs(snap, exist_ok=True)
+        shutil.copyfile(REG, os.path.join(snap, 'person_registry.before.json'))
+        merges_log = os.path.join(OUT, 'person_id_merges.csv')
+        if os.path.exists(merges_log):
+            shutil.copyfile(merges_log, os.path.join(snap, 'person_id_merges.before.csv'))
         for e in old_reg.get('entities') or []:
             # Registered non-candidates are not built from candidacies and live in an id block
             # of their own: they never lend an id, a name or a match key to a candidate group.

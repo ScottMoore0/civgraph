@@ -24,6 +24,8 @@ Output: data/elections/persons/person_id_corrections.csv
 import os, sys, json, glob, collections, csv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import published_person_ids  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 # Record build paths (scripts/records/paths.py): the legacy locations unless CIVGRAPH_BUILD_DIR is set.
 _RP = __import__('runpy').run_path(os.path.join(REPO, 'scripts', 'records', 'paths.py'))
@@ -161,6 +163,22 @@ def main():
     for r in under[:10]:
         print(f"    {str(r['personId']):>15} {r['name'][:26]:26}  {r['reasons']}")
     print(f"\n  wrote {OUT}")
+    gate_published_ids()
+
+
+def gate_published_ids():
+    """Fail the persons step when a published id is handed to another identity (published_person_ids.py)."""
+    fails, checked, note = published_person_ids.check_files(REPO)
+    if note:
+        print(f"\n  published person ids: {note}")
+        return
+    if fails:
+        print(f"\nPUBLISHED PERSON IDS CHANGED IDENTITY: {len(fails)} published id(s) would be given to another person:")
+        for line in fails:
+            print(f"  {line}")
+        print("  Keep the new rows apart (label-blanked-identity-keys.csv, person_id_kept_apart.csv) or take it to the owner.")
+        sys.exit(1)
+    print(f"\n  published person ids: OK ({checked:,} published ids that are persons keep their identity)")
 
 
 if __name__ == '__main__':
