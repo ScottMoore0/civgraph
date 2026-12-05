@@ -23,12 +23,6 @@ import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, party
 import { chronologicalColumnKind, columnMenuHtml, columnValueLabel, columnValueMatches, compareColumnValues } from '../src/table-column-menu.mjs';
 import { bindHeaderMenuTrigger, headerMenuContents, paintHeaderMenuState } from '../src/table-header-menu.mjs';
 
-/** What a votes cell says for a seat returned without a poll (QA H4: never "0"). */
-const NO_POLL_LABELS = { unopposed: 'Unopposed', 'auto-returned': 'Returned automatically' };
-const NO_VOTES_CELL = '<span class="election-delta--none" title="No poll: returned unopposed">\u2013</span>';
-/** What a cell says for a figure no source records (review A10: never 0, 0.00% or 100.00%). */
-const NOT_RECORDED_CELL = '<span class="election-delta--none" title="Not recorded">–</span>';
-
 /**
  * The note under a seats-and-votes table, when some seat in it was returned unopposed.
  * @param {Array<{ unopposedSeats?: unknown } | null | undefined>} [rows]
@@ -146,6 +140,9 @@ import { addElectionGroups, groupsByMember, inGroupTimelineSeries, withoutGroupM
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
 import { createFlag, createState, defineFlagFields, setHidden } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
+import { escapeHtml, formatChange, formatElectionDate, formatFixedPercent, formatNumber, formatPercent, formatSignedPercent, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, shortElectionBody, valueWithChange } from '../src/election/pane-format.mjs';
+import { withMethods } from '../src/election/manager-this.mjs';
+import { councilFeatureAliases, electionIdProperty, normalizeName, resultKeys } from '../src/election/result-match.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { candidateNameDisplay, candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from '../src/election/pane-figures.mjs';
 import { menuViewport, placeColumnMenu } from '../src/column-menu-placement.mjs';
@@ -267,13 +264,6 @@ const SEAT_CIRCLE_GROUP_LIMIT_MOBILE = 90;
 
 /** @type {Promise<void> | null} */
 let electionAnimationRuntimePromise = null;
-
-/**
- * The manager with the methods installMethods puts on its prototype, as the type check sees it.
- * @param {Test2ElectionManager} manager
- * @returns {ElectionManager}
- */
-const withMethods = (manager) => /** @type {ElectionManager} */ (/** @type {unknown} */ (manager));
 
 const MAIN_ELECTION_GEOGRAPHY_STYLE = Object.freeze({
   unmatchedFillColor: MAP_COLOURS.unmatchedFill,
@@ -6016,37 +6006,6 @@ function sameAreaPreviousBundle(previous, current) {
   }));
 }
 
-/**
- * @param {BundleResult} result
- * @returns {string[]}
- */
-function resultKeys(result) {
-  return [
-    result.matchName,
-    result.featureName,
-    result.constituency,
-    ...(result.featureAliases || []),
-    ...(result.featureNames || []),
-    ...((result.featureMatches || []).flatMap((match) => [
-      match?.name,
-      ...(match?.aliases || [])
-    ]))
-  ].map(normalizeName).filter(Boolean);
-}
-
-/** @param {unknown} [name] */
-function councilFeatureAliases(name = '') {
-  const aliases = new Set([name]);
-  const normalized = normalizeName(name);
-  if (normalized === 'armagh banbridge and craigavon' || normalized === 'armagh city banbridge and craigavon') {
-    aliases.add('Armagh, Banbridge and Craigavon');
-    aliases.add('Armagh Banbridge Craigavon');
-    aliases.add('Armagh City, Banbridge and Craigavon');
-    aliases.add('Armagh City Banbridge Craigavon');
-  }
-  return [...aliases].map((value) => String(value || '').trim()).filter(Boolean);
-}
-
 // Some source geometries carry stray trailing whitespace in the label attribute
 // — e.g. the dail-2013 constituency tiles store "Cavan-Monaghan (4)\n", with a
 // newline baked into MAX_CON_NA. MapLibre `match` is exact-equality and the
@@ -6063,15 +6022,6 @@ function matchLabelWhitespaceVariants(label) {
   const base = String(label ?? '');
   if (!base) return [base];
   return [base, `${base}\n`, `${base}\r\n`, `${base}\r`, `${base} `];
-}
-
-/**
- * The property a map's tiles carry their feature id in (its promoteId).
- * @param {ElectionStyleLayer | null | undefined} layer
- * @returns {string | null}
- */
-function electionIdProperty(layer) {
-  return layer?.promoteId || layer?.idProperty || null;
 }
 
 /** @param {ResultRow} [row] */
@@ -6232,20 +6182,6 @@ function nextFrame() {
   return new Promise((resolve) => requestAnimationFrame(() => resolve()));
 }
 
-/** @param {unknown} value */
-function normalizeName(value) {
-  return String(value ?? '')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\([^)]*\)/g, ' ')
-    .replace(/&/g, ' and ')
-    .replace(/['\u2018\u2019`]/g, '')
-    .replace(/[-_/.,()]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
-}
-
 /** The timeline's second line: "General election", or the contest's title without its
  * leading year ("1968 South Antrim by-election" reads "South Antrim by-election").
  * @param {Partial<ElectionEntry>} [entry]
@@ -6272,31 +6208,10 @@ function formatTransferShare(transfer, denominator) {
 }
 
 /** @param {unknown} value */
-function formatNumber(value) {
-  if (value === null || value === undefined || value === '') return '';
-  const number = Number(value);
-  return Number.isFinite(number) ? number.toLocaleString() : String(value);
-}
-
-/** @param {unknown} value */
-function formatPercent(value) {
-  if (value === null || value === undefined || value === '') return '';
-  const number = Number(value);
-  return Number.isFinite(number) ? `${number.toFixed(2).replace(/\.00$/, '')}%` : String(value);
-}
-
-/** @param {unknown} value */
 function formatSigned(value) {
   const number = Number(value);
   if (!Number.isFinite(number)) return '';
   return `${number > 0 ? '+' : ''}${number.toLocaleString()}`;
-}
-
-/** @param {unknown} value */
-function formatSignedPercent(value) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return '';
-  return `${number > 0 ? '+' : ''}${number.toFixed(2).replace(/\.00$/, '')}%`;
 }
 
 /**
@@ -6330,12 +6245,6 @@ function labelsAsPrintedHtml(labels) {
 }
 
 /** @param {unknown} value */
-function formatFixedPercent(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? `${number.toFixed(2)}%` : '';
-}
-
-/** @param {unknown} value */
 function formatMainDelta(value) {
   const number = Number(value);
   if (!Number.isFinite(number)) return '';
@@ -6351,84 +6260,6 @@ function formatMainPercentDelta(value) {
   if (!Number.isFinite(number)) return '';
   const className = number > 0 ? 'election-delta election-delta--share election-delta--pos' : number < 0 ? 'election-delta election-delta--share election-delta--neg' : 'election-delta election-delta--share';
   return `<span class="${className}">${number > 0 ? '+' : ''}${number.toFixed(2)}%</span>`;
-}
-
-// A change since the previous comparable election, for the second line of a value's cell.
-// `kind` keeps each table's existing form: 'count' (+1,234), 'percent' (+2.10%) or 'points'
-// (+2.10). The sign is a real minus, and the classes are the ones the separate +/- columns
-// carried, so share changes keep their green and red and count changes stay muted.
-/**
- * @param {unknown} value
- * @param {string} [kind]
- */
-function formatChange(value, kind = 'count') {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return '';
-  const share = kind !== 'count';
-  const direction = number > 0 ? ' election-delta--pos' : number < 0 ? ' election-delta--neg' : '';
-  const magnitude = Math.abs(number);
-  const digits = kind === 'count' ? siteNumber(magnitude) : magnitude.toFixed(2);
-  const text = `${number > 0 ? '+' : number < 0 ? '−' : ''}${digits}${kind === 'percent' ? '%' : ''}`;
-  return `<span class="election-delta${share ? ' election-delta--share' : ''}${direction}">${text}</span>`;
-}
-
-/**
- * A value with its change beneath it, in one cell: the change used to be a column of its own
- * beside every value, which doubled the width of the party tables.
- *
- * `change` is a number, `null` or `false`. A number is shown as a signed change (`kind` as in
- * formatChange). `null` (or undefined) means there is NO previous comparable result -- a
- * series' first election, or a party or area that did not contest the previous one -- and
- * shows an en dash, never a change equal to the value. `false` means the row has no change to
- * show at all (a total, or a summary line with nothing to compare), so the cell holds only
- * the value.
- *
- * The change is announced as "change +2" (or "no previous result"), so a screen reader does
- * not run the two figures together; sorting reads the value alone (.election-cell-value).
- * @param {string | number} valueHtml
- * @param {unknown} change
- * @param {string} [kind]
- */
-function valueWithChange(valueHtml, change, kind = 'count') {
-  if (change === false) return valueHtml;
-  const hasChange = change !== null && change !== undefined && Number.isFinite(Number(change));
-  const changeHtml = hasChange
-    ? `<span class="visually-hidden">change </span>${formatChange(change, kind)}`
-    : '<span class="visually-hidden">no previous result</span><span class="election-delta election-delta--none" aria-hidden="true">–</span>';
-  return `<span class="election-cell-stack"><span class="election-cell-value">${valueHtml}</span>`
-    + `<span class="election-cell-change">${changeHtml}</span></span>`;
-}
-
-// Plain numbers in the # column. The ordinal suffix (1st, 2nd, 3rd) cost width in the
-// narrowest column of every table and told the reader nothing the column heading does not.
-/** @param {unknown} index */
-function rankLabel(index) {
-  return String(Number(index) + 1);
-}
-
-/** @param {unknown} name */
-function shortElectionBody(name) {
-  const value = String(name || '');
-  const map = new Map([
-    ['Dáil Éireann', 'Dáil'],
-    ['DÃ¡il Ã‰ireann', 'Dáil'],
-    ['House of Commons of the United Kingdom', 'Westminster'],
-    ['Northern Ireland Assembly', 'Assembly'],
-    ['Northern Ireland Constitutional Convention', 'Convention'],
-    ['Northern Ireland Forum for Political Dialogue', 'Forum'],
-    ['European Parliament (Ireland)', 'European (Republic of Ireland)'],
-    ['European Parliament', 'European'],
-    ['President of Ireland', 'President'],
-    ['Referendum (Ireland)', 'Referendum']
-  ]);
-  return map.get(value) || value;
-}
-
-/** @param {unknown} value */
-function formatElectionDate(value) {
-  const match = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (!match) return String(value || '');
-  return formatDisplayDate(match[0]);
 }
 
 /** @param {Partial<ElectionEntry>} [entry] */
@@ -6588,13 +6419,3 @@ function recallTriggered(result = {}) {
   return Number.isFinite(signed) && Number.isFinite(threshold) ? signed >= threshold : false;
 }
 
-/** @param {unknown} value */
-function escapeHtml(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (char) => /** @type {string} */ (/** @type {Record<string, string>} */ ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  })[char]));
-}

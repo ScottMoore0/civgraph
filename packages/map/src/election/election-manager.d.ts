@@ -18,6 +18,12 @@ import type { ElectionGroupMethods } from './election-group-methods.js';
 import type { TransfersSvgMethods } from './transfers-svg-methods.js';
 import type { ElectionRecord, ElectionResult } from '../../../core/src/election-view-model.mjs';
 
+/**
+ * A method class's methods, without the fields its methods' `this.x = ...` writes would declare on it:
+ * those fields are the manager's, declared in its constructor (or in ElectionManagerLateFields).
+ */
+type MethodsOf<T> = { [K in keyof T as T[K] extends (...args: never[]) => unknown ? K : never]: T[K] };
+
 /** The manager with the methods installMethods puts on its prototype. */
 export type ElectionManager = Test2ElectionManager & GroupedYearMethods & ElectionGroupMethods & TransfersSvgMethods;
 
