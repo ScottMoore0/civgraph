@@ -3,7 +3,7 @@
 // shown to work, and the classic scripts held to moving the machines rather than flags. The
 // scripts cannot import the module, so the host hands it over as globalThis.civgraphViewerMachines.
 //
-//   node --test tests/unit/stv-viewer-machines.test.mjs
+//   node --test <this file>   (also run by npm run test:unit)
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
