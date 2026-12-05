@@ -119,6 +119,18 @@ _ALIASES = {
 }
 
 
+# King's County and Queen's County as the sources print them, with "County" or "Co." or neither, an
+# apostrophe or none (Westminster's contests of 1801-59 are named "King's County" and "Queen's County",
+# which the county pattern used to read as a county named "King's" and refuse), and by their later
+# names, Offaly and Laois (Leix).
+_SHIRES = {}
+for _forms, _seat in ((("king's", 'kings', 'offaly'), "County King's County"),
+                      (("queen's", 'queens', 'laois', 'leix'), "County Queen's County")):
+    for _f in _forms:
+        _SHIRES[_f] = _seat
+        _SHIRES[_f + ' county'] = _seat
+
+
 def resolve_constituency(raw):
     """A seat as an article prints it -> (Civgraph's name, None) or (None, why)."""
     s = fold(raw).strip()
@@ -128,23 +140,24 @@ def resolve_constituency(raw):
     s = re.sub(r'\s+B\.$', '', s)
     s = re.sub(r'^(?:bor\.|borough|city) of ', '', s, flags=re.I)
     s = re.sub(r' (?:borough|B\.)$', '', s, flags=re.I)
-    low = s.lower().strip()
+    low = re.sub(r'\bst\.\s*', 'st ', s.lower().strip())  # "St. Canice" is St Canice
     if low in _ALIASES:
         return _ALIASES[low], None
-    m = re.match(r'^(?:co\.?|county)\s+(.+)$', low) or re.match(r'^(.+?)\s+(?:county|co\.)$', low)
+    shire = _SHIRES.get(re.sub(r'\s+(?:county|co\.?)$', '', low))
+    if shire:
+        return shire, None
+    m = re.match(r'^(?:co\.?|county)\s+(.+)$', low) or re.match(r'^(.+?)\s+(?:county|co\.?)$', low)
     if m:
-        name = m.group(1).strip().replace('kings', "king's").replace('queens', "queen's")
-        name = {"king's co.": "King's County", "queen's co.": "Queen's County"}.get(name, name)
+        name = m.group(1).strip()
+        name = re.sub(r'\s+(?:county|co\.?)$', '', name)
+        if name in _SHIRES:
+            return _SHIRES[name], None
         for c in COUNTIES:
-            if c.lower() == name or c.lower() == name.replace(' county', ''):
+            if c.lower() == name:
                 return 'County ' + c, None
         if name in ('londonderry', 'derry'):
             return 'County Londonderry', None
         return None, 'county not recognised'
-    if low in ("king's county", "king's co.", 'kings county'):
-        return "County King's County", None
-    if low in ("queen's county", "queen's co.", 'queens county'):
-        return "County Queen's County", None
     for b in BOROUGHS:
         if b.lower() == low:
             return b, None
