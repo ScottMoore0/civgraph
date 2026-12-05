@@ -133,7 +133,7 @@ test('the under-review note is lifted round by round: a passing round has none, 
 });
 
 test('the Licence page lists Irish Election Literature as an archive Civgraph links to, not a source of facts', async ({ page }) => {
-  await page.goto(`${BASE}/pages/licence`, { timeout: 120_000 });
+  await page.goto(`${BASE}/pages/licence.html`, { timeout: 120_000 });
   await expect(page.locator('#rights-linked-only')).toHaveText('Linked to, not a source of facts');
   const list = page.locator('#rights-linked-only ~ ul.sources-list').first();
   await expect(list).toContainText('Irish Election Literature');
