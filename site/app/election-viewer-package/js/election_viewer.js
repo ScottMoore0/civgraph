@@ -275,26 +275,6 @@
         return html.join('');
     }
 
-    /**
-     * Start the full STV animation in a container using stages2.js.
-     */
-    function startAnimation(container, payload) {
-        if (typeof animateStages !== 'function') {
-            console.warn('ElectionViewer: stages2.js not loaded - animation unavailable');
-            return false;
-        }
-        try {
-            // animateStages expects the payload in a specific format
-            // Set up the global constituency variable that stages2.js reads
-            window._electionViewerPayload = payload;
-            animateStages(payload);
-            return true;
-        } catch (e) {
-            console.error('ElectionViewer: animation error', e);
-            return false;
-        }
-    }
-
     // ---- Build NI-wide summary ----
 
     function buildNIWideSummary(body, date, constituencies, container) {

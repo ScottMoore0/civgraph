@@ -947,9 +947,6 @@ function computeRecipientSliceGeometry(previousVotes, transferVotes, finalVotes,
     };
 }
 
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports.computeRecipientSliceGeometry = computeRecipientSliceGeometry;
-}
 if (typeof window !== 'undefined') {
     window.computeRecipientSliceGeometry = computeRecipientSliceGeometry;
 }
@@ -1332,20 +1329,13 @@ function animateStages(selectionOrYear, constituencyFolder) {
         }
         return;
     }
-    if (json.Constituency.countGroup.length) {
-        var constituency = json.Constituency.countInfo;
-        var data = json.Constituency.countGroup;
-    }
+    // These two were inside if (json.Constituency.countGroup.length) { } until 5 Dec 2026 (w41-r7-stv);
+    // the return above leaves only files with a count group, so that if was always true.
+    var constituency = json.Constituency.countInfo;
+    var data = json.Constituency.countGroup;
 
     if (constituency) {
         //set the top right bit
-        function safeNumber(value) {
-            if (value === null || typeof value === 'undefined') {
-                return null;
-            }
-            var parsed = parseFloat(value);
-            return isNaN(parsed) ? null : parsed;
-        }
 
         var totalPoll = safeNumber(constituency["Total_Poll"]);
         var totalElectorate = safeNumber(constituency["Total_Electorate"]);
@@ -1414,345 +1404,9 @@ function animateStages(selectionOrYear, constituencyFolder) {
         var countDict = {};      //Dictionary of counts, first level key is count number, which points to a dict of countData with key candidate id
         var transferDict = {};     //Corresponding dictionary of transfers indexed by [count number][candidate id]
 
-        function isNonTransferableCandidateId(candidateId) {
-            var canonical = canonicalCandidateIdentifier(candidateId);
-            if (canonicalMatchesNonTransferable(canonical)) {
-                return true;
-            }
-            if (typeof candidatesDict !== 'object' || candidatesDict === null) {
-                return false;
-            }
-            if (candidateId && candidatesDict.hasOwnProperty(candidateId)) {
-                var stored = candidatesDict[candidateId];
-                if (stored) {
-                    var storedCanonical = canonicalCandidateIdentifier(stored.id || candidateId);
-                    if (canonicalMatchesNonTransferable(storedCanonical)) {
-                        return true;
-                    }
-                    if (typeof stored.name === 'string' && canonicalMatchesNonTransferable(canonicalCandidateIdentifier(stored.name))) {
-                        return true;
-                    }
-                    if (typeof stored.party === 'string' && canonicalMatchesNonTransferable(canonicalCandidateIdentifier(stored.party))) {
-                        return true;
-                    }
-                }
-            }
-            if (typeof candidateId === 'string') {
-                var fallbackCanonical = canonicalCandidateIdentifier(candidateId);
-                if (canonicalMatchesNonTransferable(fallbackCanonical)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        function resolveNonTransferableOrder() {
-            if (typeof nonTransferableBaseOrder === 'number' && isFinite(nonTransferableBaseOrder)) {
-                return nonTransferableBaseOrder;
-            }
-            if (candidates && candidates.length) {
-                return candidates.length - 1;
-            }
-            return 0;
-        }
-
-        function ensureRoundMetadata(candidateMeta) {
-            if (!candidateMeta) {
-                return;
-            }
-            if (!candidateMeta.hasOwnProperty('electedRound')) {
-                candidateMeta.electedRound = null;
-            }
-            if (!candidateMeta.hasOwnProperty('excludedRound')) {
-                candidateMeta.excludedRound = null;
-            }
-        }
-
-        function normaliseStatusLabel(status) {
-            if (typeof status !== 'string') {
-                return 'continuing';
-            }
-            var lowered = status.toLowerCase();
-            if (lowered.indexOf('not elect') !== -1 || lowered.indexOf('not-elect') !== -1) {
-                return 'not_elected';
-            }
-            if (lowered.indexOf('elect') !== -1) {
-                return 'elected';
-            }
-            if (lowered.indexOf('exclud') !== -1 || lowered.indexOf('eliminated') !== -1) {
-                return 'excluded';
-            }
-            return 'continuing';
-        }
-
-        function recordStatusRound(candidateId, statusLabel, roundNumber) {
-            if (!candidateId || !candidatesDict.hasOwnProperty(candidateId)) {
-                return;
-            }
-            var candidateMeta = candidatesDict[candidateId];
-            ensureRoundMetadata(candidateMeta);
-            var numericRound = parseInt(roundNumber, 10);
-            if (!isFinite(numericRound) || numericRound <= 0) {
-                return;
-            }
-            var statusCategory = normaliseStatusLabel(statusLabel);
-            if (statusCategory === 'elected') {
-                if (typeof candidateMeta.electedRound !== 'number' || candidateMeta.electedRound > numericRound) {
-                    candidateMeta.electedRound = numericRound;
-                }
-            } else if (statusCategory === 'excluded') {
-                if (typeof candidateMeta.excludedRound !== 'number' || candidateMeta.excludedRound > numericRound) {
-                    candidateMeta.excludedRound = numericRound;
-                }
-            }
-        }
-
-        function getRecordedRound(candidateId, statusCategory) {
-            if (!candidateId || !candidatesDict.hasOwnProperty(candidateId)) {
-                return null;
-            }
-            var candidateMeta = candidatesDict[candidateId];
-            ensureRoundMetadata(candidateMeta);
-            if (statusCategory === 'elected') {
-                return (typeof candidateMeta.electedRound === 'number') ? candidateMeta.electedRound : null;
-            }
-            if (statusCategory === 'excluded') {
-                return (typeof candidateMeta.excludedRound === 'number') ? candidateMeta.excludedRound : null;
-            }
-            return null;
-        }
-        function addPositiveTransfer(target, key, amount) {
-            if (!target.hasOwnProperty(key)) {
-                target[key] = amount;
-            } else {
-                target[key] += amount;
-            }
-        }
         var counts = 1;
         var maxTotalVotes = 0;
         var secondMaxTotalVotes = 0;
-
-        function clearFinalStatusTimer() {
-            if (finalStatusUpdateTimer !== null) {
-                window.clearTimeout(finalStatusUpdateTimer);
-                for (var idx = activeFinalStatusTimers.length - 1; idx >= 0; idx--) {
-                    if (activeFinalStatusTimers[idx] === finalStatusUpdateTimer) {
-                        activeFinalStatusTimers.splice(idx, 1);
-                    }
-                }
-                finalStatusUpdateTimer = null;
-            }
-        }
-
-        function requestFinalStatusUpdate(roundNumber) {
-            if (roundNumber !== counts) {
-                return;
-            }
-            clearFinalStatusTimer();
-            var timerHandle = window.setTimeout(function () {
-                if (isPaused || !running) {
-                    return;
-                }
-                updateFinalRoundStatuses(roundNumber);
-                for (var idx = activeFinalStatusTimers.length - 1; idx >= 0; idx--) {
-                    if (activeFinalStatusTimers[idx] === timerHandle) {
-                        activeFinalStatusTimers.splice(idx, 1);
-                    }
-                }
-                if (finalStatusUpdateTimer === timerHandle) {
-                    finalStatusUpdateTimer = null;
-                }
-            }, 20);
-            finalStatusUpdateTimer = timerHandle;
-            activeFinalStatusTimers.push(timerHandle);
-        }
-
-        function handleFinalSliceCompletion(roundNumber) {
-            if (roundNumber !== counts) {
-                return;
-            }
-            finalRoundSliceCounter = Math.max(0, finalRoundSliceCounter - 1);
-            if (finalRoundSliceCounter === 0) {
-                requestFinalStatusUpdate(roundNumber);
-            }
-        }
-
-        function prepareRecipientBar(roundNumber, candidateId, transferAmount) {
-            var numericTransfer = transferAmount;
-            if (typeof numericTransfer !== 'number') {
-                numericTransfer = parseFloat(numericTransfer);
-            }
-            if (!isFinite(numericTransfer)) {
-                numericTransfer = 0;
-            }
-            var previousEntry = getCountEntry(countDict, roundNumber - 1, candidateId);
-            var currentEntry = getCountEntry(countDict, roundNumber, candidateId);
-            var previousTotal = previousEntry && isFinite(previousEntry["total"]) ? previousEntry["total"] : 0;
-            var inferredFinal = previousTotal + Math.max(numericTransfer, 0);
-            var currentTotal = currentEntry && isFinite(currentEntry["total"]) ? currentEntry["total"] : inferredFinal;
-            if (!isFinite(currentTotal)) {
-                currentTotal = inferredFinal;
-            }
-            var finalTotal = Math.max(currentTotal, inferredFinal, 0);
-            if (!isFinite(finalTotal)) {
-                finalTotal = 0;
-            }
-            var statusText = getDisplayStatus(currentEntry);
-            if (!statusText) {
-                statusText = getDisplayStatus(previousEntry);
-            }
-            var finalStatusValue = getFinalStatus(currentEntry);
-            var displayText = buildTransferDisplayText(previousTotal, finalTotal, statusText, maxVoteFormatWidth, maxDeltaFormatWidth, countNumber >= firstDecimalRound);
-            var orderValue = 0;
-            if (currentEntry && isFinite(currentEntry["order"])) {
-                orderValue = currentEntry["order"];
-            } else if (previousEntry && isFinite(previousEntry["order"])) {
-                orderValue = previousEntry["order"];
-            }
-            var startOrder = 0;
-            if (previousEntry && isFinite(previousEntry["order"])) {
-                startOrder = previousEntry["order"];
-            } else if (candidatesDict.hasOwnProperty(candidateId)) {
-                var candidateInfo = candidatesDict[candidateId];
-                if (candidateInfo && isFinite(candidateInfo.order)) {
-                    startOrder = candidateInfo.order;
-                } else if (candidateInfo && isFinite(candidateInfo.baseOrder)) {
-                    startOrder = candidateInfo.baseOrder;
-                }
-            } else if (currentEntry && isFinite(currentEntry["order"])) {
-                startOrder = currentEntry["order"];
-            }
-            if (isNonTransferableCandidateId(candidateId)) {
-                var fixedOrder = resolveNonTransferableOrder();
-                orderValue = fixedOrder;
-                startOrder = fixedOrder;
-            }
-            var bar = $("#candidate" + candidateId);
-            bar.stop(true, false);
-            var geometry = computeRecipientSliceGeometry(previousTotal, numericTransfer, finalTotal, qFactor);
-            if (bar.length) {
-                if (isFinite(geometry.previousWidth)) {
-                    bar.width(geometry.previousWidth);
-                } else {
-                    bar.width(Math.max(previousTotal, 0) * qFactor);
-                }
-            }
-            bar.data('pendingTransferRound', roundNumber);
-            bar.data('pendingTransfer', {
-                finalTotal: finalTotal,
-                displayText: displayText,
-                startOrder: startOrder,
-                targetOrder: orderValue,
-                geometry: geometry
-            });
-            return {
-                previousTotal: previousTotal,
-                finalTotal: finalTotal,
-                statusText: statusText,
-                finalStatus: finalStatusValue,
-                textValue: displayText,
-                targetOrder: orderValue,
-                startOrder: startOrder,
-                geometry: geometry
-            };
-        }
-
-        function updateFinalRoundStatuses(roundNumber) {
-            if (!roundNumber || !countDict.hasOwnProperty(roundNumber)) {
-                return;
-            }
-            var finalRoundData = countDict[roundNumber];
-            if (!finalRoundData) {
-                return;
-            }
-            for (var idx = 0; idx < candidates.length; idx++) {
-                var candidateInfo = candidates[idx];
-                if (!candidateInfo) {
-                    continue;
-                }
-                var candidateId = candidateInfo.id;
-                if (isNonTransferableCandidateId(candidateId)) {
-                    continue;
-                }
-                if (!finalRoundData.hasOwnProperty(candidateId)) {
-                    continue;
-                }
-                var entry = finalRoundData[candidateId];
-                if (!entry) {
-                    continue;
-                }
-                var excludedKey = String(candidateId);
-                if (excludedBeforeFinalRound.hasOwnProperty(excludedKey) && excludedBeforeFinalRound[excludedKey]) {
-                    continue;
-                }
-                if (entry.transfers) {
-                    continue;
-                }
-                var finalOrder = 0;
-                if (isFinite(entry.order)) {
-                    finalOrder = entry.order;
-                } else if (candidatesDict.hasOwnProperty(candidateId) && isFinite(candidatesDict[candidateId].order)) {
-                    finalOrder = candidatesDict[candidateId].order;
-                } else if (isFinite(candidateInfo.baseOrder)) {
-                    finalOrder = candidateInfo.baseOrder;
-                }
-                var statusText;
-                if (seats && seats > 0 && finalOrder < seats) {
-                    statusText = "Elected";
-                } else {
-                    statusText = "Not Elected";
-                }
-                entry.status = statusText;
-                entry.displayStatus = statusText;
-                entry.finalStatus = statusText;
-                if (candidatesDict.hasOwnProperty(candidateId)) {
-                    candidatesDict[candidateId].status = statusText;
-                    candidatesDict[candidateId].displayStatus = statusText;
-                    candidatesDict[candidateId].finalStatus = statusText;
-                }
-                recordStatusRound(candidateId, statusText, roundNumber);
-                var previousEntry = getCountEntry(countDict, roundNumber - 1, candidateId);
-                var currentTotal = entry && isFinite(entry.total) ? entry.total : 0;
-                var previousTotal = previousEntry && isFinite(previousEntry["total"]) ? previousEntry["total"] : currentTotal;
-                var displayText = buildTransferDisplayText(previousTotal, currentTotal, statusText, maxVoteFormatWidth, maxDeltaFormatWidth, roundNumber >= firstDecimalRound);
-                var bar = $("#candidate" + candidateId);
-                if (bar.length) {
-                    bar.width(currentTotal * qFactor);
-                    bar.html(displayText);
-                }
-            }
-            if (countDict.hasOwnProperty(roundNumber)) {
-                adjustOrder(countDict[roundNumber], roundNumber);
-                finalizeCandidateReorder(roundNumber);
-            }
-        }
-
-        function resolveStartOrder(progressInfo, previousEntry, candidateId, currentEntry) {
-            if (progressInfo && isFinite(progressInfo.startOrder)) {
-                return progressInfo.startOrder;
-            }
-            if (isNonTransferableCandidateId(candidateId)) {
-                return resolveNonTransferableOrder();
-            }
-            if (previousEntry && isFinite(previousEntry["order"])) {
-                return previousEntry["order"];
-            }
-            if (candidatesDict.hasOwnProperty(candidateId)) {
-                var stored = candidatesDict[candidateId];
-                if (stored) {
-                    if (isFinite(stored.order)) {
-                        return stored.order;
-                    }
-                    if (isFinite(stored.baseOrder)) {
-                        return stored.baseOrder;
-                    }
-                }
-            }
-            if (currentEntry && isFinite(currentEntry["order"])) {
-                return currentEntry["order"];
-            }
-            return 0;
-        }
 
         //loop through all the data and populate the various dictionaries
         for (var i = 0; i < data.length; i++) {
@@ -2213,14 +1867,13 @@ function animateStages(selectionOrYear, constituencyFolder) {
 
         $("#stageNumbers").html("");
         for (i = 1; i < counts + 1; i++) {
-            var marker = $("<div class='stageNumber' id='stageNumber-" + i + " />");
             $("#stageNumbers").append("<div class='stageNumber' id='stageNumber-" + i + "'><p>" + i + "</p></div>");
         }
 
 
         // bind click events to stage numbers
         $(".stageNumber").off('click');
-        $(".stageNumber").click(function (event) {
+        $(".stageNumber").click(function (_event) {
             var id = parseInt($(this).attr('id').replace("stageNumber-", ""));
             jumpToStep(id);
         });
@@ -2312,18 +1965,6 @@ function animateStages(selectionOrYear, constituencyFolder) {
 
         var countNumber = 2;  //global loop variable
         var isPaused = false;
-        function setPauseReplayIcon(mode) {
-            var btn = $("#pause-replay");
-            btn.removeClass("fa-play fa-pause fa-repeat");
-            if (mode === "repeat") {
-                btn.addClass("fa-repeat");
-            } else if (mode === "play") {
-                btn.addClass("fa-play");
-            } else {
-                btn.addClass("fa-pause");
-            }
-            btn.attr("data-mode", mode || "pause");
-        }
         setPauseReplayIcon("pause");
         // set the advance count function to run in a loop
         loop = window.setInterval(advanceCount, 4000 * speed);
@@ -2331,6 +1972,370 @@ function animateStages(selectionOrYear, constituencyFolder) {
         //if we didn't load a constituency var then we have no data yet
         $("#quota").text("There is no data up for this constituency at present. Once we receive and add it, it will display here.");
         $("#stageNumbers").html("");
+    }
+
+    // Declared here, at the function's own level, since 5 Dec 2026 (w41-r7-stv): they were inside the
+    // if (constituency) { } above, and the functions below (firstCount, advanceCount and the rest) call
+    // them. That worked only as a sloppy-mode script, where a function declared in a block is also
+    // bound in the enclosing function; in strict code (and to the type check) it is not. Nothing calls
+    // them when there is no constituency, so declaring them here changes nothing that runs.
+    function safeNumber(value) {
+        if (value === null || typeof value === 'undefined') {
+            return null;
+        }
+        var parsed = parseFloat(value);
+        return isNaN(parsed) ? null : parsed;
+    }
+
+    function isNonTransferableCandidateId(candidateId) {
+        var canonical = canonicalCandidateIdentifier(candidateId);
+        if (canonicalMatchesNonTransferable(canonical)) {
+            return true;
+        }
+        if (typeof candidatesDict !== 'object' || candidatesDict === null) {
+            return false;
+        }
+        if (candidateId && candidatesDict.hasOwnProperty(candidateId)) {
+            var stored = candidatesDict[candidateId];
+            if (stored) {
+                var storedCanonical = canonicalCandidateIdentifier(stored.id || candidateId);
+                if (canonicalMatchesNonTransferable(storedCanonical)) {
+                    return true;
+                }
+                if (typeof stored.name === 'string' && canonicalMatchesNonTransferable(canonicalCandidateIdentifier(stored.name))) {
+                    return true;
+                }
+                if (typeof stored.party === 'string' && canonicalMatchesNonTransferable(canonicalCandidateIdentifier(stored.party))) {
+                    return true;
+                }
+            }
+        }
+        if (typeof candidateId === 'string') {
+            var fallbackCanonical = canonicalCandidateIdentifier(candidateId);
+            if (canonicalMatchesNonTransferable(fallbackCanonical)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function resolveNonTransferableOrder() {
+        if (typeof nonTransferableBaseOrder === 'number' && isFinite(nonTransferableBaseOrder)) {
+            return nonTransferableBaseOrder;
+        }
+        if (candidates && candidates.length) {
+            return candidates.length - 1;
+        }
+        return 0;
+    }
+
+    function ensureRoundMetadata(candidateMeta) {
+        if (!candidateMeta) {
+            return;
+        }
+        if (!candidateMeta.hasOwnProperty('electedRound')) {
+            candidateMeta.electedRound = null;
+        }
+        if (!candidateMeta.hasOwnProperty('excludedRound')) {
+            candidateMeta.excludedRound = null;
+        }
+    }
+
+    function normaliseStatusLabel(status) {
+        if (typeof status !== 'string') {
+            return 'continuing';
+        }
+        var lowered = status.toLowerCase();
+        if (lowered.indexOf('not elect') !== -1 || lowered.indexOf('not-elect') !== -1) {
+            return 'not_elected';
+        }
+        if (lowered.indexOf('elect') !== -1) {
+            return 'elected';
+        }
+        if (lowered.indexOf('exclud') !== -1 || lowered.indexOf('eliminated') !== -1) {
+            return 'excluded';
+        }
+        return 'continuing';
+    }
+
+    function recordStatusRound(candidateId, statusLabel, roundNumber) {
+        if (!candidateId || !candidatesDict.hasOwnProperty(candidateId)) {
+            return;
+        }
+        var candidateMeta = candidatesDict[candidateId];
+        ensureRoundMetadata(candidateMeta);
+        var numericRound = parseInt(roundNumber, 10);
+        if (!isFinite(numericRound) || numericRound <= 0) {
+            return;
+        }
+        var statusCategory = normaliseStatusLabel(statusLabel);
+        if (statusCategory === 'elected') {
+            if (typeof candidateMeta.electedRound !== 'number' || candidateMeta.electedRound > numericRound) {
+                candidateMeta.electedRound = numericRound;
+            }
+        } else if (statusCategory === 'excluded') {
+            if (typeof candidateMeta.excludedRound !== 'number' || candidateMeta.excludedRound > numericRound) {
+                candidateMeta.excludedRound = numericRound;
+            }
+        }
+    }
+
+    function getRecordedRound(candidateId, statusCategory) {
+        if (!candidateId || !candidatesDict.hasOwnProperty(candidateId)) {
+            return null;
+        }
+        var candidateMeta = candidatesDict[candidateId];
+        ensureRoundMetadata(candidateMeta);
+        if (statusCategory === 'elected') {
+            return (typeof candidateMeta.electedRound === 'number') ? candidateMeta.electedRound : null;
+        }
+        if (statusCategory === 'excluded') {
+            return (typeof candidateMeta.excludedRound === 'number') ? candidateMeta.excludedRound : null;
+        }
+        return null;
+    }
+
+    function addPositiveTransfer(target, key, amount) {
+        if (!target.hasOwnProperty(key)) {
+            target[key] = amount;
+        } else {
+            target[key] += amount;
+        }
+    }
+
+    function clearFinalStatusTimer() {
+        if (finalStatusUpdateTimer !== null) {
+            window.clearTimeout(finalStatusUpdateTimer);
+            for (var idx = activeFinalStatusTimers.length - 1; idx >= 0; idx--) {
+                if (activeFinalStatusTimers[idx] === finalStatusUpdateTimer) {
+                    activeFinalStatusTimers.splice(idx, 1);
+                }
+            }
+            finalStatusUpdateTimer = null;
+        }
+    }
+
+    function requestFinalStatusUpdate(roundNumber) {
+        if (roundNumber !== counts) {
+            return;
+        }
+        clearFinalStatusTimer();
+        var timerHandle = window.setTimeout(function () {
+            if (isPaused || !running) {
+                return;
+            }
+            updateFinalRoundStatuses(roundNumber);
+            for (var idx = activeFinalStatusTimers.length - 1; idx >= 0; idx--) {
+                if (activeFinalStatusTimers[idx] === timerHandle) {
+                    activeFinalStatusTimers.splice(idx, 1);
+                }
+            }
+            if (finalStatusUpdateTimer === timerHandle) {
+                finalStatusUpdateTimer = null;
+            }
+        }, 20);
+        finalStatusUpdateTimer = timerHandle;
+        activeFinalStatusTimers.push(timerHandle);
+    }
+
+    function handleFinalSliceCompletion(roundNumber) {
+        if (roundNumber !== counts) {
+            return;
+        }
+        finalRoundSliceCounter = Math.max(0, finalRoundSliceCounter - 1);
+        if (finalRoundSliceCounter === 0) {
+            requestFinalStatusUpdate(roundNumber);
+        }
+    }
+
+    function prepareRecipientBar(roundNumber, candidateId, transferAmount) {
+        var numericTransfer = transferAmount;
+        if (typeof numericTransfer !== 'number') {
+            numericTransfer = parseFloat(numericTransfer);
+        }
+        if (!isFinite(numericTransfer)) {
+            numericTransfer = 0;
+        }
+        var previousEntry = getCountEntry(countDict, roundNumber - 1, candidateId);
+        var currentEntry = getCountEntry(countDict, roundNumber, candidateId);
+        var previousTotal = previousEntry && isFinite(previousEntry["total"]) ? previousEntry["total"] : 0;
+        var inferredFinal = previousTotal + Math.max(numericTransfer, 0);
+        var currentTotal = currentEntry && isFinite(currentEntry["total"]) ? currentEntry["total"] : inferredFinal;
+        if (!isFinite(currentTotal)) {
+            currentTotal = inferredFinal;
+        }
+        var finalTotal = Math.max(currentTotal, inferredFinal, 0);
+        if (!isFinite(finalTotal)) {
+            finalTotal = 0;
+        }
+        var statusText = getDisplayStatus(currentEntry);
+        if (!statusText) {
+            statusText = getDisplayStatus(previousEntry);
+        }
+        var finalStatusValue = getFinalStatus(currentEntry);
+        var displayText = buildTransferDisplayText(previousTotal, finalTotal, statusText, maxVoteFormatWidth, maxDeltaFormatWidth, countNumber >= firstDecimalRound);
+        var orderValue = 0;
+        if (currentEntry && isFinite(currentEntry["order"])) {
+            orderValue = currentEntry["order"];
+        } else if (previousEntry && isFinite(previousEntry["order"])) {
+            orderValue = previousEntry["order"];
+        }
+        var startOrder = 0;
+        if (previousEntry && isFinite(previousEntry["order"])) {
+            startOrder = previousEntry["order"];
+        } else if (candidatesDict.hasOwnProperty(candidateId)) {
+            var candidateInfo = candidatesDict[candidateId];
+            if (candidateInfo && isFinite(candidateInfo.order)) {
+                startOrder = candidateInfo.order;
+            } else if (candidateInfo && isFinite(candidateInfo.baseOrder)) {
+                startOrder = candidateInfo.baseOrder;
+            }
+        } else if (currentEntry && isFinite(currentEntry["order"])) {
+            startOrder = currentEntry["order"];
+        }
+        if (isNonTransferableCandidateId(candidateId)) {
+            var fixedOrder = resolveNonTransferableOrder();
+            orderValue = fixedOrder;
+            startOrder = fixedOrder;
+        }
+        var bar = $("#candidate" + candidateId);
+        bar.stop(true, false);
+        var geometry = computeRecipientSliceGeometry(previousTotal, numericTransfer, finalTotal, qFactor);
+        if (bar.length) {
+            if (isFinite(geometry.previousWidth)) {
+                bar.width(geometry.previousWidth);
+            } else {
+                bar.width(Math.max(previousTotal, 0) * qFactor);
+            }
+        }
+        bar.data('pendingTransferRound', roundNumber);
+        bar.data('pendingTransfer', {
+            finalTotal: finalTotal,
+            displayText: displayText,
+            startOrder: startOrder,
+            targetOrder: orderValue,
+            geometry: geometry
+        });
+        return {
+            previousTotal: previousTotal,
+            finalTotal: finalTotal,
+            statusText: statusText,
+            finalStatus: finalStatusValue,
+            textValue: displayText,
+            targetOrder: orderValue,
+            startOrder: startOrder,
+            geometry: geometry
+        };
+    }
+
+    function updateFinalRoundStatuses(roundNumber) {
+        if (!roundNumber || !countDict.hasOwnProperty(roundNumber)) {
+            return;
+        }
+        var finalRoundData = countDict[roundNumber];
+        if (!finalRoundData) {
+            return;
+        }
+        for (var idx = 0; idx < candidates.length; idx++) {
+            var candidateInfo = candidates[idx];
+            if (!candidateInfo) {
+                continue;
+            }
+            var candidateId = candidateInfo.id;
+            if (isNonTransferableCandidateId(candidateId)) {
+                continue;
+            }
+            if (!finalRoundData.hasOwnProperty(candidateId)) {
+                continue;
+            }
+            var entry = finalRoundData[candidateId];
+            if (!entry) {
+                continue;
+            }
+            var excludedKey = String(candidateId);
+            if (excludedBeforeFinalRound.hasOwnProperty(excludedKey) && excludedBeforeFinalRound[excludedKey]) {
+                continue;
+            }
+            if (entry.transfers) {
+                continue;
+            }
+            var finalOrder = 0;
+            if (isFinite(entry.order)) {
+                finalOrder = entry.order;
+            } else if (candidatesDict.hasOwnProperty(candidateId) && isFinite(candidatesDict[candidateId].order)) {
+                finalOrder = candidatesDict[candidateId].order;
+            } else if (isFinite(candidateInfo.baseOrder)) {
+                finalOrder = candidateInfo.baseOrder;
+            }
+            var statusText;
+            if (seats && seats > 0 && finalOrder < seats) {
+                statusText = "Elected";
+            } else {
+                statusText = "Not Elected";
+            }
+            entry.status = statusText;
+            entry.displayStatus = statusText;
+            entry.finalStatus = statusText;
+            if (candidatesDict.hasOwnProperty(candidateId)) {
+                candidatesDict[candidateId].status = statusText;
+                candidatesDict[candidateId].displayStatus = statusText;
+                candidatesDict[candidateId].finalStatus = statusText;
+            }
+            recordStatusRound(candidateId, statusText, roundNumber);
+            var previousEntry = getCountEntry(countDict, roundNumber - 1, candidateId);
+            var currentTotal = entry && isFinite(entry.total) ? entry.total : 0;
+            var previousTotal = previousEntry && isFinite(previousEntry["total"]) ? previousEntry["total"] : currentTotal;
+            var displayText = buildTransferDisplayText(previousTotal, currentTotal, statusText, maxVoteFormatWidth, maxDeltaFormatWidth, roundNumber >= firstDecimalRound);
+            var bar = $("#candidate" + candidateId);
+            if (bar.length) {
+                bar.width(currentTotal * qFactor);
+                bar.html(displayText);
+            }
+        }
+        if (countDict.hasOwnProperty(roundNumber)) {
+            adjustOrder(countDict[roundNumber], roundNumber);
+            finalizeCandidateReorder(roundNumber);
+        }
+    }
+
+    function resolveStartOrder(progressInfo, previousEntry, candidateId, currentEntry) {
+        if (progressInfo && isFinite(progressInfo.startOrder)) {
+            return progressInfo.startOrder;
+        }
+        if (isNonTransferableCandidateId(candidateId)) {
+            return resolveNonTransferableOrder();
+        }
+        if (previousEntry && isFinite(previousEntry["order"])) {
+            return previousEntry["order"];
+        }
+        if (candidatesDict.hasOwnProperty(candidateId)) {
+            var stored = candidatesDict[candidateId];
+            if (stored) {
+                if (isFinite(stored.order)) {
+                    return stored.order;
+                }
+                if (isFinite(stored.baseOrder)) {
+                    return stored.baseOrder;
+                }
+            }
+        }
+        if (currentEntry && isFinite(currentEntry["order"])) {
+            return currentEntry["order"];
+        }
+        return 0;
+    }
+
+    function setPauseReplayIcon(mode) {
+        var btn = $("#pause-replay");
+        btn.removeClass("fa-play fa-pause fa-repeat");
+        if (mode === "repeat") {
+            btn.addClass("fa-repeat");
+        } else if (mode === "play") {
+            btn.addClass("fa-play");
+        } else {
+            btn.addClass("fa-pause");
+        }
+        btn.attr("data-mode", mode || "pause");
     }
 
     //the magic, simple enough, append some divs and animate their width's to final position
@@ -3128,10 +3133,6 @@ function animateStages(selectionOrYear, constituencyFolder) {
         }
     }
 
-    function advanceStep() {
-        advanceCount();
-    }
-
     function playStep(i) {
         countNumber = i;
         if (countNumber in countDict) {
@@ -3643,7 +3644,6 @@ function animateStages(selectionOrYear, constituencyFolder) {
                 storedOrder: storedOrder,
                 baseOrder: baseOrder,
                 frozenOrder: frozenOrder,
-                statusLabel: statusLabel,
                 displayStatus: displayStatus
             });
         }
