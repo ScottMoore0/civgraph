@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173074,
+ "idHighWater": 173077,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -683975,26 +683975,31 @@
    ],
    "sourceIds": [
     "J. Maguire||Lisnaskea Rural Drummully",
+    "James Maguire|Nationalist Party",
     "James Maguire||Irvinestown Rural Ederney"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
-   "firstYear": 1939,
+   "candidacies": 10,
+   "contests": 10,
+   "firstYear": 1927,
    "lastYear": 1961,
    "bodies": [
-    "irvinestown-rural-district-council",
+    "fermanagh-county-council",
     "lisnaskea-rural-district-council"
    ],
    "parties": [
-    "Anti-Partitionist"
+    "Anti-Partitionist",
+    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "nameVariants": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    144059
+   ]
   },
   {
    "id": "p133969",
@@ -684565,22 +684570,28 @@
     "john boyle"
    ],
    "sourceIds": [
-    "John Boyle|"
+    "John Boyle|",
+    "John Boyle|Nationalist Party"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1926,
-   "lastYear": 1929,
+   "lastYear": 1932,
    "bodies": [
     "strabane-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Nationalist Party"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    134272
+   ]
   },
   {
    "id": "p134000",
@@ -690023,37 +690034,6 @@
    ],
    "parties": [
     "Independent"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p134272",
-   "personId": 134272,
-   "displayName": "John Boyle",
-   "aliases": [
-    "John Boyle"
-   ],
-   "matchKeys": [
-    "john boyle"
-   ],
-   "sourceIds": [
-    "John Boyle|Nationalist Party"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1932,
-   "lastYear": 1939,
-   "bodies": [
-    "armagh-county-council",
-    "strabane-urban-district-council"
-   ],
-   "parties": [
-    "Nationalist Party"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -796452,9 +796432,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1936,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 1929,
    "lastYear": 1946,
    "bodies": [
     "enniskillen-borough-council",
@@ -868811,19 +868791,14 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1924,
-   "lastYear": 1958,
+   "lastYear": 1939,
    "bodies": [
-    "ballycastle-rural-district-council",
-    "enniskillen-borough-council",
-    "londonderry-county-council",
     "londonderry-rural-district-council"
    ],
-   "parties": [
-    "UUP"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -871357,38 +871332,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "nameVariants": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p144059",
-   "personId": 144059,
-   "displayName": "James Maguire",
-   "aliases": [
-    "James Maguire"
-   ],
-   "matchKeys": [
-    "james maguire"
-   ],
-   "sourceIds": [
-    "James Maguire|Nationalist Party"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
-   "firstYear": 1927,
-   "lastYear": 1936,
-   "bodies": [
-    "fermanagh-county-council",
-    "irvinestown-rural-district-council",
-    "lisnaskea-rural-district-council"
-   ],
-   "parties": [
-    "Nationalist Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
@@ -1080088,9 +1080031,11 @@
    "personId": 173074,
    "displayName": "John M'Loughlin",
    "aliases": [
+    "John M'Laughlin",
     "John M'Loughlin"
    ],
    "matchKeys": [
+    "john m laughlin",
     "john m loughlin"
    ],
    "sourceIds": [
@@ -1080098,9 +1080043,9 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1961,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1958,
    "lastYear": 1961,
    "bodies": [
     "londonderry-county-council"
@@ -1080108,6 +1080053,95 @@
    "parties": [
     "Nationalist Party"
    ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "nameVariants": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173075",
+   "personId": 173075,
+   "displayName": "James Maguire",
+   "aliases": [
+    "James Maguire"
+   ],
+   "matchKeys": [
+    "james maguire"
+   ],
+   "sourceIds": [
+    "James Maguire||Irvinestown Rural Ederney Tedd"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1936,
+   "lastYear": 1939,
+   "bodies": [
+    "irvinestown-rural-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173076",
+   "personId": 173076,
+   "displayName": "John Boyle",
+   "aliases": [
+    "John Boyle"
+   ],
+   "matchKeys": [
+    "john boyle"
+   ],
+   "sourceIds": [
+    "John Boyle|Nationalist Party|Armagh County Killeavy"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1936,
+   "lastYear": 1939,
+   "bodies": [
+    "armagh-county-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173077",
+   "personId": 173077,
+   "displayName": "John M'Laughlin",
+   "aliases": [
+    "John M'Laughlin"
+   ],
+   "matchKeys": [
+    "john m laughlin"
+   ],
+   "sourceIds": [
+    "John M'Laughlin||Ballycastle Rural Glendun"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1924,
+   "lastYear": 1924,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1116520,9 +1116554,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 82,
+  "mergedIds": 84,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 11,
+   "WIKIPEDIA-BIOGRAPHY": 13,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 62,
