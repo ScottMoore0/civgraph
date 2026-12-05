@@ -2,7 +2,9 @@
 // 900463 (the representative peer "Farnham, 10 L.") is linked to 125377 (Capt. Somerset Henry Maxwell, Co. Cavan
 // 1880), two sources agreeing; groups 44 (Willoughby), 82 (Loftus) and 105 (Balfour) stay apart; and the
 // stage-4 rows of the OCR'd articles (Hayton IHS 22, Kearney IHS 9, McCracken IHS 3) that fit the Irish
-// Parliament model are imported by import_journal_offices.py, each cited to its fact and page.
+// Parliament model are imported by import_journal_offices.py, each cited to its fact and page. A follow-up takes
+// the eight Queen's and King's County rows the Irish Parliament import could not map (w41-tooling's list): three
+// joined to held men on two agreeing sources, four new persons, Sir Piers Crosbie (1634) listed for the owner.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -47,7 +49,6 @@ test('IPW41-03 the stage-4 rows that fit the model are imported, each cited to i
   for (const [id, fact, name] of [
     ['irish-commons-member:902093:1713', 's0021121400024901#33', 'John Staunton'],
     ['irish-commons-member:902094:1713', 's0021121400024901#30', 'Sir Redmond Everard'],
-    ['irish-commons-member:902092:1715', 's0021121400028534#12', 'Ephraim Dawson'],
   ]) {
     const t = tenure(id);
     assert.ok(t, id);
@@ -64,7 +65,41 @@ test('IPW41-04 the deaths the articles give are on the persons, with a citation 
 
 test('IPW41-05 the ids this import registered before stay with their men (no published id moved)', () => {
   for (const [pid, name] of [['902022', 'John Parnell'], ['902023', 'John Pigott'], ['902084', 'Sir Richard Cox'],
-    ['902090', 'William Cavendish, 3rd Duke of Devonshire']]) {
+    ['902090', 'William Cavendish, 3rd Duke of Devonshire'], ['902092', 'Ephraim Dawson'], ['902093', 'John Staunton'],
+    ['902094', 'Sir Redmond Everard']]) {
     assert.equal(persons.get(pid)?.displayName, name);
   }
+});
+
+test("IPW41-06 the Queen's and King's County rows: joins on two sources, new persons, the King's County office", () => {
+  const officeList = JSON.parse(read('data/offices/offices.json')).offices;
+  const kings = officeList.find((o) => o.id === 'irish-commons-county-kings-county');
+  assert.equal(kings?.name, "Member for King's County (Irish House of Commons)");
+  assert.equal(kings?.end, '1800-12-31');
+  for (const [id, fact, name] of [
+    ['irish-commons-county-kings-county:900768:1713', '1750-0206.12438#732', 'John Moore, Baron Moore of Tullamore'],
+    ['irish-commons-county-queens-county:900724:by-1769-05-19', 's0021121400016825#86', 'John Dawson'],
+    ['irish-commons-county-kings-county:902098:1692', '1750-0206.12438#149', 'Sir Francis Blundell'],
+    ['irish-commons-county-queens-county:902096:by-1721-10-14', '1750-0206.12531#124', 'Dudley Cosby'],
+    ['irish-commons-county-queens-county:902097:by-1736-03-18', 'S0021121400001140#158', 'Richard Warburton'],
+    ['irish-commons-county-kings-county:902095:by-1736-03-18', 'S0021121400001140#77', 'Colley Lyons'],
+  ]) {
+    const t = tenure(id);
+    assert.ok(t, id);
+    assert.deepEqual(facts(t), [fact]);
+    assert.equal(persons.get(t.personId)?.displayName, name);
+  }
+  // Ephraim Dawson: Kearney and the 1721 list, with Lodge and Wikipedia in the note; county member 1715 to his death
+  const ephraim = tenure('irish-commons-county-queens-county:902092:1715');
+  assert.deepEqual(facts(ephraim ?? { citations: [] }), ['s0021121400028534#12', '1750-0206.12531#126']);
+  assert.equal(ephraim?.end, '1746-08');
+  assert.equal(ephraim?.ended, 'died');
+  assert.equal(persons.get('902092')?.died, '1746');
+  assert.ok(!tenure('irish-commons-member:902092:1715'), 'the seat-not-recorded tenure gave way to the county seat');
+  assert.equal(persons.get('902098')?.born, '1643');
+  assert.equal(persons.get('902098')?.died, '1707');
+  // another man of the name, kept apart: 901042 sat for Ballynakill 1727-47 while 902097 sat for the county
+  assert.notEqual(tenure('irish-commons-county-queens-county:902097:by-1736-03-18')?.personId, '901042');
+  // Sir Piers Crosbie (Queen's County 1634) is listed for the owner, not joined to 901227 nor registered
+  assert.ok(!offices.some((t) => facts(t).includes('02606755.2020.1851475#33')));
 });

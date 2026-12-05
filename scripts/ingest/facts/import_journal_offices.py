@@ -274,6 +274,7 @@ PG_NOTES = {7: 'The Provisional Government took office and held its first meetin
 # ---------------------------------------------------------------- the seats and Speakers of the stage-4 articles before 1801
 K, H, M = 's0021121400028534#', 's0021121400024901#', 's0021121400034817#'
 UNION_END = {'end': '1800-12-31', 'ended': 'office-abolished'}
+B, P = '1750-0206.12438#', '1750-0206.12531#'   # the Parliamentary History appendices (stage3-irish-parliament)
 SEATS = [
     {'facts': [K + '4', K + '3'], 'person': '901394', 'seat': 'Maryborough', 'start': '1734', 'end': '1760',
      'evidence': 'the only person Civgraph holds as Warner Westenra, member for Maryborough by 18 March 1736'},
@@ -349,9 +350,31 @@ SEATS = [
     {'facts': [H + '30'], 'new': 'Sir Redmond Everard', 'office': 'irish-commons-member', 'start': '1713',
      'note': "The article names him returned in Tipperary at the general election of 1713; the defeated whig's petition "
              "failed. Wikipedia's list of members has him member for Fethard (County Tipperary) 1713-15."},
-    {'facts': [K + '12'], 'new': 'Ephraim Dawson', 'office': 'irish-commons-member', 'start': '1715',
-     'note': "The article names him the first of his family to sit for Queen's County or one of its boroughs, from 1715. "
-             "Wikipedia's list of members has him member for Queen's County from 1715."},
+    # w41-ip-research follow-up: the Queen's and King's County rows the Irish Parliament import could not map (w41-tooling's
+    # list); joined to a held man only where two sources agree, and stage3-irish-parliament facts cited
+    {'facts': [K + '12', P + '126'], 'new': 'Ephraim Dawson', 'seat': "County Queen's County", 'start': '1715', 'end': '1746-08',
+     'ended': 'died', 'died': '1746',
+     'note': "Kearney names him the first of his family to sit for Queen's County or one of its boroughs, from 1715; the 1721 "
+             "division list has him member for Queen's County. Lodge (1789, vol. 3, Portarlington) has him chosen for the county "
+             "at the accession of George I and sitting until his death on 23 August 1746; Wikipedia has 27 August 1746."},
+    {'facts': [B + '732'], 'person': '900768', 'seat': "County King's County", 'start': '1713', 'end': '1714',
+     'evidence': "the same printed entry (Appendix 2, p. 336) as his Philipstown seat, which the Irish Parliament import "
+                 "registered as 900768; Wikipedia's list of members has John Moore, 1st Baron Moore, for King's County from 1713"},
+    {'facts': ['s0021121400016825#86'], 'person': '900724', 'seat': "County Queen's County", 'startBy': '1769-05-19',
+     'note': "Returned for both Queen's County and Portarlington (a double return, list no. 75). Wikipedia's list of members "
+             "has him member for Queen's County from 1768.",
+     'evidence': "the same list entry (no. 75, a double return) as his Portarlington seat (person 900724); Lodge (1789, vol. 3, "
+                 "Portarlington) and Wikipedia both have John Dawson, later 1st Earl of Portarlington, sitting for Portarlington "
+                 "and then for Queen's County"},
+    {'facts': [B + '149'], 'new': 'Sir Francis Blundell', 'seat': "County King's County", 'start': '1692', 'end': '1707',
+     'ended': 'died', 'born': '1643', 'died': '1707'},
+    {'facts': [P + '124'], 'new': 'Dudley Cosby', 'seat': "County Queen's County", 'startBy': '1721-10-14',
+     'note': "Wikipedia's list of members has him member for Queen's County from 1703."},
+    {'facts': ['S0021121400001140#158'], 'new': 'Richard Warburton', 'seat': "County Queen's County", 'startBy': '1736-03-18',
+     'note': "Wikipedia's list of members has Richard Warburton (1696-1771) member for Queen's County from 1729; another "
+             "Richard Warburton (person 901042) sat for Ballynakill 1727-47."},
+    {'facts': ['S0021121400001140#77'], 'new': 'Colley Lyons', 'seat': "County King's County", 'startBy': '1736-03-18',
+     'note': "Wikipedia's list of members has him member for King's County from 1727."},
 ]
 # w41-ip-research: a death the stage-4 articles give for a person this import registers (person id -> fact, year)
 LIFE = {'902022': (K + '98', '1782'), '902090': (M + '56', '1755')}
@@ -590,6 +613,8 @@ def main():
     f4 = {r['fact_id']: r for r in csv.DictReader(open(os.path.join(a.stage4, 'facts.csv'), encoding='utf-8-sig'))}
     pf = {r['fact_id']: r for r in csv.DictReader(open(os.path.join(a.stage3, 'import', 'party-facts.csv'), encoding='utf-8-sig'))}
     facts = {**f3, **f4}
+    for r in csv.DictReader(open(os.path.join(a.irish_parliament, 'facts.csv'), encoding='utf-8-sig')):
+        facts.setdefault(r['fact_id'], r)     # the Irish Parliament extraction's rows a SEATS row cites (w41)
     for fid, r in pf.items():
         facts.setdefault(fid, {**r, 'fname': '', 'note': r['note']})
     cite = Cite(a.catalogue, facts)
@@ -920,7 +945,8 @@ def main():
             t['id'] = tenure_id(t, taken)
             preunion.append(t)
         else:
-            registrations.append({'display': s['new'], 'aliases': sorted({s['new'], *s.get('aliases', [])}), 'born': None, 'died': None,
+            registrations.append({'display': s['new'], 'aliases': sorted({s['new'], *s.get('aliases', [])}),
+                                  'born': s.get('born'), 'died': s.get('died'),
                                   'tenures': [t], 'first': s.get('start') or s.get('startBy'),
                                   'evidence': 'new person: the article names him in the seat'})
     for fid, why in SEATS_NOT.items():
