@@ -65,7 +65,8 @@
     "w41-party-labels-2026-12-05": "Antrim Area B (local elections of 1977), shown under its import spreadsheet name (\"Lg77-ANT-Area-B\"), named as ARK Northern Ireland Elections names it and as its sibling areas are (owner approval, 5 Dec 2026).",
     "w41-electorates-2026-12-05": "Electorates settled by the Walker v Wikipedia audit (owner approval, 5 Dec 2026; stream w41-electorates): Co. Louth 1831, where Wikipedia's 697 (its 1830 figure carried forward) is backed by no second source and the History of Parliament, citing the parliamentary return, gives 695 registered freeholders in 1830; Walker prints no electorates before 1832.",
     "w42-merges-labels-2026-12-05": "A party label checked against two or more independent sources (owner approval of 5 Dec 2026, item 14): the 1991 Kildare County Council candidate ElectionsIreland.org files under the National Party, which the count report, the candidates' list, IrelandElection.com and Wikipedia give as an Independent.",
-    "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922."
+    "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922.",
+    "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes."
   },
   "records": [
     {
@@ -360929,6 +360930,86 @@
           "value": "1836"
         }
       ]
+    },
+    {
+      "batch": "w42b-decisions-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1806-10-29/county-longford.json",
+      "source": {
+        "title": "The History of Parliament: FORBES, George John, Visct. Forbes (1785-1836)",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/forbes-george-john-1785-1836",
+        "accessed": "2026-12-05"
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Viscount Forbes (George John Forbes)",
+          "set": {
+            "sourcePersonId": "wikipedia:George Forbes, Viscount Forbes"
+          }
+        }
+      ],
+      "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
+    },
+    {
+      "batch": "w42b-decisions-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1807-05-04/county-longford.json",
+      "source": {
+        "title": "The History of Parliament: FORBES, George John, Visct. Forbes (1785-1836)",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/forbes-george-john-1785-1836",
+        "accessed": "2026-12-05"
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Viscount Forbes (George John Forbes)",
+          "set": {
+            "sourcePersonId": "wikipedia:George Forbes, Viscount Forbes"
+          }
+        }
+      ],
+      "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
+    },
+    {
+      "batch": "w42b-decisions-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1812-10-05/county-longford.json",
+      "source": {
+        "title": "The History of Parliament: FORBES, George John, Visct. Forbes (1785-1836)",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/forbes-george-john-1785-1836",
+        "accessed": "2026-12-05"
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Viscount Forbes (George John Forbes)",
+          "set": {
+            "sourcePersonId": "wikipedia:George Forbes, Viscount Forbes"
+          }
+        }
+      ],
+      "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
+    },
+    {
+      "batch": "w42b-decisions-2026-12-05",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1818-06-17/county-longford.json",
+      "source": {
+        "title": "The History of Parliament: FORBES, George John, Visct. Forbes (1785-1836)",
+        "publisher": "History of Parliament Trust",
+        "url": "https://www.historyofparliamentonline.org/volume/1790-1820/member/forbes-george-john-1785-1836",
+        "accessed": "2026-12-05"
+      },
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Viscount Forbes (George John Forbes)",
+          "set": {
+            "sourcePersonId": "wikipedia:George Forbes, Viscount Forbes"
+          }
+        }
+      ],
+      "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
     }
   ]
 }

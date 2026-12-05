@@ -21117,33 +21117,6 @@
    "provisional": false
   },
   {
-   "id": "p33269",
-   "personId": 33269,
-   "displayName": "John McLaughlin",
-   "aliases": [
-    "John McLaughlin"
-   ],
-   "matchKeys": [
-    "john mclaughlin"
-   ],
-   "sourceIds": [
-    "John McLaughlin|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1949,
-   "lastYear": 1958,
-   "bodies": [
-    "londonderry-rural-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "curated (Full election tables.xlsx, carried forward)",
-   "provisional": false
-  },
-  {
    "id": "p33286",
    "personId": 33286,
    "displayName": "Gordon Lyons",
@@ -556830,7 +556803,6 @@
     "Viscount George Forbes|Conservative"
    ],
    "sourcePersonIds": [
-    "wikipedia:George Forbes, 6th Earl of Granard",
     "wikipedia:George Forbes, Viscount Forbes"
    ],
    "officialPersonIds": [
@@ -686639,10 +686611,7 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    134272
-   ]
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p134000",
@@ -692236,6 +692205,39 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p134272",
+   "personId": 134272,
+   "displayName": "John Boyle",
+   "aliases": [
+    "John Boyle"
+   ],
+   "matchKeys": [
+    "john boyle"
+   ],
+   "sourceIds": [
+    "John Boyle|Nationalist Party|Armagh County Killeavy"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1936,
+   "lastYear": 1939,
+   "bodies": [
+    "armagh-county-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    173076
+   ]
   },
   {
    "id": "p134273",
@@ -718710,18 +718712,21 @@
    "personId": 135765,
    "displayName": "Daniel Finnegan",
    "aliases": [
-    "Daniel Finnegan"
+    "Daniel Finnegan",
+    "Daniel Finegan"
    ],
    "matchKeys": [
+    "daniel finegan",
     "daniel finnegan"
    ],
    "sourceIds": [
+    "Daniel Finegan|",
     "Daniel Finnegan|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1905,
    "lastYear": 1911,
    "bodies": [
@@ -718734,7 +718739,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    136460
+   ]
   },
   {
    "id": "p135766",
@@ -734426,34 +734434,6 @@
    "parties": [
     "Nationalist Party"
    ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p136460",
-   "personId": 136460,
-   "displayName": "Daniel Finegan",
-   "aliases": [
-    "Daniel Finegan"
-   ],
-   "matchKeys": [
-    "daniel finegan"
-   ],
-   "sourceIds": [
-    "Daniel Finegan|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1908,
-   "lastYear": 1908,
-   "bodies": [
-    "newry-no-2-rural-district-council"
-   ],
-   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -801559,13 +801539,12 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1929,
-   "lastYear": 1946,
+   "lastYear": 1936,
    "bodies": [
-    "enniskillen-borough-council",
-    "londonderry-rural-district-council"
+    "enniskillen-borough-council"
    ],
    "parties": [
     "UUP"
@@ -875241,28 +875220,36 @@
    "personId": 143954,
    "displayName": "John M'Laughlin",
    "aliases": [
-    "John M'Laughlin"
+    "John M'Laughlin",
+    "John McLaughlin"
    ],
    "matchKeys": [
-    "john m laughlin"
+    "john m laughlin",
+    "john mclaughlin"
    ],
    "sourceIds": [
     "John M'Laughlin|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 6,
-   "contests": 6,
+   "candidacies": 11,
+   "contests": 11,
    "firstYear": 1924,
-   "lastYear": 1939,
+   "lastYear": 1958,
    "bodies": [
     "londonderry-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "nameVariants": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    33269
+   ]
   },
   {
    "id": "p143955",
@@ -1089343,36 +1089330,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p173076",
-   "personId": 173076,
-   "displayName": "John Boyle",
-   "aliases": [
-    "John Boyle"
-   ],
-   "matchKeys": [
-    "john boyle"
-   ],
-   "sourceIds": [
-    "John Boyle|Nationalist Party|Armagh County Killeavy"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1936,
-   "lastYear": 1939,
-   "bodies": [
-    "armagh-county-council"
-   ],
-   "parties": [
-    "Nationalist Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p173077",
    "personId": 173077,
    "displayName": "M. G. Shanahan",
@@ -1090296,7 +1090253,9 @@
    "bodies": [
     "ballycastle-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Farmers' Union"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1133800,9 +1133759,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 92,
+  "mergedIds": 91,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 17,
+   "WIKIPEDIA-BIOGRAPHY": 16,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 66,

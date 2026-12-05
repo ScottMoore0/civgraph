@@ -42,7 +42,9 @@ test('W42NP-02 Joseph Fisher (Newry UD North Ward 1936, 1939) stays one person, 
 });
 
 test('W42NP-03 the pairs research did not tie stay two people, with kept-apart rows', () => {
-  for (const [a, b] of [[136460, 136461], [135586, 135871]]) {
+  // Finegan: w42b-decisions (owner approval of 5 Dec 2026) joined the 1908 man 136460 to the 1905-11 member
+  // 135765 on a later report (person-decisions-w42b.test.mjs); the 1899 member 136461 stays apart.
+  for (const [a, b] of [[136461, 135765], [135586, 135871]]) {
     assert.ok(byId.has(a) && byId.has(b), `${a} and ${b} are both live`);
     assert.ok(!redirect.has(a) && !redirect.has(b), `${a} and ${b} redirect nowhere`);
   }

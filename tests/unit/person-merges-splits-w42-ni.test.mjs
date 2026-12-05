@@ -10,6 +10,9 @@
 //      1961 Faughanvale man (173074); Enniskillen South Ward 1929 joins the same man's 1936 row (139956).
 // The keys in label-blanked-identity-keys.csv, person_id_kept_apart.csv and person_id_confirmed_merges.csv
 // hold them, so a rebuild cannot undo them. Evidence and citations: the kept-apart and confirmed rows.
+// Updated by w42b-decisions (owner approval of 5 Dec 2026, night): 134272 keeps the Killeavy man (2 of the 3
+// rows on its published page) and the landing's id for him, 173076, redirects to it; the Strabane 1932 row
+// joins 133999 directly. The Tamnaherin 1946 row (on 139956) and 33269 (1949-58) join 143954.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -35,17 +38,17 @@ const career = (id, n, first, last) => {
   assert.ok(!redirect.has(id), `${id} redirects nowhere`);
 };
 
-test('W42NI-01 John Boyle: the Killeavy man (1936, 1939) is his own person; 134272 joins the Strabane man 133999', () => {
-  const killeavy = holder('John Boyle|Nationalist Party|Armagh County Killeavy');
-  assert.ok(![133999, 134272].includes(killeavy));
-  career(killeavy, 2, 1936, 1939);
-  assert.deepEqual(byId.get(killeavy).bodies, ['armagh-county-council']);
+test('W42NI-01 John Boyle: the Killeavy man (1936, 1939) keeps 134272; the Strabane rows are 133999', () => {
+  assert.equal(holder('John Boyle|Nationalist Party|Armagh County Killeavy'), 134272);
+  career(134272, 2, 1936, 1939);
+  assert.deepEqual(byId.get(134272).bodies, ['armagh-county-council']);
   assert.equal(holder('John Boyle|'), 133999);
   assert.equal(holder('John Boyle|Nationalist Party'), 133999);
   career(133999, 3, 1926, 1932);
   assert.deepEqual(byId.get(133999).bodies, ['strabane-urban-district-council']);
-  assert.ok(!byId.has(134272), '134272 is retired');
-  assert.equal(redirect.get(134272), 133999);
+  assert.ok(!(byId.get(133999).mergedFrom || []).includes(134272), '134272 is no longer merged into 133999');
+  assert.ok(!byId.has(173076), '173076 is retired');
+  assert.equal(redirect.get(173076), 134272);
 });
 
 test('W42NI-02 James Maguire: the Tedd man of Ederney is his own person; 144059 joins the Dresternan man 133968', () => {
@@ -62,9 +65,9 @@ test('W42NI-02 James Maguire: the Tedd man of Ederney is his own person; 144059 
   assert.equal(redirect.get(144059), 133968);
 });
 
-test("W42NI-03 John M'Laughlin 143954 keeps the Tamnaherin man; Glendun, Faughanvale and Enniskillen go to their own men", () => {
+test("W42NI-03 John M'Laughlin 143954 is the Tamnaherin man; Glendun, Faughanvale and Enniskillen go to their own men", () => {
   assert.equal(holder("John M'Laughlin|"), 143954);
-  career(143954, 6, 1924, 1939);
+  career(143954, 11, 1924, 1958);
   assert.deepEqual(byId.get(143954).bodies, ['londonderry-rural-district-council']);
   const glendun = holder("John M'Laughlin||Ballycastle Rural Glendun");
   assert.ok(![143954, 173074, 139956].includes(glendun));
@@ -72,5 +75,6 @@ test("W42NI-03 John M'Laughlin 143954 keeps the Tamnaherin man; Glendun, Faughan
   assert.equal(holder("John M'Loughlin|Nationalist Party|Londonderry County Faughanvale"), 173074);
   career(173074, 2, 1958, 1961);
   assert.equal(holder("John M'Laughlin|UUP"), 139956);
-  career(139956, 3, 1929, 1946);
+  career(139956, 2, 1929, 1936);
+  assert.deepEqual(byId.get(139956).bodies, ['enniskillen-borough-council']);
 });

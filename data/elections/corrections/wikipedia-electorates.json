@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json).",
+ "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only.",
  "records": [
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/north-antrim.json",
@@ -3714,6 +3714,11 @@
     "title": "Tipperary (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Tipperary_(UK_Parliament_constituency)",
     "revid": 1379057724
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Tipperary",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-tipperary",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3725,6 +3730,11 @@
     "title": "Ennis (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Ennis_(UK_Parliament_constituency)",
     "revid": 1370553812
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Ennis",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/ennis",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -3736,6 +3746,11 @@
     "title": "County Wexford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/County_Wexford_(UK_Parliament_constituency)",
     "revid": 1370638461
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wexford",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wexford",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3747,6 +3762,11 @@
     "title": "Armagh City (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Armagh_City_(UK_Parliament_constituency)",
     "revid": 1366168934
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Armagh",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/armagh",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -3759,6 +3779,11 @@
     "title": "Meath (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Meath_(UK_Parliament_constituency)",
     "revid": 1379529889
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Meath",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-meath",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3771,6 +3796,11 @@
     "title": "Bandon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Bandon_(UK_Parliament_constituency)",
     "revid": 1367730849
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Bandon Bridge",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/bandon-bridge",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -3782,6 +3812,11 @@
     "title": "Cashel (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Cashel_(UK_Parliament_constituency)",
     "revid": 1370932382
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Cashel",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/cashel",
+    "figure": "estimated number qualified to vote (by 1830)"
    }
   },
   {
@@ -3793,6 +3828,11 @@
     "title": "Bandon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Bandon_(UK_Parliament_constituency)",
     "revid": 1367730849
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Bandon Bridge",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/bandon-bridge",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -3804,6 +3844,11 @@
     "title": "Carlow (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Carlow_(UK_Parliament_constituency)",
     "revid": 1369945187
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Carlow",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/carlow",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -3826,6 +3871,11 @@
     "title": "Cashel (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Cashel_(UK_Parliament_constituency)",
     "revid": 1370932382
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Cashel",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/cashel",
+    "figure": "estimated number qualified to vote (by 1830)"
    }
   },
   {
@@ -3837,6 +3887,11 @@
     "title": "Cavan (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Cavan_(UK_Parliament_constituency)",
     "revid": 1328918842
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Cavan",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-cavan",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3859,6 +3914,11 @@
     "title": "County Carlow (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/County_Carlow_(UK_Parliament_constituency)",
     "revid": 1363503662
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Carlow",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-carlow",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3881,6 +3941,11 @@
     "title": "County Dublin (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/County_Dublin_(UK_Parliament_constituency)",
     "revid": 1307628931
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Dublin",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-dublin",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3892,6 +3957,11 @@
     "title": "County Galway (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/County_Galway_(UK_Parliament_constituency)",
     "revid": 1327619555
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Galway",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-galway",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3925,6 +3995,11 @@
     "title": "Longford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Longford_(UK_Parliament_constituency)",
     "revid": 1370856316
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Longford",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-longford",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3947,6 +4022,11 @@
     "title": "County Waterford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/County_Waterford_(UK_Parliament_constituency)",
     "revid": 1379677693
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Waterford",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-waterford",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3958,6 +4038,11 @@
     "title": "County Wexford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/County_Wexford_(UK_Parliament_constituency)",
     "revid": 1370638461
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wexford",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wexford",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3969,6 +4054,11 @@
     "title": "Down (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Down_(UK_Parliament_constituency)",
     "revid": 1376822773
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Down",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-down",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3992,6 +4082,11 @@
     "title": "Dungannon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Dungannon_(UK_Parliament_constituency)",
     "revid": 1377415225
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Dungannon",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dungannon",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4003,6 +4098,11 @@
     "title": "Ennis (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Ennis_(UK_Parliament_constituency)",
     "revid": 1370553812
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Ennis",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/ennis",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4014,6 +4114,11 @@
     "title": "Enniskillen (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Enniskillen_(UK_Parliament_constituency)",
     "revid": 1328914231
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Enniskillen",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/enniskillen",
+    "figure": "estimated number qualified to vote"
    }
   },
   {
@@ -4058,6 +4163,11 @@
     "title": "Kildare (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Kildare_(UK_Parliament_constituency)",
     "revid": 1353521002
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Kildare",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-kildare",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4069,6 +4179,11 @@
     "title": "King's County (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/King's_County_(UK_Parliament_constituency)",
     "revid": 1363455318
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, King's County",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/kings-county",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4080,6 +4195,11 @@
     "title": "Leitrim (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Leitrim_(UK_Parliament_constituency)",
     "revid": 1353521021
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Leitrim",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-leitrim",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4091,6 +4211,11 @@
     "title": "Limerick City (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Limerick_City_(UK_Parliament_constituency)",
     "revid": 1333115509
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Limerick",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/limerick",
+    "figure": "estimated number qualified to vote: about 3,200 in 1830"
    }
   },
   {
@@ -4125,6 +4250,11 @@
     "title": "Mayo (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Mayo_(UK_Parliament_constituency)",
     "revid": 1353522508
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Mayo",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-mayo",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4136,6 +4266,11 @@
     "title": "Meath (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Meath_(UK_Parliament_constituency)",
     "revid": 1379529889
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Meath",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-meath",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4158,6 +4293,11 @@
     "title": "Queen's County (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Queen's_County_(UK_Parliament_constituency)",
     "revid": 1333117290
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Queen's Co.",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/queens-co",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4180,6 +4320,11 @@
     "title": "Sligo (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Sligo_(UK_Parliament_constituency)",
     "revid": 1370837125
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Sligo",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/sligo",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4191,6 +4336,11 @@
     "title": "Tipperary (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Tipperary_(UK_Parliament_constituency)",
     "revid": 1379057724
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Tipperary",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-tipperary",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4202,6 +4352,11 @@
     "title": "Tralee (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Tralee_(UK_Parliament_constituency)",
     "revid": 1298327284
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Tralee",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/tralee",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4213,6 +4368,11 @@
     "title": "Westmeath (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Westmeath_(UK_Parliament_constituency)",
     "revid": 1353524357
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Westmeath",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-westmeath",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4235,6 +4395,11 @@
     "title": "Wicklow (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Wicklow_(UK_Parliament_constituency)",
     "revid": 1329970268
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wicklow",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wicklow",
+    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -4246,6 +4411,11 @@
     "title": "Bandon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Bandon_(UK_Parliament_constituency)",
     "revid": 1367730849
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Bandon Bridge",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/bandon-bridge",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4257,6 +4427,11 @@
     "title": "Dungannon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Dungannon_(UK_Parliament_constituency)",
     "revid": 1377415225
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Dungannon",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dungannon",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4268,6 +4443,11 @@
     "title": "Tralee (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Tralee_(UK_Parliament_constituency)",
     "revid": 1298327284
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Tralee",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/tralee",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4279,6 +4459,11 @@
     "title": "Bandon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Bandon_(UK_Parliament_constituency)",
     "revid": 1367730849
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Bandon Bridge",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/bandon-bridge",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4290,6 +4475,11 @@
     "title": "Carlow (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Carlow_(UK_Parliament_constituency)",
     "revid": 1369945187
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Carlow",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/carlow",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4301,6 +4491,11 @@
     "title": "Cashel (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Cashel_(UK_Parliament_constituency)",
     "revid": 1370932382
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Cashel",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/cashel",
+    "figure": "estimated number qualified to vote (by 1830)"
    }
   },
   {
@@ -4324,6 +4519,11 @@
     "title": "Dungannon (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Dungannon_(UK_Parliament_constituency)",
     "revid": 1377415225
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Dungannon",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/dungannon",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4335,6 +4535,11 @@
     "title": "Ennis (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Ennis_(UK_Parliament_constituency)",
     "revid": 1370553812
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Ennis",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/ennis",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4346,6 +4551,11 @@
     "title": "Enniskillen (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Enniskillen_(UK_Parliament_constituency)",
     "revid": 1328914231
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Enniskillen",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/enniskillen",
+    "figure": "estimated number qualified to vote"
    }
   },
   {
@@ -4380,6 +4590,11 @@
     "title": "Portarlington (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Portarlington_(UK_Parliament_constituency)",
     "revid": 1363457460
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Portarlington",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/portarlington",
+    "figure": "estimated number qualified to vote (by 1831)"
    }
   },
   {
@@ -4402,6 +4617,11 @@
     "title": "Sligo (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Sligo_(UK_Parliament_constituency)",
     "revid": 1370837125
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Sligo",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/sligo",
+    "figure": "number qualified to vote"
    }
   },
   {
@@ -4413,6 +4633,11 @@
     "title": "Tralee (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Tralee_(UK_Parliament_constituency)",
     "revid": 1298327284
+   },
+   "alsoIn": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Tralee",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/tralee",
+    "figure": "number qualified to vote"
    }
   }
  ]
