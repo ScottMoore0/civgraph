@@ -78,4 +78,6 @@ test('W41O-05 Democratic Left is one party id', () => {
   assert.ok(dl.formerIds.includes('democratic-left-ireland'));
   const resolver = createPartyResolver(/** @type {any} */ (loadRegistry('parties')));
   assert.equal(resolver.resolve('Democratic Left (Ireland)', { date: '1993-05-19' }).id, 'democratic-left');
+  // the retired page's address keeps answering, as one of democratic-left's previous slugs
+  assert.ok(resolver.mergedSlugsOf('democratic-left').includes('democratic-left-ireland'));
 });
