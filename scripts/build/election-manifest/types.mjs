@@ -221,6 +221,7 @@
  *   gallagher?: { electorate?: unknown },
  *   decision?: string,
  *   source?: { title?: string },
+ *   alsoIn?: { title?: string, url?: string, figure?: string },
  *   cause?: string,
  *   dateKind?: string,
  *   contested?: boolean,

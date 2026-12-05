@@ -134,3 +134,16 @@ export function writeJson(file, data) {
 export function slash(value) {
   return String(value).replace(/\\/g, '/');
 }
+
+/**
+ * The Electorate note's source for a Wikipedia electorate record (wikipedia-electorates.json):
+ * the article, and, where the History of Parliament's constituency page prints the same figure
+ * (the record's alsoIn, stream w42b-decisions), that page and the figure it prints.
+ * @param {{ source?: { title?: string }, alsoIn?: { title?: string, figure?: string } }} record
+ */
+export function wikipediaElectorateSource(record) {
+  const own = `Wikipedia, ${record.source?.title || 'constituency article'}`;
+  const also = record.alsoIn;
+  if (!also?.title) return own;
+  return `${own}; the same figure in ${also.title}${also.figure ? ` (${also.figure})` : ''}`;
+}

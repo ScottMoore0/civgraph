@@ -14,7 +14,7 @@ import { statesOf } from '@civgraph/registries/statuses.mjs';
 import { cleanedNameParts, cleanedWithFill, cleanPrintedName, fillText } from '@civgraph/core/printed-names.mjs';
 import { petitionsByContest } from '@civgraph/core/election-petitions.mjs';
 import { ROOT, ELECTION_ROOT, PRE1973_COUNCIL_BODY_SLUGS } from './context.mjs';
-import { normalizeName, parseNumber, readJson, slash } from './records.mjs';
+import { normalizeName, parseNumber, readJson, slash, wikipediaElectorateSource } from './records.mjs';
 /** @typedef {import('./types.mjs').SourceRow} SourceRow */
 /** @typedef {import('./types.mjs').SourceConstituency} SourceConstituency */
 /** @typedef {import('./types.mjs').ScraperCandidate} ScraperCandidate */
@@ -139,10 +139,11 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
   // Gallagher) wins: where one already gives the contest an electorate, the Wikipedia record is not
   // applied (owner's rule of 5 Dec 2026: Walker's figure stands unless a second independent source
   // backs Wikipedia's, and then the record belongs in the Walker review, citing both).
+  // A record the History of Parliament's constituency page agrees with (alsoIn) credits that page too.
   ['wikipedia-electorates.json', (doc) => (doc.records || []).forEach((r) => {
     if (walkerCorrectionIndex.get(String(r.sourceFile).replace(/\\/g, '/'))?.electorate) return;
     addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, true);
-    addWalkerCorrection(r.sourceFile, 'electorateSource', `Wikipedia, ${r.source?.title || 'constituency article'}`, true);
+    addWalkerCorrection(r.sourceFile, 'electorateSource', wikipediaElectorateSource(r), true);
   })],
   // NI House of Commons electorates 1921-69 printed by Elliott (1973) and given identically by
   // Boothroyd's Stormont results site, for contests whose files record none.

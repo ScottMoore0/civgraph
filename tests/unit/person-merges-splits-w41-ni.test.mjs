@@ -84,7 +84,9 @@ test('W41NI-04 the renamed candidacies: C. Patton (Dungannon 1946) and E. Caulfi
 test('W41NI-05 the leads research did not settle stay two people', () => {
   // L39 (133999/134272) and L55 (133968/144059) were settled by w42-ni-splits after the owner approved their
   // splits (5 Dec 2026): person-merges-splits-w42-ni.test.mjs.
-  for (const [a, b] of [[136460, 136461], [135586, 135871]]) {
+  // Finegan: the 1908 man (136460) joined the 1905-11 member 135765 (w42b-decisions, owner approval of
+  // 5 Dec 2026); the 1899 member 136461 stays apart (person-decisions-w42b.test.mjs).
+  for (const [a, b] of [[136461, 135765], [135586, 135871]]) {
     assert.ok(byId.has(a) && byId.has(b), `${a} and ${b} are both live`);
     assert.ok(!redirect.has(a) && !redirect.has(b), `${a} and ${b} redirect nowhere`);
   }
