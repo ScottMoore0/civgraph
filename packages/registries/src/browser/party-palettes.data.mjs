@@ -550,6 +550,10 @@ export default {
    "#b03a2e"
   ],
   [
+   "irish transport and general workers union",
+   "#cc5a1e"
+  ],
+  [
    "no label",
    "#d4d4d4"
   ]
@@ -843,6 +847,10 @@ export default {
   [
    "irish-parliamentary-party",
    "#99ff66"
+  ],
+  [
+   "irish-transport-and-general-workers-union",
+   "#cc5a1e"
   ],
   [
    "irish-unionist-alliance",
