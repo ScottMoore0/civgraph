@@ -42,9 +42,10 @@
  * --fix rewrites the references that need no rename at all: a comment naming a test file by
  * its full path under the tests folder names it by its file name instead (`config.test.mjs`),
  * which stays true wherever the file moves. Only where that is safe:
- *   - code files (.js .mjs .cjs .py) that are not served to a browser or deployed as a
- *     Function (site/, functions/, packages/map/, render/, and every source packages/served.json
- *     maps), so no served byte or cache token changes;
+ *   - code files (.js .mjs .cjs .py) a browser never fetches as they are (not under site/,
+ *     functions/, packages/map/, render/ or src/, nor a source packages/served.json maps), so no
+ *     served file's bytes or cache token change; bundled code (packages/api) changes only in
+ *     comments;
  *   - whole-line comments (// /* * in JavaScript, # in Python), never code or strings;
  *   - not a command line (node, npx, npm, python, --test, --config: a command needs the path);
  *   - each tests/ path on the line names a tracked test file (*.test.mjs, *.spec.cjs, ...) whose
