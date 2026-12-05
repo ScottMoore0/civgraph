@@ -23,11 +23,21 @@ that), the person kept by a merge (it keeps its own keys), a label fill declared
 label-blanked-identity-keys.csv (the declared key is the person's candidate id before and after), a
 split's kept half (its evidence), a rename (its match keys), and the drop ids a re-stamp takes back.
 Registered non-candidates (900001+) are outside it.
+
+It also checks that a published id that redirected before the re-stamp still redirects after it
+(lost_redirects). Until 5 Dec 2026 nothing did: a second re-stamp after w41-offices-merges and
+w41-ni-merges deleted the 66 merge-log rows of their confirmed merges and the survivors' mergedFrom
+(the registry build joined each half straight back into its survivor), and the gate said OK, as the
+ids kept their identities. A published id that was merged away (a drop in the merge log before the
+re-stamp, or in a survivor's mergedFrom) must still have its merge-log row, still be in a survivor's
+mergedFrom if it was before, and still lead to a person; or, revived as a person of its own, be a
+split the papers settled (person_id_kept_apart.csv holds the two halves apart).
 """
 import csv
 import json
 import os
 
+import kept_apart
 import person_id_issued
 
 NONCANDIDATE_FIRST = person_id_issued.NONCANDIDATE_FIRST
@@ -105,6 +115,85 @@ def failures(before, after, published_ids, drops=None, published_as=None, merged
     return out
 
 
+def _absorbed(doc):
+    """{drop id: survivor id} from the mergedFrom of a registry document's candidate persons."""
+    out = {}
+    for k, p in _persons(doc).items():
+        for d in p.get('mergedFrom') or []:
+            n = person_id_issued._candidate_id(d)
+            if n:
+                out[n] = k
+    return out
+
+
+def _logged(rows):
+    """{drop id: keep id} from merge-log rows (the first row of a drop counts)."""
+    out = {}
+    for row in rows or ():
+        d, k = person_id_issued._candidate_id(row.get('drop')), person_id_issued._candidate_id(row.get('keep'))
+        if d and k:
+            out.setdefault(d, k)
+    return out
+
+
+def lost_redirects(before, after, published_ids, log_before, log_after, apart_rules=()):
+    """One line per published id that redirected before the re-stamp and does not after it.
+
+    before, after: the registry documents before and after the re-stamp. published_ids: the ledger's ids.
+    log_before, log_after: the rows of person_id_merges.csv before and after it (dicts with keep and drop).
+    apart_rules: kept_apart.load(), the splits the papers settled.
+
+    A published id redirected before when it was no person of the registry and was a drop of the merge
+    log or in a survivor's mergedFrom. After the re-stamp it must:
+      - not be a person of its own, unless person_id_kept_apart.csv holds it apart from the person its
+        survivor is now (an approved split);
+      - keep a merge-log row, if it had one;
+      - stay in a survivor's mergedFrom, if it was in one;
+      - lead, through the merge log and mergedFrom, to a person.
+    """
+    was, now = _persons(before), _persons(after)
+    absorbed_before, absorbed_after = _absorbed(before), _absorbed(after)
+    logged_before, logged_after = _logged(log_before), _logged(log_after)
+
+    def leads_to(pid):
+        seen = set()
+        while pid is not None and pid not in now and pid not in seen:
+            seen.add(pid)
+            pid = absorbed_after.get(pid) or logged_after.get(pid)
+        return pid if pid in now else None
+
+    def keys(e):
+        return set(e.get('sourceIds') or []) | set(e.get('sourcePersonIds') or [])
+
+    out = []
+    for raw in published_ids:
+        d = person_id_issued._candidate_id(raw)
+        if not d or d in was or (d not in logged_before and d not in absorbed_before):
+            continue
+        keep = absorbed_before.get(d) or logged_before.get(d)
+        if d in now:
+            holder = leads_to(keep)
+            if holder is not None and kept_apart.apart(apart_rules, keys(now[d]), keys(now[holder])):
+                continue
+            out.append(f'person {d}: redirect lost: merged into {keep} before the re-stamp, now a person of its own, '
+                       f'{describe(now[d])}; an approved split is listed in person_id_kept_apart.csv')
+            continue
+        if d in logged_before and d not in logged_after:
+            out.append(f'person {d}: redirect lost: its merge-log row (into {logged_before[d]}) is gone from person_id_merges.csv')
+        if d in absorbed_before and d not in absorbed_after:
+            out.append(f'person {d}: redirect lost: no longer in the mergedFrom of {absorbed_before[d]} or of any person')
+        if (d in logged_after or d in absorbed_after) and leads_to(d) is None:
+            out.append(f'person {d}: redirect lost: its merge-log row and mergedFrom lead to no person')
+    return out
+
+
+def _rows(path):
+    if not path or not os.path.exists(path):
+        return []
+    with open(path, encoding='utf-8', newline='') as fh:
+        return list(csv.DictReader(fh))
+
+
 def merged_into_from_logs(paths):
     """{drop: keep} from merge logs with keep and drop columns (missing files skipped)."""
     out = {}
@@ -140,5 +229,7 @@ def check_files(repo):
     curated = json.load(open(curated_file, encoding='utf-8')).get('persons') if os.path.exists(curated_file) else {}
     ids = ledger.get('ids') or []
     fails = failures(before, after, ids, drops, published_as, merged, curated)
+    fails += lost_redirects(before, after, ids, _rows(os.path.join(snap, 'person_id_merges.before.csv')),
+                            _rows(os.path.join(pers, 'person_id_merges.csv')), kept_apart.load())
     persons_after = _persons(after)
     return fails, sum(1 for i in ids if person_id_issued._candidate_id(i) in persons_after), None

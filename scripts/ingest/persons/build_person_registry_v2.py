@@ -874,10 +874,36 @@ def main():
     # A confirmed pair declared one man over the relatives and official-id vetoes (John Beirne,
     # ei_relatives.load_overrides) keeps its prior join; no other pair is affected.
     overrides = ei_relatives.load_overrides()
+    # The drop ids the last build merged away, by survivor (person_id_issued.last_drops). A group
+    # that was one of them is not joined back into its survivor here: it takes its drop id back and
+    # the merge pass merges it again, so its merge-log row and the survivor's mergedFrom are written
+    # again at every re-stamp (person_id_issued.held_back_drops).
+    drops = person_id_issued.last_drops(old_reg, os.path.join(OUT, 'person_id_merges.csv'))
+    drop_keep_years = person_id_issued.keep_years_of_drops(os.path.join(OUT, 'person_id_merges.csv'))
+    held_back, held_drops = {}, set()
     for pid, keys in by_prior.items():
         if len(keys) < 2:
             continue
         keys.sort(key=lambda k: (career_half(k), -len(merged[k]), str(k)))
+        if drops.get(pid):
+            held = person_id_issued.held_back_drops(
+                [(k, [r['year'] for r in merged[k] if r['year']]) for k in keys],
+                [(d, y) for d, y in drops[pid] if d not in prev], drop_keep_years, held_drops)
+            # A drop held as several groups is the one person the last build merged: joined again.
+            first = {}
+            for k in keys:
+                if k in held and held[k] not in first:
+                    first[held[k]] = k
+                    held_back[k] = held[k]
+                elif k in held:
+                    lead_k = first[held[k]]
+                    merged[lead_k].extend(merged.pop(k))
+                    for g in (lead_k, k):
+                        if g[0] == 'name':
+                            name_joined[lead_k].add(g[1])
+            keys = [k for k in keys if k not in held]
+            if len(keys) < 2:
+                continue
         lead = keys[0]
         contests = {r['key'] for r in merged[lead]}
         # A prior join the source now contradicts is not kept. Two groups naming different
@@ -992,7 +1018,6 @@ def main():
     next_id = max(next_id, prev_max + 1, issued + 1)
     # A group merged away at the last build takes its drop id back rather than a new one, so a
     # re-stamp with no input change changes nothing (person_id_issued.reclaim_drop).
-    drops = person_id_issued.last_drops(old_reg, os.path.join(OUT, 'person_id_merges.csv'))
     drops_reclaimed = 0
 
     def reclaim(person_ids, source_ids, match_keys, claimed):
@@ -1050,6 +1075,8 @@ def main():
 
     evidence = []
     for k, v in merged.items():
+        if k in held_back:  # a half the last build merged away: its drop id, never its survivor's
+            continue
         persons = {r['src'] for r in v if r['src']}
         sources = {r['id'] for r in v if r['id'] and r['id'] not in bad_ids}
         # An official person id is evidence too: half of a career split by its official ids
@@ -1082,7 +1109,7 @@ def main():
         by_evidence[k] = pid
     curated_by_pid = {pid: p for pid, p in curated.values()}
 
-    entities, matched, reclaimed, seen_pid = [], 0, 0, set(by_evidence.values())
+    entities, matched, reclaimed, seen_pid = [], 0, 0, set(by_evidence.values()) | set(held_back.values())
     for k, v in sorted(merged.items(), key=lambda kv: (-len(kv[1]), str(kv[0]))):
         names = sorted({r['name'] for r in v}, key=lambda s: (-len(s), s))
         mks = {matchkey(n) for n in names}
@@ -1090,7 +1117,7 @@ def main():
         if k in by_evidence:
             owned = by_evidence[k]
             hit = (owned, curated_by_pid[owned]) if owned in curated_by_pid else None
-        if hit and (hit[0] not in seen_pid or by_evidence.get(k) == hit[0]):
+        if hit and k not in held_back and (hit[0] not in seen_pid or by_evidence.get(k) == hit[0]):
             pid, cur = hit
             seen_pid.add(pid)
             matched += 1
@@ -1101,13 +1128,14 @@ def main():
         else:
             group_sources = sorted({r['id'] for r in v if r['id'] and r['id'] not in bad_ids})
             group_persons = sorted({r['src'] for r in v if r['src']})
-            kept = by_evidence.get(k)
-            if kept is None:
+            # A half held back from its survivor's prior join takes the drop id it had (above).
+            back = held_back.get(k)
+            kept = None if back is not None else by_evidence.get(k)
+            if kept is None and back is None:
                 kept = reclaim(group_persons, group_sources, mks, seen_pid)
             # No prior person is this group's own: if the last build merged it away, its drop id
             # (person_id_issued.reclaim_drop), so a re-stamp with no input change is a no-op.
-            back = None
-            if kept is None and drops:
+            if back is None and kept is None and drops:
                 pointed = set()
                 for sp in group_persons:
                     pointed |= prev_by_person.get(sp, set())

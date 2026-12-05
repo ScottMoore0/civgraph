@@ -231,7 +231,7 @@ def main():
                   ensure_ascii=False, indent=1)
     if cand and not args.stamp_only:
         with open(ALIAS, 'w', encoding='utf-8', newline='') as fh:
-            w = csv.DictWriter(fh, fieldnames=list(cand[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=list(cand[0].keys()), lineterminator='\n')
             w.writeheader(); w.writerows(cand)
 
     # --- stamp name_id on every candidacy

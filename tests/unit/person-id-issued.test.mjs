@@ -177,3 +177,112 @@ test('the committed registry: no live person holds an id the merge log gave away
   assert.ok(typeof reg.idHighWater === 'number', 'the registry records idHighWater');
   assert.equal(reg.idHighWater, hw, 'idHighWater is the highest id the registry knows');
 });
+
+// A confirmed merge survives the next re-stamp (5 Dec 2026). A merge on a confirmed pair
+// (person_id_confirmed_merges.csv) leaves the survivor holding both halves' source ids, so the next
+// registry build joined the half straight back into it by a prior join: no merge, so no mergedFrom
+// and no merge-log row. The second re-stamp after w41-offices-merges and w41-ni-merges deleted 66 log
+// rows and their survivors' mergedFrom. Now the half is held back from the join and takes its drop id
+// back, and the merge pass merges it again. held_back_drops picks the groups.
+function heldBack(t, cases) {
+  const code = [
+    'import json, runpy',
+    "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+    `cases = json.loads(${JSON.stringify(JSON.stringify(cases))})`,
+    'out = []',
+    'for c in cases:',
+    '    claimed = set(c.get("claimed", []))',
+    '    keep_years = {int(k): v for k, v in c["keepYears"].items()}',
+    '    got = m["held_back_drops"]([(g, ys) for g, ys in c["groups"]], [tuple(d) for d in c["drops"]], keep_years, claimed)',
+    '    out.append({"held": {g: d for g, d in sorted(got.items())}, "claimed": sorted(claimed)})',
+    'print(json.dumps(out))',
+  ].join('\n');
+  return runPython(t, code);
+}
+
+test('held_back_drops: the halves a confirmed merge put into a survivor, each with its drop id', (t) => {
+  const out = heldBack(t, [
+    // Joan Burton: her 1991 Mulhuddart row lies inside her own 1989-2020, so it goes to the drop only
+    // because the drop needs it to span 1991-1991; the lead keeps 100702.
+    { groups: [['ei:3781', [1989, 1992, 2020]], ['ie:8944', [1991]]], drops: [[129739, '1991-1991']], keepYears: { 129739: '1989-2020' } },
+    // James Mark: the 1923-1926 half is two groups (J. Mark| 1923, James Mark|UUP 1926); both are held.
+    { groups: [['James Mark|', [1929, 1932, 1938]], ['James Mark|UUP', [1926]], ['J. Mark|', [1923]]], drops: [[141251, '1923-1926']], keepYears: { 141251: '1929-1938' } },
+    // Walter A Elliott: the drop (1949-1958, four rows) is the larger group, the survivor one row of 1961.
+    { groups: [['Walter A Elliott|UUP', [1949, 1952, 1955, 1958]], ['Walter A Elliott|', [1961]]], drops: [[134027, '1949-1958']], keepYears: { 134027: '1961-1961' } },
+    // No set of groups spans the drop's years (the half has gained a row): not held, the gate reports it.
+    { groups: [['a', [1961, 1962]], ['b', [1959, 1964]]], drops: [[149473, '1959-1959']], keepYears: { 149473: '1961-1962' } },
+    // One group only, or a drop already held elsewhere: nothing held; a group is always left.
+    { groups: [['a', [1991]]], drops: [[129739, '1991-1991']], keepYears: { 129739: '1989-2020' } },
+    { groups: [['a', [1989, 2020]], ['b', [1991]]], drops: [[129739, '1991-1991']], keepYears: { 129739: '1989-2020' }, claimed: [129739] },
+    // Two drops of one survivor (both Andrew Wilson halves), each to its own group.
+    { groups: [['ei:9', [2014, 2019, 2023]], ['dc:1', [2001, 2005, 2011]], ['dc:2', [2011]]], drops: [[173059, '2001-2011'], [173070, '2011-2011']], keepYears: { 173059: '2014-2023', 173070: '2014-2023' } },
+    // No years recorded for the drop: not held.
+    { groups: [['a', [1990]], ['b', [1985]]], drops: [[5, '']], keepYears: {} },
+  ]);
+  if (out === null) return;
+  assert.deepEqual(out.map((o) => o.held), [
+    { 'ie:8944': 129739 },
+    { 'J. Mark|': 141251, 'James Mark|UUP': 141251 },
+    { 'Walter A Elliott|UUP': 134027 },
+    {},
+    {},
+    {},
+    { 'dc:1': 173059, 'dc:2': 173070 },
+    {},
+  ]);
+  assert.deepEqual(out[0].claimed, [129739]);
+  assert.deepEqual(out[5].claimed, [129739], 'claimed is left as it was');
+});
+
+test('keep_years_of_drops reads the survivor years the merge log recorded, first row of a drop', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'person-id-keep-years-'));
+  try {
+    const logPath = join(dir, 'person_id_merges.csv');
+    writeFileSync(logPath, 'class,keep,drop,name,keep_years,drop_years,evidence\nX,100702,129739,Joan Burton,1989-2020,1991-1991,\nY,1,129739,Other,1-2,3-4,\nZ,5,abc,Bad,1-2,3-4,\n');
+    const code = [
+      'import json, runpy',
+      "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+      `print(json.dumps([m['keep_years_of_drops'](${JSON.stringify(logPath)}), m['keep_years_of_drops'](${JSON.stringify(join(dir, 'missing.csv'))})]))`,
+    ].join('\n');
+    const out = runPython(t, code);
+    if (out === null) return;
+    assert.deepEqual(out, [{ 129739: '1989-2020' }, {}]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the registry build holds a merged-away half back from its survivor\'s prior join', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/build_person_registry_v2.py', REPO), 'utf8');
+  const at = (re) => src.search(re);
+  assert.ok(at(/person_id_issued\.held_back_drops\(/) > 0, 'the prior-join loop asks held_back_drops');
+  assert.ok(at(/person_id_issued\.held_back_drops\(/) < at(/lead = keys\[0\]\n\s+contests = \{r\['key'\] for r in merged\[lead\]\}/),
+    'before it picks the lead and joins');
+  assert.match(src, /keys = \[k for k in keys if k not in held\]/, 'a held group is not joined');
+  assert.match(src, /if k in held_back:\s+# a half the last build merged away/, 'a held group claims no prior id by evidence');
+  assert.match(src, /back = held_back\.get\(k\)/, 'a held group takes its drop id');
+  assert.match(src, /seen_pid = \[\], 0, 0, set\(by_evidence\.values\(\)\) \| set\(held_back\.values\(\)\)|set\(by_evidence\.values\(\)\) \| set\(held_back\.values\(\)\)/);
+});
+
+// The invariant the second re-stamp broke: every drop a survivor's mergedFrom names has its merge-log
+// row, with that survivor as keep, so it redirects (D1 person_merges, the Browse aliases).
+test('the committed registry: every id in a survivor\'s mergedFrom has its merge-log row with that keep', () => {
+  const pers = new URL('data/elections/persons/', REPO);
+  const reg = JSON.parse(readFileSync(new URL('person_registry.json', pers), 'utf8'));
+  const lines = readFileSync(new URL('person_id_merges.csv', pers), 'utf8').split(/\r?\n/).filter(Boolean);
+  const head = lines[0].split(',');
+  const ki = head.indexOf('keep');
+  const di = head.indexOf('drop');
+  const keepOf = new Map();
+  for (const line of lines.slice(1)) {
+    const cells = line.split(',');
+    if (!keepOf.has(cells[di])) keepOf.set(cells[di], cells[ki]);
+  }
+  const missing = [];
+  for (const e of reg.entities) {
+    for (const d of e.mergedFrom || []) {
+      if (keepOf.get(String(d)) !== String(e.personId)) missing.push(`${d} -> ${e.personId}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});

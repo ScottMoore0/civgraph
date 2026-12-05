@@ -143,7 +143,7 @@ def main():
 
     rows.sort(key=lambda r: (-r['severity'], -int(r['span'] or 0)))
     with open(OUT, 'w', encoding='utf-8', newline='') as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()), lineterminator='\n')
         w.writeheader(); w.writerows(rows)
 
     over = [r for r in rows if r['kind'] == 'OVER-MERGE']
@@ -167,18 +167,28 @@ def main():
 
 
 def gate_published_ids():
-    """Fail the persons step when a published id is handed to another identity (published_person_ids.py)."""
+    """Fail the persons step when a published id is handed to another identity, or a published id that
+    redirected stops redirecting (published_person_ids.py)."""
     fails, checked, note = published_person_ids.check_files(REPO)
     if note:
         print(f"\n  published person ids: {note}")
         return
-    if fails:
-        print(f"\nPUBLISHED PERSON IDS CHANGED IDENTITY: {len(fails)} published id(s) would be given to another person:")
-        for line in fails:
+    changed = [f for f in fails if ': redirect lost:' not in f]
+    lost = [f for f in fails if ': redirect lost:' in f]
+    if changed:
+        print(f"\nPUBLISHED PERSON IDS CHANGED IDENTITY: {len(changed)} published id(s) would be given to another person:")
+        for line in changed:
             print(f"  {line}")
         print("  Keep the new rows apart (label-blanked-identity-keys.csv, person_id_kept_apart.csv) or take it to the owner.")
+    if lost:
+        print(f"\nPUBLISHED PERSON ID REDIRECTS LOST: {len(lost)} finding(s) on published ids merged away before this re-stamp:")
+        for line in lost:
+            print(f"  {line}")
+        print("  A retired id keeps its redirect; a split needs the owner's approval and a person_id_kept_apart.csv row.")
+    if fails:
         sys.exit(1)
-    print(f"\n  published person ids: OK ({checked:,} published ids that are persons keep their identity)")
+    print(f"\n  published person ids: OK ({checked:,} published ids that are persons keep their identity; "
+          "every published id merged away still redirects)")
 
 
 if __name__ == '__main__':
