@@ -4,6 +4,7 @@
 // contest itself lists, or the build would show a count nobody stood in.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -91,7 +92,7 @@ test('RLC-05 every candidate in a count file is one the contest lists', () => {
 });
 
 test('RLC-06 the manifest build lays the local count files over the contests and keeps their person ids', () => {
-  const builder = readFileSync(path.join(ROOT, 'scripts', 'build', 'build-test2-election-manifest.mjs'), 'utf8');
+  const builder = readBuilderSource('scripts/build/build-test2-election-manifest.mjs');
   assert.match(builder, /ROI_LOCAL_COUNTS_ROOT = path\.join\(ROOT, 'data', 'elections', 'roi-local-counts'\)/);
   assert.match(builder, /entry\?\.bodySlug === 'ireland-local' \? ROI_LOCAL_COUNTS_ROOT/);
   assert.match(builder, /carrySourcePersonId && localCandidate\?\.sourcePersonId \? \{ source_person_id: localCandidate\.sourcePersonId \}/);

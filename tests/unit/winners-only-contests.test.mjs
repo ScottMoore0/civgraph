@@ -6,6 +6,7 @@
  * (test fixture winners-only/labour-panel.json) is run through each step.
  */
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { contestStatusForResult, summarizeResult } from '@civgraph/core/election-domain.mjs';
@@ -51,7 +52,7 @@ test('the manifest: the record carries the field and is contested, never unoppos
 test('the manifest builder uses core\'s rule and expects no transfers from a winners-only contest', () => {
   // Bracket index-signature reads (noPropertyAccessFromIndexSignature, w20-refactor2) are read as dot access.
   const dotted = (text) => text.replace(/(?<=[\w$)\]])(\?\.)?\['([A-Za-z_$][\w$]*)'\]/g, (_m, optional, name) => `${optional ? '?.' : '.'}${name}`);
-  const source = dotted(readFileSync(new URL('../../scripts/build/build-test2-election-manifest.mjs', import.meta.url), 'utf8'));
+  const source = dotted(readBuilderSource('scripts/build/build-test2-election-manifest.mjs'));
   assert.match(source, /ElectionDomain\.contestStatusForResult\(/);
   assert.doesNotMatch(source, /^function contestStatusForResult\(/m, 'no copy of the rule in the builder');
   assert.match(source, /ElectionDomain\.isWinnersOnlyRecord\(result\)\) return false/);

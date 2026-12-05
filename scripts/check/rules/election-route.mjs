@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { mapAppSourceFiles, readElectionManagerSource, readMapAppSource } from '../../lib/map-app-source.mjs';
+import { readBuilderSource } from '../../lib/builder-source.mjs';
 import { BROWSE_DIR, ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_REPORT } from '@civgraph/loader/paths.mjs';
 // The map's fixed colours are the colours registry's (data/registries/colours.json), read through this view.
 import { MAP_COLOURS } from '@civgraph/map/views/colours.mjs';
@@ -100,7 +101,7 @@ const tableColumnMenuSource = readFileSync('packages/map/src/table-column-menu.m
 const electionDomainSource = dotted(readFileSync('packages/core/src/election-domain.mjs', 'utf8'));
 const electionViewModelSource = dotted(readFileSync('packages/core/src/election-view-model.mjs', 'utf8'));
 const electionRendererSource = dotted(readFileSync('packages/map/src/views/election-renderer.mjs', 'utf8'));
-const electionManifestBuilderSource = readFileSync('scripts/build/build-test2-election-manifest.mjs', 'utf8');
+const electionManifestBuilderSource = readBuilderSource('scripts/build/build-test2-election-manifest.mjs');
 // Boundary changes between consecutive timeline editions (scripts/build/timeline-changes.py,
 // data/timeline-changes/). They replace the Play-only transition overlays of
 // data/timeline-transition-overlays/, whose source sidecars were untracked: a clean checkout
@@ -117,7 +118,7 @@ const readTimelineChangePair = (id) => {
   const entry = timelineChangePairs[id] || null;
   return { entry, data: entry?.path ? JSON.parse(readFileSync(entry.path, 'utf8')) : null };
 };
-const browseIndexBuilderSource = readFileSync('scripts/build/build-browse-indexes.mjs', 'utf8');
+const browseIndexBuilderSource = readBuilderSource('scripts/build/build-browse-indexes.mjs');
 const electionDataAuditSource = readFileSync('scripts/check/rules/election-data-audit.mjs', 'utf8');
 const uiControllerSource = dotted(readFileSync('packages/map/src/ui-controller.js', 'utf8'));
 const mapControllerSource = dotted(readFileSync('packages/map/src/renderer/map-controller.js', 'utf8'));

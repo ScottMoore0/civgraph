@@ -1,6 +1,7 @@
 // scripts/lib/source-availability.mjs: a source gone from its publisher is kept and shows it.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import { REMOVED_FROM_SOURCE_CHIP, sourceAvailabilityDisplay, sourceAvailabilityLinks } from '../../scripts/lib/source-availability.mjs';
 import { readApprovedPublicationGate } from '../../scripts/lib/approved-publication-index.mjs';
@@ -77,7 +78,7 @@ test('the gate marks exactly the 10 NISRA publications, 15 Open Data NI and 93 d
 });
 
 test('the Browse build shows availability through the existing status chips', () => {
-  const build = readFileSync(new URL('../../scripts/build/build-browse-indexes.mjs', import.meta.url), 'utf8');
+  const build = readBuilderSource('scripts/build/build-browse-indexes.mjs');
   assert.match(build, /sourceAvailabilityDisplay\(entry\.availability\)/);
   assert.match(build, /status: entry\.status \|\| availability\?\.status \|\| statusChips\[0\] \|\| null/);
   assert.match(build, /sourceAvailabilityLinks\(entry\.url, entry\.availability\)/);

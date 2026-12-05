@@ -4,6 +4,7 @@
 // the area-results subtitle; the interface translates each form by its "{n} ..." pattern.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readBuilderSource } from '../../scripts/lib/builder-source.mjs';
 import { readFileSync } from 'node:fs';
 import { countNoun } from '@civgraph/core/format.js';
 import { areaResultsSubtitle } from '@civgraph/core/area-results.mjs';
@@ -33,7 +34,7 @@ test('the area-results subtitle uses the registry singular for one area', () => 
 
 test('no election subtitle is written as "N constituencies" without the singular', () => {
   for (const file of ['scripts/build/build-test2-election-manifest.mjs', 'packages/map/app/election-manager.js', 'packages/map/src/ui-controller.js']) {
-    const source = readFileSync(file, 'utf8');
+    const source = file === 'scripts/build/build-test2-election-manifest.mjs' ? readBuilderSource(file) : readFileSync(file, 'utf8');
     // "results for 63 of 166 LEAs" counts the total, which is never one.
     assert.doesNotMatch(source, /(?<!of )\$\{[^}]*\}\s(constituencies|LEAs|DEAs)`/, `${file} forms a plural count without countNoun`);
   }
