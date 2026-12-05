@@ -379,15 +379,26 @@ function mapTransfersMarkup() {
  * selection the app passes animateStages, and the viewer colours (views/colours.mjs), which the app
  * hands them as globalThis.civgraphViewerColours.
  */
+/** The Transfers sample's count, with each candidate's name split into Firstname and Surname as the count files give it to the classic viewer. */
+const STV_VIEWER_PAYLOAD = {
+  Constituency: {
+    ...TRANSFERS_SAMPLE.payload.Constituency,
+    countGroup: TRANSFERS_SAMPLE.payload.Constituency.countGroup.map((row) => {
+      if (row.Candidate_Id === 'nontransferable') return row;
+      const [first = '', ...rest] = row.candidateName.split(' ');
+      return { ...row, Firstname: first, Surname: rest.join(' ') };
+    }),
+  },
+};
 const STV_VIEWER_SAMPLE = {
-  payload: TRANSFERS_SAMPLE.payload,
+  payload: STV_VIEWER_PAYLOAD,
   colours: VIEWER_COLOURS,
   selection: { date: 'sample', electedBody: TRANSFERS_SAMPLE.bodySlug, constituency: TRANSFERS_SAMPLE.constituency },
 };
 
 function mapStvViewerMarkup() {
   const renderer = createElectionRenderer({ activeBundle: {}, currentResults: () => [], isLocalGovernmentElection: () => false, localBodyCount: () => 0 });
-  return renderer.renderAnimationNotice({ hasCountDetail: true, animationPayload: TRANSFERS_SAMPLE.payload, constituency: TRANSFERS_SAMPLE.constituency });
+  return renderer.renderAnimationNotice({ hasCountDetail: true, animationPayload: STV_VIEWER_PAYLOAD, constituency: TRANSFERS_SAMPLE.constituency });
 }
 
 /**
