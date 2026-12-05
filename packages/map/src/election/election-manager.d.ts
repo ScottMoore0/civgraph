@@ -16,6 +16,11 @@ import type { Test2ElectionManager } from '../../app/election-manager.js';
 import type { GroupedYearMethods } from './grouped-year-methods.js';
 import type { ElectionGroupMethods } from './election-group-methods.js';
 import type { TransfersSvgMethods } from './transfers-svg-methods.js';
+import type { BundleMethods } from './bundle-methods.js';
+import type { MapStyleMethods } from './map-style-methods.js';
+import type { PaletteMethods } from './palette-methods.js';
+import type { ResultsModelMethods } from './results-model-methods.js';
+import type { LegendMethods } from './legend-methods.js';
 import type { ElectionRecord, ElectionResult } from '../../../core/src/election-view-model.mjs';
 
 /**
@@ -25,7 +30,12 @@ import type { ElectionRecord, ElectionResult } from '../../../core/src/election-
 type MethodsOf<T> = { [K in keyof T as T[K] extends (...args: never[]) => unknown ? K : never]: T[K] };
 
 /** The manager with the methods installMethods puts on its prototype. */
-export type ElectionManager = Test2ElectionManager & GroupedYearMethods & ElectionGroupMethods & TransfersSvgMethods;
+export type ElectionManager = Test2ElectionManager & GroupedYearMethods & ElectionGroupMethods & TransfersSvgMethods
+  & MethodsOf<BundleMethods>
+  & MethodsOf<MapStyleMethods>
+  & MethodsOf<PaletteMethods>
+  & MethodsOf<ResultsModelMethods>
+  & MethodsOf<LegendMethods>;
 
 /** What the manager uses of the map app (packages/map/app/app.js and its method modules). */
 export interface ElectionHost extends Pick<MapApp,

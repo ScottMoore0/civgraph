@@ -1,11 +1,9 @@
 import {
-  buildRepairedLabelValueExpression,
   repairFeatureProperties
 } from '../src/renderer/feature-property-repairs.js';
 import maplibregl from 'maplibre-gl';
 import {
-  createElectionRenderer,
-  numericColour as sharedNumericColour
+  createElectionRenderer
 } from '../src/views/election-renderer.mjs';
 import { MainElectionPaneContract } from '../src/election-main-pane-contract.mjs';
 import {
@@ -39,63 +37,36 @@ import { formatDisplayDate } from '../../core/src/date-format.mjs';
 import { COUNT_WORDS_TEXT, countFiguresAsVotes, countWordOfElection, electedOrderText, nonTransferableNote, paperValueOfResult, statusText, transferOutLabel } from '../src/election/count-words.mjs';
 import { contestStages, electionOrder } from '../../core/src/stv-stages.mjs';
 import {
-  colourForMode as paletteColourForMode,
-  knownPartyColour as paletteKnownPartyColour,
-  mainPanePartyColour as paletteMainPanePartyColour,
   MODE_LABELS,
-  partyColourForResult as palettePartyColourForResult,
-  safeCssColour,
-  usesMainRoiPartyPalette as paletteUsesMainRoiPartyPalette
+  safeCssColour
 } from '../src/election/palette.mjs';
 import {
-  averageNumbers,
-  buildCandidateDelta as modelBuildCandidateDelta,
   buildCouncilSummary,
   buildLocalPartySummary,
   buildStvTransferContext,
-  candidateDeltaAreaKey as modelCandidateDeltaAreaKey,
-  candidateDeltaLookupKey as modelCandidateDeltaLookupKey,
-  candidateDeltasEligible as modelCandidateDeltasEligible,
-  candidateFirstPrefPct as modelCandidateFirstPrefPct,
-  candidateFirstPrefValue as modelCandidateFirstPrefValue,
   finiteNumber,
-  isCouncilAggregateResult as modelIsCouncilAggregateResult,
-  isForumResult as modelIsForumResult,
-  isLocalGovernmentElection as modelIsLocalGovernmentElection,
-  isPluralityElection as modelIsPluralityElection,
-  isPluralityResult as modelIsPluralityResult,
-  isReferendumElection as modelIsReferendumElection,
-  isSingleSeatFptpResult as modelIsSingleSeatFptpResult,
   isStvResult,
   normalizedCountSequence,
   numberOrZero,
-  previousResultsForCouncil as modelPreviousResultsForCouncil,
   previousSourceCount,
   referendumOutcomeRows as modelReferendumOutcomeRows,
-  referendumStats as modelReferendumStats,
   selectedPaneStatusKind,
   shouldDashAfterTerminalTransfer,
   sumNumbers,
   terminalTransferOutCount,
   terminalTransferOutDisplayRow,
-  withCandidateDeltas as modelWithCandidateDeltas,
-  withCouncilDeltas as modelWithCouncilDeltas,
-  withLocalPartyDeltas as modelWithLocalPartyDeltas,
-  withPartyDeltas as modelWithPartyDeltas
+  withCouncilDeltas as modelWithCouncilDeltas
 } from '../src/election/results-model.mjs';
 import { sourceListHtml } from '../src/election/source-list.mjs';
-import { resultAreaKeys, resultForFeature, resultMatchExpression } from '../src/election/area-join.mjs';
+import { resultAreaKeys, resultForFeature } from '../src/election/area-join.mjs';
 import {
   fetchCitations,
   fetchConstituencyDetail,
   fetchElectionManifest,
-  fetchFeatureIndex,
-  fetchResultsBundle,
   fetchTrendBundle,
   useElectionsApi
 } from '../src/election/transport.mjs';
 import {
-  cachedLoad,
   createElectionCaches,
   ELECTION_CACHE_LIMITS,
   mapWithConcurrency,
@@ -140,13 +111,17 @@ import { addElectionGroups, groupsByMember, inGroupTimelineSeries, withoutGroupM
 import { ELECTION_LOAD } from '../src/election/load-state.mjs';
 import { createFlag, createState, defineFlagFields, setHidden } from '../src/state-helpers.mjs';
 import { installMethods } from '../src/app/install-methods.mjs';
+import { BundleMethods } from '../src/election/bundle-methods.js';
+import { MapStyleMethods } from '../src/election/map-style-methods.js';
+import { PaletteMethods } from '../src/election/palette-methods.js';
+import { ResultsModelMethods } from '../src/election/results-model-methods.js';
+import { LegendMethods } from '../src/election/legend-methods.js';
 import { escapeHtml, formatChange, formatElectionDate, formatFixedPercent, formatNumber, formatPercent, formatSignedPercent, NO_POLL_LABELS, NO_VOTES_CELL, NOT_RECORDED_CELL, rankLabel, shortElectionBody, valueWithChange } from '../src/election/pane-format.mjs';
 import { withMethods } from '../src/election/manager-this.mjs';
-import { councilFeatureAliases, electionIdProperty, normalizeName, resultKeys } from '../src/election/result-match.mjs';
+import { electionIdProperty, normalizeName, resultKeys } from '../src/election/result-match.mjs';
 import { countNoun, siteNumber } from '../../core/src/format.js';
 import { candidateNameDisplay, candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from '../src/election/pane-figures.mjs';
 import { menuViewport, placeColumnMenu } from '../src/column-menu-placement.mjs';
-import { partyStripGroup } from '../src/views/party-strip-view.mjs';
 import { planAnimationFit } from '../src/election/animation-fit.mjs';
 import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../src/views/election-hover-card.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
@@ -264,24 +239,6 @@ const SEAT_CIRCLE_GROUP_LIMIT_MOBILE = 90;
 
 /** @type {Promise<void> | null} */
 let electionAnimationRuntimePromise = null;
-
-const MAIN_ELECTION_GEOGRAPHY_STYLE = Object.freeze({
-  unmatchedFillColor: MAP_COLOURS.unmatchedFill,
-  unmatchedFillOpacity: 0.42,
-  unmatchedStrokeColor: MAP_COLOURS.unmatchedStroke,
-  matchedFillOpacity: 0.6,
-  matchedStrokeColor: MAP_COLOURS.matchedStroke,
-  strokeOpacity: 0.8,
-  strokeWidth: 1.5
-});
-
-/**
- * A person's initials, for a legend swatch ("Michael D Higgins" -> "MDH").
- * @param {unknown} name
- */
-function initials(name) {
-  return String(name || '').split(/\s+/).filter(Boolean).map((part) => part[0]).join('').toUpperCase().slice(0, 4);
-}
 
 export class Test2ElectionManager {
   /** The count table's detailed view, on or off (a flag: a non-boolean write throws). */
@@ -410,8 +367,8 @@ export class Test2ElectionManager {
     this.loadRun = createState(ELECTION_LOAD);
     this.pendingLoad = null;
     // The renderer and the pane read the active bundle only while an election is open.
-    this.sharedRenderer = createElectionRenderer(/** @type {RendererHost} */ (this));
-    this.mainPaneContract = new MainElectionPaneContract(/** @type {PaneHost} */ (this));
+    this.sharedRenderer = createElectionRenderer(/** @type {RendererHost} */ (/** @type {ElectionManager} */ (/** @type {unknown} */ (this))));
+    this.mainPaneContract = new MainElectionPaneContract(/** @type {PaneHost} */ (/** @type {ElectionManager} */ (/** @type {unknown} */ (this))));
   }
 
   /** The election catalogue (ELECTION_MANIFEST_URL, packages/map/src/election/transport.mjs), with its grouped years. */
@@ -476,6 +433,7 @@ export class Test2ElectionManager {
    * @param {string} body
    * @param {string} date
    * @param {{ keepView?: boolean }} [options]
+   * @this {ElectionManager}
    */
   async loadElection(body, date, { keepView = false } = {}) {
     const groupEntry = this.findEntry(body, date);
@@ -703,6 +661,7 @@ export class Test2ElectionManager {
     }
   }
 
+  /** @this {ElectionManager} */
   async syncLocalGovernmentBackingLayers() {
     if (!this.isLocalGovernmentElection()) return;
     const deaId = this.activeEntry?.sourceMapId || this.activeBundle?.sourceMapId;
@@ -748,26 +707,6 @@ export class Test2ElectionManager {
     return /** @type {string[]} */ ([...new Set(entries.filter((entry) => entry && !entry.resultsOnly).map((entry) => entry?.sourceMapId).filter(Boolean))]);
   }
 
-  /**
-   * The results a map's features are looked up among (findResultForFeature: by the feature's id,
-   * then by its own label, area-join.mjs).
-   * @param {BundleResult[] | null | undefined} results
-   * @returns {BundleResult[]}
-   */
-  resultIndex(results) {
-    return results || [];
-  }
-
-  /**
-   * The previous election a delta is reckoned from: a by-election's, only where it covered the same area.
-   * @param {ElectionEntry} entry
-   * @param {ElectionEntry | null | undefined} previous
-   * @param {ElectionEntry | null | undefined} bundle
-   */
-  previousBundleFor(entry, previous, bundle) {
-    return entry.isByElection ? sameAreaPreviousBundle(previous, bundle) : previous;
-  }
-
   getURLState() {
     if (!this.activeEntry) return null;
     if (this.niLocal?.active && this.activeEntry.niLocalGroup) {
@@ -792,7 +731,10 @@ export class Test2ElectionManager {
     return electionURLState(/** @type {Parameters<typeof electionURLState>[0]} */ (this), this.getCanonicalLayerId(this.activeEntry));
   }
 
-  /** @param {URLSearchParams} params */
+  /**
+   * @param {URLSearchParams} params
+   * @this {ElectionManager}
+   */
   async restoreURLState(params) {
     let body = params.get('electionBody');
     let date = params.get('electionDate');
@@ -868,16 +810,9 @@ export class Test2ElectionManager {
   }
 
   /**
-   * An election's results bundle (packages/map/src/election/transport.mjs), kept for the last few opened.
-   * @param {ElectionEntry} entry
-   */
-  async loadBundle(entry) {
-    return cachedLoad(this.bundleCache, entry.key, ELECTION_CACHE_LIMITS.bundles, () => fetchResultsBundle(entry));
-  }
-
-  /**
    * @param {ElectionEntry | null | undefined} entry
    * @returns {Promise<TrendSummary | null | undefined>}
+   * @this {ElectionManager}
    */
   async loadTrendSummary(entry) {
     if (!entry?.key || !entry.resultUrl) return null;
@@ -901,6 +836,7 @@ export class Test2ElectionManager {
    * @param {ElectionEntry} entry
    * @param {ElectionEntry | null | undefined} bundle
    * @returns {TrendSummary}
+   * @this {ElectionManager}
    */
   buildTrendSummary(entry, bundle) {
     const results = Array.isArray(bundle?.results) ? bundle.results : [];
@@ -946,39 +882,10 @@ export class Test2ElectionManager {
     };
   }
 
-  /** @param {ElectionEntry} entry */
-  async loadPreviousBundle(entry) {
-    if (!entry?.previousKey) return null;
-    const previousEntry = (this.catalogue?.elections || []).find((item) => item.key === entry.previousKey);
-    if (!previousEntry?.resultUrl) return null;
-    try {
-      return await this.loadBundle(previousEntry);
-    } catch (error) {
-      console.warn('[test2 elections] Previous bundle unavailable', entry.previousKey, error);
-      return null;
-    }
-  }
-
-  /** @param {ElectionEntry} bundle */
-  indexBundle(bundle) {
-    const layerResults = this.resultIndex(bundle.results);
-    if (bundle.layerId) this.resultsByLayer.set(bundle.layerId, layerResults);
-    if (bundle.sourceMapId) this.resultsByLayer.set(bundle.sourceMapId, layerResults);
-    // A national contest's results by area (the presidential elections by Dail constituency): a
-    // geography mode with results of its own, on a map of its own. The bundle leaves out their
-    // count rows, which are the animation payload's.
-    for (const mode of bundle.geographyModes || []) {
-      if (mode?.dataKind !== 'area-results' || !Array.isArray(mode.results)) continue;
-      for (const result of mode.results) {
-        if (!Array.isArray(result.countGroup)) result.countGroup = result.animationPayload?.Constituency?.countGroup || [];
-      }
-      const areaResults = this.resultIndex(mode.results);
-      if (mode.layerId) this.resultsByLayer.set(mode.layerId, areaResults);
-      if (mode.sourceMapId) this.resultsByLayer.set(mode.sourceMapId, areaResults);
-    }
-  }
-
-  /** @param {ElectionFeature} feature */
+  /**
+   * @param {ElectionFeature} feature
+   * @this {ElectionManager}
+   */
   enrichFeature(feature) {
     if (this.niLocal?.active) return this.niLocal.enrichFeature(feature);
     if (!this.activeBundle || !feature) return feature;
@@ -1026,6 +933,7 @@ export class Test2ElectionManager {
    * neither by name: Victoria in Newtownards is not Victoria in Belfast.
    * @param {BundleResult[] | null | undefined} layerResults
    * @param {ElectionFeature | null | undefined} feature
+   * @this {ElectionManager}
    */
   findResultForFeature(layerResults, feature) {
     if (!this.activeBundle || !feature) return null;
@@ -1064,6 +972,7 @@ export class Test2ElectionManager {
     });
   }
 
+  /** @this {ElectionManager} */
   applyActiveStyle() {
     if (this.niLocal?.active) {
       this.niLocal.applyStyle();
@@ -1079,209 +988,6 @@ export class Test2ElectionManager {
     if (!parts) return;
     this.mapController.applyElectionStyle?.(parts.sourceMapId, parts.style);
     this.renderLegend();
-  }
-
-  /**
-   * The open election's styling, and the map it is drawn on (null when it has none).
-   * @param {string} [mode]
-   * @returns {{ sourceMapId: string, style: import('./maplibre-main-adapter.js').ElectionStyle } | null}
-   */
-  activeStyleParts(mode = this.activeMode) {
-    const styleLayer = this.getActiveElectionStyleLayer();
-    const styleSourceMapId = styleLayer?.sourceMapId || this.getActiveElectionStyleSourceMapId();
-    if (!styleSourceMapId) return null;
-    const fillColorExpression = this.buildColourExpression(
-      mode,
-      MAIN_ELECTION_GEOGRAPHY_STYLE.unmatchedFillColor,
-      styleLayer
-    );
-    const isPointGeometry = styleLayer?.geometryType === 'point';
-    // The areas of a results-by-area geography are matched against its own results, not the
-    // national one (which names no area of that map).
-    const matchRows = this.isAreaResultsGeographyMode() ? this.currentResults() : undefined;
-    return { sourceMapId: styleSourceMapId, style: {
-      mode,
-      fillColorExpression,
-      lineColorExpression: isPointGeometry
-        ? fillColorExpression
-        : this.buildElectionMatchExpression(
-          () => MAIN_ELECTION_GEOGRAPHY_STYLE.matchedStrokeColor,
-          MAIN_ELECTION_GEOGRAPHY_STYLE.unmatchedStrokeColor,
-          styleLayer,
-          matchRows
-        ),
-      fillOpacityExpression: isPointGeometry
-        ? undefined
-        : this.buildElectionMatchExpression(
-          () => MAIN_ELECTION_GEOGRAPHY_STYLE.matchedFillOpacity,
-          MAIN_ELECTION_GEOGRAPHY_STYLE.unmatchedFillOpacity,
-          styleLayer,
-          matchRows
-        ),
-      lineOpacity: isPointGeometry ? undefined : MAIN_ELECTION_GEOGRAPHY_STYLE.strokeOpacity,
-      lineWidth: isPointGeometry ? undefined : MAIN_ELECTION_GEOGRAPHY_STYLE.strokeWidth,
-      hideLabels: true
-    } };
-  }
-
-  getActiveElectionStyleSourceMapId() {
-    if (this.niLocal?.active) return this.niLocal.sourceMapId();
-    if (this.isLocalGovernmentElection() && this.activeLocalMode === 'district') {
-      return this.activeBundle?.councilSourceMapId || this.activeEntry?.councilSourceMapId || this.activeEntry?.sourceMapId;
-    }
-    const geographyMode = this.activeGeographyMode();
-    if (geographyMode?.sourceMapId) return geographyMode.sourceMapId;
-    return this.activeEntry?.sourceMapId || this.activeBundle?.sourceMapId;
-  }
-
-  getActiveElectionStyleLayer() {
-    const sourceMapId = this.getActiveElectionStyleSourceMapId();
-    if (!sourceMapId) return this.activeBundle;
-    const layer = this.mapController?.resolveLayer?.(sourceMapId)
-      || this.app?.metadataService?.getLayer?.(sourceMapId)
-      || null;
-    const geographyMode = this.activeGeographyMode();
-    if (geographyMode?.sourceMapId === sourceMapId) {
-      return layer || {
-        id: geographyMode.layerId,
-        sourceMapId,
-        labelProperty: geographyMode.labelProperty,
-        geometryType: geographyMode.geometryType
-      };
-    }
-    return layer || {
-      id: this.isLocalGovernmentElection() && this.activeLocalMode === 'district'
-        ? this.activeBundle?.councilLayerId
-        : this.activeBundle?.layerId,
-      sourceMapId,
-      labelProperty: this.isLocalGovernmentElection() && this.activeLocalMode === 'district'
-        ? this.activeBundle?.councilLabelProperty
-        : this.activeBundle?.labelProperty,
-      geometryType: this.isLocalGovernmentElection() && this.activeLocalMode === 'district'
-        ? this.activeBundle?.councilGeometryType
-        : this.activeBundle?.geometryType
-    };
-  }
-
-  /** @param {ElectionStyleLayer | null} [layer] */
-  buildElectionMatchInput(layer = this.activeBundle) {
-    const labelProperty = layer?.labelProperty || 'name';
-    return buildRepairedLabelValueExpression({
-      id: layer?.id || this.activeBundle?.layerId,
-      sourceMapId: layer?.sourceMapId || this.activeBundle?.sourceMapId,
-      labelProperty
-    }, ['to-string', ['get', labelProperty]]);
-  }
-
-  /**
-   * @template F
-   * @param {(result: ElectionResult) => unknown} valueForResult
-   * @param {F} fallback
-   * @param {ElectionStyleLayer | null} [layer]
-   * @param {ElectionResult[]} [results]
-   * @returns {F | unknown[]}
-   */
-  buildElectionMatchExpression(valueForResult, fallback, layer = this.activeBundle, results = this.activeBundle?.results || []) {
-    const councils = this.isLocalGovernmentElection() && this.activeLocalMode === 'district';
-    // Each result paints its own features: by their labels (never an alias, which is another
-    // property's value), or by their ids where another area of the map has the same label
-    // (area-join.mjs).
-    return resultMatchExpression(/** @type {BundleResult[]} */ (results || []), (result) => valueForResult(/** @type {ElectionResult} */ (result)), fallback, {
-      labelInput: this.buildElectionMatchInput(layer),
-      idProperty: electionIdProperty(layer),
-      labelVariants: matchLabelWhitespaceVariants,
-      include: (result) => councils || Boolean(/** @type {BundleResult} */ (result).matched)
-    });
-  }
-
-  /**
-   * @param {string} mode
-   * @param {string} [fallback]
-   * @param {ElectionStyleLayer | null} [layer]
-   */
-  buildColourExpression(mode, fallback = MAIN_ELECTION_GEOGRAPHY_STYLE.unmatchedFillColor, layer = this.activeBundle) {
-    if (this.isLocalGovernmentElection() && this.activeLocalMode === 'district') {
-      return this.buildCouncilColourExpression(mode, fallback, layer);
-    }
-    return this.buildElectionMatchExpression(
-      (result) => this.colourForMode(mode, result),
-      fallback,
-      layer,
-      this.currentResults()
-    );
-  }
-
-  /**
-   * @param {string} mode
-   * @param {string} fallback
-   * @param {ElectionStyleLayer | null} [layer]
-   */
-  buildCouncilColourExpression(mode, fallback, layer = this.activeBundle) {
-    const rows = buildCouncilSummary(this.currentResults());
-    const resultRows = rows.map((row) => ({
-      constituency: row.council,
-      matchName: row.council,
-      featureAliases: councilFeatureAliases(row.council),
-      // The council's other spellings are its own feature's possible labels.
-      paintNames: councilFeatureAliases(row.council),
-      matched: true,
-      winnerParty: row.leadingParty,
-      leadingParty: row.leadingParty,
-      leadingColour: this.mainPanePartyColour(row.leadingParty, row.colour),
-      colour: this.mainPanePartyColour(row.leadingParty, row.colour),
-      leadingPct: row.share,
-      seatsWon: row.seats,
-      seatsTotal: row.seats,
-      turnoutPct: row.turnoutPct
-    }));
-    return this.buildElectionMatchExpression(
-      (result) => this.colourForMode(mode, result),
-      fallback,
-      layer,
-      // Council rows read as results: their names are the results' local bodies.
-      /** @type {BundleResult[]} */ (resultRows)
-    );
-  }
-
-  // Palette methods delegate to packages/map/src/election/palette.mjs (seam E2); packages/map/app/map-image-export.js
-  // still calls colourForMode on the manager.
-  /**
-   * @param {string} mode
-   * @param {ElectionResult} result
-   */
-  colourForMode(mode, result) {
-    return paletteColourForMode(mode, result, this.usesMainRoiPartyPalette());
-  }
-
-  usesMainRoiPartyPalette() {
-    return paletteUsesMainRoiPartyPalette(this.activeBundle, this.activeEntry);
-  }
-
-  getElectionWidePercentLabel() {
-    return `% of ${this.usesMainRoiPartyPalette() ? 'ROI' : 'NI'}`;
-  }
-
-  /**
-   * @param {unknown} party
-   * @param {unknown} [explicit]
-   */
-  mainPanePartyColour(party, explicit = '') {
-    return paletteMainPanePartyColour(party, explicit, this.usesMainRoiPartyPalette());
-  }
-
-  /** @param {unknown} party */
-  knownPartyColour(party) {
-    return paletteKnownPartyColour(party, this.usesMainRoiPartyPalette());
-  }
-
-  /**
-   * @param {ElectionResult} [result]
-   * @param {unknown} [party]
-   * @param {unknown} [explicit]
-   * @param {{ preferElected?: boolean }} [options]
-   */
-  partyColourForResult(result = {}, party = '', explicit = '', options = {}) {
-    return palettePartyColourForResult(result, party, explicit, { ...options, roi: this.usesMainRoiPartyPalette() });
   }
 
   /**
@@ -1313,6 +1019,7 @@ export class Test2ElectionManager {
   /**
    * @param {BundleResult | null} [selectedResult]
    * @param {string | null} [view]
+   * @this {ElectionManager}
    */
   renderPanel(selectedResult = null, view = null) {
     if (this.niLocal?.active) {
@@ -1463,6 +1170,7 @@ export class Test2ElectionManager {
    * The view the pane can show for this selection (packages/map/src/election/panel-model.mjs).
    * @param {string} view
    * @param {BundleResult | null} [selectedResult]
+   * @this {ElectionManager}
    */
   normalizePanelView(view, selectedResult = null) {
     return modelNormalizePanelView(view, {
@@ -1477,6 +1185,7 @@ export class Test2ElectionManager {
   /**
    * @param {HTMLElement | null} title
    * @param {BundleResult | null} [selectedResult]
+   * @this {ElectionManager}
    */
   renderPanelTitle(title, selectedResult = null) {
     if (!title) return;
@@ -1496,42 +1205,10 @@ export class Test2ElectionManager {
     `;
   }
 
+  /** @this {ElectionManager} */
   selectedResultEntityKind() {
     if (!this.isLocalGovernmentElection()) return 'constituency';
     return this.activeLocalMode === 'district' ? 'lgd' : 'dea';
-  }
-
-  /**
-   * Plurality voting (first past the post, block vote): voters mark an X, so a table counts
-   * votes, not first preferences. Westminster results were all headed "1st preferences".
-   * Decided per result, because an election can mix systems (the university seats were STV
-   * until 1945), and an election counts as plurality only when every result is.
-   */
-  /** What the results model reads from the manager (packages/map/src/election/results-model.mjs). */
-  electionContext() {
-    return { bundle: this.activeBundle, entry: this.activeEntry, previousBundle: this.previousBundle };
-  }
-
-  // Result classification delegates to packages/map/src/election/results-model.mjs (seam E1);
-  // packages/map/src/election-main-pane-contract.mjs calls these on the manager.
-  /** @param {ElectionResult} [result] */
-  isPluralityResult(result = {}) {
-    return modelIsPluralityResult(result, this.electionContext());
-  }
-
-  /** @param {ElectionResult[]} [results] */
-  isPluralityElection(results = this.activeBundle?.results || []) {
-    return modelIsPluralityElection(results, this.electionContext());
-  }
-
-  /** @param {ElectionResult} [result] */
-  isSingleSeatFptpResult(result = {}) {
-    return modelIsSingleSeatFptpResult(result, this.electionContext());
-  }
-
-  /** @param {ElectionResult | null} [result] */
-  isReferendumElection(result = null) {
-    return modelIsReferendumElection(result, this.electionContext());
   }
 
   /** @param {string} [view] */
@@ -1564,6 +1241,7 @@ export class Test2ElectionManager {
    * @param {DeltaRow[]} [rowsWithDeltas]
    * @param {ElectionResult[]} [results]
    * @param {PartyTableOptions} [options]
+   * @this {ElectionManager}
    */
   renderMainParityPartyTable(rowsWithDeltas = [], results = [], options = {}) {
     if (!rowsWithDeltas.length) return '<div class="election-no-data">No results data available.</div>';
@@ -1716,22 +1394,6 @@ export class Test2ElectionManager {
       .map(([abbreviation, fullName]) => `<div><dt>${escapeHtml(abbreviation)}</dt><dd>${escapeHtml(fullName)}</dd></div>`).join('')}</dl></details>`;
   }
 
-  /**
-   * @param {ElectionResult} [result]
-   * @param {ResultRow[]} [rows]
-   */
-  referendumStats(result = {}, rows = []) {
-    return modelReferendumStats(result, rows);
-  }
-
-  /**
-   * @param {ResultRow[]} [sourceRows]
-   * @param {number | null} [validPoll]
-   */
-  referendumOutcomeRows(sourceRows = [], validPoll = null) {
-    return modelReferendumOutcomeRows(sourceRows, validPoll, this.usesMainRoiPartyPalette());
-  }
-
   /** @param {{ outcome?: unknown } | null} [winner] */
   referendumProposalResultText(winner = null) {
     return normalizeName(winner?.outcome) === 'yes' ? 'Proposal passed' : 'Proposal did not pass';
@@ -1740,6 +1402,7 @@ export class Test2ElectionManager {
   /**
    * @param {ReferendumOutcomeRow | null} [winner]
    * @param {number} [colspan]
+   * @this {ElectionManager}
    */
   renderReferendumProposalRow(winner = null, colspan = 4) {
     if (!winner) return '';
@@ -1777,6 +1440,7 @@ export class Test2ElectionManager {
 
   /**
    * @param {DeltaRow[]} [rowsWithDeltas]
+   * @this {ElectionManager}
    */
   renderReferendumFullResultsTable(rowsWithDeltas = []) {
     const stats = this.referendumStats({ mainLikeTotals: this.activeBundle?.mainLikeTotals || {} }, rowsWithDeltas);
@@ -1825,6 +1489,7 @@ export class Test2ElectionManager {
   /**
    * @param {ResultRow[]} [candidates]
    * @param {BundleResult} [result]
+   * @this {ElectionManager}
    */
   renderReferendumResultTable(candidates = [], result = {}) {
     const stats = this.referendumStats(result, candidates);
@@ -1868,7 +1533,10 @@ export class Test2ElectionManager {
     `;
   }
 
-  /** @param {BundleResult[]} [results] */
+  /**
+   * @param {BundleResult[]} [results]
+   * @this {ElectionManager}
+   */
   renderReferendumConstituencySummaryTable(results = []) {
     if (!results.length) return '<p class="election-no-data">No constituency referendum results are available.</p>';
     const rows = results
@@ -1929,6 +1597,7 @@ export class Test2ElectionManager {
   /**
    * @param {ResultCandidate[]} [candidates]
    * @param {BundleResult} [result]
+   * @this {ElectionManager}
    */
   renderConstituencyCandidateTable(candidates = [], result = {}) {
     if (!candidates.length) return '<p class="election-no-data">No candidate-level result table is available for this entry.</p>';
@@ -1983,6 +1652,7 @@ export class Test2ElectionManager {
   /**
    * @param {ResultCandidate[]} [candidates]
    * @param {BundleResult} [result]
+   * @this {ElectionManager}
    */
   renderSingleSeatFptpResultsTable(candidates = [], result = {}) {
     if (!candidates.length) return '<p class="election-no-data">No result table is available for this entry.</p>';
@@ -2149,6 +1819,7 @@ export class Test2ElectionManager {
   /**
    * @param {ResultCandidate[]} [candidates]
    * @param {BundleResult} [result]
+   * @this {ElectionManager}
    */
   renderConstituencyPartyTable(candidates = [], result = {}) {
     if (!candidates.length) return '<p class="election-no-data">No party-level result table is available for this entry.</p>';
@@ -2249,6 +1920,7 @@ export class Test2ElectionManager {
   /**
    * @param {BundleResult | null} [result]
    * @param {ResultCandidate[]} [fallbackCandidates]
+   * @this {ElectionManager}
    */
   buildMainStyleConstituencyPartyRows(result = {}, fallbackCandidates = []) {
     // The API's lite bundle omits countGroup, because it is byte-identical to the count
@@ -2353,16 +2025,6 @@ export class Test2ElectionManager {
       totalElected,
       seatShortfall: shortfall
     };
-  }
-
-  /**
-   * @param {BundleResult} [result]
-   * @returns {BundleResult | null}
-   */
-  findPreviousSelectedResult(result = {}) {
-    const keys = new Set(resultKeys(result));
-    if (!keys.size) return null;
-    return (this.previousBundle?.results || []).find((candidate) => resultKeys(candidate).some((key) => keys.has(key))) || null;
   }
 
   // A summary line of renderConstituencyPartyTable. voteDelta and pctDelta follow
@@ -3095,10 +2757,6 @@ export class Test2ElectionManager {
     return [body, date].filter(Boolean).join(' - ') || (this.activeBundle?.displayTitle || this.activeBundle?.body || '');
   }
 
-  isLocalGovernmentElection() {
-    return modelIsLocalGovernmentElection(this.electionContext());
-  }
-
   geographyModes() {
     const modes = this.activeBundle?.geographyModes;
     return Array.isArray(modes) && modes.length > 1 ? modes : [];
@@ -3124,7 +2782,10 @@ export class Test2ElectionManager {
     return this.activeGeographyMode()?.dataKind === 'area-results';
   }
 
-  /** @param {string} id */
+  /**
+   * @param {string} id
+   * @this {ElectionManager}
+   */
   async switchGeographyMode(id) {
     const modes = this.geographyModes();
     const mode = modes.find((item) => item.id === id) || modes[0];
@@ -3164,16 +2825,10 @@ export class Test2ElectionManager {
     }
   }
 
-  localBodyCount() {
-    return Number(this.activeBundle?.localBodies?.length || this.activeEntry?.localBodies?.length || 0);
-  }
-
-  /** @param {ElectionResult | null} [result] */
-  isForumResult(result = null) {
-    return modelIsForumResult(result);
-  }
-
-  /** @param {BundleResult | null} [result] */
+  /**
+   * @param {BundleResult | null} [result]
+   * @this {ElectionManager}
+   */
   resultHasAnimation(result = null) {
     if (!result) return false;
     if (this.isForumResult(result)) return true;
@@ -3232,6 +2887,7 @@ export class Test2ElectionManager {
   /**
    * @param {BundleResult | null} [selectedResult]
    * @param {boolean} [includeAllTypes]
+   * @this {ElectionManager}
    */
   async hydrateTrendsPanel(selectedResult = null, includeAllTypes = false) {
     const chart = document.getElementById('test2ElectionTrendsChart');
@@ -3379,122 +3035,10 @@ export class Test2ElectionManager {
     });
   }
 
-  /** @param {unknown} value */
-  formatNumberForPane(value) {
-    return formatNumber(value);
-  }
-
-  /** @param {unknown} value */
-  formatPercentForPane(value) {
-    return formatPercent(value);
-  }
-
-  /** @param {unknown} value */
-  formatSignedPercentForPane(value) {
-    return formatSignedPercent(value);
-  }
-
-  // Change-since-last-election helpers delegate to packages/map/src/election/results-model.mjs (seam E1).
   /**
-   * @template {PartyRow} R
-   * @param {R[]} [rows]
-   * @param {{ previousRows?: PartyRow[], previousResults?: ElectionResult[], mainLike?: boolean }} [options]
+   * @param {string} [view]
+   * @this {ElectionManager}
    */
-  withPartyDeltas(rows = [], options = {}) {
-    return modelWithPartyDeltas(rows, options, this.electionContext());
-  }
-
-  /** @param {ElectionResult} [result] */
-  candidateDeltasEligible(result = {}) {
-    return modelCandidateDeltasEligible(result, this.electionContext());
-  }
-
-  /**
-   * @param {ResultRow} [row]
-   * @param {ElectionResult} [result]
-   */
-  candidateDeltaAreaKey(row = {}, result = {}) {
-    return modelCandidateDeltaAreaKey(row, result);
-  }
-
-  /**
-   * @param {ResultRow} [row]
-   * @param {ElectionResult} [result]
-   */
-  candidateDeltaLookupKey(row = {}, result = {}) {
-    return modelCandidateDeltaLookupKey(row, result);
-  }
-
-  /** @param {ResultRow} [row] */
-  candidateFirstPrefValue(row = {}) {
-    return modelCandidateFirstPrefValue(row);
-  }
-
-  /**
-   * @param {ResultRow} [row]
-   * @param {ElectionResult} [result]
-   */
-  candidateFirstPrefPct(row = {}, result = {}) {
-    return modelCandidateFirstPrefPct(row, result);
-  }
-
-  /**
-   * @param {ResultRow} [row]
-   * @param {ResultRow | null} [previous]
-   * @param {ElectionResult} [result]
-   * @param {ElectionResult} [previousResult]
-   */
-  buildCandidateDelta(row = {}, previous = null, result = {}, previousResult = {}) {
-    return modelBuildCandidateDelta(row, previous, result, previousResult);
-  }
-
-  /**
-   * @param {CandidateRow} [candidate]
-   * @param {BundleResult} [result]
-   */
-  candidateDeltaForResultCandidate(candidate = {}, result = {}) {
-    if (!this.candidateDeltasEligible(result)) return { previous: null, deltas: null };
-    const previousResult = this.findPreviousSelectedResult(result);
-    if (!previousResult) return { previous: null, deltas: null };
-    /** @type {ResultRow} */
-    const rowWithArea = {
-      ...candidate,
-      constituency: candidate['constituency'] || candidate['area'] || result?.constituency || result?.matchName || result?.['name'] || ''
-    };
-    const key = this.candidateDeltaLookupKey(rowWithArea, result);
-    if (!key) return { previous: null, deltas: null };
-    /** @type {ResultRow | null} */
-    const explicitPrevious = candidate.previous && this.candidateDeltaLookupKey(candidate.previous, previousResult) === key
-      ? candidate.previous
-      : null;
-    const previousRows = Array.isArray(previousResult.candidates) ? previousResult.candidates : [];
-    const previous = explicitPrevious || previousRows.find((row) => this.candidateDeltaLookupKey(row, previousResult) === key) || null;
-    return this.buildCandidateDelta(rowWithArea, previous, result, previousResult);
-  }
-
-  /**
-   * @template {CandidateRow} R
-   * @param {R[]} [rows]
-   * @param {{ result?: ElectionResult, previousResults?: ElectionResult[], previousRows?: CandidateRow[], mainLike?: boolean }} [options]
-   */
-  withCandidateDeltas(rows = [], options = {}) {
-    return modelWithCandidateDeltas(rows, options, this.electionContext());
-  }
-
-  /** @param {CouncilSummaryRow[]} [rows] */
-  withCouncilDeltas(rows = []) {
-    return modelWithCouncilDeltas(rows, this.electionContext());
-  }
-
-  /**
-   * @param {LocalPartyRow[]} [rows]
-   * @param {{ previousResults?: ElectionResult[] }} [options]
-   */
-  withLocalPartyDeltas(rows = [], options = {}) {
-    return modelWithLocalPartyDeltas(rows, options, this.electionContext());
-  }
-
-  /** @param {string} [view] */
   renderDistrictResults(view = 'party') {
     const results = this.currentResults();
     const partyRows = this.withPartyDeltas(buildPartySummary(results));
@@ -3535,79 +3079,10 @@ export class Test2ElectionManager {
     `;
   }
 
-  /** @param {ElectionResult | null} [result] */
-  isCouncilAggregateResult(result = null) {
-    return modelIsCouncilAggregateResult(result, this.electionContext());
-  }
-
-  /**
-   * @param {unknown} councilName
-   * @param {CouncilRow | null} [summaryRow]
-   * @returns {BundleResult | null}
-   */
-  buildCouncilAggregateResult(councilName, summaryRow = null) {
-    const normalized = normalizeName(councilName);
-    if (!normalized) return null;
-    const memberResults = this.currentResults().filter((result) => normalizeName(result.localBody || '') === normalized);
-    if (!memberResults.length) return null;
-    const row = summaryRow || this.withCouncilDeltas(buildCouncilSummary(this.currentResults()))
-      .find((item) => normalizeName(item.council) === normalized);
-    const partyRows = buildPartySummary(memberResults);
-    const leadingParty = row?.leadingParty || partyRows[0]?.party || '';
-    const colour = this.mainPanePartyColour(leadingParty, row?.colour || partyRows[0]?.colour || '');
-    // A council's results drawn as one contest.
-    return /** @type {BundleResult} */ (/** @type {unknown} */ ({
-      aggregateType: this.localBodyCount() > 1 ? 'council' : 'district',
-      constituency: councilName,
-      matchName: councilName,
-      featureName: councilName,
-      featureAliases: councilFeatureAliases(councilName),
-      localBody: councilName,
-      matched: true,
-      memberResults,
-      winnerParty: leadingParty,
-      leadingParty,
-      winnerName: leadingParty,
-      leadingName: leadingParty,
-      leadingColour: colour,
-      colour,
-      leadingPct: row?.share ?? partyRows[0]?.share ?? null,
-      seatsWon: row?.seats ?? partyRows.reduce((sum, item) => sum + numberOrZero(item.seats), 0),
-      seatsTotal: row?.seats ?? memberResults.reduce((sum, result) => sum + numberOrZero(result.seatsTotal ?? result.seatsWon), 0),
-      validPoll: row?.validPoll ?? sumNumbers(memberResults, 'validPoll'),
-      totalPoll: sumNumbers(memberResults, 'totalPoll'),
-      electorate: row?.electorate ?? sumNumbers(memberResults, 'electorate'),
-      spoiled: sumNumbers(memberResults, 'spoiled'),
-      turnoutPct: row?.turnoutPct ?? averageNumbers(memberResults, 'turnoutPct'),
-      deas: row?.deas ?? memberResults.length,
-      previous: row?.previous || null,
-      deltas: row?.deltas || null
-    }));
-  }
-
-  /** @returns {BundleResult[]} */
-  buildCouncilAggregateResults() {
-    // filter(Boolean) leaves only results.
-    return /** @type {BundleResult[]} */ (this.withCouncilDeltas(buildCouncilSummary(this.currentResults()))
-      .map((row) => this.buildCouncilAggregateResult(row.council, row))
-      .filter(Boolean));
-  }
-
-  /** @param {unknown} name */
-  findCouncilAggregateResultByName(name) {
-    const normalized = normalizeName(name);
-    if (!normalized) return null;
-    return this.buildCouncilAggregateResults().find((result) => resultKeys(result).includes(normalized)) || null;
-  }
-
-  /** @param {unknown} councilName */
-  previousResultsForCouncil(councilName) {
-    return modelPreviousResultsForCouncil(councilName, this.electionContext());
-  }
-
   /**
    * @param {BundleResult} result
    * @param {string} [view]
+   * @this {ElectionManager}
    */
   renderCouncilAggregateResults(result, view = 'party') {
     const memberResults = Array.isArray(result?.['memberResults']) ? result['memberResults'] : [];
@@ -3629,7 +3104,10 @@ export class Test2ElectionManager {
     `;
   }
 
-  /** @param {string} [view] */
+  /**
+   * @param {string} [view]
+   * @this {ElectionManager}
+   */
   renderCouncilResults(view = 'party') {
     const results = this.currentResults();
     const councilRows = this.withCouncilDeltas(buildCouncilSummary(results));
@@ -3667,7 +3145,10 @@ export class Test2ElectionManager {
     `;
   }
 
-  /** @param {CouncilRow[]} [rows] */
+  /**
+   * @param {CouncilRow[]} [rows]
+   * @this {ElectionManager}
+   */
   renderCouncilSummaryTable(rows = []) {
     return `
       <div class="election-party-wrapper election-party-wrapper--pane-sticky">
@@ -3746,6 +3227,7 @@ export class Test2ElectionManager {
   /**
    * @param {DeltaRow[]} candidates
    * @param {{ widePercentLabel?: string, results?: ElectionResult[], previousResults?: ElectionResult[] }} [options]
+   * @this {ElectionManager}
    */
   renderCandidateSummaryTable(candidates, options = {}) {
     if (!candidates.length) return '<p class="election-no-data">No candidate summary is available for this election.</p>';
@@ -3836,6 +3318,7 @@ export class Test2ElectionManager {
   /**
    * @param {ElectionResult[]} results
    * @param {{ previousResults?: ElectionResult[], areaLabel?: string, districtPercentLabel?: string }} [options]
+   * @this {ElectionManager}
    */
   renderLocalPartySummaryTable(results, options = {}) {
     const rows = this.withLocalPartyDeltas(buildLocalPartySummary(results), options);
@@ -3938,6 +3421,7 @@ export class Test2ElectionManager {
   /**
    * @param {BundleResult} result
    * @param {StvCandidate[]} candidates
+   * @this {ElectionManager}
    */
   renderCountTable(result, candidates) {
     // The Seanad panels value each paper at 1,000: shown as votes unless the reader asks for the values.
@@ -4136,7 +3620,10 @@ export class Test2ElectionManager {
     return this.sharedRenderer.renderRecallPetitionResult(result);
   }
 
-  /** @param {BundleResult} result */
+  /**
+   * @param {BundleResult} result
+   * @this {ElectionManager}
+   */
   renderAnimationNotice(result) {
     if (this.resultHasAnimation(result) && (result.animationPayload || result['animationRowCount'])) {
       return `
@@ -4214,6 +3701,7 @@ export class Test2ElectionManager {
    *
    * Each result is requested at most once, so a failed fetch cannot become a redraw loop.
    * @param {BundleResult | null | undefined} selectedResult
+   * @this {ElectionManager}
    */
   async hydrateSelectedResult(selectedResult) {
     if (!selectedResult || !useElectionsApi()) return;
@@ -4468,6 +3956,7 @@ export class Test2ElectionManager {
    * @param {string} kind
    * @param {string | null | undefined} key
    * @param {{ updateURL?: boolean }} [options]
+   * @this {ElectionManager}
    */
   renderEntityPanel(kind, key, options = {}) {
     /** @type {{ candidates?: Array<{ id?: unknown, key?: unknown, personId?: unknown, name?: unknown }>, parties?: Array<{ id?: unknown, name?: unknown }> }} */
@@ -4512,7 +4001,10 @@ export class Test2ElectionManager {
     if (options.updateURL !== false) this.app.updateURLState();
   }
 
-  /** @param {EntityPageEntity} entity */
+  /**
+   * @param {EntityPageEntity} entity
+   * @this {ElectionManager}
+   */
   renderPartyEntity(entity) {
     const widePercentLabel = this.getElectionWidePercentLabel();
     return `
@@ -4543,7 +4035,10 @@ export class Test2ElectionManager {
     `;
   }
 
-  /** @param {EntityPageEntity} entity */
+  /**
+   * @param {EntityPageEntity} entity
+   * @this {ElectionManager}
+   */
   renderCandidateEntity(entity) {
     const widePercentLabel = this.getElectionWidePercentLabel();
     return `
@@ -4590,7 +4085,10 @@ export class Test2ElectionManager {
     `;
   }
 
-  /** @param {ElectionFeature | null | undefined} feature */
+  /**
+   * @param {ElectionFeature | null | undefined} feature
+   * @this {ElectionManager}
+   */
   showFeatureResults(feature) {
     if (this.niLocal?.active) return this.niLocal.showFeature(feature);
     if (!this.activeBundle || !feature) return false;
@@ -4626,6 +4124,7 @@ export class Test2ElectionManager {
   /**
    * @param {unknown} key
    * @returns {BundleResult | null}
+   * @this {ElectionManager}
    */
   findResultByKey(key) {
     const normalized = normalizeName(key);
@@ -4635,152 +4134,7 @@ export class Test2ElectionManager {
       || null;
   }
 
-  /**
-   * What the election colours on the map mean, for the map's legend (app.updateMapLegend). The
-   * colours come from colourForMode over the same rows the fill expression is built from, so
-   * the key cannot disagree with the map. Parties are listed by how many areas they colour, with
-   * their abbreviation in the swatch and their full name beside it: Fianna Fáil and Sinn Féin are
-   * both greens, and the words are what tell them apart (UX review 2026-10-30).
-   */
-  legendModel() {
-    if (this.niLocal?.active) return this.niLocal.legendModel();
-    // A grouped entry: a section a member (election-group-methods.js).
-    if (this.activeGroup) return withMethods(this).groupLegendModel();
-    return this.singleLegendModel();
-  }
-
-  /** The open election's key (legendModel), a grouped entry's member's too. @returns {import('../src/views/legend-view.mjs').LegendModel | null} */
-  singleLegendModel() {
-    if (!this.activeEntry || !this.activeBundle) return null;
-    const mode = this.activeMode;
-    const district = this.isLocalGovernmentElection() && this.activeLocalMode === 'district';
-    // A district map's rows are its councils, read as results.
-    /** @type {BundleResult[]} */
-    const rows = district
-      ? /** @type {BundleResult[]} */ (/** @type {unknown} */ (buildCouncilSummary(this.currentResults()).map((row) => ({ winnerParty: row.leadingParty, leadingParty: row.leadingParty, colour: this.mainPanePartyColour(row.leadingParty, row.colour), leadingColour: this.mainPanePartyColour(row.leadingParty, row.colour) }))))
-      : this.currentResults();
-    const title = `${MODE_LABELS[mode] || mode}${district ? ' by council' : ''}`;
-    /** @type {import('../src/views/legend-view.mjs').LegendModel} */
-    const model = { title, election: this.activeBundle.displayTitle || this.activeEntry.displayTitle || '', items: [], ramp: null, seats: false };
-    if (['winner', 'leadingParty'].includes(mode)) {
-      /** @type {Map<string, import('../src/views/legend-view.mjs').LegendItem>} */
-      const byKey = new Map();
-      const byCandidate = this.isAreaResultsGeographyMode();
-      for (const result of rows) {
-        const party = mode === 'winner' ? (result.winnerParty || result.leadingParty) : result.leadingParty;
-        if (!party) continue;
-        const colour = this.colourForMode(mode, result);
-        const key = `${byCandidate ? result.leadingName : party}|${colour}`;
-        if (!byKey.has(key)) {
-          byKey.set(key, byCandidate && result.leadingName
-            ? { party, abbreviation: initials(result.leadingName), name: result.leadingName, colour, count: 0 }
-            : { party, abbreviation: partyAbbreviation(party), name: partyFullName(party), colour, count: 0 });
-        }
-        /** @type {import('../src/views/legend-view.mjs').LegendItem} */ (byKey.get(key)).count += 1;
-      }
-      model.items = [...byKey.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-      model.unit = district ? 'council' : (this.isLocalGovernmentElection() ? 'area' : 'constituency');
-    } else {
-      /** @type {Record<string, [number, number, string]>} */
-      const ranges = { turnout: [35, 80, '%'], voteShare: [10, 70, '%'], majority: [0, 45, '%'], seats: [1, 6, ''], quota: [1000, 120000, ''] };
-      const [low, high, suffix] = ranges[mode] || [0, 100, ''];
-      const stops = [0, 0.25, 0.5, 0.75, 1].map((t) => sharedNumericColour(low + (high - low) * t, low, high));
-      /** @param {number} n */
-      const fmt = (n) => `${siteNumber(Number(n))}${suffix}`;
-      model.ramp = { low: fmt(low), high: fmt(high), gradient: `linear-gradient(90deg, ${stops.join(', ')})` };
-    }
-    model.seats = this.overlayMode !== 'bars' && this.shouldRenderElectionOverlays() && Boolean(this.seatCircleMarkers?.length);
-    model.bars = this.overlayMode === 'bars' && this.shouldRenderElectionOverlays();
-    return model;
-  }
-
-  /**
-   * The party strip above the timeline (party-strip-view.mjs): seats won by party, largest first,
-   * as the results pane's party table counts them, in the map's colours. An election whose results
-   * count no seats (a presidential election's areas) keeps what its legend counted. A grouped entry
-   * has a group a member, a council election in the NI council view its own seats.
-   * @param {string | null} [electionMapId] the map an SVG of this view can be downloaded of
-   * @returns {import('../src/views/party-strip-view.mjs').PartyStripModel | null}
-   */
-  partyStripModel(electionMapId = null) {
-    const legend = this.legendModel();
-    if (!legend) return null;
-    /** @type {import('../src/views/party-strip-view.mjs').PartyStripGroup[]} */
-    let groups;
-    if (this.niLocal?.active) {
-      const group = partyStripGroup({ seatRows: this.niLocal.partySummary().rows, legend, describe: (party) => this.partyStripDescribe(party, this.niLocal?.partyColour(party)) });
-      groups = group ? [group] : [];
-    } else if (this.activeGroup) {
-      groups = withMethods(this).groupPartyStripGroups();
-    } else {
-      const group = this.singlePartyStripGroup(legend);
-      groups = group ? [group] : [];
-    }
-    if (!groups.length) return null;
-    return { groups, seatDots: Boolean(legend.seats), bars: Boolean(legend.bars), electionMapId: electionMapId || null };
-  }
-
-  /**
-   * The open election's chips (a grouped entry's member's too).
-   * @param {import('../src/views/legend-view.mjs').LegendModel | null} [legend]
-   * @param {string | null} [label]
-   */
-  singlePartyStripGroup(legend = this.singleLegendModel(), label = null) {
-    if (!this.activeEntry || !this.activeBundle) return null;
-    // An election coloured by candidate (a presidential election's areas) has no seats to count.
-    const seatRows = this.isAreaResultsGeographyMode() ? [] : buildPartySummary(this.currentResults());
-    // A party's chip takes the colour its areas are drawn in, where the legend counted it.
-    const drawn = new Map((legend?.items || []).map((item) => [normalizeName(item.party || ''), item.colour]));
-    return partyStripGroup({ seatRows, legend, label, describe: (party) => this.partyStripDescribe(party, drawn.get(normalizeName(party))) });
-  }
-
-  /**
-   * A party's short label, full name and map colour, for its chip.
-   * @param {string} party
-   * @param {string} [colour]
-   */
-  partyStripDescribe(party, colour) {
-    return {
-      abbreviation: party === NO_LABEL ? NO_LABEL : (partyAbbreviation(party) || party),
-      name: party === NO_LABEL ? NO_LABEL : (partyFullName(party) || party),
-      colour: colour || this.mainPanePartyColour(party)
-    };
-  }
-
-  renderLegend() {
-    this.app.updateMapLegend?.();
-    if (this.niLocal?.active) return;
-    const target = document.getElementById('test2ElectionLegend');
-    if (!target || !this.activeBundle) return;
-    const mode = this.activeMode;
-    if (['winner', 'leadingParty'].includes(mode) && this.isAreaResultsGeographyMode()) {
-      const leaders = new Map();
-      for (const result of this.currentResults()) {
-        if (result.matched && result.leadingName) leaders.set(result.leadingName, this.colourForMode(mode, result));
-      }
-      target.innerHTML = [...leaders.entries()].map(([name, colour]) => `
-        <span class="test2-election-panel__legend-item"><i style="background:${escapeHtml(colour)}"></i>${escapeHtml(name)}</span>
-      `).join('');
-      return;
-    }
-    if (['winner', 'leadingParty'].includes(mode)) {
-      const parties = new Map();
-      for (const result of this.activeBundle.results || []) {
-        const party = mode === 'winner' ? result.winnerParty : result.leadingParty;
-        if (!party) continue;
-        parties.set(party, this.mainPanePartyColour(party));
-      }
-      target.innerHTML = [...parties.entries()].slice(0, 12).map(([party, colour]) => `
-        <span class="test2-election-panel__legend-item"><i style="background:${escapeHtml(colour)}"></i>${escapeHtml(party)}</span>
-      `).join('');
-      return;
-    }
-    target.innerHTML = `
-      <span class="test2-election-panel__legend-ramp" aria-hidden="true"></span>
-      <span>${escapeHtml(MODE_LABELS[mode] || mode)}: low to high</span>
-    `;
-  }
-
+  /** @this {ElectionManager} */
   ensurePanel() {
     const pane = document.getElementById('electionResultsPane');
     if (!pane) return null;
@@ -4823,6 +4177,7 @@ export class Test2ElectionManager {
    * Remembered for the rest of the browser tab's session (sessionStorage).
    * @param {import('../src/election/panel-model.mjs').PaneSize} size
    * @param {{ refit?: boolean, persist?: boolean }} [options]
+   * @this {ElectionManager}
    */
   setPaneSize(size, { refit = true, persist = true } = {}) {
     const next = PANE_SIZE.check(size);
@@ -4854,13 +4209,18 @@ export class Test2ElectionManager {
     else requestAnimationFrame(() => this.app.mapController?.invalidateSize?.());
   }
 
-  /** Fold the results to their header, or open them again (setPaneSize). @param {boolean} collapsed @param {{ refit?: boolean }} [options] */
+  /**
+   * Fold the results to their header, or open them again (setPaneSize). @param {boolean} collapsed @param {{ refit?: boolean }} [options]
+   * @this {ElectionManager}
+   */
   setPaneCollapsed(collapsed, { refit = true } = {}) {
     this.setPaneSize(collapsed ? 'minimised' : 'normal', { refit });
   }
 
   /** The folded bar's one line: seats by party, largest first. An election with no seats
-   * in its summary (a referendum) shows vote shares instead. */
+   * in its summary (a referendum) shows vote shares instead.
+   * @this {ElectionManager}
+   */
   renderPanePeek() {
     if (this.niLocal?.active) {
       this.niLocal.renderPeek();
@@ -4890,7 +4250,10 @@ export class Test2ElectionManager {
     try { return storedPaneSize(sessionStorage.getItem(PANE_SIZE_STORAGE_KEY)); } catch { return 'normal'; }
   }
 
-  /** @param {ElectionEntry} entry */
+  /**
+   * @param {ElectionEntry} entry
+   * @this {ElectionManager}
+   */
   renderLoadingPanel(entry) {
     const pane = this.ensurePanel();
     const title = document.getElementById('electionPaneTitle');
@@ -4935,6 +4298,7 @@ export class Test2ElectionManager {
   /**
    * Listen once for the feature under the pointer (the adapter's onFeatureHover) and for the pointer
    * itself, which the area card follows. The map lives as long as the page, as does this manager.
+   * @this {ElectionManager}
    */
   bindHoverCards() {
     if (this.hoverCardsBound) return;
@@ -4954,6 +4318,7 @@ export class Test2ElectionManager {
   /**
    * The feature under the pointer changed: the card of its contest, or none.
    * @param {{ mapId: string, feature: ElectionFeature | null } | null} hover
+   * @this {ElectionManager}
    */
   onAreaHover(hover) {
     // A seat dot's card wins while the pointer is on the dot (the area under it is hovered too).
@@ -4976,7 +4341,10 @@ export class Test2ElectionManager {
     this.showAreaHoverCard(result, { point: this.hoverPoint || null });
   }
 
-  /** A party as a card shows it. @param {string} party */
+  /**
+   * A party as a card shows it. @param {string} party
+   * @this {ElectionManager}
+   */
   hoverCardParty(party) {
     return {
       label: party ? (partyAbbreviation(party) || party) : '',
@@ -4989,6 +4357,7 @@ export class Test2ElectionManager {
    * Show a contest's card at the pointer, or beside an element (a focused seat group).
    * @param {BundleResult} result
    * @param {{ point?: { x: number, y: number } | null, anchor?: HTMLElement | null }} [where]
+   * @this {ElectionManager}
    */
   showAreaHoverCard(result, { point = null, anchor = null } = {}) {
     if (!anchor && !this.canHoverCards()) return;
@@ -5011,6 +4380,7 @@ export class Test2ElectionManager {
    * @param {ResultCandidate} seat
    * @param {BundleResult} result
    * @param {HTMLElement} dot
+   * @this {ElectionManager}
    */
   showSeatHoverCard(seat, result, dot) {
     if (!this.canHoverCards()) return;
@@ -5082,6 +4452,7 @@ export class Test2ElectionManager {
     card.style.transform = `translate(${left}px, ${top}px)`;
   }
 
+  /** @this {ElectionManager} */
   async renderElectionOverlay() {
     this.bindHoverCards();
     this.removeElectionOverlays();
@@ -5109,6 +4480,7 @@ export class Test2ElectionManager {
     this.removeRecallLabels();
   }
 
+  /** @this {ElectionManager} */
   async renderSeatCircles() {
     const started = performance.now();
     this.lastSeatCircleRenderMs = 0;
@@ -5240,6 +4612,7 @@ export class Test2ElectionManager {
   /**
    * @param {string} key
    * @param {string} [aggregateType]
+   * @this {ElectionManager}
    */
   handleSeatCircleActivation(key, aggregateType = '') {
     if (aggregateType === 'council' || aggregateType === 'district') {
@@ -5268,6 +4641,7 @@ export class Test2ElectionManager {
     };
   }
 
+  /** @this {ElectionManager} */
   async waitForSeatCircleOverlay() {
     if (this.seatCircleMarkers?.length || this.seatCircleOverlayState?.dotCount) return this.getSeatCircleOverlayState();
     await this.renderSeatCircles();
@@ -5289,6 +4663,7 @@ export class Test2ElectionManager {
     this.seatCircleMarkers = [];
   }
 
+  /** @this {ElectionManager} */
   async renderVoteBars() {
     if (!this.activeBundle || !this.shouldRenderElectionOverlays()) return;
     const index = await this.loadFeatureIndex();
@@ -5363,6 +4738,7 @@ export class Test2ElectionManager {
   /**
    * @param {Map<string, [number, number]>} centres
    * @returns {SeatCircleGroup[]}
+   * @this {ElectionManager}
    */
   buildSeatCircleGroups(centres) {
     if (this.activeBundle?.bodyGroup === 'local-government' && this.activeLocalMode === 'district') {
@@ -5377,6 +4753,7 @@ export class Test2ElectionManager {
   /**
    * @param {Map<string, [number, number]>} centres
    * @returns {SeatCircleGroup[]}
+   * @this {ElectionManager}
    */
   buildLocalAggregateSeatCircleGroups(centres) {
     /** @type {Map<string, LocalSeatGroup>} */
@@ -5463,6 +4840,7 @@ export class Test2ElectionManager {
     };
   }
 
+  /** @this {ElectionManager} */
   bindOverlayRefresh() {
     const map = this.mapController?.map;
     if (!map || this.overlayRefreshBound) return;
@@ -5534,6 +4912,7 @@ export class Test2ElectionManager {
     return this.getSeatCircleOverlayState();
   }
 
+  /** @this {ElectionManager} */
   scheduleElectionOverlayRefresh() {
     if (this.overlayRefreshPending || !this.activeBundle || !this.shouldRenderElectionOverlays()) return;
     this.overlayRefreshPending = true;
@@ -5691,6 +5070,7 @@ export class Test2ElectionManager {
     if (map.getSource(VOTE_BAR_SOURCE_ID)) map.removeSource(VOTE_BAR_SOURCE_ID);
   }
 
+  /** @this {ElectionManager} */
   async renderRecallLabels() {
     if (!this.activeBundle || !this.shouldRenderRecallLabels()) return;
     const index = await this.loadFeatureIndex();
@@ -5775,33 +5155,6 @@ export class Test2ElectionManager {
     return this.shouldRenderElectionOverlays();
   }
 
-  async loadFeatureIndex() {
-    const styleLayer = this.getActiveElectionStyleLayer?.();
-    if (styleLayer) return this.loadFeatureIndexForLayer(styleLayer);
-    return this.loadFeatureIndexForBundle(this.activeBundle);
-  }
-
-  /** @param {ElectionEntry | null | undefined} bundle */
-  async loadFeatureIndexForBundle(bundle) {
-    if (!bundle) return null;
-    const layer = this.app.metadataService.getLayer(bundle.layerId)
-      || this.app.metadataService.getLayer(bundle.sourceMapId);
-    return this.loadFeatureIndexForLayer(layer);
-  }
-
-  /** @param {(ElectionStyleLayer & { featureIndexUrl?: string }) | null | undefined} layer */
-  async loadFeatureIndexForLayer(layer) {
-    const resolvedLayer = layer?.featureIndexUrl
-      ? layer
-      : (this.app.metadataService.getLayer(layer?.id)
-        || this.app.metadataService.getLayer(layer?.sourceMapId)
-        || layer);
-    const url = resolvedLayer?.featureIndexUrl;
-    if (!url) return null;
-    // A missing index answers null and is asked for again next time.
-    return cachedLoad(this.featureIndexCache, url, ELECTION_CACHE_LIMITS.featureIndexes, () => fetchFeatureIndex(url));
-  }
-
   /**
    * @param {Array<{ center?: unknown, name?: unknown, label?: unknown, title?: unknown, aliases?: unknown[] }>} items
    */
@@ -5832,6 +5185,7 @@ export class Test2ElectionManager {
   /**
    * @param {BundleResult} result
    * @returns {ResultCandidate[]}
+   * @this {ElectionManager}
    */
   seatCandidatesForResult(result) {
     if (!this.shouldRenderElectionOverlays()) return [];
@@ -5896,6 +5250,7 @@ export class Test2ElectionManager {
     console.info('[civgraph] %s', message);
   }
 
+  /** @this {ElectionManager} */
   updateElectionTimeline() {
     // What is open: a grouped entry steps through the entries and elections of its members' bodies.
     const active = this.openElectionEntry();
@@ -5977,52 +5332,7 @@ export class Test2ElectionManager {
 }
 
 // Opening a grouped year (packages/map/src/election/grouped-year-methods.js).
-installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods]);
-
-/**
- * A by-election is compared with the last result in its own area, not with the whole general
- * election before it: the previous bundle keeps only the contests the by-election was held in,
- * and its election-wide summaries are dropped so every table is rebuilt from those contests.
- * Null when the area had no contest last time (renamed or new), so no change is shown at all
- * rather than a change against the whole country.
- * @param {ElectionEntry | null | undefined} previous
- * @param {ElectionEntry | null | undefined} current
- * @returns {ElectionEntry | null | undefined}
- */
-function sameAreaPreviousBundle(previous, current) {
-  if (!previous || !current) return previous;
-  const keys = new Set((current.results || []).flatMap(resultKeys));
-  const results = (previous.results || []).filter((result) => resultKeys(result).some((key) => keys.has(key)));
-  if (!results.length) return null;
-  if (results.length === (previous.results || []).length) return previous;
-  // The summaries are dropped as null, which every reader tests (?.length) before use.
-  return /** @type {ElectionEntry} */ (/** @type {unknown} */ ({
-    ...previous,
-    results,
-    partySummary: null,
-    mainLikePartySummary: null,
-    mainLikeCandidateSummary: null,
-    mainLikeTotals: null
-  }));
-}
-
-// Some source geometries carry stray trailing whitespace in the label attribute
-// — e.g. the dail-2013 constituency tiles store "Cavan-Monaghan (4)\n", with a
-// newline baked into MAX_CON_NA. MapLibre `match` is exact-equality and the
-// vector tiles serve the value verbatim, but our result labels are trimmed, so
-// the polluted feature never matches and falls through to the pale unmatched
-// fill. MapLibre has no trim() to normalise the input, so instead we emit the
-// clean label plus a few trailing-whitespace variants as extra match keys. This
-// stays on the safe (key) side — an unmatched variant just leaves the status
-// quo, it can never break the whole expression the way a malformed input
-// transform could. The real data lives in the FGB/PMTiles and should be trimmed
-// at intake; this keeps the map correct until that regeneration happens.
-/** @param {unknown} label */
-function matchLabelWhitespaceVariants(label) {
-  const base = String(label ?? '');
-  if (!base) return [base];
-  return [base, `${base}\n`, `${base}\r\n`, `${base}\r`, `${base} `];
-}
+installMethods(Test2ElectionManager, [GroupedYearMethods, ElectionGroupMethods, TransfersSvgMethods, BundleMethods, MapStyleMethods, PaletteMethods, ResultsModelMethods, LegendMethods]);
 
 /** @param {ResultRow} [row] */
 function isMainStyleCandidateRow(row = {}) {
