@@ -248,10 +248,16 @@
    its pane (animateStages scale/fit/compact) and sets --ev-k, the layout's scale, on the container.
    Every font and row height follows it, so nothing is shrunk by a transform and no text falls
    below about 11px (the map app never sets --ev-k below 0.55). The container never clips: what is
-   taller than the pane scrolls with it. */
+   taller than the pane scrolls with it.
+   Its width is its column's, not its content's (min-width: 0; w42-cleanup, owner 5 Dec 2026,
+   item 24): in the map app it is an item of the results pane's grid (.test2-election-animation-ready),
+   and a grid item's automatic minimum is its content's width, so what it holds widened the column
+   past the grid's padding and cut off the container's right-hand edge (by 11px past a 375px
+   phone's pane; past the panel's own edge at every width). */
 #electionAnimationContainer {
     --ev-k: 1;
     overflow: visible;
+    min-width: 0;
 }
 
 #electionAnimationContainer .candidateLabel {
