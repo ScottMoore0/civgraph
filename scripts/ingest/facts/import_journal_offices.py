@@ -325,16 +325,43 @@ SEATS = [
      'evidence': 'the Speaker of 1703 Civgraph holds (person 900175), whom the article names as the whig leader'},
     {'facts': [M + '10'], 'person': '900779', 'office': 'irish-commons-speaker', 'start': '1756',
      'evidence': 'the Speaker Civgraph holds in office in 1758 (person 900779)'},
+    # w41-ip-research (owner approval of 5 Dec 2026: the stage-4 rows that fit the Irish Parliament model)
+    {'facts': [K + '41', K + '42'], 'with': 'John Pigott', 'seat': 'Maryborough', 'start': '1755-11', 'end': '1755-12-17',
+     'note': 'Returned at the by-election of November 1755 on the death of William Wall; declared not duly elected on '
+             '17 December 1755, when Bartholomew William Gilbert was seated.',
+     'evidence': "the same article's John Pigott, member for Banagher from 1761"},
+    {'facts': [H + '12'], 'decided': 'Sir Richard Cox', 'office': 'chief-justice-of-the-irish-kings-bench', 'startBy': '1712',
+     'stillInPostOn': '1713',
+     'note': "The article names him Chief Justice, in office 1712-13, without naming the court. The Dictionary of National "
+             "Biography ('Cox, Richard (1650-1733)') and Wikipedia ('Sir Richard Cox, 1st Baronet') both have him Lord Chief "
+             "Justice of the Queen's Bench for Ireland, appointed in 1711 and removed in 1714.",
+     'evidence': "Sir Richard Cox, 1st Baronet (1650-1733), registered by this import (decided by research, 4 Dec 2026); the court "
+                 "is the Queen's Bench in two sources: Dictionary of National Biography (1885-1900), 'Cox, Richard (1650-1733)' "
+                 "(appointed chief justice of the queen's bench 1711, removed on Anne's death); Wikipedia, 'Sir Richard Cox, 1st "
+                 "Baronet' (Lord Chief Justice of the Queen's Bench for Ireland 1711-1714)"},
+    {'facts': [M + '45'], 'person': '900217', 'office': 'irish-revenue-commissioner', 'start': '1755', 'began': 'appointed',
+     'note': 'Given a place at the revenue board in 1755, when Henry Boyle was restored as Chancellor of the Exchequer.',
+     'evidence': "the same article's Arthur Hill, Chancellor of the Exchequer 1754-55 (person 900217)"},
+    # members whose seat the article does not state: the Irish Parliament import's seat-not-recorded office
+    {'facts': [H + '33'], 'new': 'John Staunton', 'office': 'irish-commons-member', 'start': '1713',
+     'note': "The article names him returned for Galway in 1713 without saying borough or county. Wikipedia's list of "
+             "members has him member for Galway borough from 1703, declared not duly elected in 1715."},
+    {'facts': [H + '30'], 'new': 'Sir Redmond Everard', 'office': 'irish-commons-member', 'start': '1713',
+     'note': "The article names him returned in Tipperary at the general election of 1713; the defeated whig's petition "
+             "failed. Wikipedia's list of members has him member for Fethard (County Tipperary) 1713-15."},
+    {'facts': [K + '12'], 'new': 'Ephraim Dawson', 'office': 'irish-commons-member', 'start': '1715',
+     'note': "The article names him the first of his family to sit for Queen's County or one of its boroughs, from 1715. "
+             "Wikipedia's list of members has him member for Queen's County from 1715."},
 ]
+# w41-ip-research: a death the stage-4 articles give for a person this import registers (person id -> fact, year)
+LIFE = {'902022': (K + '98', '1782'), '902090': (M + '56', '1755')}
 # the stage-4 seat and office rows before 1801 not taken, and why (in the report)
 SEATS_NOT = {
     K + '1': 'agrees: William Wall, member for Maryborough 1713-1755, is held (person 901503)',
     K + '5': 'conflict, settled by research: the article has Robert Pigott in the seat to 1734 (inferred from Westenra\'s succession); Civgraph (901089) has him to his death in 1730, and Wikipedia\'s list of members (from Johnston-Liik) has Warner Westenra returned in 1730: Civgraph\'s date is kept',
-    K + '12': 'the seat is not stated (Queen\'s County or one of its boroughs)',
     K + '20': 'low confidence (the article cannot say which John Rochfort)',
     K + '35': 'low confidence (dates read from a garbled footnote)',
     H + '31': 'agrees: Thomas Bellew, member for Mullingar from 1713, is held (person 901299)',
-    H + '33': 'the seat is not stated (Galway borough or county)',
     H + '34': 'agrees: Henry Maxwell, member for Killybegs 1713-1714, is held (person 900585)',
     M + '9': 'agrees: Henry Boyle, Speaker 1733-1756, is held (person 900560)',
     M + '36': 'agrees: Lord George Sackville, Chief Secretary from 15 December 1750, is held (person 900850)',
@@ -872,6 +899,13 @@ def main():
             t['matchedBy'] = s['evidence']
             decided_regs[s['decided']]['tenures'].append(t)
             continue
+        if 'with' in s:         # joined to the registration an earlier row of the same article makes (w41)
+            hosts = [r for r in registrations if r['display'] == s['with']]
+            if len(hosts) != 1:
+                sys.exit(f"FAIL: {s['with']}: {len(hosts)} registrations of that name to join")
+            t['matchedBy'] = s['evidence']
+            hosts[0]['tenures'].append(t)
+            continue
         if 'person' in s:
             t['personId'], t['matchedBy'] = s['person'], s['evidence']
         elif 'union' in s:
@@ -941,6 +975,10 @@ def main():
             p['died'] = r['died']
         if r['born'] or r['died']:
             p['lifeSource'] = 'the cited sources'
+        if pid in LIFE:         # a death an article gives (w41), cited to its page
+            fid, died = LIFE[pid]
+            p['died'], p['lifeSource'] = died, 'the cited sources'
+            p['citations'] += [c for c in cite([fid]) if (c['title'], c.get('page')) not in {(x['title'], x.get('page')) for x in p['citations']}]
         reg_list.append(p)
         report['new persons'].append({'person': pid, 'name': r['display'], 'aliases': ' | '.join(r['aliases']), 'offices': ', '.join(basis),
                                       'first': r['first']})

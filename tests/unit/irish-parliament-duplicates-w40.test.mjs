@@ -146,8 +146,9 @@ test('IPD-06 the 1861 Chief Secretary is Sir Robert Peel, 3rd Baronet', () => {
   assert.equal(redirect.get('901086'), '126057', 'the 1812 Chief Secretary is the Prime Minister, 126057');
 });
 
+// 900463 was linked to 125377 by w41-ip-research (two sources, 5 Dec 2026): its test is irish-parliament-w41.test.mjs
 test('IPD-07 the cases research left open stay as imported, for the owner', () => {
-  for (const pid of ['900643', '900644', '901077', '901243', '901409', '901410', '900463']) {
+  for (const pid of ['900643', '900644', '901077', '901243', '901409', '901410']) {
     assert.ok(persons.has(pid), `${pid} is registered`);
     assert.ok(!redirect.has(pid), `${pid} is not redirected`);
   }
