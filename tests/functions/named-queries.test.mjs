@@ -80,7 +80,7 @@ const BUILDER_SAMPLES = {
 /**
  * Query modules for a database other than the records one (D1 civgraph-records), with its schema:
  * PRONI (D1 civgraph-proni) as scripts/records/proni/build-proni-d1.py loads it (the same schema
- * as tests/functions/api-v1-contracts.test.mjs's fixture).
+ * as api-v1-contracts.test.mjs's fixture).
  */
 const DATABASES = {
   proni: `CREATE TABLE proni (ref TEXT NOT NULL, title TEXT, dates TEXT, slug TEXT, level TEXT, parent TEXT, parent_slug TEXT,

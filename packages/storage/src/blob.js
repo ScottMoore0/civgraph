@@ -21,7 +21,7 @@
  * R2 for none, `include: []`), KV listings carry no size or upload time.
  *
  * No file system, no Node imports: this file is bundled into Pages Functions. Nothing outside
- * packages/storage/ calls an R2 or KV binding's API (tests/functions/blob-store.test.mjs).
+ * packages/storage/ calls an R2 or KV binding's API (blob-store.test.mjs).
  */
 
 /**

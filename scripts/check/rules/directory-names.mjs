@@ -35,9 +35,27 @@
  * has grown since the baseline — so the surface cannot quietly expand while the
  * rename is deferred.
  *
- * Usage: node scripts/check/rules/directory-names.mjs [--json] [--check] [--update-baseline]
+ * It reads the files git tracks (`git ls-files`), so a local checkout counts what a clean CI
+ * checkout counts: an untracked file (a local settings file, a scratch note) is not part of
+ * any rename. Without git it falls back to walking the tree.
+ *
+ * --fix rewrites the references that need no rename at all: a comment naming a test file by
+ * its full path under the tests folder names it by its file name instead (`config.test.mjs`),
+ * which stays true wherever the file moves. Only where that is safe:
+ *   - code files (.js .mjs .cjs .py) that are not served to a browser or deployed as a
+ *     Function (site/, functions/, packages/map/, render/, and every source packages/served.json
+ *     maps), so no served byte or cache token changes;
+ *   - whole-line comments (// /* * in JavaScript, # in Python), never code or strings;
+ *   - not a command line (node, npx, npm, python, --test, --config: a command needs the path);
+ *   - each tests/ path on the line names a tracked test file (*.test.mjs, *.spec.cjs, ...) whose
+ *     file name is unique in the repository, so the bare name still finds exactly one file;
+ *     otherwise the line is kept whole (fixtures and folders keep their paths).
+ * It is idempotent, so it can be re-run after any merge before re-pinning the baseline.
+ *
+ * Usage: node scripts/check/rules/directory-names.mjs [--json] [--check] [--update-baseline] [--fix]
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 
 const ROOT = process.cwd();
@@ -45,6 +63,7 @@ const BASELINE = 'data/database/directory-name-references-baseline.json';
 const AS_JSON = process.argv.includes('--json');
 const CHECK = process.argv.includes('--check');
 const UPDATE = process.argv.includes('--update-baseline');
+const FIX = process.argv.includes('--fix');
 
 // Excluded wholesale: build output, vendored code, archived material, and the
 // working directories (tasks/, tmp/, analysis/) whose JSON happens to contain
@@ -121,8 +140,100 @@ function* walk(dir, depth = 0) {
   }
 }
 
+/** Every file git tracks, or null without git (a tarball, a broken checkout). */
+function trackedFiles() {
+  const out = spawnSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+  if (out.status !== 0 || typeof out.stdout !== 'string') return null;
+  return out.stdout.split('\0').filter(Boolean);
+}
+
+/**
+ * The files the inventory reads: the tracked ones, under the same exclusions as the walk.
+ * @param {string[] | null} tracked
+ * @returns {string[]}
+ */
+function scannedFiles(tracked) {
+  if (!tracked) return [...walk(ROOT)];
+  return tracked.filter((rel) => {
+    const parts = rel.split('/');
+    const name = /** @type {string} */ (parts[parts.length - 1]);
+    if (parts.slice(0, -1).some((part) => SKIP_DIRS.has(part))) return false;
+    if (parts.length > 1 && SKIP_CONTENT.has(/** @type {string} */ (parts[0]))) return false;
+    if (SKIP_SUBTREES.some((sub) => rel.startsWith(`${sub}/`))) return false;
+    if (!TEXT_EXT.has(path.extname(name)) && !TEXT_NAMES.has(name)) return false;
+    try { return statSync(path.join(ROOT, rel)).size <= 2 * 1024 * 1024; } catch { return false; }
+  });
+}
+
+// --fix: which files it may edit, which lines are commands, and what a tests/ path looks like.
+const FIX_EXT = new Set(['.js', '.mjs', '.cjs', '.py']);
+const FIX_NOT_UNDER = ['site/', 'functions/', 'packages/map/', 'render/', 'src/'];
+const COMMAND = /(^|[\s`'"(])(node|npx|npm|python3?|py)\s|--test\b|--config\b/;
+const TESTS_PATH = /(^|["'`(\s=,:])(tests\/[A-Za-z0-9._/-]*[A-Za-z0-9_-])/g;
+const TEST_FILE = /\.(test|spec)\.[cm]?js$/;
+const TESTS_TARGET = /** @type {{ re: RegExp }} */ (TARGETS.find((t) => t.dir === 'tests/')).re;
+
+/** Source files packages/served.json serves (a key ending in / maps a whole directory). */
+function servedSources() {
+  /** @type {Record<string, unknown>} */
+  const served = JSON.parse(readFileSync(path.join(ROOT, 'packages/served.json'), 'utf8'));
+  return Object.entries(served).filter(([key, value]) => key !== '//' && typeof value === 'string').map(([, value]) => /** @type {string} */ (value));
+}
+
+/**
+ * Rewrite comment-only test paths to bare file names (see the header). Returns the lines changed.
+ * @param {string[]} tracked
+ * @param {string[]} files
+ */
+function fixCommentPaths(tracked, files) {
+  const trackedSet = new Set(tracked);
+  /** @type {Map<string, number>} */
+  const nameCount = new Map();
+  for (const rel of tracked) {
+    const name = path.posix.basename(rel);
+    nameCount.set(name, (nameCount.get(name) || 0) + 1);
+  }
+  const served = servedSources();
+  const isServed = (/** @type {string} */ rel) => served.some((src) => (src.endsWith('/') ? rel.startsWith(src) : rel === src));
+  /** @type {{ file: string, line: number }[]} */
+  const changed = [];
+  for (const file of files) {
+    if (!FIX_EXT.has(path.extname(file)) || FIX_NOT_UNDER.some((dir) => file.startsWith(dir)) || isServed(file)) continue;
+    const python = file.endsWith('.py');
+    const text = readFileSync(path.join(ROOT, file), 'utf8');
+    const lines = text.split('\n');
+    let edited = false;
+    for (let i = 0; i < lines.length; i++) {
+      const line = /** @type {string} */ (lines[i]);
+      if (!TESTS_TARGET.test(line)) continue;
+      const lead = line.trimStart();
+      const comment = python ? lead.startsWith('#') : (lead.startsWith('//') || lead.startsWith('*') || lead.startsWith('/*'));
+      if (!comment || COMMAND.test(line)) continue;
+      const next = line.replace(TESTS_PATH, (whole, pre, ref) => (
+        trackedSet.has(ref) && TEST_FILE.test(ref) && nameCount.get(path.posix.basename(ref)) === 1 ? `${pre}${path.posix.basename(ref)}` : whole));
+      if (next === line || TESTS_TARGET.test(next)) continue; // a path it cannot rewrite: keep the line whole
+      lines[i] = next;
+      edited = true;
+      changed.push({ file, line: i + 1 });
+    }
+    if (edited) writeFileSync(path.join(ROOT, file), lines.join('\n'));
+  }
+  return changed;
+}
+
+const tracked = trackedFiles();
+const files = scannedFiles(tracked);
+if (FIX) {
+  if (!tracked) {
+    console.error('FAIL: --fix needs git (it only edits tracked files).');
+    process.exit(1);
+  }
+  const changed = fixCommentPaths(tracked, files);
+  console.log(`--fix: ${changed.length} comment line(s) now name a test file by its file name, in ${new Set(changed.map((c) => c.file)).size} file(s).\n`);
+}
+
 const findings = [];
-for (const file of walk(ROOT)) {
+for (const file of files) {
   let text;
   try { text = readFileSync(path.join(ROOT, file), 'utf8'); } catch { continue; }
   const lines = text.split(/\r?\n/);
@@ -178,8 +289,13 @@ for (const file of [...(filesByKind['CONFIG'] || [])].sort()) {
 }
 
 if (UPDATE) {
+  const pinnedTotal = existsSync(BASELINE) ? JSON.parse(readFileSync(BASELINE, 'utf8')).total : Infinity;
+  if (findings.length > pinnedTotal) {
+    console.error(`\nFAIL: ${findings.length} references is above the pinned ${pinnedTotal}; the baseline only shrinks (owner, 5 Dec 2026).`);
+    process.exit(1);
+  }
   writeFileSync(BASELINE, `${JSON.stringify({
-    note: 'Reference count for render/, test2/ and tests/. Ratchet for validate-directory-name-references.mjs: this may shrink as the rename progresses, and must not grow while it is deferred.',
+    note: 'Reference count for render/, test2/ and tests/ in tracked files (scripts/check/rules/directory-names.mjs, npm run check:dir-names). It only shrinks: --update-baseline refuses to raise it, and --fix rewrites comment-only test paths to file names.',
     total: findings.length,
     byKind,
     byDir,
@@ -197,7 +313,8 @@ if (CHECK) {
   if (findings.length > pinned.total) {
     console.error(`\nFAIL: references grew ${pinned.total} -> ${findings.length}.`);
     console.error('  The surface a rename has to cover is expanding while the rename is deferred.');
-    console.error('  Either avoid the new reference, or re-pin deliberately with --update-baseline.');
+    console.error('  Avoid the new reference: a comment can name a test file by its file name (--fix rewrites those).');
+    console.error('  The baseline only shrinks (owner, 5 Dec 2026): do not raise it.');
     process.exit(1);
   }
   console.log(`\nPASS: ${findings.length} references (baseline ${pinned.total}; may shrink, never grow).`);

@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { OLD_PMTILES_PREFIX } from '@civgraph/core/layer-renames.mjs';
 import { validateAgainstSchema } from './schema.mjs';
 import { reviewPolicy } from './review.mjs';
 
@@ -167,7 +168,7 @@ export function resolveTreeEntries(batch, op) {
 }
 
 /** @param {string} layerId */
-export const pmtilesKey = (layerId) => `data/maps/test/pmtiles/generated/${layerId}.pmtiles`;
+export const pmtilesKey = (layerId) => `${OLD_PMTILES_PREFIX}${layerId}.pmtiles`;
 
 /** Every R2 key the batch writes (for the publication gate and the plan). */
 /** @param {Batch} batch @returns {string[]} */

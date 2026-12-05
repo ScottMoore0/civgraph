@@ -22,7 +22,7 @@
  * (6 Nov 2026) are worked out from the retired slugs the same way (derivedAliases).
  *
  * scripts/build/build-graph-id-ledger.mjs grows the ledger after a records build;
- * tests/records/published-graph-ids.test.mjs fails the records check when an id of the ledger
+ * published-graph-ids.test.mjs fails the records check when an id of the ledger
  * no longer answers. Everything here takes data and returns data, except readGraphLedger.
  */
 import { existsSync, readFileSync } from 'node:fs';

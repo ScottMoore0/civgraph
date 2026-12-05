@@ -7,7 +7,7 @@
  *   - the Elections app: the count sheet (lib/count.js), the overview and maps (lib/scales.js,
  *     views/map.js) read core and keep no rule of their own;
  *   - the map app: the first-past-the-post table and the NI councils view read core too
- *     (tests/unit/unopposed-map-tables.test.mjs holds the tables);
+ *     (unopposed-map-tables.test.mjs holds the tables);
  *   - parity: over the records build, the summary-row reading agrees with the candidates' for
  *     every contest (skipped without a build).
  */

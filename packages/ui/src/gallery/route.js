@@ -11,7 +11,7 @@
  * assets/ui/tokens.css itself, so a token added there shows here with no edit to this file.
  *
  * Not for search engines: noindex in the page and in X-Robots-Tag, and no sitemap lists it.
- * tests/functions/design-system.test.mjs requires a specimen for every component stylesheet and
+ * design-system.test.mjs requires a specimen for every component stylesheet and
  * every template function, and every cg-* class used here to exist in a stylesheet.
  */
 import { escapeHtml, html, raw, toHtmlString } from '@civgraph/core/html.js';

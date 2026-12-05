@@ -19,7 +19,7 @@
  *   - a malformed escape hatch (`arch-ok` without `R<n>: reason`).
  *
  * THE BASELINE, config/architecture-baseline.json, holds today's debt as a count per check per
- * file. It may only shrink: tests/unit/architecture-baseline.test.mjs fails when a count grows
+ * file. It may only shrink: architecture-baseline.test.mjs fails when a count grows
  * or an entry appears compared with main. Checks with no baseline (C1, C2, C6, C13) must be clean.
  *
  * THE ESCAPE HATCH is a comment on the finding's line or the line above it:

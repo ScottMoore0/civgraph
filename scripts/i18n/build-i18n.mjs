@@ -24,7 +24,7 @@
  * The languages, their order and what each language file says about its language come from the
  * languages registry (data/registries/languages.json, packages/registries/src/languages.mjs). The
  * columns are found by the header, so a new language is a registry entry and a column in each
- * file, with no change here (acceptance test A5, tests/unit/i18n-new-language.test.mjs).
+ * file, with no change here (acceptance test A5, i18n-new-language.test.mjs).
  *
  * The key is "<surface>.<slug of the English>" unless an @key is given. An empty column is a
  * missing translation: the runtime falls back to English and the review list says so. {name}

@@ -695,7 +695,7 @@ test.describe('Civgraph Elections: places, people and parties', () => {
 // The place lookup and the open data page (owner decisions O-B and O-A, 29 Nov 2026). The test
 // server has no public bucket bound, so the lookup says it is not available and the data page that
 // the downloads are not published; the pages, the form and the address are what is checked here
-// (the answers themselves: tests/unit/place-lookup.test.mjs and api-v1-contracts.test.mjs).
+// (the answers themselves: place-lookup.test.mjs and api-v1-contracts.test.mjs).
 test.describe('Civgraph Elections: place lookup and open data', () => {
   test('the lookup keeps only a postcode sector in the address, and asks no other host', async ({ page }) => {
     const others = thirdParty(page);

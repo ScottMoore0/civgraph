@@ -600,7 +600,7 @@ export const TABLES = [
 /** @type {Record<string, TableSpec>} */
 /**
  * Tables a later migration dropped: kept here only so the migration that created them still
- * generates byte-equal (tests/records/schema.test.mjs). `dropped` is the migration that drops it.
+ * generates byte-equal (schema.test.mjs). `dropped` is the migration that drops it.
  * @type {(TableSpec & { dropped: number })[]}
  */
 export const RETIRED_TABLES = [

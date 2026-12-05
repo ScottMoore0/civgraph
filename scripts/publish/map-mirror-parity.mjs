@@ -3,7 +3,7 @@
  * The comparison behind verify-map-mirror.mjs: is the local mirror of the served map files
  * (data/maps/ in the working tree) the same as the live objects in R2 (served at
  * data.civgraph.net/data/maps/)? Pure: no file system, no network, so the unit tests
- * (tests/unit/map-mirror-parity.test.mjs) run it on fixtures.
+ * (map-mirror-parity.test.mjs) run it on fixtures.
  *
  * Why: the builds read the local mirror, not R2 (timeline-changes.py resolves a map's
  * files.fgb to data/maps/...). On 21 Nov 2026 twelve local files were older than the live ones

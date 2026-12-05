@@ -15,7 +15,7 @@
  *   node packages/registries/src/browser/build.mjs           rewrite the slices
  *   node packages/registries/src/browser/build.mjs --check   exit 1 if a slice differs from a fresh build
  *
- * tests/unit/registries-browser.test.mjs fails when a slice is stale.
+ * registries-browser.test.mjs fails when a slice is stale.
  *
  *   councils.json        src/ni-local-groups.mjs (NI_COUNCIL_SLUGS, NI_LOCAL_TIERS)
  *   council-search.json  src/catalogue/search.js (council names by generation, council aliases),
