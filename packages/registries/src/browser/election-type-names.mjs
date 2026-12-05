@@ -1,5 +1,5 @@
 // The election-types slice's words as named exports, for the served pages that import it from /pkg/
-// (site/apps/elections/lib/format.js, site/browse/browse.js): a page reaches a package module through a
+// (site/apps/elections/lib/format.js, site/browse/list-render.js): a page reaches a package module through a
 // site/pkg/ shim, which is `export *` and so carries no default export (tests/unit/served-pkg.test.mjs).
 import electionTypes from './election-types.mjs';
 import { countWordOf, isPagesOnlyContest, pagesOnlyBodies } from './count-rules.mjs';

@@ -12,7 +12,7 @@
  * This serves the same Browse shell at those paths, with the record's own <title>, meta
  * description, canonical link and Open Graph tags, and its heading and summary already in
  * the hero, so a crawler that does not run JavaScript still sees what the page is. The
- * client reads the route from the path (browse.js parseRoute) and renders as it would from
+ * client reads the route from the path (site/browse/router.js parseRoute) and renders as it would from
  * the hash. sitemap.xml lists these URLs (scripts/build/build-sitemap.mjs).
  *
  * WHERE THE TITLES COME FROM
@@ -42,7 +42,7 @@
  * is redirected to its canonical slug, so each record is indexed once.
  *
  * Only the page-types registry's types are routed: _routes.json includes /browse/<type>/* for each, so
- * /browse/, browse.js and browse.css never invoke a Function.
+ * /browse/, browse.js (with the modules beside it) and browse.css never invoke a Function.
  *
  * SERVER-RENDERED BODIES (behind a flag)
  *

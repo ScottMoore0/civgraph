@@ -640,11 +640,11 @@ test('every retired slug answers 301 from the Browse page, to its current addres
 
 test('every in-app old route resolves through the API: the record view and the source page answer 301', async () => {
   for (const [old, now] of EVERY_RETIRED) {
-    // browse.js loadElectionRecord asks /_api/elections?view=record&slug=<the address's slug>.
+    // Browse (site/browse/elections.js loadElectionRecord) asks /_api/elections?view=record&slug=<the address's slug>.
     const record = await electionsApi({ request: new Request(`https://civgraph.net/_api/elections?view=record&slug=${old}`), env: {} });
     assert.equal(record.status, 301, old);
     assert.equal(new URL(record.headers.get('Location')).searchParams.get('slug'), now, old);
-    // browse.js fetchIndexRecord asks /_api/sources?slug=<the address's slug> for #/sources/.
+    // Browse (site/browse/server-list.js fetchIndexRecord) asks /_api/sources?slug=<the address's slug> for #/sources/.
     const source = await sourcesApi({ request: new Request(`https://civgraph.net/_api/sources?slug=${ELECTION_SOURCE_PREFIX}${old}`), env: {} });
     assert.equal(source.status, 301, old);
     assert.equal(new URL(source.headers.get('Location')).searchParams.get('slug'), `${ELECTION_SOURCE_PREFIX}${now}`, old);
