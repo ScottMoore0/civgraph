@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T21:37:33.622Z",
+  "generatedAt": "2026-12-05T08:45:18.498Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-04T21:24:33.396Z",
-      "entries": 2682,
+      "generatedAt": "2026-12-05T07:58:12.979Z",
+      "entries": 2683,
       "totals": {
-        "elections": 2682,
+        "elections": 2683,
         "loadable": 767,
         "placeholders": 661,
         "matchedConstituencies": 7797,
-        "unmatchedConstituencies": 14733
+        "unmatchedConstituencies": 14735
       }
     },
     "browse": {
-      "total": 27956,
-      "parents": 2744,
-      "subEntries": 25212,
-      "overallSubEntries": 2682,
-      "constituencySubEntries": 22530
+      "total": 27960,
+      "parents": 2745,
+      "subEntries": 25215,
+      "overallSubEntries": 2683,
+      "constituencySubEntries": 22532
     },
     "sources": {
-      "sourceDetailFiles": 2744,
+      "sourceDetailFiles": 2745,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
-      "sourceRecordsWithNoReferences": 1411,
+      "sourceRecordsWithNoReferences": 1412,
       "sourceRecordsWithOneReference": 133,
       "sourceRecordsWithMultipleReferences": 1138,
-      "subEntriesWithNoReferences": 13108,
+      "subEntriesWithNoReferences": 13111,
       "subEntriesWithOneReference": 170,
       "subEntriesWithMultipleReferences": 11934
     },
     "resultBundles": {
-      "loaded": 2682,
+      "loaded": 2683,
       "missing": 0,
-      "resultRows": 22530,
+      "resultRows": 22532,
       "matchedRows": 7797,
-      "unmatchedRows": 14733,
-      "candidateRows": 85557,
-      "electedRows": 49621,
-      "rowsWithCountDetail": 22509,
-      "rowsWithAnimationPayload": 22509,
+      "unmatchedRows": 14735,
+      "candidateRows": 85560,
+      "electedRows": 49624,
+      "rowsWithCountDetail": 22511,
+      "rowsWithAnimationPayload": 22511,
       "rowsExpectedTransferData": 4557,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 11132
+      "candidateRowsWithoutParty": 10980
     },
     "colours": {
       "auditFilePresent": true,
@@ -311,13 +311,13 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2517
+      "warning": 2493
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 133,
-      "candidate-party-missing": 972,
-      "source-record-no-references": 1411
+      "candidate-party-missing": 947,
+      "source-record-no-references": 1412
     }
   },
   "issues": [
@@ -325,7 +325,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2744 parent elections, manifest has 2682."
+      "message": "Browse has 2745 parent elections, manifest has 2683."
     },
     {
       "severity": "warning",
@@ -1231,7 +1231,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "dungannon-rural-district-council__1967-06-01",
-      "message": "19 candidate rows have no party/label. Examples: W. R. Knox in Aghnahoe; P. J. Donnelly in Altmore; A. M. Reid in Benburb; R. Kempton in Bernagh; C. J. Burrowes in Bush."
+      "message": "18 candidate rows have no party/label. Examples: W. R. Knox in Aghnahoe; P. J. Donnelly in Altmore; A. M. Reid in Benburb; R. Kempton in Bernagh; C. J. Burrowes in Bush."
     },
     {
       "severity": "warning",
@@ -1255,7 +1255,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "fermanagh-county-council__1967-06-01",
-      "message": "11 candidate rows have no party/label. Examples: James J. Donnelly in Enniskillen North Ward; Thomas Crawford in Enniskillen Rural; R. A. Barton in Enniskillen South Ward; George Cathcart in Laragh; John Wilson in Laragh."
+      "message": "9 candidate rows have no party/label. Examples: Thomas Crawford in Enniskillen Rural; George Cathcart in Laragh; John Wilson in Laragh; Thomas Morrow in Lisbellaw; John Dunlop in Lisbellaw."
     },
     {
       "severity": "warning",
@@ -1303,7 +1303,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "lisburn-rural-district-council__1967-06-01",
-      "message": "10 candidate rows have no party/label. Examples: Thomas C. Wilson in Aghalee; Joseph Smyth in Andersonstown; William R. Yarr in Ballinderry; William R. Totten in Ballyscolly; John Maze in Islandkelly."
+      "message": "9 candidate rows have no party/label. Examples: Thomas C. Wilson in Aghalee; William R. Yarr in Ballinderry; William R. Totten in Ballyscolly; John Maze in Islandkelly; Mrs. Muriel G. Linton in Lissue."
     },
     {
       "severity": "warning",
@@ -1393,7 +1393,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "omagh-rural-district-council__1967-06-01",
-      "message": "9 candidate rows have no party/label. Examples: Mrs. Mary Ellen McGurn in Aughafad; Fred Giboney in Bancran; William Kirk in Beragh; Robert S. McKinley in Corlea; Cecil D. A. Anderson in Fallaghearn."
+      "message": "8 candidate rows have no party/label. Examples: Mrs. Mary Ellen McGurn in Aughafad; Fred Giboney in Bancran; William Kirk in Beragh; Robert S. McKinley in Corlea; Robert D. Monteith in Maine."
     },
     {
       "severity": "warning",
@@ -1433,12 +1433,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "tyrone-county-council__1967-06-01",
-      "message": "1 candidate rows have no party/label. Examples: Rafferty in Pomeroy."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "ballycastle-urban-district-council__1967-05-17",
       "message": "Election source detail record has no references."
@@ -1460,12 +1454,6 @@
       "category": "source-record-no-references",
       "key": "ballymena-borough-council__1967-05-17",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "ballymena-borough-council__1967-05-17",
-      "message": "3 candidate rows have no party/label. Examples: Robert McDonald in Market Ward; William Carson Craig in Town Hall Ward; William Dempster in Town Hall Ward."
     },
     {
       "severity": "warning",
@@ -1526,12 +1514,6 @@
       "category": "source-record-no-references",
       "key": "cookstown-urban-district-council__1967-05-17",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "cookstown-urban-district-council__1967-05-17",
-      "message": "1 candidate rows have no party/label. Examples: Norman Armstrong in Cookstown."
     },
     {
       "severity": "warning",
@@ -2005,7 +1987,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-rural-district-council__1964-06-04",
-      "message": "16 candidate rows have no party/label. Examples: D. Farren in Ballyharigan; P. O'Neill in Ballyharigan; James Boylan in Bellarena; W. Canning in Bellarena; D. Deighan in Benone."
+      "message": "6 candidate rows have no party/label. Examples: D. Deighan in Benone; John C. O'Connor in Drumsurn; William Scott in Fruithill; John Hull in Keady; Marcus Gault in Lislane."
     },
     {
       "severity": "warning",
@@ -2280,6 +2262,18 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "donaghadee-urban-district-council__1964-05-20",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "donaghadee-urban-district-council__1964-05-20",
+      "message": "3 candidate rows have no party/label. Examples: Dr. Elizabeth Long in North Ward; Mrs. G. M. Stone in South Ward; John Scott in South Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "downpatrick-urban-district-council__1964-05-20",
       "message": "Election source detail record has no references."
     },
@@ -2300,12 +2294,6 @@
       "category": "source-record-no-references",
       "key": "dungannon-urban-district-council__1964-05-20",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "dungannon-urban-district-council__1964-05-20",
-      "message": "1 candidate rows have no party/label. Examples: J. Shaw in Central Ward."
     },
     {
       "severity": "warning",
@@ -2417,12 +2405,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "omagh-urban-district-council__1964-05-20",
-      "message": "1 candidate rows have no party/label. Examples: J. MacKenzie in North Ward."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "portadown-borough-council__1964-05-20",
       "message": "Election source detail record has no references."
@@ -2456,12 +2438,6 @@
       "category": "source-record-no-references",
       "key": "strabane-urban-district-council__1964-05-20",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "strabane-urban-district-council__1964-05-20",
-      "message": "1 candidate rows have no party/label. Examples: William Kidd in North Ward."
     },
     {
       "severity": "warning",
@@ -2623,7 +2599,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "castlereagh-rural-district-council__1961-06-01",
-      "message": "4 candidate rows have no party/label. Examples: John Marks in Ballyhackamore; Reginald Taylor-Nobbs in Ballymiscaw; Thomas Gray in Craigavad; Mrs. Sarah Cunningham Cuthbertson in Dundonald."
+      "message": "3 candidate rows have no party/label. Examples: Reginald Taylor-Nobbs in Ballymiscaw; Thomas Gray in Craigavad; Mrs. Sarah Cunningham Cuthbertson in Dundonald."
     },
     {
       "severity": "warning",
@@ -2755,7 +2731,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-rural-district-council__1961-06-01",
-      "message": "20 candidate rows have no party/label. Examples: William J. Thompson in Aghanloo; D. P. Farren in Ballyharigan; A. Barr in Ballykelly; J. Boylan in Bellarena; D. Deighan in Benone."
+      "message": "18 candidate rows have no party/label. Examples: William J. Thompson in Aghanloo; D. P. Farren in Ballyharigan; A. Barr in Ballykelly; J. Boylan in Bellarena; D. Deighan in Benone."
     },
     {
       "severity": "warning",
@@ -2791,7 +2767,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-county-council__1961-06-01",
-      "message": "21 candidate rows have no party/label. Examples: George Haslett in Bellarena; Wm. Alexander Anderson in Castledawson; Charles O'Hara in Clady; Patrick J. Gormley in Claudy; Daniel H. Christie in Coleraine."
+      "message": "17 candidate rows have no party/label. Examples: George Haslett in Bellarena; Wm. Alexander Anderson in Castledawson; Charles O'Hara in Clady; Patrick J. Gormley in Claudy; Daniel H. Christie in Coleraine."
     },
     {
       "severity": "warning",
@@ -2803,7 +2779,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-rural-district-council__1961-06-01",
-      "message": "14 candidate rows have no party/label. Examples: Jack Buchanan in Ardmore; Francis J. O'Kane in Ballymullins; John Conway in Banagher; William A. Hawthorne in Bond's Glen; William John Eakin in Claudy."
+      "message": "10 candidate rows have no party/label. Examples: Jack Buchanan in Ardmore; Francis J. O'Kane in Ballymullins; John Conway in Banagher; William A. Hawthorne in Bond's Glen; Thomas M. Jamieson in Eglinton."
     },
     {
       "severity": "warning",
@@ -2851,7 +2827,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-1-rural-district-council__1961-06-01",
-      "message": "14 candidate rows have no party/label. Examples: Thomas A. Shilliday in Ballycoshone; Thomas David Maginnis in Ballyholland; Hugh P. Sands in Carrickcrossan; Thomas E. Treanor in Clonallan; John O'Hagan in Clonduff."
+      "message": "13 candidate rows have no party/label. Examples: Thomas A. Shilliday in Ballycoshone; Thomas David Maginnis in Ballyholland; Hugh P. Sands in Carrickcrossan; Thomas E. Treanor in Clonallan; John O'Hagan in Clonduff."
     },
     {
       "severity": "warning",
@@ -2929,7 +2905,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "tyrone-county-council__1961-06-01",
-      "message": "22 candidate rows have no party/label. Examples: William Stratton Rea in Aughnacloy; Joseph Higgins in Ballygawley; John Gray in Benburb; James Mullan in Carrickmore; William H. J. Smyth in Clogher."
+      "message": "21 candidate rows have no party/label. Examples: William Stratton Rea in Aughnacloy; Joseph Higgins in Ballygawley; John Gray in Benburb; James Mullan in Carrickmore; William H. J. Smyth in Clogher."
     },
     {
       "severity": "warning",
@@ -3085,7 +3061,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "dungannon-urban-district-council__1961-05-17",
-      "message": "15 candidate rows have no party/label. Examples: N. Sweeney in Central Ward; William Stewart in East Ward; Thomas H. M'Crea in East Ward; Raymond Carson in East Ward; W. J. Purdy in East Ward."
+      "message": "14 candidate rows have no party/label. Examples: William Stewart in East Ward; Thomas H. M'Crea in East Ward; Raymond Carson in East Ward; W. J. Purdy in East Ward; Joseph Howard in East Ward."
     },
     {
       "severity": "warning",
@@ -3283,7 +3259,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "strabane-urban-district-council__1961",
-      "message": "16 candidate rows have no party/label. Examples: James Maguire in East Ward; George Quinn in East Ward; Teague Boyle in East Ward; Thomas A Forbes in East Ward; Gerald Doran in East Ward."
+      "message": "15 candidate rows have no party/label. Examples: James Maguire in East Ward; George Quinn in East Ward; Teague Boyle in East Ward; Thomas A Forbes in East Ward; Gerald Doran in East Ward."
     },
     {
       "severity": "warning",
@@ -3499,7 +3475,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "dungannon-rural-district-council__1958-06-05",
-      "message": "5 candidate rows have no party/label. Examples: John Harvey in Clonavaddy; James J. McNally in Coalisland; Peter O'Neill in Meenagh; Patrick Hughes in Meenagh; John O'Donnell in Mountjoy."
+      "message": "4 candidate rows have no party/label. Examples: John Harvey in Clonavaddy; James J. McNally in Coalisland; Patrick Hughes in Meenagh; John O'Donnell in Mountjoy."
     },
     {
       "severity": "warning",
@@ -3887,12 +3863,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "enniskillen-borough-council__1958-05-21",
-      "message": "3 candidate rows have no party/label. Examples: J. H. Kerr in East Ward; R. A. Barton in South Ward; T. Irvine in South Ward."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "holywood-urban-district-council__1958-05-21",
       "message": "Election source detail record has no references."
@@ -4009,7 +3979,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newtownards-borough-council__1958-05-21",
-      "message": "20 candidate rows have no party/label. Examples: S. Gracey in Castle Ward; H. M'Roberts in Castle Ward; W. Orr in Castle Ward; J. M'C. Edgar in Castle Ward; J. Algie in Castle Ward Aldermanship."
+      "message": "19 candidate rows have no party/label. Examples: H. M'Roberts in Castle Ward; W. Orr in Castle Ward; J. M'C. Edgar in Castle Ward; J. Algie in Castle Ward Aldermanship; James White in Castle Ward Aldermanship."
     },
     {
       "severity": "warning",
@@ -4357,7 +4327,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "fermanagh-county-council__1955-06-02",
-      "message": "20 candidate rows have no party/label. Examples: Thomas C. Hurst in Ballinamallard; John Brooke in Brookeborough; W. F. G. Phillips in Clonelly; James Goodwin in Crum; Denis Leonard in Derrylea."
+      "message": "19 candidate rows have no party/label. Examples: Thomas C. Hurst in Ballinamallard; John Brooke in Brookeborough; W. F. G. Phillips in Clonelly; James Goodwin in Crum; Denis Leonard in Derrylea."
     },
     {
       "severity": "warning",
@@ -4559,12 +4529,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "strabane-rural-district-council__1955-06-02",
-      "message": "1 candidate rows have no party/label. Examples: John Vaughan in Newtownstewart."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "tandragee-rural-district-council__1955-06-02",
       "message": "Election source detail record has no references."
@@ -4693,7 +4657,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "carrickfergus-borough-council__1955-05-18",
-      "message": "13 candidate rows have no party/label. Examples: Daniel Blair in East Central Ward (Alderman); T. J. Patterson in East Ward (Alderman); Martha Beattie in East Ward (Councillors); Alice Doherty in East Ward (Councillors); K. G. Hogsett in Eden Ward (Alderman)."
+      "message": "10 candidate rows have no party/label. Examples: Daniel Blair in East Central Ward (Alderman); T. J. Patterson in East Ward (Alderman); Martha Beattie in East Ward (Councillors); Alice Doherty in East Ward (Councillors); K. G. Hogsett in Eden Ward (Alderman)."
     },
     {
       "severity": "warning",
@@ -4705,7 +4669,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "coleraine-borough-council__1955-05-18",
-      "message": "6 candidate rows have no party/label. Examples: J. Fisher in Coleraine; John Christie in Coleraine; J. McClements in Coleraine; J. Connor in Coleraine; J. Fillis in Coleraine."
+      "message": "4 candidate rows have no party/label. Examples: J. Fisher in Coleraine; John Christie in Coleraine; J. Connor in Coleraine; J. Fillis in Coleraine."
     },
     {
       "severity": "warning",
@@ -4739,21 +4703,9 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "dromore-urban-district-council__1955-05-18",
-      "message": "2 candidate rows have no party/label. Examples: A. Russell in Dromore; D. Gamble in Dromore."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "dungannon-urban-district-council__1955-05-18",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "dungannon-urban-district-council__1955-05-18",
-      "message": "1 candidate rows have no party/label. Examples: Thomas A. Dickson in Central Ward."
     },
     {
       "severity": "warning",
@@ -4831,7 +4783,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-county-borough-council__1955-05-18",
-      "message": "4 candidate rows have no party/label. Examples: Samuel S. Dowds in North; Samuel R. Cochrane in Waterside; John T. McFarland in Waterside; K. A. MacKenzie in Waterside."
+      "message": "3 candidate rows have no party/label. Examples: Samuel R. Cochrane in Waterside; John T. McFarland in Waterside; K. A. MacKenzie in Waterside."
     },
     {
       "severity": "warning",
@@ -5341,7 +5293,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-2-rural-district-council__1952-06-05",
-      "message": "33 candidate rows have no party/label. Examples: John Reid in Ballybot; Joseph Lavelle in Ballymoyer; Bernard J. McVerry in Belleek; John Cartmill in Bessbrook North; Thomas Regan in Bessbrook North."
+      "message": "31 candidate rows have no party/label. Examples: John Reid in Ballybot; Joseph Lavelle in Ballymoyer; Bernard J. McVerry in Belleek; John Cartmill in Bessbrook North; Thomas Regan in Bessbrook North."
     },
     {
       "severity": "warning",
@@ -5371,7 +5323,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "south-down-rural-district-council__1952-06-05",
-      "message": "14 candidate rows have no party/label. Examples: William Heaney in Annalong; Peter Sloan in Attical; George Forsythe in Ballinran; William Moore in Ballykeel; John F. Speers in Ballymartin."
+      "message": "13 candidate rows have no party/label. Examples: William Heaney in Annalong; Peter Sloan in Attical; George Forsythe in Ballinran; William Moore in Ballykeel; John F. Speers in Ballymartin."
     },
     {
       "severity": "warning",
@@ -5497,7 +5449,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "carrickfergus-borough-council__1952-05-21",
-      "message": "12 candidate rows have no party/label. Examples: Matthew Gillespie in East Central Ward; Jas. M'Callion in East Central Ward; T. J. Patterson in East Ward; Theodore Beggs in East Ward; Hugh M'Lean in Eden Ward."
+      "message": "10 candidate rows have no party/label. Examples: Matthew Gillespie in East Central Ward; Jas. M'Callion in East Central Ward; T. J. Patterson in East Ward; Theodore Beggs in East Ward; Hugh M'Lean in Eden Ward."
     },
     {
       "severity": "warning",
@@ -5653,7 +5605,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1952-05-21",
-      "message": "23 candidate rows have no party/label. Examples: Wm. Baird in North Ward; Brian Ingram in North Ward; Herbert McCullough in North Ward; Robert McGrann in North Ward; John Y. Thompson in North Ward."
+      "message": "11 candidate rows have no party/label. Examples: Wm. Baird in North Ward; Brian Ingram in North Ward; Herbert McCullough in North Ward; Robert McGrann in North Ward; John Y. Thompson in North Ward."
     },
     {
       "severity": "warning",
@@ -6601,7 +6553,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "omagh-urban-district-council__1949-05-18",
-      "message": "11 candidate rows have no party/label. Examples: F. W. Brennan in South Ward; R. S. Monteith in South Ward; R. H. O'Connor in West Ward; Charles Hunter in West Ward; F. Ferris in West Ward."
+      "message": "9 candidate rows have no party/label. Examples: R. H. O'Connor in West Ward; Charles Hunter in West Ward; F. Ferris in West Ward; A. E. Donnelly in West Ward; Patrick McGale in West Ward."
     },
     {
       "severity": "warning",
@@ -6716,12 +6668,6 @@
       "category": "source-record-no-references",
       "key": "coleraine-rural-district-council__1946-10-31",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "coleraine-rural-district-council__1946-10-31",
-      "message": "1 candidate rows have no party/label. Examples: George H. Simpson in Portstewart Rural."
     },
     {
       "severity": "warning",
@@ -6911,12 +6857,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "clogher-rural-district-council__1946-10-03",
-      "message": "2 candidate rows have no party/label. Examples: Robert Elliott in Aughnacloy Rural; Mervyn Knox-Browne in Cole."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "cookstown-rural-district-council__1946-10-03",
       "message": "Election source detail record has no references."
@@ -6967,7 +6907,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "fermanagh-county-council__1946-10-03",
-      "message": "3 candidate rows have no party/label. Examples: Thomas McPhillips in Derrylea; John Lendrom in Maguiresbridge; James R. Saunderson in Monea."
+      "message": "2 candidate rows have no party/label. Examples: John Lendrom in Maguiresbridge; James R. Saunderson in Monea."
     },
     {
       "severity": "warning",
@@ -7205,12 +7145,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "belfast-county-borough-council-aldermen__1946-09-18",
-      "message": "2 candidate rows have no party/label. Examples: Thomas Ferran in Falls; Thomas Connor in Woodvale."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "carrickfergus-borough-council__1946-09-18",
       "message": "Election source detail record has no references."
@@ -7321,7 +7255,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "kilkeel-urban-district-council__1946-09-18",
-      "message": "4 candidate rows have no party/label. Examples: Alexander M'Kee in Kilkeel; Arthur Doran in Kilkeel; Brendan Cunningham in Kilkeel; P. J. M'Conville in Kilkeel."
+      "message": "1 candidate rows have no party/label. Examples: P. J. M'Conville in Kilkeel."
     },
     {
       "severity": "warning",
@@ -7795,7 +7729,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "irvinestown-rural-district-council__1939-05-31",
-      "message": "15 candidate rows have no party/label. Examples: Bernard Magee in Aghamuldowney; George Sloan in Ballinamallard; Samuel Quinn in Brookhill; Henry M'Bride in Castlecaldwell; John Boyd in Clonelly."
+      "message": "14 candidate rows have no party/label. Examples: Bernard Magee in Aghamuldowney; George Sloan in Ballinamallard; Samuel Quinn in Brookhill; John Boyd in Clonelly; Miss Mary Alice Allingham in Drumrush."
     },
     {
       "severity": "warning",
@@ -8045,12 +7979,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "enniskillen-borough-council__1939-05-15",
-      "message": "2 candidate rows have no party/label. Examples: W. F. Dewane in East Ward; George Whaley in South Ward."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "holywood-urban-district-council__1939-05-15",
       "message": "Election source detail record has no references."
@@ -8198,12 +8126,6 @@
       "category": "source-record-no-references",
       "key": "warrenpoint-urban-district-council__1939-05-15",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "warrenpoint-urban-district-council__1939-05-15",
-      "message": "2 candidate rows have no party/label. Examples: H. C. O'Hagan in West Ward; M. Fay in West Ward."
     },
     {
       "severity": "warning",
@@ -8797,7 +8719,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-1-rural-district-council__1936-06-04",
-      "message": "14 candidate rows have no party/label. Examples: W. J. McConnell in Ballycoshone; Patrick McAteer in Ballyholland; D. Higgins in Carrickcrossan; P. P. Fegan in Carrickcrossan; E. Byrne, J.P. in Clonallan."
+      "message": "13 candidate rows have no party/label. Examples: W. J. McConnell in Ballycoshone; Patrick McAteer in Ballyholland; D. Higgins in Carrickcrossan; P. P. Fegan in Carrickcrossan; E. Byrne, J.P. in Clonallan."
     },
     {
       "severity": "warning",
@@ -8929,7 +8851,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-rural-district-council__1936-06-02",
-      "message": "25 candidate rows have no party/label. Examples: John Cochrane in Aghanloo; James M'C. Fulton in Ballyharigan; William Selfridge in Ballykelly; William Deehan in Bellarena; James A. Morrison in Benone."
+      "message": "24 candidate rows have no party/label. Examples: John Cochrane in Aghanloo; James M'C. Fulton in Ballyharigan; William Selfridge in Ballykelly; William Deehan in Bellarena; James A. Morrison in Benone."
     },
     {
       "severity": "warning",
@@ -9296,12 +9218,6 @@
       "category": "source-record-no-references",
       "key": "newry-urban-district-council__1936-05-15",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newry-urban-district-council__1936-05-15",
-      "message": "1 candidate rows have no party/label. Examples: Joseph Fisher in North Ward."
     },
     {
       "severity": "warning",
@@ -10337,12 +10253,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "downpatrick-urban-district-council__1932-01-15",
-      "message": "6 candidate rows have no party/label. Examples: G. Breen in Downpatrick; P. Forde in Downpatrick; W. Mullan in Downpatrick; M. J. Porter in Downpatrick; J. Rea in Downpatrick."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "dromore-urban-district-council__1932-01-15",
       "message": "Election source detail record has no references."
@@ -10991,12 +10901,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "omagh-rural-district-council__1930-06-04",
-      "message": "1 candidate rows have no party/label. Examples: Daniel M'Crea in Glenlark."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "strabane-rural-district-council__1930-06-04",
       "message": "Election source detail record has no references."
@@ -11273,12 +11177,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "lurgan-borough-council__1930-01-15",
-      "message": "2 candidate rows have no party/label. Examples: Joseph Holland in Lurgan; George A. Anderson in Lurgan."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "newtownards-borough-council__1930-01-15",
       "message": "Election source detail record has no references."
@@ -11419,7 +11317,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballymena-borough-council__1929-01-15",
-      "message": "20 candidate rows have no party/label. Examples: James N. Lamont in Harryville Ward; William Aiken in Harryville Ward; John Morrow in Harryville Ward; James S. M'Ilhagga in Harryville Ward; David Henry in Harryville Ward."
+      "message": "17 candidate rows have no party/label. Examples: James N. Lamont in Harryville Ward; John Morrow in Harryville Ward; James S. M'Ilhagga in Harryville Ward; David Henry in Harryville Ward; Robert Craig in Harryville Ward."
     },
     {
       "severity": "warning",
@@ -11431,7 +11329,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballymoney-urban-district-council__1929-01-15",
-      "message": "17 candidate rows have no party/label. Examples: D. M'Kenna in Ballymoney; W. M'K. Dunlop in Ballymoney; Hugh Doherty in Ballymoney; Jackson Greene in Ballymoney; R. Macafee in Ballymoney."
+      "message": "16 candidate rows have no party/label. Examples: D. M'Kenna in Ballymoney; W. M'K. Dunlop in Ballymoney; Hugh Doherty in Ballymoney; R. Macafee in Ballymoney; James Anderson in Ballymoney."
     },
     {
       "severity": "warning",
@@ -11450,12 +11348,6 @@
       "category": "source-record-no-references",
       "key": "belfast-county-borough-council__1929-01-15",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "belfast-county-borough-council__1929-01-15",
-      "message": "2 candidate rows have no party/label. Examples: Samuel M'Loughlin in Duncairn; Charles E. Bourke in Victoria."
     },
     {
       "severity": "warning",
@@ -11611,7 +11503,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-county-borough-council__1929-01-15",
-      "message": "6 candidate rows have no party/label. Examples: Sir Basil M'Farland in North; David Caldwell in North; W. J. M'Nulty in South; Manasses Doherty in South; Patrick Healy in West."
+      "message": "4 candidate rows have no party/label. Examples: W. J. M'Nulty in South; Manasses Doherty in South; Patrick Healy in West; M. M'Menamin in West."
     },
     {
       "severity": "warning",
@@ -11623,7 +11515,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-county-borough-council-aldermen__1929-01-15",
-      "message": "3 candidate rows have no party/label. Examples: James Mark in East; W. J. Bradley in South; Patrick Meenan in West."
+      "message": "2 candidate rows have no party/label. Examples: W. J. Bradley in South; Patrick Meenan in West."
     },
     {
       "severity": "warning",
@@ -11653,7 +11545,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1929-01-15",
-      "message": "12 candidate rows have no party/label. Examples: Hugh J. M'Conville in West Ward; Myles Connell in West Ward; John Kelly in West Ward; John Callery in West Ward; Thomas Burns in West Ward."
+      "message": "6 candidate rows have no party/label. Examples: Myles Connell in West Ward; John Kelly in West Ward; John Callery in West Ward; Thomas Burns in West Ward; Michael Mackin in West Ward."
     },
     {
       "severity": "warning",
@@ -11672,12 +11564,6 @@
       "category": "source-record-no-references",
       "key": "omagh-urban-district-council__1929-01-15",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "omagh-urban-district-council__1929-01-15",
-      "message": "1 candidate rows have no party/label. Examples: Michael Mullan in South Ward."
     },
     {
       "severity": "warning",
@@ -12145,7 +12031,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "clogher-rural-district-council__1927-06-01",
-      "message": "2 candidate rows have no party/label. Examples: James Welsh in Augher; Francis M'Carroll in Foremass."
+      "message": "1 candidate rows have no party/label. Examples: Francis M'Carroll in Foremass."
     },
     {
       "severity": "warning",
@@ -12187,7 +12073,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "tyrone-county-council__1927-06-01",
-      "message": "2 candidate rows have no party/label. Examples: James Welsh in Aughnacloy; Joseph Newell in Dungannon."
+      "message": "1 candidate rows have no party/label. Examples: Joseph Newell in Dungannon."
     },
     {
       "severity": "warning",
@@ -12313,19 +12199,13 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "enniskillen-rural-district-council__1927-05-25",
-      "message": "24 candidate rows have no party/label. Examples: R. Irwin in Aghnaglack; Colonel H. C. Richardson in Ballycassidy; Wm. Watson in Ballyreagh; Hon. C. L. Corry, J.P. in Castlecoole; S. Savage in Clabby."
+      "message": "23 candidate rows have no party/label. Examples: R. Irwin in Aghnaglack; Colonel H. C. Richardson in Ballycassidy; Wm. Watson in Ballyreagh; Hon. C. L. Corry, J.P. in Castlecoole; S. Savage in Clabby."
     },
     {
       "severity": "warning",
       "category": "source-record-no-references",
       "key": "fermanagh-county-council__1927-05-25",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "fermanagh-county-council__1927-05-25",
-      "message": "2 candidate rows have no party/label. Examples: John Charles Connor in Holywell; Frederick Houston in Monea."
     },
     {
       "severity": "warning",
@@ -12725,12 +12605,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "enniskillen-borough-council__1926-01-15",
-      "message": "1 candidate rows have no party/label. Examples: Joseph P. Gillin in North Ward."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "gilford-town-commissioners__1926-01-15",
       "message": "Election source detail record has no references."
@@ -13123,7 +12997,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballycastle-rural-district-council__1924-06-05",
-      "message": "4 candidate rows have no party/label. Examples: Denis Black in Glenariff; Francis O'Neill in Glenarm; John M'Laughlin in Glendun; John M'Neill in Glenmakeeran."
+      "message": "1 candidate rows have no party/label. Examples: John M'Laughlin in Glendun."
     },
     {
       "severity": "warning",
@@ -13663,7 +13537,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "ballymena-borough-council__1923-01-15",
-      "message": "20 candidate rows have no party/label. Examples: John Morrow in Harryville Ward; Andrew M'Quiston in Harryville Ward; James Nevin Lamont in Harryville Ward; Samuel Kane in Harryville Ward; George Bellis in Harryville Ward."
+      "message": "15 candidate rows have no party/label. Examples: John Morrow in Harryville Ward; James Nevin Lamont in Harryville Ward; Samuel Kane in Harryville Ward; George Bellis in Harryville Ward; James Christie in Harryville Ward."
     },
     {
       "severity": "warning",
@@ -13885,7 +13759,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "londonderry-county-borough-council__1923-01-15",
-      "message": "18 candidate rows have no party/label. Examples: J. Mark in East; H. C. M'Cay in East; D. A. Mooney in North; James Bonner in South; W. J. Bradley in South."
+      "message": "14 candidate rows have no party/label. Examples: James Bonner in South; W. J. Bradley in South; Michael Cosgrove in South; Con Doherty in South; James Gallagher in South."
     },
     {
       "severity": "warning",
@@ -13910,12 +13784,6 @@
       "category": "source-record-no-references",
       "key": "newry-urban-district-council__1923-01-15",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newry-urban-district-council__1923-01-15",
-      "message": "7 candidate rows have no party/label. Examples: W. R. Bell in North Ward; James Boland in North Ward; Alex. Campbell in North Ward; Wm. Robinson in North Ward; Terence Ruddy in South Ward."
     },
     {
       "severity": "warning",
@@ -14209,7 +14077,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "strabane-urban-district-council__1915",
-      "message": "4 candidate rows have no party/label. Examples: Patrick McCollum in East Ward; John Browne in North Ward; James Toorish in South Ward; Eugene Conroy in West Ward."
+      "message": "3 candidate rows have no party/label. Examples: Patrick McCollum in East Ward; John Browne in North Ward; Eugene Conroy in West Ward."
     },
     {
       "severity": "warning",
@@ -14342,12 +14210,6 @@
       "category": "source-record-no-references",
       "key": "lurgan-borough-council__1914-01-15",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "lurgan-borough-council__1914-01-15",
-      "message": "1 candidate rows have no party/label. Examples: Henry Megarry in Lurgan."
     },
     {
       "severity": "warning",
@@ -14545,7 +14407,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-2-rural-district-council__1911-05-31",
-      "message": "20 candidate rows have no party/label. Examples: James M'Quaid in Ballybot; Hugh M'Evoy in Ballybot; John Mulholland in Ballymoyer; Henry J. Cooney in Ballymoyer; Felix M'Keown in Belleek."
+      "message": "19 candidate rows have no party/label. Examples: James M'Quaid in Ballybot; Hugh M'Evoy in Ballybot; John Mulholland in Ballymoyer; Henry J. Cooney in Ballymoyer; Felix M'Keown in Belleek."
     },
     {
       "severity": "warning",
@@ -14761,7 +14623,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-no-2-rural-district-council__1908-05-27",
-      "message": "7 candidate rows have no party/label. Examples: James M'Quaid in Ballybot; Hugh M'Evoy in Ballybot; John M'Loughlin in Belleek; Daniel Finegan in Jonesborough; Edward Kinney in Killeavy."
+      "message": "3 candidate rows have no party/label. Examples: Daniel Finegan in Jonesborough; James Lockhart in Mullaghglass; W. J. Gibson in Tullyhappy."
     },
     {
       "severity": "warning",
@@ -14954,12 +14816,6 @@
       "category": "source-record-no-references",
       "key": "newry-no-2-rural-district-council__1905-05-25",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newry-no-2-rural-district-council__1905-05-25",
-      "message": "7 candidate rows have no party/label. Examples: John M'Parland in Ballymoyer; John Cowan in Ballymoyer; P. Rice in Forkhill; Daniel Finnegan in Jonesborough; M. P. Rice in Jonesborough."
     },
     {
       "severity": "warning",
@@ -15271,7 +15127,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "armagh-rural-district-council__1899-04-06",
-      "message": "4 candidate rows have no party/label. Examples: Thomas Knipe in Armagh Rural; Robert Reid in Armagh Rural; Robert Reid in Ballymartrim; Thomas Kelly in Derrynoose."
+      "message": "3 candidate rows have no party/label. Examples: Thomas Knipe in Armagh Rural; Robert Reid in Armagh Rural; Robert Reid in Ballymartrim."
     },
     {
       "severity": "warning",
