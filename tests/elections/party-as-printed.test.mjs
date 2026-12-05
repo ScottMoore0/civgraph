@@ -11,6 +11,7 @@ import test from 'node:test';
 import { buildPartySummary, NO_LABEL, normalizeScraperPayloadForMain, partyColour, summarizeCandidateRows, summarizeResult } from '@civgraph/core/election-domain.mjs';
 import { partyAsPrintedLabel } from '@civgraph/core/party-names.mjs';
 import { createPartyLabelInterpreter } from '../../scripts/lib/party-label-interpretations.mjs';
+import { readBrowseSource } from '../../scripts/lib/browse-source.mjs';
 import {
   PRINTED_LABELS_ROOT_ATTRIBUTE,
   PRINTED_LABELS_STORAGE_KEY,
@@ -184,7 +185,7 @@ test('the default view hides printed labels: the column is rendered but hidden b
   }
   const manager = readElectionManagerSource();
   assert.doesNotMatch(manager, />printed \$\{/, 'no inline "printed X" under the party in the map app');
-  const browse = read('site/browse/browse.js');
+  const browse = readBrowseSource();
   assert.doesNotMatch(browse, /partyAsPrintedHtml\(/, 'no inline "printed X" in Browse');
   assert.match(browse, /browse-col-printed/);
 });
