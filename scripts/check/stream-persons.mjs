@@ -70,7 +70,9 @@ export function personIdChanges(published, after) {
 
 /**
  * The candidacies of the touched elections whose person ids would change, matched on election key
- * and candidate id (a name and party; repeated within an election, so compared as sorted lists). Pure.
+ * and the name part of the candidate id ("<name>|<party>": a label fill changes the party part and
+ * must not read as a change). A name can repeat within an election, so the ids are compared as
+ * sorted lists. Pure.
  * @param {CandidacyRow[]} published
  * @param {CandidacyRow[]} after
  * @param {Set<string>} publishedIds  every person id and redirect the site has published
@@ -81,7 +83,7 @@ export function candidacyChanges(published, after, publishedIds) {
     /** @type {Map<string, string[]>} */
     const m = new Map();
     for (const r of rows) {
-      const k = `${r.key}\u0000${r.candidateId}`;
+      const k = `${r.key}\u0000${r.candidateId.split('|')[0]}`;
       if (!m.has(k)) m.set(k, []);
       /** @type {string[]} */ (m.get(k)).push(r.personId);
     }

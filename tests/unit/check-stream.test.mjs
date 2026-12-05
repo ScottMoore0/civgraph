@@ -62,17 +62,18 @@ test('CS-03 published person ids: a merge redirects, a lost redirect or vanished
   assert.deepEqual(gone.vanished, ['103']);
 });
 
-test('CS-04 candidacies compare on election key and candidate id, repeated ids as lists', () => {
+test('CS-04 candidacies compare on election key and candidate name, repeated names as lists', () => {
   const row = (/** @type {string} */ key, /** @type {string} */ candidateId, /** @type {string} */ personId) => ({ key, candidateId, personId });
-  const published = [row('e', 'A|', '1'), row('e', 'B|', '2'), row('e', 'B|', '3'), row('e', 'C|', '4')];
-  const after = [row('e', 'A|', '1'), row('e', 'B|', '3'), row('e', 'B|', '2'), row('e', 'C|', '9'), row('e', 'D|', '10')];
-  const c = candidacyChanges(published, after, new Set(['1', '2', '3', '4']));
+  const published = [row('e', 'A|', '1'), row('e', 'B|', '2'), row('e', 'B|', '3'), row('e', 'C|', '4'), row('e', 'L|', '5')];
+  // L's party label was filled: the candidate id changes, the person does not.
+  const after = [row('e', 'A|', '1'), row('e', 'B|', '3'), row('e', 'B|', '2'), row('e', 'C|', '9'), row('e', 'D|', '10'), row('e', 'L|Ratepayers', '5')];
+  const c = candidacyChanges(published, after, new Set(['1', '2', '3', '4', '5']));
   assert.deepEqual(c.changed, [
-    { key: 'e', candidateId: 'C|', from: ['4'], to: ['9'] },
-    { key: 'e', candidateId: 'D|', from: [], to: ['10'] },
+    { key: 'e', candidateId: 'C', from: ['4'], to: ['9'] },
+    { key: 'e', candidateId: 'D', from: [], to: ['10'] },
   ]);
   assert.equal(c.newIds, 2);
-  assert.equal(c.compared, 5);
+  assert.equal(c.compared, 6);
 });
 
 test('CS-05 git status -z parses to path and code', () => {
