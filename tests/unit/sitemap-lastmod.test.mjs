@@ -151,13 +151,14 @@ const PERSONS = [
  * @param {string | null} commit  the dataset's git_commit
  * @param {number} [ordShift]  added to every sort key (as the stable-order pass may rewrite them)
  */
-function writeRecords(file, bobCard, commit, ordShift = 0) {
+function writeRecords(file, bobCard, commit, ordShift = 0, votesFrom = 'built') {
   const db = createDatabase(file);
   const cards = new TableWriter(db, 'person_cards');
   PERSONS.forEach((p, ord) => cards.add({ slug: p.slug, id: p.id, title: p.title, ord: ord + ordShift, card: p.slug === 'bob-2' ? bobCard : JSON.stringify(p) }));
   const places = new TableWriter(db, 'browse_entities');
   ['armagh', 'belfast'].forEach((slug, ord) => places.add({ type: 'places', slug, title: slug, ord: ord + ordShift, card: '{}', detail: '{}' }));
   if (commit) db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)').run('git_commit', commit);
+  db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)').run('votes_from', votesFrom);
   db.close();
 }
 
@@ -197,6 +198,15 @@ test('build-sitemap dates every URL, writes the same sitemaps from the same inpu
     // A list position is not content: the sort keys rewritten (a build with another stable-order seed) move nothing.
     writeRecords(dbFile, JSON.stringify(PERSONS[1]), head, 10);
     assert.equal(run('2099-01-09', ['--check']).status, 0);
+
+    // A build without the division dataset (votes_from 'none': a clean checkout, CI, check:clean) cannot
+    // fingerprint a person, whose page shows their votes: the persons group keeps its committed file, so
+    // --check passes and a build moves nothing there, even with Bob's card changed. The places still date.
+    writeRecords(dbFile, JSON.stringify({ ...PERSONS[1], title: 'Robert' }), head, 0, 'none');
+    assert.equal(run('2099-01-09', ['--check']).status, 0);
+    assert.equal(run('2099-01-09').status, 0);
+    assert.deepEqual(sitemaps(), one);
+    assert.equal(ledger(), ledgerOne);
 
     // Bob's card changes: --check now fails, and a build moves Bob's date alone, to the day of the build.
     writeRecords(dbFile, JSON.stringify({ ...PERSONS[1], title: 'Robert' }), head);
