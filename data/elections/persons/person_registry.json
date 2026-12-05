@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173072,
+ "idHighWater": 173104,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -9950,7 +9950,7 @@
    "eraReason": "split by its official person id (democracyclub:2137): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173064
+    173096
    ]
   },
   {
@@ -12349,7 +12349,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173069
+    173101
    ]
   },
   {
@@ -25246,7 +25246,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173071
+    173103
    ]
   },
   {
@@ -43194,7 +43194,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173072
+    173104
    ]
   },
   {
@@ -60533,7 +60533,7 @@
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173066
+    173098
    ]
   },
   {
@@ -63852,8 +63852,8 @@
    "eraReason": "split by its official person id (democracyclub:68911): the source id it shares is held by another person with another official id",
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173059,
-    173070
+    173091,
+    173102
    ]
   },
   {
@@ -80252,14 +80252,15 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:3781"
+    "ei:3781",
+    "ie:8944"
    ],
    "officialPersonIds": [
     "oireachtas:Joan-Burton.D.1992-12-14",
     "wikidata:Q444685"
    ],
-   "candidacies": 9,
-   "contests": 9,
+   "candidacies": 10,
+   "contests": 10,
    "firstYear": 1989,
    "lastYear": 2020,
    "bodies": [
@@ -82524,15 +82525,16 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:3970"
+    "ei:3970",
+    "ie:1097"
    ],
    "officialPersonIds": [
     "oireachtas:Róisín-Shortall.D.1992-12-14",
     "wikidata:Q3777482"
    ],
-   "candidacies": 8,
-   "contests": 8,
-   "firstYear": 1992,
+   "candidacies": 9,
+   "contests": 9,
+   "firstYear": 1991,
    "lastYear": 2020,
    "bodies": [
     "dail-eireann",
@@ -90777,10 +90779,12 @@
    "personId": 101074,
    "displayName": "Bobby Molloy",
    "aliases": [
+    "Robert Molloy",
     "Bobby Molloy"
    ],
    "matchKeys": [
-    "bobby molloy"
+    "bobby molloy",
+    "robert molloy"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
@@ -90790,13 +90794,14 @@
     "oireachtas:Robert-Molloy.D.1965-04-21",
     "wikidata:Q888629"
    ],
-   "candidacies": 13,
-   "contests": 13,
+   "candidacies": 15,
+   "contests": 14,
    "firstYear": 1965,
    "lastYear": 1997,
    "bodies": [
     "dail-eireann",
-    "ireland-european"
+    "ireland-european",
+    "ireland-local"
    ],
    "parties": [
     "Fianna Fáil",
@@ -90804,7 +90809,11 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:2782)",
-   "provisional": true
+   "provisional": true,
+   "nameKeyedRows": [
+    "robert molloy"
+   ],
+   "nameVariants": true
   },
   {
    "id": "p101075",
@@ -97173,9 +97182,9 @@
     "oireachtas:Trevor-Sargent.D.1992-12-14",
     "wikidata:Q12849"
    ],
-   "candidacies": 9,
-   "contests": 9,
-   "firstYear": 1987,
+   "candidacies": 10,
+   "contests": 10,
+   "firstYear": 1985,
    "lastYear": 2011,
    "bodies": [
     "dail-eireann",
@@ -97188,7 +97197,10 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:3622)",
-   "provisional": true
+   "provisional": true,
+   "nameKeyedRows": [
+    "trevor sargent"
+   ]
   },
   {
    "id": "p101297",
@@ -146518,7 +146530,7 @@
    "provenance": "keyed on the source's own candidate id (ei:3485)",
    "provisional": true,
    "mergedFrom": [
-    173060
+    173092
    ]
   },
   {
@@ -166336,7 +166348,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173068
+    173100
    ]
   },
   {
@@ -169911,7 +169923,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173067
+    173099
    ]
   },
   {
@@ -327251,7 +327263,7 @@
    "provenance": "keyed on the source's own candidate id (ie:6276)",
    "provisional": true,
    "mergedFrom": [
-    173061
+    173093
    ]
   },
   {
@@ -361812,7 +361824,7 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    173057
+    173089
    ]
   },
   {
@@ -509438,7 +509450,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:Edmund Haviland-Burke)",
    "provisional": true,
    "mergedFrom": [
-    173058
+    173090
    ]
   },
   {
@@ -510791,7 +510803,7 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173065
+    173097
    ]
   },
   {
@@ -512954,7 +512966,7 @@
    "nameVariants": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    173062
+    173094
    ]
   },
   {
@@ -561058,7 +561070,7 @@
    "provenance": "keyed on the source's own candidate id (wikipedia:John Henry North)",
    "provisional": true,
    "mergedFrom": [
-    173063
+    173095
    ]
   },
   {
@@ -591718,35 +591730,6 @@
    "provisional": true
   },
   {
-   "id": "p128163",
-   "personId": 128163,
-   "displayName": "Roisin Shortall",
-   "aliases": [
-    "Roisin Shortall"
-   ],
-   "matchKeys": [
-    "roisin shortall"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:1097"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1991,
-   "lastYear": 1991,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Irish Labour"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:1097)",
-   "provisional": true
-  },
-  {
    "id": "p128165",
    "personId": 128165,
    "displayName": "Margaret Tynan",
@@ -618230,35 +618213,6 @@
    "provisional": true
   },
   {
-   "id": "p129739",
-   "personId": 129739,
-   "displayName": "Joan Burton",
-   "aliases": [
-    "Joan Burton"
-   ],
-   "matchKeys": [
-    "joan burton"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:8944"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1991,
-   "lastYear": 1991,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Irish Labour"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:8944)",
-   "provisional": true
-  },
-  {
    "id": "p129740",
    "personId": 129740,
    "displayName": "Jim Heffernan",
@@ -630382,33 +630336,6 @@
    "nameKeyedRows": [
     "tony killeen"
    ]
-  },
-  {
-   "id": "p131250",
-   "personId": 131250,
-   "displayName": "Trevor Sargent",
-   "aliases": [
-    "Trevor Sargent"
-   ],
-   "matchKeys": [
-    "trevor sargent"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Green"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
   },
   {
    "id": "p131252",
@@ -760149,33 +760076,6 @@
    ],
    "parties": [
     "Fine Gael"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p138270",
-   "personId": 138270,
-   "displayName": "Robert Molloy",
-   "aliases": [
-    "Robert Molloy"
-   ],
-   "matchKeys": [
-    "robert molloy"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
    ],
    "keyedBy": "name",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
@@ -1085744,32 +1085644,11 @@
    "personId": 900175,
    "displayName": "Alan Brodrick",
    "aliases": [
+    "Alan Brodrick, 1st baron Brodrick",
     "Alan Brodrick"
    ],
    "matchKeys": [
-    "alan brodrick"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900176",
-   "personId": 900176,
-   "displayName": "Alan Brodrick, 1st baron Brodrick",
-   "aliases": [
-    "Alan Brodrick, 1st baron Brodrick"
-   ],
-   "matchKeys": [
+    "alan brodrick",
     "alan brodrick 1st baron brodrick"
    ],
    "sourceIds": [],
@@ -1093244,12 +1093123,12 @@
   {
    "id": "p900508",
    "personId": 900508,
-   "displayName": "George Forbes, 4th earl of Granard",
+   "displayName": "Arthur Forbes, 2nd Earl of Granard",
    "aliases": [
-    "George Forbes, 4th earl of Granard"
+    "Arthur Forbes, 2nd Earl of Granard"
    ],
    "matchKeys": [
-    "george forbes 4th earl of granard"
+    "arthur forbes 2nd earl of granard"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1094501,29 +1094380,6 @@
    ],
    "matchKeys": [
     "henry brooke"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p900563",
-   "personId": 900563,
-   "displayName": "Henry Brooke Parnell",
-   "aliases": [
-    "Henry Brooke Parnell"
-   ],
-   "matchKeys": [
-    "henry brooke parnell"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1111824,32 +1111680,11 @@
    "personId": 901341,
    "displayName": "Thomas Lindsay, Archbishop of Armagh",
    "aliases": [
-    "Thomas Lindsay, Archbishop of Armagh"
-   ],
-   "matchKeys": [
-    "thomas lindsay archbishop of armagh"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901342",
-   "personId": 901342,
-   "displayName": "Thomas Lindsay, Bishop of Raphoe",
-   "aliases": [
+    "Thomas Lindsay, Archbishop of Armagh",
     "Thomas Lindsay, Bishop of Raphoe"
    ],
    "matchKeys": [
+    "thomas lindsay archbishop of armagh",
     "thomas lindsay bishop of raphoe"
    ],
    "sourceIds": [],
@@ -1114410,32 +1114245,11 @@
    "personId": 901457,
    "displayName": "William King, Archbishop of Dublin",
    "aliases": [
-    "William King, Archbishop of Dublin"
-   ],
-   "matchKeys": [
-    "william king archbishop of dublin"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 0,
-   "contests": 0,
-   "firstYear": null,
-   "lastYear": null,
-   "bodies": [],
-   "parties": [],
-   "keyedBy": "registered",
-   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
-   "provisional": false
-  },
-  {
-   "id": "p901458",
-   "personId": 901458,
-   "displayName": "William King, Bishop of Derry",
-   "aliases": [
+    "William King, Archbishop of Dublin",
     "William King, Bishop of Derry"
    ],
    "matchKeys": [
+    "william king archbishop of dublin",
     "william king bishop of derry"
    ],
    "sourceIds": [],
@@ -1117898,6 +1117712,31 @@
    "matchKeys": [
     "lord fitzwilliam",
     "william fitzwilliam 4th earl fitzwilliam"
+   ],
+   "sourceIds": [],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 0,
+   "contests": 0,
+   "firstYear": null,
+   "lastYear": null,
+   "bodies": [],
+   "parties": [],
+   "keyedBy": "registered",
+   "provenance": "registered non-candidate (data/elections/persons/non-candidate-persons.json)",
+   "provisional": false
+  },
+  {
+   "id": "p902099",
+   "personId": 902099,
+   "displayName": "George Forbes, 4th Earl of Granard",
+   "aliases": [
+    "George Forbes, 4th Earl of Granard",
+    "Lord Forbes"
+   ],
+   "matchKeys": [
+    "george forbes 4th earl of granard",
+    "lord forbes"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
