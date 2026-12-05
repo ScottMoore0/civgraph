@@ -82,18 +82,20 @@ test('CML-03 unlogged: the gate names a lost confirmed drop and a restored row w
   ]);
 });
 
-test('CML-04 the data: every confirmed drop that is no person is in the merge log and a mergedFrom', () => {
+test('CML-04 the data: every confirmed drop that is no person is in the merge log (and a mergedFrom, but for a crosswalk row)', () => {
   const rows = (file) => {
     const [header, ...lines] = readFileSync(at(file), 'utf8').split(/\r?\n/).filter(Boolean);
     const cols = header.split(',');
-    return lines.map((line) => { const v = line.split(','); return { keep: v[cols.indexOf('keep')], drop: v[cols.indexOf('drop')] }; });
+    return lines.map((line) => { const v = line.split(','); return { cls: v[cols.indexOf('class')], keep: v[cols.indexOf('keep')], drop: v[cols.indexOf('drop')] }; });
   };
   const { entities } = JSON.parse(readFileSync(at('person_registry.json'), 'utf8'));
   const live = new Set(entities.map((e) => String(e.personId)));
   const absorbed = new Set(entities.flatMap((e) => (e.mergedFrom || []).map(String)));
-  const logged = new Set(rows('person_id_merges.csv').map((r) => r.drop));
+  // A drop a crosswalk row logs (IE-EI-CROSSWALK, 132378 Thomas Brennan) is in the log only, as every
+  // crosswalk redirect is (merge_person_ids.crosswalk_redirects); a restored row has its mergedFrom too.
+  const logged = new Map(rows('person_id_merges.csv').map((r) => [r.drop, r.cls]));
   const lost = [...new Set(rows('person_id_confirmed_merges.csv').map((r) => r.drop))]
-    .filter((d) => /^\d+$/.test(d) && !live.has(d) && !(logged.has(d) && absorbed.has(d)));
+    .filter((d) => /^\d+$/.test(d) && !live.has(d) && !(logged.has(d) && (absorbed.has(d) || logged.get(d) === 'IE-EI-CROSSWALK')));
   assert.deepEqual(lost, []);
 });
 
