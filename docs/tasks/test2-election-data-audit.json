@@ -1,52 +1,52 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T08:45:18.498Z",
+  "generatedAt": "2026-12-05T18:41:35.849Z",
   "failOnBlocking": true,
   "stats": {
     "manifest": {
       "schemaVersion": 1,
-      "generatedAt": "2026-12-05T07:58:12.979Z",
-      "entries": 2683,
+      "generatedAt": "2026-12-05T18:19:55.147Z",
+      "entries": 2705,
       "totals": {
-        "elections": 2683,
+        "elections": 2705,
         "loadable": 767,
         "placeholders": 661,
         "matchedConstituencies": 7797,
-        "unmatchedConstituencies": 14735
+        "unmatchedConstituencies": 14784
       }
     },
     "browse": {
-      "total": 27960,
-      "parents": 2745,
-      "subEntries": 25215,
-      "overallSubEntries": 2683,
-      "constituencySubEntries": 22532
+      "total": 28053,
+      "parents": 2767,
+      "subEntries": 25286,
+      "overallSubEntries": 2705,
+      "constituencySubEntries": 22581
     },
     "sources": {
-      "sourceDetailFiles": 2745,
+      "sourceDetailFiles": 2767,
       "resultBundles": 0,
       "summaryBundles": 0,
       "parentSourceRecordsMissing": 0,
-      "sourceRecordsWithNoReferences": 1412,
+      "sourceRecordsWithNoReferences": 1434,
       "sourceRecordsWithOneReference": 133,
       "sourceRecordsWithMultipleReferences": 1138,
-      "subEntriesWithNoReferences": 13111,
+      "subEntriesWithNoReferences": 13182,
       "subEntriesWithOneReference": 170,
       "subEntriesWithMultipleReferences": 11934
     },
     "resultBundles": {
-      "loaded": 2683,
+      "loaded": 2705,
       "missing": 0,
-      "resultRows": 22532,
+      "resultRows": 22581,
       "matchedRows": 7797,
-      "unmatchedRows": 14735,
-      "candidateRows": 85560,
-      "electedRows": 49624,
-      "rowsWithCountDetail": 22511,
-      "rowsWithAnimationPayload": 22511,
-      "rowsExpectedTransferData": 4557,
+      "unmatchedRows": 14784,
+      "candidateRows": 85929,
+      "electedRows": 49923,
+      "rowsWithCountDetail": 22560,
+      "rowsWithAnimationPayload": 22560,
+      "rowsExpectedTransferData": 4581,
       "rowsMissingExpectedTransferData": 1,
-      "candidateRowsWithoutParty": 10980
+      "candidateRowsWithoutParty": 11014
     },
     "colours": {
       "auditFilePresent": true,
@@ -311,13 +311,13 @@
   },
   "issueSummary": {
     "bySeverity": {
-      "warning": 2493
+      "warning": 2522
     },
     "byCategory": {
       "browse-parent-count": 1,
       "source-record-single-reference": 133,
-      "candidate-party-missing": 947,
-      "source-record-no-references": 1412
+      "candidate-party-missing": 954,
+      "source-record-no-references": 1434
     }
   },
   "issues": [
@@ -325,7 +325,7 @@
       "severity": "warning",
       "category": "browse-parent-count",
       "key": "data/browse/elections.json",
-      "message": "Browse has 2745 parent elections, manifest has 2683."
+      "message": "Browse has 2767 parent elections, manifest has 2705."
     },
     {
       "severity": "warning",
@@ -1640,12 +1640,6 @@
       "category": "source-record-no-references",
       "key": "newry-urban-district-council__1967-05-17",
       "message": "Election source detail record has no references."
-    },
-    {
-      "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "newry-urban-district-council__1967-05-17",
-      "message": "1 candidate rows have no party/label. Examples: H. Golding in West Ward."
     },
     {
       "severity": "warning",
@@ -3127,7 +3121,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "limavady-urban-district-council__1961-05-17",
-      "message": "10 candidate rows have no party/label. Examples: W. J. Barbour in Limavady; James Gilloway in Limavady; Robert Moffatt in Limavady; Alfred Cooke in Limavady; Henry W. Hull in Limavady."
+      "message": "9 candidate rows have no party/label. Examples: W. J. Barbour in Limavady; James Gilloway in Limavady; Robert Moffatt in Limavady; Alfred Cooke in Limavady; Henry W. Hull in Limavady."
     },
     {
       "severity": "warning",
@@ -5605,7 +5599,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "newry-urban-district-council__1952-05-21",
-      "message": "11 candidate rows have no party/label. Examples: Wm. Baird in North Ward; Brian Ingram in North Ward; Herbert McCullough in North Ward; Robert McGrann in North Ward; John Y. Thompson in North Ward."
+      "message": "8 candidate rows have no party/label. Examples: Wm. Baird in North Ward; Brian Ingram in North Ward; Herbert McCullough in North Ward; Robert McGrann in North Ward; John Y. Thompson in North Ward."
     },
     {
       "severity": "warning",
@@ -9593,12 +9587,6 @@
     },
     {
       "severity": "warning",
-      "category": "candidate-party-missing",
-      "key": "magherafelt-rural-district-council__1933-06-02",
-      "message": "1 candidate rows have no party/label. Examples: D. M'Clure in Salterstown."
-    },
-    {
-      "severity": "warning",
       "category": "source-record-no-references",
       "key": "antrim-county-council__1933-06-01",
       "message": "Election source detail record has no references."
@@ -11029,7 +11017,7 @@
       "severity": "warning",
       "category": "candidate-party-missing",
       "key": "south-down-rural-district-council__1930-05-30",
-      "message": "16 candidate rows have no party/label. Examples: William Gibney in Annalong; James McMorrow in Attical; Robert Forsythe, M.C.C. in Ballinran; Joseph Annett in Ballymartin; William Wilkinson in Brackenagh."
+      "message": "15 candidate rows have no party/label. Examples: William Gibney in Annalong; James McMorrow in Attical; Robert Forsythe, M.C.C. in Ballinran; William Wilkinson in Brackenagh; John Kerr in Bryansford."
     },
     {
       "severity": "warning",
@@ -13932,13 +13920,55 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "antrim-town-commissioners__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "armagh-urban-district-council__1920-01-15",
       "message": "Election source detail record has no references."
     },
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "aughnacloy-town-commissioners__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "ballyclare-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "ballyclare-urban-district-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: Nathaniel B. Warwick in Ballyclare; James G. Armour in Ballyclare; Samuel Stevenson in Ballyclare; William M. Boyd in Ballyclare."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "ballymena-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "ballymoney-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "ballymoney-urban-district-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: James Hanna in North Ward; William Stuart in North Ward; John M'Master in South Ward; James Anderson in South Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "banbridge-urban-district-council__1920-01-15",
       "message": "Election source detail record has no references."
     },
     {
@@ -13956,8 +13986,86 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "carrickfergus-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "carrickfergus-borough-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: John Weatherup in East Ward; William M'Clelland English in East Ward; William Henry Elliott in East Ward; Charles M'F. Legg in West Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "coleraine-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "cookstown-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "cookstown-urban-district-council__1920-01-15",
+      "message": "1 candidate rows have no party/label. Examples: James Bell in North Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "donaghadee-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "downpatrick-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "downpatrick-urban-district-council__1920-01-15",
+      "message": "1 candidate rows have no party/label. Examples: John Taylor in South Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "dromore-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "dungannon-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "enniskillen-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "gilford-town-commissioners__1920-01-15",
       "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "holywood-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "holywood-urban-district-council__1920-01-15",
+      "message": "4 candidate rows have no party/label. Examples: Jonathan Jefferson in Holywood; Frederick Fry Graham in Holywood; Wm. Edward Maginnis in Holywood; James Savage in Holywood."
     },
     {
       "severity": "warning",
@@ -13970,6 +14078,18 @@
       "category": "candidate-party-missing",
       "key": "keady-urban-district-council__1920-01-15",
       "message": "1 candidate rows have no party/label. Examples: M. Smyth in Keady."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "larne-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "larne-borough-council__1920-01-15",
+      "message": "7 candidate rows have no party/label. Examples: Samuel John Kirkwood in Central Ward; Robert Mitchell in Central Ward; James A. Liggate in Central Ward; James Gore in Central Ward; Samuel M. Bailie in Curran Ward."
     },
     {
       "severity": "warning",
@@ -13998,8 +14118,56 @@
     {
       "severity": "warning",
       "category": "source-record-no-references",
+      "key": "newcastle-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "newry-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "newtownards-borough-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "omagh-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "omagh-urban-district-council__1920-01-15",
+      "message": "3 candidate rows have no party/label. Examples: A. H. R. Duncan in South Ward; Robert Rodgers in South Ward; Charles O'Neill in West Ward."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
       "key": "portadown-borough-council__1920-01-15",
       "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "portrush-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "portstewart-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
+    },
+    {
+      "severity": "warning",
+      "category": "candidate-party-missing",
+      "key": "portstewart-urban-district-council__1920-01-15",
+      "message": "13 candidate rows have no party/label. Examples: William R. Wilson in East Ward; John Knox in East Ward; Henry O'H. O'Neill in West Ward; Peter Doherty in West Ward; Alice M. Austin in West Ward."
     },
     {
       "severity": "warning",
@@ -14012,6 +14180,12 @@
       "category": "candidate-party-missing",
       "key": "tandragee-urban-district-council__1920-01-15",
       "message": "7 candidate rows have no party/label. Examples: J. Cassidy in Tandragee; William Davison in Tandragee; D. Kane in Tandragee; C. Maginnis in Tandragee; Mary M'Cann in Tandragee."
+    },
+    {
+      "severity": "warning",
+      "category": "source-record-no-references",
+      "key": "warrenpoint-urban-district-council__1920-01-15",
+      "message": "Election source detail record has no references."
     },
     {
       "severity": "warning",
