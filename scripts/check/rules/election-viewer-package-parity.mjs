@@ -1,41 +1,30 @@
 #!/usr/bin/env node
 /**
- * Guard the duplicated data/elections-source assets.
+ * The STV count viewer has one home (npm run check:viewer-parity).
  *
- * There are two copies of the viewer's js/ and css/:
+ * Until w41-r7-stv (5 Dec 2026) its classic scripts and stylesheets had two copies:
+ * data/elections-source/js and css (the vendored origin, from the NI Votes export package) and
+ * site/app/election-viewer-package/ (the copy production served, written from the origin by
+ * scripts/build/app-bundle.mjs on every build). This check held them byte-identical. Neither was
+ * regenerated from upstream any more (every change since August 2026 was made in this repository,
+ * to both copies alike), so the repository is the source of truth, and the viewer became one unit:
  *
- *   data/elections-source/       <- original; its data/ tree is a LIVE BUILD
- *                                     INPUT (scripts/build/build-test2-election-manifest.mjs
- *                                     reads data/elections + elections_index.json)
- *   app/election-viewer-package/   <- the copy production actually serves
- *                                     (index.html + sw.js + _headers reference
- *                                     /app/election-viewer-package/*)
+ *   packages/map/stv-viewer/   <- the only copy; packages/served.json serves each file at its
+ *                                 old URL, /app/election-viewer-package/js/ and css/
  *
- * Neither copy can simply be deleted: the root tree is required to build, and
- * the app/ tree is required to serve.
- *
- * scripts/build/app-bundle.mjs copies root -> app/ on every build, so the copies
- * cannot diverge *while builds are run*. What this validator catches is the gap
- * either side of that:
- *
- *   1. Someone edits app/election-viewer-package/* directly — reasonable, since
- *      that is the copy production serves — and the next build silently reverts
- *      it. Fails here first, before the work is lost.
- *   2. Someone edits the root copy and commits without rebuilding, leaving the
- *      committed app/ copy (the served one) stale.
- *
- * MIRRORED must stay in sync with the `assets` list in
- * scripts/build/app-bundle.mjs (~line 119). If you add a mirrored file there,
- * add it here.
+ * What this check now holds: every viewer URL is answered from the unit, the unit has each file,
+ * and no second copy has come back (a copy edited instead of the unit would be served stale, or
+ * would shadow it in a dev server that reads site/ first).
  */
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const UNIT = 'packages/map/stv-viewer';
 
-const MIRRORED = [
+/** Each viewer file, by its path under /app/election-viewer-package/. */
+const SERVED = [
   'css/election-viewer.css',
   'css/stages.css',
   'js/animation_preview.js',
@@ -44,45 +33,25 @@ const MIRRORED = [
   'js/stages2.js'
 ];
 
-const digest = (/** @type {string} */ file) => createHash('sha256').update(readFileSync(file)).digest('hex');
-
+const served = /** @type {Record<string, string>} */ (JSON.parse(readFileSync(path.join(ROOT, 'packages/served.json'), 'utf8')));
 const problems = [];
-let compared = 0;
 
-for (const rel of MIRRORED) {
-  const source = path.join(ROOT, 'data/elections-source', rel);
-  // The SERVED copy keeps its original name: app/election-viewer-package/ is what
-  // index.html and election-manager.js load, and renaming it would 404 the election
-  // viewer in production. Only the SOURCE directory was renamed (2026-08-27).
-  const served = path.join(ROOT, 'site', 'app', 'election-viewer-package', rel);
-
-  if (!existsSync(source)) {
-    problems.push(`missing source copy: data/elections-source/${rel}`);
-    continue;
-  }
-  if (!existsSync(served)) {
-    problems.push(`missing served copy: app/election-viewer-package/${rel}`);
-    continue;
-  }
-
-  const sourceHash = digest(source);
-  const servedHash = digest(served);
-  compared += 1;
-
-  if (sourceHash !== servedHash) {
-    problems.push(
-      `DRIFT: ${rel}\n` +
-      `    data/elections-source/${rel}      ${sourceHash.slice(0, 16)}\n` +
-      `    app/election-viewer-package/${rel}  ${servedHash.slice(0, 16)}\n` +
-      `    (production serves the app/ copy)`
-    );
+for (const rel of SERVED) {
+  const key = `app/election-viewer-package/${rel}`;
+  const source = `${UNIT}/${path.posix.basename(rel)}`;
+  if (served[key] !== source) problems.push(`packages/served.json must serve /${key} from ${source} (it gives ${served[key] ?? 'nothing'})`);
+  if (!existsSync(path.join(ROOT, source))) problems.push(`missing: ${source}`);
+  for (const copy of [`site/app/election-viewer-package/${rel}`, `data/elections-source/${rel}`]) {
+    if (existsSync(path.join(ROOT, copy))) problems.push(`a second copy is back: ${copy} (edit ${source}, the only copy)`);
   }
 }
+const extra = Object.keys(served).filter((key) => key.startsWith('app/election-viewer-package/') && !SERVED.includes(key.slice('app/election-viewer-package/'.length)));
+for (const key of extra) problems.push(`packages/served.json serves /${key}, which is not a viewer file this check knows`);
 
 if (problems.length) {
-  console.error('Election viewer package parity FAILED:');
+  console.error('STV viewer one-home check FAILED:');
   for (const problem of problems) console.error(`- ${problem}`);
   process.exit(1);
 }
 
-console.log(`PASS: data/elections-source mirrored assets identical (${compared}/${MIRRORED.length} files).`);
+console.log(`PASS: the STV viewer's ${SERVED.length} files are served from ${UNIT}/ only.`);

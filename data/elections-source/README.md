@@ -3,6 +3,12 @@
 Self-contained election results viewer and STV count animation for static websites.  
 Extracted from the [NI Votes](https://github.com/ScottMoore0/privaterep) project.
 
+> **Since 5 Dec 2026 (w41-r7-stv) the viewer's code is not in this folder.** Its `js/` and `css/`
+> were a second copy of what the site served; the scripts and stylesheets now live only in
+> `packages/map/stv-viewer/` (served at `/app/election-viewer-package/js/` and `css/`), and
+> `demo.html` loads them from there. This folder keeps the election data (`data/`), which the
+> builds read. The file list below is the export package as it was.
+
 ## Quick Start
 
 1. Drop this folder into your project

@@ -153,6 +153,7 @@ import { partyStripGroup } from '../src/views/party-strip-view.mjs';
 import { planAnimationFit } from '../src/election/animation-fit.mjs';
 import { constituencyCardHtml, constituencyCardModel, hoverCardPosition, seatCardHtml, seatCardModel } from '../src/views/election-hover-card.mjs';
 import { MAP_COLOURS, VIEWER_COLOURS } from '../src/views/colours.mjs';
+import { VIEWER_MACHINES } from '../stv-viewer/state-machines.mjs';
 
 /** @typedef {import('../src/election/election-manager').ElectionManager} ElectionManager */
 /** @typedef {import('../src/election/election-manager').ElectionHost} ElectionHost */
@@ -6184,6 +6185,8 @@ function ensureElectionAnimationRuntime() {
   // Their colours too: the colours registry's `viewer` palette and the parties registry's `viewer`
   // table (data/registries/), which they cannot import either.
   globalThis.civgraphViewerColours ??= VIEWER_COLOURS;
+  // And their state machines (packages/map/stv-viewer/state-machines.mjs).
+  globalThis.civgraphViewerMachines ??= VIEWER_MACHINES;
   if (typeof window.$?.preloadElectionData === 'function' && typeof window.animateStages === 'function') {
     return Promise.resolve();
   }

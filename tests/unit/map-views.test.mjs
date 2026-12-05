@@ -97,7 +97,7 @@ test('the gallery draws the map components with the views renderers, from views/
   assert.ok(mapImports.length > 0);
   for (const spec of mapImports) assert.match(spec, /^@civgraph\/map\/views\//, `the gallery imports ${spec}: only views/ is open to ui`);
   const map = route.APP_SPECIMENS.filter((s) => s.app === 'map');
-  assert.deepEqual(map.map((s) => s.id), ['map-legend', 'map-party-strip', 'map-hover-card', 'map-results', 'map-trends', 'map-transfers', 'map-timeline', 'map-timeline-changes']);
+  assert.deepEqual(map.map((s) => s.id), ['map-legend', 'map-party-strip', 'map-hover-card', 'map-results', 'map-trends', 'map-transfers', 'map-stv-viewer', 'map-timeline', 'map-timeline-changes']);
   const expect = {
     'map-legend': /<section class="test2-map-legend"[^>]*><details open><summary class="test2-map-legend__summary"><span>Legend: Winner<\/span>/,
     'map-party-strip': /<section id="electionPartyStrip" class="test2-party-strip"[^>]*><p class="test2-party-strip__heading"[\s\S]*<span>Seats won<\/span>[\s\S]*title="Fianna Fáil: 48 seats"/,
@@ -105,15 +105,23 @@ test('the gallery draws the map components with the views renderers, from views/
     'map-results': /data-election-renderer="shared"[\s\S]*data-election-view="party"/,
     'map-trends': /<svg class="test2-election-trends__svg"[\s\S]*class="test2-election-trends__legend-item"|class="test2-election-trends__legend-item"[\s\S]*<svg class="test2-election-trends__svg"/,
     'map-transfers': /<section class="stv-transfers"[^>]*><div class="stv-transfers__toolbar"[\s\S]*<svg class="stv-transfers__svg stv-transfers__svg--wide"[\s\S]*stv-transfers__svg--compact[\s\S]*<svg class="stv-transfers__svg stv-flow"/,
+    // The STV count viewer: the app's markup for it (renderAnimationNotice); its classic scripts draw in the browser.
+    'map-stv-viewer': /<div id="electionAnimationContainer" class="election-animation-container"[\s\S]*<a href="#" id="pause-replay"[\s\S]*<div id="animation"><\/div>/,
     'map-timeline': /<div class="timeline-track"><input type="range" class="timeline-range"[^>]*><div class="timeline-ticks" aria-hidden="true"><span class="timeline-tick/,
     'map-timeline-changes': /<section class="timeline-changes-panel" aria-label="Boundary changes">[\s\S]*Changes, 1985</,
   };
   for (const s of map) {
     assert.ok(s.render, s.id);
     assert.match(String(s.render()), expect[s.id], s.id);
-    assert.ok(s.source.startsWith('packages/map/src/views/'), s.id);
-    // The trends chart and the Transfers view add their lazy sheets (packages/map/src/lazy-stylesheet.mjs).
-    const lazy = { 'map-trends': ['app/src/election-trends.css'], 'map-transfers': ['app/src/stv-transfers.css'] }[s.id] || [];
+    // The count viewer's drawing is its classic scripts' (w41-r7-stv); its markup is still views/.
+    assert.ok(s.source.startsWith(s.id === 'map-stv-viewer' ? 'packages/map/stv-viewer/' : 'packages/map/src/views/'), s.id);
+    // The trends chart and the Transfers view add their lazy sheets (packages/map/src/lazy-stylesheet.mjs),
+    // the count viewer its own two (packages/map/stv-viewer/, served at /app/election-viewer-package/css/).
+    const lazy = {
+      'map-trends': ['app/src/election-trends.css'],
+      'map-transfers': ['app/src/stv-transfers.css'],
+      'map-stv-viewer': ['app/election-viewer-package/css/election-viewer.css', 'app/election-viewer-package/css/stages.css'],
+    }[s.id] || [];
     assert.deepEqual(s.stylesheets, ['assets/css/main.css', 'app/src/test2.css', ...lazy], s.id);
   }
   // Every frame style is rules for the frame's own #specimen, nothing global.

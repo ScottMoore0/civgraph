@@ -1,12 +1,13 @@
-(function (global, factory) {
+(/** @param {StvViewerRoot} global @param {() => { createManager: (options?: ManagerOptions | null) => PreviewManager }} factory */ function (global, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
   } else {
     global.ElectionAnimationPreviewManager = factory();
   }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(/** @type {StvViewerRoot} */ (typeof self !== 'undefined' ? self : this), function () {
   'use strict';
 
+  /** @param {ManagerOptions | null} [options] @returns {PreviewManager} */
   function createManager(options) {
     const config = options || {};
     const startAnimation = config.startAnimation;
@@ -14,7 +15,7 @@
     const updateToggle = typeof config.updateToggle === 'function' ? config.updateToggle : () => {};
     const onError = typeof config.onError === 'function'
       ? config.onError
-      : (err) => {
+      : (/** @type {unknown} */ err) => {
           if (typeof console !== 'undefined' && console && typeof console.error === 'function') {
             console.error(err);
           }
@@ -29,6 +30,16 @@
 
     const dataKey = '__animationPreviewData';
 
+    /** The viewer's state machines (state-machines.mjs), which the host page hands over. */
+    function viewerMachines() {
+      const machines = globalThis.civgraphViewerMachines;
+      if (!machines) {
+        throw new Error('STV viewer: the page did not hand over globalThis.civgraphViewerMachines (packages/map/stv-viewer/state-machines.mjs)');
+      }
+      return machines;
+    }
+
+    /** @param {PreviewContainer} container */
     function getData(container) {
       if (!container) return null;
       let data = container[dataKey];
@@ -39,13 +50,14 @@
           stopCleanup: null,
           toggleState: null,
           isActive: false,
-          restoring: false,
+          restore: viewerMachines().previewRestore.start(),
         };
         container[dataKey] = data;
       }
       return data;
     }
 
+    /** @param {PreviewContainer} container @param {PreviewData} data */
     function captureClones(container, data) {
       if (!container || !data) return;
       if (data.clones && data.clones.length) return;
@@ -53,6 +65,7 @@
       data.clones = nodes.map((node) => (typeof node.cloneNode === 'function' ? node.cloneNode(true) : node));
     }
 
+    /** @param {PreviewData} data */
     function cleanupTriggerHandlers(data) {
       if (!data || !Array.isArray(data.triggerCleanup)) return;
       data.triggerCleanup.forEach((fn) => {
@@ -65,6 +78,7 @@
       data.triggerCleanup = [];
     }
 
+    /** @param {PreviewData} data */
     function cleanupStopListener(data) {
       if (!data) return;
       if (typeof data.stopCleanup === 'function') {
@@ -77,9 +91,10 @@
       data.stopCleanup = null;
     }
 
+    /** @param {PreviewContainer} container @param {PreviewData} data */
     function restorePreview(container, data) {
-      if (!container || !data || data.restoring) return;
-      data.restoring = true;
+      if (!container || !data || data.restore.state() === 'restoring') return;
+      data.restore.to('restoring');
       cleanupTriggerHandlers(data);
       cleanupStopListener(data);
       if (typeof container.innerHTML === 'string') {
@@ -116,14 +131,15 @@
         container.hidden = true;
       }
       data.isActive = false;
-      data.restoring = false;
+      data.restore.to(Array.isArray(data.clones) && data.clones.length ? 'restored' : 'empty');
     }
 
+    /** @param {PreviewContainer} container @param {PreviewData} data @param {number} index */
     function registerPreview(container, data, index) {
       if (!container || !data) return;
       cleanupTriggerHandlers(data);
       const triggers = typeof container.querySelectorAll === 'function'
-        ? Array.from(container.querySelectorAll('[data-animation-preview]') || [])
+        ? /** @type {HTMLElement[]} */ (Array.from(container.querySelectorAll('[data-animation-preview]') || []))
         : [];
       if (!triggers.length) {
         return;
@@ -134,13 +150,13 @@
         if (trigger.dataset) {
           trigger.dataset.previewInit = '1';
         }
-        const activate = (evt) => {
+        const activate = (/** @type {Event | null | undefined} */ evt) => {
           if (evt && typeof evt.preventDefault === 'function') {
             evt.preventDefault();
           }
           startFromPreview(container, index);
         };
-        const keyHandler = (evt) => {
+        const keyHandler = (/** @type {KeyboardEvent & { keyCode?: number }} */ evt) => {
           if (!evt) return;
           const key = evt.key || evt.keyCode;
           if (key === 'Enter' || key === 13 || key === ' ' || key === 'Spacebar') {
@@ -170,6 +186,7 @@
       }
     }
 
+    /** @param {PreviewContainer} container @param {PreviewData} data @param {number} index */
     function attachStopListener(container, data, index) {
       cleanupStopListener(data);
       if (!container || typeof container.addEventListener !== 'function') {
@@ -201,6 +218,7 @@
       };
     }
 
+    /** @param {PreviewContainer} container @param {PreviewData} data @param {number} index @param {unknown} election */
     async function activate(container, data, index, election) {
       if (!container || !data) return false;
       captureClones(container, data);
@@ -228,7 +246,7 @@
       let startError = null;
       let startResult;
       try {
-        startResult = startAnimation(container, election, index);
+        startResult = /** @type {StartAnimation} */ (startAnimation)(container, election, index);
       } catch (err) {
         startError = err;
         startResult = false;
@@ -246,7 +264,7 @@
       }
       attachStopListener(container, data, index);
 
-      const isPromise = startResult && typeof startResult.then === 'function';
+      const isPromise = startResult && typeof /** @type {{ then?: unknown }} */ (startResult).then === 'function';
       if (!isPromise) {
         const started = startResult !== false;
         if (!started) {
@@ -322,10 +340,11 @@
       return true;
     }
 
+    /** @param {PreviewContainer} container @param {number} index */
     async function startFromPreview(container, index) {
       const data = getData(container);
       if (!data) return false;
-      const election = resolveElection(index);
+      const election = /** @type {(index: number) => unknown} */ (resolveElection)(index);
       if (!election) {
         restorePreview(container, data);
         return false;
@@ -333,24 +352,26 @@
       return activate(container, data, index, election);
     }
 
+    /** @param {ParentNode | null} [root] */
     function initialize(root) {
       const scope = root || (typeof document !== 'undefined' ? document : null);
       if (!scope || typeof scope.querySelectorAll !== 'function') return;
-      const wrappers = Array.from(scope.querySelectorAll('.election-animation-wrapper') || []);
+      const wrappers = /** @type {PreviewContainer[]} */ (Array.from(scope.querySelectorAll('.election-animation-wrapper') || []));
       wrappers.forEach((wrapper) => {
         const index = Number(wrapper?.dataset?.animationFor);
         if (!Number.isFinite(index)) return;
-        const data = getData(wrapper);
+        const data = /** @type {PreviewData} */ (getData(wrapper));
         captureClones(wrapper, data);
         if (data.isActive) return;
         registerPreview(wrapper, data, index);
       });
     }
 
+    /** @param {PreviewContainer} container @param {number} index @param {unknown} [election] */
     async function startFromToggle(container, index, election) {
       const data = getData(container);
       if (!data) return false;
-      const payload = election || resolveElection(index);
+      const payload = election || /** @type {(index: number) => unknown} */ (resolveElection)(index);
       if (!payload) {
         restorePreview(container, data);
         return false;
@@ -358,6 +379,7 @@
       return activate(container, data, index, payload);
     }
 
+    /** @param {PreviewContainer} container */
     function handleStopped(container) {
       const data = getData(container);
       if (!data) return;
@@ -368,7 +390,7 @@
       initialize,
       startFromToggle,
       handleStopped,
-      restorePreview: (container) => {
+      restorePreview: (/** @type {PreviewContainer} */ container) => {
         const data = getData(container);
         if (data) {
           restorePreview(container, data);

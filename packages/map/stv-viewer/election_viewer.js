@@ -13,24 +13,27 @@
  * Data: expects data/ directory with elections_index.json and
  *       elections/{body-slug}/{date}/{constituency-slug}.json
  */
-(function (root, factory) {
+(/** @param {StvViewerRoot} root @param {() => ElectionViewerApi} factory */ function (root, factory) {
     if (typeof module === 'object' && module.exports) {
         module.exports = factory();
     } else {
         root.ElectionViewer = factory();
     }
-})(typeof self !== 'undefined' ? self : this, function () {
+})(/** @type {StvViewerRoot} */ (typeof self !== 'undefined' ? self : this), function () {
     'use strict';
 
     // ---- Configuration ----
     let _dataBasePath = 'data';
+    /** @type {ElectionsIndex | null} */
     let _indexData = null;
+    /** @type {Promise<ElectionsIndex> | null} */
     let _indexPromise = null;
 
     // ---- Helpers ----
 
     // The viewer's own slug: it names the data files (elections/<body>/<date>/<constituency>.json),
     // so it is not packages/core/src/format.js slugify (which keeps accented letters and says "and").
+    /** @param {unknown} text */
     function pathSlug(text) {
         return String(text).toLowerCase().trim()
             .replace(/[^\w\s-]/g, '')
@@ -41,16 +44,19 @@
     // A party without a colour of its own: the colours registry's viewer.partyFallback
     // (data/registries/colours.json), which the host page hands this classic script as
     // globalThis.civgraphViewerColours (the map app sets it before it loads this file).
+    /** @returns {string | undefined} */
     function partyFallbackColour() {
-        return (globalThis.civgraphViewerColours || {}).partyFallback;
+        return /** @type {{ partyFallback?: string }} */ (globalThis.civgraphViewerColours || {}).partyFallback;
     }
 
     // copy-of: packages/core/src/html.js (a classic script cannot import it; tests/unit/viewer-package-copies.test.mjs keeps it identical)
-    const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    const ESCAPES = /** @type {Record<string, string>} */ ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' });
+    /** @param {unknown} value */
     function escapeHtml(value) {
-        return String(value ?? '').replace(/[&<>"']/g, (ch) => ESCAPES[ch]);
+        return String(value ?? '').replace(/[&<>"']/g, (ch) => /** @type {string} */ (ESCAPES[ch]));
     }
 
+    /** @param {unknown} val */
     function formatNumber(val) {
         if (val === undefined || val === null || isNaN(val)) return '';
         const num = Number(val);
@@ -61,6 +67,7 @@
         return format ? format.siteNumber(num) : String(num);
     }
 
+    /** @param {unknown} val */
     function formatPercent(val) {
         if (val === undefined || val === null || isNaN(val)) return '';
         return Number(val).toFixed(2) + '%';
@@ -68,15 +75,17 @@
 
     // ---- Data Loading ----
 
+    /** @returns {Promise<ElectionsIndex>} */
     function loadIndex() {
         if (_indexData) return Promise.resolve(_indexData);
         if (_indexPromise) return _indexPromise;
         _indexPromise = fetch(_dataBasePath + '/elections_index.json')
             .then(function (r) { return r.json(); })
-            .then(function (data) { _indexData = data; return data; });
+            .then(function (/** @type {ElectionsIndex} */ data) { _indexData = data; return data; });
         return _indexPromise;
     }
 
+    /** @param {string} body @param {string} date @param {string} constituency @returns {Promise<ElectionPayload>} */
     function loadElection(body, date, constituency) {
         const bodySlug = pathSlug(body);
         const constSlug = pathSlug(constituency);
@@ -93,15 +102,18 @@
      * Build the candidate results table from the API payload.
      * payload = { Constituency: { countGroup: [...], countInfo: {...} } }
      */
+    /** @param {ElectionPayload} payload */
     function buildResultsTable(payload) {
         const cg = payload.Constituency.countGroup;
         const info = payload.Constituency.countInfo;
 
         // Group by candidate — get first-pref row for each candidate
+        /** @type {Record<string, CountRow[]>} */
         const candidateMap = {};
+        /** @type {string[]} */
         const candidateOrder = [];
         cg.forEach(function (row) {
-            const id = row.Candidate_Id;
+            const id = /** @type {string} */ (row.Candidate_Id);
             if (!candidateMap[id]) {
                 candidateMap[id] = [];
                 candidateOrder.push(id);
@@ -111,20 +123,21 @@
 
         // Determine final status and first pref votes for each candidate
         const candidates = candidateOrder.map(function (id) {
-            const rows = candidateMap[id];
-            const first = rows[0];
-            const last = rows[rows.length - 1];
+            const rows = /** @type {CountRow[]} */ (candidateMap[id]);
+            const first = /** @type {CountRow} */ (rows[0]);
+            const last = /** @type {CountRow} */ (rows[rows.length - 1]);
             // Find the count where the status changes
+            /** @type {CountRow | null} */
             let statusRow = null;
             for (let i = 0; i < rows.length; i++) {
-                if (rows[i].Status && rows[i].Status !== '') {
-                    statusRow = rows[i];
+                if (/** @type {CountRow} */ (rows[i]).Status && /** @type {CountRow} */ (rows[i]).Status !== '') {
+                    statusRow = /** @type {CountRow} */ (rows[i]);
                     break;
                 }
             }
             return {
                 id: id,
-                name: first.candidateName || (first.Firstname + ' ' + first.Surname),
+                name: first.candidateName || (/** @type {string} */ (first.Firstname) + ' ' + /** @type {string} */ (first.Surname)),
                 party: first.Party_Name || '',
                 partyColour: first.Party_Colour || partyFallbackColour(),
                 firstPref: parseFloat(first.Candidate_First_Pref_Votes) || 0,
@@ -197,10 +210,11 @@
     /**
      * Build the static preview card (first-pref bar chart) from the payload.
      */
+    /** @param {ElectionPayload} payload @param {string | null} containerId @returns {string | undefined} */
     function buildPreviewCard(payload, containerId) {
         // Delegate to the animation_preview.js if available
         if (typeof window.renderAnimationPreview === 'function') {
-            const container = document.getElementById(containerId);
+            const container = document.getElementById(/** @type {string} */ (containerId));
             if (container) {
                 window.renderAnimationPreview(container, payload);
                 return;
@@ -211,24 +225,27 @@
         const info = payload.Constituency.countInfo;
 
         // Get first-pref counts per candidate
+        /** @type {Record<string, number>} */
         const firstPrefs = {};
+        /** @type {Record<string, FileValue>} */
         const candidateNames = {};
+        /** @type {Record<string, FileValue>} */
         const partyColours = {};
         cg.forEach(function (row) {
             if (row.Count_Number === '1') {
-                const id = row.Candidate_Id;
+                const id = /** @type {string} */ (row.Candidate_Id);
                 firstPrefs[id] = parseFloat(row.Total_Votes) || 0;
-                candidateNames[id] = row.candidateName || (row.Firstname + ' ' + row.Surname);
+                candidateNames[id] = row.candidateName || (/** @type {string} */ (row.Firstname) + ' ' + /** @type {string} */ (row.Surname));
                 partyColours[id] = row.Party_Colour || partyFallbackColour();
             }
         });
 
         // Sort by votes descending
         const sorted = Object.keys(firstPrefs).sort(function (a, b) {
-            return firstPrefs[b] - firstPrefs[a];
+            return /** @type {number} */ (firstPrefs[b]) - /** @type {number} */ (firstPrefs[a]);
         });
 
-        const maxVotes = sorted.length > 0 ? firstPrefs[sorted[0]] : 1;
+        const maxVotes = sorted.length > 0 ? /** @type {number} */ (firstPrefs[/** @type {string} */ (sorted[0])]) : 1;
         const validPoll = parseFloat(info.Valid_Poll) || 1;
         const quota = parseInt(info.Quota) || 0;
 
@@ -246,7 +263,7 @@
 
         sorted.forEach(function (id, i) {
             const top = i * (barHeight + gap);
-            const votes = firstPrefs[id];
+            const votes = /** @type {number} */ (firstPrefs[id]);
             const pct = (votes / validPoll * 100);
             const barWidth = Math.max(1, (votes / Math.max(maxVotes, quota || maxVotes)) * barAreaWidth);
 
@@ -275,28 +292,9 @@
         return html.join('');
     }
 
-    /**
-     * Start the full STV animation in a container using stages2.js.
-     */
-    function startAnimation(container, payload) {
-        if (typeof animateStages !== 'function') {
-            console.warn('ElectionViewer: stages2.js not loaded - animation unavailable');
-            return false;
-        }
-        try {
-            // animateStages expects the payload in a specific format
-            // Set up the global constituency variable that stages2.js reads
-            window._electionViewerPayload = payload;
-            animateStages(payload);
-            return true;
-        } catch (e) {
-            console.error('ElectionViewer: animation error', e);
-            return false;
-        }
-    }
-
     // ---- Build NI-wide summary ----
 
+    /** @param {string} body @param {string} date @param {string[]} constituencies @param {HTMLElement} container */
     function buildNIWideSummary(body, date, constituencies, container) {
         container.innerHTML = '<div class="animation-preview-loading">Loading NI-wide results...</div>';
 
@@ -307,9 +305,12 @@
 
         Promise.all(promises).then(function (results) {
             // Aggregate first-pref votes by party
+            /** @type {Record<string, { votes: number, seats: number }>} */
             const partyTotals = {};
+            /** @type {Record<string, FileValue>} */
             const partyColours = {};
             let totalSeats = 0;
+            /** @type {Record<string, boolean>} */
             let totalElected = {};
             let totalValid = 0;
 
@@ -321,6 +322,7 @@
                 totalValid += parseInt(info.Valid_Poll) || 0;
 
                 // First pref per candidate
+                /** @type {Record<string, string | number>} */
                 const seen = {};
                 cg.forEach(function (row) {
                     if (row.Count_Number === '1') {
@@ -329,11 +331,11 @@
                         if (!partyTotals[party]) partyTotals[party] = { votes: 0, seats: 0 };
                         partyTotals[party].votes += votes;
                         if (!partyColours[party]) partyColours[party] = row.Party_Colour || partyFallbackColour();
-                        seen[row.Candidate_Id] = party;
+                        seen[/** @type {string} */ (row.Candidate_Id)] = party;
                     }
                     // Count seats
-                    if (row.Status === 'Elected' && !totalElected[row.Candidate_Id]) {
-                        totalElected[row.Candidate_Id] = true;
+                    if (row.Status === 'Elected' && !totalElected[/** @type {string} */ (row.Candidate_Id)]) {
+                        totalElected[/** @type {string} */ (row.Candidate_Id)] = true;
                         const party = row.Party_Name || 'Independent';
                         if (!partyTotals[party]) partyTotals[party] = { votes: 0, seats: 0 };
                         partyTotals[party].seats++;
@@ -343,7 +345,7 @@
 
             // Sort parties by votes
             const parties = Object.keys(partyTotals).sort(function (a, b) {
-                return partyTotals[b].votes - partyTotals[a].votes;
+                return /** @type {{ votes: number }} */ (partyTotals[b]).votes - /** @type {{ votes: number }} */ (partyTotals[a]).votes;
             });
 
             // Build summary HTML
@@ -365,7 +367,7 @@
             html.push('</tr></thead><tbody>');
 
             parties.forEach(function (party) {
-                const p = partyTotals[party];
+                const p = /** @type {{ votes: number, seats: number }} */ (partyTotals[party]);
                 const pct = totalValid > 0 ? (p.votes / totalValid * 100) : 0;
                 html.push('<tr>');
                 html.push('<td class="ev-party-cell"><span class="ev-party-swatch" style="background:' + escapeHtml(partyColours[party] || partyFallbackColour()) + '"></span>' + escapeHtml(party) + '</td>');
@@ -382,6 +384,7 @@
 
     // ---- Public API ----
 
+    /** @param {{ dataBasePath?: string } | null} [options] */
     function init(options) {
         options = options || {};
         if (options.dataBasePath) _dataBasePath = options.dataBasePath;
@@ -393,8 +396,8 @@
      * @param {string} body - e.g. 'Northern Ireland Assembly'
      * @param {string} date - e.g. '2022-05-05'
      * @param {string} constituency - e.g. 'Belfast East'
-     * @param {HTMLElement} container - DOM element to render into
-     * @returns {Promise}
+     * @param {ViewerResultsContainer} container - DOM element to render into
+     * @returns {Promise<ElectionPayload>}
      */
     function show(body, date, constituency, container) {
         if (!container) throw new Error('Container element required');
@@ -426,7 +429,7 @@
      * @param {string} body
      * @param {string} date
      * @param {HTMLElement} container
-     * @returns {Promise}
+     * @returns {Promise<void>}
      */
     function showNIResults(body, date, container) {
         if (!container) throw new Error('Container element required');
@@ -444,7 +447,7 @@
 
     /**
      * Get the loaded elections index.
-     * @returns {Promise<Object>}
+     * @returns {Promise<ElectionsIndex>}
      */
     function getIndex() {
         return loadIndex();
@@ -453,7 +456,7 @@
     /**
      * Build a selector UI for browsing elections.
      * @param {HTMLElement} container
-     * @param {function} onSelect - callback(body, date, constituency)
+     * @param {(body: string, date: string, constituency: string) => void} onSelect - callback(body, date, constituency)
      */
     function buildSelector(container, onSelect) {
         loadIndex().then(function (index) {
@@ -471,10 +474,10 @@
 
             container.innerHTML = html.join('');
 
-            const bodyEl = container.querySelector('#ev-sel-body');
-            const dateEl = container.querySelector('#ev-sel-date');
-            const constEl = container.querySelector('#ev-sel-const');
-            const viewBtn = container.querySelector('#ev-sel-view');
+            const bodyEl = /** @type {HTMLSelectElement} */ (container.querySelector('#ev-sel-body'));
+            const dateEl = /** @type {HTMLSelectElement} */ (container.querySelector('#ev-sel-date'));
+            const constEl = /** @type {HTMLSelectElement} */ (container.querySelector('#ev-sel-const'));
+            const viewBtn = /** @type {HTMLButtonElement} */ (container.querySelector('#ev-sel-view'));
 
             bodyEl.addEventListener('change', function () {
                 const bodyName = bodyEl.value;

@@ -1,7 +1,7 @@
 /**
  * How the transfers animation fits its pane (owner-approved 28 Nov 2026, map UI review item 4).
  *
- * The animation (the classic engine, site/app/election-viewer-package/js/stages2.js) draws fixed-size
+ * The animation (the classic engine, packages/map/stv-viewer/stages2.js) draws fixed-size
  * rows. It used to be shrunk to the pane's width by a CSS transform, to no less than 0.45, never to
  * its height: a phone cut off the right-hand columns, a laptop showed five candidates of thirteen,
  * and at 0.45 the names were 11px and the figures 9px. Now:

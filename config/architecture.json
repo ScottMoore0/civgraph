@@ -33,6 +33,7 @@
         "packages/map/src/printed-labels.mjs",
         "packages/map/src/public-map.mjs",
         "packages/map/src/storage-keys.mjs",
+        "packages/map/stv-viewer/",
         "packages/map/src/ui-controller.js",
         "packages/map/src/ui-state-machines.mjs",
         "packages/map/src/views/"
@@ -44,7 +45,7 @@
       "tests": [
         "tests/"
       ],
-      "//": "src/ was in scope; its modules moved into packages/map/src/ (rf9-mapapp, 12 Nov 2026) and are listed one by one so the scope stays what it was. The rest of packages/map is not in scope yet: it has 12 findings (escapeHtml, slugify and the like in app/, src/app/, src/election/, src/renderer/), listed in the rf9-mapapp landing note as follow-up."
+      "//": "src/ was in scope; its modules moved into packages/map/src/ (rf9-mapapp, 12 Nov 2026) and are listed one by one so the scope stays what it was. So is packages/map/stv-viewer/, the STV viewer that was site/app/election-viewer-package/ (w41-r7-stv, 5 Dec 2026). The rest of packages/map is not in scope yet: it has 12 findings (escapeHtml, slugify and the like in app/, src/app/, src/election/, src/renderer/), listed in the rf9-mapapp landing note as follow-up."
     },
     "C4": {
       "include": [

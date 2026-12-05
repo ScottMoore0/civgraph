@@ -12,6 +12,13 @@ const APP_BASE = '/app';
 const BUILD_DIR = 'site/app/build';
 const ENTRY_JS = `${BUILD_DIR}/app.bundle.js`;
 const ENTRY_CSS = `${BUILD_DIR}/app.bundle.css`;
+// The STV count viewer's classic scripts and stylesheets, by served path and source: one unit,
+// packages/map/stv-viewer/, served at /app/election-viewer-package/ through packages/served.json
+// (w41-r7-stv, 5 Dec 2026; until then a copy of data/elections-source/js and css made here).
+const STV_VIEWER_ASSETS = /** @type {Array<[string, string]>} */ (Object.entries(
+  /** @type {Record<string, string>} */ (JSON.parse(readFileSync('packages/served.json', 'utf8')))
+).filter(([served]) => served.startsWith('app/election-viewer-package/')));
+if (STV_VIEWER_ASSETS.length !== 6) throw new Error(`packages/served.json serves ${STV_VIEWER_ASSETS.length} STV viewer files, not 6`);
 
 mkdirSync(BUILD_DIR, { recursive: true });
 for (const staleEntry of [
@@ -46,11 +53,14 @@ const metadataIndexVersion = createHash('sha256')
 // The same failure as above, and it did happen: /app/election-viewer-package/* and
 // /app/js/* are served immutable for a year, and the loader asked for stages2.js?v=2 and
 // the rest with no token at all. The edge kept serving the old stages2.js hours after a
-// deploy changed it, and a stages.css 43 days old. The files are copied first so their
-// hashes exist when the bundle that requests them is built.
-const viewerAssetVersions = Object.fromEntries(
-  copyAnimationRuntimeAssets().map((target) => [`/${target.replace(/^site\//, '')}`, contentHash(target)])
-);
+// deploy changed it, and a stages.css 43 days old. The /app/js/ files are copied first so
+// their hashes exist when the bundle that requests them is built. The STV viewer's are not
+// copied: packages/served.json serves them from their unit, packages/map/stv-viewer/
+// (w41-r7-stv), so they are hashed where they are.
+const viewerAssetVersions = Object.fromEntries([
+  ...copyAnimationRuntimeAssets().map((target) => [`/${target.replace(/^site\//, '')}`, contentHash(target)]),
+  ...STV_VIEWER_ASSETS.map(([served, source]) => [`/${served}`, contentHash(source)])
+]);
 
 // The lazy stylesheets, injected as __LAZY_STYLESHEETS__ (packages/map/src/lazy-stylesheet.mjs):
 // the rules of views whose code is a lazily loaded chunk, kept out of the entry CSS (its budget is
@@ -241,13 +251,7 @@ function copyAnimationRuntimeAssets() {
     // and `x-content-type-options: nosniff` made the browser refuse to execute
     // the HTML as a script -- so every FlatGeobuf layer load failed while the
     // URL still looked healthy to anything checking status codes.
-    ['src/libs/flatgeobuf-geojson.min.js', 'site/app/js/libs/flatgeobuf-geojson.min.js'],
-    ['data/elections-source/js/stages2.js', 'site/app/election-viewer-package/js/stages2.js'],
-    ['data/elections-source/js/animation_preview.js', 'site/app/election-viewer-package/js/animation_preview.js'],
-    ['data/elections-source/js/animation_preview_manager.js', 'site/app/election-viewer-package/js/animation_preview_manager.js'],
-    ['data/elections-source/js/election_viewer.js', 'site/app/election-viewer-package/js/election_viewer.js'],
-    ['data/elections-source/css/stages.css', 'site/app/election-viewer-package/css/stages.css'],
-    ['data/elections-source/css/election-viewer.css', 'site/app/election-viewer-package/css/election-viewer.css']
+    ['src/libs/flatgeobuf-geojson.min.js', 'site/app/js/libs/flatgeobuf-geojson.min.js']
   ];
   for (const [source, target] of /** @type {Array<[string, string]>} */ (assets)) {
     if (!existsSync(source)) {

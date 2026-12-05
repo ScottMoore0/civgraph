@@ -473,7 +473,7 @@
    }
   },
   "viewer": {
-   "about": "The STV count viewer (site/app/election-viewer-package/js/, classic scripts mirrored in data/elections-source/js/), which cannot import: the map app hands it these as globalThis.civgraphViewerColours, with the parties palette `viewer`.",
+   "about": "The STV count viewer (packages/map/stv-viewer/, classic scripts served at /app/election-viewer-package/js/), which cannot import: the map app hands it these as globalThis.civgraphViewerColours, with the parties palette `viewer`.",
    "colours": {
     "voteInk": {
      "value": "#FFFFFF",
