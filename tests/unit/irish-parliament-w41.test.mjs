@@ -30,8 +30,9 @@ test('IPW41-01 900463 (Farnham, 10th Baron) redirects to 125377 and its represen
   assert.deepEqual(facts(peer), ['1750-0206.12129#98']);
 });
 
-test('IPW41-02 groups 44, 82 and 105 stay apart', () => {
-  for (const pid of ['900643', '900644', '901077', '901243', '901409', '901410']) {
+// group 82 (Loftus) was settled by w42-ip-mcgrath (McGrath's 1640-41 dictionary): irish-parliament-w42.test.mjs
+test('IPW41-02 groups 44 and 105 stay apart', () => {
+  for (const pid of ['900643', '900644', '901409', '901410']) {
     assert.ok(persons.has(pid), `${pid} is registered`);
     assert.ok(!redirect.has(pid), `${pid} is not redirected`);
   }
@@ -100,6 +101,7 @@ test("IPW41-06 the Queen's and King's County rows: joins on two sources, new per
   assert.equal(persons.get('902098')?.died, '1707');
   // another man of the name, kept apart: 901042 sat for Ballynakill 1727-47 while 902097 sat for the county
   assert.notEqual(tenure('irish-commons-county-queens-county:902097:by-1736-03-18')?.personId, '901042');
-  // Sir Piers Crosbie (Queen's County 1634) is listed for the owner, not joined to 901227 nor registered
-  assert.ok(!offices.some((t) => facts(t).includes('02606755.2020.1851475#33')));
+  // Sir Piers Crosbie (Queen's County 1634) was listed for the owner here; w42-ip-mcgrath joined him to 901227
+  // (irish-parliament-w42.test.mjs), so no new person carries the fact
+  assert.ok(offices.filter((t) => facts(t).includes('02606755.2020.1851475#33')).every((t) => t.personId === '901227'));
 });

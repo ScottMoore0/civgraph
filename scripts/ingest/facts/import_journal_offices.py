@@ -376,6 +376,17 @@ SEATS = [
              "Richard Warburton (person 901042) sat for Ballynakill 1727-47."},
     {'facts': ['S0021121400001140#77'], 'new': 'Colley Lyons', 'seat': "County King's County", 'startBy': '1736-03-18',
      'note': "Wikipedia's list of members has him member for King's County from 1727."},
+    # w42-ip-mcgrath (owner approval of 5 Dec 2026, item 10: McGrath's 1640-41 dictionary, facts and citations only)
+    {'facts': ['02606755.2020.1851475#33'], 'person': '901227', 'seat': "County Queen's County", 'startBy': '1634',
+     'note': "McGrath's dictionary of the 1640-41 Commons has him the second member for Queen's County in 1634 (vol. 2, "
+             "p. A21); the heading of its entry for him prints the 1634 seat as King's County (vol. 1, p. 119), but its "
+             "appendix names the King's County members of 1634 as Terence Coughlan and Sir William Colley (vol. 2, p. A14).",
+     'evidence': "decided by research (w42-ip-mcgrath, 5 Dec 2026): McGrath's dictionary of the 1640-41 Commons (TCD PhD "
+                 "thesis, 1997, hdl.handle.net/2262/77206) has one entry for Sir Piers Crosbie (Crosby, Cosby) (1590-1646), "
+                 "member for Gowran from 1641 (person 901227), the privy councillor whose opposition to Wentworth in the "
+                 "1634 Parliament it describes (vol. 1, pp. 119-120), and its appendix stars him as the Queen's County "
+                 "member of 1634 who sat again in 1640-41 (vol. 2, p. A21); Wikipedia, 'Piers Crosby', has the same man "
+                 "(1590-1646), privy councillor, returned for Queen's County in 1634"},
 ]
 # w41-ip-research: a death the stage-4 articles give for a person this import registers (person id -> fact, year)
 LIFE = {'902022': (K + '98', '1782'), '902090': (M + '56', '1755')}
