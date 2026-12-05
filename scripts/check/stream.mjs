@@ -41,7 +41,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPO_ROOT } from '@civgraph/config/node';
 import { classifyChanges, manifestArgsWithWithhold } from '../build/rebuild-changed.mjs';
-import { mainCheckout } from '../dev/worktree/lib.mjs';
+import { mainCheckout, runningPublishes } from '../dev/worktree/lib.mjs';
 import { candidacyChanges, personIdChanges, readAfter, readPublished, touchedElectionKeys } from './stream-persons.mjs';
 import { restoreTree, snapshotFile, snapshotTree } from './stream-tree.mjs';
 
@@ -128,7 +128,11 @@ const some = (items, n = 12) => `${items.slice(0, n).join('; ')}${items.length >
  */
 function personsReport({ db, bundleDir, keys, out }) {
   if (!db) return { verdict: 'skip', note: 'no published database (.claude/publish/work/last-loaded.sqlite in the main checkout; --published-db FILE)' };
+  // A publish rewrites the snapshot at its end: read it only when none runs.
+  if (runningPublishes().length) return { verdict: 'skip', note: 'a publish is running (its snapshot may be mid-write): run check:stream again after it' };
   const published = readPublished(db, keys);
+  // A database built at a commit this branch lacks holds ids main added since: they read as lost.
+  const behind = Boolean(published.builtAt) && spawnSync('git', ['merge-base', '--is-ancestor', published.builtAt, 'HEAD'], { cwd: REPO_ROOT }).status !== 0;
   const after = readAfter(REPO_ROOT, bundleDir, keys);
   const persons = personIdChanges(published, after);
   const publishedIds = new Set([...published.persons, ...published.merges.keys()]);
@@ -145,7 +149,8 @@ function personsReport({ db, bundleDir, keys, out }) {
   if (cands.changed.length) lines.push(`  ${some(cands.changed.map((c) => `${c.key} ${c.candidateId} ${c.from.join('/') || '-'} -> ${c.to.join('/') || '-'}`), 15)}`);
   if (after.missing.length) lines.push(`no bundle for ${some(after.missing)} (withheld or not loadable)`);
   const fail = persons.unredirected.length || persons.vanished.length;
-  return { verdict: fail ? 'FAIL' : (persons.retargeted.length ? 'warn' : 'ok'), note: lines.join('\n      ') };
+  if (fail && behind) lines.push(`NOT FAILED: the published database was built at ${published.builtAt.slice(0, 10)}, which this branch does not contain, so ids published since read as lost; merge main and run again`);
+  return { verdict: fail ? (behind ? 'warn' : 'FAIL') : (persons.retargeted.length ? 'warn' : 'ok'), note: lines.join('\n      ') };
 }
 
 /**

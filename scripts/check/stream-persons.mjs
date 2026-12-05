@@ -124,7 +124,7 @@ export function touchedElectionKeys(files) {
  * The published side, read-only.
  * @param {string} dbFile
  * @param {string[]} keys
- * @returns {PersonState & { candidacies: CandidacyRow[] }}
+ * @returns {PersonState & { candidacies: CandidacyRow[], builtAt: string }}  builtAt: the commit the database was built at ('' unknown)
  */
 export function readPublished(dbFile, keys) {
   const db = openSqliteHandle(dbFile, { readOnly: true });
@@ -137,7 +137,9 @@ export function readPublished(dbFile, keys) {
     for (const key of keys) {
       for (const r of stmt.all(key)) candidacies.push({ key, candidateId: String(r['candidate_id'] ?? ''), personId: String(r['person_id'] ?? '') });
     }
-    return { persons, merges, candidacies };
+    let builtAt = '';
+    try { builtAt = String(db.prepare("SELECT value FROM dataset WHERE key = 'git_commit'").get()?.['value'] || ''); } catch { builtAt = ''; }
+    return { persons, merges, candidacies, builtAt };
   } finally {
     db.close();
   }
