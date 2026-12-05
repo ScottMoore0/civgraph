@@ -1,12 +1,21 @@
-# `tests/` — Playwright browser tests
+# `tests/` — unit, data and browser tests
 
-> **Status: current. 111 passing, 5 skipped, 0 failing as of 2026-08-28.**
+> **Status: current, 5 December 2026.**
 
-Everything here is a Playwright spec driving a real browser against a locally
-served build. There are no unit tests; the things worth protecting in this
-project are end-to-end behaviours.
+Most folders hold `node --test` files (`*.test.mjs`); `browser/` and `i18n/` hold Playwright
+specs (`*.spec.cjs`) driving a real browser against a locally served build.
 
-## Running them
+| Folder | What | Run with |
+|---|---|---|
+| `unit/`, `functions/` | pure modules, build steps, Pages Functions, contracts, ratchets | `npm run test:unit` |
+| `records/` | the records build | `npm run records:check` |
+| `intake/` | intake plugins and validators | `npm run test:intake` |
+| `catalogue/`, `elections/`, `facts/` | the catalogue, election data and facts | `npm run test:catalogue`, `test:elections-unit`, `test:facts` |
+| `browser/` | Playwright specs | `npm run test:browser` (or a `test:browser:*` subset) |
+| `i18n/` | translated pages | `npm run test:i18n` |
+| `fixtures/` | data the tests read | |
+
+## Running the browser specs
 
 ```bash
 npx playwright test --config config/playwright.config.cjs   # everything

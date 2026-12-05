@@ -24,7 +24,7 @@
  *
  * It has no fetch handler, so from the moment it is installed every request goes to the
  * network. tests/unit/retired-service-worker.test.mjs pins these bytes and runs it against a
- * fake worker scope; tests/browser/retired-service-worker.spec.js installs each old worker in
+ * fake worker scope; tests/browser/retired-service-worker.spec.cjs installs each old worker in
  * Chromium and watches this one retire it. Keep the copies identical.
  */
 'use strict';
