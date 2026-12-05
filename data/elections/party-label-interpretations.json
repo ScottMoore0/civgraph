@@ -5,14 +5,7 @@
     "printed": ["J.P.", "M.B.E.", "O.B.E.", "O.B.E., J.P.", "V.S."],
     "reason": "Honours and professions printed after a candidate's name (Justice of the Peace, M.B.E., O.B.E., V.S. = veterinary surgeon in the Downpatrick 1923 list beside J.P.), not party labels."
   },
-  "unresolved": [
-    {
-      "printed": ["Workers' candidate", "Workers"],
-      "where": "Belfast aldermen, September 1946: Thomas Ferran (Falls, 714 votes against James Collins, Independent Labour) and Thomas Connor (Woodvale, 2,727 against Francis B. Loan, Unionist)",
-      "reading": "No label",
-      "searched": "Irish Newspaper Archives, 2026-11-06: 'Ferran Falls', 'Connor Woodvale', '\"workers candidate\" Belfast' and 'Ferran Labour' (Belfast News-Letter), 1 August-15 October 1946. The News-Letter's nominations list (5 September 1946, p. 3) prints Connor as 'Workers' Candidate' and its results report (19 September 1946, p. 5) calls Ferran 'the \"Workers' Candidate\"'; neither names an organisation, and the Irish News has no 1946 issues in the archive. The Belfast Telegraph reports cited in the contests were not re-read."
-    }
-  ],
+  "unresolved": [],
   "regions": {
     "ni": {
       "description": "The Northern Ireland bodies, for rules marked \"region\": \"ni\": every county, borough, urban and rural district council and town commissioners of the six counties (the No. 2 rural districts are the County Armagh parts of the Castleblayney and Newry unions), the Northern Ireland Parliament, Assembly, Convention and Forum, the district councils of 1973 on (local-government), the Northern Ireland European Parliament constituency, the Northern Ireland referendums and the Ulster Unionist Party's internal leadership contests (uup-leadership). Every body folder under data/elections-source/data/elections is in this list or in notNi; tests/elections/party-label-regions.test.mjs fails when one is added to neither.",
@@ -429,6 +422,110 @@
       "printed": ["Efficiency Party"],
       "party": "Efficiency Party",
       "evidence": "Carrickfergus 1938: a local ticket of its own, against the Progressives."
+    },
+    {
+      "printed": ["Farmers' Union"],
+      "party": "Farmers' Union",
+      "bodies": ["ballycastle-rural-district-council", "fermanagh-county-council", "tyrone-county-council"],
+      "from": "1924-01-01",
+      "until": "1928-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): the Farmers' Union's candidates as the reports print them: Ballycastle Rural 1924 (Glenariff, Glenarm, Glenmakeeran), Fermanagh County Council 1927 (Holywell, Monea) and Tyrone County Council 1927 (Aughnacloy). A label of its own; the Republic's Farmers' Party is another body."
+    },
+    {
+      "printed": ["Farmers' nominee"],
+      "party": "Farmers' Union",
+      "bodies": ["clogher-rural-district-council"],
+      "from": "1927-01-01",
+      "until": "1928-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Clogher Rural 1927, Augher: James Welsh, the farmers' nominee, who stood for Tyrone County Council's Aughnacloy division the same week printed Farmers' Union."
+    },
+    {
+      "printed": ["Nat. Farmers' U."],
+      "party": "Farmers' Union",
+      "bodies": ["enniskillen-rural-district-council"],
+      "from": "1927-01-01",
+      "until": "1928-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Enniskillen Rural 1927, Monea: James Connor, printed 'Nat. Farmers' U.' (Northern Whig, 4 June 1927, p. 5), filed with the Farmers' Union as the owner decided; the printed label is kept."
+    },
+    {
+      "printed": ["Ulster Loyalist"],
+      "party": "Ulster Loyalist",
+      "bodies": ["dromore-urban-district-council"],
+      "from": "1955-01-01",
+      "until": "1956-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Dromore (Co. Down) 1955: two candidates printed Ulster Loyalist (Belfast News-Letter, 21 May 1955, p. 6). A label of its own, not the Loyalist groupings of 1973 on."
+    },
+    {
+      "printed": ["Dem. Nat."],
+      "party": "Democratic Nationalist",
+      "bodies": ["dungannon-rural-district-council"],
+      "from": "1967-01-01",
+      "until": "1968-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Dungannon Rural 1967, Meenagh: Arthur O'Neill, printed 'Dem. Nat.', his majority reported as the Democratic Nationalist majority. The source does not show that he was of the National Democratic Party."
+    },
+    {
+      "printed": ["Business"],
+      "party": "Business",
+      "bodies": ["enniskillen-borough-council"],
+      "from": "1926-01-01",
+      "until": "1927-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Enniskillen 1926, North Ward: Joseph P. Gillin, printed Business (Fermanagh Herald, 23 January 1926, p. 5)."
+    },
+    {
+      "printed": ["Catholic Representative"],
+      "party": "Catholic Representative",
+      "bodies": ["fermanagh-county-council"],
+      "from": "1967-01-01",
+      "until": "1968-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Fermanagh County Council 1967, Enniskillen North Ward: James J. Donnelly, printed Catholic Representative."
+    },
+    {
+      "printed": ["Coast Road Ratepayers' Association and ex-Servicemen"],
+      "party": "Ratepayers' Association",
+      "bodies": ["coleraine-rural-district-council"],
+      "from": "1946-01-01",
+      "until": "1947-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Coleraine Rural 1946, Portstewart Rural: George H. Simpson, nominee of the Coast Road Ratepayers' Association and ex-Servicemen (Belfast News-Letter, 2 November 1946, p. 5); filed with the town ratepayers' associations, as Erinvale and Finaghy's are."
+    },
+    {
+      "printed": ["Housing Trusts Tenants' Association"],
+      "party": "Tenants' Association",
+      "bodies": ["lisburn-rural-district-council"],
+      "from": "1967-01-01",
+      "until": "1968-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Lisburn Rural 1967, Andersonstown: Joseph Smyth, nominee of the Housing Trusts Tenants' Association."
+    },
+    {
+      "printed": ["Tenants Association"],
+      "party": "Tenants' Association",
+      "bodies": ["castlereagh-rural-district-council"],
+      "from": "1961-01-01",
+      "until": "1962-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Castlereagh Rural 1961, Ballyhackamore: John Marks, printed Tenants Association."
+    },
+    {
+      "printed": ["Tenants' Association"],
+      "party": "Tenants' Association",
+      "bodies": ["south-down-rural-district-council"],
+      "from": "1952-01-01",
+      "until": "1953-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Kilkeel (South Down) Rural 1952, Bryansford: John Braniff, printed Tenants' Association."
+    },
+    {
+      "printed": ["Independent and ex-Service"],
+      "party": "Ex-servicemen",
+      "bodies": ["dungannon-urban-district-council"],
+      "from": "1961-01-01",
+      "until": "1962-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Dungannon 1961, Central Ward: N. Sweeney, printed 'Independent and ex-Service' (Belfast News-Letter, 18 May 1961, p. 10); filed with the ex-servicemen's candidates whose sources name no organisation."
+    },
+    {
+      "printed": ["Workers' candidate", "Workers"],
+      "party": "Workers' candidate",
+      "bodies": ["belfast-county-borough-council-aldermen"],
+      "from": "1946-01-01",
+      "until": "1947-01-01",
+      "evidence": "w41-party-labels (owner approval, 5 Dec 2026): Belfast aldermen 1946: Thomas Connor (Woodvale), printed 'Workers' Candidate' in the News-Letter's nominations (5 September 1946, p. 3), and Thomas Ferran (Falls), 'the \"Workers' Candidate\"' in its results (19 September 1946, p. 5). No organisation is named, so the label is kept as printed; not the Workers' Party."
     },
     {
       "printed": ["Conservative"],

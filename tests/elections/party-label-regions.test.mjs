@@ -196,7 +196,8 @@ test('Newry I.C.A. is the Irish Citizen Association; Lurgan I.C.A. stays the Ind
   assert.equal(readAs('newry-urban-district-council', '1946-09-18', { printed: 'I.C.A.' }), 'Irish Citizen Association');
   assert.equal(readAs('lurgan-borough-council', '1964-05-20', { printed: 'I.C.A.', party: "Independent Citizens' Association" }), "Independent Citizens' Association");
   assert.equal(readAs('belfast-county-borough-council', '1923-01-15', { printed: 'Orange' }), 'Independent Unionist');
-  assert.equal(readAs('belfast-county-borough-council-aldermen', '1946-09-18', { printed: 'Workers' }), '', 'unresolved: No label');
+  // Unresolved until w41-party-labels added the label as printed (owner approval, 5 Dec 2026).
+  assert.equal(readAs('belfast-county-borough-council-aldermen', '1946-09-18', { printed: 'Workers' }), "Workers' candidate");
 });
 
 test('each new reading has a registry entry, a colour of its own and survives normalizeParty', () => {

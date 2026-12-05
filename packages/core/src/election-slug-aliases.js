@@ -235,8 +235,8 @@ export const RETIRED_CONTEST_SLUGS = [
   // those names (data/browse/details/elections, June 2026) and they took the area's own name
   // before the first sitemap (31 Oct 2026). Holywood and the rest of North Down (Abbey, Bangor
   // West, Ballyholme and Groomsport), Newry and Mourne's five DEAs, Antrim Line, Coleraine's
-  // Bann and Skerries, Limavady Town, and the lettered areas of 1973-81. Lg77-ANT-Area-B never
-  // took a new name, so its address stands.
+  // Bann and Skerries, Limavady Town, and the lettered areas of 1973-81. Lg77-ANT-Area-B took
+  // its name, Antrim Area B, last (owner approval, 5 Dec 2026).
   ['local-government-local-government-districts-1973-05-30-lg73-nam-area-a', 'local-government-local-government-districts-1973-05-30-newry-and-mourne-area-a'],
   ['local-government-local-government-districts-1973-05-30-lg73-nam-area-b', 'local-government-local-government-districts-1973-05-30-newry-and-mourne-area-b'],
   ['local-government-local-government-districts-1973-05-30-lg73-nam-area-c', 'local-government-local-government-districts-1973-05-30-newry-and-mourne-area-c'],
@@ -257,6 +257,7 @@ export const RETIRED_CONTEST_SLUGS = [
   ['local-government-local-government-districts-1977-05-18-lg77-nod-area-b', 'local-government-local-government-districts-1977-05-18-north-down-area-b'],
   ['local-government-local-government-districts-1977-05-18-lg77-nod-area-c', 'local-government-local-government-districts-1977-05-18-north-down-area-c'],
   ['local-government-local-government-districts-1977-05-18-lg77-nod-area-d', 'local-government-local-government-districts-1977-05-18-north-down-area-d'],
+  ['local-government-local-government-districts-1977-05-18-lg77-ant-area-b', 'local-government-local-government-districts-1977-05-18-antrim-area-b'],
   ['local-government-local-government-districts-1981-05-20-lg81-nam-area-a', 'local-government-local-government-districts-1981-05-20-newry-and-mourne-area-a'],
   ['local-government-local-government-districts-1981-05-20-lg81-nam-area-b', 'local-government-local-government-districts-1981-05-20-newry-and-mourne-area-b'],
   ['local-government-local-government-districts-1981-05-20-lg81-nam-area-c', 'local-government-local-government-districts-1981-05-20-newry-and-mourne-area-c'],
