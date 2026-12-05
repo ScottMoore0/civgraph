@@ -78,6 +78,84 @@ test('the registry build allocates from the high-water mark and records it', () 
   assert.match(src, /'idHighWater': next_id - 1,/);
 });
 
+// A re-stamp with no input change is a no-op (5 Dec 2026). The registry build starts with no merges,
+// so it met the same merged-away groups at every rebuild and issued each a new number above the mark:
+// the same sixteen drop ids were renumbered every time (idHighWater 172902 -> 173018 -> ... -> 173072).
+// A group whose evidence points to a survivor that absorbed a drop at the last build, in the drop's
+// years, now takes that drop id back.
+function drops(t, registry, log, calls) {
+  const dir = mkdtempSync(join(tmpdir(), 'person-id-drops-'));
+  try {
+    const regPath = join(dir, 'registry.json');
+    writeFileSync(regPath, JSON.stringify(registry));
+    const logPath = join(dir, 'person_id_merges.csv');
+    if (log !== null) writeFileSync(logPath, log);
+    const code = [
+      'import json, runpy',
+      "m = runpy.run_path('scripts/ingest/persons/person_id_issued.py')",
+      `reg = json.load(open(${JSON.stringify(regPath)}, encoding='utf-8'))`,
+      `d = m['last_drops'](reg, ${JSON.stringify(logPath)})`,
+      `calls = json.loads(${JSON.stringify(JSON.stringify(calls))})`,
+      "out = {'drops': {str(k): [list(x) for x in v] for k, v in d.items()},",
+      "       'years': [m['group_years'](ys) for ys in ([1973], [2011, 2001, 2005], [], [None, 1997])],",
+      "       'back': [m['reclaim_drop'](c['prior'], c['years'], d, set(c['claimed'])) for c in calls]}",
+      'print(json.dumps(out))',
+    ].join('\n');
+    return runPython(t, code);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+test('a group merged away at the last build takes its drop id back; nothing else does', (t) => {
+  const registry = {
+    idHighWater: 173072,
+    entities: [
+      { personId: 19685, keyedBy: 'id', mergedFrom: [173069] },
+      { personId: 100125, keyedBy: 'src', mergedFrom: [173059, 173070] },
+      { personId: 100303, keyedBy: 'src' },
+      { personId: 900081, keyedBy: 'registered', mergedFrom: [900082] },
+    ],
+  };
+  const log = [
+    'class,keep,drop,name,keep_years,drop_years,evidence',
+    'STRAY-INTO-CURATED,19685,173069,Brian Brown,1973-2011,1973-1973,',
+    'LGR-2014,100125,173059,Andrew Wilson,2014-2023,2001-2011,',
+    'LGR-2014,100125,173070,Andrew Wilson,2014-2023,2011-2011,',
+    // An older build's row: its drop is in no survivor's mergedFrom, so it is never handed back.
+    'IE-EI-CROSSWALK,100303,129074,John McGuinness,1982-2024,,ie:2 = ei:5481 (retired 2026-11-12)',
+    // A row whose keep is not the survivor holding the drop is not trusted either.
+    'LGR-2014,100303,173070,Andrew Wilson,2014-2023,2011-2011,',
+  ].join('\n') + '\n';
+  const calls = [
+    { prior: [19685], years: '1973-1973', claimed: [] },             // the stray, again: 173069
+    { prior: [100125], years: '2011-2011', claimed: [] },            // the later Andrew Wilson half: 173070
+    { prior: [100125], years: '2001-2011', claimed: [] },            // the earlier: 173059
+    { prior: [100125], years: '2001-2011', claimed: [173059] },      // already handed out: none
+    { prior: [19685], years: '1974-1974', claimed: [] },             // other years: a new id, as before
+    { prior: [100303], years: '1982-2024', claimed: [] },            // a survivor with no drop of its own
+    { prior: [], years: '1973-1973', claimed: [] },                   // evidence pointing nowhere
+  ];
+  const out = drops(t, registry, log, calls);
+  if (out === null) return;
+  assert.deepEqual(out.drops, { 19685: [[173069, '1973-1973']], 100125: [[173059, '2001-2011'], [173070, '2011-2011']] });
+  assert.deepEqual(out.years, ['1973-1973', '2001-2011', 'None-None', '1997-1997']);
+  assert.deepEqual(out.back, [173069, 173070, 173059, null, null, null, null]);
+  // No merge log: nothing to take back.
+  const none = drops(t, registry, null, [{ prior: [19685], years: '1973-1973', claimed: [] }]);
+  assert.deepEqual(none.drops, {});
+  assert.deepEqual(none.back, [null]);
+});
+
+test('the registry build takes a drop id back before it issues a new one', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/build_person_registry_v2.py', REPO), 'utf8');
+  assert.match(src, /drops = person_id_issued\.last_drops\(old_reg, os\.path\.join\(OUT, 'person_id_merges\.csv'\)\)/);
+  const at = (re) => src.search(re);
+  assert.ok(at(/person_id_issued\.reclaim_drop\(/) > 0);
+  assert.ok(at(/person_id_issued\.reclaim_drop\(/) < at(/pid, disp = next_id, names\[0\]/), 'a drop is tried before a new id');
+  assert.match(src, /if back in prev:/, 'a live id is never handed out as a drop');
+});
+
 // person_id_confirmed_merges.csv is left out of the first check: its keep and drop columns are
 // the ids when each pair was confirmed, and merge_person_ids.py re-finds the pair by keep_keys and
 // drop_keys, so a few of its drop ids (47167, 25276, ...) are live people today.
