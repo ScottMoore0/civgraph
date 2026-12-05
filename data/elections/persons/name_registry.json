@@ -7,10 +7,10 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33194,
-  "tokens": 8322,
-  "attestations": 39578,
-  "namesSharedBySeveralPersons": 4202,
+  "names": 33235,
+  "tokens": 8324,
+  "attestations": 39651,
+  "namesSharedBySeveralPersons": 4223,
   "namesWithNoKnownPerson": 28
  },
  "names": [
@@ -3541,18 +3541,21 @@
    "tokens": [
     "McSparran"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    144290
+    144290,
+    173369
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1958,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
-    "Nationalist Party"
-   ]
+    "Nationalist Party",
+    "No party recorded"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-a-menzies",
@@ -3649,6 +3652,26 @@
    "lastYear": 1926,
    "bodies": [
     "keady-urban-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ]
+  },
+  {
+   "id": "n-a-montague",
+   "string": "A. Montague",
+   "normalised": "a montague",
+   "tokens": [
+    "Montague"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173370
+   ],
+   "firstYear": 1936,
+   "lastYear": 1936,
+   "bodies": [
+    "omagh-rural-district-council"
    ],
    "parties": [
     "Nationalist Party"
@@ -4378,6 +4401,7 @@
     "tandragee-urban-district-council"
    ],
    "parties": [
+    "British Legion",
     "Independent",
     "UUP"
    ],
@@ -6465,7 +6489,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-addie-morrow",
@@ -16524,6 +16550,27 @@
    "parties": []
   },
   {
+   "id": "n-alexander-m-curdy",
+   "string": "Alexander M'Curdy",
+   "normalised": "alexander m curdy",
+   "tokens": [
+    "Alexander",
+    "M'Curdy"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173359
+   ],
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-alexander-m-gladdery",
    "string": "Alexander M'Gladdery",
    "normalised": "alexander m gladdery",
@@ -16769,6 +16816,28 @@
    "lastYear": 1971,
    "bodies": [
     "belfast-county-borough-council"
+   ],
+   "parties": [
+    "Protestant Unionist"
+   ]
+  },
+  {
+   "id": "n-alexander-mcc-dickson",
+   "string": "Alexander McC. Dickson",
+   "normalised": "alexander mcc dickson",
+   "tokens": [
+    "Alexander",
+    "McC",
+    "Dickson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173371
+   ],
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "down-county-council"
    ],
    "parties": [
     "No party recorded"
@@ -18378,7 +18447,7 @@
     "Alfred",
     "Gilpin"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     136339,
     169811
@@ -18389,7 +18458,9 @@
     "lurgan-rural-district-council",
     "moira-rural-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "No party recorded"
+   ],
    "sharedByPersons": 2
   },
   {
@@ -18421,7 +18492,7 @@
     "Alfred",
     "Hurst"
    ],
-   "candidacies": 6,
+   "candidacies": 7,
    "persons": [
     145239,
     145326
@@ -18456,6 +18527,7 @@
     "ballymena-borough-council"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Ratepayers' Association"
    ]
   },
@@ -18724,16 +18796,18 @@
     "Alfred",
     "Russell"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     144122
    ],
    "firstYear": 1949,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-alfred-shaw",
@@ -22807,18 +22881,20 @@
     "Andrew",
     "Faith"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    145336
+    145336,
+    173372
    ],
-   "firstYear": 1949,
+   "firstYear": 1946,
    "lastYear": 1949,
    "bodies": [
     "limavady-rural-district-council"
    ],
    "parties": [
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-andrew-fay",
@@ -24866,6 +24942,28 @@
    ]
   },
   {
+   "id": "n-andrew-price-mcconaghy",
+   "string": "Andrew Price McConaghy",
+   "normalised": "andrew price mcconaghy",
+   "tokens": [
+    "Andrew",
+    "Price",
+    "McConaghy"
+   ],
+   "candidacies": 2,
+   "persons": [
+    173354
+   ],
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-andrew-r-duncan",
    "string": "Andrew R. Duncan",
    "normalised": "andrew r duncan",
@@ -25584,7 +25682,7 @@
     "Andrew",
     "Wilson"
    ],
-   "candidacies": 17,
+   "candidacies": 18,
    "persons": [
     100125,
     130527,
@@ -35819,6 +35917,27 @@
    ]
   },
   {
+   "id": "n-archie-mcsparran",
+   "string": "Archie McSparran",
+   "normalised": "archie mcsparran",
+   "tokens": [
+    "Archie",
+    "McSparran"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173373
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-archie-moore",
    "string": "Archie Moore",
    "normalised": "archie moore",
@@ -42032,7 +42151,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-baptist-w-gamble",
@@ -49446,18 +49567,20 @@
     "Bernard",
     "Morrison"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    140387
+    140387,
+    173374
    ],
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1955,
    "bodies": [
     "dungannon-urban-district-council"
    ],
    "parties": [
     "Nationalist Party"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-bernard-moynihan",
@@ -65522,7 +65645,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-c-e-smith",
@@ -66863,6 +66988,26 @@
     "portrush-urban-district-council"
    ],
    "parties": []
+  },
+  {
+   "id": "n-c-neill",
+   "string": "C. Neill",
+   "normalised": "c neill",
+   "tokens": [
+    "Neill"
+   ],
+   "candidacies": 1,
+   "persons": [
+    143240
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [
+    "UUP"
+   ]
   },
   {
    "id": "n-c-nelson-mitchell",
@@ -70797,7 +70942,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Independent"
    ]
   },
   {
@@ -75547,7 +75692,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-cecil-newell",
@@ -100084,6 +100231,24 @@
    "parties": []
   },
   {
+   "id": "n-d-c-reeves",
+   "string": "D. C. Reeves",
+   "normalised": "d c reeves",
+   "tokens": [
+    "Reeves"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173375
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-d-c-rowntree",
    "string": "D. C. Rowntree",
    "normalised": "d c rowntree",
@@ -107585,18 +107750,21 @@
     "Daniel",
     "McAlister"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    144900
+    144900,
+    173376
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1958,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
-    "Nationalist Party"
-   ]
+    "Nationalist Party",
+    "No party recorded"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-daniel-j-morris",
@@ -107932,16 +108100,18 @@
     "Kirk",
     "M'Ferran"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     139772
    ],
-   "firstYear": 1928,
+   "firstYear": 1925,
    "lastYear": 1928,
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-daniel-lamont",
@@ -108609,18 +108779,22 @@
     "Daniel",
     "McAllister"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    108110
+    108110,
+    173377
    ],
-   "firstYear": 1993,
+   "firstYear": 1964,
    "lastYear": 1993,
    "bodies": [
+    "ballycastle-rural-district-council",
     "local-government"
    ],
    "parties": [
-    "DUP"
-   ]
+    "DUP",
+    "No party recorded"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-daniel-mcalonan",
@@ -108715,6 +108889,27 @@
     "south-down-rural-district-council"
    ],
    "parties": []
+  },
+  {
+   "id": "n-daniel-mccouaig",
+   "string": "Daniel McCouaig",
+   "normalised": "daniel mccouaig",
+   "tokens": [
+    "Daniel",
+    "McCouaig"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173378
+   ],
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-daniel-mccrory",
@@ -116603,7 +116798,7 @@
     "David",
     "Ker"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     144428
    ],
@@ -116612,7 +116807,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-david-jameson",
@@ -117073,16 +117270,18 @@
     "David",
     "Nevin"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     145523
    ],
    "firstYear": 1930,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-david-l-morrison",
@@ -143122,6 +143321,26 @@
    ]
   },
   {
+   "id": "n-e-fearon",
+   "string": "E. Fearon",
+   "normalised": "e fearon",
+   "tokens": [
+    "Fearon"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173379
+   ],
+   "firstYear": 1967,
+   "lastYear": 1967,
+   "bodies": [
+    "warrenpoint-urban-district-council"
+   ],
+   "parties": [
+    "Irish Labour"
+   ]
+  },
+  {
    "id": "n-e-ferguson",
    "string": "E. Ferguson",
    "normalised": "e ferguson",
@@ -153795,16 +154014,18 @@
     "Edward",
     "McGrady"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     145584
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-edward-keaveney",
@@ -159861,6 +160082,28 @@
    ],
    "parties": [
     "UUP"
+   ]
+  },
+  {
+   "id": "n-elizabeth-ferguson-montgomery",
+   "string": "Elizabeth Ferguson Montgomery",
+   "normalised": "elizabeth ferguson montgomery",
+   "tokens": [
+    "Elizabeth",
+    "Ferguson",
+    "Montgomery"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173380
+   ],
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -167549,7 +167792,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Republican Labour"
    ]
   },
   {
@@ -170803,7 +171046,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-f-m-crory",
@@ -172906,6 +173151,27 @@
    ]
   },
   {
+   "id": "n-fedele-bonugli",
+   "string": "Fedele Bonugli",
+   "normalised": "fedele bonugli",
+   "tokens": [
+    "Fedele",
+    "Bonugli"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173381
+   ],
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-feeney",
    "string": "Feeney",
    "normalised": "feeney",
@@ -174326,6 +174592,7 @@
     "lisburn-borough-council"
    ],
    "parties": [
+    "Ratepayers' Association",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -178818,7 +179085,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "UUP"
    ]
   },
   {
@@ -182377,6 +182644,7 @@
     "lisburn-borough-council"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Independent"
    ]
   },
@@ -182605,16 +182873,18 @@
     "Francis",
     "Neill"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     139329
    ],
-   "firstYear": 1930,
+   "firstYear": 1925,
    "lastYear": 1933,
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-francis-saunderson",
@@ -185719,18 +185989,21 @@
     "Frank",
     "McCarry"
    ],
-   "candidacies": 1,
+   "candidacies": 3,
    "persons": [
-    145671
+    145671,
+    173355
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
-    "Nationalist Party"
-   ]
+    "Nationalist Party",
+    "No party recorded"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-frank-mccaughey",
@@ -189534,7 +189807,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-frederick-m-kibbin",
@@ -189574,7 +189849,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-frederick-mccabe",
@@ -192208,7 +192485,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-g-l-herron",
@@ -197901,7 +198180,7 @@
     "belfast-county-borough-council-aldermen"
    ],
    "parties": [
-    "No party recorded"
+    "Local Labour"
    ]
   },
   {
@@ -198868,16 +199147,18 @@
     "George",
     "Baillie"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     136634
    ],
    "firstYear": 1899,
-   "lastYear": 1924,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-george-baillie-j-p",
@@ -200493,7 +200774,8 @@
     "portrush-urban-district-council"
    ],
    "parties": [
-    "No party recorded"
+    "No party recorded",
+    "Ratepayers' Association"
    ]
   },
   {
@@ -201039,7 +201321,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-george-finnerty",
@@ -202632,7 +202916,6 @@
     "belfast-county-borough-council-aldermen"
    ],
    "parties": [
-    "No party recorded",
     "UUP"
    ]
   },
@@ -203048,7 +203331,7 @@
     "Lowen",
     "Wilson"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     144157
    ],
@@ -203057,7 +203340,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-george-luke",
@@ -205352,7 +205637,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-george-rae",
@@ -216398,7 +216685,6 @@
    ],
    "parties": [
     "Independent Unionist",
-    "No party recorded",
     "UUP"
    ]
   },
@@ -218728,6 +219014,24 @@
    "parties": []
   },
   {
+   "id": "n-h-bamford",
+   "string": "H. Bamford",
+   "normalised": "h bamford",
+   "tokens": [
+    "Bamford"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173382
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-h-bell",
    "string": "H. Bell",
    "normalised": "h bell",
@@ -218942,7 +219246,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ex-servicemen"
+   ]
   },
   {
    "id": "n-h-buchanan",
@@ -220959,16 +221265,20 @@
    "tokens": [
     "Donaldson"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    140971
+    140971,
+    173383
    ],
    "firstYear": 1946,
-   "lastYear": 1946,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "UUP"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-h-m-f-stewart",
@@ -221681,7 +221991,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ex-servicemen"
+   ]
   },
   {
    "id": "n-h-munnis",
@@ -222209,7 +222521,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "British Legion"
+   ]
   },
   {
    "id": "n-h-reid",
@@ -222647,6 +222961,24 @@
    "parties": [
     "Independent"
    ]
+  },
+  {
+   "id": "n-h-speedy",
+   "string": "H. Speedy",
+   "normalised": "h speedy",
+   "tokens": [
+    "Speedy"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173384
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": []
   },
   {
    "id": "n-h-speers",
@@ -228141,7 +228473,7 @@
     "Henry",
     "Boles"
    ],
-   "candidacies": 16,
+   "candidacies": 17,
    "persons": [
     143957
    ],
@@ -229168,7 +229500,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "UUP"
    ]
   },
   {
@@ -229441,7 +229773,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Independent Unionist"
    ]
   },
   {
@@ -229584,16 +229916,18 @@
     "Henry",
     "Hayes"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     139359
    ],
-   "firstYear": 1927,
+   "firstYear": 1924,
    "lastYear": 1930,
    "bodies": [
     "carrickfergus-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-henry-healy",
@@ -230376,7 +230710,7 @@
     "Henry",
     "M'Cavana"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
     138905,
     173087
@@ -230387,7 +230721,8 @@
     "carrickfergus-borough-council"
    ],
    "parties": [
-    "Nationalist Party"
+    "Nationalist Party",
+    "No party recorded"
    ],
    "sharedByPersons": 2
   },
@@ -232686,16 +233021,18 @@
     "Henry",
     "Wright"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     144479
    ],
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-henry-young-henderson",
@@ -233412,7 +233749,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "UUP"
    ]
   },
   {
@@ -233647,7 +233984,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Protestant Unionist"
    ]
   },
   {
@@ -236707,6 +237044,27 @@
    ]
   },
   {
+   "id": "n-hugh-atchinson",
+   "string": "Hugh Atchinson",
+   "normalised": "hugh atchinson",
+   "tokens": [
+    "Hugh",
+    "Atchinson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173385
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-hugh-b-mcnulty",
    "string": "Hugh B. McNulty",
    "normalised": "hugh b mcnulty",
@@ -237103,6 +237461,27 @@
    ],
    "parties": [
     "Clann na Talmhan"
+   ]
+  },
+  {
+   "id": "n-hugh-campbell",
+   "string": "Hugh Campbell",
+   "normalised": "hugh campbell",
+   "tokens": [
+    "Hugh",
+    "Campbell"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173386
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballymoney-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -238164,7 +238543,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-hugh-gage",
@@ -238399,7 +238780,7 @@
     "Hugh",
     "Gray"
    ],
-   "candidacies": 7,
+   "candidacies": 8,
    "persons": [
     143987
    ],
@@ -240596,7 +240977,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "UUP"
    ]
   },
   {
@@ -241352,12 +241733,12 @@
     "Hugh",
     "Osborne"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     145880
    ],
    "firstYear": 1924,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -241657,7 +242038,6 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded",
     "UUP"
    ]
   },
@@ -245606,7 +245986,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "UUP"
    ]
   },
   {
@@ -245828,21 +246208,23 @@
     "Isaac",
     "Baxter"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     138767,
-    168531
+    168531,
+    173387
    ],
    "firstYear": 1927,
-   "lastYear": 1938,
+   "lastYear": 1952,
    "bodies": [
     "bangor-borough-council",
     "newtownards-borough-council"
    ],
    "parties": [
+    "Independent",
     "Ratepayers' Association"
    ],
-   "sharedByPersons": 2
+   "sharedByPersons": 3
   },
   {
    "id": "n-isaac-butt",
@@ -250276,6 +250658,7 @@
     "local-government"
    ],
    "parties": [
+    "Ex-servicemen",
     "Irish Labour",
     "Northern Ireland Labour Party"
    ],
@@ -250645,14 +251028,15 @@
    "tokens": [
     "Coulter"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     148060
    ],
    "firstYear": 1946,
    "lastYear": 1946,
    "bodies": [
-    "enniskillen-rural-district-council"
+    "enniskillen-rural-district-council",
+    "lisnaskea-rural-district-council"
    ],
    "parties": [
     "UUP"
@@ -251655,19 +252039,23 @@
    "tokens": [
     "Dickson"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     139388,
-    141408
+    141408,
+    173388
    ],
    "firstYear": 1923,
-   "lastYear": 1929,
+   "lastYear": 1946,
    "bodies": [
     "downpatrick-urban-district-council",
-    "dromore-urban-district-council"
+    "dromore-urban-district-council",
+    "newcastle-urban-district-council"
    ],
-   "parties": [],
-   "sharedByPersons": 2
+   "parties": [
+    "UUP"
+   ],
+   "sharedByPersons": 3
   },
   {
    "id": "n-j-dixon",
@@ -251848,7 +252236,7 @@
    "tokens": [
     "Doran"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     132121,
     134859,
@@ -251863,6 +252251,7 @@
    ],
    "parties": [
     "Fianna Fáil",
+    "Nationalist Party",
     "UUP"
    ],
    "sharedByPersons": 3
@@ -254559,7 +254948,7 @@
    "tokens": [
     "Graham"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     134864,
     135583,
@@ -254572,6 +254961,7 @@
    "bodies": [
     "armagh-county-council",
     "belfast-county-borough-council",
+    "lisnaskea-rural-district-council",
     "newry-no-1-rural-district-council",
     "newtownards-borough-council"
    ],
@@ -254597,6 +254987,24 @@
    "lastYear": 1958,
    "bodies": [
     "ballyclare-urban-district-council"
+   ],
+   "parties": []
+  },
+  {
+   "id": "n-j-grant",
+   "string": "J. Grant",
+   "normalised": "j grant",
+   "tokens": [
+    "Grant"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173389
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
    ],
    "parties": []
   },
@@ -255107,7 +255515,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-j-h-keenan",
@@ -256402,6 +256812,7 @@
     "lisburn-borough-council"
    ],
    "parties": [
+    "Ex-servicemen",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -257758,6 +258169,24 @@
    ]
   },
   {
+   "id": "n-j-j-mohan",
+   "string": "J. J. Mohan",
+   "normalised": "j j mohan",
+   "tokens": [
+    "Mohan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173390
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-j-j-molloy",
    "string": "J. J. Molloy",
    "normalised": "j j molloy",
@@ -258605,18 +259034,20 @@
    "tokens": [
     "Keenan"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    143342
+    143342,
+    173391
    ],
-   "firstYear": 1949,
+   "firstYear": 1946,
    "lastYear": 1949,
    "bodies": [
     "newcastle-urban-district-council"
    ],
    "parties": [
     "NI Labour"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-j-kelly",
@@ -259399,6 +259830,24 @@
    "parties": []
   },
   {
+   "id": "n-j-livingstone",
+   "string": "J. Livingstone",
+   "normalised": "j livingstone",
+   "tokens": [
+    "Livingstone"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173392
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-j-logan",
    "string": "J. Logan",
    "normalised": "j logan",
@@ -259858,6 +260307,26 @@
     "portstewart-urban-district-council"
    ],
    "parties": []
+  },
+  {
+   "id": "n-j-m-cafferty",
+   "string": "J. M'Cafferty",
+   "normalised": "j m cafferty",
+   "tokens": [
+    "M'Cafferty"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173360
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ]
   },
   {
    "id": "n-j-m-caig",
@@ -260773,16 +261242,18 @@
    "tokens": [
     "M'Kibben"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    153191
+    153191,
+    173361
    ],
-   "firstYear": 1958,
+   "firstYear": 1946,
    "lastYear": 1958,
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": []
+   "parties": [],
+   "sharedByPersons": 2
   },
   {
    "id": "n-j-m-kibbin",
@@ -261010,12 +261481,12 @@
    "tokens": [
     "M'Manus"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     139166
    ],
    "firstYear": 1926,
-   "lastYear": 1936,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
@@ -261261,12 +261732,12 @@
    "tokens": [
     "Poots"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     141236
    ],
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ],
@@ -261952,21 +262423,24 @@
    "tokens": [
     "Martin"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     112881,
-    134873
+    134873,
+    173393
    ],
    "firstYear": 1920,
-   "lastYear": 1927,
+   "lastYear": 1958,
    "bodies": [
     "belfast-county-borough-council",
-    "lisburn-rural-district-council"
+    "lisburn-rural-district-council",
+    "north-down-rural-district-council"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "No party recorded"
    ],
-   "sharedByPersons": 2
+   "sharedByPersons": 3
   },
   {
    "id": "n-j-martin-poots",
@@ -263721,7 +264195,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-j-n-mcnally",
@@ -264496,6 +264972,24 @@
    "lastYear": 1955,
    "bodies": [
     "antrim-county-council"
+   ],
+   "parties": []
+  },
+  {
+   "id": "n-j-p-m-govern",
+   "string": "J. P. M'Govern",
+   "normalised": "j p m govern",
+   "tokens": [
+    "M'Govern"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173362
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ],
    "parties": []
   },
@@ -265498,16 +265992,18 @@
    "tokens": [
     "Stevens"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     141305
    ],
    "firstYear": 1932,
-   "lastYear": 1932,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "UUP"
+   ]
   },
   {
    "id": "n-j-r-w-o-connor",
@@ -267143,7 +267639,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-j-taylor",
@@ -267803,7 +268301,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-j-w-lindsay",
@@ -272337,12 +272837,12 @@
     "James",
     "M'Caughan"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     144981
    ],
    "firstYear": 1933,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -272871,18 +273371,19 @@
     "James",
     "Allen"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     136879,
     144527
    ],
    "firstYear": 1899,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "armagh-rural-district-council",
     "moira-rural-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -274414,7 +274915,7 @@
     "James",
     "Boyd"
    ],
-   "candidacies": 7,
+   "candidacies": 8,
    "persons": [
     143372,
     144057,
@@ -274429,7 +274930,8 @@
     "north-down-rural-district-council"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "No party recorded"
    ],
    "sharedByPersons": 4
   },
@@ -274590,7 +275092,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Individual Traders' Association"
    ]
   },
   {
@@ -276027,13 +276529,14 @@
     "James",
     "Clarke"
    ],
-   "candidacies": 12,
+   "candidacies": 13,
    "persons": [
     16498,
     113231,
     136893,
     139010,
-    154990
+    154990,
+    173394
    ],
    "firstYear": 1902,
    "lastYear": 1998,
@@ -276053,7 +276556,7 @@
     "UUP",
     "Vanguard Unionist Progressive Party"
    ],
-   "sharedByPersons": 5
+   "sharedByPersons": 6
   },
   {
    "id": "n-james-clayton",
@@ -277380,7 +277883,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-james-d-caruth",
@@ -277460,6 +277965,27 @@
    ],
    "parties": [
     "UUP"
+   ]
+  },
+  {
+   "id": "n-james-d-hart",
+   "string": "James D. Hart",
+   "normalised": "james d hart",
+   "tokens": [
+    "James",
+    "Hart"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173395
+   ],
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -278364,7 +278890,7 @@
     "James",
     "Donnelly"
    ],
-   "candidacies": 12,
+   "candidacies": 13,
    "persons": [
     100219,
     136906,
@@ -278894,7 +279420,7 @@
     "James",
     "Dunlop"
    ],
-   "candidacies": 5,
+   "candidacies": 6,
    "persons": [
     146107,
     173207
@@ -278907,6 +279433,7 @@
     "larne-rural-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -279427,17 +279954,19 @@
     "James",
     "Elliott"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     141417
    ],
-   "firstYear": 1926,
+   "firstYear": 1925,
    "lastYear": 1949,
    "bodies": [
     "fermanagh-county-council",
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-james-ellis",
@@ -281017,7 +281546,7 @@
     "James",
     "Gault"
    ],
-   "candidacies": 2,
+   "candidacies": 4,
    "persons": [
     108077
    ],
@@ -281029,6 +281558,7 @@
    ],
    "parties": [
     "Independent",
+    "No party recorded",
     "UUP"
    ]
   },
@@ -281658,7 +282188,7 @@
     "James",
     "Goodwin"
    ],
-   "candidacies": 10,
+   "candidacies": 11,
    "persons": [
     108381,
     143993,
@@ -281669,6 +282199,7 @@
    "lastYear": 1985,
    "bodies": [
     "fermanagh-county-council",
+    "lisnaskea-rural-district-council",
     "local-government"
    ],
    "parties": [
@@ -281825,7 +282356,6 @@
    "parties": [
     "Communist (NI)",
     "DUP",
-    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 5
@@ -281949,7 +282479,7 @@
     "James",
     "Greer"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     146125,
     146126
@@ -281958,6 +282488,7 @@
    "lastYear": 1967,
    "bodies": [
     "antrim-county-council",
+    "ballycastle-urban-district-council",
     "bangor-borough-council"
    ],
    "parties": [
@@ -282687,6 +283218,28 @@
    ],
    "parties": [
     "Clann na Talmhan"
+   ]
+  },
+  {
+   "id": "n-james-hamill-wilson",
+   "string": "James Hamill Wilson",
+   "normalised": "james hamill wilson",
+   "tokens": [
+    "James",
+    "Hamill",
+    "Wilson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173396
+   ],
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -283734,11 +284287,12 @@
     "James",
     "Hogan"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     122261,
     123736,
-    146146
+    146146,
+    173397
    ],
    "firstYear": 1930,
    "lastYear": 1991,
@@ -283752,7 +284306,7 @@
     "Nationalist Party",
     "Workers' Party"
    ],
-   "sharedByPersons": 3
+   "sharedByPersons": 4
   },
   {
    "id": "n-james-hogsett",
@@ -283994,16 +284548,18 @@
     "Hugh",
     "M'Vea"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     143153
    ],
-   "firstYear": 1927,
+   "firstYear": 1925,
    "lastYear": 1927,
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-james-hugh-mcilfatrick",
@@ -287134,7 +287690,7 @@
     "James",
     "M'Conaghy"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
     144320,
     147767
@@ -288727,7 +289283,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-james-madden",
@@ -288737,7 +289295,7 @@
     "James",
     "Madden"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     144545,
     157106
@@ -288749,7 +289307,8 @@
     "ireland-local"
    ],
    "parties": [
-    "Irish Labour"
+    "Irish Labour",
+    "No party recorded"
    ],
    "sharedByPersons": 2
   },
@@ -288825,11 +289384,12 @@
     "James",
     "Maguire"
    ],
-   "candidacies": 14,
+   "candidacies": 15,
    "persons": [
     133968,
     134225,
-    173075
+    173075,
+    173398
    ],
    "firstYear": 1927,
    "lastYear": 1961,
@@ -288844,7 +289404,7 @@
     "Independent Labour",
     "Nationalist Party"
    ],
-   "sharedByPersons": 3
+   "sharedByPersons": 4
   },
   {
    "id": "n-james-maher",
@@ -289482,7 +290042,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Irish Labour"
    ]
   },
   {
@@ -291612,6 +292172,27 @@
    ]
   },
   {
+   "id": "n-james-mcquillan",
+   "string": "James McQuillan",
+   "normalised": "james mcquillan",
+   "tokens": [
+    "James",
+    "McQuillan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173399
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": [
+    "Nationalist Party"
+   ]
+  },
+  {
    "id": "n-james-mcrann",
    "string": "James McRann",
    "normalised": "james mcrann",
@@ -293632,7 +294213,7 @@
     "Independent",
     "National Democratic Party",
     "Nationalist Party",
-    "No party recorded"
+    "Republican Labour"
    ],
    "sharedByPersons": 2
   },
@@ -296861,8 +297442,7 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
-    "NI Labour",
-    "No party recorded"
+    "NI Labour"
    ],
    "sharedByPersons": 2
   },
@@ -298160,7 +298740,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ex-servicemen"
+   ]
   },
   {
    "id": "n-james-warden",
@@ -298369,7 +298951,7 @@
    "parties": [
     "Fine Gael",
     "Independent",
-    "No party recorded",
+    "Independent Unionist",
     "UUP",
     "Ulster Popular Unionist Party"
    ],
@@ -300751,6 +301333,25 @@
    "lastYear": 1964,
    "bodies": [
     "magherafelt-rural-district-council"
+   ],
+   "parties": []
+  },
+  {
+   "id": "n-jas-r-m-vitty",
+   "string": "Jas. R. M'Vitty",
+   "normalised": "jas r m vitty",
+   "tokens": [
+    "Jas",
+    "M'Vitty"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173363
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ],
    "parties": []
   },
@@ -317735,7 +318336,6 @@
     "Alliance",
     "Fine Gael",
     "Newtownabbey Ratepayers",
-    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 6
@@ -320213,7 +320813,6 @@
     "DUP",
     "Independent Labour",
     "Independent Unionist",
-    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 4
@@ -321067,7 +321666,7 @@
     "John",
     "Coffey"
    ],
-   "candidacies": 5,
+   "candidacies": 6,
    "persons": [
     144566
    ],
@@ -323297,7 +323896,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "NI Labour"
    ]
   },
   {
@@ -336179,18 +336778,21 @@
     "Stewart",
     "Moore"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    146326
+    146326,
+    173400
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1958,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-john-la-touche",
@@ -340730,18 +341332,21 @@
     "John",
     "McCaughan"
    ],
-   "candidacies": 1,
+   "candidacies": 3,
    "persons": [
-    144973
+    144973,
+    173356
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
-    "Nationalist Party"
-   ]
+    "Nationalist Party",
+    "No party recorded"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-john-mccaughey",
@@ -341682,6 +342287,27 @@
    ]
   },
   {
+   "id": "n-john-mcgill",
+   "string": "John McGill",
+   "normalised": "john mcgill",
+   "tokens": [
+    "John",
+    "McGill"
+   ],
+   "candidacies": 2,
+   "persons": [
+    173357
+   ],
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-john-mcgillycuddy",
    "string": "John McGillycuddy",
    "normalised": "john mcgillycuddy",
@@ -342190,15 +342816,17 @@
     "John",
     "McKay"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     66248,
     127792,
-    133482
+    133482,
+    173401
    ],
-   "firstYear": 1975,
+   "firstYear": 1964,
    "lastYear": 1985,
    "bodies": [
+    "ballycastle-rural-district-council",
     "dail-eireann",
     "local-government",
     "northern-ireland-constitutional-convention"
@@ -342207,10 +342835,11 @@
     "DUP",
     "Fine Gael",
     "Irish Independence Party",
+    "No party recorded",
     "SDLP",
     "UUP"
    ],
-   "sharedByPersons": 3
+   "sharedByPersons": 4
   },
   {
    "id": "n-john-mckeague",
@@ -342376,18 +343005,20 @@
     "John",
     "McKenna"
    ],
-   "candidacies": 7,
+   "candidacies": 8,
    "persons": [
     109705,
     127569,
     132328,
     135720,
-    156982
+    156982,
+    173402
    ],
    "firstYear": 1950,
    "lastYear": 2011,
    "bodies": [
     "armagh-urban-district-council",
+    "ballycastle-rural-district-council",
     "dail-eireann",
     "ireland-local"
    ],
@@ -342395,9 +343026,10 @@
     "Clann na Poblachta",
     "Fine Gael",
     "Independent",
+    "No party recorded",
     "Workers' Party"
    ],
-   "sharedByPersons": 5
+   "sharedByPersons": 6
   },
   {
    "id": "n-john-mckeown",
@@ -353544,8 +354176,8 @@
    "parties": [
     "Fianna Fáil",
     "Loyalist",
-    "No party recorded",
-    "UUP"
+    "UUP",
+    "Ulster Liberal"
    ],
    "sharedByPersons": 4
   },
@@ -353857,6 +354489,28 @@
    ],
    "parties": [
     "UUP"
+   ]
+  },
+  {
+   "id": "n-john-william-adams",
+   "string": "John William Adams",
+   "normalised": "john william adams",
+   "tokens": [
+    "John",
+    "William",
+    "Adams"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173403
+   ],
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -354324,6 +354978,7 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
+    "Chamber of Commerce",
     "Independent Unionist"
    ]
   },
@@ -357827,13 +358482,14 @@
     "Joseph",
     "Campbell"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
     103898,
     117705,
     139486,
     141659,
-    157114
+    157114,
+    173404
    ],
    "firstYear": 1929,
    "lastYear": 1967,
@@ -357850,7 +358506,7 @@
     "Nationalist Party",
     "Sinn Féin"
    ],
-   "sharedByPersons": 5
+   "sharedByPersons": 6
   },
   {
    "id": "n-joseph-canning",
@@ -359076,11 +359732,11 @@
     "Joseph",
     "Downey"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     146417
    ],
-   "firstYear": 1952,
+   "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
     "lisnaskea-rural-district-council"
@@ -360454,16 +361110,18 @@
     "Henry",
     "Creswell"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     145956
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-joseph-henry-roberts",
@@ -361543,7 +362201,7 @@
     "Joseph",
     "Lynn"
    ],
-   "candidacies": 2,
+   "candidacies": 4,
    "persons": [
     108284,
     146434
@@ -361555,6 +362213,7 @@
     "local-government"
    ],
    "parties": [
+    "No party recorded",
     "SDLP"
    ],
    "sharedByPersons": 2
@@ -365094,18 +365753,20 @@
     "Joseph",
     "Stewart"
    ],
-   "candidacies": 14,
+   "candidacies": 15,
    "persons": [
     105588,
     144072,
     167768,
     167878,
-    173254
+    173254,
+    173405
    ],
    "firstYear": 1920,
    "lastYear": 1964,
    "bodies": [
     "downpatrick-urban-district-council",
+    "dungannon-urban-district-council",
     "house-of-commons-of-the-united-kingdom",
     "strabane-rural-district-council"
    ],
@@ -365114,7 +365775,7 @@
     "Nationalist Party",
     "UUP"
    ],
-   "sharedByPersons": 5
+   "sharedByPersons": 6
   },
   {
    "id": "n-joseph-stock",
@@ -379426,7 +380087,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-l-heffernan",
@@ -396863,7 +397526,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-m-gorman",
@@ -407501,7 +408166,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "NI Labour"
    ]
   },
   {
@@ -449281,6 +449946,25 @@
    ]
   },
   {
+   "id": "n-michl-carson",
+   "string": "Michl. Carson",
+   "normalised": "michl carson",
+   "tokens": [
+    "Michl",
+    "Carson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173406
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-michl-fox",
    "string": "Michl. Fox",
    "normalised": "michl fox",
@@ -451507,7 +452191,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-miss-d-bell",
@@ -453085,18 +453771,21 @@
     "Moore",
     "McConaghy"
    ],
-   "candidacies": 1,
+   "candidacies": 3,
    "persons": [
-    146554
+    146554,
+    173358
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-moore-sinnerton",
@@ -456078,7 +456767,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ex-servicemen"
+   ]
   },
   {
    "id": "n-mrs-sarah-cunningham-cuthbertson",
@@ -457735,16 +458426,18 @@
    "tokens": [
     "M'Kinstry"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     139185
    ],
-   "firstYear": 1931,
+   "firstYear": 1928,
    "lastYear": 1931,
    "bodies": [
     "ballyclare-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-n-magee",
@@ -469925,7 +470618,9 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Chamber of Commerce"
+   ]
   },
   {
    "id": "n-norman-walsh",
@@ -476484,7 +477179,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "British Legion"
+   ]
   },
   {
    "id": "n-p-g-turner",
@@ -477744,7 +478441,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-p-j-kavanagh",
@@ -478210,6 +478909,26 @@
    "sharedByPersons": 2
   },
   {
+   "id": "n-p-j-m-veigh",
+   "string": "P. J. M'Veigh",
+   "normalised": "p j m veigh",
+   "tokens": [
+    "M'Veigh"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173364
+   ],
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "east-down-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-p-j-maginn",
    "string": "P. J. Maginn",
    "normalised": "p j maginn",
@@ -478266,6 +478985,24 @@
    "parties": [
     "Fianna Fáil"
    ]
+  },
+  {
+   "id": "n-p-j-marley",
+   "string": "P. J. Marley",
+   "normalised": "p j marley",
+   "tokens": [
+    "Marley"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173407
+   ],
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": []
   },
   {
    "id": "n-p-j-mcardle",
@@ -479676,18 +480413,20 @@
    "tokens": [
     "M'Cambridge"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
-    139188
+    139188,
+    173365
    ],
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1952,
    "bodies": [
     "ballycastle-urban-district-council"
    ],
    "parties": [
     "Nationalist Party"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-p-m-cann",
@@ -480650,7 +481389,7 @@
    "tokens": [
     "Mulligan"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     144660,
     156735
@@ -498246,6 +498985,25 @@
    "parties": []
   },
   {
+   "id": "n-patrick-g-m-quade",
+   "string": "Patrick G. M'Quade",
+   "normalised": "patrick g m quade",
+   "tokens": [
+    "Patrick",
+    "M'Quade"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173366
+   ],
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-patrick-g-m-quaid",
    "string": "Patrick G. M'Quaid",
    "normalised": "patrick g m quaid",
@@ -500706,7 +501464,8 @@
     "portrush-urban-district-council"
    ],
    "parties": [
-    "No party recorded"
+    "No party recorded",
+    "Ratepayers' Association"
    ]
   },
   {
@@ -503562,7 +504321,7 @@
     "Patrick",
     "M'Dermott"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     144339,
     145105
@@ -505212,7 +505971,7 @@
    ],
    "parties": [
     "Fine Gael",
-    "No party recorded",
+    "Nationalist Party",
     "Non party/Independent",
     "SDLP"
    ],
@@ -507404,7 +508163,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "National Democratic Party"
    ]
   },
   {
@@ -521353,11 +522112,11 @@
     "Peter",
     "McAvinney"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     144344
    ],
-   "firstYear": 1961,
+   "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
     "lisnaskea-rural-district-council"
@@ -525378,11 +526137,11 @@
     "Philip",
     "McCarron"
    ],
-   "candidacies": 7,
+   "candidacies": 8,
    "persons": [
     144078
    ],
-   "firstYear": 1952,
+   "firstYear": 1946,
    "lastYear": 1967,
    "bodies": [
     "fermanagh-county-council",
@@ -528559,7 +529318,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-r-a-law",
@@ -528967,13 +529728,13 @@
    "tokens": [
     "M'Gimpsey"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     140042,
     140043
    ],
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ],
@@ -528989,16 +529750,18 @@
    "tokens": [
     "Price"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     139544
    ],
    "firstYear": 1955,
-   "lastYear": 1961,
+   "lastYear": 1964,
    "bodies": [
     "ballymoney-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-r-b-wilson",
@@ -531934,18 +532697,21 @@
    "tokens": [
     "Johnston"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
-    146751
+    146751,
+    173408
    ],
    "firstYear": 1939,
    "lastYear": 1958,
    "bodies": [
+    "lisnaskea-rural-district-council",
     "omagh-rural-district-council"
    ],
    "parties": [
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-r-j-k-loughran",
@@ -531983,7 +532749,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-r-j-kerrigan",
@@ -532365,6 +533133,26 @@
     "UUP"
    ],
    "sharedByPersons": 2
+  },
+  {
+   "id": "n-r-j-vint",
+   "string": "R. J. Vint",
+   "normalised": "r j vint",
+   "tokens": [
+    "Vint"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173409
+   ],
+   "firstYear": 1928,
+   "lastYear": 1928,
+   "bodies": [
+    "ballyclare-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-r-j-w-finlay",
@@ -533908,6 +534696,24 @@
    ]
   },
   {
+   "id": "n-r-mitchell",
+   "string": "R. Mitchell",
+   "normalised": "r mitchell",
+   "tokens": [
+    "Mitchell"
+   ],
+   "candidacies": 1,
+   "persons": [
+    9619
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ],
+   "parties": []
+  },
+  {
    "id": "n-r-morgan",
    "string": "R. Morgan",
    "normalised": "r morgan",
@@ -534798,7 +535604,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-r-t-grange",
@@ -543000,16 +543808,18 @@
     "Richard",
     "Nolan"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     139565
    ],
-   "firstYear": 1928,
+   "firstYear": 1925,
    "lastYear": 1934,
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-richard-o-brien",
@@ -548906,8 +549716,7 @@
    ],
    "parties": [
     "Belfast Labour",
-    "NI Labour",
-    "No party recorded"
+    "NI Labour"
    ]
   },
   {
@@ -549372,6 +550181,7 @@
     "local-government"
    ],
    "parties": [
+    "Chamber of Commerce",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -550010,6 +550820,27 @@
    ],
    "parties": [
     "UUP"
+   ]
+  },
+  {
+   "id": "n-robert-g-patterson",
+   "string": "Robert G. Patterson",
+   "normalised": "robert g patterson",
+   "tokens": [
+    "Robert",
+    "Patterson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173410
+   ],
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -553200,6 +554031,28 @@
    "parties": []
   },
   {
+   "id": "n-robert-james-cotton",
+   "string": "Robert James Cotton",
+   "normalised": "robert james cotton",
+   "tokens": [
+    "Robert",
+    "James",
+    "Cotton"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173411
+   ],
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-robert-james-crutchley",
    "string": "Robert James Crutchley",
    "normalised": "robert james crutchley",
@@ -555175,12 +556028,12 @@
     "Robert",
     "M'Conaghie"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     145135
    ],
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -556938,8 +557791,8 @@
     "portstewart-urban-district-council"
    ],
    "parties": [
-    "Labour and Trade Union Group",
-    "No party recorded"
+    "Independent Unionist",
+    "Labour and Trade Union Group"
    ],
    "sharedByPersons": 3
   },
@@ -557043,7 +557896,7 @@
     "Robert",
     "Montgomery"
    ],
-   "candidacies": 10,
+   "candidacies": 11,
    "persons": [
     100582,
     144708,
@@ -570356,16 +571209,17 @@
    "tokens": [
     "Coleman"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     139082
    ],
-   "firstYear": 1946,
+   "firstYear": 1928,
    "lastYear": 1946,
    "bodies": [
     "ballyclare-urban-district-council"
    ],
    "parties": [
+    "No party recorded",
     "Progressive"
    ]
   },
@@ -571962,7 +572816,9 @@
    "bodies": [
     "newtownards-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "UUP"
+   ]
   },
   {
    "id": "n-s-j-simpson",
@@ -572032,7 +572888,7 @@
    "tokens": [
     "Watson"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
     144721
    ],
@@ -572041,7 +572897,9 @@
    "bodies": [
     "moira-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-s-j-watson-j-p",
@@ -575493,18 +576351,22 @@
     "Samuel",
     "Adams"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
-    102958
+    102958,
+    173412
    ],
-   "firstYear": 1973,
+   "firstYear": 1964,
    "lastYear": 1977,
    "bodies": [
+    "ballycastle-rural-district-council",
     "local-government"
    ],
    "parties": [
-    "Independent"
-   ]
+    "Independent",
+    "No party recorded"
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-samuel-alexander",
@@ -577282,6 +578144,7 @@
     "portrush-urban-district-council"
    ],
    "parties": [
+    "British Legion",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -577616,8 +578479,7 @@
     "belfast-county-borough-council-aldermen"
    ],
    "parties": [
-    "NI Labour",
-    "No party recorded"
+    "NI Labour"
    ],
    "sharedByPersons": 2
   },
@@ -580525,7 +581387,7 @@
     "Samuel",
     "Montgomery"
    ],
-   "candidacies": 5,
+   "candidacies": 6,
    "persons": [
     102726,
     144245
@@ -580537,6 +581399,7 @@
     "local-government"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -581959,7 +582822,7 @@
     "Samuel",
     "Torrens"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     144736
    ],
@@ -581968,7 +582831,9 @@
    "bodies": [
     "ballymoney-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-samuel-turpin-mercier",
@@ -600624,7 +601489,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Ulster Liberal"
    ]
   },
   {
@@ -606858,7 +607723,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-sloan-b-knipe",
@@ -612528,7 +613395,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "UUP"
+   ]
   },
   {
    "id": "n-stuart-knox-henry",
@@ -634111,7 +634980,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Irish Labour"
    ]
   },
   {
@@ -635939,6 +636808,28 @@
    "parties": []
   },
   {
+   "id": "n-thomas-john-patterson",
+   "string": "Thomas John Patterson",
+   "normalised": "thomas john patterson",
+   "tokens": [
+    "Thomas",
+    "John",
+    "Patterson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173413
+   ],
+   "firstYear": 1924,
+   "lastYear": 1924,
+   "bodies": [
+    "carrickfergus-borough-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-thomas-john-woods",
    "string": "Thomas John Woods",
    "normalised": "thomas john woods",
@@ -636243,7 +637134,7 @@
     "Joseph",
     "Kelly"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     139628
    ],
@@ -636252,7 +637143,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-thomas-joyce",
@@ -637844,16 +638737,18 @@
     "Thomas",
     "M'Clure"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     144111
    ],
    "firstYear": 1924,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ],
-   "parties": []
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-thomas-m-connell",
@@ -641277,19 +642172,22 @@
     "Thomas",
     "O'Hare"
    ],
-   "candidacies": 8,
+   "candidacies": 9,
    "persons": [
-    135528
+    135528,
+    173367
    ],
    "firstYear": 1899,
-   "lastYear": 1914,
+   "lastYear": 1946,
    "bodies": [
     "armagh-county-council",
+    "lisnaskea-rural-district-council",
     "newry-no-2-rural-district-council"
    ],
    "parties": [
     "Nationalist Party"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-thomas-o-hart",
@@ -642314,7 +643212,6 @@
    "parties": [
     "Independent Unionist",
     "Irish Labour",
-    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -642455,7 +643352,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "Independent Unionist"
    ]
   },
   {
@@ -644986,7 +645883,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "NI Labour"
    ]
   },
   {
@@ -645403,11 +646300,11 @@
    ],
    "parties": [
     "Alliance",
+    "Chamber of Commerce",
     "Conservative",
     "DUP",
     "Independent",
-    "No party recorded",
-    "UUP"
+    "No party recorded"
    ],
    "sharedByPersons": 9
   },
@@ -646374,6 +647271,25 @@
    "parties": [
     "NI Labour"
    ]
+  },
+  {
+   "id": "n-thos-mcphillips",
+   "string": "Thos. McPhillips",
+   "normalised": "thos mcphillips",
+   "tokens": [
+    "Thos",
+    "McPhillips"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173414
+   ],
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ],
+   "parties": []
   },
   {
    "id": "n-thos-moore",
@@ -665055,18 +665971,21 @@
     "Vincent",
     "Quinn"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    122333
+    122333,
+    173415
    ],
-   "firstYear": 1991,
+   "firstYear": 1955,
    "lastYear": 1991,
    "bodies": [
+    "dungannon-urban-district-council",
     "ireland-local"
    ],
    "parties": [
     "Independent"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-vincent-rice",
@@ -668603,7 +669522,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-w-d-geddis",
@@ -668674,16 +669595,39 @@
    "tokens": [
     "M'Keown"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    140178
+    140178,
+    173368
    ],
    "firstYear": 1923,
-   "lastYear": 1923,
+   "lastYear": 1946,
    "bodies": [
-    "antrim-town-commissioners"
+    "antrim-town-commissioners",
+    "newcastle-urban-district-council"
    ],
-   "parties": []
+   "parties": [],
+   "sharedByPersons": 2
+  },
+  {
+   "id": "n-w-d-mckeown",
+   "string": "W. D. McKeown",
+   "normalised": "w d mckeown",
+   "tokens": [
+    "McKeown"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173416
+   ],
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
   },
   {
    "id": "n-w-d-milliken",
@@ -668782,6 +669726,26 @@
    ],
    "parties": [
     "UUP"
+   ]
+  },
+  {
+   "id": "n-w-devenny",
+   "string": "W. Devenny",
+   "normalised": "w devenny",
+   "tokens": [
+    "Devenny"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173417
+   ],
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -670397,7 +671361,7 @@
    "tokens": [
     "Rinchey"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     144852
    ],
@@ -670484,6 +671448,26 @@
    ],
    "parties": [
     "UUP"
+   ]
+  },
+  {
+   "id": "n-w-g-wilson",
+   "string": "W. G. Wilson",
+   "normalised": "w g wilson",
+   "tokens": [
+    "Wilson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173418
+   ],
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "moira-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -670863,7 +671847,9 @@
    "bodies": [
     "portrush-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "British Legion"
+   ]
   },
   {
    "id": "n-w-h-boyd",
@@ -670884,6 +671870,24 @@
    "parties": [
     "UUP"
    ]
+  },
+  {
+   "id": "n-w-h-brogan",
+   "string": "W. H. Brogan",
+   "normalised": "w h brogan",
+   "tokens": [
+    "Brogan"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173419
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ],
+   "parties": []
   },
   {
    "id": "n-w-h-bruce",
@@ -671024,7 +672028,9 @@
    "bodies": [
     "larne-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-w-h-fairley",
@@ -671188,7 +672194,7 @@
    "tokens": [
     "Irwin"
    ],
-   "candidacies": 4,
+   "candidacies": 5,
    "persons": [
     147256,
     147257
@@ -671199,6 +672205,7 @@
     "moira-rural-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -673303,16 +674310,18 @@
    "tokens": [
     "Kennedy"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     142678
    ],
    "firstYear": 1932,
-   "lastYear": 1932,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "UUP"
+   ]
   },
   {
    "id": "n-w-j-lavery",
@@ -673955,7 +674964,9 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": []
+   "parties": [
+    "Ex-servicemen"
+   ]
   },
   {
    "id": "n-w-j-m-nulty",
@@ -675117,7 +676128,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-w-j-wilson",
@@ -676440,7 +677453,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-w-m-ninch",
@@ -676716,7 +677731,9 @@
    "bodies": [
     "whitehead-urban-district-council"
    ],
-   "parties": []
+   "parties": [
+    "Ratepayers' Association"
+   ]
   },
   {
    "id": "n-w-mcfetridge",
@@ -676783,18 +677800,21 @@
    "tokens": [
     "McPherson"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    145206
+    145206,
+    173420
    ],
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1958,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-w-mcwilliams",
@@ -677175,32 +678195,15 @@
    "tokens": [
     "Dunn"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     139684
    ],
    "firstYear": 1955,
    "lastYear": 1964,
    "bodies": [
+    "down-county-council",
     "holywood-urban-district-council"
-   ],
-   "parties": []
-  },
-  {
-   "id": "n-w-p-n-dunn",
-   "string": "W. P. N. Dunn",
-   "normalised": "w p n dunn",
-   "tokens": [
-    "Dunn"
-   ],
-   "candidacies": 1,
-   "persons": [
-    148462
-   ],
-   "firstYear": 1961,
-   "lastYear": 1961,
-   "bodies": [
-    "down-county-council"
    ],
    "parties": [
     "UUP"
@@ -677687,7 +678690,9 @@
     "dungannon-rural-district-council",
     "portrush-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "British Legion"
+   ],
    "sharedByPersons": 2
   },
   {
@@ -678030,18 +679035,21 @@
    "tokens": [
     "Corry"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    143557
+    143557,
+    173422
    ],
    "firstYear": 1949,
-   "lastYear": 1949,
+   "lastYear": 1952,
    "bodies": [
     "newcastle-urban-district-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-w-s-dunn",
@@ -684930,18 +685938,21 @@
     "William",
     "Caldwell"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
-    108045
+    108045,
+    173423
    ],
-   "firstYear": 1981,
+   "firstYear": 1946,
    "lastYear": 1981,
    "bodies": [
+    "lisnaskea-rural-district-council",
     "local-government"
    ],
    "parties": [
     "DUP"
-   ]
+   ],
+   "sharedByPersons": 2
   },
   {
    "id": "n-william-callaghan",
@@ -686958,6 +687969,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
+    "NI Labour",
     "No party recorded"
    ]
   },
@@ -689544,12 +690556,12 @@
     "William",
     "Hayes"
    ],
-   "candidacies": 1,
+   "candidacies": 2,
    "persons": [
     147250
    ],
    "firstYear": 1924,
-   "lastYear": 1924,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ],
@@ -690829,7 +691841,7 @@
     "William",
     "Graham"
    ],
-   "candidacies": 11,
+   "candidacies": 12,
    "persons": [
     100634,
     139105,
@@ -702290,6 +703302,27 @@
    ]
   },
   {
+   "id": "n-william-mcpherson",
+   "string": "William McPherson",
+   "normalised": "william mcpherson",
+   "tokens": [
+    "William",
+    "McPherson"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173424
+   ],
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
+   ]
+  },
+  {
    "id": "n-william-mcquade",
    "string": "William McQuade",
    "normalised": "william mcquade",
@@ -703262,18 +704295,19 @@
     "William",
     "Nabney"
    ],
-   "candidacies": 2,
+   "candidacies": 3,
    "persons": [
     142876,
     142877
    ],
-   "firstYear": 1927,
+   "firstYear": 1924,
    "lastYear": 1939,
    "bodies": [
     "belfast-county-borough-council",
     "carrickfergus-borough-council"
    ],
    "parties": [
+    "No party recorded",
     "UUP"
    ],
    "sharedByPersons": 2
@@ -703915,21 +704949,22 @@
     "William",
     "O'Neill"
    ],
-   "candidacies": 3,
+   "candidacies": 4,
    "persons": [
     136311,
     140184,
     173138
    ],
    "firstYear": 1920,
-   "lastYear": 1923,
+   "lastYear": 1924,
    "bodies": [
     "carrickfergus-borough-council",
     "lurgan-borough-council"
    ],
    "parties": [
     "Labour Unionist",
-    "Local Labour"
+    "Local Labour",
+    "No party recorded"
    ],
    "sharedByPersons": 3
   },
@@ -704456,6 +705491,27 @@
    ],
    "parties": [
     "Fianna Fáil"
+   ]
+  },
+  {
+   "id": "n-william-patton",
+   "string": "William Patton",
+   "normalised": "william patton",
+   "tokens": [
+    "William",
+    "Patton"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173425
+   ],
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "north-down-rural-district-council"
+   ],
+   "parties": [
+    "No party recorded"
    ]
   },
   {
@@ -706561,7 +707617,7 @@
     "belfast-county-borough-council"
    ],
    "parties": [
-    "No party recorded"
+    "World Socialist Party"
    ]
   },
   {
@@ -706759,13 +707815,14 @@
     "William",
     "Smyth"
    ],
-   "candidacies": 15,
+   "candidacies": 16,
    "persons": [
     102790,
     125524,
     133687,
     149717,
-    167815
+    167815,
+    173426
    ],
    "firstYear": 1801,
    "lastYear": 2001,
@@ -706781,7 +707838,7 @@
     "No party recorded",
     "UUP"
    ],
-   "sharedByPersons": 5
+   "sharedByPersons": 6
   },
   {
    "id": "n-william-smyth-bernard",
@@ -714787,27 +715844,27 @@
   {
    "id": "t-john",
    "token": "John",
-   "names": 1958,
-   "candidacies": 6438,
-   "persons": 2872,
+   "names": 1961,
+   "candidacies": 6448,
+   "persons": 2879,
    "kind": "word",
    "identifying": false
   },
   {
    "id": "t-james",
    "token": "James",
-   "names": 1382,
-   "candidacies": 3956,
-   "persons": 1886,
+   "names": 1386,
+   "candidacies": 3976,
+   "persons": 1893,
    "kind": "word",
    "identifying": false
   },
   {
    "id": "t-william",
    "token": "William",
-   "names": 1355,
-   "candidacies": 3479,
-   "persons": 1623,
+   "names": 1358,
+   "candidacies": 3488,
+   "persons": 1628,
    "kind": "word",
    "identifying": false
   },
@@ -714823,27 +715880,27 @@
   {
    "id": "t-thomas",
    "token": "Thomas",
-   "names": 958,
-   "candidacies": 2554,
-   "persons": 1259,
+   "names": 959,
+   "candidacies": 2558,
+   "persons": 1261,
    "kind": "word",
    "identifying": false
   },
   {
    "id": "t-patrick",
    "token": "Patrick",
-   "names": 797,
-   "candidacies": 2510,
-   "persons": 1142,
+   "names": 798,
+   "candidacies": 2512,
+   "persons": 1143,
    "kind": "word",
    "identifying": false
   },
   {
    "id": "t-robert",
    "token": "Robert",
-   "names": 773,
-   "candidacies": 2015,
-   "persons": 928,
+   "names": 775,
+   "candidacies": 2019,
+   "persons": 930,
    "kind": "word",
    "identifying": false
   },
@@ -714869,8 +715926,8 @@
    "id": "t-joseph",
    "token": "Joseph",
    "names": 522,
-   "candidacies": 1215,
-   "persons": 630,
+   "candidacies": 1222,
+   "persons": 632,
    "kind": "word",
    "identifying": false
   },
@@ -714878,7 +715935,7 @@
    "id": "t-george",
    "token": "George",
    "names": 481,
-   "candidacies": 1186,
+   "candidacies": 1188,
    "persons": 532,
    "kind": "word",
    "identifying": false
@@ -714887,7 +715944,7 @@
    "id": "t-david",
    "token": "David",
    "names": 422,
-   "candidacies": 1120,
+   "candidacies": 1122,
    "persons": 494,
    "kind": "word",
    "identifying": false
@@ -714905,7 +715962,7 @@
    "id": "t-henry",
    "token": "Henry",
    "names": 417,
-   "candidacies": 1013,
+   "candidacies": 1018,
    "persons": 438,
    "kind": "word",
    "identifying": false
@@ -714914,8 +715971,8 @@
    "id": "t-martin",
    "token": "Martin",
    "names": 322,
-   "candidacies": 892,
-   "persons": 397,
+   "candidacies": 893,
+   "persons": 398,
    "kind": "word",
    "identifying": false
   },
@@ -714923,8 +715980,8 @@
    "id": "t-samuel",
    "token": "Samuel",
    "names": 341,
-   "candidacies": 871,
-   "persons": 414,
+   "candidacies": 874,
+   "persons": 415,
    "kind": "word",
    "identifying": false
   },
@@ -714950,7 +716007,7 @@
    "id": "t-edward",
    "token": "Edward",
    "names": 333,
-   "candidacies": 765,
+   "candidacies": 766,
    "persons": 376,
    "kind": "word",
    "identifying": false
@@ -714959,7 +716016,7 @@
    "id": "t-peter",
    "token": "Peter",
    "names": 296,
-   "candidacies": 765,
+   "candidacies": 766,
    "persons": 379,
    "kind": "word",
    "identifying": false
@@ -714967,9 +716024,9 @@
   {
    "id": "t-hugh",
    "token": "Hugh",
-   "names": 300,
-   "candidacies": 755,
-   "persons": 348,
+   "names": 302,
+   "candidacies": 760,
+   "persons": 350,
    "kind": "word",
    "identifying": false
   },
@@ -714995,7 +716052,7 @@
    "id": "t-kelly",
    "token": "Kelly",
    "names": 195,
-   "candidacies": 701,
+   "candidacies": 702,
    "persons": 330,
    "kind": "word",
    "identifying": false
@@ -715022,7 +716079,7 @@
    "id": "t-francis",
    "token": "Francis",
    "names": 306,
-   "candidacies": 660,
+   "candidacies": 661,
    "persons": 327,
    "kind": "word",
    "identifying": false
@@ -715031,7 +716088,7 @@
    "id": "t-richard",
    "token": "Richard",
    "names": 248,
-   "candidacies": 632,
+   "candidacies": 633,
    "persons": 272,
    "kind": "word",
    "identifying": false
@@ -715040,8 +716097,8 @@
    "id": "t-frank",
    "token": "Frank",
    "names": 180,
-   "candidacies": 579,
-   "persons": 213,
+   "candidacies": 581,
+   "persons": 214,
    "kind": "word",
    "identifying": false
   },
@@ -715093,18 +716150,18 @@
   {
    "id": "t-alexander",
    "token": "Alexander",
-   "names": 222,
-   "candidacies": 494,
-   "persons": 252,
+   "names": 224,
+   "candidacies": 496,
+   "persons": 254,
    "kind": "word",
    "identifying": false
   },
   {
    "id": "t-daniel",
    "token": "Daniel",
-   "names": 182,
-   "candidacies": 490,
-   "persons": 214,
+   "names": 183,
+   "candidacies": 494,
+   "persons": 217,
    "kind": "word",
    "identifying": false
   },
@@ -715138,9 +716195,9 @@
   {
    "id": "t-wilson",
    "token": "Wilson",
-   "names": 144,
-   "candidacies": 465,
-   "persons": 188,
+   "names": 146,
+   "candidacies": 469,
+   "persons": 190,
    "kind": "word",
    "identifying": false
   },
@@ -715148,8 +716205,8 @@
    "id": "t-johnston",
    "token": "Johnston",
    "names": 152,
-   "candidacies": 464,
-   "persons": 203,
+   "candidacies": 465,
+   "persons": 204,
    "kind": "word",
    "identifying": false
   },
@@ -715157,7 +716214,7 @@
    "id": "t-o-neill",
    "token": "O'Neill",
    "names": 130,
-   "candidacies": 463,
+   "candidacies": 464,
    "persons": 205,
    "kind": "word",
    "identifying": false
@@ -715174,9 +716231,9 @@
   {
    "id": "t-andrew",
    "token": "Andrew",
-   "names": 192,
-   "candidacies": 440,
-   "persons": 212,
+   "names": 193,
+   "candidacies": 444,
+   "persons": 214,
    "kind": "word",
    "identifying": false
   },
@@ -715190,6 +716247,15 @@
    "identifying": false
   },
   {
+   "id": "t-stewart",
+   "token": "Stewart",
+   "names": 126,
+   "candidacies": 398,
+   "persons": 165,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-arthur",
    "token": "Arthur",
    "names": 145,
@@ -715199,20 +716265,11 @@
    "identifying": false
   },
   {
-   "id": "t-stewart",
-   "token": "Stewart",
-   "names": 126,
-   "candidacies": 396,
-   "persons": 163,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-bernard",
    "token": "Bernard",
    "names": 140,
-   "candidacies": 394,
-   "persons": 162,
+   "candidacies": 395,
+   "persons": 163,
    "kind": "word",
    "identifying": false
   },
@@ -715246,9 +716303,9 @@
   {
    "id": "t-campbell",
    "token": "Campbell",
-   "names": 132,
-   "candidacies": 382,
-   "persons": 166,
+   "names": 133,
+   "candidacies": 384,
+   "persons": 168,
    "kind": "word",
    "identifying": false
   },
@@ -715274,7 +716331,7 @@
    "id": "t-kennedy",
    "token": "Kennedy",
    "names": 105,
-   "candidacies": 347,
+   "candidacies": 348,
    "persons": 154,
    "kind": "word",
    "identifying": false
@@ -715310,8 +716367,8 @@
    "id": "t-smyth",
    "token": "Smyth",
    "names": 108,
-   "candidacies": 334,
-   "persons": 143,
+   "candidacies": 335,
+   "persons": 144,
    "kind": "word",
    "identifying": false
   },
@@ -715391,8 +716448,8 @@
    "id": "t-moore",
    "token": "Moore",
    "names": 128,
-   "candidacies": 305,
-   "persons": 155,
+   "candidacies": 308,
+   "persons": 157,
    "kind": "word",
    "identifying": false
   },
@@ -715406,20 +716463,20 @@
    "identifying": false
   },
   {
+   "id": "t-quinn",
+   "token": "Quinn",
+   "names": 100,
+   "candidacies": 293,
+   "persons": 129,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mark",
    "token": "Mark",
    "names": 108,
    "candidacies": 292,
    "persons": 118,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-quinn",
-   "token": "Quinn",
-   "names": 100,
-   "candidacies": 292,
-   "persons": 128,
    "kind": "word",
    "identifying": false
   },
@@ -715472,7 +716529,7 @@
    "id": "t-donnelly",
    "token": "Donnelly",
    "names": 94,
-   "candidacies": 269,
+   "candidacies": 270,
    "persons": 108,
    "kind": "word",
    "identifying": false
@@ -715532,6 +716589,15 @@
    "identifying": false
   },
   {
+   "id": "t-clarke",
+   "token": "Clarke",
+   "names": 80,
+   "candidacies": 251,
+   "persons": 116,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mccarthy",
    "token": "McCarthy",
    "names": 79,
@@ -715546,15 +716612,6 @@
    "names": 71,
    "candidacies": 250,
    "persons": 92,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-clarke",
-   "token": "Clarke",
-   "names": 80,
-   "candidacies": 250,
-   "persons": 115,
    "kind": "word",
    "identifying": false
   },
@@ -715694,6 +716751,15 @@
    "identifying": false
   },
   {
+   "id": "t-philip",
+   "token": "Philip",
+   "names": 98,
+   "candidacies": 214,
+   "persons": 108,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bell",
    "token": "Bell",
    "names": 84,
@@ -715712,19 +716778,10 @@
    "identifying": false
   },
   {
-   "id": "t-philip",
-   "token": "Philip",
-   "names": 98,
-   "candidacies": 213,
-   "persons": 108,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-boyd",
    "token": "Boyd",
    "names": 75,
-   "candidacies": 210,
+   "candidacies": 211,
    "persons": 94,
    "kind": "word",
    "identifying": false
@@ -715769,8 +716826,8 @@
    "id": "t-vincent",
    "token": "Vincent",
    "names": 88,
-   "candidacies": 207,
-   "persons": 98,
+   "candidacies": 208,
+   "persons": 99,
    "kind": "word",
    "identifying": false
   },
@@ -715778,7 +716835,7 @@
    "id": "t-allen",
    "token": "Allen",
    "names": 69,
-   "candidacies": 205,
+   "candidacies": 206,
    "persons": 82,
    "kind": "word",
    "identifying": false
@@ -715838,6 +716895,15 @@
    "identifying": false
   },
   {
+   "id": "t-nolan",
+   "token": "Nolan",
+   "names": 65,
+   "candidacies": 193,
+   "persons": 83,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-oliver",
    "token": "Oliver",
    "names": 68,
@@ -715856,19 +716922,10 @@
    "identifying": false
   },
   {
-   "id": "t-nolan",
-   "token": "Nolan",
-   "names": 65,
-   "candidacies": 192,
-   "persons": 83,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-graham",
    "token": "Graham",
    "names": 75,
-   "candidacies": 187,
+   "candidacies": 189,
    "persons": 89,
    "kind": "word",
    "identifying": false
@@ -715883,6 +716940,15 @@
    "identifying": false
   },
   {
+   "id": "t-hayes",
+   "token": "Hayes",
+   "names": 59,
+   "candidacies": 185,
+   "persons": 68,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-ian",
    "token": "Ian",
    "names": 59,
@@ -715892,10 +716958,19 @@
    "identifying": false
   },
   {
-   "id": "t-hayes",
-   "token": "Hayes",
-   "names": 59,
-   "candidacies": 183,
+   "id": "t-ferguson",
+   "token": "Ferguson",
+   "names": 70,
+   "candidacies": 181,
+   "persons": 70,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-elliott",
+   "token": "Elliott",
+   "names": 58,
+   "candidacies": 180,
    "persons": 68,
    "kind": "word",
    "identifying": false
@@ -715906,24 +716981,6 @@
    "names": 68,
    "candidacies": 180,
    "persons": 90,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-ferguson",
-   "token": "Ferguson",
-   "names": 69,
-   "candidacies": 180,
-   "persons": 69,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-elliott",
-   "token": "Elliott",
-   "names": 58,
-   "candidacies": 179,
-   "persons": 68,
    "kind": "word",
    "identifying": false
   },
@@ -716000,6 +717057,15 @@
    "identifying": false
   },
   {
+   "id": "t-maguire",
+   "token": "Maguire",
+   "names": 58,
+   "candidacies": 170,
+   "persons": 82,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-scott",
    "token": "Scott",
    "names": 68,
@@ -716014,15 +717080,6 @@
    "names": 70,
    "candidacies": 169,
    "persons": 66,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-maguire",
-   "token": "Maguire",
-   "names": 58,
-   "candidacies": 169,
-   "persons": 81,
    "kind": "word",
    "identifying": false
   },
@@ -716093,7 +717150,7 @@
    "id": "t-gray",
    "token": "Gray",
    "names": 55,
-   "candidacies": 161,
+   "candidacies": 162,
    "persons": 57,
    "kind": "word",
    "identifying": false
@@ -716101,8 +717158,8 @@
   {
    "id": "t-mitchell",
    "token": "Mitchell",
-   "names": 52,
-   "candidacies": 161,
+   "names": 53,
+   "candidacies": 162,
    "persons": 61,
    "kind": "word",
    "identifying": false
@@ -716261,11 +717318,29 @@
    "identifying": false
   },
   {
+   "id": "t-mckenna",
+   "token": "McKenna",
+   "names": 47,
+   "candidacies": 148,
+   "persons": 67,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-albert",
    "token": "Albert",
    "names": 61,
    "candidacies": 147,
    "persons": 63,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-carson",
+   "token": "Carson",
+   "names": 46,
+   "candidacies": 147,
+   "persons": 49,
    "kind": "word",
    "identifying": false
   },
@@ -716279,29 +717354,11 @@
    "identifying": false
   },
   {
-   "id": "t-mckenna",
-   "token": "McKenna",
-   "names": 47,
-   "candidacies": 147,
-   "persons": 66,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-walter",
    "token": "Walter",
    "names": 63,
    "candidacies": 147,
    "persons": 69,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-carson",
-   "token": "Carson",
-   "names": 45,
-   "candidacies": 146,
-   "persons": 48,
    "kind": "word",
    "identifying": false
   },
@@ -716318,7 +717375,7 @@
    "id": "t-watson",
    "token": "Watson",
    "names": 50,
-   "candidacies": 143,
+   "candidacies": 144,
    "persons": 50,
    "kind": "word",
    "identifying": false
@@ -716360,20 +717417,20 @@
    "identifying": false
   },
   {
+   "id": "t-russell",
+   "token": "Russell",
+   "names": 49,
+   "candidacies": 140,
+   "persons": 54,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mcgrath",
    "token": "McGrath",
    "names": 48,
    "candidacies": 139,
    "persons": 55,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-russell",
-   "token": "Russell",
-   "names": 49,
-   "candidacies": 139,
-   "persons": 54,
    "kind": "word",
    "identifying": false
   },
@@ -716410,6 +717467,15 @@
    "names": 40,
    "candidacies": 136,
    "persons": 50,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-patterson",
+   "token": "Patterson",
+   "names": 63,
+   "candidacies": 136,
+   "persons": 64,
    "kind": "word",
    "identifying": false
   },
@@ -716477,21 +717543,21 @@
    "identifying": false
   },
   {
-   "id": "t-patterson",
-   "token": "Patterson",
-   "names": 61,
-   "candidacies": 134,
-   "persons": 62,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-de",
    "token": "de",
    "names": 48,
    "candidacies": 134,
    "persons": 46,
    "kind": "particle",
+   "identifying": false
+  },
+  {
+   "id": "t-hogan",
+   "token": "Hogan",
+   "names": 40,
+   "candidacies": 133,
+   "persons": 57,
+   "kind": "word",
    "identifying": false
   },
   {
@@ -716518,15 +717584,6 @@
    "names": 49,
    "candidacies": 132,
    "persons": 48,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-hogan",
-   "token": "Hogan",
-   "names": 40,
-   "candidacies": 132,
-   "persons": 56,
    "kind": "word",
    "identifying": false
   },
@@ -716585,6 +717642,15 @@
    "identifying": false
   },
   {
+   "id": "t-dickson",
+   "token": "Dickson",
+   "names": 53,
+   "candidacies": 127,
+   "persons": 57,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-kerr",
    "token": "Kerr",
    "names": 58,
@@ -716599,15 +717665,6 @@
    "names": 45,
    "candidacies": 127,
    "persons": 53,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-dickson",
-   "token": "Dickson",
-   "names": 52,
-   "candidacies": 125,
-   "persons": 55,
    "kind": "word",
    "identifying": false
   },
@@ -716648,20 +717705,20 @@
    "identifying": false
   },
   {
+   "id": "t-dunlop",
+   "token": "Dunlop",
+   "names": 40,
+   "candidacies": 124,
+   "persons": 40,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bt",
    "token": "bt",
    "names": 50,
    "candidacies": 124,
    "persons": 49,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-dunlop",
-   "token": "Dunlop",
-   "names": 40,
-   "candidacies": 123,
-   "persons": 40,
    "kind": "word",
    "identifying": false
   },
@@ -716675,6 +717732,24 @@
    "identifying": false
   },
   {
+   "id": "t-wright",
+   "token": "Wright",
+   "names": 43,
+   "candidacies": 121,
+   "persons": 54,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-elizabeth",
+   "token": "Elizabeth",
+   "names": 76,
+   "candidacies": 120,
+   "persons": 79,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-padraig",
    "token": "Padraig",
    "names": 56,
@@ -716684,29 +717759,11 @@
    "identifying": false
   },
   {
-   "id": "t-wright",
-   "token": "Wright",
-   "names": 43,
-   "candidacies": 120,
-   "persons": 54,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-chris",
    "token": "Chris",
    "names": 46,
    "candidacies": 119,
    "persons": 48,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-elizabeth",
-   "token": "Elizabeth",
-   "names": 75,
-   "candidacies": 119,
-   "persons": 78,
    "kind": "word",
    "identifying": false
   },
@@ -716918,6 +717975,15 @@
    "identifying": false
   },
   {
+   "id": "t-montgomery",
+   "token": "Montgomery",
+   "names": 48,
+   "candidacies": 111,
+   "persons": 57,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-niall",
    "token": "Niall",
    "names": 48,
@@ -716995,15 +718061,6 @@
    "names": 47,
    "candidacies": 108,
    "persons": 51,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-montgomery",
-   "token": "Montgomery",
-   "names": 47,
-   "candidacies": 108,
-   "persons": 56,
    "kind": "word",
    "identifying": false
   },
@@ -717089,6 +718146,15 @@
    "identifying": false
   },
   {
+   "id": "t-irwin",
+   "token": "Irwin",
+   "names": 47,
+   "candidacies": 103,
+   "persons": 48,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-trevor",
    "token": "Trevor",
    "names": 31,
@@ -717103,15 +718169,6 @@
    "names": 37,
    "candidacies": 102,
    "persons": 41,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-irwin",
-   "token": "Irwin",
-   "names": 47,
-   "candidacies": 102,
-   "persons": 48,
    "kind": "word",
    "identifying": false
   },
@@ -717224,6 +718281,15 @@
    "identifying": false
   },
   {
+   "id": "t-mulligan",
+   "token": "Mulligan",
+   "names": 42,
+   "candidacies": 99,
+   "persons": 43,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-o-donoghue",
    "token": "O'Donoghue",
    "names": 38,
@@ -717265,15 +718331,6 @@
    "names": 37,
    "candidacies": 98,
    "persons": 46,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mulligan",
-   "token": "Mulligan",
-   "names": 42,
-   "candidacies": 98,
-   "persons": 43,
    "kind": "word",
    "identifying": false
   },
@@ -717350,6 +718407,15 @@
    "identifying": false
   },
   {
+   "id": "t-corry",
+   "token": "Corry",
+   "names": 35,
+   "candidacies": 94,
+   "persons": 34,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-curran",
    "token": "Curran",
    "names": 34,
@@ -717373,15 +718439,6 @@
    "names": 36,
    "candidacies": 93,
    "persons": 32,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-corry",
-   "token": "Corry",
-   "names": 35,
-   "candidacies": 93,
-   "persons": 33,
    "kind": "word",
    "identifying": false
   },
@@ -717620,6 +718677,24 @@
    "identifying": false
   },
   {
+   "id": "t-neill",
+   "token": "Neill",
+   "names": 41,
+   "candidacies": 89,
+   "persons": 38,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-alfred",
+   "token": "Alfred",
+   "names": 42,
+   "candidacies": 88,
+   "persons": 45,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-lawlor",
    "token": "Lawlor",
    "names": 25,
@@ -717660,15 +718735,6 @@
    "token": "Victor",
    "names": 35,
    "candidacies": 88,
-   "persons": 38,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-neill",
-   "token": "Neill",
-   "names": 40,
-   "candidacies": 87,
    "persons": 38,
    "kind": "word",
    "identifying": false
@@ -717728,15 +718794,6 @@
    "identifying": false
   },
   {
-   "id": "t-alfred",
-   "token": "Alfred",
-   "names": 42,
-   "candidacies": 85,
-   "persons": 45,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-barr",
    "token": "Barr",
    "names": 32,
@@ -717782,6 +718839,15 @@
    "identifying": false
   },
   {
+   "id": "t-adams",
+   "token": "Adams",
+   "names": 35,
+   "candidacies": 84,
+   "persons": 37,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-cahill",
    "token": "Cahill",
    "names": 37,
@@ -717818,6 +718884,15 @@
    "identifying": false
   },
   {
+   "id": "t-o-hare",
+   "token": "O'Hare",
+   "names": 30,
+   "candidacies": 84,
+   "persons": 42,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-des",
    "token": "Des",
    "names": 28,
@@ -717841,24 +718916,6 @@
    "names": 33,
    "candidacies": 83,
    "persons": 42,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-o-hare",
-   "token": "O'Hare",
-   "names": 30,
-   "candidacies": 83,
-   "persons": 41,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-adams",
-   "token": "Adams",
-   "names": 34,
-   "candidacies": 82,
-   "persons": 35,
    "kind": "word",
    "identifying": false
   },
@@ -717895,6 +718952,15 @@
    "names": 16,
    "candidacies": 82,
    "persons": 20,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-greer",
+   "token": "Greer",
+   "names": 39,
+   "candidacies": 82,
+   "persons": 39,
    "kind": "word",
    "identifying": false
   },
@@ -717949,15 +719015,6 @@
    "names": 28,
    "candidacies": 81,
    "persons": 41,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-greer",
-   "token": "Greer",
-   "names": 39,
-   "candidacies": 81,
-   "persons": 39,
    "kind": "word",
    "identifying": false
   },
@@ -718115,6 +719172,15 @@
    "identifying": false
   },
   {
+   "id": "t-doran",
+   "token": "Doran",
+   "names": 37,
+   "candidacies": 78,
+   "persons": 36,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-harold",
    "token": "Harold",
    "names": 37,
@@ -718160,11 +719226,11 @@
    "identifying": false
   },
   {
-   "id": "t-doran",
-   "token": "Doran",
-   "names": 37,
+   "id": "t-lynn",
+   "token": "Lynn",
+   "names": 29,
    "candidacies": 77,
-   "persons": 36,
+   "persons": 26,
    "kind": "word",
    "identifying": false
   },
@@ -718205,20 +719271,20 @@
    "identifying": false
   },
   {
+   "id": "t-keenan",
+   "token": "Keenan",
+   "names": 39,
+   "candidacies": 75,
+   "persons": 42,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-kenneth",
    "token": "Kenneth",
    "names": 40,
    "candidacies": 75,
    "persons": 40,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-lynn",
-   "token": "Lynn",
-   "names": 29,
-   "candidacies": 75,
-   "persons": 26,
    "kind": "word",
    "identifying": false
   },
@@ -718277,11 +719343,11 @@
    "identifying": false
   },
   {
-   "id": "t-keenan",
-   "token": "Keenan",
-   "names": 39,
+   "id": "t-grant",
+   "token": "Grant",
+   "names": 28,
    "candidacies": 74,
-   "persons": 41,
+   "persons": 33,
    "kind": "word",
    "identifying": false
   },
@@ -718322,15 +719388,6 @@
    "identifying": false
   },
   {
-   "id": "t-grant",
-   "token": "Grant",
-   "names": 27,
-   "candidacies": 73,
-   "persons": 32,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-mccartney",
    "token": "McCartney",
    "names": 22,
@@ -718349,6 +719406,15 @@
    "identifying": false
   },
   {
+   "id": "t-morrison",
+   "token": "Morrison",
+   "names": 33,
+   "candidacies": 73,
+   "persons": 35,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-nelson",
    "token": "Nelson",
    "names": 39,
@@ -718363,15 +719429,6 @@
    "names": 34,
    "candidacies": 73,
    "persons": 42,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-morrison",
-   "token": "Morrison",
-   "names": 33,
-   "candidacies": 72,
-   "persons": 34,
    "kind": "word",
    "identifying": false
   },
@@ -718655,6 +719712,15 @@
    "identifying": false
   },
   {
+   "id": "t-baxter",
+   "token": "Baxter",
+   "names": 26,
+   "candidacies": 66,
+   "persons": 25,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-blaney",
    "token": "Blaney",
    "names": 13,
@@ -718700,6 +719766,15 @@
    "identifying": false
   },
   {
+   "id": "t-mckeown",
+   "token": "McKeown",
+   "names": 38,
+   "candidacies": 66,
+   "persons": 45,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mike",
    "token": "Mike",
    "names": 21,
@@ -718727,15 +719802,6 @@
    "identifying": false
   },
   {
-   "id": "t-baxter",
-   "token": "Baxter",
-   "names": 26,
-   "candidacies": 65,
-   "persons": 24,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-cormac",
    "token": "Cormac",
    "names": 24,
@@ -718759,15 +719825,6 @@
    "names": 24,
    "candidacies": 65,
    "persons": 35,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mckeown",
-   "token": "McKeown",
-   "names": 37,
-   "candidacies": 65,
-   "persons": 44,
    "kind": "word",
    "identifying": false
   },
@@ -718849,6 +719906,15 @@
    "names": 38,
    "candidacies": 63,
    "persons": 35,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-thos",
+   "token": "Thos",
+   "names": 48,
+   "candidacies": 63,
+   "persons": 49,
    "kind": "word",
    "identifying": false
   },
@@ -718943,20 +720009,20 @@
    "identifying": false
   },
   {
-   "id": "t-thos",
-   "token": "Thos",
-   "names": 47,
-   "candidacies": 62,
-   "persons": 48,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-blake",
    "token": "Blake",
    "names": 26,
    "candidacies": 61,
    "persons": 26,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-coleman",
+   "token": "Coleman",
+   "names": 26,
+   "candidacies": 61,
+   "persons": 33,
    "kind": "word",
    "identifying": false
   },
@@ -719051,15 +720117,6 @@
    "identifying": false
   },
   {
-   "id": "t-coleman",
-   "token": "Coleman",
-   "names": 26,
-   "candidacies": 60,
-   "persons": 33,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-ellis",
    "token": "Ellis",
    "names": 19,
@@ -719114,6 +720171,15 @@
    "identifying": false
   },
   {
+   "id": "t-price",
+   "token": "Price",
+   "names": 25,
+   "candidacies": 60,
+   "persons": 22,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-weir",
    "token": "Weir",
    "names": 25,
@@ -719146,6 +720212,15 @@
    "names": 22,
    "candidacies": 59,
    "persons": 27,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-madden",
+   "token": "Madden",
+   "names": 20,
+   "candidacies": 59,
+   "persons": 30,
    "kind": "word",
    "identifying": false
   },
@@ -719213,15 +720288,6 @@
    "identifying": false
   },
   {
-   "id": "t-madden",
-   "token": "Madden",
-   "names": 20,
-   "candidacies": 58,
-   "persons": 30,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-shields",
    "token": "Shields",
    "names": 27,
@@ -719276,6 +720342,15 @@
    "identifying": false
   },
   {
+   "id": "t-isaac",
+   "token": "Isaac",
+   "names": 17,
+   "candidacies": 57,
+   "persons": 21,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-joyce",
    "token": "Joyce",
    "names": 29,
@@ -719321,15 +720396,6 @@
    "identifying": false
   },
   {
-   "id": "t-price",
-   "token": "Price",
-   "names": 24,
-   "candidacies": 57,
-   "persons": 21,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-richardson",
    "token": "Richardson",
    "names": 28,
@@ -719371,15 +720437,6 @@
    "names": 24,
    "candidacies": 56,
    "persons": 19,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-isaac",
-   "token": "Isaac",
-   "names": 17,
-   "candidacies": 56,
-   "persons": 20,
    "kind": "word",
    "identifying": false
   },
@@ -719555,6 +720612,15 @@
    "identifying": false
   },
   {
+   "id": "t-coffey",
+   "token": "Coffey",
+   "names": 23,
+   "candidacies": 53,
+   "persons": 25,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-colin",
    "token": "Colin",
    "names": 34,
@@ -719654,20 +720720,20 @@
    "identifying": false
   },
   {
+   "id": "t-caldwell",
+   "token": "Caldwell",
+   "names": 22,
+   "candidacies": 52,
+   "persons": 24,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-caroline",
    "token": "Caroline",
    "names": 30,
    "candidacies": 52,
    "persons": 31,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-coffey",
-   "token": "Coffey",
-   "names": 23,
-   "candidacies": 52,
-   "persons": 25,
    "kind": "word",
    "identifying": false
   },
@@ -719780,15 +720846,6 @@
    "identifying": false
   },
   {
-   "id": "t-caldwell",
-   "token": "Caldwell",
-   "names": 22,
-   "candidacies": 51,
-   "persons": 23,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-carter",
    "token": "Carter",
    "names": 20,
@@ -719830,6 +720887,15 @@
    "names": 14,
    "candidacies": 51,
    "persons": 15,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcallister",
+   "token": "McAllister",
+   "names": 23,
+   "candidacies": 51,
+   "persons": 24,
    "kind": "word",
    "identifying": false
   },
@@ -719938,15 +721004,6 @@
    "names": 31,
    "candidacies": 50,
    "persons": 29,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcallister",
-   "token": "McAllister",
-   "names": 23,
-   "candidacies": 50,
-   "persons": 23,
    "kind": "word",
    "identifying": false
   },
@@ -720347,6 +721404,15 @@
    "identifying": false
   },
   {
+   "id": "t-donaldson",
+   "token": "Donaldson",
+   "names": 24,
+   "candidacies": 46,
+   "persons": 24,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-earl",
    "token": "Earl",
    "names": 18,
@@ -720478,15 +721544,6 @@
    "names": 19,
    "candidacies": 45,
    "persons": 15,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-donaldson",
-   "token": "Donaldson",
-   "names": 24,
-   "candidacies": 45,
-   "persons": 23,
    "kind": "word",
    "identifying": false
   },
@@ -720662,6 +721719,15 @@
    "identifying": false
   },
   {
+   "id": "t-kirk",
+   "token": "Kirk",
+   "names": 14,
+   "candidacies": 44,
+   "persons": 15,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-cullough",
    "token": "M'Cullough",
    "names": 17,
@@ -720779,20 +721845,20 @@
    "identifying": false
   },
   {
+   "id": "t-jas",
+   "token": "Jas",
+   "names": 42,
+   "candidacies": 43,
+   "persons": 42,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-kenneally",
    "token": "Kenneally",
    "names": 14,
    "candidacies": 43,
    "persons": 18,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-kirk",
-   "token": "Kirk",
-   "names": 14,
-   "candidacies": 43,
-   "persons": 15,
    "kind": "word",
    "identifying": false
   },
@@ -720896,15 +721962,6 @@
    "identifying": false
   },
   {
-   "id": "t-jas",
-   "token": "Jas",
-   "names": 41,
-   "candidacies": 42,
-   "persons": 41,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-kidd",
    "token": "Kidd",
    "names": 18,
@@ -720946,6 +722003,15 @@
    "names": 15,
    "candidacies": 42,
    "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-patton",
+   "token": "Patton",
+   "names": 21,
+   "candidacies": 42,
+   "persons": 23,
    "kind": "word",
    "identifying": false
   },
@@ -721081,15 +722147,6 @@
    "names": 16,
    "candidacies": 41,
    "persons": 16,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-patton",
-   "token": "Patton",
-   "names": 20,
-   "candidacies": 41,
-   "persons": 22,
    "kind": "word",
    "identifying": false
   },
@@ -721292,6 +722349,15 @@
    "identifying": false
   },
   {
+   "id": "t-mcquillan",
+   "token": "McQuillan",
+   "names": 12,
+   "candidacies": 40,
+   "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-meaney",
    "token": "Meaney",
    "names": 10,
@@ -721301,11 +722367,29 @@
    "identifying": false
   },
   {
+   "id": "t-nevin",
+   "token": "Nevin",
+   "names": 17,
+   "candidacies": 40,
+   "persons": 20,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-paisley",
    "token": "Paisley",
    "names": 7,
    "candidacies": 40,
    "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-poots",
+   "token": "Poots",
+   "names": 13,
+   "candidacies": 40,
+   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -721382,6 +722466,15 @@
    "identifying": false
   },
   {
+   "id": "t-coulter",
+   "token": "Coulter",
+   "names": 18,
+   "candidacies": 39,
+   "persons": 18,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-dennehy",
    "token": "Dennehy",
    "names": 11,
@@ -721445,6 +722538,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-keown",
+   "token": "M'Keown",
+   "names": 19,
+   "candidacies": 39,
+   "persons": 18,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-maginnis",
    "token": "Maginnis",
    "names": 13,
@@ -721468,33 +722570,6 @@
    "names": 19,
    "candidacies": 39,
    "persons": 21,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcquillan",
-   "token": "McQuillan",
-   "names": 11,
-   "candidacies": 39,
-   "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-nevin",
-   "token": "Nevin",
-   "names": 17,
-   "candidacies": 39,
-   "persons": 20,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-poots",
-   "token": "Poots",
-   "names": 13,
-   "candidacies": 39,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -721589,15 +722664,6 @@
    "identifying": false
   },
   {
-   "id": "t-coulter",
-   "token": "Coulter",
-   "names": 18,
-   "candidacies": 38,
-   "persons": 18,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-courtney",
    "token": "Courtney",
    "names": 13,
@@ -721684,15 +722750,6 @@
    "names": 23,
    "candidacies": 38,
    "persons": 24,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-keown",
-   "token": "M'Keown",
-   "names": 19,
-   "candidacies": 38,
-   "persons": 17,
    "kind": "word",
    "identifying": false
   },
@@ -722093,6 +723150,15 @@
    "identifying": false
   },
   {
+   "id": "t-mckay",
+   "token": "McKay",
+   "names": 11,
+   "candidacies": 36,
+   "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mcshane",
    "token": "McShane",
    "names": 15,
@@ -722219,6 +723285,15 @@
    "identifying": false
   },
   {
+   "id": "t-downey",
+   "token": "Downey",
+   "names": 20,
+   "candidacies": 35,
+   "persons": 21,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-gareth",
    "token": "Gareth",
    "names": 20,
@@ -722242,15 +723317,6 @@
    "names": 17,
    "candidacies": 35,
    "persons": 21,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mckay",
-   "token": "McKay",
-   "names": 11,
-   "candidacies": 35,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -722314,15 +723380,6 @@
    "names": 19,
    "candidacies": 34,
    "persons": 20,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-downey",
-   "token": "Downey",
-   "names": 20,
-   "candidacies": 34,
-   "persons": 21,
    "kind": "word",
    "identifying": false
   },
@@ -722563,9 +723620,18 @@
   {
    "id": "t-dunn",
    "token": "Dunn",
-   "names": 21,
+   "names": 20,
    "candidacies": 33,
-   "persons": 16,
+   "persons": 15,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-gault",
+   "token": "Gault",
+   "names": 12,
+   "candidacies": 33,
+   "persons": 11,
    "kind": "word",
    "identifying": false
   },
@@ -722777,6 +723843,15 @@
    "identifying": false
   },
   {
+   "id": "t-gilpin",
+   "token": "Gilpin",
+   "names": 8,
+   "candidacies": 32,
+   "persons": 6,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-grace",
    "token": "Grace",
    "names": 20,
@@ -722962,24 +724037,6 @@
    "names": 11,
    "candidacies": 31,
    "persons": 13,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-gault",
-   "token": "Gault",
-   "names": 12,
-   "candidacies": 31,
-   "persons": 11,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-gilpin",
-   "token": "Gilpin",
-   "names": 8,
-   "candidacies": 31,
-   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -723281,6 +724338,15 @@
    "identifying": false
   },
   {
+   "id": "t-hamill",
+   "token": "Hamill",
+   "names": 23,
+   "candidacies": 30,
+   "persons": 17,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-hayden",
    "token": "Hayden",
    "names": 15,
@@ -723367,6 +724433,15 @@
    "names": 16,
    "candidacies": 30,
    "persons": 17,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-montague",
+   "token": "Montague",
+   "names": 14,
+   "candidacies": 30,
+   "persons": 16,
    "kind": "word",
    "identifying": false
   },
@@ -723551,15 +724626,6 @@
    "identifying": false
   },
   {
-   "id": "t-hamill",
-   "token": "Hamill",
-   "names": 22,
-   "candidacies": 29,
-   "persons": 16,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-hannigan",
    "token": "Hannigan",
    "names": 10,
@@ -723628,15 +724694,6 @@
    "names": 10,
    "candidacies": 29,
    "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-montague",
-   "token": "Montague",
-   "names": 13,
-   "candidacies": 29,
-   "persons": 15,
    "kind": "word",
    "identifying": false
   },
@@ -724505,6 +725562,24 @@
    "identifying": false
   },
   {
+   "id": "t-fearon",
+   "token": "Fearon",
+   "names": 10,
+   "candidacies": 26,
+   "persons": 10,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-hart",
+   "token": "Hart",
+   "names": 13,
+   "candidacies": 26,
+   "persons": 11,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-holohan",
    "token": "Holohan",
    "names": 14,
@@ -724685,6 +725760,15 @@
    "identifying": false
   },
   {
+   "id": "t-archie",
+   "token": "Archie",
+   "names": 9,
+   "candidacies": 25,
+   "persons": 9,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bartley",
    "token": "Bartley",
    "names": 9,
@@ -724726,15 +725810,6 @@
    "names": 19,
    "candidacies": 25,
    "persons": 19,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-fearon",
-   "token": "Fearon",
-   "names": 9,
-   "candidacies": 25,
-   "persons": 9,
    "kind": "word",
    "identifying": false
   },
@@ -724789,15 +725864,6 @@
    "names": 14,
    "candidacies": 25,
    "persons": 16,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-hart",
-   "token": "Hart",
-   "names": 12,
-   "candidacies": 25,
-   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -724996,15 +726062,6 @@
    "names": 5,
    "candidacies": 24,
    "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-archie",
-   "token": "Archie",
-   "names": 8,
-   "candidacies": 24,
-   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -725225,6 +726282,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-govern",
+   "token": "M'Govern",
+   "names": 13,
+   "candidacies": 24,
+   "persons": 14,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-grady",
    "token": "M'Grady",
    "names": 7,
@@ -725306,6 +726372,15 @@
    "identifying": false
   },
   {
+   "id": "t-osborne",
+   "token": "Osborne",
+   "names": 9,
+   "candidacies": 24,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-tormey",
    "token": "Tormey",
    "names": 4,
@@ -725383,6 +726458,15 @@
    "names": 11,
    "candidacies": 23,
    "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-boles",
+   "token": "Boles",
+   "names": 4,
+   "candidacies": 23,
+   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -725585,15 +726669,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-govern",
-   "token": "M'Govern",
-   "names": 12,
-   "candidacies": 23,
-   "persons": 13,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-grath",
    "token": "M'Grath",
    "names": 11,
@@ -725653,15 +726728,6 @@
    "names": 11,
    "candidacies": 23,
    "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-osborne",
-   "token": "Osborne",
-   "names": 9,
-   "candidacies": 23,
-   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -725774,15 +726840,6 @@
    "identifying": false
   },
   {
-   "id": "t-boles",
-   "token": "Boles",
-   "names": 4,
-   "candidacies": 22,
-   "persons": 4,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-breda",
    "token": "Breda",
    "names": 12,
@@ -725887,6 +726944,15 @@
    "names": 5,
    "candidacies": 22,
    "persons": 5,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-goodwin",
+   "token": "Goodwin",
+   "names": 4,
+   "candidacies": 22,
+   "persons": 7,
    "kind": "word",
    "identifying": false
   },
@@ -726404,15 +727470,6 @@
    "identifying": false
   },
   {
-   "id": "t-goodwin",
-   "token": "Goodwin",
-   "names": 4,
-   "candidacies": 21,
-   "persons": 7,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-guckian",
    "token": "Guckian",
    "names": 5,
@@ -726503,11 +727560,29 @@
    "identifying": false
   },
   {
+   "id": "t-m-clure",
+   "token": "M'Clure",
+   "names": 10,
+   "candidacies": 21,
+   "persons": 9,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-crea",
    "token": "M'Crea",
    "names": 8,
    "candidacies": 21,
    "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-kinstry",
+   "token": "M'Kinstry",
+   "names": 14,
+   "candidacies": 21,
+   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -726548,6 +727623,15 @@
    "identifying": false
   },
   {
+   "id": "t-mcconaghy",
+   "token": "McConaghy",
+   "names": 7,
+   "candidacies": 21,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mcginn",
    "token": "McGinn",
    "names": 12,
@@ -726562,6 +727646,15 @@
    "names": 6,
    "candidacies": 21,
    "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcgrady",
+   "token": "McGrady",
+   "names": 4,
+   "candidacies": 21,
+   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -726665,6 +727758,15 @@
    "identifying": false
   },
   {
+   "id": "t-torrens",
+   "token": "Torrens",
+   "names": 10,
+   "candidacies": 21,
+   "persons": 9,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-tuffy",
    "token": "Tuffy",
    "names": 5,
@@ -726697,6 +727799,15 @@
    "names": 9,
    "candidacies": 20,
    "persons": 10,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-bamford",
+   "token": "Bamford",
+   "names": 9,
+   "candidacies": 20,
+   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -726827,6 +727938,15 @@
    "identifying": false
   },
   {
+   "id": "t-hurst",
+   "token": "Hurst",
+   "names": 10,
+   "candidacies": 20,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-lanigan",
    "token": "Lanigan",
    "names": 3,
@@ -726850,24 +727970,6 @@
    "names": 13,
    "candidacies": 20,
    "persons": 11,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-clure",
-   "token": "M'Clure",
-   "names": 10,
-   "candidacies": 20,
-   "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-kinstry",
-   "token": "M'Kinstry",
-   "names": 14,
-   "candidacies": 20,
-   "persons": 10,
    "kind": "word",
    "identifying": false
   },
@@ -726913,15 +728015,6 @@
    "names": 10,
    "candidacies": 20,
    "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcgrady",
-   "token": "McGrady",
-   "names": 4,
-   "candidacies": 20,
-   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -727025,15 +728118,6 @@
    "identifying": false
   },
   {
-   "id": "t-torrens",
-   "token": "Torrens",
-   "names": 10,
-   "candidacies": 20,
-   "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-touche",
    "token": "Touche",
    "names": 5,
@@ -727084,15 +728168,6 @@
    "names": 12,
    "candidacies": 19,
    "persons": 12,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-bamford",
-   "token": "Bamford",
-   "names": 8,
-   "candidacies": 19,
-   "persons": 5,
    "kind": "word",
    "identifying": false
   },
@@ -727340,20 +728415,20 @@
    "identifying": false
   },
   {
-   "id": "t-hurst",
-   "token": "Hurst",
-   "names": 10,
-   "candidacies": 19,
-   "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-independence",
    "token": "Independence",
    "names": 1,
    "candidacies": 19,
    "persons": 0,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-ker",
+   "token": "Ker",
+   "names": 7,
+   "candidacies": 19,
+   "persons": 7,
    "kind": "word",
    "identifying": false
   },
@@ -727514,6 +728589,15 @@
    "id": "t-mcmillan",
    "token": "McMillan",
    "names": 13,
+   "candidacies": 19,
+   "persons": 12,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcphillips",
+   "token": "McPhillips",
+   "names": 12,
    "candidacies": 19,
    "persons": 12,
    "kind": "word",
@@ -727880,6 +728964,15 @@
    "identifying": false
   },
   {
+   "id": "t-brogan",
+   "token": "Brogan",
+   "names": 14,
+   "candidacies": 18,
+   "persons": 13,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-bullick",
    "token": "Bullick",
    "names": 6,
@@ -728132,15 +729225,6 @@
    "identifying": false
   },
   {
-   "id": "t-ker",
-   "token": "Ker",
-   "names": 7,
-   "candidacies": 18,
-   "persons": 7,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-kiernan",
    "token": "Kiernan",
    "names": 8,
@@ -728213,18 +729297,18 @@
    "identifying": false
   },
   {
-   "id": "t-mcgurk",
-   "token": "McGurk",
-   "names": 10,
+   "id": "t-mccarry",
+   "token": "McCarry",
+   "names": 6,
    "candidacies": 18,
-   "persons": 11,
+   "persons": 8,
    "kind": "word",
    "identifying": false
   },
   {
-   "id": "t-mcphillips",
-   "token": "McPhillips",
-   "names": 11,
+   "id": "t-mcgurk",
+   "token": "McGurk",
+   "names": 10,
    "candidacies": 18,
    "persons": 11,
    "kind": "word",
@@ -728389,15 +729473,6 @@
    "names": 9,
    "candidacies": 17,
    "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-brogan",
-   "token": "Brogan",
-   "names": 13,
-   "candidacies": 17,
-   "persons": 12,
    "kind": "word",
    "identifying": false
   },
@@ -728717,6 +729792,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-cavana",
+   "token": "M'Cavana",
+   "names": 6,
+   "candidacies": 17,
+   "persons": 4,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-kay",
    "token": "M'Kay",
    "names": 10,
@@ -728762,11 +729846,20 @@
    "identifying": false
   },
   {
-   "id": "t-mcconaghy",
-   "token": "McConaghy",
-   "names": 6,
+   "id": "t-mcalister",
+   "token": "McAlister",
+   "names": 11,
    "candidacies": 17,
-   "persons": 6,
+   "persons": 11,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mccarron",
+   "token": "McCarron",
+   "names": 9,
+   "candidacies": 17,
+   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -729473,15 +730566,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-cavana",
-   "token": "M'Cavana",
-   "names": 6,
-   "candidacies": 16,
-   "persons": 4,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-cullagh",
    "token": "M'Cullagh",
    "names": 10,
@@ -729532,33 +730616,6 @@
    "names": 10,
    "candidacies": 16,
    "persons": 11,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcalister",
-   "token": "McAlister",
-   "names": 11,
-   "candidacies": 16,
-   "persons": 10,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mccarron",
-   "token": "McCarron",
-   "names": 9,
-   "candidacies": 16,
-   "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mccarry",
-   "token": "McCarry",
-   "names": 6,
-   "candidacies": 16,
-   "persons": 7,
    "kind": "word",
    "identifying": false
   },
@@ -730229,6 +731286,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-dermott",
+   "token": "M'Dermott",
+   "names": 7,
+   "candidacies": 15,
+   "persons": 8,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-donald",
    "token": "M'Donald",
    "names": 8,
@@ -730240,6 +731306,15 @@
   {
    "id": "t-m-ilroy",
    "token": "M'Ilroy",
+   "names": 7,
+   "candidacies": 15,
+   "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-manus",
+   "token": "M'Manus",
    "names": 7,
    "candidacies": 15,
    "persons": 7,
@@ -730342,6 +731417,15 @@
    "names": 5,
    "candidacies": 15,
    "persons": 5,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcpherson",
+   "token": "McPherson",
+   "names": 7,
+   "candidacies": 15,
+   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -731003,29 +732087,11 @@
    "identifying": false
   },
   {
-   "id": "t-m-dermott",
-   "token": "M'Dermott",
-   "names": 7,
-   "candidacies": 14,
-   "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-farland",
    "token": "M'Farland",
    "names": 7,
    "candidacies": 14,
    "persons": 9,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-manus",
-   "token": "M'Manus",
-   "names": 7,
-   "candidacies": 14,
-   "persons": 7,
    "kind": "word",
    "identifying": false
   },
@@ -731984,6 +733050,15 @@
    "identifying": false
   },
   {
+   "id": "t-mccaughan",
+   "token": "McCaughan",
+   "names": 7,
+   "candidacies": 13,
+   "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mccauley",
    "token": "McCauley",
    "names": 10,
@@ -732007,6 +733082,15 @@
    "names": 6,
    "candidacies": 13,
    "persons": 6,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcgill",
+   "token": "McGill",
+   "names": 9,
+   "candidacies": 13,
+   "persons": 9,
    "kind": "word",
    "identifying": false
   },
@@ -732038,17 +733122,17 @@
    "identifying": false
   },
   {
-   "id": "t-mcpherson",
-   "token": "McPherson",
-   "names": 6,
+   "id": "t-mcquade",
+   "token": "McQuade",
+   "names": 5,
    "candidacies": 13,
    "persons": 6,
    "kind": "word",
    "identifying": false
   },
   {
-   "id": "t-mcquade",
-   "token": "McQuade",
+   "id": "t-mcsparran",
+   "token": "McSparran",
    "names": 5,
    "candidacies": 13,
    "persons": 6,
@@ -732772,6 +733856,15 @@
    "names": 9,
    "candidacies": 12,
    "persons": 7,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-curdy",
+   "token": "M'Curdy",
+   "names": 7,
+   "candidacies": 12,
+   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -733730,15 +734823,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-curdy",
-   "token": "M'Curdy",
-   "names": 6,
-   "candidacies": 11,
-   "persons": 7,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-gowan",
    "token": "M'Gowan",
    "names": 8,
@@ -733847,15 +734931,6 @@
    "identifying": false
   },
   {
-   "id": "t-mccaughan",
-   "token": "McCaughan",
-   "names": 7,
-   "candidacies": 11,
-   "persons": 6,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-mcclarty",
    "token": "McClarty",
    "names": 1,
@@ -733901,15 +734976,6 @@
    "identifying": false
   },
   {
-   "id": "t-mcgill",
-   "token": "McGill",
-   "names": 8,
-   "candidacies": 11,
-   "persons": 8,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-mcgivern",
    "token": "McGivern",
    "names": 9,
@@ -733951,15 +735017,6 @@
    "names": 4,
    "candidacies": 11,
    "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcsparran",
-   "token": "McSparran",
-   "names": 4,
-   "candidacies": 11,
-   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -734257,6 +735314,15 @@
    "names": 3,
    "candidacies": 10,
    "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-baillie",
+   "token": "Baillie",
+   "names": 6,
+   "candidacies": 10,
+   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -735044,6 +736110,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-gimpsey",
+   "token": "M'Gimpsey",
+   "names": 5,
+   "candidacies": 10,
+   "persons": 5,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-girr",
    "token": "M'Girr",
    "names": 4,
@@ -735058,6 +736133,15 @@
    "names": 6,
    "candidacies": 10,
    "persons": 5,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-vitty",
+   "token": "M'Vitty",
+   "names": 8,
+   "candidacies": 10,
+   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -735616,15 +736700,6 @@
    "names": 3,
    "candidacies": 9,
    "persons": 6,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-baillie",
-   "token": "Baillie",
-   "names": 6,
-   "candidacies": 9,
-   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -736430,6 +737505,24 @@
    "identifying": false
   },
   {
+   "id": "t-m-cambridge",
+   "token": "M'Cambridge",
+   "names": 3,
+   "candidacies": 9,
+   "persons": 4,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-caughan",
+   "token": "M'Caughan",
+   "names": 6,
+   "candidacies": 9,
+   "persons": 4,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-clay",
    "token": "M'Clay",
    "names": 4,
@@ -736453,15 +737546,6 @@
    "names": 5,
    "candidacies": 9,
    "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-gimpsey",
-   "token": "M'Gimpsey",
-   "names": 5,
-   "candidacies": 9,
-   "persons": 5,
    "kind": "word",
    "identifying": false
   },
@@ -736502,11 +737586,11 @@
    "identifying": false
   },
   {
-   "id": "t-m-vitty",
-   "token": "M'Vitty",
+   "id": "t-m-veigh",
+   "token": "M'Veigh",
    "names": 7,
    "candidacies": 9,
-   "persons": 5,
+   "persons": 8,
    "kind": "word",
    "identifying": false
   },
@@ -736705,6 +737789,15 @@
    "names": 2,
    "candidacies": 9,
    "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mohan",
+   "token": "Mohan",
+   "names": 6,
+   "candidacies": 9,
+   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -737488,6 +738581,15 @@
    "names": 1,
    "candidacies": 8,
    "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-creswell",
+   "token": "Creswell",
+   "names": 5,
+   "candidacies": 8,
+   "persons": 3,
    "kind": "word",
    "identifying": false
   },
@@ -738302,29 +739404,11 @@
    "identifying": false
   },
   {
-   "id": "t-m-cambridge",
-   "token": "M'Cambridge",
-   "names": 3,
-   "candidacies": 8,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-cammon",
    "token": "M'Cammon",
    "names": 6,
    "candidacies": 8,
    "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-caughan",
-   "token": "M'Caughan",
-   "names": 6,
-   "candidacies": 8,
-   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -738433,15 +739517,6 @@
    "names": 5,
    "candidacies": 8,
    "persons": 6,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-veigh",
-   "token": "M'Veigh",
-   "names": 6,
-   "candidacies": 8,
-   "persons": 7,
    "kind": "word",
    "identifying": false
   },
@@ -738734,15 +739809,6 @@
    "identifying": false
   },
   {
-   "id": "t-mohan",
-   "token": "Mohan",
-   "names": 5,
-   "candidacies": 8,
-   "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-muir",
    "token": "Muir",
    "names": 1,
@@ -738910,6 +739976,15 @@
    "names": 3,
    "candidacies": 8,
    "persons": 3,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-reeves",
+   "token": "Reeves",
+   "names": 6,
+   "candidacies": 8,
+   "persons": 6,
    "kind": "word",
    "identifying": false
   },
@@ -739697,15 +740772,6 @@
    "identifying": false
   },
   {
-   "id": "t-creswell",
-   "token": "Creswell",
-   "names": 5,
-   "candidacies": 7,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-crichton",
    "token": "Crichton",
    "names": 5,
@@ -739783,6 +740849,15 @@
    "names": 3,
    "candidacies": 7,
    "persons": 4,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-devenny",
+   "token": "Devenny",
+   "names": 4,
+   "candidacies": 7,
+   "persons": 3,
    "kind": "word",
    "identifying": false
   },
@@ -741146,15 +742221,6 @@
    "identifying": false
   },
   {
-   "id": "t-reeves",
-   "token": "Reeves",
-   "names": 5,
-   "candidacies": 7,
-   "persons": 5,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-rickard",
    "token": "Rickard",
    "names": 3,
@@ -742172,6 +743238,15 @@
    "identifying": false
   },
   {
+   "id": "t-cotton",
+   "token": "Cotton",
+   "names": 4,
+   "candidacies": 6,
+   "persons": 4,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-coulson",
    "token": "Coulson",
    "names": 3,
@@ -742258,15 +743333,6 @@
    "names": 3,
    "candidacies": 6,
    "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-devenny",
-   "token": "Devenny",
-   "names": 3,
-   "candidacies": 6,
-   "persons": 2,
    "kind": "word",
    "identifying": false
   },
@@ -743225,6 +744291,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-conaghy",
+   "token": "M'Conaghy",
+   "names": 2,
+   "candidacies": 6,
+   "persons": 3,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-cosh",
    "token": "M'Cosh",
    "names": 3,
@@ -743245,6 +744320,15 @@
   {
    "id": "t-m-entee",
    "token": "M'Entee",
+   "names": 4,
+   "candidacies": 6,
+   "persons": 3,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-ferran",
+   "token": "M'Ferran",
    "names": 4,
    "candidacies": 6,
    "persons": 3,
@@ -744094,6 +745178,15 @@
    "names": 2,
    "candidacies": 6,
    "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-rinchey",
+   "token": "Rinchey",
+   "names": 2,
+   "candidacies": 6,
+   "persons": 1,
    "kind": "word",
    "identifying": false
   },
@@ -745064,15 +746157,6 @@
    "id": "t-cosby",
    "token": "Cosby",
    "names": 2,
-   "candidacies": 5,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-cotton",
-   "token": "Cotton",
-   "names": 3,
    "candidacies": 5,
    "persons": 3,
    "kind": "word",
@@ -746105,6 +747189,15 @@
    "identifying": false
   },
   {
+   "id": "t-livingstone",
+   "token": "Livingstone",
+   "names": 5,
+   "candidacies": 5,
+   "persons": 5,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-loan",
    "token": "Loan",
    "names": 3,
@@ -746213,15 +747306,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-conaghy",
-   "token": "M'Conaghy",
-   "names": 2,
-   "candidacies": 5,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-corkell",
    "token": "M'Corkell",
    "names": 4,
@@ -746254,15 +747338,6 @@
    "names": 2,
    "candidacies": 5,
    "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-ferran",
-   "token": "M'Ferran",
-   "names": 4,
-   "candidacies": 5,
-   "persons": 3,
    "kind": "word",
    "identifying": false
   },
@@ -746326,6 +747401,15 @@
    "names": 3,
    "candidacies": 5,
    "persons": 3,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-vea",
+   "token": "M'Vea",
+   "names": 4,
+   "candidacies": 5,
+   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -746510,6 +747594,15 @@
    "identifying": false
   },
   {
+   "id": "t-mcavinney",
+   "token": "McAvinney",
+   "names": 2,
+   "candidacies": 5,
+   "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mcbarron",
    "token": "McBarron",
    "names": 3,
@@ -746524,6 +747617,15 @@
    "names": 3,
    "candidacies": 5,
    "persons": 3,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-mcc",
+   "token": "McC",
+   "names": 5,
+   "candidacies": 5,
+   "persons": 5,
    "kind": "word",
    "identifying": false
   },
@@ -747230,15 +748332,6 @@
    "identifying": false
   },
   {
-   "id": "t-rinchey",
-   "token": "Rinchey",
-   "names": 2,
-   "candidacies": 5,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-robbins",
    "token": "Robbins",
    "names": 4,
@@ -747577,6 +748670,15 @@
    "names": 4,
    "candidacies": 5,
    "persons": 4,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-stevens",
+   "token": "Stevens",
+   "names": 3,
+   "candidacies": 5,
+   "persons": 2,
    "kind": "word",
    "identifying": false
   },
@@ -748288,6 +749390,15 @@
    "names": 2,
    "candidacies": 4,
    "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-bonugli",
+   "token": "Bonugli",
+   "names": 4,
+   "candidacies": 4,
+   "persons": 3,
    "kind": "word",
    "identifying": false
   },
@@ -749966,15 +751077,6 @@
    "identifying": false
   },
   {
-   "id": "t-livingstone",
-   "token": "Livingstone",
-   "names": 4,
-   "candidacies": 4,
-   "persons": 4,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-lo",
    "token": "Lo",
    "names": 1,
@@ -750079,6 +751181,15 @@
    "names": 2,
    "candidacies": 4,
    "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-cafferty",
+   "token": "M'Cafferty",
+   "names": 4,
+   "candidacies": 4,
+   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -750290,15 +751401,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-vea",
-   "token": "M'Vea",
-   "names": 4,
-   "candidacies": 4,
-   "persons": 4,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-williams",
    "token": "M'Williams",
    "names": 2,
@@ -750488,6 +751590,15 @@
    "identifying": false
   },
   {
+   "id": "t-marley",
+   "token": "Marley",
+   "names": 2,
+   "candidacies": 4,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-marriott",
    "token": "Marriott",
    "names": 2,
@@ -750556,24 +751667,6 @@
    "names": 2,
    "candidacies": 4,
    "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcavinney",
-   "token": "McAvinney",
-   "names": 2,
-   "candidacies": 4,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-mcc",
-   "token": "McC",
-   "names": 4,
-   "candidacies": 4,
-   "persons": 4,
    "kind": "word",
    "identifying": false
   },
@@ -750970,6 +752063,15 @@
    "names": 2,
    "candidacies": 4,
    "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-nabney",
+   "token": "Nabney",
+   "names": 2,
+   "candidacies": 4,
+   "persons": 3,
    "kind": "word",
    "identifying": false
   },
@@ -751697,15 +752799,6 @@
    "id": "t-stearne",
    "token": "Stearne",
    "names": 2,
-   "candidacies": 4,
-   "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-stevens",
-   "token": "Stevens",
-   "names": 3,
    "candidacies": 4,
    "persons": 2,
    "kind": "word",
@@ -752644,15 +753737,6 @@
    "names": 2,
    "candidacies": 3,
    "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-bonugli",
-   "token": "Bonugli",
-   "names": 3,
-   "candidacies": 3,
-   "persons": 2,
    "kind": "word",
    "identifying": false
   },
@@ -754961,6 +756045,15 @@
    "identifying": false
   },
   {
+   "id": "t-lowen",
+   "token": "Lowen",
+   "names": 1,
+   "candidacies": 3,
+   "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-anallen",
    "token": "M'Anallen",
    "names": 2,
@@ -754972,15 +756065,6 @@
   {
    "id": "t-m-avoy",
    "token": "M'Avoy",
-   "names": 3,
-   "candidacies": 3,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-cafferty",
-   "token": "M'Cafferty",
    "names": 3,
    "candidacies": 3,
    "persons": 3,
@@ -755009,6 +756093,15 @@
    "id": "t-m-clenaghan",
    "token": "M'Clenaghan",
    "names": 3,
+   "candidacies": 3,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-conaghie",
+   "token": "M'Conaghie",
+   "names": 2,
    "candidacies": 3,
    "persons": 2,
    "kind": "word",
@@ -755164,6 +756257,15 @@
    "names": 2,
    "candidacies": 3,
    "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-m-quade",
+   "token": "M'Quade",
+   "names": 3,
+   "candidacies": 3,
+   "persons": 3,
    "kind": "word",
    "identifying": false
   },
@@ -755389,15 +756491,6 @@
    "names": 2,
    "candidacies": 3,
    "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-marley",
-   "token": "Marley",
-   "names": 1,
-   "candidacies": 3,
-   "persons": 1,
    "kind": "word",
    "identifying": false
   },
@@ -756170,15 +757263,6 @@
    "id": "t-micheal",
    "token": "Mícheál",
    "names": 3,
-   "candidacies": 3,
-   "persons": 3,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-nabney",
-   "token": "Nabney",
-   "names": 2,
    "candidacies": 3,
    "persons": 3,
    "kind": "word",
@@ -760298,6 +761382,15 @@
    "identifying": false
   },
   {
+   "id": "t-faith",
+   "token": "Faith",
+   "names": 1,
+   "candidacies": 2,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-fannon",
    "token": "Fannon",
    "names": 1,
@@ -762269,15 +763362,6 @@
    "identifying": false
   },
   {
-   "id": "t-lowen",
-   "token": "Lowen",
-   "names": 1,
-   "candidacies": 2,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-lowth",
    "token": "Lowth",
    "names": 1,
@@ -762476,15 +763560,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-conaghie",
-   "token": "M'Conaghie",
-   "names": 2,
-   "candidacies": 2,
-   "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-connachie",
    "token": "M'Connachie",
    "names": 1,
@@ -762674,6 +763749,15 @@
    "identifying": false
   },
   {
+   "id": "t-m-kibben",
+   "token": "M'Kibben",
+   "names": 1,
+   "candidacies": 2,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-m-larin",
    "token": "M'Larin",
    "names": 2,
@@ -762730,15 +763814,6 @@
   {
    "id": "t-m-phillips",
    "token": "M'Phillips",
-   "names": 2,
-   "candidacies": 2,
-   "persons": 2,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-m-quade",
-   "token": "M'Quade",
    "names": 2,
    "candidacies": 2,
    "persons": 2,
@@ -763457,6 +764532,15 @@
    "identifying": false
   },
   {
+   "id": "t-mccouaig",
+   "token": "McCouaig",
+   "names": 2,
+   "candidacies": 2,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-mccreanor",
    "token": "McCreanor",
    "names": 1,
@@ -764098,6 +765182,15 @@
   {
    "id": "t-michel",
    "token": "Michel",
+   "names": 2,
+   "candidacies": 2,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-michl",
+   "token": "Michl",
    "names": 2,
    "candidacies": 2,
    "persons": 2,
@@ -765950,6 +767043,15 @@
    "identifying": false
   },
   {
+   "id": "t-speedy",
+   "token": "Speedy",
+   "names": 2,
+   "candidacies": 2,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-spurle",
    "token": "Spurle",
    "names": 1,
@@ -766492,6 +767594,15 @@
   {
    "id": "t-vikki",
    "token": "Vikki",
+   "names": 2,
+   "candidacies": 2,
+   "persons": 2,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-vint",
+   "token": "Vint",
    "names": 2,
    "candidacies": 2,
    "persons": 2,
@@ -767761,6 +768872,15 @@
   {
    "id": "t-aswegen",
    "token": "Aswegen",
+   "names": 1,
+   "candidacies": 1,
+   "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-atchinson",
+   "token": "Atchinson",
    "names": 1,
    "candidacies": 1,
    "persons": 1,
@@ -773186,15 +774306,6 @@
    "identifying": false
   },
   {
-   "id": "t-faith",
-   "token": "Faith",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-faithful",
    "token": "Faithful",
    "names": 1,
@@ -773323,6 +774434,15 @@
   {
    "id": "t-fearghail",
    "token": "Fearghail",
+   "names": 1,
+   "candidacies": 1,
+   "persons": 1,
+   "kind": "word",
+   "identifying": false
+  },
+  {
+   "id": "t-fedele",
+   "token": "Fedele",
    "names": 1,
    "candidacies": 1,
    "persons": 1,
@@ -779234,15 +780354,6 @@
    "identifying": false
   },
   {
-   "id": "t-m-kibben",
-   "token": "M'Kibben",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-m-kitterick",
    "token": "M'Kitterick",
    "names": 1,
@@ -781133,15 +782244,6 @@
    "identifying": false
   },
   {
-   "id": "t-mccouaig",
-   "token": "McCouaig",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-mccrave",
    "token": "McCrave",
    "names": 1,
@@ -782494,15 +783596,6 @@
   {
    "id": "t-michele",
    "token": "Michele",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-michl",
-   "token": "Michl",
    "names": 1,
    "candidacies": 1,
    "persons": 1,
@@ -787181,15 +788274,6 @@
    "identifying": false
   },
   {
-   "id": "t-speedy",
-   "token": "Speedy",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
    "id": "t-spellman",
    "token": "Spellman",
    "names": 1,
@@ -788767,15 +789851,6 @@
   {
    "id": "t-vince",
    "token": "Vince",
-   "names": 1,
-   "candidacies": 1,
-   "persons": 1,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-vint",
-   "token": "Vint",
    "names": 1,
    "candidacies": 1,
    "persons": 1,
@@ -791687,6 +792762,16 @@
    ]
   },
   {
+   "nameId": "n-a-mcsparran",
+   "personId": 173369,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-a-menzies",
    "personId": 140250,
    "candidacies": 1,
@@ -791734,6 +792819,16 @@
    "lastYear": 1926,
    "bodies": [
     "keady-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-a-montague",
+   "personId": 173370,
+   "candidacies": 1,
+   "firstYear": 1936,
+   "lastYear": 1936,
+   "bodies": [
+    "omagh-rural-district-council"
    ]
   },
   {
@@ -798476,6 +799571,16 @@
    ]
   },
   {
+   "nameId": "n-alexander-m-curdy",
+   "personId": 173359,
+   "candidacies": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-alexander-m-gladdery",
    "personId": 173079,
    "candidacies": 1,
@@ -798603,6 +799708,16 @@
    "lastYear": 1971,
    "bodies": [
     "belfast-county-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-alexander-mcc-dickson",
+   "personId": 173371,
+   "candidacies": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
+   "bodies": [
+    "down-county-council"
    ]
   },
   {
@@ -799539,8 +800654,8 @@
   {
    "nameId": "n-alfred-gilpin",
    "personId": 136339,
-   "candidacies": 1,
-   "firstYear": 1955,
+   "candidacies": 2,
+   "firstYear": 1939,
    "lastYear": 1955,
    "bodies": [
     "moira-rural-district-council"
@@ -799569,7 +800684,7 @@
   {
    "nameId": "n-alfred-hurst",
    "personId": 145239,
-   "candidacies": 5,
+   "candidacies": 6,
    "firstYear": 1936,
    "lastYear": 1961,
    "bodies": [
@@ -799741,9 +800856,9 @@
   {
    "nameId": "n-alfred-russell",
    "personId": 144122,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1949,
-   "lastYear": 1958,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ]
@@ -801795,6 +802910,16 @@
    ]
   },
   {
+   "nameId": "n-andrew-faith",
+   "personId": 173372,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "limavady-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-andrew-fay",
    "personId": 108643,
    "candidacies": 1,
@@ -802882,6 +804007,16 @@
    ]
   },
   {
+   "nameId": "n-andrew-price-mcconaghy",
+   "personId": 173354,
+   "candidacies": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-andrew-r-duncan",
    "personId": 145349,
    "candidacies": 2,
@@ -803264,7 +804399,7 @@
   {
    "nameId": "n-andrew-wilson",
    "personId": 136323,
-   "candidacies": 7,
+   "candidacies": 8,
    "firstYear": 1933,
    "lastYear": 1952,
    "bodies": [
@@ -808422,6 +809557,16 @@
    "lastYear": 1993,
    "bodies": [
     "local-government"
+   ]
+  },
+  {
+   "nameId": "n-archie-mcsparran",
+   "personId": 173373,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
    ]
   },
   {
@@ -815553,6 +816698,16 @@
    "candidacies": 1,
    "firstYear": 1936,
    "lastYear": 1936,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-bernard-morrison",
+   "personId": 173374,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
    "bodies": [
     "dungannon-urban-district-council"
    ]
@@ -824659,6 +825814,16 @@
    "lastYear": 1946,
    "bodies": [
     "portrush-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-c-neill",
+   "personId": 143240,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
    ]
   },
   {
@@ -841870,6 +843035,16 @@
    ]
   },
   {
+   "nameId": "n-d-c-reeves",
+   "personId": 173375,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-d-c-rowntree",
    "personId": 140523,
    "candidacies": 1,
@@ -845839,6 +847014,16 @@
    ]
   },
   {
+   "nameId": "n-daniel-j-mcalister",
+   "personId": 173376,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-daniel-j-morris",
    "personId": 157134,
    "candidacies": 1,
@@ -846032,8 +847217,8 @@
   {
    "nameId": "n-daniel-kirk-m-ferran",
    "personId": 139772,
-   "candidacies": 1,
-   "firstYear": 1928,
+   "candidacies": 2,
+   "firstYear": 1925,
    "lastYear": 1928,
    "bodies": [
     "whitehead-urban-district-council"
@@ -846423,6 +847608,16 @@
    ]
   },
   {
+   "nameId": "n-daniel-mcallister",
+   "personId": 173377,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-daniel-mcalonan",
    "personId": 108169,
    "candidacies": 1,
@@ -846491,6 +847686,16 @@
    "lastYear": 1930,
    "bodies": [
     "south-down-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-daniel-mccouaig",
+   "personId": 173378,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
    ]
   },
   {
@@ -850752,7 +851957,7 @@
   {
    "nameId": "n-david-j-r-ker",
    "personId": 144428,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1958,
    "lastYear": 1964,
    "bodies": [
@@ -851038,9 +852243,9 @@
   {
    "nameId": "n-david-l-m-nevin",
    "personId": 145523,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1930,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ]
@@ -864784,6 +865989,16 @@
    ]
   },
   {
+   "nameId": "n-e-fearon",
+   "personId": 173379,
+   "candidacies": 1,
+   "firstYear": 1967,
+   "lastYear": 1967,
+   "bodies": [
+    "warrenpoint-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-e-ferguson",
    "personId": 145552,
    "candidacies": 1,
@@ -870369,9 +871584,9 @@
   {
    "nameId": "n-edward-k-mcgrady",
    "personId": 145584,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ]
@@ -873558,6 +874773,16 @@
    "lastYear": 1952,
    "bodies": [
     "castlereagh-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-elizabeth-ferguson-montgomery",
+   "personId": 173380,
+   "candidacies": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
    ]
   },
   {
@@ -880451,6 +881676,16 @@
    ]
   },
   {
+   "nameId": "n-fedele-bonugli",
+   "personId": 173381,
+   "candidacies": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-feeney",
    "personId": 106671,
    "candidacies": 1,
@@ -885518,8 +886753,8 @@
   {
    "nameId": "n-francis-s-neill",
    "personId": 139329,
-   "candidacies": 2,
-   "firstYear": 1930,
+   "candidacies": 3,
+   "firstYear": 1925,
    "lastYear": 1933,
    "bodies": [
     "whitehead-urban-district-council"
@@ -887260,6 +888495,16 @@
    "candidacies": 1,
    "firstYear": 1955,
    "lastYear": 1955,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-frank-mccarry",
+   "personId": 173355,
+   "candidacies": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -894066,9 +895311,9 @@
   {
    "nameId": "n-george-baillie",
    "personId": 136634,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1899,
-   "lastYear": 1924,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ]
@@ -896463,7 +897708,7 @@
   {
    "nameId": "n-george-lowen-wilson",
    "personId": 144157,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1955,
    "lastYear": 1967,
    "bodies": [
@@ -904709,6 +905954,16 @@
    ]
   },
   {
+   "nameId": "n-h-bamford",
+   "personId": 173382,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-h-bell",
    "personId": 144472,
    "candidacies": 3,
@@ -905956,6 +907211,16 @@
    ]
   },
   {
+   "nameId": "n-h-m-donaldson",
+   "personId": 173383,
+   "candidacies": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newtownards-borough-council"
+   ]
+  },
+  {
    "nameId": "n-h-m-f-stewart",
    "personId": 144956,
    "candidacies": 1,
@@ -906885,6 +908150,16 @@
    "lastYear": 1964,
    "bodies": [
     "tandragee-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-h-speedy",
+   "personId": 173384,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
    ]
   },
   {
@@ -909763,7 +911038,7 @@
   {
    "nameId": "n-henry-boles",
    "personId": 143957,
-   "candidacies": 16,
+   "candidacies": 17,
    "firstYear": 1924,
    "lastYear": 1964,
    "bodies": [
@@ -910525,8 +911800,8 @@
   {
    "nameId": "n-henry-hayes",
    "personId": 139359,
-   "candidacies": 2,
-   "firstYear": 1927,
+   "candidacies": 3,
+   "firstYear": 1924,
    "lastYear": 1930,
    "bodies": [
     "carrickfergus-borough-council"
@@ -910969,7 +912244,7 @@
   {
    "nameId": "n-henry-m-cavana",
    "personId": 138905,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1923,
    "lastYear": 1930,
    "bodies": [
@@ -912249,9 +913524,9 @@
   {
    "nameId": "n-henry-wright",
    "personId": 144479,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ]
@@ -914201,6 +915476,16 @@
    ]
   },
   {
+   "nameId": "n-hugh-atchinson",
+   "personId": 173385,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-hugh-b-mcnulty",
    "personId": 134203,
    "candidacies": 1,
@@ -914469,6 +915754,16 @@
    "lastYear": 1943,
    "bodies": [
     "dail-eireann"
+   ]
+  },
+  {
+   "nameId": "n-hugh-campbell",
+   "personId": 173386,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballymoney-urban-district-council"
    ]
   },
   {
@@ -915181,7 +916476,7 @@
   {
    "nameId": "n-hugh-gray",
    "personId": 143987,
-   "candidacies": 7,
+   "candidacies": 8,
    "firstYear": 1914,
    "lastYear": 1964,
    "bodies": [
@@ -916840,9 +918135,9 @@
   {
    "nameId": "n-hugh-osborne",
    "personId": 145880,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1924,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -919141,6 +920436,16 @@
    "lastYear": 1933,
    "bodies": [
     "bangor-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-isaac-baxter",
+   "personId": 173387,
+   "candidacies": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newtownards-borough-council"
    ]
   },
   {
@@ -922010,11 +923315,12 @@
   {
    "nameId": "n-j-coulter",
    "personId": 148060,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1946,
    "lastYear": 1946,
    "bodies": [
-    "enniskillen-rural-district-council"
+    "enniskillen-rural-district-council",
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -922611,6 +923917,16 @@
    ]
   },
   {
+   "nameId": "n-j-dickson",
+   "personId": 173388,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-j-dixon",
    "personId": 141138,
    "candidacies": 1,
@@ -922763,9 +924079,9 @@
   {
    "nameId": "n-j-doran",
    "personId": 141140,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1932,
-   "lastYear": 1932,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ]
@@ -924339,11 +925655,12 @@
   {
    "nameId": "n-j-graham",
    "personId": 135583,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1946,
    "lastYear": 1946,
    "bodies": [
-    "armagh-county-council"
+    "armagh-county-council",
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -924384,6 +925701,16 @@
    "lastYear": 1958,
    "bodies": [
     "ballyclare-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-j-grant",
+   "personId": 173389,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
    ]
   },
   {
@@ -926188,6 +927515,16 @@
    ]
   },
   {
+   "nameId": "n-j-j-mohan",
+   "personId": 173390,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-j-j-molloy",
    "personId": 141210,
    "candidacies": 1,
@@ -926676,6 +928013,16 @@
    "candidacies": 1,
    "firstYear": 1949,
    "lastYear": 1949,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-j-keenan",
+   "personId": 173391,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ]
@@ -927184,6 +928531,16 @@
    ]
   },
   {
+   "nameId": "n-j-livingstone",
+   "personId": 173392,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-j-logan",
    "personId": 139413,
    "candidacies": 2,
@@ -927453,6 +928810,16 @@
    "lastYear": 1936,
    "bodies": [
     "portstewart-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-j-m-cafferty",
+   "personId": 173360,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
    ]
   },
   {
@@ -928007,6 +929374,16 @@
    ]
   },
   {
+   "nameId": "n-j-m-kibben",
+   "personId": 173361,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-j-m-kibbin",
    "personId": 139886,
    "candidacies": 2,
@@ -928139,9 +929516,9 @@
   {
    "nameId": "n-j-m-manus",
    "personId": 139166,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1926,
-   "lastYear": 1936,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ]
@@ -928280,9 +929657,9 @@
   {
    "nameId": "n-j-m-poots",
    "personId": 141236,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1946,
-   "lastYear": 1949,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ]
@@ -928717,6 +930094,16 @@
    "lastYear": 1920,
    "bodies": [
     "belfast-county-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-j-martin",
+   "personId": 173393,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "north-down-rural-district-council"
    ]
   },
   {
@@ -930303,6 +931690,16 @@
    ]
   },
   {
+   "nameId": "n-j-p-m-govern",
+   "personId": 173362,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-j-p-mcauliffe",
    "personId": 131616,
    "candidacies": 1,
@@ -930857,9 +932254,9 @@
   {
    "nameId": "n-j-r-stevens",
    "personId": 141305,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1932,
-   "lastYear": 1932,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ]
@@ -934788,9 +936185,9 @@
   {
    "nameId": "n-james-a-m-caughan",
    "personId": 144981,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1933,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -935090,9 +936487,9 @@
   {
    "nameId": "n-james-allen",
    "personId": 144527,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1924,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "moira-rural-district-council"
    ]
@@ -936036,9 +937433,9 @@
   {
    "nameId": "n-james-boyd",
    "personId": 144057,
-   "candidacies": 4,
+   "candidacies": 5,
    "firstYear": 1924,
-   "lastYear": 1939,
+   "lastYear": 1958,
    "bodies": [
     "north-down-rural-district-council"
    ]
@@ -937337,6 +938734,16 @@
    ]
   },
   {
+   "nameId": "n-james-clarke",
+   "personId": 173394,
+   "candidacies": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "ballycastle-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-james-clayton",
    "personId": 100376,
    "candidacies": 6,
@@ -938406,6 +939813,16 @@
    ]
   },
   {
+   "nameId": "n-james-d-hart",
+   "personId": 173395,
+   "candidacies": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-james-d-henry",
    "personId": 141127,
    "candidacies": 1,
@@ -939111,8 +940528,8 @@
   {
    "nameId": "n-james-donnelly",
    "personId": 141411,
-   "candidacies": 3,
-   "firstYear": 1958,
+   "candidacies": 4,
+   "firstYear": 1955,
    "lastYear": 1964,
    "bodies": [
     "dungannon-urban-district-council",
@@ -939423,8 +940840,8 @@
   {
    "nameId": "n-james-dunlop",
    "personId": 146107,
-   "candidacies": 4,
-   "firstYear": 1961,
+   "candidacies": 5,
+   "firstYear": 1939,
    "lastYear": 1967,
    "bodies": [
     "ballymoney-rural-district-council",
@@ -939715,8 +941132,8 @@
   {
    "nameId": "n-james-elliott",
    "personId": 141417,
-   "candidacies": 2,
-   "firstYear": 1926,
+   "candidacies": 3,
+   "firstYear": 1925,
    "lastYear": 1949,
    "bodies": [
     "fermanagh-county-council",
@@ -940761,7 +942178,7 @@
   {
    "nameId": "n-james-gault",
    "personId": 108077,
-   "candidacies": 2,
+   "candidacies": 4,
    "firstYear": 1952,
    "lastYear": 1973,
    "bodies": [
@@ -941144,11 +942561,12 @@
   {
    "nameId": "n-james-goodwin",
    "personId": 144534,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1946,
    "lastYear": 1955,
    "bodies": [
-    "fermanagh-county-council"
+    "fermanagh-county-council",
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -941347,11 +942765,12 @@
   {
    "nameId": "n-james-greer",
    "personId": 146126,
-   "candidacies": 1,
-   "firstYear": 1967,
+   "candidacies": 2,
+   "firstYear": 1952,
    "lastYear": 1967,
    "bodies": [
-    "antrim-county-council"
+    "antrim-county-council",
+    "ballycastle-urban-district-council"
    ]
   },
   {
@@ -941793,6 +943212,16 @@
    "lastYear": 1950,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-james-hamill-wilson",
+   "personId": 173396,
+   "candidacies": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "ballymoney-rural-district-council"
    ]
   },
   {
@@ -942503,6 +943932,16 @@
    ]
   },
   {
+   "nameId": "n-james-hogan",
+   "personId": 173397,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-james-hogsett",
    "personId": 151146,
    "candidacies": 2,
@@ -942658,8 +944097,8 @@
   {
    "nameId": "n-james-hugh-m-vea",
    "personId": 143153,
-   "candidacies": 1,
-   "firstYear": 1927,
+   "candidacies": 2,
+   "firstYear": 1925,
    "lastYear": 1927,
    "bodies": [
     "whitehead-urban-district-council"
@@ -944727,7 +946166,7 @@
   {
    "nameId": "n-james-m-conaghy",
    "personId": 144320,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1933,
    "lastYear": 1946,
    "bodies": [
@@ -945724,9 +947163,9 @@
   {
    "nameId": "n-james-madden",
    "personId": 144545,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1927,
-   "lastYear": 1933,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ]
@@ -945810,6 +947249,16 @@
    "lastYear": 1939,
    "bodies": [
     "irvinestown-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-james-maguire",
+   "personId": 173398,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -947613,6 +949062,16 @@
    "bodies": [
     "local-government",
     "northern-ireland-assembly"
+   ]
+  },
+  {
+   "nameId": "n-james-mcquillan",
+   "personId": 173399,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -953314,6 +954773,16 @@
    "lastYear": 1964,
    "bodies": [
     "magherafelt-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-jas-r-m-vitty",
+   "personId": 173363,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -965697,7 +967166,7 @@
   {
    "nameId": "n-john-coffey",
    "personId": 144566,
-   "candidacies": 5,
+   "candidacies": 6,
    "firstYear": 1927,
    "lastYear": 1952,
    "bodies": [
@@ -975993,6 +977462,16 @@
    ]
   },
   {
+   "nameId": "n-john-l-stewart-moore",
+   "personId": 173400,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-john-la-touche",
    "personId": 125481,
    "candidacies": 5,
@@ -978986,6 +980465,16 @@
    ]
   },
   {
+   "nameId": "n-john-mccaughan",
+   "personId": 173356,
+   "candidacies": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-john-mccaughey",
    "personId": 134874,
    "candidacies": 2,
@@ -979573,6 +981062,16 @@
    ]
   },
   {
+   "nameId": "n-john-mcgill",
+   "personId": 173357,
+   "candidacies": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-john-mcgillycuddy",
    "personId": 123350,
    "candidacies": 1,
@@ -979949,6 +981448,16 @@
    ]
   },
   {
+   "nameId": "n-john-mckay",
+   "personId": 173401,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-john-mckeague",
    "personId": 38584,
    "candidacies": 3,
@@ -980079,6 +981588,16 @@
    "lastYear": 1950,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-john-mckenna",
+   "personId": 173402,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
    ]
   },
   {
@@ -988610,6 +990129,16 @@
    ]
   },
   {
+   "nameId": "n-john-william-adams",
+   "personId": 173403,
+   "candidacies": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-john-william-anderson",
    "personId": 137087,
    "candidacies": 1,
@@ -990968,6 +992497,16 @@
    ]
   },
   {
+   "nameId": "n-joseph-campbell",
+   "personId": 173404,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-joseph-canning",
    "personId": 139035,
    "candidacies": 3,
@@ -991796,8 +993335,8 @@
   {
    "nameId": "n-joseph-downey",
    "personId": 146417,
-   "candidacies": 3,
-   "firstYear": 1952,
+   "candidacies": 4,
+   "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
     "lisnaskea-rural-district-council"
@@ -992566,9 +994105,9 @@
   {
    "nameId": "n-joseph-henry-creswell",
    "personId": 145956,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1955,
-   "lastYear": 1955,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ]
@@ -993260,9 +994799,9 @@
   {
    "nameId": "n-joseph-lynn",
    "personId": 146434,
-   "candidacies": 1,
+   "candidacies": 3,
    "firstYear": 1946,
-   "lastYear": 1946,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -995270,6 +996809,16 @@
    "lastYear": 1920,
    "bodies": [
     "downpatrick-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-joseph-stewart",
+   "personId": 173405,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
    ]
   },
   {
@@ -1042140,6 +1043689,16 @@
    ]
   },
   {
+   "nameId": "n-michl-carson",
+   "personId": 173406,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-michl-fox",
    "personId": 146544,
    "candidacies": 1,
@@ -1044112,6 +1045671,16 @@
    "candidacies": 1,
    "firstYear": 1955,
    "lastYear": 1955,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-moore-mcconaghy",
+   "personId": 173358,
+   "candidacies": 2,
+   "firstYear": 1958,
+   "lastYear": 1964,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -1046540,8 +1048109,8 @@
   {
    "nameId": "n-n-m-kinstry",
    "personId": 139185,
-   "candidacies": 1,
-   "firstYear": 1931,
+   "candidacies": 2,
+   "firstYear": 1928,
    "lastYear": 1931,
    "bodies": [
     "ballyclare-urban-district-council"
@@ -1057220,6 +1058789,16 @@
    ]
   },
   {
+   "nameId": "n-p-j-m-veigh",
+   "personId": 173364,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "east-down-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-p-j-maginn",
    "personId": 135968,
    "candidacies": 1,
@@ -1057247,6 +1058826,16 @@
    "lastYear": 1967,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-p-j-marley",
+   "personId": 173407,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
    ]
   },
   {
@@ -1058031,6 +1059620,16 @@
    ]
   },
   {
+   "nameId": "n-p-m-cambridge",
+   "personId": 173365,
+   "candidacies": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "ballycastle-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-p-m-cann",
    "personId": 136250,
    "candidacies": 1,
@@ -1058534,8 +1060133,8 @@
   {
    "nameId": "n-p-mulligan",
    "personId": 144660,
-   "candidacies": 1,
-   "firstYear": 1958,
+   "candidacies": 2,
+   "firstYear": 1946,
    "lastYear": 1958,
    "bodies": [
     "lisnaskea-rural-district-council"
@@ -1069043,6 +1070642,16 @@
    ]
   },
   {
+   "nameId": "n-patrick-g-m-quade",
+   "personId": 173366,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-patrick-g-m-quaid",
    "personId": 140032,
    "candidacies": 1,
@@ -1072158,9 +1073767,9 @@
   {
    "nameId": "n-patrick-m-dermott",
    "personId": 144339,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1930,
-   "lastYear": 1933,
+   "lastYear": 1936,
    "bodies": [
     "omagh-rural-district-council"
    ]
@@ -1083071,8 +1084680,8 @@
   {
    "nameId": "n-peter-mcavinney",
    "personId": 144344,
-   "candidacies": 2,
-   "firstYear": 1961,
+   "candidacies": 3,
+   "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
     "lisnaskea-rural-district-council"
@@ -1085277,8 +1086886,8 @@
   {
    "nameId": "n-philip-mccarron",
    "personId": 144078,
-   "candidacies": 7,
-   "firstYear": 1952,
+   "candidacies": 8,
+   "firstYear": 1946,
    "lastYear": 1967,
    "bodies": [
     "fermanagh-county-council",
@@ -1087094,9 +1088703,9 @@
   {
    "nameId": "n-r-b-m-gimpsey",
    "personId": 140042,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1946,
-   "lastYear": 1946,
+   "lastYear": 1952,
    "bodies": [
     "newtownards-borough-council"
    ]
@@ -1087114,9 +1088723,9 @@
   {
    "nameId": "n-r-b-price",
    "personId": 139544,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1955,
-   "lastYear": 1961,
+   "lastYear": 1964,
    "bodies": [
     "ballymoney-urban-district-council"
    ]
@@ -1088794,6 +1090403,16 @@
    ]
   },
   {
+   "nameId": "n-r-j-johnston",
+   "personId": 173408,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-r-j-k-loughran",
    "personId": 133410,
    "candidacies": 1,
@@ -1089031,6 +1090650,16 @@
    "lastYear": 1920,
    "bodies": [
     "portadown-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-r-j-vint",
+   "personId": 173409,
+   "candidacies": 1,
+   "firstYear": 1928,
+   "lastYear": 1928,
+   "bodies": [
+    "ballyclare-urban-district-council"
    ]
   },
   {
@@ -1089954,6 +1091583,16 @@
    "lastYear": 1964,
    "bodies": [
     "newtownards-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-r-mitchell",
+   "personId": 9619,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
    ]
   },
   {
@@ -1094721,8 +1096360,8 @@
   {
    "nameId": "n-richard-nolan",
    "personId": 139565,
-   "candidacies": 3,
-   "firstYear": 1928,
+   "candidacies": 4,
+   "firstYear": 1925,
    "lastYear": 1934,
    "bodies": [
     "whitehead-urban-district-council"
@@ -1098686,6 +1100325,16 @@
    ]
   },
   {
+   "nameId": "n-robert-g-patterson",
+   "personId": 173410,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-robert-g-phillips",
    "personId": 144082,
    "candidacies": 4,
@@ -1100514,6 +1102163,16 @@
    ]
   },
   {
+   "nameId": "n-robert-james-cotton",
+   "personId": 173411,
+   "candidacies": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-robert-james-crutchley",
    "personId": 142170,
    "candidacies": 1,
@@ -1101639,9 +1103298,9 @@
   {
    "nameId": "n-robert-m-conaghie",
    "personId": 145135,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1936,
-   "lastYear": 1936,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -1102725,7 +1104384,7 @@
   {
    "nameId": "n-robert-montgomery",
    "personId": 144708,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1939,
    "lastYear": 1949,
    "bodies": [
@@ -1109894,8 +1111553,8 @@
   {
    "nameId": "n-s-coleman",
    "personId": 139082,
-   "candidacies": 1,
-   "firstYear": 1946,
+   "candidacies": 2,
+   "firstYear": 1928,
    "lastYear": 1946,
    "bodies": [
     "ballyclare-urban-district-council"
@@ -1110837,7 +1112496,7 @@
   {
    "nameId": "n-s-j-watson",
    "personId": 144721,
-   "candidacies": 4,
+   "candidacies": 5,
    "firstYear": 1930,
    "lastYear": 1952,
    "bodies": [
@@ -1112718,6 +1114377,16 @@
    "lastYear": 1977,
    "bodies": [
     "local-government"
+   ]
+  },
+  {
+   "nameId": "n-samuel-adams",
+   "personId": 173412,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
    ]
   },
   {
@@ -1115686,9 +1117355,9 @@
   {
    "nameId": "n-samuel-montgomery",
    "personId": 144245,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1924,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ]
@@ -1116514,7 +1118183,7 @@
   {
    "nameId": "n-samuel-torrens",
    "personId": 144736,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1924,
    "lastYear": 1958,
    "bodies": [
@@ -1145675,6 +1147344,16 @@
    ]
   },
   {
+   "nameId": "n-thomas-john-patterson",
+   "personId": 173413,
+   "candidacies": 1,
+   "firstYear": 1924,
+   "lastYear": 1924,
+   "bodies": [
+    "carrickfergus-borough-council"
+   ]
+  },
+  {
    "nameId": "n-thomas-john-woods",
    "personId": 137520,
    "candidacies": 1,
@@ -1145868,7 +1147547,7 @@
   {
    "nameId": "n-thomas-joseph-kelly",
    "personId": 139628,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1955,
    "lastYear": 1964,
    "bodies": [
@@ -1147000,9 +1148679,9 @@
   {
    "nameId": "n-thomas-m-clure",
    "personId": 144111,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1924,
-   "lastYear": 1930,
+   "lastYear": 1939,
    "bodies": [
     "ballymoney-rural-district-council"
    ]
@@ -1149291,6 +1150970,16 @@
    "bodies": [
     "armagh-county-council",
     "newry-no-2-rural-district-council"
+   ]
+  },
+  {
+   "nameId": "n-thomas-o-hare",
+   "personId": 173367,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -1152404,6 +1154093,16 @@
    "lastYear": 1967,
    "bodies": [
     "antrim-county-council"
+   ]
+  },
+  {
+   "nameId": "n-thos-mcphillips",
+   "personId": 173414,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
    ]
   },
   {
@@ -1162490,6 +1164189,16 @@
    ]
   },
   {
+   "nameId": "n-vincent-quinn",
+   "personId": 173415,
+   "candidacies": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "dungannon-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-vincent-rice",
    "personId": 100523,
    "candidacies": 7,
@@ -1164471,6 +1166180,26 @@
    ]
   },
   {
+   "nameId": "n-w-d-m-keown",
+   "personId": 173368,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-w-d-mckeown",
+   "personId": 173416,
+   "candidacies": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-w-d-milliken",
    "personId": 142591,
    "candidacies": 1,
@@ -1164519,6 +1166248,16 @@
    "lastYear": 1946,
    "bodies": [
     "limavady-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-w-devenny",
+   "personId": 173417,
+   "candidacies": 1,
+   "firstYear": 1925,
+   "lastYear": 1925,
+   "bodies": [
+    "whitehead-urban-district-council"
    ]
   },
   {
@@ -1165446,7 +1167185,7 @@
   {
    "nameId": "n-w-g-rinchey",
    "personId": 144852,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1939,
    "lastYear": 1952,
    "bodies": [
@@ -1165491,6 +1167230,16 @@
    "lastYear": 1933,
    "bodies": [
     "londonderry-county-borough-council"
+   ]
+  },
+  {
+   "nameId": "n-w-g-wilson",
+   "personId": 173418,
+   "candidacies": 1,
+   "firstYear": 1939,
+   "lastYear": 1939,
+   "bodies": [
+    "moira-rural-district-council"
    ]
   },
   {
@@ -1165704,6 +1167453,16 @@
    ]
   },
   {
+   "nameId": "n-w-h-brogan",
+   "personId": 173419,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ]
+  },
+  {
    "nameId": "n-w-h-bruce",
    "personId": 142638,
    "candidacies": 1,
@@ -1165878,7 +1167637,7 @@
   {
    "nameId": "n-w-h-irwin",
    "personId": 147256,
-   "candidacies": 3,
+   "candidacies": 4,
    "firstYear": 1933,
    "lastYear": 1949,
    "bodies": [
@@ -1167226,9 +1168985,9 @@
   {
    "nameId": "n-w-j-kennedy",
    "personId": 142678,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1932,
-   "lastYear": 1932,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ]
@@ -1169274,6 +1171033,16 @@
    ]
   },
   {
+   "nameId": "n-w-mcpherson",
+   "personId": 173420,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-w-mcwilliams",
    "personId": 107223,
    "candidacies": 1,
@@ -1169517,21 +1171286,12 @@
   {
    "nameId": "n-w-p-m-dunn",
    "personId": 139684,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1955,
    "lastYear": 1964,
    "bodies": [
+    "down-county-council",
     "holywood-urban-district-council"
-   ]
-  },
-  {
-   "nameId": "n-w-p-n-dunn",
-   "personId": 148462,
-   "candidacies": 1,
-   "firstYear": 1961,
-   "lastYear": 1961,
-   "bodies": [
-    "down-county-council"
    ]
   },
   {
@@ -1170012,6 +1171772,16 @@
    "candidacies": 1,
    "firstYear": 1949,
    "lastYear": 1949,
+   "bodies": [
+    "newcastle-urban-district-council"
+   ]
+  },
+  {
+   "nameId": "n-w-s-corry",
+   "personId": 173422,
+   "candidacies": 1,
+   "firstYear": 1952,
+   "lastYear": 1952,
    "bodies": [
     "newcastle-urban-district-council"
    ]
@@ -1174034,6 +1175804,16 @@
    ]
   },
   {
+   "nameId": "n-william-caldwell",
+   "personId": 173423,
+   "candidacies": 1,
+   "firstYear": 1946,
+   "lastYear": 1946,
+   "bodies": [
+    "lisnaskea-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-william-callaghan",
    "personId": 130808,
    "candidacies": 3,
@@ -1176700,9 +1178480,9 @@
   {
    "nameId": "n-william-g-b-hayes",
    "personId": 147250,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1924,
-   "lastYear": 1924,
+   "lastYear": 1939,
    "bodies": [
     "ballycastle-rural-district-council"
    ]
@@ -1177467,7 +1179247,7 @@
   {
    "nameId": "n-william-graham",
    "personId": 139705,
-   "candidacies": 2,
+   "candidacies": 3,
    "firstYear": 1927,
    "lastYear": 1949,
    "bodies": [
@@ -1183966,6 +1185746,16 @@
    ]
   },
   {
+   "nameId": "n-william-mcpherson",
+   "personId": 173424,
+   "candidacies": 1,
+   "firstYear": 1964,
+   "lastYear": 1964,
+   "bodies": [
+    "ballycastle-rural-district-council"
+   ]
+  },
+  {
    "nameId": "n-william-mcquade",
    "personId": 104650,
    "candidacies": 1,
@@ -1184630,8 +1186420,8 @@
   {
    "nameId": "n-william-nabney",
    "personId": 142876,
-   "candidacies": 1,
-   "firstYear": 1927,
+   "candidacies": 2,
+   "firstYear": 1924,
    "lastYear": 1927,
    "bodies": [
     "carrickfergus-borough-council"
@@ -1185068,9 +1186858,9 @@
   {
    "nameId": "n-william-o-neill",
    "personId": 140184,
-   "candidacies": 1,
+   "candidacies": 2,
    "firstYear": 1923,
-   "lastYear": 1923,
+   "lastYear": 1924,
    "bodies": [
     "carrickfergus-borough-council"
    ]
@@ -1185383,6 +1187173,16 @@
    "lastYear": 2019,
    "bodies": [
     "ireland-local"
+   ]
+  },
+  {
+   "nameId": "n-william-patton",
+   "personId": 173425,
+   "candidacies": 1,
+   "firstYear": 1958,
+   "lastYear": 1958,
+   "bodies": [
+    "north-down-rural-district-council"
    ]
   },
   {
@@ -1186768,6 +1188568,16 @@
    "candidacies": 3,
    "firstYear": 1958,
    "lastYear": 1967,
+   "bodies": [
+    "down-county-council"
+   ]
+  },
+  {
+   "nameId": "n-william-smyth",
+   "personId": 173426,
+   "candidacies": 1,
+   "firstYear": 1961,
+   "lastYear": 1961,
    "bodies": [
     "down-county-council"
    ]
