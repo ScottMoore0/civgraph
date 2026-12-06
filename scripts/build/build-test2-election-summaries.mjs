@@ -11,8 +11,9 @@ import { writeStableGeneratedJson } from '../lib/stable-generated-json.mjs';
 import { ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_SUMMARY_DIR } from '@civgraph/loader/paths.mjs';
 import { declareRoot, inUnit, readThisRunCache, unitPlan } from '@civgraph/loader/units.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
-import { seatCountsByParty } from '@civgraph/core/election-domain.mjs';
+import { electedSeatCount, seatCountsByParty } from '@civgraph/core/election-domain.mjs';
 import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
+import { votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 
 const MANIFEST_PATH = ELECTION_MANIFEST;
 const SUMMARY_DIR = ELECTION_SUMMARY_DIR;
@@ -58,8 +59,9 @@ function electedCandidates(/** @type {ElectionResult} */ result) {
   });
 }
 
+/** The seats the elected filled: a party list (the 1996 Forum) counts the members it returned. */
 function electedCount(/** @type {ElectionResult} */ result) {
-  return electedCandidates(result).length;
+  return electedSeatCount(electedCandidates(result));
 }
 
 /**
@@ -84,11 +86,13 @@ function partyCount(/** @type {ElectionResult} */ result) {
 }
 
 /**
- * Whether a result gets `stagesRecorded`: votes were cast (some candidate has first preferences)
- * and there were more candidates than seats.
+ * Whether a result gets `stagesRecorded`: its voting system transfers votes (the registry's
+ * `transfers`; not the Dail's 1918 first-past-the-post contests), votes were cast (some candidate
+ * has first preferences) and there were more candidates than seats.
  * @param {ElectionResult} result
  */
 function stagesFieldApplies(result) {
+  if (!votingSystemsWithTransfers.includes(String(result['votingSystem'] || ''))) return false;
   const candidates = Array.isArray(result?.candidates) ? /** @type {Array<{ firstPrefs?: unknown }>} */ (result.candidates) : [];
   const seats = numberOrNull(result['seatsTotal']) || 1;
   return candidates.length > seats && candidates.some((c) => (numberOrNull(c.firstPrefs) || 0) > 0);
