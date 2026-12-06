@@ -309,8 +309,9 @@ function fixCandidateName(row) {
 // not find the flat file's row, and the totals should then keep the row as it is, not fail.
 // The national party and candidate totals are built from each contest's flat rows. Where no
 // count sidecar replaced them, the source-checked fixes have already corrected those same rows
-// in place; where one did, the fixes landed on the sidecar's copy, so apply them to a copy of the
-// flat rows as well, or the totals keep figures the contest itself no longer shows.
+// in place; where one did, the fixes landed on the sidecar's copy, so apply them (and the electorate
+// overlays, or the national turnout is a few constituencies') to a copy of the flat rows as well, or
+// the totals keep figures the contest itself no longer shows.
 /**
  * @param {string | null} resultPath
  * @param {RawResult | null} officialRawResult
@@ -318,8 +319,11 @@ function fixCandidateName(row) {
  */
 export function rawForTotals(resultPath, officialRawResult, wikiEnrichedRawResult) {
   if (!officialRawResult || wikiEnrichedRawResult === officialRawResult) return officialRawResult;
+  const flat = structuredClone(officialRawResult);
+  // The overlays' electorate, total and invalid votes are read from meta when the totals are summed.
+  flat.meta ??= {};
   return applyPartyLabelInterpretations(resultPath,
-    applySourceCheckedFixes(resultPath, structuredClone(officialRawResult), { lenient: true }));
+    applySourceCheckedFixes(resultPath, applyWalkerCorrections(resultPath, flat), { lenient: true }));
 }
 
 // Printed party labels -> the party or independent label the site reads them as
