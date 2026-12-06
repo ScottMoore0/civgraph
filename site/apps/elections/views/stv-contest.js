@@ -1,11 +1,12 @@
 /**
- * The STV parts of a contest page (el-stv, 14 Nov 2026): what each count did, the same count
- * stacked a count at a time for phones, the quota's formula and the last seat's margin, a
- * count-by-count stepper, the transfers between candidates, and the whole count as a flow.
+ * The STV parts of a contest page (el-stv, 14 Nov 2026): what each count did, a count-by-count
+ * stepper (on a phone, in place of the wide count sheet, which its button opens: w47-elections-ux,
+ * 6 Dec 2026), the quota's formula and the last seat's margin, the transfers between candidates,
+ * and the whole count as a flow.
  *
  * The derivations are lib/stv.js and lib/sankey.js (pure, tested); this module only writes HTML
- * and wires the stepper. views/contest.js puts `afterSheet` under the count sheet and `sections`
- * after the quota bars. Every word is keyed in data/i18n/strings/elections.txt (R10).
+ * and wires the stepper. views/contest.js puts `afterSheet` under the count sheet, `stepper` after
+ * that section and `sections` after the quota bars. Every word is keyed in data/i18n/strings/elections.txt (R10).
  */
 import {
   NT_NOTE_TEXT, contestMatrix, countEvents, countLabel, countSentences, fill, inQuotas, lastSeatMargin, marginSentence, orderLabels, wordText,
@@ -14,7 +15,7 @@ import {
 import { countSankey } from '../lib/sankey.js';
 import { chartData } from '../lib/chart-data.js';
 import { esc, fmtInt, fmtPct } from '../lib/format.js';
-import { partyChip, partyColour } from '../lib/party.js';
+import { partyColour } from '../lib/party.js';
 
 /**
  * @typedef {ReturnType<typeof import('../lib/count.js').countSheet>} Sheet
@@ -24,7 +25,6 @@ import { partyChip, partyColour } from '../lib/party.js';
 /** The fixed words of these parts (each a line of data/i18n/strings/elections.txt). */
 export const STV_VIEW_TEXT = Object.freeze({
   whatEachDid: 'What each count did',
-  stackedCaption: 'Each candidate at this count: the change since the count before, and the votes held.',
   candidate: 'Candidate',
   change: 'Change',
   votes: 'Votes',
@@ -41,7 +41,9 @@ export const STV_VIEW_TEXT = Object.freeze({
   prev: 'Previous count',
   next: 'Next count',
   last: 'Last count',
+  pick: 'Go to count',
   linkHere: 'Link to this count',
+  fullTable: 'Full count table',
   stepperCaption: 'Each candidate at the count shown, whether elected, excluded or still in the count: the change since the count before, the votes held, and how far they are towards the quota.',
   matrix: 'Transfers between candidates',
   matrixLead: 'Each row is a count after the first: whose votes were passed on, and how many each candidate received. A share is of the votes passed on at that count.',
@@ -98,8 +100,7 @@ export function signed(v) {
 }
 
 /**
- * The parts of the count sheet section: what each count did (a list), and on phones the count
- * stacked a count at a time instead of the wide grid. For a count-order sheet, the order.
+ * Under the count sheet: what each count did, as a list. For a count-order sheet, the order.
  * @param {Sheet} sheet @param {CountEvent[]} events
  */
 export function afterSheetHtml(sheet, events) {
@@ -108,17 +109,7 @@ export function afterSheetHtml(sheet, events) {
     return labels.length ? `<h3 class="el-stv-h3">${esc(STV_VIEW_TEXT.whatEachDid)}</h3><p class="el-muted">${esc(STV_TEXT.orderOnly)}</p><ol class="el-count-labels">${labels.map((l) => `<li>${esc(l.label)}</li>`).join('')}</ol>` : '';
   }
   if (sheet.kind !== 'stages' || !events.length) return '';
-  const list = `<div class="el-wide-only"><h3 class="el-stv-h3">${esc(STV_VIEW_TEXT.whatEachDid)}</h3><ol class="el-count-labels">${events.map((ev) => `<li>${esc(countLabel(ev, sheet))}</li>`).join('')}</ol></div>`;
-  const stacked = events.map((ev) => {
-    const rows = standingAt(sheet, ev.stage).filter((s) => s.total !== null && (s.total > 0.005 || (s.change !== null && Math.abs(s.change) > 0.005)));
-    const nt = sheet.nonTransferable.get(ev.stage);
-    return `<section class="el-stack-count"><h3>${esc(countLabel(ev, sheet))}</h3><table class="cg-table cg-table--compact"><caption class="el-sr">${esc(STV_VIEW_TEXT.stackedCaption)}</caption>
-      <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.candidate)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.change)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.votes)}</th></tr></thead>
-      <tbody>${rows.map((s) => `<tr${s.state === 'elected' ? ' class="cg-elected"' : ''}><th scope="row">${esc(s.row.name)}${s.here ? ` ${stateBadge(s.state, true)}` : ''}<span class="el-party-line">${partyChip(s.row.party, s.row.colour)}</span></th><td class="num">${esc(signed(s.change))}</td><td class="num">${fmtInt(s.total)}</td></tr>`).join('')}
-      ${ev.nonTransferable > 0 || (nt && nt.total) ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td class="num">${esc(signed(ev.index ? ev.nonTransferable : null))}${ev.ntRecorded || !ev.nonTransferable ? '' : esc(STV_VIEW_TEXT.workedOut)}</td><td class="num">${nt && nt.total !== null ? fmtInt(nt.total) : ''}</td></tr>` : ''}
-      </tbody></table></section>`;
-  }).join('');
-  return `${list}<div class="el-stacked el-narrow-only">${stacked}</div>`;
+  return `<div class="el-wide-only"><h3 class="el-stv-h3">${esc(STV_VIEW_TEXT.whatEachDid)}</h3><ol class="el-count-labels">${events.map((ev) => `<li>${esc(countLabel(ev, sheet))}</li>`).join('')}</ol></div>`;
 }
 
 /**
@@ -137,10 +128,11 @@ export function quotaSectionHtml(sheet) {
 }
 
 /**
- * The stepper's frame; its body is drawn by `drawStep`.
- * @param {Sheet} sheet @param {number} stage
+ * The stepper's frame; its body is drawn by `drawStep`. On a phone this is the count: the picker,
+ * Previous and Next stay in view over the candidates (elections.css).
+ * @param {Sheet} sheet @param {CountEvent[]} events @param {number} stage
  */
-function stepperHtml(sheet, stage) {
+function stepperHtml(sheet, events, stage) {
   const total = sheet.stages.length;
   return `<section aria-labelledby="el-stepper-h" class="el-stepper" data-stv-stepper>
     <h2 id="el-stepper-h">${esc(STV_VIEW_TEXT.stepper)}</h2>
@@ -151,13 +143,15 @@ function stepperHtml(sheet, stage) {
       <span class="el-stepper__pos" data-step-pos>${esc(fill(wordText(sheet).position, { count: stage, total }))}</span>
       <button type="button" class="cg-button cg-button--primary" data-step="next">${esc(STV_VIEW_TEXT.next)}</button>
       <button type="button" class="cg-button" data-step="last">${esc(STV_VIEW_TEXT.last)}</button>
+      <select class="el-stepper__pick" data-step-pick aria-label="${esc(STV_VIEW_TEXT.pick)}">${events.map((ev) => `<option value="${ev.stage}">${esc(countLabel(ev, sheet))}</option>`).join('')}</select>
     </div>
     <div class="el-stepper__now" aria-live="polite" aria-atomic="true" data-step-now></div>
     <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-stepper__table"><caption class="el-sr">${esc(STV_VIEW_TEXT.stepperCaption)}</caption>
       <thead><tr><th scope="col">${esc(STV_VIEW_TEXT.candidate)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.change)}</th><th scope="col" class="num">${esc(STV_VIEW_TEXT.votes)}</th></tr></thead>
       <tbody>${sheet.rows.map((r) => `<tr data-id="${esc(r.id)}"><th scope="row"><span class="el-step__name">${esc(r.name)}</span> <span class="el-muted el-step__party">${esc(r.party)}</span> <span data-cell="state"></span>
         <span class="el-step__track" aria-hidden="true"><span class="el-step__fill" style="background:${esc(partyColour(r.colour))}"></span><span class="el-step__quota"></span></span></th>
-        <td class="num" data-cell="change"></td><td class="num" data-cell="votes"></td></tr>`).join('')}</tbody></table></div>
+        <td class="num" data-cell="change"></td><td class="num" data-cell="votes"></td></tr>`).join('')}
+      <tr class="el-nt" data-step-nt><th scope="row">${ntLabelHtml(sheet)}</th><td class="num" data-cell="change"></td><td class="num" data-cell="votes"></td></tr></tbody></table></div>
     <p class="el-muted"><a href="" data-step-link>${esc(STV_VIEW_TEXT.linkHere)}</a></p>
   </section>`;
 }
@@ -185,6 +179,12 @@ export function drawStep(el, sheet, events, stage, pathname, search) {
   const now = /** @type {HTMLElement} */ (el.querySelector('[data-step-now]'));
   now.innerHTML = `<h3>${esc(countLabel(ev, sheet))}</h3><p>${countSentences(ev, sheet.quota, sheet).map((s) => `<span>${esc(s)}</span>`).join(' ')}</p>`;
   /** @type {HTMLElement} */ (el.querySelector('[data-step-pos]')).textContent = fill(wordText(sheet).position, { count: stage, total: sheet.stages.length });
+  /** @type {HTMLSelectElement} */ (el.querySelector('[data-step-pick]')).value = String(stage);
+  const nt = sheet.nonTransferable.get(stage);
+  const ntRow = /** @type {HTMLElement} */ (el.querySelector('[data-step-nt]'));
+  ntRow.hidden = !(ev.nonTransferable > 0 || nt?.total);
+  /** @type {HTMLElement} */ (ntRow.querySelector('[data-cell="change"]')).textContent = ev.index && ev.nonTransferable ? `${signed(ev.nonTransferable)}${ev.ntRecorded ? '' : STV_VIEW_TEXT.workedOut}` : '';
+  /** @type {HTMLElement} */ (ntRow.querySelector('[data-cell="votes"]')).textContent = nt && nt.total !== null ? fmtInt(nt.total) : '';
   for (const s of standingAt(sheet, stage)) {
     const tr = el.querySelector(`tr[data-id="${CSS.escape(s.row.id)}"]`);
     if (!tr) continue;
@@ -269,7 +269,6 @@ export function stvParts(sheet, query, file) {
   const sankey = stepper ? countSankey(sheet, events) : '';
   const sections = [
     quotaSectionHtml(sheet),
-    stepper ? stepperHtml(sheet, stepFromQuery(query, sheet.stages)) : '',
     stepper ? matrixHtml(sheet, events) : '',
     sankey ? `<details class="el-fold" id="el-sankey"><summary><h2 id="el-sankey-h">${esc(STV_VIEW_TEXT.sankey)}</h2></summary><p class="el-muted">${esc(STV_VIEW_TEXT.sankeyLead)}</p>
       <figure class="cg-chart el-sankey-fig"><div class="el-sankey-wrap" tabindex="0" role="region" aria-label="${esc(STV_VIEW_TEXT.sankeyRegion)}">${sankey}</div>${chartData({
@@ -278,12 +277,12 @@ export function stvParts(sheet, query, file) {
         rows: transferRows(events, sheet),
       })}</figure></details>` : '',
   ].join('');
-  return { events, afterSheet: afterSheetHtml(sheet, events), sections };
+  return { events, afterSheet: afterSheetHtml(sheet, events), stepper: stepper ? stepperHtml(sheet, events, stepFromQuery(query, sheet.stages)) : '', sections };
 }
 
 /**
  * Wire the stepper (if the page has one): its buttons, the arrow, Home and End keys while a
- * button has focus, and the URL (?count=), replaced so the history keeps one entry per page.
+ * button has focus, the picker, and the URL (?count=), replaced so the history keeps one entry per page.
  * Every listener passes the view's signal (R8).
  * @param {HTMLElement} root @param {Sheet} sheet @param {CountEvent[]} events @param {URLSearchParams} query
  * @param {{ signal: AbortSignal }} ctx  the view's context (its signal ends the listeners)
@@ -309,6 +308,9 @@ export function wireStepper(root, sheet, events, query, ctx) {
     const b = e.target instanceof Element ? e.target.closest('button[data-step]') : null;
     if (!b) return;
     go(stepTo(/** @type {'first' | 'prev' | 'next' | 'last'} */ (b.getAttribute('data-step')), stage, sheet.stages), true);
+  }, { signal: ctx.signal });
+  el.addEventListener('change', (e) => {
+    if (e.target instanceof HTMLSelectElement && e.target.matches('[data-step-pick]')) go(Number(e.target.value), false);
   }, { signal: ctx.signal });
   el.addEventListener('keydown', (e) => {
     if (!(e.target instanceof HTMLButtonElement)) return;

@@ -97,7 +97,7 @@ test.describe('Civgraph Elections: benchmark improvements', () => {
     await expect(tiles.first()).toBeVisible();
     const tops = await tiles.evaluateAll((els) => [...new Set(els.map((e) => Math.round(e.getBoundingClientRect().top)))]);
     expect(tops.length).toBeLessThanOrEqual(2);
-    await expect(page.locator('.el-stacked .el-stack-count').first().locator('.el-party-line .cg-party').first()).toBeVisible();
+    await expect(page.locator('.el-stepper__table .el-step__party').first()).toBeVisible();
     // On a wide screen the same list reads as label and value, one a line.
     await page.setViewportSize({ width: 1280, height: 900 });
     // display: contents: each label and value are the grid's own cells, as before.

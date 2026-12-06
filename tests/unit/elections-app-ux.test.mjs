@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { candidacyRows, partyTotals } from '../../site/apps/elections/lib/candidacies.js';
 import { keyOfSlug } from '../../site/apps/elections/lib/format.js';
 import { FAILURE_TEXT, isNetworkError } from '../../site/apps/elections/lib/lifecycle.js';
+import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { MODULES_BLOCK, preloadLists, viewModules } from '../../scripts/lib/elections-preload.mjs';
 import { expectedImports, staticGraph } from '../../scripts/lib/import-map.mjs';
 
@@ -68,4 +69,20 @@ test('the shell: the boot script comes first, one stylesheet, and its messages a
     assert.match(t, /data-reload/);
     for (const text of t.split(/<[^>]+>/).map((s) => s.trim()).filter(Boolean)) assert.ok(en.has(text), `not keyed: ${text}`);
   }
+});
+
+test('the printed count sheet: every count once, in parts of five, the party on the first and the outcome on the last', async () => {
+  const { printedSheetHtml, stageTableHtml } = await import('../../site/apps/elections/views/contest.js');
+  const totals = (/** @type {number} */ n) => Array.from({ length: 7 }, (_, i) => ({ count: i + 1, total: n + i, transfers: null }));
+  const sheet = countSheet([
+    { id: 'A', name: 'A', party: 'Red', firstPrefs: 100, elected: true, electedAt: 7, counts: totals(100) },
+    { id: 'B', name: 'B', party: 'Blue', firstPrefs: 50, elected: false, counts: totals(50) },
+  ], { quota: 107, validPoll: 150, seatsTotal: 1 });
+  const heads = (/** @type {string} */ html) => (html.match(/el-stage-head/g) || []).length;
+  const html = printedSheetHtml(sheet, true);
+  assert.equal((html.match(/<table /g) || []).length, 2);
+  assert.equal(heads(html), 7);
+  assert.equal((html.match(/>Party</g) || []).length, 1);
+  assert.equal((html.match(/>Outcome</g) || []).length, 1);
+  assert.equal(heads(stageTableHtml(sheet, true)), 7, 'the screen has one table');
 });

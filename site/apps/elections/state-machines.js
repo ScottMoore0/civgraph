@@ -211,6 +211,9 @@ export function clampSwing(/** @type {unknown} */ value) {
 /** EL-11 (light). How the notional results share out old areas: by residents or by land area. */
 export const NOTIONAL_METHOD = defineToggle('elections notional method', ['population', 'areal']);
 
+/** The full count table on a phone (views/contest.js): folded behind its button, or shown. */
+export const SHEET_TABLE = defineToggle('elections full count table', ['closed', 'open']);
+
 /** EL-19 (light). The tools menu on a phone (app.js): the tab bar folded behind its button, or shown. */
 export const TOOLS_MENU = defineToggle('elections tools menu', ['closed', 'open']);
 

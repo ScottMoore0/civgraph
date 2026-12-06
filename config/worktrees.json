@@ -54,7 +54,7 @@
   "checkNeeds": {
     "//": "The check:fast steps that read untracked generated artefacts. In a worktree (.git is a file) a step whose artefact is absent is reported as skipped, naming the artefact; in the main checkout every step runs and fails as before.",
     "check:notices": [{ "repo": "site/app/build/metafile.json" }],
-    "check:asset-refs": [{ "repo": "site/app/build/app.bundle.js" }, { "repo": "build/main.css" }],
+    "check:asset-refs": [{ "repo": "site/app/build/app.bundle.js" }, { "repo": "build/main.css" }, { "repo": "build/elections.css" }],
     "check:doc-paths": [{ "repo": "site/app/build/app.bundle.js" }, { "repo": "build/main.css" }],
     "check:election-source-enrichments": [{ "records": "BROWSE_DIR", "file": "elections.json" }],
     "check:peatland-geoportal": [{ "records": "BROWSE_DIR", "file": "sources.json" }],

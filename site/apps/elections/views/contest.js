@@ -18,6 +18,7 @@ import { areaContextSection, contestLinker, mountAreaContext } from './area-cont
 import { embedOfferSection, mountEmbedOffer } from './embed-offer.js';
 import { personAppUrl } from '../lib/place-urls.js';
 import { mountContestNav } from './contest-nav.js';
+import { SHEET_TABLE } from '../state-machines.js';
 import { STV_VIEW_TEXT, ntLabelHtml, ntNoteHtml, stvParts, wireStepper } from './stv-contest.js';
 import { ORDER_TEXT, countEvents, countLabel, fill, orderText, quotaFraction, wordText } from '../lib/stv.js';
 import { SOURCE_WORDS, sourceWords, sourcesLead, strongestFirst } from '../lib/source-words.js';
@@ -112,26 +113,7 @@ export async function render(root, route, ctx) {
       sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td>${r.elected ? (union ? '<span class="cg-badge cg-badge--success">Member at the Union</span>' : sheet.kind === 'unopposed' ? '<span class="cg-badge cg-badge--success">Returned unopposed</span>' : '<span class="cg-badge cg-badge--success">Elected</span>') : esc(r.status || 'Not elected')}${sheet.kind === 'none' ? ' <span class="el-muted">votes not recorded</span>' : ''}</td></tr>`).join('')
     }</tbody></table>`;
   } else if (sheet.kind === 'stages') {
-    const stages = sheet.stages;
-    const nt = sheet.nonTransferable;
-    // Each stage's header says what it did, in the body's word: "Stage 3 Exclusion of A, B",
-    // "Count 2 Transfer of A's surplus" (lib/stv.js countLabel; owner, 28 Nov 2026).
-    const heads = stv ? countEvents(sheet).map((ev) => countLabel(ev, sheet)) : stages.map((s) => fill(wordText(sheet).column, { count: s }));
-    table = `<div class="cg-table-wrap el-sheet-wrap"><table class="cg-table cg-table--compact cg-table--sticky-first el-sheet">
-      <caption class="el-sr">Count sheet: each candidate's total at each count, with the transfer received (+) or distributed (−) above it.</caption>
-      <thead><tr><th scope="col">Candidate</th><th scope="col">Party</th>${stages.map((s, i) => `<th scope="col" class="num el-stage-head">${esc(heads[i] || fill(wordText(sheet).column, { count: s }))}</th>`).join('')}<th scope="col">Outcome</th></tr></thead>
-      <tbody>${sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td>${
-        stages.map((s, i) => {
-          const k = cellAt(r, s);
-          if (!k || k.total === null) return '<td class="num el-blank"></td>';
-          const prev = i ? cellAt(r, stages[i - 1]) : null;
-          const t = i ? (k.transfers ?? (prev && prev.total !== null ? k.total - prev.total : null)) : null;
-          const done = (r.excludedAt !== null && s > r.excludedAt) || (r.elected && r.electedAt !== null && s > r.electedAt && t === 0);
-          return `<td class="num${done ? ' el-done' : ''}${r.electedAt === s ? ' el-at-elected' : ''}${r.excludedAt === s ? ' el-at-excluded' : ''}">${t ? `<span class="el-transfer ${t > 0 ? 'cg-delta--positive' : 'cg-delta--negative'}">${fmtDelta(t, Number.isInteger(t) ? 0 : 2)}</span>` : ''}${fmtInt(k.total)}</td>`;
-        }).join('')
-      }<td>${outcome(r, true, sheet)}</td></tr>`).join('')}
-      ${nt.size ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th><td></td>${stages.map((s) => { const v = nt.get(s); return `<td class="num">${v && v.total !== null ? fmtInt(v.total) : ''}</td>`; }).join('')}<td></td></tr>` : ''}
-      </tbody></table></div>`;
+    table = `<div class="cg-table-wrap el-sheet-wrap" id="el-sheet-full">${stageTableHtml(sheet, stv)}</div>`;
   } else {
     table = `<div class="cg-table-wrap"><table class="cg-table el-sheet"><thead><tr><th scope="col">Candidate</th><th scope="col">Party</th><th scope="col" class="num">${stv ? 'First preferences' : 'Votes'}</th><th scope="col" class="num">Share</th><th scope="col">Outcome</th></tr></thead><tbody>${
       [...sheet.rows].sort((a, b) => (b.firstPrefs ?? -1) - (a.firstPrefs ?? -1)).map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th><td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td><td class="num">${limits.votesMissing && r.firstPrefs === null && !r.unopposed && !r.autoReturned ? `<span class="el-muted">${esc(NOTE.votesNotRecorded)}</span>` : fmtInt(r.firstPrefs)}</td><td class="num">${fmtPct(share(r.firstPrefs))}</td><td>${outcome(r, sheet.kind === 'order', sheet)}</td></tr>`).join('')
@@ -186,7 +168,8 @@ export async function render(root, route, ctx) {
     <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>
     ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}${partial}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}
-    <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
+    <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${stvp?.stepper ? `<p class="el-narrow-only"><button type="button" class="cg-button" data-sheet-toggle aria-expanded="false" aria-controls="el-sheet-full">${esc(STV_VIEW_TEXT.fullTable)}</button></p>` : ''}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
+    ${stvp ? stvp.stepper : ''}
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}
     ${stvp ? stvp.sections : ''}
     ${stvp ? votesWentHtml(stvp.events, sheet) : ''}
@@ -202,6 +185,7 @@ export async function render(root, route, ctx) {
   void mountContestChange(root, { detail, name: String(c['name'] || c['constituency'] || ''), rows: sheet.rows, stv }, ctx);
   // Arrows to the contests before and after this one under the same name (el-places).
   void mountContestNav(root, { electionKey: detail.key, contestSlug: cslug, seq: Number(c['seq']), name: String(c['name'] || c['constituency']), bodySlug: detail.bodySlug, stale: ctx.stale });
+  wireSheet(root, sheet, stv, ctx);
   if (stvp) wireStepper(root, sheet, stvp.events, route.query, ctx);
   // The Seanad panels' switch between votes and the printed values (?values=1).
   root.querySelector('[data-values-switch]')?.addEventListener('change', (e) => {
@@ -211,6 +195,75 @@ export async function render(root, route, ctx) {
     ctx.navigate(`${location.pathname}${s ? `?${s}` : ''}`, { replace: true, keepScroll: true });
   }, { signal: ctx.signal });
   return title;
+}
+
+/** How many counts fit across a printed page (portrait A4). */
+const PRINTED_COUNTS = 5;
+
+/**
+ * The count sheet's table: every candidate at every count; or, for print, at the counts from
+ * `from` up to `to` (the party on the first part, the outcome on the last).
+ * @param {ReturnType<typeof countSheet>} sheet @param {boolean} stv @param {number} [from] @param {number} [to]
+ */
+export function stageTableHtml(sheet, stv, from = 0, to = sheet.stages.length) {
+  const stages = sheet.stages;
+  const nt = sheet.nonTransferable;
+  const party = from === 0;
+  const last = to >= stages.length;
+  const shown = stages.map((s, i) => /** @type {[number, number]} */ ([s, i])).slice(from, to);
+  // Each stage's header says what it did, in the body's word: "Stage 3 Exclusion of A, B",
+  // "Count 2 Transfer of A's surplus" (lib/stv.js countLabel; owner, 28 Nov 2026).
+  const heads = stv ? countEvents(sheet).map((ev) => countLabel(ev, sheet)) : stages.map((s) => fill(wordText(sheet).column, { count: s }));
+  return `<table class="cg-table cg-table--compact cg-table--sticky-first el-sheet">
+      <caption class="el-sr">Count sheet: each candidate's total at each count, with the transfer received (+) or distributed (−) above it.</caption>
+      <thead><tr><th scope="col">Candidate</th>${party ? '<th scope="col">Party</th>' : ''}${shown.map(([s, i]) => `<th scope="col" class="num el-stage-head">${esc(heads[i] || fill(wordText(sheet).column, { count: s }))}</th>`).join('')}${last ? '<th scope="col">Outcome</th>' : ''}</tr></thead>
+      <tbody>${sheet.rows.map((r) => `<tr${r.elected ? ' class="cg-elected"' : ''}><th scope="row">${personLink(r)}</th>${party ? `<td>${partyChip(r.party, r.colour)}${asPrintedHtml(r.party, r.partyAsPrinted, esc)}</td>` : ''}${
+        shown.map(([s, i]) => {
+          const k = cellAt(r, s);
+          if (!k || k.total === null) return '<td class="num el-blank"></td>';
+          const prev = i ? cellAt(r, stages[i - 1]) : null;
+          const t = i ? (k.transfers ?? (prev && prev.total !== null ? k.total - prev.total : null)) : null;
+          const done = (r.excludedAt !== null && s > r.excludedAt) || (r.elected && r.electedAt !== null && s > r.electedAt && t === 0);
+          return `<td class="num${done ? ' el-done' : ''}${r.electedAt === s ? ' el-at-elected' : ''}${r.excludedAt === s ? ' el-at-excluded' : ''}">${t ? `<span class="el-transfer ${t > 0 ? 'cg-delta--positive' : 'cg-delta--negative'}">${fmtDelta(t, Number.isInteger(t) ? 0 : 2)}</span>` : ''}${fmtInt(k.total)}</td>`;
+        }).join('')
+      }${last ? `<td>${outcome(r, true, sheet)}</td>` : ''}</tr>`).join('')}
+      ${nt.size ? `<tr class="el-nt"><th scope="row">${ntLabelHtml(sheet)}</th>${party ? '<td></td>' : ''}${shown.map(([s]) => { const v = nt.get(s); return `<td class="num">${v && v.total !== null ? fmtInt(v.total) : ''}</td>`; }).join('')}${last ? '<td></td>' : ''}</tr>` : ''}
+      </tbody></table>`;
+}
+
+/** The whole count sheet for paper: as many tables as its counts need, one under another. @param {ReturnType<typeof countSheet>} sheet @param {boolean} stv */
+export function printedSheetHtml(sheet, stv) {
+  /** @type {string[]} */
+  const parts = [];
+  for (let from = 0; from < sheet.stages.length; from += PRINTED_COUNTS) parts.push(stageTableHtml(sheet, stv, from, from + PRINTED_COUNTS));
+  return parts.join('');
+}
+
+/**
+ * The count sheet's two wirings: its button on a phone, where the stepper stands in for the wide
+ * table; and print, which takes the whole sheet in parts that fit the page, whatever is on screen.
+ * @param {HTMLElement} root @param {ReturnType<typeof countSheet>} sheet @param {boolean} stv @param {{ signal: AbortSignal }} ctx
+ */
+function wireSheet(root, sheet, stv, ctx) {
+  const full = /** @type {HTMLElement | null} */ (root.querySelector('#el-sheet-full'));
+  if (!full) return;
+  const button = root.querySelector('[data-sheet-toggle]');
+  const shown = SHEET_TABLE.start();
+  button?.addEventListener('click', () => {
+    shown.to(shown.state() === 'open' ? 'closed' : 'open');
+    const open = shown.state() === 'open';
+    button.setAttribute('aria-expanded', String(open));
+    full.toggleAttribute('data-open', open);
+  }, { signal: ctx.signal });
+  const clear = () => root.querySelector('.el-print-sheet')?.remove();
+  window.addEventListener('beforeprint', () => {
+    clear();
+    const copy = document.createElement('div');
+    copy.className = 'el-print-sheet';
+    copy.innerHTML = printedSheetHtml(sheet, stv);
+    full.after(copy);
+  }, { signal: ctx.signal });
+  window.addEventListener('afterprint', clear, { signal: ctx.signal });
 }
 
 /**

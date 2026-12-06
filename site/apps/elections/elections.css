@@ -3,6 +3,7 @@
  * shell head and components.css); this sheet only lays out the app. Party colours are data
  * (set inline), never tokens.
  */
+body { background: var(--surface); }
 .el-main {
   max-width: var(--content-max, 72rem);
   margin: 0 auto;
@@ -26,7 +27,7 @@ h2 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-xl); }
 
 .el-search { display: flex; flex-direction: column; gap: var(--space-1); max-width: 36rem; margin: 0 0 var(--space-4); }
 .el-search label { font-weight: var(--weight-semibold); font-size: var(--text-sm); }
-.el-search input, .el-controls select, .el-controls input {
+.el-search input, .el-controls select, .el-controls input, .el-stepper__pick {
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-md);
@@ -139,6 +140,7 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 .el-stack-count h3, .el-stack-count h4 { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-base); }
 .el-share { display: block; font-size: var(--text-xs); }
 .el-stepper__bar { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0 0 var(--space-3); }
+.el-stepper__pick { max-width: 100%; }
 .el-stepper__pos { min-width: 8rem; text-align: center; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
 .el-stepper__now { min-height: 4.5rem; }
 .el-stepper__now h3 { margin: 0 0 var(--space-1); font-size: var(--text-lg); }
@@ -164,7 +166,27 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 @media (max-width: 36rem) {
   .el-wide-only { display: none; }
   .el-narrow-only { display: block; }
-  .el-sheet-wrap:has(~ .el-stacked) { display: none; }
+  /* One count at a time (6 Dec 2026): the stepper stands in for the wide sheet until its button
+     opens it; the picker, Previous and Next stay in view while the candidates scroll. */
+  p:has(> [data-sheet-toggle]) + .el-sheet-wrap:not([data-open]) { display: none; }
+  .el-stepper__bar { position: sticky; top: var(--header-height); z-index: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; margin-inline: calc(-1 * var(--space-1)); padding: var(--space-2) var(--space-1); background: var(--surface); }
+  .el-stepper__bar [data-step="first"], .el-stepper__bar [data-step="last"] { display: none; }
+  .el-stepper__pick { grid-column: 1 / -1; grid-row: 1; width: 100%; min-width: 0; }
+  .el-stepper__pos { min-width: 0; font-size: var(--text-sm); }
+  .el-stepper__now { min-height: 0; }
+  .el-stepper__table tr.el-step--out { display: none; }
+}
+/* Paper: the whole count sheet, in parts that fit the page (views/contest.js), not the stepper. */
+.el-print-sheet { display: none; }
+@media print {
+  /* A sticky header is printed over the text of every page after the first. */
+  .app-header { position: static; }
+  .el-main .cg-tabs__bar { display: none; }
+  .el-print-sheet { display: block; }
+  .el-print-sheet .el-sheet { margin: 0 0 var(--space-4); font-size: var(--text-xs); }
+  .el-print-sheet tr { break-inside: avoid; }
+  .el-print-sheet .el-sheet th.el-stage-head { min-width: 0; }
+  .el-sheet-wrap:has(+ .el-print-sheet), .el-stepper, .el-main [data-sheet-toggle] { display: none; }
 }
 
 /* el-fixes (14 Nov 2026): phones and keyboards. */
@@ -285,12 +307,8 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 /* I-6 records. */
 .el-inline-list { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
 .el-literature { margin: 0 0 var(--space-3); padding-left: var(--space-5); }
-/* I-4 phones: the header's figures as a grid of tiles, two rows rather than one line each; the
-   party of each candidate under their name in the count stacked a count at a time. */
+/* I-4 phones: the header's figures as a grid of tiles, two rows rather than one line each. */
 .el-stats > div { display: contents; }
-/* width 0 + min-width 100%: the chip never widens the name column; a long name wraps. */
-.el-party-line { display: block; width: 0; min-width: 100%; font-size: var(--text-xs); white-space: normal; overflow-wrap: break-word; }
-.el-party-line .cg-party { white-space: normal; }
 @media (max-width: 40rem) {
   .cg-facts.el-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 var(--space-4); }
   .cg-facts.el-stats > div { display: block; min-width: 0; }

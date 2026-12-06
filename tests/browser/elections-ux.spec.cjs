@@ -1,6 +1,7 @@
 const { test, expect } = require('./helpers/no-tile-network.cjs');
 const fs = require('fs');
 const path = require('path');
+const AxeBuilder = require('@axe-core/playwright').default;
 
 // The Elections app when part of it does not load, the counts on a phone and the Dáil's change
 // figures (stream w47-elections-ux, 6 Dec 2026). Like elections-app.spec.cjs, it needs the records
@@ -105,4 +106,73 @@ test.describe('Civgraph Elections: part of the page does not load', () => {
     }
     expect(duck).toEqual([]);
   });
+});
+
+test.describe('Civgraph Elections: the counts on a phone', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  test('one count at a time, with previous, next and a picker; the full table behind its button', async ({ page }) => {
+    await page.goto(CONTEST);
+    await rendered(page);
+    const sheet = page.locator('.el-sheet-wrap');
+    const step = page.locator('.el-stepper');
+    const rows = step.locator('tbody tr[data-id]:visible');
+    await expect(sheet).toBeHidden();
+    await expect(rows).toHaveCount(13);
+    // Dublin Central 2024 was 11,830 px tall on a phone with every count stacked.
+    expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThan(8000);
+    await step.locator('[data-step-pick]').selectOption({ label: 'Count 8 Exclusion of Neasa Hourigan' });
+    await expect(step.locator('[data-step-pos]')).toHaveText('Count 8 of 11');
+    expect(new URL(page.url()).searchParams.get('count')).toBe('8');
+    const gannon = rows.filter({ hasText: 'Garry Gannon' });
+    await expect(gannon).toContainText('+949');
+    await expect(gannon).toContainText('7,481');
+    await expect(gannon).toContainText('Elected');
+    await expect(rows.filter({ hasText: 'Andrew Kelly' })).toHaveCount(0); // excluded at count 2
+    await expect(step.locator('[data-step-nt]')).toContainText('+98*');
+    // The controls stay in view while the candidates scroll.
+    await rows.last().scrollIntoViewIfNeeded();
+    await step.locator('button[data-step="next"]').click();
+    await expect(step.locator('[data-step-pos]')).toHaveText('Count 9 of 11');
+    await expect(step.locator('[data-step-pick]')).toHaveValue('9');
+    // The full table, from the keyboard.
+    const button = page.locator('[data-sheet-toggle]');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await expect(sheet).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+    await page.keyboard.press('Enter');
+    await expect(sheet).toBeHidden();
+  });
+
+  test('prints every count in full, whatever is on screen', async ({ page }) => {
+    await page.goto(CONTEST);
+    await rendered(page);
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await page.setViewportSize({ width: 718, height: 1000 }); // A4 less its margins
+    await page.emulateMedia({ media: 'print' });
+    const printed = page.locator('.el-print-sheet');
+    await expect(printed).toBeVisible();
+    await expect(page.locator('.el-stepper')).toBeHidden();
+    await expect(page.locator('#el-sheet-full')).toBeHidden();
+    await expect(printed.locator('th.el-stage-head')).toHaveCount(11);
+    const wide = await printed.locator('table').evaluateAll((ts) => ts.map((t) => t.getBoundingClientRect().right));
+    for (const right of wide) expect(right).toBeLessThanOrEqual(718);
+    await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+    await expect(printed).toHaveCount(0);
+  });
+
+  for (const colorScheme of ['light', 'dark']) {
+    test(`no accessibility fault, ${colorScheme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(`${CONTEST}?count=8`);
+      await rendered(page);
+      await page.locator('[data-sheet-toggle]').click();
+      const { violations } = await new AxeBuilder({ page }).include('#el-view').withTags(['wcag2a', 'wcag2aa']).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 120)}`)).toEqual([]);
+    });
+  }
 });

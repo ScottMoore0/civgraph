@@ -40,7 +40,7 @@
   //    message. 2. A view still loading after 15 seconds says so. 3. The page asks at once for the
   //    modules and records its view needs (scripts/lib/elections-preload.mjs), not one import at a time.
   (function () {
-    var D = document, KEY = 'civgraph.electionsReload', SLOW_MS = 15000, timer = 0;
+    var D = document, KEY = 'civgraph.electionsReload', SLOW_MS = 15000, timer = 0, reloading = false;
     var view = function () { return D.getElementById('el-view'); };
     function put(id, before) {
       var v = view(), t = D.getElementById(id);
@@ -50,11 +50,13 @@
     }
     function whenParsed(fn) { if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', fn); else fn(); }
     function reloadOnce() {
+      if (reloading) return true; // a second error of the same load changes nothing
       if (navigator.onLine === false) return false;
       try {
         if (Date.now() - Number(sessionStorage.getItem(KEY)) < 60000) return false;
         sessionStorage.setItem(KEY, String(Date.now()));
       } catch (e) { return false; }
+      reloading = true;
       location.reload();
       return true;
     }

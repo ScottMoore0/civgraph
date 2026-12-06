@@ -4,7 +4,7 @@ const path = require('path');
 
 // Readable STV counts in the Elections app (el-stv, 14 Nov 2026; the app is not public yet): each
 // count labelled, the stepper (buttons, keys, URL), the transfers between candidates, the whole
-// count as a flow, the quota's formula and the last seat, the count stacked on a phone, and an
+// count as a flow, the quota's formula and the last seat, a count at a time on a phone, and an
 // election's party-to-party transfers and closest seats. Needs the records build, like
 // elections-app.spec.cjs; skipped without it.
 const ROOT = path.join(__dirname, '..', '..');
@@ -67,12 +67,12 @@ test.describe('Civgraph Elections: STV counts', () => {
     expect(await svg.locator('path title').count()).toBeGreaterThan(20);
   });
 
-  test('on a phone: the count stacked a count at a time, no page overflow, the flow scrolls at full size', async ({ page }) => {
+  test('on a phone: one count at a time, no page overflow, the flow scrolls at full size', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto(CONTEST);
     await expect(page.locator('.el-sheet-wrap')).toBeHidden();
-    await expect(page.locator('.el-stacked .el-stack-count')).toHaveCount(11);
-    await expect(page.locator('.el-stacked h3').nth(1)).toHaveText("Stage 2 Transfer of Naomi Long's surplus");
+    await page.locator('[data-step-pick]').selectOption('2');
+    await expect(page.locator('[data-step-now] h3')).toHaveText("Stage 2 Transfer of Naomi Long's surplus");
     await expect(page.locator('table.el-matrix')).toBeHidden();
     await page.locator('#el-sankey > summary').click();
     const sizes = await page.evaluate(() => ({

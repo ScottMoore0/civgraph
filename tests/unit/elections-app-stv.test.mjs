@@ -277,12 +277,12 @@ test('the whole count as a flow: names at both ends, bands titled, the pool draw
   assert.equal(countSankey(countSheet([cand('A', 'R', [10])], { seatsTotal: 1 }), []), '');
 });
 
-test('the contest page parts: labels list and stacked counts for a stage sheet, quota and margin, stepper, matrix, flow', () => {
+test('the contest page parts: labels list for a stage sheet, quota and margin, stepper, matrix, flow', () => {
   const parts = stvParts(niSheet(), new URLSearchParams('count=2'));
   assert.match(parts.afterSheet, /<ol class="el-count-labels"><li>Stage 1 First preferences<\/li>/);
-  assert.match(parts.afterSheet, /class="el-stacked el-narrow-only"/);
-  assert.match(parts.sections, /data-stv-stepper/);
-  assert.match(parts.sections, /Stage 2 of 4/);
+  assert.match(parts.stepper, /data-stv-stepper/);
+  assert.match(parts.stepper, /Stage 2 of 4/);
+  assert.match(parts.stepper, /<select [^>]*aria-label="Go to count"><option value="1">Stage 1 First preferences<\/option>/);
   assert.match(parts.sections, /id="el-matrix"/);
   assert.match(parts.sections, /class="el-sankey"/);
   assert.match(quotaSectionHtml(niSheet()), /data-quota-formula="droop"/);
