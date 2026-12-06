@@ -32529,7 +32529,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -32538,8 +32538,37 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (32 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "quota",
+     "civgraph": 1682,
+     "source": 1683
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Clarke",
+     "civgraph": 1499,
+     "source": 1502
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Queenan",
+     "civgraph": 1117,
+     "source": 1116
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Blair Feeney",
+     "civgraph": 1068,
+     "source": 1069
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 15136,
+     "source": 15139
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: quota: 1,682, this page 1,683; first-preference votes of Michael Clarke: 1,499, this page 1,502; first-preference votes of Joe Queenan: 1,117, this page 1,116; first-preference votes of Blair Feeney: 1,068, this page 1,069; valid poll (sum of first preferences): 15,136, this page 15,139."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -32601,9 +32630,37 @@
      "candidate": "Dara Mulvey",
      "civgraph": "not elected",
      "source": "seat 8"
+    },
+    {
+     "field": "quota",
+     "civgraph": 1682,
+     "source": 1683
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Clarke",
+     "civgraph": 1499,
+     "source": 1502
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Queenan",
+     "civgraph": 1117,
+     "source": 1116
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Blair Feeney",
+     "civgraph": 1068,
+     "source": 1069
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 15136,
+     "source": 15139
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (45 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Michael Clarke: not elected, this page seat 2; elected of Martin Baker: not elected, this page seat 4; elected of Joe Queenan: not elected, this page seat 3; elected of Paul Taylor: not elected, this page seat 7; elected of Eamon Scanlon: not elected, this page seat 5; elected of Jerry Lundy: not elected, this page seat 6; elected of Dara Mulvey: not elected, this page seat 8; quota: 1,682, this page 1,683; first-preference votes of Michael Clarke: 1,499, this page 1,502; first-preference votes of Joe Queenan: 1,117, this page 1,116; first-preference votes of Blair Feeney: 1,068, this page 1,069; valid poll (sum of first preferences): 15,136, this page 15,139."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -34781,7 +34838,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -34790,8 +34847,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 14090,
+     "source": 19090
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 14,090, this page 19,090."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -34829,9 +34892,14 @@
      "candidate": "Larry McCarthy",
      "civgraph": 87,
      "source": 81
+    },
+    {
+     "field": "electorate",
+     "civgraph": 14090,
+     "source": 19090
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Tom Cunningham: 405, this page 484; first-preference votes of Neil White: 484, this page 405; first-preference votes of Larry McCarthy: 87, this page 81; electorate: 14,090, this page 19,090."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
