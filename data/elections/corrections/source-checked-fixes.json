@@ -364675,6 +364675,30 @@
           "value": 13576
         }
       ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2004-06-11/wexford.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections, 2004, Volume 1, pp. 166-167 (Wexford LEA, Wexford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/b6764a8a-2b78-4fb5-a37f-33d5064acb79/resource/b66c4d1b-bc46-4036-8476-d20deb3e2206/download/local-election-results-2004-volume-1.pdf#page=175",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (pp. 166-167), which gives the spoilt votes as 425; a total poll (valid and spoilt votes) of 18,599. The book's own count sheet does not add up (one transfer at the eleventh count is not printed), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 425
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 18599
+        }
+      ]
     }
   ]
 }
