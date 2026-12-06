@@ -123,7 +123,7 @@ test('one door: code that names the provenance file reads it through election-pr
   // These only define, resolve or pass the path along (to readProvenance, through ingest-provenance).
   const definers = new Set([
     'packages/config/src/node.mjs', 'packages/loader/src/paths.mjs', 'scripts/records/paths.py',
-    'packages/loader/src/election-provenance.mjs', 'packages/loader/src/build-records-db.mjs',
+    'packages/loader/src/election-provenance.mjs', 'packages/loader/src/build-records-db.mjs', 'packages/loader/src/ingest-group.mjs',
     'tests/records/paths.test.mjs', 'tests/unit/election-provenance-parts.test.mjs',
   ]);
   const offenders = listed.stdout.split('\n').filter(Boolean)
