@@ -66,7 +66,8 @@
     "w41-electorates-2026-12-05": "Electorates settled by the Walker v Wikipedia audit (owner approval, 5 Dec 2026; stream w41-electorates): Co. Louth 1831, where Wikipedia's 697 (its 1830 figure carried forward) is backed by no second source and the History of Parliament, citing the parliamentary return, gives 695 registered freeholders in 1830; Walker prints no electorates before 1832.",
     "w42-merges-labels-2026-12-05": "A party label checked against two or more independent sources (owner approval of 5 Dec 2026, item 14): the 1991 Kildare County Council candidate ElectionsIreland.org files under the National Party, which the count report, the candidates' list, IrelandElection.com and Wikipedia give as an Independent.",
     "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922.",
-    "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes."
+    "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes.",
+    "w47-euro-counts-2026-12-06": "Figures of the 1979 and 1989 European elections corrected to the Department's results volumes while their count sheets were entered (stream w47-euro-president). Each sheet's arithmetic closes at every count with the printed figure."
   },
   "records": [
     {
@@ -361038,6 +361039,88 @@
             "status": ""
           },
           "totalsOnly": true
+        }
+      ]
+    },
+    {
+      "batch": "w47-euro-counts-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/leinster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, p. 9",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The quota was on file as 61,380, worked out for four seats. Leinster had three seats; the official sheet prints 76,725 on a valid poll of 306,896.",
+      "category": "quota",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 76725
+        }
+      ]
+    },
+    {
+      "batch": "w47-euro-counts-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1989-06-15/dublin.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1989, pp. 4-5",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The electorate was on file as 711,416; the official sheet prints 713,183.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 713183
+        }
+      ]
+    },
+    {
+      "batch": "w47-euro-counts-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1989-06-15/connaught-ulster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1989, pp. 6-7",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Three candidates' first preferences were on file against the wrong names (Brick 6,173, \u00d3 Caol\u00e1in 4,969, McPhillips 4,759). The official sheet prints \u00d3 Caol\u00e1in 6,173, McPhillips 4,969 and Brick 4,759, and its later counts follow from those figures.",
+      "category": "first-preferences",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "James Brick",
+          "set": {
+            "counts": [
+              4759,
+              0.06
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Caoimhghin O Caolain",
+          "set": {
+            "counts": [
+              6173,
+              0.08
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Ivan P McPhillips",
+          "set": {
+            "counts": [
+              4969,
+              0.06
+            ]
+          }
         }
       ]
     }

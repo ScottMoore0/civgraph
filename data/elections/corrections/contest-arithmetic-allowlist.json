@@ -27,12 +27,6 @@
       "source": "Walker, Parliamentary Election Results in Ireland 1801-1922; Wikipedia, Dublin University (constituency)"
     },
     {
-      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/leinster.json",
-      "rule": "stv-quota",
-      "reason": "ElectionsIreland.org gives Leinster 4 seats and a quota of 61,380 (306,896 / 5 + 1), and Wikipedia repeats the quota; Leinster returned 3 MEPs in 1979 (both sources list 3 elected), for which the quota would be 76,725. The source's quota is kept.",
-      "source": "ElectionsIreland.org, result.cfm?election=1979E&cons=526; Wikipedia, 1979 European Parliament election in Ireland"
-    },
-    {
       "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/buncrana.json",
       "rule": "stv-first-sum",
       "reason": "The Donegal Democrat's first preferences add up to 13,208 against its printed valid poll of 13,030; its quota of 1,890 fits 13,208. Figures kept as printed (the record says so).",
