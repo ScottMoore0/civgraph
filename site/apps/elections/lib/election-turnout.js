@@ -3,7 +3,7 @@
  * the electorate across every contest that went to a poll, saying which votes are counted; where
  * a contest lacks either figure, no overall turnout, but how many contests have them and the
  * median of the contests' turnouts. The rule is core's electionTurnout. Pure (no DOM): unit test
- * elections-app-turnout.test.mjs. Words: data/i18n/strings/elections.txt.
+ * elections-app-benchmark-bugs.test.mjs. Words: data/i18n/strings/elections.txt.
  */
 import { electionTurnout, paperIsOneVote } from '../../../pkg/core/src/turnout.mjs';
 import { pagesOnlyContest, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
