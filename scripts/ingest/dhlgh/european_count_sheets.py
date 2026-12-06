@@ -153,7 +153,8 @@ def compare(sheet, held):
         elected_at = h['counts'][2] if len(h['counts']) > 2 else None
         if elected_at != elected_count(sheet, c):
             out.append(f"{c['name']} elected at count: on file {elected_at}, printed {elected_count(sheet, c)}")
-        c['party'] = h.get('party')
+        # An imported label that is only the ballot paper's "Lozenge" names no party: shown as Independent.
+        c['party'] = 'Independent' if h['party'].strip() == 'Lozenge' else h['party']
     return out + [f'{name}: not on the sheet' for name in by_name]
 
 

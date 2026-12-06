@@ -4,7 +4,7 @@ const path = require('path');
 
 // The results by area on a presidential election's page in the Elections app
 // (site/apps/elections/views/area-results.js): one table, sorted and totalled, with a CSV; the
-// election stays one contest. And a European contest's official counts. Needs the records build.
+// election stays one contest. Needs the records build.
 const RECORDS = fs.existsSync(path.join(__dirname, '..', '..', 'tmp', 'records', 'civgraph-records.sqlite'));
 const SHOTS = process.env.ELECTIONS_SHOTS || '';
 
@@ -12,7 +12,7 @@ for (const width of [1280, 375]) {
   test(`1990 presidential election: results by constituency at ${width}px`, async ({ page }) => {
     test.skip(!RECORDS, 'no records build');
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/elections/president-of-ireland-1990-11-07/');
+    await page.goto('/elections/ireland-president-1990-11-07/');
     const section = page.locator('[data-area-results]');
     await expect(section.locator('h2')).toHaveText('Results by constituency');
     await expect(section.locator('tbody tr')).toHaveCount(41);
@@ -36,7 +36,7 @@ for (const width of [1280, 375]) {
 
 test('an election not counted by area has no such section', async ({ page }) => {
   test.skip(!RECORDS, 'no records build');
-  await page.goto('/elections/european-parliament-ireland-1989-06-15/');
+  await page.goto('/elections/ireland-european-1989-06-15/');
   await expect(page.locator('#el-contests')).toBeVisible();
   await expect(page.locator('[data-area-results]')).toHaveCount(0);
 });

@@ -42,6 +42,7 @@ test('ECS-03 the official sheets agree with the contests on record, corrections 
       if (op.op === 'set') held.meta[op.path.replace('meta.', '')] = op.value;
       if (op.op === 'candidate') Object.assign(held.candidates.find((c) => c.name === op.name), op.set);
     }
+    assert.ok(data.candidates.every((c) => c.party.replace(/\s*Lozenge\s*$/, '').trim()), `${file}: a candidate without a party label`);
     assert.equal(held.meta.quota, data.meta.quota, `${file}: quota`);
     assert.equal(held.meta.electorate, data.meta.electorate, `${file}: electorate`);
     const votes = (rows) => Object.fromEntries(rows.map((c) => [c.name, c.counts[0]]).sort());
