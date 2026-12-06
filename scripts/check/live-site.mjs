@@ -28,7 +28,7 @@ export const SECURITY_HEADERS = ['strict-transport-security', 'x-content-type-op
  * @type {ReadonlyArray<{ path: string, indexed: boolean, status: number, why: string }>}
  */
 export const LISTING = Object.freeze([
-  { path: '/elections/', indexed: false, status: 200, why: 'Elections app: not public yet (owner, 11 Nov 2026)' },
+  { path: '/elections/', indexed: true, status: 200, why: 'Elections app: public since 6 Dec 2026' },
   { path: '/apps/elections/', indexed: false, status: 200, why: 'Elections app at its own address' },
   { path: '/qub', indexed: true, status: 200, why: 'QUB Library Search: listed and indexed (owner, 28 Nov 2026)' },
   { path: '/libraries', indexed: false, status: 404, why: 'Irish University Libraries Search: unlisted, database not bound' },
