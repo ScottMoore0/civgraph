@@ -8,7 +8,7 @@ european_count_sheets.py checks the arithmetic.
 
   python scripts/ingest/dhlgh/european_sheets_from_pdf.py SOURCES_DIR
 
-SOURCES_DIR: the folder with 2014/ and 2019/ (E:/civgraph-sources/ie-european; its MANIFEST.tsv has
+SOURCES_DIR: the folder with 2014/ and 2019/ (the ie-european sources; their MANIFEST.tsv has
 each file's address and sha256).
 """
 import json

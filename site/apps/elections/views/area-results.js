@@ -18,7 +18,7 @@ export function areaResultsFrame(detail) {
 /**
  * Read the figures and draw the table.
  * @param {HTMLElement} root @param {Record<string, unknown> & { key: string }} detail
- * @param {{ stale: () => boolean, signal?: AbortSignal }} ctx
+ * @param {import('../app.js').ViewContext} ctx
  */
 export async function mountAreaResults(root, detail, ctx) {
   const body = /** @type {HTMLElement | null} */ (root.querySelector('[data-area-body]'));
@@ -58,7 +58,7 @@ export async function mountAreaResults(root, detail, ctx) {
       <tbody>${sortRows(rows, column, sort.dir).map(line).join('')}</tbody><tfoot>${line(total)}</tfoot></table>`;
   };
   draw();
-  select.addEventListener('change', draw);
+  select.addEventListener('change', () => { draw(); }, { signal: ctx.signal });
   wrap.addEventListener('click', (e) => {
     const key = (e.target instanceof Element ? /** @type {HTMLElement | null} */ (e.target.closest('button[data-sort]')) : null)?.dataset['sort'];
     if (!key) return;
@@ -67,5 +67,5 @@ export async function mountAreaResults(root, detail, ctx) {
     sort = { key, dir: sort.key === key ? (sort.dir === 'asc' ? 'desc' : 'asc') : first };
     draw();
     /** @type {HTMLElement | null} */ (wrap.querySelector(`button[data-sort="${CSS.escape(key)}"]`))?.focus();
-  });
+  }, { signal: ctx.signal });
 }
