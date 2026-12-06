@@ -719,8 +719,10 @@ export function summarizeCandidateRows(rows = [], { quota = null } = {}) {
 
 /**
  * A scraper payload (`{ candidates, meta }`) rewritten as a count-group results file
- * (`{ Constituency: { countInfo, countGroup } }`), one synthetic count row per candidate and
- * stage; any other payload is returned as it is.
+ * (`{ Constituency: { countInfo, countGroup } }`), one first-count row per candidate; any other
+ * payload is returned as it is. The payload gives first preferences and the count each candidate
+ * was elected or excluded at (Occurred_On_Count), no later totals: until 6 Dec 2026 each later
+ * count was filled with the first preferences again, a count nobody held (Kerry South 1944).
  * @param {RawResult | null | undefined} payload
  * @param {string} [fallbackConstituency]
  * @returns {RawResult | null | undefined}
@@ -732,7 +734,8 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
     .map((candidate) => scraperCandidateEventCount(candidate))
     .filter((count) => count !== null);
   const lastCount = Math.max(1, ...encodedCounts);
-  const hasSyntheticCountStages = lastCount > 1;
+  // The source says what later counts decided, not their figures.
+  const laterCountsUnfigured = lastCount > 1;
   const countGroup = payload.candidates.flatMap((candidate, index) => {
     const autoReturned = scraperCandidateIsAutoReturned(candidate);
     const firstPref = scraperCandidateFirstPref(candidate);
@@ -746,10 +749,7 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
     const status = autoReturned
       ? (candidate['status'] || 'Elected (auto returned)')
       : (candidate['status'] || (elected ? 'Elected' : ''));
-    const rowCountNumbers = hasSyntheticCountStages
-      ? Array.from({ length: lastCount }, (_, countIndex) => countIndex + 1)
-      : [1];
-    return rowCountNumbers.map((countNumber) => ({
+    return [{
       Auto_Returned_Ceann_Comhairle: autoReturned ? '1' : '',
       // A ROW INDEX, despite the name, and the reason the person registry cannot key
       // on it: '1' is whoever happened to be listed first, in every contest. The
@@ -759,7 +759,7 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
       source_person_id: candidate['sourcePersonId'] || '',
       Candidate_First_Pref_Votes: String(firstPref),
       Constituency_Number: String(payload['constituencyNumber'] || payload.officialDail?.['constituencyNumber'] || meta['Constituency_Number'] || ''),
-      Count_Number: String(countNumber),
+      Count_Number: '1',
       Dail_Abbreviation: candidate['dailAbbreviation'] || candidate['partyAbbreviation'] || '',
       Firstname: firstname,
       Gender: candidate['gender'] || '',
@@ -775,14 +775,14 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
       Occurred_On_Count: String(occurredOn),
       Party_Colour: partyColour(party),
       Party_Name: party,
-      Status: countNumber === occurredOn ? status : '',
+      Status: status,
       Synthetic_Scraper_Row: '1',
-      Synthetic_Scraper_Stage_Row: hasSyntheticCountStages ? '1' : '',
+      Synthetic_Scraper_Stage_Row: laterCountsUnfigured ? '1' : '',
       Total_Votes: String(firstPref),
       Transfers: '0',
       candidateName: name,
       id: index
-    }));
+    }];
   });
   const validPoll = parseNumber(meta['Valid_Poll'] ?? meta['valid_poll'] ?? meta['validPoll'])
     || countGroup
@@ -804,7 +804,7 @@ export function normalizeScraperPayloadForMain(payload, fallbackConstituency = '
   return {
     Constituency: {
       __syntheticCountGroup: true,
-      __syntheticCountStages: hasSyntheticCountStages,
+      __syntheticCountStages: laterCountsUnfigured,
       countInfo: {
         Constituency_Name: payload['constituency'] || fallbackConstituency || '',
         Constituency_Number: String(payload['constituencyNumber'] || payload.officialDail?.['constituencyNumber'] || meta['Constituency_Number'] || ''),
