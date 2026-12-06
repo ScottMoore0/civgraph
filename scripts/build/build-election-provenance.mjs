@@ -459,7 +459,7 @@ function bibliographyLayer() {
   const OIREACHTAS_SHEETS = path.join('data', 'elections', 'oireachtas-dail-count-sheets.json');
   if (existsSync(OIREACHTAS_SHEETS)) {
     for (const r of /** @type {{ records?: { file: string, pdfPage: number, method?: string }[] }} */ (readJson(OIREACHTAS_SHEETS)).records ?? []) {
-      oireachtasChecked.set(r.file, `every count read from the volume (PDF page ${r.pdfPage})${r.method === 'ocr-arithmetic+eye' ? ', some figures by eye from the page,' : ''} and checked by the sheet's own arithmetic; the counts shown are taken from it`);
+      oireachtasChecked.set(r.file, `every count read from the volume (PDF page ${r.pdfPage})${r.method === 'eye' ? ', the whole sheet by eye,' : r.method === 'ocr-arithmetic+eye' ? ', some figures by eye from the page,' : ''} and checked by the sheet's own arithmetic; the counts shown are taken from it`);
     }
   }
 
