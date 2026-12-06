@@ -121,12 +121,14 @@ test('the data chain runs each step after what it reads', () => {
   const ids = plan.map((s) => s.id);
   const at = (/** @type {string} */ id) => { const i = ids.indexOf(id); assert.ok(i >= 0, id); return i; };
   assert.deepEqual(ids, [
-    'map-mirror', 'persons', 'timeline-changes', 'ni-local', 'records', 'graph-ids', 'person-addresses', 'i18n', 'catalogue', 'catalogue-check',
-    'build', 'records-again', 'local-artefacts', 'stats-home', 'stats-about', 'sitemap', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
+    'map-mirror', 'persons', 'timeline-changes', 'records', 'graph-ids', 'person-addresses', 'i18n', 'catalogue', 'catalogue-check',
+    'build', 'ni-local', 'records-again', 'local-artefacts', 'stats-home', 'stats-about', 'sitemap', 'elections-app', 'records-check', 'check-fast', 'catalogue-tests',
   ]);
-  for (const reader of ['graph-ids', 'person-addresses', 'catalogue', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);
-  // The ledgers, the catalogue and the maps index (npm run build) feed the records: the second build follows them all.
-  for (const feeder of ['graph-ids', 'person-addresses', 'catalogue', 'build']) assert.ok(at(feeder) < at('records-again'), feeder);
+  for (const reader of ['graph-ids', 'person-addresses', 'catalogue', 'ni-local', 'local-artefacts', 'elections-app']) assert.ok(at('records') < at(reader), reader);
+  // The NI council year files read the election manifest the records build writes and the maps index npm run build writes.
+  assert.ok(at('build') < at('ni-local'));
+  // The ledgers, the catalogue, the maps index (npm run build) and the NI year files feed the records: the second build follows them all.
+  for (const feeder of ['graph-ids', 'person-addresses', 'catalogue', 'build', 'ni-local']) assert.ok(at(feeder) < at('records-again'), feeder);
   for (const reader of ['local-artefacts', 'elections-app', 'records-check']) assert.ok(at('records-again') < at(reader), reader);
   assert.ok(at('stats-home') > at('local-artefacts') && at('check-fast') > at('stats-about'));
   // The catalogue reads the language files, which are built, not committed (R10, 6 Dec 2026).

@@ -19,10 +19,11 @@
  * The data chain, in dependency order (each step's `after` says what it reads):
  *   the map mirror check (verify-map-mirror.mjs: the local data/maps/ files the builds read
  *   against R2; network and credentials, SKIPPED without them), persons:rebuild (election data changed and not already re-stamped from these files),
- *   timeline changes, the NI council rounds, records:build (skipped when tmp/records was built from
+ *   timeline changes, records:build (skipped when tmp/records was built from
  *   exactly these inputs), the graph-id and person-address ledgers, the catalogue and its check,
- *   npm run build, records:build again (only when the steps before changed its inputs: the ledgers,
- *   the catalogue and the maps index feed it), the local artefacts (sitemaps, Browse cache tokens,
+ *   npm run build, the NI council rounds (they read the election manifest records:build writes),
+ *   records:build again (only when the steps before changed its inputs: the ledgers, the catalogue,
+ *   the maps index and the NI council year files feed it), the local artefacts (sitemaps, Browse cache tokens,
  *   site figures, status, licence page) and the figures stamped into the home and About pages, the
  *   sitemaps again (their <lastmod> reads the pages stamped last), the Elections app's extracts, then records:check, check:fast (test:unit included), the catalogue
  *   tests and the browser tests. At the end it says whether the publish will reuse the build.
@@ -203,7 +204,6 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     }
     // Boundary changes between consecutive timeline editions; incremental (seconds when nothing changed).
     add({ id: 'timeline-changes', cmd: 'python', args: ['scripts/build/timeline-changes.py'], after: 'the timeline editions and their sources' });
-    add({ id: 'ni-local', cmd: 'node', args: ['scripts/build/build-ni-local-grouped.mjs'], after: 'the NI council rounds and maps.json' });
     add({ id: 'records', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'every records input (its transforms: the election manifest, summaries, person stamps, provenance, Browse, party profiles, office pages, the graph)' });
     add({ id: 'graph-ids', cmd: 'node', args: ['scripts/build/build-graph-id-ledger.mjs'], after: 'the records build' });
     add({ id: 'person-addresses', cmd: 'node', args: ['scripts/build/build-person-address-ledger.mjs'], after: 'the records build' });
@@ -212,7 +212,12 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     add({ id: 'catalogue', cmd: 'node', args: ['scripts/build/catalogue/build-catalogue.mjs'], after: 'the records build (its people) and the maps' });
     add({ id: 'catalogue-check', cmd: 'node', args: ['scripts/check/rules/catalogue.mjs'], after: 'the catalogue' });
     add({ id: 'build', cmd: 'npm', args: ['run', '-s', 'build'], after: 'the catalogue (display fields) and the maps; writes the maps index the load reads' });
-    add({ id: 'records-again', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'the ledgers, the catalogue and the maps index written above' });
+    // The NI council year files read the election manifest the records build writes (tmp/records), and
+    // the maps index npm run build writes, so they come after both (before 6 Dec 2026 this step ran
+    // before records:build and so used the previous build's manifest). They are records inputs: the
+    // second build follows them.
+    add({ id: 'ni-local', cmd: 'node', args: ['scripts/build/build-ni-local-grouped.mjs'], after: 'the records build (its election manifest), the NI council rounds, maps.json and the maps index' });
+    add({ id: 'records-again', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'the ledgers, the catalogue, the maps index and the NI council year files written above' });
     add({ id: 'local-artefacts', cmd: 'npm', args: ['run', '-s', 'build:local-artefacts'], after: 'the final records build (sitemaps, Browse cache tokens, site figures, status, licence)' });
     // --apply takes one page; passing both stamped only the homepage and left About stale.
     add({ id: 'stats-home', cmd: 'node', args: ['scripts/build/build-site-stats.mjs', '--apply', 'site/index.html'], after: 'the site figures' });
