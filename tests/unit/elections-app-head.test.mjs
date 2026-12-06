@@ -140,7 +140,10 @@ test('the Function writes the head while the app is hidden: title and descriptio
   const res = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/pivot/'), env, waitUntil: () => {} }));
   const page = await res.text();
   assert.match(page, /<title>Pivot tables - Civgraph Elections<\/title>/);
-  assert.equal(page.includes('application/ld+json'), !ELECTIONS_APP_NOINDEX);
+  assert.equal(page.includes('application/ld+json'), false, 'a tool page has no structured data');
+  // The home page: a WebSite once public, nothing before.
+  const home = await (await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/'), env, waitUntil: () => {} }))).text();
+  assert.equal(home.includes('<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite"'), !ELECTIONS_APP_NOINDEX);
   assert.equal(/<link rel="canonical"/.test(page), !ELECTIONS_APP_NOINDEX, 'the canonical link comes with the go-public change set');
 });
 

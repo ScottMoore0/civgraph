@@ -247,8 +247,10 @@ test('not public yet: no sitemap lists the app, and the sitemap builder names no
   const files = ['site/sitemap.xml', ...(exists('site/sitemaps') ? readdirSync('site/sitemaps').map((f) => `site/sitemaps/${f}`) : [])].filter((f) => exists(f));
   for (const f of files) assert.doesNotMatch(readFileSync(f, 'utf8'), /civgraph\.net\/(apps\/)?elections\//, f);
   assert.doesNotMatch(readFileSync('scripts/build/build-sitemap.mjs', 'utf8'), /['"]\/(apps\/)?elections\//);
-  const page = readFileSync('site/apps/elections/index.html', 'utf8');
+  const page = readFileSync('site/apps/elections/index.template.html', 'utf8');
   assert.match(page, /<meta name="robots" content="noindex, nofollow"/);
+  // The preview banner stays until the go-public change set removes it.
+  assert.match(readFileSync('site/apps/elections/views/home.js', 'utf8'), /class="cg-notice cg-notice--warning el-preview"/);
   assert.match(readFileSync('site/_headers', 'utf8'), /\/elections\/\*\n {2}X-Robots-Tag: noindex, nofollow/);
 });
 
