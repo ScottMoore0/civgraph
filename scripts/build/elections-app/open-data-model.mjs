@@ -25,6 +25,7 @@ import { extractRow, num } from './model.mjs';
  * @property {string[]} [publishers]  regular expressions, case-insensitive
  * @property {string} [credit]
  * @property {string} [statement]
+ * @property {boolean} [bindsTaken]  figures taken from this source (imported or corrected from it) put the contest in its set, whatever else supports it
  * @property {string} [citeAs]    a row's citation, with {article} (the Wikipedia article)
  * @property {string} [creditAs]  a row's credit, with {article}
  *
@@ -180,7 +181,9 @@ export function isSupporting(source) {
 
 /**
  * Whether a contest may go into the downloads, into which set of files, and on what. A source of
- * the CC BY set wins over a share-alike one; a contest resting only on share-alike sources goes
+ * the CC BY set wins over a share-alike one, except where the figures themselves were taken from a
+ * share-alike source whose rule binds them (bindsTaken: the Department's results books): that
+ * contest goes into the share-alike files and credits its other sources too. A contest resting only on share-alike sources goes
  * into the share-alike files, a Wikipedia one cited "Wikipedia, '<article>'" (", citing <work>"
  * where the article names the source of its table) and credited to "Wikipedia contributors".
  * The works are the contest's wikipedia-citation sources, which were harvested from one article
@@ -201,16 +204,17 @@ export function contestReuse(terms, sources, { tableArticle = null } = {}) {
     if (set) usable[set].push({ source, rule });
     else blocked.add(rule ? rule.name : cls);
   }
+  const bound = usable['share-alike'].find((u) => u.rule?.bindsTaken && (u.source.origin === 'import' || u.source.origin === 'correction'));
   /** @type {FileSet | null} */
-  const set = usable['cc-by'].length ? 'cc-by' : usable['share-alike'].length ? 'share-alike' : null;
+  const set = bound ? 'share-alike' : usable['cc-by'].length ? 'cc-by' : usable['share-alike'].length ? 'share-alike' : null;
   if (!set) {
     const reason = supporting.length
       ? `rests only on ${[...blocked].sort().join(', ')} (cross-check only)`
       : 'no source supports its figures';
     return { set: null, cite: null, rules: [], citation: '', credit: '', reason };
   }
-  const list = usable[set];
-  const picked = list.find((u) => u.source.checked === true || u.source.checked === 1) || /** @type {{ source: Source, rule: TermsRule | null }} */ (list[0]);
+  const list = bound ? [...usable['share-alike'], ...usable['cc-by']] : usable[set];
+  const picked = bound || list.find((u) => u.source.checked === true || u.source.checked === 1) || /** @type {{ source: Source, rule: TermsRule | null }} */ (list[0]);
   const cite = picked.source;
   /** @type {Map<string, TermsRule>} */
   const rules = new Map();
