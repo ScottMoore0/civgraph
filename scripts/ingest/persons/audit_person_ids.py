@@ -167,8 +167,9 @@ def main():
 
 
 def gate_published_ids():
-    """Fail the persons step when a published id is handed to another identity, or a published id that
-    redirected stops redirecting (published_person_ids.py)."""
+    """Fail the persons step when a published id is handed to another identity, a published id that
+    redirected stops redirecting, or a published person is retired with no redirect or merged on no
+    confirmed pair (published_person_ids.py)."""
     fails, checked, note = published_person_ids.check_files(REPO)
     unlogged = [f for f in fails if ': confirmed merge unlogged:' in f]
     fails = [f for f in fails if ': confirmed merge unlogged:' not in f]
@@ -182,8 +183,10 @@ def gate_published_ids():
         if unlogged:
             sys.exit(1)
         return
-    changed = [f for f in fails if ': redirect lost:' not in f]
+    no_redirect = [f for f in fails if ': retired with no redirect:' in f]
+    unconfirmed = [f for f in fails if ': merged without a confirmed merge:' in f]
     lost = [f for f in fails if ': redirect lost:' in f]
+    changed = [f for f in fails if f not in no_redirect and f not in unconfirmed and f not in lost]
     if changed:
         print(f"\nPUBLISHED PERSON IDS CHANGED IDENTITY: {len(changed)} published id(s) would be given to another person:")
         for line in changed:
@@ -194,10 +197,28 @@ def gate_published_ids():
         for line in lost:
             print(f"  {line}")
         print("  A retired id keeps its redirect; a split needs the owner's approval and a person_id_kept_apart.csv row.")
+    if no_redirect:
+        print(f"\nPUBLISHED PERSON RETIRED WITH NO REDIRECT: {len(no_redirect)} published person(s) this re-stamp retired "
+              "with no merge to a person:")
+        for line in no_redirect:
+            print(f"  {line}")
+    if unconfirmed:
+        print(f"\nPUBLISHED PERSON MERGED WITHOUT A CONFIRMED MERGE: {len(unconfirmed)} published person(s) this re-stamp "
+              "merged into another on no confirmed pair:")
+        for line in unconfirmed:
+            print(f"  {line}")
+    if no_redirect or unconfirmed:
+        print("  Pin the rows apart (an identity key in label-blanked-identity-keys.csv, or a person_id_kept_apart.csv row), "
+              "or, with an independent confirming fact, record the merge in person_id_confirmed_merges.csv. Then restore the "
+              "registry and merge log this re-stamp wrote (git checkout -- data/elections/persons/person_registry.json "
+              "data/elections/persons/person_id_merges.csv), as a re-stamp from them does not hand a retired id back, and run "
+              "the persons step again: it is checked against the same registry until the gate passes.")
     if fails or unlogged:
         sys.exit(1)
+    published_person_ids.gate_passed(REPO)
     print(f"\n  published person ids: OK ({checked:,} published ids that are persons keep their identity; "
-          "every published id merged away still redirects; every confirmed merge is in the merge log)")
+          "every published id merged away still redirects; every published person retired redirects through a "
+          "confirmed merge; every confirmed merge is in the merge log)")
 
 
 if __name__ == '__main__':

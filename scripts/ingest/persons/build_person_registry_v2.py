@@ -32,13 +32,14 @@ Every candidacy carries an `id`, but it is not uniformly a person id:
 CONSERVATISM IS THE POINT. A wrong merge silently fuses two careers and is invisible; a
 wrong split is visible and fixable. Nothing is merged on name alone.
 """
-import os, re, sys, json, glob, argparse, collections, shutil, unicodedata
+import os, re, sys, json, glob, argparse, collections, unicodedata
 
 import display_names
 import ei_relatives
 import kept_apart
 import person_id_issued
 import person_lifespans
+import published_person_ids
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -439,13 +440,12 @@ def main():
         old_reg = json.load(open(REG, encoding='utf-8'))
         # The registry and merge log as they were before this re-stamp: the persons step's gate
         # (published_person_ids.py, run by audit_person_ids.py) checks that no published id is
-        # handed to another identity.
-        snap = os.path.join(REPO, 'tmp', 'persons')
-        os.makedirs(snap, exist_ok=True)
-        shutil.copyfile(REG, os.path.join(snap, 'person_registry.before.json'))
-        merges_log = os.path.join(OUT, 'person_id_merges.csv')
-        if os.path.exists(merges_log):
-            shutil.copyfile(merges_log, os.path.join(snap, 'person_id_merges.before.csv'))
+        # handed to another identity, retired or merged without a confirmed merge. After a re-stamp
+        # the gate failed, the snapshot is kept, so a second run is checked against the same registry.
+        kept = published_person_ids.snapshot_before(os.path.join(REPO, 'tmp', 'persons'), REG,
+                                                    os.path.join(OUT, 'person_id_merges.csv'))
+        if kept:
+            print(kept)
         for e in old_reg.get('entities') or []:
             # Registered non-candidates are not built from candidacies and live in an id block
             # of their own: they never lend an id, a name or a match key to a candidate group.

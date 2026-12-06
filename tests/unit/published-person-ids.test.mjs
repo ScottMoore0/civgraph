@@ -7,7 +7,9 @@
 // and the drop ids a re-stamp takes back.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 
 const REPO = new URL('../..', import.meta.url);
@@ -111,8 +113,10 @@ test('merges, a declared label fill, a rename, new rows, registered persons and 
 test('the persons step runs the gate: the registry build snapshots the registry and merge log, the audit fails on a line', () => {
   const read = (p) => readFileSync(new URL(p, REPO), 'utf8');
   const build = read('scripts/ingest/persons/build_person_registry_v2.py');
-  assert.match(build, /shutil\.copyfile\(REG, os\.path\.join\(snap, 'person_registry\.before\.json'\)\)/);
-  assert.match(build, /shutil\.copyfile\(merges_log, os\.path\.join\(snap, 'person_id_merges\.before\.csv'\)\)/);
+  assert.match(build, /published_person_ids\.snapshot_before\(os\.path\.join\(REPO, 'tmp', 'persons'\), REG,\s+os\.path\.join\(OUT, 'person_id_merges\.csv'\)\)/);
+  const gateSrc = read('scripts/ingest/persons/published_person_ids.py');
+  assert.match(gateSrc, /shutil\.copyfile\(registry, before\)/);
+  assert.match(gateSrc, /shutil\.copyfile\(merges_log, log_before\)/);
   const audit = read('scripts/ingest/persons/audit_person_ids.py');
   assert.match(audit, /published_person_ids\.check_files\(REPO\)/);
   assert.match(audit, /sys\.exit\(1\)/);
@@ -191,4 +195,160 @@ test('the persons step checks lost redirects against the merge log before and af
   assert.match(src, /fails \+= lost_redirects\(before, after, ids, _rows\(os\.path\.join\(snap, 'person_id_merges\.before\.csv'\)\),\s+_rows\(os\.path\.join\(pers, 'person_id_merges\.csv'\)\), kept_apart\.load\(\)\)/);
   const audit = readFileSync(new URL('scripts/ingest/persons/audit_person_ids.py', REPO), 'utf8');
   assert.match(audit, /PUBLISHED PERSON ID REDIRECTS LOST/);
+});
+
+// A published person a re-stamp retires (6 Dec 2026). In wave 43's first pass the new "Joseph Lynn|" rows
+// grouped with published 146434's 1946 row, the registry build joined the group to 108284 (Moyle 1973) and
+// kept that id, and 146434 vanished with no merge-log row; the persons step said OK and only records:check,
+// a full records build later, caught it. And George Proctor's 140907 was merged into 140906 by the merge
+// pass (SAME-SEAT-SEQUENCE, after a label fill gave both rows one party): name, seat and party alone.
+function retired(t, { before, after, published, confirmed = [], log = [] }) {
+  const python = process.env.CIVGRAPH_PYTHON || 'python';
+  const code = [
+    'import json, sys',
+    "sys.path.insert(0, 'scripts/ingest/persons')",
+    'import published_person_ids as m',
+    'a = json.loads(sys.argv[1])',
+    "print(json.dumps(m.retired(a['before'], a['after'], a['published'], a['confirmed'], a['log'])))",
+  ].join('\n');
+  const res = spawnSync(python, ['-c', code, JSON.stringify({ before, after, published, confirmed, log })], { encoding: 'utf8', cwd: REPO });
+  if (res.error) {
+    t.skip(`no python (${res.error.message})`);
+    return null;
+  }
+  assert.equal(res.status, 0, res.stderr);
+  return JSON.parse(res.stdout);
+}
+
+const council = (personId, displayName, keys, extra = {}) => person(personId, displayName, {
+  keyedBy: 'id', sourceIds: keys, matchKeys: [displayName.toLowerCase()], ...extra,
+});
+const logRow = (cls, keep, drop) => ({ class: cls, keep: String(keep), drop: String(drop) });
+const confirmedRow = (keep, drop) => ({ keep: String(keep), drop: String(drop) });
+
+test('Lynn: a published person whose rows join another person with no merge-log row fails, naming where its candidacies went', (t) => {
+  const before = { entities: [
+    council(146434, 'Joseph Lynn', ['Joseph Lynn|'], { firstYear: 1946, lastYear: 1946, bodies: ['ballycastle-rural-district-council'] }),
+    council(108284, 'Joseph Lynn', ['T471585160'], { firstYear: 1973, lastYear: 1973, bodies: ['moyle-district-council'] }),
+  ] };
+  const after = { entities: [
+    council(108284, 'Joseph Lynn', ['T471585160', 'Joseph Lynn|'], { firstYear: 1946, lastYear: 1973, candidacies: 4,
+      bodies: ['ballycastle-rural-district-council', 'moyle-district-council'] }),
+  ] };
+  const lines = retired(t, { before, after, published: ['146434', '108284'] });
+  if (lines === null) return;
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /^person 146434: retired with no redirect: published as "Joseph Lynn" \(1946-1946; ballycastle-rural-district-council; keyed by id; 1 candidacies\); its candidacies went to 108284 "Joseph Lynn" \(1946-1973; /);
+  // In a survivor's mergedFrom with no merge-log row is still no redirect: the loader reads only the merge files.
+  after.entities[0].mergedFrom = [146434];
+  const viaMergedFrom = retired(t, { before, after, published: ['146434'] });
+  assert.equal(viaMergedFrom.length, 1);
+  assert.match(viaMergedFrom[0], /^person 146434: retired with no redirect: .*it is in the mergedFrom of 108284 with no merge-log row, so the loader does not redirect it/);
+  // A merge-log row whose keep leads to no person is no redirect either.
+  const nowhere = retired(t, { before, after: { entities: [] }, published: ['146434'], log: [logRow('SAME-SEAT-SEQUENCE', 555, 146434)] });
+  assert.match(nowhere[0], /^person 146434: retired with no redirect: .*its rows lead to 555, no person; no person holds its identity evidence now$/);
+});
+
+test('Proctor: a published person the merge pass merges on no confirmed pair fails; one step of a chain is enough', (t) => {
+  const before = { entities: [
+    council(140906, 'George Proctor', ['George Proctor|'], { firstYear: 1946, lastYear: 1946, bodies: ['banbridge-urban-district-council'] }),
+    council(140907, 'George Proctor', ['George Proctor|NI Labour'], { firstYear: 1949, lastYear: 1949, bodies: ['banbridge-urban-district-council'] }),
+  ] };
+  const after = { entities: [
+    council(140906, 'George Proctor', ['George Proctor|', 'George Proctor|NI Labour'], { firstYear: 1946, lastYear: 1949, candidacies: 2,
+      bodies: ['banbridge-urban-district-council'], mergedFrom: [140907] }),
+  ] };
+  const log = [logRow('SAME-SEAT-SEQUENCE', 140906, 140907)];
+  const lines = retired(t, { before, after, published: ['140906', '140907'], log });
+  if (lines === null) return;
+  assert.deepEqual(lines, [
+    'person 140907: merged without a confirmed merge: published as "George Proctor" (1949-1949; banbridge-urban-district-council; keyed by id; 1 candidacies), '
+    + 'now redirects to 140906 "George Proctor" (1946-1949; banbridge-urban-district-council; keyed by id; 2 candidacies); '
+    + '140907 into 140906 (person_id_merges.csv class SAME-SEAT-SEQUENCE) is no pair of person_id_confirmed_merges.csv',
+  ]);
+  // The same merge recorded as a confirmed pair passes.
+  assert.deepEqual(retired(t, { before, after, published: ['140907'], log, confirmed: [confirmedRow(140906, 140907)] }), []);
+  // A confirmed merge into a person this re-stamp merged on by name alone still fails, on that step.
+  const chainBefore = { entities: [...before.entities, council(150000, 'G. Proctor', ['G. Proctor|'])] };
+  const chainAfter = { entities: [council(140906, 'George Proctor', ['George Proctor|', 'George Proctor|NI Labour', 'G. Proctor|'], { mergedFrom: [140907, 150000] })] };
+  const chain = retired(t, { before: chainBefore, after: chainAfter, published: ['140907'],
+    confirmed: [confirmedRow(150000, 140907)], log: [logRow('CONFIRMED-REDIRECT', 150000, 140907), logRow('STRAY-INTO-CURATED', 140906, 150000)] });
+  assert.equal(chain.length, 1);
+  assert.match(chain[0], /^person 140907: merged without a confirmed merge: .*; 150000 into 140906 \(person_id_merges\.csv class STRAY-INTO-CURATED\) is no pair of person_id_confirmed_merges\.csv$/);
+});
+
+test('a confirmed merge, an untouched person, a new id, an unpublished merge and merges published before pass', (t) => {
+  const before = { entities: [
+    council(139684, 'W. P. M. Dunn', ['W. P. M. Dunn|'], { firstYear: 1952, lastYear: 1964 }),
+    council(148462, 'W. P. N. Dunn', ['W. P. N. Dunn|UUP'], { firstYear: 1961, lastYear: 1961 }),
+    council(104753, 'Leslie Stewart', ['Leslie Stewart|UUP'], { mergedFrom: [149473] }),
+    council(160001, 'Hugh Small', ['Hugh Small|']),
+    council(160002, 'Hugh Small', ['Hugh Small|UUP']),
+  ] };
+  const after = { entities: [
+    // Dunn: 148462 merged into 139684 on a confirmed pair (owner-answered, 6 Dec 2026)
+    council(139684, 'W. P. M. Dunn', ['W. P. M. Dunn|', 'W. P. N. Dunn|UUP'], { firstYear: 1952, lastYear: 1964, mergedFrom: [148462] }),
+    // untouched, with a redirect published before this re-stamp
+    council(104753, 'Leslie Stewart', ['Leslie Stewart|UUP'], { mergedFrom: [149473] }),
+    // never published: merged by the merge pass, outside this gate
+    council(160001, 'Hugh Small', ['Hugh Small|', 'Hugh Small|UUP'], { mergedFrom: [160002] }),
+    // a new id
+    council(173354, 'Andrew Price McConaghy', ['Andrew Price McConaghy|']),
+  ] };
+  const lines = retired(t, {
+    before, after, published: ['139684', '148462', '104753', '149473', '129074'],
+    confirmed: [confirmedRow(139684, 148462), confirmedRow(104753, 149473)],
+    log: [logRow('CONFIRMED-REDIRECT', 139684, 148462), logRow('CONFIRMED-REDIRECT', 104753, 149473),
+      logRow('SAME-SEAT-SEQUENCE', 160001, 160002), logRow('IE-EI-CROSSWALK', 100303, 129074)],
+  });
+  if (lines === null) return;
+  assert.deepEqual(lines, []);
+});
+
+test('the snapshot a failed gate leaves is kept for the next re-stamp, and replaced once the gate passes', (t) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'civgraph-persons-gate-'));
+  try {
+    const reg = path.join(dir, 'person_registry.json');
+    const log = path.join(dir, 'person_id_merges.csv');
+    const snap = path.join(dir, 'tmp', 'persons');
+    const python = process.env.CIVGRAPH_PYTHON || 'python';
+    const run = (/** @type {string} */ call) => {
+      const res = spawnSync(python, ['-c', [
+        'import json, sys', "sys.path.insert(0, 'scripts/ingest/persons')", 'import published_person_ids as m',
+        `print(json.dumps(${call}))`].join('\n'), dir, reg, log, snap], { encoding: 'utf8', cwd: REPO });
+      return res;
+    };
+    writeFileSync(reg, '{"entities": [1]}');
+    writeFileSync(log, 'class,keep,drop\n');
+    const first = run('m.snapshot_before(sys.argv[4], sys.argv[2], sys.argv[3])');
+    if (first.error) {
+      t.skip(`no python (${first.error.message})`);
+      return;
+    }
+    assert.equal(first.status, 0, first.stderr);
+    assert.equal(JSON.parse(first.stdout), null);
+    assert.equal(readFileSync(path.join(snap, 'person_registry.before.json'), 'utf8'), '{"entities": [1]}');
+    assert.ok(existsSync(path.join(snap, 'gate-pending')));
+    // The re-stamp ran and its gate failed: the next re-stamp keeps the first snapshot.
+    writeFileSync(reg, '{"entities": [2]}');
+    const second = run('m.snapshot_before(sys.argv[4], sys.argv[2], sys.argv[3])');
+    assert.match(JSON.parse(second.stdout), /^persons gate: keeping tmp\/persons\/person_registry\.before\.json/);
+    assert.equal(readFileSync(path.join(snap, 'person_registry.before.json'), 'utf8'), '{"entities": [1]}');
+    // The gate passes (audit_person_ids.py): the next re-stamp snapshots the registry as it stands.
+    assert.equal(run('m.gate_passed(sys.argv[1])').status, 0);
+    assert.ok(!existsSync(path.join(snap, 'gate-pending')));
+    assert.equal(JSON.parse(run('m.snapshot_before(sys.argv[4], sys.argv[2], sys.argv[3])').stdout), null);
+    assert.equal(readFileSync(path.join(snap, 'person_registry.before.json'), 'utf8'), '{"entities": [2]}');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the persons step checks retired published persons and stops on their messages', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/published_person_ids.py', REPO), 'utf8');
+  assert.match(src, /fails \+= retired\(before, after, ids, _rows\(os\.path\.join\(pers, 'person_id_confirmed_merges\.csv'\)\),\s+_rows\(os\.path\.join\(pers, 'person_id_merges\.csv'\)\)\)/);
+  const audit = readFileSync(new URL('scripts/ingest/persons/audit_person_ids.py', REPO), 'utf8');
+  assert.match(audit, /PUBLISHED PERSON RETIRED WITH NO REDIRECT/);
+  assert.match(audit, /PUBLISHED PERSON MERGED WITHOUT A CONFIRMED MERGE/);
+  assert.match(audit, /published_person_ids\.gate_passed\(REPO\)/);
 });
