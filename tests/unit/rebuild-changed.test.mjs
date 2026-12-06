@@ -2,11 +2,12 @@
 // unmappable elections, the plan follows what changed, and each step comes after what it reads.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  classifyChanges, fallbackBase, manifestArgsWithWithhold, planRebuild, votesDirFromWrapper, WITHHOLD,
+  classifyChanges, fallbackBase, manifestArgsWithWithhold, parseRebuildArgs, planRebuild, votesDirFromWrapper, WITHHOLD,
 } from '../../scripts/build/rebuild-changed.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -201,4 +202,21 @@ test('records:check builds its reversed-order copy except in a stream rebuild (w
   const source = readFileSync(path.join(ROOT, 'scripts', 'build', 'rebuild-changed.mjs'), 'utf8');
   assert.match(source, /orderCheck: !stream/);
   assert.match(source, /const stream = isLinkedWorktree\(REPO_ROOT\) && !landing && !full;/);
+});
+
+test('an unknown argument is refused and --help prints the options: neither runs anything (w47)', () => {
+  assert.equal(parseRebuildArgs(['--landing', '--no-browser']).error, '');
+  assert.equal(parseRebuildArgs(['--since', 'HEAD', '--plan']).since, 'HEAD');
+  for (const bad of [['--Plan'], ['--ful'], ['HEAD'], ['--plan', '--dry-run'], ['--since'], ['--since', '--plan']]) {
+    assert.notEqual(parseRebuildArgs(bad).error, '', bad.join(' '));
+  }
+  const run = (/** @type {string[]} */ ...args) => spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'build', 'rebuild-changed.mjs'), ...args], { encoding: 'utf8', timeout: 60_000 });
+  const help = run('--help');
+  assert.equal(help.status, 0);
+  assert.match(help.stdout, /--no-browser/);
+  assert.doesNotMatch(help.stdout, /^base:/m);
+  const bad = run('--plna');
+  assert.equal(bad.status, 2);
+  assert.match(bad.stderr, /unknown argument: --plna; nothing was run/);
+  assert.equal(bad.stdout, '');
 });

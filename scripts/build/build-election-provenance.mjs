@@ -91,8 +91,12 @@ const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-c
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
 // Count sidecars the election manifest lays over a body's contests, read from an official results
-// book: each names the book and page its counts and poll figures are taken from.
-const COUNT_BOOKS = { 'ireland-local': path.join('data', 'elections', 'roi-local-counts') };
+// book: each names the book and page its counts and poll figures are taken from. A sidecar from
+// anywhere else (the European counts of 1999-2009 and 2024 are ElectionsIreland.org's) is not a book.
+const COUNT_BOOKS = { 'ireland-local': path.join('data', 'elections', 'roi-local-counts'), 'ireland-european': path.join('data', 'elections', 'europe-counts') };
+const COUNT_BOOK_HOST = 'opendata.housing.gov.ie';
+/** @param {string | null | undefined} url a citation's address without its page */
+const bookOf = (url) => String(url || '').replace(/#.*$/, '');
 // The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public
 // source ledger's 'used-with-credit' entries. Every citation of one names the compiler.
 const SOURCE_LEDGER = path.join('data', 'database', 'source-ledger.json');
@@ -695,6 +699,7 @@ function countBooksLayer() {
     for (const date of existsSync(root) ? readdirSync(root) : []) {
       for (const name of readdirSync(path.join(root, date))) {
         const book = /** @type {{ source: string, pageTitle: string, pageUrl: string, pages: string, sectionTitle?: string }} */ (readJson(path.join(root, date, name)));
+        if (hostOf(book.pageUrl) !== COUNT_BOOK_HOST) continue;
         map.set(`${body}/${date}/${name}`, {
           title: `${book.pageTitle}, ${book.pages}${book.sectionTitle ? ` (${book.sectionTitle})` : ''}`,
           publisher: book.source,
@@ -863,7 +868,11 @@ function build() {
       const also = (corrections.get(c.file) ?? []).find((s) => s.url === book.url)?.supplies ?? [];
       sources.push({ ...book, supplies: [...new Set([...(book.supplies ?? []), ...also])] });
     }
-    for (const s of webChecked.get(c.file) ?? []) if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
+    for (const s of webChecked.get(c.file) ?? []) {
+      // A comparison with the very book the counts are taken from says nothing more.
+      if (book && bookOf(s.url) === bookOf(book.url)) continue;
+      if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
+    }
     for (const s of corrections.get(c.file) ?? []) {
       if (!sources.some((p) => (p.url && p.url === s.url) || (!p.url && !s.url && p.title === s.title))) sources.push(s);
     }
