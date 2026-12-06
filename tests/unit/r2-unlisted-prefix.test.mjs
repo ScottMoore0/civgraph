@@ -27,14 +27,14 @@ test('listedPrefixes leaves out unlisted entries and keeps the rest, sorted', ()
   assert.equal(isPublishable('data/elections-app/v1/extracts/index.json', allowlist), true);
 });
 
-test('the committed allowlist: data/elections-app/ is approved for upload but not in the public index', () => {
+test('the committed allowlist: data/elections-app/ is approved for upload and, the app being public, in the public index', () => {
   const allowlist = loadAllowlist(path.join(ROOT, 'data/database/r2-publication-allowlist.json'));
   assert.equal(isPublishable('data/elections-app/v1/extracts/index.json', allowlist), true);
-  assert.ok(!PUBLIC_PREFIXES.includes('data/elections-app/'));
-  assert.equal(isPublicPrefix('data/elections-app/v1/extracts/index.json'), false);
-  assert.equal(isListablePrefix('data/elections-app/'), false);
-  assert.equal(isListablePrefix('data/elections-app/v1/'), false);
-  // Every other allowlist prefix is in the index, as before.
+  // The go-public change set (docs/tasks/elections-go-public.patch) cleared its unlisted flag.
+  assert.ok(PUBLIC_PREFIXES.includes('data/elections-app/'));
+  assert.equal(isPublicPrefix('data/elections-app/v1/extracts/index.json'), true);
+  assert.equal(isListablePrefix('data/elections-app/'), true);
+  // Every allowlist prefix not marked unlisted is in the index, as before.
   const listed = allowlist.prefixes.filter((e) => e.unlisted !== true).map((e) => e.prefix).sort();
   assert.deepEqual([...PUBLIC_PREFIXES].sort(), listed);
 });

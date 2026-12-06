@@ -242,16 +242,21 @@ test('the committed notional weights sum to one for every old area', async () =>
   }
 });
 
-test('not public yet: no sitemap lists the app, and the sitemap builder names no app path for it', async () => {
-  const { readFileSync, readdirSync, existsSync: exists } = await import('node:fs');
-  const files = ['site/sitemap.xml', ...(exists('site/sitemaps') ? readdirSync('site/sitemaps').map((f) => `site/sitemaps/${f}`) : [])].filter((f) => exists(f));
-  for (const f of files) assert.doesNotMatch(readFileSync(f, 'utf8'), /civgraph\.net\/(apps\/)?elections\//, f);
-  assert.doesNotMatch(readFileSync('scripts/build/build-sitemap.mjs', 'utf8'), /['"]\/(apps\/)?elections\//);
+test('public: the sitemap builder lists /elections/ (never /apps/elections/), the page is indexable, its file address is not', async () => {
+  const { readFileSync } = await import('node:fs');
+  // The sitemap's source: site/sitemaps/pages.xml is written from it (npm run build:sitemap; check:sitemap holds it current).
+  const { TOP_LEVEL_PAGES, pageSource } = await import('../../scripts/build/build-sitemap.mjs');
+  assert.ok(TOP_LEVEL_PAGES.includes('/elections/'));
+  assert.ok(!TOP_LEVEL_PAGES.some((p) => p.startsWith('/apps/elections')));
+  assert.equal(pageSource('/elections/'), 'site/apps/elections/index.template.html');
   const page = readFileSync('site/apps/elections/index.template.html', 'utf8');
-  assert.match(page, /<meta name="robots" content="noindex, nofollow"/);
-  // The preview banner stays until the go-public change set removes it.
-  assert.match(readFileSync('site/apps/elections/views/home.js', 'utf8'), /class="cg-notice cg-notice--warning el-preview"/);
-  assert.match(readFileSync('site/_headers', 'utf8'), /\/elections\/\*\n {2}X-Robots-Tag: noindex, nofollow/);
+  assert.doesNotMatch(page, /<meta name="robots"/);
+  assert.match(page, /<link rel="canonical" href="https:\/\/civgraph\.net\/elections\/">/);
+  const headers = readFileSync('site/_headers', 'utf8');
+  assert.doesNotMatch(headers, /^\/elections(\/\*)?$/m);
+  assert.match(headers, /\/apps\/elections\/\*\n {2}X-Robots-Tag: noindex, nofollow/);
+  // No preview banner.
+  assert.doesNotMatch(readFileSync('site/apps/elections/views/home.js', 'utf8'), /el-preview/);
 });
 
 test('no poll, as packages/core/src/unopposed.mjs reads it: 0 votes on an unopposed row, the auto-returned Ceann Comhairle', () => {

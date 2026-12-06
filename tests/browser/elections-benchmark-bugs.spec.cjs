@@ -29,10 +29,7 @@ test.describe('Civgraph Elections: bugs of 6 Dec 2026', () => {
   });
 
   test('4: the President\'s contest says nothing of changed boundaries', async ({ page }) => {
-    await page.goto('/elections/');
-    const slug = await page.evaluate(async () => (JSON.stringify(await (await fetch('/_api/elections')).json()).match(/president[a-z-]*-2025-10-24/) || [])[0]);
-    expect(slug).toBeTruthy();
-    await page.goto(`/elections/${slug}/`);
+    await page.goto('/elections/ireland-president-2025-10-24/');
     await expect(page.locator('[data-election-turnout]')).toContainText('45.8%', SLOW);
     await expect(page.locator('main')).not.toContainText('The boundaries changed at this election');
     await expect(page.locator('main')).not.toContainText('1 contest)');

@@ -342,20 +342,21 @@ check('types: the sitemap and the pages route the same types',
   check('page: an absent office answers 404', noOffice.status === 404, String(noOffice.status));
 
   // Link previews (QA 2026-11-11, H1): every record type's page carries the whole share set,
-  // for the record, not /browse/'s, and the shell's own tags are not left behind.
+  // for the record, not /browse/'s, and the shell's own tags are not left behind. An election's
+  // and a contest's canonical and og:url are the Elections app's page (owner O1, once public).
   const records = [
     ['persons', '/browse/persons/gerry-adams-27771', 'profile'],
-    ['elections', '/browse/elections/dail-eireann-2024-11-29', 'website'],
-    ['elections', '/browse/elections/dail-eireann-2024-11-29-cork-north-central', 'website'],
+    ['elections', '/browse/elections/dail-eireann-2024-11-29', 'website', '/elections/dail-eireann-2024-11-29/'],
+    ['elections', '/browse/elections/dail-eireann-2024-11-29-cork-north-central', 'website', '/elections/dail-eireann-2024-11-29/cork-north-central/'],
     ['parties', '/browse/parties/uup', 'website'],
     ['offices', '/browse/offices/alliance-chair', 'website'],
     ['maps', '/browse/maps/wards-1984', 'website'],
   ];
-  for (const [type, path, ogType] of records) {
+  for (const [type, path, ogType, canonicalPath] of records) {
     const res = await get(type, path);
     const body = await res.text();
     const tags = readShareTags(body);
-    const url = `https://civgraph.net${path}`;
+    const url = `https://civgraph.net${canonicalPath || path}`;
     const problems = [
       res.status === 200 || `status ${res.status}`,
       tags.canonical === url || `canonical ${tags.canonical}`,

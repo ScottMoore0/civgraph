@@ -64,15 +64,15 @@ test('the shell gets the title, escaped, in <title> and the share tags; nothing 
   assert.match(readFileSync(new URL('../../site/apps/elections/index.html', import.meta.url), 'utf8'), /<title>Civgraph Elections<\/title>/);
 });
 
-test('the Function serves the shell with the title, and keeps the app out of search engines until it is public', async () => {
+test('the Function serves the shell with the title, and no noindex now the app is public', async () => {
   const env = {
     ASSETS: { fetch: async () => new Response('<title>Civgraph Elections</title>', { status: 200 }) },
   };
   const res = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/pivot/'), env, waitUntil: () => {} }));
   assert.equal(res.status, 200);
   assert.equal(await res.text(), '<title>Pivot tables - Civgraph Elections</title>');
-  assert.equal(ELECTIONS_APP_NOINDEX, true, 'not public yet (owner)');
-  assert.equal(res.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+  assert.equal(ELECTIONS_APP_NOINDEX, false, 'public (owner)');
+  assert.equal(res.headers.get('X-Robots-Tag'), null);
   // No records binding: the app's name, never an error.
   const home = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/dail-eireann-1927-09-15/'), env, waitUntil: () => {} }));
   assert.equal(await home.text(), '<title>Civgraph Elections</title>');

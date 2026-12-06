@@ -138,13 +138,13 @@ test('embedding is off by default: the widget may be framed by this site only, e
   assert.equal(headersFor('/src/libs/duckdb-wasm-1.29.0/duckdb-browser.mjs').get('cache-control'), 'public, max-age=31536000, immutable');
 });
 
-test('the R2 prefix is in the publication allowlist but unlisted: the upload may run, the public data index does not name it until the go-public change set', () => {
+test('the R2 prefix is in the publication allowlist and listed (the go-public change set), so the upload may run and the data index names it', () => {
   const allowlist = loadAllowlist(path.join(ROOT, 'data/database/r2-publication-allowlist.json'));
   assert.equal(isPublishable(`${R2_PREFIX}extracts/index.json`, allowlist), true);
   assert.equal(isPublishable(`${R2_PREFIX}duckdb-wasm-1.29.0/duckdb-eh.wasm`, allowlist), true);
   const entry = allowlist.prefixes.find((e) => e.prefix === 'data/elections-app/');
-  assert.equal(entry?.unlisted, true, 'unlisted while the app is not public');
-  assert.ok(!listedPrefixes(allowlist).includes('data/elections-app/'));
+  assert.notEqual(entry?.unlisted, true, 'listed once the app is public');
+  assert.ok(listedPrefixes(allowlist).includes('data/elections-app/'));
 });
 
 test('upload plan: every key under the prefix, the WebAssembly typed, immutable files first, manifest then index.json last', async (t) => {

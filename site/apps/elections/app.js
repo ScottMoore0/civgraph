@@ -109,6 +109,7 @@ async function render({ keepScroll = false } = {}) {
     if (mine.stale()) return;
     // The same title the server wrote for this address before any script ran (core elections-app-routes).
     document.title = documentTitle(title);
+    setCanonical();
     root.dataset['route'] = routeRun.to('rendered');
     // Party chips link to the party's Browse page (el-places, lib/party-links.js).
     import('./lib/party-links.js').then((m) => m.linkPartyChips(root, mine.stale)).catch(() => {});
@@ -129,6 +130,18 @@ async function render({ keepScroll = false } = {}) {
   } finally {
     if (!mine.stale()) root.removeAttribute('aria-busy');
   }
+}
+
+/**
+ * The canonical address and og:url of the view: the page's own canonical origin (index.html) and
+ * the view's path, without the query (tool state).
+ */
+function setCanonical() {
+  const link = document.querySelector('link[rel="canonical"]');
+  if (!link) return;
+  const href = new URL(location.pathname, link.getAttribute('href') || location.origin).href;
+  link.setAttribute('href', href);
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', href);
 }
 
 /** Go to an app URL without a page load (replace: keep history clean for state changes). */

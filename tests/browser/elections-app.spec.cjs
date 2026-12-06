@@ -64,11 +64,12 @@ async function shot(page, name) {
 test.describe('Civgraph Elections', () => {
   test.skip(!RECORDS, 'needs the records build (npm run records:build)');
 
-  test('home: not indexed, lists elections and bodies, search finds an election, under the budget', async ({ page }) => {
+  test('home: indexable with its canonical, lists elections and bodies, search finds an election, under the budget', async ({ page }) => {
     const bytes = trackBytes(page);
     await page.goto('/elections/');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
-    await expect(page.locator('.el-preview')).toBeVisible();
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://civgraph.net/elections/');
+    await expect(page.locator('.el-preview')).toHaveCount(0);
     await expect(page.locator('h1')).toHaveText('Civgraph Elections');
     await expect(page.locator('.el-cards li').first()).toBeVisible();
     await page.fill('#el-q', '2022 assembly');
@@ -78,16 +79,18 @@ test.describe('Civgraph Elections', () => {
     await shot(page, '01-home');
   });
 
-  test('the app is not linked from the site: /apps/ and the home page do not mention it', async ({ page }) => {
+  test('the app is linked from /apps/ and the home page, at /elections/ (never its file address)', async ({ page }) => {
     for (const url of ['/apps/', '/']) {
       await page.goto(url);
-      await expect(page.locator('a[href^="/elections"], a[href^="/apps/elections"]')).toHaveCount(0);
+      await expect(page.locator('a[href="/elections/"]')).not.toHaveCount(0); // on / it is in the Apps panel, not on screen
+      await expect(page.locator('a[href^="/apps/elections"]')).toHaveCount(0);
     }
   });
 
   test('election overview: arc, parties with change, contests, under the budget', async ({ page }) => {
     const bytes = trackBytes(page);
     await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://civgraph.net/elections/northern-ireland-assembly-2022-05-05/');
     await expect(page.locator('h1')).toHaveText('2022 Northern Ireland Assembly election');
     await expect(page.locator('svg.el-arc circle')).toHaveCount(90);
     const sf = page.locator('table.el-parties tbody tr', { hasText: 'Sinn Féin' });

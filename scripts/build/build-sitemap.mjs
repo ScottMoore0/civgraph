@@ -113,6 +113,7 @@ export const TOP_LEVEL_PAGES = [
   '/catalogue/',
   '/apps/',
   '/apps/words/',
+  '/elections/',
   '/lawmakers/',
   '/proni',
   '/qub',
@@ -133,6 +134,7 @@ export function pageSource(page) {
   /** @type {Record<string, string>} */
   const named = {
     '/lawmakers/': 'site/apps/lawmakers/index.html',   // site/_redirects serves /lawmakers/ from it
+    '/elections/': 'site/apps/elections/index.template.html',   // the app's shell (index.html is built from it)
     '/proni': 'site/apps/proni-search/index.html',     // the shell packages/api/src/handlers/proni/shell.js serves
     '/qub': 'site/apps/qub-catalogue/index.html',      // the shell packages/api/src/handlers/qub/page.js serves
   };

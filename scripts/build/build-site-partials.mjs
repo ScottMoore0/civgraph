@@ -87,7 +87,7 @@ const PAGES = new Map([
   ['site/apps/words/index.html', SITE_PAGE],
   // Lawmakers (28 Nov 2026), at /lawmakers/.
   ['site/apps/lawmakers/index.html', SITE_PAGE],
-  // The Elections app (11 Nov 2026): not public yet (noindex, unlinked, not in a sitemap).
+  // The Elections app (11 Nov 2026): public at /elections/.
   ['site/apps/elections/index.html', SITE_PAGE],
   // The Independent QUB Library Search (/qub), on the shared search app since 28 Nov 2026.
   ['site/apps/qub-catalogue/index.html', SEARCH_APP_PAGE],

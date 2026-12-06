@@ -27,17 +27,10 @@
   Cache-Control: public, max-age=31536000, immutable
   X-Robots-Tag: noindex, nofollow
 
-# Civgraph Elections (11 Nov 2026): not public until the owner says so. Never indexed, at either
-# address (the /elections/ rewrite in _redirects, and the app's own files). On Pages a Function answers
-# /elections and /elections/* (each page's title before any script runs) and sends this header itself
-# (packages/api/src/handlers/elections/app-head.js ELECTIONS_APP_NOINDEX): _headers does not reach a
-# Function's answer. The two rules below serve the static servers.
-/elections
-  X-Robots-Tag: noindex, nofollow
-
-/elections/*
-  X-Robots-Tag: noindex, nofollow
-
+# Civgraph Elections: public at /elections/ since the owner approved it. On Pages a Function answers
+# /elections and /elections/* (packages/api/src/handlers/elections/app-head.js, which no longer sends
+# noindex). The same page at its file address /apps/elections/, the widget and the app's files are
+# not indexed: /elections/ is the address (the page's canonical).
 /apps/elections/*
   X-Robots-Tag: noindex, nofollow
 

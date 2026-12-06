@@ -6,10 +6,9 @@
  * canonical address and its share tags' description and address (w46-elections-ready). The
  * app's pages are canonical, not Browse's (owner decision O1, 28 Nov 2026).
  *
- * The app is not public yet (ELECTIONS_APP_NOINDEX): its answers carry noindex, and its shell has
- * no canonical link or share tags for the head to fill, so only the title and the description
- * change; no structured data (JSON-LD) is written. The go-public change set
- * (docs/tasks/elections-go-public.patch) turns the flag off and adds the tags to the shell.
+ * The app is public (owner's approval; the go-public change set, docs/tasks/elections-go-public.patch):
+ * its answers carry no noindex, and the head fills the shell's canonical link and share tags and
+ * adds the page's structured data (JSON-LD).
  * Served by functions/elections/[[path]].js.
  */
 import { SITE, binding } from '@civgraph/config';
@@ -36,8 +35,8 @@ import { previewFeatureOf, previewOn } from '../elections-preview/switch.js';
  * @typedef {{ title: string, description: string, canonical: string, jsonLd: Record<string, unknown> | null }} Head
  */
 
-/** The app is not public until the owner says so (the go-public patch turns this off). */
-export const ELECTIONS_APP_NOINDEX = true;
+/** The app is public (owner's approval): no noindex on its pages. */
+export const ELECTIONS_APP_NOINDEX = false;
 
 const htmlEscape = (/** @type {unknown} */ value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
