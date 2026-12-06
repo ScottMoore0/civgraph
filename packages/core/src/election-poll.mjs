@@ -5,7 +5,7 @@
  * The records build's national totals and the map's tables read it. Pure; unit test
  * election-poll-totals.test.mjs.
  */
-import { votingSystemsWithTransfers } from '../../registries/src/browser/election-type-names.mjs';
+import { votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { electionPoll, paperIsOneVote } from './turnout.mjs';
 import { contestPollStatus } from './unopposed.mjs';
 

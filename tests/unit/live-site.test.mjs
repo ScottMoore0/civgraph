@@ -51,6 +51,6 @@ test('the listing table matches the checklist, and its error addresses are not r
     const first = item.path.split('?')[0].replace(/\/$/, '').split('/').filter(Boolean)[0] ?? '';
     assert.ok(doc.includes(`/${first}`), `${item.path} is in the checklist's section 3`);
   }
-  assert.ok(LISTING.some((i) => i.path === '/elections/' && !i.indexed), 'the Elections app stays unlisted until the owner says');
+  assert.ok(LISTING.some((i) => i.path === '/elections/' && i.indexed), 'the Elections app is public (6 Dec 2026)');
   for (const path of ERRORS) assert.match(path, /no-such|\/123$/);
 });
