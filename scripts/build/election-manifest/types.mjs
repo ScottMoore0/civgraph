@@ -201,6 +201,7 @@
  * @typedef {{
  *   electorate: unknown,
  *   electorateSource: string,
+ *   poll: { totalPoll: number, spoilt: number },
  *   cause: string,
  *   seats: unknown,
  *   dateNote: WalkerDateNote,
@@ -218,6 +219,8 @@
  *   field?: string,
  *   proposedValue?: unknown,
  *   electorate?: unknown,
+ *   totalPoll?: number,
+ *   spoilt?: number,
  *   gallagher?: { electorate?: unknown },
  *   decision?: string,
  *   source?: { title?: string },

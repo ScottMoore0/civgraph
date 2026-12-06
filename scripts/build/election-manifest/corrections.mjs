@@ -134,6 +134,13 @@ for (const [file, read] of /** @type {Array<[string, (doc: { records?: WalkerRec
   // and put in place of the site's figure only where a recorded tiebreak decided for it.
   ['gallagher-dail-electorates.json', (doc) => (doc.records || [])
     .forEach((r) => addWalkerCorrection(r.sourceFile, 'electorate', r.gallagher?.electorate, r.decision !== 'gallagher'))],
+  // The Dail's 1948-89 electorates, from the official result volumes (1954-89) and Walker (1948, 1951);
+  // the volumes of 1969-89 also print the total and invalid votes. 'replace' puts the official figure
+  // in place of the one imported; 'kept' leaves the imported one.
+  ['dail-electorates-1948-89.json', (doc) => (doc.records || []).filter((r) => r.status !== 'kept').forEach((r) => {
+    addWalkerCorrection(r.sourceFile, 'electorate', r.electorate, r.status !== 'replace');
+    if (r.totalPoll != null && r.spoilt != null) addWalkerCorrection(r.sourceFile, 'poll', { totalPoll: r.totalPoll, spoilt: r.spoilt });
+  })],
   // Electorates from Wikipedia's constituency election boxes, for contests whose files record none;
   // the article is named in the panel's Electorate note. A printed compilation read above (Walker,
   // Gallagher) wins: where one already gives the contest an electorate, the Wikipedia record is not
@@ -221,6 +228,15 @@ export function applyWalkerCorrections(resultPath, rawResult) {
       meta['electorate'] = value;
       if ('Total_Electorate' in meta) meta['Total_Electorate'] = value;
     }
+  }
+  // The printed total and invalid votes; a turnout the file gives is replaced by theirs.
+  const target = info || meta;
+  if (record.poll && target) {
+    const { totalPoll, spoilt } = record.poll.value;
+    const electorate = parseNumber(target['Total_Electorate'] ?? target['electorate']);
+    target['Total_Poll'] = String(totalPoll);
+    target['Spoiled'] = String(spoilt);
+    if (electorate) target['Turnout_Pct'] = String(totalPoll / electorate * 100);
   }
   if (record.cause && !(typeof rawResult.cause === 'string' && rawResult.cause.trim())) rawResult.cause = record.cause.value;
   if (record.dateNote && !rawResult.pollDate) rawResult.dateNote = record.dateNote.value;
@@ -423,7 +439,8 @@ export function applySourceCheckedFixes(resultPath, rawResult, { lenient = false
     if (op.totalsOnly && !lenient) continue;
     // The totals' copy takes only fixes to a candidate's own row; structural ops (paths, added or
     // replaced rows) are written against the displayed rows' shape and would misread the flat file.
-    if (lenient && !['candidate', 'candidateById', 'candidateCount'].includes(op.op)) continue;
+    // A totalsOnly addCandidate carries a row in the flat file's own shape.
+    if (lenient && !['candidate', 'candidateById', 'candidateCount'].includes(op.op) && !(op.op === 'addCandidate' && op.totalsOnly)) continue;
     // A list that filled an empty import has already been laid in by fillReplacedImport.
     if (op.op === 'replaceCandidates' && prefilledImports.has(slash(path.relative(ROOT, resultPath)))) continue;
     if (op.op === 'set') {
