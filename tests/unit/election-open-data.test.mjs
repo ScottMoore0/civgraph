@@ -76,6 +76,19 @@ test('DHLGH open data and ElectionsNI are share-alike too, credited to their sou
   assert.equal(contestReuse(terms, [{ url: 'https://electionsni.org/x', origin: 'import' }]).set, 'share-alike');
 });
 
+test('figures taken from the DHLGH results books put the contest in the share-alike files, whatever else supports it', () => {
+  const ei = { url: 'https://electionsireland.org/result.cfm?election=2019L&cons=1', origin: 'import' };
+  const book = { title: 'Local Elections 2019, p. 25', url: 'https://opendata.housing.gov.ie/dataset/x.pdf#page=25', origin: 'import', checked: true };
+  const r = contestReuse(terms, [ei, book]);
+  assert.equal(r.set, 'share-alike');
+  assert.match(r.citation, /Local Elections 2019, p\. 25/);
+  assert.match(r.credit, /Department of Housing/);
+  assert.match(r.credit, /ElectionsIreland/);
+  assert.equal(contestReuse(terms, [ei, { ...book, origin: 'correction', checked: false }]).set, 'share-alike');
+  // only compared with the book: the figures are the other source's
+  assert.equal(contestReuse(terms, [ei, { ...book, origin: 'web-check' }]).set, 'cc-by');
+});
+
 test('a contest withheld: on a no-licence compilation only, or on no source, with the reason', () => {
   const r = contestReuse(terms, [{ url: 'https://www.electoralcalculus.co.uk/x', origin: 'import' }, { url: 'https://en.wikipedia.org/wiki/X', scope: 'article', origin: 'wikipedia-citation', checked: true }]);
   assert.equal(r.set, null);

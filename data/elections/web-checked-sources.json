@@ -25286,7 +25286,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -25295,8 +25295,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (29 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 10805,
+     "source": 10796
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 10,805, this page 10,796."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -25307,7 +25313,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -25315,8 +25321,14 @@
     "first-preference votes",
     "elected"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected (32 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 10805,
+     "source": 10796
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 10,805, this page 10,796."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -25705,7 +25717,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -25714,8 +25726,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 8834,
+     "source": 8836
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 8,834, this page 8,836."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -25726,7 +25744,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -25735,8 +25753,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 8834,
+     "source": 8836
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 8,834, this page 8,836."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -25747,7 +25771,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -25756,8 +25780,21 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (23 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Gerard Mullaney",
+     "civgraph": 1438,
+     "source": 1437
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Thomas Healy",
+     "civgraph": 644,
+     "source": 645
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Gerard Mullaney: 1,438, this page 1,437; first-preference votes of Thomas Healy: 644, this page 645."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -25768,7 +25805,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -25777,8 +25814,21 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (27 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Gerard Mullaney",
+     "civgraph": 1438,
+     "source": 1437
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Thomas Healy",
+     "civgraph": 644,
+     "source": 645
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Gerard Mullaney: 1,438, this page 1,437; first-preference votes of Thomas Healy: 644, this page 645."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26041,27 +26091,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (27 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/birr.json",
-   "title": "Offaly County Council: (Birr) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=210&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -26074,11 +26103,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 10677,
-     "source": 10667
+     "civgraph": 10667,
+     "source": 10677
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 10,667, this page 10,677."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/birr.json",
+   "title": "Offaly County Council: (Birr) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=210&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26263,7 +26313,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -26272,8 +26322,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (19 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 7755,
+     "source": 7757
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 7,755, this page 7,757."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26284,7 +26340,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -26293,8 +26349,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (21 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 7755,
+     "source": 7757
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 7,755, this page 7,757."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26571,9 +26633,14 @@
      "candidate": "Matt Carthy",
      "civgraph": "not elected",
      "source": "seat 2"
+    },
+    {
+     "field": "electorate",
+     "civgraph": 11723,
+     "source": 11729
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected (27 figure(s)) against this page: they differ. Differences: [object Object]. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Matt Carthy: not elected, this page seat 2; electorate: 11,723, this page 11,729."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26599,9 +26666,14 @@
      "candidate": "Matt Carthy",
      "civgraph": "not elected",
      "source": "seat 2"
+    },
+    {
+     "field": "electorate",
+     "civgraph": 11723,
+     "source": 11729
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Matt Carthy: not elected, this page seat 2; electorate: 11,723, this page 11,729."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26696,7 +26768,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -26705,8 +26777,67 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (34 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "quota",
+     "civgraph": 1855,
+     "source": 1857
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Kilcoyne",
+     "civgraph": 2330,
+     "source": 2323
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Henry Kenny",
+     "civgraph": 1927,
+     "source": 1926
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Cyril Burke",
+     "civgraph": 1746,
+     "source": 1747
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Frank Durcan",
+     "civgraph": 1576,
+     "source": 1574
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Eugene McCormack",
+     "civgraph": 1080,
+     "source": 1084
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Blackie K Gavin",
+     "civgraph": 799,
+     "source": 804
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Harry Barrett",
+     "civgraph": 753,
+     "source": 765
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Feeney",
+     "civgraph": 733,
+     "source": 737
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 14832,
+     "source": 14848
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: quota: 1,855, this page 1,857; first-preference votes of Michael Kilcoyne: 2,330, this page 2,323; first-preference votes of Henry Kenny: 1,927, this page 1,926; first-preference votes of Cyril Burke: 1,746, this page 1,747; first-preference votes of Frank Durcan: 1,576, this page 1,574; first-preference votes of Eugene McCormack: 1,080, this page 1,084; first-preference votes of Blackie K Gavin: 799, this page 804; first-preference votes of Harry Barrett: 753, this page 765; first-preference votes of Michael Feeney: 733, this page 737; valid poll (sum of first preferences): 14,832, this page 14,848."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26728,60 +26859,12 @@
    ],
    "disagreements": [
     {
-     "field": "quota",
-     "civgraph": 1857,
-     "source": 1855
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Michael Kilcoyne",
-     "civgraph": 2323,
-     "source": 2330
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Henry Kenny",
-     "civgraph": 1926,
-     "source": 1927
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Cyril Burke",
-     "civgraph": 1747,
-     "source": 1746
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Frank Durcan",
-     "civgraph": 1574,
-     "source": 1576
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Eugene McCormack",
-     "civgraph": 1084,
-     "source": 1080
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Harry Barrett",
-     "civgraph": 765,
-     "source": 753
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Michael Feeney",
-     "civgraph": 737,
-     "source": 733
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Blackie K Gavin",
-     "civgraph": 804,
-     "source": 799
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 14832,
+     "source": 14848
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: valid poll (sum of first preferences): 14,832, this page 14,848."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26918,7 +27001,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -26927,8 +27010,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (34 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 12731,
+     "source": 12753
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 12,731, this page 12,753."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -26939,7 +27028,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -26947,8 +27036,14 @@
     "first-preference votes",
     "elected"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected (38 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 12731,
+     "source": 12753
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 12,731, this page 12,753."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -27279,27 +27374,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (25 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/comeragh.json",
-   "title": "Waterford County Council: (Comeragh) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=462&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -27313,34 +27387,55 @@
     {
      "field": "first-preference votes",
      "candidate": "Liam Brazil",
-     "civgraph": 1733,
-     "source": 1732
+     "civgraph": 1732,
+     "source": 1733
     },
     {
      "field": "first-preference votes",
      "candidate": "Brendan Coffey",
-     "civgraph": 1426,
-     "source": 1429
+     "civgraph": 1429,
+     "source": 1426
     },
     {
      "field": "first-preference votes",
      "candidate": "Ger Barron",
-     "civgraph": 1022,
-     "source": 1020
+     "civgraph": 1020,
+     "source": 1022
     },
     {
      "field": "first-preference votes",
      "candidate": "John O'Leary",
-     "civgraph": 749,
-     "source": 748
+     "civgraph": 748,
+     "source": 749
     },
     {
      "field": "valid poll (sum of first preferences)",
-     "civgraph": 8249,
-     "source": 8248
+     "civgraph": 8248,
+     "source": 8249
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (27 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Liam Brazil: 1,732, this page 1,733; first-preference votes of Brendan Coffey: 1,429, this page 1,426; first-preference votes of Ger Barron: 1,020, this page 1,022; first-preference votes of John O'Leary: 748, this page 749; valid poll (sum of first preferences): 8,248, this page 8,249."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/comeragh.json",
+   "title": "Waterford County Council: (Comeragh) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=462&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -27706,7 +27801,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -27715,8 +27810,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (23 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 6288,
+     "source": 6289
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 6,288, this page 6,289."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -27727,7 +27828,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -27736,8 +27837,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (27 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 6288,
+     "source": 6289
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 6,288, this page 6,289."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -27832,27 +27939,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (31 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/dundalk-south.json",
-   "title": "Louth County Council: (Dundalk South) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=196&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -27865,52 +27951,73 @@
    "disagreements": [
     {
      "field": "quota",
-     "civgraph": 1645,
-     "source": 1644
+     "civgraph": 1644,
+     "source": 1645
     },
     {
      "field": "first-preference votes",
      "candidate": "Jim D'Arcy",
-     "civgraph": 1914,
-     "source": 1918
+     "civgraph": 1918,
+     "source": 1914
     },
     {
      "field": "first-preference votes",
      "candidate": "Mark Dearey",
-     "civgraph": 1448,
-     "source": 1447
+     "civgraph": 1447,
+     "source": 1448
     },
     {
      "field": "first-preference votes",
      "candidate": "Declan Breathnach",
-     "civgraph": 1366,
-     "source": 1364
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Alan Grehan",
-     "civgraph": 555,
-     "source": 553
+     "civgraph": 1364,
+     "source": 1366
     },
     {
      "field": "first-preference votes",
      "candidate": "Benedicta Attoh",
-     "civgraph": 586,
-     "source": 585
+     "civgraph": 585,
+     "source": 586
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Alan Grehan",
+     "civgraph": 553,
+     "source": 555
     },
     {
      "field": "first-preference votes",
      "candidate": "Ciaran O Mathuna",
-     "civgraph": 446,
-     "source": 445
+     "civgraph": 445,
+     "source": 446
     },
     {
      "field": "valid poll (sum of first preferences)",
-     "civgraph": 11508,
-     "source": 11505
+     "civgraph": 11505,
+     "source": 11508
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (36 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: quota: 1,644, this page 1,645; first-preference votes of Jim D'Arcy: 1,918, this page 1,914; first-preference votes of Mark Dearey: 1,447, this page 1,448; first-preference votes of Declan Breathnach: 1,364, this page 1,366; first-preference votes of Benedicta Attoh: 585, this page 586; first-preference votes of Alan Grehan: 553, this page 555; first-preference votes of Ciaran O Mathuna: 445, this page 446; valid poll (sum of first preferences): 11,505, this page 11,508."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/dundalk-south.json",
+   "title": "Louth County Council: (Dundalk South) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=196&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -28005,7 +28112,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -28014,8 +28121,20 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (40 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Regina Doherty",
+     "civgraph": 1635,
+     "source": 1636
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 16890,
+     "source": 16891
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Regina Doherty: 1,635, this page 1,636; valid poll (sum of first preferences): 16,890, this page 16,891."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -28059,9 +28178,20 @@
      "candidate": "Niamh McGowan",
      "civgraph": "not elected",
      "source": "seat 5"
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Regina Doherty",
+     "civgraph": 1635,
+     "source": 1636
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 16890,
+     "source": 16891
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (54 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Regina Doherty: not elected, this page seat 4; elected of Noel Leonard: not elected, this page seat 7; elected of Maria Murphy: not elected, this page seat 6; elected of Niamh McGowan: not elected, this page seat 5; first-preference votes of Regina Doherty: 1,635, this page 1,636; valid poll (sum of first preferences): 16,890, this page 16,891."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -28069,27 +28199,6 @@
    "title": "ElectionsIreland.org: 2009 Local - Edenderry First Preference Votes",
    "publisher": "ElectionsIreland.org",
    "url": "https://electionsireland.org/result.cfm?election=2009L&cons=345",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (47 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/edenderry.json",
-   "title": "Offaly County Council: (Edenderry) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=211&electype=5",
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
@@ -28106,22 +28215,43 @@
     {
      "field": "first-preference votes",
      "candidate": "Eddie Fitzpatrick",
-     "civgraph": 1236,
-     "source": 1237
+     "civgraph": 1237,
+     "source": 1236
     },
     {
      "field": "first-preference votes",
      "candidate": "Fergus McDonnell",
-     "civgraph": 343,
-     "source": 344
+     "civgraph": 344,
+     "source": 343
     },
     {
      "field": "valid poll (sum of first preferences)",
-     "civgraph": 9562,
-     "source": 9564
+     "civgraph": 9564,
+     "source": 9562
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (60 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Eddie Fitzpatrick: 1,237, this page 1,236; first-preference votes of Fergus McDonnell: 344, this page 343; valid poll (sum of first preferences): 9,564, this page 9,562."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/edenderry.json",
+   "title": "Offaly County Council: (Edenderry) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=211&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -28308,27 +28438,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (27 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/ferbane.json",
-   "title": "Offaly County Council: (Ferbane) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=419&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -28342,17 +28451,38 @@
     {
      "field": "first-preference votes",
      "candidate": "Sinead Moylan Ryan",
-     "civgraph": 1078,
-     "source": 1079
+     "civgraph": 1079,
+     "source": 1078
     },
     {
      "field": "first-preference votes",
      "candidate": "Tom Rigney",
-     "civgraph": 724,
-     "source": 723
+     "civgraph": 723,
+     "source": 724
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Sinead Moylan Ryan: 1,079, this page 1,078; first-preference votes of Tom Rigney: 723, this page 724."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/ferbane.json",
+   "title": "Offaly County Council: (Ferbane) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=419&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -28699,7 +28829,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -28708,8 +28838,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (25 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 5809,
+     "source": 5810
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 5,809, this page 5,810."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -28720,7 +28856,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -28729,8 +28865,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 5809,
+     "source": 5810
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 5,809, this page 5,810."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -29119,27 +29261,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/killarney.json",
-   "title": "Kerry County Council: (Killarney) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=166&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -29152,11 +29273,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 29916,
-     "source": 27916
+     "civgraph": 27916,
+     "source": 29916
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 27,916, this page 29,916."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/killarney.json",
+   "title": "Kerry County Council: (Killarney) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=166&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -29545,7 +29687,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -29554,8 +29696,56 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 9563,
+     "source": 9565
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Peggy Nolan",
+     "civgraph": 977,
+     "source": 978
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Victor Kiernan",
+     "civgraph": 545,
+     "source": 546
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Seamus Butler",
+     "civgraph": 539,
+     "source": 535
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Paul Connell",
+     "civgraph": 521,
+     "source": 526
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Denis Glennon",
+     "civgraph": 499,
+     "source": 498
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Peter Murphy",
+     "civgraph": 448,
+     "source": 447
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Nevin",
+     "civgraph": 436,
+     "source": 435
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 9,563, this page 9,565; first-preference votes of Peggy Nolan: 977, this page 978; first-preference votes of Victor Kiernan: 545, this page 546; first-preference votes of Seamus Butler: 539, this page 535; first-preference votes of Paul Connell: 521, this page 526; first-preference votes of Denis Glennon: 499, this page 498; first-preference votes of Peter Murphy: 448, this page 447; first-preference votes of Michael Nevin: 436, this page 435."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -29577,22 +29767,10 @@
    ],
    "disagreements": [
     {
-     "field": "first-preference votes",
-     "candidate": "Peggy Nolan",
-     "civgraph": 978,
-     "source": 977
-    },
-    {
      "field": "elected",
      "candidate": "Alan Mitchell",
      "civgraph": "not elected",
      "source": "seat 4"
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Victor Kiernan",
-     "civgraph": 546,
-     "source": 545
     },
     {
      "field": "elected",
@@ -29607,31 +29785,30 @@
      "source": "seat 5"
     },
     {
-     "field": "first-preference votes",
-     "candidate": "Denis Glennon",
-     "civgraph": 498,
-     "source": 499
-    },
-    {
      "field": "elected",
      "candidate": "Denis Glennon",
      "civgraph": "not elected",
      "source": "seat 7"
     },
     {
-     "field": "first-preference votes",
-     "candidate": "Peter Murphy",
-     "civgraph": 447,
-     "source": 448
+     "field": "electorate",
+     "civgraph": 9563,
+     "source": 9565
     },
     {
      "field": "first-preference votes",
-     "candidate": "Michael Nevin",
-     "civgraph": 435,
-     "source": 436
+     "candidate": "Seamus Butler",
+     "civgraph": 539,
+     "source": 535
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Paul Connell",
+     "civgraph": 521,
+     "source": 526
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Alan Mitchell: not elected, this page seat 4; elected of Victor Kiernan: not elected, this page seat 6; elected of Paul Connell: not elected, this page seat 5; elected of Denis Glennon: not elected, this page seat 7; electorate: 9,563, this page 9,565; first-preference votes of Seamus Butler: 539, this page 535; first-preference votes of Paul Connell: 521, this page 526."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -30145,27 +30322,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/mullingar-west.json",
-   "title": "Westmeath County Council: (Mullingar West) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=470&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -30178,11 +30334,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 13526,
-     "source": 13576
+     "civgraph": 13576,
+     "source": 13526
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (36 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 13,576, this page 13,526."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/mullingar-west.json",
+   "title": "Westmeath County Council: (Mullingar West) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=470&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -30235,7 +30412,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -30244,8 +30421,44 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (42 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Reilly",
+     "civgraph": 1610,
+     "source": 1612
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Jim Holloway",
+     "civgraph": 1352,
+     "source": 1351
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Tommy Reilly",
+     "civgraph": 1227,
+     "source": 1225
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Suzanne Jamal",
+     "civgraph": 1186,
+     "source": 1187
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Paddy Fitzsimons",
+     "civgraph": 737,
+     "source": 738
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 15656,
+     "source": 15657
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Joe Reilly: 1,610, this page 1,612; first-preference votes of Jim Holloway: 1,352, this page 1,351; first-preference votes of Tommy Reilly: 1,227, this page 1,225; first-preference votes of Suzanne Jamal: 1,186, this page 1,187; first-preference votes of Paddy Fitzsimons: 737, this page 738; valid poll (sum of first preferences): 15,656, this page 15,657."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -30267,34 +30480,10 @@
    ],
    "disagreements": [
     {
-     "field": "first-preference votes",
-     "candidate": "Joe Reilly",
-     "civgraph": 1612,
-     "source": 1610
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Jim Holloway",
-     "civgraph": 1351,
-     "source": 1352
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Tommy Reilly",
-     "civgraph": 1225,
-     "source": 1227
-    },
-    {
      "field": "elected",
      "candidate": "Tommy Reilly",
      "civgraph": "not elected",
      "source": "seat 6"
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Suzanne Jamal",
-     "civgraph": 1187,
-     "source": 1186
     },
     {
      "field": "elected",
@@ -30313,20 +30502,9 @@
      "candidate": "Jenny McHugh",
      "civgraph": "not elected",
      "source": "seat 5"
-    },
-    {
-     "field": "first-preference votes",
-     "candidate": "Paddy Fitzsimons",
-     "civgraph": 738,
-     "source": 737
-    },
-    {
-     "field": "valid poll (sum of first preferences)",
-     "civgraph": 15657,
-     "source": 15656
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (57 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Tommy Reilly: not elected, this page seat 6; elected of Suzanne Jamal: not elected, this page seat 4; elected of Shane Cassells: not elected, this page seat 7; elected of Jenny McHugh: not elected, this page seat 5."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -30632,27 +30810,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (42 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/portlaoise.json",
-   "title": "Laois County Council: (Portlaoise) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=180&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -30665,64 +30822,85 @@
    "disagreements": [
     {
      "field": "quota",
-     "civgraph": 1043,
-     "source": 1042
+     "civgraph": 1042,
+     "source": 1043
     },
     {
      "field": "first-preference votes",
      "candidate": "Willie Aird",
-     "civgraph": 1485,
-     "source": 1483
+     "civgraph": 1483,
+     "source": 1485
     },
     {
      "field": "first-preference votes",
      "candidate": "Brian Stanley",
-     "civgraph": 1456,
-     "source": 1455
+     "civgraph": 1455,
+     "source": 1456
     },
     {
      "field": "first-preference votes",
      "candidate": "Jerry Lodge",
-     "civgraph": 664,
-     "source": 663
+     "civgraph": 663,
+     "source": 664
     },
     {
      "field": "first-preference votes",
      "candidate": "Mary Sweeney",
-     "civgraph": 646,
-     "source": 648
+     "civgraph": 648,
+     "source": 646
     },
     {
      "field": "first-preference votes",
      "candidate": "Kathleen O'Brien",
-     "civgraph": 443,
-     "source": 442
+     "civgraph": 442,
+     "source": 443
     },
     {
      "field": "first-preference votes",
      "candidate": "Jim O'Brien",
-     "civgraph": 428,
-     "source": 427
+     "civgraph": 427,
+     "source": 428
     },
     {
      "field": "first-preference votes",
      "candidate": "Matthew Keegan",
-     "civgraph": 414,
-     "source": 413
+     "civgraph": 413,
+     "source": 414
     },
     {
      "field": "first-preference votes",
      "candidate": "Liam Phelan",
-     "civgraph": 398,
-     "source": 397
+     "civgraph": 397,
+     "source": 398
     },
     {
      "field": "valid poll (sum of first preferences)",
-     "civgraph": 8340,
-     "source": 8334
+     "civgraph": 8334,
+     "source": 8340
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (51 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: quota: 1,042, this page 1,043; first-preference votes of Willie Aird: 1,483, this page 1,485; first-preference votes of Brian Stanley: 1,455, this page 1,456; first-preference votes of Jerry Lodge: 663, this page 664; first-preference votes of Mary Sweeney: 648, this page 646; first-preference votes of Kathleen O'Brien: 442, this page 443; first-preference votes of Jim O'Brien: 427, this page 428; first-preference votes of Matthew Keegan: 413, this page 414; first-preference votes of Liam Phelan: 397, this page 398; valid poll (sum of first preferences): 8,334, this page 8,340."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/portlaoise.json",
+   "title": "Laois County Council: (Portlaoise) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=180&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -31000,7 +31178,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -31009,8 +31187,57 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (31 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Leonard",
+     "civgraph": 1527,
+     "source": 1528
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Veronica Cawley",
+     "civgraph": 1048,
+     "source": 1047
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Jude Devins",
+     "civgraph": 843,
+     "source": 844
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Patsy Barry",
+     "civgraph": 707,
+     "source": 708
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Seamus Kilgannon",
+     "civgraph": 709,
+     "source": 708
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Hubert Keaney",
+     "civgraph": 640,
+     "source": 641
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Arthur Gibbons",
+     "civgraph": 620,
+     "source": 619
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Matt Lyons",
+     "civgraph": 565,
+     "source": 564
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Joe Leonard: 1,527, this page 1,528; first-preference votes of Veronica Cawley: 1,048, this page 1,047; first-preference votes of Jude Devins: 843, this page 844; first-preference votes of Patsy Barry: 707, this page 708; first-preference votes of Seamus Kilgannon: 709, this page 708; first-preference votes of Hubert Keaney: 640, this page 641; first-preference votes of Arthur Gibbons: 620, this page 619; first-preference votes of Matt Lyons: 565, this page 564."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -31021,7 +31248,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -31030,8 +31257,57 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (36 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Leonard",
+     "civgraph": 1527,
+     "source": 1528
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Veronica Cawley",
+     "civgraph": 1048,
+     "source": 1047
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Jude Devins",
+     "civgraph": 843,
+     "source": 844
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Patsy Barry",
+     "civgraph": 707,
+     "source": 708
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Seamus Kilgannon",
+     "civgraph": 709,
+     "source": 708
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Hubert Keaney",
+     "civgraph": 640,
+     "source": 641
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Arthur Gibbons",
+     "civgraph": 620,
+     "source": 619
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Matt Lyons",
+     "civgraph": 565,
+     "source": 564
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Joe Leonard: 1,527, this page 1,528; first-preference votes of Veronica Cawley: 1,048, this page 1,047; first-preference votes of Jude Devins: 843, this page 844; first-preference votes of Patsy Barry: 707, this page 708; first-preference votes of Seamus Kilgannon: 709, this page 708; first-preference votes of Hubert Keaney: 640, this page 641; first-preference votes of Arthur Gibbons: 620, this page 619; first-preference votes of Matt Lyons: 565, this page 564."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -31168,7 +31444,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -31177,8 +31453,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (25 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 7342,
+     "source": 7349
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 7,342, this page 7,349."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -31189,7 +31471,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -31198,8 +31480,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 7342,
+     "source": 7349
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 7,342, this page 7,349."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -31630,27 +31918,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (40 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/tramore.json",
-   "title": "Waterford County Council: (Tramore) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=460&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -31663,11 +31930,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 15451,
-     "source": 15461
+     "civgraph": 15461,
+     "source": 15451
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 15,461, this page 15,451."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/tramore.json",
+   "title": "Waterford County Council: (Tramore) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=460&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -31846,27 +32134,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2009-06-05/waterford-east.json",
-   "title": "Waterford City Council: (Waterford City East) 2009 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=454&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -31879,11 +32146,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 10094,
-     "source": 10294
+     "civgraph": 10294,
+     "source": 10094
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 10,294, this page 10,094."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2009-06-05/waterford-east.json",
+   "title": "Waterford City Council: (Waterford City East) 2009 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=175&constitid=454&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -32533,7 +32821,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -32542,8 +32830,37 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (32 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "quota",
+     "civgraph": 1682,
+     "source": 1683
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Clarke",
+     "civgraph": 1499,
+     "source": 1502
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Queenan",
+     "civgraph": 1117,
+     "source": 1116
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Blair Feeney",
+     "civgraph": 1068,
+     "source": 1069
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 15136,
+     "source": 15139
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: quota: 1,682, this page 1,683; first-preference votes of Michael Clarke: 1,499, this page 1,502; first-preference votes of Joe Queenan: 1,117, this page 1,116; first-preference votes of Blair Feeney: 1,068, this page 1,069; valid poll (sum of first preferences): 15,136, this page 15,139."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -32605,9 +32922,37 @@
      "candidate": "Dara Mulvey",
      "civgraph": "not elected",
      "source": "seat 8"
+    },
+    {
+     "field": "quota",
+     "civgraph": 1682,
+     "source": 1683
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Michael Clarke",
+     "civgraph": 1499,
+     "source": 1502
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Joe Queenan",
+     "civgraph": 1117,
+     "source": 1116
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Blair Feeney",
+     "civgraph": 1068,
+     "source": 1069
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 15136,
+     "source": 15139
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (45 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; [object Object]; …."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: elected of Michael Clarke: not elected, this page seat 2; elected of Martin Baker: not elected, this page seat 4; elected of Joe Queenan: not elected, this page seat 3; elected of Paul Taylor: not elected, this page seat 7; elected of Eamon Scanlon: not elected, this page seat 5; elected of Jerry Lundy: not elected, this page seat 6; elected of Dara Mulvey: not elected, this page seat 8; quota: 1,682, this page 1,683; first-preference votes of Michael Clarke: 1,499, this page 1,502; first-preference votes of Joe Queenan: 1,117, this page 1,116; first-preference votes of Blair Feeney: 1,068, this page 1,069; valid poll (sum of first preferences): 15,136, this page 15,139."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -34785,7 +35130,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -34794,8 +35139,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 14090,
+     "source": 19090
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 14,090, this page 19,090."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -34833,9 +35184,14 @@
      "candidate": "Larry McCarthy",
      "civgraph": 87,
      "source": 81
+    },
+    {
+     "field": "electorate",
+     "civgraph": 14090,
+     "source": 19090
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: first-preference votes of Tom Cunningham: 405, this page 484; first-preference votes of Neil White: 484, this page 405; first-preference votes of Larry McCarthy: 87, this page 81; electorate: 14,090, this page 19,090."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -34927,27 +35283,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2019-05-24/bantry-west-cork.json",
-   "title": "Cork County Council: (Bantry–West Cork) 2019 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=498&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -34960,11 +35295,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 19797,
-     "source": 20290
+     "civgraph": 20290,
+     "source": 19797
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 20,290, this page 19,797."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2019-05-24/bantry-west-cork.json",
+   "title": "Cork County Council: (Bantry–West Cork) 2019 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=498&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -35143,7 +35499,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -35152,8 +35508,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 20451,
+     "source": 20541
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 20,451, this page 20,541."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -35164,7 +35526,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -35173,8 +35535,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 20451,
+     "source": 20541
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 20,451, this page 20,541."
   },
   {
    "batch": "roi-local-browser-2026-10-13",

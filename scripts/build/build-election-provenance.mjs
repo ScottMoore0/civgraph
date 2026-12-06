@@ -90,6 +90,9 @@ const CORRECTIONS_FILE = path.join('data', 'elections', 'corrections', 'source-c
 // each figure the volume gives differently (bibliographyLayer).
 const HIV2020_CHECKS = path.join('data', 'elections', 'hiv2020-checks.json');
 const CONTEST_PREFIX = 'data/elections-source/data/elections/';
+// Count sidecars the election manifest lays over a body's contests, read from an official results
+// book: each names the book and page its counts and poll figures are taken from.
+const COUNT_BOOKS = { 'ireland-local': path.join('data', 'elections', 'roi-local-counts') };
 // The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public
 // source ledger's 'used-with-credit' entries. Every citation of one names the compiler.
 const SOURCE_LEDGER = path.join('data', 'database', 'source-ledger.json');
@@ -682,6 +685,39 @@ function webCheckLayer() {
 }
 
 /**
+ * import: contest path -> the results book its counts and poll figures are taken from.
+ * @returns {Map<string, Source>}
+ */
+function countBooksLayer() {
+  /** @type {Map<string, Source>} */
+  const map = new Map();
+  for (const [body, root] of Object.entries(COUNT_BOOKS)) {
+    for (const date of existsSync(root) ? readdirSync(root) : []) {
+      for (const name of readdirSync(path.join(root, date))) {
+        const book = /** @type {{ source: string, pageTitle: string, pageUrl: string, pages: string, sectionTitle?: string }} */ (readJson(path.join(root, date, name)));
+        map.set(`${body}/${date}/${name}`, {
+          title: `${book.pageTitle}, ${book.pages}${book.sectionTitle ? ` (${book.sectionTitle})` : ''}`,
+          publisher: book.source,
+          url: book.pageUrl,
+          archiveUrl: null,
+          host: hostOf(book.pageUrl),
+          kind: 'official',
+          origin: 'import',
+          basis: 'transcribed',
+          scope: 'this contest',
+          checked: true,
+          check: 'every count read from this book and checked by its own arithmetic; the counts shown are taken from it',
+          match: null,
+          document: null,
+          supplies: ['every count', 'electorate, valid poll, spoilt votes and quota'],
+        });
+      }
+    }
+  }
+  return map;
+}
+
+/**
  * correction: contest path -> the sources its source-checked corrections name.
  * @returns {Map<string, Source[]>}
  */
@@ -762,6 +798,7 @@ function build() {
   const [articleFor, articleStats] = wikipediaArticleLayer();
   const hop = hopLayer();
   const corrections = correctionsLayer();
+  const countBooks = countBooksLayer();
   const credits = existsSync(SOURCE_LEDGER) ? creditsFromLedger(readJson(SOURCE_LEDGER)) : [];
   const contests = disk.map((c) => {
     const extra = wiki.get(c.file);
@@ -819,6 +856,12 @@ function build() {
         // the note gives the page first ("p. 106; facts only, ...")
         locator: src.note ? String(src.note).split(';')[0]?.trim() || null : null,
       });
+    }
+    const book = countBooks.get(c.file);
+    if (book) {
+      // A correction from the same page is the same citation: it adds what it corrected.
+      const also = (corrections.get(c.file) ?? []).find((s) => s.url === book.url)?.supplies ?? [];
+      sources.push({ ...book, supplies: [...new Set([...(book.supplies ?? []), ...also])] });
     }
     for (const s of webChecked.get(c.file) ?? []) if (!sources.some((p) => p.url && p.url === s.url)) sources.push(s);
     for (const s of corrections.get(c.file) ?? []) {
