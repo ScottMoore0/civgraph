@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3004,
-  "reviewed": 1240
+  "filled": 3017,
+  "reviewed": 1238
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -7164,9 +7164,9 @@
       "ward": "ramoan"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/ballycastle-rural-district-council/1924-06-05/ramoan.json",
+      "sourceFile": "data/elections-source/data/elections/ballycastle-rural-district-council/1939-06-01/ramoan.json",
       "name": "William G. B. Hayes",
-      "year": 1924,
+      "year": 1939,
       "ward": "ramoan"
      }
     ]
@@ -7278,6 +7278,12 @@
       "sourceFile": "data/elections-source/data/elections/ballycastle-rural-district-council/1933-06-01/glenshesk.json",
       "name": "James A. M'Caughan",
       "year": 1933,
+      "ward": "glenshesk"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/ballycastle-rural-district-council/1939-06-01/glenshesk.json",
+      "name": "James A. M'Caughan",
+      "year": 1939,
       "ward": "glenshesk"
      }
     ]
@@ -7539,6 +7545,12 @@
       "sourceFile": "data/elections-source/data/elections/ballycastle-rural-district-council/1952-06-05/ballintoy.json",
       "name": "James Gault",
       "year": 1952,
+      "ward": "ballintoy"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/ballycastle-rural-district-council/1958-06-05/ballintoy.json",
+      "name": "James Gault",
+      "year": 1958,
       "ward": "ballintoy"
      }
     ]
@@ -7910,6 +7922,52 @@
     "rule": "reviewed-directory",
     "personId": 139187,
     "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/ballyclare-urban-district-council/1928-01-16/ballyclare.json": {
+   "N. M'Kinstry": {
+    "first": "Nathaniel",
+    "rule": "same-person-forename",
+    "personId": 139185,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1925-01-15/ballyclare.json",
+      "name": "Nathaniel M'Kinstry",
+      "year": 1925,
+      "ward": "ballyclare"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1923-01-15/ballyclare.json",
+      "name": "Nathaniel M'Kinstry",
+      "year": 1923,
+      "ward": "ballyclare"
+     }
+    ]
+   },
+   "S. Coleman": {
+    "first": "Samuel",
+    "rule": "same-person-forename",
+    "personId": 139082,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1925-01-15/ballyclare.json",
+      "name": "Samuel Coleman",
+      "year": 1925,
+      "ward": "ballyclare"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1923-01-15/ballyclare.json",
+      "name": "Samuel Coleman",
+      "year": 1923,
+      "ward": "ballyclare"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/ballyclare-urban-district-council/1938-05-16/ballyclare.json",
+      "name": "Samuel Coleman",
+      "year": 1938,
+      "ward": "ballyclare"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/ballyclare-urban-district-council/1929-01-15/ballyclare.json": {
@@ -9941,6 +9999,12 @@
       "ward": "enagh"
      },
      {
+      "sourceFile": "data/elections-source/data/elections/ballymoney-rural-district-council/1939-06-01/enagh.json",
+      "name": "Samuel Torrens",
+      "year": 1939,
+      "ward": "enagh"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/ballymoney-rural-district-council/1958-06-05/enagh.json",
       "name": "Samuel Torrens",
       "year": 1958,
@@ -10795,6 +10859,21 @@
       "sourceFile": "data/elections-source/data/elections/ballymoney-urban-district-council/1958-05-21/ballymoney.json",
       "name": "John Wylie",
       "year": 1958,
+      "ward": "ballymoney"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/ballymoney-urban-district-council/1964-05-20/ballymoney.json": {
+   "R. B. Price": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 139544,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/ballymoney-urban-district-council/1952-05-21/ballymoney.json",
+      "name": "Robert B. Price",
+      "year": 1952,
       "ward": "ballymoney"
      }
     ]
@@ -30294,6 +30373,12 @@
       "name": "Joseph H. Creswell",
       "year": 1958,
       "ward": "dromore"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/down-county-council/1961-06-01/dromore.json",
+      "name": "Joseph Henry Creswell",
+      "year": 1961,
+      "ward": "dromore"
      }
     ]
    }
@@ -30459,9 +30544,9 @@
       "ward": "newry"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/down-county-council/1964-06-04/newry.json",
+      "sourceFile": "data/elections-source/data/elections/down-county-council/1961-06-01/newry.json",
       "name": "Thomas Joseph Kelly",
-      "year": 1964,
+      "year": 1961,
       "ward": "newry"
      }
     ]
@@ -34722,6 +34807,12 @@
       "name": "James Donnelly",
       "year": 1958,
       "ward": "west ward"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1955-05-18/west-ward.json",
+      "name": "James Donnelly",
+      "year": 1955,
+      "ward": "west ward"
      }
     ]
    },
@@ -34917,6 +35008,12 @@
       "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1958-05-21/west-ward.json",
       "name": "James Donnelly",
       "year": 1958,
+      "ward": "west ward"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/dungannon-urban-district-council/1955-05-18/west-ward.json",
+      "name": "James Donnelly",
+      "year": 1955,
       "ward": "west ward"
      }
     ]
@@ -41958,7 +42055,7 @@
    "C. E. Robinson": {
     "first": "Clements",
     "rule": "reviewed-same-ward-record",
-    "personId": null,
+    "personId": 140417,
     "evidence": [
      {
       "name": "Clements Robinson",
@@ -42014,14 +42111,14 @@
   "data/elections-source/data/elections/larne-borough-council/1952-05-21/central-ward-alderman.json": {
    "C. Ross": {
     "first": "Charles",
-    "rule": "reviewed-same-person",
+    "rule": "same-person-forename",
     "personId": 140485,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/larne-borough-council/1946-09-18/central-ward-alderman.json",
       "name": "Charles Ross",
       "year": 1946,
-      "ward": "central",
-      "sourceFile": "data/elections-source/data/elections/larne-borough-council/1946-09-18/central-ward-alderman.json"
+      "ward": "central ward alderman"
      }
     ]
    }
@@ -42265,14 +42362,14 @@
   "data/elections-source/data/elections/larne-borough-council/1958-05-21/central-ward-alderman.json": {
    "C. Ross": {
     "first": "Charles",
-    "rule": "reviewed-same-person",
+    "rule": "same-person-forename",
     "personId": 140485,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/larne-borough-council/1946-09-18/central-ward-alderman.json",
       "name": "Charles Ross",
       "year": 1946,
-      "ward": "central",
-      "sourceFile": "data/elections-source/data/elections/larne-borough-council/1946-09-18/central-ward-alderman.json"
+      "ward": "central ward alderman"
      }
     ]
    }
@@ -47015,12 +47112,66 @@
     ]
    }
   },
+  "data/elections-source/data/elections/lisnaskea-rural-district-council/1946-10-03/brookeborough.json": {
+   "W. G. Rinchey": {
+    "first": "William",
+    "rule": "same-person-forename",
+    "personId": 144852,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1936-06-03/brookeborough.json",
+      "name": "Wm. G. Rinchey",
+      "year": 1936,
+      "ward": "brookeborough"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1933-05-31/brookeborough.json",
+      "name": "Wm. G. Rinchey",
+      "year": 1933,
+      "ward": "brookeborough"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/lisnaskea-rural-district-council/1946-10-03/eshnadarragh.json": {
+   "P. Mulligan": {
+    "first": "Patrick",
+    "rule": "same-person-forename",
+    "personId": 144660,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1949-06-02/eshnadarragh.json",
+      "name": "Patrick Mulligan",
+      "year": 1949,
+      "ward": "eshnadarragh"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1952-06-05/eshnadarragh.json",
+      "name": "Patrick Mulligan",
+      "year": 1952,
+      "ward": "eshnadarragh"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1939-05-31/eshnadarragh.json",
+      "name": "Patrick Mulligan",
+      "year": 1939,
+      "ward": "eshnadarragh"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/lisnaskea-rural-district-council/1949-06-02/ballindarragh.json": {
    "A. Wilson": {
     "first": "Andrew",
     "rule": "same-person-forename",
     "personId": 136323,
     "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1946-10-03/ballindarragh.json",
+      "name": "Andrew Wilson",
+      "year": 1946,
+      "ward": "ballindarragh"
+     },
      {
       "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1952-06-05/ballindarragh.json",
       "name": "Andrew Wilson",
@@ -47031,12 +47182,6 @@
       "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1939-05-31/ballindarragh.json",
       "name": "Andrew Wilson",
       "year": 1939,
-      "ward": "ballindarragh"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1936-06-03/ballindarragh.json",
-      "name": "Andrew Wilson",
-      "year": 1936,
       "ward": "ballindarragh"
      }
     ]
@@ -47091,6 +47236,12 @@
     "personId": 144566,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1946-10-03/castlebalfour.json",
+      "name": "John Coffey",
+      "year": 1946,
+      "ward": "castlebalfour"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1952-06-05/castlebalfour.json",
       "name": "John Coffey",
       "year": 1952,
@@ -47112,6 +47263,12 @@
     "personId": 145239,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1946-10-03/colebrook.json",
+      "name": "Alfred Hurst",
+      "year": 1946,
+      "ward": "colebrook"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1952-06-05/colebrook.json",
       "name": "Alfred Hurst",
       "year": 1952,
@@ -47121,12 +47278,6 @@
       "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1955-06-02/colebrook.json",
       "name": "Alfred Hurst",
       "year": 1955,
-      "ward": "colebrook"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1939-05-31/colebrook.json",
-      "name": "Alfred Hurst",
-      "year": 1939,
       "ward": "colebrook"
      }
     ]
@@ -47265,9 +47416,9 @@
       "ward": "derrysteaton"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1964-06-04/derrysteaton.json",
+      "sourceFile": "data/elections-source/data/elections/lisnaskea-rural-district-council/1946-10-03/derrysteaton.json",
       "name": "Peter McAvinney",
-      "year": 1964,
+      "year": 1946,
       "ward": "derrysteaton"
      }
     ]
@@ -53786,6 +53937,58 @@
    }
   },
   "data/elections-source/data/elections/newcastle-urban-district-council/1946-09-18/newcastle.json": {
+   "C. Neill": {
+    "first": "Charles",
+    "rule": "same-person-forename",
+    "personId": 143240,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1939-05-15/newcastle.json",
+      "name": "Charles Neill",
+      "year": 1939,
+      "ward": "newcastle"
+     }
+    ]
+   },
+   "J. Doran": {
+    "first": "James",
+    "rule": "same-person-forename",
+    "personId": 141140,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1939-05-15/newcastle.json",
+      "name": "James Doran",
+      "year": 1939,
+      "ward": "newcastle"
+     }
+    ]
+   },
+   "J. M'Manus": {
+    "first": "John",
+    "rule": "same-person-forename",
+    "personId": 139166,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1939-05-15/newcastle.json",
+      "name": "John M'Manus",
+      "year": 1939,
+      "ward": "newcastle"
+     }
+    ]
+   },
+   "J. R. Stevens": {
+    "first": "Joseph",
+    "rule": "same-person-forename",
+    "personId": 141305,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1939-05-15/newcastle.json",
+      "name": "Joseph R. Stevens",
+      "year": 1939,
+      "ward": "newcastle"
+     }
+    ]
+   },
    "W. Gilmore": {
     "first": "William",
     "rule": "same-person-forename",
@@ -53794,6 +53997,19 @@
      {
       "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1939-05-15/newcastle.json",
       "name": "William Gilmore",
+      "year": 1939,
+      "ward": "newcastle"
+     }
+    ]
+   },
+   "W. J. Kennedy": {
+    "first": "William",
+    "rule": "same-person-forename",
+    "personId": 142678,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1939-05-15/newcastle.json",
+      "name": "William J. Kennedy",
       "year": 1939,
       "ward": "newcastle"
      }
@@ -58760,9 +58976,9 @@
       "ward": "kircubbin"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/north-down-rural-district-council/1933-05-25/kircubbin.json",
+      "sourceFile": "data/elections-source/data/elections/north-down-rural-district-council/1958-06-05/kircubbin.json",
       "name": "James Boyd",
-      "year": 1933,
+      "year": 1958,
       "ward": "kircubbin"
      }
     ]
@@ -65726,6 +65942,19 @@
      }
     ]
    },
+   "R. Mitchell": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 9619,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/portstewart-urban-district-council/1961-05-17/portstewart.json",
+      "name": "Robert Mitchell",
+      "year": 1961,
+      "ward": "portstewart"
+     }
+    ]
+   },
    "S. A. Moss": {
     "first": "Samuel",
     "rule": "reviewed-same-ward-record",
@@ -72163,6 +72392,12 @@
     "personId": 139772,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1925-05-01/whitehead.json",
+      "name": "Daniel Kirk M'Ferran",
+      "year": 1925,
+      "ward": "whitehead"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1928-01-16/whitehead.json",
       "name": "Daniel Kirk M'Ferran",
       "year": 1928,
@@ -72176,6 +72411,12 @@
     "personId": 139329,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1925-05-01/whitehead.json",
+      "name": "Francis S. Neill",
+      "year": 1925,
+      "ward": "whitehead"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1927-01-15/whitehead.json",
       "name": "Francis Seymour Neill",
       "year": 1927,
@@ -72186,12 +72427,6 @@
       "name": "Francis S. Neill",
       "year": 1930,
       "ward": "whitehead"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1933-01-16/whitehead.json",
-      "name": "Francis S. Neill",
-      "year": 1933,
-      "ward": "whitehead"
      }
     ]
    },
@@ -72200,6 +72435,12 @@
     "rule": "same-person-forename",
     "personId": 139565,
     "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1925-05-01/whitehead.json",
+      "name": "Richard Nolan",
+      "year": 1925,
+      "ward": "whitehead"
+     },
      {
       "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1928-01-16/whitehead.json",
       "name": "Richard Nolan",
@@ -72210,12 +72451,6 @@
       "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1931-01-15/whitehead.json",
       "name": "Richard Nolan",
       "year": 1931,
-      "ward": "whitehead"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1934-01-15/whitehead.json",
-      "name": "Richard Nolan",
-      "year": 1934,
       "ward": "whitehead"
      }
     ]
@@ -72275,6 +72510,12 @@
       "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1928-01-16/whitehead.json",
       "name": "Daniel Kirk M'Ferran",
       "year": 1928,
+      "ward": "whitehead"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/whitehead-urban-district-council/1925-05-01/whitehead.json",
+      "name": "Daniel Kirk M'Ferran",
+      "year": 1925,
       "ward": "whitehead"
      }
     ]
