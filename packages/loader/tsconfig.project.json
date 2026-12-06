@@ -25,7 +25,8 @@
     "noPropertyAccessFromIndexSignature": true
   },
   "include": [
-    "src/*.mjs"
+    "src/*.mjs",
+    "src/*.cjs"
   ],
   "references": [
     { "path": "../config/tsconfig.project.node.json" },

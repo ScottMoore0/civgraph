@@ -6,30 +6,46 @@
  *   1. transforms   the existing generators, with their output directed at tmp/records through
  *                   CIVGRAPH_BUILD_DIR: the election manifest, its summaries, the person-id and
  *                   name-id stamping (read-only for committed files), provenance, the Browse
- *                   indexes, party profiles, office pages and the semantic graph. Skipped when the inputs hash
- *                   equals the last build's and its outputs are present (or with --no-transform).
- *   2. votes        built from CIVGRAPH_VOTES_DIR (checked against its committed pin) when set;
- *                   else read from --votes-tree <dir>; else carried over from the last build.
- *   3. a fresh civgraph-records.next.sqlite from migrations/*.sql, then every ingest
- *   4. stable order: the sort keys (`ord`) of the tables with `stableOrder` keep their values from
+ *                   indexes, party profiles, office pages, the semantic graph, the votes (built
+ *                   from CIVGRAPH_VOTES_DIR, checked against its committed pin) and the source
+ *                   checks. Each runs under the read tracer and is skipped when nothing it read has
+ *                   changed since it last ran (incremental.mjs); --no-transform skips them all.
+ *   2. a fresh civgraph-records.next.sqlite from migrations/*.sql, then every ingest group, each in
+ *      its own process under the read tracer (ingest-group.mjs). A group whose inputs are unchanged
+ *      has its tables copied from the previous build instead (incremental.mjs planCarry). The votes,
+ *      without CIVGRAPH_VOTES_DIR: read from --votes-tree <dir> or the last votes tree, else carried
+ *      over from the last build.
+ *   3. stable order: the sort keys (`ord`) of the tables with `stableOrder` keep their values from
  *      the seed (packages/loader/src/stable-order.mjs), so the delta of a change is about its own
  *      size. The seed is --ord-seed <file>; else the publish's last-loaded snapshot
  *      (.claude/publish/work/last-loaded.sqlite: what D1 holds); else the previous build; with
- *      --no-ord-seed, or none of them, the positions the ingests wrote are kept.
- *   5. validate (packages/loader/src/validate.mjs); errors stop the build
- *   6. dataset rows: version (hash of every table's count and checksum), git_commit, inputs_hash,
+ *      --no-ord-seed, or none of them, the positions the ingests wrote are kept. A carried table
+ *      already holds its keys (incremental.mjs seedFollows says when that is so).
+ *   4. validate (packages/loader/src/validate.mjs); errors stop the build
+ *   5. dataset rows: version (hash of every table's count and checksum), git_commit, inputs_hash,
  *      table checksums; then the file is renamed into place.
- *   7. inputs-manifest.json beside it: the content of every records input as the build began
+ *   6. inputs-manifest.json beside it: the content of every records input as the build began
  *      (publish-inputs.mjs), so a publish can tell that this build is of exactly its inputs and skip
  *      building again (scripts/publish/records-freshness.mjs). Written only by a build with the
- *      default options (or --force-transform, --no-source-checks); removed before the database is
- *      replaced, so a failed or partial build never keeps a manifest that is not its own.
+ *      default options (or --full, --serial, --force-transform, --no-source-checks); removed before
+ *      the database is replaced, so a failed or partial build never keeps a manifest that is not its
+ *      own. Then incremental-manifest.json: what each step read, for the next build.
+ *
+ * Incremental (wave 44, 6 Dec 2026): the output is the same, row for row, as a full build of the
+ * same inputs (records-incremental.test.mjs; packages/loader/src/compare-records.mjs
+ * compares two builds). The build is full when asked (--full), when the code or the context changed,
+ * or when the previous database or the seed is not the one the last manifest describes; the first
+ * lines it prints say which, and why.
+ *
+ * The graph transform, the longest step, runs beside the votes, the source checks, the other
+ * ingests and their stable order, which neither read nor write what it does (checked from the
+ * traces after it ends; --serial runs it in turn).
  *
  * The person-registry curation loop (npm run persons:rebuild) rewrites committed files and stays a
  * separate step; this build only stamps from the committed registry.
  *
- *   node packages/loader/src/build-records-db.mjs [--no-transform] [--force-transform] [--votes-tree DIR]
- *                                             [--skip graph,votes] [--no-source-checks]
+ *   node packages/loader/src/build-records-db.mjs [--full] [--serial] [--no-transform] [--force-transform]
+ *                                             [--votes-tree DIR] [--skip graph,votes] [--no-source-checks]
  *                                             [--ord-seed FILE | --no-ord-seed]
  *   node packages/loader/src/build-records-db.mjs --only maps [--browse-dir DIR] [--out FILE]
  *   node packages/loader/src/build-records-db.mjs --only browse-lists|browse-entities --into FILE
@@ -40,50 +56,66 @@
  * checks; it is written to --out (default tmp/records/civgraph-records.maps.sqlite) and never
  * replaces the full build. Used by the local phase-3 rehearsal and the dev site.
  */
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { createDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
-import { ingestBrowse } from './ingest-browse.mjs';
 import { ingestBrowseEntities } from './ingest-browse-entities.mjs';
 import { ingestBrowseLists } from './ingest-browse-lists.mjs';
-import { ingestElections } from './ingest-elections.mjs';
-import { ingestGraph } from './ingest-graph.mjs';
 import { ingestMaps } from './ingest-maps.mjs';
-import { ingestProvenance } from './ingest-provenance.mjs';
-import { ingestLiterature } from './ingest-literature.mjs';
-import { ingestRegistries } from './ingest-registries.mjs';
-import { ingestVotes } from './ingest-votes.mjs';
 import { buildVar, SITE } from '@civgraph/config/node';
 import { downloadLicence } from './download-licence.mjs';
 import { RECORDS_DB, recordPaths, REPO_ROOT, rel } from './paths.mjs';
 import { HASHED_TABLES } from '@civgraph/schema';
-import { stabiliseOrder } from './stable-order.mjs';
-import { clearBuiltManifest, currentInputsManifest, writeBuiltManifest } from './publish-inputs.mjs';
-import { validateDatabase } from './validate.mjs';
+import { stabiliseOrder, STABLE_ORDER_TABLES } from './stable-order.mjs';
+import { buildContext as publishContext, clearBuiltManifest, fileStamp, inputsManifest, workingTreeFiles, writeBuiltManifest } from './publish-inputs.mjs';
+import { SOURCE_VALIDATORS, validateDatabase } from './validate.mjs';
 import { verifyVotesPin } from './votes-pin.mjs';
+import { GROUP_IDS } from './ingest-group.mjs';
+import {
+  codeFingerprint, copyTables, buildContext as stepContext, fullBuildBecause, INCREMENTAL_SCHEMA, overlap, planCarry, readManifest, readTrace,
+  staleBecause, StatCache, traceState, writeManifest,
+} from './incremental.mjs';
 
 const args = process.argv.slice(2);
 const flag = (/** @type {string} */ name) => args.includes(name);
 const option = (/** @type {string} */ name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const skip = new Set(String(option('--skip') || '').split(',').filter(Boolean));
 /** Options that leave the database as a default build makes it, so its inputs manifest holds. */
-const MANIFEST_SAFE_ARGS = ['--force-transform', '--no-source-checks'];
+const MANIFEST_SAFE_ARGS = ['--full', '--serial', '--force-transform', '--no-source-checks'];
+/** Options that only say how to build, not what: an incremental build stays one with them. */
+const HOW_ARGS = ['--full', '--serial', '--force-transform'];
 
 /** @typedef {import('./db.mjs').DocumentRow} DocumentRow */
+/** @typedef {import('./incremental.mjs').StepRecord} StepRecord */
+/** @typedef {import('./incremental.mjs').GroupRecord} GroupRecord */
+/** @typedef {import('./incremental.mjs').BuildManifest} BuildManifest */
+/** @typedef {import('./incremental.mjs').SeedIdentity} SeedIdentity */
+/** @typedef {import('./ingest-group.mjs').GroupResult} GroupResult */
 /** @typedef {{ from: 'built' | 'tree' | 'previous' | 'none', dir?: string | null }} VotesFrom */
+/** @typedef {{ id: string, cmds: string[][] }} TransformStep  each command: [program, ...args]; 'node' and 'python' are traced */
 
 export const BUILD_REL = 'tmp/records';
+/** @type {NodeJS.ProcessEnv} */
 const BUILD_ENV = { ...process.env, CIVGRAPH_BUILD_DIR: BUILD_REL };
 const P = recordPaths(BUILD_ENV);
 const OUT = RECORDS_DB; // BUILD_REL/civgraph-records.sqlite
-const NEXT = path.join(REPO_ROOT, BUILD_REL, 'civgraph-records.next.sqlite');
-const STATE = path.join(REPO_ROOT, BUILD_REL, 'transforms.json');
+const BUILD_ABS = path.join(REPO_ROOT, BUILD_REL);
+const NEXT = path.join(BUILD_ABS, 'civgraph-records.next.sqlite');
+const STATE = path.join(BUILD_ABS, 'transforms.json');
+const INCREMENTAL = path.join(BUILD_ABS, 'incremental-manifest.json');
 const LAST_LOADED = path.join(REPO_ROOT, '.claude', 'publish', 'work', 'last-loaded.sqlite');
+const TRACER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'trace-reads.cjs');
+const PY_TRACER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'trace_reads.py');
+const GROUP_RUNNER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'ingest-group.mjs');
 
-/** The database whose sort keys this build keeps (see step 4), or null. */
+/** The build's own files in tmp/records: never a step's input. @param {string} p */
+const ownFile = (p) => path.dirname(p).toLowerCase() === BUILD_ABS.toLowerCase()
+  && /^(civgraph-records\.|trace-|group-|step-|incremental-manifest\.json|transforms\.json|inputs-manifest\.json)/.test(path.basename(p));
+
+/** The database whose sort keys this build keeps (see step 3), or null. */
 function orderSeed() {
   if (flag('--no-ord-seed')) return null;
   const ordSeed = option('--ord-seed');
@@ -93,6 +125,23 @@ function orderSeed() {
     return file;
   }
   return [LAST_LOADED, OUT].find((file) => existsSync(file)) || null;
+}
+
+/** The dataset version of a records database ('' when it has none). @param {string} file */
+function datasetVersion(file) {
+  try {
+    const s = openSqliteHandle(file, { readOnly: true });
+    try { return /** @type {string} */ (s.prepare("SELECT value FROM dataset WHERE key = 'version'").get()?.['value'] || ''); } finally { s.close(); }
+  } catch {
+    return '';
+  }
+}
+
+/** @param {string | null} seed @returns {SeedIdentity} */
+function seedIdentity(seed) {
+  if (!seed) return { kind: 'none', file: '', stamp: '', version: '' };
+  if (path.resolve(seed) === path.resolve(OUT)) return { kind: 'previous', file: rel(seed), stamp: fileStamp(seed), version: datasetVersion(seed) };
+  return { kind: 'file', file: rel(seed), stamp: fileStamp(seed), version: datasetVersion(seed) };
 }
 
 const t0 = Date.now();
@@ -128,7 +177,31 @@ function run(cmd, cmdArgs, { env = BUILD_ENV } = {}) {
   return res.stdout || '';
 }
 
-/** A hash of every input the transforms read: committed blobs plus uncommitted changes. */
+/**
+ * The same, without blocking: its output goes to a log file in tmp/records (a pipe could fill while
+ * the build works on), whose tail is in the error when it fails.
+ * @param {string} cmd
+ * @param {string[]} cmdArgs
+ * @param {{ env: NodeJS.ProcessEnv, log: string }} options
+ * @returns {Promise<void>}
+ */
+function runAsync(cmd, cmdArgs, { env, log }) {
+  const fd = openSync(log, 'w');
+  return new Promise((resolve, reject) => {
+    const child = spawn(cmd, cmdArgs, { cwd: REPO_ROOT, env, stdio: ['ignore', fd, fd] });
+    child.on('error', (error) => { closeSync(fd); reject(error); });
+    child.on('exit', (status) => {
+      closeSync(fd);
+      if (status === 0) { resolve(); return; }
+      const tail = readFileSync(log, 'utf8').trim().split('\n').slice(-12).join('\n');
+      const error = /** @type {Error & { status?: number|null }} */ (new Error(`${cmd} ${cmdArgs.join(' ')} exited ${status}\n${tail}`));
+      error.status = status;
+      reject(error);
+    });
+  });
+}
+
+/** A hash of every input the transforms read: committed blobs plus uncommitted changes (the dataset's inputs_hash). */
 function inputsHash() {
   const dirs = ['data', 'scripts', 'src', 'render/metadata/maps-test.json', 'render/metadata/feature-indexes', 'packages/schema'];
   const h = createHash('sha256');
@@ -142,37 +215,52 @@ function readPrior() {
   try { return JSON.parse(readFileSync(STATE, 'utf8')); } catch { return null; }
 }
 
-function transformsPresent() {
-  return [P.ELECTION_MANIFEST, P.ELECTION_BUNDLE_DIR, P.PROVENANCE_FILE, P.PROVENANCE_PART_DIR, path.join(P.BROWSE_DIR, 'index.json'), path.join(P.GRAPH_DIR, 'manifest.json')]
-    .every((p) => existsSync(p));
-}
-
-function transformElections() {
-  run(process.execPath, ['scripts/build/build-test2-election-manifest.mjs']);
-  run(process.execPath, ['scripts/build/build-test2-election-summaries.mjs']);
-  run('python', ['scripts/ingest/persons/apply_person_ids_v2.py']);
-  run('python', ['scripts/ingest/persons/build_name_registry.py', '--stamp-only']);
-}
-const transformProvenance = () => run(process.execPath, ['scripts/build/build-election-provenance.mjs']);
-function transformBrowse() {
-  run(process.execPath, ['scripts/build/build-browse-indexes.mjs']);
-  run(process.execPath, ['scripts/build/build-party-profiles.mjs']);
-  run(process.execPath, ['scripts/build/build-office-pages.mjs']);
-}
-const transformGraph = () => run(process.execPath, ['scripts/build/graph/build-semantic-graph.mjs']);
+const VOTE_TABLES = ['divisions', 'division_votes', 'vote_persons', 'vote_parties'];
 
 /**
- * Where this build's votes come from: 'built' | 'tree' | 'previous' | 'none'.
+ * The transforms, in order. The votes step only with CIVGRAPH_VOTES_DIR (else the votes tree or
+ * the previous build's votes are read: transformVotes).
+ * @param {string | null} votesDir
+ * @returns {TransformStep[]}
+ */
+function transformSteps(votesDir) {
+  const node = 'node';
+  /** @type {TransformStep[]} */
+  const steps = [
+    { id: 'elections', cmds: [[node, 'scripts/build/build-test2-election-manifest.mjs'], [node, 'scripts/build/build-test2-election-summaries.mjs'],
+      ['python', 'scripts/ingest/persons/apply_person_ids_v2.py'], ['python', 'scripts/ingest/persons/build_name_registry.py', '--stamp-only']] },
+    { id: 'provenance', cmds: [[node, 'scripts/build/build-election-provenance.mjs']] },
+    { id: 'browse', cmds: [[node, 'scripts/build/build-browse-indexes.mjs'], [node, 'scripts/build/build-party-profiles.mjs'], [node, 'scripts/build/build-office-pages.mjs']] },
+  ];
+  if (!skip.has('graph')) steps.push({ id: 'graph', cmds: [[node, 'scripts/build/graph/build-semantic-graph.mjs']] });
+  if (votesDir && !skip.has('votes')) steps.push({ id: 'votes', cmds: [['python', 'scripts/build/build_browse_votes.py', '--votes-dir', votesDir, '--out', path.join(P.BROWSE_DIR, 'votes')]] });
+  if (!flag('--no-source-checks')) steps.push({ id: 'source-checks', cmds: SOURCE_VALIDATORS.map((s) => [node, s]) });
+  return steps;
+}
+
+/**
+ * A command with the tracer: node gets the preload, python goes through trace_reads.py.
+ * @param {string[]} cmd
+ * @param {string} traceFile
+ * @returns {{ program: string, argv: string[], env: NodeJS.ProcessEnv }}
+ */
+function traced(cmd, traceFile) {
+  const [program, ...rest] = cmd;
+  const env = { ...BUILD_ENV, CIVGRAPH_TRACE_FILE: traceFile, NODE_OPTIONS: `${BUILD_ENV['NODE_OPTIONS'] || ''} --require ${JSON.stringify(TRACER)}`.trim() };
+  if (program === 'node') return { program: process.execPath, argv: rest, env };
+  if (program === 'python') return { program: 'python', argv: [PY_TRACER, ...rest], env };
+  throw new Error(`records:build: no tracer for ${program}`);
+}
+
+/**
+ * Where this build's votes come from, without CIVGRAPH_VOTES_DIR: a votes tree, or the previous
+ * build, or nowhere (with it, the votes transform builds them: 'built').
+ * @param {string | null} votesDir
  * @returns {VotesFrom}
  */
-function transformVotes() {
+function votesSource(votesDir) {
   const votesOut = path.join(P.BROWSE_DIR, 'votes');
-  const votesDir = buildVar('CIVGRAPH_VOTES_DIR');
-  if (votesDir) {
-    verifyVotesPin(votesDir);
-    run('python', ['scripts/build/build_browse_votes.py', '--votes-dir', votesDir, '--out', votesOut]);
-    return { from: 'built', dir: votesOut };
-  }
+  if (votesDir) return { from: 'built', dir: votesOut };
   const votesTree = option('--votes-tree');
   if (votesTree) return { from: 'tree', dir: path.resolve(votesTree) };
   if (existsSync(path.join(votesOut, 'index.json'))) return { from: 'tree', dir: votesOut };
@@ -180,7 +268,395 @@ function transformVotes() {
   return { from: 'none', dir: null };
 }
 
-const VOTE_TABLES = ['divisions', 'division_votes', 'vote_persons', 'vote_parties'];
+/**
+ * The incremental build's bookkeeping: the last manifest, what this build may reuse, and the
+ * records it keeps for the next one.
+ */
+class Ledger {
+  /**
+   * @param {{ previous: BuildManifest | null, cache: StatCache, skipSteps: boolean, carry: boolean }} input
+   */
+  constructor({ previous, cache, skipSteps, carry }) {
+    this.previous = previous;
+    this.cache = cache;
+    /** May a transform whose inputs are unchanged be skipped? */
+    this.skipSteps = skipSteps;
+    /** May an ingest group whose inputs are unchanged be copied from the previous build? */
+    this.carry = carry;
+    /** @type {Record<string, StepRecord>} kept for steps that do not run (--no-transform) */
+    this.steps = { ...(skipSteps || flag('--no-transform') ? previous?.steps || {} : {}) };
+    /** @type {Record<string, GroupRecord>} */
+    this.groups = {};
+    /** @type {Set<string>} steps and groups that ran in this build */
+    this.ran = new Set();
+  }
+
+  /** @param {TransformStep} s */
+  signature(s) { return JSON.stringify(s.cmds); }
+
+  /** Why step s must run, or null when it may be skipped. @param {TransformStep} s */
+  stepStale(s) {
+    if (!this.skipSteps) return 'a full build';
+    return staleBecause(this.steps[s.id], { cache: this.cache, signature: this.signature(s) });
+  }
+
+  /** @param {TransformStep} s @param {string} traceFile */
+  recordStep(s, traceFile) {
+    this.steps[s.id] = { ...traceState(readTrace(traceFile), { cache: this.cache, ignore: ownFile }), signature: this.signature(s) };
+    this.ran.add(`step:${s.id}`);
+    rmSync(traceFile, { force: true });
+  }
+}
+
+/**
+ * Run transform `s` (each command traced, in turn), or skip it when nothing it read changed.
+ * @param {TransformStep} s
+ * @param {Ledger} ledger
+ * @param {{ wait?: boolean }} [options]  wait: false returns at once with the run as a promise
+ * @returns {Promise<boolean>} whether it ran
+ */
+async function transform(s, ledger, { wait = true } = {}) {
+  const why = ledger.stepStale(s);
+  if (!why) {
+    console.log(`  transform ${s.id}: unchanged inputs, kept`);
+    timings[`transform ${s.id}`] = 0;
+    return false;
+  }
+  const start = Date.now();
+  const traceFile = path.join(BUILD_ABS, `trace-${s.id}.jsonl`);
+  rmSync(traceFile, { force: true });
+  const go = async () => {
+    for (const cmd of s.cmds) {
+      const t = traced(cmd, traceFile);
+      if (wait) run(t.program, t.argv, { env: t.env });
+      else await runAsync(t.program, t.argv, { env: t.env, log: path.join(BUILD_ABS, `step-${s.id}.log`) });
+    }
+    ledger.recordStep(s, traceFile);
+    timings[`transform ${s.id}`] = Date.now() - start;
+    console.log(`  transform ${s.id}: ${((Date.now() - start) / 1000).toFixed(1)}s (${ledger.skipSteps ? why : 'full build'})`);
+  };
+  await go();
+  return true;
+}
+
+/**
+ * The source checks (validate.mjs SOURCE_VALIDATORS) as a transform that never stops the build:
+ * the failures are returned as errors for the validation report, and a failing run is not recorded
+ * (so the next build runs them again).
+ * @param {TransformStep} s
+ * @param {Ledger} ledger
+ * @returns {string[]} errors
+ */
+function sourceChecks(s, ledger) {
+  const why = ledger.stepStale(s);
+  if (!why) { console.log('  source checks: unchanged inputs, passed before'); return []; }
+  const start = Date.now();
+  const traceFile = path.join(BUILD_ABS, `trace-${s.id}.jsonl`);
+  rmSync(traceFile, { force: true });
+  /** @type {string[]} */
+  const errors = [];
+  for (const cmd of s.cmds) {
+    const t = traced(cmd, traceFile);
+    const res = spawnSync(t.program, t.argv, { cwd: REPO_ROOT, env: t.env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    if (res.status !== 0) errors.push(`${cmd[1]} failed: ${(res.stderr || res.stdout || '').trim().split('\n').slice(-3).join(' | ')}`);
+  }
+  if (errors.length) { rmSync(traceFile, { force: true }); delete ledger.steps[s.id]; } else ledger.recordStep(s, traceFile);
+  timings['source checks'] = Date.now() - start;
+  console.log(`  source checks: ${((Date.now() - start) / 1000).toFixed(1)}s`);
+  return errors;
+}
+
+/**
+ * The ingest phase's state: the database being built, what it was given, and what it copied.
+ */
+class Ingest {
+  /**
+   * @param {{ ledger: Ledger, db: import('@civgraph/storage/node').SqliteHandle, votesDir: string | null }} input
+   */
+  constructor({ ledger, db, votesDir }) {
+    this.ledger = ledger;
+    this.db = db;
+    this.votesDir = votesDir;
+    /** @type {Record<string, number>} */
+    this.counts = {};
+    /** @type {DocumentRow[]} */
+    this.docs = [];
+    /** @type {Set<string>} tables written by a group that ran (their keys need stabilising) */
+    this.rerunTables = new Set();
+    /** @type {Set<string>} tables copied from the previous build */
+    this.carriedTables = new Set();
+    /** @type {Record<string, GroupResult & { stats?: unknown, unmatched?: number }>} */
+    this.results = {};
+    this.attached = false;
+  }
+
+  attachPrevious() {
+    if (this.attached) return;
+    this.db.exec(`ATTACH DATABASE '${OUT.replace(/'/g, "''")}' AS prev`);
+    this.attached = true;
+  }
+
+  detach() {
+    if (this.attached) this.db.exec('DETACH DATABASE prev');
+    this.attached = false;
+  }
+
+  /**
+   * Copy group g's tables and documents from the previous build.
+   * @param {string} id
+   * @param {GroupRecord} record
+   */
+  carry(id, record) {
+    const start = Date.now();
+    this.attachPrevious();
+    const docs = copyTables(this.db, 'prev', record.tables, record.docs);
+    for (const t of record.tables) this.carriedTables.add(t);
+    this.ledger.groups[id] = record;
+    this.take(id, { .../** @type {GroupResult} */ (record.result), docs });
+    timings[`ingest ${id}`] = Date.now() - start;
+    console.log(`  ingest ${id}: copied (${((Date.now() - start) / 1000).toFixed(1)}s, inputs unchanged)`);
+  }
+
+  /**
+   * Run group g in its own traced process.
+   * @param {string} id
+   */
+  async runGroup(id) {
+    const start = Date.now();
+    const traceFile = path.join(BUILD_ABS, `trace-group-${id}.jsonl`);
+    const resultFile = path.join(BUILD_ABS, `group-${id}.json`);
+    for (const f of [traceFile, resultFile]) rmSync(f, { force: true });
+    const t = traced(['node', GROUP_RUNNER, '--group', id, '--db', NEXT, '--out', resultFile, ...(id === 'votes' && this.votesDir ? ['--votes-dir', this.votesDir] : [])], traceFile);
+    await runAsync(t.program, t.argv, { env: t.env, log: path.join(BUILD_ABS, `step-group-${id}.log`) });
+    /** @type {GroupResult & { tables: string[], tablesRead: string[], stats?: unknown, unmatched?: number }} */
+    const out = JSON.parse(readFileSync(resultFile, 'utf8'));
+    rmSync(resultFile, { force: true });
+    const { tables, tablesRead, docs, ...result } = out;
+    const stableHit = tablesRead.filter((name) => this.carriedTables.has(name) && STABLE_TABLE_NAMES.has(name));
+    if (stableHit.length) {
+      throw new Error(`ingest ${id} read ${stableHit.join(', ')}, carried with the previous build's sort keys: the incremental plan is unsound here (run with --full, and report it)`);
+    }
+    this.ledger.groups[id] = { ...traceState(readTrace(traceFile), { cache: this.ledger.cache, ignore: ownFile }), signature: id, tables, tablesRead, docs: docs.map((d) => d.name), result };
+    this.ledger.ran.add(`group:${id}`);
+    rmSync(traceFile, { force: true });
+    for (const name of tables) this.rerunTables.add(name);
+    this.take(id, { ...result, docs });
+    timings[`ingest ${id}`] = Date.now() - start;
+    console.log(`  ingest ${id}: ${((Date.now() - start) / 1000).toFixed(1)}s`);
+  }
+
+  /** @param {string} id @param {GroupResult & { stats?: unknown, unmatched?: number }} r */
+  take(id, r) {
+    Object.assign(this.counts, r.counts);
+    this.docs.push(...r.docs);
+    this.results[id] = r;
+  }
+
+  /** Carry the votes over from the previous build (no votes dataset this time: VotesFrom 'previous'). */
+  carryPreviousVotes() {
+    step('carry votes', () => {
+      this.attachPrevious();
+      transaction(this.db, () => {
+        for (const t of VOTE_TABLES) this.db.exec(`INSERT INTO ${t} SELECT * FROM prev.${t}`);
+        this.db.exec("INSERT INTO documents SELECT * FROM prev.documents WHERE name = 'votes/index.json'");
+      });
+    });
+    // As before: these tables keep the previous build's keys and are stabilised again.
+    for (const t of VOTE_TABLES) this.rerunTables.add(t);
+  }
+}
+
+const STABLE_TABLE_NAMES = new Set(STABLE_ORDER_TABLES.map((t) => t.name));
+
+/**
+ * Which groups this build copies: those whose inputs are unchanged (planCarry).
+ * @param {string[]} ids  the groups about to be ingested, in order
+ * @param {Ledger} ledger
+ * @returns {Set<string>}
+ */
+function carryPlan(ids, ledger) {
+  if (!ledger.carry || !ledger.previous) return new Set();
+  const groups = ids.map((id) => {
+    const record = ledger.previous?.groups[id];
+    const stale = staleBecause(record, { cache: ledger.cache, signature: id });
+    if (stale && record) console.log(`  ingest ${id}: runs again, ${stale}`);
+    return record ? { id, record, fresh: !stale } : { id, fresh: false };
+  });
+  return planCarry(groups, STABLE_TABLE_NAMES);
+}
+
+/**
+ * Stabilise the sort keys of the tables written by groups that ran (a carried table holds them).
+ * @param {import('@civgraph/storage/node').SqliteHandle} db
+ * @param {string | null} seed
+ * @param {Set<string>} tables
+ * @param {string} label
+ */
+function stabilise(db, seed, tables, label) {
+  if (!seed) return;
+  const list = STABLE_ORDER_TABLES.filter((t) => tables.has(t.name));
+  if (!list.length) return;
+  step(label, () => stabiliseOrder(db, seed, { tables: list, log: (line) => console.log(line) }));
+}
+
+async function main() {
+  if (option('--only') === 'maps') return mainMapsOnly();
+  if (option('--only') === 'browse-lists') return mainBrowseListsOnly();
+  if (option('--only') === 'browse-entities') return mainBrowseEntitiesOnly();
+  console.log('records:build');
+  const files = step('working tree', () => workingTreeFiles());
+  // The inputs as this build begins (step 6); null when an option makes the output differ.
+  const manifest = args.every((a) => MANIFEST_SAFE_ARGS.includes(a)) ? inputsManifest(files, publishContext(process.env)) : null;
+  const inputs = step('inputs hash', inputsHash);
+  const prior = readPrior();
+  const votesDir = skip.has('votes') ? null : buildVar('CIVGRAPH_VOTES_DIR') || null;
+
+  // What this build may reuse (incremental.mjs).
+  const seed = orderSeed();
+  const seedId = seedIdentity(seed);
+  const previous = readManifest(INCREMENTAL);
+  const code = codeFingerprint(files);
+  const context = stepContext({ env: BUILD_ENV, args: args.filter((a) => !HOW_ARGS.includes(a)) });
+  const fullBecause = fullBuildBecause(previous, {
+    code, context, seed: seedId, dbStamp: fileStamp(OUT), full: flag('--full') || flag('--force-transform'),
+    allowed: args.every((a) => MANIFEST_SAFE_ARGS.includes(a)),
+  });
+  const stepsReusable = !flag('--full') && !flag('--force-transform') && Boolean(previous) && previous?.code === code && previous?.context === context;
+  const ledger = new Ledger({ previous, cache: new StatCache(previous?.stat || {}), skipSteps: stepsReusable, carry: !fullBecause });
+  console.log(fullBecause ? `  full build: ${fullBecause}${stepsReusable ? ' (unchanged transforms are still kept)' : ''}` : '  incremental build: steps whose inputs are unchanged are kept');
+
+  // 1. Transforms. The graph runs beside the votes, the source checks and the ingests (not --serial).
+  const steps = flag('--no-transform') ? [] : transformSteps(votesDir);
+  if (flag('--no-transform')) console.log('  transforms: skipped (--no-transform)');
+  const byId = (/** @type {string} */ id) => steps.find((s) => s.id === id);
+  if (votesDir && byId('votes')) verifyVotesPin(votesDir);
+  for (const id of ['elections', 'provenance', 'browse']) {
+    const s = byId(id);
+    if (s) await transform(s, ledger);
+  }
+  const graphStep = byId('graph');
+  const serial = flag('--serial');
+  /** @type {Promise<boolean>} */
+  let graphRun = Promise.resolve(false);
+  if (graphStep) {
+    graphRun = transform(graphStep, ledger, { wait: serial });
+    if (serial) await graphRun;
+  }
+  // A failure of the graph while the rest goes on is reported when it is awaited.
+  graphRun.catch(() => {});
+  const votesStep = byId('votes');
+  if (votesStep) await transform(votesStep, ledger);
+  const checks = byId('source-checks');
+  const sourceErrors = checks ? sourceChecks(checks, ledger) : [];
+  writeFileSync(STATE, `${JSON.stringify({ ...(prior || {}), inputs, transformedAt: new Date().toISOString() }, null, 2)}\n`);
+
+  const votes = skip.has('votes') ? /** @type {VotesFrom} */ ({ from: 'none' }) : votesSource(votesDir);
+  if (votes.from === 'previous') console.warn('  WARNING: CIVGRAPH_VOTES_DIR is unset: votes carried over from the last build.');
+  if (votes.from === 'none') console.warn('  WARNING: no votes dataset and no previous build: the votes tables are empty.');
+
+  // 2. Ingest groups: copied when unchanged, else run in their own process.
+  const db = createDatabase(NEXT);
+  const ingest = new Ingest({ ledger, db, votesDir: votes.dir || null });
+  const ids = GROUP_IDS.filter((id) => (id !== 'votes' || votes.dir) && (id !== 'graph' || !skip.has('graph')));
+  const early = ids.filter((id) => id !== 'graph');
+  const carried = carryPlan(early, ledger);
+  for (const id of early) {
+    const record = ledger.previous?.groups[id];
+    if (carried.has(id) && record) ingest.carry(id, record);
+    else await ingest.runGroup(id);
+    if (id === 'browse' && votes.from === 'previous') ingest.carryPreviousVotes();
+  }
+  // 3. Stable order of every table but the graph's while the graph builds.
+  stabilise(db, seed, new Set([...ingest.rerunTables].filter((t) => !t.startsWith('graph_'))), 'stable order');
+
+  if (ids.includes('graph')) {
+    const graphStart = Date.now();
+    const graphRan = await graphRun;
+    if (!serial && graphRan) timings['wait for graph'] = Date.now() - graphStart;
+    // Nothing that ran (or was checked) beside the graph may read what it wrote, or write what it read.
+    const graphRecord = ledger.steps['graph'];
+    if (graphRan && !serial && graphRecord) {
+      /** @type {[string, StepRecord | undefined][]} */
+      const beside = [
+        ...['votes', 'source-checks'].filter((id) => ledger.ran.has(`step:${id}`)).map((id) => /** @type {[string, StepRecord | undefined]} */ ([`transform ${id}`, ledger.steps[id]])),
+        ...early.map((id) => /** @type {[string, StepRecord | undefined]} */ ([`ingest ${id}`, ledger.groups[id]])),
+      ];
+      for (const [name, other] of beside) {
+        const shared = other ? overlap(graphRecord, other) : [];
+        if (shared.length) throw new Error(`the graph transform and ${name} touched the same paths (${shared.slice(0, 3).join(', ')}): run with --serial, and report it`);
+      }
+    }
+    // The graph group reads only the graph's files: copied when they are as it last read them.
+    const record = ledger.previous?.groups['graph'];
+    const stale = ledger.carry ? staleBecause(record, { cache: ledger.cache, signature: 'graph' }) : 'a full build';
+    if (!stale && record && !record.tablesRead.some((t) => ingest.rerunTables.has(t))) ingest.carry('graph', record);
+    else await ingest.runGroup('graph');
+    stabilise(db, seed, new Set([...ingest.rerunTables].filter((t) => t.startsWith('graph_'))), 'stable order (graph)');
+  }
+  ingest.detach();
+
+  const elections = /** @type {{ stats?: { countRowsLinkedByName?: number, ambiguousCountNames?: string[] } }} */ (ingest.results['elections'] || {});
+  console.log(`  count rows linked to their candidacy by name (no Candidate_Id): ${elections.stats?.countRowsLinkedByName ?? 0}`);
+  const ambiguous = elections.stats?.ambiguousCountNames || [];
+  if (ambiguous.length) {
+    console.warn(`  ${ambiguous.length} count-row names left unlinked: two candidates of the contest share the name`);
+    for (const line of ambiguous.slice(0, 20)) console.warn(`    ${line}`);
+  }
+  // The legislature terms registry, verbatim: /_api/votes?view=terms (the Lawmakers app's terms list).
+  ingest.docs.push({ name: 'legislature-terms.json', body: JSON.stringify(JSON.parse(readFileSync(path.join(REPO_ROOT, 'data', 'registries', 'legislature-terms.json'), 'utf8'))) });
+  step('documents', () => transaction(db, () => {
+    const w = new TableWriter(db, 'documents');
+    for (const d of ingest.docs.sort((a, b) => a.name.localeCompare(b.name))) w.add(d);
+  }));
+  console.log(seed ? `  stable order: seeded from ${rel(seed)}${seedId.version ? ` (${seedId.version})` : ''}` : '  stable order: no seed, positions kept');
+
+  const result = step('validate', () => validateDatabase(db));
+  result.errors.push(...sourceErrors);
+  for (const w of result.warnings) console.warn(`  warning: ${w}`);
+  const unmatched = ingest.results['provenance']?.unmatched;
+  if (unmatched) console.warn(`  warning: ${unmatched} provenance contest(s) match no contest by source file`);
+  if (prior?.unstamped !== undefined && result.facts.unstampedCandidacies > prior.unstamped) {
+    console.warn(`  warning: ${result.facts.unstampedCandidacies - prior.unstamped} more candidacies without a person id than the last build: run npm run persons:rebuild`);
+  }
+  if (result.errors.length) {
+    for (const e of result.errors) console.error(`  ERROR: ${e}`);
+    db.close();
+    console.error(`FAIL: ${rel(NEXT)} not published (${result.errors.length} error(s))`);
+    process.exit(1);
+  }
+
+  const checksums = tableChecksums(db, HASHED_TABLES);
+  const version = createHash('sha256').update(JSON.stringify(HASHED_TABLES.map((t) => [t.name, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).n, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).s]))).digest('hex').slice(0, 16);
+  const gitCommit = run('git', ['rev-parse', 'HEAD'], { env: process.env }).trim();
+  const ins = db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)');
+  transaction(db, () => {
+    ins.run('version', version);
+    ins.run('git_commit', gitCommit);
+    ins.run('inputs_hash', inputs);
+    ins.run('votes_from', votes.from);
+    ins.run('ord_seed', seedId.version);
+    ins.run('table_checksums', JSON.stringify(checksums));
+    ins.run('unstamped_candidacies', String(result.facts.unstampedCandidacies));
+    // The licence and credit travel inside the downloaded database (citations review S15).
+    for (const [key, value] of Object.entries(downloadLicence(SITE.origin))) ins.run(key, value);
+  });
+  db.close();
+  clearBuiltManifest(BUILD_ENV);
+  rmSync(INCREMENTAL, { force: true });
+  for (const suffix of ['', '-journal']) rmSync(OUT + suffix, { force: true });
+  renameSync(NEXT, OUT);
+  if (manifest) writeBuiltManifest(manifest, OUT, BUILD_ENV);
+  // The next build's seed is this build when there is no last-loaded snapshot: its identity then.
+  writeManifest(INCREMENTAL, {
+    schema: INCREMENTAL_SCHEMA, code, context, seed: seedId, db: fileStamp(OUT), version,
+    builtAt: new Date().toISOString(), steps: ledger.steps, groups: ledger.groups, stat: ledger.cache.toJSON(),
+  });
+  writeFileSync(STATE, `${JSON.stringify({ inputs, unstamped: result.facts.unstampedCandidacies, version, gitCommit, builtAt: new Date().toISOString(), timings }, null, 2)}\n`);
+
+  console.log(`\nrecords:build ${version} -> ${rel(OUT)} in ${((Date.now() - t0) / 1000).toFixed(1)}s${fullBecause ? '' : ` (incremental: ${ingest.carriedTables.size} table(s) copied)`}`);
+  for (const [name, n] of Object.entries(ingest.counts)) console.log(`  ${name.padEnd(26)} ${n}`);
+  console.log(`  largest value: ${JSON.stringify(result.facts.largestValue)}`);
+}
 
 /** --only maps: the maps group alone, into its own file (see the header). */
 function mainMapsOnly() {
@@ -275,133 +751,9 @@ function mainBrowseEntitiesOnly() {
   if (entities.stats.slugCollisions) console.log(`  slug collisions resolved: ${entities.stats.slugCollisions}`);
 }
 
-function main() {
-  if (option('--only') === 'maps') return mainMapsOnly();
-  if (option('--only') === 'browse-lists') return mainBrowseListsOnly();
-  if (option('--only') === 'browse-entities') return mainBrowseEntitiesOnly();
-  console.log('records:build');
-  // The inputs as this build begins (step 7); null when an option makes the output differ.
-  const manifest = args.every((a) => MANIFEST_SAFE_ARGS.includes(a)) ? step('inputs manifest', () => currentInputsManifest(process.env)) : null;
-  const inputs = step('inputs hash', inputsHash);
-  const prior = readPrior();
-  const reuse = flag('--no-transform') || (!flag('--force-transform') && prior?.inputs === inputs && transformsPresent());
-  if (reuse) console.log('  transforms: reused (inputs unchanged)');
-  else {
-    step('transform elections', transformElections);
-    step('transform provenance', transformProvenance);
-    step('transform browse', transformBrowse);
-    if (!skip.has('graph')) step('transform graph', transformGraph);
-    writeFileSync(STATE, `${JSON.stringify({ inputs, builtAt: new Date().toISOString() }, null, 2)}\n`);
-  }
-  const votes = skip.has('votes') ? /** @type {VotesFrom} */ ({ from: 'none' }) : step('transform votes', transformVotes);
-  if (votes.from === 'previous') console.warn('  WARNING: CIVGRAPH_VOTES_DIR is unset: votes carried over from the last build.');
-  if (votes.from === 'none') console.warn('  WARNING: no votes dataset and no previous build: the votes tables are empty.');
-
-  const db = createDatabase(NEXT);
-  /** @type {Record<string, number>} */
-  const counts = {};
-  /** @type {DocumentRow[]} */
-  const docs = [];
-  const merge = (/** @type {object & { counts?: Record<string, number>, docs?: DocumentRow[] }} */ r) => { Object.assign(counts, r.counts || r); if (r.docs) docs.push(...r.docs); };
-  const elections = step('ingest elections', () => ingestElections(db, { bundleDir: P.ELECTION_BUNDLE_DIR, manifestFile: P.ELECTION_MANIFEST, summaryDir: P.ELECTION_SUMMARY_DIR }));
-  Object.assign(counts, elections.counts);
-  const { countRowsLinkedByName, ambiguousCountNames } = elections.stats;
-  console.log(`  count rows linked to their candidacy by name (no Candidate_Id): ${countRowsLinkedByName}`);
-  if (ambiguousCountNames.length) {
-    console.warn(`  ${ambiguousCountNames.length} count-row names left unlinked: two candidates of the contest share the name`);
-    for (const line of ambiguousCountNames.slice(0, 20)) console.warn(`    ${line}`);
-  }
-  docs.push({ name: 'elections-test2.json', body: JSON.stringify(elections.stats.manifestHead) });
-  // The legislature terms registry, verbatim: /_api/votes?view=terms (the Lawmakers app's terms list).
-  docs.push({ name: 'legislature-terms.json', body: JSON.stringify(JSON.parse(readFileSync(path.join(REPO_ROOT, 'data', 'registries', 'legislature-terms.json'), 'utf8'))) });
-  step('ingest registries', () => merge(ingestRegistries(db)));
-  const prov = step('ingest provenance', () => ingestProvenance(db, { provenanceFile: P.PROVENANCE_FILE, partDir: P.PROVENANCE_PART_DIR, shardDir: P.PROVENANCE_SHARD_DIR }));
-  merge(prov);
-  // Links to election literature by contest and candidate (data/elections/election-literature.json), checked against the contests just ingested.
-  step('ingest literature', () => merge(ingestLiterature(db, { file: path.join(REPO_ROOT, 'data', 'elections', 'election-literature.json') })));
-  step('ingest browse', () => merge(ingestBrowse(db, { browseDir: P.BROWSE_DIR, paths: P })));
-  if (votes.dir) step('ingest votes', () => merge(ingestVotes(db, { votesDir: /** @type {string} */ (votes.dir) })));
-  else if (votes.from === 'previous') {
-    step('carry votes', () => {
-      db.exec(`ATTACH DATABASE '${OUT.replace(/'/g, "''")}' AS prev`);
-      transaction(db, () => {
-        for (const t of VOTE_TABLES) db.exec(`INSERT INTO ${t} SELECT * FROM prev.${t}`);
-        db.exec("INSERT INTO documents SELECT * FROM prev.documents WHERE name = 'votes/index.json'");
-      });
-      db.exec('DETACH DATABASE prev');
-    });
-  }
-  if (!skip.has('graph')) {
-    step('ingest graph', () => merge(ingestGraph(db, { graphDir: P.GRAPH_DIR })));
-  }
-  step('ingest maps', () => merge(ingestMaps(db, { browseDir: P.BROWSE_DIR })));
-  // After the tables they read: the entity pages and their links, then the search index (which
-  // reads the entities too) and the Elections and Maps lists.
-  step('ingest browse entities', () => merge(ingestBrowseEntities(db)));
-  step('ingest browse lists', () => merge(ingestBrowseLists(db)));
-  step('documents', () => transaction(db, () => {
-    const w = new TableWriter(db, 'documents');
-    for (const d of docs.sort((a, b) => a.name.localeCompare(b.name))) w.add(d);
-  }));
-
-  const seed = orderSeed();
-  let seedVersion = '';
-  if (seed) {
-    try {
-      const s = openSqliteHandle(seed, { readOnly: true });
-      seedVersion = /** @type {string} */ (s.prepare("SELECT value FROM dataset WHERE key = 'version'").get()?.['value'] || '');
-      s.close();
-    } catch { /* a seed without a dataset table still seeds */ }
-    console.log(`  stable order: seeded from ${rel(seed)}${seedVersion ? ` (${seedVersion})` : ''}`);
-    step('stable order', () => stabiliseOrder(db, seed, { log: (line) => console.log(line) }));
-  } else console.log('  stable order: no seed, positions kept');
-
-  const result = step('validate', () => validateDatabase(db, { sourceValidators: !flag('--no-source-checks') }));
-  for (const w of result.warnings) console.warn(`  warning: ${w}`);
-  if (prov.unmatched) console.warn(`  warning: ${prov.unmatched} provenance contest(s) match no contest by source file`);
-  if (prior?.unstamped !== undefined && result.facts.unstampedCandidacies > prior.unstamped) {
-    console.warn(`  warning: ${result.facts.unstampedCandidacies - prior.unstamped} more candidacies without a person id than the last build: run npm run persons:rebuild`);
-  }
-  if (result.errors.length) {
-    for (const e of result.errors) console.error(`  ERROR: ${e}`);
-    db.close();
-    console.error(`FAIL: ${rel(NEXT)} not published (${result.errors.length} error(s))`);
-    process.exit(1);
-  }
-
-  const checksums = tableChecksums(db, HASHED_TABLES);
-  const version = createHash('sha256').update(JSON.stringify(HASHED_TABLES.map((t) => [t.name, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).n, /** @type {{ n: number; s: number; }} */ (checksums[t.name]).s]))).digest('hex').slice(0, 16);
-  const gitCommit = run('git', ['rev-parse', 'HEAD'], { env: process.env }).trim();
-  const ins = db.prepare('INSERT OR REPLACE INTO dataset (key, value) VALUES (?, ?)');
-  transaction(db, () => {
-    ins.run('version', version);
-    ins.run('git_commit', gitCommit);
-    ins.run('inputs_hash', inputs);
-    ins.run('votes_from', votes.from);
-    ins.run('ord_seed', seedVersion);
-    ins.run('table_checksums', JSON.stringify(checksums));
-    ins.run('unstamped_candidacies', String(result.facts.unstampedCandidacies));
-    // The licence and credit travel inside the downloaded database (citations review S15).
-    for (const [key, value] of Object.entries(downloadLicence(SITE.origin))) ins.run(key, value);
-  });
-  db.close();
-  clearBuiltManifest(BUILD_ENV);
-  for (const suffix of ['', '-journal']) rmSync(OUT + suffix, { force: true });
-  renameSync(NEXT, OUT);
-  if (manifest) writeBuiltManifest(manifest, OUT, BUILD_ENV);
-  writeFileSync(STATE, `${JSON.stringify({ inputs, unstamped: result.facts.unstampedCandidacies, version, gitCommit, builtAt: new Date().toISOString(), timings }, null, 2)}\n`);
-
-  console.log(`\nrecords:build ${version} -> ${rel(OUT)} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-  for (const [name, n] of Object.entries(counts)) console.log(`  ${name.padEnd(26)} ${n}`);
-  console.log(`  largest value: ${JSON.stringify(result.facts.largestValue)}`);
-}
-
-try {
-  main();
-} catch (caught) {
+main().catch((caught) => {
   const error = /** @type {Error & { status?: number }} */ (caught);
   console.error(`FAIL: ${error.message}`);
   if (error.status === 2) console.error('NEEDS RELATIVES HARVEST: stop and report; do not guess.');
   process.exit(1);
-}
-
+});
