@@ -11,9 +11,11 @@
  *   ROOT_FILES   the site's own top-level files
  *   SITE_DIRS    the directories of pages, assets and data the site serves, less EXCLUDE
  *   BUILD_DIRS   the gitignored output of `npm run build` (app/build/, build/)
+ *   GENERATED_FILES  gitignored files `npm run build` writes among the site's own (sw.js, the pages
+ *                built from templates, the language files), and GENERATED_PATTERNS for folders of them
  *
  * Which files: with git, the tracked files (what a clean checkout holds, so a local run equals
- * the Pages build) plus BUILD_DIRS; without git, every file under the allowed paths. Then:
+ * the Pages build) plus BUILD_DIRS, GENERATED_FILES and GENERATED_PATTERNS; without git, every file under the allowed paths. Then:
  * files over 25 MiB are left out (Cloudflare's per-file limit, as clean-for-pages.sh did), and
  * the build FAILS above MAX_FILES (18,500; Cloudflare's hard limit is 20,000).
  *
@@ -37,6 +39,7 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { TEMPLATE_PAGES, isTemplate } from '../lib/page-templates.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const OUT_DIR = 'dist';
@@ -56,6 +59,37 @@ export const SITE_DIRS = [
 ];
 
 export const BUILD_DIRS = ['app/build', 'build'];
+
+/**
+ * Single served files that `npm run build` writes and git does not track (w44-untrack-generated,
+ * owner approval of 6 Dec 2026: build outputs out of git), by served path. Each must exist when
+ * dist/ is built or checked: a missing one fails, so a build that skipped `npm run build` cannot
+ * deploy without it.
+ *   sw.js                    site/sw.source.js with its VERSION stamped (scripts/build/app-bundle.mjs)
+ *   maps/classic/index.html  written from maps/index.html (scripts/build/app-bundle.mjs)
+ *   app/js/...               copies of packages/map/src/jquery-shim.js and src/libs/ (app-bundle.mjs)
+ *   TEMPLATE_PAGES           pages written from their <name>.template.html, then stamped
+ *                            (scripts/build/page-templates.mjs); templates are never published
+ */
+export const GENERATED_FILES = [
+  'sw.js', 'maps/classic/index.html', 'app/js/jquery-shim.js', 'app/js/libs/flatgeobuf-geojson.min.js',
+  ...TEMPLATE_PAGES,
+  // The interface language files (R10 as amended 6 Dec 2026): written by npm run build's i18n
+  // steps (scripts/i18n/build-i18n.mjs); the rest of each language's files come by
+  // GENERATED_PATTERNS, so a new language needs no change here.
+  'assets/i18n/en.json', 'assets/i18n/languages.json', 'assets/i18n/place-name-fields.json',
+  'data/i18n/review/coverage.json',
+];
+
+/**
+ * Served folders holding build output beside committed files, and which of their files (by name,
+ * not recursive) are the output: added to dist/ from disk, like GENERATED_FILES.
+ * @type {ReadonlyArray<{ dir: string, file: RegExp }>}
+ */
+export const GENERATED_PATTERNS = [
+  { dir: 'assets/i18n', file: /\.json$/ },
+  { dir: 'data/i18n/review', file: /^(?:coverage\.json|map-names\.tsv|place-name-fields\.tsv|strings-[a-z0-9-]+\.tsv)$/ },
+];
 
 /**
  * Paths under SITE_DIRS that are not published: a trailing slash is a directory, anything else
@@ -153,6 +187,7 @@ export function servedOf(rel) {
 export function isSiteFile(rel) {
   const p = toPosix(rel);
   if (INCLUDE_ANYWAY.includes(p)) return true;
+  if (isTemplate(p)) return false;
   if (!p.includes('/')) return ROOT_FILES.includes(p);
   const top = p.slice(0, p.indexOf('/'));
   // /pkg/ serves exactly the allowlisted package modules, nothing else under it.
@@ -194,6 +229,12 @@ export function siteFiles(root = REPO_ROOT) {
   let candidates = gitFiles(root);
   if (candidates) {
     for (const d of BUILD_DIRS) walk(root, sourceOf(d), candidates);
+    candidates.push(...GENERATED_FILES.map(sourceOf));
+    for (const { dir, file } of GENERATED_PATTERNS) {
+      const abs = path.join(root, sourceOf(dir));
+      if (!existsSync(abs)) continue;
+      for (const e of readdirSync(abs, { withFileTypes: true })) if (e.isFile() && file.test(e.name)) candidates.push(`${sourceOf(dir)}/${e.name}`);
+    }
   } else {
     candidates = ROOT_FILES.map(sourceOf);
     for (const d of [...SITE_DIRS, ...BUILD_DIRS.filter((b) => !SITE_DIRS.includes(/** @type {string} */ (b.split('/')[0])))]) walk(root, sourceOf(d), candidates);
@@ -233,6 +274,11 @@ function main() {
   }
   if (!files.includes('index.html') || !files.includes('_routes.json')) {
     console.error('FAIL: index.html or _routes.json is missing from the output.');
+    process.exit(1);
+  }
+  const unbuilt = GENERATED_FILES.filter((rel) => !files.includes(rel));
+  if (unbuilt.length) {
+    console.error(`FAIL: ${unbuilt.join(', ')} missing: these are written by npm run build, not tracked; run it first.`);
     process.exit(1);
   }
   if (args.includes('--check')) return;

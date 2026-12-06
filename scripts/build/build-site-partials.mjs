@@ -54,6 +54,7 @@ import { toHtmlString } from '@civgraph/core/html.js';
 import { footer, head, header, LIGHT_THEME_BOOTSTRAP, skipLinks, supportModal } from '@civgraph/ui/templates/shell.js';
 import { INFO_PAGES, draftBanner, draftHead, fillLastUpdated, hasLastUpdatedPlaceholder, isLiveInfoPage } from '@civgraph/ui/templates/info-pages.js';
 import { sourceOf } from './site.mjs';
+import { isTemplate } from '../lib/page-templates.mjs';
 
 const CHECK = process.argv.includes('--check');
 
@@ -258,7 +259,9 @@ if (CHECK) {
       .split('\n').filter(Boolean);
   } catch { /* not a git checkout: the per-page rules below still run */ }
   for (const file of tracked) {
-    if (NOT_PUBLIC.test(file) || PAGES.has(file) || SHELL_EXEMPT.has(file)) continue;
+    // A page's template (x/index.template.html, scripts/lib/page-templates.mjs) is checked as the page it builds.
+    const page = isTemplate(file) ? file.replace(/\.template\.html$/, '.html') : file;
+    if (NOT_PUBLIC.test(page) || PAGES.has(page) || SHELL_EXEMPT.has(page)) continue;
     problems.push(`${file}: an HTML page that is neither a shell page (PAGES) nor exempt (SHELL_EXEMPT)`);
   }
   for (const [page, expected] of PAGES) {

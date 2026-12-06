@@ -130,7 +130,7 @@ function writeDeployStamp() {
 export function sharedCssVersion() {
   const entryPolicyVersion = [
     existsSync('site/_headers') ? hashFile('site/_headers') : null,
-    existsSync('site/sw.js') ? serviceWorkerPolicyHash('site/sw.js') : null
+    existsSync('site/sw.source.js') ? serviceWorkerPolicyHash('site/sw.source.js') : null
   ].filter(Boolean).join(':');
   return hashFile('build/main.css', 12, entryPolicyVersion);
 }

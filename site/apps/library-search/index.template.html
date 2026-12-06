@@ -1,10 +1,13 @@
+<!-- TEMPLATE: edit this file, not index.html beside it. npm run build writes index.html from it (scripts/build/page-templates.mjs) and stamps its tokens, import map, partials and critical CSS; index.html is not committed. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Independent QUB Library Search</title>
-  <meta name="description" content="Search the records of Queen’s University Belfast Library’s catalogue on the civic history of Ireland (a November 2026 snapshot): an independent app made by Civgraph, linking every record back to QUB’s own catalogue.">
+  <title>Irish University Libraries Search</title>
+  <meta name="description" content="Search the records of Irish university library catalogues (Queen’s University Belfast, University of Galway, University of Limerick, Dublin City University) on the civic history of Ireland, a November 2026 snapshot: an independent app made by Civgraph, linking every record back to its library’s own catalogue.">
+  <!-- Unlisted and not indexed until the owner says otherwise (28 Nov 2026), as /qub was at first. -->
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 <!-- site:head theme="light" -->
 <script>document.documentElement.dataset.theme='light';</script>
@@ -17,28 +20,11 @@
 <link rel="stylesheet" href="/assets/site/site-chrome.css?v=d305c1a0d14b">
 <script defer src="/assets/site/site-chrome.js?v=55992f98f38b"></script>
 <!-- /site:head -->
-  <link rel="preload" href="/assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/ui/search-app.css?v=16b90fcf740b">
-  <link rel="stylesheet" href="/apps/qub-catalogue/app.css?v=1ee44d93757a">
-  <link rel="canonical" href="https://civgraph.net/qub">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Civgraph">
-  <meta property="og:url" content="https://civgraph.net/qub">
-  <meta property="og:title" content="Independent QUB Library Search">
-  <meta property="og:description" content="Search the records of Queen’s University Belfast Library’s catalogue on the civic history of Ireland (a November 2026 snapshot): an independent app made by Civgraph, linking every record back to QUB’s own catalogue.">
-  <meta property="og:image" content="https://civgraph.net/assets/images/og-preview.png?v=96771fe39997">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:alt" content="Civgraph, the civic record of Ireland: the name and logo beside a map of Ireland with its county boundaries.">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Independent QUB Library Search">
-  <meta name="twitter:description" content="Search the records of Queen’s University Belfast Library’s catalogue on the civic history of Ireland (a November 2026 snapshot): an independent app made by Civgraph, linking every record back to QUB’s own catalogue.">
-  <meta name="twitter:image" content="https://civgraph.net/assets/images/og-preview.png?v=96771fe39997">
-  <meta name="twitter:image:alt" content="Civgraph, the civic record of Ireland: the name and logo beside a map of Ireland with its county boundaries.">
+  <link rel="stylesheet" href="/apps/library-search/app.css?v=a3eaff75a80c">
+  <link rel="canonical" href="https://civgraph.net/libraries">
 </head>
-<body data-app="qub">
+<body data-app="libraries">
 <!-- site:skip-links skip-also="#q:Skip to search" -->
 <a class="cg-skip-link" href="#main-content">Skip to main content</a>
 <a class="cg-skip-link" href="#q">Skip to search</a>
@@ -49,11 +35,12 @@
   <main id="main-content" class="qs-main">
     <header class="qs-head">
       <div class="qs-head__inner">
-        <h1 class="qs-title"><a href="/qub" data-home>Independent QUB Library Search</a></h1>
+        <h1 class="qs-title"><a href="/libraries" data-home>Irish University Libraries Search</a></h1>
         <p class="qs-provided">provided by <a href="/">Civgraph</a></p>
       </div>
-      <p class="qs-independent"><strong>Independent of Queen’s University Belfast:</strong> this app is not an official QUB service.
-        Its catalogue records are reused under QUB’s metadata reuse policy, each with a link back to its record in QUB Library’s catalogue.</p>
+      <p class="qs-independent"><strong>Independent of the universities:</strong> this app is not an official service of any of them.
+        Each record is the library’s own catalogue record, with a link back to it in that library’s catalogue.
+        <a href="/libraries/sources" data-go="/libraries/sources">The libraries and their credits</a></p>
     </header>
 
     <div id="viewSearch">
@@ -61,7 +48,7 @@
         <form id="searchForm" class="qs-band__inner" role="search">
           <div class="qs-bar">
             <svg aria-hidden="true" class="qs-icon qs-bar__icon" data-icon="lucide" data-icon-name="search" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
-            <input type="search" id="q" name="q" class="qs-bar__input" autocomplete="off" aria-label="Search the QUB catalogue records"
+            <input type="search" id="q" name="q" class="qs-bar__input" autocomplete="off" aria-label="Search the university library catalogue records"
                    placeholder="Search titles, authors, subjects, notes…">
             <button type="button" id="clearBtn" class="qs-bar__clear" aria-label="Clear the search" title="Clear" hidden>×</button>
             <button type="submit" class="qs-bar__go">Search</button>
@@ -89,6 +76,11 @@
           </button>
           <div id="filtersPanel" class="qs-filters__panel" hidden>
             <h2 id="filtersHead" class="qs-filters__title">Refine results</h2>
+            <fieldset class="qs-facet">
+              <legend>Held by</legend>
+              <p class="qs-facet__note">Titles any ticked library holds.</p>
+              <div id="libraryFilters" class="qs-facet__list"><p class="qs-muted">Loading the libraries…</p></div>
+            </fieldset>
             <fieldset class="qs-facet">
               <legend>Topic</legend>
               <p class="qs-facet__note">Civgraph’s scope topics: a record must have every topic ticked.</p>
@@ -135,22 +127,19 @@
     </div>
 
     <div id="viewRecord" hidden></div>
+    <div id="viewSources" hidden></div>
 
     <section class="qs-about" aria-label="About this app">
-      <p>Independent QUB Library Search is an app made by Civgraph. It holds the records of Queen’s University Belfast
-        Library’s catalogue within Civgraph’s scope (law, parliaments, elections, local government, places and maps,
-        population, political history and reference works), from a snapshot harvested in November 2026: what the catalogue
-        recorded then, not live availability.</p>
-      <p>Civgraph, and this app, are independent of Queen’s University Belfast, and this is not an official QUB service.
-        Catalogue records from Queen’s University Belfast Library are reused under QUB’s metadata reuse policy: reuse for
-        not-for-profit purposes, with a link back to each record in QUB’s catalogue. Some records derive from shared
-        cataloguing sources such as OCLC WorldCat. “Within Civgraph scope” is Civgraph’s own label, made by rules and
-        review; the records outside it are in the full catalogue file on the Internet Archive.</p>
-      <p class="qs-links"><a href="https://archive.org/details/civgraph-qub-library-catalogue-csv" target="_blank" rel="noopener">Full QUB catalogue records (all 1.67 million) on the Internet Archive ↗</a>
-        <a href="https://qublibsearch.qub.ac.uk/" target="_blank" rel="noopener">QUB Library’s own catalogue ↗</a></p>
+      <p>Irish University Libraries Search is an app made by Civgraph. It holds the records within Civgraph’s scope
+        (law, parliaments, elections, local government, places and maps, population, political history and reference works)
+        of the catalogues of Queen’s University Belfast Library, University of Galway Library, the Glucksman Library of the
+        University of Limerick and DCU Library, harvested in November 2026: what the catalogues recorded then, not live availability.</p>
+      <p>Civgraph, and this app, are independent of the universities. Every record links back to its record in its library’s
+        catalogue. “Within Civgraph scope” is Civgraph’s own label, made by rules and review.
+        <a href="/libraries/sources" data-go="/libraries/sources">The libraries and their credits</a></p>
     </section>
   </main>
-  <script type="importmap">{"imports":{"/apps/qub-catalogue/api.js":"/apps/qub-catalogue/api.js?v=7a62ecefced0","/apps/qub-catalogue/config.js":"/apps/qub-catalogue/config.js?v=346b16f5b09d","/apps/qub-catalogue/state-machines.js":"/apps/qub-catalogue/state-machines.js?v=30f63da14001","/apps/qub-catalogue/url-state.js":"/apps/qub-catalogue/url-state.js?v=404383eeafc4","/apps/qub-catalogue/views.js":"/apps/qub-catalogue/views.js?v=7aabc1d8116c","/assets/ui/state/machine.js":"/assets/ui/state/machine.js?v=0aa7e114e335","/pkg/core/src/format.js":"/pkg/core/src/format.js?v=0f151a7b995b","/pkg/core/src/html.js":"/pkg/core/src/html.js?v=530f0ca2b066","/pkg/core/src/qub-formats.mjs":"/pkg/core/src/qub-formats.mjs?v=7233e05d7f2f","/pkg/ui/search-app/catalogue-views.js":"/pkg/ui/search-app/catalogue-views.js?v=6913f5670822","/pkg/ui/search-app/controller.js":"/pkg/ui/search-app/controller.js?v=71c60e3ce404","/pkg/ui/search-app/state-machines.js":"/pkg/ui/search-app/state-machines.js?v=4e4745b91b79","/pkg/ui/search-app/templates.js":"/pkg/ui/search-app/templates.js?v=cd235258d10f","/pkg/ui/search-app/url-state.js":"/pkg/ui/search-app/url-state.js?v=7e1a047619db"}}</script>
-  <script type="module" src="/apps/qub-catalogue/app.js?v=854d9f196596"></script>
+  <script type="importmap">{"imports":{"/apps/library-search/api.js":"/apps/library-search/api.js?v=1c228cb0c41e","/apps/library-search/config.js":"/apps/library-search/config.js?v=d4544979ad3f","/apps/library-search/state-machines.js":"/apps/library-search/state-machines.js?v=25983d46910b","/apps/library-search/url-state.js":"/apps/library-search/url-state.js?v=22e8e82cd5e9","/apps/library-search/views.js":"/apps/library-search/views.js?v=64d5f60b1f5a","/apps/qub-catalogue/config.js":"/apps/qub-catalogue/config.js?v=346b16f5b09d","/apps/qub-catalogue/url-state.js":"/apps/qub-catalogue/url-state.js?v=404383eeafc4","/assets/ui/state/machine.js":"/assets/ui/state/machine.js?v=0aa7e114e335","/pkg/core/src/format.js":"/pkg/core/src/format.js?v=0f151a7b995b","/pkg/core/src/html.js":"/pkg/core/src/html.js?v=530f0ca2b066","/pkg/core/src/qub-formats.mjs":"/pkg/core/src/qub-formats.mjs?v=7233e05d7f2f","/pkg/ui/search-app/catalogue-views.js":"/pkg/ui/search-app/catalogue-views.js?v=6913f5670822","/pkg/ui/search-app/controller.js":"/pkg/ui/search-app/controller.js?v=71c60e3ce404","/pkg/ui/search-app/state-machines.js":"/pkg/ui/search-app/state-machines.js?v=4e4745b91b79","/pkg/ui/search-app/templates.js":"/pkg/ui/search-app/templates.js?v=cd235258d10f","/pkg/ui/search-app/url-state.js":"/pkg/ui/search-app/url-state.js?v=7e1a047619db"}}</script>
+  <script type="module" src="/apps/library-search/app.js?v=66543c31108f"></script>
 </body>
 </html>

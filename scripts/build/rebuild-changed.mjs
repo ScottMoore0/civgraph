@@ -72,7 +72,7 @@ export const GENERATED = [
   /^data\/database\/sitemap-lastmod\.tsv$/
 ];
 export const APP = [
-  /^packages\/map\/app\//, /^packages\/map\/src\//, /^render\/src\//, /^site\/sw\.js$/,
+  /^packages\/map\/app\//, /^packages\/map\/src\//, /^render\/src\//, /^site\/sw(?:\.source)?\.js$/,
   /^site\/assets\/(css|site|js)\//, /^tests\//, /^scripts\/check\/run\.mjs$/, /^scripts\/build\/rebuild-changed\.mjs$/,
   // The check machinery itself (CHECKS.md): CI, the clean-export harness, the test server.
   /^\.github\/workflows\//, /^CHECKS\.md$/, /^scripts\/check\/(rules\/ci-workflow|clean)\.mjs$/, /^scripts\/dev\/test-server\.py$/
@@ -207,6 +207,8 @@ export function planRebuild({ mode, persons, meaningful, noBrowser = false, vote
     add({ id: 'records', cmd: 'npm', args: ['run', '-s', 'records:build'], gate: 'records-stale', env: votes, after: 'every records input (its transforms: the election manifest, summaries, person stamps, provenance, Browse, party profiles, office pages, the graph)' });
     add({ id: 'graph-ids', cmd: 'node', args: ['scripts/build/build-graph-id-ledger.mjs'], after: 'the records build' });
     add({ id: 'person-addresses', cmd: 'node', args: ['scripts/build/build-person-address-ledger.mjs'], after: 'the records build' });
+    // The catalogue reads en.json and ga.json, which are built, not committed (R10, 6 Dec 2026).
+    add({ id: 'i18n', cmd: 'npm', args: ['run', '-s', 'i18n:build'], after: 'the translation sources (the catalogue reads the language files)' });
     add({ id: 'catalogue', cmd: 'node', args: ['scripts/build/catalogue/build-catalogue.mjs'], after: 'the records build (its people) and the maps' });
     add({ id: 'catalogue-check', cmd: 'node', args: ['scripts/check/rules/catalogue.mjs'], after: 'the catalogue' });
     add({ id: 'build', cmd: 'npm', args: ['run', '-s', 'build'], after: 'the catalogue (display fields) and the maps; writes the maps index the load reads' });

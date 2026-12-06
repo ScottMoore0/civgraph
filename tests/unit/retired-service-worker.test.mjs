@@ -56,7 +56,7 @@ test('the data the old apps read keeps its addresses', () => {
 
 test('the kill switch clears only the legacy caches, never the root worker\'s', () => {
   const prefixes = JSON.parse(source.match(/RETIRED_CACHE_PREFIXES = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
-  const rootPrefix = readFileSync('site/sw.js', 'utf8').match(/const CACHE_PREFIX = '([^']+)'/)[1];
+  const rootPrefix = readFileSync('site/sw.source.js', 'utf8').match(/const CACHE_PREFIX = '([^']+)'/)[1];
   assert.ok(rootPrefix);
   for (const prefix of prefixes) assert.ok(!rootPrefix.startsWith(prefix), `${prefix} would delete ${rootPrefix}*`);
   // Each legacy worker's own cache names are covered.

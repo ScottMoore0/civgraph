@@ -87,8 +87,10 @@ token files it is the only place a colour literal may stand; code reads it throu
 browser slice (owner-approved 12 Nov 2026).
 - Checked by: C8 (no colour literal in stylesheets outside the token files, or in served JS outside the registry palette parts: the generated slice modules `packages/registries/src/browser/build.mjs` lists as `PALETTE_SLICES`), `test:unit` (`design-system.test`, `registries-colours.test`).
 
-**R10. Text and formats can be translated.** Interface text is keyed or patterned in
-`site/assets/i18n/en.json`. Numbers, dates and percentages go through the shared formatter
+**R10. Text and formats can be translated.** Interface text is keyed or patterned in the
+translation sources (`data/i18n/strings/*.txt`), from which `npm run build` writes
+`site/assets/i18n/en.json` and the other language files; those files are build output, not
+committed (owner-approved 6 Dec 2026). Numbers, dates and percentages go through the shared formatter
 (`packages/core/src/format.js`), which defers to `civgraphI18n`. No hard-coded locale, no
 month-name arrays.
 - Checked by: C10 (no locale literal or month-name array outside the formatter), and review (keys).

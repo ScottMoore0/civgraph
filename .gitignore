@@ -20,6 +20,39 @@ _bundle_v2.json
 # every deploy and CI runs before its checks; it is no longer committed (site restructure R1).
 site/app/build/
 
+# Other outputs of npm run build, not committed since 6 Dec 2026 (w44-untrack-generated, owner
+# approval "Do these now"): scripts/build/site.mjs GENERATED_FILES puts them in dist/, and fails
+# when one is missing. site/sw.js is site/sw.source.js with its VERSION stamped; maps/classic is
+# written from maps/index.html; site/app/js/ holds copies of packages/map/src/jquery-shim.js and
+# src/libs/flatgeobuf-geojson.min.js (all three by scripts/build/app-bundle.mjs).
+/site/sw.js
+/site/maps/classic/
+/site/app/js/
+# Pages built from their tracked templates (<name>.template.html; scripts/lib/page-templates.mjs):
+# npm run build writes each page, then stamps its tokens, import map, partials and critical CSS.
+/site/maps/index.html
+/site/browse/index.html
+/site/catalogue/index.html
+/site/records/index.html
+/site/apps/proni-search/index.html
+/site/apps/qub-catalogue/index.html
+/site/apps/library-search/index.html
+/site/apps/words/index.html
+/site/apps/elections/index.html
+/site/apps/lawmakers/index.html
+# The interface language files and their review lists, written by npm run build (its i18n steps,
+# the same as npm run i18n:build) from data/i18n/strings/ and the languages registry (R10 as
+# amended 6 Dec 2026). The overlay data/i18n/map-names.overlay.json stays committed: the
+# catalogue build reads it. review/untranslated-ui* come from extract-ui-strings and stay too.
+/site/assets/i18n/*.json
+/data/i18n/review/coverage.json
+/data/i18n/review/map-names.tsv
+/data/i18n/review/place-name-fields.tsv
+/data/i18n/review/strings-*.tsv
+# The election data audit's report, rewritten by check:test2 (scripts/check/rules/election-data-audit.mjs).
+/docs/tasks/test2-election-data-audit.json
+/docs/tasks/test2-election-data-audit.md
+
 # IDE
 .idea/
 .vscode/
