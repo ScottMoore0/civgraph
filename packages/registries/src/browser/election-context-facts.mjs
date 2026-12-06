@@ -9,6 +9,8 @@ import electionContext from './election-context.mjs';
  * @typedef {{ title: string, publisher: string, url: string }} ResultVolume
  */
 
+/** Bodies whose constituencies are compared by name when the boundaries changed. @type {string[]} */
+export const sameNameComparison = electionContext.sameNameComparison;
 /** @type {Designation[]} */
 export const designations = electionContext.designations;
 /** @type {Government[]} */

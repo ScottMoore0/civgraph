@@ -10,6 +10,9 @@ import { candidacyRows, partyTotals } from '../../site/apps/elections/lib/candid
 import { keyOfSlug } from '../../site/apps/elections/lib/format.js';
 import { FAILURE_TEXT, isNetworkError } from '../../site/apps/elections/lib/lifecycle.js';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
+import { SEAT_CHANGE_TEXT, comparedByName, seatChanges, seatsByContest, wonRow } from '../../site/apps/elections/lib/seat-change.js';
+import { seatsSentence } from '../../site/apps/elections/views/seat-change.js';
+import { sameNameComparison } from '../../site/pkg/registries/src/browser/election-context-facts.mjs';
 import { MODULES_BLOCK, preloadLists, viewModules } from '../../scripts/lib/elections-preload.mjs';
 import { expectedImports, staticGraph } from '../../scripts/lib/import-map.mjs';
 
@@ -85,4 +88,26 @@ test('the printed count sheet: every count once, in parts of five, the party on 
   assert.equal((html.match(/>Party</g) || []).length, 1);
   assert.equal((html.match(/>Outcome</g) || []).length, 1);
   assert.equal(heads(stageTableHtml(sheet, true)), 7, 'the screen has one table');
+});
+
+test('the Dáil across a boundary change: constituencies of the same name, with their seats; none invented for the rest', () => {
+  const before = [{ constituency: 'Wexford', seatsByParty: { FG: 2, FF: 1 } }, { constituency: 'Laois Offaly', seatsByParty: { FF: 3 } }, { constituency: 'Dún Laoghaire', seatsByParty: { FG: 1 } }];
+  const now = [{ constituency: 'Wexford', seatsByParty: { FG: 2, FF: 2 } }, { constituency: 'Laois', seatsByParty: { FF: 1 } }, { constituency: 'Dun Laoghaire', seatsByParty: { FG: 1 } }];
+  const ch = seatChanges(now, seatsByContest(before), undefined, before.map((r) => r.constituency));
+  assert.deepEqual(ch, { changes: [{ name: 'Wexford', seats: 4, seatsBefore: 3, gains: [['FF', 1]], losses: [] }], compared: 2, unmatched: ['Laois'], gone: ['Laois Offaly'] });
+  assert.equal(seatsSentence({ constituency: 'Wexford', seatsByParty: { FG: 2, FF: 2 } }, { constituency: 'Wexford', seatsByParty: { FG: 2, FF: 1 } }), '4 seats, where there were 3. Seats won: FF +1.');
+  assert.equal(seatsSentence(wonRow('W', [{ party: 'FG', elected: true }, { party: 'FF' }, { party: 'SF', elected: true }]), wonRow('W', [{ party: 'SF', elected: true }, { party: 'FG', elected: true }])), '2 seats at both elections. Each party won as many seats as before.');
+  assert.equal(seatsSentence(wonRow('W', []), wonRow('W', [{ party: 'SF', elected: true }])), '', 'no winners recorded: no sentence');
+});
+
+test('only the bodies of the registry are compared by name, general elections only, and never as a notional result', () => {
+  assert.deepEqual(sameNameComparison, ['dail-eireann']);
+  const dail = { bodySlug: 'dail-eireann', kind: 'general' };
+  assert.equal(comparedByName(dail, dail, sameNameComparison), true);
+  assert.equal(comparedByName({ ...dail, kind: 'by-election' }, dail, sameNameComparison), false);
+  assert.equal(comparedByName(dail, { ...dail, bodySlug: 'house-of-commons-of-the-united-kingdom' }, sameNameComparison), false);
+  for (const key of /** @type {const} */ (['handsLeadSameName', 'handsCompared', 'handsSeats', 'handsSameSeats', 'handsNoneSameName', 'handsGone', 'contestSameName', 'contestSeatsSame', 'contestSeatsChanged', 'contestSeatsParties', 'contestSeatsNoChange'])) {
+    assert.ok(en.has(SEAT_CHANGE_TEXT[key]), `not keyed: ${key}`);
+    assert.doesNotMatch(SEAT_CHANGE_TEXT[key], /notional/i);
+  }
 });

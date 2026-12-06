@@ -85,9 +85,9 @@ test('seat change: the bars, and the contests that changed hands (same boundarie
   ], before, party);
   assert.equal(ch.compared, 2);
   assert.deepEqual(ch.unmatched, ['Newry']);
-  assert.deepEqual(ch.changes, [{ name: 'FOYLE', seats: 5, gains: [['PBP', 1]], losses: [['SDLP', 1]] }]);
+  assert.deepEqual(ch.changes, [{ name: 'FOYLE', seats: 5, seatsBefore: 5, gains: [['PBP', 1]], losses: [['SDLP', 1]] }]);
   assert.equal(changeSentence(/** @type {import('../../site/apps/elections/lib/seat-change.js').ContestChange} */ (ch.changes[0]), { fill }), 'PBP +1, SDLP −1');
-  assert.equal(changeSentence({ name: 'X', seats: 1, gains: [['SF', 1]], losses: [['DUP', 1]] }, { fill, notional: true }), 'SF gain from DUP (notional)');
+  assert.equal(changeSentence({ name: 'X', seats: 1, seatsBefore: 1, gains: [['SF', 1]], losses: [['DUP', 1]] }, { fill, notional: true }), 'SF gain from DUP (notional)');
 });
 
 test('seat change: notional winners carry first-past-the-post votes onto new boundaries', () => {

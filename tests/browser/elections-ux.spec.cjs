@@ -176,3 +176,31 @@ test.describe('Civgraph Elections: the counts on a phone', () => {
     });
   }
 });
+
+test.describe('Civgraph Elections: Dáil change across new boundaries', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+
+  test('the 2024 election: constituencies of the same name, their seats, and the ones with no counterpart', async ({ page }) => {
+    await page.goto('/elections/dail-eireann-2024-11-29/');
+    const hands = page.locator('[data-seat-hands]');
+    await expect(hands).toContainText('The boundaries changed at this election.', SLOW);
+    await expect(hands).toContainText('36 of the 43 constituencies can be compared.');
+    await expect(hands.locator('li')).toHaveCount(31);
+    await expect(hands.locator('[data-changed="Wexford"]')).toContainText('5 seats, now 4. Fine Gael −1');
+    await expect(hands.locator('[data-changed="Cork East"]')).toContainText('4 seats, as before. Social Democrats +1, Irish Labour −1');
+    await expect(hands.locator('[data-changed="Laois"]')).toHaveCount(0);
+    await expect(hands).toContainText('Dublin Fingal, Laois-Offaly, Tipperary');
+    await expect(hands).not.toContainText(/notional/i);
+  });
+
+  test('a constituency: its shares and seats against the one of the same name; nothing for a new name', async ({ page }) => {
+    await page.goto('/elections/dail-eireann-2024-11-29/dublin-west/');
+    const change = page.locator('[data-contest-change]');
+    await expect(change).toContainText('with the constituency of the same name at 2020 Irish general election, which may have covered a different area', SLOW);
+    await expect(change.locator('[data-seats-by-name]')).toHaveText('5 seats, where there were 4. Seats won: Solidarity–People Before Profit +1.');
+    await expect(change).not.toContainText(/notional/i);
+    await page.goto('/elections/dail-eireann-2024-11-29/laois/');
+    await expect(change).toContainText('This contest was not held under this name', SLOW);
+    await expect(change.locator('table')).toHaveCount(0);
+  });
+});

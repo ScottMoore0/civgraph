@@ -6,6 +6,8 @@
 export interface ElectionContextRegistry {
   schemaVersion: 1;
   description: string;
+  /** Bodies whose constituencies are compared with those of the same name at the previous general election when the boundaries changed. */
+  sameNameComparison: string[];
   /** The blocks members of a body designate themselves into, from a date (none before it). */
   designations: {
     body: Slug;

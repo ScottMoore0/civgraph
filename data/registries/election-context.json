@@ -1,6 +1,7 @@
 {
  "schemaVersion": 1,
- "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only). Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
+ "description": "The facts around election results that the Elections app shows beside them (Elections benchmark improvements, approved 29 Nov 2026): `designations`, the blocks the members of a body designate themselves into, each party's designation and the basis; `governments`, the governments and administrations formed in a body, each sourced; `resultVolumes`, the official result volume each election links to (held URLs only); `sameNameComparison`, the bodies whose constituencies are compared with those of the same name when the boundaries changed (the Dáil; owner, 6 Dec 2026), always labelled so and never a notional result. Links to election literature (candidates' leaflets and manifestos) are in the records, by contest: data/elections/election-literature.json (w40-leaflets, 4 Dec 2026). Schema: packages/registries/schemas/election-context.schema.json; views: packages/registries/src/election-context.mjs.",
+ "sameNameComparison": ["dail-eireann"],
  "designations": [
   {
    "body": "northern-ireland-assembly",

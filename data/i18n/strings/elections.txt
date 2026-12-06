@@ -836,6 +836,17 @@ parliamentary constituencies ¦ ¦
 @elections.seat_change.contest_boundaries The boundaries changed at this election and Civgraph holds no notional result for the change, so no change is given. ¦ ¦
 @elections.seat_change.contest_no_previous This contest was not held under this name at {previous}, so no change is given. ¦ ¦
 @elections.seat_change.contest_no_votes No change is given: one of the two contests has no recorded votes. ¦ ¦
+@elections.seat_change.hands_lead_same_name The boundaries changed at this election. Each constituency is compared with the one of the same name at {previous}, which may have covered a different area. ¦ ¦
+@elections.seat_change.hands_compared {n} of the {total} constituencies can be compared. ¦ ¦
+@elections.seat_change.hands_seats {before} seats, now {now} ¦ ¦
+@elections.seat_change.hands_same_seats {now} seats, as before ¦ ¦
+@elections.seat_change.hands_none_same_name In every constituency compared, each party won as many seats as at {previous}. ¦ ¦
+@elections.seat_change.hands_gone At {previous} only (no constituency of the same name now): {names}. ¦ ¦
+@elections.seat_change.contest_same_name The boundaries changed at this election. This compares {name} with the constituency of the same name at {previous}, which may have covered a different area. The shares are of the first preferences. ¦ ¦
+@elections.seat_change.contest_seats_same {now} seats at both elections. ¦ ¦
+@elections.seat_change.contest_seats_changed {now} seats, where there were {before}. ¦ ¦
+@elections.seat_change.contest_seats_parties Seats won: {changes}. ¦ ¦
+@elections.seat_change.contest_seats_no_change Each party won as many seats as before. ¦ ¦
 @elections.seat_change.previous_share Before ¦ ¦
 @elections.seat_change.change ± pts ¦ ¦
 @elections.seat_change.designation_heading Designations ¦ ¦

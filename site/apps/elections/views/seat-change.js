@@ -14,10 +14,10 @@ import { fill } from '../lib/stv.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { PAIR_MAPS, boundaryMapOf, foldArea, pairFor, wholeCountryVotes } from '../lib/notional.js';
 import {
-  SEAT_CHANGE_TEXT as T, changeSentence, designationBlocks, designationFor, notionalWinners, seatChangeBars, seatChanges, seatsByContest,
-  shareChanges, votesByParty,
+  SEAT_CHANGE_TEXT as T, changeSentence, comparedByName, designationBlocks, designationFor, notionalWinners, seatChangeBars, seatChanges, seatsByContest,
+  shareChanges, votesByParty, wonRow,
 } from '../lib/seat-change.js';
-import { designations } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { designations, sameNameComparison } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 
 /**
  * @typedef {import('../lib/api.js').ElectionDetail} ElectionDetail
@@ -107,7 +107,8 @@ const pairWeights = (pair) => /** @type {Promise<{ weights: Record<string, Array
 
 /**
  * Fill "seats changing hands": against the previous general election on the same boundaries,
- * else its notional result where a held pair covers the change (one seat a contest), else a note.
+ * else its notional result where a held pair covers the change (one seat a contest), else (the
+ * Dáil) the constituencies of the same name, labelled as such, else a note.
  * @param {HTMLElement} root
  * @param {{ detail: ElectionDetail, prevDetail: ElectionDetail, results: SummaryRow[], slugsByName: Map<string, string[]>, contestUrl: (slug: string) => string }} o
  * @param {{ signal: AbortSignal, stale: () => boolean }} ctx
@@ -119,7 +120,7 @@ export async function mountSeatChanges(root, o, ctx) {
   const party = partyResolver([o.detail, o.prevDetail]);
   const now = boundaryMapOf(o.detail);
   const then = boundaryMapOf(o.prevDetail);
-  /** @type {{ previous: Map<string, Map<string, number>>, notional: boolean } | null} */
+  /** @type {{ previous: Map<string, Map<string, number>>, notional: boolean, names?: string[] } | null} */
   let basis = null;
   try {
     if (now && then && now === then) {
@@ -132,6 +133,9 @@ export async function mountSeatChanges(root, o, ctx) {
         const [w, bundle] = await Promise.all([pairWeights(pair), electionBundle(o.prevDetail.key)]);
         const weights = w.weights['population'] || [];
         basis = { previous: notionalWinners(bundleVotes(/** @type {{ results?: Array<Record<string, unknown>> }} */ (bundle)), weights).seats, notional: true };
+      } else if (now && then && comparedByName(o.detail, o.prevDetail, sameNameComparison)) {
+        const prev = (await electionSummary(o.prevDetail.key)).results || [];
+        basis = { previous: seatsByContest(prev), notional: false, names: prev.map((r) => r.constituency) };
       }
     }
   } catch {
@@ -142,16 +146,31 @@ export async function mountSeatChanges(root, o, ctx) {
   section.hidden = false;
   const previous = o.prevDetail.title;
   if (!basis) { body.innerHTML = `<p class="el-muted">${esc(now && then ? boundariesText(o.detail, o.prevDetail, T.handsBoundaries) : T.handsUnknown)}</p>`; return; }
-  const ch = seatChanges(o.results, basis.previous, party);
+  const byName = Boolean(basis.names);
+  const ch = seatChanges(o.results, basis.previous, party, basis.names);
   const names = new Map([...o.slugsByName].map(([n, s]) => [n, [...s]]));
   const list = ch.changes.map((c) => {
     const slug = names.get(c.name)?.shift();
     const name = slug ? `<a href="${esc(o.contestUrl(slug))}">${esc(c.name)}</a>` : esc(c.name);
-    return `<li data-changed="${esc(c.name)}">${name}: ${esc(changeSentence(c, { fill, notional: basis?.notional }))}</li>`;
+    return `<li data-changed="${esc(c.name)}">${name}: ${byName ? `${esc(fill(c.seats === c.seatsBefore ? T.handsSameSeats : T.handsSeats, { before: c.seatsBefore, now: c.seats }))}. ` : ''}${esc(changeSentence(c, { fill, notional: basis?.notional }))}</li>`;
   }).join('');
-  body.innerHTML = `<p class="el-muted">${esc(fill(basis.notional ? T.handsLeadNotional : T.handsLead, { previous }))}</p>`
-    + (ch.changes.length ? `<ul class="el-hands">${list}</ul>` : `<p>${esc(fill(T.handsNone, { previous }))}</p>`)
-    + (ch.unmatched.length ? `<p class="el-muted">${esc(fill(T.handsUnmatched, { names: ch.unmatched.join(', ') }))}</p>` : '');
+  body.innerHTML = `<p class="el-muted">${esc(fill(byName ? T.handsLeadSameName : basis.notional ? T.handsLeadNotional : T.handsLead, { previous }))}${byName ? ` ${esc(fill(T.handsCompared, { n: ch.compared, total: ch.compared + ch.unmatched.length }))}` : ''}</p>`
+    + (ch.changes.length ? `<ul class="el-hands">${list}</ul>` : `<p>${esc(fill(byName ? T.handsNoneSameName : T.handsNone, { previous }))}</p>`)
+    + (ch.unmatched.length ? `<p class="el-muted">${esc(fill(T.handsUnmatched, { names: ch.unmatched.join(', ') }))}</p>` : '')
+    + (ch.gone.length ? `<p class="el-muted">${esc(fill(T.handsGone, { previous, names: ch.gone.join(', ') }))}</p>` : '');
+}
+
+/**
+ * "5 seats, where there were 4. Seats won: Fianna Fáil +1." for a constituency and the one of its
+ * name before; '' where either election's winners are not recorded.
+ * @param {import('../lib/seat-change.js').SummaryRow} now @param {import('../lib/seat-change.js').SummaryRow} before
+ */
+export function seatsSentence(now, before) {
+  const count = (/** @type {import('../lib/seat-change.js').SummaryRow} */ r) => Object.values(r.seatsByParty || {}).reduce((/** @type {number} */ s, n) => s + Number(n), 0);
+  const n = { now: count(now), before: count(before) };
+  if (!n.now || !n.before) return '';
+  const change = seatChanges([now], seatsByContest([before])).changes[0];
+  return `${fill(n.now === n.before ? T.contestSeatsSame : T.contestSeatsChanged, n)} ${change ? fill(T.contestSeatsParties, { changes: changeSentence(change, { fill }) }) : T.contestSeatsNoChange}`;
 }
 
 /** The contest page's frame, filled by mountContestChange. */
@@ -161,9 +180,10 @@ export function contestChangeFrame() {
 
 /**
  * Fill a contest's change since the previous general election: the same contest's shares on the
- * same boundaries, or the notional shares where a held pair covers the change (an estimate).
+ * same boundaries, or the notional shares where a held pair covers the change (an estimate), or
+ * (the Dáil) the constituency of the same name on its older boundaries, with its seats.
  * @param {HTMLElement} root
- * @param {{ detail: ElectionDetail, name: string, rows: Array<{ party: string, colour?: string, firstPrefs: number | null }>, stv: boolean }} o
+ * @param {{ detail: ElectionDetail, name: string, rows: Array<{ party: string, colour?: string, firstPrefs: number | null, elected?: boolean }>, stv: boolean }} o
  * @param {{ signal: AbortSignal, stale: () => boolean }} ctx
  */
 export async function mountContestChange(root, o, ctx) {
@@ -183,7 +203,11 @@ export async function mountContestChange(root, o, ctx) {
     /** @type {Map<string, { votes: number, colour?: string | undefined }> | null} */
     let before = null;
     let notional = false;
-    if (mapNow && mapThen && mapNow === mapThen) {
+    /** The seats line of a comparison by name. */
+    let seats = '';
+    const pair = pairFor([...PAIR_MAPS], mapThen, mapNow);
+    const byName = Boolean(mapNow && mapThen && mapNow !== mapThen && !pair && comparedByName(o.detail, prevDetail, sameNameComparison));
+    if (mapNow && mapThen && (mapNow === mapThen || byName)) {
       const entry = (prevDetail.resultEntries || []).find((e) => (!e.resultKind || e.resultKind === 'constituency-result') && foldArea(e.resultName) === foldArea(o.name));
       const slug = entry ? String(entry.key || '').split('::')[1] : '';
       if (!slug) html = `<p class="el-muted">${esc(fill(T.contestNoPrevious, { previous }))}</p>`;
@@ -191,9 +215,9 @@ export async function mountContestChange(root, o, ctx) {
         const res = await contestResult(prevDetail.key, slug);
         const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (res.candidates || []), { bodySlug: prevDetail.bodySlug, votingSystem: prevDetail.votingSystem });
         before = votesByParty(sheet.rows);
+        if (byName) seats = seatsSentence(wonRow(o.name, o.rows), wonRow(o.name, sheet.rows));
       }
     } else {
-      const pair = pairFor([...PAIR_MAPS], mapThen, mapNow);
       if (pair) {
         const [w, bundle] = await Promise.all([pairWeights(pair), electionBundle(prevDetail.key)]);
         const { votes } = notionalWinners(bundleVotes(/** @type {{ results?: Array<Record<string, unknown>> }} */ (bundle)), w.weights['population'] || []);
@@ -207,7 +231,7 @@ export async function mountContestChange(root, o, ctx) {
       if (!rows.length) html = `<p class="el-muted">${esc(T.contestNoVotes)}</p>`;
       else {
         const colourOf = new Map([...now].map(([p, v]) => [p, v.colour || '']));
-        html = `<p class="el-muted">${esc(fill(notional ? T.contestNotional : (o.stv ? T.contestLead : T.contestLeadVotes), { previous }))}</p>
+        html = `<p class="el-muted">${esc(fill(byName ? T.contestSameName : notional ? T.contestNotional : (o.stv ? T.contestLead : T.contestLeadVotes), { previous, name: o.name }))}</p>${seats ? `<p data-seats-by-name>${esc(seats)}</p>` : ''}
         <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-share-change"${notional ? ' data-notional' : ''}>
           <thead><tr><th scope="col">${esc(T.party)}</th><th scope="col" class="num">${esc(T.share)}</th><th scope="col" class="num">${esc(T.previousShare)}</th><th scope="col" class="num">${esc(T.change)}</th></tr></thead>
           <tbody>${rows.map((r) => `<tr><th scope="row">${partyChip(r.party, colourOf.get(r.party) || r.colour)}</th><td class="num">${r.share === null ? '—' : fmtPct(r.share)}</td><td class="num">${r.previous === null ? '—' : fmtPct(r.previous)}</td><td class="num ${deltaClass(r.change)}">${fmtDelta(r.change, 1)}</td></tr>`).join('')}</tbody>

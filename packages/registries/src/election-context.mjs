@@ -42,6 +42,7 @@ export function checkElectionContext(registry) {
  */
 export function browserElectionContext(registry) {
   return {
+    sameNameComparison: [...registry.sameNameComparison],
     designations: structuredClone(registry.designations),
     governments: structuredClone(registry.governments),
     resultVolumes: Object.fromEntries(registry.resultVolumes.map(({ election, title, publisher, url }) => [election, { title, publisher, url }])),

@@ -5,7 +5,9 @@
  *
  * Pure: no DOM, no fetch. The views (views/seat-change.js) only write the HTML. Every comparison
  * is made only where it is fair: the same boundaries (the same boundary map), or a notional result
- * from a held boundary pair, which is labelled an estimate wherever it is shown.
+ * from a held boundary pair, which is labelled an estimate wherever it is shown. For the bodies of
+ * the registry's sameNameComparison (the Dáil), constituencies of the same name are also compared
+ * across a boundary change, and each place that does says the boundaries changed (6 Dec 2026).
  * unit test elections-app-improve.test.mjs.
  */
 import { foldArea, notionalVotes } from './notional.js';
@@ -35,6 +37,17 @@ export const SEAT_CHANGE_TEXT = Object.freeze({
   otherBody: 'The election before this one, {previous}, was to another body on other boundaries, so seats are not compared one by one.',
   contestNoPrevious: 'This contest was not held under this name at {previous}, so no change is given.',
   contestNoVotes: 'No change is given: one of the two contests has no recorded votes.',
+  handsLeadSameName: 'The boundaries changed at this election. Each constituency is compared with the one of the same name at {previous}, which may have covered a different area.',
+  handsCompared: '{n} of the {total} constituencies can be compared.',
+  handsSeats: '{before} seats, now {now}',
+  handsSameSeats: '{now} seats, as before',
+  handsNoneSameName: 'In every constituency compared, each party won as many seats as at {previous}.',
+  handsGone: 'At {previous} only (no constituency of the same name now): {names}.',
+  contestSameName: 'The boundaries changed at this election. This compares {name} with the constituency of the same name at {previous}, which may have covered a different area. The shares are of the first preferences.',
+  contestSeatsSame: '{now} seats at both elections.',
+  contestSeatsChanged: '{now} seats, where there were {before}.',
+  contestSeatsParties: 'Seats won: {changes}.',
+  contestSeatsNoChange: 'Each party won as many seats as before.',
   party: 'Party',
   share: 'Share',
   previousShare: 'Before',
@@ -80,8 +93,8 @@ export function contestSeats(row) {
 }
 
 /**
- * @typedef {{ name: string, seats: number, gains: Array<[string, number]>, losses: Array<[string, number]> }} ContestChange
- * @typedef {{ changes: ContestChange[], compared: number, unmatched: string[] }} SeatChanges
+ * @typedef {{ name: string, seats: number, seatsBefore: number, gains: Array<[string, number]>, losses: Array<[string, number]> }} ContestChange
+ * @typedef {{ changes: ContestChange[], compared: number, unmatched: string[], gone: string[] }} SeatChanges
  */
 
 /**
@@ -91,9 +104,10 @@ export function contestSeats(row) {
  * @param {SummaryRow[]} current
  * @param {Map<string, Map<string, number>>} previous  folded contest name -> seats by party
  * @param {(label: string) => string} [party]
+ * @param {readonly string[]} [names]  the previous election's contest names, for `gone`: those with no contest of the name now
  * @returns {SeatChanges}
  */
-export function seatChanges(current, previous, party = (l) => l) {
+export function seatChanges(current, previous, party = (l) => l, names = []) {
   /** @type {ContestChange[]} */
   const changes = [];
   /** @type {string[]} */
@@ -118,11 +132,29 @@ export function seatChanges(current, previous, party = (l) => l) {
     if (gains.length || losses.length) {
       gains.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       losses.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-      changes.push({ name: row.constituency, seats: [...now.values()].reduce((s, n) => s + n, 0), gains, losses });
+      changes.push({ name: row.constituency, seats: seatSum(now), seatsBefore: seatSum(then), gains, losses });
     }
   }
-  return { changes, compared, unmatched };
+  const held = new Set(current.map((r) => foldArea(r.constituency)));
+  return { changes, compared, unmatched, gone: names.filter((n) => !held.has(foldArea(n))) };
 }
+
+const seatSum = (/** @type {Map<string, number>} */ m) => [...m.values()].reduce((s, n) => s + n, 0);
+
+/** A contest's winners as the summary row seatChanges reads. @param {string} name @param {ReadonlyArray<{ party: string, elected?: boolean }>} rows @returns {SummaryRow} */
+export function wonRow(name, rows) {
+  /** @type {Record<string, number>} */
+  const seatsByParty = {};
+  for (const r of rows) if (r.elected) seatsByParty[r.party] = (seatsByParty[r.party] || 0) + 1;
+  return { constituency: name, seatsByParty };
+}
+
+/**
+ * Whether two general elections on different boundaries are compared constituency by constituency,
+ * by name: both to the same body, one the registry lists.
+ * @param {{ bodySlug?: string, kind?: string | null | undefined }} now @param {{ bodySlug?: string, kind?: string | null | undefined }} then @param {readonly string[]} bodies
+ */
+export const comparedByName = (now, then, bodies) => now.bodySlug === then.bodySlug && bodies.includes(String(now.bodySlug)) && now.kind === 'general' && then.kind === 'general';
 
 /** @param {Map<string, number>} seats @param {(label: string) => string} party */
 function byParty(seats, party) {
