@@ -142,8 +142,14 @@ test.describe('Civgraph Elections', () => {
     // The Seanad's panels: votes not recorded.
     await page.goto('/elections/seanad-eireann-1938-04-27/');
     await expect(page.locator('[data-limit="coverage-votes"]')).toContainText(/Votes are not recorded for \d+ of the \d+ contests/);
-    // A European Parliament contest with first preferences only.
+    // A European Parliament contest whose sources give the order of election, not the counts: the
+    // sheet's own note says so, and the first-preferences note is not added beside it.
     await page.goto('/elections/ireland-european-1979-06-07/connaught-ulster/');
+    await expect(page.locator('#el-view')).toContainText('so no transfers are shown');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toHaveCount(0);
+    // An STV contest whose source gives one count only, with no candidate at the quota: first
+    // preferences only (Dail 1932, the National University; the slug keeps the source's spelling).
+    await page.goto('/elections/dail-eireann-1932-02-16/national-univeristy/');
     await expect(page.locator('[data-limit="first-prefs-only"]')).toContainText('first preferences only');
     // A pre-1973 council round's completeness line, on the round and on its contests.
     await page.goto('/elections/antrim-rural-district-council-1924-06-05/');
@@ -157,20 +163,21 @@ test.describe('Civgraph Elections', () => {
 
   // EL2 (owner, 13 Nov 2026): each limit of the data is noted where it applies, never as a
   // blanket disclaimer. Newcastle UDC 1967: polled, nine candidates for nine seats (the paper
-  // named only the elected); Warrenpoint West Ward 1967: four candidates without a vote figure.
+  // named only the elected); Warrenpoint West Ward 1967: five candidates without a vote figure (four until Dec 2026).
   test('data limits: a contest without its losers says so on the contest and in the election list', async ({ page }) => {
-    // Newcastle 1946: the News-Letter printed only the nine elected (21 candidates for nine seats).
+    // Downpatrick 1964: polled, twelve candidates for twelve seats, so its losers are not on file.
     // Until 19 Nov 2026 this was Newcastle 1967, whose two defeated candidates were then found in
-    // the Belfast Telegraph (94646fc35e), so that contest no longer lacks its losers.
-    await page.goto('/elections/newcastle-urban-district-council-1946-09-18/newcastle/');
+    // the Belfast Telegraph (94646fc35e); then Newcastle 1946, whose losers are now on file too
+    // (w46-elections-ready found the case gone).
+    await page.goto('/elections/downpatrick-urban-district-council-1964-05-20/downpatrick/');
     await expect(page.locator('#el-view [data-limit="losers"]')).toContainText('losing candidates');
     await expect(page.locator('dl.cg-facts')).not.toContainText('Majority');
     await shot(page, '11-contest-losers-missing');
-    await page.goto('/elections/newcastle-urban-district-council-1946-09-18/');
+    await page.goto('/elections/downpatrick-urban-district-council-1964-05-20/');
     await expect(page.locator('table.el-contests [data-limit="losers"]')).toHaveCount(1);
     await expect(page.locator('[data-limit="election-losers"]')).toContainText('in 1 contest,');
     await page.goto('/elections/warrenpoint-urban-district-council-1967-05-17/west-ward/');
-    await expect(page.locator('[data-limit="votes"]')).toHaveText('4 candidates have no vote figure in the sources Civgraph holds.');
+    await expect(page.locator('[data-limit="votes"]')).toHaveText('5 candidates have no vote figure in the sources Civgraph holds.');
     await expect(page.locator('table.el-sheet')).toContainText('not recorded');
     await expect(page.locator('[data-limit="losers"]')).toHaveCount(0);
   });
