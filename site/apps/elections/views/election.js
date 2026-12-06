@@ -22,6 +22,7 @@ import { renderReferendum } from './referendum.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
+import { areaResultsFrame, mountAreaResults } from './area-results.js';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
 /**
@@ -178,6 +179,7 @@ export async function render(root, route, ctx) {
         <tbody>${contestRows}</tbody>
       </table></div>
     </section>
+    ${areaResultsFrame(detail)}
     ${stvTransfers ? electionStvHtml(transfersOpen(route.query)) : ''}
     ${stvTransfers ? modelTransfersFrame() : ''}
     ${referendum ? '' : otherSystemsSection(detail.votingSystem, results)}
@@ -191,6 +193,7 @@ export async function render(root, route, ctx) {
   // el-context: "same votes, other systems" (loads when opened) and the embed panel when on.
   mountOtherSystems(root, detail, ctx);
   mountEmbedOffer(root, ctx);
+  if (ctx) void mountAreaResults(root, detail, ctx);
   if (prevDetail && !referendum && ctx) void mountSeatChanges(root, { detail, prevDetail, results, slugsByName: contestSlugs(detail.resultEntries || []), contestUrl: (s) => appUrl.contest(key, s) }, ctx);
   if (stvTransfers && ctx) wireModelTransfers(root, detail, ctx);
   if (stvTransfers && ctx) wireElectionStv(root, detail, contestSlugs(detail.resultEntries || []), ctx);

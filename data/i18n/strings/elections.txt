@@ -897,6 +897,27 @@ parliamentary constituencies ¦ ¦
 @elections.seat_change.hands_unknown Civgraph holds no boundary map for one of the two elections, so it cannot say the contests are the same areas: seats are compared only in total. ¦ ¦
 @elections.seat_change.contest_unknown Civgraph holds no boundary map for one of the two elections, so it cannot say this is the same area: no change is given. ¦ ¦
 
+# The results by area on a presidential election's page (site/apps/elections/lib/area-results.js).
+@elections.area_results.heading Results by {area} ¦ ¦
+@elections.area_results.lead The national vote broken down by where it was counted. Each figure is part of the one national result. ¦ ¦
+@elections.area_results.show Show ¦ ¦
+@elections.area_results.first_preferences First preferences ¦ ¦
+@elections.area_results.first_share First preferences, share of the valid poll (%) ¦ ¦
+@elections.area_results.count Votes at count {n} ¦ ¦
+@elections.area_results.electorate Electorate ¦ ¦
+@elections.area_results.total_poll Total poll ¦ ¦
+@elections.area_results.turnout Turnout (%) ¦ ¦
+@elections.area_results.spoilt Spoilt votes ¦ ¦
+@elections.area_results.valid_poll Valid poll ¦ ¦
+@elections.area_results.non_transferable Non-transferable ¦ ¦
+@elections.area_results.candidate_count {name} (count {n}) ¦ ¦
+@elections.area_results.candidate_share {name} (count 1 share %) ¦ ¦
+@elections.area_results.total All areas ¦ ¦
+@elections.area_results.download Download every count (CSV) ¦ ¦
+@elections.area_results.map On the map ¦ ¦
+@elections.area_results.source Source ¦ ¦
+@elections.area_results.failed The results by area could not be loaded. ¦ ¦
+
 # Polls and projections (owner decision O-C, 29 Nov 2026; not public): site/apps/elections/lib/polls.js. {date}, {polls}, {pollsters}, {election}, {done}, {runs} and {n} are filled in.
 @elections.polls.figures_from.pollster_report the pollster’s report ¦ ¦
 @elections.polls.figures_from.ipi_dataset the Irish Polling Indicator dataset ¦ ¦
