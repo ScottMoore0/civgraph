@@ -174,6 +174,7 @@ export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log
   const result = {};
   try {
     for (const t of tables) {
+      const tableStart = Date.now();
       if (!t.stableOrder) throw new Error(`table ${t.name} has no stableOrder`);
       const { sort, group = [] } = t.stableOrder;
       if (t.pk.length === 1 && sort.includes(/** @type {string} */ (t.pk[0])) && t.columns.find((c) => c.name === t.pk[0])?.type === 'INTEGER') {
@@ -184,24 +185,45 @@ export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log
       const have = columnsOf(seed, 'main', t.name);
       if (!need.every((c) => have.has(c))) { log(`  ${t.name}: not in the seed, positions kept`); result[t.name] = { changed: 0, seeded: false }; continue; }
       const orderBy = [...group, ...sort].join(', ');
-      const seedStmt = group.length
-        ? seed.prepare(`SELECT ${[...sort, ...idCols].join(', ')} FROM ${t.name} WHERE ${group.map((c, i) => `${c} = ?${i + 1}`).join(' AND ')} ORDER BY ${sort.join(', ')}`)
-        : seed.prepare(`SELECT ${[...sort, ...idCols].join(', ')} FROM ${t.name} ORDER BY ${sort.join(', ')}`);
+      const seedStmt = seed.prepare(`SELECT ${[...sort, ...idCols].join(', ')} FROM ${t.name} ORDER BY ${sort.join(', ')}`);
       /** @type {[number, SortKey][]} */
       const changes = [];
       /** @type {{ rid: number, key: SortKey, id: string }[]} */
       let rows = [];
       /** @type {Key | null} */
       let groupValues = null;
-      const flush = () => {
-        if (!rows.length) return;
-        /** @type {Map<string, SortKey[]>} */
-        const byId = new Map();
-        for (const r of seedStmt.iterate(...(groupValues || []))) {
+      // A grouped table's seed is read in one pass, its rows by group (wave 45: a query per group
+      // was most of the time, 300,000 of them for graph_statements). The same rows a query per
+      // group finds: `group = ?` never matches a NULL, so a group with a NULL value has none.
+      /** @type {Map<string, Map<string, SortKey[]>> | null} */
+      const seedGroups = group.length ? new Map() : null;
+      if (seedGroups) {
+        const cols = [...new Set([...group, ...sort, ...idCols])];
+        for (const r of seed.prepare(`SELECT ${cols.join(', ')} FROM ${t.name} ORDER BY ${orderBy}`).iterate()) {
+          const values = group.map((c) => r[c]);
+          if (values.some((v) => v === null || v === undefined)) continue;
+          const gk = JSON.stringify(values);
+          let byId = seedGroups.get(gk);
+          if (!byId) { byId = new Map(); seedGroups.set(gk, byId); }
           const id = idOf(idCols.map((c) => r[c]));
           const list = byId.get(id);
           const key = /** @type {SortKey} */ (sort.map((c) => r[c]));
           if (list) list.push(key); else byId.set(id, [key]);
+        }
+      }
+      const flush = () => {
+        if (!rows.length) return;
+        /** @type {Map<string, SortKey[]>} */
+        let byId = new Map();
+        if (seedGroups) {
+          byId = (groupValues || []).some((v) => v === null || v === undefined) ? new Map() : seedGroups.get(JSON.stringify(groupValues)) || new Map();
+        } else {
+          for (const r of seedStmt.iterate()) {
+            const id = idOf(idCols.map((c) => r[c]));
+            const list = byId.get(id);
+            const key = /** @type {SortKey} */ (sort.map((c) => r[c]));
+            if (list) list.push(key); else byId.set(id, [key]);
+          }
         }
         const seedKeys = rows.map((r) => byId.get(r.id)?.shift() || null);
         const placed = placeGroup(seedKeys);
@@ -220,7 +242,7 @@ export function stabiliseOrder(db, seedFile, { tables = STABLE_ORDER_TABLES, log
       flush();
       applyKeys(db, /** @type {StableTable} */ (t), changes);
       result[t.name] = { changed: changes.length, seeded: true };
-      log(`  ${t.name}: ${changes.length} sort key(s) rewritten`);
+      log(`  ${t.name}: ${changes.length} sort key(s) rewritten (${((Date.now() - tableStart) / 1000).toFixed(1)}s)`);
     }
   } finally {
     seed.close();

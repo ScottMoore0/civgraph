@@ -14,8 +14,8 @@ import { REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { STABLE_ORDER_TABLES, stabiliseOrder } from '@civgraph/loader/stable-order.mjs';
 import { compareRecords } from '@civgraph/loader/compare-records.mjs';
 import {
-  codeFingerprint, copyTables, fullBuildBecause, INCREMENTAL_SCHEMA, overlap, planCarry, readTrace, seedFollows,
-  sqlTables, staleBecause, StatCache, traceState,
+  changedPaths, codeFingerprint, copyTables, fullBuildBecause, INCREMENTAL_SCHEMA, overlap, planCarry, readTrace, seedFollows,
+  sqlTables, staleBecause, StatCache, traceState, unitPlan,
 } from '@civgraph/loader/incremental.mjs';
 
 const TRACER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'trace-reads.cjs');
@@ -132,6 +132,87 @@ test('a step is fresh while its paths are as it left them, and stale after any c
     assert.match(String(staleBecause({ ...record, untraceable: ['runs python'] }, { cache, signature: 's' })), /cannot follow/);
     assert.match(String(staleBecause({ ...record, git: [{ args: ['log'], cwd: dir, out: 'a' }] }, { cache, signature: 's', runGit: () => 'b' })), /git log/);
     assert.match(String(staleBecause(undefined, { cache, signature: 's' })), /no record/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the node tracer tags the paths touched inside a unit, and passes declarations and kept units on', () => {
+  const dir = scratch();
+  try {
+    mkdirSync(path.join(dir, 'src'));
+    writeFileSync(path.join(dir, 'src', 'a.json'), '1');
+    writeFileSync(path.join(dir, 'shared.json'), '2');
+    const units = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'units.mjs').replace(/\\/g, '/');
+    writeFileSync(path.join(dir, 'step.mjs'), [
+      "import { readFileSync } from 'node:fs';",
+      `import { inUnit, declareRoot, declareKeyed, declareOutput, carry } from 'file:///${units.replace(/^\//, '')}';`,
+      'const [src, shared, idx, out] = process.argv.slice(2);',
+      'declareRoot(src); declareKeyed(idx); declareOutput(out); carry("kept");',
+      'readFileSync(shared);',
+      "inUnit('a', () => readFileSync(src + '/a.json'));",
+      "await inUnit('b', async () => { readFileSync(shared); });",
+    ].join('\n'));
+    const trace = path.join(dir, 'trace.jsonl');
+    const run = spawnSync(process.execPath, [path.join(dir, 'step.mjs'), path.join(dir, 'src'), path.join(dir, 'shared.json'), path.join(dir, 'index.json'), path.join(dir, 'out.json')], {
+      env: { ...process.env, CIVGRAPH_TRACE_FILE: trace, NODE_OPTIONS: `${process.env['NODE_OPTIONS'] || ''} --require ${JSON.stringify(TRACER)}` }, encoding: 'utf8',
+    });
+    assert.equal(run.status, 0, run.stderr);
+    const events = readTrace(trace);
+    assert.ok(events.some((e) => e.k === 'r' && e.u === 'a' && e.p === path.join(dir, 'src', 'a.json')), 'a read in unit a');
+    assert.ok(events.some((e) => e.k === 'r' && !e.u && e.p === path.join(dir, 'shared.json')), 'a read outside units');
+    assert.ok(events.some((e) => e.k === 'r' && e.u === 'b' && e.p === path.join(dir, 'shared.json')), 'a read in async unit b');
+    assert.ok(events.some((e) => e.k === 'o' && e.p === path.join(dir, 'src') && !e.u));
+    assert.ok(events.some((e) => e.k === 'K' && e.p === path.join(dir, 'index.json')));
+    assert.ok(events.some((e) => e.k === 'O' && e.p === path.join(dir, 'out.json')));
+    assert.ok(events.some((e) => e.k === 'c' && e.u === 'kept'));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('units: a unit owns what it touches under a root; a change there makes it stale, elsewhere makes its command build all', () => {
+  const dir = scratch();
+  try {
+    const root = path.join(dir, 'src');
+    mkdirSync(root);
+    const a = path.join(root, 'a.json');
+    const b = path.join(root, 'b.json');
+    const shared = path.join(dir, 'shared.json');
+    const late = path.join(dir, 'late.json');
+    const index = path.join(dir, 'index.json');
+    for (const f of [a, b, shared, late, index]) writeFileSync(f, '1');
+    const events = [
+      { k: 'o', p: root, cmd: 0 }, { k: 'K', p: index, cmd: 0 }, { k: 'r', p: index, cmd: 0 },
+      { k: 'r', p: a, u: 'A', cmd: 0 }, { k: 'r', p: b, u: 'B', cmd: 0 }, { k: 'r', p: shared, u: 'B', cmd: 0 },
+      { k: 'r', p: a, cmd: 1 }, { k: 'r', p: late, cmd: 1 },
+    ];
+    const cache = new StatCache();
+    const record = { ...traceState(events, { cache }), signature: 's', unitRun: 'r1' };
+    assert.deepEqual(record.units, { A: [a], B: [b] }, 'a path outside the root is never a unit\'s own');
+    assert.deepEqual(record.free, [index]);
+    assert.deepEqual(record.cmdShared, [[shared], [late]]);
+    const plan = () => unitPlan(record, { cache: new StatCache(), signature: 's', commands: 2, runGit: () => '' });
+    assert.deepEqual(plan(), { modes: ['units', 'units'], stale: [], known: ['A', 'B'], changed: 0 });
+    writeFileSync(a, '2');
+    assert.deepEqual(plan()?.stale, ['A']);
+    assert.deepEqual(plan()?.modes, ['units', 'units'], 'a unit\'s own path read by a later command too');
+    writeFileSync(index, '2');
+    assert.deepEqual(plan()?.modes, ['units', 'units'], 'a keyed input is the generator\'s to compare');
+    writeFileSync(late, '2');
+    assert.deepEqual(plan()?.modes, ['units', 'all'], 'only the command that read it builds all');
+    writeFileSync(shared, '2');
+    assert.deepEqual(plan()?.modes, ['all', 'all']);
+    assert.deepEqual(changedPaths(record, { cache: new StatCache() }).sort(), [a, index, late, shared].sort());
+    assert.equal(unitPlan(record, { cache, signature: 't', commands: 2 }), null, 'other commands');
+    assert.equal(unitPlan({ ...record, untraceable: ['x'] }, { cache, signature: 's', commands: 2 }), null);
+    assert.equal(unitPlan({ ...record, git: [{ args: ['log'], cwd: dir, out: 'a' }] }, { cache, signature: 's', commands: 2, runGit: () => 'b' }), null);
+    const { unitRun: _r, ...noRun } = record;
+    assert.equal(unitPlan(noRun, { cache, signature: 's', commands: 2 }), null, 'no unit caches to read');
+    // A kept unit carries its paths from the last record into the next one.
+    const next = traceState([{ k: 'o', p: root, cmd: 0 }, { k: 'c', u: 'A', cmd: 0 }, { k: 'r', p: b, u: 'B', cmd: 0 }], { cache: new StatCache(), previous: record });
+    assert.deepEqual(next.units, { A: [a], B: [b] });
+    assert.ok(Object.hasOwn(next.paths, a), 'the carried path is in the record, with its state now');
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

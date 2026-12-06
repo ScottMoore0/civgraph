@@ -57,8 +57,8 @@
  * replaces the full build. Used by the local phase-3 rehearsal and the dev site.
  */
 import { spawn, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
-import { closeSync, existsSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash, randomBytes } from 'node:crypto';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { openSqliteHandle } from '@civgraph/storage/node';
 import { createDatabase, tableChecksums, TableWriter, transaction } from './db.mjs';
@@ -76,7 +76,7 @@ import { verifyVotesPin } from './votes-pin.mjs';
 import { GROUP_IDS } from './ingest-group.mjs';
 import {
   codeFingerprint, copyTables, buildContext as stepContext, fullBuildBecause, INCREMENTAL_SCHEMA, overlap, planCarry, readManifest, readTrace,
-  staleBecause, StatCache, traceState, writeManifest,
+  staleBecause, StatCache, traceState, unitPlan, writeManifest,
 } from './incremental.mjs';
 
 const args = process.argv.slice(2);
@@ -113,7 +113,7 @@ const GROUP_RUNNER = path.join(REPO_ROOT, 'packages', 'loader', 'src', 'ingest-g
 
 /** The build's own files in tmp/records: never a step's input. @param {string} p */
 const ownFile = (p) => path.dirname(p).toLowerCase() === BUILD_ABS.toLowerCase()
-  && /^(civgraph-records\.|trace-|group-|step-|incremental-manifest\.json|transforms\.json|inputs-manifest\.json)/.test(path.basename(p));
+  && /^(civgraph-records\.|trace-|group-|step-|units-|incremental-manifest\.json|transforms\.json|inputs-manifest\.json)/.test(path.basename(p));
 
 /** The database whose sort keys this build keeps (see step 3), or null. */
 function orderSeed() {
@@ -242,11 +242,12 @@ function transformSteps(votesDir) {
  * A command with the tracer: node gets the preload, python goes through trace_reads.py.
  * @param {string[]} cmd
  * @param {string} traceFile
+ * @param {NodeJS.ProcessEnv} [extra]  more variables (a step's unit plan)
  * @returns {{ program: string, argv: string[], env: NodeJS.ProcessEnv }}
  */
-function traced(cmd, traceFile) {
+function traced(cmd, traceFile, extra = {}) {
   const [program, ...rest] = cmd;
-  const env = { ...BUILD_ENV, CIVGRAPH_TRACE_FILE: traceFile, NODE_OPTIONS: `${BUILD_ENV['NODE_OPTIONS'] || ''} --require ${JSON.stringify(TRACER)}`.trim() };
+  const env = { ...BUILD_ENV, ...extra, CIVGRAPH_TRACE_FILE: traceFile, NODE_OPTIONS: `${BUILD_ENV['NODE_OPTIONS'] || ''} --require ${JSON.stringify(TRACER)}`.trim() };
   if (program === 'node') return { program: process.execPath, argv: rest, env };
   if (program === 'python') return { program: 'python', argv: [PY_TRACER, ...rest], env };
   throw new Error(`records:build: no tracer for ${program}`);
@@ -300,11 +301,27 @@ class Ledger {
     return staleBecause(this.steps[s.id], { cache: this.cache, signature: this.signature(s) });
   }
 
-  /** @param {TransformStep} s @param {string} traceFile */
-  recordStep(s, traceFile) {
-    this.steps[s.id] = { ...traceState(readTrace(traceFile), { cache: this.cache, ignore: ownFile }), signature: this.signature(s) };
+  /**
+   * Why step s must run in units, or null: the commands that may keep units, the stale units and the
+   * unit caches to read (incremental.mjs unitPlan). Only when transforms may be skipped at all.
+   * @param {TransformStep} s
+   */
+  unitDecision(s) {
+    if (!this.skipSteps) return null;
+    return unitPlan(this.steps[s.id], { cache: this.cache, signature: this.signature(s), commands: s.cmds.length });
+  }
+
+  /**
+   * @param {TransformStep} s
+   * @param {string[]} traceFiles  one per command, in order
+   * @param {string} [unitRun]  the run id of the unit caches the step wrote
+   */
+  recordStep(s, traceFiles, unitRun) {
+    const events = traceFiles.flatMap((file, cmd) => readTrace(file).map((e) => ({ ...e, cmd })));
+    const record = { ...traceState(events, { cache: this.cache, ignore: ownFile, previous: this.steps[s.id] }), signature: this.signature(s) };
+    this.steps[s.id] = record.units && unitRun ? { ...record, unitRun } : record;
     this.ran.add(`step:${s.id}`);
-    rmSync(traceFile, { force: true });
+    for (const file of traceFiles) rmSync(file, { force: true });
   }
 }
 
@@ -323,17 +340,29 @@ async function transform(s, ledger, { wait = true } = {}) {
     return false;
   }
   const start = Date.now();
-  const traceFile = path.join(BUILD_ABS, `trace-${s.id}.jsonl`);
-  rmSync(traceFile, { force: true });
+  const traceFiles = s.cmds.map((_, i) => path.join(BUILD_ABS, `trace-${s.id}-${i}.jsonl`));
+  for (const file of traceFiles) rmSync(file, { force: true });
+  // Units (units.mjs): a generator that builds by units reads the plan; the others ignore it.
+  const decision = ledger.unitDecision(s);
+  const unitRun = randomBytes(6).toString('hex');
+  const planFile = path.join(BUILD_ABS, `units-plan-${s.id}.json`);
+  writeFileSync(planFile, `${JSON.stringify({ step: s.id, readRun: decision ? ledger.steps[s.id]?.unitRun || null : null, writeRun: unitRun, known: decision?.known || [], stale: decision?.stale || [] })}\n`);
+  const units = decision ? ` (units: ${decision.stale.length} stale of ${decision.known.length}, ${decision.changed} path(s) changed; commands ${decision.modes.join(', ')})` : '';
+  /** @type {string[]} */
+  const each = [];
   const go = async () => {
-    for (const cmd of s.cmds) {
-      const t = traced(cmd, traceFile);
+    for (const [i, cmd] of s.cmds.entries()) {
+      const t = traced(cmd, /** @type {string} */ (traceFiles[i]), { CIVGRAPH_UNIT_PLAN: planFile, CIVGRAPH_UNIT_MODE: decision?.modes[i] || 'all' });
+      const cmdStart = Date.now();
       if (wait) run(t.program, t.argv, { env: t.env });
       else await runAsync(t.program, t.argv, { env: t.env, log: path.join(BUILD_ABS, `step-${s.id}.log`) });
+      each.push(`${path.basename(String(cmd[1]))} ${((Date.now() - cmdStart) / 1000).toFixed(1)}s`);
     }
-    ledger.recordStep(s, traceFile);
+    const recordStart = Date.now();
+    ledger.recordStep(s, traceFiles, unitRun);
     timings[`transform ${s.id}`] = Date.now() - start;
-    console.log(`  transform ${s.id}: ${((Date.now() - start) / 1000).toFixed(1)}s (${ledger.skipSteps ? why : 'full build'})`);
+    console.log(`  transform ${s.id}: ${((Date.now() - start) / 1000).toFixed(1)}s (${ledger.skipSteps ? why : 'full build'})${units}`);
+    if (s.cmds.length > 1 || decision) console.log(`    ${each.join(', ')}; record ${((Date.now() - recordStart) / 1000).toFixed(1)}s`);
   };
   await go();
   return true;
@@ -360,7 +389,7 @@ function sourceChecks(s, ledger) {
     const res = spawnSync(t.program, t.argv, { cwd: REPO_ROOT, env: t.env, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
     if (res.status !== 0) errors.push(`${cmd[1]} failed: ${(res.stderr || res.stdout || '').trim().split('\n').slice(-3).join(' | ')}`);
   }
-  if (errors.length) { rmSync(traceFile, { force: true }); delete ledger.steps[s.id]; } else ledger.recordStep(s, traceFile);
+  if (errors.length) { rmSync(traceFile, { force: true }); delete ledger.steps[s.id]; } else ledger.recordStep(s, [traceFile]);
   timings['source checks'] = Date.now() - start;
   console.log(`  source checks: ${((Date.now() - start) / 1000).toFixed(1)}s`);
   return errors;
@@ -467,6 +496,19 @@ class Ingest {
 }
 
 const STABLE_TABLE_NAMES = new Set(STABLE_ORDER_TABLES.map((t) => t.name));
+
+/**
+ * After a build: the unit caches and plans (units.mjs) of runs no step record names any more. Those
+ * of a failed build stay until then: the next build reads the caches its records name.
+ * @param {Record<string, StepRecord>} steps
+ */
+function removeUnitCaches(steps) {
+  const keep = new Set(Object.values(steps).map((r) => r.unitRun).filter(Boolean));
+  for (const file of readdirSync(BUILD_ABS)) {
+    const m = file.match(/^units-(?:plan-.+|.+-([0-9a-f]{12}))\.json(?:\.next)?$/);
+    if (m && !(m[1] && keep.has(m[1]))) rmSync(path.join(BUILD_ABS, file), { force: true });
+  }
+}
 
 /**
  * Which groups this build copies: those whose inputs are unchanged (planCarry).
@@ -651,6 +693,7 @@ async function main() {
     schema: INCREMENTAL_SCHEMA, code, context, seed: seedId, db: fileStamp(OUT), version,
     builtAt: new Date().toISOString(), steps: ledger.steps, groups: ledger.groups, stat: ledger.cache.toJSON(),
   });
+  removeUnitCaches(ledger.steps);
   writeFileSync(STATE, `${JSON.stringify({ inputs, unstamped: result.facts.unstampedCandidacies, version, gitCommit, builtAt: new Date().toISOString(), timings }, null, 2)}\n`);
 
   console.log(`\nrecords:build ${version} -> ${rel(OUT)} in ${((Date.now() - t0) / 1000).toFixed(1)}s${fullBecause ? '' : ` (incremental: ${ingest.carriedTables.size} table(s) copied)`}`);

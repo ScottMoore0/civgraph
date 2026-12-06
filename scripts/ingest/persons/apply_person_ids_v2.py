@@ -54,6 +54,10 @@ _RP = __import__('runpy').run_path(os.path.join(REPO, 'scripts', 'records', 'pat
 DEFAULT_META = _RP['ELECTION_BUNDLE_DIR']
 REG = os.path.join(REPO, 'data', 'elections', 'persons', 'person_registry.json')
 LIFE_REPORT = os.path.join(REPO, 'tmp', 'person-lifespan-apply.csv')
+# Units (records:build, packages/loader/src/units.py): a bundle the manifest step kept is as this
+# script last left it, so its stamps, rows and counts are taken from the last run's unit cache.
+_UNITS = __import__('runpy').run_path(os.path.join(REPO, 'packages', 'loader', 'src', 'units.py'))
+UNIT_CACHE = 'persons-stamp'
 # Rungs whose choice rests on a name, not on the row's own evidence: a choice of theirs outside
 # the person's life is not made. by-name-id is the by-id rung on a name-and-party candidacy id.
 WEAK_RUNGS = {'by-name-id', 'by-name-local', 'by-name', 'by-name-group', 'by-name-modern'}
@@ -178,6 +182,7 @@ def main():
     # before as its identity key, exactly as the registry build groups it (see
     # label_blanked_identity_keys in build_person_registry_v2.py).
     blanked, blanked_used = label_blanked_identity_keys(), set()
+    cur = {'used': set()}  # the blanked keys the file being stamped uses
 
     def identity(c, constituency):
         """(candidacy id, source person id) as the registry groups the row: a listed row's declared
@@ -185,7 +190,7 @@ def main():
         cid, spid = str(c.get('id') or '').strip(), str(c.get('sourcePersonId') or '').strip()
         k = (doc2.get('key'), str(constituency or ''), c.get('name') or '')
         if k in blanked:
-            blanked_used.add(k)
+            cur['used'].add(k)
             return declared_identity(blanked[k], cid, spid)
         return cid, spid
 
@@ -212,7 +217,22 @@ def main():
 
     stats = collections.Counter()
     changed = 0
+    plan = _UNITS['plan']()
+    held_files = (_UNITS['read_cache'](plan, UNIT_CACHE) or {}).get('files')
+    manifest_run = _UNITS['read_this_run'](plan, 'elections-manifest') if plan and plan['mode'] == 'units' else None
+    # Only with this run's manifest step's list and the last run's cache: else every file is stamped.
+    rebuilt = set(manifest_run.get('rebuilt') or []) if manifest_run and held_files is not None else None
+    per_file = {}
     for path in files:
+        uid = os.path.basename(path)[:-len('.json')]
+        held = held_files.get(uid) if rebuilt is not None else None
+        if held is not None and uid not in rebuilt:
+            blanked_used.update(tuple(k) for k in held['used'])
+            life_rows.extend(held['life'])
+            stats.update(held['stats'])
+            per_file[uid] = held
+            continue
+        cur['used'], rows_before, stats_before = set(), len(life_rows), stats.copy()
         doc2 = json.load(open(path, encoding='utf-8'))
         dirty = False
         date = str(doc2.get('date') or '')
@@ -324,8 +344,14 @@ def main():
             changed += 1
             if not args.check:
                 dump_generated_json(path, doc2)
+        blanked_used |= cur['used']
+        per_file[uid] = {'used': sorted((list(k) for k in cur['used']), key=json.dumps), 'life': life_rows[rows_before:],
+                         'stats': dict(stats - stats_before)}
 
     check_label_blanked_used(blanked, blanked_used)
+    if not args.check:
+        _UNITS['write_cache'](plan, UNIT_CACHE, {'files': per_file})
+        _UNITS['declare_output'](LIFE_REPORT)
     os.makedirs(os.path.dirname(LIFE_REPORT), exist_ok=True)
     import csv
     with open(LIFE_REPORT, 'w', encoding='utf-8', newline='') as fh:

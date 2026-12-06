@@ -30,16 +30,24 @@ import { transaction } from './db.mjs';
 import { publishInputClass } from './publish-inputs.mjs';
 
 /** Bump when the record format or the decisions change: an older manifest then means a full build. */
-export const INCREMENTAL_SCHEMA = 1;
+export const INCREMENTAL_SCHEMA = 2;
 
 /**
- * @typedef {{ k: string, p?: string, why?: string, c?: string, a?: string[], cwd?: string, o?: string }} TraceEvent
- *   one line of a trace (trace-reads.cjs)
+ * @typedef {{ k: string, p?: string, u?: string, cmd?: number, why?: string, c?: string, a?: string[], cwd?: string, o?: string }} TraceEvent
+ *   one line of a trace (trace-reads.cjs); u: the unit it was touched in; cmd: the step's command
+ *   that touched it (added by the build, which gives each command its own trace file)
  * @typedef {{ args: string[], cwd: string, out: string }} GitCommand  a git command a step ran, its output's digest
- * @typedef {{ paths: Record<string, string>, git: GitCommand[], untraceable: string[], written: string[] }} StepTrace
+ * @typedef {{ paths: Record<string, string>, git: GitCommand[], untraceable: string[], written: string[],
+ *   units?: Record<string, string[]>, free?: string[], cmdShared?: string[][] }} StepTrace
  *   paths: every path the step touched, with its state after the step (pathState); written: the
- *   paths it wrote (a subset of paths' keys, for the overlap check of steps that run at once)
- * @typedef {StepTrace & { signature: string }} StepRecord  signature: what the step runs (its commands)
+ *   paths it wrote (a subset of paths' keys, for the overlap check of steps that run at once).
+ *   A step whose generators build by units (units.mjs) also has: units, each unit's own paths (those
+ *   it touched under a declared root, or carried over when it was kept); free, the keyed inputs and
+ *   whole outputs it declared; cmdShared, per command the other paths it touched (unitPlan)
+ * @typedef {StepTrace & { signature: string, unitRun?: string }} StepRecord  signature: what the step
+ *   runs (its commands); unitRun: the run id of the unit caches written with this record (units.mjs)
+ * @typedef {{ modes: ('units' | 'all')[], stale: string[], known: string[], changed: number }} UnitDecision
+ *   which commands of a step may keep units, and the units whose own paths changed
  * @typedef {StepRecord & { tables: string[], tablesRead: string[], docs: string[], result: Record<string, unknown> }} GroupRecord
  *   an ingest group's record: the tables it wrote and read, the documents it gave, and its result
  *   (counts and the stats the build prints)
@@ -135,10 +143,11 @@ const IGNORED = [/[\\/]node_modules[\\/]/i];
 /**
  * A step's trace (the events of its processes) with every path's state now.
  * @param {TraceEvent[]} events
- * @param {{ cache: StatCache, ignore?: (p: string) => boolean }} options
+ * @param {{ cache: StatCache, ignore?: (p: string) => boolean, previous?: StepRecord | undefined }} options  previous:
+ *   the step's last record, whose units a kept unit carries over
  * @returns {StepTrace}
  */
-export function traceState(events, { cache, ignore = () => false }) {
+export function traceState(events, { cache, ignore = () => false, previous }) {
   /** @type {Map<string, boolean>} path -> listed */
   const touched = new Map();
   /** @type {Set<string>} */
@@ -147,6 +156,18 @@ export function traceState(events, { cache, ignore = () => false }) {
   const git = new Map();
   /** @type {Set<string>} */
   const untraceable = new Set();
+  // Units (units.mjs): the declared roots, keyed inputs and whole outputs, the kept units, and
+  // per path the units that touched it and the commands that did.
+  /** @type {string[]} */
+  const roots = [];
+  /** @type {Set<string>} */
+  const free = new Set();
+  /** @type {Set<string>} */
+  const carried = new Set();
+  /** @type {Map<string, Set<string>>} */
+  const unitsOf = new Map();
+  /** @type {Map<number, Set<string>>} */
+  const byCmd = new Map();
   for (const e of events) {
     if (e.k === 'u') { untraceable.add(String(e.why)); continue; }
     if (e.k === 'x') {
@@ -154,16 +175,103 @@ export function traceState(events, { cache, ignore = () => false }) {
       git.set(JSON.stringify([cmd.args, cmd.cwd]), cmd);
       continue;
     }
+    if (e.k === 'c') { carried.add(String(e.u)); continue; }
     if (!e.p) continue;
     const p = path.resolve(e.p);
+    if (e.k === 'o') { roots.push(p); continue; }
+    if (e.k === 'K' || e.k === 'O') { free.add(p); continue; }
     if (IGNORED.some((re) => re.test(p)) || ignore(p)) continue;
     touched.set(p, (touched.get(p) || false) || e.k === 'd');
     if (e.k === 'w') written.add(p);
+    if (e.u !== undefined) {
+      const list = unitsOf.get(p) || new Set();
+      list.add(String(e.u));
+      unitsOf.set(p, list);
+    }
+    if (e.cmd !== undefined) {
+      const list = byCmd.get(e.cmd) || new Set();
+      list.add(p);
+      byCmd.set(e.cmd, list);
+    }
+  }
+  /** @type {Map<string, Set<string>>} unit -> its own paths */
+  const owned = new Map();
+  const under = (/** @type {string} */ p) => roots.some((r) => isUnder(p, r));
+  for (const [p, ids] of unitsOf) {
+    if (!under(p) || free.has(p)) continue;
+    for (const id of ids) {
+      const list = owned.get(id) || new Set();
+      list.add(p);
+      owned.set(id, list);
+    }
+  }
+  // A kept unit's paths, as the last record has them: they are still its own.
+  for (const id of carried) {
+    const before = previous?.units?.[id];
+    if (!before) continue;
+    const list = owned.get(id) || new Set();
+    for (const p of before) {
+      list.add(p);
+      if (!touched.has(p)) touched.set(p, String(previous?.paths[p] || '').startsWith('d:'));
+    }
+    owned.set(id, list);
   }
   /** @type {Record<string, string>} */
   const paths = {};
   for (const p of [...touched.keys()].sort()) paths[p] = pathState(p, /** @type {boolean} */ (touched.get(p)), cache);
-  return { paths, git: [...git.values()], untraceable: [...untraceable].sort(), written: [...written].sort() };
+  /** @type {StepTrace} */
+  const out = { paths, git: [...git.values()], untraceable: [...untraceable].sort(), written: [...written].sort() };
+  if (!roots.length) return out;
+  const ownedPaths = new Set([...owned.values()].flatMap((list) => [...list]));
+  /** @type {Record<string, string[]>} */
+  const units = {};
+  for (const id of [...owned.keys()].sort()) units[id] = [.../** @type {Set<string>} */ (owned.get(id))].sort();
+  const commands = Math.max(-1, ...byCmd.keys()) + 1;
+  const cmdShared = Array.from({ length: commands }, (_, i) => [...(byCmd.get(i) || [])].filter((p) => !ownedPaths.has(p) && !free.has(p)).sort());
+  return { ...out, units, free: [...free].sort(), cmdShared };
+}
+
+/** Whether p is strictly under the folder root. @param {string} p @param {string} root */
+function isUnder(p, root) {
+  const rel = path.relative(root, p);
+  return Boolean(rel) && !rel.startsWith('..') && !path.isAbsolute(rel);
+}
+
+/**
+ * Every path of a record whose state is not the one recorded.
+ * @param {StepRecord} record
+ * @param {{ cache: StatCache }} options
+ * @returns {string[]}
+ */
+export function changedPaths(record, { cache }) {
+  return Object.entries(record.paths).filter(([p, before]) => pathState(p, before.startsWith('d:'), cache) !== before).map(([p]) => p);
+}
+
+/**
+ * Which commands of a step that builds by units may keep units this time, and which units must be
+ * built again: a unit whose own paths changed is stale; a command that touched a changed path no
+ * unit owns, and that was not declared free, builds every unit ('all'). Null when the step has no
+ * units or cannot keep any (its commands, git answers or traceability say so: it runs whole).
+ * Units are only ever kept where every path the last run saw is accounted for: a change the record
+ * cannot place makes every command 'all'.
+ * @param {StepRecord | undefined} record
+ * @param {{ cache: StatCache, signature: string, commands: number, runGit?: (cmd: GitCommand) => string }} options
+ * @returns {UnitDecision | null}
+ */
+export function unitPlan(record, { cache, signature, commands, runGit = gitDigest }) {
+  if (!record?.units || !record.cmdShared || !record.unitRun) return null;
+  if (record.signature !== signature || record.untraceable.length || record.cmdShared.length !== commands) return null;
+  if (record.git.some((cmd) => runGit(cmd) !== cmd.out)) return null;
+  const changed = new Set(changedPaths(record, { cache }));
+  /** @type {Set<string>} */
+  const stale = new Set();
+  for (const [id, list] of Object.entries(record.units)) if (list.some((p) => changed.has(p))) stale.add(id);
+  // A changed path no unit owns, nothing declared free and no command is known to have touched:
+  // the record cannot place it, so nothing is kept.
+  const placed = new Set([...Object.values(record.units).flat(), ...(record.free || []), ...record.cmdShared.flat()]);
+  const unplaced = [...changed].some((p) => !placed.has(p));
+  const modes = record.cmdShared.map((list) => (unplaced || list.some((p) => changed.has(p)) ? 'all' : 'units'));
+  return { modes: /** @type {('units' | 'all')[]} */ (modes), stale: [...stale].sort(), known: Object.keys(record.units).sort(), changed: changed.size };
 }
 
 /**

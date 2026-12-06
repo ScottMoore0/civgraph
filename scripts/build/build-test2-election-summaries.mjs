@@ -5,10 +5,11 @@
  * catalogue/diagnostic work without parsing every result bundle at startup.
  */
 
-import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { writeStableGeneratedJson } from '../lib/stable-generated-json.mjs';
-import { ELECTION_MANIFEST, ELECTION_SUMMARY_DIR } from '@civgraph/loader/paths.mjs';
+import { ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_SUMMARY_DIR } from '@civgraph/loader/paths.mjs';
+import { declareRoot, inUnit, readThisRunCache, unitPlan } from '@civgraph/loader/units.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { seatCountsByParty } from '@civgraph/core/election-domain.mjs';
 
@@ -139,21 +140,36 @@ function summarizeBundle(entry, bundle) {
 
 function build() {
   const manifest = readJson(MANIFEST_PATH);
-  rmSync(SUMMARY_DIR, { recursive: true, force: true });
+  // Units (records:build, @civgraph/loader/units.mjs): the summary of an election the manifest step
+  // kept is kept too (its entry and its bundle are as they were); the rest are written again.
+  const plan = unitPlan();
+  for (const root of [ELECTION_BUNDLE_DIR, SUMMARY_DIR]) declareRoot(root);
+  /** @type {{ rebuilt?: string[] } | null} */
+  const manifestRun = plan?.mode === 'units' ? readThisRunCache(plan, 'elections-manifest') : null;
+  const rebuilt = manifestRun?.rebuilt ? new Set(manifestRun.rebuilt) : null;
+  if (!rebuilt) rmSync(SUMMARY_DIR, { recursive: true, force: true });
   mkdirSync(SUMMARY_DIR, { recursive: true });
   let written = 0;
+  /** @type {Set<string>} */
+  const files = new Set();
 
   const elections = (manifest.elections || []).map((/** @type {ManifestEntry} */ entry) => {
     if (!entry.resultUrl) return entry;
     const source = localPathForUrl(entry.resultUrl);
     if (!source || !existsSync(source)) return entry;
-    const bundle = readJson(source);
     const fileName = `${safeFileName(entry.key)}.json`;
     const summaryUrl = `/render/metadata/elections-test2-summaries/${fileName}`;
-    writeJsonIfChanged(path.join(SUMMARY_DIR, fileName), summarizeBundle(entry, bundle));
+    files.add(fileName);
+    const target = path.join(SUMMARY_DIR, fileName);
+    if (rebuilt && !rebuilt.has(String(entry.key)) && existsSync(target)) return { ...entry, summaryUrl };
+    inUnit(String(entry.key), () => writeJsonIfChanged(target, summarizeBundle(entry, readJson(source))));
     written += 1;
     return { ...entry, summaryUrl };
   });
+  // A kept run removes the summaries of elections it no longer has (a full run emptied the folder).
+  if (rebuilt) {
+    for (const file of readdirSync(SUMMARY_DIR)) if (file.endsWith('.json') && !files.has(file)) rmSync(path.join(SUMMARY_DIR, file), { force: true });
+  }
 
   writeJsonIfChanged(MANIFEST_PATH, {
     ...manifest,
