@@ -1,14 +1,19 @@
 /**
- * The Elections app's page titles before any script runs (plan step 1.3): the shell the app serves
+ * The Elections app's page heads before any script runs (plan step 1.3): the shell the app serves
  * at every /elections/ address (site/apps/elections/index.html) gets the <title> its view would
  * set, from the route (core elections-app-routes) and the names the records hold: the election's
- * title, the contest's, the body's, the person's or the area's. The app is not public yet: the
- * page keeps its noindex and gets no canonical (owner decision O1 pending), only its title.
+ * title, the contest's, the body's, the person's or the area's; and the page's description, its
+ * canonical address and its share tags' description and address (w46-elections-ready). The
+ * app's pages are canonical, not Browse's (owner decision O1, 28 Nov 2026).
+ *
+ * The app is public (owner's approval; the go-public change set, docs/tasks/elections-go-public.patch):
+ * its answers carry no noindex, and the head fills the shell's canonical link and share tags and
+ * adds the page's structured data (JSON-LD).
  * Served by functions/elections/[[path]].js.
  */
-import { binding } from '@civgraph/config';
+import { SITE, binding } from '@civgraph/config';
 import { fromD1 } from '@civgraph/storage/d1.js';
-import { documentTitle, parseElectionsRoute, routeTitle } from '@civgraph/core/elections-app-routes.mjs';
+import { documentTitle, parseElectionsRoute, routeDescription, routePath, routeTitle } from '@civgraph/core/elections-app-routes.mjs';
 import { resolveElectionSlugAlias } from '@civgraph/core/election-slug-aliases.js';
 import { ELECTIONS_API, ELECTION_CARDS } from '../../queries/elections.js';
 import { CARDS } from '../../queries/cards.js';
@@ -20,9 +25,18 @@ import { previewFeatureOf, previewOn } from '../elections-preview/switch.js';
 
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
 /** @typedef {import('@civgraph/core/elections-app-routes.mjs').RouteNames} RouteNames */
+/**
+ * The names a route's head needs, and for an election or a contest its own slug (an old slug or
+ * a key asked for is answered at the current one), date and body.
+ * @typedef {RouteNames & { slug?: string | null, date?: string | null, organizer?: string | null }} HeadNames
+ */
+/**
+ * A page's head: title, description, canonical address and structured data (null for none).
+ * @typedef {{ title: string, description: string, canonical: string, jsonLd: Record<string, unknown> | null }} Head
+ */
 
-/** The app is not public until the owner says so (the go-public patch turns this off). */
-export const ELECTIONS_APP_NOINDEX = true;
+/** The app is public (owner's approval): no noindex on its pages. */
+export const ELECTIONS_APP_NOINDEX = false;
 
 const htmlEscape = (/** @type {unknown} */ value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -33,17 +47,19 @@ const text = (row, col) => (row && typeof row[col] === 'string' && row[col] ? /*
 /**
  * The names a route's title needs, from the records.
  * @param {RecordStore} db @param {import('@civgraph/core/elections-app-routes.mjs').Route} route
- * @returns {Promise<RouteNames>}
+ * @returns {Promise<HeadNames>}
  */
 export async function routeNames(db, route) {
   if ((route.view === 'election' || route.view === 'contest') && route.election) {
     const wanted = resolveElectionSlugAlias(route.election) || route.election;
     const card = /** @type {Record<string, unknown> | null} */ (await db.first(ELECTION_CARDS.slugFor, [wanted]));
-    const head = text(card, 'slug') ? /** @type {Record<string, unknown> | null} */ (await db.first(ELECTION_CARDS.head, [text(card, 'slug')])) : null;
+    const slug = text(card, 'slug');
+    const head = slug ? /** @type {Record<string, unknown> | null} */ (await db.first(ELECTION_CARDS.head, [slug])) : null;
     const election = text(head, 'title');
-    if (route.view === 'election' || !route.contest || !text(head, 'key')) return { election };
+    const facts = { slug: election ? slug : null, date: text(head, 'date'), organizer: text(head, 'body') };
+    if (route.view === 'election' || !route.contest || !text(head, 'key')) return { election, ...facts };
     const contest = text(/** @type {Record<string, unknown> | null} */ (await db.first(ELECTIONS_API.contestNameBySlug, [text(head, 'key'), route.contest])), 'name');
-    return { election, contest };
+    return { election, contest, ...facts };
   }
   if (route.view === 'body' && route.body) return { body: text(/** @type {Record<string, unknown> | null} */ (await db.first(ELECTIONS_API.bodyName, [route.body])), 'body') };
   if (route.view === 'person' && route.person) return { person: text(/** @type {Record<string, unknown> | null} */ (await db.first(CARDS.bySlug('person_cards', 'title'), [route.person])), 'title') };
@@ -65,7 +81,62 @@ export function withTitle(html, title) {
 }
 
 /**
- * GET /elections/…: the app shell with its page's title. A lookup that fails (no binding, a query
+ * A route's head (pure): its title, its description (core routeDescription), its canonical
+ * address under /elections/ (core routePath, at the election's own slug where one was found), and,
+ * when `structured`, schema.org data for an election or a contest page (an Event, as Browse's
+ * election pages give, packages/ui/src/templates/records/election.js) or the home page (a
+ * WebSite).
+ * @param {import('@civgraph/core/elections-app-routes.mjs').Route} route @param {HeadNames} names
+ * @param {{ origin: string, structured: boolean, title?: string | null }} opts  title: the page's own, where it is not the route's (the lookup's place)
+ * @returns {Head}
+ */
+export function routeHead(route, names, { origin, structured, title = null }) {
+  const pageTitle = title ?? routeTitle(route, names);
+  const canonical = `${origin}${routePath(route, names.slug || null)}`;
+  const description = routeDescription(route, names);
+  /** @type {Record<string, unknown> | null} */
+  let jsonLd = null;
+  if (structured && route.view === 'home') jsonLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: documentTitle(null), url: canonical, description };
+  if (structured && (route.view === 'election' || route.view === 'contest') && names.election && pageTitle) {
+    jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: pageTitle,
+      url: canonical,
+      description,
+      ...(names.date ? { startDate: names.date } : {}),
+      ...(route.view === 'contest' && names.contest ? { location: { '@type': 'Place', name: names.contest } } : {}),
+      ...(names.organizer ? { organizer: { '@type': 'Organization', name: names.organizer } } : {}),
+    };
+  }
+  return { title: documentTitle(pageTitle), description, canonical, jsonLd };
+}
+
+/**
+ * The shell with a page's head written in: its title (withTitle), its description in the
+ * description and share tags, its canonical address in the canonical link and og:url, and its
+ * structured data before </head>. String edits on our own file: a tag the shell does not have is
+ * not added (the hidden app's shell has no canonical or share tags), and a pattern that no longer
+ * matches leaves it as it was.
+ * @param {string} html @param {Head} head
+ */
+export function withHead(html, head) {
+  const d = htmlEscape(head.description);
+  const c = htmlEscape(head.canonical);
+  const out = withTitle(html, head.title)
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/i, `$1${d}$2`)
+    .replace(/(<meta\s+property="og:description"\s+content=")[^"]*(")/i, `$1${d}$2`)
+    .replace(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/i, `$1${d}$2`)
+    .replace(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, `$1${c}$2`)
+    .replace(/(<meta\s+property="og:url"\s+content=")[^"]*(")/i, `$1${c}$2`);
+  if (!head.jsonLd) return out;
+  // JSON in a <script> must not be able to close it: escape every "<" (as the shell template does).
+  const ld = `<script type="application/ld+json">${JSON.stringify(head.jsonLd).replace(/</g, '\\u003c')}</script>`;
+  return out.replace(/<\/head>/i, () => `${ld}\n</head>`);
+}
+
+/**
+ * GET /elections/…: the app shell with its page's head (routeHead, withHead). A lookup that fails (no binding, a query
  * error) leaves the app's name: the page still loads, and the app sets the title as before.
  * @param {FunctionContext} context
  */
@@ -83,7 +154,7 @@ export async function serveElectionsShell(context) {
   // An unreleased feature's pages answer 404 unless its switch is on (the app then shows "Not found").
   const feature = previewFeatureOf(route.view);
   const hidden = !!feature && !previewOn(context.env, feature);
-  /** @type {RouteNames} */
+  /** @type {HeadNames} */
   let names = {};
   const bound = binding(context.env, 'ELECTIONS_DB');
   if (bound && route.view !== 'home' && !feature) {
@@ -109,7 +180,8 @@ export async function serveElectionsShell(context) {
     page = withView(page, done.body);
     if (done.place) title = `${done.place} – ${title}`;
   }
-  return new Response(withTitle(page, documentTitle(title)), { status: asset.status === 200 ? 200 : asset.status, headers });
+  const head = routeHead(route, names, { origin: SITE.origin, structured: !ELECTIONS_APP_NOINDEX, title });
+  return new Response(withHead(page, head), { status: asset.status === 200 ? 200 : asset.status, headers });
 }
 
 /**

@@ -24,6 +24,8 @@
  * @typedef {CitationsAnswer['citations'][number]} Citation  one original source of a contest
  */
 
+import { contestNames } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+
 const API = '/_api/elections';
 /** @type {Map<string, Promise<unknown>>} */
 const cache = new Map();
@@ -50,6 +52,33 @@ export function readerTitles(value) {
   return value;
 }
 
+/** The fields that hold a contest's name. */
+const NAME_FIELDS = new Set(['constituency', 'resultName', 'contest', 'contestName', 'name']);
+/** A contest name of the registry inside a title ("2009 Dublin South-Central by-election"), longest first. */
+const IN_TITLE = new RegExp(`\\b(?:${Object.keys(contestNames).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
+
+/**
+ * A contest's name with the hyphen or accent its record lacks (the election-types registry's
+ * contestNames: "Carlow Kilkenny" reads "Carlow-Kilkenny"), in an answer's name and title fields,
+ * at any depth. A slug, key or address is never touched. Returns the value it was given, changed
+ * in place.
+ * @template T
+ * @param {T} value
+ * @returns {T}
+ */
+export function readerNames(value) {
+  if (Array.isArray(value)) { for (const v of value) readerNames(v); return value; }
+  if (value && typeof value === 'object') {
+    const o = /** @type {Record<string, unknown>} */ (value);
+    for (const [k, v] of Object.entries(o)) {
+      if (typeof v === 'string') {
+        if (NAME_FIELDS.has(k)) { if (Object.hasOwn(contestNames, v)) o[k] = contestNames[v]; } else if (/title$/i.test(k)) o[k] = v.replace(IN_TITLE, (m) => contestNames[m] || m);
+      } else if (v && typeof v === 'object') readerNames(v);
+    }
+  }
+  return value;
+}
+
 /** GET a JSON answer of the elections API, once per URL. */
 /** @param {Record<string, string | number | null | undefined>} params @returns {Promise<unknown>} */
 export function getJson(params) {
@@ -64,7 +93,7 @@ function fetchOnce(base, params) {
   if (!cache.has(url)) {
     cache.set(url, fetch(url, { headers: { Accept: 'application/json' } }).then(async (res) => {
       if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
-      return readerTitles(await res.json());
+      return readerNames(readerTitles(await res.json()));
     }).catch((err) => { cache.delete(url); throw err; }));
   }
   return /** @type {Promise<unknown>} */ (cache.get(url));

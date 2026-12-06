@@ -14,7 +14,7 @@
  */
 import { candidateReturnWithoutPoll, contestPollStatus } from '../../../pkg/core/src/unopposed.mjs';
 import { contestStages, electionOrder } from '../../../pkg/core/src/stv-stages.mjs';
-import { nonTransferableNoteFor, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
+import { nonTransferableNoteFor, paperValueFor, votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { contestCountWord } from '../../../pkg/core/src/contest-outcomes.mjs';
 import { num } from './format.js';
 
@@ -150,8 +150,9 @@ export function countSheet(candidates, contest = {}) {
     seats: num(contest.seatsTotal),
     word: contestCountWord({ bodySlug: /** @type {string} */ (contest.bodySlug ?? ''), contest: /** @type {string} */ (contest.name ?? '') }),
     // Only a transferable vote has non-transferable papers: no note on a party-list
-    // contest (the 1996 Forum's lists carried the STV note, benchmark of 29 Nov 2026, fix 6).
-    ntNote: isListSystem(contest.votingSystem) ? null : nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name }),
+    // contest (the 1996 Forum's lists carried the STV note, benchmark of 29 Nov 2026, fix 6), nor
+    // on a first-past-the-post one (Westminster's did, benchmark of 6 Dec 2026, bug 3).
+    ntNote: contest.votingSystem && !votingSystemsWithTransfers.includes(String(contest.votingSystem)) ? null : nonTransferableNoteFor({ bodySlug: contest.bodySlug, votingSystem: contest.votingSystem, contest: contest.name }),
     // A ballot paper's value in the printed figures, and whether the figures shown are those values.
     paper,
     showsValues: paper > 1 && !!contest.showValues,
@@ -200,11 +201,14 @@ export function transferStages(sheet) {
 
 /**
  * Each candidate's progress to the quota at the last stage they have (0..1+), for the quota bars.
+ * None where the later counts are not on file and a member was elected on them: the first
+ * preferences would draw a member far short of the quota (Dublin Central 1989, benchmark of
+ * 6 Dec 2026, bug 10).
  * @param {ReturnType<typeof countSheet>} sheet
  */
 export function quotaProgress(sheet) {
   if (!sheet.quota) return [];
-  return sheet.rows.map((r) => {
+  const progress = sheet.rows.map((r) => {
     // The highest total a candidate reached: an excluded candidate's total drops to 0 after
     // their votes are distributed, and an elected one's falls back to the quota after a surplus.
     const totals = r.cells.filter((k) => k.total !== null && (sheet.kind === 'stages' || k.count === 1)).map((k) => /** @type {number} */ (k.total));
@@ -212,6 +216,7 @@ export function quotaProgress(sheet) {
     const first = r.firstPrefs;
     return { id: r.id, name: r.name, party: r.party, colour: r.colour, first, total, ratio: total !== null ? total / /** @type {number} */ (sheet.quota) : null, elected: r.elected };
   });
+  return sheet.kind !== 'stages' && progress.some((p) => p.elected && p.ratio !== null && p.ratio < 1) ? [] : progress;
 }
 
 /** The majority of a first-past-the-post contest (winner minus runner-up), or null. */

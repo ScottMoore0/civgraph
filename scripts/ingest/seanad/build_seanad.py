@@ -15,9 +15,13 @@ the winners (winners_only.py): the general elections of 1938-1997 and the by-ele
 An election is filed under the day the Oireachtas gives as the start of that Seanad's term
 (api.oireachtas.ie houses): polling for a Seanad general election runs by post over several
 weeks, and the term starts when the panel polls close. A contest is written only when its count
-adds up (see check_contest); one that does not is reported and left out, never forced.
+adds up (see check_contest); one that does not is read from the official result volume where
+data/elections/seanad-official-counts.json holds it (official_counts.py), else reported and left
+out, never forced.
 
-  python scripts/ingest/seanad/build_seanad.py --ie <irelandelection structured dir> [--report <csv>]
+  python scripts/ingest/seanad/build_seanad.py --ie <irelandelection structured dir> [--report <csv>] [--official-only]
+--official-only writes just the contests of seanad-official-counts.json, adding them to the
+election files, the index and the links already on file.
 """
 from __future__ import annotations
 
@@ -25,9 +29,11 @@ import argparse
 import csv
 import json
 import re
+import runpy
 import sys
 import unicodedata
 from pathlib import Path
+from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[3]
 CACHE = REPO / '.cache' / 'seanad'
@@ -118,7 +124,8 @@ def member_checks() -> dict[tuple[str, str, str], dict]:
     """The winners whose match was checked by hand (data/elections/persons/seanad-member-checks.csv):
     each row names the election, contest and winner as written, the Oireachtas member code, the
     verdict ('accept': join to that code; 'unjoined': no code; winners_only.py also reads
-    'accept-without-ie-id', join to the code but carry no IrelandElection.com person id, and 'not-seated', the
+    'accept-without-ie-id', join to the code but carry no IrelandElection.com person id; 'not-elected': a losing
+    candidate who sat in another term, joined to that code, IrelandElection.com's person id not carried; and 'not-seated', the
     Oireachtas record is no winner of that contest) and the evidence (the member's panel or
     university and term in the Oireachtas record). Keyed by (election, contest, name), a
     not-seated row by (election, contest, member code)."""
@@ -130,7 +137,7 @@ def member_checks() -> dict[tuple[str, str, str], dict]:
     for row in rows:
         # A not-seated row (an Oireachtas record that is no winner) is keyed by its member code.
         key = (row['election'], row['contest'], row['oireachtas_code'] if row['verdict'] == 'not-seated' else row['name'])
-        if key in out or row['verdict'] not in ('accept', 'accept-without-ie-id', 'unjoined', 'not-seated'):
+        if key in out or row['verdict'] not in ('accept', 'accept-without-ie-id', 'not-elected', 'unjoined', 'not-seated'):
             sys.exit(f'FAIL: {CHECKS.name}: {key} is listed twice or has an unknown verdict')
         out[key] = row
     return out
@@ -258,6 +265,13 @@ def contest_file(contest: str, date: str, house: dict, ie: dict, links: list, do
                     doubtful.append({'election': date, 'contest': contest, 'name': name, 'oireachtas': member['name'], 'code': member['code'], 'note': f'matched by {how}'})
             else:
                 doubtful.append({'election': date, 'contest': contest, 'name': name, 'oireachtas': '', 'code': '', 'note': f'no Oireachtas member matched ({how})'})
+        elif (CHECKED.get((f'{SLUG}__{date}', contest, name)) or {}).get('verdict') == 'not-elected':
+            USED_CHECKS.add((f'{SLUG}__{date}', contest, name))
+            for row in rows:
+                if row['Candidate_Id'] == str(index + 1):
+                    row['source_person_id'] = ''
+            links.append({'system': 'oireachtas', 'id': CHECKED[(f'{SLUG}__{date}', contest, name)]['oireachtas_code'], 'election': f'{SLUG}__{date}',
+                          'constituency': contest, 'name': name, 'candidateId': str(index + 1), 'confidence': 'high'})
     valid_poll = sum(c['first_pref'] or 0 for c in ie['candidates'])
     info = {
         'Constituency_Name': contest,
@@ -370,10 +384,33 @@ def run_free_state(links: list, dates: dict) -> int:
     return len(by_day)
 
 
+def add_to_files(dates: dict, links: list, doubtful: list) -> None:
+    """--official-only: add the contests written to their elections' _index.json, to the elections
+    index and to the member links, leaving everything else on file as it is."""
+    index = json.loads(INDEX.read_text(encoding='utf-8'))
+    body = next(b for b in index['bodies'] if b.get('slug') == SLUG)
+    for date, items in dates.items():
+        path = OUT / date / '_index.json'
+        names = {i['name'] for i in items}
+        held = [i for i in json.loads(path.read_text(encoding='utf-8')) if i['name'] not in names] + items
+        held.sort(key=lambda i: CONTESTS.index(i['name']))
+        path.write_text(json.dumps(held, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+        next(d for d in body['dates'] if d['date'] == date)['constituencies'] = [i['name'] for i in held]
+    INDEX.write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
+    official = json.loads(OFFICIAL.read_text(encoding='utf-8'))
+    added = {(l['election'], l['constituency']) for l in links}
+    official['links'] = [l for l in official['links'] if (l.get('election'), l.get('constituency')) not in added] + links
+    OFFICIAL.write_text(json.dumps(official, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
+    for row in doubtful:
+        print(f"{row['election']} {row['contest']} {row['name']}: {row['note']}", file=sys.stderr)
+    print(f'{sum(len(v) for v in dates.values())} official contests written; {len(links)} winners linked')
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument('--ie', required=True, help="IrelandElection.com's structured folder (index.jsonl, contests/)")
     parser.add_argument('--report', help='write the doubtful matches and the contests left out to this CSV')
+    parser.add_argument('--official-only', action='store_true', help='write only the contests of data/elections/seanad-official-counts.json')
     args = parser.parse_args(argv)
     ie_dir = Path(args.ie)
     IE_OFFICIAL.update(ie_official_ids())
@@ -382,23 +419,35 @@ def main(argv: list[str]) -> int:
     contests = [json.loads(line) for line in (ie_dir / 'index.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
     contests = [c for c in contests if c['election_type'] == 'seanad' and c['constituency'] in CONTESTS and c['num_counts']]
     links, doubtful, left_out, dates = [], [], [], {}
+    official_counts = SimpleNamespace(**runpy.run_path(str(Path(__file__).resolve().parent / 'official_counts.py')))
+    sheets = official_counts.load(REPO)
+    if args.official_only:
+        contests = [c for c in contests if c['key'] in sheets]
     for entry in sorted(contests, key=lambda c: (c['key'].split('_')[1], CONTESTS.index(c['constituency']))):
         house_no = int(entry['key'].split('_')[1]) - IE_FIRST_ELECTION + FIRST_HOUSE
         house = terms[house_no]
         date = house['dateRange']['start']
         ie = json.loads((ie_dir / 'contests' / f"{entry['key']}.json").read_text(encoding='utf-8'))
+        sheet = sheets.get(entry['key'])
+        if sheet:
+            ie = official_counts.as_parsed(ie, sheet, fold)
         problems = check_contest(entry['constituency'], ie)
         if problems:
             left_out.append({'election': date, 'contest': entry['constituency'], 'name': '', 'oireachtas': '', 'code': '', 'note': '; '.join(problems)})
             print(f"{date} {entry['constituency']}: does not add up: {'; '.join(problems)}", file=sys.stderr)
             continue
         data = contest_file(entry['constituency'], date, house, ie, links, doubtful, members_of(house_no))
+        if sheet:
+            data = official_counts.finish(data, sheet, house, entry['constituency'] in PANELS)
         folder = OUT / date
         folder.mkdir(parents=True, exist_ok=True)
         name = f"{slugify(entry['constituency'])}.json"
         (folder / name).write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
         dates.setdefault(date, []).append({'name': entry['constituency'], 'seats': int(ie['seats']), 'candidates': len(ie['candidates']),
                                            'quota': ie['quota'], 'file': name})
+    if args.official_only:
+        add_to_files(dates, links, doubtful)
+        return 0
     winners_only = run_winners_only(terms, ie_dir, links, doubtful, dates)
     winners_only += run_free_state(links, dates)
     for date, items in dates.items():

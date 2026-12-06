@@ -1571,6 +1571,28 @@ export const NO_PARTY_RECORDED = 'No party recorded';
 export const NO_LABEL = 'No label';
 
 /**
+ * The seats one elected row filled: a party list (the 1996 Forum) the members it returned
+ * (seatsWonBy, the seat-sum gate's rule), any other elected candidate one.
+ * @param {unknown} candidate  a row already known to be elected
+ * @returns {number}
+ */
+export function seatsOfElected(candidate) {
+  return isPartyListCandidacy(/** @type {object | null | undefined} */ (candidate)) ? seatsWonBy(/** @type {{ elected?: unknown, seats?: unknown }} */ (candidate)) || 1 : 1;
+}
+
+/**
+ * The seats a contest's elected rows filled (Σ seatsOfElected): the Forum's 5 for a constituency
+ * whose three lists returned two, two and one members.
+ * @param {ReadonlyArray<unknown>} elected
+ * @returns {number}
+ */
+export function electedSeatCount(elected) {
+  let sum = 0;
+  for (const candidate of elected || []) sum += seatsOfElected(candidate);
+  return sum;
+}
+
+/**
  * The seats each party won in one contest, from its elected candidates: party -> seats, in the
  * order the Elections app's results map ranks them (site/apps/elections/lib/most-seats.js): most
  * seats first, then most first-preference votes of the party's elected, then name; no party is
@@ -1587,7 +1609,7 @@ export function seatCountsByParty(elected) {
   for (const candidate of elected || []) {
     const party = String(candidate?.party || '').trim() || NO_PARTY_RECORDED;
     const row = by.get(party) || { seats: 0, votes: 0 };
-    row.seats += 1;
+    row.seats += seatsOfElected(candidate);
     row.votes += Number(candidate?.firstPrefs) > 0 ? Number(candidate?.firstPrefs) : 0;
     by.set(party, row);
   }

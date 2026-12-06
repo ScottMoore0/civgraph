@@ -554,6 +554,14 @@ export default {
    "#cc5a1e"
   ],
   [
+   "solidarity–people before profit",
+   "#8e2420"
+  ],
+  [
+   "100% redress",
+   "#f90606"
+  ],
+  [
    "no label",
    "#d4d4d4"
   ]
@@ -600,6 +608,10 @@ export default {
   "no label"
  ],
  "electionsById": [
+  [
+   "100-redress",
+   "#f90606"
+  ],
   [
    "all-for-ireland",
    "#66ff99"

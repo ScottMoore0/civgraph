@@ -67,6 +67,16 @@
         }
       }
     },
+    "contestNames": {
+      "type": "object",
+      "description": "A contest's record name and how the Elections app writes it, with the hyphen or accent the record name lacks.",
+      "required": ["about", "names"],
+      "additionalProperties": false,
+      "properties": {
+        "about": { "type": "string", "minLength": 1 },
+        "names": { "type": "object", "additionalProperties": { "type": "string", "minLength": 1 } }
+      }
+    },
     "pagesOnly": {
       "type": "object",
       "description": "Contests shown on their own pages only, left out of the Elections app's tools: in a rule's body, the contests it names.",

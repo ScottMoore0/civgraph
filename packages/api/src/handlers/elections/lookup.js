@@ -5,7 +5,8 @@
  *   GET /_api/elections?view=lookup&place=<place id>
  *
  * A Northern Ireland postcode (only its district or sector is read) or a Republic townland or
- * electoral division name finds its places in the names index; one place (or place=) is answered
+ * electoral division name finds its places in the names index, and the constituencies and wards
+ * of that name (`areas`); one place (or place=) is answered
  * with every election contest held on a boundary feature it lies in, with its share there and who
  * won. The names and each place's boundary shares are static files on the public bucket
  * (ELECTION_DATA.lookup, scripts/build/elections-app/place_lookup.py); the contests and winners
@@ -19,12 +20,14 @@ import { blobStore } from '@civgraph/storage/blob-bindings.js';
 import {
   contestsOf, foldPlaceName, layerParts, lookupQuery, matchNames, nameKey, readPostcode, postcodePlaceId, shardFile, shardOf,
 } from '@civgraph/core/place-lookup.mjs';
+import { slugify } from '@civgraph/core/format.js';
 import { ELECTIONS_API } from '../../queries/elections.js';
 
 /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
 /** @typedef {import('@civgraph/storage/blob.js').BlobStore} BlobStore */
 /** @typedef {import('@civgraph/core/place-lookup.mjs').LookupAnswer} LookupAnswer */
 /** @typedef {import('@civgraph/core/place-lookup.mjs').PlaceMatch} PlaceMatch */
+/** @typedef {import('@civgraph/core/place-lookup.mjs').LookupArea} LookupArea */
 /**
  * @typedef {{ layers: Array<{ layerIds: string[] }>, shards: number, credits?: Record<string, string> }} LookupIndex
  * @typedef {{ name: string, kind: string, county: string, ed: string, district: string, parts: Array<[number, string, number]> }} PlaceRecord
@@ -60,6 +63,8 @@ export async function lookupAnswer(db, bucket, ask) {
   const query = lookupQuery(ask.q || '');
   /** @type {PlaceMatch[]} */
   let matches = [];
+  /** @type {LookupArea[]} */
+  let areas = [];
   /** @type {{ id: string, record: PlaceRecord } | null} */
   let chosen = null;
   const wantId = String(ask.place || '').trim();
@@ -77,14 +82,18 @@ export async function lookupAnswer(db, bucket, ask) {
     } else {
       const file = /** @type {{ entries?: import('@civgraph/core/place-lookup.mjs').NameEntry[] } | null} */ (await bucket.json(`${ELECTION_DATA.lookup}names/${nameKey(foldPlaceName(query))}.json`));
       matches = matchNames(file?.entries || [], query);
-      if (matches.length === 1) {
+      // A name that constituencies or wards carry too ("Galway") is a choice: opening the one
+      // townland of that name took a reader asking for the city to County Limerick.
+      const slug = slugify(query);
+      areas = slug ? /** @type {LookupArea[]} */ (/** @type {unknown} */ (await db.all(ELECTIONS_API.areasNamed, [slug]))) : [];
+      if (matches.length === 1 && !areas.length) {
         const only = /** @type {PlaceMatch} */ (matches[0]);
         const record = await placeRecord(bucket, index, only.id);
         if (record) chosen = { id: only.id, record };
       }
     }
   }
-  if (!chosen) return { schemaVersion: 1, query, matches, place: null, contests: [], credits: index.credits || {} };
+  if (!chosen) return { schemaVersion: 1, query, matches, areas, place: null, contests: [], credits: index.credits || {} };
   const parts = layerParts(chosen.record.parts || [], index.layers);
   const rows = parts.length ? await db.all(ELECTIONS_API.placeContests, [JSON.stringify(parts)]) : [];
   const place = asMatch(chosen.id, chosen.record);

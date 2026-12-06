@@ -228,6 +228,20 @@ def read_places(args):
     return places, eds
 
 
+def with_fallback_ids(layer, key, layer_ids):
+    """The layer with an id for each feature that has none in its id property: "<layer id>-test-<row>",
+    the id the election features are matched under (contest_features.feature_id). Northern
+    Ireland's 25 constituencies of 1885 have no OBJECTID, so a BT postcode found no Westminster
+    contest before 1922 (Elections benchmark of 6 Dec 2026, bug 5). One copy a layer id where
+    several layers share the file."""
+    blank = layer[key].isna()
+    if not blank.any():
+        return layer
+    known = layer[~blank].assign(**{key: layer.loc[~blank, key].map(feature_id)})
+    rows = [known] + [layer[blank].assign(**{key: [f'{lid}-test-{i}' for i in layer.index[blank]]}) for lid in sorted(layer_ids)]
+    return gpd.GeoDataFrame(pd.concat(rows), crs=layer.crs)
+
+
 def shares(places, layer, key):
     """[(place id, feature id, share)] for every place and the features it falls in."""
     lay = layer[[key, 'geometry']].rename(columns={key: 'fid'})
@@ -304,7 +318,7 @@ def main():
         idx = len(layer_index)
         layer_index.append({'layerIds': sorted(spec['layerIds'])})
         n = 0
-        for pid, fid, share in shares(places, layer, key):
+        for pid, fid, share in shares(places, with_fallback_ids(layer, key, spec['layerIds']), key):
             if fid is None:
                 continue
             by_place.setdefault(pid, []).append([idx, fid, int(round(share * 1000))])

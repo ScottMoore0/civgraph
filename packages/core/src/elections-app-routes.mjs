@@ -107,3 +107,60 @@ export function routeTitle(route, names) {
   if (route.view === 'area') return names.area || null;
   return null;
 }
+
+/**
+ * The app's own description: the home page's, and any page whose names the records do not hold
+ * (site/apps/elections/index.template.html carries the same words).
+ */
+export const APP_DESCRIPTION = 'Election results for Ireland and Northern Ireland: seats, votes, full STV count sheets and transfers, pivot tables, maps and comparisons, each figure with its source.';
+
+/**
+ * Each record page's description, for search results and link previews (plan step 1.3, written
+ * by the Pages Function before any script runs; w46-elections-ready). {election}, {contest},
+ * {body}, {person} and {area} are the names the records hold. Keys of
+ * data/i18n/strings/elections.txt.
+ */
+export const ROUTE_DESCRIPTIONS = Object.freeze({
+  election: 'Results of the {election}: seats and votes by party, and each contest with its sources.',
+  contest: '{contest} at the {election}: the candidates, their votes and the count, with the sources of each figure.',
+  body: 'The elections of {body} on file at Civgraph, with their dates, seats and results.',
+  person: '{person}: the candidacies on file at Civgraph, with votes and results.',
+  area: 'The contests held as {area} on file at Civgraph, with candidates, votes and results.',
+});
+
+/**
+ * The description of a route's page: the record page's own where the names it needs are held,
+ * else the app's.
+ * @param {Route} route @param {RouteNames} names
+ * @returns {string}
+ */
+export function routeDescription(route, names) {
+  const fill = (/** @type {string} */ pattern, /** @type {Record<string, string>} */ values) => pattern.replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
+  if (route.view === 'contest' && names.contest && names.election) return fill(ROUTE_DESCRIPTIONS.contest, { contest: names.contest, election: names.election });
+  if ((route.view === 'election' || route.view === 'contest') && names.election) return fill(ROUTE_DESCRIPTIONS.election, { election: names.election });
+  if (route.view === 'body' && names.body) return fill(ROUTE_DESCRIPTIONS.body, { body: names.body });
+  if (route.view === 'person' && names.person) return fill(ROUTE_DESCRIPTIONS.person, { person: names.person });
+  if (route.view === 'area' && names.area) return fill(ROUTE_DESCRIPTIONS.area, { area: names.area });
+  return APP_DESCRIPTION;
+}
+
+/**
+ * The path a route's page is known by (its canonical address): always under /elections/, never
+ * the file address /apps/elections/, with no query (a tool's state), and with the election's
+ * own slug where an old one or a key was asked for (`electionSlug`, from the records).
+ * @param {Route} route @param {string | null} [electionSlug]
+ * @returns {string}
+ */
+export function routePath(route, electionSlug = null) {
+  const seg = (/** @type {string | undefined} */ s) => encodeURIComponent(String(s || ''));
+  const base = BASES[0];
+  if (route.view === 'home') return `${base}/`;
+  if (TOOLS.includes(route.view)) return `${base}/${route.view}/`;
+  if (route.view === 'live') return route.contest ? `${base}/live/${seg(route.contest)}/` : `${base}/live/`;
+  if (route.view === 'body') return `${base}/body/${seg(route.body)}/`;
+  if (route.view === 'area') return `${base}/area/${seg(route.area)}/`;
+  if (route.view === 'person') return `${base}/person/${seg(route.person)}/`;
+  const election = seg(electionSlug || route.election);
+  if (route.view === 'contest') return `${base}/${election}/${seg(route.contest)}/`;
+  return `${base}/${election}/`;
+}

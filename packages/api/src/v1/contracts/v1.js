@@ -87,7 +87,9 @@ const CONTEST = obj({ constituency: object, feature: either('object', 'null'), c
 const strOrNull = either('string', 'null');
 // A place of the place lookup (owner O-B, 29 Nov 2026): its id, name, kind and where it is.
 const LOOKUP_PLACE = obj({ id: str, name: str, kind: str, county: str, ed: str, district: str });
-const LOOKUP = obj({ schemaVersion: num, query: str, matches: arr(LOOKUP_PLACE), place: { anyOf: [LOOKUP_PLACE, { type: 'null' }] }, contests: arr(obj({ key: str, slug: strOrNull, title: str, body: str, bodySlug: str, date: str, seq: num, contest: str, contestSlug: strOrNull, share: num, winners: arr(obj({ name: str, party: strOrNull, personSlug: strOrNull })) }, ['key', 'title', 'body', 'date', 'seq', 'contest', 'share', 'winners'])) }, ['schemaVersion', 'query', 'matches', 'place', 'contests']);
+// The electoral areas of the name asked for (6 Dec 2026, w47-elections-bugs): given when no one place is shown.
+const LOOKUP_AREA = obj({ slug: str, name: str, contests: num, bodies: num, body: str, firstYear: num, lastYear: num }, ['slug', 'name', 'contests']);
+const LOOKUP = obj({ schemaVersion: num, query: str, matches: arr(LOOKUP_PLACE), areas: arr(LOOKUP_AREA), place: { anyOf: [LOOKUP_PLACE, { type: 'null' }] }, contests: arr(obj({ key: str, slug: strOrNull, title: str, body: str, bodySlug: str, date: str, seq: num, contest: str, contestSlug: strOrNull, share: num, winners: arr(obj({ name: str, party: strOrNull, personSlug: strOrNull })) }, ['key', 'title', 'body', 'date', 'seq', 'contest', 'share', 'winners'])) }, ['schemaVersion', 'query', 'matches', 'place', 'contests']);
 const numOrNull = either('number', 'null');
 /** One row of the elections index (a body's, or all): the election columns of the records. */
 const ELECTION_ROW = obj({
@@ -104,6 +106,13 @@ const ELECTION_DETAIL = obj({
   totals: obj({ seats: num, validPoll: num, constituencies: num }),
   resultEntries: arr(obj({ key: str, title: str, resultName: str, resultKind: str })),
   references: arr(obj({ label: str, url: str, note: str }, ['label'])),
+  // Added 6 Dec 2026 (w46-elections-ready): a pre-1973 Northern Ireland council round's
+  // completeness line (data/elections/round-completeness.json), and for the Republic's local
+  // elections how many local electoral areas voted (null where that is not on file).
+  completenessNote: str, localElectoralAreas: obj({ total: either('number', 'null') }),
+  // Added 6 Dec 2026 (w47-elections-bugs): the areas a nationwide vote was counted in, where the
+  // election breaks one contest down by them (the President).
+  areaResults: object,
 }, ['key', 'slug', 'title', 'body', 'bodySlug', 'date', 'year', 'contestType']);
 /**
  * One contest of an election as a Browse item (its map feature where matched). The fields are
@@ -124,6 +133,9 @@ const SUMMARY_ROW = obj({
   // Added 14 Nov 2026 (el-fixes): a multi-member contest's seats by party (party -> seats, so a
   // tie at the top shows), and the electorate and total poll where recorded.
   seatsByParty: either('object', 'null'), electorate: numOrNull, totalPoll: numOrNull,
+  // Added 6 Dec 2026 (w46-elections-ready): for a polled contest with more candidates than seats,
+  // whether its count is on record stage by stage (core stv-stages.mjs stagesRecorded).
+  stagesRecorded: { type: 'string', enum: ['recorded', 'first-count', 'missing'] },
 }, ['constituency', 'candidateCount']);
 /** One original source of a contest's results (QA H5): what it is, and what it was checked for. */
 /** One place of the area index: a contest slug within a body (elections only). */

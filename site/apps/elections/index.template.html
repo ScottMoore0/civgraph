@@ -4,10 +4,28 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Not public yet (owner, 11 Nov 2026): never indexed, not linked from the site, not in any sitemap. -->
-  <meta name="robots" content="noindex, nofollow" />
   <title>Civgraph Elections</title>
   <meta name="description" content="Election results for Ireland and Northern Ireland: seats, votes, full STV count sheets and transfers, pivot tables, maps and comparisons, each figure with its source.">
+  <!-- Public since the owner approved it. The Pages Function (packages/api/src/handlers/elections/app-head.js) writes each page's
+       title, description, canonical and og:url before any script runs, and its structured data; app.js setCanonical keeps
+       them for later views. -->
+  <link rel="canonical" href="https://civgraph.net/elections/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Civgraph">
+  <meta property="og:url" content="https://civgraph.net/elections/">
+  <meta property="og:title" content="Civgraph Elections">
+  <meta property="og:description" content="Election results for Ireland and Northern Ireland: seats, votes, full STV count sheets and transfers, pivot tables, maps and comparisons, each figure with its source.">
+  <meta property="og:image" content="https://civgraph.net/assets/images/og-elections.png?v=3ce9a05978d7">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Civgraph Elections: election results, count by count, beside a map of each Dáil constituency coloured by the party that won most of its seats in the 2024 general election, striped where parties tied.">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Civgraph Elections">
+  <meta name="twitter:description" content="Election results for Ireland and Northern Ireland: seats, votes, full STV count sheets and transfers, pivot tables, maps and comparisons, each figure with its source.">
+  <meta name="twitter:image" content="https://civgraph.net/assets/images/og-elections.png?v=3ce9a05978d7">
+  <meta name="twitter:image:alt" content="Civgraph Elections: election results, count by count, beside a map of each Dáil constituency coloured by the party that won most of its seats in the 2024 general election, striped where parties tied.">
 <!-- site:head -->
 <script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>

@@ -65,6 +65,7 @@ const STATIC_PAGES = [
   ['site/pages/licence.html', 'https://civgraph.net/pages/licence'],
   ['site/apps/index.html', 'https://civgraph.net/apps/'],
   ['site/apps/words/index.html', 'https://civgraph.net/apps/words/'],
+  ['site/apps/elections/index.html', 'https://civgraph.net/elections/', ELECTIONS_SHARE_IMAGE],
   ['site/apps/proni-search/index.html', 'https://civgraph.net/proni'],
   ['site/apps/qub-catalogue/index.html', 'https://civgraph.net/qub'],
   ['site/browse/index.html', 'https://civgraph.net/browse/'],

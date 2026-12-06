@@ -12,7 +12,7 @@ import { esc, fmtDelta, fmtInt, fmtPct } from '../lib/format.js';
 import { partyChip } from '../lib/party.js';
 import { fill } from '../lib/stv.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
-import { PAIR_MAPS, boundaryMapOf, foldArea, pairFor } from '../lib/notional.js';
+import { PAIR_MAPS, boundaryMapOf, foldArea, pairFor, wholeCountryVotes } from '../lib/notional.js';
 import {
   SEAT_CHANGE_TEXT as T, changeSentence, designationBlocks, designationFor, notionalWinners, seatChangeBars, seatChanges, seatsByContest,
   shareChanges, votesByParty,
@@ -67,6 +67,13 @@ export function designationHtml(detail, prevDetail) {
   </section>`;
 }
 
+/**
+ * Why two elections on different boundaries are not compared: the boundaries changed at this
+ * election, or the one before it was to another body (the 1996 Forum after the 1982 Assembly).
+ * @param {ElectionDetail} detail @param {ElectionDetail} prevDetail @param {string} changed
+ */
+const boundariesText = (detail, prevDetail, changed) => (detail.bodySlug === prevDetail.bodySlug ? changed : fill(T.otherBody, { previous: prevDetail.title }));
+
 /** The "seats changing hands" frame, filled by mountSeatChanges. */
 export function seatChangesFrame() {
   return `<section aria-labelledby="el-hands" data-seat-hands hidden><h2 id="el-hands">${esc(T.handsHeading)}</h2><div class="el-hands-body" aria-live="polite"></div></section>`;
@@ -108,7 +115,7 @@ const pairWeights = (pair) => /** @type {Promise<{ weights: Record<string, Array
 export async function mountSeatChanges(root, o, ctx) {
   const section = /** @type {HTMLElement | null} */ (root.querySelector('[data-seat-hands]'));
   const body = section?.querySelector('.el-hands-body');
-  if (!section || !body) return;
+  if (!section || !body || wholeCountryVotes(o.detail, o.prevDetail)) return;
   const party = partyResolver([o.detail, o.prevDetail]);
   const now = boundaryMapOf(o.detail);
   const then = boundaryMapOf(o.prevDetail);
@@ -134,7 +141,7 @@ export async function mountSeatChanges(root, o, ctx) {
   if (ctx.stale()) return;
   section.hidden = false;
   const previous = o.prevDetail.title;
-  if (!basis) { body.innerHTML = `<p class="el-muted">${esc(now && then ? T.handsBoundaries : T.handsUnknown)}</p>`; return; }
+  if (!basis) { body.innerHTML = `<p class="el-muted">${esc(now && then ? boundariesText(o.detail, o.prevDetail, T.handsBoundaries) : T.handsUnknown)}</p>`; return; }
   const ch = seatChanges(o.results, basis.previous, party);
   const names = new Map([...o.slugsByName].map(([n, s]) => [n, [...s]]));
   const list = ch.changes.map((c) => {
@@ -169,7 +176,7 @@ export async function mountContestChange(root, o, ctx) {
   let html = '';
   try {
     const prevDetail = await electionDetail(o.detail.previousKey);
-    if (ctx.stale() || prevDetail.kind === 'by-election') return;
+    if (ctx.stale() || prevDetail.kind === 'by-election' || wholeCountryVotes(o.detail, prevDetail)) return;
     const previous = prevDetail.title;
     const mapNow = boundaryMapOf(o.detail);
     const mapThen = boundaryMapOf(prevDetail);
@@ -193,7 +200,7 @@ export async function mountContestChange(root, o, ctx) {
         const area = votes.get(foldArea(o.name));
         if (area) { before = new Map([...area].map(([p, v]) => [p, { votes: v }])); notional = true; }
       }
-      if (!before) html = `<p class="el-muted">${esc(mapNow && mapThen ? T.contestBoundaries : T.contestUnknown)}</p>`;
+      if (!before) html = `<p class="el-muted">${esc(mapNow && mapThen ? boundariesText(o.detail, prevDetail, T.contestBoundaries) : T.contestUnknown)}</p>`;
     }
     if (before) {
       const rows = shareChanges(now, before);

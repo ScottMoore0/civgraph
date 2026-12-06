@@ -11,10 +11,11 @@ export default definePlugin({
   personalData: { contains: true, handling: 'names-only', note: 'Candidates and senators by name, with their counts and official member codes.' },
   sources: [
     { id: 'oireachtas-open-data', title: 'Houses of the Oireachtas Open Data API: houses and members', publisher: 'Houses of the Oireachtas', url: 'https://api.oireachtas.ie/', rights: 'CC-BY', licence: 'Oireachtas (Open Data) PSI Licence (CC BY 4.0)' },
+    { id: 'oireachtas-seanad-volumes', title: 'Seanad General Election result volumes, July 2002 and April 2016', publisher: 'Houses of the Oireachtas', url: 'https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/', rights: 'CC-BY', licence: 'Oireachtas (Open Data) PSI Licence (CC BY 4.0)', note: "Two counts IrelandElection.com's figures do not add up for (data/elections/seanad-official-counts.json, official_counts.py)." },
     { id: 'irelandelection', title: 'IrelandElection.com Seanad election results', publisher: 'IrelandElection.com', url: 'https://irelandelection.com/', rights: 'facts-with-citation', note: 'Read from the parsed copy of an earlier crawl, kept outside the repository (input ieDir).' },
     { id: 'wikipedia', title: 'Wikipedia articles on each Seanad and its election, and the List of Seanad by-elections with its by-election articles', publisher: 'Wikimedia Foundation', url: 'https://en.wikipedia.org/', rights: 'CC-BY-SA', licence: 'CC BY-SA 4.0' },
   ],
-  helpers: ['winners_only.py', 'free_state.py'],
+  helpers: ['winners_only.py', 'free_state.py', 'official_counts.py'],
   inputs: { ieDir: { env: 'CIVGRAPH_IRELANDELECTION_DIR', description: "IrelandElection.com's parsed contests (the folder holding index.jsonl and contests/), kept outside the repository" } },
   steps: {
     harvest: {

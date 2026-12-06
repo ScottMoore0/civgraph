@@ -48,7 +48,6 @@ export async function render(root, route, ctx) {
     <header class="el-head">
       <h1>Civgraph Elections</h1>
       <p class="el-lead">${siteNumber(all.length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
-      <p class="cg-notice cg-notice--warning el-preview">Preview: this app is not yet public. Figures come from the same records as Browse.</p>
     </header>
     ${searchFormHtml()}
     <p class="el-home-links"><a href="/elections/lookup/">Look up a place: postcode, townland or electoral division</a> · <a href="/elections/data/">Data and API</a></p>

@@ -59,6 +59,7 @@ export interface ElectionsSummaryAnswer {
     } | null;
     electorate?: number | null;
     totalPoll?: number | null;
+    stagesRecorded?: "recorded" | "first-count" | "missing";
     [key: string]: unknown;
   }>;
   [key: string]: unknown;
@@ -163,6 +164,14 @@ export interface ElectionsDetailAnswer {
       note?: string;
       [key: string]: unknown;
     }[];
+    completenessNote?: string;
+    localElectoralAreas?: {
+      total: number | null;
+      [key: string]: unknown;
+    };
+    areaResults?: {
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   [key: string]: unknown;
@@ -542,6 +551,16 @@ export interface ElectionsLookupPlaceAnswer {
     district: string;
     [key: string]: unknown;
   }[];
+  areas?: {
+    slug: string;
+    name: string;
+    contests: number;
+    bodies?: number;
+    body?: string;
+    firstYear?: number;
+    lastYear?: number;
+    [key: string]: unknown;
+  }[];
   place: ({
     id: string;
     name: string;
@@ -584,6 +603,16 @@ export interface ElectionsLookupAnswer {
     county: string;
     ed: string;
     district: string;
+    [key: string]: unknown;
+  }[];
+  areas?: {
+    slug: string;
+    name: string;
+    contests: number;
+    bodies?: number;
+    body?: string;
+    firstYear?: number;
+    lastYear?: number;
     [key: string]: unknown;
   }[];
   place: ({

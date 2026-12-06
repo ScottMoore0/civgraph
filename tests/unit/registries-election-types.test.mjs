@@ -34,8 +34,8 @@ test('election-types: the voting systems are the ones an election body may name'
 });
 
 test('election-types: the readers show the words they showed before', () => {
-  assert.deepEqual(Object.keys(browserElectionTypes(registry)), ['votingSystemNames', 'electionKindLabels', 'votingSystemsWithTransfers', 'countWords', 'nonTransferableNotes', 'paperValues', 'pagesOnly']);
-  assert.deepEqual({ ...browserElectionTypes(registry), nonTransferableNotes: undefined, paperValues: undefined, pagesOnly: undefined }, { votingSystemNames, electionKindLabels, votingSystemsWithTransfers, countWords, nonTransferableNotes: undefined, paperValues: undefined, pagesOnly: undefined });
+  assert.deepEqual(Object.keys(browserElectionTypes(registry)), ['votingSystemNames', 'electionKindLabels', 'votingSystemsWithTransfers', 'countWords', 'nonTransferableNotes', 'paperValues', 'contestNames', 'pagesOnly']);
+  assert.deepEqual({ ...browserElectionTypes(registry), nonTransferableNotes: undefined, paperValues: undefined, contestNames: undefined, pagesOnly: undefined }, { votingSystemNames, electionKindLabels, votingSystemsWithTransfers, countWords, nonTransferableNotes: undefined, paperValues: undefined, contestNames: undefined, pagesOnly: undefined });
   // The systems whose count transfers votes (the swingometer's caveat, EL2 13 Nov 2026): the STV pair.
   assert.deepEqual(votingSystemsWithTransfers, ['stv-gregory', 'stv-hare']);
   const before = {
@@ -43,7 +43,7 @@ test('election-types: the readers show the words they showed before', () => {
     'party-list-dhondt': "party list (D'Hondt)", ordinal: 'referendum',
   };
   for (const [id, name] of Object.entries(before)) assert.equal(systemName(id), name);
-  assert.equal(systemName('block-vote'), 'block-vote');
+  assert.equal(systemName('block-vote'), 'block vote'); // shown raw until 6 Dec 2026 (Cork City 1918)
   assert.equal(systemName(''), 'unknown system');
   assert.equal(systemName(null), 'unknown system');
   assert.deepEqual({ ...electionKindLabels, referendum: 'Referendums', other: 'Other' }, { general: 'General elections', 'by-election': 'By-elections', union: 'Members at the Union', referendum: 'Referendums', other: 'Other' });

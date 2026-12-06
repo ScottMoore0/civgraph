@@ -26,6 +26,9 @@ export function countWordFor(bodySlug, contestName) {
   return countWordOf(electionTypes, bodySlug, contestName);
 }
 
+/** A contest's record name -> how the Elections app writes it, with its hyphen or accent (contestNames). @type {Readonly<Record<string, string>>} */
+export const contestNames = electionTypes.contestNames;
+
 /** @typedef {{ bodySlug?: unknown, votingSystem?: unknown, contest?: unknown }} CountContest */
 
 /**

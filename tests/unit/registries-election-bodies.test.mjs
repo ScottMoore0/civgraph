@@ -69,6 +69,20 @@ test('votingSystemOf: a contest rule before the registered system, none without 
   assert.equal(votingSystemOf(seanad, ''), 'stv-gregory', 'the election as a whole takes the registered system');
   assert.equal(votingSystemOf(electionBody(registry, 'limerick-mayor'), 'Limerick City and County'), 'stv-hare');
   assert.equal(votingSystemOf(null, 'Clare'), null);
+  // The Dail's 1918 election was the UK general election (Representation of the People Act 1918):
+  // first past the post, Cork City's two seats by block vote, Dublin University's two by STV.
+  const dail = electionBody(registry, 'dail-eireann');
+  assert.equal(votingSystemOf(dail, 'Antrim East', '1918-12-14'), 'fptp');
+  assert.equal(votingSystemOf(dail, '', '1918-12-14'), 'fptp', 'the election as a whole');
+  assert.equal(votingSystemOf(dail, 'National University of Ireland', '1918-12-14'), 'fptp', 'one seat');
+  assert.equal(votingSystemOf(dail, "Queen's University Belfast", '1918-12-14'), 'fptp', 'one seat');
+  assert.equal(votingSystemOf(dail, 'Dublin University', '1918-12-14'), 'stv-hare', 'two seats');
+  assert.equal(votingSystemOf(dail, 'Cork(2)', '1918-12-14'), 'block-vote');
+  assert.equal(votingSystemOf(dail, 'Cork City', '1918-12-14'), 'block-vote');
+  assert.equal(votingSystemOf(dail, 'Cork Mid', '1918-12-14'), 'fptp');
+  // Every other Dail election keeps the code's own rule (the registry states no system for it).
+  assert.equal(votingSystemOf(dail, 'Dublin University', '1923-08-27'), null);
+  assert.equal(votingSystemOf(dail, 'Antrim East', '1921-05-24'), null);
 });
 
 test('byElectionTitleOf and the Seanad titles: general elections by year, by-elections by contest', () => {

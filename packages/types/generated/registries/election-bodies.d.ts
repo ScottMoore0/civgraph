@@ -144,10 +144,16 @@ export interface Body {
     [key: string]: string;
   };
   votingSystem?: "stv-hare" | "stv-gregory" | "fptp" | "block-vote" | "party-list-dhondt" | "ordinal";
+  /** The system of the elections filed under a date (YYYY-MM-DD), in place of `votingSystem`, where the body's elections of that day were counted otherwise (the Dáil's 1918 election, held as the UK general election: first past the post). A contest rule of `contestVotingSystems` still comes first. */
+  votingSystemsByDate?: {
+    [key: string]: "stv-hare" | "stv-gregory" | "fptp" | "block-vote" | "party-list-dhondt" | "ordinal";
+  };
   /** Contests of the body counted by another system than `votingSystem`, by the contest's name: the first rule whose `pattern` (a regular expression, case-insensitive) matches it applies. */
   contestVotingSystems?: Array<{
     pattern: string;
     votingSystem: "stv-hare" | "stv-gregory" | "fptp" | "block-vote" | "party-list-dhondt" | "ordinal";
+    /** The rule holds only for the elections filed under these dates (YYYY-MM-DD); without it, for every election of the body. */
+    dates?: string[];
     note?: string;
   }>;
   partyGroup?: {

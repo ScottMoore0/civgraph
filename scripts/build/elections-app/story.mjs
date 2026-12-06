@@ -6,7 +6,9 @@
  * Only what the records API already serves: election and contest names, party ids, figures,
  * candidates' names, person ids and each contest's first source.
  */
-import { pagesOnlyContest } from '@civgraph/registries/browser/election-type-names.mjs';
+import { paperIsOneVote } from '@civgraph/core/turnout.mjs';
+import { summaryPollStatus } from '@civgraph/core/unopposed.mjs';
+import { pagesOnlyContest, votingSystemsWithTransfers } from '@civgraph/registries/browser/election-type-names.mjs';
 import { ELECTIONS_HOME_ORDER, electionUnderReview, electionsHomeGroup } from '@civgraph/registries/browser/election-group-lists.mjs';
 import { parseMeta } from './model.mjs';
 import { bodyStories, recordsTables } from './story-model.mjs';
@@ -36,13 +38,22 @@ export function storyTable(db) {
     const s = /** @type {{ summary?: string } | undefined} */ (summaryOf.get(el.key));
     const detail = d?.detail ? JSON.parse(d.detail) : {};
     const summary = s?.summary ? JSON.parse(s.summary) : {};
+    const pools = new Set((detail.resultEntries || []).filter((/** @type {any} */ e) => e.resultKind === 'regional-list').map((/** @type {any} */ e) => e.resultName));
     list.push({
       key: el.key, bodySlug: el.body_slug, body: el.body, title: el.display_title || el.key, date: el.date, kind: el.kind, contestType: el.contest_type,
       placeholder: Boolean(el.placeholder),
       parties: (detail.partySummary || []).map((/** @type {any} */ p) => ({ partyId: p.partyId || null, party: String(p.party || ''), seats: Number(p.seats) || 0, colour: p.colour || null })),
       seats: n(detail.totals?.seats),
       validPoll: n(detail.totals?.validPoll),
-      contests: (summary.results || []).map((/** @type {any} */ r) => ({ electorate: n(r.electorate), totalPoll: n(r.totalPoll), polled: (n(r.validPoll) || 0) > 0 })),
+      // The 1996 Forum's regional pool repeats the constituencies' poll, and the Seanad panels'
+      // electors vote in all five: neither is added up.
+      contests: (summary.results || []).filter((/** @type {any} */ r) => !pools.has(r.featureName)).map((/** @type {any} */ r) => ({
+        electorate: pagesOnlyContest(el.body_slug, r.constituency) ? null : n(r.electorate), totalPoll: n(r.totalPoll),
+        // A contest with no more candidates on file than seats lacks its losers' votes.
+        validPoll: Number(r.candidateCount) > Number(r.seatsTotal) ? n(r.validPoll) : null,
+        oneVote: paperIsOneVote({ seats: r.seatsTotal, votingSystem: el.voting_system }, votingSystemsWithTransfers),
+        polled: summaryPollStatus(r) !== 'unopposed',
+      })),
     });
   }
   return bodyStories(list);

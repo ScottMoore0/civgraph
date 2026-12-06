@@ -45,6 +45,13 @@ export interface ElectionTypesRegistry {
       stage?: string[];
     };
   };
+  /** A contest's record name and how the Elections app writes it, with the hyphen or accent the record name lacks. */
+  contestNames?: {
+    about: string;
+    names: {
+      [key: string]: string;
+    };
+  };
   /** Contests shown on their own pages only, left out of the Elections app's tools: in a rule's body, the contests it names. */
   pagesOnly?: {
     about: string;
