@@ -26,7 +26,7 @@ import {
   normalizeName,
   resolvePartyColour
 } from '../../../core/src/election-domain.mjs';
-import { averageNumbers, sumNumbers } from '../../../core/src/election-view-model.mjs';
+import { averageNumbers, completeSum, sumNumbers } from '../../../core/src/election-view-model.mjs';
 import { mainPanePartyColour, partyColour } from './palette.mjs';
 
 /** @typedef {import('../../../core/src/election-view-model.mjs').ElectionRecord} ElectionRecord */
@@ -81,7 +81,7 @@ import { mainPanePartyColour, partyColour } from './palette.mjs';
  */
 /** @typedef {ElectionResult & { nonTransferable?: ResultRow[] }} StvResult */
 
-export { averageNumbers, sumNumbers };
+export { averageNumbers, completeSum, sumNumbers };
 
 // arch-ok R6: the spellings a plurality system is matched by in an entry's text (ids and words alike), not the registry's list
 const PLURALITY_SYSTEMS = ['fptp', 'first past the post', 'first past post', 'block vote', 'block-vote'];
@@ -603,8 +603,11 @@ export function buildLocalPartySummary(results = []) {
 export function buildCouncilSummary(results = []) {
   /** @type {Map<unknown, CouncilTotals>} */
   const councils = new Map();
+  /** @type {Set<unknown>} councils with a polled area whose electorate is not on file: no turnout */
+  const partial = new Set();
   for (const result of results) {
     const council = result.localBody || 'Unknown council';
+    if (completeSum([result], 'electorate') === null) partial.add(council);
     if (!councils.has(council)) {
       councils.set(council, {
         council,
@@ -638,7 +641,7 @@ export function buildCouncilSummary(results = []) {
       leadingParty: leading[0],
       colour: row.partyColours.get(leading[0]) || partyColour(leading[0]),
       share: row.validPoll ? (row.partyVotes.get(leading[0]) || 0) / row.validPoll * 100 : null,
-      turnoutPct: row.electorate ? row.validPoll / row.electorate * 100 : null
+      turnoutPct: row.electorate && !partial.has(row.council) ? row.validPoll / row.electorate * 100 : null
     };
   }).sort((a, b) => String(a.council).localeCompare(String(b.council)));
 }

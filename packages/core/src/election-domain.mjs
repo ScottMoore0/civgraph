@@ -943,7 +943,7 @@ function scraperCandidateParty(candidate = {}) {
 /**
  * The national seats-and-votes table of an election, straight from its raw results.
  * @param {RawResultEntry[]} [rawEntries]
- * @returns {{ rows: PartySummaryRow[], totals: { validPoll: number, totalPoll: number, totalElectorate: number, totalSpoiled: number, totalSeats: number } }}
+ * @returns {{ rows: PartySummaryRow[], totals: { validPoll: number, totalPoll: number | null, totalElectorate: number | null, totalSpoiled: number | null, totalSeats: number } }}
  */
 export function buildMainLikePartySummaryFromRawResults(rawEntries = []) {
   /** @type {Map<string, Omit<PartySummaryRow, 'share'>>} */

@@ -5,7 +5,7 @@
  * Methods of the election manager (Test2ElectionManager, packages/map/app/election-manager.js),
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
-import { numberOrZero, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
+import { completeSum, numberOrZero, selectedPaneStatusKind, sumNumbers } from './results-model.mjs';
 import { buildPartySummary, NO_LABEL, normalizeParty } from '../../../core/src/election-domain.mjs';
 import { candidatePartyDisplay, candidatePartyKey, knownChange, partyControlChange, seatLeader, seatShortfall, shareOf, turnoutFigures } from './pane-figures.mjs';
 import { candidateReturnWithoutPoll, contestPollStatus, isUnionRollRecord, partyHadNoPoll, UNOPPOSED_SEATS_NOTE } from '../../../core/src/unopposed.mjs';
@@ -32,6 +32,26 @@ function unopposedSeatsNoteHtml(rows = []) {
   const seats = rows.reduce((sum, row) => sum + (Number(row?.unopposedSeats) || 0), 0);
   if (!seats) return '';
   return `<p class="election-table-note">${siteNumber(seats)} ${seats === 1 ? 'seat was' : 'seats were'} returned unopposed. ${UNOPPOSED_SEATS_NOTE}</p>`;
+}
+
+/**
+ * A table's total poll, electorate and spoilt votes: the election's own totals, a null there being
+ * unknown, else the contests' added up (completeSum). Null where a contest that went to a poll has
+ * no figure.
+ * @param {MainLikeTotals | null} totals
+ * @param {Array<{ [field: string]: unknown }>} results
+ * @param {number} validPoll
+ * @returns {{ totalPoll: number | null, totalElectorate: number | null, totalSpoiled: number | null }}
+ */
+export function overallPoll(totals, results, validPoll) {
+  /** @param {unknown} value @param {() => number | null} otherwise */
+  const given = (value, otherwise) => (value === null ? null : value !== undefined && Number.isFinite(Number(value)) ? Number(value) : otherwise());
+  const spoiled = completeSum(results, 'spoiled');
+  return {
+    totalPoll: given(totals?.totalPoll, () => completeSum(results, 'totalPoll') || (spoiled === null ? null : validPoll + spoiled)),
+    totalElectorate: given(totals?.totalElectorate, () => completeSum(results, 'electorate')),
+    totalSpoiled: given(totals?.totalSpoiled, () => spoiled),
+  };
 }
 
 /** @param {ResultRow} [row] */
@@ -143,15 +163,7 @@ export class PartyTablesMethods {
     const totalValid = Number.isFinite(Number(mainLikeTotals?.validPoll))
       ? Number(/** @type {MainLikeTotals} */ (mainLikeTotals).validPoll)
       : (sumNumbers(results, 'validPoll') || rowsWithDeltas.reduce((sum, row) => sum + numberOrZero(row.votes), 0));
-    const totalPoll = Number.isFinite(Number(mainLikeTotals?.totalPoll))
-      ? Number(/** @type {MainLikeTotals} */ (mainLikeTotals).totalPoll)
-      : (sumNumbers(results, 'totalPoll') || totalValid + sumNumbers(results, 'spoiled'));
-    const totalElectorate = Number.isFinite(Number(mainLikeTotals?.totalElectorate))
-      ? Number(/** @type {MainLikeTotals} */ (mainLikeTotals).totalElectorate)
-      : sumNumbers(results, 'electorate');
-    const totalSpoiled = Number.isFinite(Number(mainLikeTotals?.totalSpoiled))
-      ? Number(/** @type {MainLikeTotals} */ (mainLikeTotals).totalSpoiled)
-      : sumNumbers(results, 'spoiled');
+    const { totalPoll, totalElectorate, totalSpoiled } = overallPoll(mainLikeTotals, results, totalValid);
     const previousResults = Array.isArray(options.previousResults) ? options.previousResults : null;
     const prevRows = Array.isArray(options.previousRows)
       ? options.previousRows
@@ -174,21 +186,8 @@ export class PartyTablesMethods {
       : this.previousBundle?.results?.length
       ? (sumNumbers(this.previousBundle.results, 'validPoll') || prevRows.reduce((sum, row) => sum + numberOrZero(row.votes), 0))
       : 0;
-    const prevTotalPoll = Number.isFinite(Number(prevMainLikeTotals?.totalPoll))
-      ? Number(/** @type {MainLikeTotals} */ (prevMainLikeTotals).totalPoll)
-      : previousResults
-      ? (sumNumbers(previousResults, 'totalPoll') || prevTotalValid + sumNumbers(previousResults, 'spoiled'))
-      : (this.previousBundle?.results?.length ? (sumNumbers(this.previousBundle.results, 'totalPoll') || prevTotalValid + sumNumbers(this.previousBundle.results, 'spoiled')) : 0);
-    const prevTotalElectorate = Number.isFinite(Number(prevMainLikeTotals?.totalElectorate))
-      ? Number(/** @type {MainLikeTotals} */ (prevMainLikeTotals).totalElectorate)
-      : previousResults
-      ? sumNumbers(previousResults, 'electorate')
-      : (this.previousBundle?.results?.length ? sumNumbers(this.previousBundle.results, 'electorate') : 0);
-    const prevTotalSpoiled = Number.isFinite(Number(prevMainLikeTotals?.totalSpoiled))
-      ? Number(/** @type {MainLikeTotals} */ (prevMainLikeTotals).totalSpoiled)
-      : previousResults
-      ? sumNumbers(previousResults, 'spoiled')
-      : (this.previousBundle?.results?.length ? sumNumbers(this.previousBundle.results, 'spoiled') : 0);
+    const { totalPoll: prevTotalPoll, totalElectorate: prevTotalElectorate, totalSpoiled: prevTotalSpoiled } = overallPoll(
+      prevMainLikeTotals, previousResults ?? this.previousBundle?.results ?? [], prevTotalValid);
     /**
      * @param {number} value
      * @param {number} denominator
@@ -202,7 +201,7 @@ export class PartyTablesMethods {
     const candidateCount = orderedRows.reduce((sum, row) => sum + numberOrZero(row.stood), 0);
     // Totals change only against an election that has them: with none (a series' first
     // election) the change is "no previous result", not the whole figure.
-    const hasPreviousTotals = prevRows.length > 0 || prevTotalValid > 0 || prevTotalElectorate > 0;
+    const hasPreviousTotals = prevRows.length > 0 || prevTotalValid > 0 || numberOrZero(prevTotalElectorate) > 0;
     /**
      * @param {number | null} current
      * @param {number | null} previous

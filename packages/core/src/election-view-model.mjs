@@ -314,6 +314,63 @@ export function sumNumbers(results, key) {
 }
 
 /**
+ * Whether votes were cast in a contest and are on file: a valid poll or first preferences.
+ * @param {{ [field: string]: unknown } | null | undefined} result
+ */
+export function hasVotes(result) {
+  return validVotes(result) > 0;
+}
+
+/**
+ * A contest's valid poll, or its first preferences added up.
+ * @param {{ [field: string]: unknown } | null | undefined} result
+ * @returns {number}
+ */
+function validVotes(result) {
+  const valid = Number(result?.['validPoll']);
+  if (valid > 0) return valid;
+  const candidates = /** @type {Array<{ firstPrefs?: unknown }>} */ (Array.isArray(result?.['candidates']) ? result['candidates'] : []);
+  return candidates.reduce((sum, c) => sum + (Number(c?.firstPrefs) > 0 ? Number(c.firstPrefs) : 0), 0);
+}
+
+/**
+ * The sum of an electorate, total poll or spoilt votes over contests, or null when one that went to
+ * a poll has none on file: a total short of one contest's electorate gives a turnout too high (the
+ * Dail of 1951 showed 77.44% with Sligo-Leitrim's missing; w47-data-merge, 6 Dec 2026). Spoilt
+ * votes of 0 are a figure; an electorate or a poll of 0 is not. 0 when no contest has votes.
+ * @param {Array<{ [field: string]: unknown } | null | undefined>} results
+ * @param {'electorate' | 'totalPoll' | 'spoiled'} key
+ * @returns {number | null}
+ */
+export function completeSum(results, key) {
+  const missing = (/** @type {unknown} */ value) => value === null || value === undefined || value === ''
+    || !Number.isFinite(Number(value)) || (key !== 'spoiled' && Number(value) <= 0);
+  return results.some((r) => hasVotes(r) && missing(r?.[key])) ? null : sumNumbers(results, key);
+}
+
+/**
+ * An election's overall totals (a bundle's mainLikeTotals) with the poll figures of its corrected
+ * contests: the raw files' sums leave out the count sheets and the fixes laid over them. Electorate,
+ * total poll and spoilt votes by completeSum. The raw totals stand where no contest has votes (a
+ * recall petition, unopposed returns) or they give no valid poll (the 1996 Forum, whose regional
+ * list counts the same ballots again).
+ * @template {{ validPoll: number, totalPoll: number | null, totalElectorate: number | null, totalSpoiled: number | null }} T
+ * @param {T} totals
+ * @param {Array<{ [field: string]: unknown } | null | undefined>} results
+ * @returns {T}
+ */
+export function withCompletePoll(totals, results) {
+  if (!(totals.validPoll > 0) || !results.some(hasVotes)) return totals;
+  return {
+    ...totals,
+    validPoll: results.reduce((sum, r) => sum + validVotes(r), 0),
+    totalPoll: completeSum(results, 'totalPoll'),
+    totalElectorate: completeSum(results, 'electorate'),
+    totalSpoiled: completeSum(results, 'spoiled'),
+  };
+}
+
+/**
  * The mean of a numeric field over the results that have one; null when none do.
  * @param {Array<{ [field: string]: unknown } | null | undefined>} results
  * @param {string} key
@@ -333,8 +390,8 @@ export function averageNumbers(results, key) {
  */
 function buildElectionTotals(results, partySummary) {
   const validPoll = sumNumbers(results, 'validPoll');
-  const totalPoll = sumNumbers(results, 'totalPoll');
-  const electorate = sumNumbers(results, 'electorate');
+  const totalPoll = completeSum(results, 'totalPoll') ?? 0;
+  const electorate = completeSum(results, 'electorate') ?? 0;
   const totalSeats = partySummary.reduce((sum, row) => sum + numberOrZero(row.seats), 0);
   return {
     constituencies: results.length,

@@ -2,6 +2,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import * as ElectionDomain from '@civgraph/core/election-domain.mjs';
+import { withCompletePoll } from '@civgraph/core/election-view-model.mjs';
 import { fixText } from '../../lib/manifest-name-key.mjs';
 import { canonicalElectionTitle, isPartyInternalBody } from '../../lib/election-names.mjs';
 import { bracketedResultFile, seatTypeResultFile } from '../../lib/election-result-files.mjs';
@@ -218,6 +219,11 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     ? []
     // Neither reads localBody, the one field whose type differs (null outside the councils).
     : ElectionDomain.buildPartySummary(/** @type {ContestResult[]} */ (results));
+  // An election's poll figures too, and none that leaves a polled contest out (a referendum's and a
+  // party's own ballot's totals are the source's).
+  const pollTotals = electionMetadata.contestType === 'election' && !isPartyInternalBody(entry)
+    ? withCompletePoll(mainLikePartySummary.totals, /** @type {Array<Record<string, unknown>>} */ (/** @type {unknown} */ (results)))
+    : mainLikePartySummary.totals;
   const entityIndex = ElectionDomain.buildEntityIndex(/** @type {ContestResult[]} */ (results));
   return {
     schemaVersion: 1,
@@ -259,7 +265,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     partySummary,
     // The map pane's overall table reads this: the corrected table, as every other view has it.
     mainLikePartySummary: isPartyInternalBody(entry) ? mainLikePartySummary.rows : partySummary,
-    mainLikeTotals: mainLikePartySummary.totals,
+    mainLikeTotals: pollTotals,
     mainLikeCandidateSummary: mainLikeCandidateSummary.rows,
     mainLikeCandidateTotals: mainLikeCandidateSummary.totals,
     entityIndex,

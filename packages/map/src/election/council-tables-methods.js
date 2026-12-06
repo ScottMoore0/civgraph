@@ -6,7 +6,7 @@
  * installed on its prototype by installMethods: `this` is the manager. Moved there verbatim (R8b).
  */
 import { buildCandidateSummary, buildPartySummary } from '../../../core/src/election-domain.mjs';
-import { buildCouncilSummary, buildLocalPartySummary, numberOrZero, sumNumbers } from './results-model.mjs';
+import { buildCouncilSummary, buildLocalPartySummary, completeSum, numberOrZero, sumNumbers } from './results-model.mjs';
 import { escapeHtml, formatNumber, formatPercent, formatSignedPercent, NO_VOTES_CELL, rankLabel, valueWithChange } from './pane-format.mjs';
 import { normalizeName } from './result-match.mjs';
 import { partyHadNoPoll } from '../../../core/src/unopposed.mjs';
@@ -37,9 +37,9 @@ export class CouncilTablesMethods {
     const councilRows = this.withCouncilDeltas(buildCouncilSummary(results));
     const totalSeats = partyRows.reduce((sum, row) => sum + numberOrZero(row.seats), 0);
     const validPoll = sumNumbers(results, 'validPoll');
-    const totalPoll = sumNumbers(results, 'totalPoll');
-    const electorate = sumNumbers(results, 'electorate');
-    const spoiled = sumNumbers(results, 'spoiled');
+    const totalPoll = completeSum(results, 'totalPoll');
+    const electorate = completeSum(results, 'electorate');
+    const spoiled = completeSum(results, 'spoiled');
     return `
       <section class="test2-election-panel" aria-label="${escapeHtml(/** @type {ElectionEntry} */ (this.activeBundle).body)} district results">
         ${this.renderViewTabs([
@@ -106,7 +106,7 @@ export class CouncilTablesMethods {
     const candidates = buildCandidateSummary(results);
     const totalSeats = rows.reduce((sum, row) => sum + numberOrZero(row.seats), 0);
     const validPoll = sumNumbers(results, 'validPoll');
-    const electorate = sumNumbers(results, 'electorate');
+    const electorate = completeSum(results, 'electorate');
     return `
       <section class="test2-election-panel" aria-label="${escapeHtml(/** @type {ElectionEntry} */ (this.activeBundle).displayTitle || /** @type {ElectionEntry} */ (this.activeBundle).body)} council results">
         ${this.renderViewTabs([
