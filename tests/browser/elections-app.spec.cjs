@@ -156,6 +156,17 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('[data-limit="completeness"]')).toContainText('Results for 3 of 22 district electoral divisions.');
     await page.goto('/elections/antrim-rural-district-council-1924-06-05/crumlin/');
     await expect(page.locator('[data-limit="completeness"]')).toContainText('Results for 3 of 22 district electoral divisions.');
+    // Dail 1918, the UK general election: first past the post, so no stage-by-stage note on the
+    // election; Dublin University's two seats were by STV, and its count is first preferences only.
+    await page.goto('/elections/dail-eireann-1918-12-14/');
+    await expect(page.locator('table.el-contests')).toBeVisible();
+    await expect(page.locator('[data-limit="stages"]')).toHaveCount(0);
+    await page.goto('/elections/dail-eireann-1918-12-14/antrim-east/');
+    await expect(page.locator('[data-system]')).toHaveText('first past the post');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toHaveCount(0);
+    await page.goto('/elections/dail-eireann-1918-12-14/dublin-university/');
+    await expect(page.locator('[data-system]')).toContainText('single transferable vote');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toContainText('first preferences only');
     // The methods page explains the notes.
     await page.goto('/elections/methods/#coverage');
     await expect(page.locator('#coverage')).toHaveText('Where an election is on file in part');

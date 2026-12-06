@@ -50,7 +50,12 @@ export async function render(root, route, ctx) {
   const result = await contestResult(detail.key, cslug);
   const cites = await contestCitations(detail.key, Number(result.constituency?.['seq'])).catch(() => ({ citations: [], literature: [] }));
   const c = result.constituency || {};
-  const stv = isStv(detail.votingSystem);
+  // The contest's own system, which can differ from its election's: Dublin University in 1918 (STV
+  // at a first-past-the-post election), Cork City's two seats then (block vote). The 1996 Forum's
+  // regional pool is filed as 'ordinal', the registry's name for a referendum, so it takes the
+  // election's.
+  const system = c['votingSystem'] && c['votingSystem'] !== 'ordinal' ? String(c['votingSystem']) : detail.votingSystem;
+  const stv = isStv(system);
   // A party-list contest (the 1996 Forum): its lists, their seats and members, no majority (fix 6).
   const list = isListSystem(c['votingSystem'] || detail.votingSystem);
   const sheet = countSheet(/** @type {Array<Record<string, unknown>>} */ (result.candidates || []), {
@@ -165,13 +170,13 @@ export async function render(root, route, ctx) {
   // pre-1973 council round's completeness line, and an STV count with first preferences only.
   const partial = [
     typeof detail.completenessNote === 'string' && detail.completenessNote ? /** @type {import('../lib/limits.js').Limit} */ ({ id: 'completeness', sentences: [detail.completenessNote] }) : null,
-    kindNote ? null : firstPrefsOnlyLimit(sheet, detail.votingSystem),
+    kindNote ? null : firstPrefsOnlyLimit(sheet, system),
   ].filter((l) => l !== null).map((l) => limitHtml(/** @type {import('../lib/limits.js').Limit} */ (l), esc, 'cg-notice', l?.id === 'first-prefs-only' ? methodLink('coverage') : '')).join('');
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>
     <header class="el-head">
       <h1>${esc(c['name'] || c['constituency'])}</h1>
-      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))} · <span data-system>${esc(systemName(detail.votingSystem))}</span></p>
+      <p class="el-lead"><a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> · ${esc(fmtDate(detail.date))} · <span data-system>${esc(systemName(system))}</span></p>
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>

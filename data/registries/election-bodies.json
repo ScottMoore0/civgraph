@@ -83,6 +83,23 @@
     "1918-12-14": "1918 UK general election in Ireland (First Dáil)",
     "1921-05-24": "1921 Southern Ireland general election (Second Dáil)"
    },
+   "votingSystemsByDate": {
+    "1918-12-14": "fptp"
+   },
+   "contestVotingSystems": [
+    {
+     "pattern": "^dublin university$",
+     "dates": ["1918-12-14"],
+     "votingSystem": "stv-hare",
+     "note": "1918 was the UK general election: first past the post, except the university constituencies returning two or more members, which elected by the single transferable vote (Representation of the People Act 1918, s.20(1)). Dublin University returned two; the National University and Queen's University Belfast one each, by first past the post."
+    },
+    {
+     "pattern": "^cork( city| ?[(]2[)])$",
+     "dates": ["1918-12-14"],
+     "votingSystem": "block-vote",
+     "note": "Cork City, a two-member borough in 1918: each elector had two votes, the two highest elected."
+    }
+   ],
    "sources": [
     "Dáil Éireann first met on 21 January 1919, its members those returned for Sinn Féin in Ireland at the UK general election of 14 December 1918 (the First Dáil)",
     "Government of Ireland Act 1920 (10 & 11 Geo. 5 c. 67), which set up the House of Commons of Southern Ireland: Dáil Éireann took the members returned at that House's general election of May 1921 as the Second Dáil, which first met on 16 August 1921"
