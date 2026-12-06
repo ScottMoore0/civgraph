@@ -34923,27 +34923,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/2019-05-24/bantry-west-cork.json",
-   "title": "Cork County Council: (Bantry–West Cork) 2019 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=498&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -34956,11 +34935,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 19797,
-     "source": 20290
+     "civgraph": 20290,
+     "source": 19797
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (33 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 20,290, this page 19,797."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/2019-05-24/bantry-west-cork.json",
+   "title": "Cork County Council: (Bantry–West Cork) 2019 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=237&constitid=498&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 6 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -35139,7 +35139,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -35148,8 +35148,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 20451,
+     "source": 20541
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 20,451, this page 20,541."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -35160,7 +35166,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -35169,8 +35175,14 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (30 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 20451,
+     "source": 20541
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (6 December 2026). Differences: electorate: 20,451, this page 20,541."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
