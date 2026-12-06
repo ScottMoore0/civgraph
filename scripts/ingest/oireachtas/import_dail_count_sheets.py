@@ -71,9 +71,10 @@ def contests_for(vol: str, byelection: bool):
 def candidates_of(doc):
     # A general-election file's final_count is the order of election for a winner; below 1 (a
     # share of the quota, or 0) for everyone else. A by-election file says so in status.
-    return [{'name': c['name'], 'first_pref': c.get('first_pref'),
-             'elected': (c.get('final_count') or 0) >= 1 or str(c.get('status') or '') in ('Elected', 'Made Quota'),
-             'party': c.get('party'), 'order': int(c.get('final_count') or 0)} for c in doc['candidates']]
+    returned = {i: str(c.get('status') or '') in ('Elected', 'Made Quota') for i, c in enumerate(doc['candidates'])}
+    return [{'name': c['name'], 'first_pref': c.get('first_pref'), 'returned': returned[i],
+             'elected': (c.get('final_count') or 0) >= 1 or returned[i],
+             'party': c.get('party'), 'order': int(c.get('final_count') or 0)} for i, c in enumerate(doc['candidates'])]
 
 
 def page_score(page, doc):

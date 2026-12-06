@@ -13,8 +13,7 @@ Row figures, one per count: the first preferences, then transfer=result as print
 transfer printed; '=7857x3' is the same printed result three counts running; '-499=' is an excluded
 candidate (result printed as a dash; later counts left off); '.' is a printed dash. '*' before a
 name is the sheet's mark for an outgoing member. A line '# ...' is a note; a line 'LEFT OUT: reason'
-keeps the block on file but out of the import (a misprint in the volume, say). 'HELD ELECTED WRONG: reason'
-accepts a sheet whose members are not the source file's, where the source file is known to be wrong.
+keeps the block on file but out of the import (a misprint in the volume, say).
 
 Nothing is corrected here: every printed figure is checked against the others, and a sheet that
 does not close fails.
@@ -60,7 +59,7 @@ def parse(text: str):
         m = HEAD.match(line)
         if m:
             cur = {'vol': m[1], 'pdfPage': int(m[2]), 'date': m[3], 'file': m[4] + '.json', 'rows': [], 'nt': None,
-                   'elected': [], 'leftOut': None, 'heldWrong': None, 'line': n}
+                   'elected': [], 'leftOut': None, 'line': n}
             sheets.append(cur)
         elif not line or line.startswith('#'):
             continue
@@ -71,8 +70,6 @@ def parse(text: str):
             cur.update(electorate=int(e) if e.isdigit() else None, validPoll=int(v), seats=int(s), quota=int(q))
         elif line.startswith('ELECTED:'):
             cur['elected'] = [x.strip() for x in line[8:].split(';')]
-        elif line.startswith('HELD ELECTED WRONG:'):
-            cur['heldWrong'] = line[19:].strip()
         elif line.startswith('LEFT OUT:'):
             cur['leftOut'] = line[9:].strip()
         else:
@@ -201,11 +198,12 @@ def solve(sheet, cands, meta):
     for key in ('quota', 'electorate'):
         if meta.get(key) and sheet[key] and meta[key] != sheet[key]:
             notes.append(f'{key}: sheet {sheet[key]}, source file {meta[key]}')
-    held = sorted((c for c in cands if c['elected']), key=lambda c: c.get('order') or 0)
+    # a runner-up's final_count can be a count number, so the status decides wherever the file gives any
+    by_status = any(c['returned'] for c in cands)
+    held = sorted((c for c in cands if (c['returned'] if by_status else c['elected'])), key=lambda c: c.get('order') or 0)
     ours = [cands[pairs[i]]['name'] for i in res['printedOrder'] if i in pairs]
     if {c['name'] for c in held} != set(ours):
-        (notes if sheet['heldWrong'] else fails).append(
-            f"elected: sheet {ours}, source file {[c['name'] for c in held]}" + (f" ({sheet['heldWrong']})" if sheet['heldWrong'] else ''))
+        fails.append(f"elected: sheet {ours}, source file {[c['name'] for c in held]}")
     elif [c['name'] for c in held] != ours and all(c.get('order') for c in held):
         notes.append(f"order of election: sheet {ours}, source file {[c['name'] for c in held]}")
     n = len(sheet['rows'])
