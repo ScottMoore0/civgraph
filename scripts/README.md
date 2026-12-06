@@ -19,7 +19,7 @@ Since the script reorganisation (November 2026) the folders say what a script do
 | `check/` | `run.mjs` (`check:fast`), `clean.mjs` (`check:clean`), the validators in `check/rules/` and the browser measurements in `check/browser/` |
 | `intake/` | the intake CLI, its delivery and source-path checks, and the contribution queue |
 | `maps/`, `i18n/` | layer-id renames and catalogue patches; translations and place names |
-| `dev/` | local servers (the Playwright test server included); the worktree tools (`worktree/`: `worktree:new`, `worktree:remove`, `worktree:own`) and the landing queue (`land.mjs`: `npm run land`) |
+| `dev/` | local servers (the Playwright test server included); the worktree tools (`worktree/`: `worktree:new`, `worktree:remove`, `worktree:own`, `worktree:clear-outputs`) and the landing queue (`land.mjs`: `npm run land`) |
 | `lib/` | shared modules |
 
 No script is left at the top level: the one-month shims kept at the old paths after the
@@ -90,6 +90,11 @@ for another commit) and sorts the changed files with `packages/loader/src/publis
 It reads the votes from `CIVGRAPH_VOTES_DIR`, or the directory the publish wrapper exports, so its
 records build is the one the publish would make. It ends by saying whether the publish will reuse
 that build.
+
+In a stream's worktree (`docs/streams.md`) a data-only change is not rebuilt: the plan says
+"data-only change: run check:stream; the lander rebuilds" (`check/stream.mjs`, `npm run
+check:stream`), and a stream rebuild of code skips `records:check`'s reversed-order copy. The
+lander rebuilds once after the merges with `--landing`, which builds and runs everything.
 
 **The publish** (`publish/publish.sh`) first decides its path (`publish/publish-path.mjs`), and
 prints what it skipped and why:

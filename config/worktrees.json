@@ -20,6 +20,11 @@
       { "repo": "build/main.critical.css" }
     ]
   },
+  "clearOutputs": {
+    "//": "npm run worktree:clear-outputs (scripts/dev/worktree/clear-outputs.mjs), run by land after each queue and by a lander after each landing: in every worktree whose branch is merged into main and has commits of its own, delete what is inside these folders (regenerable build output; tmp/records alone was about 4.7 GB a worktree), never following or deleting a junction or link. A worktree whose outputs changed in the last idleMinutes (a build may be running there) is skipped. The worktrees themselves stay.",
+    "folders": ["tmp/records", "tmp/persons", "tmp/layer-metadata", "tmp/tsbuild", "tmp/catalogue-split", "tmp/check-stream"],
+    "idleMinutes": 60
+  },
   "checkNeeds": {
     "//": "The check:fast steps that read untracked generated artefacts. In a worktree (.git is a file) a step whose artefact is absent is reported as skipped, naming the artefact; in the main checkout every step runs and fails as before.",
     "check:notices": [{ "repo": "site/app/build/metafile.json" }],

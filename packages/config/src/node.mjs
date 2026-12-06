@@ -82,6 +82,7 @@ export const BUILD_VARS = Object.freeze({
   CIVGRAPH_BUILD_DIR: { default: DEFAULT_BUILD_DIR, purpose: "the record build's output tree ('legacy' = the old in-tree locations)" },
   CIVGRAPH_RECORDS_DB: { default: 'tmp/records/civgraph-records.sqlite', purpose: 'the local records database the tests and tools open' },
   CIVGRAPH_VOTES_DIR: { default: '', purpose: 'the parliamentary votes dataset, kept outside the repository and pinned by checksum' },
+  CIVGRAPH_RECORDS_ORDER_CHECK: { default: 'on', purpose: "records:check's reversed-order copy of the records database (order.test.mjs, about 3.4 GB and minutes): 'skip' leaves it out, which only a stream's npm run rebuild sets; a landing rebuild (--landing), the main checkout's pre-publish rebuild and a direct records:check run it" },
   CIVGRAPH_POLLS_DIR: { default: '', purpose: "the Elections app's opinion polls (polls.json, sources.json): private, kept outside the repository and off GitHub (owner, 4 Dec 2026)" },
   CIVGRAPH_GAZETTE_DIR: { default: '', purpose: 'the Belfast Gazette working folder (outside the repository)' },
   CIVGRAPH_NI_INTAKE: { default: '', purpose: 'the NI council elections intake folder' },

@@ -21,6 +21,11 @@
  *      none has. If main moved meanwhile, the branch goes round again from 1;
  *   6. remove the branch's worktree with worktree:remove (junctions first), unless --keep-worktree.
  *
+ * After the queue (landed or stopped), worktree:clear-outputs deletes the regenerable build output
+ * (tmp/records and the like) of every worktree now merged into main, never through a junction
+ * (worktree/clear-outputs.mjs); a failure there is reported and changes nothing else. Then rebuild
+ * main once, with --landing (npm run rebuild -- --landing; docs/streams.md).
+ *
  * It never pushes, publishes, deploys or uploads. It refuses to start, and to move main, while a
  * publish runs (landing.publishCommand). --main <branch> lands into another branch instead: a
  * throwaway "main" for trying the queue out.
@@ -31,6 +36,7 @@ import { CONFIG, git, listWorktrees, runNpm, runningPublishes, samePath } from '
 import { globToRegExp, regenerationSteps, resolveConflict } from './worktree/conflicts.mjs';
 import { createWorktree } from './worktree/new.mjs';
 import { removeWorktree } from './worktree/remove.mjs';
+import { clearMergedOutputs } from './worktree/clear-outputs.mjs';
 import { ensureOwnPackageLinks } from '../lib/node-modules-links.mjs';
 
 /** @typedef {import('./worktree/conflicts.mjs').Rule} Rule */
@@ -250,6 +256,16 @@ if (!branches.length || !mainRef) {
 
 /** @type {string[]} */
 const landed = [];
+/** The finished worktrees' build output, after the queue; never fails the landing. */
+function clearOutputs() {
+  if (!landed.length) return;
+  log('\nclearing the build output of finished worktrees (worktree:clear-outputs)');
+  try {
+    clearMergedOutputs({ mainRef: mainRef || 'main', log: (line) => log(`  ${line}`) });
+  } catch (error) {
+    log(`  clear-outputs failed (nothing else changed): ${/** @type {Error} */ (error).message}`);
+  }
+}
 try {
   if (git(['rev-parse', '--verify', '--quiet', `refs/heads/${mainRef}`], { allowFail: true }).status !== 0) throw new Stop(`there is no branch ${mainRef}`);
   refusePublish();
@@ -259,9 +275,12 @@ try {
     landed.push(`${branch} (${sha.slice(0, 10)})`);
   }
   log(`\nLANDED ${landed.length} of ${branches.length} into ${mainRef}: ${landed.join(', ')}. Nothing was pushed.`);
+  clearOutputs();
+  log(`Next: rebuild ${mainRef} once, in its checkout: npm run rebuild -- --landing`);
 } catch (error) {
   const message = /** @type {Error} */ (error).message;
   console.error(`\nSTOPPED: ${message}`);
   console.error(`Landed before the stop: ${landed.length ? landed.join(', ') : 'none'}. Not started: ${branches.slice(landed.length + 1).join(', ') || 'none'}. Nothing was pushed.`);
+  clearOutputs();
   process.exit(1);
 }
