@@ -440,7 +440,8 @@ def main():
         old_reg = json.load(open(REG, encoding='utf-8'))
         # The registry and merge log as they were before this re-stamp: the persons step's gate
         # (published_person_ids.py, run by audit_person_ids.py) checks that no published id is
-        # handed to another identity, retired or merged without a confirmed merge. After a re-stamp
+        # handed to another identity, retired or merged without a confirmed merge (or an approved
+        # IE-EI-CROSSWALK step, owner decision of 6 Dec 2026, "Do 1-5", item 3). After a re-stamp
         # the gate failed, the snapshot is kept, so a second run is checked against the same registry.
         kept = published_person_ids.snapshot_before(os.path.join(REPO, 'tmp', 'persons'), REG,
                                                     os.path.join(OUT, 'person_id_merges.csv'))

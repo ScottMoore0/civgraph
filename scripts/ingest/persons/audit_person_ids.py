@@ -169,7 +169,8 @@ def main():
 def gate_published_ids():
     """Fail the persons step when a published id is handed to another identity, a published id that
     redirected stops redirecting, or a published person is retired with no redirect or merged on no
-    confirmed pair (published_person_ids.py)."""
+    approved route: a confirmed pair, or an IE-EI-CROSSWALK step (approved as a class by the owner,
+    6 Dec 2026, "Do 1-5", item 3; published_person_ids.APPROVED_LOG_CLASSES)."""
     fails, checked, note = published_person_ids.check_files(REPO)
     unlogged = [f for f in fails if ': confirmed merge unlogged:' in f]
     fails = [f for f in fails if ': confirmed merge unlogged:' not in f]
@@ -204,7 +205,7 @@ def gate_published_ids():
             print(f"  {line}")
     if unconfirmed:
         print(f"\nPUBLISHED PERSON MERGED WITHOUT A CONFIRMED MERGE: {len(unconfirmed)} published person(s) this re-stamp "
-              "merged into another on no confirmed pair:")
+              "merged into another on no confirmed pair or approved crosswalk step:")
         for line in unconfirmed:
             print(f"  {line}")
     if no_redirect or unconfirmed:
@@ -218,7 +219,7 @@ def gate_published_ids():
     published_person_ids.gate_passed(REPO)
     print(f"\n  published person ids: OK ({checked:,} published ids that are persons keep their identity; "
           "every published id merged away still redirects; every published person retired redirects through a "
-          "confirmed merge; every confirmed merge is in the merge log)")
+          "confirmed merge or an approved crosswalk step; every confirmed merge is in the merge log)")
 
 
 if __name__ == '__main__':
