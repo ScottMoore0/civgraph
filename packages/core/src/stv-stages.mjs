@@ -145,6 +145,33 @@ export function stagesMove(candidates) {
 }
 
 /**
+ * Whether a polled contest's count is on record stage by stage (each election summary row's
+ * `stages`, which the Elections app counts for its coverage note; w46-elections-ready):
+ *   'recorded'     some candidate's total moves between stages, or a transfer is recorded after
+ *                  the first count (the app's count sheet reads such a contest as 'stages');
+ *   'first-count'  one count settled it: on first preferences as many candidates reached the quota
+ *                  as there were seats, so there were no transfers to record;
+ *   'missing'      anything else: first preferences only, or totals repeated unchanged at every
+ *                  count (padded imports).
+ * @typedef {'recorded' | 'first-count' | 'missing'} StagesRecorded
+ * @param {ReadonlyArray<{ firstPrefs?: unknown, counts?: readonly StageFigure[] | null }>} candidates
+ * @param {{ seats?: unknown, quota?: unknown }} [contest]
+ * @returns {StagesRecorded}
+ */
+export function stagesRecorded(candidates, { seats = null, quota = null } = {}) {
+  const lists = candidates.map((c) => (Array.isArray(c.counts) ? c.counts : []));
+  const transferAfterFirst = lists.some((counts) => ordered(counts).some((c) => Number(c.count) > 1 && Math.abs(numeric(c.transfers) ?? 0) > STAGE_EPS));
+  if (stagesMove(lists) || transferAfterFirst) return 'recorded';
+  const q = numeric(quota);
+  const n = numeric(seats);
+  if (q !== null && q > 0 && n !== null && n > 0) {
+    const reached = candidates.filter((c) => (numeric(c.firstPrefs) ?? 0) >= q - STAGE_EPS).length;
+    if (reached >= n) return 'first-count';
+  }
+  return 'missing';
+}
+
+/**
  * The stages of every candidate of a contest by the rules above: the stage each was elected or
  * excluded at, and whether they were continuing when the count ended. Padded counts (no total
  * ever moves) keep the stages the source records. Every surface that badges a candidate reads

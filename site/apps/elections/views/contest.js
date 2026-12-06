@@ -9,7 +9,7 @@ import { cellAt, countSheet, fptpMajority, isListSystem, listContestRows, quotaP
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName, turnoutOf,
 } from '../lib/format.js';
-import { NOTE, contestLimits, limitHtml, underReviewLimit, unionRoll, votesMissingNote, winnersOnly } from '../lib/limits.js';
+import { NOTE, contestLimits, firstPrefsOnlyLimit, limitHtml, underReviewLimit, unionRoll, votesMissingNote, winnersOnly } from '../lib/limits.js';
 import { asPrintedHtml, nameAsPrintedHtml, partyChip } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -161,6 +161,12 @@ export async function render(root, route, ctx) {
 
   // O10: Northern Ireland's council results 1921-67 are under review (lib/limits.js).
   const review = underReviewLimit(detail);
+  // Where the contest or its round is on file in part (owner, 6 Dec 2026, "Do 1-3", item 3): a
+  // pre-1973 council round's completeness line, and an STV count with first preferences only.
+  const partial = [
+    typeof detail.completenessNote === 'string' && detail.completenessNote ? /** @type {import('../lib/limits.js').Limit} */ ({ id: 'completeness', sentences: [detail.completenessNote] }) : null,
+    kindNote ? null : firstPrefsOnlyLimit(sheet, detail.votingSystem),
+  ].filter((l) => l !== null).map((l) => limitHtml(/** @type {import('../lib/limits.js').Limit} */ (l), esc, 'cg-notice', l?.id === 'first-prefs-only' ? methodLink('coverage') : '')).join('');
   root.innerHTML = `
     <nav class="el-crumbs" aria-label="Breadcrumb"><a href="/elections/">Elections</a> › <a href="${appUrl.body(detail.bodySlug)}">${esc(detail.body)}</a> › <a href="${appUrl.election(detail.key)}">${esc(detail.title)}</a> › ${esc(c['name'] || c['constituency'])}</nav>
     <header class="el-head">
@@ -169,7 +175,7 @@ export async function render(root, route, ctx) {
     </header>
     ${review ? limitHtml(review, esc, 'cg-notice cg-notice--warning') : ''}
     <dl class="cg-facts el-stats">${/** @type {string[][]} */ (facts).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}${checkedFact(citations) ? `<div class="el-stats__wide">${checkedFact(citations)}</div>` : ''}</dl>
-    ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}
+    ${kindNote ? `<p class="cg-notice${sheet.kind === 'none' ? ' cg-notice--warning' : ''}">${esc(kindNote)}</p>` : ''}${partial}
     ${limits.notes.map((l) => limitHtml(l, esc, 'cg-notice', l.id === 'losers' ? methodLink('losers') : '')).join('')}${votesNote ? limitHtml(votesNote, esc) : ''}
     <section aria-labelledby="el-result"><h2 id="el-result">${sheet.kind === 'stages' ? 'Count sheet' : 'Result'}</h2>${valuesSwitchHtml(sheet)}${table}${orderNote}${ntNoteHtml(sheet)}${stvp ? stvp.afterSheet : ''}</section>
     ${quota.length ? `<section aria-labelledby="el-quota"><h2 id="el-quota">Progress to the quota</h2><figure class="cg-chart">${quotaBars(quota, /** @type {number} */ (sheet.quota))}<figcaption>Each candidate's votes at ${sheet.kind === 'stages' ? 'their last count' : 'the first count'}, against the quota of ${fmtInt(sheet.quota)}. ${methodLink('majority')}</figcaption>${quotaData}</figure></section>` : ''}

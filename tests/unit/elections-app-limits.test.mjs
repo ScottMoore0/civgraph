@@ -8,8 +8,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, underReviewLimit, pivotLimitsSql, summaryLosersMissing,
-  swingLimit, votesMissingNote,
+  swingLimit, votesMissingNote, electionCoverageLimits, firstPrefsOnlyLimit,
 } from '../../site/apps/elections/lib/limits.js';
+import { stagesRecorded } from '../../packages/core/src/stv-stages.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { esc, fmtInt } from '../../site/apps/elections/lib/format.js';
 
@@ -235,4 +236,57 @@ test('owner, 5 Dec 2026: the note is lifted round by round; a council\'s held ro
     }
   }
   assert.ok(rounds > 0, 'the passing rounds are listed');
+});
+
+// ------------------------------------------------------------------ coverage (w46-elections-ready)
+// Owner, 6 Dec 2026, "Do 1-3", item 3: where an election is on file in part, its page says so,
+// counted from its own data.
+
+test('core stagesRecorded: moving totals or a later transfer are a recorded count; padded or first-preference-only counts are missing; one count that filled every seat is enough', () => {
+  const real = [{ firstPrefs: 900, counts: [{ count: 1, total: 900 }, { count: 2, total: 1000 }] }, { firstPrefs: 500, counts: [{ count: 1, total: 500 }, { count: 2, total: 400 }] }];
+  assert.equal(stagesRecorded(real, { seats: 1, quota: 1001 }), 'recorded');
+  const padded = [{ firstPrefs: 900, counts: [{ count: 1, total: 900 }, { count: 2, total: 900 }] }, { firstPrefs: 500, counts: [{ count: 1, total: 500 }, { count: 2, total: 500 }] }];
+  assert.equal(stagesRecorded(padded, { seats: 1, quota: 701 }), 'first-count');
+  assert.equal(stagesRecorded(padded, { seats: 1, quota: 1000 }), 'missing');
+  assert.equal(stagesRecorded([{ firstPrefs: 900, counts: [{ count: 1, total: 900 }] }, { firstPrefs: 500, counts: [{ count: 1, total: 500 }] }], { seats: 1, quota: null }), 'missing');
+  const transferOnly = [{ firstPrefs: 900, counts: [{ count: 1, total: 900 }, { count: 2, total: 900, transfers: 12 }] }];
+  assert.equal(stagesRecorded(transferOnly, { seats: 1, quota: 1000 }), 'recorded');
+});
+
+test('an election page states its partial coverage, counted from its rows, and says nothing where nothing is missing', () => {
+  const fmt = (/** @type {number} */ v) => String(v);
+  const stv = { votingSystem: 'stv-hare' };
+  const polled = (stagesRecorded = 'recorded') => ({ validPoll: 1000, leadingVotes: 400, stagesRecorded });
+  assert.ok(countsTransfers('stv-hare'), 'the registry says STV transfers votes');
+  // Nothing partial: no notes.
+  assert.deepEqual(electionCoverageLimits(stv, [polled(), polled('first-count')], fmt), []);
+  // Contests with a poll but no stage-by-stage count.
+  const stages = electionCoverageLimits(stv, [polled(), polled('missing'), polled('missing'), polled('first-count')], fmt);
+  assert.deepEqual(stages, [{ id: 'stages', sentences: ['2 of the 4 contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers.'] }]);
+  assert.match(electionCoverageLimits(stv, [polled(), polled('missing')], fmt)[0].sentences[0], /^1 of the 2 contests with a poll has no stage-by-stage count/);
+  // A first-past-the-post election never gets the stages note.
+  assert.deepEqual(electionCoverageLimits({ votingSystem: 'fptp' }, [polled('missing')], fmt), []);
+  // Votes not recorded (the Seanad's panels), unopposed returns, and every seat without a poll.
+  const winners = { candidatesRecorded: 'winners' };
+  const seanad = electionCoverageLimits(stv, [winners, winners, polled()], fmt);
+  assert.deepEqual(seanad[0], { id: 'coverage-votes', sentences: ['Votes are not recorded for 2 of the 3 contests: the sources Civgraph holds give only the members elected.', 'Shares are of the votes cast where there was a poll.'] });
+  assert.deepEqual(electionCoverageLimits(stv, [winners, winners], fmt)[0].sentences, ['Votes are not recorded for 2 of the 2 contests: the sources Civgraph holds give only the members elected.']);
+  assert.deepEqual(electionCoverageLimits({ votingSystem: 'fptp' }, [{ validPoll: 0, leadingVotes: 0, candidateCount: 1, seatsTotal: 1 }], fmt), [{ id: 'coverage-votes', sentences: ['No votes were cast: every seat was filled without a poll.'] }]);
+  // The Republic's local elections: N of M areas, N alone where M is not on file, nothing when all.
+  const rows = [polled(), polled(), polled()];
+  assert.deepEqual(electionCoverageLimits({ ...stv, localElectoralAreas: { total: 176 } }, rows, fmt), [{ id: 'areas', sentences: ['Results for 3 of the 176 local electoral areas that voted in this election.'] }]);
+  assert.deepEqual(electionCoverageLimits({ ...stv, localElectoralAreas: { total: null } }, rows, fmt), [{ id: 'areas', sentences: ['Results for 3 local electoral areas. How many areas voted in this election is not on file.'] }]);
+  assert.deepEqual(electionCoverageLimits({ ...stv, localElectoralAreas: { total: 3 } }, rows, fmt), []);
+  // A pre-1973 council round's completeness line comes first, as written.
+  const round = electionCoverageLimits({ votingSystem: 'fptp', completenessNote: 'Results for 3 of 22 district electoral divisions. The others are not yet found in the sources searched.' }, [polled()], fmt);
+  assert.deepEqual(round, [{ id: 'completeness', sentences: ['Results for 3 of 22 district electoral divisions. The others are not yet found in the sources searched.'] }]);
+});
+
+test('a contest counted by STV with first preferences only says the later counts are not on file; one settled on the first count does not', () => {
+  const sheet = countSheet([cand('A', 500, true), cand('B', 400, false), cand('C', 100, false)], { seatsTotal: 1, quota: 501, votingSystem: 'stv' });
+  assert.equal(sheet.kind, 'single');
+  assert.deepEqual(firstPrefsOnlyLimit(sheet, 'stv-hare'), { id: 'first-prefs-only', sentences: [NOTE.firstPrefsOnly] });
+  assert.equal(firstPrefsOnlyLimit(sheet, 'fptp'), null);
+  const settled = countSheet([cand('A', 600, true), cand('B', 400, false)], { seatsTotal: 1, quota: 501, votingSystem: 'stv' });
+  assert.equal(firstPrefsOnlyLimit(settled, 'stv-hare'), null);
 });

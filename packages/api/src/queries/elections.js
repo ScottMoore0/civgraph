@@ -223,8 +223,8 @@ export const ELECTION_CARDS = Object.freeze({
         WHERE c.entry_kind <> 'election' ORDER BY c.ord, c.slug`,
   /** [slug] -> { detail } */
   detail: 'SELECT detail FROM election_details WHERE slug = ?1',
-  /** [slug] -> { title, key }: an election's title and key (the Elections app's page titles) */
-  head: "SELECT json_extract(detail, '$.title') AS title, json_extract(detail, '$.key') AS key FROM election_details WHERE slug = ?1",
+  /** [slug] -> { title, key, date, body }: an election's title, key, date and body (the Elections app's page heads) */
+  head: "SELECT json_extract(detail, '$.title') AS title, json_extract(detail, '$.key') AS key, json_extract(detail, '$.date') AS date, json_extract(detail, '$.body') AS body FROM election_details WHERE slug = ?1",
   /** [slug] -> { contests } */
   contests: 'SELECT contests FROM election_details WHERE slug = ?1',
   /** Filter clauses of the elections list, over placeholders such as ?1 */

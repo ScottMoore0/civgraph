@@ -55,6 +55,7 @@
  * server-rendered: there is no other list of them.
  */
 import { reportError } from '../handlers/_error.js';
+import { ELECTIONS_APP_NOINDEX } from '../handlers/elections/app-head.js';
 import { browseMapRecord } from '../handlers/_maps.js';
 import { dateText, listText, numberText, percentText, slugify, yearSpan } from '@civgraph/core/format.js';
 import { datasetVersion, htmlResponse } from '../respond.js';
@@ -125,6 +126,8 @@ const NOT_A_PARTY = notAPartyLabels('candidacies');
  * @property {string} slug                 the canonical slug
  * @property {string} [electionKey]        an election or contest page: its election
  * @property {number} [contestSeq]         a contest page: its contest
+ * @property {string} [appPath]            an election or contest page: its page in the Elections app
+ *                                         (/elections/<slug>/[<contest>/]), canonical once the app is public
  * @property {GroupedYear} [groupedYear]   a grouped local-election year
  */
 
@@ -388,6 +391,7 @@ export async function lookupElection(source, slug) {
       description: clip(meta.description || factLine([referendum ? 'Referendum' : 'Election', election.body, when, counted(count, 'constituency', 'constituencies')])),
       slug: electionSlug,
       electionKey: election.key,
+      appPath: `/elections/${encodeURIComponent(electionSlug)}/`,
     };
   }
   if (remainder === 'overall-results') {
@@ -397,6 +401,7 @@ export async function lookupElection(source, slug) {
       description: clip(factLine(['Overall results', electionTitle, when])),
       slug: `${electionSlug}-overall-results`,
       electionKey: election.key,
+      appPath: `/elections/${encodeURIComponent(electionSlug)}/`,
     };
   }
 
@@ -428,6 +433,7 @@ export async function lookupElection(source, slug) {
     slug: `${electionSlug}-${contest.slug}`,
     electionKey: election.key,
     contestSeq: contest.seq,
+    appPath: `/elections/${encodeURIComponent(electionSlug)}/${encodeURIComponent(contest.slug)}/`,
   };
 }
 
@@ -556,6 +562,20 @@ export async function lookupBrowseRecord(env, type, slug) {
  */
 export function canonicalUrl(type, slug) {
   return `${SITE_ORIGIN}/browse/${type}/${encodeURIComponent(slug)}`;
+}
+
+/**
+ * A record page's canonical address: its Browse address, except an election's or a contest's
+ * once the Elections app is public, which is its page in the app (owner decision O1, 28 Nov 2026:
+ * the app's pages are canonical and Browse points to them). While the app is not public
+ * (ELECTIONS_APP_NOINDEX, cleared by the go-public change set) Browse keeps its own.
+ * @param {string} type @param {{ slug: string, appPath?: string }} found
+ * @param {boolean} [appPublic]
+ * @returns {string}
+ */
+export function recordCanonical(type, found, appPublic = !ELECTIONS_APP_NOINDEX) {
+  if (type === 'elections' && appPublic && found.appPath) return `${SITE_ORIGIN}${found.appPath}`;
+  return canonicalUrl(type, found.slug);
 }
 
 /**
@@ -888,7 +908,7 @@ export function browsePageHandler(type) {
           record,
           meta: found,
           pageTitle: pageTitle(type, found.title),
-          canonical: canonicalUrl(type, found.slug),
+          canonical: recordCanonical(type, found),
           preview,
           links,
         });
@@ -919,7 +939,7 @@ export function browsePageHandler(type) {
       ? renderBrowseShell(html, {
         title: pageTitle(type, found.title),
         description: found.description,
-        canonical: canonicalUrl(type, found.slug),
+        canonical: recordCanonical(type, found),
         kicker: BROWSE_PAGE_TYPES[type]?.singular || 'Browse',
         heading: found.title,
         heroHtml,

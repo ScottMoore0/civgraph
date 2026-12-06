@@ -19,7 +19,12 @@
  *   review       an election whose results are under review (owner, 29 Nov 2026, O10: the
  *                  election-bodies registry's underReview, Northern Ireland's councils 1921-67);
  *   gender, incumbency, party, unopposed
- *                  the pivot table's notes, from counts of the rows behind the table on screen.
+ *                  the pivot table's notes, from counts of the rows behind the table on screen;
+ *   coverage-votes, areas, stages, completeness, first-prefs-only
+ *                  where an election is on file in part (owner, 6 Dec 2026, "Do 1-3", item 3),
+ *                  counted from the page's own data: contests with no votes recorded, the
+ *                  Republic's local electoral areas with results, an STV election's contests with
+ *                  no stage-by-stage count, a pre-1973 council round's completeness line.
  *
  * The words are English and keyed for translation in data/i18n/strings/elections.txt (R10: the
  * language runtime translates each note by its wording, so a note is one text node, a sentence a
@@ -29,6 +34,7 @@ import { NO_PARTY_RECORDED } from '../../../pkg/core/src/election-domain.mjs';
 import { votingSystemsWithTransfers } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { isUnionRollRecord, isWinnersOnlyRecord, summaryPollStatus } from '../../../pkg/core/src/unopposed.mjs';
 import { UNDER_REVIEW_TEXT, electionUnderReview } from '../../../pkg/registries/src/browser/election-group-lists.mjs';
+import { stagesRecorded } from '../../../pkg/core/src/stv-stages.mjs';
 
 /** Every fixed sentence a note can use (each a key of data/i18n/strings/elections.txt). */
 export const NOTE = Object.freeze({
@@ -49,6 +55,10 @@ export const NOTE = Object.freeze({
   incumbencyDerived: 'Incumbency is worked out, not taken from a source: a candidate counts as an incumbent when the same person was elected to the same body at its previous general election or at a by-election since.',
   partyAsPrinted: 'Party is the label on the ballot paper as recorded.',
   partyFolded: "Party counts the labels of one party under the party's name; a label that belongs to no party on file is shown as printed.",
+  // Coverage (w46-elections-ready).
+  noPoll: 'No votes were cast: every seat was filled without a poll.',
+  sharesPolled: 'Shares are of the votes cast where there was a poll.',
+  firstPrefsOnly: 'The sources Civgraph holds give the first preferences only: the later counts, and the transfers in them, are not on file.',
 });
 
 /** Sentences with a count in them ({n} of {total}): the singular and the plural wording. */
@@ -59,6 +69,12 @@ const COUNTED = Object.freeze({
   incumbencyUnknown: ['Incumbency is unknown for {n} of the {total} candidacies in this table (no person link, or no earlier election of the body on file).', 'Incumbency is unknown for {n} of the {total} candidacies in this table (no person link, or no earlier election of the body on file).'],
   noParty: ['{n} of the {total} candidacies in this table has no party recorded.', '{n} of the {total} candidacies in this table have no party recorded.'],
   unopposed: ['{n} of the {total} candidacies in this table was returned unopposed: it counts in seats and candidates, but has no votes.', '{n} of the {total} candidacies in this table were returned unopposed: they count in seats and candidates, but have no votes.'],
+  // Coverage (w46-elections-ready).
+  contestsNoVotes: ['Votes are not recorded for {n} of the {total} contests: the sources Civgraph holds give only the members elected.', 'Votes are not recorded for {n} of the {total} contests: the sources Civgraph holds give only the members elected.'],
+  contestsUnopposed: ['{n} of the {total} contests was returned unopposed, with no poll.', '{n} of the {total} contests were returned unopposed, with no poll.'],
+  areasOf: ['Results for {n} of the {total} local electoral areas that voted in this election.', 'Results for {n} of the {total} local electoral areas that voted in this election.'],
+  areasTotalUnknown: ['Results for {n} local electoral area. How many areas voted in this election is not on file.', 'Results for {n} local electoral areas. How many areas voted in this election is not on file.'],
+  stagesMissing: ['{n} of the {total} contests with a poll has no stage-by-stage count in the sources Civgraph holds: its page gives the first preferences only, without transfers.', '{n} of the {total} contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers.'],
 });
 
 /** Every pattern a note can use (keys of data/i18n/strings/elections.txt), for the key test. */
@@ -75,7 +91,7 @@ export function counted(id, n, fmt, total) {
 
 /**
  * A data note: an id (the data-limit attribute, for tests and styling hooks) and its sentences.
- * @typedef {{ id: 'winners' | 'union' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers', sentences: string[] }} Limit
+ * @typedef {{ id: 'winners' | 'union' | 'losers' | 'votes' | 'transfers' | 'seats-hidden' | 'review' | 'gender' | 'incumbency' | 'party' | 'unopposed' | 'election-losers' | 'coverage-votes' | 'areas' | 'stages' | 'completeness' | 'first-prefs-only', sentences: string[] }} Limit
  */
 
 /** Whether a voting system's count transfers votes (registry `transfers`). @param {unknown} system */
@@ -216,6 +232,69 @@ export function pivotLimits(settings, counts, fmt) {
  * @returns {Limit | null}
  */
 export const underReviewLimit = (election) => (electionUnderReview(election.bodySlug, election.date) ? { id: 'review', sentences: [UNDER_REVIEW_TEXT.note] } : null);
+
+/**
+ * The notes of an election page where the election is on file in part (owner, 6 Dec 2026, "Do
+ * 1-3", item 3), each counted from the page's own data, in this order:
+ *   completeness    a pre-1973 Northern Ireland council round's line (data/elections/
+ *                   round-completeness.json, carried in the detail as completenessNote);
+ *   areas           the Republic's local elections (the detail's localElectoralAreas): results for
+ *                   N of the M local electoral areas that voted, or for N where M is not on file;
+ *                   nothing where every area has results;
+ *   coverage-votes  contests with no votes recorded (only the members elected are known, as for
+ *                   many Seanad panels), contests returned unopposed, and what the shares are of;
+ *   stages          for a system that transfers votes, the contests with a poll whose count is not
+ *                   on record stage by stage (the summary rows' stagesRecorded 'missing').
+ * @param {{ votingSystem?: unknown, completenessNote?: unknown, localElectoralAreas?: { total?: unknown } | null }} detail
+ * @param {Array<{ stagesRecorded?: unknown, validPoll?: unknown, leadingVotes?: unknown, candidatesRecorded?: unknown }>} results  the summary's rows
+ * @param {(v: number) => string} fmt
+ * @returns {Limit[]}
+ */
+export function electionCoverageLimits(detail, results, fmt) {
+  /** @type {Limit[]} */
+  const out = [];
+  if (typeof detail.completenessNote === 'string' && detail.completenessNote.trim()) out.push({ id: 'completeness', sentences: [detail.completenessNote.trim()] });
+  const total = results.length;
+  if (detail.localElectoralAreas && total) {
+    const areas = Number(detail.localElectoralAreas.total) || 0;
+    if (!areas) out.push({ id: 'areas', sentences: [counted('areasTotalUnknown', total, fmt)] });
+    else if (areas > total) out.push({ id: 'areas', sentences: [counted('areasOf', total, fmt, areas)] });
+  }
+  const status = results.map((r) => summaryPollStatus(/** @type {Parameters<typeof summaryPollStatus>[0]} */ (r)));
+  const polled = status.filter((s) => s === 'polled').length;
+  const unopposed = status.filter((s) => s === 'unopposed').length;
+  const noVotes = status.filter((s) => s === 'not-recorded').length;
+  if (total && polled < total) {
+    if (!polled && !noVotes) out.push({ id: 'coverage-votes', sentences: [NOTE.noPoll] });
+    else {
+      out.push({ id: 'coverage-votes', sentences: [
+        ...(noVotes ? [counted('contestsNoVotes', noVotes, fmt, total)] : []),
+        ...(unopposed ? [counted('contestsUnopposed', unopposed, fmt, total)] : []),
+        ...(polled ? [NOTE.sharesPolled] : []),
+      ] });
+    }
+  }
+  if (countsTransfers(detail.votingSystem)) {
+    const judged = results.filter((r) => r.stagesRecorded === 'recorded' || r.stagesRecorded === 'first-count' || r.stagesRecorded === 'missing');
+    const missing = judged.filter((r) => r.stagesRecorded === 'missing').length;
+    if (missing) out.push({ id: 'stages', sentences: [counted('stagesMissing', missing, fmt, judged.length)] });
+  }
+  return out;
+}
+
+/**
+ * A contest's note where its count sheet gives one round of votes under a system that transfers
+ * them, though the seats were not all filled on first preferences (core stagesRecorded 'missing'):
+ * the later counts are not on file. Null otherwise.
+ * @param {{ kind: string, rows: Array<{ firstPrefs: number | null, cells: Array<{ count: number, total: number | null, transfers: number | null }> }>, seats: number | null, quota: number | null }} sheet
+ * @param {unknown} system
+ * @returns {Limit | null}
+ */
+export function firstPrefsOnlyLimit(sheet, system) {
+  if (sheet.kind !== 'single' || !countsTransfers(system) || !sheet.seats || sheet.rows.length <= sheet.seats) return null;
+  const said = stagesRecorded(sheet.rows.map((r) => ({ firstPrefs: r.firstPrefs, counts: r.cells })), { seats: sheet.seats, quota: sheet.quota });
+  return said === 'missing' ? { id: 'first-prefs-only', sentences: [NOTE.firstPrefsOnly] } : null;
+}
 
 /**
  * Whether a breakdown by gender may be drawn for a selection (owner, 29 Nov 2026, O6): at least

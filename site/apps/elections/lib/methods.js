@@ -19,7 +19,7 @@ export const METHODS_URL = '/elections/methods/';
  * One derivation: its anchor on the methods page, its heading, the words of the link that points
  * to it from a figure, and its paragraphs.
  * @typedef {{ id: MethodId, title: string, link: string, paragraphs: string[] }} Method
- * @typedef {'shares' | 'losers' | 'change' | 'swing' | 'turnout' | 'majority' | 'party-labels' | 'incumbency' | 'seat-estimates' | 'swingometer' | 'notional' | 'checked' | 'credits'} MethodId
+ * @typedef {'shares' | 'losers' | 'change' | 'swing' | 'turnout' | 'majority' | 'party-labels' | 'incumbency' | 'seat-estimates' | 'swingometer' | 'notional' | 'checked' | 'coverage' | 'credits'} MethodId
  */
 
 /** @type {ReadonlyArray<Method>} */
@@ -137,6 +137,16 @@ export const METHODS = Object.freeze([
     paragraphs: [
       "Where Civgraph fetched a source and compared it with a contest figure by figure, the source carries the day of that comparison. A contest page gives, beside its figures, the latest such day among the sources that agreed with every figure compared, and each source in its list gives its own day.",
       'A source that was compared but disagreed somewhere carries its day too, with what differed. Sources checked another way, such as a printed volume read page by page, carry no day.',
+    ],
+  },
+  {
+    id: 'coverage',
+    title: 'Where an election is on file in part',
+    link: 'What is on file',
+    paragraphs: [
+      "Some elections are on file only in part. An election's page says so where it applies, with figures counted from the records behind that page rather than taken from a fixed list.",
+      "For the Republic's local elections, the page gives how many local electoral areas have results, out of the number that voted where that number is on file. For an election by the single transferable vote, it gives how many contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers. Where only the members elected are known, as for many Seanad panel elections, it gives how many contests have no votes recorded.",
+      "For Northern Ireland's councils before 1973, a round that holds fewer divisions or wards than the council elected says how many are filed, on the round's page and on each of its contests.",
     ],
   },
   {

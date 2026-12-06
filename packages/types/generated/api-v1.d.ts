@@ -59,6 +59,7 @@ export interface ElectionsSummaryAnswer {
     } | null;
     electorate?: number | null;
     totalPoll?: number | null;
+    stagesRecorded?: "recorded" | "first-count" | "missing";
     [key: string]: unknown;
   }>;
   [key: string]: unknown;
@@ -163,6 +164,11 @@ export interface ElectionsDetailAnswer {
       note?: string;
       [key: string]: unknown;
     }[];
+    completenessNote?: string;
+    localElectoralAreas?: {
+      total: number | null;
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   [key: string]: unknown;

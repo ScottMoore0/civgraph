@@ -9,7 +9,7 @@ import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
   appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName, turnoutOf,
 } from '../lib/format.js';
-import { NOTE, counted, limitHtml, summaryLosersMissing, underReviewLimit, unionRoll } from '../lib/limits.js';
+import { NOTE, counted, electionCoverageLimits, limitHtml, summaryLosersMissing, underReviewLimit, unionRoll } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
 import { CHART_TEXT, chartData } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
@@ -108,8 +108,10 @@ export async function render(root, route, ctx) {
   // the party votes are given (lib/limits.js).
   const losersMissing = new Set(results.filter(summaryLosersMissing));
   const losersNote = votes && losersMissing.size ? limitHtml({ id: 'election-losers', sentences: [counted('electionLosers', losersMissing.size, fmtInt)] }, esc, 'el-muted', methodLink('losers')) : '';
-  const voteNote = !votes ? '<p class="el-muted">No votes are recorded for this election: every seat was returned unopposed or only the members returned are known.</p>'
-    : withVotes < results.length ? `<p class="el-muted">Votes are recorded in ${withVotes} of ${results.length} contests${unopposed ? ` (${unopposed} returned unopposed)` : ''}; shares are of the votes cast where there was a poll.</p>` : '';
+  // Where the election is on file in part, said where it applies and counted from this page's data
+  // (owner, 6 Dec 2026, "Do 1-3", item 3; lib/limits.js electionCoverageLimits).
+  const coverage = electionCoverageLimits(detail, results, fmtInt);
+  const coverageNotes = coverage.map((l) => limitHtml(l, esc, l.id === 'coverage-votes' ? 'el-muted' : 'cg-notice', l.id === 'stages' || l.id === 'areas' ? methodLink('coverage') : '')).join('');
 
   // A contest's own URL: the detail's result entries, paired with the summary's rows by name
   // (both list the contests in the same order; same-named contests are taken in turn).
@@ -154,7 +156,7 @@ export async function render(root, route, ctx) {
       <div class="el-stats__wide"><dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd></div>
       ${referendum ? '' : `<div class="el-stats__wide"><dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON (CC BY 4.0)</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd></div>`}
     </dl>
-    ${voteNote}${losersNote}
+    ${coverageNotes}${losersNote}
     <div class="el-grid">
       ${seatChart ? `<figure class="cg-chart el-seatchart">${seatChart}<figcaption>Seats won${prevDetail ? ' (the table gives the change since the previous election)' : ''}.</figcaption>${seatData}</figure>` : ''}
       ${prevDetail && !referendum ? seatChangeFigure(rows, { title: prevDetail.title, file }) : ''}

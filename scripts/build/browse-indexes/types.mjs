@@ -67,7 +67,7 @@
  *   body?: string, bodySlug?: string, bodyGroup?: string | null, date?: string, year?: number,
  *   contestType?: string, kind?: string, votingSystem?: string, contestStatus?: string,
  *   candidateRowsExpected?: boolean, transferDataExpected?: boolean, votesPerElector?: number,
- *   constituencies?: string[], totalConstituencies?: number, matchedCount?: number, unmatchedCount?: number,
+ *   constituencies?: string[], totalConstituencies?: number, totalAreas?: number | null, matchedCount?: number, unmatchedCount?: number,
  *   sourceMapId?: string, layerId?: string, labelProperty?: string, geographyModes?: (GeographyMode | null)[],
  *   loadable?: boolean, placeholder?: boolean, resultUrl?: string, anchorUrl?: string, references?: RawReferenceItem[], previousKey?: string
  * }} ManifestEntry

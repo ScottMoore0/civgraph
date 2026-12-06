@@ -12,6 +12,7 @@ import { ELECTION_BUNDLE_DIR, ELECTION_MANIFEST, ELECTION_SUMMARY_DIR } from '@c
 import { declareRoot, inUnit, readThisRunCache, unitPlan } from '@civgraph/loader/units.mjs';
 import { localPathForUrl } from '@civgraph/loader/paths.mjs';
 import { seatCountsByParty } from '@civgraph/core/election-domain.mjs';
+import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
 
 const MANIFEST_PATH = ELECTION_MANIFEST;
 const SUMMARY_DIR = ELECTION_SUMMARY_DIR;
@@ -82,6 +83,17 @@ function partyCount(/** @type {ElectionResult} */ result) {
   return parties.size;
 }
 
+/**
+ * Whether a result gets `stagesRecorded`: votes were cast (some candidate has first preferences)
+ * and there were more candidates than seats.
+ * @param {ElectionResult} result
+ */
+function stagesFieldApplies(result) {
+  const candidates = Array.isArray(result?.candidates) ? /** @type {Array<{ firstPrefs?: unknown }>} */ (result.candidates) : [];
+  const seats = numberOrNull(result['seatsTotal']) || 1;
+  return candidates.length > seats && candidates.some((c) => (numberOrNull(c.firstPrefs) || 0) > 0);
+}
+
 function summarizeResult(/** @type {ElectionResult} */ result) {
   return {
     constituency: result['constituency'] || result['matchName'] || result['featureName'] || '',
@@ -105,6 +117,9 @@ function summarizeResult(/** @type {ElectionResult} */ result) {
     electedCount: electedCount(result),
     partyCount: partyCount(result),
     hasAnimation: Boolean(result.animationPayload),
+    // A polled contest with more candidates than seats: whether its count is on record stage by
+    // stage (core stagesRecorded), for the Elections app's coverage note (w46-elections-ready).
+    ...(stagesFieldApplies(result) ? { stagesRecorded: stagesRecorded(/** @type {Array<{ firstPrefs?: unknown, counts?: Array<{ count: number }> }>} */ (result.candidates || []), { seats: result['seatsTotal'], quota: result['quota'] }) } : {}),
     // Only the winners are on record (packages/core/src/unopposed.mjs isWinnersOnlyRecord): the
     // row reads "votes not recorded", never "returned unopposed".
     ...(result['candidatesRecorded'] ? { candidatesRecorded: result['candidatesRecorded'] } : {}),

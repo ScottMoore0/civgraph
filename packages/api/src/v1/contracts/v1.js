@@ -104,6 +104,10 @@ const ELECTION_DETAIL = obj({
   totals: obj({ seats: num, validPoll: num, constituencies: num }),
   resultEntries: arr(obj({ key: str, title: str, resultName: str, resultKind: str })),
   references: arr(obj({ label: str, url: str, note: str }, ['label'])),
+  // Added 6 Dec 2026 (w46-elections-ready): a pre-1973 Northern Ireland council round's
+  // completeness line (data/elections/round-completeness.json), and for the Republic's local
+  // elections how many local electoral areas voted (null where that is not on file).
+  completenessNote: str, localElectoralAreas: obj({ total: either('number', 'null') }),
 }, ['key', 'slug', 'title', 'body', 'bodySlug', 'date', 'year', 'contestType']);
 /**
  * One contest of an election as a Browse item (its map feature where matched). The fields are
@@ -124,6 +128,9 @@ const SUMMARY_ROW = obj({
   // Added 14 Nov 2026 (el-fixes): a multi-member contest's seats by party (party -> seats, so a
   // tie at the top shows), and the electorate and total poll where recorded.
   seatsByParty: either('object', 'null'), electorate: numOrNull, totalPoll: numOrNull,
+  // Added 6 Dec 2026 (w46-elections-ready): for a polled contest with more candidates than seats,
+  // whether its count is on record stage by stage (core stv-stages.mjs stagesRecorded).
+  stagesRecorded: { type: 'string', enum: ['recorded', 'first-count', 'missing'] },
 }, ['constituency', 'candidateCount']);
 /** One original source of a contest's results (QA H5): what it is, and what it was checked for. */
 /** One place of the area index: a contest slug within a body (elections only). */

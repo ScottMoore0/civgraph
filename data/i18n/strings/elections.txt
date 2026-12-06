@@ -33,6 +33,19 @@
 @elections.limits.no_party {n} of the {total} candidacies in this table have no party recorded. ¦ ¦
 @elections.limits.unopposed_one {n} of the {total} candidacies in this table was returned unopposed: it counts in seats and candidates, but has no votes. ¦ ¦
 @elections.limits.unopposed {n} of the {total} candidacies in this table were returned unopposed: they count in seats and candidates, but have no votes. ¦ ¦
+# Where an election is on file in part (w46-elections-ready; owner, 6 Dec 2026, "Do 1-3", item 3):
+# each counted from the page's own data (lib/limits.js electionCoverageLimits, firstPrefsOnlyLimit).
+@elections.limits.no_poll No votes were cast: every seat was filled without a poll. ¦ ¦
+@elections.limits.shares_polled Shares are of the votes cast where there was a poll. ¦ ¦
+@elections.limits.first_prefs_only The sources Civgraph holds give the first preferences only: the later counts, and the transfers in them, are not on file. ¦ ¦
+@elections.limits.contests_no_votes Votes are not recorded for {n} of the {total} contests: the sources Civgraph holds give only the members elected. ¦ ¦
+@elections.limits.contests_unopposed_one {n} of the {total} contests was returned unopposed, with no poll. ¦ ¦
+@elections.limits.contests_unopposed {n} of the {total} contests were returned unopposed, with no poll. ¦ ¦
+@elections.limits.areas_of Results for {n} of the {total} local electoral areas that voted in this election. ¦ ¦
+@elections.limits.areas_total_unknown_one Results for {n} local electoral area. How many areas voted in this election is not on file. ¦ ¦
+@elections.limits.areas_total_unknown Results for {n} local electoral areas. How many areas voted in this election is not on file. ¦ ¦
+@elections.limits.stages_missing_one {n} of the {total} contests with a poll has no stage-by-stage count in the sources Civgraph holds: its page gives the first preferences only, without transfers. ¦ ¦
+@elections.limits.stages_missing {n} of the {total} contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers. ¦ ¦
 
 # el-tables (14 Nov 2026): the data behind each chart (lib/chart-data.js), the notes on worked-out
 # figures and the methods page (lib/methods.js, views/methods.js), "data checked" dates (lib/checked.js).
@@ -141,6 +154,11 @@
 @elections.methods.checked_link What the checked date means ¦ ¦
 @elections.methods.checked_p1 Where Civgraph fetched a source and compared it with a contest figure by figure, the source carries the day of that comparison. A contest page gives, beside its figures, the latest such day among the sources that agreed with every figure compared, and each source in its list gives its own day. ¦ ¦
 @elections.methods.checked_p2 A source that was compared but disagreed somewhere carries its day too, with what differed. Sources checked another way, such as a printed volume read page by page, carry no day. ¦ ¦
+@elections.methods.coverage_title Where an election is on file in part ¦ ¦
+@elections.methods.coverage_link What is on file ¦ ¦
+@elections.methods.coverage_p1 Some elections are on file only in part. An election's page says so where it applies, with figures counted from the records behind that page rather than taken from a fixed list. ¦ ¦
+@elections.methods.coverage_p2 For the Republic's local elections, the page gives how many local electoral areas have results, out of the number that voted where that number is on file. For an election by the single transferable vote, it gives how many contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers. Where only the members elected are known, as for many Seanad panel elections, it gives how many contests have no votes recorded. ¦ ¦
+@elections.methods.coverage_p3 For Northern Ireland's councils before 1973, a round that holds fewer divisions or wards than the council elected says how many are filed, on the round's page and on each of its contests. ¦ ¦
 @elections.methods.credits_title Results compilations used with credit ¦ ¦
 @elections.methods.credits_p1 Results compiled by ARK Northern Ireland Elections (Nicholas Whyte, ark.ac.uk/elections) and by ElectionsIreland.org (Christopher Took and Seán Donnelly) are used with credit to them. Every contest that uses either names it among its sources, with the page each figure came from. ¦ ¦
 @elections.methods.credits_p2 Where one of them disagrees with an official or printed source, the official or printed figure is kept, and the citation of the compilation says what differed. ¦ ¦
@@ -1001,3 +1019,12 @@ parliamentary constituencies ¦ ¦
 @elections.live.live.freezeconfirm Freeze the election? No more counts can be entered. ¦ ¦
 @elections.live.live.saved Saved: version {version}. ¦ ¦
 @elections.live.live.refused Refused: {error} ¦ ¦
+
+# The Elections app's page descriptions, written into each page's head before any script runs
+# (packages/core/src/elections-app-routes.mjs ROUTE_DESCRIPTIONS; w46-elections-ready). {election},
+# {contest}, {body}, {person} and {area} are names from the records.
+@elections.head.election Results of the {election}: seats and votes by party, and each contest with its sources. ¦ ¦
+@elections.head.contest {contest} at the {election}: the candidates, their votes and the count, with the sources of each figure. ¦ ¦
+@elections.head.body The elections of {body} on file at Civgraph, with their dates, seats and results. ¦ ¦
+@elections.head.person {person}: the candidacies on file at Civgraph, with votes and results. ¦ ¦
+@elections.head.area The contests held as {area} on file at Civgraph, with candidates, votes and results. ¦ ¦
