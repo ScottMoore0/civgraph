@@ -150,7 +150,9 @@ export function stagesMove(candidates) {
  *   'recorded'     some candidate's total moves between stages, or a transfer is recorded after
  *                  the first count (the app's count sheet reads such a contest as 'stages');
  *   'first-count'  one count settled it: on first preferences as many candidates reached the quota
- *                  as there were seats, so there were no transfers to record;
+ *                  as there were seats, so there were no transfers to record (the quota on file, or
+ *                  where none is, the Droop quota of the first preferences: a winner with a majority
+ *                  of a one-seat contest needed no second count);
  *   'missing'      anything else: first preferences only, or totals repeated unchanged at every
  *                  count (padded imports).
  * @typedef {'recorded' | 'first-count' | 'missing'} StagesRecorded
@@ -162,9 +164,11 @@ export function stagesRecorded(candidates, { seats = null, quota = null } = {}) 
   const lists = candidates.map((c) => (Array.isArray(c.counts) ? c.counts : []));
   const transferAfterFirst = lists.some((counts) => ordered(counts).some((c) => Number(c.count) > 1 && Math.abs(numeric(c.transfers) ?? 0) > STAGE_EPS));
   if (stagesMove(lists) || transferAfterFirst) return 'recorded';
-  const q = numeric(quota);
   const n = numeric(seats);
-  if (q !== null && q > 0 && n !== null && n > 0) {
+  const given = numeric(quota);
+  const firstTotal = candidates.reduce((sum, c) => sum + (numeric(c.firstPrefs) ?? 0), 0);
+  const q = given !== null && given > 0 ? given : (n !== null && n > 0 && firstTotal > 0 ? Math.floor(firstTotal / (n + 1)) + 1 : null);
+  if (q !== null && n !== null && n > 0) {
     const reached = candidates.filter((c) => (numeric(c.firstPrefs) ?? 0) >= q - STAGE_EPS).length;
     if (reached >= n) return 'first-count';
   }

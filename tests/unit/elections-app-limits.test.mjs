@@ -248,7 +248,9 @@ test('core stagesRecorded: moving totals or a later transfer are a recorded coun
   const padded = [{ firstPrefs: 900, counts: [{ count: 1, total: 900 }, { count: 2, total: 900 }] }, { firstPrefs: 500, counts: [{ count: 1, total: 500 }, { count: 2, total: 500 }] }];
   assert.equal(stagesRecorded(padded, { seats: 1, quota: 701 }), 'first-count');
   assert.equal(stagesRecorded(padded, { seats: 1, quota: 1000 }), 'missing');
-  assert.equal(stagesRecorded([{ firstPrefs: 900, counts: [{ count: 1, total: 900 }] }, { firstPrefs: 500, counts: [{ count: 1, total: 500 }] }], { seats: 1, quota: null }), 'missing');
+  // No quota on file: the Droop quota of the first preferences (1,400 votes, one seat: 701).
+  assert.equal(stagesRecorded([{ firstPrefs: 900, counts: [{ count: 1, total: 900 }] }, { firstPrefs: 500, counts: [{ count: 1, total: 500 }] }], { seats: 1, quota: null }), 'first-count');
+  assert.equal(stagesRecorded([{ firstPrefs: 600 }, { firstPrefs: 500 }, { firstPrefs: 400 }], { seats: 1, quota: 0 }), 'missing');
   const transferOnly = [{ firstPrefs: 900, counts: [{ count: 1, total: 900 }, { count: 2, total: 900, transfers: 12 }] }];
   assert.equal(stagesRecorded(transferOnly, { seats: 1, quota: 1000 }), 'recorded');
 });
