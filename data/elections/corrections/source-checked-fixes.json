@@ -66,7 +66,8 @@
     "w41-electorates-2026-12-05": "Electorates settled by the Walker v Wikipedia audit (owner approval, 5 Dec 2026; stream w41-electorates): Co. Louth 1831, where Wikipedia's 697 (its 1830 figure carried forward) is backed by no second source and the History of Parliament, citing the parliamentary return, gives 695 registered freeholders in 1830; Walker prints no electorates before 1832.",
     "w42-merges-labels-2026-12-05": "A party label checked against two or more independent sources (owner approval of 5 Dec 2026, item 14): the 1991 Kildare County Council candidate ElectionsIreland.org files under the National Party, which the count report, the candidates' list, IrelandElection.com and Wikipedia give as an Independent.",
     "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922.",
-    "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes."
+    "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes.",
+    "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent."
   },
   "records": [
     {
@@ -361010,6 +361011,35 @@
         }
       ],
       "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
+    },
+    {
+      "batch": "seanad-2016-barrett-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/2016-04-25/university-of-dublin.json",
+      "source": {
+        "title": "Houses of the Oireachtas Open Data: Members, Sean D. Barrett (Sean-D-Barrett.S.2011-05-25)",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://api.oireachtas.ie/v1/members",
+        "accessed": "2026-12-06"
+      },
+      "reason": "IrelandElection.com gives him Fine Gael, the party of the TD Se\u00e1n Barrett, whose person id it gives him. The Houses of the Oireachtas list Sean D. Barrett, senator for the University of Dublin from 25 May 2011 to 24 April 2016, as Independent; the official result sheet of 2016 marks him as an outgoing senator and prints no parties.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Sean Declan Conrad Barrett",
+          "set": {
+            "Party_Name": "Independent"
+          }
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Seanad General Election, April 2016 and Bye-Elections to 2011-16 Seanad (2017)",
+          "publisher": "Houses of the Oireachtas",
+          "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
+          "accessed": "2026-12-06"
+        }
+      ]
     }
   ]
 }

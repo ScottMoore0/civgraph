@@ -124,7 +124,8 @@ def member_checks() -> dict[tuple[str, str, str], dict]:
     """The winners whose match was checked by hand (data/elections/persons/seanad-member-checks.csv):
     each row names the election, contest and winner as written, the Oireachtas member code, the
     verdict ('accept': join to that code; 'unjoined': no code; winners_only.py also reads
-    'accept-without-ie-id', join to the code but carry no IrelandElection.com person id, and 'not-seated', the
+    'accept-without-ie-id', join to the code but carry no IrelandElection.com person id; 'not-elected': a losing
+    candidate who sat in another term, joined to that code, IrelandElection.com's person id not carried; and 'not-seated', the
     Oireachtas record is no winner of that contest) and the evidence (the member's panel or
     university and term in the Oireachtas record). Keyed by (election, contest, name), a
     not-seated row by (election, contest, member code)."""
@@ -136,7 +137,7 @@ def member_checks() -> dict[tuple[str, str, str], dict]:
     for row in rows:
         # A not-seated row (an Oireachtas record that is no winner) is keyed by its member code.
         key = (row['election'], row['contest'], row['oireachtas_code'] if row['verdict'] == 'not-seated' else row['name'])
-        if key in out or row['verdict'] not in ('accept', 'accept-without-ie-id', 'unjoined', 'not-seated'):
+        if key in out or row['verdict'] not in ('accept', 'accept-without-ie-id', 'not-elected', 'unjoined', 'not-seated'):
             sys.exit(f'FAIL: {CHECKS.name}: {key} is listed twice or has an unknown verdict')
         out[key] = row
     return out
@@ -264,6 +265,13 @@ def contest_file(contest: str, date: str, house: dict, ie: dict, links: list, do
                     doubtful.append({'election': date, 'contest': contest, 'name': name, 'oireachtas': member['name'], 'code': member['code'], 'note': f'matched by {how}'})
             else:
                 doubtful.append({'election': date, 'contest': contest, 'name': name, 'oireachtas': '', 'code': '', 'note': f'no Oireachtas member matched ({how})'})
+        elif (CHECKED.get((f'{SLUG}__{date}', contest, name)) or {}).get('verdict') == 'not-elected':
+            USED_CHECKS.add((f'{SLUG}__{date}', contest, name))
+            for row in rows:
+                if row['Candidate_Id'] == str(index + 1):
+                    row['source_person_id'] = ''
+            links.append({'system': 'oireachtas', 'id': CHECKED[(f'{SLUG}__{date}', contest, name)]['oireachtas_code'], 'election': f'{SLUG}__{date}',
+                          'constituency': contest, 'name': name, 'candidateId': str(index + 1), 'confidence': 'high'})
     valid_poll = sum(c['first_pref'] or 0 for c in ie['candidates'])
     info = {
         'Constituency_Name': contest,

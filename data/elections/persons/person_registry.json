@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173444,
+ "idHighWater": 173443,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -162412,13 +162412,11 @@
    "personId": 103677,
    "displayName": "Seán Barrett",
    "aliases": [
-    "Sean Declan Conrad Barrett",
     "Sean Barrett",
     "Seán Barrett"
    ],
    "matchKeys": [
-    "sean barrett",
-    "sean declan conrad barrett"
+    "sean barrett"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
@@ -162429,14 +162427,13 @@
     "oireachtas:Seán-Barrett.D.1981-06-30",
     "wikidata:Q221888"
    ],
-   "candidacies": 15,
-   "contests": 15,
+   "candidacies": 14,
+   "contests": 14,
    "firstYear": 1974,
    "lastYear": 2016,
    "bodies": [
     "dail-eireann",
-    "ireland-local",
-    "seanad-eireann"
+    "ireland-local"
    ],
    "parties": [
     "Fine Gael"
@@ -354520,13 +354517,14 @@
     "ei:653"
    ],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1999,
-   "lastYear": 2009,
+   "lastYear": 2016,
    "bodies": [
     "dail-eireann",
-    "ireland-local"
+    "ireland-local",
+    "seanad-eireann"
    ],
    "parties": [
     "Fine Gael"
@@ -614036,13 +614034,12 @@
     "ie:2333"
    ],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 1,
+   "contests": 1,
    "firstYear": 1991,
-   "lastYear": 2016,
+   "lastYear": 1991,
    "bodies": [
-    "ireland-local",
-    "seanad-eireann"
+    "ireland-local"
    ],
    "parties": [
     "Fine Gael"
@@ -1065765,10 +1065762,14 @@
    "personId": 158197,
    "displayName": "Sean Barrett",
    "aliases": [
+    "Sean Declan Conrad Barrett",
+    "S. D. C. Barrett",
     "Sean Barrett"
    ],
    "matchKeys": [
-    "sean barrett"
+    "s d c barrett",
+    "sean barrett",
+    "sean declan conrad barrett"
    ],
    "sourceIds": [],
    "sourcePersonIds": [],
@@ -1065776,10 +1065777,10 @@
     "oireachtas:Sean-D-Barrett.S.2011-05-25",
     "wikidata:Q7440817"
    ],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2011,
-   "lastYear": 2011,
+   "candidacies": 3,
+   "contests": 3,
+   "firstYear": 2002,
+   "lastYear": 2016,
    "bodies": [
     "seanad-eireann"
    ],
@@ -1065788,7 +1065789,8 @@
    ],
    "keyedBy": "name",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "nameVariants": true
   },
   {
    "id": "p158198",
@@ -1099350,33 +1099352,6 @@
   {
    "id": "p173427",
    "personId": 173427,
-   "displayName": "S. D. C. Barrett",
-   "aliases": [
-    "S. D. C. Barrett"
-   ],
-   "matchKeys": [
-    "s d c barrett"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 2002,
-   "lastYear": 2002,
-   "bodies": [
-    "seanad-eireann"
-   ],
-   "parties": [
-    "Independent"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p173428",
-   "personId": 173428,
    "displayName": "Michael Collins",
    "aliases": [
     "Michael Collins"
@@ -1099405,8 +1099380,8 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p173429",
-   "personId": 173429,
+   "id": "p173428",
+   "personId": 173428,
    "displayName": "Claire O'Connor",
    "aliases": [
     "Claire O'Connor"
@@ -1099434,8 +1099409,8 @@
    "provisional": true
   },
   {
-   "id": "p173430",
-   "personId": 173430,
+   "id": "p173429",
+   "personId": 173429,
    "displayName": "D. J. Boland",
    "aliases": [
     "D. J. Boland"
@@ -1099463,8 +1099438,8 @@
    "provisional": true
   },
   {
-   "id": "p173431",
-   "personId": 173431,
+   "id": "p173430",
+   "personId": 173430,
    "displayName": "P. Kulkarni",
    "aliases": [
     "P. Kulkarni"
@@ -1099492,8 +1099467,8 @@
    "provisional": true
   },
   {
-   "id": "p173432",
-   "personId": 173432,
+   "id": "p173431",
+   "personId": 173431,
    "displayName": "G. P. McHugh",
    "aliases": [
     "G. P. McHugh"
@@ -1099521,8 +1099496,8 @@
    "provisional": true
   },
   {
-   "id": "p173433",
-   "personId": 173433,
+   "id": "p173432",
+   "personId": 173432,
    "displayName": "A. D. O'Donnell",
    "aliases": [
     "A. D. O'Donnell"
@@ -1099550,8 +1099525,8 @@
    "provisional": true
   },
   {
-   "id": "p173434",
-   "personId": 173434,
+   "id": "p173433",
+   "personId": 173433,
    "displayName": "P. J. O'Meara",
    "aliases": [
     "P. J. O'Meara"
@@ -1099579,8 +1099554,8 @@
    "provisional": true
   },
   {
-   "id": "p173435",
-   "personId": 173435,
+   "id": "p173434",
+   "personId": 173434,
    "displayName": "Declan Carey",
    "aliases": [
     "Declan Carey"
@@ -1099608,8 +1099583,8 @@
    "provisional": true
   },
   {
-   "id": "p173436",
-   "personId": 173436,
+   "id": "p173435",
+   "personId": 173435,
    "displayName": "Seosamh Ó Ceallaigh",
    "aliases": [
     "Seosamh Ó Ceallaigh"
@@ -1099637,8 +1099612,8 @@
    "provisional": true
   },
   {
-   "id": "p173437",
-   "personId": 173437,
+   "id": "p173436",
+   "personId": 173436,
    "displayName": "Adrian O'Higgins",
    "aliases": [
     "Adrian O'Higgins"
@@ -1099666,8 +1099641,8 @@
    "provisional": true
   },
   {
-   "id": "p173438",
-   "personId": 173438,
+   "id": "p173437",
+   "personId": 173437,
    "displayName": "Keith Swanick",
    "aliases": [
     "Keith Swanick"
@@ -1099698,8 +1099673,8 @@
    "provisional": true
   },
   {
-   "id": "p173439",
-   "personId": 173439,
+   "id": "p173438",
+   "personId": 173438,
    "displayName": "Seán MacBride",
    "aliases": [
     "Seán MacBride"
@@ -1099727,8 +1099702,8 @@
    "provisional": true
   },
   {
-   "id": "p173440",
-   "personId": 173440,
+   "id": "p173439",
+   "personId": 173439,
    "displayName": "Mary Howard",
    "aliases": [
     "Mary Howard"
@@ -1099756,8 +1099731,8 @@
    "provisional": true
   },
   {
-   "id": "p173441",
-   "personId": 173441,
+   "id": "p173440",
+   "personId": 173440,
    "displayName": "Jennifer Cuffe",
    "aliases": [
     "Jennifer Cuffe"
@@ -1099785,8 +1099760,8 @@
    "provisional": true
   },
   {
-   "id": "p173442",
-   "personId": 173442,
+   "id": "p173441",
+   "personId": 173441,
    "displayName": "Seosamh Ó Laoi",
    "aliases": [
     "Seosamh Ó Laoi"
@@ -1099814,8 +1099789,8 @@
    "provisional": true
   },
   {
-   "id": "p173443",
-   "personId": 173443,
+   "id": "p173442",
+   "personId": 173442,
    "displayName": "Jim Finucane",
    "aliases": [
     "Jim Finucane"
@@ -1099843,8 +1099818,8 @@
    "provisional": true
   },
   {
-   "id": "p173444",
-   "personId": 173444,
+   "id": "p173443",
+   "personId": 173443,
    "displayName": "Anne-Marie Dermody",
    "aliases": [
     "Anne-Marie Dermody"

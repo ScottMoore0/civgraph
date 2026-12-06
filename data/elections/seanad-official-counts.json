@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "description": "Seanad contests whose count is read from the Houses of the Oireachtas result volume, because IrelandElection.com's count does not add up (build_seanad.py check_contest). Each candidate's total at each count they held votes at, as printed (a panel's figures are values, 1,000 a paper); the non-transferable total and, on a panel, the value lost to disregarded fractions at each count. At every count the totals add up to the valid poll. Keyed by IrelandElection.com's contest key, whose candidates (matched by surname and initial) give the person ids and, for a panel, the party. noIeId: IrelandElection.com's person id is not carried, because it is another person's (S. D. C. Barrett) or because it is filed here as a person of its own, which only a confirmed merge may join to the member the Oireachtas id names (the three of 2016).",
+ "description": "Seanad contests whose count is read from the Houses of the Oireachtas result volume, because IrelandElection.com's count does not add up (build_seanad.py check_contest). Each candidate's total at each count they held votes at, as printed (a panel's figures are values, 1,000 a paper); the non-transferable total and, on a panel, the value lost to disregarded fractions at each count. At every count the totals add up to the valid poll. Keyed by IrelandElection.com's contest key, whose candidates (matched by surname and initial) give the person ids and, for a panel, the party. noIeId: IrelandElection.com's person id is not carried, because it is another person's (S. D. C. Barrett; Jim D'Arcy, the senator of 2011-16 from Dundalk, whose id there is the Navan candidate's of 1991: label-blanked-identity-keys.csv gives him ElectionsIreland's id ei:653) or because it is filed here as a person of its own, which only a confirmed merge may join to the member the Oireachtas id names (the three of 2016).",
  "contests": {
   "4_270_560": {
    "election": "2002-09-12",
@@ -99,7 +99,8 @@
    "noIeId": [
     "Kieran O'Donnell",
     "Gabrielle McFadden",
-    "Lorraine Clifford-Lee"
+    "Lorraine Clifford-Lee",
+    "Jim D'Arcy"
    ],
    "nonTransferable": [0, 0, 0, 132, 1264, 1396, 1660, 1660, 5584, 7508, 7508, 8772, 10696, 13356, 15016, 15148, 19148, 22412, 31808, 33961, 39017, 39017, 156261],
    "fractionsLost": [0, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 42, 42],
