@@ -20,8 +20,8 @@
  },
  "method": "scripts/ingest/oireachtas/import_dail_count_sheets.py",
  "counts": {
-  "contests": 258,
-  "checkedByEye": 31
+  "contests": 269,
+  "checkedByEye": 42
  },
  "records": [
   {
@@ -49924,6 +49924,1417 @@
    ]
   },
   {
+   "date": "1994-06-09",
+   "file": "dail-eireann/1994-06-09/dublin-south-central.json",
+   "constituency": "Dublin South Central",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 76,
+   "validPoll": 26775,
+   "quota": 13388,
+   "seats": 1,
+   "numCounts": 9,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Eric Byrne",
+     "printedName": "BYRNE, Eric (D.L.)",
+     "outgoing": false,
+     "counts": [
+      7445,
+      7479,
+      7601,
+      7748,
+      7930,
+      8352,
+      8984,
+      10284,
+      12741
+     ],
+     "transfers": [
+      null,
+      34,
+      122,
+      147,
+      182,
+      422,
+      632,
+      1300,
+      2457
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Joe Connolly",
+     "printedName": "CONNOLLY, Joe (Lab.)",
+     "outgoing": false,
+     "counts": [
+      2643,
+      2664,
+      2743,
+      2824,
+      2904,
+      3062,
+      3417,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      21,
+      79,
+      81,
+      80,
+      158,
+      355,
+      -3417,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Benny Cooney",
+     "printedName": "COONEY, Benny (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      152,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -152,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Eamonn Gavin",
+     "printedName": "GAVIN, Éamonn",
+     "outgoing": false,
+     "counts": [
+      972,
+      1038,
+      1053,
+      1088,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      66,
+      15,
+      35,
+      -1088,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Martin Gibney",
+     "printedName": "GIBNEY, Martina (S.F.)",
+     "outgoing": false,
+     "counts": [
+      781,
+      800,
+      859,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      19,
+      59,
+      -859,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "John Goodwillie",
+     "printedName": "GOODWILLIE, John (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1752,
+      1809,
+      1904,
+      2138,
+      2332,
+      2579,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      57,
+      95,
+      234,
+      194,
+      247,
+      -2579,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brian Hayes",
+     "printedName": "HAYES, Brian (F.G.)",
+     "outgoing": false,
+     "counts": [
+      4637,
+      4677,
+      4723,
+      4752,
+      4926,
+      5628,
+      6028,
+      6619,
+      null
+     ],
+     "transfers": [
+      null,
+      40,
+      46,
+      29,
+      174,
+      702,
+      400,
+      591,
+      -6619
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    },
+    {
+     "name": "Cait Keane",
+     "printedName": "KEANE, Cáit (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1881,
+      1912,
+      1939,
+      1955,
+      2095,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      31,
+      27,
+      16,
+      140,
+      -2095,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Shay Kelly",
+     "printedName": "KELLY, Shay (W.P.)",
+     "outgoing": false,
+     "counts": [
+      595,
+      618,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      23,
+      -618,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Mulcahy",
+     "printedName": "MULCAHY, Michael (F.F.)",
+     "outgoing": false,
+     "counts": [
+      5642,
+      5697,
+      5770,
+      5893,
+      6043,
+      6335,
+      6664,
+      7370,
+      8629
+     ],
+     "transfers": [
+      null,
+      55,
+      73,
+      123,
+      150,
+      292,
+      329,
+      706,
+      1259
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Michael Park",
+     "printedName": "PARK, Michael (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      275,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -275,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    81,
+    183,
+    377,
+    545,
+    819,
+    1682,
+    2502,
+    5405
+   ]
+  },
+  {
+   "date": "1994-06-09",
+   "file": "dail-eireann/1994-06-09/mayo-west.json",
+   "constituency": "Mayo West",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 78,
+   "validPoll": 29123,
+   "quota": 14562,
+   "seats": 1,
+   "numCounts": 2,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Beverley Flynn",
+     "printedName": "COOPER-FLYNN, Beverley (F.F.)",
+     "outgoing": false,
+     "counts": [
+      10967,
+      13639
+     ],
+     "transfers": [
+      null,
+      2672
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Jerry Cowley",
+     "printedName": "COWLEY, Jerry",
+     "outgoing": false,
+     "counts": [
+      388,
+      null
+     ],
+     "transfers": [
+      null,
+      -388
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Paddy McGuinness",
+     "printedName": "McGUINNESS, Paddy",
+     "outgoing": false,
+     "counts": [
+      6275,
+      null
+     ],
+     "transfers": [
+      null,
+      -6275
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Johnny Mee",
+     "printedName": "MEE, Johnny (Lab.)",
+     "outgoing": false,
+     "counts": [
+      1103,
+      null
+     ],
+     "transfers": [
+      null,
+      -1103
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Ring",
+     "printedName": "RING, Michael (F.G)",
+     "outgoing": false,
+     "counts": [
+      10390,
+      14063
+     ],
+     "transfers": [
+      null,
+      3673
+     ],
+     "electedAt": 2,
+     "lastCount": 2,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    1421
+   ]
+  },
+  {
+   "date": "1994-11-10",
+   "file": "dail-eireann/1994-11-10/cork-north-central.json",
+   "constituency": "Cork North Central",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 73,
+   "validPoll": 37348,
+   "quota": 18675,
+   "seats": 1,
+   "numCounts": 8,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Colm Burke",
+     "printedName": "BURKE, Colm (F.G.)",
+     "outgoing": false,
+     "counts": [
+      6035,
+      6139,
+      6193,
+      6273,
+      6315,
+      7348,
+      8128,
+      null
+     ],
+     "transfers": [
+      null,
+      104,
+      54,
+      80,
+      42,
+      1033,
+      780,
+      -8128
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Burns",
+     "printedName": "BURNS, Michael (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1628,
+      1669,
+      1690,
+      1727,
+      1753,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      41,
+      21,
+      37,
+      26,
+      -1753,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Gerry Duffy",
+     "printedName": "DUFFY, Gerry",
+     "outgoing": false,
+     "counts": [
+      426,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -426,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jimmy Homan",
+     "printedName": "HOMAN, Jimmy (W.P.)",
+     "outgoing": false,
+     "counts": [
+      1082,
+      1122,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      40,
+      -1122,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Billy Kelleher",
+     "printedName": "KELLEHER, Billy (F.F.)",
+     "outgoing": false,
+     "counts": [
+      9528,
+      9674,
+      9729,
+      9825,
+      10037,
+      10635,
+      11951,
+      13730
+     ],
+     "transfers": [
+      null,
+      146,
+      55,
+      96,
+      212,
+      598,
+      1316,
+      1779
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Nora Ann Luck",
+     "printedName": "LUCK, Nora Anne (N.L.P.)",
+     "outgoing": false,
+     "counts": [
+      162,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -162,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Kathleen Lynch",
+     "printedName": "LYNCH, Kathleen (D.L.)",
+     "outgoing": false,
+     "counts": [
+      9843,
+      10000,
+      10359,
+      10734,
+      11106,
+      12260,
+      14175,
+      17329
+     ],
+     "transfers": [
+      null,
+      157,
+      359,
+      375,
+      372,
+      1154,
+      1915,
+      3154
+     ],
+     "electedAt": 8,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Con O'Leary",
+     "printedName": "O'LEARY, Con (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      1036,
+      1186,
+      1309,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      150,
+      123,
+      -1309,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Don O'Leary",
+     "printedName": "O'LEARY, Don (S.F.)",
+     "outgoing": false,
+     "counts": [
+      1304,
+      1345,
+      1466,
+      1572,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      41,
+      121,
+      106,
+      -1572,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Donie O'Leary",
+     "printedName": "O'LEARY, Donie (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      445,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -445,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Lisa O'Sullivan",
+     "printedName": "O'SULLIVAN, Lisa (Lab.)",
+     "outgoing": false,
+     "counts": [
+      4003,
+      4097,
+      4308,
+      4580,
+      4873,
+      5431,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      94,
+      211,
+      272,
+      293,
+      558,
+      -5431,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jane Power",
+     "printedName": "POWER, Jane (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1856,
+      2013,
+      2092,
+      2264,
+      2593,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      157,
+      79,
+      172,
+      329,
+      -2593,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    103,
+    202,
+    373,
+    671,
+    1674,
+    3094,
+    6289
+   ]
+  },
+  {
+   "date": "1994-11-10",
+   "file": "dail-eireann/1994-11-10/cork-south-central.json",
+   "constituency": "Cork South Central",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 74,
+   "validPoll": 42134,
+   "quota": 21068,
+   "seats": 1,
+   "numCounts": 6,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Dan Boyle",
+     "printedName": "BOYLE, Dan (G.P.)",
+     "outgoing": false,
+     "counts": [
+      6677,
+      6982,
+      7453,
+      7928,
+      8437,
+      null
+     ],
+     "transfers": [
+      null,
+      305,
+      471,
+      475,
+      509,
+      -8437
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Hugh Coveney",
+     "printedName": "COVENEY, Hugh (F.G.)",
+     "outgoing": false,
+     "counts": [
+      13128,
+      13224,
+      13539,
+      14337,
+      14810,
+      19396
+     ],
+     "transfers": [
+      null,
+      96,
+      315,
+      798,
+      473,
+      4586
+     ],
+     "electedAt": 6,
+     "lastCount": 6,
+     "status": "Elected"
+    },
+    {
+     "name": "John Dennehy",
+     "printedName": "DENNEHY, John (F.F.)",
+     "outgoing": false,
+     "counts": [
+      13316,
+      13423,
+      13832,
+      14040,
+      14683,
+      17421
+     ],
+     "transfers": [
+      null,
+      107,
+      409,
+      208,
+      643,
+      2738
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Alan Ellard",
+     "printedName": "ELLARD, Alan (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1719,
+      1789,
+      1873,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      70,
+      84,
+      -1873,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Catherine Kelly",
+     "printedName": "KELLY, Catherine (C.S.P)",
+     "outgoing": false,
+     "counts": [
+      1704,
+      1764,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      60,
+      -1764,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seán McCarthy",
+     "printedName": "McCARTHY, Seán (W.P.)",
+     "outgoing": false,
+     "counts": [
+      813,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -813,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brian McEnery",
+     "printedName": "McENERY, Brian George (N.L.P.)",
+     "outgoing": false,
+     "counts": [
+      219,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -219,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe O'Flynn",
+     "printedName": "O'FLYNN, Joe (Lab.)",
+     "outgoing": false,
+     "counts": [
+      1940,
+      2022,
+      2073,
+      2144,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      82,
+      51,
+      71,
+      -2144,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brendan Ryan",
+     "printedName": "RYAN, Brendan (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      2618,
+      2853,
+      3074,
+      3268,
+      3561,
+      null
+     ],
+     "transfers": [
+      null,
+      235,
+      221,
+      194,
+      293,
+      -3561
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    77,
+    290,
+    417,
+    643,
+    5317
+   ]
+  },
+  {
+   "date": "1995-06-29",
+   "file": "dail-eireann/1995-06-29/wicklow.json",
+   "constituency": "Wicklow",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 79,
+   "validPoll": 43589,
+   "quota": 21795,
+   "seats": 1,
+   "numCounts": 8,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Tim Collins",
+     "printedName": "COLLINS, Tim (Lab.)",
+     "outgoing": false,
+     "counts": [
+      5064,
+      5139,
+      5279,
+      5591,
+      6527,
+      7203,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      75,
+      140,
+      312,
+      936,
+      676,
+      -7203,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Mildred Fox",
+     "printedName": "FOX, Mildred (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      11724,
+      11872,
+      12627,
+      13119,
+      13928,
+      15131,
+      17793,
+      22922
+     ],
+     "transfers": [
+      null,
+      148,
+      755,
+      492,
+      809,
+      1203,
+      2662,
+      5129
+     ],
+     "electedAt": 8,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Desmond Garrett",
+     "printedName": "GARRETT, Desmond John (N.L.P.)",
+     "outgoing": false,
+     "counts": [
+      104,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -104,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Frank Hayes",
+     "printedName": "HAYES, Frank (W.P.)",
+     "outgoing": false,
+     "counts": [
+      211,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -211,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tom Honan",
+     "printedName": "HONAN, Tom (F.G)",
+     "outgoing": false,
+     "counts": [
+      5503,
+      5529,
+      5725,
+      5912,
+      6246,
+      7996,
+      9971,
+      null
+     ],
+     "transfers": [
+      null,
+      26,
+      196,
+      187,
+      334,
+      1750,
+      1975,
+      -9971
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Charlie Keddy",
+     "printedName": "KEDDY, Charlie (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      254,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -254,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Nicky Kelly",
+     "printedName": "KELLY, Nicky (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      4556,
+      4635,
+      4729,
+      4943,
+      5250,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      79,
+      94,
+      214,
+      307,
+      -5250,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "John McManus",
+     "printedName": "McMANUS, John (D.L.)",
+     "outgoing": false,
+     "counts": [
+      2841,
+      2907,
+      2956,
+      3249,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      66,
+      49,
+      293,
+      -3249,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Susan Philips",
+     "printedName": "PHILIPS, Susan (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      1627,
+      1663,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      36,
+      -1663,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dick Roche",
+     "printedName": "ROCHE, Dick (F.F.)",
+     "outgoing": false,
+     "counts": [
+      10060,
+      10135,
+      10352,
+      10536,
+      11194,
+      11968,
+      13056,
+      14895
+     ],
+     "transfers": [
+      null,
+      75,
+      217,
+      184,
+      658,
+      774,
+      1088,
+      1839
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Emer Singleton",
+     "printedName": "SINGLETON, Emer (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1565,
+      1674,
+      1816,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      109,
+      142,
+      -1816,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jim Tallon",
+     "printedName": "TALLON, Jim (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -80,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    35,
+    105,
+    239,
+    444,
+    1291,
+    2769,
+    5772
+   ]
+  },
+  {
    "date": "1996-04-02",
    "file": "dail-eireann/1996-04-02/donegal-north-east.json",
    "constituency": "Donegal North East",
@@ -50041,6 +51452,475 @@
     250,
     866,
     3433
+   ]
+  },
+  {
+   "date": "1996-04-02",
+   "file": "dail-eireann/1996-04-02/dublin-west.json",
+   "constituency": "Dublin West",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 77,
+   "validPoll": 28410,
+   "quota": 14206,
+   "seats": 1,
+   "numCounts": 11,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Gerard Casey",
+     "printedName": "CASEY, Gerard (C.S.P.)",
+     "outgoing": false,
+     "counts": [
+      768,
+      774,
+      806,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      32,
+      -806,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Benny Cooney",
+     "printedName": "COONEY, Benny Oliver (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      21,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -21,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Paul Gogarty",
+     "printedName": "GOGARTY, Paul (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1286,
+      1311,
+      1356,
+      1483,
+      1576,
+      1692,
+      1899,
+      2041,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      25,
+      45,
+      127,
+      93,
+      116,
+      207,
+      142,
+      -2041,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe Higgins",
+     "printedName": "HIGGINS, Joe",
+     "outgoing": false,
+     "counts": [
+      6743,
+      6785,
+      6881,
+      6983,
+      7243,
+      7397,
+      7559,
+      7911,
+      8352,
+      9810,
+      11384
+     ],
+     "transfers": [
+      null,
+      42,
+      96,
+      102,
+      260,
+      154,
+      162,
+      352,
+      441,
+      1458,
+      1574
+     ],
+     "electedAt": null,
+     "lastCount": 11,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Vincent Jackson",
+     "printedName": "JACKSON, Vincent Ballyfermot",
+     "outgoing": false,
+     "counts": [
+      1131,
+      1186,
+      1195,
+      1247,
+      1290,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      55,
+      9,
+      52,
+      43,
+      -1290,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brian Lenihan",
+     "printedName": "LENIHAN, Brian (F.F.)",
+     "outgoing": false,
+     "counts": [
+      6995,
+      7023,
+      7111,
+      7293,
+      7458,
+      7661,
+      8032,
+      8303,
+      8688,
+      9670,
+      11754
+     ],
+     "transfers": [
+      null,
+      28,
+      88,
+      182,
+      165,
+      203,
+      371,
+      271,
+      385,
+      982,
+      2084
+     ],
+     "electedAt": 11,
+     "lastCount": 11,
+     "status": "Elected"
+    },
+    {
+     "name": "Seán Lyons",
+     "printedName": "LYONS, Seán (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      514,
+      524,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      10,
+      -524,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tomas MacGiolla",
+     "printedName": "Mac GIOLLA, Tomás (W.P.)",
+     "outgoing": false,
+     "counts": [
+      2909,
+      2993,
+      3045,
+      3085,
+      3294,
+      3766,
+      3895,
+      4463,
+      4888,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      84,
+      52,
+      40,
+      209,
+      472,
+      129,
+      568,
+      425,
+      -4888,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Excluded"
+    },
+    {
+     "name": "John McCann",
+     "printedName": "McCANN, John (S.F.)",
+     "outgoing": false,
+     "counts": [
+      1574,
+      1636,
+      1643,
+      1673,
+      1691,
+      1788,
+      1810,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      62,
+      7,
+      30,
+      18,
+      97,
+      22,
+      -1810,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tom Morrissey",
+     "printedName": "MORRISSEY, Tom (F.G.)",
+     "outgoing": false,
+     "counts": [
+      3728,
+      3750,
+      3836,
+      3955,
+      4163,
+      4245,
+      4750,
+      4821,
+      5160,
+      5876,
+      null
+     ],
+     "transfers": [
+      null,
+      22,
+      86,
+      119,
+      208,
+      82,
+      505,
+      71,
+      339,
+      716,
+      -5876
+     ],
+     "electedAt": null,
+     "lastCount": 10,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael O'Donovan",
+     "printedName": "O'DONOVAN, Michael (Lab.)",
+     "outgoing": false,
+     "counts": [
+      1058,
+      1072,
+      1101,
+      1122,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      14,
+      29,
+      21,
+      -1122,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "John O'Halloran",
+     "printedName": "O'HALLORAN, John",
+     "outgoing": false,
+     "counts": [
+      369,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -369,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Sheila Terry",
+     "printedName": "TERRY, Sheila (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1314,
+      1328,
+      1377,
+      1433,
+      1506,
+      1543,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      14,
+      49,
+      56,
+      73,
+      37,
+      -1543,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    28,
+    59,
+    136,
+    189,
+    318,
+    465,
+    871,
+    1322,
+    3054,
+    5272
    ]
   },
   {
@@ -62019,6 +63899,932 @@
   },
   {
    "date": "1997-06-06",
+   "file": "dail-eireann/1997-06-06/mayo.json",
+   "constituency": "Mayo",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 43,
+   "validPoll": 61858,
+   "quota": 10310,
+   "seats": 5,
+   "numCounts": 8,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Ernie Caffrey",
+     "printedName": "CAFFREY, Ernie (F.G.)",
+     "outgoing": false,
+     "counts": [
+      4579,
+      4608,
+      4673,
+      4701,
+      5407,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      29,
+      65,
+      28,
+      706,
+      -5407,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Beverley Cooper-Flynn",
+     "printedName": "COOPER-FLYNN, Beverley (F.F.)",
+     "outgoing": false,
+     "counts": [
+      8353,
+      8418,
+      8511,
+      8653,
+      8766,
+      8944,
+      11087,
+      11087
+     ],
+     "transfers": [
+      null,
+      65,
+      93,
+      142,
+      113,
+      178,
+      2143,
+      null
+     ],
+     "electedAt": 7,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Ann Crowley",
+     "printedName": "CROWLEY, Ann (G.P.)",
+     "outgoing": false,
+     "counts": [
+      938,
+      1022,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      84,
+      -1022,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Cormac Connie Cullen",
+     "printedName": "CULLEN, Cormac Connie",
+     "outgoing": false,
+     "counts": [
+      119,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -119,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Richard Finn",
+     "printedName": "FINN, Richard",
+     "outgoing": false,
+     "counts": [
+      1683,
+      1729,
+      1800,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      46,
+      71,
+      -1800,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Gerry Ginty",
+     "printedName": "GINTY, Gerry",
+     "outgoing": false,
+     "counts": [
+      1656,
+      1842,
+      1941,
+      2079,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      186,
+      99,
+      138,
+      -2079,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jim Higgins",
+     "printedName": "HIGGINS, Jim (F.G.)",
+     "outgoing": true,
+     "counts": [
+      6945,
+      7006,
+      7069,
+      7671,
+      7801,
+      9974,
+      11163,
+      10310
+     ],
+     "transfers": [
+      null,
+      61,
+      63,
+      602,
+      130,
+      2173,
+      1189,
+      -853
+     ],
+     "electedAt": 7,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Seamus Hughes",
+     "printedName": "HUGHES, Seamus (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6791,
+      6859,
+      6953,
+      7008,
+      7092,
+      7151,
+      8169,
+      8395
+     ],
+     "transfers": [
+      null,
+      68,
+      94,
+      55,
+      84,
+      59,
+      1018,
+      226
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Enda Kenny",
+     "printedName": "KENNY, Enda (F.G.)",
+     "outgoing": true,
+     "counts": [
+      8568,
+      8626,
+      8797,
+      8989,
+      9083,
+      10210,
+      10428,
+      10428
+     ],
+     "transfers": [
+      null,
+      58,
+      171,
+      192,
+      94,
+      1127,
+      218,
+      null
+     ],
+     "electedAt": 7,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Tom Moffatt",
+     "printedName": "MOFFATT, Tom (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5735,
+      5765,
+      5801,
+      5820,
+      6384,
+      7861,
+      9453,
+      9676
+     ],
+     "transfers": [
+      null,
+      30,
+      36,
+      19,
+      564,
+      1477,
+      1592,
+      223
+     ],
+     "electedAt": 8,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "P J Morley",
+     "printedName": "MORLEY, P. J. (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5692,
+      5795,
+      5847,
+      6378,
+      6458,
+      6497,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      103,
+      52,
+      531,
+      80,
+      39,
+      -6497,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Ring",
+     "printedName": "RING, Michael (F.G.)",
+     "outgoing": true,
+     "counts": [
+      10066,
+      10143,
+      10350,
+      10350,
+      10350,
+      10350,
+      10350,
+      10350
+     ],
+     "transfers": [
+      null,
+      77,
+      207,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 3,
+     "lastCount": 8,
+     "status": "Elected"
+    },
+    {
+     "name": "Ciarán Sherry",
+     "printedName": "SHERRY, Ciarán (N.P.)",
+     "outgoing": false,
+     "counts": [
+      733,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -733,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    45,
+    116,
+    209,
+    517,
+    871,
+    1208,
+    1612
+   ]
+  },
+  {
+   "date": "1997-06-06",
+   "file": "dail-eireann/1997-06-06/meath.json",
+   "constituency": "Meath",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 44,
+   "validPoll": 56691,
+   "quota": 9449,
+   "seats": 5,
+   "numCounts": 10,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Johnny Brady",
+     "printedName": "BRADY, Johnny (F.F.)",
+     "outgoing": false,
+     "counts": [
+      7372,
+      7423,
+      7478,
+      7506,
+      7654,
+      7711,
+      7751,
+      8152,
+      8946,
+      9179
+     ],
+     "transfers": [
+      null,
+      51,
+      55,
+      28,
+      148,
+      57,
+      40,
+      401,
+      794,
+      233
+     ],
+     "electedAt": 10,
+     "lastCount": 10,
+     "status": "Elected"
+    },
+    {
+     "name": "John Bruton",
+     "printedName": "BRUTON, John (F.G.)",
+     "outgoing": true,
+     "counts": [
+      13037,
+      9449,
+      9449,
+      9449,
+      9449,
+      9449,
+      9449,
+      9449,
+      9449,
+      9449
+     ],
+     "transfers": [
+      null,
+      -3588,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 1,
+     "lastCount": 10,
+     "status": "Elected"
+    },
+    {
+     "name": "Brian Curran",
+     "printedName": "CURRAN, Brian (C.S.P.)",
+     "outgoing": false,
+     "counts": [
+      1031,
+      1055,
+      1070,
+      1089,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      24,
+      15,
+      19,
+      -1089,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Noel Dempsey",
+     "printedName": "DEMPSEY, Noel (F.F.)",
+     "outgoing": true,
+     "counts": [
+      8701,
+      8970,
+      9009,
+      9105,
+      9253,
+      9377,
+      9518,
+      9518,
+      9518,
+      9518
+     ],
+     "transfers": [
+      null,
+      269,
+      39,
+      96,
+      148,
+      124,
+      141,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 7,
+     "lastCount": 10,
+     "status": "Elected"
+    },
+    {
+     "name": "John V Farrelly",
+     "printedName": "FARRELLY, John V. (F.G.)",
+     "outgoing": false,
+     "counts": [
+      5348,
+      7167,
+      7290,
+      7385,
+      7519,
+      7654,
+      7930,
+      8122,
+      8339,
+      10892
+     ],
+     "transfers": [
+      null,
+      1819,
+      123,
+      95,
+      134,
+      135,
+      276,
+      192,
+      217,
+      2553
+     ],
+     "electedAt": 10,
+     "lastCount": 10,
+     "status": "Elected"
+    },
+    {
+     "name": "Pauline Farrelly",
+     "printedName": "FARRELLY, Pauline (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      564,
+      607,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      43,
+      -607,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brian Fitzgerald",
+     "printedName": "FITZGERALD, Brian (Lab.)",
+     "outgoing": true,
+     "counts": [
+      3695,
+      4148,
+      4208,
+      4408,
+      4461,
+      4694,
+      4923,
+      4983,
+      5267,
+      5870
+     ],
+     "transfers": [
+      null,
+      453,
+      60,
+      200,
+      53,
+      233,
+      229,
+      60,
+      284,
+      603
+     ],
+     "electedAt": null,
+     "lastCount": 10,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Christy Gorman",
+     "printedName": "GORMAN, Christy (D.L.)",
+     "outgoing": false,
+     "counts": [
+      798,
+      848,
+      871,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      50,
+      23,
+      -871,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jim Holloway",
+     "printedName": "HOLLOWAY, James (F.G.)",
+     "outgoing": false,
+     "counts": [
+      2548,
+      3102,
+      3206,
+      3359,
+      3461,
+      3575,
+      3663,
+      3801,
+      4092,
+      null
+     ],
+     "transfers": [
+      null,
+      554,
+      104,
+      153,
+      102,
+      114,
+      88,
+      138,
+      291,
+      -4092
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tom Kelly",
+     "printedName": "KELLY, Tom",
+     "outgoing": false,
+     "counts": [
+      1305,
+      1346,
+      1375,
+      1391,
+      1443,
+      1548,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      41,
+      29,
+      16,
+      52,
+      105,
+      -1548,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Anne Kelly McCormack",
+     "printedName": "KELLY McCORMACK, Anne (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1103,
+      1145,
+      1221,
+      1272,
+      1352,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      42,
+      76,
+      51,
+      80,
+      -1352,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jackie O'Connell",
+     "printedName": "O'CONNELL, Jackie",
+     "outgoing": false,
+     "counts": [
+      152,
+      157,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      5,
+      -157,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Ronnie Owens",
+     "printedName": "OWENS, Ronnie (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1344,
+      1379,
+      1417,
+      1441,
+      1493,
+      1610,
+      1700,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      35,
+      38,
+      24,
+      52,
+      117,
+      90,
+      -1700,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe Reilly",
+     "printedName": "REILLY, Joe (S.F.)",
+     "outgoing": false,
+     "counts": [
+      2000,
+      2020,
+      2041,
+      2166,
+      2228,
+      2344,
+      2424,
+      2485,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      20,
+      21,
+      125,
+      62,
+      116,
+      80,
+      61,
+      -2485,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    },
+    {
+     "name": "Jim Tallon",
+     "printedName": "TALLON, Jim",
+     "outgoing": false,
+     "counts": [
+      24,
+      25,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      1,
+      -25,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Mary Wallace",
+     "printedName": "WALLACE, Mary (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7669,
+      7850,
+      8017,
+      8052,
+      8201,
+      8387,
+      8774,
+      9452,
+      9452,
+      9452
+     ],
+     "transfers": [
+      null,
+      181,
+      167,
+      35,
+      149,
+      186,
+      387,
+      678,
+      null,
+      null
+     ],
+     "electedAt": 8,
+     "lastCount": 10,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    39,
+    68,
+    177,
+    342,
+    559,
+    729,
+    1628,
+    2331
+   ]
+  },
+  {
+   "date": "1997-06-06",
    "file": "dail-eireann/1997-06-06/sligo-leitrim.json",
    "constituency": "Sligo Leitrim",
    "volume": "28thDail_June1997.pdf",
@@ -62305,6 +65111,237 @@
   },
   {
    "date": "1997-06-06",
+   "file": "dail-eireann/1997-06-06/tipperary-north.json",
+   "constituency": "Tipperary North",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 46,
+   "validPoll": 39952,
+   "quota": 9989,
+   "seats": 3,
+   "numCounts": 7,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Tom Berkery",
+     "printedName": "BERKERY, Tom (F.G.)",
+     "outgoing": false,
+     "counts": [
+      4521,
+      4966,
+      4992,
+      5014,
+      5212,
+      5485,
+      8623
+     ],
+     "transfers": [
+      null,
+      445,
+      26,
+      22,
+      198,
+      273,
+      3138
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Margaret Carey",
+     "printedName": "CAREY, Margaret (N.P.)",
+     "outgoing": false,
+     "counts": [
+      1295,
+      1432,
+      1448,
+      1464,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      137,
+      16,
+      16,
+      -1464,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe Hennessy",
+     "printedName": "HENNESSY, Dr. Joe (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1390,
+      1472,
+      1482,
+      1498,
+      1735,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      82,
+      10,
+      16,
+      237,
+      -1735,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Lowry",
+     "printedName": "LOWRY, Michael (Non-Party)",
+     "outgoing": true,
+     "counts": [
+      11638,
+      9989,
+      9989,
+      9989,
+      9989,
+      9989,
+      9989
+     ],
+     "transfers": [
+      null,
+      -1649,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 1,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Gillies MacBain",
+     "printedName": "MacBAIN, Gillies (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      88,
+      108,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      20,
+      -108,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael O'Kennedy",
+     "printedName": "O'KENNEDY, Michael (F.F.)",
+     "outgoing": false,
+     "counts": [
+      9895,
+      10196,
+      10196,
+      9989,
+      9989,
+      9989,
+      9989
+     ],
+     "transfers": [
+      null,
+      301,
+      null,
+      -207,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 2,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Kathleen O'Meara",
+     "printedName": "O'MEARA, Kathleen (Lab.)",
+     "outgoing": false,
+     "counts": [
+      4126,
+      4596,
+      4622,
+      4660,
+      4892,
+      5218,
+      null
+     ],
+     "transfers": [
+      null,
+      470,
+      26,
+      38,
+      232,
+      326,
+      -5218
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Smith",
+     "printedName": "SMITH, Michael (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6999,
+      7193,
+      7206,
+      7321,
+      7793,
+      8676,
+      9754
+     ],
+     "transfers": [
+      null,
+      194,
+      13,
+      115,
+      472,
+      883,
+      1078
+     ],
+     "electedAt": 7,
+     "lastCount": 7,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    17,
+    17,
+    342,
+    595,
+    1597
+   ]
+  },
+  {
+   "date": "1997-06-06",
    "file": "dail-eireann/1997-06-06/tipperary-south.json",
    "constituency": "Tipperary South",
    "volume": "28thDail_June1997.pdf",
@@ -62454,6 +65491,421 @@
     211,
     1965,
     1965
+   ]
+  },
+  {
+   "date": "1997-06-06",
+   "file": "dail-eireann/1997-06-06/waterford.json",
+   "constituency": "Waterford",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 48,
+   "validPoll": 44797,
+   "quota": 8960,
+   "seats": 4,
+   "numCounts": 9,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Katharine Bulbulia",
+     "printedName": "BULBULIA, Katharine (P.D.)",
+     "outgoing": false,
+     "counts": [
+      2896,
+      2902,
+      2923,
+      3083,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      21,
+      160,
+      -3083,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Martin Cullen",
+     "printedName": "CULLEN, Martin (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5353,
+      5385,
+      5417,
+      5545,
+      6527,
+      6899,
+      7184,
+      7330,
+      8729
+     ],
+     "transfers": [
+      null,
+      32,
+      32,
+      128,
+      982,
+      372,
+      285,
+      146,
+      1399
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Maurice Cummins",
+     "printedName": "CUMMINS, Maurice (F.G.)",
+     "outgoing": false,
+     "counts": [
+      3664,
+      3670,
+      3686,
+      3841,
+      4124,
+      4380,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      16,
+      155,
+      283,
+      256,
+      -4380,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Austin Deasy",
+     "printedName": "DEASY, Austin (F.G.)",
+     "outgoing": true,
+     "counts": [
+      7335,
+      7349,
+      7377,
+      7537,
+      7948,
+      8743,
+      11277,
+      8960,
+      8960
+     ],
+     "transfers": [
+      null,
+      14,
+      28,
+      160,
+      411,
+      795,
+      2534,
+      -2317,
+      null
+     ],
+     "electedAt": 7,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Jimmy Kelly",
+     "printedName": "KELLY, Jimmy (S.W.P.)",
+     "outgoing": false,
+     "counts": [
+      702,
+      708,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      -708,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brendan Kenneally",
+     "printedName": "KENNEALLY, Brendan (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5971,
+      5983,
+      6020,
+      6235,
+      6796,
+      7217,
+      7425,
+      7564,
+      10080
+     ],
+     "transfers": [
+      null,
+      12,
+      37,
+      215,
+      561,
+      421,
+      208,
+      139,
+      2516
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Michael Kennedy",
+     "printedName": "KENNEDY, Michael (N.L.P.)",
+     "outgoing": false,
+     "counts": [
+      149,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -149,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dermot Kirwan",
+     "printedName": "KIRWAN, Dermot (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      2946,
+      2952,
+      2986,
+      3183,
+      3356,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      34,
+      197,
+      173,
+      -3356,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brendan McCann",
+     "printedName": "McCANN, Brendan (G.P.)",
+     "outgoing": false,
+     "counts": [
+      809,
+      821,
+      869,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      12,
+      48,
+      -869,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Martin O'Regan",
+     "printedName": "O'REGAN, Martin (W.P.)",
+     "outgoing": false,
+     "counts": [
+      4139,
+      4147,
+      4502,
+      4689,
+      4788,
+      5149,
+      5494,
+      5692,
+      5783
+     ],
+     "transfers": [
+      null,
+      8,
+      355,
+      187,
+      99,
+      361,
+      345,
+      198,
+      91
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Brian O'Shea",
+     "printedName": "O'SHEA, Brian (Lab.)",
+     "outgoing": true,
+     "counts": [
+      5271,
+      5281,
+      5356,
+      5588,
+      5828,
+      6335,
+      7124,
+      8687,
+      9273
+     ],
+     "transfers": [
+      null,
+      10,
+      75,
+      232,
+      240,
+      507,
+      789,
+      1563,
+      586
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Declan Waters",
+     "printedName": "WATERS, Declan (N.P.)",
+     "outgoing": false,
+     "counts": [
+      855,
+      863,
+      874,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      8,
+      11,
+      -874,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Ollie Wilkinson",
+     "printedName": "WILKINSON, Ollie (F.F.)",
+     "outgoing": false,
+     "counts": [
+      4707,
+      4725,
+      4744,
+      4904,
+      5110,
+      5418,
+      5485,
+      5562,
+      null
+     ],
+     "transfers": [
+      null,
+      18,
+      19,
+      160,
+      206,
+      308,
+      67,
+      77,
+      -5562
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    11,
+    43,
+    192,
+    320,
+    656,
+    808,
+    1002,
+    1972
    ]
   },
   {
@@ -62938,6 +66390,451 @@
     583,
     1603,
     1896
+   ]
+  },
+  {
+   "date": "1997-06-06",
+   "file": "dail-eireann/1997-06-06/wicklow.json",
+   "constituency": "Wicklow",
+   "volume": "28thDail_June1997.pdf",
+   "pdfPage": 51,
+   "validPoll": 52296,
+   "quota": 8717,
+   "seats": 5,
+   "numCounts": 9,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Tim Collins",
+     "printedName": "COLLINS, Tim (Lab.)",
+     "outgoing": false,
+     "counts": [
+      1924,
+      2072,
+      2106,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      148,
+      34,
+      -2106,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "Mildred Fox",
+     "printedName": "FOX, Mildred (Non-Party)",
+     "outgoing": true,
+     "counts": [
+      5590,
+      5911,
+      6178,
+      6360,
+      6477,
+      6907,
+      7344,
+      8252,
+      8348
+     ],
+     "transfers": [
+      null,
+      321,
+      267,
+      182,
+      117,
+      430,
+      437,
+      908,
+      96
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Mary Heaslip",
+     "printedName": "HEASLIP, Mary (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1726,
+      1808,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      82,
+      -1808,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tom Honan",
+     "printedName": "HONAN, Tom (F.G.)",
+     "outgoing": false,
+     "counts": [
+      2021,
+      2065,
+      2117,
+      2260,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      44,
+      52,
+      143,
+      -2260,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe Jacob",
+     "printedName": "JACOB, Joe (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6150,
+      6185,
+      6536,
+      6580,
+      6665,
+      7992,
+      8066,
+      8997,
+      8717
+     ],
+     "transfers": [
+      null,
+      35,
+      351,
+      44,
+      85,
+      1327,
+      74,
+      931,
+      -280
+     ],
+     "electedAt": 8,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "George Jones",
+     "printedName": "JONES, George (F.G.)",
+     "outgoing": false,
+     "counts": [
+      3116,
+      3218,
+      3300,
+      3505,
+      4232,
+      4323,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      102,
+      82,
+      205,
+      727,
+      91,
+      -4323,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "Liam Kavanagh",
+     "printedName": "KAVANAGH, Liam (Lab.)",
+     "outgoing": true,
+     "counts": [
+      5293,
+      5364,
+      5451,
+      6224,
+      6421,
+      6550,
+      6992,
+      7983,
+      8071
+     ],
+     "transfers": [
+      null,
+      71,
+      87,
+      773,
+      197,
+      129,
+      442,
+      991,
+      88
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Charlie Keddy",
+     "printedName": "KEDDY, Charlie (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      316,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -316,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Nicky Kelly",
+     "printedName": "KELLY, Nicky (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      4995,
+      5178,
+      5247,
+      5299,
+      5519,
+      5633,
+      5689,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      183,
+      69,
+      52,
+      220,
+      114,
+      56,
+      -5689,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael D Lawlor",
+     "printedName": "LAWLOR, Michael D. (F.F.)",
+     "outgoing": false,
+     "counts": [
+      3368,
+      3423,
+      3655,
+      3703,
+      3731,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      55,
+      232,
+      48,
+      28,
+      -3731,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Liz McManus",
+     "printedName": "McMANUS, Liz (D.L.)",
+     "outgoing": true,
+     "counts": [
+      5226,
+      5581,
+      5722,
+      6185,
+      6378,
+      6683,
+      7442,
+      8498,
+      8568
+     ],
+     "transfers": [
+      null,
+      355,
+      141,
+      463,
+      193,
+      305,
+      759,
+      1056,
+      70
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Alex Perkins",
+     "printedName": "PERKINS, Alex (G.P.)",
+     "outgoing": false,
+     "counts": [
+      1299,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1299,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dick Roche",
+     "printedName": "ROCHE, Dick (F.F.)",
+     "outgoing": false,
+     "counts": [
+      6101,
+      6200,
+      6575,
+      6672,
+      6715,
+      7873,
+      8156,
+      8725,
+      8725
+     ],
+     "transfers": [
+      null,
+      99,
+      375,
+      97,
+      43,
+      1158,
+      283,
+      569,
+      null
+     ],
+     "electedAt": 8,
+     "lastCount": 9,
+     "status": "Elected"
+    },
+    {
+     "name": "Billy Timmins",
+     "printedName": "TIMMINS, William Godfrey (F.G.)",
+     "outgoing": false,
+     "counts": [
+      5171,
+      5225,
+      5298,
+      5364,
+      5986,
+      6065,
+      8174,
+      8500,
+      8526
+     ],
+     "transfers": [
+      null,
+      54,
+      73,
+      66,
+      622,
+      79,
+      2109,
+      326,
+      26
+     ],
+     "electedAt": 9,
+     "lastCount": 9,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    66,
+    111,
+    144,
+    172,
+    270,
+    433,
+    1341,
+    1341
    ]
   }
  ]

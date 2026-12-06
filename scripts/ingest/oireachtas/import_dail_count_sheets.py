@@ -46,6 +46,7 @@ SOURCE = ROOT / 'data' / 'elections-source' / 'data' / 'elections' / 'dail-eirea
 SIDECARS = ROOT / 'data' / 'elections' / 'dail-wikipedia-counts'
 OUT = ROOT / 'data' / 'elections' / 'oireachtas-dail-count-sheets.json'
 CHECKS = ROOT / 'data' / 'elections' / 'corrections' / 'oireachtas-dail-sheet-checks.json'
+FIXES = ROOT / 'data' / 'elections' / 'corrections' / 'source-checked-fixes.json'
 TRANSCRIPTS = ROOT / 'data' / 'elections' / 'oireachtas-dail-sheet-transcripts'
 IMPORTED = {'ocr-arithmetic': '2026-11-29', 'ocr-arithmetic+eye': '2026-11-29', 'eye': '2026-12-06'}
 TITLE = 'Election Results and Transfer of Votes'
@@ -117,12 +118,25 @@ def solve_volume(vol: str, cache: str, checks: dict):
     return out
 
 
+def contest_doc(date: str, file: str, rosters={}):
+    """The contest's source file, with the candidates a source-checked fix put in place of an incomplete list."""
+    if not rosters:
+        rosters['read'] = None
+        for fix in json.loads(FIXES.read_text(encoding='utf-8'))['records']:
+            for op in fix.get('operations') or []:
+                if op['op'] == 'replaceCandidates':
+                    rosters[fix['sourceFile']] = op['candidates']
+    path = SOURCE / date / file
+    doc = json.loads(path.read_text(encoding='utf-8'))
+    return {**doc, 'candidates': rosters.get(path.relative_to(ROOT).as_posix()) or doc['candidates']}
+
+
 def read_transcripts(vols):
     out = []
     for s in transcripts.load(TRANSCRIPTS):
         if s['vol'] not in vols:
             continue
-        doc = json.loads((SOURCE / s['date'] / s['file']).read_text(encoding='utf-8'))
+        doc = contest_doc(s['date'], s['file'])
         r = transcripts.solve(s, candidates_of(doc), doc.get('meta') or {})
         status = 'left out' if s['leftOut'] else 'unsolved' if r['fails'] else 'ok'
         out.append({'vol': s['vol'], 'page': s['pdfPage'] - 1, 'date': s['date'], 'file': s['file'], 'status': status,
@@ -229,7 +243,7 @@ def main() -> None:
             continue
         r = rs[0]
         vol = r['vol']
-        doc = json.loads((SOURCE / d / fn).read_text(encoding='utf-8'))
+        doc = contest_doc(d, fn)
         rec = record(r, doc)
         records.append(rec)
         side = SIDECARS / d / fn
