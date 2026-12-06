@@ -76,7 +76,7 @@ test('DHLGH open data and ElectionsNI are share-alike too, credited to their sou
   assert.equal(contestReuse(terms, [{ url: 'https://electionsni.org/x', origin: 'import' }]).set, 'share-alike');
 });
 
-test('figures taken from the Department's results books put the contest in the share-alike files, whatever else supports it', () => {
+test('figures taken from the DHLGH results books put the contest in the share-alike files, whatever else supports it', () => {
   const ei = { url: 'https://electionsireland.org/result.cfm?election=2019L&cons=1', origin: 'import' };
   const book = { title: 'Local Elections 2019, p. 25', url: 'https://opendata.housing.gov.ie/dataset/x.pdf#page=25', origin: 'import', checked: true };
   const r = contestReuse(terms, [ei, book]);
