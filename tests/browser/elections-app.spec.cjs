@@ -68,6 +68,7 @@ test.describe('Civgraph Elections', () => {
     const bytes = trackBytes(page);
     await page.goto('/elections/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('.el-preview')).toBeVisible();
     await expect(page.locator('h1')).toHaveText('Civgraph Elections');
     await expect(page.locator('.el-cards li').first()).toBeVisible();
     await page.fill('#el-q', '2022 assembly');
@@ -124,6 +125,34 @@ test.describe('Civgraph Elections', () => {
     await expect(page.locator('#el-view')).not.toContainText('0.00%');
     await expect(page.locator('ol.el-cites li')).not.toHaveCount(0);
     await shot(page, '04-contest-unopposed');
+  });
+
+  // Where an election is on file in part (owner, 6 Dec 2026, "Do 1-3", item 3): stated where it
+  // applies, counted from the page's own data (lib/limits.js electionCoverageLimits).
+  test('coverage: partial elections say what is on file, with figures counted from the records', async ({ page }) => {
+    // The Republic's local elections: N of M areas, or N where M is not on file.
+    await page.goto('/elections/ireland-local-1979-06-07/');
+    await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ of the \d+ local electoral areas that voted in this election\./);
+    await page.goto('/elections/ireland-local-1942-08-19/');
+    await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ local electoral areas\. How many areas voted in this election is not on file\./);
+    // STV contests with a poll but no stage-by-stage count (Dáil 1997).
+    await page.goto('/elections/dail-eireann-1997-06-06/');
+    await expect(page.locator('[data-limit="stages"]')).toContainText(/^\d+ of the \d+ contests with a poll ha(s|ve) no stage-by-stage count/);
+    await shot(page, '14-coverage-stages');
+    // The Seanad's panels: votes not recorded.
+    await page.goto('/elections/seanad-eireann-1938-04-27/');
+    await expect(page.locator('[data-limit="coverage-votes"]')).toContainText(/Votes are not recorded for \d+ of the \d+ contests/);
+    // A European Parliament contest with first preferences only.
+    await page.goto('/elections/ireland-european-1979-06-07/connaught-ulster/');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toContainText('first preferences only');
+    // A pre-1973 council round's completeness line, on the round and on its contests.
+    await page.goto('/elections/antrim-rural-district-council-1924-06-05/');
+    await expect(page.locator('[data-limit="completeness"]')).toContainText('Results for 3 of 22 district electoral divisions.');
+    await page.goto('/elections/antrim-rural-district-council-1924-06-05/crumlin/');
+    await expect(page.locator('[data-limit="completeness"]')).toContainText('Results for 3 of 22 district electoral divisions.');
+    // The methods page explains the notes.
+    await page.goto('/elections/methods/#coverage');
+    await expect(page.locator('#coverage')).toHaveText('Where an election is on file in part');
   });
 
   // EL2 (owner, 13 Nov 2026): each limit of the data is noted where it applies, never as a
