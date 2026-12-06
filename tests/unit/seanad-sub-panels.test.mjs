@@ -27,7 +27,8 @@ test('SP-01 every contest of the file exists, cites a listed source, and names i
 
 test('SP-02 a panel of a full list names every candidate; a winners-only list names exactly the winners', () => {
   for (const [file, contest] of Object.entries(doc.contests)) {
-    const rows = JSON.parse(readFileSync(new URL(file, ROOT), 'utf8')).Constituency.countGroup;
+    const rows = JSON.parse(readFileSync(new URL(file, ROOT), 'utf8')).Constituency.countGroup
+      .filter((/** @type {{ Candidate_Id?: string }} */ r) => r.Candidate_Id !== 'nontransferable');
     const all = new Set(rows.map((/** @type {{ candidateName: string }} */ r) => r.candidateName));
     const won = new Set(rows.filter((/** @type {{ Status: string }} */ r) => r.Status === 'Elected').map((/** @type {{ candidateName: string }} */ r) => r.candidateName));
     const named = new Set(Object.keys(contest.candidates));

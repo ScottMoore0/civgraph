@@ -21,7 +21,8 @@ export function partyHref(label, names) {
 }
 
 /**
- * Wrap each party chip (.cg-party) of a view that is not already inside a link in a link to its
+ * Wrap each party chip (.cg-party) of a view that is not already inside a link, or in the heading
+ * of a fold-out (<summary>, itself a control: axe nested-interactive), in a link to its
  * party's page. Does nothing once the view is gone (`stale`).
  * @param {HTMLElement} root
  * @param {() => boolean} stale
@@ -31,7 +32,8 @@ export async function linkPartyChips(root, stale) {
   const names = await partyNames().catch(() => ({}));
   if (stale()) return;
   for (const chip of root.querySelectorAll('.cg-party')) {
-    if (chip.closest('a')) continue;
+    // Not in a fold-out's heading: a link inside a summary is a control inside a control.
+    if (chip.closest('a, summary')) continue;
     const href = partyHref(chip.textContent, names);
     if (!href) continue;
     const a = document.createElement('a');

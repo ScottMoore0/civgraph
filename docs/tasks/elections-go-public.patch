@@ -1,124 +1,138 @@
-Civgraph Elections: the go-public change set (prepared 11 Nov 2026, refreshed 29 Nov 2026 by w30-elections-p1; NOT APPLIED).
+Civgraph Elections: the go-public change set (prepared 11 Nov 2026; refreshed 29 Nov 2026 by w30-elections-p1;
+re-cut 6 Dec 2026 by w46-elections-ready against the tree after wave 44's untracking, and proved: applied,
+built, check:fast and test:browser:elections green, then reverted; NOT APPLIED).
 
 Apply only with the owner's approval in chat. From the repository root:
 
-    git apply --check docs/tasks/elections-go-public.patch    # dry run: says whether it applies
+    git apply --check docs/tasks/elections-go-public.patch    # dry run (npm run check:elections-go-public, part of npm run check)
     git apply docs/tasks/elections-go-public.patch            # make the change
     (if main has moved and it no longer applies cleanly: git apply -3 docs/tasks/elections-go-public.patch)
 
-What it changes (the whole switch; nothing else is needed for the page itself):
+Then, before committing, write the generated files from their sources (they are not in this patch,
+since wave 44 they are build outputs or are written by builders; docs/ARCHITECTURE-RULES.md R10):
 
-  site/apps/elections/index.html   noindex meta removed; canonical https://civgraph.net/elections/ and the
-                                   app's own share card (Open Graph and Twitter tags; the 1200x630 image is
-                                   og-elections.png, variant C "the results map", owner 23 Nov 2026:
-                                   packages/ui/src/templates/share.js ELECTIONS_SHARE_IMAGE)
-  site/apps/elections/app.js       each view's canonical and og:url are its own path (the query is tool state)
+    npm run build              # site/apps/elections/index.html from its template; packages/api/src/handlers/_public-prefixes.js
+                               # from the allowlist (lists data/elections-app/); i18n; import maps and cache tokens
+    npm run build:sitemap      # site/sitemaps/pages.xml (and site/sitemap.xml, data/database/sitemap-lastmod.tsv) with /elections/
+    (or the landing rebuild, npm run rebuild -- --landing, which runs both)
+
+and commit the patch's files with what those write (pages.xml, _public-prefixes.js, sitemap-lastmod.tsv).
+npm run check:elections-go-public passes before (the patch applies) and after (it is applied: it reverses).
+Once it is live, a later commit may delete this file and that check.
+
+What it changes (the whole switch):
+
+  packages/api/src/handlers/elections/app-head.js  ELECTIONS_APP_NOINDEX false. On Pages a Function answers /elections
+                                   and /elections/* and _headers does not reach its answers, so the Function stops sending
+                                   noindex itself. The same flag turns on what is already built and tested on the branch:
+                                   the head's structured data (JSON-LD: an Event for an election or a contest page, a
+                                   WebSite for the home page), and Browse's election and contest pages pointing their
+                                   canonical at the app's page (owner decision O1; packages/api/src/pages/browse-page.js
+                                   recordCanonical). Each page's title, description, canonical and og:url are written by
+                                   the Function before any script runs (routeHead/withHead).
+  site/apps/elections/index.template.html  noindex meta removed; canonical https://civgraph.net/elections/ and the
+                                   app's own share card (Open Graph and Twitter tags; the 1200x630 image og-elections.png,
+                                   variant C "the results map", owner 23 Nov 2026: packages/ui/src/templates/share.js
+                                   ELECTIONS_SHARE_IMAGE), which the Function fills per page
+  site/apps/elections/app.js       each later view's canonical and og:url are its own path (the query is tool state)
+  site/apps/elections/views/home.js, elections.css   the "Preview: this app is not yet public" banner removed
   site/_headers                    X-Robots-Tag noindex dropped for /elections and /elections/*; kept for
                                    /apps/elections/* (the same page at its file address, the widget, the files)
-  packages/api/src/handlers/elections/app-head.js  ELECTIONS_APP_NOINDEX false: on Pages a Function answers
-                                   /elections and /elections/* (each page's title before any script runs) and
-                                   _headers does not reach its answers, so the Function itself stops sending noindex
   site/_redirects                  comment only
   site/apps/index.html             the Apps page card
   site/index.html                  the home page's Apps panel links it ("Four focused tools")
-  scripts/build/build-sitemap.mjs  /elections/ in TOP_LEVEL_PAGES
-  site/sitemaps/pages.xml          the same, as the builder writes it
-  data/database/r2-publication-allowlist.json      the data/elections-app/ prefix (reviewed, and on main since
-                                   11 Nov 2026 as "unlisted" for the owner-approved upload) loses its unlisted flag
-  packages/api/src/handlers/_public-prefixes.js    regenerated from it (node scripts/build/public-prefixes.mjs),
-                                   so /_api/data-index lists the app's files
+  data/i18n/strings/pages.txt      the card's and the panel's new English strings keyed (R10; drafts, no translation)
+  scripts/build/build-sitemap.mjs  /elections/ in TOP_LEVEL_PAGES, its source file the app's template (pageSource)
+  data/database/r2-publication-allowlist.json   the data/elections-app/ prefix (on main since 11 Nov 2026 as
+                                   "unlisted" for the owner-approved upload) loses its unlisted flag, so
+                                   /_api/data-index lists the app's files once _public-prefixes.js is rebuilt
   scripts/build/build-site-partials.mjs            comment only
   tests                            the "not public" assertions become "public" ones: share-meta lists the page,
-                                   elections-app-lib, elections-app-prep (prefix listed), elections-app-head (no
-                                   noindex from the Function) and the browser spec (indexable, canonical, linked
-                                   from /apps/ and the home page)
-
-The canonical each view sets (app.js setCanonical) is its /elections/ address: that settles owner decision O1
-(the app, not Browse, is the canonical home of an election's and a contest's page). If O1 goes the other way,
-drop the setCanonical hunk and point the app's canonical at /browse/elections/<slug> instead.
+                                   elections-app-lib (the sitemap builder lists /elections/, the template has no
+                                   noindex and has its canonical, no banner), elections-app-prep and
+                                   r2-unlisted-prefix (prefix listed), elections-app-head (no noindex from the
+                                   Function; the branch's flag-aware head tests
+                                   then expect the structured data and the canonical link), browse-pages (an election's
+                                   and a contest's canonical and og:url are the app's page, O1) and the browser spec
+                                   (indexable, canonical per view, no banner, linked from /apps/ and the home page)
 
 The main header's nav is unchanged: the app sits under Apps, like Words in parliament. Embedding stays off
-(frame-ancestors 'self' on /apps/elections/embed/*); allowing it is a separate one-line decision in site/_headers.
+(frame-ancestors 'self' on /apps/elections/embed/*; owner O8). Polls and election-night live mode stay off
+(CIVGRAPH_ELECTIONS_POLLS unset; owner O-C/O-D): their pages answer 404 and are never indexed whatever this flag is.
 
-After applying: the R2 upload if the files have changed (scripts/publish/elections-app-r2-upload.mjs --upload;
-the first upload was made on 11 Nov 2026), the rebuild that
-re-stamps cache tokens (npm run build), the checks, then the usual publish. The exact steps are in the
-stream's LANDING.md (D:\civgraph-intake\launch-2026-11-11\landing\elections-prep.md).
+After applying and building: the R2 upload of the app's extracts if they changed (publish.sh runs
+build:elections-app, check:elections-app-extracts --strict and the upload itself since 29 Nov), the checks, then
+the usual publish on the owner's word.
 
 diff --git a/data/database/r2-publication-allowlist.json b/data/database/r2-publication-allowlist.json
-index 8f57089a1a..5631231766 100644
+index d4e7a6d167..11ec5ed9fe 100644
 --- a/data/database/r2-publication-allowlist.json
 +++ b/data/database/r2-publication-allowlist.json
-@@ -144,9 +144,7 @@
-       "prefix": "data/elections-app/",
-       "rationale": "The Civgraph Elections app's static files (site/apps/elections/config.js): v1/extracts/, one Parquet file per body with one row per candidacy (the reviewed columns of scripts/build/elections-app/data.mjs PUBLISHABLE_COLUMNS: election, area, candidate name, person id, party label, outcome, votes, shares and counts), with index.json and manifest.json; and v1/duckdb-wasm-1.29.0/, DuckDB-WASM's WebAssembly and its parquet extension, too big for Pages. Owner-approved upload, 11 Nov 2026, ahead of the app going public (scripts/publish/elections-app-r2-upload.mjs).",
+@@ -146,5 +146,3 @@
        "evidence": "Extracts built by npm run build:elections-app from the records build, which D1 civgraph-records already serves at request time: every value is one the records API returns for the same candidacy. npm run check:elections-app-extracts holds them current and publishable (no address, agent, contact or source column; no value that looks like a postcode, Eircode, email, phone number or street address). About 2.3 MB of Parquet for 96 bodies. The WebAssembly files are the npm package @duckdb/duckdb-wasm@1.29.0 and DuckDB's signed v1.1.1 parquet extension, unmodified, each listed with its SHA-256 in src/libs/elections-app-vendor.json.",
 -      "rights": "Election results: public records, compiled with their cited sources on the site. DuckDB-WASM and DuckDB: MIT licence (src/libs/elections-app-THIRD-PARTY-NOTICES.txt).",
 -      "unlisted": true,
 -      "unlistedReason": "The Elections app is not public yet (noindex, unlinked, out of the sitemaps): its files are on R2 for the app to read, but the public data index does not list or name them. The go-public change set (docs/tasks/elections-go-public.patch) clears this flag."
 +      "rights": "Election results: public records, compiled with their cited sources on the site. DuckDB-WASM and DuckDB: MIT licence (src/libs/elections-app-THIRD-PARTY-NOTICES.txt)."
      },
-     {
-       "prefix": "data/portraits/",
-diff --git a/packages/api/src/handlers/_public-prefixes.js b/packages/api/src/handlers/_public-prefixes.js
-index 24704d4b80..54ec98a181 100644
---- a/packages/api/src/handlers/_public-prefixes.js
-+++ b/packages/api/src/handlers/_public-prefixes.js
-@@ -18,6 +18,7 @@ export const PUBLIC_PREFIXES = [
-   "data/documents/ded-1921-05-03/",
-   "data/documents/electoral-divisions/",
-   "data/downloads/",
-+  "data/elections-app/",
-   "data/maps/",
-   "data/nisra-files/",
-   "data/nisra-portal/",
+diff --git a/data/i18n/strings/pages.txt b/data/i18n/strings/pages.txt
+index c00acd2835..c61269482b 100644
+--- a/data/i18n/strings/pages.txt
++++ b/data/i18n/strings/pages.txt
+@@ -245,3 +245,5 @@ Table list pages ¦ ¦
+ The Civgraph apps page. ¦ ¦
+-Three focused tools built on the same data: ¦ ¦
++Four focused tools built on the same data: ¦ ¦
++Civgraph Elections ¦ ¦
++Election results for Ireland and Northern Ireland: seats and votes, full STV count sheets with transfers, pivot tables, results maps, comparisons and a swingometer, each figure with its source. ¦ ¦
+ Topics across censuses (NI) ¦ ¦
 diff --git a/packages/api/src/handlers/elections/app-head.js b/packages/api/src/handlers/elections/app-head.js
-index c38457402b..8af1b9fc66 100644
+index d026bb315a..e17919d2de 100644
 --- a/packages/api/src/handlers/elections/app-head.js
 +++ b/packages/api/src/handlers/elections/app-head.js
-@@ -17,8 +17,8 @@ import { reportError } from '../_error.js';
- /** @typedef {import('@civgraph/storage/store.js').RecordStore} RecordStore */
- /** @typedef {import('@civgraph/core/elections-app-routes.mjs').RouteNames} RouteNames */
+@@ -8,6 +8,5 @@
+  *
+- * The app is not public yet (ELECTIONS_APP_NOINDEX): its answers carry noindex, and its shell has
+- * no canonical link or share tags for the head to fill, so only the title and the description
+- * change; no structured data (JSON-LD) is written. The go-public change set
+- * (docs/tasks/elections-go-public.patch) turns the flag off and adds the tags to the shell.
++ * The app is public (owner's approval; the go-public change set, docs/tasks/elections-go-public.patch):
++ * its answers carry no noindex, and the head fills the shell's canonical link and share tags and
++ * adds the page's structured data (JSON-LD).
+  * Served by functions/elections/[[path]].js.
+@@ -38,4 +37,4 @@ import { previewFeatureOf, previewOn } from '../elections-preview/switch.js';
  
 -/** The app is not public until the owner says so (the go-public patch turns this off). */
 -export const ELECTIONS_APP_NOINDEX = true;
 +/** The app is public (owner's approval): no noindex on its pages. */
 +export const ELECTIONS_APP_NOINDEX = false;
  
- const htmlEscape = (/** @type {unknown} */ value) => String(value ?? '')
-   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 diff --git a/scripts/build/build-site-partials.mjs b/scripts/build/build-site-partials.mjs
-index 2d97aa36b6..22b04f530c 100644
+index c08a88335b..b6159d1eb3 100644
 --- a/scripts/build/build-site-partials.mjs
 +++ b/scripts/build/build-site-partials.mjs
-@@ -86,7 +86,7 @@ const PAGES = new Map([
-   ['site/apps/words/index.html', SITE_PAGE],
-   // Lawmakers (28 Nov 2026), at /lawmakers/.
+@@ -89,3 +89,3 @@ const PAGES = new Map([
    ['site/apps/lawmakers/index.html', SITE_PAGE],
 -  // The Elections app (11 Nov 2026): not public yet (noindex, unlinked, not in a sitemap).
 +  // The Elections app (11 Nov 2026): public at /elections/.
    ['site/apps/elections/index.html', SITE_PAGE],
-   // The Independent QUB Library Search (/qub), on the shared search app since 28 Nov 2026.
-   ['site/apps/qub-catalogue/index.html', SEARCH_APP_PAGE],
 diff --git a/scripts/build/build-sitemap.mjs b/scripts/build/build-sitemap.mjs
-index 7f708c6477..59359f0eb0 100644
+index c5f8917730..3b1e738a75 100644
 --- a/scripts/build/build-sitemap.mjs
 +++ b/scripts/build/build-sitemap.mjs
-@@ -74,6 +74,7 @@ export const TOP_LEVEL_PAGES = [
-   '/catalogue/',
-   '/apps/',
+@@ -115,2 +115,3 @@ export const TOP_LEVEL_PAGES = [
    '/apps/words/',
 +  '/elections/',
    '/lawmakers/',
-   '/proni',
-   '/qub',
+@@ -135,2 +136,3 @@ export function pageSource(page) {
+     '/lawmakers/': 'site/apps/lawmakers/index.html',   // site/_redirects serves /lawmakers/ from it
++    '/elections/': 'site/apps/elections/index.template.html',   // the app's shell (index.html is built from it)
+     '/proni': 'site/apps/proni-search/index.html',     // the shell packages/api/src/handlers/proni/shell.js serves
 diff --git a/site/_headers b/site/_headers
 index 6249651ab1..20f3d390eb 100644
 --- a/site/_headers
 +++ b/site/_headers
-@@ -27,17 +27,10 @@
-   Cache-Control: public, max-age=31536000, immutable
-   X-Robots-Tag: noindex, nofollow
+@@ -29,13 +29,6 @@
  
 -# Civgraph Elections (11 Nov 2026): not public until the owner says so. Never indexed, at either
 -# address (the /elections/ rewrite in _redirects, and the app's own files). On Pages a Function answers
@@ -136,38 +150,26 @@ index 6249651ab1..20f3d390eb 100644
 +# noindex). The same page at its file address /apps/elections/, the widget and the app's files are
 +# not indexed: /elections/ is the address (the page's canonical).
  /apps/elections/*
-   X-Robots-Tag: noindex, nofollow
- 
 diff --git a/site/_redirects b/site/_redirects
 index 4d67aa63cf..853ae0be07 100644
 --- a/site/_redirects
 +++ b/site/_redirects
-@@ -392,8 +392,8 @@
- /render/metadata/election-provenance/lisburn-urban-district-council__1920-01-15.json  /render/metadata/election-provenance/lisburn-borough-council__1920-01-15.json  301
- 
+@@ -394,4 +394,4 @@
  # Civgraph Elections (11 Nov 2026): the app shell answers every /elections/ URL and its client
 -# routes the rest (site/apps/elections/lib/route.js). Not public yet: noindex (_headers and the
 -# page), not linked from the site, not in a sitemap.
 +# routes the rest (site/apps/elections/lib/route.js). Public; /apps/elections/ itself is noindex
 +# (_headers), /elections/ is the address.
  /elections    /apps/elections/  200
- /elections/*  /apps/elections/  200
- 
 diff --git a/site/apps/elections/app.js b/site/apps/elections/app.js
-index 3f95d6cc6c..f00a81f5a9 100644
+index 78bd2e2bcc..9de5b910ab 100644
 --- a/site/apps/elections/app.js
 +++ b/site/apps/elections/app.js
-@@ -102,6 +102,7 @@ async function render({ keepScroll = false } = {}) {
-     if (mine.stale()) return;
-     // The same title the server wrote for this address before any script ran (core elections-app-routes).
+@@ -111,2 +111,3 @@ async function render({ keepScroll = false } = {}) {
      document.title = documentTitle(title);
 +    setCanonical();
      root.dataset['route'] = routeRun.to('rendered');
-     // Party chips link to the party's Browse page (el-places, lib/party-links.js).
-     import('./lib/party-links.js').then((m) => m.linkPartyChips(root, mine.stale)).catch(() => {});
-@@ -122,6 +123,18 @@ async function render({ keepScroll = false } = {}) {
-   }
- }
+@@ -133,2 +134,14 @@ async function render({ keepScroll = false } = {}) {
  
 +/**
 + * The canonical address and og:url of the view: the page's own canonical origin (index.html) and
@@ -182,21 +184,27 @@ index 3f95d6cc6c..f00a81f5a9 100644
 +}
 +
  /** Go to an app URL without a page load (replace: keep history clean for state changes). */
- /** @param {string} href @param {{ replace?: boolean, keepScroll?: boolean }} [opts] */
- export function navigate(href, { replace = false, keepScroll = false } = {}) {
-diff --git a/site/apps/elections/index.html b/site/apps/elections/index.html
-index e52deb531b..208af67735 100644
---- a/site/apps/elections/index.html
-+++ b/site/apps/elections/index.html
-@@ -3,10 +3,26 @@
- <head>
-   <meta charset="utf-8" />
+diff --git a/site/apps/elections/elections.css b/site/apps/elections/elections.css
+index 8dff218868..7d5bc59eca 100644
+--- a/site/apps/elections/elections.css
++++ b/site/apps/elections/elections.css
+@@ -17,3 +17,2 @@
+ .el-lead { margin: 0 0 var(--space-4); color: var(--text-muted); }
+-.el-preview { max-width: 48rem; }
+ .el-muted { color: var(--text-muted); font-size: var(--text-sm); }
+diff --git a/site/apps/elections/index.template.html b/site/apps/elections/index.template.html
+index 8126999332..0264429210 100644
+--- a/site/apps/elections/index.template.html
++++ b/site/apps/elections/index.template.html
+@@ -6,6 +6,24 @@
    <meta name="viewport" content="width=device-width, initial-scale=1" />
 -  <!-- Not public yet (owner, 11 Nov 2026): never indexed, not linked from the site, not in any sitemap. -->
 -  <meta name="robots" content="noindex, nofollow" />
    <title>Civgraph Elections</title>
    <meta name="description" content="Election results for Ireland and Northern Ireland: seats, votes, full STV count sheets and transfers, pivot tables, maps and comparisons, each figure with its source.">
-+  <!-- Public since the owner approved it. The canonical and og:url name the view's own path (app.js setCanonical). -->
++  <!-- Public since the owner approved it. The Pages Function (packages/api/src/handlers/elections/app-head.js) writes each page's
++       title, description, canonical and og:url before any script runs, and its structured data; app.js setCanonical keeps
++       them for later views. -->
 +  <link rel="canonical" href="https://civgraph.net/elections/">
 +  <meta property="og:type" content="website">
 +  <meta property="og:site_name" content="Civgraph">
@@ -215,15 +223,19 @@ index e52deb531b..208af67735 100644
 +  <meta name="twitter:image" content="https://civgraph.net/assets/images/og-elections.png?v=3ce9a05978d7">
 +  <meta name="twitter:image:alt" content="Civgraph Elections: election results, count by count, beside a map of each Dáil constituency coloured by the party that won most of its seats in the 2024 general election, striped where parties tied.">
  <!-- site:head -->
- <script>(function(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.dataset.theme=t;})();</script>
- <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+diff --git a/site/apps/elections/views/home.js b/site/apps/elections/views/home.js
+index 49468555dd..a598819838 100644
+--- a/site/apps/elections/views/home.js
++++ b/site/apps/elections/views/home.js
+@@ -50,3 +50,2 @@ export async function render(root, route, ctx) {
+       <p class="el-lead">${siteNumber(all.length)} elections and referendums in Ireland and Northern Ireland, 1801 to today: seats and votes, full count sheets with transfers where the sources give them, and the source behind every figure.</p>
+-      <p class="cg-notice cg-notice--warning el-preview">Preview: this app is not yet public. Figures come from the same records as Browse.</p>
+     </header>
 diff --git a/site/apps/index.html b/site/apps/index.html
 index 862c1c023b..c052bd1106 100644
 --- a/site/apps/index.html
 +++ b/site/apps/index.html
-@@ -326,6 +326,20 @@
-                 </p>
-                 <span class="app-card__cta">Open app →</span>
+@@ -328,2 +328,16 @@
              </a>
 +
 +            <!-- Civgraph Elections: the records' election results as count sheets, pivot tables,
@@ -240,54 +252,33 @@ index 862c1c023b..c052bd1106 100644
 +                <span class="app-card__cta">Open app →</span>
 +            </a>
          </div>
-     </main>
- <!-- site:footer -->
 diff --git a/site/index.html b/site/index.html
-index fea3011a66..479d9004ec 100644
+index 2472339ccf..f96ce1d8c8 100644
 --- a/site/index.html
 +++ b/site/index.html
-@@ -349,7 +349,7 @@
- <rect height="7" rx="1" width="7" x="14" y="3"></rect>
- <rect height="7" rx="1" width="7" x="14" y="14"></rect>
+@@ -351,3 +351,4 @@
  <rect height="7" rx="1" width="7" x="3" y="14"></rect></svg>Apps</h3>
--<p>Three focused tools built on the same data: <a href="/proni">Independent PRONI Search</a>, a faster way into all <span data-stat="proniRecords">1,538,177</span> records in the eCatalogue, with exportable spreadsheets and shareable record links; the <a href="/pages/census-explorer">Census Explorer</a>, for census tables from both jurisdictions, charted across censuses and linked to the boundaries they were counted on; and <a href="/apps/words/">Words in parliament</a>, how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and at Westminster.</p>
-+<p>Four focused tools built on the same data: <a href="/elections/">Civgraph Elections</a>, election results with full count sheets, pivot tables, maps and comparisons; <a href="/proni">Independent PRONI Search</a>, a faster way into all <span data-stat="proniRecords">1,538,177</span> records in the eCatalogue, with exportable spreadsheets and shareable record links; the <a href="/pages/census-explorer">Census Explorer</a>, for census tables from both jurisdictions, charted across censuses and linked to the boundaries they were counted on; and <a href="/apps/words/">Words in parliament</a>, how often words and phrases were used in the Dáil, the Seanad, the Northern Ireland Assembly and at Westminster.</p>
- <a href="/apps/">See the apps →</a>
- </div>
- </div>
-diff --git a/site/sitemaps/pages.xml b/site/sitemaps/pages.xml
-index 814bcef0af..fe3ef55fa5 100644
---- a/site/sitemaps/pages.xml
-+++ b/site/sitemaps/pages.xml
-@@ -7,6 +7,7 @@
-   <url><loc>https://civgraph.net/catalogue/</loc></url>
-   <url><loc>https://civgraph.net/apps/</loc></url>
-   <url><loc>https://civgraph.net/apps/words/</loc></url>
-+  <url><loc>https://civgraph.net/elections/</loc></url>
-   <url><loc>https://civgraph.net/lawmakers/</loc></url>
-   <url><loc>https://civgraph.net/proni</loc></url>
-   <url><loc>https://civgraph.net/qub</loc></url>
+-<p>Three focused tools built on the same data:
++<p>Four focused tools built on the same data:
++<a href="/elections/">Civgraph Elections</a>, election results with full count sheets, pivot tables, maps and comparisons;
+ <a href="/proni">Independent PRONI Search</a>,
 diff --git a/tests/browser/elections-app.spec.cjs b/tests/browser/elections-app.spec.cjs
-index 5ed40308eb..1debeee460 100644
+index efd70987e9..1e68021a27 100644
 --- a/tests/browser/elections-app.spec.cjs
 +++ b/tests/browser/elections-app.spec.cjs
-@@ -58,10 +58,11 @@ async function shot(page, name) {
- test.describe('Civgraph Elections', () => {
-   test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+@@ -66,7 +66,8 @@ test.describe('Civgraph Elections', () => {
  
 -  test('home: not indexed, lists elections and bodies, search finds an election, under the budget', async ({ page }) => {
 +  test('home: indexable with its canonical, lists elections and bodies, search finds an election, under the budget', async ({ page }) => {
      const bytes = trackBytes(page);
      await page.goto('/elections/');
 -    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+-    await expect(page.locator('.el-preview')).toBeVisible();
 +    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 +    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://civgraph.net/elections/');
++    await expect(page.locator('.el-preview')).toHaveCount(0);
      await expect(page.locator('h1')).toHaveText('Civgraph Elections');
-     await expect(page.locator('.el-cards li').first()).toBeVisible();
-     await page.fill('#el-q', '2022 assembly');
-@@ -71,10 +72,11 @@ test.describe('Civgraph Elections', () => {
-     await shot(page, '01-home');
-   });
+@@ -80,6 +81,7 @@ test.describe('Civgraph Elections', () => {
  
 -  test('the app is not linked from the site: /apps/ and the home page do not mention it', async ({ page }) => {
 +  test('the app is linked from /apps/ and the home page, at /elections/ (never its file address)', async ({ page }) => {
@@ -297,90 +288,125 @@ index 5ed40308eb..1debeee460 100644
 +      await expect(page.locator('a[href="/elections/"]')).not.toHaveCount(0); // on / it is in the Apps panel, not on screen
 +      await expect(page.locator('a[href^="/apps/elections"]')).toHaveCount(0);
      }
-   });
- 
+@@ -90,2 +92,3 @@ test.describe('Civgraph Elections', () => {
+     await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
++    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://civgraph.net/elections/northern-ireland-assembly-2022-05-05/');
+     await expect(page.locator('h1')).toHaveText('2022 Northern Ireland Assembly election');
+diff --git a/tests/functions/browse-pages.test.mjs b/tests/functions/browse-pages.test.mjs
+index 201e3217f4..79ed3e9894 100644
+--- a/tests/functions/browse-pages.test.mjs
++++ b/tests/functions/browse-pages.test.mjs
+@@ -344,7 +344,8 @@ check('types: the sitemap and the pages route the same types',
+   // Link previews (QA 2026-11-11, H1): every record type's page carries the whole share set,
+-  // for the record, not /browse/'s, and the shell's own tags are not left behind.
++  // for the record, not /browse/'s, and the shell's own tags are not left behind. An election's
++  // and a contest's canonical and og:url are the Elections app's page (owner O1, once public).
+   const records = [
+     ['persons', '/browse/persons/gerry-adams-27771', 'profile'],
+-    ['elections', '/browse/elections/dail-eireann-2024-11-29', 'website'],
+-    ['elections', '/browse/elections/dail-eireann-2024-11-29-cork-north-central', 'website'],
++    ['elections', '/browse/elections/dail-eireann-2024-11-29', 'website', '/elections/dail-eireann-2024-11-29/'],
++    ['elections', '/browse/elections/dail-eireann-2024-11-29-cork-north-central', 'website', '/elections/dail-eireann-2024-11-29/cork-north-central/'],
+     ['parties', '/browse/parties/uup', 'website'],
+@@ -353,3 +354,3 @@ check('types: the sitemap and the pages route the same types',
+   ];
+-  for (const [type, path, ogType] of records) {
++  for (const [type, path, ogType, canonicalPath] of records) {
+     const res = await get(type, path);
+@@ -357,3 +358,3 @@ check('types: the sitemap and the pages route the same types',
+     const tags = readShareTags(body);
+-    const url = `https://civgraph.net${path}`;
++    const url = `https://civgraph.net${canonicalPath || path}`;
+     const problems = [
 diff --git a/tests/unit/elections-app-head.test.mjs b/tests/unit/elections-app-head.test.mjs
-index 9449b3bbd3..da92133652 100644
+index b270fa1aaa..0885939816 100644
 --- a/tests/unit/elections-app-head.test.mjs
 +++ b/tests/unit/elections-app-head.test.mjs
-@@ -63,15 +63,15 @@ test('the shell gets the title, escaped, in <title> and the share tags; nothing
-   assert.match(readFileSync(new URL('../../site/apps/elections/index.html', import.meta.url), 'utf8'), /<title>Civgraph Elections<\/title>/);
- });
+@@ -66,3 +66,3 @@ test('the shell gets the title, escaped, in <title> and the share tags; nothing
  
 -test('the Function serves the shell with the title, and keeps the app out of search engines until it is public', async () => {
 +test('the Function serves the shell with the title, and no noindex now the app is public', async () => {
    const env = {
-     ASSETS: { fetch: async () => new Response('<title>Civgraph Elections</title>', { status: 200 }) },
-   };
-   const res = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/pivot/'), env, waitUntil: () => {} }));
-   assert.equal(res.status, 200);
+@@ -73,4 +73,4 @@ test('the Function serves the shell with the title, and keeps the app out of sea
    assert.equal(await res.text(), '<title>Pivot tables - Civgraph Elections</title>');
 -  assert.equal(ELECTIONS_APP_NOINDEX, true, 'not public yet (owner)');
 -  assert.equal(res.headers.get('X-Robots-Tag'), 'noindex, nofollow');
 +  assert.equal(ELECTIONS_APP_NOINDEX, false, 'public (owner)');
 +  assert.equal(res.headers.get('X-Robots-Tag'), null);
    // No records binding: the app's name, never an error.
-   const home = await serveElectionsShell(/** @type {any} */ ({ request: new Request('https://example.test/elections/dail-eireann-1927-09-15/'), env, waitUntil: () => {} }));
-   assert.equal(await home.text(), '<title>Civgraph Elections</title>');
 diff --git a/tests/unit/elections-app-lib.test.mjs b/tests/unit/elections-app-lib.test.mjs
-index a436bb994b..4103f85cb2 100644
+index 5403d3c23f..274ce3d090 100644
 --- a/tests/unit/elections-app-lib.test.mjs
 +++ b/tests/unit/elections-app-lib.test.mjs
-@@ -242,14 +242,17 @@ test('the committed notional weights sum to one for every old area', async () =>
-   }
- });
+@@ -244,12 +244,17 @@ test('the committed notional weights sum to one for every old area', async () =>
  
 -test('not public yet: no sitemap lists the app, and the sitemap builder names no app path for it', async () => {
 -  const { readFileSync, readdirSync, existsSync: exists } = await import('node:fs');
 -  const files = ['site/sitemap.xml', ...(exists('site/sitemaps') ? readdirSync('site/sitemaps').map((f) => `site/sitemaps/${f}`) : [])].filter((f) => exists(f));
 -  for (const f of files) assert.doesNotMatch(readFileSync(f, 'utf8'), /civgraph\.net\/(apps\/)?elections\//, f);
 -  assert.doesNotMatch(readFileSync('scripts/build/build-sitemap.mjs', 'utf8'), /['"]\/(apps\/)?elections\//);
-+test('public: the sitemap lists /elections/ (never /apps/elections/), the page is indexable, its file address is not', async () => {
++test('public: the sitemap builder lists /elections/ (never /apps/elections/), the page is indexable, its file address is not', async () => {
 +  const { readFileSync } = await import('node:fs');
-+  const pages = readFileSync('site/sitemaps/pages.xml', 'utf8');
-+  assert.match(pages, /<loc>https:\/\/civgraph\.net\/elections\/<\/loc>/);
-+  assert.doesNotMatch(pages, /civgraph\.net\/apps\/elections\//);
-   const page = readFileSync('site/apps/elections/index.html', 'utf8');
++  // The sitemap's source: site/sitemaps/pages.xml is written from it (npm run build:sitemap; check:sitemap holds it current).
++  const { TOP_LEVEL_PAGES, pageSource } = await import('../../scripts/build/build-sitemap.mjs');
++  assert.ok(TOP_LEVEL_PAGES.includes('/elections/'));
++  assert.ok(!TOP_LEVEL_PAGES.some((p) => p.startsWith('/apps/elections')));
++  assert.equal(pageSource('/elections/'), 'site/apps/elections/index.template.html');
+   const page = readFileSync('site/apps/elections/index.template.html', 'utf8');
 -  assert.match(page, /<meta name="robots" content="noindex, nofollow"/);
+-  // The preview banner stays until the go-public change set removes it.
+-  assert.match(readFileSync('site/apps/elections/views/home.js', 'utf8'), /class="cg-notice cg-notice--warning el-preview"/);
 -  assert.match(readFileSync('site/_headers', 'utf8'), /\/elections\/\*\n {2}X-Robots-Tag: noindex, nofollow/);
 +  assert.doesNotMatch(page, /<meta name="robots"/);
 +  assert.match(page, /<link rel="canonical" href="https:\/\/civgraph\.net\/elections\/">/);
 +  const headers = readFileSync('site/_headers', 'utf8');
 +  assert.doesNotMatch(headers, /^\/elections(\/\*)?$/m);
 +  assert.match(headers, /\/apps\/elections\/\*\n {2}X-Robots-Tag: noindex, nofollow/);
++  // No preview banner.
++  assert.doesNotMatch(readFileSync('site/apps/elections/views/home.js', 'utf8'), /el-preview/);
  });
- 
- test('no poll, as packages/core/src/unopposed.mjs reads it: 0 votes on an unopposed row, the auto-returned Ceann Comhairle', () => {
 diff --git a/tests/unit/elections-app-prep.test.mjs b/tests/unit/elections-app-prep.test.mjs
 index 15b4a3b52a..69dd320ecb 100644
 --- a/tests/unit/elections-app-prep.test.mjs
 +++ b/tests/unit/elections-app-prep.test.mjs
-@@ -138,13 +138,13 @@ test('embedding is off by default: the widget may be framed by this site only, e
-   assert.equal(headersFor('/src/libs/duckdb-wasm-1.29.0/duckdb-browser.mjs').get('cache-control'), 'public, max-age=31536000, immutable');
- });
+@@ -140,3 +140,3 @@ test('embedding is off by default: the widget may be framed by this site only, e
  
 -test('the R2 prefix is in the publication allowlist but unlisted: the upload may run, the public data index does not name it until the go-public change set', () => {
 +test('the R2 prefix is in the publication allowlist and listed (the go-public change set), so the upload may run and the data index names it', () => {
    const allowlist = loadAllowlist(path.join(ROOT, 'data/database/r2-publication-allowlist.json'));
-   assert.equal(isPublishable(`${R2_PREFIX}extracts/index.json`, allowlist), true);
-   assert.equal(isPublishable(`${R2_PREFIX}duckdb-wasm-1.29.0/duckdb-eh.wasm`, allowlist), true);
+@@ -145,4 +145,4 @@ test('the R2 prefix is in the publication allowlist but unlisted: the upload may
    const entry = allowlist.prefixes.find((e) => e.prefix === 'data/elections-app/');
 -  assert.equal(entry?.unlisted, true, 'unlisted while the app is not public');
 -  assert.ok(!listedPrefixes(allowlist).includes('data/elections-app/'));
 +  assert.notEqual(entry?.unlisted, true, 'listed once the app is public');
 +  assert.ok(listedPrefixes(allowlist).includes('data/elections-app/'));
  });
+diff --git a/tests/unit/r2-unlisted-prefix.test.mjs b/tests/unit/r2-unlisted-prefix.test.mjs
+index 5d082bf863..bd2fada100 100644
+--- a/tests/unit/r2-unlisted-prefix.test.mjs
++++ b/tests/unit/r2-unlisted-prefix.test.mjs
+@@ -29,10 +29,10 @@ test('listedPrefixes leaves out unlisted entries and keeps the rest, sorted', ()
  
- test('upload plan: every key under the prefix, the WebAssembly typed, immutable files first, manifest then index.json last', async (t) => {
+-test('the committed allowlist: data/elections-app/ is approved for upload but not in the public index', () => {
++test('the committed allowlist: data/elections-app/ is approved for upload and, the app being public, in the public index', () => {
+   const allowlist = loadAllowlist(path.join(ROOT, 'data/database/r2-publication-allowlist.json'));
+   assert.equal(isPublishable('data/elections-app/v1/extracts/index.json', allowlist), true);
+-  assert.ok(!PUBLIC_PREFIXES.includes('data/elections-app/'));
+-  assert.equal(isPublicPrefix('data/elections-app/v1/extracts/index.json'), false);
+-  assert.equal(isListablePrefix('data/elections-app/'), false);
+-  assert.equal(isListablePrefix('data/elections-app/v1/'), false);
+-  // Every other allowlist prefix is in the index, as before.
++  // The go-public change set (docs/tasks/elections-go-public.patch) cleared its unlisted flag.
++  assert.ok(PUBLIC_PREFIXES.includes('data/elections-app/'));
++  assert.equal(isPublicPrefix('data/elections-app/v1/extracts/index.json'), true);
++  assert.equal(isListablePrefix('data/elections-app/'), true);
++  // Every allowlist prefix not marked unlisted is in the index, as before.
+   const listed = allowlist.prefixes.filter((e) => e.unlisted !== true).map((e) => e.prefix).sort();
 diff --git a/tests/unit/share-meta.test.mjs b/tests/unit/share-meta.test.mjs
-index 7e480670b6..f38a83cebd 100644
+index 0ad80651e8..b898773ea2 100644
 --- a/tests/unit/share-meta.test.mjs
 +++ b/tests/unit/share-meta.test.mjs
-@@ -65,6 +65,7 @@ const STATIC_PAGES = [
-   ['site/pages/licence.html', 'https://civgraph.net/pages/licence'],
-   ['site/apps/index.html', 'https://civgraph.net/apps/'],
+@@ -67,2 +67,3 @@ const STATIC_PAGES = [
    ['site/apps/words/index.html', 'https://civgraph.net/apps/words/'],
 +  ['site/apps/elections/index.html', 'https://civgraph.net/elections/', ELECTIONS_SHARE_IMAGE],
    ['site/apps/proni-search/index.html', 'https://civgraph.net/proni'],
-   ['site/apps/qub-catalogue/index.html', 'https://civgraph.net/qub'],
-   ['site/browse/index.html', 'https://civgraph.net/browse/'],

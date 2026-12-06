@@ -60,9 +60,10 @@ test('PSJ-01 the Mayo senator Paddy Burke keeps 119411; the 1967 Castlebar row i
 
 test('PSJ-02 the checked winners are linked to the member code the check names, and none is left at medium confidence', () => {
   const checks = csvRows(readFileSync(at('seanad-member-checks.csv'), 'utf8'));
-  // 24 rows for the counted elections of 2002-25 (seanad-2), 51 for 1938-97 (seanad-3a).
-  assert.equal(checks.filter((c) => c.election >= 'seanad-eireann__2002').length, 24);
-  assert.equal(checks.length, 75);
+  // 24 rows for the counted elections of 2002-25 (seanad-2), 51 for 1938-97 (seanad-3a), 3 for the
+  // University of Dublin 2002 and 2 for Sean D. Barrett's lost contests (w47-elections-bugs).
+  assert.equal(checks.filter((c) => c.election >= 'seanad-eireann__2002').length, 29);
+  assert.equal(checks.length, 80);
   const { links } = JSON.parse(readFileSync(at('official-person-ids.json'), 'utf8'));
   const seanad = links.filter((l) => String(l.election).startsWith('seanad-eireann__'));
   for (const c of checks) {
@@ -71,7 +72,7 @@ test('PSJ-02 the checked winners are linked to the member code the check names, 
     if (c.verdict === 'not-seated') {
       // An Oireachtas record that is no winner: no link names it in that contest.
       assert.ok(!seanad.some((l) => l.election === c.election && l.constituency === c.contest && l.id === c.oireachtas_code), `${c.oireachtas_code} is not linked`);
-    } else if (c.verdict === 'accept' || c.verdict === 'accept-without-ie-id') {
+    } else if (['accept', 'accept-without-ie-id', 'not-elected'].includes(c.verdict)) {
       assert.ok(link, `${c.election} ${c.contest} ${c.name} is linked`);
       assert.equal(link.id, c.oireachtas_code);
       assert.equal(link.confidence, 'high');
@@ -134,4 +135,19 @@ test('PSJ-05 the Seanad builder takes a checked member only for its own contest 
     true,
     true,
   ]);
+});
+
+test("PSJ-06 the 2016 candidates Jim D'Arcy and Sean D. Barrett are not the namesakes IrelandElection.com files them as", () => {
+  // The Dundalk senator (seanad-nominee-checks.csv: 112562); 129249 is the Navan candidate of 1991.
+  const dundalk = byId.get(holder('ei:653'));
+  assert.equal(dundalk.personId, 112562);
+  assert.ok(dundalk.bodies.includes('seanad-eireann'));
+  const navan = byId.get(holder('ie:2333'));
+  assert.deepEqual([navan.personId, navan.candidacies, navan.lastYear, navan.bodies], [129249, 1, 1991, ['ireland-local']]);
+  // The University of Dublin senator: 2002, 2011 and 2016. The Dun Laoghaire TD has no Seanad contest.
+  const senator = byId.get(holder('oireachtas:Sean-D-Barrett.S.2011-05-25'));
+  assert.deepEqual([senator.personId, senator.candidacies, senator.firstYear, senator.lastYear, senator.parties], [158197, 3, 2002, 2016, ['Independent']]);
+  const td = byId.get(holder('ie:8789'));
+  assert.equal(td.personId, 103677);
+  assert.ok(!td.bodies.includes('seanad-eireann'));
 });

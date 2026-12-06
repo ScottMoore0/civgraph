@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { seatSumIssues, seatsWonBy } from '@civgraph/core/election-seat-sums.mjs';
-import { buildPartySummary } from '@civgraph/core/election-domain.mjs';
+import { PARTY_LIST_CANDIDACY, buildPartySummary, electedSeatCount, seatCountsByParty } from '@civgraph/core/election-domain.mjs';
 
 const cand = (/** @type {string} */ party, /** @type {string} */ partyId, /** @type {boolean} */ elected, votes = 100) => ({ name: `${party} ${votes}`, party, partyId, partyName: partyId === 'irish-labour' ? 'Irish Labour' : party, elected, firstPrefs: votes });
 
@@ -68,4 +68,18 @@ test('a party list (1996 Forum) counts the members it returned; the regional poo
     contests: results.map((r) => ({ name: r.constituency, seats: r.seatsTotal, candidates: r.candidates })) });
   assert.equal(report.ok, true);
   assert.deepEqual([report.seats, report.elected, report.partySeats, report.short.length], [7, 7, 7, 0]);
+});
+
+// The summaries' electedCount and seatsByParty (w46-elections-ready, review A2): a Forum
+// constituency's three elected lists filled its five seats, so it reads 5 elected, DUP 2, UUP 2,
+// Alliance 1, not 3 elected one each. A candidate is one seat, whatever else it carries.
+test('the elected rows of a contest fill its seats: a party list counts its members, a candidate one', () => {
+  const list = (/** @type {string} */ party, /** @type {number} */ seats, /** @type {number} */ votes) => ({ candidacyKind: PARTY_LIST_CANDIDACY, name: `${party} list`, party, elected: true, seats, firstPrefs: votes });
+  const elected = [list('DUP', 2, 11270), list('UUP', 2, 8608), list('Alliance', 1, 7130)];
+  assert.equal(electedSeatCount(elected), 5);
+  assert.deepEqual(seatCountsByParty(elected), { DUP: 2, UUP: 2, Alliance: 1 });
+  const people = [{ name: 'A', party: 'SF', elected: true, seats: 4, firstPrefs: 900 }, { name: 'B', party: 'SF', elected: true, firstPrefs: 800 }];
+  assert.equal(electedSeatCount(people), 2, 'a candidate is one seat even with a seats field');
+  assert.deepEqual(seatCountsByParty(people), { SF: 2 });
+  assert.equal(electedSeatCount([]), 0);
 });

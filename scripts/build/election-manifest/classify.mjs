@@ -95,8 +95,9 @@ function votingSystemForElection(entry, result = null) {
   const year = Number(String(entry?.date || '').slice(0, 4));
   const resultName = normalizeName(result?.constituency || result?.featureName || result?.matchName || '');
   // A registered body's system, or its contest's where the body counts some contests otherwise
-  // (the Seanad's university constituencies).
-  const registeredSystem = votingSystemOf(electionBody(ELECTION_BODIES, bodySlug), result?.constituency || '');
+  // (the Seanad's university constituencies), or its date's (the Dail's 1918 election, held as
+  // the UK general election: first past the post).
+  const registeredSystem = votingSystemOf(electionBody(ELECTION_BODIES, bodySlug), result?.constituency || '', entry?.date);
   if (registeredSystem) return registeredSystem;
   if (bodySlug === 'dail-eireann') return 'stv-hare';
   if (bodySlug === 'president-of-ireland' || bodySlug === 'ireland-president') return 'stv-hare';

@@ -1,0 +1,212 @@
+{
+ "schemaVersion": 1,
+ "description": "Seanad contests whose count is read from the Houses of the Oireachtas result volume, because IrelandElection.com's count does not add up (build_seanad.py check_contest). Each candidate's total at each count they held votes at, as printed (a panel's figures are values, 1,000 a paper); the non-transferable total and, on a panel, the value lost to disregarded fractions at each count. At every count the totals add up to the valid poll. Keyed by IrelandElection.com's contest key, whose candidates (matched by surname and initial) give the person ids and, for a panel, the party. noIeId: IrelandElection.com's person id is not carried, because it is another person's (S. D. C. Barrett; Jim D'Arcy, the senator of 2011-16 from Dundalk, whose id there is the Navan candidate's of 1991: label-blanked-identity-keys.csv gives him ElectionsIreland's id ei:653) or because it is filed here as a person of its own, which only a confirmed merge may join to the member the Oireachtas id names (the three of 2016).",
+ "contests": {
+  "4_270_560": {
+   "election": "2002-09-12",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 3560,
+   "electorate": 38488,
+   "totalPoll": 14257,
+   "spoiled": 20,
+   "validPoll": 14237,
+   "source": {
+    "title": "Houses of the Oireachtas, Seanad General Election, July 2002 and Bye-Election to 1997-2002 Seanad (2002), statistical summary p. 8 and result sheet p. 37",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2002/2002-07-31_seanad-general-election-july-2002-and-bye-election-to-1997-2002-seanad_en.pdf",
+    "kind": "official",
+    "accessed": "2026-12-06"
+   },
+   "party": "Independent",
+   "partyNote": "The result sheet prints no parties. Every candidate is shown as Independent: IrelandElection.com's Labour for Ivana Bacik is her later party, and its Fine Gael for S. D. C. Barrett belongs to the TD Seán Barrett, whose person id it gives him.",
+   "noIeId": [
+    "S. D. C. Barrett"
+   ],
+   "nonTransferable": [0, 2, 4, 13, 70, 105, 105],
+   "candidates": [
+    {
+     "name": "I. C. Bacik",
+     "totals": [1591, 1600, 1618, 1636, 1735, 1787, 1796]
+    },
+    {
+     "name": "S. D. C. Barrett",
+     "totals": [994, 1006, 1015, 1030, 1096, 1113, 1138]
+    },
+    {
+     "name": "D. J. Boland",
+     "totals": [98]
+    },
+    {
+     "name": "M. L. Guéret",
+     "totals": [780, 787, 797, 814, 879, 894, 907]
+    },
+    {
+     "name": "M. E. F. Henry",
+     "totals": [2123, 2131, 2139, 2163, 2234, 2272, 2282],
+     "electedAt": 7
+    },
+    {
+     "name": "P. Kulkarni",
+     "totals": [185, 191, 197, 206]
+    },
+    {
+     "name": "R. McDonagh",
+     "totals": [733, 743, 756, 771, 845, 875, 889]
+    },
+    {
+     "name": "G. P. McHugh",
+     "totals": [156, 160, 170]
+    },
+    {
+     "name": "D. Martin",
+     "totals": [212, 216, 230, 240]
+    },
+    {
+     "name": "D. P. B. Norris",
+     "totals": [3493, 3508, 3532, 3558, 3747, 3560, 3560],
+     "electedAt": 5
+    },
+    {
+     "name": "A. D. O'Donnell",
+     "totals": [142, 146]
+    },
+    {
+     "name": "P. J. O'Meara",
+     "totals": [265, 269, 278, 285]
+    },
+    {
+     "name": "S. P. N. Ross",
+     "totals": [3465, 3478, 3501, 3521, 3631, 3631, 3560],
+     "electedAt": 5
+    }
+   ]
+  },
+  "4_273_556": {
+   "election": "2016-04-25",
+   "contest": "Cultural and Educational Panel",
+   "seats": 5,
+   "quota": 187167,
+   "electorate": 1155,
+   "validPoll": 1123000,
+   "source": {
+    "title": "Houses of the Oireachtas, Seanad General Election, April 2016 and Bye-Elections to 2011-16 Seanad (2017), statistical summary p. 8 and result sheet pp. 9-14",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
+    "kind": "official",
+    "accessed": "2026-12-06"
+   },
+   "noIeId": [
+    "Kieran O'Donnell",
+    "Gabrielle McFadden",
+    "Lorraine Clifford-Lee",
+    "Jim D'Arcy"
+   ],
+   "nonTransferable": [0, 0, 0, 132, 1264, 1396, 1660, 1660, 5584, 7508, 7508, 8772, 10696, 13356, 15016, 15148, 19148, 22412, 31808, 33961, 39017, 39017, 156261],
+   "fractionsLost": [0, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 42, 42],
+   "candidates": [
+    {
+     "name": "Tom Brabazon",
+     "totals": [26000, 26660, 26660, 26792, 26792, 26792, 26792, 26792, 26924, 28056, 29056, 29056]
+    },
+    {
+     "name": "Deirdre Burke",
+     "totals": [18000, 19584, 19584, 19584, 19584, 19584, 20584, 20584]
+    },
+    {
+     "name": "Malcolm Byrne",
+     "totals": [48000, 48396, 48396, 48396, 48396, 48396, 48396, 53528, 54528, 56528, 58528, 58528, 62528, 62528, 71528, 83528, 84528, 97660]
+    },
+    {
+     "name": "Declan Carey",
+     "totals": [5000, 5528, 5528, 5528]
+    },
+    {
+     "name": "Lorraine Clifford-Lee",
+     "totals": [48000, 48264, 48264, 48264, 49264, 50264, 53264, 56264, 57264, 59396, 63528, 63660, 67660, 67660, 78660, 93660, 93660, 104660, 155792, 169792, 174924, 174926, 207926],
+     "electedAt": 23
+    },
+    {
+     "name": "Michael Collins",
+     "totals": [22000, 22132, 22132, 22132, 22132, 25132, 25132, 25132, 25132, 26132]
+    },
+    {
+     "name": "John Connolly",
+     "totals": [35000, 35132, 35132, 35132, 35132, 36132, 40132, 44132, 44132, 45132, 49132, 49132, 53132, 54132, 60132]
+    },
+    {
+     "name": "Joe Conway",
+     "totals": [126000, 127584, 127584, 127584, 129716, 129716, 130716, 130716, 141716, 147980, 147980, 147980, 147980, 149112, 150112, 153112, 154112, 159112, 166112, 166112, 170244, 170244]
+    },
+    {
+     "name": "Liam Crowley",
+     "totals": [11000, 11264, 11264, 11264, 11264]
+    },
+    {
+     "name": "Jennifer Cuffe",
+     "totals": [31000, 31396, 31396, 31396, 31396, 32396, 33396, 34396, 35528, 35528, 37528, 37660, 41792, 41792]
+    },
+    {
+     "name": "Jim D'Arcy",
+     "totals": [77000, 78452, 78452, 78452, 79452, 79452, 79452, 79452, 79452, 79452, 79452, 79452, 79452, 82452, 83452, 84452, 103452, 104584, 106716, 107716]
+    },
+    {
+     "name": "Anne-Marie Dermody",
+     "totals": [49000, 49264, 49264, 49264, 49264, 49264, 49264, 51264, 52264, 53264, 54264, 61264, 61264, 70264, 71264, 71264]
+    },
+    {
+     "name": "Jim Finucane",
+     "totals": [30000, 30792, 30792, 30792, 30792, 31792, 31792, 31792, 31792, 31792, 31792, 35792, 36792]
+    },
+    {
+     "name": "Mary Howard",
+     "totals": [28000, 28264, 28264, 28264, 28264, 28264, 28264, 28396, 28396, 28528, 28528]
+    },
+    {
+     "name": "Seán MacBride",
+     "totals": [17000, 17264, 17264, 17264, 17264, 18264]
+    },
+    {
+     "name": "Gabrielle McFadden",
+     "totals": [87000, 87528, 87528, 87528, 87528, 87528, 87528, 87528, 87528, 87528, 87528, 90528, 90528, 93528, 93660, 93660, 118792, 122792, 124792, 125792, 177188, 177270, 197270],
+     "electedAt": 23
+    },
+    {
+     "name": "Seosamh Ó Ceallaigh",
+     "totals": [20000, 21584, 21584, 21584, 21716, 21716, 23716, 23716, 23848]
+    },
+    {
+     "name": "Claire O'Connor",
+     "totals": [0, 0]
+    },
+    {
+     "name": "Kieran O'Donnell",
+     "totals": [94000, 94132, 94132, 94132, 94132, 94132, 94132, 94132, 94132, 94132, 95132, 102132, 102132, 117132, 117132, 118132, 138264, 140264, 145264, 145264, 187264, 187167, 187167],
+     "electedAt": 21
+    },
+    {
+     "name": "Adrian O'Higgins",
+     "totals": [19000, 19264, 19264, 19264, 19264, 20264, 20264]
+    },
+    {
+     "name": "Seosamh Ó Laoi",
+     "totals": [0, 264, 264]
+    },
+    {
+     "name": "Keith Swanick",
+     "totals": [81000, 81396, 81396, 81396, 81528, 81660, 86660, 91660, 91924, 98924, 103924, 109924, 115924, 116924, 125924, 144924, 145924, 184320, 205320, 187167, 187167, 187167, 187167],
+     "electedAt": 19
+    },
+    {
+     "name": "Seamus Walsh",
+     "totals": [51000, 51660, 51660, 51660, 51660, 53660, 54660, 54660, 55660, 55924, 61924, 61924, 65924, 66924, 68924, 77924, 77924]
+    },
+    {
+     "name": "Fintan Warfield",
+     "totals": [200000, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167, 187167],
+     "electedAt": 1
+    }
+   ]
+  }
+ }
+}

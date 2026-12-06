@@ -339,6 +339,14 @@
                                   "number",
                                   "null"
                                 ]
+                              },
+                              "stagesRecorded": {
+                                "type": "string",
+                                "enum": [
+                                  "recorded",
+                                  "first-count",
+                                  "missing"
+                                ]
                               }
                             },
                             "required": [
@@ -679,6 +687,26 @@
                                   "label"
                                 ]
                               }
+                            },
+                            "completenessNote": {
+                              "type": "string"
+                            },
+                            "localElectoralAreas": {
+                              "type": "object",
+                              "properties": {
+                                "total": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "total"
+                              ]
+                            },
+                            "areaResults": {
+                              "type": "object"
                             }
                           },
                           "required": [
@@ -2209,6 +2237,40 @@
                             ]
                           }
                         },
+                        "areas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "contests": {
+                                "type": "number"
+                              },
+                              "bodies": {
+                                "type": "number"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "firstYear": {
+                                "type": "number"
+                              },
+                              "lastYear": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "contests"
+                            ]
+                          }
+                        },
                         "place": {
                           "anyOf": [
                             {
@@ -2380,6 +2442,40 @@
                               "county",
                               "ed",
                               "district"
+                            ]
+                          }
+                        },
+                        "areas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "contests": {
+                                "type": "number"
+                              },
+                              "bodies": {
+                                "type": "number"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "firstYear": {
+                                "type": "number"
+                              },
+                              "lastYear": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "contests"
                             ]
                           }
                         },

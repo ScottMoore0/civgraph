@@ -8,7 +8,8 @@ import { bracketedResultFile, seatTypeResultFile } from '../../lib/election-resu
 import { applySubPanels } from '../../lib/candidate-sub-panels.mjs';
 import { markSharedFeatureNames } from '@civgraph/map/election/area-join.mjs';
 import { petitionNote } from '@civgraph/core/election-petitions.mjs';
-import { ROOT, ELECTION_ROOT } from './context.mjs';
+import { ELECTION_TYPES, ROOT, ELECTION_ROOT } from './context.mjs';
+import { resultsInPapers } from './paper-values.mjs';
 import { normalizeName, slugify, parseNumber, unique, readJson, slash } from './records.mjs';
 import { nameKeys } from './name-keys.mjs';
 import { matchEntryForConstituency, matchFeaturesForResult, normalizeFeatureMatch, buildFeatureMatchFields, buildFeatureLookup, firstFeature } from './feature-matching.mjs';
@@ -214,10 +215,12 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
   // the Dáil included, is summed from the corrected results: the Dáil's table was summed from the
   // raw scraper rows, before the source-checked fixes and the de-duplication, and gave September
   // 1927 161 seats for a 153-seat Dáil (Elections review of 28 Nov 2026, A1).
-  const partySummary = isPartyInternalBody(entry)
-    ? []
-    // Neither reads localBody, the one field whose type differs (null outside the councils).
-    : ElectionDomain.buildPartySummary(/** @type {ContestResult[]} */ (results));
+  // A weighted paper (a Seanad panel's) counts once, and no party share where the election's
+  // contests have different electorates (paper-values.mjs).
+  const inPapers = resultsInPapers(/** @type {ContestResult[]} */ (results), entry.bodySlug, ELECTION_TYPES);
+  // Neither reads localBody, the one field whose type differs (null outside the councils).
+  const summed = isPartyInternalBody(entry) ? [] : ElectionDomain.buildPartySummary(inPapers?.results ?? /** @type {ContestResult[]} */ (results));
+  const partySummary = inPapers?.mixed ? summed.map((row) => ({ ...row, share: null })) : summed;
   const entityIndex = ElectionDomain.buildEntityIndex(/** @type {ContestResult[]} */ (results));
   return {
     schemaVersion: 1,
@@ -259,7 +262,7 @@ export async function buildElectionBundle(entry, geography, layer, featureIndex,
     partySummary,
     // The map pane's overall table reads this: the corrected table, as every other view has it.
     mainLikePartySummary: isPartyInternalBody(entry) ? mainLikePartySummary.rows : partySummary,
-    mainLikeTotals: mainLikePartySummary.totals,
+    mainLikeTotals: inPapers ? { ...mainLikePartySummary.totals, validPoll: inPapers.validPoll } : mainLikePartySummary.totals,
     mainLikeCandidateSummary: mainLikeCandidateSummary.rows,
     mainLikeCandidateTotals: mainLikeCandidateSummary.totals,
     entityIndex,

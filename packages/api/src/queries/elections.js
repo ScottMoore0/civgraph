@@ -166,6 +166,15 @@ export const ELECTIONS_API = Object.freeze({
      WHERE e.contest_type = 'election' AND k.slug IS NOT NULL AND k.slug <> ''
      GROUP BY k.slug, e.body_slug ORDER BY k.slug, e.body_slug`,
   /**
+   * [slug] -> the areas of a name, for the place lookup ("galway": Galway, County Galway, Galway
+   * West): { slug, name, contests, bodies, body, firstYear, lastYear }, the name itself first, then
+   * those with the most contests. The range ('galway-' up to 'galway.') is the slugs that start "galway-".
+   */
+  areasNamed: `SELECT k.slug, MAX(k.name) AS name, COUNT(*) AS contests, COUNT(DISTINCT e.body_slug) AS bodies, MAX(e.body) AS body, MIN(e.year) AS firstYear, MAX(e.year) AS lastYear
+     FROM contests k JOIN ${T.elections} e ON e.key = k.election_key
+     WHERE e.contest_type = 'election' AND (k.slug = ?1 OR k.slug = 'county-' || ?1 OR (k.slug >= ?1 || '-' AND k.slug < ?1 || '.'))
+     GROUP BY k.slug ORDER BY k.slug = ?1 DESC, k.slug = 'county-' || ?1 DESC, contests DESC, k.slug LIMIT 12`,
+  /**
    * [contestSlug] -> every contest with that slug, any body, oldest first: the election, the
    * contest, its boundary map (the election's source map and its name) and the feature match. The
    * CROSS JOINs keep SQLite on the elections, then contests_slug (election_key, slug), not a
@@ -223,8 +232,8 @@ export const ELECTION_CARDS = Object.freeze({
         WHERE c.entry_kind <> 'election' ORDER BY c.ord, c.slug`,
   /** [slug] -> { detail } */
   detail: 'SELECT detail FROM election_details WHERE slug = ?1',
-  /** [slug] -> { title, key }: an election's title and key (the Elections app's page titles) */
-  head: "SELECT json_extract(detail, '$.title') AS title, json_extract(detail, '$.key') AS key FROM election_details WHERE slug = ?1",
+  /** [slug] -> { title, key, date, body }: an election's title, key, date and body (the Elections app's page heads) */
+  head: "SELECT json_extract(detail, '$.title') AS title, json_extract(detail, '$.key') AS key, json_extract(detail, '$.date') AS date, json_extract(detail, '$.body') AS body FROM election_details WHERE slug = ?1",
   /** [slug] -> { contests } */
   contests: 'SELECT contests FROM election_details WHERE slug = ?1',
   /** Filter clauses of the elections list, over placeholders such as ?1 */

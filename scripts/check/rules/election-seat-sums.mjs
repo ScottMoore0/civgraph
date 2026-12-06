@@ -11,11 +11,15 @@
  * shrink; a new shortfall, or one larger than listed, fails, and so does a listed one that is gone
  * (remove it). --write-baseline rewrites the baseline from the bundles (only to shrink it).
  *
+ * Where the election summaries were written beside the bundles, each summary's elected count
+ * (Σ electedCount over its rows: a party list counts the members it returned) must equal the
+ * bundle's (review A2: the 1996 Forum's summaries read 68 elected for 110 seats).
+ *
  *   node scripts/check/rules/election-seat-sums.mjs [--write-baseline] [--bundles DIR]
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { ELECTION_BUNDLE_DIR, REPO_ROOT } from '@civgraph/loader/paths.mjs';
+import { ELECTION_BUNDLE_DIR, ELECTION_SUMMARY_DIR, REPO_ROOT } from '@civgraph/loader/paths.mjs';
 import { seatSumIssues } from '@civgraph/core/election-seat-sums.mjs';
 import { isPartyInternalBody } from '../../lib/election-names.mjs';
 
@@ -23,6 +27,9 @@ const args = process.argv.slice(2);
 const option = (/** @type {string} */ name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
 const dir = path.resolve(option('--bundles') || ELECTION_BUNDLE_DIR);
 const BASELINE = path.join(REPO_ROOT, 'config', 'election-seat-shortfalls.json');
+// The summaries beside the bundles: the records build's, or a stream build's sibling folder.
+const summaries = option('--bundles') ? path.join(path.dirname(dir), path.basename(ELECTION_SUMMARY_DIR)) : ELECTION_SUMMARY_DIR;
+let summariesChecked = 0;
 
 if (!existsSync(dir)) {
   console.log(`election-seat-sums: SKIPPED (no election bundles at ${path.relative(REPO_ROOT, dir)}; run npm run records:build)`);
@@ -48,6 +55,13 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
   withId += bundle.results.reduce((/** @type {number} */ n, /** @type {any} */ r) => n + (r.candidates || []).filter((/** @type {any} */ c) => c.partyId).length, 0);
   if (!report.ok) failures.push(`${report.key}: party seats ${report.partySeats}, elected ${report.elected}, seats ${report.seats}${report.duplicateParties.length ? `; listed twice: ${report.duplicateParties.join(', ')}` : ''}${report.over.length ? `; more winners than seats: ${report.over.map((o) => `${o.name} ${o.elected}/${o.seats}`).join(', ')}` : ''}`);
   if (report.missingPartyIds) failures.push(`${report.key}: ${report.missingPartyIds} candidacies without a party id`);
+  const summaryFile = path.join(summaries, file);
+  if (existsSync(summaryFile)) {
+    const summary = JSON.parse(readFileSync(summaryFile, 'utf8'));
+    const summaryElected = (summary.results || []).reduce((/** @type {number} */ n, /** @type {any} */ r) => n + (Number(r.electedCount) || 0), 0);
+    summariesChecked += 1;
+    if (summaryElected !== report.elected) failures.push(`${report.key}: the summary counts ${summaryElected} elected, the bundle ${report.elected}`);
+  }
   const short = report.seats - report.elected;
   if (short > 0) shortfalls[report.key] = short;
 }
@@ -67,7 +81,7 @@ for (const [key, short] of Object.entries(shortfalls)) {
 for (const key of Object.keys(known)) if (!(key in shortfalls)) failures.push(`${key}: no longer short of winners; remove it from the baseline`);
 
 const totalShort = Object.values(shortfalls).reduce((a, b) => a + b, 0);
-console.log(`election-seat-sums: ${elections} elections, ${candidacies} candidacies (${withId} with a party id); ${Object.keys(shortfalls).length} elections short of named winners by ${totalShort} seats (baseline)`);
+console.log(`election-seat-sums: ${elections} elections, ${candidacies} candidacies (${withId} with a party id); ${Object.keys(shortfalls).length} elections short of named winners by ${totalShort} seats (baseline); ${summariesChecked} summaries compared on the elected`);
 if (failures.length) {
   for (const f of failures.slice(0, 60)) console.error(`  FAIL ${f}`);
   if (failures.length > 60) console.error(`  ... and ${failures.length - 60} more`);

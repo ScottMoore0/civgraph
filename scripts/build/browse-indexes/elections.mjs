@@ -266,7 +266,10 @@ export function readElectionDetails(elections) {
         provider: cleanText(detail.displayProvider || election.provider),
         subtitle: cleanText(detail.displaySubtitle || election.subtitle),
         availableStyleModes: normalizeArray(detail.availableStyleModes),
-        partySummary: normalizeArray(detail.mainLikePartySummary || detail.partySummary).slice(0, 16).map((party) => compactObject({
+        // Every party (at most 24 in one election): a cut at 16 lost a seat won by the 17th (the
+        // Kerry Independent Alliance, locals of 2024: 949 seats, 948 in the chart) and left the
+        // smallest parties without their names (w47-elections-bugs).
+        partySummary: normalizeArray(detail.mainLikePartySummary || detail.partySummary).map((party) => compactObject({
           party: party.party,
           // The party's id and the labels as printed it counts (the one party resolver).
           partyId: party.partyId,
@@ -283,6 +286,10 @@ export function readElectionDetails(elections) {
           validPoll: detail.mainLikeTotals?.validPoll || sumNumbers(detail.partySummary, 'votes'),
           constituencies: detail.totalConstituencies || detail.constituencies?.length || election.totalConstituencies
         }),
+        // The Republic's local elections: how many local electoral areas voted that year (the
+        // bundle's totalAreas, from the elections index), null where it is not on file (1942-67),
+        // so the Elections app can say "results for N of M" (w46-elections-ready).
+        ...(election.bodySlug === 'ireland-local' ? { localElectoralAreas: { total: detail.totalAreas || null } } : {}),
         references: buildElectionReferences(election, detail)
       }));
     } catch (error) {

@@ -33,6 +33,19 @@
 @elections.limits.no_party {n} of the {total} candidacies in this table have no party recorded. ¦ ¦
 @elections.limits.unopposed_one {n} of the {total} candidacies in this table was returned unopposed: it counts in seats and candidates, but has no votes. ¦ ¦
 @elections.limits.unopposed {n} of the {total} candidacies in this table were returned unopposed: they count in seats and candidates, but have no votes. ¦ ¦
+# Where an election is on file in part (w46-elections-ready; owner, 6 Dec 2026, "Do 1-3", item 3):
+# each counted from the page's own data (lib/limits.js electionCoverageLimits, firstPrefsOnlyLimit).
+@elections.limits.no_poll No votes were cast: every seat was filled without a poll. ¦ ¦
+@elections.limits.shares_polled Shares are of the votes cast where there was a poll. ¦ ¦
+@elections.limits.first_prefs_only The sources Civgraph holds give the first preferences only: the later counts, and the transfers in them, are not on file. ¦ ¦
+@elections.limits.contests_no_votes Votes are not recorded for {n} of the {total} contests: the sources Civgraph holds give only the members elected. ¦ ¦
+@elections.limits.contests_unopposed_one {n} of the {total} contests was returned unopposed, with no poll. ¦ ¦
+@elections.limits.contests_unopposed {n} of the {total} contests were returned unopposed, with no poll. ¦ ¦
+@elections.limits.areas_of Results for {n} of the {total} local electoral areas that voted in this election. ¦ ¦
+@elections.limits.areas_total_unknown_one Results for {n} local electoral area. How many areas voted in this election is not on file. ¦ ¦
+@elections.limits.areas_total_unknown Results for {n} local electoral areas. How many areas voted in this election is not on file. ¦ ¦
+@elections.limits.stages_missing_one {n} of the {total} contests with a poll has no stage-by-stage count in the sources Civgraph holds: its page gives the first preferences only, without transfers. ¦ ¦
+@elections.limits.stages_missing {n} of the {total} contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers. ¦ ¦
 
 # el-tables (14 Nov 2026): the data behind each chart (lib/chart-data.js), the notes on worked-out
 # figures and the methods page (lib/methods.js, views/methods.js), "data checked" dates (lib/checked.js).
@@ -98,7 +111,7 @@
 @elections.methods.swing_p2 Parties are matched by their ballot label as printed. An area with no recorded votes at either election is hatched. No change is mapped across a boundary change: the notional results carry votes across one. ¦ ¦
 @elections.methods.turnout_link How turnout is worked out ¦ ¦
 @elections.methods.turnout_p1 A contest's turnout is the figure its source gives. Where the source gives none but gives the total poll and the electorate, turnout is the total poll divided by the electorate, as a percentage. Where it gives no total poll either, but a valid poll, and each ballot was one vote (a single seat, or the single transferable vote), turnout is the valid poll divided by the electorate: spoilt ballots are not in the valid poll, so the true turnout was a little higher. The contest page says which way a turnout was worked out. Where the source gives the turnout but not the total poll, the total poll is the electorate times the turnout, rounded to a whole vote. ¦ ¦
-@elections.methods.turnout_p2 An election's turnout is the median of its contests' turnouts, with the lowest and the highest. Contests with no turnout on file, those returned unopposed among them, are left out. The pivot tables' average turnout is the plain mean of the contests' turnouts, each contest counted once. ¦ ¦
+@elections.methods.turnout_p2 An election's turnout is the votes cast divided by the electorate, added up across every contest that went to a poll. It is given only where every one of those contests has both figures on file: on the total poll, spoilt papers included, where they all have it, or else on the valid votes, which leave the spoilt papers out and so come out a little low. The page says which. Contests returned unopposed had no poll and are not counted. Where a contest lacks a figure, or several votes on one paper mean the votes are not a count of papers, no overall turnout is given, only the median of the contests' turnouts. The pivot tables' average turnout is the plain mean of the contests' turnouts, each contest counted once. ¦ ¦
 @elections.methods.majority_title Majority and quota ¦ ¦
 @elections.methods.majority_link How the majority is worked out ¦ ¦
 @elections.methods.majority_p1 Under first past the post the majority is the winner's votes minus the runner-up's. It is the source's figure where the source gives one; otherwise it is worked out from the candidates' votes, and the contest page says so. Its percentage is of the valid poll. ¦ ¦
@@ -141,6 +154,11 @@
 @elections.methods.checked_link What the checked date means ¦ ¦
 @elections.methods.checked_p1 Where Civgraph fetched a source and compared it with a contest figure by figure, the source carries the day of that comparison. A contest page gives, beside its figures, the latest such day among the sources that agreed with every figure compared, and each source in its list gives its own day. ¦ ¦
 @elections.methods.checked_p2 A source that was compared but disagreed somewhere carries its day too, with what differed. Sources checked another way, such as a printed volume read page by page, carry no day. ¦ ¦
+@elections.methods.coverage_title Where an election is on file in part ¦ ¦
+@elections.methods.coverage_link What is on file ¦ ¦
+@elections.methods.coverage_p1 Some elections are on file only in part. An election's page says so where it applies, with figures counted from the records behind that page rather than taken from a fixed list. ¦ ¦
+@elections.methods.coverage_p2 For the Republic's local elections, the page gives how many local electoral areas have results, out of the number that voted where that number is on file. For an election by the single transferable vote, it gives how many contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers. Where only the members elected are known, as for many Seanad panel elections, it gives how many contests have no votes recorded. ¦ ¦
+@elections.methods.coverage_p3 For Northern Ireland's councils before 1973, a round that holds fewer divisions or wards than the council elected says how many are filed, on the round's page and on each of its contests. ¦ ¦
 @elections.methods.credits_title Results compilations used with credit ¦ ¦
 @elections.methods.credits_p1 Results compiled by ARK Northern Ireland Elections (Nicholas Whyte, ark.ac.uk/elections) and by ElectionsIreland.org (Christopher Took and Seán Donnelly) are used with credit to them. Every contest that uses either names it among its sources, with the page each figure came from. ¦ ¦
 @elections.methods.credits_p2 Where one of them disagrees with an official or printed source, the official or printed figure is kept, and the citation of the compilation says what differed. ¦ ¦
@@ -724,13 +742,13 @@ parliamentary constituencies ¦ ¦
 
 # The place lookup and the open data page (owner decisions O-B and O-A, 29 Nov 2026).
 @elections.lookup.title Look up a place ¦ ¦
-@elections.lookup.lead Type a Northern Ireland postcode district or sector (BT9, BT9 5), or a townland or electoral division in the Republic. The page lists every constituency, ward or division the place was in, and who won. ¦ ¦
+@elections.lookup.lead Type a Northern Ireland postcode district or sector (BT9, BT9 5), or a townland or electoral division in the Republic. The page lists the constituencies, wards and divisions the place was in, and who won, at each election whose areas are on a Civgraph boundary map. ¦ ¦
 @elections.lookup.label Postcode, townland or electoral division ¦ ¦
 @elections.lookup.button Look up ¦ ¦
 @elections.lookup.choose More than one place has this name. Choose one: ¦ ¦
 @elections.lookup.none No place of that name is held. Try a postcode district (BT9) or sector (BT9 5), or the townland or electoral division name. ¦ ¦
 @elections.lookup.no_contests No contest held in this place is on a boundary map yet. ¦ ¦
-@elections.lookup.coverage Only contests matched to a boundary map are listed. Where a place lies in more than one area, each is listed with the share of the place in it. ¦ ¦
+@elections.lookup.coverage Only contests matched to a boundary map are listed, so there are gaps: Westminster elections before 1885, the Dáil's from 1921 to 1944 and the Republic's council elections before 2009 have no map on file. Where a place lies in more than one area, each is listed with the share of the place in it. ¦ ¦
 @elections.lookup.share {pct} of the place ¦ ¦
 @elections.lookup.elected Elected ¦ ¦
 @elections.lookup.date Date ¦ ¦
@@ -843,10 +861,10 @@ parliamentary constituencies ¦ ¦
 @elections.body_story.others Others ¦ ¦
 @elections.body_story.turnout_heading Turnout at each general election ¦ ¦
 @elections.body_story.turnout_title Turnout at each general election (%) ¦ ¦
-@elections.body_story.turnout_caption The total poll over the electorate of every contest where both are recorded (contests returned unopposed had no poll). ¦ ¦
+@elections.body_story.turnout_caption The votes cast over the electorate, where every contest that went to a poll has both on file. Where the total poll is not on file for them all, the valid votes are used, which leave out spoilt papers. ¦ ¦
 @elections.body_story.turnout Turnout (%) ¦ ¦
 @elections.body_story.contests_covered Contests counted ¦ ¦
-@elections.body_story.turnout_none No general election of this body has both the electorate and the total poll recorded. ¦ ¦
+@elections.body_story.turnout_none No general election of this body has the votes and the electorate of every contest on file. ¦ ¦
 @elections.body_story.governments_heading Governments formed ¦ ¦
 @elections.body_story.governments_lead Each government or administration as appointed, with its head and the parties in it. ¦ ¦
 @elections.body_story.appointed Appointed ¦ ¦
@@ -1001,3 +1019,28 @@ parliamentary constituencies ¦ ¦
 @elections.live.live.freezeconfirm Freeze the election? No more counts can be entered. ¦ ¦
 @elections.live.live.saved Saved: version {version}. ¦ ¦
 @elections.live.live.refused Refused: {error} ¦ ¦
+
+# The Elections app's page descriptions, written into each page's head before any script runs
+# (packages/core/src/elections-app-routes.mjs ROUTE_DESCRIPTIONS; w46-elections-ready). {election},
+# {contest}, {body}, {person} and {area} are names from the records.
+@elections.head.election Results of the {election}: seats and votes by party, and each contest with its sources. ¦ ¦
+@elections.head.contest {contest} at the {election}: the candidates, their votes and the count, with the sources of each figure. ¦ ¦
+@elections.head.body The elections of {body} on file at Civgraph, with their dates, seats and results. ¦ ¦
+@elections.head.person {person}: the candidacies on file at Civgraph, with votes and results. ¦ ¦
+@elections.head.area The contests held as {area} on file at Civgraph, with candidates, votes and results. ¦ ¦
+@elections.turnout.total {pct}: {votes} votes cast, spoilt papers included, of an electorate of {electorate} ¦ ¦
+@elections.turnout.valid {pct}: {votes} valid votes of an electorate of {electorate} (spoilt papers are not counted, so the true turnout was a little higher) ¦ ¦
+@elections.turnout.contested {n} of {total} contests went to a poll; only those are counted ¦ ¦
+@elections.turnout.range contests from {low} to {high} ¦ ¦
+@elections.turnout.partial no overall figure: the votes and the electorate are on file for {n} of the {total} contests that went to a poll ¦ ¦
+@elections.turnout.separate no overall figure: the panels and the universities have different electorates ¦ ¦
+@elections.turnout.median_of median of the {n} contests with a turnout: {pct} ¦ ¦
+@elections.turnout.one_of the one contest with a turnout: {pct} ¦ ¦
+@elections.turnout.none not recorded ¦ ¦
+@elections.turnout.separate_votes {panels} for the panels, {others} for the universities ¦ ¦
+@elections.turnout.separate_shares No votes or shares by party are given: the panels are elected by members of the Oireachtas and of councils, the university seats by graduates, so their votes do not add up to one poll. ¦ ¦
+@elections.seat_change.other_body The election before this one, {previous}, was to another body on other boundaries, so seats are not compared one by one. ¦ ¦
+@elections.lookup.areas Constituencies, wards and other electoral areas ¦ ¦
+@elections.lookup.places Townlands and electoral divisions ¦ ¦
+@elections.lookup.area_contests {body}, {years}: {n} contests ¦ ¦
+@elections.lookup.area_bodies {n} elected bodies ¦ ¦

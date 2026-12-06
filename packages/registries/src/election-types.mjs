@@ -114,7 +114,7 @@ export function paperValueOf(registry, contest) {
  * the count word by body (countWords: the default and the bodies that say count), and the rules
  * for the non-transferable row's note and the value of a paper (nonTransferableNotes, paperValues).
  * @param {ElectionTypesRegistry} registry
- * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[], countWords: { default: CountWord, count: string[], contests?: { bodies: string[], count: string[], stage: string[] } }, nonTransferableNotes: Array<{ body?: string, votingSystem?: string, word?: string, note: string }>, paperValues: Array<{ body?: string, votingSystem?: string, value: number }>, pagesOnly: { rules: Array<{ body: string, contests: string[] }> } }}
+ * @returns {{ votingSystemNames: Record<string, string>, electionKindLabels: Record<string, string>, votingSystemsWithTransfers: string[], countWords: { default: CountWord, count: string[], contests?: { bodies: string[], count: string[], stage: string[] } }, nonTransferableNotes: Array<{ body?: string, votingSystem?: string, word?: string, note: string }>, paperValues: Array<{ body?: string, votingSystem?: string, value: number }>, contestNames: Record<string, string>, pagesOnly: { rules: Array<{ body: string, contests: string[] }> } }}
  */
 export function browserElectionTypes(registry) {
   return {
@@ -124,6 +124,7 @@ export function browserElectionTypes(registry) {
     countWords: { default: registry.countWords?.default ?? 'stage', count: [...(registry.countWords?.count ?? [])], ...(registry.countWords?.contests ? { contests: { bodies: [...registry.countWords.contests.bodies], count: [...(registry.countWords.contests.count ?? [])], stage: [...(registry.countWords.contests.stage ?? [])] } } : {}) },
     nonTransferableNotes: (registry.nonTransferableNotes?.rules ?? []).map((rule) => ({ ...rule })),
     paperValues: (registry.paperValues?.rules ?? []).map((rule) => ({ ...rule })),
+    contestNames: { ...(registry.contestNames?.names ?? {}) },
     pagesOnly: { rules: (registry.pagesOnly?.rules ?? []).map((rule) => ({ body: rule.body, contests: [...rule.contests] })) },
   };
 }

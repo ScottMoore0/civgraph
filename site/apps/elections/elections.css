@@ -179,8 +179,16 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
      sideways instead of shrinking to about 7px. */
   .el-main figure.cg-chart { overflow-x: auto; }
   .cg-chart svg.el-flow, .cg-chart svg.el-hbars { min-width: 35rem; }
-  /* The swingometer's sliders fit a phone's table column. */
-  .el-swing-parties input[type="range"] { width: 6.5rem; }
+  /* The swingometer on a phone: each party's name and shares on one line, its slider the full
+     width under them (the slider's column was off the screen; benchmark of 6 Dec 2026, bug 9). */
+  .el-swing-parties, .el-swing-parties tbody { display: block; }
+  .el-swing-parties thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .el-swing-parties tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; border-bottom: 1px solid var(--border); padding: var(--space-1) 0; }
+  .el-swing-parties tbody th, .el-swing-parties tbody td { border: 0; white-space: normal; }
+  .el-swing-parties .cg-party { white-space: normal; }
+  .el-swing-parties td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
+  .el-swing-parties td.el-swing-slider { grid-row: 2; grid-column: 1 / -1; display: flex; gap: var(--space-2); align-items: center; }
+  .el-swing-parties input[type="range"] { flex: 1; min-width: 0; height: 1.75rem; }
   /* Long election names in the pickers wrap the controls rather than widen the page. */
   .el-controls label, .el-controls select { max-width: 100%; min-width: 0; }
 }
@@ -281,8 +289,9 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
 /* I-4 phones: the header's figures as a grid of tiles, two rows rather than one line each; the
    party of each candidate under their name in the count stacked a count at a time. */
 .el-stats > div { display: contents; }
-/* width 0 + min-width 100%: the chip never widens the name column; a long name is cut with an ellipsis. */
-.el-party-line { display: block; width: 0; min-width: 100%; font-size: var(--text-xs); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* width 0 + min-width 100%: the chip never widens the name column; a long name wraps. */
+.el-party-line { display: block; width: 0; min-width: 100%; font-size: var(--text-xs); white-space: normal; overflow-wrap: break-word; }
+.el-party-line .cg-party { white-space: normal; }
 @media (max-width: 40rem) {
   .cg-facts.el-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 var(--space-4); }
   .cg-facts.el-stats > div { display: block; min-width: 0; }

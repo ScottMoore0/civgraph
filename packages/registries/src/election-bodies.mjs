@@ -76,16 +76,19 @@ export function isGeneralElectionDate(body, date) {
 
 /**
  * The voting system a contest of the body is counted by: the first of its contestVotingSystems
- * whose pattern matches the contest's name, else the body's votingSystem; null when the body
- * states neither (the code's own rules then apply).
+ * whose pattern matches the contest's name (and whose dates, where it lists any, include the
+ * election's), else the system of the election's date (votingSystemsByDate), else the body's
+ * votingSystem; null when the body states none (the code's own rules then apply).
  * @param {ElectionBody | null | undefined} body
  * @param {unknown} contest  the contest's name ('' for the election as a whole)
+ * @param {unknown} [date]   the date the election is filed under (YYYY-MM-DD)
  * @returns {ElectionBody['votingSystem'] | null}
  */
-export function votingSystemOf(body, contest) {
+export function votingSystemOf(body, contest, date = null) {
   const name = String(contest ?? '');
-  const rule = name ? (body?.contestVotingSystems || []).find((entry) => new RegExp(entry.pattern, 'i').test(name)) : null;
-  return rule?.votingSystem || body?.votingSystem || null;
+  const day = String(date ?? '').slice(0, 10);
+  const rule = name ? (body?.contestVotingSystems || []).find((entry) => (!entry.dates || entry.dates.includes(day)) && new RegExp(entry.pattern, 'i').test(name)) : null;
+  return rule?.votingSystem || (day && body?.votingSystemsByDate?.[day]) || body?.votingSystem || null;
 }
 
 /**

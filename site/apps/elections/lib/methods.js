@@ -19,7 +19,7 @@ export const METHODS_URL = '/elections/methods/';
  * One derivation: its anchor on the methods page, its heading, the words of the link that points
  * to it from a figure, and its paragraphs.
  * @typedef {{ id: MethodId, title: string, link: string, paragraphs: string[] }} Method
- * @typedef {'shares' | 'losers' | 'change' | 'swing' | 'turnout' | 'majority' | 'party-labels' | 'incumbency' | 'seat-estimates' | 'swingometer' | 'notional' | 'checked' | 'credits'} MethodId
+ * @typedef {'shares' | 'losers' | 'change' | 'swing' | 'turnout' | 'majority' | 'party-labels' | 'incumbency' | 'seat-estimates' | 'swingometer' | 'notional' | 'checked' | 'coverage' | 'credits'} MethodId
  */
 
 /** @type {ReadonlyArray<Method>} */
@@ -69,7 +69,7 @@ export const METHODS = Object.freeze([
     link: 'How turnout is worked out',
     paragraphs: [
       "A contest's turnout is the figure its source gives. Where the source gives none but gives the total poll and the electorate, turnout is the total poll divided by the electorate, as a percentage. Where it gives no total poll either, but a valid poll, and each ballot was one vote (a single seat, or the single transferable vote), turnout is the valid poll divided by the electorate: spoilt ballots are not in the valid poll, so the true turnout was a little higher. The contest page says which way a turnout was worked out. Where the source gives the turnout but not the total poll, the total poll is the electorate times the turnout, rounded to a whole vote.",
-      "An election's turnout is the median of its contests' turnouts, with the lowest and the highest. Contests with no turnout on file, those returned unopposed among them, are left out. The pivot tables' average turnout is the plain mean of the contests' turnouts, each contest counted once.",
+      "An election's turnout is the votes cast divided by the electorate, added up across every contest that went to a poll. It is given only where every one of those contests has both figures on file: on the total poll, spoilt papers included, where they all have it, or else on the valid votes, which leave the spoilt papers out and so come out a little low. The page says which. Contests returned unopposed had no poll and are not counted. Where a contest lacks a figure, or several votes on one paper mean the votes are not a count of papers, no overall turnout is given, only the median of the contests' turnouts. The pivot tables' average turnout is the plain mean of the contests' turnouts, each contest counted once.",
     ],
   },
   {
@@ -137,6 +137,16 @@ export const METHODS = Object.freeze([
     paragraphs: [
       "Where Civgraph fetched a source and compared it with a contest figure by figure, the source carries the day of that comparison. A contest page gives, beside its figures, the latest such day among the sources that agreed with every figure compared, and each source in its list gives its own day.",
       'A source that was compared but disagreed somewhere carries its day too, with what differed. Sources checked another way, such as a printed volume read page by page, carry no day.',
+    ],
+  },
+  {
+    id: 'coverage',
+    title: 'Where an election is on file in part',
+    link: 'What is on file',
+    paragraphs: [
+      "Some elections are on file only in part. An election's page says so where it applies, with figures counted from the records behind that page rather than taken from a fixed list.",
+      "For the Republic's local elections, the page gives how many local electoral areas have results, out of the number that voted where that number is on file. For an election by the single transferable vote, it gives how many contests with a poll have no stage-by-stage count in the sources Civgraph holds: their pages give the first preferences only, without transfers. Where only the members elected are known, as for many Seanad panel elections, it gives how many contests have no votes recorded.",
+      "For Northern Ireland's councils before 1973, a round that holds fewer divisions or wards than the council elected says how many are filed, on the round's page and on each of its contests.",
     ],
   },
   {

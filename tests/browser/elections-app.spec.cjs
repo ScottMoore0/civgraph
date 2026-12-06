@@ -68,6 +68,7 @@ test.describe('Civgraph Elections', () => {
     const bytes = trackBytes(page);
     await page.goto('/elections/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('.el-preview')).toBeVisible();
     await expect(page.locator('h1')).toHaveText('Civgraph Elections');
     await expect(page.locator('.el-cards li').first()).toBeVisible();
     await page.fill('#el-q', '2022 assembly');
@@ -126,22 +127,68 @@ test.describe('Civgraph Elections', () => {
     await shot(page, '04-contest-unopposed');
   });
 
+  // Where an election is on file in part (owner, 6 Dec 2026, "Do 1-3", item 3): stated where it
+  // applies, counted from the page's own data (lib/limits.js electionCoverageLimits).
+  test('coverage: partial elections say what is on file, with figures counted from the records', async ({ page }) => {
+    // The Republic's local elections: N of M areas, or N where M is not on file.
+    await page.goto('/elections/ireland-local-1979-06-07/');
+    await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ of the \d+ local electoral areas that voted in this election\./);
+    await page.goto('/elections/ireland-local-1942-08-19/');
+    await expect(page.locator('[data-limit="areas"]')).toContainText(/^Results for \d+ local electoral areas\. How many areas voted in this election is not on file\./);
+    // STV contests with a poll but no stage-by-stage count (Dáil 1997).
+    await page.goto('/elections/dail-eireann-1997-06-06/');
+    await expect(page.locator('[data-limit="stages"]')).toContainText(/^\d+ of the \d+ contests with a poll ha(s|ve) no stage-by-stage count/);
+    await shot(page, '14-coverage-stages');
+    // The Seanad's panels: votes not recorded.
+    await page.goto('/elections/seanad-eireann-1938-04-27/');
+    await expect(page.locator('[data-limit="coverage-votes"]')).toContainText(/Votes are not recorded for \d+ of the \d+ contests/);
+    // A European Parliament contest whose sources give the order of election, not the counts: the
+    // sheet's own note says so, and the first-preferences note is not added beside it.
+    await page.goto('/elections/ireland-european-1979-06-07/connaught-ulster/');
+    await expect(page.locator('#el-view')).toContainText('so no transfers are shown');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toHaveCount(0);
+    // An STV contest whose source gives one count only, with no candidate at the quota: first
+    // preferences only (Dail 1932, the National University; the slug keeps the source's spelling).
+    await page.goto('/elections/dail-eireann-1932-02-16/national-univeristy/');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toContainText('first preferences only');
+    // A pre-1973 council round's completeness line, on the round and on its contests.
+    await page.goto('/elections/antrim-rural-district-council-1924-06-05/');
+    await expect(page.locator('[data-limit="completeness"]')).toContainText('Results for 3 of 22 district electoral divisions.');
+    await page.goto('/elections/antrim-rural-district-council-1924-06-05/crumlin/');
+    await expect(page.locator('[data-limit="completeness"]')).toContainText('Results for 3 of 22 district electoral divisions.');
+    // Dail 1918, the UK general election: first past the post, so no stage-by-stage note on the
+    // election; Dublin University's two seats were by STV, and its count is first preferences only.
+    await page.goto('/elections/dail-eireann-1918-12-14/');
+    await expect(page.locator('table.el-contests')).toBeVisible();
+    await expect(page.locator('[data-limit="stages"]')).toHaveCount(0);
+    await page.goto('/elections/dail-eireann-1918-12-14/antrim-east/');
+    await expect(page.locator('[data-system]')).toHaveText('first past the post');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toHaveCount(0);
+    await page.goto('/elections/dail-eireann-1918-12-14/dublin-university/');
+    await expect(page.locator('[data-system]')).toContainText('single transferable vote');
+    await expect(page.locator('[data-limit="first-prefs-only"]')).toContainText('first preferences only');
+    // The methods page explains the notes.
+    await page.goto('/elections/methods/#coverage');
+    await expect(page.locator('#coverage')).toHaveText('Where an election is on file in part');
+  });
+
   // EL2 (owner, 13 Nov 2026): each limit of the data is noted where it applies, never as a
   // blanket disclaimer. Newcastle UDC 1967: polled, nine candidates for nine seats (the paper
-  // named only the elected); Warrenpoint West Ward 1967: four candidates without a vote figure.
+  // named only the elected); Warrenpoint West Ward 1967: five candidates without a vote figure (four until Dec 2026).
   test('data limits: a contest without its losers says so on the contest and in the election list', async ({ page }) => {
-    // Newcastle 1946: the News-Letter printed only the nine elected (21 candidates for nine seats).
+    // Downpatrick 1964: polled, twelve candidates for twelve seats, so its losers are not on file.
     // Until 19 Nov 2026 this was Newcastle 1967, whose two defeated candidates were then found in
-    // the Belfast Telegraph (94646fc35e), so that contest no longer lacks its losers.
-    await page.goto('/elections/newcastle-urban-district-council-1946-09-18/newcastle/');
+    // the Belfast Telegraph (94646fc35e); then Newcastle 1946, whose losers are now on file too
+    // (w46-elections-ready found the case gone).
+    await page.goto('/elections/downpatrick-urban-district-council-1964-05-20/downpatrick/');
     await expect(page.locator('#el-view [data-limit="losers"]')).toContainText('losing candidates');
     await expect(page.locator('dl.cg-facts')).not.toContainText('Majority');
     await shot(page, '11-contest-losers-missing');
-    await page.goto('/elections/newcastle-urban-district-council-1946-09-18/');
+    await page.goto('/elections/downpatrick-urban-district-council-1964-05-20/');
     await expect(page.locator('table.el-contests [data-limit="losers"]')).toHaveCount(1);
     await expect(page.locator('[data-limit="election-losers"]')).toContainText('in 1 contest,');
     await page.goto('/elections/warrenpoint-urban-district-council-1967-05-17/west-ward/');
-    await expect(page.locator('[data-limit="votes"]')).toHaveText('4 candidates have no vote figure in the sources Civgraph holds.');
+    await expect(page.locator('[data-limit="votes"]')).toHaveText('5 candidates have no vote figure in the sources Civgraph holds.');
     await expect(page.locator('table.el-sheet')).toContainText('not recorded');
     await expect(page.locator('[data-limit="losers"]')).toHaveCount(0);
   });

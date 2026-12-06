@@ -185,16 +185,33 @@ export function byBody(contests) {
   return [...out.values()];
 }
 
+/**
+ * The electoral areas of a name (the contests query's areasNamed): a contest slug, its contests and
+ * the bodies that held them (`body` names it where there is one).
+ * @typedef {{ slug: string, name: string, contests: number, bodies: number, body: string, firstYear: number, lastYear: number }} LookupArea
+ */
+
+/** What an electoral area's link says after its name. @param {LookupArea} a */
+const areaContext = (a) => fill(LOOKUP_TEXT.areaContests, {
+  body: a.bodies > 1 ? fill(LOOKUP_TEXT.areaBodies, { n: numberText(a.bodies) }) : a.body,
+  years: a.firstYear === a.lastYear ? String(a.firstYear) : `${a.firstYear}–${a.lastYear}`,
+  n: numberText(a.contests),
+});
+
 /** The page's fixed words (keys of data/i18n/strings/elections.txt). */
 export const LOOKUP_TEXT = Object.freeze({
   title: 'Look up a place',
-  lead: 'Type a Northern Ireland postcode district or sector (BT9, BT9 5), or a townland or electoral division in the Republic. The page lists every constituency, ward or division the place was in, and who won.',
+  lead: 'Type a Northern Ireland postcode district or sector (BT9, BT9 5), or a townland or electoral division in the Republic. The page lists the constituencies, wards and divisions the place was in, and who won, at each election whose areas are on a Civgraph boundary map.',
   label: 'Postcode, townland or electoral division',
   button: 'Look up',
   choose: 'More than one place has this name. Choose one:',
+  areas: 'Constituencies, wards and other electoral areas',
+  places: 'Townlands and electoral divisions',
+  areaContests: '{body}, {years}: {n} contests',
+  areaBodies: '{n} elected bodies',
   none: 'No place of that name is held. Try a postcode district (BT9) or sector (BT9 5), or the townland or electoral division name.',
   noContests: 'No contest held in this place is on a boundary map yet.',
-  coverage: 'Only contests matched to a boundary map are listed. Where a place lies in more than one area, each is listed with the share of the place in it.',
+  coverage: 'Only contests matched to a boundary map are listed, so there are gaps: Westminster elections before 1885, the Dáil\'s from 1921 to 1944 and the Republic\'s council elections before 2009 have no map on file. Where a place lies in more than one area, each is listed with the share of the place in it.',
   share: '{pct} of the place',
   elected: 'Elected',
   date: 'Date',
@@ -226,6 +243,9 @@ export function placeContext(place) {
     .filter(Boolean).join(', ');
 }
 
+/** The places to choose from. @param {ReadonlyArray<PlaceMatch>} places @param {string} base */
+const placeList = (places, base) => html`<ul class="el-list">${join(places.map((m) => html`<li><a href="${base}/lookup/?place=${encodeURIComponent(m.id)}">${m.name}</a> <span class="el-muted">${placeContext(m)}</span></li>`), '')}</ul>`;
+
 /** A share as a whole percentage, or "<1%". @param {number} share */
 const pctText = (share) => (share >= 0.995 ? '100%' : share < 0.01 ? '<1%' : `${Math.round(share * 100)}%`);
 
@@ -234,6 +254,7 @@ const pctText = (share) => (share >= 0.995 ? '100%' : share < 0.01 ? '<1%' : `${
  * @property {number} schemaVersion
  * @property {string} query
  * @property {PlaceMatch[]} matches        the places the query names (several: the visitor chooses)
+ * @property {LookupArea[]} [areas]        the electoral areas of that name, when no place is shown
  * @property {PlaceMatch | null} place     the place shown
  * @property {LookupContest[]} contests
  * @property {Record<string, string>} [credits]  the boundary credits, by place kind
@@ -258,8 +279,11 @@ export function lookupHtml(answer, { base = '/elections', unavailable = false, q
   /** @type {import('./html.js').SafeHtml | string} */
   let body = '';
   if (unavailable) body = html`<p class="cg-notice">${LOOKUP_TEXT.unavailable}</p>`;
-  else if (answer && !answer.place && answer.matches.length > 1) {
-    body = html`<section aria-labelledby="el-lookup-choose"><h2 id="el-lookup-choose">${LOOKUP_TEXT.choose}</h2><ul class="el-list">${join(answer.matches.map((m) => html`<li><a href="${base}/lookup/?place=${encodeURIComponent(m.id)}">${m.name}</a> <span class="el-muted">${placeContext(m)}</span></li>`), '')}</ul></section>`;
+  else if (answer && !answer.place && answer.areas?.length) {
+    body = html`<section aria-labelledby="el-lookup-areas" data-lookup-areas><h2 id="el-lookup-areas">${LOOKUP_TEXT.areas}</h2><ul class="el-list">${join(answer.areas.map((a) => html`<li><a href="${base}/area/${encodeURIComponent(a.slug)}/">${a.name}</a> <span class="el-muted">${areaContext(a)}</span></li>`), '')}</ul></section>
+    ${answer.matches.length ? html`<section aria-labelledby="el-lookup-choose"><h2 id="el-lookup-choose">${LOOKUP_TEXT.places}</h2>${placeList(answer.matches, base)}</section>` : ''}`;
+  } else if (answer && !answer.place && answer.matches.length > 1) {
+    body = html`<section aria-labelledby="el-lookup-choose"><h2 id="el-lookup-choose">${LOOKUP_TEXT.choose}</h2>${placeList(answer.matches, base)}</section>`;
   } else if (answer && !answer.place && q) {
     body = html`<p class="cg-notice" data-lookup-none>${LOOKUP_TEXT.none}</p>`;
   } else if (answer?.place) {
