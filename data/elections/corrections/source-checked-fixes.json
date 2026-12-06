@@ -84383,6 +84383,11 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Number_Of_Seats",
+          "value": "7"
         }
       ]
     },
@@ -84793,6 +84798,11 @@
           "op": "set",
           "path": "seats",
           "value": 7
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Number_Of_Seats",
+          "value": "7"
         }
       ]
     },
@@ -364702,6 +364712,30 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 18599
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/2004-06-11/callan.json",
+      "source": {
+        "publisher": "Department of the Environment, Heritage and Local Government",
+        "title": "Local Elections, 2004, Volume 1, p. 69 (Callan LEA, Kilkenny County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/b6764a8a-2b78-4fb5-a37f-33d5064acb79/resource/b66c4d1b-bc46-4036-8476-d20deb3e2206/download/local-election-results-2004-volume-1.pdf#page=78",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Checked on 6 December 2026 against the Department's results book (p. 69), which gives the spoilt votes as 177, with a valid poll of 5,042 a total poll of 5,219. All three members were elected on the first count.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 177
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5219
         }
       ]
     }
