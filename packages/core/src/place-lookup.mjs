@@ -211,7 +211,7 @@ export const LOOKUP_TEXT = Object.freeze({
   areaBodies: '{n} elected bodies',
   none: 'No place of that name is held. Try a postcode district (BT9) or sector (BT9 5), or the townland or electoral division name.',
   noContests: 'No contest held in this place is on a boundary map yet.',
-  coverage: 'Only contests matched to a boundary map are listed, so there are gaps: the Dáil\'s elections before 1948 and the Republic\'s council elections before 2009 are mostly missing. Where a place lies in more than one area, each is listed with the share of the place in it.',
+  coverage: 'Only contests matched to a boundary map are listed, so there are gaps: Westminster elections before 1885, the Dáil\'s from 1921 to 1944 and the Republic\'s council elections before 2009 have no map on file. Where a place lies in more than one area, each is listed with the share of the place in it.',
   share: '{pct} of the place',
   elected: 'Elected',
   date: 'Date',

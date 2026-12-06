@@ -77,9 +77,9 @@ export async function render(root, route, ctx) {
     ${contests.some((c) => [...c.votes.values()].some((v) => v > 0)) ? '' : '<p class="cg-notice cg-notice--warning">This election has no recorded votes to swing.</p>'}
     <div class="el-grid">
       <div class="cg-table-wrap"><table class="cg-table cg-table--compact el-swing-parties"><thead><tr><th scope="col">Party</th><th scope="col" class="num">Base share</th><th scope="col">Change (points)</th><th scope="col" class="num">New share</th></tr></thead>
-        <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num">${fmtPct(base.get(p))}</td>
-          <td><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(keyOf(p))}" aria-label="Change in ${esc(p)} share, points"> <output data-out="${esc(keyOf(p))}">${fmtDelta(deltas.get(p) || 0, 1)}</output></td>
-          <td class="num" data-new="${esc(keyOf(p))}"></td></tr>`).join('')}</tbody></table></div>
+        <tbody>${parties.map((p) => `<tr><th scope="row">${partyChip(p, colours.get(p))}</th><td class="num" data-label="Base">${fmtPct(base.get(p))}</td>
+          <td class="el-swing-slider"><input type="range" min="${-SWING_LIMIT}" max="${SWING_LIMIT}" step="0.5" value="${deltas.get(p) || 0}" data-party="${esc(keyOf(p))}" aria-label="Change in ${esc(p)} share, points"> <output data-out="${esc(keyOf(p))}">${fmtDelta(deltas.get(p) || 0, 1)}</output></td>
+          <td class="num" data-label="New" data-new="${esc(keyOf(p))}"></td></tr>`).join('')}</tbody></table></div>
       <div>${seatsShown ? '<figure class="cg-chart" id="sw-chart"></figure><div id="sw-seats"></div>' : (seatsHidden ? limitHtml(seatsHidden, esc, 'cg-notice el-seats-hidden', methodLink('seat-estimates')) : '')}</div>
     </div>
     ${seatsShown ? `<details><summary>Projected result in each contest</summary>${methodNote('swingometer', [METHOD_NOTE.uniformSwing])}<div id="sw-contests"></div></details>` : ''}`;
