@@ -181,7 +181,8 @@ def solve(sheet, cands, meta):
     if res is None:
         return {'fails': fails, 'notes': []}
     notes = []
-    cc = [c for c in cands if c.get('first_pref') in (0, None) and re.search(r'ceann', str(c.get('party')), re.I)]
+    # the outgoing Ceann Comhairle, returned without a poll (the source file may give him 0 or 1 vote)
+    cc = [c for c in cands if re.search(r'ceann', str(c.get('party')), re.I)]
     cands = [c for c in cands if c not in cc]
     pairs, weak = pair(sheet['rows'], cands)
     notes += [f'paired on name or figure alone: {w}' for w in weak]
@@ -200,11 +201,11 @@ def solve(sheet, cands, meta):
             notes.append(f'{key}: sheet {sheet[key]}, source file {meta[key]}')
     # a runner-up's final_count can be a count number, so the status decides wherever the file gives any
     by_status = any(c['returned'] for c in cands)
-    held = sorted((c for c in cands if (c['returned'] if by_status else c['elected'])), key=lambda c: c.get('order') or 0)
+    held = sorted((c for c in cands if (c['returned'] if by_status else c['elected'])), key=lambda c: c['order'])
     ours = [cands[pairs[i]]['name'] for i in res['printedOrder'] if i in pairs]
     if {c['name'] for c in held} != set(ours):
         fails.append(f"elected: sheet {ours}, source file {[c['name'] for c in held]}")
-    elif [c['name'] for c in held] != ours and all(c.get('order') for c in held):
+    elif [c['name'] for c in held] != ours and all(c['order'] for c in held):
         notes.append(f"order of election: sheet {ours}, source file {[c['name'] for c in held]}")
     n = len(sheet['rows'])
     return {
