@@ -68,7 +68,8 @@
     "w42-electorates2-2026-12-05": "Electorates Wikipedia gives from another source's figure and mistranscribes, corrected to the figure it names, checked on the printed page of Walker's Parliamentary Election Results in Ireland, 1801-1922.",
     "w42b-decisions-2026-12-05": "Candidacies filed under the wrong person (owner approval of 5 Dec 2026, night: w42b-decisions). Each operation gives the candidacy the person id of the man it belongs to, as person-identity-splits-2026-11-02 does. Nothing in the results changes.",
     "w47-euro-counts-2026-12-06": "Figures of the 1979 and 1989 European elections corrected to the Department's results volumes while their count sheets were entered (stream w47-euro-president). Each sheet's arithmetic closes at every count with the printed figure.",
-    "roi-local-books-2026-12-06": "Irish local elections of 2004, 2009, 2014 and 2019 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name, a row nobody stood in) the book's figure is taken and the old one named. Nobody's election changes."
+    "roi-local-books-2026-12-06": "Irish local elections of 2004, 2009, 2014 and 2019 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name, a row nobody stood in) the book's figure is taken and the old one named. Nobody's election changes.",
+    "w47-data-merge-2026-12-06": "The Donegal-Leitrim by-election of 2 December 1970, decided on the first count, checked against the official results volume."
   },
   "records": [
     {
@@ -364856,6 +364857,44 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5219
+        }
+      ]
+    },
+    {
+      "batch": "w47-data-merge-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1970-12-02/donegal-leitrim.json",
+      "source": {
+        "title": "D\u00e1il \u00c9ireann, Election Results and Transfer of Votes, 20th D\u00e1il (February 1973) and by-elections of the 19th, PDF p. 59",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/20thDail_February1973_ByeElections19th_1969_1973.pdf#page=59",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The official sheet prints one count: Patrick Delap passed the quota of 14,608 on first preferences (15,485). The import had him elected at a second count.",
+      "category": "counts",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Patrick Delap",
+          "set": {
+            "counts": [
+              15485,
+              1.06,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "James White",
+          "set": {
+            "counts": [
+              12926,
+              0.88,
+              1,
+              0
+            ]
+          }
         }
       ]
     }
