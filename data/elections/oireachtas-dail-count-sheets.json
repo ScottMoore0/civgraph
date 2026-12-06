@@ -20,8 +20,8 @@
  },
  "method": "scripts/ingest/oireachtas/import_dail_count_sheets.py",
  "counts": {
-  "contests": 318,
-  "checkedByEye": 91
+  "contests": 326,
+  "checkedByEye": 99
  },
  "records": [
   {
@@ -52752,6 +52752,1527 @@
   },
   {
    "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/mayo-west.json",
+   "constituency": "Mayo West",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 41,
+   "validPoll": 29301,
+   "quota": 7326,
+   "seats": 3,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Paraic Cosgrove",
+     "printedName": "COSGROVE, PARAIC (F.F.)",
+     "outgoing": false,
+     "counts": [
+      3804,
+      3908,
+      null
+     ],
+     "transfers": [
+      null,
+      104,
+      -3908
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Frank Durcan",
+     "printedName": "DURKAN, FRANK (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      5187,
+      5691,
+      6227
+     ],
+     "transfers": [
+      null,
+      504,
+      536
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Padraig Flynn",
+     "printedName": "FLYNN, PÁDRAIG (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5974,
+      6052,
+      7617
+     ],
+     "transfers": [
+      null,
+      78,
+      1565
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Enda Kenny",
+     "printedName": "KENNY, ENDA (F.G.)",
+     "outgoing": true,
+     "counts": [
+      5385,
+      7540,
+      7540
+     ],
+     "transfers": [
+      null,
+      2155,
+      null
+     ],
+     "electedAt": 2,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Martin O'Toole",
+     "printedName": "O'TOOLE, MARTIN JOE (F.F.)",
+     "outgoing": false,
+     "counts": [
+      5379,
+      6060,
+      7413
+     ],
+     "transfers": [
+      null,
+      681,
+      1353
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Myles Staunton",
+     "printedName": "STAUNTON, MYLES (F.G.)",
+     "outgoing": false,
+     "counts": [
+      3572,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -3572,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    50,
+    504
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/meath.json",
+   "constituency": "Meath",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 42,
+   "validPoll": 50535,
+   "quota": 8423,
+   "seats": 5,
+   "numCounts": 11,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "William Battersby",
+     "printedName": "BATTERSBY, WILLIAM",
+     "outgoing": false,
+     "counts": [
+      412,
+      416,
+      417,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      4,
+      1,
+      -417,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Excluded"
+    },
+    {
+     "name": "John Bird",
+     "printedName": "BIRD, JOHN (P.D.)",
+     "outgoing": false,
+     "counts": [
+      609,
+      638,
+      640,
+      691,
+      944,
+      977,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      29,
+      2,
+      51,
+      253,
+      33,
+      -977,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Excluded"
+    },
+    {
+     "name": "John Bruton",
+     "printedName": "BRUTON, JOHN (F.G.)",
+     "outgoing": true,
+     "counts": [
+      9371,
+      8423,
+      8423,
+      8423,
+      8423,
+      8423,
+      8423,
+      8423,
+      8423,
+      8423,
+      8423
+     ],
+     "transfers": [
+      null,
+      -948,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 1,
+     "lastCount": 11,
+     "status": "Elected"
+    },
+    {
+     "name": "Noel Dempsey",
+     "printedName": "DEMPSEY, NOEL (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6237,
+      6270,
+      6275,
+      6314,
+      6325,
+      6355,
+      6445,
+      6536,
+      6580,
+      7003,
+      7180
+     ],
+     "transfers": [
+      null,
+      33,
+      5,
+      39,
+      11,
+      30,
+      90,
+      91,
+      44,
+      423,
+      177
+     ],
+     "electedAt": 11,
+     "lastCount": 11,
+     "status": "Elected"
+    },
+    {
+     "name": "John V Farrelly",
+     "printedName": "FARRELLY, JOHN V. (F.G.)",
+     "outgoing": true,
+     "counts": [
+      5730,
+      6451,
+      6458,
+      6541,
+      6682,
+      6729,
+      7228,
+      7296,
+      7564,
+      9222,
+      8423
+     ],
+     "transfers": [
+      null,
+      721,
+      7,
+      83,
+      141,
+      47,
+      499,
+      68,
+      268,
+      1658,
+      -799
+     ],
+     "electedAt": 10,
+     "lastCount": 11,
+     "status": "Elected"
+    },
+    {
+     "name": "Joseph Fernandez",
+     "printedName": "FERNANDEZ, JOE (P.D.)",
+     "outgoing": false,
+     "counts": [
+      519,
+      540,
+      543,
+      557,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      21,
+      3,
+      14,
+      -557,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brian Fitzgerald",
+     "printedName": "FITZGERALD, BRIAN (Lab.)",
+     "outgoing": false,
+     "counts": [
+      4625,
+      4669,
+      4701,
+      4732,
+      4767,
+      5043,
+      5136,
+      5345,
+      5558,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      44,
+      32,
+      31,
+      35,
+      276,
+      93,
+      209,
+      213,
+      -5558,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 9,
+     "status": "Excluded"
+    },
+    {
+     "name": "Christopher Gorman",
+     "printedName": "GORMAN, CHRISTY (W.P.)",
+     "outgoing": false,
+     "counts": [
+      628,
+      634,
+      764,
+      784,
+      801,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      6,
+      130,
+      20,
+      17,
+      -801,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Colm Hilliard",
+     "printedName": "HILLIARD, COLM (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6980,
+      7012,
+      7020,
+      7082,
+      7095,
+      7148,
+      7211,
+      7343,
+      7386,
+      7841,
+      7985
+     ],
+     "transfers": [
+      null,
+      32,
+      8,
+      62,
+      13,
+      53,
+      63,
+      132,
+      43,
+      455,
+      144
+     ],
+     "electedAt": 11,
+     "lastCount": 11,
+     "status": "Elected"
+    },
+    {
+     "name": "John King",
+     "printedName": "KING, JOHN (W.P.)",
+     "outgoing": false,
+     "counts": [
+      262,
+      264,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      2,
+      -264,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Lynch",
+     "printedName": "LYNCH, MICHAEL (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6461,
+      6476,
+      6481,
+      6534,
+      6543,
+      6558,
+      6578,
+      6684,
+      6702,
+      6928,
+      7013
+     ],
+     "transfers": [
+      null,
+      15,
+      5,
+      53,
+      9,
+      15,
+      20,
+      106,
+      18,
+      226,
+      85
+     ],
+     "electedAt": null,
+     "lastCount": 11,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Joe Reilly",
+     "printedName": "REILLY, JOE (S.F.)",
+     "outgoing": false,
+     "counts": [
+      1002,
+      1005,
+      1022,
+      1032,
+      1039,
+      1148,
+      1161,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      3,
+      17,
+      10,
+      7,
+      109,
+      13,
+      -1161,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Excluded"
+    },
+    {
+     "name": "Ailish Sherrard",
+     "printedName": "SHERRARD, AILIS (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      973,
+      980,
+      1015,
+      1036,
+      1062,
+      1129,
+      1166,
+      1252,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      7,
+      35,
+      21,
+      26,
+      67,
+      37,
+      86,
+      -1252,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 8,
+     "status": "Excluded"
+    },
+    {
+     "name": "Mary Wallace",
+     "printedName": "WALLACE, MARY (F.F.)",
+     "outgoing": false,
+     "counts": [
+      6726,
+      6757,
+      6766,
+      6777,
+      6800,
+      6828,
+      6870,
+      6969,
+      7409,
+      8195,
+      8374
+     ],
+     "transfers": [
+      null,
+      31,
+      9,
+      11,
+      23,
+      28,
+      42,
+      99,
+      440,
+      786,
+      179
+     ],
+     "electedAt": 11,
+     "lastCount": 11,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    10,
+    32,
+    54,
+    197,
+    317,
+    687,
+    913,
+    2923,
+    3137
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/roscommon.json",
+   "constituency": "Roscommon",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 43,
+   "validPoll": 30893,
+   "quota": 7724,
+   "seats": 3,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "John Connor",
+     "printedName": "CONNOR, JOHN (F.G.)",
+     "outgoing": false,
+     "counts": [
+      6823,
+      7306,
+      7749
+     ],
+     "transfers": [
+      null,
+      483,
+      443
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Seán Doherty",
+     "printedName": "DOHERTY, SEÁN (F.F.)",
+     "outgoing": true,
+     "counts": [
+      5281,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -5281,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tom Foxe",
+     "printedName": "FOXE, TOM (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      6811,
+      7521,
+      8400
+     ],
+     "transfers": [
+      null,
+      710,
+      879
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Andrew Kerrigan",
+     "printedName": "KERRIGAN, ANDREW (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      119,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -119,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Terry Leyden",
+     "printedName": "LEYDEN, TERRY (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6424,
+      10228,
+      7724
+     ],
+     "transfers": [
+      null,
+      3804,
+      -2504
+     ],
+     "electedAt": 2,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Liam Naughten",
+     "printedName": "NAUGHTEN, LIAM (F.G.)",
+     "outgoing": true,
+     "counts": [
+      5435,
+      5639,
+      6196
+     ],
+     "transfers": [
+      null,
+      204,
+      557
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    199,
+    824
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/sligo-leitrim.json",
+   "constituency": "Sligo Leitrim",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 44,
+   "validPoll": 42778,
+   "quota": 8556,
+   "seats": 4,
+   "numCounts": 6,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Declan Bree",
+     "printedName": "BREE, DECLAN",
+     "outgoing": false,
+     "counts": [
+      4947,
+      5136,
+      5652,
+      5691,
+      6182,
+      6615
+     ],
+     "transfers": [
+      null,
+      189,
+      516,
+      39,
+      491,
+      433
+     ],
+     "electedAt": null,
+     "lastCount": 6,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Matt Brennan",
+     "printedName": "BRENNAN, MATTHEW (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7975,
+      8045,
+      8152,
+      8171,
+      12110,
+      8556
+     ],
+     "transfers": [
+      null,
+      70,
+      107,
+      19,
+      3939,
+      -3554
+     ],
+     "electedAt": 5,
+     "lastCount": 6,
+     "status": "Elected"
+    },
+    {
+     "name": "John Ellis",
+     "printedName": "ELLIS, JOHN (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6298,
+      6342,
+      6669,
+      6690,
+      7359,
+      10030
+     ],
+     "transfers": [
+      null,
+      44,
+      327,
+      21,
+      669,
+      2671
+     ],
+     "electedAt": 6,
+     "lastCount": 6,
+     "status": "Elected"
+    },
+    {
+     "name": "Hugh Glynn",
+     "printedName": "GLYNN, HUGH (F.F.)",
+     "outgoing": false,
+     "counts": [
+      5447,
+      5552,
+      5630,
+      5647,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      105,
+      78,
+      17,
+      -5647,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seán MacManus",
+     "printedName": "MacMANUS, SEÁN (S.F.)",
+     "outgoing": false,
+     "counts": [
+      1482,
+      1503,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      21,
+      -1503,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Ted Nealon",
+     "printedName": "NEALON, TED (F.G.)",
+     "outgoing": true,
+     "counts": [
+      6887,
+      7234,
+      7318,
+      7593,
+      7972,
+      8375
+     ],
+     "transfers": [
+      null,
+      347,
+      84,
+      275,
+      379,
+      403
+     ],
+     "electedAt": 6,
+     "lastCount": 6,
+     "status": "Elected"
+    },
+    {
+     "name": "Gerry Reynolds",
+     "printedName": "REYNOLDS, GERRY (F.G.)",
+     "outgoing": false,
+     "counts": [
+      8487,
+      8927,
+      8927,
+      8556,
+      8556,
+      8556
+     ],
+     "transfers": [
+      null,
+      440,
+      null,
+      -371,
+      null,
+      null
+     ],
+     "electedAt": 2,
+     "lastCount": 6,
+     "status": "Elected"
+    },
+    {
+     "name": "Hugh Slevin",
+     "printedName": "SLEVIN, HUGH (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1255,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1255,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    39,
+    430,
+    430,
+    599,
+    646
+   ],
+   "differsFromSourceFile": [
+    "first preference of Ted Nealon: sheet 6887, source file 6881",
+    "first preference of Hugh Glynn: sheet 5447, source file 5450",
+    "first preference of John Ellis: sheet 6298, source file 6295",
+    "first preference of Matt Brennan: sheet 7975, source file 7982",
+    "valid poll 42778 (printed) vs source first preferences 42779"
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/tipperary-north.json",
+   "constituency": "Tipperary North",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 45,
+   "validPoll": 31634,
+   "quota": 7909,
+   "seats": 3,
+   "numCounts": 3,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "William Fitzsimon",
+     "printedName": "ABBEY OF THE HOLY CROSS FITZSIMON, WILLIAM (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      79,
+      81,
+      null
+     ],
+     "transfers": [
+      null,
+      2,
+      -81
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Tom Berkery",
+     "printedName": "BERKERY, TOM (F.G.)",
+     "outgoing": false,
+     "counts": [
+      1837,
+      1852,
+      null
+     ],
+     "transfers": [
+      null,
+      15,
+      -1852
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Michael Lowry",
+     "printedName": "LOWRY, MICHAEL (F.G.)",
+     "outgoing": true,
+     "counts": [
+      6427,
+      6468,
+      7991
+     ],
+     "transfers": [
+      null,
+      41,
+      1523
+     ],
+     "electedAt": 3,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "Michael O'Kennedy",
+     "printedName": "O'KENNEDY, MICHAEL (F.F.)",
+     "outgoing": true,
+     "counts": [
+      8855,
+      7909,
+      7909
+     ],
+     "transfers": [
+      null,
+      -946,
+      null
+     ],
+     "electedAt": 1,
+     "lastCount": 3,
+     "status": "Elected"
+    },
+    {
+     "name": "John J Ryan",
+     "printedName": "RYAN, JOHN (Lab.)",
+     "outgoing": false,
+     "counts": [
+      7215,
+      7321,
+      7634
+     ],
+     "transfers": [
+      null,
+      106,
+      313
+     ],
+     "electedAt": null,
+     "lastCount": 3,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Michael Smith",
+     "printedName": "SMITH, MICHAEL (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7221,
+      8003,
+      8003
+     ],
+     "transfers": [
+      null,
+      782,
+      null
+     ],
+     "electedAt": 2,
+     "lastCount": 3,
+     "status": "Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    97
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/tipperary-south.json",
+   "constituency": "Tipperary South",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 46,
+   "validPoll": 39170,
+   "quota": 9793,
+   "seats": 3,
+   "numCounts": 5,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "William Fitzsimon",
+     "printedName": "ABBEY OF THE HOLY CROSS FITZSIMON, WILLIAM (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      93,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -93,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Theresa Ahearn",
+     "printedName": "AHEARN, THERESE (F.G.)",
+     "outgoing": false,
+     "counts": [
+      5462,
+      5933,
+      6342,
+      6482,
+      10724
+     ],
+     "transfers": [
+      null,
+      471,
+      409,
+      140,
+      4242
+     ],
+     "electedAt": 5,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Noel Davern",
+     "printedName": "DAVERN, NOEL (F.F.)",
+     "outgoing": true,
+     "counts": [
+      9497,
+      9645,
+      10463,
+      9793,
+      9793
+     ],
+     "transfers": [
+      null,
+      148,
+      818,
+      -670,
+      null
+     ],
+     "electedAt": 3,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Michael Ferris",
+     "printedName": "FERRIS, MICHAEL (Lab.)",
+     "outgoing": false,
+     "counts": [
+      7080,
+      7250,
+      8209,
+      8354,
+      9480
+     ],
+     "transfers": [
+      null,
+      170,
+      959,
+      145,
+      1126
+     ],
+     "electedAt": 5,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Brendan Griffin",
+     "printedName": "GRIFFIN, BRENDAN (F.G.)",
+     "outgoing": true,
+     "counts": [
+      5648,
+      5915,
+      6077,
+      6115,
+      null
+     ],
+     "transfers": [
+      null,
+      267,
+      162,
+      38,
+      -6115
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Seamus Healy",
+     "printedName": "HEALY, SÉAMUS (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      2859,
+      2923,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      64,
+      -2923,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Thomas Lonergan",
+     "printedName": "LONERGAN, TOM (P.D.)",
+     "outgoing": false,
+     "counts": [
+      1171,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1171,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dr Seán McCarthy",
+     "printedName": "McCARTHY, SEÁN (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7360,
+      7432,
+      7628,
+      7956,
+      8355
+     ],
+     "transfers": [
+      null,
+      72,
+      196,
+      328,
+      399
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Not Elected"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    72,
+    451,
+    470,
+    818
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/waterford.json",
+   "constituency": "Waterford",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 47,
+   "validPoll": 41320,
+   "quota": 8265,
+   "seats": 4,
+   "numCounts": 5,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Katharine Bulbulia",
+     "printedName": "BULBULIA, KATHARINE (F.G.)",
+     "outgoing": false,
+     "counts": [
+      3340,
+      3379,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      39,
+      -3379,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Martin Cullen",
+     "printedName": "CULLEN, MARTIN (P.D.)",
+     "outgoing": true,
+     "counts": [
+      3489,
+      3534,
+      4245,
+      5345,
+      6670
+     ],
+     "transfers": [
+      null,
+      45,
+      711,
+      1100,
+      1325
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Austin Deasy",
+     "printedName": "DEASY, AUSTIN (F.G.)",
+     "outgoing": true,
+     "counts": [
+      7571,
+      7668,
+      9739,
+      8265,
+      8265
+     ],
+     "transfers": [
+      null,
+      97,
+      2071,
+      -1474,
+      null
+     ],
+     "electedAt": 3,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Jackie Fahey",
+     "printedName": "FAHEY, JACKIE (F.F.)",
+     "outgoing": true,
+     "counts": [
+      6991,
+      7570,
+      7638,
+      7685,
+      8282
+     ],
+     "transfers": [
+      null,
+      579,
+      68,
+      47,
+      597
+     ],
+     "electedAt": 5,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Paddy Gallagher",
+     "printedName": "GALLAGHER, PADDY (W.P.)",
+     "outgoing": false,
+     "counts": [
+      4570,
+      4691,
+      4830,
+      4913,
+      null
+     ],
+     "transfers": [
+      null,
+      121,
+      139,
+      83,
+      -4913
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brendan Kenneally",
+     "printedName": "KENNEALLY, BRENDAN (F.F.)",
+     "outgoing": false,
+     "counts": [
+      5486,
+      6420,
+      6502,
+      6549,
+      7147
+     ],
+     "transfers": [
+      null,
+      934,
+      82,
+      47,
+      598
+     ],
+     "electedAt": 5,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Brian O'Shea",
+     "printedName": "O'SHEA, BRIAN (Lab.)",
+     "outgoing": false,
+     "counts": [
+      7823,
+      7969,
+      8208,
+      8405,
+      8405
+     ],
+     "transfers": [
+      null,
+      146,
+      239,
+      197,
+      null
+     ],
+     "electedAt": 4,
+     "lastCount": 5,
+     "status": "Elected"
+    },
+    {
+     "name": "Padraig Sweeney",
+     "printedName": "SWEENEY, PAÍDÍ (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      159,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -159,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    },
+    {
+     "name": "Brian Swift",
+     "printedName": "SWIFT, BRIAN (F.F.)",
+     "outgoing": true,
+     "counts": [
+      1891,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      -1891,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 1,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    89,
+    158,
+    158,
+    2551
+   ]
+  },
+  {
+   "date": "1989-06-15",
    "file": "dail-eireann/1989-06-15/wexford.json",
    "constituency": "Wexford",
    "volume": "26thDail_June1989.pdf",
@@ -53031,6 +54552,266 @@
     461,
     723,
     723
+   ]
+  },
+  {
+   "date": "1989-06-15",
+   "file": "dail-eireann/1989-06-15/wicklow.json",
+   "constituency": "Wicklow",
+   "volume": "26thDail_June1989.pdf",
+   "pdfPage": 49,
+   "validPoll": 42439,
+   "quota": 8488,
+   "seats": 4,
+   "numCounts": 7,
+   "method": "eye",
+   "candidates": [
+    {
+     "name": "Barbara Hyland",
+     "printedName": "HYLAND, BARBARA (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      666,
+      668,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      2,
+      -668,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 2,
+     "status": "Excluded"
+    },
+    {
+     "name": "Joe Jacob",
+     "printedName": "JACOB, JOE (F.F.)",
+     "outgoing": true,
+     "counts": [
+      8454,
+      8462,
+      8539,
+      8488,
+      8488,
+      8488,
+      8488
+     ],
+     "transfers": [
+      null,
+      8,
+      77,
+      -51,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 3,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "George Jones",
+     "printedName": "JONES, GEORGE A. (F.G.)",
+     "outgoing": false,
+     "counts": [
+      4333,
+      4338,
+      4435,
+      4459,
+      4498,
+      5323,
+      5569
+     ],
+     "transfers": [
+      null,
+      5,
+      97,
+      24,
+      39,
+      825,
+      246
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Liam Kavanagh",
+     "printedName": "KAVANAGH, LIAM (Lab.)",
+     "outgoing": true,
+     "counts": [
+      8541,
+      8488,
+      8488,
+      8488,
+      8488,
+      8488,
+      8488
+     ],
+     "transfers": [
+      null,
+      -53,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "electedAt": 1,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Ciaran Murphy",
+     "printedName": "MURPHY, CIARAN P. (P.D.)",
+     "outgoing": false,
+     "counts": [
+      2109,
+      2114,
+      2203,
+      2208,
+      2291,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      5,
+      89,
+      5,
+      83,
+      -2291,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 5,
+     "status": "Excluded"
+    },
+    {
+     "name": "Dick Roche",
+     "printedName": "ROCHE, DICK (F.F.)",
+     "outgoing": true,
+     "counts": [
+      7707,
+      7712,
+      7793,
+      7808,
+      8006,
+      8289,
+      8310
+     ],
+     "transfers": [
+      null,
+      5,
+      81,
+      15,
+      198,
+      283,
+      21
+     ],
+     "electedAt": 7,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Godfrey Timmins",
+     "printedName": "TIMMINS, GODFREY (F.G.)",
+     "outgoing": false,
+     "counts": [
+      7661,
+      7676,
+      7742,
+      7748,
+      7959,
+      8780,
+      8488
+     ],
+     "transfers": [
+      null,
+      15,
+      66,
+      6,
+      211,
+      821,
+      -292
+     ],
+     "electedAt": 6,
+     "lastCount": 7,
+     "status": "Elected"
+    },
+    {
+     "name": "Dermot Tobin",
+     "printedName": "TOBIN, DERMOT (W.P.)",
+     "outgoing": false,
+     "counts": [
+      2049,
+      2059,
+      2176,
+      2177,
+      2441,
+      2636,
+      2661
+     ],
+     "transfers": [
+      null,
+      10,
+      117,
+      1,
+      264,
+      195,
+      25
+     ],
+     "electedAt": null,
+     "lastCount": 7,
+     "status": "Not Elected"
+    },
+    {
+     "name": "Seán Wolahan",
+     "printedName": "WOLAHAN, SEÁN (Non-Party)",
+     "outgoing": false,
+     "counts": [
+      919,
+      922,
+      1020,
+      1020,
+      null,
+      null,
+      null
+     ],
+     "transfers": [
+      null,
+      3,
+      98,
+      null,
+      -1020,
+      null,
+      null
+     ],
+     "electedAt": null,
+     "lastCount": 4,
+     "status": "Excluded"
+    }
+   ],
+   "nonTransferable": [
+    null,
+    0,
+    43,
+    43,
+    268,
+    435,
+    435
+   ],
+   "differsFromSourceFile": [
+    "order of election: sheet ['Liam Kavanagh', 'Joe Jacob', 'Godfrey Timmins', 'Dick Roche'], source file ['Liam Kavanagh', 'Joe Jacob', 'Dick Roche', 'Godfrey Timmins']"
    ]
   },
   {
