@@ -1,0 +1,407 @@
+# The official count sheets of the European Parliament elections in Ireland of 1979-94, 2014 and 2019,
+# as printed in the Department's results volumes (opendata.housing.gov.ie, CC BY-SA 4.0). 1979-94 were
+# read by eye from the scanned pages; 2014 and 2019 come from the PDFs' text layer
+# (scripts/ingest/dhlgh/european_sheets_from_pdf.py). Checked, and written to
+# data/elections/europe-counts/, by scripts/ingest/dhlgh/european_count_sheets.py.
+#
+# % polling day | volume | publisher | address
+# @ polling day, contest file | page | the sheet's heading figures
+# ! a note on a misprint in the sheet
+# > what each count from the second transfers ; ...   (as printed)
+# *Printed name (party) = name on file : first preferences, then one cell a count   (* elected)
+#   +T=R transfer and result   -T excluded, T votes transferred   -T=R surplus transferred, R left
+#   =R result only   . blank   x excluded, no figure printed
+# NT : non-transferable papers added at each count from the second   NT= : their printed running total
+
+% 1979-06-07 | European Parliament election results 1979 | Department of Housing, Local Government and Heritage | https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf
+% 1984-06-14 | European Parliament election results 1984 | Department of Housing, Local Government and Heritage | https://opendata.housing.gov.ie/en_GB/dataset/423447f0-7d3f-4f66-88ec-6ce8cc9b0c7d/resource/c2736079-7b5f-448c-9d34-8172eb84d1f6/download/european-parliament-election-results-1984.pdf
+% 1989-06-15 | European Parliament election results 1989 | Department of Housing, Local Government and Heritage | https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf
+% 1994-06-09 | European Parliament election results 1994 | Department of Housing, Local Government and Heritage | https://opendata.housing.gov.ie/en_GB/dataset/1bf37e9c-1bb9-45bc-afd4-7bd18b6e6611/resource/9c8cc5b2-9313-4cff-8c6a-c9e33bad623f/download/european-parliament-election-results-1994.pdf
+% 2014-05-23 | European Parliament election results 2014 | Department of Housing, Local Government and Heritage | https://opendata.housing.gov.ie/dataset/7c9deef1-3ba6-40e2-a205-42eb7c28c166/resource/03f86916-57ab-4962-b2e2-b9dfc196a643/download/european-parliament-election-results-2014.pdf
+% 2019-05-24 | European Parliament election results 2019 | Department of Housing, Local Government and Heritage | https://opendata.housing.gov.ie/dataset/22099b9d-8fb6-4b82-9a57-f09cc8c60f1b/resource/3f497854-9794-40ae-b2ce-07373e207145/download/european-parliament-election-results-2019.pdf
+
+@ 1979-06-07 leinster | p. 9 | electorate=486248 total_poll=322312 spoiled=15416 valid_poll=306896 quota=76725 seats=3
+> MacRaghnaill & Walsh's votes ; Barnes's votes ; Power's votes ; McDonald's votes
+Barnes, Monica (FG) = Monica Barnes : 21384 +1077=22461 -22461 . .
+*Clinton, Mark (FG) = Mark Clinton : 78762 . . . .
+*Kavanagh, Liam (Lab) = Liam Kavanagh : 40072 +3632=43704 +4097=47801 +1386=49187 +9389=58576
+*Lalor, Paddy (FF) = Paddy Lalor : 62094 +1444=63538 +1729=65267 +12523=77790 .
+McDonald, Charlie (FG) = Charles McDonald : 24875 +762=25637 +12204=37841 +953=38794 -38794
+MacRaghnaill, Donnchadha (SFWP) = Donnchadha MacRaghnaill : 8414 -8414 . . .
+Nolan, Tom (FF) = Tom Nolan : 34210 +1292=35502 +546=36048 +12327=48375 +2968=51343
+Power, Paddy (FF) = Paddy Power : 31023 +1096=32119 +549=32668 -32668 .
+Walsh, Sean (SFWP) = Seán Walsh : 6062 -6062 . . .
+NT : +5173 +3336 +5479 +26437
+
+@ 1979-06-07 dublin | pp. 12-13 | electorate=618454 total_poll=304068 spoiled=8653 valid_poll=295415 quota=59084 seats=4
+> Clear's votes ; Dillon-Byrne's votes ; Fox's votes ; MacGiolla's votes ; Yeats's votes ; Manning's votes ; Loftus's votes ; Brugha's votes ; de Valera's surplus
+Brugha, Ruairi (FF) = Ruairi Brugha : 21758 +40=21798 +78=21876 +1190=23066 +260=23326 +5077=28403 +152=28555 +1544=30099 -30099 .
+Clear, Kevin (CDI) = Kevin Clear : 915 -915 . . . . . . . .
+*de Valera, Sile (FF) = Sile de Valera : 41357 +82=41439 +264=41703 +3349=45052 +586=45638 +6061=51699 +552=52251 +2587=54838 +24334=79172 -20088=59084
+Dillon-Byrne, Jane (Lab) = Jane Dillon Byrne : 7807 +161=7968 -7968 . . . . . . .
+Dublin Bay-Rockall Loftus, Sean (Ind) = Seán Loftus : 21769 +225=21994 +650=22644 +226=22870 +1785=24655 +509=25164 +827=25991 -25991 . .
+Fennell, Nuala (FG) = Nuala Fennell : 26951 +81=27032 +1020=28052 +177=28229 +450=28679 +368=29047 +5017=34064 +4916=38980 +994=39974 +2850=42824
+Fox, Joe (FF) = Joe Fox : 8178 +21=8199 +166=8365 -8365 . . . . . .
+MacGiolla, Tomás (SFWP) = Tomas MacGiolla : 11915 +71=11986 +458=12444 +119=12563 -12563 . . . . .
+Manning, Maurice (FG) = Maurice Manning : 14296 +30=14326 +249=14575 +189=14764 +378=15142 +322=15464 -15464 . . .
+*O'Connell, John (Lab) = Dr John O'Connell : 44832 +64=44896 +3132=48028 +400=48428 +4452=52880 +519=53399 +1358=54757 +6098=60855 . .
+*O'Leary, Michael (Lab) = Michael O'Leary : 34511 +37=34548 +1433=35981 +325=36306 +2047=38353 +407=38760 +1186=39946 +3652=43598 +1089=44687 +2398=47085
+*Ryan, Richie (FG) = Richie Ryan : 48411 +23=48434 +157=48591 +316=48907 +372=49279 +690=49969 +5849=55818 +3824=59642 . .
+Yeats, Michael (FF) = Michael Yeats : 12715 +14=12729 +50=12779 +1623=14402 +141=14543 -14543 . . . .
+NT : +66 +311 +451 +2092 +590 +523 +3370 +3682 +14840
+
+@ 1979-06-07 munster | pp. 16-17 | electorate=641625 total_poll=445192 spoiled=14597 valid_poll=430595 quota=71766 seats=5
+> Maher's surplus ; Crowe's and Dunphy's votes ; French's votes ; Blair's votes ; O'Keeffe's votes ; O'Connor's votes ; Dukes's votes ; O'Donnell's surplus
+Blair, John (FG) = John Blair : 21615 +602=22217 +478=22695 +524=23219 -23219 . . . .
+*Cronin, Jerry (FF) = Jerry Cronin : 43439 +985=44424 +699=45123 +5942=51065 +1686=52751 +873=53624 +7025=60649 +773=61422 +890=62312
+Crowe, Michael (CDI) = Michael B Crowe : 2268 +80=2348 -2348 . . . . . .
+*Davern, Noel (FF) = Noel Davern : 37647 +1496=39143 +963=40106 +2599=42705 +657=43362 +437=43799 +4533=48332 +1133=49465 +727=50192
+*Desmond, Eileen (Lab) = Eileen Desmond : 53614 +916=54530 +3292=57822 +889=58711 +4230=62941 +4250=67191 +1864=69055 +3545=72600 .
+Dukes, Alan (FG) = Alan Dukes : 21510 +3156=24666 +859=25525 +131=25656 +7516=33172 +6347=39519 +566=40085 -40085 .
+Dunphy, Michael (SFWP) = Michael Dunphy : 11526 +175=11701 -11701 . . . . . .
+French, Sean (FF) = Seán French : 16655 +296=16951 +376=17327 -17327 . . . . .
+Herbert, Michael (FF) = Michael Herbert : 34034 +1179=35213 +517=35730 +2915=38645 +207=38852 +332=39184 +7127=46311 +689=47000 +754=47754
+*Maher, Thomas J. (Ind) = T J Maher : 86208 -14442=71766 . . . . . . .
+O'Connor, Timothy (FF) = Timothy O'Connor : 29595 +929=30524 +486=31010 +1905=32915 +286=33201 +655=33856 -33856 . .
+*O'Donnell, Tom (FG) = Tom G O'Donnell : 46820 +3089=49909 +928=50837 +157=50994 +3588=54582 +10946=65528 +1476=67004 +25471=92475 -20709=71766
+O'Keeffe, Jim (FG) = Jim O'Keeffe : 25664 +1539=27203 +280=27483 +184=27667 +2306=29973 -29973 . . .
+NT : . +5171 +2081 +2743 +6133 +11265 +8474 +18338
+
+@ 1979-06-07 connaught-ulster | pp. 20-21 | electorate=442471 total_poll=320713 spoiled=14547 valid_poll=306166 quota=76542 seats=3
+> Coffey's, Rodgers's and Morris's votes ; Higgins's votes ; Blaney's surplus ; McEniff's votes ; Staunton's votes ; Doolan's votes
+*Blaney, Neil (Ind) = Neil T Blaney : 81522 =81522 =81522 -4980=76542 . . .
+Coffey, Tony (SFWP) = Tony Coffey : 3329 -3329 . . . . .
+Cooney, Patrick (FG) = Paddy M Cooney : 33360 +782=34142 +2454=36596 +685=37281 +725=38006 +12019=50025 +1242=51267
+Doolan, Jim (FF) = Jim Doolan : 27739 +524=28263 +1518=29781 +825=30606 +7175=37781 +795=38576 -38576
+*Flanagan, Sean (FF) = Seán Flanagan : 38233 +420=38653 +825=39478 +1254=40732 +11677=52409 +2417=54826 +27383=82209
+Higgins, Michael D. (Lab) = Michael D Higgins : 13062 +951=14013 -14013 . . . .
+*McCartin, Joe (FG) = Joe McCartin : 47519 +470=47989 +1708=49697 +777=50474 +1222=51696 +13775=65471 +1430=66901
+McEniff, Sean (FF) = Seán McEniff : 25774 +493=26267 +515=26782 +1036=27818 -27818 . .
+Morris, Christopher (CDI) = Christopher Morris : 447 -447 . . . . .
+Rodgers, Seamus (SFWP) = Seamus Rodgers : 2696 -2696 . . . . .
+Staunton, Myles (FG) = Myles Staunton : 32485 +288=32773 +2570=35343 +403=35746 +443=36189 -36189 .
+NT : +2544 +4423 . +6576 +7183 +8521
+
+@ 1984-06-14 dublin | pp. 4-5 | electorate=704873 total_poll=288831 spoiled=6153 valid_poll=282678 quota=56536 seats=4
+> Fettes's votes ; De Courcy Ireland's votes ; Ross's votes ; Noonan's votes ; Loftus's votes ; Geraghty's votes ; Tunney's votes
+*Andrews (FF) = Niall Andrews : 32512 +180=32692 +144=32836 +428=33264 +1375=34639 +2034=36673 +2189=38862 +13083=51945
+*Banotti (FG) = Mary Banotti : 42660 +611=43271 +793=44064 +2590=46654 +267=46921 +3648=50569 +1990=52559 +755=53314
+Cluskey (LAB) = Frank Cluskey : 28384 +462=28846 +988=29834 +1068=30902 +1082=31984 +3701=35685 +11366=47051 +1403=48454
+De Courcy Ireland (DSP) = John De Courcy Ireland : 5350 +772=6122 -6122 . . . . .
+Dublin Bay Loftus = Seán Loftus : 17385 +1113=18498 +1298=19796 +1780=21576 +1719=23295 -23295 . .
+Fettes (GA) = Christopher Fettes : 5242 -5242 . . . . . .
+Geraghty (WP) = Des Geraghty : 19590 +490=20080 +1016=21096 +636=21732 +4403=26135 +3165=29300 -29300 .
+*Lemass (FF) = Eileen Lemass : 31350 +133=31483 +107=31590 +300=31890 +1121=33011 +1891=34902 +1932=36834 +17069=53903
+Noonan (SF) = John Noonan : 14604 +126=14730 +114=14844 +115=14959 -14959 . . .
+Ross = Shane Ross : 8099 +603=8702 +903=9605 -9605 . . . .
+*Ryan (FG) = Richie Ryan : 47014 +372=47386 +399=47785 +1787=49572 +242=49814 +3229=53043 +1389=54432 +1326=55758
+Tunney (FF) = Jim Tunney : 30488 +100=30588 +53=30641 +204=30845 +1124=31969 +1523=33492 +1813=35305 -35305
+NT : +280 +307 +697 +3626 +4104 +8621 +1669
+
+@ 1984-06-14 leinster | pp. 4-5 | electorate=545878 total_poll=268491 spoiled=9197 valid_poll=259294 quota=64824 seats=3
+> Carroll's, Dwyer's, McManus's & Sharkey's votes ; Bolger's votes ; Clinton's surplus
+Bolger (FG) = Deirdre Bolger : 33208 +1362=34570 -34570 .
+Carroll (SF) = John Carroll : 4396 -4396 . .
+*Clinton (FG) = Mark Clinton : 61669 +1490=63159 +28932=92091 -27267=64824
+Dwyer (SF) = James Dwyer : 2245 -2245 . .
+*Fitzsimons (FF) = Jim Fitzsimons : 57321 +2707=60028 +966=60994 +2941=63935
+Keating (LAB) = Justin Keating : 30773 +4535=35308 +2448=37756 +15796=53552
+*Lalor (FF) = Paddy Lalor : 56191 +2989=59180 +748=59928 +1349=61277
+McManus (WP) = Liz McManus : 8943 -8943 . .
+Sharkey (SF) = Martin Sharkey : 4548 -4548 . .
+NT : +7049 +1476 +7181
+
+@ 1984-06-14 munster | pp. 6-7 | electorate=691076 total_poll=349179 spoiled=6216 valid_poll=342963 quota=57161 seats=5
+> Behal's votes ; Sherlock's votes ; Maher's surplus ; Desmond's votes ; O'Donnell's surplus ; Raftery's surplus
+*Barrett (FF) = Sylvester Barrett : 47622 +1325=48947 +1048=49995 +188=50183 +1836=52019 +344=52363 +645=53008
+Behal (SF) = Richard Behal : 12829 -12829 . . . . .
+Davern (FF) = Noel Davern : 42863 +1237=44100 +1297=45397 +306=45703 +1941=47644 +355=47999 +695=48694
+Desmond (LAB) = Eileen Desmond : 26162 +918=27080 +4294=31374 +786=32160 -32160 . .
+*Fitzgerald (FF) = Gene Fitzgerald : 43036 +951=43987 +2192=46179 +319=46498 +2958=49456 +273=49729 +849=50578
+*Maher = T J Maher : 55079 +1761=56840 +3298=60138 -2977=57161 . . .
+*O'Donnell (FG) = Tom G O'Donnell : 53832 +481=54313 +1376=55689 +234=55923 +10614=66537 -9376=57161 .
+*Raftery (FG) = Tom Raftery : 44236 +165=44401 +1405=45806 +263=46069 +6584=52653 +7315=59968 -2807=57161
+Sherlock (WP) = Joe Sherlock : 17304 +2641=19945 -19945 . . . .
+NT : +3350 +5035 +881 +8227 +1089 +618
+
+@ 1984-06-14 connaught-ulster | pp. 6-7 | electorate=471577 total_poll=241244 spoiled=5763 valid_poll=235481 quota=58871 seats=3
+> Brick's votes ; McGing's votes ; Fullerton's votes ; O'Foighil's votes ; Higgins's votes ; O'Caolain's votes ; Murrin's votes ; McCartin's surplus
+Blaney = Neil T Blaney : 32504 +371=32875 +747=33622 +1757=35379 +231=35610 +1730=37340 +3075=40415 +1909=42324 +2106=44430
+Brick (WP) = James Brick : 2612 -2612 . . . . . . .
+*Flanagan (FF) = Seán Flanagan : 40760 +257=41017 +407=41424 +191=41615 +173=41788 +869=42657 +364=43021 +894=43915 +2095=46010
+Fullerton (SF) = Edward Fullerton : 5771 +125=5896 +810=6706 -6706 . . . . .
+Higgins (LAB) = Michael D Higgins : 8337 +868=9205 +196=9401 +186=9587 +401=9988 -9988 . . .
+*MacSharry (FF) = Ray MacSharry : 56803 +152=56955 +297=57252 +466=57718 +178=57896 +844=58740 +708=59448 . .
+*McCartin (FG) = Joe McCartin : 51164 +129=51293 +252=51545 +207=51752 +3239=54991 +2256=57247 +514=57761 +18913=76674 -17803=58871
+McGing (SF) = Mary McGing : 4176 +118=4294 -4294 . . . . . .
+Murrin (FG) = Joseph Murrin : 20107 +97=20204 +211=20415 +153=20568 +2622=23190 +1964=25154 +305=25459 -25459 .
+O'Caolain (SF) = Caoimhghin O Caolain : 6103 +55=6158 +1009=7167 +2876=10043 +116=10159 +258=10417 -10417 . .
+O'Foighil (FG) = Pol O'Foighil : 7144 +70=7214 +68=7282 +41=7323 -7323 . . . .
+NT : +370 +297 +829 +363 +2067 +5451 +3743 +13602
+
+@ 1989-06-15 dublin | pp. 4-5 | electorate=713183 total_poll=455539 spoiled=7137 valid_poll=448402 quota=89681 seats=4
+> Cahill's and Speed's votes ; O'Malley's votes ; Crotty's votes ; Harney's votes ; Sargent's votes
+*Andrews (FF) = Niall Andrews : 72057 +975=73032 +975=74007 +2859=76866 +3144=80010 +5551=85561
+*Banotti (FG) = Mary Banotti : 50666 +286=50952 +15224=66176 +2797=68973 +14516=83489 +9931=93420
+Cahill = Tim Cahill : 1668 -1668 . . . .
+Crotty = Raymond Crotty : 25525 +2329=27854 +559=28413 -28413 . .
+*De Rossa (WP) = Proinsias de Rossa : 71041 +2815=73856 +1065=74921 +5554=80475 +4868=85343 +11658=97001
+*Desmond (LAB) = Barry Desmond : 57225 +960=58185 +2365=60550 +3772=64322 +7774=72096 +10168=82264
+Harney (PD) = Mary Harney : 36402 +371=36773 +3456=40229 +2142=42371 -42371 .
+Lemass (FF) = Eileen Lemass : 58345 +836=59181 +711=59892 +2204=62096 +3664=65760 +5157=70917
+O'Malley (FG) = Chris O'Malley : 26574 +321=26895 -26895 . . .
+Sargent (GP) = Trevor Sargent : 37317 +2285=39602 +1165=40767 +6145=46912 +4287=51199 -51199
+Speed (SF) = Ann Speed : 11582 -11582 . . . .
+NT : +2072 +1375 +2940 +4118 +8734
+
+@ 1989-06-15 leinster | pp. 4-5 | electorate=571694 total_poll=391697 spoiled=14106 valid_poll=377591 quota=94398 seats=3
+> De Groot's votes ; Moore's votes ; Boland's votes ; McGeough's votes ; Dunphy's votes ; Murphy's and Enright's votes ; English's votes ; Dardis's votes ; McDonald's votes ; Cooney's surplus
+Bell (LAB) = Michael Bell : 49766 +104=49870 +84=49954 +344=50298 +239=50537 +567=51104 +4650=55754 +5852=61606 +4062=65668 +2347=68015 +7224=75239
+Boland = Kevin Boland : 3362 +100=3462 +34=3496 -3496 . . . . . . .
+*Cooney (FG) = Paddy M Cooney : 65775 +151=65926 +36=65962 +468=66430 +74=66504 +229=66733 +1230=67963 +3326=71289 +11412=82701 +29359=112060 -17662=94398
+Dardis (PD) = John Dardis : 31623 +107=31730 +59=31789 +370=32159 +35=32194 +199=32393 +1310=33703 +3787=37490 -37490 . .
+De Groot = Cornelius de Groot : 1626 -1626 . . . . . . . . .
+Dunphy (SF) = Kevin Dunphy : 4534 +86=4620 +416=5036 +293=5329 +2064=7393 -7393 . . . . .
+English (GP) = Seán English : 23724 +198=23922 +70=23992 +317=24309 +92=24401 +761=25162 +2037=27199 -27199 . . .
+Enright (WP) = Michael Enright : 9451 +280=9731 +66=9797 +185=9982 +111=10093 +610=10703 -10703 . . . .
+*Fitzsimons (FF) = Jim Fitzsimons : 63797 +109=63906 +88=63994 +350=64344 +184=64528 +686=65214 +1260=66474 +3165=69639 +3100=72739 +1265=74004 +1245=75249
+*Lalor (FF) = Paddy Lalor : 75627 +88=75715 +141=75856 +342=76198 +172=76370 +544=76914 +1839=78753 +2802=81555 +3535=85090 +3778=88868 +1605=90473
+McDonald (FG) = Charles McDonald : 35792 +71=35863 +81=35944 +119=36063 +105=36168 +199=36367 +1543=37910 +2052=39962 +6969=46931 -46931 .
+McGeough (SF) = Pearse McGeough : 3001 +8=3009 +854=3863 +67=3930 -3930 . . . . . .
+Moore (SF) = Terry Moore : 2424 +14=2438 -2438 . . . . . . . .
+Murphy (WP) = Catherine Murphy : 7089 +36=7125 +196=7321 +92=7413 +271=7684 +471=8155 -8155 . . . .
+NT : +274 +313 +549 +583 +3127 +4989 +6215 +8412 +10182 +7588
+
+@ 1989-06-15 munster | pp. 6-7 | electorate=703913 total_poll=505219 spoiled=10786 valid_poll=494433 quota=82406 seats=5
+> Cox's surplus ; ATHC Fitzsimons, O'Shea, Salter-Townsend votes ; Ferris's votes ; Noonan's votes ; Sherlock's votes ; Ryan's votes ; Fahey's votes ; Fitzgerald's surplus ; Raftery's votes
+Abbey of the Holy Cross Fitzsimons = Abbey of the Holy Cross Fitzsimons : 1794 +18=1812 -1812 . . . . . . .
+*Cox (PD) = Pat Cox : 85558 -3152=82406 =82406 =82406 =82406 =82406 =82406 =82406 =82406 =82406
+*Cushnahan (FG) = John Cushnahan : 43326 +882=44208 +896=45104 +932=46036 +1155=47191 +1547=48738 +1659=50397 +1047=51444 +164=51608 +27450=79058
+Desmond (LAB) = Eileen Desmond : 29979 +376=30355 +475=30830 +4879=35709 +2342=38051 +7633=45684 +3751=49435 +1677=51112 +222=51334 +4073=55407
+Fahey (FF) = Jackie Fahey : 37290 +140=37430 +489=37919 +1073=38992 +425=39417 +953=40370 +2241=42611 -42611 . .
+Ferris (LAB) = Michael Ferris : 13843 +84=13927 +223=14150 -14150 . . . . . .
+*Fitzgerald (FF) = Gene Fitzgerald : 64139 +211=64350 +381=64731 +546=65277 +1314=66591 +2397=68988 +3401=72389 +20102=92491 -10085=82406 =82406
+*Lane (FF) = Paddy Lane : 41152 +199=41351 +207=41558 +466=42024 +492=42516 +1026=43542 +2761=46303 +8921=55224 +9063=64287 +1384=65671
+*Maher = T J Maher : 55499 +473=55972 +681=56653 +1671=58324 +2527=60851 +2664=63515 +5380=68895 +2328=71223 +515=71738 +7369=79107
+Noonan = Joe Noonan : 15975 +101=16076 +390=16466 +196=16662 -16662 . . . . .
+O'Shea = William O'Shea : 2011 +10=2021 -2021 . . . . . . .
+Raftery (FG) = Tom Raftery : 43528 +397=43925 +572=44497 +426=44923 +1758=46681 +1970=48651 +1320=49971 +545=50516 +121=50637 -50637
+Ryan = Paddy Ryan : 30934 +71=31005 +351=31356 +665=32021 +1008=33029 +2590=35619 -35619 . . .
+Salter-Townsend = George Salter Townshend : 2577 +18=2595 -2595 . . . . . . .
+Sherlock (WP) = Joe Sherlock : 26828 +172=27000 +382=27382 +839=28221 +2489=30710 -30710 . . . .
+NT : . +1381 +2457 +3152 +9930 +15106 +7991 . +10361
+
+@ 1989-06-15 connaught-ulster | pp. 6-7 | electorate=464661 total_poll=322664 spoiled=10362 valid_poll=312302 quota=78076 seats=3
+> Guy's votes ; Rodgers's votes ; McPhillips's votes ; O'Caolain's votes ; Brick's votes ; P. Doherty's and Lupton's votes ; Harte's votes ; Molloy's votes
+*Blaney = Neil T Blaney : 52852 +223=53075 +847=53922 +503=54425 +1556=55981 +959=56940 +3014=59954 +3239=63193 +6664=69857
+Brick (WP) = James Brick : 4759 +81=4840 +493=5333 +1377=6710 +131=6841 -6841 . . .
+Doherty, P. (SF) = Pat Doherty : 7716 +403=8119 +118=8237 +78=8315 +2353=10668 +426=11094 -11094 . .
+Doherty, S. (FF) = Seán Doherty : 48288 +79=48367 +202=48569 +156=48725 +461=49186 +288=49474 +1220=50694 +868=51562 +2079=53641
+Guy (SF) = Dermot Guy : 1697 -1697 . . . . . . .
+Harte (FG) = Paddy Harte : 30745 +53=30798 +427=31225 +334=31559 +156=31715 +422=32137 +2526=34663 -34663 .
+*Killilea (FF) = Mark Killilea : 53842 +108=53950 +172=54122 +273=54395 +273=54668 +427=55095 +2591=57686 +1109=58795 +8451=67246
+Lupton (FG) = Angela Lupton : 10165 +47=10212 +42=10254 +299=10553 +62=10615 +539=11154 -11154 . .
+*McCartin (FG) = Joe McCartin : 46523 +56=46579 +115=46694 +351=47045 +283=47328 +261=47589 +5148=52737 +18354=71091 +13606=84697
+McPhillips (LAB) = Ivan P McPhillips : 4969 +43=5012 +294=5306 -5306 . . . . .
+Molloy (PD) = Bobby Molloy : 40476 +88=40564 +190=40754 +859=41613 +191=41804 +1450=43254 +2367=45621 +2606=48227 -48227
+O'Caolain (SF) = Caoimhghin O Caolain : 6173 +268=6441 +112=6553 +103=6656 -6656 . . . .
+Rodgers (WP) = Seamus Rodgers : 4097 +15=4112 -4112 . . . . . .
+NT : +233 +1100 +973 +1190 +2069 +5382 +8487 +17427
+
+@ 1994-06-09 dublin | inside table, Dublin | electorate=755486 total_poll=280761 spoiled=2917 valid_poll=277844 quota=55569 seats=4
+> Burns's votes ; Madigan's votes ; O'Toole's votes ; Braiden's votes ; O'Byrnes's votes ; Murphy's votes ; Stafford's votes ; McGiolla's votes ; Guerin's votes ; McKenna's surplus ; Rabbitte's votes
+*ANDREWS, Niall (FF) = Niall Andrews : 36877 +58=36935 +618=37553 +580=38133 +3139=41272 +499=41771 +1024=42795 +10671=53466 +1312=54778 +2126=56904 . .
+*BANOTTI, Mary (FG) = Mary Banotti : 38053 +107=38160 +738=38898 +86=38984 +873=39857 +2142=41999 +462=42461 +504=42965 +874=43839 +2682=46521 +511=47032 +6865=53897
+BRAIDEN, Olive (FF) = Olive Braiden : 8237 +37=8274 +145=8419 +154=8573 -8573 . . . . . . .
+BURNS, John (NLP) = John Burns : 1705 x . . . . . . . . . .
+GUERIN, Orla (LAB) = Orla Guerin : 16674 +91=16765 +197=16962 +341=17303 +674=17977 +334=18311 +216=18527 +402=18929 +1296=20225 -20225 . .
+McGIOLLA, Tomás (WP) = Tomas MacGiolla : 15830 +135=15965 +284=16249 +1089=17338 +209=17547 +216=17763 +448=18211 +368=18579 -18579 . . .
+MADIGAN, Paddy (NP) = Paddy Madigan : 6903 +203=7106 -7106 . . . . . . . . .
+*MALONE, Bernie (LAB) = Bernie Malone : 22419 +91=22510 +368=22878 +515=23393 +695=24088 +725=24813 +444=25257 +1012=26269 +2479=28748 +7976=36724 +628=37352 +10344=47696
+*McKENNA, Patricia (Green) = Patricia McKenna : 40388 +540=40928 +1620=42548 +2800=45348 +710=46058 +1493=47551 +2448=49999 +880=50879 +4054=54933 +2816=57749 -2180=55569 .
+MITCHELL, Jim (FG) = Jim Mitchell : 28116 +64=28180 +647=28827 +154=28981 +262=29243 +1461=30704 +1495=32199 +838=33037 +1969=35006 +1031=36037 +173=36210 +5902=42112
+MURPHY, Eamonn = Eamonn Murphy : 9296 +89=9385 +583=9968 +392=10360 +71=10431 +136=10567 -10567 . . . . .
+O'BYRNES, Stephen (PD) = Stephen O'Byrnes : 8212 +42=8254 +485=8739 +89=8828 +111=8939 -8939 . . . . . .
+O'TOOLE, Larry (SF) = Larry O'Toole : 8190 +38=8228 +128=8356 -8356 . . . . . . . .
+RABBITTE, Pat (DL) = Pat Rabbitte : 24133 +86=24219 +426=24645 +561=25206 +254=25460 +1176=26636 +418=27054 +478=27532 +3968=31500 +2177=33677 +533=34210 x
+STAFFORD, John (FF) = John Stafford : 12811 +27=12838 +340=13178 +483=13661 +1298=14959 +211=15170 +1179=16349 -16349 . . . .
+NT : +97 +527 +1112 +277 +546 +2433 +1196 +2627 +1417 +335 +11099
+
+@ 1994-06-09 leinster | inside table, Leinster | electorate=624561 total_poll=269044 spoiled=6599 valid_poll=262445 quota=52490 seats=4
+> Mullins's and Sweetman's votes ; Bhreathnach's votes ; Jack Fitzsimons's votes ; Dardis's votes ; Pattison's votes ; Bell's votes
+*AHERN Nuala (Green) = Nuala Ahern : 30997 +1305=32302 +1547=33849 +1863=35712 +2234=37946 +1351=39297 +6524=45821
+BARNES Monica (FG) = Monica Barnes : 29958 +277=30235 +213=30448 +501=30949 +2743=33692 +1378=35070 +4448=39518
+BELL Michael (LAB) = Michael Bell : 22987 +199=23186 +629=23815 +627=24442 +924=25366 +9560=34926 -34926
+BREATHNACH Lucilita (SF) = Lucillita Bhreathnach : 6523 +104=6627 -6627 . . . .
+DARDIS John (PD) = John Dardis : 12591 +328=12919 +133=13052 +420=13472 -13472 . .
+FITZSIMONS Jack (NP) = Jack Fitzsimons : 6752 +510=7262 +540=7802 -7802 . . .
+*FITZSIMONS Jim (FF) = Jim Fitzsimons : 41375 +236=41611 +905=42516 +1168=43684 +1118=44802 +824=45626 +4637=50263
+*GILLIS Alan (FG) = Allan Gillis : 42826 +330=43156 +190=43346 +447=43793 +3319=47112 +1197=48309 +2587=50896
+*HYLAND Liam (FF) = Liam Hyland : 46448 +289=46737 +518=47255 +983=48238 +998=49236 +2307=51543 +2618=54161
+MULLINS Thomas (NLP) = Tom Mullins : 1180 -1180 . . . . .
+PATTISON Seamus (LAB) = Seamus Pattison : 17580 +289=17869 +271=18140 +338=18478 +475=18953 -18953 .
+SWEETMAN Peter = Peter Sweetman : 3228 -3228 . . . . .
+NT : +541 +1681 +1455 +1661 +2336 +14112
+
+@ 1994-06-09 munster | inside table, Munster | electorate=755176 total_poll=369890 spoiled=5319 valid_poll=364571 quota=72915 seats=4
+> Crowley's surplus ; Riordan, Moloney, Luck's votes ; McCarthy's votes ; O'Regan's votes ; Boyle's votes ; Lynch's votes ; Lane's votes ; Bennis's votes ; Collins's surplus ; Kemmy's votes ; Raftery's votes
+BENNIS, Nora (NP) = Nora Bennis : 18424 +547=18971 +321=19292 +513=19805 +460=20265 +1598=21863 +2374=24237 +745=24982 -24982 . . .
+BOYLE, Dan (GREEN) = Dan Boyle : 10033 +289=10322 +339=10661 +734=11395 +576=11971 -11971 . . . . . .
+*COLLINS, Gerard (FF) = Gerry Collins : 49677 +4722=54399 +131=54530 +517=55047 +475=55522 +724=56246 +1018=57264 +13570=70834 +4693=75527 -2612=72915 . .
+*COX, Pat (NP) = Pat Cox : 27920 +1149=29069 +264=29333 +408=29741 +659=30400 +1505=31905 +1983=33888 +1903=35791 +3975=39766 +909=40675 +7858=48533 +3962=52495
+*CROWLEY, Brian (FF) = Brian Crowley : 84463 -11548=72915 . . . . . . . . . .
+*CUSHNAHAN, John (FG) = John Cushnahan : 36906 +413=37319 +129=37448 +105=37553 +283=37836 +652=38488 +843=39331 +1113=40444 +2282=42726 +389=43115 +3774=46889 +25129=72018
+KEMMY, Jim (LAB) = Jim Kemmy : 25486 +616=26102 +157=26259 +444=26703 +1139=27842 +1606=29448 +3707=33155 +772=33927 +2197=36124 +409=36533 -36533 .
+LANE, Paddy (FF) = Paddy Lane : 19369 +1681=21050 +81=21131 +299=21430 +212=21642 +372=22014 +334=22348 x . . . .
+LUCK, Stewart (NLP) = Stewart Luck : 890 +44=934 -934 . . . . . . . . .
+LYNCH, Kathleen (DL) = Kathleen Lynch : 15573 +554=16127 +155=16282 +328=16610 +706=17316 +1632=18948 x . . . . .
+McCARTHY, Kieran (SF) = Kieran McCarthy : 5171 +114=5285 +106=5391 -5391 . . . . . . . .
+MOLONEY, Conor (NP) = Conor Moloney : 858 +43=901 -901 . . . . . . . . .
+O'MALLEY, Des (PD) = Des O'Malley : 31674 +613=32287 +153=32440 +156=32596 +332=32928 +988=33916 +2041=35957 +1221=37178 +1987=39165 +351=39516 +5855=45371 +4284=49655
+O'REGAN, Martin (WP) = Martin O'Regan : 6270 +97=6367 +157=6524 +457=6981 -6981 . . . . . . .
+RAFTERY, Tom (FG) = Tom Raftery : 31250 +646=31896 +116=32012 +118=32130 +268=32398 +525=32923 +1709=34632 +802=35434 +2284=37718 +314=38032 +2649=40681 -40681
+RIORDAN, Denis (NP) = Denis Riordan : 607 +20=627 -627 . . . . . . . . .
+NT : +0 +353 +1312 +1871 +2369 +4939 +2222 +7564 +240 +16397 +7306
+
+@ 1994-06-09 connaught-ulster | inside table, Connacht-Ulster | electorate=496352 total_poll=237601 spoiled=4971 valid_poll=232630 quota=58158 seats=3
+> Douthwaite & Lacey's votes ; Doherty's votes ; Molloy's votes ; Gallagher Ann votes
+DOHERTY, Pat (SF) = Pat Doherty : 13939 +726=14665 -14665 . .
+DOUTHWAITE, Richard (Green) = Richard Douthwaite : 8628 -8628 . . .
+GALLAGHER, Ann (LAB) = Ann Gallagher : 19826 +2369=22195 +3108=25303 +2572=27875 x
+*GALLAGHER, Pat the Cope (FF) = Pat Gallagher : 53171 +951=54122 +3535=57657 +1715=59372 .
+HIGGINS, Jim (FG) = Jim Higgins : 30947 +1153=32100 +668=32768 +4367=37135 +5018=42153
+*KILLILEA, Mark (FF) = Mark Killilea : 45638 +807=46445 +1055=47500 +5530=53030 +6743=59773
+LACEY, Mary Louise (NLP) = Mary Louise Lacey : 1223 -1223 . . .
+*McCARTIN, Joe (FG) = Joe McCartin : 38039 +822=38861 +600=39461 +4435=43896 +5475=49371
+MOLLOY, Bobby (PD) = Bobby Molloy : 21219 +1565=22784 +754=23538 -23538 .
+NT : +1458 +4945 +4919 +10639
+
+@ 2014-05-23 dublin | PDF p. 2 | electorate=820668 total_poll=358943 spoiled=6368 valid_poll=352575 quota=88144 seats=3
+> Darcy, T’s, Tallon, J’s, Whitehead, R’s and Wise, D’s Votes ; Smith, B’s Votes ; Costello, E’s Votes ; Murphy, P’s Votes ; Fitzpatrick, M’s Votes ; Boylan, L’s Surplus
+*BOYLAN, LYNN (S.F.) = Lynn Boylan : 83264 +1025=84289 +5475=89764 =89764 =89764 =89764 -1620=88144
+*CHILDERS, NESSA (NON-P.) = Nessa Childers : 35939 +1767=37706 +4081=41787 +4744=46531 +13424=59955 +12458=72413 +1185=73598
+Costello, Emer (Lab.) = Emer Costello : 25961 +271=26232 +962=27194 -27194 . . .
+Darcy, Thomas (D.D.I.) = Tom Darcy : 4022 -4022 . . . . .
+Fitzpatrick, Mary (F.F.) = Mary Fitzpatrick : 44283 +671=44954 +825=45779 +2581=48360 +2225=50585 -50585 .
+*HAYES, BRIAN (F.G.) = Brian Hayes : 54676 +456=55132 +524=55656 +7935=63591 +1541=65132 +8185=73317 +88=73405
+Murphy, Paul (S.P.) = Paul Murphy : 29953 +1357=31310 +8003=39313 +2060=41373 -41373 . .
+Ryan, Eamon (G.P.) = Eamon Ryan : 44078 +1095=45173 +2083=47256 +5923=53179 +6624=59803 +12106=71909 +347=72256
+Smith, Brid (P.B.P.A.) = Brid Smith : 23875 +1664=25539 -25539 . . . .
+Tallon, Jim (Non-P.) = Jim Tallon : 2244 -2244 . . . . .
+Whitehead, Raymond Patrick (D.D.I.) = Raymond Whitehead : 3133 -3133 . . . . .
+Wise, Damon Matthew (F.N.) = Damon Wise : 1147 -1147 . . . . .
+NT : +2240 +3586 +3951 +17559 +17836 .
+NT= : 2240 5826 9777 27336 45172 45172
+
+@ 2014-05-23 midlands-north-west | PDF p. 3 | electorate=1202997 total_poll=663703 spoiled=17258 valid_poll=646445 quota=129290 seats=4
+> Dearey, M's, Fay, T's, Fitzsimons, M's, Gilroy, B's and Níc Fhearraigh, C's, Votes ; Higgins, L's Votes ; Mullen, R's Votes ; Higgins, J's Votes ; McGuinness, M's Surplus ; Byrne, T's Votes ; Carthy, M's Surplus
+Byrne, Thomas (F.F.) = Thomas Byrne : 55384 +1144=56528 +1977=58505 +3830=62335 +1057=63392 +665=64057 -64057 .
+*CARTHY, MATT (S.F.) = Matt Carthy : 114727 +2943=117670 +3053=120723 +4253=124976 +1516=126492 +643=127135 +7911=135046 -5756=129290
+Dearey, Mark (G.P.) = Mark Dearey : 9520 -9520 . . . . . .
+Fay, T.J. (Non-P.) = T J Fay : 2002 -2002 . . . . . .
+Fitzsimons, Mark (Non-P.) = Mark Fitzsimons : 2424 -2424 . . . . . .
+*FLANAGAN, LUKE 'MING' (NON-P.) = Luke Flanagan : 124063 +5498=129561 =129561 =129561 =129561 =129561 =129561 =129561
+Gallagher, Pat 'The Cope' (F.F.) = Pat Gallagher : 59562 +904=60466 +1605=62071 +3654=65725 +1881=67606 +834=68440 +34475=102915 +3330=106245
+Gilroy, Ben (D.D.I.) = Ben Gilroy : 7683 -7683 . . . . . .
+*HARKIN, MARIAN (NON-P.) = Marian Harkin : 68986 +3059=72045 +5753=77798 +11813=89611 +5966=95577 +4266=99843 +5658=105501 +1019=106520
+Higgins, Jim (F.G.) = Jim Higgins : 39908 +554=40462 +2830=43292 +1768=45060 -45060 . . .
+Higgins, Lorraine (Lab.) = Lorraine Higgins : 31951 +1793=33744 -33744 . . . . .
+*MCGUINNESS, MAIREAD (F.G.) = Mairead McGuinness : 92080 +1939=94019 +8006=102025 +5664=107689 +28009=135698 -6408=129290 =129290 =129290
+Mullen, Ronan (Non-P.) = Ronan Mullen : 36326 +1934=38260 +2904=41164 -41164 . . . .
+Níc Fhearraigh, Cordelia (F.N.) = Cordeila Nic Fhearraigh : 1829 -1829 . . . . . .
+NT : +3690 +7616 +10182 +6631 . +16013 +1407
+NT= : 3690 11306 21488 28119 28119 44132 45539
+
+@ 2014-05-23 south | PDF p. 4 | electorate=1221683 total_poll=679296 spoiled=21798 valid_poll=657498 quota=131500 seats=4
+> Crowley, B’s Surplus ; O’Loughlin, P’s and Ó Riordáin, D’s Votes ; Van De Ven, J’s Votes ; Godsil, J’s Votes ; Cahill, R’s Votes ; Heaney, T’s Votes ; Ní Riada, L’s Surplus ; O’Sullivan, G’s Votes ; Prendergast, P’s Votes ; O’Flynn, D’s Votes ; Hartley, K’s Votes
+Cahill, Richard = Richard Cahill : 10719 +942=11661 +747=12408 +744=13152 +2158=15310 -15310 . . . . . .
+*CLUNE, DEIRDRE (F.G.) = Deirdre Clune : 47453 +4397=51850 +247=52097 +198=52295 +503=52798 +1283=54081 +1212=55293 +47=55340 +2971=58311 +6578=64889 +4120=69009 +5361=74370
+*CROWLEY, BRIAN (F.F.) = Brian Crowley : 180329 -48829=131500 =131500 =131500 =131500 =131500 =131500 =131500 =131500 =131500 =131500 =131500
+Godsil, Jillian (Non-P.) = Jillian Godsil : 9179 +650=9829 +778=10607 +924=11531 -11531 . . . . . . .
+Harris, Simon (F.G.) = Simon Harris : 51483 +2429=53912 +249=54161 +350=54511 +762=55273 +777=56050 +641=56691 +47=56738 +2318=59056 +4480=63536 +2525=66061 +4747=70808
+Hartley, Kieran (F.F.) = Kieran Hartley : 29987 +20362=50349 +304=50653 +300=50953 +522=51475 +1006=52481 +1994=54475 +84=54559 +2187=56746 +2976=59722 +4635=64357 -64357
+Heaney, Theresa (C.D.) = Theresa Heaney : 13569 +1108=14677 +482=15159 +496=15655 +1361=17016 +2098=19114 -19114 . . . . .
+*KELLY, SEÁN (F.G.) = Seán Kelly : 83520 +8522=92042 +313=92355 +403=92758 +348=93106 +1160=94266 +1417=95683 +53=95736 +2910=98646 +7422=106068 +7243=113311 +8255=121566
+*NÍ RIADA, LIADH (S.F.) = Liadh Ní Riada : 125309 +4648=129957 +883=130840 +1750=132590 =132590 =132590 =132590 -1090=131500 =131500 =131500 =131500 =131500
+O’Flynn, Diarmuid Patrick = Diarmuid O'Flynn : 30323 +1326=31649 +1662=33311 +1529=34840 +1358=36198 +2762=38960 +4668=43628 +395=44023 +4102=48125 +3262=51387 -51387 .
+O’Loughlin, Peter = Peter O'Loughlin : 6561 +439=7000 -7000 . . . . . . . . .
+Ó Riordáin, Dónal (F.N.) = Donal O'Riordain : 1634 +132=1766 -1766 . . . . . . . . .
+O’Sullivan, Grace (G.P.) = Grace O'Sullivan : 27860 +1500=29360 +639=29999 +1076=31075 +887=31962 +867=32829 +1614=34443 +164=34607 -34607 . . .
+Prendergast, Phil (Lab.) = Phil Prendergast : 30317 +2043=32360 +304=32664 +483=33147 +413=33560 +590=34150 +724=34874 +65=34939 +7274=42213 -42213 . .
+Van de Ven, Jan (D.D.I.) = Jan Van de Ven : 9255 +331=9586 +539=10125 -10125 . . . . . . . .
+NT : . +1619 +1872 +3219 +4767 +6844 +235 +12845 +17495 +32864 +45994
+NT= : . 1619 3491 6710 11477 18321 18556 31401 48896 81760 127754
+
+@ 2019-05-24 dublin | PDF pp. 2-4 | electorate=884118 total_poll=379292 spoiled=15345 valid_poll=363947 quota=72790 seats=4
+> Lowth, T’s Surplus ; Mullen, M’s Votes ; McNiffe, A’s Votes ; Kelly, H’s Votes ; Murphy, E’s Votes ; Ryan, É’s Votes ; Harrold, R’s Surplus ; Gilroy, B’s Votes ; O’Doherty, G’s Votes ; Higgins, A’s Votes ; Brien, G’s Votes ; Durkan, M’s Votes ; White, A’s Votes ; Gannon, G’s Votes ; Boylan, L’s Votes
+*ANDREWS, BARRY (F.F.) = Barry Andrews : 51420 +26=51446 +60=51506 +93=51599 +109=51708 +205=51913 +84=51997 +81=52078 +373=52451 +708=53159 +821=53980 +438=54418 +1692=56110 +3509=59619 +3558=63177 +5775=68952
+Boylan, Lynn (S.F.) = Lynn Boylan : 39387 +41=39428 +29=39457 +69=39526 +120=39646 +55=39701 +344=40045 +425=40470 +1316=41786 +531=42317 +556=42873 +2343=45216 +336=45552 +1152=46704 +4928=51632 -51632
+Brien, Gillian (S.P.B.P.) = Gillian Brien : 10864 +32=10896 +22=10918 +50=10968 +38=11006 +30=11036 +334=11370 +1764=13134 +450=13584 +328=13912 +446=14358 -14358 . . . .
+*CUFFE, CIARÁN (G.P.) = Ciarán Cuffe : 63849 +46=63895 +102=63997 +317=64314 +92=64406 +182=64588 +265=64853 +438=65291 +392=65683 +687=66370 +2912=69282 +1973=71255 +1773=73028 =73028 =73028 =73028
+*DALY, CLARE (I.4.C.) = Clare Daly : 42305 +39=42344 +47=42391 +142=42533 +140=42673 +71=42744 +656=43400 +759=44159 +1411=45570 +1280=46850 +1709=48559 +3823=52382 +548=52930 +2822=55752 +9931=65683 +22087=87770
+Durkan, Mark (F.G.) = Mark Durkan : 16473 +15=16488 +46=16534 +28=16562 +75=16637 +67=16704 +29=16733 +45=16778 +97=16875 +269=17144 +336=17480 +169=17649 -17649 . . .
+*FITZGERALD, FRANCES (F.G.) = Frances Fitzgerald : 59067 +22=59089 +46=59135 +115=59250 +67=59317 +58=59375 +73=59448 +127=59575 +149=59724 +338=60062 +1466=61528 +352=61880 +10566=72446 +6134=78580 =78580 =78580
+Gannon, Gary (S.D.) = Garry Gannon : 20331 +29=20360 +38=20398 +109=20507 +71=20578 +69=20647 +355=21002 +559=21561 +493=22054 +372=22426 +1625=24051 +1451=25502 +413=25915 +3805=29720 -29720 .
+Gilroy, Ben = Ben Gilroy : 7594 +33=7627 +21=7648 +41=7689 +362=8051 +399=8450 +61=8511 +98=8609 -8609 . . . . . . .
+Harrold, Rita (S.P.B.P.) = Rita Harrold : 4967 +32=4999 +29=5028 +60=5088 +37=5125 +46=5171 +436=5607 -5607 . . . . . . . .
+Higgins, Alice-Mary = Alice Mary Higgins : 10846 +21=10867 +40=10907 +138=11045 +84=11129 +99=11228 +206=11434 +317=11751 +288=12039 +848=12887 -12887 . . . . .
+Kelly, Herman = Hermann Kelly : 2441 +32=2473 +33=2506 +33=2539 -2539 . . . . . . . . . . .
+Lowth, Tony Bosco = Tony Lowth : 727 -727 . . . . . . . . . . . . . .
+McNiffe, Aisling = Aisling McNiffe : 1572 +69=1641 +49=1690 -1690 . . . . . . . . . . . .
+Mullan, Mark = Mark Mullan : 932 +37=969 -969 . . . . . . . . . . . . .
+Murphy, Eamonn = Eamonn Murphy : 2519 +56=2575 +91=2666 +84=2750 +165=2915 -2915 . . . . . . . . . .
+O’Doherty, Gemma = Gemma O'Doherty : 6659 +30=6689 +93=6782 +85=6867 +727=7594 +857=8451 +210=8661 +107=8768 +1854=10622 -10622 . . . . . .
+Ryan, Éllis (W.P.) = Eilis Ryan : 3701 +21=3722 +23=3745 +39=3784 +33=3817 +78=3895 -3895 . . . . . . . . .
+White, Alex (Lab.) = Alex White : 18293 +19=18312 +38=18350 +64=18414 +31=18445 +68=18513 +429=18942 +146=19088 +138=19226 +435=19661 +1244=20905 +398=21303 +902=22205 -22205 . .
+NT : +127 +162 +223 +388 +631 +413 +741 +1648 +4826 +1772 +3411 +1419 +4783 +11303 +23770
+NT= : 127 289 512 900 1531 1944 2685 4333 9159 10931 14342 15761 20544 31847 55617
+
+@ 2019-05-24 midlands-north-west | PDF pp. 6-7 | electorate=1224888 total_poll=616555 spoiled=21628 valid_poll=594927 quota=118986 seats=4
+> McGuinness, M’s Surplus ; Mulcahy, D’s Votes ; Greene, P’s Votes ; Miller, J’s Votes ; Mahapatra, D’s and O’Connor, O’s Votes ; O’Dowd, M’s Votes ; Brennan, C’s Votes ; Hannigan, D’s Votes ; Healy, E’s Votes ; Rabbitte, A’s Votes ; McHugh, S’s Votes ; Smith, B’s Votes
+Brennan, Cyril (S.P.B.P) = Cyril Brennan : 8130 +96=8226 +20=8246 +91=8337 +28=8365 +188=8553 +146=8699 -8699 . . . . .
+*CARTHY, MATT (S.F.) = Matt Carthy : 77619 +868=78487 +26=78513 +99=78612 +41=78653 +375=79028 +409=79437 +2107=81544 +1377=82921 +930=83851 +974=84825 +6571=91396 +7336=98732
+Casey, Peter (Non-P.) = Peter Casey : 56650 +1198=57848 +44=57892 +142=58034 +178=58212 +390=58602 +1033=59635 +1124=60759 +857=61616 +3074=64690 +1875=66565 +3358=69923 +8439=78362
+*FLANAGHAN, LUKE ‘MING’ (NON-P.) = Luke Flanagan : 85034 +1872=86906 +102=87008 +180=87188 +145=87333 +631=87964 +579=88543 +1644=90187 +1560=91747 +2606=94353 +2966=97319 +15441=112760 +9064=121824
+Greene, Patrick (D.D.I.) = Patrick Greene : 1352 +48=1400 +12=1412 -1412 . . . . . . . . .
+Hannigan, Dominic (Lab.) = Dominic Hannigan : 12378 +653=13031 +34=13065 +85=13150 +47=13197 +211=13408 +315=13723 +366=14089 -14089 . . . .
+Healy Eames, Fidelma (Non-P.) = Fidelma Healy Eames : 15991 +477=16468 +47=16515 +106=16621 +143=16764 +826=17590 +1722=19312 +382=19694 +716=20410 -20410 . . .
+Mahapatra, Dilip (Non-P.) = Dilip Mahapatra : 2450 +112=2562 +15=2577 +77=2654 +40=2694 -2694 . . . . . . .
+*MCGUINNESS, MAIREAD (F.G.) = Mairead McGuinness : 134630 -15644=118986 =118986 =118986 =118986 =118986 =118986 =118986 =118986 =118986 =118986 =118986 =118986
+McHugh, Saoirse (G.P.) = Saoirse McHugh : 51019 +1712=52731 +90=52821 +155=52976 +92=53068 +898=53966 +582=54548 +907=55455 +3187=58642 +2136=60778 +1179=61957 -61957 .
+Miller, James (Non-P.) = James Miller : 1322 +53=1375 +71=1446 +44=1490 -1490 . . . . . . . .
+Mulcahy, Diarmaid (Non-P.) = Diarmuid Mulcahy : 789 +22=811 -811 . . . . . . . . . .
+O’Connor, Olive (Non-P.) = Olive O'Connor : 3132 +104=3236 +77=3313 +13=3326 +151=3477 -3477 . . . . . . .
+O’Dowd, Michael (R.I.) = Michael O'Dowd : 6897 +303=7200 +20=7220 +84=7304 +141=7445 +232=7677 -7677 . . . . . .
+Rabbitte, Anne (F.F.) = Anne Rabbitte : 30220 +864=31084 +38=31122 +21=31143 +55=31198 +273=31471 +422=31893 +148=32041 +673=32714 +1896=34610 -34610 . .
+Smith, Brendan (F.F.) = Brendan Smith : 42814 +1226=44040 +19=44059 +17=44076 +54=44130 +125=44255 +437=44692 +144=44836 +399=45235 +1585=46820 +17712=64532 +4145=68677 -68677
+*WALSH, MARIA (F.G.) = Maria Walsh : 64500 +6036=70536 +83=70619 +41=70660 +71=70731 +694=71425 +368=71793 +472=72265 +1851=74116 +1940=76056 +4282=80338 +15825=96163 +11035=107198
+NT : . +113 +257 +304 +1328 +1664 +1405 +3469 +6243 +5622 +16617 +32803
+NT= : . 113 370 674 2002 3666 5071 8540 14783 20405 37022 69825
+
+@ 2019-05-24 south | PDF pp. 8-11 | electorate=1417017 total_poll=756026 spoiled=36897 valid_poll=719129 quota=119855 seats=5
+> Van de Ven, J’s Surplus ; Madden, P’s Votes ; Sexton, MJ’s Votes ; Ryan-Purcel, W’s Votes ; Fitzgerald, P’s Votes ; Worthington, C’s Votes ; O’Loughlin, P’s Surplus ; Brennan, A’s Votes ; Heaney, T’s Votes ; Gardiner’ B’s Votes ; O’Flynn, D’s Votes ; Minehan, L’s Votes ; Cahill, D’s Votes ; Wallace, A’s Votes ; Doyle, A’s and Nunan, S’s Votes ; Byrne, M’s Votes ; Kelleher, B’s Surplus ; Ní Ríada, L’s Votes ; Wallace, M’s Surplus
+Brennan, Allan J. = Allan J Brennan : 4665 +26=4691 +43=4734 +57=4791 +50=4841 +115=4956 +72=5028 +104=5132 -5132 . . . . . . . . . . .
+Byrne, Malcolm (F.F.) = Malcolm Byrne : 69167 +35=69202 +71=69273 +44=69317 +66=69383 +129=69512 +45=69557 +116=69673 +1226=70899 +270=71169 +674=71843 +291=72134 +720=72854 +929=73783 +588=74371 +6253=80624 -80624 . . .
+Cahill, Dolores J. (Non-P.) = Dolores J Cahill : 10582 +57=10639 +107=10746 +138=10884 +54=10938 +300=11238 +159=11397 +323=11720 +908=12628 +1585=14213 +826=15039 +431=15470 +1665=17135 -17135 . . . . . .
+*CLUNE, DEIRDRE (F.G.) = Deirdre Clune : 64605 +26=64631 +61=64692 +72=64764 +136=64900 +106=65006 +110=65116 +137=65253 +306=65559 +491=66050 +683=66733 +544=67277 +622=67899 +1197=69096 +470=69566 +20189=89755 +8201=97956 +3091=101047 +9038=110085 +2077=112162
+Doyle, Andrew (F.G.) = Andrew Doyle : 38738 +17=38755 +33=38788 +16=38804 +38=38842 +84=38926 +24=38950 +46=38996 +298=39294 +135=39429 +426=39855 +159=40014 +572=40586 +483=41069 +347=41416 -41416 . . . .
+Fitzgerald, Paddy (Non-P.) = Paddy Fitzgerald : 3183 +15=3198 +60=3258 +43=3301 +32=3333 -3333 . . . . . . . . . . . . . .
+Gardner, Breda Patricia = Breda Gardner : 9306 +25=9331 +70=9401 +35=9436 +60=9496 +228=9724 +145=9869 +106=9975 +247=10222 +616=10838 -10838 . . . . . . . . .
+Heaney, Theresa = Theresa Heaney : 7475 +23=7498 +98=7596 +142=7738 +70=7808 +197=8005 +192=8197 +176=8373 +188=8561 -8561 . . . . . . . . . .
+*KELLEHER, BILLY (F.F.) = Billy Kelleher : 84084 +23=84107 +58=84165 +74=84239 +150=84389 +171=84560 +95=84655 +187=84842 +130=84972 +480=85452 +575=86027 +1010=87037 +929=87966 +638=88604 +436=89040 +3853=92893 +38772=131665 -11810=119855 =119855 =119855
+*KELLY, SEÁN (F.G.) = Seán Kelly : 118446 +45=118491 +186=118677 +98=118775 +350=119125 +257=119382 +165=119547 +170=119717 +168=119885 =119885 =119885 =119885 =119885 =119885 =119885 =119885 =119885 =119885 =119885 =119885
+Madden, Peter = Peter Madden : 2397 +14=2411 -2411 . . . . . . . . . . . . . . . . .
+Minehan, Liam = Liam Minehan : 9426 +32=9458 +325=9783 +75=9858 +114=9972 +281=10253 +78=10331 +137=10468 +79=10547 +1160=11707 +568=12275 +499=12774 -12774 . . . . . . .
+Ní Riada, Liadh (S.F.) = Liadh Ní Riada : 78995 +67=79062 +142=79204 +105=79309 +185=79494 +168=79662 +202=79864 +301=80165 +127=80292 +440=80732 +989=81721 +1118=82839 +951=83790 +1102=84892 +2322=87214 +4513=91727 +3719=95446 +2802=98248 -98248 .
+Nunan, Sheila (Lab.) = Sheila Nunan : 22082 +38=22120 +80=22200 +59=22259 +70=22329 +62=22391 +70=22461 +173=22634 +74=22708 +193=22901 +626=23527 +330=23857 +485=24342 +601=24943 +1026=25969 -25969 . . . .
+O’Flynn, Diarmuid Patrick = Diarmuid O'Flynn : 9828 +37=9865 +76=9941 +54=9995 +184=10179 +52=10231 +168=10399 +214=10613 +48=10661 +287=10948 +209=11157 -11157 . . . . . . . .
+O’Loughlin, Peter (I.I.) = Peter O'Loughlin : 3685 +77=3762 +44=3806 +116=3922 +87=4009 +41=4050 +134=4184 -4184 . . . . . . . . . . . .
+*O’SULLIVAN, GRACE (G.P.) = Grace O'Sullivan : 75887 +99=75986 +202=76188 +126=76314 +270=76584 +74=76658 +301=76959 +284=77243 +112=77355 +339=77694 +1063=78757 +1293=80050 +595=80645 +1287=81932 +2739=84671 +8366=93037 +2959=95996 +2610=98606 +15681=114287 +5414=119701
+Ryan-Purcell, Walter = Walter Ryan Purcell : 2863 +34=2897 +21=2918 +148=3066 -3066 . . . . . . . . . . . . . . .
+Sexton, Maurice Joseph (Non-P.) = Maurice Sexton : 2419 +48=2467 +78=2545 -2545 . . . . . . . . . . . . . . . .
+Van de Ven, Jan (D.D.I.) = Jan Van de Ven : 1421 -1421 . . . . . . . . . . . . . . . . . .
+Wallace, Adrienne (S.P.B.P.) = Adrienne Wallace : 14810 +156=14966 +51=15017 +199=15216 +146=15362 +41=15403 +392=15795 +321=16116 +101=16217 +170=16387 +530=16917 +490=17407 +329=17736 +749=18485 -18485 . . . . .
+*WALLACE, MICK (I.4.C.) = Mick Wallace : 81780 +253=82033 +130=82163 +211=82374 +323=82697 +206=82903 +556=83459 +352=83811 +217=84028 +248=84276 +1001=85277 +2336=87613 +1193=88806 +1479=90285 +5549=95834 +5958=101792 +7429=109221 +3307=112528 +27001=139529 -19674=119855
+Worthington, Colleen (Non-P.) = Colleen Worthington : 3285 +21=3306 +13=3319 +232=3551 +102=3653 +60=3713 -3713 . . . . . . . . . . . . .
+NT : +253 +462 +501 +579 +761 +805 +1037 +903 +2147 +2668 +2656 +4713 +8670 +5008 +18253 +19544 . +46528 +12183
+NT= : 253 715 1216 1795 2556 3361 4398 5301 7448 10116 12772 17485 26155 31163 49416 68960 68960 115488 127671

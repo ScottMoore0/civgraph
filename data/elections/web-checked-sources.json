@@ -89,6 +89,10 @@
   {
    "id": "withheld-2026-12-04",
    "note": "Stream C5 (4 Dec 2026): contests withheld from the open-data downloads for want of a checked source, compared with EONI's official result sheets (local copies of eoni.org.uk files), the Belfast Gazette, the Belfast Telegraph via the British Newspaper Archive, and ARK's 1924 pages. checked only where every compared figure agreed; otherwise the disagreements say what differed. The 39 NI council contests compare as agreeing after their correction to EONI's sheets (source-checked-fixes batch withheld-ni39-2026-12-04, owner approval 4 Dec 2026); the newspaper reports of four Walker contests and CAIN's 1995 North Down page were read in phase 2."
+  },
+  {
+   "id": "w47-euro-counts-2026-12-06",
+   "note": "The official count sheets of the European Parliament elections of 1979, 1984, 1989, 1994, 2014 and 2019 (the Department's results volumes), compared with the 22 contests on file, imported from ElectionsIreland.org. Where a figure was wrong on file it was corrected (source-checked-fixes batch of the same id). The volumes give every count (data/elections/europe-counts/)."
   }
  ],
  "records": [
@@ -161219,6 +161223,424 @@
    ],
    "disagreements": [],
    "check": "Compared electorate; every candidate's votes; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1979-06-07/leinster.json",
+   "title": "European Parliament election results 1979, p. 9",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree after the correction of quota: on file 61380, printed 76725."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1979-06-07/dublin.json",
+   "title": "European Parliament election results 1979, pp. 12-13",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree. The count a member was elected at follows the official sheet (Sile de Valera elected at count: on file 10, official sheet 9)."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1979-06-07/munster.json",
+   "title": "European Parliament election results 1979, pp. 16-17",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1979-06-07/connaught-ulster.json",
+   "title": "European Parliament election results 1979, pp. 20-21",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1984-06-14/dublin.json",
+   "title": "European Parliament election results 1984, pp. 4-5",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/423447f0-7d3f-4f66-88ec-6ce8cc9b0c7d/resource/c2736079-7b5f-448c-9d34-8172eb84d1f6/download/european-parliament-election-results-1984.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1984-06-14/leinster.json",
+   "title": "European Parliament election results 1984, pp. 4-5",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/423447f0-7d3f-4f66-88ec-6ce8cc9b0c7d/resource/c2736079-7b5f-448c-9d34-8172eb84d1f6/download/european-parliament-election-results-1984.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree. The count a member was elected at follows the official sheet (Mark Clinton elected at count: on file 2, official sheet 3)."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1984-06-14/munster.json",
+   "title": "European Parliament election results 1984, pp. 6-7",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/423447f0-7d3f-4f66-88ec-6ce8cc9b0c7d/resource/c2736079-7b5f-448c-9d34-8172eb84d1f6/download/european-parliament-election-results-1984.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1984-06-14/connaught-ulster.json",
+   "title": "European Parliament election results 1984, pp. 6-7",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/423447f0-7d3f-4f66-88ec-6ce8cc9b0c7d/resource/c2736079-7b5f-448c-9d34-8172eb84d1f6/download/european-parliament-election-results-1984.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1989-06-15/dublin.json",
+   "title": "European Parliament election results 1989, pp. 4-5",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree after the correction of electorate: on file 711416, printed 713183."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1989-06-15/leinster.json",
+   "title": "European Parliament election results 1989, pp. 4-5",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree. The count a member was elected at follows the official sheet (Paddy M Cooney elected at count: on file 11, official sheet 10)."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1989-06-15/munster.json",
+   "title": "European Parliament election results 1989, pp. 6-7",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree. The count a member was elected at follows the official sheet (Gene Fitzgerald elected at count: on file 9, official sheet 8)."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1989-06-15/connaught-ulster.json",
+   "title": "European Parliament election results 1989, pp. 6-7",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree after the correction of James Brick first preferences: on file 6173, printed 4759; Ivan P McPhillips first preferences: on file 4759, printed 4969; Caoimhghin O Caolain first preferences: on file 4969, printed 6173."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1994-06-09/dublin.json",
+   "title": "European Parliament election results 1994, inside table, Dublin",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/1bf37e9c-1bb9-45bc-afd4-7bd18b6e6611/resource/9c8cc5b2-9313-4cff-8c6a-c9e33bad623f/download/european-parliament-election-results-1994.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1994-06-09/leinster.json",
+   "title": "European Parliament election results 1994, inside table, Leinster",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/1bf37e9c-1bb9-45bc-afd4-7bd18b6e6611/resource/9c8cc5b2-9313-4cff-8c6a-c9e33bad623f/download/european-parliament-election-results-1994.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1994-06-09/munster.json",
+   "title": "European Parliament election results 1994, inside table, Munster",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/1bf37e9c-1bb9-45bc-afd4-7bd18b6e6611/resource/9c8cc5b2-9313-4cff-8c6a-c9e33bad623f/download/european-parliament-election-results-1994.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/1994-06-09/connaught-ulster.json",
+   "title": "European Parliament election results 1994, inside table, Connacht-Ulster",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/en_GB/dataset/1bf37e9c-1bb9-45bc-afd4-7bd18b6e6611/resource/9c8cc5b2-9313-4cff-8c6a-c9e33bad623f/download/european-parliament-election-results-1994.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/2014-05-23/dublin.json",
+   "title": "European Parliament election results 2014, PDF p. 2",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/dataset/7c9deef1-3ba6-40e2-a205-42eb7c28c166/resource/03f86916-57ab-4962-b2e2-b9dfc196a643/download/european-parliament-election-results-2014.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/2014-05-23/midlands-north-west.json",
+   "title": "European Parliament election results 2014, PDF p. 3",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/dataset/7c9deef1-3ba6-40e2-a205-42eb7c28c166/resource/03f86916-57ab-4962-b2e2-b9dfc196a643/download/european-parliament-election-results-2014.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/2014-05-23/south.json",
+   "title": "European Parliament election results 2014, PDF p. 4",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/dataset/7c9deef1-3ba6-40e2-a205-42eb7c28c166/resource/03f86916-57ab-4962-b2e2-b9dfc196a643/download/european-parliament-election-results-2014.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/2019-05-24/dublin.json",
+   "title": "European Parliament election results 2019, PDF pp. 2-4",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/dataset/22099b9d-8fb6-4b82-9a57-f09cc8c60f1b/resource/3f497854-9794-40ae-b2ce-07373e207145/download/european-parliament-election-results-2019.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/2019-05-24/midlands-north-west.json",
+   "title": "European Parliament election results 2019, PDF pp. 6-7",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/dataset/22099b9d-8fb6-4b82-9a57-f09cc8c60f1b/resource/3f497854-9794-40ae-b2ce-07373e207145/download/european-parliament-election-results-2019.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree."
+  },
+  {
+   "batch": "w47-euro-counts-2026-12-06",
+   "file": "ireland-european/2019-05-24/south.json",
+   "title": "European Parliament election results 2019, PDF pp. 8-11",
+   "publisher": "Department of Housing, Local Government and Heritage",
+   "url": "https://opendata.housing.gov.ie/dataset/22099b9d-8fb6-4b82-9a57-f09cc8c60f1b/resource/3f497854-9794-40ae-b2ce-07373e207145/download/european-parliament-election-results-2019.pdf",
+   "accessed": "2026-12-06",
+   "kind": "official",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "every candidate's first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree. The count a member was elected at follows the official sheet (Deirdre Clune elected at count: on file 18, official sheet 20; Grace O'Sullivan elected at count: on file 18, official sheet 20; Mick Wallace elected at count: on file 18, official sheet 19)."
   }
  ]
 }
