@@ -10,7 +10,7 @@ import {
   COUNTED_PATTERNS, NOTE, contestLimits, counted, countsTransfers, genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, underReviewLimit, pivotLimitsSql, summaryLosersMissing,
   swingLimit, votesMissingNote, electionCoverageLimits, firstPrefsOnlyLimit,
 } from '../../site/apps/elections/lib/limits.js';
-import { stagesRecorded } from '../../packages/core/src/stv-stages.mjs';
+import { stagesRecorded } from '@civgraph/core/stv-stages.mjs';
 import { countSheet } from '../../site/apps/elections/lib/count.js';
 import { esc, fmtInt } from '../../site/apps/elections/lib/format.js';
 

@@ -96,10 +96,6 @@ export function buildElections(manifest, thumbnailIds) {
       votesPerElector: entry.votesPerElector,
       constituencies: normalizeArray(entry.constituencies).slice(0, SAMPLE_RELATED_LIMIT),
       totalConstituencies: entry.totalConstituencies || entry.constituencies?.length || 0,
-      // The Republic's local elections: how many local electoral areas voted that year (the
-      // elections index's totalAreas), null where it is not on file (1942-67), so the Elections
-      // app can say "results for N of M" (w46-elections-ready).
-      ...(entry.bodySlug === 'ireland-local' ? { localElectoralAreas: { total: entry.totalAreas || null } } : {}),
       matchedCount: entry.matchedCount || 0,
       unmatchedCount: entry.unmatchedCount || 0,
       sourceMapId: entry.sourceMapId || null,
@@ -287,6 +283,10 @@ export function readElectionDetails(elections) {
           validPoll: detail.mainLikeTotals?.validPoll || sumNumbers(detail.partySummary, 'votes'),
           constituencies: detail.totalConstituencies || detail.constituencies?.length || election.totalConstituencies
         }),
+        // The Republic's local elections: how many local electoral areas voted that year (the
+        // bundle's totalAreas, from the elections index), null where it is not on file (1942-67),
+        // so the Elections app can say "results for N of M" (w46-elections-ready).
+        ...(election.bodySlug === 'ireland-local' ? { localElectoralAreas: { total: detail.totalAreas || null } } : {}),
         references: buildElectionReferences(election, detail)
       }));
     } catch (error) {

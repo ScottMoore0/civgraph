@@ -67,7 +67,7 @@
  *   body?: string, bodySlug?: string, bodyGroup?: string | null, date?: string, year?: number,
  *   contestType?: string, kind?: string, votingSystem?: string, contestStatus?: string,
  *   candidateRowsExpected?: boolean, transferDataExpected?: boolean, votesPerElector?: number,
- *   constituencies?: string[], totalConstituencies?: number, totalAreas?: number | null, matchedCount?: number, unmatchedCount?: number,
+ *   constituencies?: string[], totalConstituencies?: number, matchedCount?: number, unmatchedCount?: number,
  *   sourceMapId?: string, layerId?: string, labelProperty?: string, geographyModes?: (GeographyMode | null)[],
  *   loadable?: boolean, placeholder?: boolean, resultUrl?: string, anchorUrl?: string, references?: RawReferenceItem[], previousKey?: string
  * }} ManifestEntry
@@ -98,7 +98,7 @@
  *   displayTitle?: string, displayProvider?: string, displaySubtitle?: string,
  *   kind?: string, contestType?: string, votingSystem?: string, contestStatus?: string,
  *   candidateRowsExpected?: boolean, transferDataExpected?: boolean, votesPerElector?: number,
- *   totalConstituencies?: number, matchedCount?: number, unmatchedCount?: number, constituencies?: string[],
+ *   totalConstituencies?: number, totalAreas?: number | null, matchedCount?: number, unmatchedCount?: number, constituencies?: string[],
  *   availableStyleModes?: unknown, partySummary?: PartyRow[], mainLikePartySummary?: PartyRow[],
  *   mainLikeTotals?: { seats?: number, validPoll?: number }, results?: ContestResult[]
  * }} ElectionDetail
@@ -138,6 +138,7 @@
  *   parentElectionKey?: string, parentTitle?: string, parentBrowseUrl?: string, resultKind?: string, resultName?: string,
  *   sourceResultName?: string, constituency?: string, featureId?: string, featureName?: string, matched?: boolean, localBody?: string,
  *   resultMetadata?: object, gazettePollingDistricts?: unknown, gazetteRulesAndCosts?: unknown[], completenessNote?: string,
+ *   localElectoralAreas?: { total: number | null },
  *   councils?: object[], roundKeys?: (string | undefined)[]
  * }} BrowseElection
  */

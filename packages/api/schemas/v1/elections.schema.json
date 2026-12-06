@@ -479,6 +479,14 @@
                   "number",
                   "null"
                 ]
+              },
+              "stagesRecorded": {
+                "type": "string",
+                "enum": [
+                  "recorded",
+                  "first-count",
+                  "missing"
+                ]
               }
             },
             "required": [
@@ -815,6 +823,23 @@
                   "label"
                 ]
               }
+            },
+            "completenessNote": {
+              "type": "string"
+            },
+            "localElectoralAreas": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "total"
+              ]
             }
           },
           "required": [
