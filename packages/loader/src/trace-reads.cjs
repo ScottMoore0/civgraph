@@ -20,6 +20,18 @@
  *   {"k":"u","why":text}         something the trace cannot follow (python or a shell started from
  *                                node, an asynchronous git, a recursive listing, a glob): the step
  *                                then always runs again
+ *
+ * Units (wave 45): a generator that builds one part of its output at a time (an election's
+ * bundle) marks the part it is working on through the API below, and every path event while it
+ * does carries `"u":id`. It also declares, once:
+ *   {"k":"o","p":root}           a root under which a path touched inside a unit belongs to that unit
+ *   {"k":"K","p":path}           an input whose effect on a unit reaches it only through the unit's
+ *                                own arguments, which the generator compares itself (the elections index)
+ *   {"k":"O","p":path}           an output the generator writes whole every run (read only to keep its
+ *                                stamp): its earlier state is not an input that forces every unit to run
+ *   {"k":"c","u":id}             a unit kept from the last run, unbuilt: its paths are carried over
+ * incremental.mjs (traceState, unitPlan) turns these into the step's units; packages/loader/src/units.mjs
+ * is the generators' side.
  */
 'use strict';
 
@@ -29,11 +41,11 @@ const MARK = Symbol.for('civgraph.recordsReadTracer');
 /** @typedef {(event: TraceEvent) => void} Sink */
 /** @typedef {(...args: unknown[]) => unknown} AnyFunction */
 
-/** @type {{ sink: Sink | null }} */
-const state = { sink: null };
+/** @type {{ sink: Sink | null, unit: string | null }} */
+const state = { sink: null, unit: null };
 
 /** @param {TraceEvent} event */
-const note = (event) => { if (state.sink) state.sink(event); };
+const note = (event) => { if (state.sink) state.sink(state.unit !== null && typeof event['p'] === 'string' ? { ...event, u: state.unit } : event); };
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -224,10 +236,30 @@ function installPreload(traceFile) {
   } else note({ k: 'u', why: 'module loads cannot be traced (no module.registerHooks)' });
 }
 
-const registry = /** @type {Record<symbol, boolean>} */ (/** @type {unknown} */ (globalThis));
+/** The generators' side of units (packages/loader/src/units.mjs reaches it by this symbol). */
+const UNITS = Symbol.for('civgraph.recordsReadTracer.units');
+/** @type {Record<string, string>} */
+const DECLARE = { root: 'o', keyed: 'K', output: 'O' };
+
+const registry = /** @type {Record<symbol, unknown>} */ (/** @type {unknown} */ (globalThis));
 const traceFile = process.env['CIVGRAPH_TRACE_FILE'];
 if (traceFile && !registry[MARK]) {
   registry[MARK] = true;
   installFs();
   installPreload(traceFile);
+  registry[UNITS] = {
+    /** @param {string | null} id  the unit now being built, or null when none is */
+    unit(id) { state.unit = id === null || id === undefined ? null : String(id); },
+    /** @param {'root' | 'keyed' | 'output'} kind @param {string} p */
+    declare(kind, p) {
+      const k = DECLARE[kind];
+      if (!k) throw new Error(`trace-reads: no declaration ${kind}`);
+      const saved = state.unit;
+      state.unit = null;
+      record(k, p);
+      state.unit = saved;
+    },
+    /** @param {string} id  a unit kept unbuilt from the last run */
+    carry(id) { if (state.sink) state.sink({ k: 'c', u: String(id) }); },
+  };
 }

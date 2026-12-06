@@ -790,7 +790,17 @@ export function buildPersons(electionDetails, partyRecords, partyNames = {}) {
   console.log(`- persons: ${withDib} record(s) link their Dictionary of Irish Biography entry; ${redirectsFollowed} Wikidata redirect(s) followed; ${suspiciousItems.length} record(s) linked to an item that is deleted or not a person`);
   // For the owner, never published: tmp/ is not part of the site.
   mkdirSync(path.join(ROOT, 'tmp', 'reviews'), { recursive: true });
-  writeFileSync(path.join(ROOT, 'tmp', 'reviews', 'person-gender-review.json'), `${JSON.stringify({ generatedAt: GENERATED_AT, conflicts: genderConflicts, heldBack: genderHeldBack, suspiciousItems }, null, 1)}\n`);
+  // Keeps the last stamp while the review is unchanged (wave 45, item 5: no output takes a new stamp
+  // from the clock alone).
+  const genderReviewFile = path.join(ROOT, 'tmp', 'reviews', 'person-gender-review.json');
+  const genderReview = { conflicts: genderConflicts, heldBack: genderHeldBack, suspiciousItems };
+  /** @type {{ generatedAt?: string } | null} */
+  let previousGenderReview = null;
+  try { previousGenderReview = existsSync(genderReviewFile) ? JSON.parse(readFileSync(genderReviewFile, 'utf8')) : null; } catch { previousGenderReview = null; }
+  const genderReviewStamp = previousGenderReview?.generatedAt
+    && JSON.stringify({ ...previousGenderReview, generatedAt: null }) === JSON.stringify({ generatedAt: null, ...genderReview })
+    ? previousGenderReview.generatedAt : GENERATED_AT;
+  writeFileSync(genderReviewFile, `${JSON.stringify({ generatedAt: genderReviewStamp, ...genderReview }, null, 1)}\n`);
   const staleReferenceIds = [...new Set([...Object.keys(referenceOfficeDoc.people || {}), ...Object.keys(referenceRelationDoc.people || {}), ...missingRelatives])]
     .filter((id) => !byId.has(id));
   if (staleReferenceIds.length) {

@@ -83,6 +83,13 @@ def install(trace_file):
 
     sys.addaudithook(hook)
 
+    def declare(kind, p):
+        k = {'root': 'o', 'keyed': 'K', 'output': 'O'}[kind]
+        note(k, p)
+
+    import builtins
+    builtins.__civgraph_trace_declare__ = declare
+
     real_stat, real_lstat = os.stat, os.lstat
 
     def stat(path, *args, **kwargs):

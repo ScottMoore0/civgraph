@@ -49,6 +49,12 @@ OUT = os.path.join(REPO, 'data', 'elections', 'persons')
 REG = os.path.join(OUT, 'name_registry.json')
 ALIAS = os.path.join(OUT, 'alias_candidates.csv')
 
+# Units (records:build, packages/loader/src/units.py): with --stamp-only, a bundle the manifest step
+# kept is stamped again only when the name id of one of its names changed (the ids depend on every
+# name: a new name can take an id's suffix); the names of the kept bundles come from the last run.
+_UNITS = __import__('runpy').run_path(os.path.join(REPO, 'packages', 'loader', 'src', 'units.py'))
+UNIT_CACHE = 'names-stamp'
+
 PARTICLES = {'de', 'la', 'le', 'van', 'von', 'mac', 'mc', 'ni', 'ui', 'o', 'jr', 'snr',
              'sr', 'jnr'}
 
@@ -75,6 +81,85 @@ def tokens(s):
     return out
 
 
+def name_ids(names):
+    """{name: name id} for every name: 'n-' and its slug, suffixed -2, -3 ... in name order."""
+    used, out = set(), {}
+    for nm in sorted(names):
+        base = 'n-' + slug(nm)
+        nid, k = base, 2
+        while nid in used:
+            nid, k = f'{base}-{k}', k + 1
+        used.add(nid)
+        out[nm] = nid
+    return out
+
+
+def candidate_names(d):
+    """The names of a bundle's candidacies (the names the ids are given to)."""
+    out = set()
+    for r in d.get('results') or []:
+        for c in (r.get('candidates') or []):
+            nm = (c.get('name') or '').strip()
+            if nm:
+                out.add(nm)
+    return out
+
+
+def stamp_file(f, d, nid):
+    """Stamp name_id on bundle d (file f); returns (candidacies stamped, written, its unit record)."""
+    dirty, stamped, ids = False, 0, {}
+    for r in d.get('results') or []:
+        for c in (r.get('candidates') or []):
+            nm = (c.get('name') or '').strip()
+            v = nid.get(nm)
+            if nm and c.get('name_id') != v:
+                c['name_id'] = v
+                dirty = True
+            if nm:
+                stamped += 1
+                ids[nm] = v
+    for c in (d.get('mainLikeCandidateSummary') or []):
+        nm = (c.get('name') or '').strip()
+        v = nid.get(nm)
+        if nm and c.get('name_id') != v:
+            c['name_id'] = v
+            dirty = True
+        if nm:
+            ids[nm] = v
+    if dirty:
+        dump_generated_json(f, d)
+    return stamped, dirty, {'cand': sorted(candidate_names(d)), 'ids': ids}
+
+
+def stamp_units(plan, held_files, rebuilt):
+    """--stamp-only in a records build that kept units: the names of the kept bundles from the last
+    run's cache, the others read; then only the bundles whose ids changed are stamped."""
+    files = sorted(glob.glob(os.path.join(META, '*.json')))
+    uid = lambda f: os.path.basename(f)[:-len('.json')]
+    names = set()
+    for f in files:
+        held = held_files.get(uid(f))
+        if held is not None and uid(f) not in rebuilt:
+            names.update(held['cand'])
+        else:
+            names.update(candidate_names(json.load(open(f, encoding='utf-8'))))
+    nid = name_ids(names)
+    per_file, changed, stamped, read = {}, 0, 0, 0
+    for f in files:
+        held = held_files.get(uid(f))
+        if held is not None and uid(f) not in rebuilt and all(nid.get(n) == v for n, v in held['ids'].items()):
+            per_file[uid(f)] = held
+            continue
+        read += 1
+        n, dirty, rec = stamp_file(f, json.load(open(f, encoding='utf-8')), nid)
+        stamped += n
+        changed += 1 if dirty else 0
+        per_file[uid(f)] = rec
+    _UNITS['write_cache'](plan, UNIT_CACHE, {'files': per_file})
+    print(f"names {len(nid):,}: {read} of {len(files)} bundles read again (the rest kept: unchanged names and ids)")
+    print(f"  stamped name_id on {stamped:,} candidacies of the bundles read, {changed} files written")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--check', action='store_true')
@@ -83,6 +168,12 @@ def main():
     # records build never edits data/elections/persons/.
     ap.add_argument('--stamp-only', action='store_true')
     args = ap.parse_args()
+
+    plan = _UNITS['plan']() if args.stamp_only and not args.check else None
+    held_files = (_UNITS['read_cache'](plan, UNIT_CACHE) or {}).get('files')
+    manifest_run = _UNITS['read_this_run'](plan, 'elections-manifest') if plan and plan['mode'] == 'units' else None
+    if held_files is not None and manifest_run:
+        return stamp_units(plan, held_files, set(manifest_run.get('rebuilt') or []))
 
     obs = collections.defaultdict(list)
     for f in sorted(glob.glob(os.path.join(META, '*.json'))):
@@ -237,27 +328,14 @@ def main():
     # --- stamp name_id on every candidacy
     nid = {nm: e['id'] for nm, e in names.items()}
     changed = stamped = 0
+    per_file = {}
     for f in sorted(glob.glob(os.path.join(META, '*.json'))):
-        d = json.load(open(f, encoding='utf-8'))
-        dirty = False
-        for r in d.get('results') or []:
-            for c in (r.get('candidates') or []):
-                nm = (c.get('name') or '').strip()
-                v = nid.get(nm)
-                if nm and c.get('name_id') != v:
-                    c['name_id'] = v
-                    dirty = True
-                if nm:
-                    stamped += 1
-        for c in (d.get('mainLikeCandidateSummary') or []):
-            nm = (c.get('name') or '').strip()
-            v = nid.get(nm)
-            if nm and c.get('name_id') != v:
-                c['name_id'] = v
-                dirty = True
-        if dirty:
-            changed += 1
-            dump_generated_json(f, d)
+        n, dirty, rec = stamp_file(f, json.load(open(f, encoding='utf-8')), nid)
+        stamped += n
+        changed += 1 if dirty else 0
+        per_file[os.path.basename(f)[:-len('.json')]] = rec
+    if plan:
+        _UNITS['write_cache'](plan, UNIT_CACHE, {'files': per_file})
     print(f"\n  stamped name_id on {stamped:,} candidacies across {changed} files")
     if not args.stamp_only:
         print(f"  wrote {REG}")

@@ -173,7 +173,8 @@ async function main() {
     },
     exports: exportIndex,
     // See inputStamps: lets the validator detect a graph built from older indexes.
-    inputs: { ...inputStamps }
+    // In name order: the Browse files load in parallel, so the order they finish in varies (wave 45).
+    inputs: Object.fromEntries(Object.entries(inputStamps).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
   };
   await writeJson(path.join(OUTPUT_DIR, 'manifest.json'), manifest);
 

@@ -2,7 +2,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { GRAPH_DIR } from '@civgraph/loader/paths.mjs';
+import { BUILD_DIR, GRAPH_DIR } from '@civgraph/loader/paths.mjs';
 import { OUTPUT_DIR, GENERATED_AT, gzipAsync, gunzipAsync, LOOKUP_BUCKETS } from './context.mjs';
 import { compactObject } from './records.mjs';
 /** @typedef {import('./types.mjs').SlugSummary} SlugSummary */
@@ -128,6 +128,37 @@ export const writtenOutputs = new Set();
 export let keptUnchanged = 0;
 
 /**
+ * What each output held when this build last wrote or kept it: its size and modification time
+ * (nanoseconds) and the digest of its (uncompressed) text. A file still of that size and time holds
+ * that text, so an unchanged output is known by the digest of the new text alone, without reading
+ * and unzipping the old one (about 3.8 GB, wave 45). A file whose time could be shared by a later
+ * write (git's racy rule) is not recorded: one written within the last few seconds on a file system
+ * whose clock counts whole milliseconds or coarser. Where times carry finer digits (NTFS keeps
+ * 100 ns, ext4 1 ns), a later write shows a different time, so a file this build has just written
+ * is recorded too, and the next build need not read it back. No file is recorded when the build
+ * has no build folder (CIVGRAPH_BUILD_DIR=legacy).
+ * @typedef {{ size: string, mtime: string, digest: string }} OutputDigest
+ */
+const DIGESTS = BUILD_DIR ? path.join(BUILD_DIR, 'graph-output-digests.json') : null;
+const RACY_MS = 5000;
+/** @type {Map<string, OutputDigest>} */
+let digestsBefore = new Map();
+/** @type {Map<string, OutputDigest>} */
+const digestsNow = new Map();
+const sha1 = (/** @type {string} */ text) => crypto.createHash('sha1').update(text).digest('hex');
+
+/**
+ * Note what `resolved` holds now (`digest` of its text), unless a later write could share its time (OutputDigest).
+ * @param {string} resolved
+ * @param {string} digest
+ */
+async function noteDigest(resolved, digest) {
+  const st = await fs.stat(resolved, { bigint: true });
+  const fineClock = st.mtimeNs % 1000000n !== 0n;
+  if (fineClock || Date.now() - Number(st.mtimeMs) > RACY_MS) digestsNow.set(resolved, { size: String(st.size), mtime: String(st.mtimeNs), digest });
+}
+
+/**
  * @param {string} dir
  * @param {Set<string>} out
  * @returns {Promise<Set<string>>} out, with every file under dir added
@@ -148,6 +179,9 @@ export async function resetOutputDirectory() {
   if (resolved !== expected) throw new Error(`Refusing to reset unexpected graph output path: ${resolved}`);
   await fs.mkdir(OUTPUT_DIR, { recursive: true });
   await listFiles(OUTPUT_DIR, previousOutputs);
+  if (DIGESTS) {
+    try { digestsBefore = new Map(Object.entries(JSON.parse(await fs.readFile(DIGESTS, 'utf8')))); } catch { digestsBefore = new Map(); }
+  }
 }
 
 export async function removeUnwrittenOutputs() {
@@ -156,6 +190,11 @@ export async function removeUnwrittenOutputs() {
     if (writtenOutputs.has(file)) continue;
     await fs.rm(file, { force: true });
     removed += 1;
+  }
+  if (DIGESTS) {
+    const entries = [...digestsNow].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    await fs.writeFile(DIGESTS, `${JSON.stringify(Object.fromEntries(entries))}
+`);
   }
   return removed;
 }
@@ -172,14 +211,14 @@ const indexDigest = crypto.createHash('sha1');
 let indexDigestValue = null;
 /**
  * @param {string} resolved
- * @param {string} text
+ * @param {string} text  the content without its build stamps
  */
 function noteIndexContent(resolved, text) {
   if (indexDigestValue !== null) return;
   const relative = path.relative(path.join(OUTPUT_DIR, 'indexes'), resolved);
   if (relative.startsWith('..') || path.isAbsolute(relative)) return;
   indexDigest.update(`${relative.split(path.sep).join('/')}\n`);
-  indexDigest.update(withoutStamp(text));
+  indexDigest.update(text);
 }
 
 /** Write `text` (gzipped when `gzipped`), unless the file already holds the same content apart
@@ -191,18 +230,45 @@ function noteIndexContent(resolved, text) {
 export async function writeIfChanged(filePath, text, { gzipped = false } = {}) {
   const resolved = path.resolve(filePath);
   writtenOutputs.add(resolved);
-  noteIndexContent(resolved, text);
+  const stripped = withoutStamp(text);
+  noteIndexContent(resolved, stripped);
+  // Of the text without its stamps, so a new commit's stamp alone still finds the file unchanged.
+  const digest = DIGESTS ? sha1(stripped) : '';
   if (previousOutputs.has(resolved)) {
-    try {
-      const raw = await fs.readFile(resolved);
-      const old = gzipped ? (await gunzipAsync(raw)).toString('utf8') : raw.toString('utf8');
-      if (old === text || withoutStamp(old) === withoutStamp(text)) { keptUnchanged += 1; return; }
-    } catch {
-      // unreadable or not gzip: write it afresh
+    // The file still holds the text last recorded for it, by its size and time (OutputDigest): then
+    // the digests alone say whether the text is the same, and a changed file is not read back.
+    const before = digestsBefore.get(resolved);
+    let recorded = false;
+    if (before) {
+      try {
+        const st = await fs.stat(resolved, { bigint: true });
+        recorded = String(st.size) === before.size && String(st.mtimeNs) === before.mtime;
+      } catch {
+        // gone: write it afresh
+      }
+    }
+    if (before && recorded && before.digest === digest) {
+      keptUnchanged += 1;
+      digestsNow.set(resolved, before);
+      return;
+    }
+    if (!recorded) {
+      try {
+        const raw = await fs.readFile(resolved);
+        const old = gzipped ? (await gunzipAsync(raw)).toString('utf8') : raw.toString('utf8');
+        if (old === text || withoutStamp(old) === stripped) {
+          keptUnchanged += 1;
+          if (DIGESTS) await noteDigest(resolved, digest);
+          return;
+        }
+      } catch {
+        // unreadable or not gzip: write it afresh
+      }
     }
   }
   await fs.mkdir(path.dirname(resolved), { recursive: true });
   await fs.writeFile(resolved, gzipped ? await gzipAsync(Buffer.from(text)) : text);
+  if (DIGESTS) await noteDigest(resolved, digest);
 }
 
 /** @param {string} filePath */
