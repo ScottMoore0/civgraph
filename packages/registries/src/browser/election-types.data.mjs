@@ -2,6 +2,7 @@
 export default {
  "votingSystemNames": {
   "fptp": "first past the post",
+  "block-vote": "block vote",
   "stv-gregory": "single transferable vote (Gregory method)",
   "stv-hare": "single transferable vote",
   "party-list-dhondt": "party list (D'Hondt)",

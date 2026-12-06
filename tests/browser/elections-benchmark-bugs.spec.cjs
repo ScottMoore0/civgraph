@@ -7,6 +7,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const RECORDS = fs.existsSync(process.env.CIVGRAPH_RECORDS_DB || path.join(ROOT, 'tmp', 'records', 'civgraph-records.sqlite'));
 const EXTRACTS = fs.existsSync(path.join(ROOT, 'site', 'apps', 'elections', 'extracts', 'index.json'));
+const WASM = fs.existsSync(path.join(ROOT, 'src', 'libs', 'duckdb-wasm-1.29.0', 'duckdb-eh.wasm'));
 const SLOW = { timeout: 20000 };
 
 test.describe('Civgraph Elections: bugs of 6 Dec 2026', () => {
@@ -15,7 +16,7 @@ test.describe('Civgraph Elections: bugs of 6 Dec 2026', () => {
   test('turnout: an overall figure with its votes and electorate, none for the Seanad', async ({ page }) => {
     await page.goto('/elections/dail-eireann-2020-02-08/');
     await expect(page.locator('[data-election-turnout]')).toContainText('62.7%: 2,201,192 votes cast, spoilt papers included, of an electorate of 3,509,969', SLOW);
-    await page.goto('/elections/seanad-eireann-2016-04-27/');
+    await page.goto('/elections/seanad-eireann-2016-04-25/');
     await expect(page.locator('[data-election-turnout]')).toContainText('no overall figure', SLOW);
     await expect(page.locator('main')).toContainText('Cultural and Educational');
     await expect(page.locator('main')).not.toContainText('4,548,357');
@@ -38,7 +39,7 @@ test.describe('Civgraph Elections: bugs of 6 Dec 2026', () => {
   });
 
   test('9: on a phone every swing slider is on the screen', async ({ page }) => {
-    test.skip(!EXTRACTS, 'needs the extracts');
+    test.skip(!EXTRACTS || !WASM, 'needs the pivot extracts and DuckDB');
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/elections/swing/');
     await expect(page.locator('table.el-swing-parties')).toBeVisible({ timeout: 25000 });

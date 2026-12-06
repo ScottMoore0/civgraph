@@ -185,6 +185,7 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-swing-parties thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .el-swing-parties tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: baseline; border-bottom: 1px solid var(--border); padding: var(--space-1) 0; }
   .el-swing-parties tbody th, .el-swing-parties tbody td { border: 0; white-space: normal; }
+  .el-swing-parties .cg-party { white-space: normal; }
   .el-swing-parties td[data-label]::before { content: attr(data-label) " "; color: var(--text-muted); }
   .el-swing-parties td.el-swing-slider { grid-row: 2; grid-column: 1 / -1; display: flex; gap: var(--space-2); align-items: center; }
   .el-swing-parties input[type="range"] { flex: 1; min-width: 0; height: 1.75rem; }
