@@ -209,8 +209,10 @@ def gate_published_ids():
             print(f"  {line}")
     if no_redirect or unconfirmed:
         print("  Pin the rows apart (an identity key in label-blanked-identity-keys.csv, or a person_id_kept_apart.csv row), "
-              "or, with an independent confirming fact, record the merge in person_id_confirmed_merges.csv; then run the "
-              "persons step again (it is checked against the same registry until the gate passes).")
+              "or, with an independent confirming fact, record the merge in person_id_confirmed_merges.csv. Then restore the "
+              "registry and merge log this re-stamp wrote (git checkout -- data/elections/persons/person_registry.json "
+              "data/elections/persons/person_id_merges.csv), as a re-stamp from them does not hand a retired id back, and run "
+              "the persons step again: it is checked against the same registry until the gate passes.")
     if fails or unlogged:
         sys.exit(1)
     published_person_ids.gate_passed(REPO)
