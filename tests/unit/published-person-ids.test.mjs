@@ -264,7 +264,7 @@ test('Proctor: a published person the merge pass merges on no confirmed pair fai
   assert.deepEqual(lines, [
     'person 140907: merged without a confirmed merge: published as "George Proctor" (1949-1949; banbridge-urban-district-council; keyed by id; 1 candidacies), '
     + 'now redirects to 140906 "George Proctor" (1946-1949; banbridge-urban-district-council; keyed by id; 2 candidacies); '
-    + '140907 into 140906 (person_id_merges.csv class SAME-SEAT-SEQUENCE) is no pair of person_id_confirmed_merges.csv',
+    + '140907 into 140906 (person_id_merges.csv class SAME-SEAT-SEQUENCE) is no pair of person_id_confirmed_merges.csv and no approved crosswalk step',
   ]);
   // The same merge recorded as a confirmed pair passes.
   assert.deepEqual(retired(t, { before, after, published: ['140907'], log, confirmed: [confirmedRow(140906, 140907)] }), []);
@@ -274,7 +274,7 @@ test('Proctor: a published person the merge pass merges on no confirmed pair fai
   const chain = retired(t, { before: chainBefore, after: chainAfter, published: ['140907'],
     confirmed: [confirmedRow(150000, 140907)], log: [logRow('CONFIRMED-REDIRECT', 150000, 140907), logRow('STRAY-INTO-CURATED', 140906, 150000)] });
   assert.equal(chain.length, 1);
-  assert.match(chain[0], /^person 140907: merged without a confirmed merge: .*; 150000 into 140906 \(person_id_merges\.csv class STRAY-INTO-CURATED\) is no pair of person_id_confirmed_merges\.csv$/);
+  assert.match(chain[0], /^person 140907: merged without a confirmed merge: .*; 150000 into 140906 \(person_id_merges\.csv class STRAY-INTO-CURATED\) is no pair of person_id_confirmed_merges\.csv and no approved crosswalk step$/);
 });
 
 test('a confirmed merge, an untouched person, a new id, an unpublished merge and merges published before pass', (t) => {
@@ -303,6 +303,70 @@ test('a confirmed merge, an untouched person, a new id, an unpublished merge and
   });
   if (lines === null) return;
   assert.deepEqual(lines, []);
+});
+
+// The electionsireland id crosswalk (merge-log class IE-EI-CROSSWALK, the pairs of ie-ei-crosswalk.csv) is an
+// approved route, as a class: owner decision of 6 Dec 2026, "Do 1-5", item 3. It covers the 935 published ids
+// that redirected through a crosswalk step on 6 Dec 2026 and crosswalk merges of published persons after it.
+// person_id_confirmed_merges.csv stays for merges evidenced one by one; every other merge-log class still fails.
+test('crosswalk: a published person merged through IE-EI-CROSSWALK steps, alone or with confirmed pairs, passes', (t) => {
+  const before = { entities: [
+    council(112149, 'Joe Hannigan', ['ie:1001']),
+    council(103366, 'Joe Hannigan', ['ei:2002']),
+    council(150100, 'Joseph Hannigan', ['ie:1003']),
+  ] };
+  const after = { entities: [
+    council(103366, 'Joe Hannigan', ['ei:2002', 'ie:1001', 'ie:1003'], { candidacies: 3, mergedFrom: [112149, 150100] }),
+  ] };
+  // One crosswalk step.
+  const only = retired(t, { before, after, published: ['112149', '103366'], log: [logRow('IE-EI-CROSSWALK', 103366, 112149)] });
+  if (only === null) return;
+  assert.deepEqual(only, []);
+  // A chain of crosswalk steps.
+  assert.deepEqual(retired(t, { before, after, published: ['112149', '150100'],
+    log: [logRow('IE-EI-CROSSWALK', 150100, 112149), logRow('IE-EI-CROSSWALK', 103366, 150100)] }), []);
+  // A crosswalk step then a confirmed pair, and a confirmed pair then a crosswalk step.
+  assert.deepEqual(retired(t, { before, after, published: ['112149'],
+    confirmed: [confirmedRow(103366, 150100)],
+    log: [logRow('IE-EI-CROSSWALK', 150100, 112149), logRow('CONFIRMED-REDIRECT', 103366, 150100)] }), []);
+  assert.deepEqual(retired(t, { before, after, published: ['112149'],
+    confirmed: [confirmedRow(150100, 112149)],
+    log: [logRow('CONFIRMED-REDIRECT', 150100, 112149), logRow('IE-EI-CROSSWALK', 103366, 150100)] }), []);
+});
+
+test('crosswalk: a path with a crosswalk step and a step of any other class fails, on that step', (t) => {
+  const before = { entities: [
+    council(112149, 'Joe Hannigan', ['ie:1001']),
+    council(103366, 'Joe Hannigan', ['ei:2002']),
+    council(150100, 'Joseph Hannigan', ['ie:1003']),
+  ] };
+  const after = { entities: [
+    council(103366, 'Joe Hannigan', ['ei:2002', 'ie:1001', 'ie:1003'], { candidacies: 3, mergedFrom: [112149, 150100] }),
+  ] };
+  for (const cls of ['SAME-SEAT-SEQUENCE', 'STRAY-INTO-CURATED', 'FORUM-DUPLICATE', 'LGR-2014', 'ie-ei-crosswalk', '']) {
+    const crosswalkFirst = retired(t, { before, after, published: ['112149'],
+      log: [logRow('IE-EI-CROSSWALK', 150100, 112149), logRow(cls, 103366, 150100)] });
+    if (crosswalkFirst === null) return;
+    const shown = cls || 'no class';
+    assert.equal(crosswalkFirst.length, 1, cls);
+    assert.ok(crosswalkFirst[0].startsWith('person 112149: merged without a confirmed merge: '), crosswalkFirst[0]);
+    assert.ok(crosswalkFirst[0].endsWith(`; 150100 into 103366 (person_id_merges.csv class ${shown}) is no pair of person_id_confirmed_merges.csv and no approved crosswalk step`), crosswalkFirst[0]);
+    const crosswalkLast = retired(t, { before, after, published: ['112149'],
+      log: [logRow(cls, 150100, 112149), logRow('IE-EI-CROSSWALK', 103366, 150100)] });
+    assert.equal(crosswalkLast.length, 1, cls);
+    assert.ok(crosswalkLast[0].startsWith('person 112149: merged without a confirmed merge: '), crosswalkLast[0]);
+    assert.ok(crosswalkLast[0].endsWith(`; 112149 into 150100 (person_id_merges.csv class ${shown}) is no pair of person_id_confirmed_merges.csv and no approved crosswalk step`), crosswalkLast[0]);
+  }
+  // A crosswalk step that leads to no person is still a retirement with no redirect.
+  const nowhere = retired(t, { before, after: { entities: [] }, published: ['112149'], log: [logRow('IE-EI-CROSSWALK', 555, 112149)] });
+  assert.equal(nowhere.length, 1);
+  assert.match(nowhere[0], /^person 112149: retired with no redirect: .*its rows lead to 555, no person; no person holds its identity evidence now$/);
+});
+
+test('the approved merge-log classes are the crosswalk alone, citing the owner decision', () => {
+  const src = readFileSync(new URL('scripts/ingest/persons/published_person_ids.py', REPO), 'utf8');
+  assert.match(src, /^APPROVED_LOG_CLASSES = frozenset\(\{'IE-EI-CROSSWALK'\}\)$/m);
+  assert.match(src, /owner decision of 6 Dec 2026,\s*#?\s*"Do 1-5", item 3/);
 });
 
 test('the snapshot a failed gate leaves is kept for the next re-stamp, and replaced once the gate passes', (t) => {

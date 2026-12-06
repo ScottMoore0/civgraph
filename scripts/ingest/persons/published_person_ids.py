@@ -51,13 +51,21 @@ retired() fails both:
                                 the id to a person; a survivor's mergedFrom alone is not a redirect.
   merged without a confirmed merge
                                 it leads to a person, but a step of the way merges an id that was a
-                                person before the re-stamp and is not a pair of
-                                person_id_confirmed_merges.csv (any merge-log class: SAME-SEAT-SEQUENCE,
-                                LGR-2014, STRAY-INTO-CURATED, FORUM-DUPLICATE, IE-EI-CROSSWALK, ...).
+                                person before the re-stamp and is neither a pair of
+                                person_id_confirmed_merges.csv nor a merge-log row of an approved class
+                                (APPROVED_LOG_CLASSES: IE-EI-CROSSWALK). Any other merge-log class fails:
+                                SAME-SEAT-SEQUENCE, LGR-2014, STRAY-INTO-CURATED, FORUM-DUPLICATE, ...
+The approved routes: person_id_confirmed_merges.csv, for merges evidenced one by one, and the
+electionsireland id crosswalk (merge-log class IE-EI-CROSSWALK: merge_person_ids.py joins each pair of
+ie-ei-crosswalk.csv, built by build_ie_ei_crosswalk.py, under its usual vetoes), approved as a class by the
+owner on 6 Dec 2026 ("Do 1-5", item 3). That covers the 935 published ids that redirected through a
+crosswalk step on 6 Dec 2026 (listed in the wave-44 report w44-persons-gate-published-merges-not-confirmed.csv)
+and any crosswalk merge of a published person after it; they are not copied into
+person_id_confirmed_merges.csv. A crosswalk step that leads to no person is still a retirement with no
+redirect, and a path that mixes a crosswalk step with a step of any other class still fails on that step.
 Merges published before this re-stamp are not re-judged: an id that was no person before is the business
 of lost_redirects(). So no baseline is needed: on 6 Dec 2026 every published redirect runs through a
-confirmed pair except 935 with a step of class IE-EI-CROSSWALK (the committed crosswalk of 11 Nov), and those ids are
-no persons before any re-stamp.
+confirmed pair or a crosswalk step.
 
 The registry before the re-stamp is the one the gate last passed (build_person_registry_v2.py keeps its
 snapshot while tmp/persons/gate-pending stands, and audit_person_ids.py removes that file on a pass), so
@@ -77,6 +85,12 @@ NONCANDIDATE_FIRST = person_id_issued.NONCANDIDATE_FIRST
 # tmp/persons/<PENDING>: a re-stamp's snapshot the gate has not passed yet (snapshot_before, gate_passed).
 PENDING = 'gate-pending'
 EVIDENCE = ('matchKeys', 'sourceIds', 'sourcePersonIds', 'officialPersonIds', 'nameKeyedRows')
+# Merge-log classes approved as a class in retired(), beside the pairs of person_id_confirmed_merges.csv.
+# IE-EI-CROSSWALK, the electionsireland id crosswalk (ie-ei-crosswalk.csv): owner decision of 6 Dec 2026,
+# "Do 1-5", item 3 ("the IE-EI-CROSSWALK merges count as approved in the person id safeguard"; the 935
+# already published and the crosswalk as an approved route in future). No other class may join this set
+# without the owner's approval.
+APPROVED_LOG_CLASSES = frozenset({'IE-EI-CROSSWALK'})
 
 
 def _persons(doc):
@@ -237,7 +251,8 @@ def _redirects(confirmed_rows, log_rows):
 
 def retired(before, after, published_ids, confirmed_rows, log_rows):
     """One line per published id that was a person before the re-stamp and is no person after it, and does
-    not redirect through confirmed merges (see the module docstring).
+    not redirect through approved merges: pairs of person_id_confirmed_merges.csv and merge-log rows of
+    APPROVED_LOG_CLASSES (see the module docstring).
 
     before, after: the registry documents before and after the re-stamp. published_ids: the ledger's ids.
     confirmed_rows, log_rows: the rows of person_id_confirmed_merges.csv and person_id_merges.csv after it.
@@ -280,11 +295,12 @@ def retired(before, after, published_ids, confirmed_rows, log_rows):
             out.append(f'person {pid}: retired with no redirect: published as {describe(was[pid])}; '
                        + '; '.join(where))
             continue
-        unconfirmed = [(d, k, src) for d, k, src in path if src != 'confirmed' and d in was]
+        unconfirmed = [(d, k, src) for d, k, src in path
+                       if src != 'confirmed' and src not in APPROVED_LOG_CLASSES and d in was]
         if unconfirmed:
             how = ', '.join(f'{d} into {k} ({"person_id_merges.csv class " + src})' for d, k, src in unconfirmed)
             out.append(f'person {pid}: merged without a confirmed merge: published as {describe(was[pid])}, now redirects to '
-                       f'{at} {describe(now[at])}; {how} is no pair of person_id_confirmed_merges.csv')
+                       f'{at} {describe(now[at])}; {how} is no pair of person_id_confirmed_merges.csv and no approved crosswalk step')
     return out
 
 
