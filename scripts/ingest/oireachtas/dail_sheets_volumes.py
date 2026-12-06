@@ -28,9 +28,20 @@ VOLUMES = {
     '28th': {'file': '28thDail_June1997.pdf', 'layout': 'B', 'general': '1997-06-06', 'byes': ('1992-11-26', '1997-06-05')},
 }
 
+# The volumes before 1973, read by eye: the bye-election sheets (import_dail_byelection_sheets.py) and
+# the electorates (data/elections/corrections/dail-electorates-1948-89.json). Kept apart because the
+# count-sheet import runs over every entry of VOLUMES.
+EARLIER_VOLUMES = {
+    '15th': {'file': '15thDail_May1954_ByeElections14thDail_1951_1954.pdf', 'general': '1954-05-18', 'byes': ('1951-05-31', '1954-05-17')},
+    '16th': {'file': '16thDail_March1957_ByeElections15thDail_1954_1957.pdf', 'general': '1957-03-05', 'byes': ('1954-05-19', '1957-03-04')},
+    '17th': {'file': '17thDail_October1961_ByeElections16th.pdf', 'general': '1961-10-04', 'byes': ('1957-03-06', '1961-10-03')},
+    '18th': {'file': '18thDail_April1965_ByeElections17th_1961_1965.pdf', 'general': '1965-04-07', 'byes': ('1961-10-05', '1965-04-06')},
+    '19th': {'file': '19thDail_June1969_ByeElections18th_1965_1969.pdf', 'general': '1969-06-18', 'byes': ('1965-04-08', '1969-06-17')},
+}
+
 
 def volume_url(vol: str) -> str:
-    return BASE_URL + VOLUMES[vol]['file']
+    return BASE_URL + (VOLUMES.get(vol) or EARLIER_VOLUMES[vol])['file']
 
 
 def bibliography_id(vol: str) -> str:

@@ -143,7 +143,7 @@ const CHECK = process.argv.includes('--check');
  * @typedef {{ status?: string, sourceFile?: string, source?: { title?: string }, proposedValue: number, currentValue: number, electorate: number,
  *   resolvedBy?: { author?: string, title?: string, year?: number | string, locator?: string }, field?: string, candidate?: string, page?: unknown,
  *   walkerCode?: string, imported?: string, gallagher?: GallagherFigures, site?: { validVotes?: number, electorate?: unknown }, decision?: string,
- *   heldAgrees?: boolean }} CorrectionRecord
+ *   heldAgrees?: boolean, volume?: string, held?: number, totalPoll?: number, spoilt?: number, note?: string }} CorrectionRecord
  */
 /** @typedef {{ validVotes?: number, electorate: number }} GallagherFigures */
 /** @typedef {{ records?: CorrectionRecord[], provenance?: { source?: { title?: string } }, source?: { title?: string } }} CorrectionsFile */
@@ -461,6 +461,25 @@ function bibliographyLayer() {
     for (const r of /** @type {{ records?: { file: string, pdfPage: number, method?: string }[] }} */ (readJson(OIREACHTAS_SHEETS)).records ?? []) {
       oireachtasChecked.set(r.file, `every count read from the volume (PDF page ${r.pdfPage})${r.method === 'eye' ? ', the whole sheet by eye,' : r.method === 'ocr-arithmetic+eye' ? ', some figures by eye from the page,' : ''} and checked by the sheet's own arithmetic; the counts shown are taken from it`);
     }
+  }
+
+  // The bye-election sheets of the 1954-69 volumes, read by eye (import_dail_byelection_sheets.py).
+  const OIREACHTAS_BYES = path.join('data', 'elections', 'oireachtas-dail-byelection-sheets.json');
+  if (existsSync(OIREACHTAS_BYES)) {
+    /** @type {{ records: { file: string, pdfPage: number }[], singleCount: { file: string, pdfPage: number }[] }} */
+    const byes = readJson(OIREACHTAS_BYES);
+    for (const r of byes.records) oireachtasChecked.set(r.file, `every count read by eye from the volume (PDF page ${r.pdfPage}) and checked by the sheet's own arithmetic; the counts shown are taken from it`);
+    for (const r of byes.singleCount) oireachtasChecked.set(r.file, `first preferences read from the volume (PDF page ${r.pdfPage}), which prints one count only, and agreed with ours`);
+  }
+  // The Dail electorates of 1948-89 (the official volumes, and Walker for 1948 and 1951).
+  for (const r of corrections('dail-electorates-1948-89.json')?.records ?? []) {
+    const volume = (doc.volumes ?? []).find((v) => v.id === r.volume);
+    const n = (/** @type {unknown} */ v) => Number(v).toLocaleString('en-GB');
+    const page = `(${String(r.volume).startsWith('walker') ? 'p.' : 'PDF page'} ${r.page})`;
+    const poll = r.totalPoll ? `; total votes ${n(r.totalPoll)} and invalid votes ${n(r.spoilt)} taken from it` : '';
+    const what = r.status === 'kept' ? `this volume gives an electorate of ${n(r.electorate)} ${page}; the figure shown is ElectionsIreland's`
+      : `electorate ${n(r.electorate)} ${r.status === 'agrees' ? 'agrees with' : 'taken from'} this volume ${page}${r.status === 'replace' ? `; imported as ${n(r.held)}` : ''}${poll}`;
+    note(r.sourceFile, volume?.title, r.note ? `${what}. ${r.note.replace(/\.$/, '')}` : what);
   }
 
   /**

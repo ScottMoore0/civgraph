@@ -361010,6 +361010,36 @@
         }
       ],
       "internalNote": "Wikipedia's member lists of 1806-1818 link 'Viscount Forbes' (County Longford) to his father's article, 'George Forbes, 6th Earl of Granard'. The member was the son, George John Forbes, Viscount Forbes (1785-1836), member for County Longford 1806-1832 and 1833-1836 (History of Parliament 1790-1820 and 1820-1832; Wikidata Q24568590), person 125092, whose own article is 'George Forbes, Viscount Forbes'. 125470 (the lists' key) was merged into 125092 by w42-merges-labels (owner approval of 5 Dec 2026, item 8); this removes the father's key from 125092's source ids."
+    },
+    {
+      "batch": "dail-byelection-sheets-2026-12-06",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1968-03-14/wicklow.json",
+      "source": {
+        "title": "Election Results and Transfer of Votes in General Election (June, 1969), PDF p. 60",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://opac.oireachtas.ie/Data/Library3/Official%20Publications/pdf/19thDail_June1969_ByeElections18th_1965_1969.pdf#page=60",
+        "accessed": "2026-12-06"
+      },
+      "reason": "James Joseph Tallon (Non-Party), 191 first preferences, is on the official sheet (valid poll 26,293, quota 13,147); ElectionsIreland.org leaves him out.",
+      "category": "missing-candidates",
+      "operations": [
+        {
+          "op": "addCandidate",
+          "row": {
+            "name": "James Joseph Tallon",
+            "party": "Non-Party",
+            "first_pref": 191,
+            "counts": [
+              191,
+              0.01,
+              0,
+              0
+            ],
+            "status": ""
+          },
+          "totalsOnly": true
+        }
+      ]
     }
   ]
 }

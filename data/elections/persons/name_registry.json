@@ -7,9 +7,9 @@
   "nullPerson": "A candidacy may carry a confident nameId with a null personId. That is the honest state, not a gap."
  },
  "counts": {
-  "names": 33235,
+  "names": 33236,
   "tokens": 8324,
-  "attestations": 39651,
+  "attestations": 39652,
   "namesSharedBySeveralPersons": 4223,
   "namesWithNoKnownPerson": 28
  },
@@ -285533,6 +285533,28 @@
     "Home Rule",
     "Irish National League",
     "Irish Parliamentary"
+   ]
+  },
+  {
+   "id": "n-james-joseph-tallon",
+   "string": "James Joseph Tallon",
+   "normalised": "james joseph tallon",
+   "tokens": [
+    "James",
+    "Joseph",
+    "Tallon"
+   ],
+   "candidacies": 1,
+   "persons": [
+    173427
+   ],
+   "firstYear": 1968,
+   "lastYear": 1968,
+   "bodies": [
+    "dail-eireann"
+   ],
+   "parties": [
+    "Non-Party"
    ]
   },
   {
@@ -715853,9 +715875,9 @@
   {
    "id": "t-james",
    "token": "James",
-   "names": 1386,
-   "candidacies": 3976,
-   "persons": 1893,
+   "names": 1387,
+   "candidacies": 3977,
+   "persons": 1894,
    "kind": "word",
    "identifying": false
   },
@@ -715925,9 +715947,9 @@
   {
    "id": "t-joseph",
    "token": "Joseph",
-   "names": 522,
-   "candidacies": 1222,
-   "persons": 632,
+   "names": 523,
+   "candidacies": 1223,
+   "persons": 633,
    "kind": "word",
    "identifying": false
   },
@@ -726381,6 +726403,15 @@
    "identifying": false
   },
   {
+   "id": "t-tallon",
+   "token": "Tallon",
+   "names": 6,
+   "candidacies": 24,
+   "persons": 6,
+   "kind": "word",
+   "identifying": false
+  },
+  {
    "id": "t-tormey",
    "token": "Tormey",
    "names": 4,
@@ -726800,15 +726831,6 @@
    "names": 12,
    "candidacies": 23,
    "persons": 14,
-   "kind": "word",
-   "identifying": false
-  },
-  {
-   "id": "t-tallon",
-   "token": "Tallon",
-   "names": 5,
-   "candidacies": 23,
-   "persons": 5,
    "kind": "word",
    "identifying": false
   },
@@ -944706,6 +944728,16 @@
    "lastYear": 1910,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
+   ]
+  },
+  {
+   "nameId": "n-james-joseph-tallon",
+   "personId": 173427,
+   "candidacies": 1,
+   "firstYear": 1968,
+   "lastYear": 1968,
+   "bodies": [
+    "dail-eireann"
    ]
   },
   {

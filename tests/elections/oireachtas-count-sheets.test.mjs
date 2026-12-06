@@ -1,14 +1,15 @@
-// The Dáil count sheets read from the official volumes (oireachtas-dail-count-sheets.json) must close
+// The Dáil count sheets read from the official volumes (oireachtas-dail-count-sheets.json, and the 1952-68
+// bye-elections in oireachtas-dail-byelection-sheets.json) must close
 // by their own arithmetic, and every one must have the count sidecar the election manifest reads.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const FILE = path.join('data', 'elections', 'oireachtas-dail-count-sheets.json');
+const FILES = ['oireachtas-dail-count-sheets.json', 'oireachtas-dail-byelection-sheets.json'];
 /** @type {{ records: { file: string, date: string, validPoll: number, quota: number, seats: number, numCounts: number,
  *   nonTransferable: (number | null)[], candidates: { name: string, counts: (number | null)[], electedAt: number | null }[] }[] }} */
-const doc = JSON.parse(readFileSync(FILE, 'utf8'));
+const doc = { records: FILES.flatMap((file) => JSON.parse(readFileSync(path.join('data', 'elections', file), 'utf8')).records) };
 
 test('every count of every sheet sums to the valid poll', () => {
   for (const r of doc.records) {
@@ -47,5 +48,23 @@ test('every sheet has its count sidecar', () => {
     const side = path.join('data', 'elections', 'dail-wikipedia-counts', r.date, path.basename(r.file));
     assert.ok(existsSync(side), side);
     assert.equal(JSON.parse(readFileSync(side, 'utf8')).source, 'Houses of the Oireachtas', side);
+  }
+});
+
+test('the 1969-89 electorates: valid poll and invalid votes make the total, and the columns the printed national totals', () => {
+  /** @type {{ records: { sourceFile: string, electorate: number, totalPoll?: number, spoilt?: number, validPoll?: number }[] }} */
+  const { records } = JSON.parse(readFileSync(path.join('data', 'elections', 'corrections', 'dail-electorates-1948-89.json'), 'utf8'));
+  // electors, total votes, invalid votes, valid poll, as each volume prints them
+  const printed = {
+    '1969-06-18': [1735388, 1334963, 16010, 1318953], '1973-02-28': [1783604, 1366474, 15937, 1350537],
+    '1977-06-16': [2118606, 1616770, 13743, 1603027], '1981-06-11': [2275450, 1734379, 16168, 1718211],
+    '1982-02-18': [2275450, 1679500, 14367, 1665133], '1982-11-24': [2335153, 1701385, 12665, 1688720],
+    '1987-02-17': [2445515, 1793406, 16241, 1777165], '1989-06-15': [2448810, 1677592, 20779, 1656813],
+  };
+  for (const [date, totals] of Object.entries(printed)) {
+    const rows = records.filter((r) => r.sourceFile.includes(`/${date}/`));
+    const sum = (/** @type {'electorate' | 'totalPoll' | 'spoilt' | 'validPoll'} */ key) => rows.reduce((s, r) => s + (r[key] ?? 0), 0);
+    assert.deepEqual([sum('electorate'), sum('totalPoll'), sum('spoilt'), sum('validPoll')], totals, date);
+    for (const r of rows) assert.equal((r.validPoll ?? 0) + (r.spoilt ?? 0), r.totalPoll, r.sourceFile);
   }
 });
