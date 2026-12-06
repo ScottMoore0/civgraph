@@ -7,12 +7,14 @@
  * now imports and drops the ones it no longer does, so a map taken from main's side of a rebase
  * conflict (npm run land) is whole again. The result is the map the ui-module-tokens unit test
  * expects, byte for byte; a page whose map already holds exactly those entries is left as it is.
+ * The Elections page also gets its lists of the modules each view needs at once.
  *
  *   node scripts/build/stamp-import-maps.mjs           write the maps
  *   node scripts/build/stamp-import-maps.mjs --check   fail if a map is not what it should be
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { sourceOf } from './site.mjs';
+import { ELECTIONS_PAGE, MODULES_BLOCK, withPreloadLists } from '../lib/elections-preload.mjs';
 import { IMPORT_MAP_BLOCK, IMPORT_MAP_PAGES, expectedImportMap, expectedImports, pageParts } from '../lib/import-map.mjs';
 
 const CHECK = process.argv.includes('--check');
@@ -33,6 +35,17 @@ for (const rel of IMPORT_MAP_PAGES) {
   if (JSON.stringify(sorted) === JSON.stringify(Object.entries(expected))) continue;
   stale.push(file);
   if (!CHECK) writeFileSync(file, html.replace(IMPORT_MAP_BLOCK, () => expectedImportMap(entry)));
+}
+
+// The Elections page's lists of the modules each view needs at once (scripts/lib/elections-preload.mjs).
+{
+  const file = sourceOf(ELECTIONS_PAGE);
+  const html = readFileSync(file, 'utf8');
+  if (!MODULES_BLOCK.test(html)) problems.push(`${file}: no elections:modules comments for its module lists`);
+  else if (withPreloadLists(html) !== html) {
+    if (!stale.includes(file)) stale.push(file);
+    if (!CHECK) writeFileSync(file, withPreloadLists(html));
+  }
 }
 
 for (const problem of problems) console.error(`FAIL: ${problem}`);

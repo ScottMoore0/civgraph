@@ -7,7 +7,7 @@ import { contestCitations, contestResult, electionDetail } from '../lib/api.js';
 import { quotaBars } from '../lib/charts.js';
 import { cellAt, countSheet, fptpMajority, isListSystem, listContestRows, quotaProgress } from '../lib/count.js';
 import {
-  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, systemName, turnoutOf,
+  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, keyOfSlug, num, systemName, turnoutOf,
 } from '../lib/format.js';
 import { NOTE, contestLimits, firstPrefsOnlyLimit, limitHtml, underReviewLimit, unionRoll, votesMissingNote, winnersOnly } from '../lib/limits.js';
 import { asPrintedHtml, nameAsPrintedHtml, partyChip } from '../lib/party.js';
@@ -46,8 +46,12 @@ const KIND_NOTE = {
 export async function render(root, route, ctx) {
   const eslug = /** @type {string} */ (route.election);
   const cslug = /** @type {string} */ (route.contest);
+  // The contest is asked for with its election, at the key the address gives; an old address's
+  // election has another key, and its contest is then read at that.
+  const guess = keyOfSlug(eslug);
+  const early = contestResult(guess, cslug).catch(() => null);
   const detail = await electionDetail(eslug);
-  const result = await contestResult(detail.key, cslug);
+  const result = (detail.key === guess ? await early : null) ?? await contestResult(detail.key, cslug);
   const cites = await contestCitations(detail.key, Number(result.constituency?.['seq'])).catch(() => ({ citations: [], literature: [] }));
   const c = result.constituency || {};
   // The contest's own system, which can differ from its election's: Dublin University in 1918 (STV

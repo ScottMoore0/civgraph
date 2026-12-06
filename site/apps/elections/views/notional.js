@@ -9,7 +9,8 @@
  * 28 Nov 2026, O2: lib/limits.js seatEstimatesShown): the notional votes and shares are shown, the
  * map is coloured by the largest notional share, and a note stands where the seats would be.
  */
-import { electionDetail, electionIndex, must } from '../lib/api.js';
+import { appFile, electionBundle, electionDetail, electionIndex, must } from '../lib/api.js';
+import { candidacyRows } from '../lib/candidacies.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtInt, fmtPct, isStv } from '../lib/format.js';
 import { idLike, partyChip, partyColour, partyParam } from '../lib/party.js';
@@ -24,30 +25,32 @@ import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
 export { PAIRS, notionalVotes, titleCase };
 
 /**
+ * A held pair's weights file (scripts/build/elections-app/notional_weights.py).
+ * @typedef {{ old: { layers: Array<string | null | undefined> }, new: { label: string, layer: string }, weights: Record<'population' | 'areal', Array<[string, string, number]>>, methods: Record<string, string>, sources: string[] }} NotionalWeights
+ */
+
+/**
  * @param {HTMLElement} root
  * @param {import('../lib/route.js').Route} route
  * @param {import('../app.js').ViewContext} ctx
  */
 export async function render(root, route, ctx) {
   const pair = PAIRS[0];
-  const res = await fetch(`/apps/elections/notional/${pair}.json`, { signal: ctx.signal });
-  if (!res.ok) throw new Error(`notional weights ${pair}: ${res.status}`);
-  const W = await res.json();
-  const index = (await electionIndex()).filter((e) => W.old.layers.includes(e.layerId) && e.kind === 'general');
+  const [weights, all] = await Promise.all([appFile(`/apps/elections/notional/${pair}.json`), electionIndex()]);
+  const W = /** @type {NotionalWeights} */ (weights);
+  const index = all.filter((e) => W.old.layers.includes(e.layerId) && e.kind === 'general');
   const q = route.query;
   const el = must(index.find((e) => electionSlug(e.key) === q.get('e')) || index.at(-1), 'election');
   /** EL-11: population- or area-weighted (a toggle; the URL picks the state). */
   const method = NOTIONAL_METHOD.start(q.get('method') === 'areal' ? 'areal' : 'population').state();
-  const detail = await electionDetail(el.key);
+  const [detail, bundle, table] = await Promise.all([
+    electionDetail(el.key), electionBundle(el.key),
+    isStv(el.votingSystem) ? import('../lib/tables.js').then((m) => m.transfersTable()).catch(() => null) : null,
+  ]);
   const colours = new Map((detail.partySummary || []).map((p) => [p.party, partyColour(p.colour)]));
-  const { queryBodies } = await import('../lib/duck.js');
-  const k = el.key.replace(/'/g, "''");
-  // One row per candidacy: the transfer model counts candidates (notionalCandidates).
-  const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
-    // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
-    `SELECT area, party_name AS party, party_slug AS party_id, COALESCE(votes, 0) AS votes, seats FROM rows WHERE election_key = '${k}' ORDER BY contest_seq`,
-  ));
-  const table = isStv(el.votingSystem) ? await (await import('../lib/tables.js')).transfersTable().catch(() => null) : null;
+  // One row per candidacy, by merged party (owner O3: one party's labels swing together); the
+  // transfer model counts candidates (notionalCandidates).
+  const rows = candidacyRows(bundle);
   if (ctx.stale()) return 'Notional results';
   const model = isStv(el.votingSystem) ? stvModel(table, el) : null;
   const seatsPerArea = Math.max(1, Math.round(rows.reduce((s, r) => s + (Number(r.seats) || 0), 0) / Math.max(1, new Set(rows.map((r) => r.area)).size)));

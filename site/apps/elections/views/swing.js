@@ -1,13 +1,14 @@
 /**
  * Swingometer (/elections/swing/?e=<election>&d.<party>=<points>): uniform swing from a base
- * election's first preferences, with the seats it would give (lib/project.js). Reads the pivot
- * extracts. Every projected figure is an estimate and says so; no polling data is used.
+ * election's first preferences, with the seats it would give (lib/project.js). Reads the
+ * election's bundle, not the pivot extracts, so it needs no DuckDB (lib/candidacies.js). Every projected figure is an estimate and says so; no polling data is used.
  * For an STV election the seats are estimated by the transfer model (lib/project.js stvModel, the
  * extracts' transfer table) where its body's back-test beats quotas of first preferences; else they
  * are not estimated (owner, 28 Nov 2026, O2: lib/limits.js seatEstimatesShown): the shares move,
  * and a note stands where the seats would be.
  */
-import { electionDetail, electionIndex, must } from '../lib/api.js';
+import { electionBundle, electionDetail, electionIndex, must } from '../lib/api.js';
+import { candidacyRows } from '../lib/candidacies.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtPct, isStv } from '../lib/format.js';
 import { limitHtml, seatEstimatesShown, seatsHiddenLimit, swingLimit } from '../lib/limits.js';
@@ -28,16 +29,15 @@ export async function render(root, route, ctx) {
   const index = (await electionIndex()).filter((e) => e.contestType === 'election' && e.kind !== 'by-election');
   const want = q.get('e') || 'northern-ireland-assembly-2022-05-05';
   const el = must(index.find((e) => electionSlug(e.key) === want || e.key === want) || index.at(-1), 'election');
-  const detail = await electionDetail(el.key);
-  const { queryBodies, extractsIndex } = await import('../lib/duck.js');
-  const k = el.key.replace(/'/g, "''");
-  // One row per candidacy: the transfer model counts candidates (baseContests sums them by party).
-  const rows = /** @type {Array<{ area: string, party: string, party_id: string | null, candidate: string, votes: number, seats: number }>} */ (await queryBodies([el.bodySlug],
-    // The merged party (the extracts' party_name, owner O3), so one party's labels swing together.
-    `SELECT area, party_name AS party, party_slug AS party_id, candidate, COALESCE(votes, 0) AS votes, seats FROM rows WHERE election_key = '${k}' ORDER BY contest_seq`,
-  ));
   const stv = isStv(el.votingSystem);
-  const table = stv ? await (await import('../lib/tables.js')).transfersTable().catch(() => null) : null;
+  const [detail, bundle, table, extracts] = await Promise.all([
+    electionDetail(el.key), electionBundle(el.key),
+    stv ? import('../lib/tables.js').then((m) => m.transfersTable()).catch(() => null) : null,
+    import('../lib/duck.js').then((m) => m.extractsIndex()),
+  ]);
+  // One row per candidacy, by merged party (owner O3: one party's labels swing together); the
+  // transfer model counts candidates (baseContests sums them by party).
+  const rows = candidacyRows(bundle);
   if (ctx.stale()) return 'Swingometer';
   const model = stv ? stvModel(table, el) : null;
   const contests = baseContests(rows);
@@ -63,7 +63,7 @@ export async function render(root, route, ctx) {
   const seatsShown = seatEstimatesShown(el.votingSystem, !!model);
   const seatsHidden = seatsHiddenLimit(el.votingSystem, !!model, !!table);
   // Only the bodies a swing means something for (review D1: lib/body-list.js toolBodySlugs).
-  const bodies = pickerBodies(index, toolBodySlugs('swing', (await extractsIndex())?.bodies), el.bodySlug);
+  const bodies = pickerBodies(index, toolBodySlugs('swing', extracts?.bodies), el.bodySlug);
 
   root.innerHTML = `
     <header class="el-head"><h1>Swingometer</h1>

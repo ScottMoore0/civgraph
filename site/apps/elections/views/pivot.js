@@ -3,7 +3,7 @@
  * extracts (one per body). The whole state is in the URL; views can be saved in this browser
  * and the table or the filtered rows downloaded as CSV. Never queries live D1.
  */
-import { EXTRACTS, extractsIndex, queryBodies, DUCKDB_VERSION } from '../lib/duck.js';
+import { EXTRACTS, extractsIndex, engineState, openDuckDb, queryBodies, DUCKDB_VERSION } from '../lib/duck.js';
 import { esc, fmtInt } from '../lib/format.js';
 import { latestRun } from '../lib/lifecycle.js';
 import { genderBreakdownShown, genderHiddenLimit, limitHtml, pivotLimits, pivotLimitsSql } from '../lib/limits.js';
@@ -16,6 +16,9 @@ import { siteNumber } from '../../../pkg/core/src/format.js';
 import { methodLink, pivotMethodLinks } from '../lib/methods.js';
 
 const SAVED = 'civgraph.elections.pivotViews';
+
+/** The status line's words (data/i18n/strings/elections.txt). */
+export const PIVOT_TEXT = Object.freeze({ loading: 'Loading the table tool (about 7 MB the first time)…' });
 
 /** @returns {Array<{ name: string, query: string }>} */
 function savedViews() {
@@ -47,6 +50,8 @@ const options = (/** @type {Record<string, { label: string }>} */ table, /** @ty
  * @param {import('../app.js').ViewContext} ctx
  */
 export async function render(root, route, ctx) {
+  // DuckDB starts loading with the index, not after the form; a failure is shown by the first run.
+  openDuckDb().catch(() => {});
   const index = await extractsIndex().catch(() => null);
   if (ctx.stale()) return 'Pivot tables';
   if (!index) {
@@ -81,7 +86,7 @@ export async function render(root, route, ctx) {
       <button type="button" class="cg-button cg-button--link" id="pv-link">Copy link</button>
     </div>
     <div id="pv-saved"></div>
-    <p id="pv-status" class="el-muted" role="status" data-state="idle">Loading DuckDB…</p>
+    <p id="pv-status" class="el-muted" role="status" data-state="idle">${esc(PIVOT_TEXT.loading)}</p>
     <div id="pv-out" class="cg-table-wrap el-pivot-wrap"></div>
     <div id="pv-notes"></div>`;
 
@@ -129,7 +134,7 @@ export async function render(root, route, ctx) {
     const settings = settingsOf(state);
     const token = runs.start();
     setRun('running');
-    status.textContent = 'Working…';
+    if (engineState() === 'ready') status.textContent = 'Working…';
     const started = performance.now();
     try {
       if (listsFor !== settings.bodies.join(',')) await fillFilterLists(settings, token);
@@ -243,6 +248,7 @@ export async function render(root, route, ctx) {
     renderSaved();
   }, listen);
 
-  await run();
+  // The form is ready now; the table follows when DuckDB has come (the status line says so).
+  void run();
   return 'Pivot tables';
 }

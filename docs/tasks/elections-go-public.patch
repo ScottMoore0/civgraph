@@ -222,7 +222,7 @@ index 8126999332..0264429210 100644
 +  <meta name="twitter:description" content="Election results for Ireland and Northern Ireland: seats, votes, full STV count sheets and transfers, pivot tables, maps and comparisons, each figure with its source.">
 +  <meta name="twitter:image" content="https://civgraph.net/assets/images/og-elections.png?v=3ce9a05978d7">
 +  <meta name="twitter:image:alt" content="Civgraph Elections: election results, count by count, beside a map of each Dáil constituency coloured by the party that won most of its seats in the 2024 general election, striped where parties tied.">
- <!-- site:head -->
+   <!-- The modules app.js imports, versioned by content (tests/unit/ui-module-tokens.test.mjs prints this map when one changes). Before the stylesheets, so the script below runs at once. -->
 diff --git a/site/apps/elections/views/home.js b/site/apps/elections/views/home.js
 index 49468555dd..a598819838 100644
 --- a/site/apps/elections/views/home.js

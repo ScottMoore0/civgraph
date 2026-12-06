@@ -1,14 +1,14 @@
 /**
  * Civgraph Elections: the app shell. Routes (lib/route.js) load their view module on demand, so
  * the first view loads only the shell, the shared helpers and its own module; the pivot tables'
- * DuckDB and the maps' MapLibre load only on those tools.
- *
- * Not public yet (owner, 11 Nov 2026): noindex, not linked from the site, not in a sitemap.
+ * DuckDB and the maps' MapLibre load only on those tools. The page's first inline script
+ * (index.template.html) asks for the first view's modules together, and tells the reader when this
+ * script, or a view, does not load.
  */
 import { isAppHref, parseRoute } from './lib/route.js';
 import { APP_NAME, documentTitle } from '../../pkg/core/src/elections-app-routes.mjs';
 import { esc } from './lib/format.js';
-import { createViewScope, failureHtml } from './lib/lifecycle.js';
+import { createViewScope, failureHtml, isStaleModuleError } from './lib/lifecycle.js';
 import { announce, announcement, moveFocus, watchScrollAreas } from './lib/a11y.js';
 import { ROUTE, TOOLS_MENU, settle } from './state-machines.js';
 
@@ -47,6 +47,8 @@ const VIEWS = {
 const TAB_OF = { home: 'home', body: 'home', election: 'home', contest: 'home', pivot: 'pivot', map: 'map', compare: 'compare', swing: 'swing', notional: 'notional', methods: 'methods', byelections: 'byelections', control: 'control', data: 'data', lookup: 'lookup', area: 'home', person: 'home', records: 'records', polls: '', live: '' };
 
 const root = /** @type {HTMLElement} */ (document.getElementById('el-view'));
+/** The page's own help with loading (lib/lifecycle.js PageHelp). */
+const help = /** @type {{ civgraphElections?: import('./lib/lifecycle.js').PageHelp }} */ (window).civgraphElections;
 
 /**
  * The tools menu on a phone: the tab bar folds behind a button naming the current view (the CSS
@@ -102,6 +104,7 @@ async function render({ keepScroll = false } = {}) {
   }
   setTools('closed');
   root.setAttribute('aria-busy', 'true');
+  help?.slow(true);
   try {
     const mod = await /** @type {() => Promise<ViewModule>} */ (VIEWS[route.view])();
     if (mine.stale()) return;
@@ -117,18 +120,21 @@ async function render({ keepScroll = false } = {}) {
     settle(title || APP_NAME);
   } catch (err) {
     if (mine.stale()) return;
+    // A module that did not load stays failed until the page reloads: that is tried once, at this
+    // address, before the reader is asked to.
+    if (isStaleModuleError(err) && help?.reloadOnce()) return;
     const status = /** @type {{ status?: number } | null} */ (err)?.status;
     root.innerHTML = status === 404
       ? '<h1>Not found</h1><p>There is no election or contest at this address. <a href="/elections/">All elections</a>.</p>'
       : failureHtml(err, esc);
-    // The panel's button reloads the page: after a deploy, the way to the new modules (fix 3).
-    root.querySelector('[data-reload]')?.addEventListener('click', () => location.reload(), { signal: mine.signal });
+    // The panel's button ([data-reload], wired by the page's first script) reloads the page: after a
+    // deploy, the way to the new modules (fix 3).
     document.title = APP_NAME;
     root.dataset['route'] = routeRun.to(status === 404 ? 'not-found' : 'failed');
     settle(root.querySelector('h1')?.textContent || '');
     console.error(err);
   } finally {
-    if (!mine.stale()) root.removeAttribute('aria-busy');
+    if (!mine.stale()) { root.removeAttribute('aria-busy'); help?.slow(false); }
   }
 }
 

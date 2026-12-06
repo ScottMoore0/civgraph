@@ -9,7 +9,8 @@
  * again by the tested transfer model (lib/polls.js, core poll-average and seat-projection), with
  * the range of many simulations and the model's back-test beside it.
  */
-import { electionDetail, electionIndex, must, previewPolls } from '../lib/api.js';
+import { electionBundle, electionDetail, electionIndex, must, previewPolls } from '../lib/api.js';
+import { candidacyRows } from '../lib/candidacies.js';
 import { parliamentArc, seatBar, trendLines } from '../lib/charts.js';
 import { esc, fmtDate, fmtDelta, fmtInt, fmtPct } from '../lib/format.js';
 import { partyChip, partyColour } from '../lib/party.js';
@@ -53,9 +54,7 @@ export async function render(root, route, ctx) {
   /** @type {import('../lib/tables.js').TransfersTable | null} */
   let table = null;
   try {
-    const { queryBodies } = await import('../lib/duck.js');
-    const k = jur.baseElection.replace(/'/g, "''");
-    rows = /** @type {typeof rows} */ (await queryBodies([jur.body], `SELECT area, party_name AS party, party_slug AS party_id, COALESCE(votes, 0) AS votes, seats FROM rows WHERE election_key = '${k}' ORDER BY contest_seq`));
+    rows = candidacyRows(await electionBundle(jur.baseElection));
     table = await (await import('../lib/tables.js')).transfersTable().catch(() => null);
   } catch (err) {
     console.warn('polls: the base election is not available here', err);

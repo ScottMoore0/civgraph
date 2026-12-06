@@ -56,9 +56,7 @@ export const token = (rel) => createHash('sha256').update(readServed(rel)).diges
  * @returns {string[]}
  */
 export function importsOf(source) {
-  const out = [];
-  for (const match of source.matchAll(/^\s*(?:import|export)\s[^;'"]*?\sfrom\s+['"]([^'"]+)['"]/gm)) out.push(/** @type {string} the pattern's one group */ (match[1]));
-  for (const match of source.matchAll(/^\s*import\s+['"]([^'"]+)['"]/gm)) out.push(/** @type {string} the pattern's one group */ (match[1]));
+  const out = staticImportsOf(source);
   for (const line of source.split('\n')) {
     if (/^\s*(?:\*|\/\/|\/\*)/.test(line)) continue;
     for (const match of line.matchAll(/(?<![{|&<]\s*)(?<![\w.$])import\(\s*['"]([^'"]+)['"]\s*\)/g)) out.push(/** @type {string} the pattern's one group */ (match[1]));
@@ -67,16 +65,33 @@ export function importsOf(source) {
 }
 
 /**
- * Every module an entry reaches by relative or root-relative static imports, as site paths.
+ * The static import specifiers of a module alone: what a browser must load before it runs.
+ * @param {string} source
+ * @returns {string[]}
+ */
+export function staticImportsOf(source) {
+  const out = [];
+  for (const match of source.matchAll(/^\s*(?:import|export)\s[^;'"]*?\sfrom\s+['"]([^'"]+)['"]/gm)) out.push(/** @type {string} the pattern's one group */ (match[1]));
+  for (const match of source.matchAll(/^\s*import\s+['"]([^'"]+)['"]/gm)) out.push(/** @type {string} the pattern's one group */ (match[1]));
+  return out;
+}
+
+/** Every module an entry reaches by static imports alone, as site paths. @param {string} entry */
+export const staticGraph = (entry) => moduleGraph(entry, staticImportsOf);
+
+/**
+ * Every module an entry reaches by relative or root-relative imports (static, and dynamic with a
+ * literal specifier, unless `imports` says otherwise), as site paths.
  * @param {string} entry site path of the entry script, with its leading slash
+ * @param {(source: string) => string[]} [imports]
  * @returns {Set<string>}
  */
-export function moduleGraph(entry) {
+export function moduleGraph(entry, imports = importsOf) {
   /** @type {Set<string>} */
   const seen = new Set();
   /** @param {string} sitePath */
   const visit = (sitePath) => {
-    for (const spec of importsOf(readServed(sitePath.slice(1)).toString('utf8'))) {
+    for (const spec of imports(readServed(sitePath.slice(1)).toString('utf8'))) {
       if (!spec.startsWith('.') && !spec.startsWith('/')) continue;
       const resolved = new URL(spec, `https://site.invalid${sitePath}`).pathname;
       if (seen.has(resolved)) continue;

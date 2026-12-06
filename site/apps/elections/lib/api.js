@@ -91,12 +91,46 @@ function fetchOnce(base, params) {
   const qs = new URLSearchParams(/** @type {[string, string][]} */ (Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v]) => [k, String(v)]))).toString();
   const url = qs ? `${base}?${qs}` : base;
   if (!cache.has(url)) {
-    cache.set(url, fetch(url, { headers: { Accept: 'application/json' } }).then(async (res) => {
-      if (!res.ok) throw Object.assign(new Error(`${res.status} ${url}`), { status: res.status });
-      return readerNames(readerTitles(await res.json()));
-    }).catch((err) => { cache.delete(url); throw err; }));
+    cache.set(url, earlyAnswer(url).then((early) => early ?? fetchAgain(url))
+      .then((answer) => readerNames(readerTitles(answer)))
+      .catch((err) => { cache.delete(url); throw err; }));
   }
   return /** @type {Promise<unknown>} */ (cache.get(url));
+}
+
+/**
+ * The answer the page asked for before the app's scripts came (the first inline script of
+ * index.template.html), taken once; null when it did not ask, or the read failed.
+ * @param {string} url @returns {Promise<unknown>}
+ */
+async function earlyAnswer(url) {
+  const early = /** @type {{ civgraphElections?: import('./lifecycle.js').PageHelp }} */ (globalThis).civgraphElections?.early;
+  const answer = early?.[url];
+  if (!early || !answer) return null;
+  delete early[url];
+  return answer;
+}
+
+/**
+ * GET a JSON answer, asked for once more when the network failed or a gateway error came back
+ * (reading changes nothing, so a second try is safe).
+ * @param {string} url @param {boolean} [again]
+ * @returns {Promise<unknown>}
+ */
+async function fetchAgain(url, again = true) {
+  /** @type {Response | null} */
+  let res = null;
+  try {
+    res = await fetch(url, { headers: { Accept: 'application/json' } });
+  } catch (err) {
+    if (!again) throw err;
+  }
+  if (again && (!res || [502, 503, 504].includes(res.status))) {
+    await new Promise((resolve) => { setTimeout(resolve, 500); });
+    return fetchAgain(url, false);
+  }
+  if (!res?.ok) throw Object.assign(new Error(`${res?.status} ${url}`), { status: res?.status });
+  return res.json();
 }
 
 /**

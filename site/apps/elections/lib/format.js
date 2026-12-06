@@ -64,6 +64,9 @@ export function personUrl(name, personId, personSlug) {
 /** An election's URL slug from its key ("body__2022-05-05" -> "body-2022-05-05"). */
 export const electionSlug = (/** @type {unknown} */ key) => String(key || '').replace(/__/g, '-');
 
+/** The key an election's URL slug most likely has ("body-2022-05-05" -> "body__2022-05-05"): a first guess, checked against the record. */
+export const keyOfSlug = (/** @type {string} */ slug) => slug.replace(/-(\d{4}-\d\d-\d\d)/, '__$1');
+
 /** The app's URL of an election, a contest, or a view. */
 export const appUrl = {
   home: () => '/elections/',

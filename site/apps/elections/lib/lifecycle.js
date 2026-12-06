@@ -85,6 +85,15 @@ export function serial() {
 }
 
 /**
+ * What the page's first inline script offers the app (index.template.html; it runs before any
+ * module, so it also covers the app's own script failing): `reloadOnce` reloads the page unless it
+ * did so within the last minute, and says whether it did; `slow(true)` starts the timer of the
+ * "This is taking longer than usual" message and `slow(false)` ends it; `early` holds the records
+ * the page asked for before the app's scripts came, by address (lib/api.js takes them).
+ * @typedef {{ reloadOnce: () => boolean, slow: (on: boolean) => void, early: Record<string, Promise<unknown>> }} PageHelp
+ */
+
+/**
  * The words of the panel a view that failed shows (keys of data/i18n/strings/elections.txt, R10).
  * `updated`: a module of the open page met a newer copy of another after a deploy (Elections
  * benchmark of 29 Nov 2026, fix 3: "does not provide an export named UNDER_REVIEW_TEXT").
@@ -93,6 +102,7 @@ export const FAILURE_TEXT = Object.freeze({
   heading: 'Something went wrong',
   updated: 'The site has been updated since this page was opened. Reload the page to use the new version.',
   reload: 'Reload the page',
+  network: 'Part of the page could not be loaded. Check your connection, then reload the page.',
 });
 
 /**
@@ -106,13 +116,23 @@ export function isStaleModuleError(err) {
 }
 
 /**
+ * True for a read the network failed (Chrome, Firefox and Safari word them so), or one a gateway
+ * answered with an error: the reader is told to check the connection, not shown the browser's words.
+ * @param {unknown} err
+ */
+export function isNetworkError(err) {
+  const e = /** @type {{ message?: unknown, status?: unknown } | null} */ (err);
+  return [502, 503, 504].includes(Number(e?.status)) || /^(?:TypeError: )?(?:Failed to fetch|NetworkError when attempting to fetch resource\.?|Load failed)/i.test(String(e?.message ?? err ?? ''));
+}
+
+/**
  * The failed view's panel as HTML: the heading, what went wrong (after a deploy, that the site
  * was updated) and a button that reloads the page (app.js wires it: [data-reload]).
  * @param {unknown} err
  * @param {(s: unknown) => string} esc
  */
 export function failureHtml(err, esc) {
-  const detail = isStaleModuleError(err) ? FAILURE_TEXT.updated : String(/** @type {{ message?: unknown } | null} */ (err)?.message ?? err ?? '');
+  const detail = isStaleModuleError(err) ? FAILURE_TEXT.updated : isNetworkError(err) ? FAILURE_TEXT.network : String(/** @type {{ message?: unknown } | null} */ (err)?.message ?? err ?? '');
   return `<h1>${esc(FAILURE_TEXT.heading)}</h1><p class="cg-notice cg-notice--danger">${esc(detail)}</p>`
     + `<p><button type="button" class="cg-button" data-reload>${esc(FAILURE_TEXT.reload)}</button></p>`;
 }

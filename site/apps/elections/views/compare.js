@@ -3,7 +3,8 @@
  * party side by side with the change, and contest by contest where the two share contest names.
  * Defaults to an election and the one before it.
  */
-import { bodyElections, electionDetail, electionIndex, electionSummary, must } from '../lib/api.js';
+import { bodyElections, electionBundle, electionDetail, electionIndex, electionSummary, must } from '../lib/api.js';
+import { candidacyRows, partyTotals } from '../lib/candidacies.js';
 import { parliamentArc, seatBar } from '../lib/charts.js';
 import { appUrl, electionSlug, esc, fmtDelta, fmtInt, fmtPct, summaryPollStatus } from '../lib/format.js';
 import { partyChip, partyKey } from '../lib/party.js';
@@ -23,21 +24,15 @@ export const COMPARE_TEXT = Object.freeze({
 /**
  * An election's party rows for the tools: its own partySummary, or, for a body with contests on
  * their own pages only (the Seanad's vocational panels, owner O7, 29 Nov 2026: the registry's
- * pagesOnly), the rows of its other contests from the pivot extracts, which leave the panels out.
+ * pagesOnly), the rows of its other contests, from its bundle (lib/candidacies.js leaves the panels out).
  * @param {import('../lib/api.js').ElectionDetail} detail
  * @param {string} bodySlug
  * @returns {Promise<import('../lib/api.js').ElectionDetail>}
  */
 async function toolDetail(detail, bodySlug) {
   if (!bodiesWithPagesOnlyContests.includes(bodySlug)) return detail;
-  const { queryBodies } = await import('../lib/duck.js');
-  const k = String(detail.key).replace(/'/g, "''");
-  const rows = /** @type {Array<{ party: string, party_id: string | null, seats: number, votes: number, stood: number }>} */ (await queryBodies([bodySlug],
-    `SELECT party_name AS party, min(party_slug) AS party_id, SUM(seats) AS seats, SUM(COALESCE(votes, 0)) AS votes, COUNT(*) AS stood FROM rows WHERE election_key = '${k}' GROUP BY party_name`));
-  const all = rows.reduce((s, r) => s + (Number(r.votes) || 0), 0);
   const colours = new Map((detail.partySummary || []).map((p) => [p.party, p.colour]));
-  const partySummary = rows.map((r) => ({ party: r.party, partyId: r.party_id || undefined, seats: Number(r.seats) || 0, votes: Number(r.votes) || 0, share: all ? (100 * (Number(r.votes) || 0)) / all : 0, stood: Number(r.stood) || 0, colour: colours.get(r.party) || '' }))
-    .sort((x, y) => y.seats - x.seats || y.votes - x.votes);
+  const partySummary = partyTotals(candidacyRows(await electionBundle(detail.key))).map((p) => ({ ...p, colour: colours.get(p.party) }));
   return /** @type {import('../lib/api.js').ElectionDetail} */ ({ ...detail, partySummary });
 }
 
