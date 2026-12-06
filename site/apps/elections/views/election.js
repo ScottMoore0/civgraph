@@ -7,12 +7,13 @@
 import { bodyElections, electionDetail, electionLiterature, electionSummary } from '../lib/api.js';
 import { hbars, parliamentArc, seatBar } from '../lib/charts.js';
 import {
-  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, median, num, positive, summaryPollStatus, systemName, turnoutOf,
+  appUrl, electionSlug, esc, fmtDate, fmtDelta, fmtInt, fmtPct, isStv, num, positive, summaryPollStatus, systemName,
 } from '../lib/format.js';
 import { NOTE, counted, electionCoverageLimits, limitHtml, summaryLosersMissing, underReviewLimit, unionRoll } from '../lib/limits.js';
 import { asPrintedHtml, partyChip, partyKey, rowLabelsAsPrinted } from '../lib/party.js';
-import { CHART_TEXT, chartData } from '../lib/chart-data.js';
+import { CHART_TEXT, chartData, fill } from '../lib/chart-data.js';
 import { METHOD_NOTE, methodLink, methodNote } from '../lib/methods.js';
+import { ELECTION_TURNOUT_TEXT as SUMS, electionTurnoutText, rowTurnout, separatePolls } from '../lib/election-turnout.js';
 import { embedOfferSection, mountEmbedOffer } from './embed-offer.js';
 import { mountOtherSystems, otherSystemsSection } from './other-systems.js';
 import { transfersOpen } from '../lib/stv.js';
@@ -21,6 +22,7 @@ import { winnerCellHtml } from '../lib/winner.js';
 import { renderReferendum } from './referendum.js';
 import { modelTransfersFrame, wireModelTransfers } from './transfers.js';
 import { LINKS_TEXT, literatureHtml, volumeFor } from '../lib/links-out.js';
+import { pagesOnlyContest, paperValueFor } from '../../../pkg/registries/src/browser/election-type-names.mjs';
 import { resultVolumes } from '../../../pkg/registries/src/browser/election-context-facts.mjs';
 import { designationHtml, mountSeatChanges, seatChangeFigure, seatChangesFrame } from './seat-change.js';
 
@@ -49,6 +51,15 @@ export function partyRows(parties, previous, has) {
   return [...rows, ...gone].sort((a, b) => (b.seats || 0) - (a.seats || 0) || (b.votes || 0) - (a.votes || 0));
 }
 
+/**
+ * Each party's colour by its merged name and by every label as printed it counts.
+ * @param {Array<{ party: string, labels?: string[] | undefined, colour: string }>} parties
+ * @returns {Map<string, string>}
+ */
+export function partyColours(parties) {
+  return new Map([...parties.flatMap((p) => (p.labels || []).map((l) => /** @type {[string, string]} */ ([l, p.colour]))), ...parties.map((p) => /** @type {[string, string]} */ ([p.party, p.colour]))]);
+}
+
 /** @param {HTMLElement} root @param {import('../lib/route.js').Route} route @param {import('../app.js').ViewContext} ctx */
 export async function render(root, route, ctx) {
   const slug = /** @type {string} */ (route.election);
@@ -74,16 +85,19 @@ export async function render(root, route, ctx) {
   const pollOf = new Map(results.map((r) => [r, summaryPollStatus(r)]));
   const withVotes = results.filter((r) => pollOf.get(r) === 'polled').length;
   const unopposed = results.filter((r) => pollOf.get(r) === 'unopposed').length;
-  const votes = withVotes > 0;
+  // A Seanad panel's printed figures give each paper 1,000 votes: shown as votes, as its own page does.
+  const papers = (/** @type {{ constituency: string }} */ r, /** @type {unknown} */ v) => {
+    const n = num(v);
+    return n === null || !pagesOnlyContest(detail.bodySlug, r.constituency) ? n : n / paperValueFor({ bodySlug: detail.bodySlug, votingSystem: detail.votingSystem, contest: r.constituency });
+  };
+  const apart = separatePolls(detail.bodySlug, results, (r) => papers(r, r.validPoll));
+  const polls = withVotes > 0;
+  // Votes and shares by party only where the contests are one poll (not the Seanad: lib/election-turnout.js).
+  const votes = polls && !apart;
   const prevVotes = !!prevDetail && (num(prevDetail.totals?.validPoll) || 0) > 0;
   const rows = partyRows(parties, prevDetail ? prevDetail.partySummary || [] : null, { votes, prevVotes });
   const seats = num(detail.totals?.seats) ?? parties.reduce((s, p) => s + (p.seats || 0), 0);
-  // Each contest's turnout: the source's, else worked out from its poll (lib/format.js turnoutOf);
-  // never from the votes of a contest whose losing candidates are not on file.
-  const turnoutByRow = new Map(results.map((r) => [r, pollOf.get(r) === 'polled' ? turnoutOf(summaryLosersMissing(r) ? { ...r, validPoll: null } : r, detail.votingSystem) : null]));
-  const turnouts = results.map((r) => turnoutByRow.get(r)?.pct ?? null).filter((v) => v !== null);
-  const turnoutsWorked = results.filter((r) => { const t = turnoutByRow.get(r); return t && t.basis !== 'source'; }).length;
-  const turnoutMedian = median(turnouts);
+  const turnoutByRow = new Map(results.map((r) => [r, rowTurnout(r, detail.votingSystem)]));
   const referendum = detail.contestType && detail.contestType !== 'election';
 
   const chartParties = parties.filter((p) => p.seats > 0).map((p) => ({ party: p.party, seats: p.seats, colour: p.colour }));
@@ -116,7 +130,8 @@ export async function render(root, route, ctx) {
   // A contest's own URL: the detail's result entries, paired with the summary's rows by name
   // (both list the contests in the same order; same-named contests are taken in turn).
   const slugsByName = contestSlugs(detail.resultEntries || []);
-  const colourOf = new Map(parties.map((p) => [p.party, p.colour]));
+  // A summary row names a party by its label as printed ("DUP"), the party table by its merged name.
+  const colourOf = partyColours(parties);
   const contestRows = results.map((r) => {
     const cslug = slugsByName.get(r.constituency)?.shift() || null;
     const name = cslug ? `<a href="${appUrl.contest(key, cslug)}">${esc(r.constituency)}</a>` : esc(r.constituency);
@@ -127,8 +142,8 @@ export async function render(root, route, ctx) {
       : winnerCellHtml(r, (p) => partyChip(p, colourOf.get(p)), esc, fmtInt);
     const limit = losersMissing.has(r) ? ` <span class="el-muted" data-limit="losers">${esc(NOTE.losersMarker)}</span>` : '';
     return `<tr><th scope="row">${name}</th><td class="num">${fmtInt(r.seatsTotal)}</td><td>${result}${limit}</td>`
-      + `<td class="num">${polled ? fmtInt(r.validPoll) : '—'}</td><td class="num">${fmtPct(turnoutByRow.get(r)?.pct ?? null)}</td>`
-      + `<td class="num">${!polled ? '—' : isStv(detail.votingSystem) ? fmtInt(positive(r.quota)) : fmtInt(positive(r.majority))}</td></tr>`;
+      + `<td class="num">${polled ? fmtInt(papers(r, r.validPoll)) : '—'}</td><td class="num">${fmtPct(turnoutByRow.get(r)?.pct ?? null)}</td>`
+      + `<td class="num">${!polled ? '—' : isStv(detail.votingSystem) ? fmtInt(papers(r, positive(r.quota))) : fmtInt(positive(r.majority))}</td></tr>`;
   }).join('');
 
   // el-stv: an STV election's party-to-party transfers and closest last seats, read on demand (views/stv-election.js).
@@ -150,8 +165,8 @@ export async function render(root, route, ctx) {
     <dl class="cg-facts el-stats">
       <div><dt>Seats</dt><dd>${fmtInt(seats)}</dd></div>
       <div><dt>Contests</dt><dd>${fmtInt(results.length)}${unopposed ? ` (${unopposed} returned unopposed)` : ''}</dd></div>
-      ${votes ? `<div><dt>Valid votes</dt><dd>${fmtInt(detail.totals?.validPoll)}</dd></div>` : ''}
-      <div class="el-stats__wide"><dt>Turnout</dt><dd>${turnouts.length ? `median ${fmtPct(turnoutMedian)} across ${turnouts.length} contest${turnouts.length === 1 ? '' : 's'} (range ${fmtPct(Math.min(...turnouts))}–${fmtPct(Math.max(...turnouts))})${turnoutsWorked ? ` · ${esc(METHOD_NOTE.turnoutSomeDerived)}` : ''} · ${methodLink('turnout')}` : 'not recorded'}</dd></div>
+      ${polls ? `<div${apart ? ' class="el-stats__wide"' : ''}><dt>Valid votes</dt><dd>${apart ? esc(fill(SUMS.separateVotes, { panels: fmtInt(apart.panels), others: fmtInt(apart.others) })) : fmtInt(detail.totals?.validPoll)}</dd></div>` : ''}
+      <div class="el-stats__wide"><dt>Turnout</dt><dd data-election-turnout>${electionTurnoutText(detail, results).map((t) => esc(t)).join(' · ')} · ${methodLink('turnout')}</dd></div>
       ${prevAny ? `<div class="el-stats__wide"><dt>Previous</dt><dd><a href="${appUrl.election(String(prevKey))}">${esc(prevAny.title)}</a></dd></div>` : ''}
       <div class="el-stats__wide"><dt>Elsewhere</dt><dd><a href="/browse/elections/${esc(electionSlug(key))}">Browse record</a>${detail.interactiveUrl && detail.layerId ? ` · <a href="${esc(detail.interactiveUrl)}">on the map</a>` : ''} · <a href="/elections/map/?e=${encodeURIComponent(electionSlug(key))}">results map</a> · <a href="/elections/pivot/?body=${encodeURIComponent(detail.bodySlug)}&amp;election=${encodeURIComponent(key)}">pivot</a></dd></div>
       ${referendum ? '' : `<div class="el-stats__wide"><dt>Data</dt><dd><a href="/elections/data/?key=${encodeURIComponent(key)}">CSV and JSON (CC BY 4.0)</a> · <a href="/api/v1/elections?view=open-data&key=${encodeURIComponent(key)}">API</a></dd></div>`}
@@ -169,6 +184,7 @@ export async function render(root, route, ctx) {
           + `<td class="num">${fmtInt(p.seats)}</td>${prevDetail ? `<td class="num ${deltaClass(p.seatChange)}">${fmtDelta(p.seatChange)}</td>` : ''}<td class="num">${p.gone ? '' : fmtInt(p.stood)}</td>`
           + `${votes ? `<td class="num">${p.gone ? '' : fmtInt(p.votes)}</td><td class="num">${p.gone ? '' : fmtPct(p.share)}</td>` : ''}${votes && prevVotes ? `<td class="num ${deltaClass(p.shareChange)}">${fmtDelta(p.shareChange, 1)}</td>` : ''}</tr>`).join('')}</tbody>
       </table></div>
+      ${polls && apart ? `<p class="el-muted" data-separate-polls>${esc(SUMS.separateShares)}</p>` : ''}
       ${prevDetail && votes && !prevVotes ? '<p class="el-muted">No vote change is given: the previous election has no recorded votes.</p>' : ''}
       ${referendum ? '' : methodNote('party-labels', [METHOD_NOTE.partyGrouped])}${prevDetail ? methodNote('change', [METHOD_NOTE.changeSince]) : ''}
     </section>

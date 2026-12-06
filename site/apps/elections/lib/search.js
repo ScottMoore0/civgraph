@@ -55,6 +55,9 @@ export function nameScore(query, words) {
   return 1;
 }
 
+/** How many candidacies a party's card counts. @param {PartyCard} p */
+const stoodOf = (p) => Number(/** @type {{ totals?: { stood?: number } }} */ (p).totals?.stood) || 0;
+
 /**
  * The search index from what the app reads: the area index, the party list and the elections
  * index (each may be empty while it loads).
@@ -78,14 +81,16 @@ export function buildSearchIndex({ areas = [], parties = [], elections = [] }) {
   for (const p of places.values()) p.bodies.sort((x, y) => y.lastYear - x.lastYear || y.contests - x.contests);
   return {
     places: [...places.values()],
-    parties: parties.map((p) => ({
+    // Only parties somebody stood for: the list also holds labels of old source files that no
+    // candidate carries now ("District Electoral Area Ballymena North", "Non-transferable").
+    parties: parties.filter((p) => stoodOf(p) > 0).map((p) => ({
       kind: /** @type {const} */ ('party'),
       slug: p.slug,
       title: p.title,
       colour: p.colour,
       words: wordsOf(p.title),
       aliasWords: wordsOf((/** @type {string[]} */ (p.knownAliases || [])).join(' ')),
-      stood: Number(/** @type {{ totals?: { stood?: number } }} */ (p).totals?.stood) || 0,
+      stood: stoodOf(p),
     })),
     elections: elections.map((e) => ({
       kind: /** @type {const} */ ('election'),

@@ -47,7 +47,7 @@ const CATEGORY_LEVEL = Object.freeze({
   'Civil Parishes': 'ward',
   'Baronies': 'district',
   'Counties': 'county',
-  'Dáil Eireann Constituencies': 'district',
+  'Dáil Éireann Constituencies': 'district',
   'Parliamentary Constituencies': 'district',
   'Devolved Constituencies': 'district',
   'District Electoral Areas': 'ward',

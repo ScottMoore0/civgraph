@@ -95,12 +95,14 @@ function gridHtml(grid, id) {
   };
   /** @param {{ member: Member, isNew: boolean } | null} cell */
   const cellHtml = (cell) => (cell ? `<td class="el-member${cell.isNew ? ' el-member--new' : ''}">${inner(cell)}</td>` : '<td class="el-member el-member--empty">—</td>');
+  // Two elections in one year (the Dáil's of 1982) are told apart by their dates.
+  const yearRepeats = (/** @type {unknown} */ year) => grid.rows.filter((x) => !x.byElection && x.model.contest.year === year).length > 1;
   const head = grid.columns === 1 ? `<th scope="col">${esc(TEXT.areaMembers)}</th>`
     : Array.from({ length: grid.columns }, (_, i) => `<th scope="col">${esc(fill(TEXT.colSeat, { n: i + 1 }))}</th>`).join('');
   return `<h3 id="${id}">${esc(TEXT.areaMembers)}</h3>
     <div class="cg-table-wrap" tabindex="0" role="region" aria-labelledby="${id}"><table class="cg-table cg-table--compact cg-table--sticky-first el-members">
       <thead><tr><th scope="col">${esc(TEXT.colElection)}</th>${head}</tr></thead>
-      <tbody>${grid.rows.map((r) => `<tr${r.byElection ? ' class="el-members__by"' : ''}><th scope="row"><a href="${appUrl.contest(r.model.contest.electionKey, r.model.contest.contestSlug)}">${esc(String(r.model.contest.year))}</a>${r.byElection ? ` <span class="el-muted">${esc(TEXT.byElection)}</span>` : ''}</th>${
+      <tbody>${grid.rows.map((r) => `<tr${r.byElection ? ' class="el-members__by"' : ''}><th scope="row"><a href="${appUrl.contest(r.model.contest.electionKey, r.model.contest.contestSlug)}">${esc(yearRepeats(r.model.contest.year) ? fmtDate(r.model.contest.date) : String(r.model.contest.year))}</a>${r.byElection ? ` <span class="el-muted">${esc(TEXT.byElection)}</span>` : ''}</th>${
         r.byElection ? `<td colspan="${grid.columns}" class="el-member">${inner(r.byElection)}</td>`
           : r.cells.length ? r.cells.map(cellHtml).join('') : `<td colspan="${grid.columns}" class="el-muted">${esc(TEXT.noneElected)}</td>`}</tr>`).join('')}</tbody>
     </table></div>`;

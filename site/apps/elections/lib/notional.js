@@ -59,5 +59,18 @@ export const PAIR_MAPS = Object.freeze([
   { pair: 'pc-2008__pc-2023', old: ['pc-2008', 'assembly-areas-2008', 'pc-2008-vector', 'assembly-areas-2008-alias'], new: ['pc-2023', 'assembly-areas-2023', 'pc-2023-vector', 'assembly-areas-2023-alias'] },
 ]);
 
+/**
+ * Whether two elections are each one vote of the whole country (the President: one contest, broken
+ * down on the map by the areas it was counted in). Its boundary map is only that breakdown, so no
+ * boundary changed, and its one seat is an office, not an area that a party holds.
+ * @param {WholeVote} a @param {WholeVote} b
+ * @typedef {{ bodySlug?: string, areaResults?: unknown, resultEntries?: Array<{ resultName?: string | undefined, resultKind?: string | undefined }> | undefined }} WholeVote
+ */
+export function wholeCountryVotes(a, b) {
+  const names = (/** @type {WholeVote} */ e) => (e.resultEntries || []).filter((r) => !r.resultKind || r.resultKind === 'constituency-result').map((r) => foldArea(r.resultName));
+  const [x, y] = [names(a), names(b)];
+  return a.bodySlug === b.bodySlug && Boolean(a.areaResults || b.areaResults) && x.length === 1 && y.length === 1 && x[0] === y[0];
+}
+
 /** An election's boundary map: its sourceMapId, else its layer. @param {{ sourceMapId?: string | null, layerId?: string | null } | null | undefined} e */
 export const boundaryMapOf = (e) => (e && (e.sourceMapId || e.layerId)) || null;

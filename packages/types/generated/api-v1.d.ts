@@ -169,6 +169,9 @@ export interface ElectionsDetailAnswer {
       total: number | null;
       [key: string]: unknown;
     };
+    areaResults?: {
+      [key: string]: unknown;
+    };
     [key: string]: unknown;
   };
   [key: string]: unknown;
@@ -548,6 +551,16 @@ export interface ElectionsLookupPlaceAnswer {
     district: string;
     [key: string]: unknown;
   }[];
+  areas?: {
+    slug: string;
+    name: string;
+    contests: number;
+    bodies?: number;
+    body?: string;
+    firstYear?: number;
+    lastYear?: number;
+    [key: string]: unknown;
+  }[];
   place: ({
     id: string;
     name: string;
@@ -590,6 +603,16 @@ export interface ElectionsLookupAnswer {
     county: string;
     ed: string;
     district: string;
+    [key: string]: unknown;
+  }[];
+  areas?: {
+    slug: string;
+    name: string;
+    contests: number;
+    bodies?: number;
+    body?: string;
+    firstYear?: number;
+    lastYear?: number;
     [key: string]: unknown;
   }[];
   place: ({

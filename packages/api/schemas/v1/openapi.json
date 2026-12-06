@@ -704,6 +704,9 @@
                               "required": [
                                 "total"
                               ]
+                            },
+                            "areaResults": {
+                              "type": "object"
                             }
                           },
                           "required": [
@@ -2234,6 +2237,40 @@
                             ]
                           }
                         },
+                        "areas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "contests": {
+                                "type": "number"
+                              },
+                              "bodies": {
+                                "type": "number"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "firstYear": {
+                                "type": "number"
+                              },
+                              "lastYear": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "contests"
+                            ]
+                          }
+                        },
                         "place": {
                           "anyOf": [
                             {
@@ -2405,6 +2442,40 @@
                               "county",
                               "ed",
                               "district"
+                            ]
+                          }
+                        },
+                        "areas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "contests": {
+                                "type": "number"
+                              },
+                              "bodies": {
+                                "type": "number"
+                              },
+                              "body": {
+                                "type": "string"
+                              },
+                              "firstYear": {
+                                "type": "number"
+                              },
+                              "lastYear": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "slug",
+                              "name",
+                              "contests"
                             ]
                           }
                         },

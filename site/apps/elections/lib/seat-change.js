@@ -32,6 +32,7 @@ export const SEAT_CHANGE_TEXT = Object.freeze({
   contestLeadVotes: 'Each party\'s share of the vote here, against the same contest at {previous}.',
   contestNotional: 'Against the notional result of {previous} on these boundaries: an estimate, the old votes carried onto the new boundaries by where people live (not an official notional result).',
   contestBoundaries: 'The boundaries changed at this election and Civgraph holds no notional result for the change, so no change is given.',
+  otherBody: 'The election before this one, {previous}, was to another body on other boundaries, so no change is given.',
   contestNoPrevious: 'This contest was not held under this name at {previous}, so no change is given.',
   contestNoVotes: 'No change is given: one of the two contests has no recorded votes.',
   party: 'Party',

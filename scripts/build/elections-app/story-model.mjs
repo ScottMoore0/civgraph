@@ -5,8 +5,8 @@
  * unit test elections-app-improve.test.mjs.
  *
  *   bodyStories   per body, each general election: seats by party, the size of the house, the
- *                 valid poll and the turnout (all contests' total poll over their electorate,
- *                 where both are recorded, with how many contests that covers).
+ *                 valid poll and the turnout (core's electionTurnout: the votes cast over the
+ *                 electorate, where every contest that went to a poll has both).
  *   recordsTables the records pages' lists: closest last seats (STV, at the final count),
  *                 narrowest majorities (one seat), largest and smallest quotas, most counts, most
  *                 candidates, highest and lowest turnout, longest careers. Each row names its
@@ -14,6 +14,7 @@
  *                 reader (story.mjs) leaves out results under review and limits careers to
  *                 parliaments, assemblies and offices.
  */
+import { electionTurnout } from '@civgraph/core/turnout.mjs';
 
 /** How many rows each list keeps. */
 export const RECORDS_LIMIT = 25;
@@ -24,7 +25,7 @@ export const TURNOUT_RANGE = Object.freeze(/** @type {const} */ ({ min: 5, max: 
  * @typedef {{ partyId?: string | null, party: string, seats: number, colour?: string | null }} PartySeats
  * @typedef {{ key: string, bodySlug: string, body: string, title: string, date: string, kind: string, contestType: string, placeholder?: boolean,
  *   parties: PartySeats[], seats: number | null, validPoll: number | null,
- *   contests: Array<{ electorate: number | null, totalPoll: number | null, polled: boolean }> }} StoryElection
+ *   contests: Array<{ electorate: number | null, totalPoll: number | null, validPoll?: number | null, oneVote?: boolean, polled: boolean }> }} StoryElection
  * @typedef {{ key: string, title: string, date: string, seats: number, validPoll: number | null, turnout: number | null, turnoutContests: number, polledContests: number, parties: Array<[string, number]> }} StoryRow
  * @typedef {{ body: string, elections: StoryRow[] }} BodyStory
  */
@@ -53,16 +54,16 @@ export function bodyStories(elections) {
     }
     seats.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const polled = e.contests.filter((c) => c.polled);
-    const both = polled.filter((c) => (c.electorate || 0) > 0 && (c.totalPoll || 0) > 0);
-    const poll = both.reduce((s, c) => s + /** @type {number} */ (c.totalPoll), 0);
-    const electorate = both.reduce((s, c) => s + /** @type {number} */ (c.electorate), 0);
-    const turnout = electorate > 0 && poll <= electorate ? Math.round((10000 * poll) / electorate) / 100 : null;
+    // The election page's own rule, so the two agree: a figure only where every polled contest has
+    // its votes and electorate (1997's Dáil was drawn at one constituency's turnout).
+    const { overall } = electionTurnout(polled.map((c) => ({ ...c, oneVote: c.oneVote === true })));
+    const turnout = overall ? Math.round(100 * overall.pct) / 100 : null;
     if (!bodies[e.bodySlug]) bodies[e.bodySlug] = { body: e.body, elections: [] };
     /** @type {BodyStory} */ (bodies[e.bodySlug]).elections.push({
       key: e.key, title: e.title, date: e.date,
       seats: e.seats ?? seats.reduce((s, [, n]) => s + n, 0),
       validPoll: e.validPoll && e.validPoll > 0 ? e.validPoll : null,
-      turnout, turnoutContests: turnout === null ? 0 : both.length, polledContests: polled.length,
+      turnout, turnoutContests: turnout === null ? 0 : polled.length, polledContests: polled.length,
       parties: seats,
     });
   }
