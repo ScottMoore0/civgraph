@@ -51,7 +51,6 @@ LEFT_OUT = {
     ('2014', 'clare-west'): 'the third count is 29 short of the valid poll, and one running total is misprinted',
     ('2014', 'sligo'): 'one transfer at the fourteenth count does not give the total printed under it',
     ('2014', 'templemore-thurles'): 'one running total at the twelfth count is misprinted',
-    ('2014', 'longford'): 'the sheet closes, but the members elected differ from those on file: held for a decision',
     ('2009', 'tralee'): 'one transfer at the fifth count does not give the total printed under it',
     ('2009', 'sligo-strandhill'): 'one running total at the fifth count is misprinted',
     ('2009', 'tipperary'): 'one running total at the tenth count is misprinted',

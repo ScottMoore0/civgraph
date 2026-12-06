@@ -5,7 +5,8 @@
  * `npm run records:build`). It never reads live D1. Two sets of files, each under one licence
  * (owner decision of 1 Dec 2026, option 2): the main files, CC BY 4.0, and the share-alike files,
  * CC BY-SA 4.0, for the contests whose only supporting sources are share-alike, or whose
- * figures are taken from the Department of Housing's open data portal (its results books).
+ * figures are taken from the Department of Housing's open data portal (its results books), or
+ * whose counts are taken from Wikipedia (owner approval of 7 Dec 2026).
  *
  *   node scripts/build/elections-app/open-data.mjs [--out-dir DIR] [--db FILE] [--data-root DIR] [--body SLUG]
  *       (npm run build:elections-open-data) Writes DIR (default tmp/open-data/elections, gitignored):
@@ -27,7 +28,7 @@
  *
  * The rule (data/elections/open-data-terms.json, open-data-model.mjs contestReuse): a contest goes
  * into the main files when one of its supporting sources may be reused under CC BY 4.0 (unless its figures
- * were taken from the Department's portal: those go into the share-alike files); else into
+ * were taken from the Department's portal, or its counts from Wikipedia: those go into the share-alike files); else into
  * the share-alike files when one is share-alike; one resting only on compilations with no reuse
  * licence, or on no source, is listed in withheld.csv with the reason and no figures. A figure
  * taken from a share-alike source (an electorate read from Wikipedia) is left empty in the main
@@ -103,6 +104,7 @@ function contestCitations(db) {
     list.push({
       title: r.title, publisher: r.publisher, url: r.url, archiveUrl: r.archive_url, host: r.host, kind: r.kind,
       origin: r.origin, scope: r.scope, checked: r.checked === 1 || r.checked === true,
+      counts: r.origin === 'import' && (extra.supplies || []).includes('every count'),
       locator: extra.locator || null, edition: extra.edition || null,
     });
     out.set(r.subject_key, list);
@@ -521,8 +523,9 @@ function readme(a, s, rows, terms) {
     '',
     `2. The share-alike files: ${s.licence.name} (${s.licence.url}).`,
     `Credit: ${s.licence.credit}.`,
-    'The contests whose only supporting sources are share-alike, and those whose figures are taken from the Irish',
-    'Department of Housing open data portal (CC BY-SA 4.0). Each row cites its source in the source column (a',
+    'The contests whose only supporting sources are share-alike, those whose figures are taken from the Irish Department',
+    'of Housing open data portal (CC BY-SA 4.0), and those whose counts are taken from Wikipedia (CC BY-SA 4.0): most Dail',
+    'general election contests of 1922-69 and 2002-24. Each row cites its source in the source column (a',
     "Wikipedia row as Wikipedia, '<article>', with the work the article cites for its table where it names one) and",
     'credits it in the credit column (Wikipedia: Wikipedia contributors and the article). Anything made from these',
     'files must be shared alike.',

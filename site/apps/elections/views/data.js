@@ -1,8 +1,8 @@
 /**
  * The open data page (/elections/data/, owner decision O-A, 29 Nov 2026): Civgraph's election
- * results under CC BY 4.0, the bulk files and each election's CSV and JSON, the credits and
+ * results under CC BY 4.0 (some CC BY-SA 4.0), the bulk files and each election's CSV and JSON, the credits and
  * licence statements; the contests resting only on share-alike sources, or taken from the
- * Department of Housing's open data, in their own CC BY-SA 4.0
+ * Department of Housing's open data or with Wikipedia's counts, in their own CC BY-SA 4.0
  * files (owner decision of 1 Dec 2026); what is left out and why, and the API. Reads the release's index through
  * the API (/_api/elections?view=open-data); the files themselves are on the public bucket.
  * ?key= opens the page on one election's files (the Browse election pages link here).
@@ -14,7 +14,7 @@ import { openDataIndex } from '../lib/api.js';
 /** The page's fixed words (keys of data/i18n/strings/elections.txt). */
 export const DATA_PAGE = Object.freeze({
   title: 'Data and API',
-  lead: 'Civgraph\'s election results, free to reuse under the Creative Commons Attribution 4.0 licence: every election as CSV and JSON, the whole set in bulk, and the same records from the API.',
+  lead: 'Civgraph\'s election results: every election as CSV and JSON, the whole set in bulk, and the same records from the API. Most are free to reuse under the Creative Commons Attribution 4.0 licence, the rest under Attribution-ShareAlike 4.0; every file says which.',
   crumb: 'Elections',
   licence: 'Licence',
   credit: 'Credit',
@@ -34,7 +34,7 @@ export const DATA_PAGE = Object.freeze({
   files: 'Files',
   counts: 'counts',
   shareAlikeHead: 'Share-alike files',
-  shareAlikeLead: 'Contests whose only sources are share-alike, such as Wikipedia, or whose figures are taken from the Irish Department of Housing\'s open data, are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.',
+  shareAlikeLead: 'Contests whose only sources are share-alike, whose figures are taken from the Irish Department of Housing\'s open data, or whose counts are taken from Wikipedia are in separate files under their own licence. Each row cites and credits its source; anything made from these files must be shared alike.',
   shareAlikeSources: 'Share-alike sources',
   shareAlikeTotal: '{n} contests',
   shareAlikeShort: 'CC BY-SA',

@@ -70,7 +70,8 @@
     "w47-euro-counts-2026-12-06": "Figures of the 1979 and 1989 European elections corrected to the Department's results volumes while their count sheets were entered (stream w47-euro-president). Each sheet's arithmetic closes at every count with the printed figure.",
     "roi-local-books-2026-12-06": "Irish local elections of 2004, 2009, 2014 and 2019 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name, a row nobody stood in) the book's figure is taken and the old one named. Nobody's election changes.",
     "w47-data-merge-2026-12-06": "The Donegal-Leitrim by-election of 2 December 1970, decided on the first count, checked against the official results volume.",
-    "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent."
+    "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent.",
+    "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\")."
   },
   "records": [
     {
@@ -85904,9 +85905,170 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=157&constitid=192&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "IrelandElection.com shows John Browne, Gerry Warnock, Peggy Nolan, Seamus Butler and Padraig Loughrey were elected but Civgraph did not mark them as elected.",
+      "reason": "IrelandElection.com shows John Browne, Gerry Warnock, Peggy Nolan, Seamus Butler and Padraig Loughrey were elected but Civgraph did not mark them as elected. Checked on 6 December 2026 against the Department's results book (pp. 208-209): the non-party candidate with 509 first preferences is Mae Sexton (not Jerry Lodge, whose name the import put on the row), and she took the fifth seat; Michael Connellan was not elected. The book marks her as an outgoing member of the council, and Mae Sexton (person 101184) was elected for Longford in 2009. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
       "category": "winners",
       "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "John Browne",
+              "party": "Fine Gael",
+              "first_pref": 727,
+              "final_count": 0,
+              "counts": [
+                727,
+                0.89,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10623
+            },
+            {
+              "name": "Seamus Butler",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 699,
+              "final_count": 0,
+              "counts": [
+                699,
+                0.86,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 613
+            },
+            {
+              "name": "Peggy Nolan",
+              "party": "Fine Gael",
+              "first_pref": 649,
+              "final_count": 0,
+              "counts": [
+                649,
+                0.8,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 619
+            },
+            {
+              "name": "Gerry Warnock",
+              "party": "Independent",
+              "first_pref": 625,
+              "final_count": 0,
+              "counts": [
+                625,
+                0.77,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10624
+            },
+            {
+              "name": "Padraig Loughrey",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 523,
+              "final_count": 0,
+              "counts": [
+                523,
+                0.64,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 9893
+            },
+            {
+              "name": "Mae Sexton",
+              "party": "Independent",
+              "first_pref": 509,
+              "final_count": 0,
+              "counts": [
+                509,
+                0.62,
+                0
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 4059
+            },
+            {
+              "name": "Michael Connellan",
+              "party": "Fianna F\u00e1il",
+              "first_pref": 528,
+              "final_count": 0,
+              "counts": [
+                528,
+                0.65,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10625
+            },
+            {
+              "name": "Yvonne N\u00ed Mhurch\u00fa",
+              "party": "Fine Gael",
+              "first_pref": 490,
+              "final_count": 0,
+              "counts": [
+                490,
+                0.6,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10626
+            },
+            {
+              "name": "Paul Connell",
+              "party": "Independent",
+              "first_pref": 346,
+              "final_count": 0,
+              "counts": [
+                346,
+                0.42,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 6349
+            },
+            {
+              "name": "Barbara Smyth",
+              "party": "Sinn F\u00e9in",
+              "first_pref": 252,
+              "final_count": 0,
+              "counts": [
+                252,
+                0.31,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10627
+            },
+            {
+              "name": "Tony Flaherty",
+              "party": "Independent",
+              "first_pref": 247,
+              "final_count": 0,
+              "counts": [
+                247,
+                0.3,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 615
+            },
+            {
+              "name": "Martin Clyne",
+              "party": "Independent",
+              "first_pref": 113,
+              "final_count": 0,
+              "counts": [
+                113,
+                0.14,
+                0
+              ],
+              "status": "",
+              "ei_candidate_id": 10628
+            }
+          ]
+        },
         {
           "op": "candidate",
           "name": "John Browne",
@@ -85941,6 +86103,14 @@
           "set": {
             "status": "Elected"
           }
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment, Community and Local Government",
+          "title": "Local Elections 2014: Results, Transfer of Votes and Statistics, pp. 208-209 (Longford LEA, Longford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a346551c-eb44-4aee-9370-61b09880ee47/resource/908d7108-fe5f-4e0c-8b7a-c1e9c960ba26/download/local-election-results-2014.pdf#page=220",
+          "accessed": "2026-12-06"
         }
       ]
     },
@@ -362563,7 +362733,7 @@
         "url": "https://opendata.housing.gov.ie/en_GB/dataset/032b3746-1077-4839-800a-e34490ef220f/resource/4eb21bce-3cc9-431c-ab55-935720b50e54/download/european-parliament-election-results-1989.pdf",
         "accessed": "2026-12-06"
       },
-      "reason": "Three candidates' first preferences were on file against the wrong names (Brick 6,173, \u00d3 Caol\u00e1in 4,969, McPhillips 4,759). The official sheet prints \u00d3 Caol\u00e1in 6,173, McPhillips 4,969 and Brick 4,759, and its later counts follow from those figures.",
+      "reason": "Three candidates' first preferences were on file against the wrong names (Brick 6,173, \u00d3 Caol\u00e1in 4,969, McPhillips 4,759). The official sheet prints \u00d3 Caol\u00e1in 6,173, McPhillips 4,969 and Brick 4,759, and its later counts follow from those figures. Dermot Guy, on file as Independent, is printed SF: Sinn F\u00e9in. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
       "category": "first-preferences",
       "operations": [
         {
@@ -362594,6 +362764,13 @@
               4969,
               0.06
             ]
+          }
+        },
+        {
+          "op": "candidate",
+          "name": "Dermot Guy",
+          "set": {
+            "party": "Sinn F\u00e9in"
           }
         }
       ]
@@ -364925,6 +365102,98 @@
           "publisher": "Houses of the Oireachtas",
           "url": "https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/2017/2017-07-19_seanad-general-election-april-2016-and-bye-elections-to-2011-16-seanad_en.pdf",
           "accessed": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/dublin.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, pp. 5 and 12-13",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Kevin Clear was on file with no party and shown as Independent. The official sheet prints CDI after his name, and the book's key (p. 5) gives CDI as Community Democrats of Ireland. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Kevin Clear",
+          "set": {
+            "party": "Community Democrats of Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/munster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, pp. 5 and 16-17",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Michael B Crowe was on file with no party and shown as Independent. The official sheet prints CDI after his name, and the book's key (p. 5) gives CDI as Community Democrats of Ireland. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Michael B Crowe",
+          "set": {
+            "party": "Community Democrats of Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-european/1979-06-07/connaught-ulster.json",
+      "source": {
+        "publisher": "Department of Housing, Local Government and Heritage",
+        "title": "European Parliament election results 1979, pp. 5 and 20-21",
+        "url": "https://opendata.housing.gov.ie/en_GB/dataset/781fb757-aa77-4c77-aa96-2dd188dc83a8/resource/593d8527-c3fb-4fa4-8a74-9ca29222c311/download/european-parliament-election-results-1979.pdf",
+        "accessed": "2026-12-06"
+      },
+      "reason": "Christopher Morris was on file with no party and shown as Independent. The official sheet prints CDI after his name, and the book's key (p. 5) gives CDI as Community Democrats of Ireland. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Christopher Morris",
+          "set": {
+            "party": "Community Democrats of Ireland"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "w47-owner-decisions-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-president/1997-10-30/ireland.json",
+      "source": {
+        "publisher": "Presidential Returning Officer",
+        "url": "https://www.presidentialelection.ie/wp-content/uploads/2026/01/Presidential-Elections-1938-2025.pdf",
+        "title": "Toghch\u00e1in Uachtar\u00e1in / Presidential Elections 1938\u20132025, pp. 34-35",
+        "accessed": "2026-12-06"
+      },
+      "reason": "The electorate was on file as 2,688,316. The Presidential Returning Officer prints 2,739,529, which is also the sum of the 41 constituencies, with a total poll of 1,279,688 (46.7%): 1,269,836 valid and 9,852 invalid votes. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 2739529
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 1279688
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 9852
         }
       ]
     }

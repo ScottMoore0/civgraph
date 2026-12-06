@@ -95,6 +95,10 @@ const CONTEST_PREFIX = 'data/elections-source/data/elections/';
 // anywhere else (the European counts of 1999-2009 and 2024 are ElectionsIreland.org's) is not a book.
 const COUNT_BOOKS = { 'ireland-local': path.join('data', 'elections', 'roi-local-counts'), 'ireland-european': path.join('data', 'elections', 'europe-counts') };
 const COUNT_BOOK_HOST = 'opendata.housing.gov.ie';
+// The Dail count files whose counts are a Wikipedia table's: the article is cited for them, and their
+// licence follows it (open-data-terms.json bindsCounts; owner approval of 7 Dec 2026). A count file
+// replaced by one from an official source names that source, and the citation goes with the old file.
+const WIKIPEDIA_COUNTS = { body: 'dail-eireann', root: path.join('data', 'elections', 'dail-wikipedia-counts'), host: 'en.wikipedia.org' };
 /** @param {string | null | undefined} url a citation's address without its page */
 const bookOf = (url) => String(url || '').replace(/#.*$/, '');
 // The results compilations used with credit to their compiler (owner, 29 Nov 2026): the public
@@ -717,6 +721,29 @@ function countBooksLayer() {
           supplies: ['every count', 'electorate, valid poll, spoilt votes and quota'],
         });
       }
+    }
+  }
+  const { body, root, host } = WIKIPEDIA_COUNTS;
+  for (const date of readdirSync(root).filter((d) => /^\d{4}-/.test(d))) {
+    for (const name of readdirSync(path.join(root, date))) {
+      const table = /** @type {{ source: string, pageTitle: string, pageUrl: string }} */ (readJson(path.join(root, date, name)));
+      if (hostOf(table.pageUrl) !== host) continue;
+      map.set(`${body}/${date}/${name}`, {
+        title: table.pageTitle,
+        publisher: table.source,
+        url: table.pageUrl,
+        archiveUrl: null,
+        host,
+        kind: null,
+        origin: 'import',
+        basis: 'transcribed',
+        scope: 'this contest',
+        checked: false,
+        check: 'the counts shown are taken from this article; not checked against an official count sheet',
+        match: null,
+        document: null,
+        supplies: ['every count'],
+      });
     }
   }
   return map;

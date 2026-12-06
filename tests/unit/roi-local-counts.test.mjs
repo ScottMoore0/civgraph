@@ -33,11 +33,11 @@ const sidecars = existsSync(COUNTS)
   : [];
 
 // Areas with no count file: the book's own count sheet does not add up (reasons: LEFT_OUT in
-// scripts/ingest/dhlgh-local/build_counts.py), or, for Longford in 2014, it elects somebody else.
+// scripts/ingest/dhlgh-local/build_counts.py).
 const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string[] }>} */ ({
   '2024-06-07': { areas: 166, without: [] },
   '2019-05-24': { areas: 166, without: ['tallaght-south.json'] },
-  '2014-05-23': { areas: 137, without: ['clare-west.json', 'limerick-city-east.json', 'longford.json', 'sligo.json', 'templemore-thurles.json'] },
+  '2014-05-23': { areas: 137, without: ['clare-west.json', 'limerick-city-east.json', 'sligo.json', 'templemore-thurles.json'] },
   '2009-06-05': { areas: 171, without: ['sligo-strandhill.json', 'tipperary.json', 'tralee.json'] },
   '2004-06-11': { areas: 180, without: ['wexford.json'] },
 });

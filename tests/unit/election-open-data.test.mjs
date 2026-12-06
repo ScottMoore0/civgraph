@@ -89,6 +89,19 @@ test('figures taken from the DHLGH results books put the contest in the share-al
   assert.equal(contestReuse(terms, [ei, { ...book, origin: 'web-check' }]).set, 'cc-by');
 });
 
+test('a contest whose counts are taken from Wikipedia is share-alike and credits it; one that only cites Wikipedia stays (owner, 7 Dec 2026)', () => {
+  const ei = { url: 'https://electionsireland.org/result.cfm?election=1951&cons=42', origin: 'import' };
+  const article = { title: 'Clare (Dáil constituency)', publisher: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Clare_(D%C3%A1il_constituency)', origin: 'import', checked: false };
+  const r = contestReuse(terms, [ei, { ...article, counts: true }]);
+  assert.equal(r.set, 'share-alike');
+  assert.match(r.credit, /^Wikipedia contributors, 'Clare/);
+  assert.match(r.credit, /ElectionsIreland/);
+  assert.equal(contestReuse(terms, [ei, article]).set, 'cc-by');
+  assert.equal(contestReuse(terms, [ei, { ...article, origin: 'correction' }]).set, 'cc-by');
+  // its counts replaced from an official sheet: back in the CC BY files
+  assert.equal(contestReuse(terms, [ei, { url: 'https://opac.oireachtas.ie/x.pdf', origin: 'import', counts: true }]).set, 'cc-by');
+});
+
 test('a contest withheld: on a no-licence compilation only, or on no source, with the reason', () => {
   const r = contestReuse(terms, [{ url: 'https://www.electoralcalculus.co.uk/x', origin: 'import' }, { url: 'https://en.wikipedia.org/wiki/X', scope: 'article', origin: 'wikipedia-citation', checked: true }]);
   assert.equal(r.set, null);
