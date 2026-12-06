@@ -15,7 +15,11 @@ Only sheets whose every count closes one way are written:
                                       sidecars' folder holds every Dail count source, as Gallagher's do)
 A sheet that does not close is listed in the report with the reason, for checking by eye.
 
-  python scripts/ingest/oireachtas/import_dail_count_sheets.py [--cache C] [--report R] [vol ...]
+Sheets transcribed whole by eye (dail_sheet_transcripts.py, oireachtas-dail-sheet-transcripts/)
+replace the OCR's reading of their contest. --transcripts-only imports those alone and keeps every
+other record as it is, so it needs no OCR cache.
+
+  python scripts/ingest/oireachtas/import_dail_count_sheets.py [--transcripts-only] [--cache C] [--report R] [vol ...]
 
 Rights: Oireachtas (Open Data) PSI Licence, CC BY 4.0 terms; attribution Houses of the
 Oireachtas. Figures only.
@@ -35,13 +39,15 @@ sys.path.insert(0, str(HERE))
 from dail_sheets_volumes import VOLUMES, DEFAULT_CACHE, volume_url  # noqa: E402
 import dail_sheets_read as read  # noqa: E402
 import dail_sheets_solve as solve  # noqa: E402
+import dail_sheet_transcripts as transcripts  # noqa: E402
 
 ROOT = Path.cwd()
 SOURCE = ROOT / 'data' / 'elections-source' / 'data' / 'elections' / 'dail-eireann'
 SIDECARS = ROOT / 'data' / 'elections' / 'dail-wikipedia-counts'
 OUT = ROOT / 'data' / 'elections' / 'oireachtas-dail-count-sheets.json'
 CHECKS = ROOT / 'data' / 'elections' / 'corrections' / 'oireachtas-dail-sheet-checks.json'
-IMPORTED = '2026-11-29'
+TRANSCRIPTS = ROOT / 'data' / 'elections' / 'oireachtas-dail-sheet-transcripts'
+IMPORTED = {'ocr-arithmetic': '2026-11-29', 'ocr-arithmetic+eye': '2026-11-29', 'eye': '2026-12-06'}
 TITLE = 'Election Results and Transfer of Votes'
 
 
@@ -66,7 +72,7 @@ def candidates_of(doc):
     # share of the quota, or 0) for everyone else. A by-election file says so in status.
     return [{'name': c['name'], 'first_pref': c.get('first_pref'),
              'elected': (c.get('final_count') or 0) >= 1 or str(c.get('status') or '') in ('Elected', 'Made Quota'),
-             'party': c.get('party')} for c in doc['candidates']]
+             'party': c.get('party'), 'order': int(c.get('final_count') or 0)} for c in doc['candidates']]
 
 
 def page_score(page, doc):
@@ -111,6 +117,19 @@ def solve_volume(vol: str, cache: str, checks: dict):
     return out
 
 
+def read_transcripts(vols):
+    out = []
+    for s in transcripts.load(TRANSCRIPTS):
+        if s['vol'] not in vols:
+            continue
+        doc = json.loads((SOURCE / s['date'] / s['file']).read_text(encoding='utf-8'))
+        r = transcripts.solve(s, candidates_of(doc), doc.get('meta') or {})
+        status = 'left out' if s['leftOut'] else 'unsolved' if r['fails'] else 'ok'
+        out.append({'vol': s['vol'], 'page': s['pdfPage'] - 1, 'date': s['date'], 'file': s['file'], 'status': status,
+                    'method': 'eye', 'leftOut': s['leftOut'], 'fails': r['fails'], 'notes': r['notes'], 'result': r})
+    return out
+
+
 def printed_name(raw: str) -> str:
     s = re.sub(r'^[^A-Za-z*]+', '', raw)
     m = re.match(r"^(\*?[^,]+,[^()]*(\([^)]*\))?)", s)
@@ -126,7 +145,7 @@ def record(r, doc):
         last = max((i for i, v in enumerate(counts) if v is not None), default=0) + 1
         elected = c['electedAt'] is not None
         cands.append({
-            'name': c['cand'], 'printedName': None if c.get('garbled') else printed_name(c['printedName']),
+            'name': c['cand'], 'printedName': c.get('printedExact') or (None if c.get('garbled') else printed_name(c['printedName'])),
             'outgoing': bool(c['outgoing']), 'counts': counts, 'transfers': c['transfers'],
             'electedAt': c['electedAt'], 'lastCount': last,
             'status': 'Elected' if elected else ('Excluded' if last < K else 'Not Elected'),
@@ -138,7 +157,7 @@ def record(r, doc):
         'method': r['method'], 'candidates': cands,
         'nonTransferable': [None] + [v or 0 for v in res['nonTransferable'][1:]],
     }
-    diffs = [n for n in r['notes'] if n.startswith('first preference of') or n.startswith('valid poll')]
+    diffs = [n for n in r['notes'] if n.startswith('first preference of') or n.startswith('valid poll') or n.startswith('order of election')]
     if diffs:
         rec['differsFromSourceFile'] = diffs
     return rec
@@ -152,7 +171,7 @@ def sidecar(rec, vol, doc):
         'pageUrl': f"{volume_url(vol)}#page={rec['pdfPage']}", 'pages': f"PDF p. {rec['pdfPage']}",
         'sectionTitle': f"{VOLUMES[vol]['file']}, PDF p. {rec['pdfPage']}",
         'electionDate': rec['date'], 'constituency': rec['constituency'], 'numCounts': rec['numCounts'],
-        'importedAt': IMPORTED,
+        'importedAt': IMPORTED[rec['method']],
         'meta': {'valid_poll': rec['validPoll'], 'quota': rec['quota'], 'seats': rec['seats']},
         'nonTransferable': rec['nonTransferable'],
         'candidates': [{
@@ -167,21 +186,33 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--cache', default=DEFAULT_CACHE)
     ap.add_argument('--report', default=None, help='write every page\'s outcome here (JSON)')
+    ap.add_argument('--transcripts-only', action='store_true', help='import the sheets transcribed by eye; keep every other record')
     ap.add_argument('vols', nargs='*', default=list(VOLUMES))
     a = ap.parse_args()
     checks = json.loads(CHECKS.read_text(encoding='utf-8')).get('pages', {}) if CHECKS.exists() else {}
     results = []
-    for vol in a.vols:
+    for vol in [] if a.transcripts_only else a.vols:
         rs = solve_volume(vol, a.cache, checks)
         results += rs
         print(f"{vol}: {sum(r['status'] == 'ok' for r in rs)} closed, {sum(r['status'] == 'unsolved' for r in rs)} unsolved, "
               f"{sum(r['status'] == 'unmatched' for r in rs)} pages unmatched", flush=True)
+    by_eye = read_transcripts(a.vols)
+    eye_files = {(r['date'], r['file']) for r in by_eye}
+    results = [r for r in results if (r.get('date'), r.get('file')) not in eye_files] + by_eye
+    for r in by_eye:
+        for f in ([f"LEFT OUT: {r['leftOut']}"] if r['leftOut'] else r['fails']) + r['notes']:
+            print(f"{r['vol']} p. {r['page'] + 1} {r['date']}/{r['file']}: {f}")
+    print(f"transcribed by eye: {sum(r['status'] == 'ok' for r in by_eye)} closed, {sum(r['status'] != 'ok' for r in by_eye)} not")
+    prior_doc = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'records': []}
+    prior_eye = {(r['date'], os.path.basename(r['file'])) for r in prior_doc['records'] if r['method'] == 'eye'}
     # a sheet that no longer closes must not keep the sidecar an earlier run wrote for it
     run_dates = {v['general'] for v in (VOLUMES[x] for x in a.vols)}
     for x in a.vols:
         if VOLUMES[x]['byes']:
             run_dates |= {d.name for d in SOURCE.iterdir() if VOLUMES[x]['byes'][0] <= d.name <= VOLUMES[x]['byes'][1]}
     for f in SIDECARS.glob('*/*.json'):
+        if a.transcripts_only and (f.parent.name, f.name) not in eye_files | prior_eye:
+            continue
         if f.parent.name in run_dates and json.loads(f.read_text(encoding='utf-8')).get('source') == 'Houses of the Oireachtas':
             f.unlink()
     # one sheet per contest: two pages claiming one contest are both left out
@@ -216,7 +247,8 @@ def main() -> None:
                         'by the Oireachtas Library. Each sheet was read by OCR and kept only where every count closes by its '
                         'own arithmetic (results = previous result + transfer; transfers and non-transferable papers = votes '
                         'given away; first count = valid poll); method ocr-arithmetic+eye marks sheets where some figures '
-                        'were read by eye from the page (oireachtas-dail-sheet-checks.json). Arrays per candidate are indexed '
+                        'were read by eye from the page (oireachtas-dail-sheet-checks.json), and eye marks sheets transcribed '
+                        'whole by eye (oireachtas-dail-sheet-transcripts/), under the same arithmetic. Arrays per candidate are indexed '
                         'by count; null after a candidate is excluded. differsFromSourceFile lists figures where the sheet '
                         'and the imported ElectionsIreland file disagree: the sheet is the official figure.'),
         'source': {'publisher': 'Houses of the Oireachtas', 'title': TITLE,
@@ -227,10 +259,11 @@ def main() -> None:
         'counts': {'contests': len(records), 'checkedByEye': sum(r['method'] != 'ocr-arithmetic' for r in records)},
         'records': records,
     }
-    # merge with records of volumes not re-run this time
-    if OUT.exists() and set(a.vols) != set(VOLUMES):
+    # merge with records of volumes not re-run this time, and with every record no transcript replaces
+    if a.transcripts_only or set(a.vols) != set(VOLUMES):
         files = {VOLUMES[v]['file'] for v in a.vols}
-        old = [r for r in json.loads(OUT.read_text(encoding='utf-8')).get('records', []) if r['volume'] not in files]
+        old = [r for r in prior_doc['records'] if r['volume'] not in files
+               or (a.transcripts_only and (r['date'], os.path.basename(r['file'])) not in eye_files | prior_eye)]
         doc['records'] = sorted(old + records, key=lambda r: (r['date'], r['file']))
         doc['counts'] = {'contests': len(doc['records']), 'checkedByEye': sum(r['method'] != 'ocr-arithmetic' for r in doc['records'])}
     OUT.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
