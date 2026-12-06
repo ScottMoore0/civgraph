@@ -60,9 +60,10 @@ test('PSJ-01 the Mayo senator Paddy Burke keeps 119411; the 1967 Castlebar row i
 
 test('PSJ-02 the checked winners are linked to the member code the check names, and none is left at medium confidence', () => {
   const checks = csvRows(readFileSync(at('seanad-member-checks.csv'), 'utf8'));
-  // 24 rows for the counted elections of 2002-25 (seanad-2), 51 for 1938-97 (seanad-3a).
-  assert.equal(checks.filter((c) => c.election >= 'seanad-eireann__2002').length, 24);
-  assert.equal(checks.length, 75);
+  // 24 rows for the counted elections of 2002-25 (seanad-2), 51 for 1938-97 (seanad-3a), 3 for the
+  // University of Dublin 2002 (w47-elections-bugs).
+  assert.equal(checks.filter((c) => c.election >= 'seanad-eireann__2002').length, 27);
+  assert.equal(checks.length, 78);
   const { links } = JSON.parse(readFileSync(at('official-person-ids.json'), 'utf8'));
   const seanad = links.filter((l) => String(l.election).startsWith('seanad-eireann__'));
   for (const c of checks) {

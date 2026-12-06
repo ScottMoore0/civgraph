@@ -13,7 +13,7 @@ import { buildSearchIndex } from '../../site/apps/elections/lib/search.js';
 import { wholeCountryVotes } from '../../site/apps/elections/lib/notional.js';
 import { readerNames } from '../../site/apps/elections/lib/api.js';
 import { partyColours } from '../../site/apps/elections/views/election.js';
-import { contestNames } from '../../packages/registries/src/browser/election-type-names.mjs';
+import { contestNames } from '@civgraph/registries/browser/election-type-names.mjs';
 import { slugify } from '@civgraph/core/format.js';
 
 /** @template T @param {unknown} v @returns {T} */
