@@ -2,7 +2,7 @@
  "schemaVersion": 2,
  "description": "Stable identifiers for people appearing as candidates in the current election data. The id is independent of name spelling, so a correction changes displayName and adds an alias, never the id.",
  "idPolicy": "Ids are permanent. PersonIDs 1-100011 are the curated block carried forward from scripts/ingest/persons/person_registry.json; 100012+ are derived. A new id is never one issued before, even one merged away at once: idHighWater is the highest issued (person_id_issued.py).",
- "idHighWater": 173445,
+ "idHighWater": 173448,
  "supersedes": "scripts/ingest/persons/person_registry.json (2,388 curated persons; its source workbook is no longer present and apply_person_ids.py targets an _aggregates.json layout that no longer exists)",
  "evidence": {
   "rowIndexIdsDiscarded": [
@@ -57,8 +57,8 @@
    "fix-john-carson-ballymena"
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
-  "crossSystemMerges": 1054,
-  "sameNameLeftSplit": 3029
+  "crossSystemMerges": 1053,
+  "sameNameLeftSplit": 3031
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -179101,7 +179101,6 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
-    "Chamber of Commerce",
     "Independent Unionist"
    ],
    "keyedBy": "id",
@@ -203847,7 +203846,6 @@
     "parliament-of-northern-ireland"
    ],
    "parties": [
-    "Chamber of Commerce",
     "Independent Unionist",
     "Ratepayers' Association"
    ],
@@ -771293,7 +771291,9 @@
    "bodies": [
     "coleraine-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -773561,7 +773561,9 @@
    "bodies": [
     "coleraine-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -775527,7 +775529,9 @@
     "coleraine-borough-council",
     "londonderry-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -775562,7 +775566,9 @@
    "bodies": [
     "coleraine-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -778893,8 +778899,8 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1949,
    "lastYear": 1958,
    "bodies": [
@@ -798106,9 +798112,7 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -798383,9 +798387,7 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -800170,22 +800172,25 @@
    "displayName": "John M. M'Clafferty",
    "aliases": [
     "John M. M'Clafferty",
-    "J. M. M'Clafferty"
+    "J. M. M'Clafferty",
+    "J. M'Cafferty"
    ],
    "matchKeys": [
+    "j m cafferty",
     "j m m clafferty",
     "john m m clafferty"
    ],
    "sourceIds": [
+    "J. M'Cafferty|Nationalist Party",
     "J. M. M'Clafferty|",
     "John M. M'Clafferty|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 5,
+   "contests": 5,
    "firstYear": 1929,
-   "lastYear": 1939,
+   "lastYear": 1946,
    "bodies": [
     "newcastle-urban-district-council"
    ],
@@ -800198,7 +800203,8 @@
    "nameVariants": true,
    "mergedFrom": [
     139862,
-    143163
+    143163,
+    173360
    ]
   },
   {
@@ -808162,9 +808168,11 @@
    "aliases": [
     "Major A. C. Thompson",
     "Arthur C. Thompson",
+    "A. C. Thompson",
     "A. Thompson"
    ],
    "matchKeys": [
+    "a c thompson",
     "a thompson",
     "arthur c thompson",
     "major a c thompson"
@@ -808176,10 +808184,10 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1946,
-   "lastYear": 1952,
+   "lastYear": 1955,
    "bodies": [
     "portstewart-urban-district-council"
    ],
@@ -818655,7 +818663,6 @@
     "lisburn-borough-council"
    ],
    "parties": [
-    "Chamber of Commerce",
     "Independent"
    ],
    "keyedBy": "id",
@@ -821157,9 +821164,7 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -821445,9 +821450,7 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -824288,9 +824291,7 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -826073,7 +826074,6 @@
     "lisburn-borough-council"
    ],
    "parties": [
-    "Chamber of Commerce",
     "Independent"
    ],
    "keyedBy": "id",
@@ -838786,12 +838786,12 @@
   {
    "id": "p141746",
    "personId": 141746,
-   "displayName": "M. E. Hamilton",
+   "displayName": "Mrs. Eileen M. Hamilton",
    "aliases": [
-    "M. E. Hamilton"
+    "Mrs. Eileen M. Hamilton"
    ],
    "matchKeys": [
-    "m e hamilton"
+    "mrs eileen m hamilton"
    ],
    "sourceIds": [
     "M. E. Hamilton|"
@@ -841302,7 +841302,9 @@
    "bodies": [
     "coleraine-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -842343,9 +842345,7 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -847711,9 +847711,7 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -853824,7 +853822,9 @@
    "bodies": [
     "donaghadee-urban-district-council"
    ],
-   "parties": [],
+   "parties": [
+    "Independent"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -854292,6 +854292,7 @@
     "belfast-county-borough-council-aldermen"
    ],
    "parties": [
+    "People's Party",
     "Workers' candidate"
    ],
    "keyedBy": "id",
@@ -875848,6 +875849,7 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "nameVariants": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
     146928
    ]
@@ -920792,7 +920794,9 @@
    "bodies": [
     "down-county-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -978570,7 +978574,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "NI Labour"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -980061,7 +980067,9 @@
    "bodies": [
     "belfast-county-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "United Loyalist Unionist"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1005085,9 +1005093,7 @@
    "bodies": [
     "lisburn-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -1005149,12 +1005155,12 @@
   {
    "id": "p152727",
    "personId": 152727,
-   "displayName": "Leslie P. Stewart",
+   "displayName": "Leslie P. A. Stewart",
    "aliases": [
-    "Leslie P. Stewart"
+    "Leslie P. A. Stewart"
    ],
    "matchKeys": [
-    "leslie p stewart"
+    "leslie p a stewart"
    ],
    "sourceIds": [
     "Leslie P. Stewart|"
@@ -1082643,9 +1082649,7 @@
    "bodies": [
     "ballymena-borough-council"
    ],
-   "parties": [
-    "Chamber of Commerce"
-   ],
+   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -1097513,35 +1097517,6 @@
    "provisional": true
   },
   {
-   "id": "p173360",
-   "personId": 173360,
-   "displayName": "J. M'Cafferty",
-   "aliases": [
-    "J. M'Cafferty"
-   ],
-   "matchKeys": [
-    "j m cafferty"
-   ],
-   "sourceIds": [
-    "J. M'Cafferty|Nationalist Party"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1946,
-   "lastYear": 1946,
-   "bodies": [
-    "newcastle-urban-district-council"
-   ],
-   "parties": [
-    "Nationalist Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
    "id": "p173361",
    "personId": 173361,
    "displayName": "J. M'Kibben",
@@ -1099892,6 +1099867,94 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:18783)",
    "provisional": true
+  },
+  {
+   "id": "p173446",
+   "personId": 173446,
+   "displayName": "R. Dickson",
+   "aliases": [
+    "R. Dickson"
+   ],
+   "matchKeys": [
+    "r dickson"
+   ],
+   "sourceIds": [
+    "R. Dickson|UUP#2"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1923,
+   "lastYear": 1923,
+   "bodies": [
+    "belfast-county-borough-council"
+   ],
+   "parties": [
+    "UUP"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173447",
+   "personId": 173447,
+   "displayName": "Robert Hunter",
+   "aliases": [
+    "Robert Hunter"
+   ],
+   "matchKeys": [
+    "robert hunter"
+   ],
+   "sourceIds": [
+    "Robert Hunter|#2"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1929,
+   "lastYear": 1929,
+   "bodies": [
+    "coleraine-borough-council"
+   ],
+   "parties": [
+    "Ratepayers' Association"
+   ],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+  },
+  {
+   "id": "p173448",
+   "personId": 173448,
+   "displayName": "Samuel Boyd",
+   "aliases": [
+    "Samuel Boyd"
+   ],
+   "matchKeys": [
+    "samuel boyd"
+   ],
+   "sourceIds": [
+    "Samuel Boyd||Portstewart Urban"
+   ],
+   "sourcePersonIds": [],
+   "officialPersonIds": [],
+   "candidacies": 1,
+   "contests": 1,
+   "firstYear": 1955,
+   "lastYear": 1955,
+   "bodies": [
+    "portstewart-urban-district-council"
+   ],
+   "parties": [],
+   "keyedBy": "id",
+   "provenance": "derived from candidate ids in render/metadata/elections-test2",
+   "provisional": true,
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",
@@ -1136419,9 +1136482,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 94,
+  "mergedIds": 95,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 19,
+   "WIKIPEDIA-BIOGRAPHY": 20,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 66,
