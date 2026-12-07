@@ -66,7 +66,7 @@ function referenceSource(layer, archives) {
   }
   if (layer.sourceType === 'raster') {
     if (!layer.tiles && !layer.tileUrl) throw new Error('missing raster tiles URL template');
-    return { type: 'raster', tiles: [absoluteTileTemplate(layer.tiles || layer.tileUrl)], tileSize: layer.tileSize || 256, minzoom: layer.minzoom, maxzoom: layer.maxzoom, bounds: boundsToFlatBbox(layer.bounds) };
+    return { type: 'raster', tiles: [absoluteTileTemplate(layer.tiles || layer.tileUrl)], tileSize: layer.tileSize || 256, minzoom: layer.minzoom, maxzoom: layer.maxNativeZoom ?? layer.maxzoom, bounds: boundsToFlatBbox(layer.bounds) };
   }
   if (layer.sourceType === 'raster-dem') {
     if (!layer.tiles && !layer.tileUrl) throw new Error('missing raster-dem tiles URL template');
@@ -104,6 +104,16 @@ function withoutUndefinedRange(source) {
 
 /** @param {() => unknown} fn */
 const outcome = (fn) => { try { return { value: fn() }; } catch (error) { return { error: /** @type {Error} */ (error).message }; } };
+
+test('layer kinds: a raster source ends at the deepest zoom that has tiles, so closer views over-zoom them', () => {
+  /** @type {{ layers: any[] }} */
+  const index = JSON.parse(readFileSync(path.join(REPO_ROOT, 'render/metadata/maps-test.json'), 'utf8'));
+  const rasters = index.layers.filter((layer) => layer.sourceType === 'raster');
+  assert.ok(rasters.length > 0);
+  for (const layer of rasters) assert.equal(/** @type {any} */ (registrySource(layer, new Map())).maxzoom, layer.maxNativeZoom, layer.id);
+  // Both six-inch editions hold tiles to zoom 15 (sampled live, 7 Dec 2026).
+  for (const layer of rasters.filter((l) => l.id.startsWith('osni-sixinch-'))) assert.equal(layer.maxNativeZoom, 15, layer.id);
+});
 
 test('layer kinds: every published layer gets the source it got before, and broken ones the same error', () => {
   /** @type {{ layers: any[] }} */
