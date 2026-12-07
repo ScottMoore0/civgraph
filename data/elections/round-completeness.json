@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Northern Ireland council rounds 1921-67 that hold fewer divisions or wards than the council elected at that date: one line each, shown on the Browse election page and in the map panel. Built by D:/civgraph-intake/ni-councils-instalment-2/round_completeness.py from the staging work records; the expected counts are the authorities' schemes and the counts the rounds' own notes state. A round marked complete holds every division but those the law left vacant, which its line names.",
+ "about": "Northern Ireland council rounds 1921-67 that hold fewer divisions or wards than the council elected at that date: one line each, shown on the Browse election page and in the map panel. Built by D:/civgraph-intake/ni-councils-instalment-2/round_completeness.py from the staging work records; the expected counts are the authorities' schemes and the counts the rounds' own notes state. A round marked complete holds every division but those the law left vacant, which its line names. A round with follow: true is still being filled: its count and text are made from the contest files it holds, one per division, and its line goes when every division is filed (scripts/lib/round-completeness.mjs).",
  "rounds": {
   "antrim-county-council__1920-06-03": {
    "present": 5,
@@ -63,6 +63,18 @@
    "unit": "electoral areas",
    "complete": false,
    "text": "Members elected only: the reports name the 9 commissioners elected; whether there was a poll, any unsuccessful candidates and the votes are not yet found in the sources searched."
+  },
+  "armagh-county-council__1967-06-01": {
+   "expected": 20,
+   "unit": "county electoral divisions",
+   "follow": true,
+   "rest": "The others are not yet found in the sources searched."
+  },
+  "armagh-rural-district-council__1967-06-01": {
+   "expected": 31,
+   "unit": "district electoral divisions",
+   "follow": true,
+   "rest": "The others are not yet found in the sources searched."
   },
   "aughnacloy-town-commissioners__1955-05-18": {
    "present": 1,
