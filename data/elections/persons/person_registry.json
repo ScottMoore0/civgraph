@@ -58,7 +58,7 @@
   ],
   "note": "Ids carrying more than one distinct name are row indices, not people.",
   "crossSystemMerges": 1053,
-  "sameNameLeftSplit": 3036
+  "sameNameLeftSplit": 3034
  },
  "conservatism": "Nothing is merged on name alone. Two ids from the same source system sharing a name stay separate and are flagged needsReview.",
  "entities": [
@@ -38990,9 +38990,13 @@
    "personId": 62512,
    "displayName": "Gerry Fitt",
    "aliases": [
-    "Gerry Fitt"
+    "Gerard Fitt",
+    "Gerry Fitt",
+    "G. Fitt"
    ],
    "matchKeys": [
+    "g fitt",
+    "gerard fitt",
     "gerry fitt"
    ],
    "sourceIds": [
@@ -39002,6 +39006,9 @@
     "62512",
     "797658",
     "9866797",
+    "G. Fitt|Republican Labour",
+    "Gerard Fitt|Irish Labour",
+    "Gerard Fitt|Republican Labour",
     "T803047374"
    ],
    "sourcePersonIds": [],
@@ -39009,12 +39016,13 @@
     "ukparliament:2780",
     "wikidata:Q333646"
    ],
-   "candidacies": 16,
-   "contests": 16,
-   "firstYear": 1957,
+   "candidacies": 21,
+   "contests": 21,
+   "firstYear": 1955,
    "lastYear": 1983,
    "bodies": [
     "belfast-county-borough-council",
+    "belfast-county-borough-council-aldermen",
     "house-of-commons-of-the-united-kingdom",
     "local-government",
     "northern-ireland-assembly",
@@ -39033,9 +39041,13 @@
    "provenance": "curated (Full election tables.xlsx, carried forward)",
    "provisional": false,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "nameVariants": true,
    "mergedFrom": [
     104564,
-    117286
+    117286,
+    134171,
+    134183,
+    134184
    ]
   },
   {
@@ -65020,10 +65032,12 @@
    "personId": 100151,
    "displayName": "Pat Gallagher",
    "aliases": [
+    "Patrick Gallagher",
     "Pat Gallagher"
    ],
    "matchKeys": [
-    "pat gallagher"
+    "pat gallagher",
+    "patrick gallagher"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
@@ -65033,20 +65047,26 @@
     "oireachtas:Pat-the-Cope-Gallagher.D.1981-06-30",
     "wikidata:Q981866"
    ],
-   "candidacies": 15,
-   "contests": 15,
-   "firstYear": 1981,
+   "candidacies": 17,
+   "contests": 17,
+   "firstYear": 1979,
    "lastYear": 2024,
    "bodies": [
     "dail-eireann",
-    "ireland-european"
+    "ireland-european",
+    "ireland-local"
    ],
    "parties": [
     "Fianna Fáil"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:4177)",
-   "provisional": true
+   "provisional": true,
+   "nameVariants": true,
+   "mergedFrom": [
+    138267,
+    138565
+   ]
   },
   {
    "id": "p100152",
@@ -536260,20 +536280,20 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1859,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1857,
    "lastYear": 1868,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
+    "Independent Irish",
     "Liberal"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "provisional": true
   },
   {
    "id": "p124070",
@@ -537703,24 +537723,29 @@
     "peter tait"
    ],
    "sourceIds": [
+    "Peter Tait|Home Rule",
     "Peter Tait|Liberal-Conservative"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1868,
-   "lastYear": 1868,
+   "lastYear": 1874,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
+    "Home Rule",
     "Liberal-Conservative"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    124921
+   ]
   },
   {
    "id": "p124123",
@@ -553152,36 +553177,6 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (wikipedia:Peter Quinn (MP))",
    "provisional": true
-  },
-  {
-   "id": "p124921",
-   "personId": 124921,
-   "displayName": "Peter Tait",
-   "aliases": [
-    "Peter Tait"
-   ],
-   "matchKeys": [
-    "peter tait"
-   ],
-   "sourceIds": [
-    "Peter Tait|Home Rule"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1874,
-   "lastYear": 1874,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [
-    "Home Rule"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p124922",
@@ -576689,20 +576684,20 @@
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1866,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1859,
    "lastYear": 1866,
    "bodies": [
     "house-of-commons-of-the-united-kingdom"
    ],
    "parties": [
-    "Conservative"
+    "Conservative",
+    "Liberal"
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "provisional": true
   },
   {
    "id": "p127089",
@@ -689818,47 +689813,6 @@
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
-   "id": "p134171",
-   "personId": 134171,
-   "displayName": "Gerard Fitt",
-   "aliases": [
-    "Gerard Fitt",
-    "G. Fitt"
-   ],
-   "matchKeys": [
-    "g fitt",
-    "gerard fitt"
-   ],
-   "sourceIds": [
-    "G. Fitt|Republican Labour",
-    "Gerard Fitt|Irish Labour",
-    "Gerard Fitt|Republican Labour"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
-   "firstYear": 1955,
-   "lastYear": 1967,
-   "bodies": [
-    "belfast-county-borough-council",
-    "belfast-county-borough-council-aldermen"
-   ],
-   "parties": [
-    "Irish Labour",
-    "Republican Labour"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "nameVariants": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    134183,
-    134184
-   ]
-  },
-  {
    "id": "p134172",
    "personId": 134172,
    "displayName": "Gerald Thompson",
@@ -763243,33 +763197,6 @@
    "provisional": true
   },
   {
-   "id": "p138267",
-   "personId": 138267,
-   "displayName": "Pat Gallagher",
-   "aliases": [
-    "Pat Gallagher"
-   ],
-   "matchKeys": [
-    "pat gallagher"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1985,
-   "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
    "id": "p138269",
    "personId": 138269,
    "displayName": "Peter Toal",
@@ -768399,33 +768326,6 @@
    "contests": 1,
    "firstYear": 1985,
    "lastYear": 1985,
-   "bodies": [
-    "ireland-local"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "name",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p138565",
-   "personId": 138565,
-   "displayName": "Patrick Gallagher",
-   "aliases": [
-    "Patrick Gallagher"
-   ],
-   "matchKeys": [
-    "patrick gallagher"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1979,
-   "lastYear": 1979,
    "bodies": [
     "ireland-local"
    ],
@@ -1099502,36 +1099402,6 @@
    "provisional": true
   },
   {
-   "id": "p173458",
-   "personId": 173458,
-   "displayName": "Francis Brodigan",
-   "aliases": [
-    "Francis Brodigan"
-   ],
-   "matchKeys": [
-    "francis brodigan"
-   ],
-   "sourceIds": [
-    "Francis Brodigan|Independent Irish"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1857,
-   "lastYear": 1857,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [
-    "Independent Irish"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p173459",
    "personId": 173459,
    "displayName": "Hugh Brabazon Higgins",
@@ -1099647,36 +1099517,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p173463",
-   "personId": 173463,
-   "displayName": "William McMechan",
-   "aliases": [
-    "William McMechan"
-   ],
-   "matchKeys": [
-    "william mcmechan"
-   ],
-   "sourceIds": [
-    "William McMechan|Liberal"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1859,
-   "lastYear": 1859,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [
-    "Liberal"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p900001",
@@ -1136204,9 +1136044,9 @@
   }
  ],
  "corrections": {
-  "mergedIds": 121,
+  "mergedIds": 123,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 45,
+   "WIKIPEDIA-BIOGRAPHY": 47,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
    "SAME-SEAT-SEQUENCE": 67,

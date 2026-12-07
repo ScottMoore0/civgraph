@@ -70,9 +70,9 @@ test('PIW-07 the seven records that article joined are two people each, the publ
     [124122, 'Peter Tait|Liberal-Conservative', 'John Ball|Whig'],
     [124133, 'John Humphreys|Conservative', 'Hugh Brabazon Higgins|Whig'],
     [124267, "Charles Kane O'Hara|Conservative", 'John Taaffe|Whig'],
-    [124408, 'Charles Marmaduke Middleton|Liberal-Conservative', 'Francis Brodigan|Independent Irish'],
+    [124408, 'Charles Marmaduke Middleton|Liberal-Conservative', 'Francis Brodigan|Liberal'],
     [124742, 'William Holmes|Whig', 'John Falls|Whig'],
-    [125099, 'Warren Hastings Leslie Frith|Whig', 'William McMechan|Liberal'],
+    [125099, 'Warren Hastings Leslie Frith|Whig', 'William McMechan|Conservative'],
   ]) {
     assert.ok(byId.get(kept)?.sourceIds.includes(keptKey), `${kept}: ${keptKey}`);
     assert.ok(!byId.get(kept)?.sourceIds.includes(splitKey), `${kept}: ${splitKey}`);
@@ -80,4 +80,12 @@ test('PIW-07 the seven records that article joined are two people each, the publ
   }
   // The Ball of 1858 is the former member for Carlow, who has his own record.
   assert.equal(byId.get(125373)?.lastYear, 1858);
+});
+
+test('PIW-08 council records joined to the member they belong to: their ids redirect, and the first row of each is on his page', () => {
+  for (const [drop, keep] of [[134171, 62512], [134183, 62512], [134184, 62512], [138267, 100151], [138565, 100151], [124921, 124122]]) {
+    assert.ok(!byId.has(drop), `${drop} is retired`);
+    assert.equal(redirects.get(drop), keep, `${drop} redirects to ${keep}`);
+  }
+  assert.deepEqual([62512, 100151, 124122, 124069, 127088].map((id) => byId.get(id)?.firstYear), [1955, 1979, 1868, 1857, 1859]);
 });
