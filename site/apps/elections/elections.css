@@ -175,6 +175,9 @@ th[aria-sort="descending"] .el-sort::after { content: " \2193"; }
   .el-stepper__pos { min-width: 0; font-size: var(--text-sm); }
   .el-stepper__now { min-height: 0; }
   .el-stepper__table tr.el-step--out { display: none; }
+  /* Long party names wrap, so the figures beside them stay on the screen. */
+  .el-share-change .cg-party, .el-sheet-wrap .cg-party { white-space: normal; }
+  .el-sheet-wrap td:nth-child(2) { min-width: 5.5rem; max-width: 6.5rem; font-size: var(--text-xs); }
 }
 /* Paper: the whole count sheet, in parts that fit the page (views/contest.js), not the stepper. */
 .el-print-sheet { display: none; }
