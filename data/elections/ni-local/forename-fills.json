@@ -2,8 +2,8 @@
  "schemaVersion": 1,
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
-  "filled": 3017,
-  "reviewed": 1238
+  "filled": 3026,
+  "reviewed": 1284
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -1372,6 +1372,14 @@
       "ward": "crumlin"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/antrim-rural-district-council/1967-06-01/antrim-rural.json": {
+   "R. W. Rutherford-Browne": {
+    "first": "Raymond",
+    "rule": "reviewed-newspaper",
+    "personId": 108182,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/antrim-rural-district-council/1967-06-01/crumlin.json": {
@@ -3209,6 +3217,48 @@
       "name": "John West",
       "year": 1955,
       "ward": "tynan"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/armagh-county-council/1967-06-01/hockley.json": {
+   "M. H. Armstrong": {
+    "first": "Michael",
+    "rule": "same-person-forename",
+    "personId": 137162,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1958-06-05/hockley.json",
+      "name": "Michael Henry Armstrong",
+      "year": 1958,
+      "ward": "hockley"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1955-06-02/hockley.json",
+      "name": "Michael H. Armstrong",
+      "year": 1955,
+      "ward": "hockley"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/armagh-county-council/1967-06-01/portadown.json": {
+   "A. D. Gibson": {
+    "first": "Archibald",
+    "rule": "same-person-forename",
+    "personId": 135533,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1955-06-02/portadown.json",
+      "name": "Archibald D. Gibson",
+      "year": 1955,
+      "ward": "portadown"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-county-council/1952-06-05/portadown.json",
+      "name": "Archibald D. Gibson",
+      "year": 1952,
+      "ward": "portadown"
      }
     ]
    }
@@ -5555,6 +5605,12 @@
     "personId": 8599,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/armagh-rural-district-council/1967-06-01/hockley.json",
+      "name": "Douglas Hutchinson",
+      "year": 1967,
+      "ward": "hockley"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/armagh-rural-district-council/1958-06-05/hockley.json",
       "name": "Douglas Hutchinson",
       "year": 1958,
@@ -5697,6 +5753,57 @@
       "name": "John West",
       "year": 1952,
       "ward": "tynan"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/armagh-rural-district-council/1967-06-01/ballymartrim.json": {
+   "J. J. Allen": {
+    "first": "John",
+    "rule": "same-person-forename",
+    "personId": 135841,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-rural-district-council/1955-06-02/ballymartrim.json",
+      "name": "John J. Allen",
+      "year": 1955,
+      "ward": "ballymartrim"
+     },
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-rural-district-council/1952-06-05/ballymartrim.json",
+      "name": "John J. Allen",
+      "year": 1952,
+      "ward": "ballymartrim"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/armagh-rural-district-council/1967-06-01/clay.json": {
+   "P. D. Fegan": {
+    "first": "Patrick",
+    "rule": "same-person-forename",
+    "personId": 137249,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-rural-district-council/1958-06-05/clay.json",
+      "name": "Patrick D. Fegan",
+      "year": 1958,
+      "ward": "clay"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/armagh-rural-district-council/1967-06-01/milford.json": {
+   "R. C. Hyde": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 137365,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/armagh-rural-district-council/1961-06-01/milford.json",
+      "name": "Robert C. Hyde",
+      "year": 1961,
+      "ward": "milford"
      }
     ]
    }
@@ -10865,6 +10972,21 @@
    }
   },
   "data/elections-source/data/elections/ballymoney-urban-district-council/1964-05-20/ballymoney.json": {
+   "R. B. Price": {
+    "first": "Robert",
+    "rule": "same-person-forename",
+    "personId": 139544,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/ballymoney-urban-district-council/1952-05-21/ballymoney.json",
+      "name": "Robert B. Price",
+      "year": 1952,
+      "ward": "ballymoney"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/ballymoney-urban-district-council/1967-05-17/ballymoney.json": {
    "R. B. Price": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -16111,6 +16233,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/woodvale.json": {
+   "P. Brand": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 134339,
+    "evidence": []
+   },
    "W. Boucher": {
     "first": "William",
     "rule": "same-person-forename",
@@ -19694,6 +19822,12 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/clifton.json": {
+   "B. Hughes": {
+    "first": "Brent",
+    "rule": "reviewed-newspaper",
+    "personId": 134102,
+    "evidence": []
+   },
    "F. Watson": {
     "first": "Francis",
     "rule": "same-person-forename",
@@ -19725,6 +19859,12 @@
       "ward": "clifton"
      }
     ]
+   },
+   "H. Johnston": {
+    "first": "Hugh",
+    "rule": "reviewed-newspaper",
+    "personId": 134196,
+    "evidence": []
    },
    "M. Holmes": {
     "first": "Margaret",
@@ -19995,6 +20135,12 @@
     "rule": "reviewed-newspaper",
     "personId": 134344,
     "evidence": []
+   },
+   "T. McKenna": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 134395,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/ormeau.json": {
@@ -20217,6 +20363,12 @@
     "personId": 134155,
     "evidence": []
    },
+   "J. Flannigan": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 134235,
+    "evidence": []
+   },
    "J. O'Hare": {
     "first": "John",
     "rule": "same-person-forename",
@@ -20263,6 +20415,18 @@
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/st-annes.json": {
+   "B. Farnan": {
+    "first": "Basil",
+    "rule": "reviewed-newspaper",
+    "personId": 134101,
+    "evidence": []
+   },
+   "C. O'Toole": {
+    "first": "Carmen",
+    "rule": "reviewed-newspaper",
+    "personId": 134034,
+    "evidence": []
+   },
    "J. Harcourt": {
     "first": "John",
     "rule": "same-person-forename",
@@ -25227,6 +25391,12 @@
    }
   },
   "data/elections-source/data/elections/coleraine-borough-council/1967-05-17/coleraine.json": {
+   "A. Kydd": {
+    "first": "Albert",
+    "rule": "reviewed-newspaper",
+    "personId": 140241,
+    "evidence": []
+   },
    "C. H. Hamill": {
     "first": "Charles",
     "rule": "same-person-forename",
@@ -25294,6 +25464,12 @@
     "first": "Matthew",
     "rule": "reviewed-newspaper",
     "personId": 141740,
+    "evidence": []
+   },
+   "R. Graham": {
+    "first": "Rex",
+    "rule": "reviewed-newspaper",
+    "personId": 142028,
     "evidence": []
    },
    "R. Smyth": {
@@ -26794,6 +26970,21 @@
     ]
    }
   },
+  "data/elections-source/data/elections/coleraine-rural-district-council/1967-06-01/ballylagan.json": {
+   "J. W. Stewart": {
+    "first": "John",
+    "rule": "same-person-forename",
+    "personId": 144525,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/coleraine-rural-district-council/1958-06-05/ballylagan.json",
+      "name": "John W. Stewart",
+      "year": 1958,
+      "ward": "ballylagan"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/coleraine-rural-district-council/1967-06-01/kilrea.json": {
    "J. H. Knipe": {
     "first": "John",
@@ -26805,6 +26996,21 @@
       "name": "John Harvey Knipe",
       "year": 1964,
       "ward": "kilrea"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/coleraine-rural-district-council/1967-06-01/lislea.json": {
+   "G. A. McIlrath": {
+    "first": "George",
+    "rule": "same-person-forename",
+    "personId": 145690,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/coleraine-rural-district-council/1958-06-05/lislea.json",
+      "name": "George A. McIlrath",
+      "year": 1958,
+      "ward": "lislea"
      }
     ]
    }
@@ -28755,6 +28961,22 @@
       "ward": "donaghadee"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/donaghadee-urban-district-council/1967-05-17/north-ward.json": {
+   "H. S. Cosbey": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 143310,
+    "evidence": []
+   }
+  },
+  "data/elections-source/data/elections/donaghadee-urban-district-council/1967-05-17/south-ward.json": {
+   "J. Scott": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 141320,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/down-county-council/1924-06-05/comber.json": {
@@ -41619,6 +41841,12 @@
     "personId": 147910,
     "evidence": []
    },
+   "J. Speers": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 148098,
+    "evidence": []
+   },
    "J. Stevenson": {
     "first": "James",
     "rule": "reviewed-newspaper",
@@ -41629,6 +41857,12 @@
     "first": "Leslie",
     "rule": "reviewed-newspaper",
     "personId": 148201,
+    "evidence": []
+   },
+   "N. D. Crommie": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 148240,
     "evidence": []
    },
    "R. G. Hanna": {
@@ -44077,9 +44311,9 @@
       "ward": "benone"
      },
      {
-      "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1952-06-05/benone.json",
+      "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1967-06-01/benone.json",
       "name": "Daniel Deighan",
-      "year": 1952,
+      "year": 1967,
       "ward": "benone"
      }
     ]
@@ -44322,6 +44556,12 @@
     "personId": 145471,
     "evidence": [
      {
+      "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1967-06-01/benone.json",
+      "name": "Daniel Deighan",
+      "year": 1967,
+      "ward": "benone"
+     },
+     {
       "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1958-06-05/benone.json",
       "name": "Daniel Deighan",
       "year": 1958,
@@ -44331,12 +44571,6 @@
       "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1955-06-02/benone.json",
       "name": "Daniel Deighan",
       "year": 1955,
-      "ward": "benone"
-     },
-     {
-      "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1952-06-05/benone.json",
-      "name": "Daniel Deighan",
-      "year": 1952,
       "ward": "benone"
      }
     ]
@@ -44413,6 +44647,21 @@
       "name": "Denis Farren",
       "year": 1952,
       "ward": "ballyharigan"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/limavady-rural-district-council/1967-06-01/ballykelly.json": {
+   "A. Barr": {
+    "first": "Allison",
+    "rule": "same-person-forename",
+    "personId": 145224,
+    "evidence": [
+     {
+      "sourceFile": "data/elections-source/data/elections/limavady-rural-district-council/1955-06-02/ballykelly.json",
+      "name": "Allison Barr",
+      "year": 1955,
+      "ward": "ballykelly"
      }
     ]
    }
@@ -54432,6 +54681,12 @@
       "sourceFile": "data/elections-source/data/elections/newcastle-urban-district-council/1964-05-20/newcastle.json"
      }
     ]
+   },
+   "R. R. Jefferson": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142085,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-no-1-rural-district-council/1927-06-02/ballycoshone.json": {
@@ -57636,6 +57891,12 @@
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1967-05-17/north-ward.json": {
+   "C. Hughes": {
+    "first": "Christopher",
+    "rule": "reviewed-newspaper",
+    "personId": 143236,
+    "evidence": []
+   },
    "E. Clarke": {
     "first": "Edward",
     "rule": "reviewed-newspaper",
@@ -57652,6 +57913,18 @@
     "first": "John",
     "rule": "reviewed-newspaper",
     "personId": 143335,
+    "evidence": []
+   },
+   "J. M'Parland": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143147,
+    "evidence": []
+   },
+   "J. Magee": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 169830,
     "evidence": []
    },
    "J. Pearse": {
@@ -57685,10 +57958,40 @@
      }
     ]
    },
+   "N. M'Ateer": {
+    "first": "Nicholas",
+    "rule": "reviewed-newspaper",
+    "personId": 143171,
+    "evidence": []
+   },
+   "P. Hand": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 143451,
+    "evidence": []
+   },
+   "P. Lundy": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 143453,
+    "evidence": []
+   },
    "S. Milligan": {
     "first": "Samuel",
     "rule": "reviewed-newspaper",
     "personId": 143485,
+    "evidence": []
+   },
+   "S. O'Hanlon": {
+    "first": "Sean",
+    "rule": "reviewed-newspaper",
+    "personId": 143185,
+    "evidence": []
+   },
+   "V. M'Allister": {
+    "first": "Vincent",
+    "rule": "reviewed-newspaper",
+    "personId": 143190,
     "evidence": []
    },
    "W. A. Wylie": {
@@ -57734,13 +58037,43 @@
       "ward": "north ward"
      }
     ]
+   },
+   "W. Hughes": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 143550,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1967-05-17/south-ward.json": {
+   "C. Rowntree": {
+    "first": "Colman",
+    "rule": "reviewed-newspaper",
+    "personId": 143237,
+    "evidence": []
+   },
+   "E. Magill": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 143266,
+    "evidence": []
+   },
    "J. M'Kevitt": {
     "first": "John",
     "rule": "reviewed-newspaper",
     "personId": 143144,
+    "evidence": []
+   },
+   "M. Cunningham": {
+    "first": "Malachy",
+    "rule": "reviewed-newspaper",
+    "personId": 141776,
+    "evidence": []
+   },
+   "M. M'Ateer": {
+    "first": "Matthew",
+    "rule": "reviewed-newspaper",
+    "personId": 143168,
     "evidence": []
    },
    "M. Murphy": {
@@ -57762,16 +58095,34 @@
     "personId": 143174,
     "evidence": []
    },
+   "P. Blair": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 143448,
+    "evidence": []
+   },
    "P. M'Dermott": {
     "first": "Patrick",
     "rule": "reviewed-newspaper",
     "personId": 143176,
     "evidence": []
    },
+   "P. M'Mahon": {
+    "first": "Patrick",
+    "rule": "reviewed-newspaper",
+    "personId": 143177,
+    "evidence": []
+   },
    "S. Ruddy": {
     "first": "Stephen",
     "rule": "reviewed-newspaper",
     "personId": 143486,
+    "evidence": []
+   },
+   "T. Mulholland": {
+    "first": "Thomas",
+    "rule": "reviewed-newspaper",
+    "personId": 143506,
     "evidence": []
    }
   },
@@ -57789,10 +58140,22 @@
      }
     ]
    },
+   "G. Sloan": {
+    "first": "Gerard",
+    "rule": "reviewed-newspaper",
+    "personId": 140863,
+    "evidence": []
+   },
    "H. Golding": {
     "first": "Hugh",
     "rule": "reviewed-newspaper",
     "personId": 140959,
+    "evidence": []
+   },
+   "J. Maney": {
+    "first": "Joseph",
+    "rule": "reviewed-newspaper",
+    "personId": 141249,
     "evidence": []
    },
    "J. O'Neill": {
@@ -57801,10 +58164,28 @@
     "personId": 139900,
     "evidence": []
    },
+   "J. Treanor": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143363,
+    "evidence": []
+   },
    "M. M'Keown": {
     "first": "Michael",
     "rule": "reviewed-newspaper",
     "personId": 143169,
+    "evidence": []
+   },
+   "R. Dixon": {
+    "first": "Robert",
+    "rule": "reviewed-newspaper",
+    "personId": 142011,
+    "evidence": []
+   },
+   "T. Hogan": {
+    "first": "Terence",
+    "rule": "reviewed-newspaper",
+    "personId": 143098,
     "evidence": []
    },
    "T. Markey": {
@@ -58767,6 +59148,12 @@
     "first": "James",
     "rule": "reviewed-newspaper",
     "personId": 108126,
+    "evidence": []
+   },
+   "N. C. Crothers": {
+    "first": "Norman",
+    "rule": "reviewed-newspaper",
+    "personId": 148239,
     "evidence": []
    }
   },
@@ -63851,6 +64238,12 @@
      }
     ]
    },
+   "D. Forster": {
+    "first": "Derek",
+    "rule": "reviewed-newspaper",
+    "personId": 143710,
+    "evidence": []
+   },
    "D. G. Sherman": {
     "first": "David",
     "rule": "reviewed-same-ward-record",
@@ -63863,6 +64256,18 @@
       "sourceFile": "data/elections-source/data/elections/portadown-borough-council/1964-05-20/councillors.json"
      }
     ]
+   },
+   "E. W. Mason": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 143638,
+    "evidence": []
+   },
+   "G. J. Shanks": {
+    "first": "Gerald",
+    "rule": "reviewed-newspaper",
+    "personId": 143728,
+    "evidence": []
    },
    "G. R. Hyde": {
     "first": "George",
@@ -63877,6 +64282,18 @@
      }
     ]
    },
+   "H. Foy": {
+    "first": "Henry",
+    "rule": "reviewed-newspaper",
+    "personId": 143738,
+    "evidence": []
+   },
+   "J. Hoy": {
+    "first": "John",
+    "rule": "reviewed-newspaper",
+    "personId": 143753,
+    "evidence": []
+   },
    "R. J. Williamson": {
     "first": "Robert",
     "rule": "same-person-forename",
@@ -63889,6 +64306,18 @@
       "ward": "portadown councillors"
      }
     ]
+   },
+   "W. C. McCollum": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 143799,
+    "evidence": []
+   },
+   "W. Elliott": {
+    "first": "William",
+    "rule": "reviewed-newspaper",
+    "personId": 169892,
+    "evidence": []
    },
    "W. Strain": {
     "first": "William",
@@ -72302,6 +72731,12 @@
      }
     ]
    },
+   "E. Fearon": {
+    "first": "Edward",
+    "rule": "reviewed-newspaper",
+    "personId": 173379,
+    "evidence": []
+   },
    "G. M'Kevitt": {
     "first": "Gregory",
     "rule": "same-person-forename",
@@ -72314,6 +72749,12 @@
       "ward": "west ward"
      }
     ]
+   },
+   "J. Carville": {
+    "first": "James",
+    "rule": "reviewed-newspaper",
+    "personId": 141108,
+    "evidence": []
    },
    "J. Caulfield": {
     "first": "James",

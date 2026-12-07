@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "description": "Reviewed decisions on the pre-1973 Northern Ireland council candidates' names that the forename fills held for review (data/elections/ni-local/name-review.csv; review of 29 Nov 2026, owner-approved). Each decision is keyed by contest file and the name as read (candidateName). 'resolved': the forename the evidence settles, applied to the cleaned name only, by scripts/ingest/ni-local/build-forename-fills.mjs (reviewed-same-ward-record: a written-out forename of the surname in the same council and ward or division within fifteen years, under another person record, with no rival of the surname there; reviewed-same-person: the same person record writes it out, in the same council or one whose area takes in the place; reviewed-newspaper: a newspaper report of the time names the candidate in full, or, with a note saying so, names the same person record's candidacy in the same council and ward within fifteen years, with no rival of the surname and initial there (wave 43); reviewed-directory: the Belfast and Ulster Directory's list of the council's members, in an edition one to three years after the poll, names the only member of that surname and initial in full (wave 43, 6 Dec 2026)). 'kept': the printed form stays (kept-woman-title: a woman's title is never filled; kept-as-printed: the evidence goes no further). Citations name the source, date and page and say what it states, paraphrased; nothing is quoted. The name as printed and candidateName are never changed, and no person id is changed: a resolution that would join two person records is listed for the owner, not made.",
  "counts": {
-  "resolved": 1238,
+  "resolved": 1284,
   "kept": 139
  },
  "decisions": {
@@ -315,6 +315,23 @@
       "source": "Civgraph contest antrim-rural-district-council/1939-06-01/seacash.json (from Ballymena Observer, 5 May 1939, p. 10 (\"No contests in Antrim (Antrim Guardians and Rural District Council nominations)\"))",
       "states": "Antrim Rural District Council 1939, seacash: the return prints \"Thos. M'Farlane\"",
       "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0001426/19390505/164/0010"
+     }
+    ]
+   }
+  },
+  "data/elections-source/data/elections/antrim-rural-district-council/1967-06-01/antrim-rural.json": {
+   "R. W. Rutherford-Browne": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Raymond",
+    "citations": [
+     {
+      "source": "Ballymena Weekly Telegraph (British Newspaper Archive)",
+      "date": "1967-05-18",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0005183%2F19670518&page=11",
+      "states": "the notice of poll for the Antrim Rural District Council election of 1967 (Antrim Rural) names Raymond Rutherford-Browne"
      }
     ]
    }
@@ -5729,6 +5746,23 @@
     ]
    }
   },
+  "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/woodvale.json": {
+   "P. Brand": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Patrick",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council (aldermen) election of 1967 (Woodvale) names Patrick Brand"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/belfast-county-borough-council/1923-01-15/court.json": {
    "W. C. BICKERSTAFF": {
     "decision": "resolved",
@@ -7809,6 +7843,36 @@
       "states": "Belfast County Borough Council 1970, shankill: the return prints \"Thomas Pakenham\""
      }
     ]
+   },
+   "B. Hughes": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Brent",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council election of 1967 (Clifton) names Brent Hughes"
+     }
+    ]
+   },
+   "H. Johnston": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Hugh",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council election of 1967 (Clifton) names Hugh Johnston"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/court.json": {
@@ -8120,6 +8184,21 @@
       "states": "reports on the Belfast County Borough Council election of 1967 (Falls) and names Patrick Gerard Wilson"
      }
     ]
+   },
+   "T. McKenna": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Thomas",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council election of 1967 (Falls) names Thomas McKenna"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/ormeau.json": {
@@ -8278,6 +8357,21 @@
       "states": "reports on the Belfast County Borough Council election of 1967 (Smithfield) and names Robert Column McCartney"
      }
     ]
+   },
+   "J. Flannigan": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council election of 1967 (Smithfield) names John Flannigan"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council/1967-05-17/st-annes.json": {
@@ -8293,6 +8387,36 @@
       "page": "p. 7",
       "url": "https://irishnewsarchive.com/?a=d&d=BNL19670504.1.7",
       "states": "reports on the Belfast County Borough Council election of 1967 (St. Anne's) and names John Dermot Murphy"
+     }
+    ]
+   },
+   "B. Farnan": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Basil",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council election of 1967 (St. Anne's) names Basil Farnan"
+     }
+    ]
+   },
+   "C. O'Toole": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Carmen",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 2",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=2",
+      "states": "the list of nominations for the Belfast County Borough Council election of 1967 (St. Anne's) names Carmen O'Toole"
      }
     ]
    }
@@ -10687,6 +10811,36 @@
      }
     ],
     "note": "propagated by person id 139598 from the 1964 candidacy"
+   },
+   "A. Kydd": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Albert",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Coleraine Borough Council election of 1967 (Coleraine) names Albert Kydd"
+     }
+    ]
+   },
+   "R. Graham": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Rex",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Coleraine Borough Council election of 1967 (Coleraine) names Rex Graham"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/coleraine-rural-district-council/1933-06-02/somerset.json": {
@@ -11750,6 +11904,23 @@
     ]
    }
   },
+  "data/elections-source/data/elections/donaghadee-urban-district-council/1967-05-17/north-ward.json": {
+   "H. S. Cosbey": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Henry",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Donaghadee Urban District Council election of 1967 (North Ward) names Henry Cosbey"
+     }
+    ]
+   }
+  },
   "data/elections-source/data/elections/donaghadee-urban-district-council/1967-05-17/south-ward.json": {
    "Mrs. G. M. Stone": {
     "decision": "kept",
@@ -11759,6 +11930,21 @@
      {
       "source": "Civgraph rule (owner approval of 28 Nov 2026, decision O5)",
       "states": "a woman's title (Mrs., Miss, Lady) is never filled: the initial may be her husband's or her own"
+     }
+    ]
+   },
+   "J. Scott": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Donaghadee Urban District Council election of 1967 (South Ward) names John Scott"
      }
     ]
    }
@@ -16915,6 +17101,36 @@
       "states": "reports on the Kilkeel Urban District Council election of 1967 (Kilkeel) and names Thomas Newell"
      }
     ]
+   },
+   "J. Speers": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Kilkeel Urban District Council election of 1967 (Kilkeel) names John Speers"
+     }
+    ]
+   },
+   "N. D. Crommie": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Norman",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Kilkeel Urban District Council election of 1967 (Kilkeel) names Norman Crommie"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/larne-borough-council/1923-01-15/inver-ward.json": {
@@ -21323,6 +21539,21 @@
       "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0005119/19640521/161/0007"
      }
     ]
+   },
+   "R. R. Jefferson": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Robert",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Newcastle Urban District Council election of 1967 (Newcastle) names Robert Jefferson"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/newry-no-1-rural-district-council/1933-05-25/ballyholland.json": {
@@ -22759,6 +22990,141 @@
       "states": "reports on the Newry Urban District Council election of 1967 (North Ward) and names Samuel Milligan"
      }
     ]
+   },
+   "J. M'Parland": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names John M'Parland"
+     }
+    ]
+   },
+   "P. Hand": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Patrick",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names Patrick Hand"
+     }
+    ]
+   },
+   "C. Hughes": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Christopher",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names Christopher Hughes"
+     }
+    ]
+   },
+   "W. Hughes": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "William",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names William Hughes"
+     }
+    ]
+   },
+   "V. M'Allister": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Vincent",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names Vincent M'Allister"
+     }
+    ]
+   },
+   "J. Magee": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names John Magee"
+     }
+    ]
+   },
+   "S. O'Hanlon": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Sean",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names Sean O'Hanlon"
+     }
+    ]
+   },
+   "N. M'Ateer": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Nicholas",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names Nicholas M'Ateer"
+     }
+    ]
+   },
+   "P. Lundy": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Patrick",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (North Ward) names Patrick Lundy"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/newry-urban-district-council/1967-05-17/south-ward.json": {
@@ -22819,6 +23185,111 @@
       "page": "p. 9",
       "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0000960/19670525/097/0009",
       "states": "reports on the Newry Urban District Council election of 1967 (South Ward) and names Stephen Ruddy"
+     }
+    ]
+   },
+   "C. Rowntree": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Colman",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Newry Urban District Council election of 1967 (South Ward) names Colman Rowntree"
+     }
+    ]
+   },
+   "P. M'Mahon": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Patrick",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (South Ward) names Patrick M'Mahon"
+     }
+    ]
+   },
+   "M. M'Ateer": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Matthew",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (South Ward) names Matthew M'Ateer"
+     }
+    ]
+   },
+   "M. Cunningham": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Malachy",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (South Ward) names Malachy Cunningham"
+     }
+    ]
+   },
+   "T. Mulholland": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Thomas",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (South Ward) names Thomas Mulholland"
+     }
+    ]
+   },
+   "E. Magill": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Edward",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (South Ward) names Edward Magill"
+     }
+    ]
+   },
+   "P. Blair": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Patrick",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (South Ward) names Patrick Blair"
      }
     ]
    }
@@ -22900,6 +23371,81 @@
      }
     ],
     "note": "propagated by person id 142431 from the 1964 candidacy"
+   },
+   "G. Sloan": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Gerard",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (West Ward) names Gerard Sloan"
+     }
+    ]
+   },
+   "T. Hogan": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Terence",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (West Ward) names Terence Hogan"
+     }
+    ]
+   },
+   "J. Maney": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Joseph",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (West Ward) names Joseph Maney"
+     }
+    ]
+   },
+   "R. Dixon": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Robert",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (West Ward) names Robert Dixon"
+     }
+    ]
+   },
+   "J. Treanor": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Newry Reporter (British Newspaper Archive)",
+      "date": "1967-05-11",
+      "page": "p. 12",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0000960%2F19670511&page=12",
+      "states": "the party's election advertisement for the Newry Urban District Council election of 1967 (West Ward) names John Treanor"
+     }
+    ]
    }
   },
   "data/elections-source/data/elections/newtownabbey-urban-district-council/1964-05-20/cavehill.json": {
@@ -23653,6 +24199,21 @@
       "page": "p. 8",
       "url": "https://www.britishnewspaperarchive.co.uk/viewer/bl/0002318/19670504/134/0008",
       "states": "reports on the Newtownards Borough Council election of 1967 (Castle Ward) and names James M. Paden"
+     }
+    ]
+   },
+   "N. C. Crothers": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Norman",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Newtownards Borough Council election of 1967 (Castle Ward) names Norman Crothers"
      }
     ]
    }
@@ -26226,6 +26787,111 @@
      {
       "source": "Civgraph contest portadown-borough-council/1964-05-20/councillors.json (from Portadown Times, 22 May 1964, p. 1 (\"Unionists Cock-a-Hoop\": Results))",
       "states": "Portadown Borough Council 1964, portadown: the return prints \"David Sherman\""
+     }
+    ]
+   },
+   "E. W. Mason": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Edward",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names Edward Mason"
+     }
+    ]
+   },
+   "W. Elliott": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "William",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names William Elliott"
+     }
+    ]
+   },
+   "W. C. McCollum": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "William",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names William McCollum"
+     }
+    ]
+   },
+   "J. Hoy": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "John",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names John Hoy"
+     }
+    ]
+   },
+   "D. Forster": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Derek",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names Derek Forster"
+     }
+    ]
+   },
+   "H. Foy": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Henry",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names Henry Foy"
+     }
+    ]
+   },
+   "G. J. Shanks": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Gerald",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 8",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=8",
+      "states": "the list of nominations for the Portadown Borough Council election of 1967 (Portadown (councillors)) names Gerald Shanks"
      }
     ]
    }
@@ -29654,6 +30320,36 @@
       "page": "p. 8",
       "url": "https://irishnewsarchive.com/?a=d&d=INW19670504.1.8",
       "states": "reports on the Warrenpoint Urban District Council election of 1967 (West Ward) and names Seamus Carr"
+     }
+    ]
+   },
+   "J. Carville": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "James",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Warrenpoint Urban District Council election of 1967 (West Ward) names James Carville"
+     }
+    ]
+   },
+   "E. Fearon": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Edward",
+    "citations": [
+     {
+      "source": "Belfast Telegraph (British Newspaper Archive)",
+      "date": "1967-05-04",
+      "page": "p. 11",
+      "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19670504&page=11",
+      "states": "the list of nominations for the Warrenpoint Urban District Council election of 1967 (West Ward) names Edward Fearon"
      }
     ]
    }
