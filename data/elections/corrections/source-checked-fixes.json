@@ -279278,15 +279278,9 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
-        },
-        {
-          "publisher": "Department of the Environment",
-          "title": "Local Elections, 1985, p. 192 (Baltinglass LEA, Wicklow County Council)",
-          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=202",
-          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 6 and Irish Independent, 22 June 1985, p. 8: all 10 candidates, first preferences adding up to the valid poll of 5,393, and 3 elected for 3 seats. Checked on 7 December 2026 against the Department's results book (p. 192) and IrelandElection.com: the candidate with 117 first preferences was Maura Greene (W.P.), not Thomas Green of Labour.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 6 and Irish Independent, 22 June 1985, p. 8: all 10 candidates, first preferences adding up to the valid poll of 5,393, and 3 elected for 3 seats.",
       "category": "gap-fill",
       "operations": [
         {
@@ -279376,16 +279370,15 @@
               "status": ""
             },
             {
-              "name": "Maura Greene",
-              "party": "Workers' Party",
+              "name": "Thomas Green",
+              "party": "Irish Labour",
               "first_pref": 117,
               "final_count": 0.09,
               "counts": [
                 117,
                 0.09
               ],
-              "status": "",
-              "sourcePersonId": "ie:16516"
+              "status": ""
             },
             {
               "name": "Michael Scanlon",
@@ -362210,7 +362203,7 @@
           "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from the Westmeath Independent, 5 July 1991, p. 8 (all sixteen counts), with the Returning Officer's notice of the members elected, in order, in the Westmeath Examiner, 6 July 1991, p. 20: all 21 candidates and 7 elected for 7 seats. Checked on 7 December 2026 against the Department's results book (pp. 176-177), which gives the valid poll as 8,791 (not 8,790).",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from the Westmeath Independent, 5 July 1991, p. 8 (all sixteen counts), with the Returning Officer's notice of the members elected, in order, in the Westmeath Examiner, 6 July 1991, p. 20: all 21 candidates and 7 elected for 7 seats. Checked on 7 December 2026 against the Department's results book (pp. 176-177), which gives the valid poll as 8,791 (not 8,790). The newspapers' total poll (8,861) and spoiled votes (71) fit the 8,790 they print, not 8,791, and are left out.",
       "category": "gap-fill",
       "operations": [
         {
@@ -362497,16 +362490,6 @@
           "op": "set",
           "path": "meta.electorate",
           "value": 15815
-        },
-        {
-          "op": "set",
-          "path": "meta.total_poll",
-          "value": 8861
-        },
-        {
-          "op": "set",
-          "path": "meta.spoiled",
-          "value": 71
         },
         {
           "op": "set",

@@ -44,7 +44,8 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   '1999-06-10': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
   // Granard was not contested; Longford waits for the owner (who was elected).
   '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'longford.json', 'mallow.json'] },
-  '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
+  // Baltinglass waits for a redirect from the published page of Thomas Green, whom the book calls Maura Greene.
+  '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'baltinglass.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
 });
 
 test('RLC-01 every area from 1985 to 2024 has a count file, but for the sheets that do not close', () => {

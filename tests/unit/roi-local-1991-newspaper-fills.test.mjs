@@ -3,8 +3,8 @@
  * Urban, Kilmacthomas, Manorhamilton), filled from the county papers read in the Irish Newspaper
  * Archives (source-checked-fixes.json, batch ina-locals-1991-2026-12-04), add up: the seats are
  * filled, the poll identity holds, the quota is the Droop quota of the valid poll, and the first
- * preferences add up to the valid poll. Athlone's first preferences are one over, as printed
- * after the recount, and that is allowlisted with its reason.
+ * preferences add up to the valid poll. Athlone's valid poll is the one in the Department's results
+ * book (8,791); the papers print 8,790, with a total poll and spoilt votes to match.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ const ALLOW = read('data/elections/corrections/contest-arithmetic-allowlist.json
 
 /** file -> [seats, valid poll, sum of first preferences, candidates] */
 const EXPECTED = {
-  'athlone-westmeath.json': [7, 8790, 8791, 21],
+  'athlone-westmeath.json': [7, 8791, 8791, 21],
   'drogheda-urban.json': [4, 5578, 5578, 15],
   'kilmacthomas.json': [5, 5092, 5092, 10],
   'manorhamilton.json': [5, 3499, 3499, 9],
@@ -56,7 +56,9 @@ for (const [file, [seats, valid, sum, count]] of Object.entries(EXPECTED)) {
     assert.equal(setValue(record, 'seats'), seats);
     assert.equal(candidates.filter((c) => c.status).length, seats, 'as many elected as seats');
     assert.equal(setValue(record, 'meta.valid_poll'), valid);
-    assert.equal(Number(setValue(record, 'meta.total_poll')), valid + Number(setValue(record, 'meta.spoiled')));
+    // Athlone has the valid poll of the Department's book, which prints no total poll or spoilt votes.
+    if (file === 'athlone-westmeath.json') assert.equal(setValue(record, 'meta.total_poll') ?? setValue(record, 'meta.spoiled'), undefined);
+    else assert.equal(Number(setValue(record, 'meta.total_poll')), valid + Number(setValue(record, 'meta.spoiled')));
     assert.equal(setValue(record, 'meta.quota'), Math.floor(valid / (seats + 1)) + 1);
     assert.equal(candidates.reduce((n, c) => n + c.first_pref, 0), sum);
     for (const c of candidates) assert.match(String(c.sourcePersonId), /^ie:\d+$/, `${c.name} carries an IrelandElection.com person id`);
