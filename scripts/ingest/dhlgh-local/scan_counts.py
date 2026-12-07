@@ -22,6 +22,8 @@ PUBLISHER = 'Department of the Environment'
 BOOKS = {
     '1991': {'date': '1991-06-27', 'offset': 8, 'publisher': PUBLISHER, 'title': 'Local Elections, 1991',
              'url': PORTAL + '6b786ee4-9696-49f9-aa77-6936cb80640f/resource/6bf7c339-0814-40cf-9629-ef86399ed6e6/download/1991-complete.pdf'},
+    '1985': {'date': '1985-06-20', 'offset': 10, 'publisher': PUBLISHER, 'title': 'Local Elections, 1985',
+             'url': PORTAL + 'fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf'},
 }
 
 

@@ -5527,7 +5527,7 @@
     "elected"
    ],
    "disagreements": [],
-   "check": "Compared electorate, candidates, elected (7 figure(s)) against this page: what Civgraph holds agrees; Civgraph holds only part of this result. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "check": "Compared electorate, candidates, elected against this page: all agree after the corrections of 7 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -6144,15 +6144,22 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "quota",
     "candidates",
     "first-preference votes",
     "elected"
    ],
-   "disagreements": [],
-   "check": "Compared quota, candidates, first-preference votes, elected (25 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Margaret Gormley",
+     "civgraph": 834,
+     "source": 831
+    }
+   ],
+   "check": "Compared quota, candidates, first-preference votes, elected against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: first-preference votes of Margaret Gormley: 834, this page 831."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -6163,7 +6170,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "quota",
     "candidates",
@@ -6171,8 +6178,20 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (26 figure(s)) against this page: all agree."
+   "disagreements": [
+    {
+     "field": "first-preference votes",
+     "candidate": "Margaret Gormley",
+     "civgraph": 834,
+     "source": 831
+    },
+    {
+     "field": "valid poll (sum of first preferences)",
+     "civgraph": 4864,
+     "source": 4861
+    }
+   ],
+   "check": "Compared quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: first-preference votes of Margaret Gormley: 834, this page 831; valid poll (sum of first preferences): 4,864, this page 4,861."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -10047,18 +10066,12 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": false,
+   "checked": true,
    "compared": [
     "electorate"
    ],
-   "disagreements": [
-    {
-     "field": "electorate",
-     "civgraph": 4791,
-     "source": 4766
-    }
-   ],
-   "check": "Compared electorate against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 4,791, this page 4,766."
+   "disagreements": [],
+   "check": "Compared electorate against this page: all agree after the corrections of 7 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -75327,8 +75340,14 @@
     "parties",
     "electorate"
    ],
-   "disagreements": [],
-   "check": "Members elected and parties agree; the electorate is corrected to 3,439 from the report. Only two first preferences are legible, so the full count is not checked."
+   "disagreements": [
+    {
+     "field": "electorate",
+     "civgraph": 3150,
+     "source": 3439
+    }
+   ],
+   "check": "Compared members elected, parties, electorate against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 3,150, this page 3,439."
   },
   {
    "batch": "ina-roi-local-president",

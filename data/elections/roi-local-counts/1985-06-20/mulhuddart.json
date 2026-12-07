@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1985",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=64",
+  "pages": "p. 54",
+  "sectionTitle": "Mulhuddart LEA, Fingal",
+  "electionDate": "1985-06-20",
+  "constituency": "Mulhuddart",
+  "numCounts": 7,
+  "note": "Every count from the Department of the Environment, Local Elections, 1985, p. 54 (Mulhuddart LEA).",
+  "meta": {
+    "electorate": 10480,
+    "valid_poll": 4606,
+    "quota": 1152,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of Martin's votes",
+    "Transfer of Skelly's votes",
+    "Transfer of Reynolds' votes",
+    "Transfer of Lyons' votes",
+    "Transfer of Sheehan's surplus",
+    "Transfer of Fahey's surplus"
+  ],
+  "nonTransferable": [
+    0,
+    5,
+    13,
+    25,
+    93,
+    130,
+    130
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Jim Fahey",
+      "party": "Fianna Fáil",
+      "printedName": "FAHEY, Jim (F.F.)",
+      "counts": [
+        1203,
+        1203,
+        1203,
+        1203,
+        1203,
+        1203,
+        1152
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 7,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "Ollie Lunney",
+      "party": "Workers' Party",
+      "printedName": "LUNNEY, Ollie (W.P.)",
+      "counts": [
+        693,
+        740,
+        764,
+        813,
+        990,
+        1039,
+        1043
+      ],
+      "lastCount": 7,
+      "status": "Not Elected"
+    },
+    {
+      "id": "3",
+      "name": "Seán Lyons",
+      "party": "Independent",
+      "printedName": "LYONS, Sean (Non-Party)",
+      "counts": [
+        521,
+        540,
+        576,
+        626
+      ],
+      "lastCount": 4,
+      "status": "Excluded"
+    },
+    {
+      "id": "4",
+      "name": "Marian McGennis",
+      "party": "Fianna Fáil",
+      "printedName": "McGENNIS, Marian (F.F.)",
+      "counts": [
+        755,
+        767,
+        788,
+        841,
+        1027,
+        1082,
+        1129
+      ],
+      "electedAt": 7,
+      "electedOrder": 3,
+      "lastCount": 7,
+      "status": "Elected"
+    },
+    {
+      "id": "5",
+      "name": "Michael Martin",
+      "party": "Irish Labour",
+      "printedName": "MARTIN, Michael (Lab.)",
+      "counts": [
+        135
+      ],
+      "lastCount": 1,
+      "status": "Excluded"
+    },
+    {
+      "id": "6",
+      "name": "Tom Reynolds",
+      "party": "Fine Gael",
+      "printedName": "REYNOLDS, Thomas (F.G.)",
+      "counts": [
+        414,
+        425,
+        483
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
+      "id": "7",
+      "name": "Marian Sheehan",
+      "party": "Fine Gael",
+      "printedName": "SHEEHAN, Marian (F.G.)",
+      "counts": [
+        582,
+        604,
+        779,
+        1098,
+        1293,
+        1152,
+        1152
+      ],
+      "electedAt": 5,
+      "electedOrder": 2,
+      "lastCount": 7,
+      "status": "Elected"
+    },
+    {
+      "id": "8",
+      "name": "Liam Skelly",
+      "party": "Fine Gael",
+      "printedName": "SKELLY, Liam (F.G.)",
+      "counts": [
+        303,
+        322
+      ],
+      "lastCount": 2,
+      "status": "Excluded"
+    }
+  ]
+}

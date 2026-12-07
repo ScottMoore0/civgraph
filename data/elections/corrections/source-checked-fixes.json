@@ -37251,7 +37251,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=169&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held only 3 candidates, without first-preference votes for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 6835, and 4 elected for 4 seats.",
+      "reason": "Civgraph held only 3 candidates, without first-preference votes for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 6835, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 78), which gives Paddy Wright's first preferences as 874 (not 875); the valid poll as 6,834 (not 6,835).",
       "category": "gap-fill",
       "operations": [
         {
@@ -37268,7 +37268,7 @@
             },
             {
               "name": "Martin Miley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1102,
               "counts": [
                 1102
@@ -37277,7 +37277,7 @@
             },
             {
               "name": "Paddy Wright",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 875,
               "counts": [
                 875
@@ -37296,7 +37296,7 @@
             },
             {
               "name": "Lenore O'Rourke-Glynn",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 571,
               "counts": [
                 571
@@ -37316,7 +37316,7 @@
             },
             {
               "name": "Robert Byrne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 555,
               "counts": [
                 555
@@ -37363,13 +37363,32 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 6835
+          "path": "meta.total_poll",
+          "value": 6969
+        },
+        {
+          "op": "candidate",
+          "name": "Paddy Wright",
+          "set": {
+            "first_pref": 874,
+            "counts": [
+              874
+            ]
+          },
+          "totalsOnly": true
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 6969
+          "path": "meta.valid_poll",
+          "value": 6834
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 78 (Athy LEA, Kildare County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=88",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -37382,7 +37401,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=255&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 7504, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 7504, and 7 elected for 7 seats. Checked on 7 December 2026 against the Department's results book (p. 7), which gives the electorate as 10,982 (not 10,962).",
       "category": "gap-fill",
       "operations": [
         {
@@ -37390,7 +37409,7 @@
           "candidates": [
             {
               "name": "Michael Giles",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1260,
               "counts": [
                 1260
@@ -37400,7 +37419,7 @@
             },
             {
               "name": "Michael Smith",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1011,
               "counts": [
                 1011
@@ -37410,7 +37429,7 @@
             },
             {
               "name": "Clifford Kelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 867,
               "counts": [
                 867
@@ -37430,7 +37449,7 @@
             },
             {
               "name": "Turlough Smith",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 678,
               "counts": [
                 678
@@ -37440,7 +37459,7 @@
             },
             {
               "name": "Francis McDermott",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 671,
               "counts": [
                 671
@@ -37507,13 +37526,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 10962
+          "path": "meta.total_poll",
+          "value": 7631
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 7631
+          "path": "meta.electorate",
+          "value": 10982
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 7 (Bailieborough LEA, Cavan County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=17",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -37694,7 +37721,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=197&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 10736, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 10736, and 6 elected for 6 seats. Checked on 7 December 2026 against the Department's results book (p. 120), which gives the electorate as 15,861 (not 15,882).",
       "category": "gap-fill",
       "operations": [
         {
@@ -37702,7 +37729,7 @@
           "candidates": [
             {
               "name": "Sean Calleary",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2240,
               "counts": [
                 2240
@@ -37712,7 +37739,7 @@
             },
             {
               "name": "Padraic Bourke",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1605,
               "counts": [
                 1605
@@ -37742,7 +37769,7 @@
             },
             {
               "name": "Stephen Molloy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1192,
               "counts": [
                 1192
@@ -37762,7 +37789,7 @@
             },
             {
               "name": "Bridie Greavey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1046,
               "counts": [
                 1046
@@ -37799,13 +37826,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 15882
+          "path": "meta.total_poll",
+          "value": 10801
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 10801
+          "path": "meta.electorate",
+          "value": 15861
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 120 (Ballina LEA, Mayo County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=130",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -37818,7 +37853,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=399&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 3178, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 3178, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 108), which gives the electorate as 4,279 (not 4,319).",
       "category": "gap-fill",
       "operations": [
         {
@@ -37826,7 +37861,7 @@
           "candidates": [
             {
               "name": "Jim Coyle",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 839,
               "counts": [
                 839
@@ -37836,7 +37871,7 @@
             },
             {
               "name": "Michael Doherty",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 733,
               "counts": [
                 733
@@ -37876,7 +37911,7 @@
             },
             {
               "name": "Gerry Nevin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 161,
               "counts": [
                 161
@@ -37913,13 +37948,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 4319
+          "path": "meta.total_poll",
+          "value": 3208
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 3208
+          "path": "meta.electorate",
+          "value": 4279
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 108 (Ballinalee LEA, Longford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=118",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -39065,7 +39108,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=210&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 6675, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 6675, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 139), which gives the electorate as 9,044 (not 9,040).",
       "category": "gap-fill",
       "operations": [
         {
@@ -39073,7 +39116,7 @@
           "candidates": [
             {
               "name": "Pat Moylan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1049,
               "counts": [
                 1049
@@ -39083,7 +39126,7 @@
             },
             {
               "name": "Michelle Hoolan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 835,
               "counts": [
                 835
@@ -39103,7 +39146,7 @@
             },
             {
               "name": "Joe Dooley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 788,
               "counts": [
                 788
@@ -39123,7 +39166,7 @@
             },
             {
               "name": "Seamus Loughnane",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 680,
               "counts": [
                 680
@@ -39153,7 +39196,7 @@
             },
             {
               "name": "Patrick Grogan",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 299,
               "counts": [
                 299
@@ -39200,13 +39243,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 9040
+          "path": "meta.total_poll",
+          "value": 6779
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 6779
+          "path": "meta.electorate",
+          "value": 9044
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 139 (Birr LEA, Offaly County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=149",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -39363,7 +39414,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=374&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 6829, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 6829, and 7 elected for 7 seats. Checked on 7 December 2026 against the Department's results book (pp. 94-95), which gives the electorate as 9,780 (not 9,808).",
       "category": "gap-fill",
       "operations": [
         {
@@ -39371,7 +39422,7 @@
           "candidates": [
             {
               "name": "Liam Hyland",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1479,
               "counts": [
                 1479
@@ -39421,7 +39472,7 @@
             },
             {
               "name": "Fintan Phelan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 390,
               "counts": [
                 390
@@ -39441,7 +39492,7 @@
             },
             {
               "name": "Paddy Phelan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 369,
               "counts": [
                 369
@@ -39451,7 +39502,7 @@
             },
             {
               "name": "Thomas Fennelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 356,
               "counts": [
                 356
@@ -39471,7 +39522,7 @@
             },
             {
               "name": "Eddie Kirwan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 326,
               "counts": [
                 326
@@ -39481,7 +39532,7 @@
             },
             {
               "name": "Eamon Rafter",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 313,
               "counts": [
                 313
@@ -39491,7 +39542,7 @@
             },
             {
               "name": "Martin Keane",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 193,
               "counts": [
                 193
@@ -39528,13 +39579,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 9808
+          "path": "meta.total_poll",
+          "value": 6867
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 6867
+          "path": "meta.electorate",
+          "value": 9780
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 94-95 (Borris-in-Ossory LEA, Laois County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=104",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -39646,7 +39705,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=439&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 5833, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 5833, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 157), which gives the electorate as 7,791 (not 7,793).",
       "category": "gap-fill",
       "operations": [
         {
@@ -39654,7 +39713,7 @@
           "candidates": [
             {
               "name": "Jim Casey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1089,
               "counts": [
                 1089
@@ -39664,7 +39723,7 @@
             },
             {
               "name": "Michael Hough",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 966,
               "counts": [
                 966
@@ -39674,7 +39733,7 @@
             },
             {
               "name": "Tony McKenna",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 876,
               "counts": [
                 876
@@ -39694,7 +39753,7 @@
             },
             {
               "name": "John Carroll",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 616,
               "counts": [
                 616
@@ -39761,13 +39820,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 7793
+          "path": "meta.total_poll",
+          "value": 5896
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 5896
+          "path": "meta.electorate",
+          "value": 7791
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 157 (Borrisokane LEA, Tipperary North Riding County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=167",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -41066,7 +41133,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=417&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 6973, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 6973, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 135), which gives the electorate as 9,067 (not 9,068).",
       "category": "gap-fill",
       "operations": [
         {
@@ -41074,7 +41141,7 @@
           "candidates": [
             {
               "name": "Rory O'Hanlon",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1565,
               "counts": [
                 1565
@@ -41114,7 +41181,7 @@
             },
             {
               "name": "Padraig McNally",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 629,
               "counts": [
                 629
@@ -41124,7 +41191,7 @@
             },
             {
               "name": "Rose McMahon",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 562,
               "counts": [
                 562
@@ -41144,7 +41211,7 @@
             },
             {
               "name": "Rosaleen O'Hanlon",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 398,
               "counts": [
                 398
@@ -41154,7 +41221,7 @@
             },
             {
               "name": "Thomas Freeman",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 388,
               "counts": [
                 388
@@ -41164,7 +41231,7 @@
             },
             {
               "name": "Patrick McKenna",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 274,
               "counts": [
                 274
@@ -41201,13 +41268,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 9068
+          "path": "meta.total_poll",
+          "value": 7045
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 7045
+          "path": "meta.electorate",
+          "value": 9067
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 135 (Carrickmacross LEA, Monaghan County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=145",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -41220,7 +41295,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=447&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 7236, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 7236, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 164), which gives the electorate as 9,787 (not 9,788).",
       "category": "gap-fill",
       "operations": [
         {
@@ -41228,7 +41303,7 @@
           "candidates": [
             {
               "name": "Sean McCarthy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1486,
               "counts": [
                 1486
@@ -41258,7 +41333,7 @@
             },
             {
               "name": "Timmy Hammersley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 743,
               "counts": [
                 743
@@ -41278,7 +41353,7 @@
             },
             {
               "name": "Denis McInerney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 620,
               "counts": [
                 620
@@ -41298,7 +41373,7 @@
             },
             {
               "name": "John O'Grady",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 394,
               "counts": [
                 394
@@ -41317,7 +41392,7 @@
               "sourcePersonId": "ie:15513"
             },
             {
-              "name": "Se\u00e1n Hill",
+              "name": "Seán Hill",
               "party": "Workers' Party",
               "first_pref": 299,
               "counts": [
@@ -41328,7 +41403,7 @@
             },
             {
               "name": "Kitty Barry",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 291,
               "counts": [
                 291
@@ -41355,13 +41430,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 9788
+          "path": "meta.total_poll",
+          "value": 7300
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 7300
+          "path": "meta.electorate",
+          "value": 9787
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 164 (Cashel LEA, Tipperary South Riding County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=174",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -41528,7 +41611,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=418&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 6299, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 6299, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 136), which gives the electorate as 8,203 (not 8,696).",
       "category": "gap-fill",
       "operations": [
         {
@@ -41536,7 +41619,7 @@
           "candidates": [
             {
               "name": "Francis O'Brien",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1397,
               "counts": [
                 1397
@@ -41566,7 +41649,7 @@
             },
             {
               "name": "Macartan McCormack",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 947,
               "counts": [
                 947
@@ -41576,7 +41659,7 @@
             },
             {
               "name": "Brendan Hughes",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 811,
               "counts": [
                 811
@@ -41633,13 +41716,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 8696
+          "path": "meta.total_poll",
+          "value": 6365
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 6365
+          "path": "meta.electorate",
+          "value": 8203
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 136 (Castleblaney LEA, Monaghan County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=146",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -43067,7 +43158,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=463&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 4987, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 4987, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 178), which gives the electorate as 7,125 (not 7,124).",
       "category": "gap-fill",
       "operations": [
         {
@@ -43075,7 +43166,7 @@
           "candidates": [
             {
               "name": "Donie Cassidy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1284,
               "counts": [
                 1284
@@ -43085,7 +43176,7 @@
             },
             {
               "name": "Paddy O'Shaughnessy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 899,
               "counts": [
                 899
@@ -43095,7 +43186,7 @@
             },
             {
               "name": "Thomas Bourke",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 683,
               "counts": [
                 683
@@ -43115,7 +43206,7 @@
             },
             {
               "name": "Molly Cahill",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 401,
               "counts": [
                 401
@@ -43182,13 +43273,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 7124
+          "path": "meta.total_poll",
+          "value": 5058
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 5058
+          "path": "meta.electorate",
+          "value": 7125
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 178 (Coole LEA, Westmeath County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=188",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -46382,7 +46481,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=211&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 6282, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 6282, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 140), which gives the electorate as 10,166 (not 10,162).",
       "category": "gap-fill",
       "operations": [
         {
@@ -46390,7 +46489,7 @@
           "candidates": [
             {
               "name": "Ger Connolly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1787,
               "counts": [
                 1787
@@ -46430,7 +46529,7 @@
             },
             {
               "name": "Patrick Gorman",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 730,
               "counts": [
                 730
@@ -46440,7 +46539,7 @@
             },
             {
               "name": "Paddy Scully",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 724,
               "counts": [
                 724
@@ -46497,13 +46596,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 10162
+          "path": "meta.total_poll",
+          "value": 6401
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 6401
+          "path": "meta.electorate",
+          "value": 10166
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 140 (Edenderry LEA, Offaly County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=150",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -47684,15 +47791,15 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=466&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 4960, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 4960, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 179), which gives the electorate as 7,279 (not 7,410).",
       "category": "gap-fill",
       "operations": [
         {
           "op": "replaceCandidates",
           "candidates": [
             {
-              "name": "Se\u00e1n Keegan",
-              "party": "Fianna F\u00e1il",
+              "name": "Seán Keegan",
+              "party": "Fianna Fáil",
               "first_pref": 1013,
               "counts": [
                 1013
@@ -47712,7 +47819,7 @@
             },
             {
               "name": "Michael Ryan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 661,
               "counts": [
                 661
@@ -47752,7 +47859,7 @@
             },
             {
               "name": "Patrick Whelehan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 515,
               "counts": [
                 515
@@ -47799,13 +47906,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 7410
+          "path": "meta.total_poll",
+          "value": 5159
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 5159
+          "path": "meta.electorate",
+          "value": 7279
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 179 (Kilbeggan LEA, Westmeath County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=189",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -49104,7 +49219,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=382&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 5109, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 11 candidates with first preferences summing to the valid poll of 5109, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 232), which gives Tim Leddin's first preferences as 710 (not 711); John O'Sullivan's first preferences as 521 (not 522); Frank Prendergast's first preferences as 593 (not 591); Eileen Silke's first preferences as 543 (not 544); the valid poll as 5,108 (not 5,109).",
       "category": "gap-fill",
       "operations": [
         {
@@ -49122,7 +49237,7 @@
             },
             {
               "name": "John Quinn",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 794,
               "counts": [
                 794
@@ -49152,7 +49267,7 @@
             },
             {
               "name": "Tony Bromell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 579,
               "counts": [
                 579
@@ -49192,7 +49307,7 @@
             },
             {
               "name": "Joe Buckley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 104,
               "counts": [
                 104
@@ -49229,11 +49344,6 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 5109
-        },
-        {
-          "op": "set",
           "path": "meta.quota",
           "value": 1022
         },
@@ -49246,6 +49356,63 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5158
+        },
+        {
+          "op": "candidate",
+          "name": "Tim Leddin",
+          "set": {
+            "first_pref": 710,
+            "counts": [
+              710
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "John O'Sullivan",
+          "set": {
+            "first_pref": 521,
+            "counts": [
+              521
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Frank Prendergast",
+          "set": {
+            "first_pref": 593,
+            "counts": [
+              593
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Eileen Silke",
+          "set": {
+            "first_pref": 543,
+            "counts": [
+              543
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5108
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 232 (Limerick No 1 LEA, Limerick City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=242",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -49258,7 +49425,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=383&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 6567, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 6567, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (pp. 234-235), which gives the electorate as 11,869 (not 11,862).",
       "category": "gap-fill",
       "operations": [
         {
@@ -49296,7 +49463,7 @@
             },
             {
               "name": "Paddy Madden",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 649,
               "counts": [
                 649
@@ -49316,7 +49483,7 @@
             },
             {
               "name": "Paddy Kiely",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 513,
               "counts": [
                 513
@@ -49326,7 +49493,7 @@
             },
             {
               "name": "Larry Cross",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 407,
               "counts": [
                 407
@@ -49346,7 +49513,7 @@
             },
             {
               "name": "John Cronin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 344,
               "counts": [
                 344
@@ -49356,7 +49523,7 @@
             },
             {
               "name": "Daniel Powell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 340,
               "counts": [
                 340
@@ -49366,7 +49533,7 @@
             },
             {
               "name": "Des Long",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 322,
               "counts": [
                 322
@@ -49423,13 +49590,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 11862
+          "path": "meta.total_poll",
+          "value": 6662
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 6662
+          "path": "meta.electorate",
+          "value": 11869
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 234-235 (Limerick No 2 LEA, Limerick City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=244",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -49442,7 +49617,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=384&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 4870, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 4870, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (pp. 236-237), which gives the electorate as 8,629 (not 8,632).",
       "category": "gap-fill",
       "operations": [
         {
@@ -49470,7 +49645,7 @@
             },
             {
               "name": "Jack Bourke",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 489,
               "counts": [
                 489
@@ -49510,7 +49685,7 @@
             },
             {
               "name": "Jimmy Flannery",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 346,
               "counts": [
                 346
@@ -49519,7 +49694,7 @@
               "sourcePersonId": "ie:11797"
             },
             {
-              "name": "Se\u00e1n Griffin",
+              "name": "Seán Griffin",
               "party": "Workers' Party",
               "first_pref": 290,
               "counts": [
@@ -49540,7 +49715,7 @@
             },
             {
               "name": "Dan Greaney",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 177,
               "counts": [
                 177
@@ -49550,7 +49725,7 @@
             },
             {
               "name": "Bernie Meade",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 143,
               "counts": [
                 143
@@ -49587,13 +49762,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 8632
+          "path": "meta.total_poll",
+          "value": 4945
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 4945
+          "path": "meta.electorate",
+          "value": 8629
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 236-237 (Limerick No 3 LEA, Limerick City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=246",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -49978,7 +50161,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=192&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 3585, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 3585, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (pp. 112-113), which gives Peter Kelly's first preferences as 764 (not 765); the valid poll as 3,584 (not 3,585).",
       "category": "gap-fill",
       "operations": [
         {
@@ -49986,7 +50169,7 @@
           "candidates": [
             {
               "name": "Peter Kelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 765,
               "counts": [
                 765
@@ -50046,7 +50229,7 @@
             },
             {
               "name": "Noel McGeeney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 254,
               "counts": [
                 254
@@ -50056,7 +50239,7 @@
             },
             {
               "name": "Michael Brewster",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 163,
               "counts": [
                 163
@@ -50066,7 +50249,7 @@
             },
             {
               "name": "Tony Egan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 162,
               "counts": [
                 162
@@ -50076,7 +50259,7 @@
             },
             {
               "name": "Seamus McDonnell",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 93,
               "counts": [
                 93
@@ -50093,13 +50276,32 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 3585
+          "path": "meta.quota",
+          "value": 598
+        },
+        {
+          "op": "candidate",
+          "name": "Peter Kelly",
+          "set": {
+            "first_pref": 764,
+            "counts": [
+              764
+            ]
+          },
+          "totalsOnly": true
         },
         {
           "op": "set",
-          "path": "meta.quota",
-          "value": 598
+          "path": "meta.valid_poll",
+          "value": 3584
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 112-113 (Longford LEA, Longford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=122",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -50266,7 +50468,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=375&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4027, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4027, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 96), which gives the electorate as 5,900 (not 5,915).",
       "category": "gap-fill",
       "operations": [
         {
@@ -50274,7 +50476,7 @@
           "candidates": [
             {
               "name": "Martin Rohan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 668,
               "counts": [
                 668
@@ -50284,7 +50486,7 @@
             },
             {
               "name": "James Cooney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 649,
               "counts": [
                 649
@@ -50294,7 +50496,7 @@
             },
             {
               "name": "Mary Wheatley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 556,
               "counts": [
                 556
@@ -50304,7 +50506,7 @@
             },
             {
               "name": "Liam Doran",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 369,
               "counts": [
                 369
@@ -50391,13 +50593,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 5915
+          "path": "meta.total_poll",
+          "value": 4068
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 4068
+          "path": "meta.electorate",
+          "value": 5900
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 96 (Luggacurren LEA, Laois County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=106",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -50554,7 +50764,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=268&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 19838, and 7 elected for 7 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 12 candidates with first preferences summing to the valid poll of 19838, and 7 elected for 7 seats. Checked on 7 December 2026 against the Department's results book (p. 23), which gives the electorate as 30,368 (not 30,365).",
       "category": "gap-fill",
       "operations": [
         {
@@ -50572,7 +50782,7 @@
             },
             {
               "name": "Ned O'Keeffe",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 3112,
               "counts": [
                 3112
@@ -50582,7 +50792,7 @@
             },
             {
               "name": "Carey Joyce",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2728,
               "counts": [
                 2728
@@ -50622,7 +50832,7 @@
             },
             {
               "name": "Gerry Sheedy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1298,
               "counts": [
                 1298
@@ -50642,7 +50852,7 @@
             },
             {
               "name": "Ted O'Riordan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1071,
               "counts": [
                 1071
@@ -50652,7 +50862,7 @@
             },
             {
               "name": "Gerry Fitzpatrick",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1050,
               "counts": [
                 1050
@@ -50699,13 +50909,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 30365
+          "path": "meta.total_poll",
+          "value": 19982
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 19982
+          "path": "meta.electorate",
+          "value": 30368
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 23 (Mallow LEA, Cork County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=33",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -50985,7 +51203,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=270&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 16150, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 16150, and 6 elected for 6 seats. Checked on 7 December 2026 against the Department's results book (pp. 24-25), which gives the electorate as 26,931 (not 26,391).",
       "category": "gap-fill",
       "operations": [
         {
@@ -51013,7 +51231,7 @@
             },
             {
               "name": "Maurice Ahern",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1885,
               "counts": [
                 1885
@@ -51033,7 +51251,7 @@
             },
             {
               "name": "John Brosnan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1794,
               "counts": [
                 1794
@@ -51043,7 +51261,7 @@
             },
             {
               "name": "Kevin Foster",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1703,
               "counts": [
                 1703
@@ -51063,7 +51281,7 @@
             },
             {
               "name": "Michael Lombard",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 808,
               "counts": [
                 808
@@ -51082,7 +51300,7 @@
               "sourcePersonId": "ie:7410"
             },
             {
-              "name": "Thomas \u00d3 Conaill",
+              "name": "Thomas Ó Conaill",
               "party": "Irish Labour",
               "first_pref": 584,
               "counts": [
@@ -51112,7 +51330,7 @@
               "sourcePersonId": "ie:7371"
             },
             {
-              "name": "Se\u00e1n Bell",
+              "name": "Seán Bell",
               "party": "Green",
               "first_pref": 355,
               "counts": [
@@ -51140,13 +51358,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 26391
+          "path": "meta.total_poll",
+          "value": 16368
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 16368
+          "path": "meta.electorate",
+          "value": 26931
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 24-25 (Midleton LEA, Cork County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=34",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -51601,7 +51827,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=468&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4681, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 10 candidates with first preferences summing to the valid poll of 4681, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 182), which gives the electorate as 7,362 (not 7,356).",
       "category": "gap-fill",
       "operations": [
         {
@@ -51609,7 +51835,7 @@
           "candidates": [
             {
               "name": "Henry Abbott",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 843,
               "counts": [
                 843
@@ -51639,7 +51865,7 @@
             },
             {
               "name": "Shay Callaghan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 512,
               "counts": [
                 512
@@ -51649,7 +51875,7 @@
             },
             {
               "name": "Thomas Wright",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 408,
               "counts": [
                 408
@@ -51679,7 +51905,7 @@
             },
             {
               "name": "Patrick Nolan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 356,
               "counts": [
                 356
@@ -51726,13 +51952,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 7356
+          "path": "meta.total_poll",
+          "value": 4744
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 4744
+          "path": "meta.electorate",
+          "value": 7362
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 182 (Mullingar Lough Owel LEA, Westmeath County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=192",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -52481,7 +52715,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=397&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 9579, and 6 elected for 6 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 9579, and 6 elected for 6 seats. Checked on 7 December 2026 against the Department's results book (p. 106), which gives the electorate as 13,944 (not 13,910).",
       "category": "gap-fill",
       "operations": [
         {
@@ -52489,7 +52723,7 @@
           "candidates": [
             {
               "name": "Michael O'Kelly",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1747,
               "counts": [
                 1747
@@ -52499,7 +52733,7 @@
             },
             {
               "name": "Michael Healy",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1431,
               "counts": [
                 1431
@@ -52509,7 +52743,7 @@
             },
             {
               "name": "Thomas Ahern",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1216,
               "counts": [
                 1216
@@ -52529,7 +52763,7 @@
             },
             {
               "name": "Tom Cregan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1117,
               "counts": [
                 1117
@@ -52548,7 +52782,7 @@
               "sourcePersonId": "ie:12043"
             },
             {
-              "name": "Se\u00e1n Broderick",
+              "name": "Seán Broderick",
               "party": "Fine Gael",
               "first_pref": 979,
               "counts": [
@@ -52596,13 +52830,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 13910
+          "path": "meta.total_poll",
+          "value": 9697
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 9697
+          "path": "meta.electorate",
+          "value": 13944
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 106 (Newcastle LEA, Limerick County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=116",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -54061,7 +54303,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=415&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 7229, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 13 candidates with first preferences summing to the valid poll of 7229, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (pp. 132-133), which gives Patrick Fullam's first preferences as 456 (not 455); Joe Halpin's first preferences as 481 (not 482).",
       "category": "gap-fill",
       "operations": [
         {
@@ -54079,7 +54321,7 @@
             },
             {
               "name": "Patrick Traynor",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 784,
               "counts": [
                 784
@@ -54089,7 +54331,7 @@
             },
             {
               "name": "Robert Doonan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 737,
               "counts": [
                 737
@@ -54119,7 +54361,7 @@
             },
             {
               "name": "Sean Murray",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 543,
               "counts": [
                 543
@@ -54129,7 +54371,7 @@
             },
             {
               "name": "Joe Halpin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 482,
               "counts": [
                 482
@@ -54223,6 +54465,36 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 7292
+        },
+        {
+          "op": "candidate",
+          "name": "Patrick Fullam",
+          "set": {
+            "first_pref": 456,
+            "counts": [
+              456
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Joe Halpin",
+          "set": {
+            "first_pref": 481,
+            "counts": [
+              481
+            ]
+          },
+          "totalsOnly": true
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 132-133 (Slane LEA, Meath County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=142",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -54727,7 +54999,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=409&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 7424, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 7 candidates with first preferences summing to the valid poll of 7424, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 124), which gives Patsy Dunne's first preferences as 1,288 (not 1,289); John Flannery's first preferences as 1,154 (not 1,153); Oliver Flannery's first preferences as 1,020 (not 1,019); Padraic Gavin's first preferences as 1,966 (not 1,967); Seán McEvoy's first preferences as 908 (not 910); the electorate as 10,998 (not 10,977); the valid poll as 7,422 (not 7,424).",
       "category": "gap-fill",
       "operations": [
         {
@@ -54735,7 +55007,7 @@
           "candidates": [
             {
               "name": "Padraic Gavin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1967,
               "counts": [
                 1967
@@ -54745,7 +55017,7 @@
             },
             {
               "name": "Patsy Dunne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1289,
               "counts": [
                 1289
@@ -54765,7 +55037,7 @@
             },
             {
               "name": "Oliver Flannery",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1019,
               "counts": [
                 1019
@@ -54774,7 +55046,7 @@
               "sourcePersonId": "ie:12960"
             },
             {
-              "name": "Se\u00e1n McEvoy",
+              "name": "Seán McEvoy",
               "party": "Fine Gael",
               "first_pref": 910,
               "counts": [
@@ -54795,7 +55067,7 @@
             },
             {
               "name": "Joe McHale",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 388,
               "counts": [
                 388
@@ -54812,23 +55084,86 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 7424
-        },
-        {
-          "op": "set",
           "path": "meta.quota",
           "value": 1485
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 10977
+          "path": "meta.total_poll",
+          "value": 7528
+        },
+        {
+          "op": "candidate",
+          "name": "Patsy Dunne",
+          "set": {
+            "first_pref": 1288,
+            "counts": [
+              1288
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "John Flannery",
+          "set": {
+            "first_pref": 1154,
+            "counts": [
+              1154
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Oliver Flannery",
+          "set": {
+            "first_pref": 1020,
+            "counts": [
+              1020
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Padraic Gavin",
+          "set": {
+            "first_pref": 1966,
+            "counts": [
+              1966
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Seán McEvoy",
+          "set": {
+            "first_pref": 908,
+            "counts": [
+              908
+            ]
+          },
+          "totalsOnly": true
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 7528
+          "path": "meta.electorate",
+          "value": 10998
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 7422
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 124 (Swinford LEA, Mayo County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=134",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -55283,7 +55618,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=444&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 7005, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 8 candidates with first preferences summing to the valid poll of 7005, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 160), which gives the electorate as 9,695 (not 9,696).",
       "category": "gap-fill",
       "operations": [
         {
@@ -55291,7 +55626,7 @@
           "candidates": [
             {
               "name": "Michael Smith",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1948,
               "counts": [
                 1948
@@ -55300,8 +55635,8 @@
               "sourcePersonId": "ie:17645"
             },
             {
-              "name": "Se\u00e1n Mulrooney",
-              "party": "Fianna F\u00e1il",
+              "name": "Seán Mulrooney",
+              "party": "Fianna Fáil",
               "first_pref": 1071,
               "counts": [
                 1071
@@ -55311,7 +55646,7 @@
             },
             {
               "name": "John Egan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1035,
               "counts": [
                 1035
@@ -55388,13 +55723,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 9696
+          "path": "meta.total_poll",
+          "value": 7086
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 7086
+          "path": "meta.electorate",
+          "value": 9695
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 160 (Templemore LEA, Tipperary North Riding County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=170",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -55581,7 +55924,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=376&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 4801, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 4801, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 98), which gives the electorate as 6,324 (not 6,332).",
       "category": "gap-fill",
       "operations": [
         {
@@ -55589,7 +55932,7 @@
           "candidates": [
             {
               "name": "John Moloney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1279,
               "counts": [
                 1279
@@ -55629,7 +55972,7 @@
             },
             {
               "name": "Seamus McDonald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 473,
               "counts": [
                 473
@@ -55649,7 +55992,7 @@
             },
             {
               "name": "Joe Digan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 378,
               "counts": [
                 378
@@ -55669,7 +56012,7 @@
             },
             {
               "name": "Donal McCormack",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 269,
               "counts": [
                 269
@@ -55696,13 +56039,21 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 6332
+          "path": "meta.total_poll",
+          "value": 4849
         },
         {
           "op": "set",
-          "path": "meta.total_poll",
-          "value": 4849
+          "path": "meta.electorate",
+          "value": 6324
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 98 (Tinnahinch LEA, Laois County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=108",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -57271,7 +57622,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=245&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 15 candidates with first preferences summing to the valid poll of 8178, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 15 candidates with first preferences summing to the valid poll of 8178, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (pp. 194-195), which gives James Gregory's first preferences as 326 (not 329); Jimmy O'Shaughnessy's first preferences as 263 (not 260).",
       "category": "gap-fill",
       "operations": [
         {
@@ -57279,7 +57630,7 @@
           "candidates": [
             {
               "name": "Joe Jacob",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 918,
               "counts": [
                 918
@@ -57308,7 +57659,7 @@
             },
             {
               "name": "Jim Giff",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 680,
               "counts": [
                 680
@@ -57328,7 +57679,7 @@
             },
             {
               "name": "John Byrne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 648,
               "counts": [
                 648
@@ -57348,7 +57699,7 @@
             },
             {
               "name": "Seamus Power",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 605,
               "counts": [
                 605
@@ -57447,6 +57798,36 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 8283
+        },
+        {
+          "op": "candidate",
+          "name": "James Gregory",
+          "set": {
+            "first_pref": 326,
+            "counts": [
+              326
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Jimmy O'Shaughnessy",
+          "set": {
+            "first_pref": 263,
+            "counts": [
+              263
+            ]
+          },
+          "totalsOnly": true
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 194-195 (Wicklow LEA, Wicklow County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=204",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -276304,18 +276685,98 @@
       "batch": "ina-newspapers-2026-11-01",
       "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/drumlish.json",
       "source": {
-        "title": "Irish Independent, 22 June 1985, p. 8",
-        "publisher": "Irish Newspaper Archives",
-        "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
-        "accessed": "2026-11-01"
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, p. 110 (Drumlish LEA, Longford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=120",
+        "accessed": "2026-12-07"
       },
-      "reason": "The electorate was 3,150; the Irish Independent prints 3,439, with a total poll of 2,673, 63 spoilt and a quota of 653, and first preferences of 853 for L. McEntire and 796 for G. Brady. The valid poll was 2,610 (the printed total poll of 2,673 less 63 spoilt), which fits the printed quota of 653 for three seats; the 1,649 shown was only the two first preferences on file. Se\u00e1n Mulleady had 506 first preferences, and the fourth candidate, Se\u00e1n Lynch (Sinn F\u00e9in, 455, not elected), was missing: the four add up to the valid poll of 2,610 (IrelandElection.com's count for Drumlish 1985, which also gives the quota of 653).",
-      "category": "electorate",
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Longford County Council: (Drumlish) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=400&electype=5",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Irish Independent, 22 June 1985, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
+          "accessed": "2026-11-01"
+        },
+        {
+          "title": "Longford County Council: (Drumlish) 1985 Local Election Results, Counts, Transfers",
+          "publisher": "IrelandElection.com",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=400&electype=5",
+          "accessed": "2026-11-12"
+        }
+      ],
+      "reason": "The electorate was 3,150; the Irish Independent prints 3,439, with a total poll of 2,673, 63 spoilt and a quota of 653, and first preferences of 853 for L. McEntire and 796 for G. Brady. The valid poll was 2,610 (the printed total poll of 2,673 less 63 spoilt), which fits the printed quota of 653 for three seats; the 1,649 shown was only the two first preferences on file. Seán Mulleady had 506 first preferences, and the fourth candidate, Seán Lynch (Sinn Féin, 455, not elected), was missing: the four add up to the valid poll of 2,610 (IrelandElection.com's count for Drumlish 1985, which also gives the quota of 653). Checked on 7 December 2026: The Department's results book (p. 110) lists all 4 candidates with first preferences adding up to the valid poll of 2,610, and the 3 elected; the form of each name and the person ids are IrelandElection.com's. The book's electorate (3,150) is taken.",
+      "category": "gap-fill",
       "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Luie McEntire",
+              "party": "Fianna Fáil",
+              "first_pref": 853,
+              "counts": [
+                853
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 603
+            },
+            {
+              "name": "Gerry Brady",
+              "party": "Fine Gael",
+              "first_pref": 796,
+              "counts": [
+                796
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 604
+            },
+            {
+              "name": "Seán Mulleady",
+              "party": "Fianna Fáil",
+              "first_pref": 506,
+              "counts": [
+                506
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 8999
+            },
+            {
+              "name": "Sean Lynch",
+              "party": "Sinn Féin",
+              "first_pref": 455,
+              "counts": [
+                455
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12173"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 3
+        },
         {
           "op": "set",
           "path": "meta.electorate",
-          "value": 3439
+          "value": 3150
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 2610
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 653
         },
         {
           "op": "set",
@@ -276326,75 +276787,6 @@
           "op": "set",
           "path": "meta.spoiled",
           "value": 63
-        },
-        {
-          "op": "set",
-          "path": "meta.quota",
-          "value": 653
-        },
-        {
-          "op": "set",
-          "path": "seats",
-          "value": 3
-        },
-        {
-          "op": "candidate",
-          "name": "Luie McEntire",
-          "set": {
-            "first_pref": 853,
-            "counts": [
-              853
-            ]
-          }
-        },
-        {
-          "op": "candidate",
-          "name": "Gerry Brady",
-          "set": {
-            "first_pref": 796,
-            "counts": [
-              796
-            ]
-          }
-        },
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Valid_Poll",
-          "value": "2610"
-        },
-        {
-          "op": "candidate",
-          "name": "Se\u00e1n Mulleady",
-          "set": {
-            "first_pref": 506,
-            "counts": [
-              506
-            ]
-          }
-        },
-        {
-          "op": "addCandidate",
-          "row": {
-            "name": "Se\u00e1n Lynch",
-            "party": "Sinn F\u00e9in",
-            "first_pref": 455,
-            "counts": [
-              455
-            ],
-            "status": "",
-            "sourcePersonId": "ie:12173"
-          }
-        }
-      ],
-      "alsoBatches": [
-        "arith-audit-2026-11-11"
-      ],
-      "additionalSources": [
-        {
-          "title": "Longford County Council: (Drumlish) 1985 Local Election Results, Counts, Transfers",
-          "publisher": "IrelandElection.com",
-          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=400&electype=5",
-          "accessed": "2026-11-12"
         }
       ]
     },
@@ -278591,9 +278983,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 145 (Ballaghaderreen LEA, Roscommon County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=155",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Roscommon Herald, 28 June 1985, p. 9 and Irish Independent, 22 June 1985, p. 8: all 7 candidates, first preferences adding up to 4,324 against a printed valid poll of 4,325, and 4 elected for 4 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Roscommon Herald, 28 June 1985, p. 9 and Irish Independent, 22 June 1985, p. 8: all 7 candidates, first preferences adding up to 4,324 against a printed valid poll of 4,325, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 145), which gives the electorate as 5,821 (not 6,491); the quota as 865 (not 866); the valid poll as 4,324 (not 4,325).",
       "category": "gap-fill",
       "operations": [
         {
@@ -278614,7 +279012,7 @@
             },
             {
               "name": "Patrick Dooney",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 795,
               "final_count": 2,
               "counts": [
@@ -278627,7 +279025,7 @@
             },
             {
               "name": "Paul Lynch",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 633,
               "final_count": 3,
               "counts": [
@@ -278664,7 +279062,7 @@
             },
             {
               "name": "Hubert Maxwell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 479,
               "final_count": 0.55,
               "counts": [
@@ -278693,11 +279091,6 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 6491
-        },
-        {
-          "op": "set",
           "path": "meta.total_poll",
           "value": 4356
         },
@@ -278708,13 +279101,18 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 4325
+          "path": "meta.electorate",
+          "value": 5821
         },
         {
           "op": "set",
           "path": "meta.quota",
-          "value": 866
+          "value": 865
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 4324
         }
       ],
       "sourceNote": "Figures are after the total recount. The recount gave Connor and Dooney one first preference fewer each (original 882 and 796, as in the Irish Independent, which also has Scally 635); the recount first preferences as printed sum to 4,324 against the stated valid poll of 4,325."
@@ -278880,9 +279278,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 192 (Baltinglass LEA, Wicklow County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=202",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 6 and Irish Independent, 22 June 1985, p. 8: all 10 candidates, first preferences adding up to the valid poll of 5,393, and 3 elected for 3 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 6 and Irish Independent, 22 June 1985, p. 8: all 10 candidates, first preferences adding up to the valid poll of 5,393, and 3 elected for 3 seats. Checked on 7 December 2026 against the Department's results book (p. 192) and IrelandElection.com: the candidate with 117 first preferences was Maura Greene (W.P.), not Thomas Green of Labour.",
       "category": "gap-fill",
       "operations": [
         {
@@ -278903,7 +279307,7 @@
             },
             {
               "name": "Jim Miley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1158,
               "final_count": 2,
               "counts": [
@@ -278916,7 +279320,7 @@
             },
             {
               "name": "Hugh O'Keeffe",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 888,
               "final_count": 3,
               "counts": [
@@ -278951,7 +279355,7 @@
             },
             {
               "name": "Gerard O'Neill",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 315,
               "final_count": 0.23,
               "counts": [
@@ -278972,15 +279376,16 @@
               "status": ""
             },
             {
-              "name": "Thomas Green",
-              "party": "Irish Labour",
+              "name": "Maura Greene",
+              "party": "Workers' Party",
               "first_pref": 117,
               "final_count": 0.09,
               "counts": [
                 117,
                 0.09
               ],
-              "status": ""
+              "status": "",
+              "sourcePersonId": "ie:16516"
             },
             {
               "name": "Michael Scanlon",
@@ -279038,7 +279443,7 @@
         "url": "https://irishnewsarchive.com/?a=d&d=DYJ19850625.1.5",
         "accessed": "2026-11-01"
       },
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Derry Journal, 25 June 1985, p. 5: all 13 candidates, first preferences adding up to 12,448 against a printed valid poll of 12,447, and 6 elected for 6 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Derry Journal, 25 June 1985, p. 5: all 13 candidates, first preferences adding up to 12,448 against a printed valid poll of 12,447, and 6 elected for 6 seats. Checked on 7 December 2026 against the Department's results book (pp. 28-29), which gives Kenneth Weir's first preferences as 565 (not 566).",
       "category": "gap-fill",
       "operations": [
         {
@@ -279046,7 +279451,7 @@
           "candidates": [
             {
               "name": "Hugh Conaghan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1977,
               "final_count": 1,
               "counts": [
@@ -279072,7 +279477,7 @@
             },
             {
               "name": "Eddie Fullerton",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 1384,
               "final_count": 3,
               "counts": [
@@ -279085,7 +279490,7 @@
             },
             {
               "name": "Denis McGonagle",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1218,
               "final_count": 4,
               "counts": [
@@ -279111,7 +279516,7 @@
             },
             {
               "name": "Paddy Keaveney",
-              "party": "Independent Fianna F\u00e1il",
+              "party": "Independent Fianna Fáil",
               "first_pref": 927,
               "final_count": 6,
               "counts": [
@@ -279124,7 +279529,7 @@
             },
             {
               "name": "Sean McBride",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 905,
               "final_count": 0.51,
               "counts": [
@@ -279135,7 +279540,7 @@
             },
             {
               "name": "Albert Doherty",
-              "party": "Independent Fianna F\u00e1il",
+              "party": "Independent Fianna Fáil",
               "first_pref": 787,
               "final_count": 0.44,
               "counts": [
@@ -279146,7 +279551,7 @@
             },
             {
               "name": "Bried Bonner",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 640,
               "final_count": 0.36,
               "counts": [
@@ -279179,7 +279584,7 @@
             },
             {
               "name": "Helen Doherty",
-              "party": "Independent Fianna F\u00e1il",
+              "party": "Independent Fianna Fáil",
               "first_pref": 547,
               "final_count": 0.31,
               "counts": [
@@ -279230,9 +279635,29 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1779
+        },
+        {
+          "op": "candidate",
+          "name": "Kenneth Weir",
+          "set": {
+            "first_pref": 565,
+            "counts": [
+              565,
+              0.32
+            ]
+          },
+          "totalsOnly": true
         }
       ],
-      "sourceNote": "Figures as printed (read from the page image). The printed first preferences sum to 12,448 against a stated valid poll of 12,447, and the printed third-count gains (218) exceed Conaghan's surplus (198), so one or more printed figures in counts 2-3 are probably misprints; they are kept as printed. Bonner is printed (FF) in the table."
+      "sourceNote": "Figures as printed (read from the page image). The printed first preferences sum to 12,448 against a stated valid poll of 12,447, and the printed third-count gains (218) exceed Conaghan's surplus (198), so one or more printed figures in counts 2-3 are probably misprints; they are kept as printed. Bonner is printed (FF) in the table.",
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 28-29 (Buncrana LEA, Donegal County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=38",
+          "accessed": "2026-12-07"
+        }
+      ]
     },
     {
       "batch": "ina-newspapers-2026-11-01",
@@ -279410,9 +279835,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 147 (Castlerea LEA, Roscommon County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=157",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Roscommon Herald, 28 June 1985, p. 9 and Irish Independent, 22 June 1985, p. 8: all 9 candidates, first preferences adding up to 4,073 against a printed valid poll of 4,074, and 4 elected for 4 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Roscommon Herald, 28 June 1985, p. 9 and Irish Independent, 22 June 1985, p. 8: all 9 candidates, first preferences adding up to 4,073 against a printed valid poll of 4,074, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 147), which gives the valid poll as 4,073 (not 4,074).",
       "category": "gap-fill",
       "operations": [
         {
@@ -279433,7 +279864,7 @@
             },
             {
               "name": "John Costello",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 443,
               "final_count": 2,
               "counts": [
@@ -279494,7 +279925,7 @@
             },
             {
               "name": "Liam Satchwell",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 429,
               "final_count": 0.53,
               "counts": [
@@ -279505,7 +279936,7 @@
             },
             {
               "name": "Gerard Regan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 263,
               "final_count": 0.32,
               "counts": [
@@ -279544,13 +279975,13 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 4074
+          "path": "meta.quota",
+          "value": 815
         },
         {
           "op": "set",
-          "path": "meta.quota",
-          "value": 815
+          "path": "meta.valid_poll",
+          "value": 4073
         }
       ],
       "sourceNote": "The printed first preferences sum to 4,073, one short of the valid poll; the Irish Independent (22 June, p. 8) gives McGreal 580, which balances, while the Herald's 579 agrees with its own second count (601 = 579 + 22). McGreal's seventh-count total is OCR '713'; the printed gain (+2) gives 773."
@@ -279570,9 +280001,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 79 (Clane LEA, Kildare County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=89",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 14 and Irish Independent, 22 June 1985, p. 8: all 9 candidates, first preferences adding up to the valid poll of 6,818, and 4 elected for 4 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 14 and Irish Independent, 22 June 1985, p. 8: all 9 candidates, first preferences adding up to the valid poll of 6,818, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (p. 79), which gives Liam Doyle's first preferences as 1,019 (not 1,020); Jim Reilly's first preferences as 545 (not 544); P. J. Sheridan's first preferences as 817 (not 818); the valid poll as 6,817 (not 6,818).",
       "category": "gap-fill",
       "operations": [
         {
@@ -279593,7 +280030,7 @@
             },
             {
               "name": "Austin Groome",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1011,
               "final_count": 2,
               "counts": [
@@ -279606,7 +280043,7 @@
             },
             {
               "name": "Liam Doyle",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1020,
               "final_count": 3,
               "counts": [
@@ -279632,7 +280069,7 @@
             },
             {
               "name": "P. J. Sheridan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 818,
               "final_count": 0.6,
               "counts": [
@@ -279643,7 +280080,7 @@
             },
             {
               "name": "Michael Fitzpatrick",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 715,
               "final_count": 0.52,
               "counts": [
@@ -279704,13 +280141,53 @@
         },
         {
           "op": "set",
-          "path": "meta.valid_poll",
-          "value": 6818
+          "path": "meta.quota",
+          "value": 1364
+        },
+        {
+          "op": "candidate",
+          "name": "Liam Doyle",
+          "set": {
+            "first_pref": 1019,
+            "counts": [
+              1019,
+              0.75,
+              7,
+              3
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Jim Reilly",
+          "set": {
+            "first_pref": 545,
+            "counts": [
+              545,
+              0.4,
+              7,
+              4
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "P. J. Sheridan",
+          "set": {
+            "first_pref": 817,
+            "counts": [
+              817,
+              0.6
+            ]
+          },
+          "totalsOnly": true
         },
         {
           "op": "set",
-          "path": "meta.quota",
-          "value": 1364
+          "path": "meta.valid_poll",
+          "value": 6817
         }
       ],
       "sourceNote": "Only the first count and the count of each election or elimination are printed; transfers are not. Groome's status (reached the quota at the fifth count) is inferred from his being elected before the last count; whether Doyle and J. Reilly reached the quota at the seventh is not stated. The Irish Independent gives the electorate as 9,600, which does not agree with the Leader's percentage poll (62.17), so the electorate is left out."
@@ -280239,9 +280716,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 166-167 (Fethard LEA, Tipperary South Riding County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=176",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from The Nationalist & Munster Times, 29 June 1985, p. 24 and Tipperary Star, 6 July 1985, p. 17; Irish Independent, 22 June 1985, p. 8: all 13 candidates, first preferences adding up to the valid poll of 9,127, and 6 elected for 6 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from The Nationalist & Munster Times, 29 June 1985, p. 24 and Tipperary Star, 6 July 1985, p. 17; Irish Independent, 22 June 1985, p. 8: all 13 candidates, first preferences adding up to the valid poll of 9,127, and 6 elected for 6 seats. Checked on 7 December 2026 against the Department's results book (pp. 166-167), which gives the electorate as 12,778 (not 12,800).",
       "category": "gap-fill",
       "operations": [
         {
@@ -280249,7 +280732,7 @@
           "candidates": [
             {
               "name": "Edward Francis Meagher",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1462,
               "final_count": 1,
               "counts": [
@@ -280288,7 +280771,7 @@
             },
             {
               "name": "Dick Tobin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 908,
               "final_count": 4,
               "counts": [
@@ -280314,7 +280797,7 @@
             },
             {
               "name": "Denis Bourke",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 759,
               "final_count": 6,
               "counts": [
@@ -280338,7 +280821,7 @@
             },
             {
               "name": "Joe Ahearne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 644,
               "final_count": 0.49,
               "counts": [
@@ -280360,7 +280843,7 @@
             },
             {
               "name": "Eddie O'Doherty",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 461,
               "final_count": 0.35,
               "counts": [
@@ -280411,11 +280894,6 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 12800
-        },
-        {
-          "op": "set",
           "path": "meta.total_poll",
           "value": 9244
         },
@@ -280433,6 +280911,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1304
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12778
         }
       ],
       "sourceNote": "Bourke's totals after the sixth count are illegible in the OCR of both pages and are left blank; the returning officer's table lists him elected fifth, ahead of Hogan. Brennan's fourth-count total reads 1,037 in the Star's OCR; his printed gain (+6) gives 1,237. Tobin's second-count gain prints +51 in one table and +53 in the other; 961 balances with +53."
@@ -282101,7 +282584,7 @@
         "url": "https://irishnewsarchive.com/?a=d&d=MEX19850628.1.17",
         "accessed": "2026-11-01"
       },
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Munster Express, 28 June 1985, p. 17: all 11 candidates, first preferences adding up to the valid poll of 9,787, and 5 elected for 5 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Munster Express, 28 June 1985, p. 17: 11 candidates, first preferences adding up to the valid poll of 9,787, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 185), which lists 12 candidates: John Joseph O'Brien had 23 first preferences (not 213), and Michael O'Brien (Lab.), with 190, was missing.",
       "category": "gap-fill",
       "operations": [
         {
@@ -282109,7 +282592,7 @@
           "candidates": [
             {
               "name": "Hugh Byrne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 2325,
               "final_count": 1,
               "counts": [
@@ -282122,7 +282605,7 @@
             },
             {
               "name": "Jimmy Curtis",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1497,
               "final_count": 2,
               "counts": [
@@ -282135,7 +282618,7 @@
             },
             {
               "name": "Jim Walsh",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1417,
               "final_count": 3,
               "counts": [
@@ -282161,7 +282644,7 @@
             },
             {
               "name": "Seamus Whelan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 967,
               "final_count": 5,
               "counts": [
@@ -282196,7 +282679,7 @@
             },
             {
               "name": "Jim Dwyer",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 455,
               "final_count": 0.28,
               "counts": [
@@ -282217,15 +282700,16 @@
               "status": ""
             },
             {
-              "name": "John Joseph O'Brien",
-              "party": "Independent",
-              "first_pref": 213,
-              "final_count": 0.13,
+              "name": "Michael O'Brien",
+              "party": "Irish Labour",
+              "first_pref": 190,
+              "final_count": 0.12,
               "counts": [
-                213,
-                0.13
+                190,
+                0.12
               ],
-              "status": ""
+              "status": "",
+              "sourcePersonId": "ie:16911"
             },
             {
               "name": "Ingrid O'Brien",
@@ -282235,6 +282719,17 @@
               "counts": [
                 142,
                 0.09
+              ],
+              "status": ""
+            },
+            {
+              "name": "John Joseph O'Brien",
+              "party": "Independent",
+              "first_pref": 23,
+              "final_count": 0.01,
+              "counts": [
+                23,
+                0.01
               ],
               "status": ""
             }
@@ -282271,7 +282766,15 @@
           "value": 1632
         }
       ],
-      "sourceNote": "Only the first count and the count at which each member was elected are printed. J. J. O'Brien's first preferences read '23' in the OCR; 213 is the figure that makes the first preferences sum to the valid poll (9,787) and should be checked against the page image. Curtis is taken to have reached the quota on the second count (Byrne's surplus); the later statuses are not stated."
+      "sourceNote": "Only the first count and the count at which each member was elected are printed. Curtis is taken to have reached the quota on the second count (Byrne's surplus); the later statuses are not stated.",
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 185 (New Ross LEA, Wexford County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=195",
+          "accessed": "2026-12-07"
+        }
+      ]
     },
     {
       "batch": "ina-newspapers-2026-11-01",
@@ -282288,9 +282791,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 148 (Roscommon LEA, Roscommon County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=158",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Roscommon Herald, 28 June 1985, p. 9 and Irish Independent, 22 June 1985, p. 8: all 9 candidates, first preferences adding up to the valid poll of 5,312, and 5 elected for 5 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Roscommon Herald, 28 June 1985, p. 9 and Irish Independent, 22 June 1985, p. 8: all 9 candidates, first preferences adding up to the valid poll of 5,312, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 148), which gives the electorate as 7,607 (not 7,667).",
       "category": "gap-fill",
       "operations": [
         {
@@ -282298,7 +282807,7 @@
           "candidates": [
             {
               "name": "Terry Leyden",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1107,
               "final_count": 1,
               "counts": [
@@ -282324,7 +282833,7 @@
             },
             {
               "name": "Anthony Murray",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 609,
               "final_count": 3,
               "counts": [
@@ -282350,7 +282859,7 @@
             },
             {
               "name": "Desmond Bruen",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 549,
               "final_count": 5,
               "counts": [
@@ -282396,7 +282905,7 @@
             },
             {
               "name": "Seamus McDermott",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 316,
               "final_count": 0.36,
               "counts": [
@@ -282411,11 +282920,6 @@
           "op": "set",
           "path": "seats",
           "value": 5
-        },
-        {
-          "op": "set",
-          "path": "meta.electorate",
-          "value": 7667
         },
         {
           "op": "set",
@@ -282436,6 +282940,11 @@
           "op": "set",
           "path": "meta.quota",
           "value": 886
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 7607
         }
       ],
       "sourceNote": "Eithne Quinn stood for the County Hospital Action Committee (printed 'Hosp.'; the Herald also calls her an Independent)."
@@ -282449,7 +282958,7 @@
         "url": "https://irishnewsarchive.com/?a=d&d=TIS19850629.1.5",
         "accessed": "2026-11-01"
       },
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Tipperary Star, 29 June 1985, p. 5: all 7 candidates, first preferences adding up to the valid poll of 6,871, and 5 elected for 5 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Tipperary Star, 29 June 1985, p. 5: all 7 candidates, first preferences adding up to the valid poll of 6,871, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 161), which gives the electorate as 10,290 (not 10,297).",
       "category": "gap-fill",
       "operations": [
         {
@@ -282457,7 +282966,7 @@
           "candidates": [
             {
               "name": "Jane (Binkie) Hanafin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1751,
               "final_count": 1,
               "counts": [
@@ -282483,7 +282992,7 @@
             },
             {
               "name": "Harry Ryan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 978,
               "final_count": 3,
               "counts": [
@@ -282509,7 +283018,7 @@
             },
             {
               "name": "Larry Looby",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 661,
               "final_count": 5,
               "counts": [
@@ -282551,11 +283060,6 @@
         },
         {
           "op": "set",
-          "path": "meta.electorate",
-          "value": 10297
-        },
-        {
-          "op": "set",
           "path": "meta.total_poll",
           "value": 6956
         },
@@ -282573,6 +283077,19 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1146
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 10290
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 161 (Thurles LEA, Tipperary North Riding County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=171",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -282591,9 +283108,15 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=WNS19850628.1.17",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, pp. 242-243 (Waterford No 3 LEA, Waterford City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=252",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Munster Express, 28 June 1985, p. 16 and Waterford News and Star, 28 June 1985, p. 17: all 14 candidates, first preferences adding up to the valid poll of 4,382, and 5 elected for 5 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Munster Express, 28 June 1985, p. 16 and Waterford News and Star, 28 June 1985, p. 17: all 14 candidates, first preferences adding up to the valid poll of 4,382, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (pp. 242-243), which gives Brian O'Shea's first preferences as 436 (not 437); Brian Swift's first preferences as 478 (not 477).",
       "category": "gap-fill",
       "operations": [
         {
@@ -282627,7 +283150,7 @@
             },
             {
               "name": "Tom Browne",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 653,
               "final_count": 3,
               "counts": [
@@ -282640,7 +283163,7 @@
             },
             {
               "name": "Brian Swift",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 477,
               "final_count": 4,
               "counts": [
@@ -282677,7 +283200,7 @@
             },
             {
               "name": "Patrick J. Kenneally",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 226,
               "final_count": 0.31,
               "counts": [
@@ -282794,6 +283317,34 @@
           "op": "set",
           "path": "meta.quota",
           "value": 731
+        },
+        {
+          "op": "candidate",
+          "name": "Brian O'Shea",
+          "set": {
+            "first_pref": 436,
+            "counts": [
+              436,
+              0.6,
+              10,
+              5
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "candidate",
+          "name": "Brian Swift",
+          "set": {
+            "first_pref": 478,
+            "counts": [
+              478,
+              0.65,
+              9,
+              4
+            ]
+          },
+          "totalsOnly": true
         }
       ],
       "sourceNote": "Several names in the table are cut off in the OCR; they are completed from the Waterford News and Star report of the same count (Burke, Jones, Cummins, Kenneally, Lanigan, O'Halloran, O'Mahoney). O'Mahoney's first preferences read 'HO' and are taken as 110 (his later totals 113, 116 and the valid poll agree). O'Regan is printed '(People's Party)'."
@@ -365675,6 +366226,1714 @@
           "title": "Kildare County Council: (Kildare) 1991 Local Election Results, Counts, Transfers",
           "url": "https://irelandelection.com/electiondetail.php?elecid=171&constitid=365&electype=5",
           "accessed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/arklow.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 188-189 (Arklow LEA, Wicklow County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=198",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Wicklow County Council: (Arklow) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=241&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (pp. 188-189) lists all 15 candidates with first preferences adding up to the valid poll of 9,095, and the 6 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Bill O'Connell",
+              "party": "Fianna Fáil",
+              "first_pref": 1382,
+              "counts": [
+                1382
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16509"
+            },
+            {
+              "name": "Vincent Blake",
+              "party": "Fine Gael",
+              "first_pref": 1128,
+              "counts": [
+                1128
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:6093"
+            },
+            {
+              "name": "John Sweeney",
+              "party": "Fianna Fáil",
+              "first_pref": 628,
+              "counts": [
+                628
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16425"
+            },
+            {
+              "name": "Sean Wolohan",
+              "party": "Irish Labour",
+              "first_pref": 560,
+              "counts": [
+                560
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16486"
+            },
+            {
+              "name": "Thomas Keenan",
+              "party": "Fianna Fáil",
+              "first_pref": 822,
+              "counts": [
+                822
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2062"
+            },
+            {
+              "name": "Pat Doran",
+              "party": "Fianna Fáil",
+              "first_pref": 950,
+              "counts": [
+                950
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2874"
+            },
+            {
+              "name": "Kevin Ryan",
+              "party": "Irish Labour",
+              "first_pref": 863,
+              "counts": [
+                863
+              ],
+              "status": "",
+              "sourcePersonId": "ie:22344"
+            },
+            {
+              "name": "Tom Clandillon",
+              "party": "Fianna Fáil",
+              "first_pref": 645,
+              "counts": [
+                645
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16431"
+            },
+            {
+              "name": "Denis Kinsella",
+              "party": "Independent",
+              "first_pref": 443,
+              "counts": [
+                443
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16426"
+            },
+            {
+              "name": "Philip Doyle",
+              "party": "Fine Gael",
+              "first_pref": 339,
+              "counts": [
+                339
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16510"
+            },
+            {
+              "name": "Oliver Merrigan",
+              "party": "Fine Gael",
+              "first_pref": 338,
+              "counts": [
+                338
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16511"
+            },
+            {
+              "name": "Margo Weadick",
+              "party": "Fine Gael",
+              "first_pref": 320,
+              "counts": [
+                320
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16485"
+            },
+            {
+              "name": "Paddy Kavanagh",
+              "party": "Irish Labour",
+              "first_pref": 311,
+              "counts": [
+                311
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21989"
+            },
+            {
+              "name": "Billy Briggs",
+              "party": "Fine Gael",
+              "first_pref": 278,
+              "counts": [
+                278
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16513"
+            },
+            {
+              "name": "James Quigley",
+              "party": "Irish Labour",
+              "first_pref": 88,
+              "counts": [
+                88
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21316"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 13219
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 9095
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1300
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/bandon.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, p. 19 (Bandon LEA, Cork County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=29",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Cork County Council: (Bandon) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=272&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (p. 19) lists all 10 candidates with first preferences adding up to the valid poll of 19,300, and the 7 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Michael Creed",
+              "party": "Fine Gael",
+              "first_pref": 3251,
+              "counts": [
+                3251
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:4442"
+            },
+            {
+              "name": "Peter Callanan",
+              "party": "Fianna Fáil",
+              "first_pref": 3007,
+              "counts": [
+                3007
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:603"
+            },
+            {
+              "name": "Donal Moynihan",
+              "party": "Fianna Fáil",
+              "first_pref": 2921,
+              "counts": [
+                2921
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:7335"
+            },
+            {
+              "name": "Eddie Lucey",
+              "party": "Fine Gael",
+              "first_pref": 2448,
+              "counts": [
+                2448
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:7424"
+            },
+            {
+              "name": "John Kelleher",
+              "party": "Fine Gael",
+              "first_pref": 1947,
+              "counts": [
+                1947
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:22164"
+            },
+            {
+              "name": "Jim Long",
+              "party": "Fianna Fáil",
+              "first_pref": 1619,
+              "counts": [
+                1619
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:11873"
+            },
+            {
+              "name": "Denis O'Reilly",
+              "party": "Fine Gael",
+              "first_pref": 1952,
+              "counts": [
+                1952
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:7338"
+            },
+            {
+              "name": "Dermot Ryan",
+              "party": "Independent",
+              "first_pref": 1105,
+              "counts": [
+                1105
+              ],
+              "status": "",
+              "sourcePersonId": "ie:7425"
+            },
+            {
+              "name": "Michael Ring",
+              "party": "Fianna Fáil",
+              "first_pref": 884,
+              "counts": [
+                884
+              ],
+              "status": "",
+              "sourcePersonId": "ie:22188"
+            },
+            {
+              "name": "Maurice Hurley",
+              "party": "Independent",
+              "first_pref": 166,
+              "counts": [
+                166
+              ],
+              "status": "",
+              "sourcePersonId": "ie:7426"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 28858
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 19300
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 2413
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/drumcondra.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 220-221 (Drumcondra LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=230",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Dublin City Council: (Drumcondra) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=318&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (pp. 220-221) lists all 18 candidates with first preferences adding up to the valid poll of 14,428, and the 5 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Michael Barrett",
+              "party": "Fianna Fáil",
+              "first_pref": 2261,
+              "counts": [
+                2261
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1131"
+            },
+            {
+              "name": "Noel Ahern",
+              "party": "Fianna Fáil",
+              "first_pref": 2282,
+              "counts": [
+                2282
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1108"
+            },
+            {
+              "name": "Eamonn O'Brien",
+              "party": "Workers' Party",
+              "first_pref": 888,
+              "counts": [
+                888
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1125"
+            },
+            {
+              "name": "Alice Glenn",
+              "party": "Fine Gael",
+              "first_pref": 1415,
+              "counts": [
+                1415
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:8075"
+            },
+            {
+              "name": "Timothy Killeen",
+              "party": "Fianna Fáil",
+              "first_pref": 1463,
+              "counts": [
+                1463
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:7944"
+            },
+            {
+              "name": "Eddie Nolan",
+              "party": "Fine Gael",
+              "first_pref": 1023,
+              "counts": [
+                1023
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8176"
+            },
+            {
+              "name": "Ann O'Sullivan",
+              "party": "Sinn Féin",
+              "first_pref": 966,
+              "counts": [
+                966
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8311"
+            },
+            {
+              "name": "Luke Belton",
+              "party": "Fine Gael",
+              "first_pref": 937,
+              "counts": [
+                937
+              ],
+              "status": "",
+              "sourcePersonId": "ie:7974"
+            },
+            {
+              "name": "Philomena Donnelly",
+              "party": "Workers' Party",
+              "first_pref": 741,
+              "counts": [
+                741
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1136"
+            },
+            {
+              "name": "Paddy Dunne",
+              "party": "Irish Labour",
+              "first_pref": 720,
+              "counts": [
+                720
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1060"
+            },
+            {
+              "name": "Kathleen Farrell",
+              "party": "Fianna Fáil",
+              "first_pref": 443,
+              "counts": [
+                443
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8314"
+            },
+            {
+              "name": "Mollie Bracken",
+              "party": "Independent",
+              "first_pref": 311,
+              "counts": [
+                311
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8315"
+            },
+            {
+              "name": "Carolyn Wilson",
+              "party": "Green",
+              "first_pref": 235,
+              "counts": [
+                235
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8316"
+            },
+            {
+              "name": "Barney Hartnett",
+              "party": "Independent",
+              "first_pref": 232,
+              "counts": [
+                232
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8317"
+            },
+            {
+              "name": "Billy Keegan",
+              "party": "Independent",
+              "first_pref": 161,
+              "counts": [
+                161
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1143"
+            },
+            {
+              "name": "Paul McDonnell",
+              "party": "Irish Labour",
+              "first_pref": 155,
+              "counts": [
+                155
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8318"
+            },
+            {
+              "name": "Ina Gould",
+              "party": "Irish Labour",
+              "first_pref": 148,
+              "counts": [
+                148
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8319"
+            },
+            {
+              "name": "Lily Keegan",
+              "party": "Independent",
+              "first_pref": 47,
+              "counts": [
+                47
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8320"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 36402
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 14428
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 2405
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/galway-no-1.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 244-245 (Galway No 1 LEA, Galway City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=254",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Galway City Council: (East & North Ward) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=355&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (pp. 244-245) lists all 16 candidates with first preferences adding up to the valid poll of 6,611, and the 7 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Bridie O'Flaherty",
+              "party": "Fianna Fáil",
+              "first_pref": 869,
+              "counts": [
+                869
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9472"
+            },
+            {
+              "name": "Michael Leahy",
+              "party": "Fianna Fáil",
+              "first_pref": 796,
+              "counts": [
+                796
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9530"
+            },
+            {
+              "name": "Máire Geoghegan-Quinn",
+              "party": "Fianna Fáil",
+              "first_pref": 808,
+              "counts": [
+                808
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1821"
+            },
+            {
+              "name": "Fintan Coogan",
+              "party": "Fine Gael",
+              "first_pref": 735,
+              "counts": [
+                735
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9483"
+            },
+            {
+              "name": "Padraig McCormack",
+              "party": "Fine Gael",
+              "first_pref": 486,
+              "counts": [
+                486
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:1800"
+            },
+            {
+              "name": "Liz Hackett",
+              "party": "Workers' Party",
+              "first_pref": 412,
+              "counts": [
+                412
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9551"
+            },
+            {
+              "name": "Brendan Holland",
+              "party": "Independent",
+              "first_pref": 317,
+              "counts": [
+                317
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9500"
+            },
+            {
+              "name": "Henry O'Connor",
+              "party": "Fianna Fáil",
+              "first_pref": 420,
+              "counts": [
+                420
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9516"
+            },
+            {
+              "name": "Pascal Walsh",
+              "party": "Fine Gael",
+              "first_pref": 328,
+              "counts": [
+                328
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9552"
+            },
+            {
+              "name": "John F. King",
+              "party": "Independent",
+              "first_pref": 282,
+              "counts": [
+                282
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9478"
+            },
+            {
+              "name": "Peter Kenny",
+              "party": "Irish Labour",
+              "first_pref": 271,
+              "counts": [
+                271
+              ],
+              "status": "",
+              "sourcePersonId": "ie:13884"
+            },
+            {
+              "name": "Sheila Jordan",
+              "party": "Independent",
+              "first_pref": 224,
+              "counts": [
+                224
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9511"
+            },
+            {
+              "name": "Marie Dennis",
+              "party": "Fine Gael",
+              "first_pref": 219,
+              "counts": [
+                219
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9553"
+            },
+            {
+              "name": "Pat O'Sullivan",
+              "party": "Irish Labour",
+              "first_pref": 199,
+              "counts": [
+                199
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12308"
+            },
+            {
+              "name": "Muiris Ó Ceidigh",
+              "party": "Fianna Fáil",
+              "first_pref": 125,
+              "counts": [
+                125
+              ],
+              "status": "",
+              "sourcePersonId": "ie:9555"
+            },
+            {
+              "name": "Paddy Naughton",
+              "party": "Irish Labour",
+              "first_pref": 120,
+              "counts": [
+                120
+              ],
+              "status": "",
+              "sourcePersonId": "ie:22421"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15706
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 6611
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 827
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/greystones.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, p. 193 (Greystones LEA, Wicklow County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=203",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Wicklow County Council: (Greystones) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=244&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (p. 193) lists all 8 candidates with first preferences adding up to the valid poll of 6,333, and the 4 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Johnny Fox",
+              "party": "Fianna Fáil",
+              "first_pref": 1823,
+              "counts": [
+                1823
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2900"
+            },
+            {
+              "name": "George Jones",
+              "party": "Fine Gael",
+              "first_pref": 1133,
+              "counts": [
+                1133
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2888"
+            },
+            {
+              "name": "Dick Roche",
+              "party": "Fianna Fáil",
+              "first_pref": 744,
+              "counts": [
+                744
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2860"
+            },
+            {
+              "name": "John Leeson",
+              "party": "Fine Gael",
+              "first_pref": 907,
+              "counts": [
+                907
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16501"
+            },
+            {
+              "name": "John Murnane",
+              "party": "Independent",
+              "first_pref": 548,
+              "counts": [
+                548
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16475"
+            },
+            {
+              "name": "John McManus",
+              "party": "Workers' Party",
+              "first_pref": 516,
+              "counts": [
+                516
+              ],
+              "status": "",
+              "sourcePersonId": "ie:2894"
+            },
+            {
+              "name": "Charlie Keddy",
+              "party": "Irish Labour",
+              "first_pref": 448,
+              "counts": [
+                448
+              ],
+              "status": "",
+              "sourcePersonId": "ie:2461"
+            },
+            {
+              "name": "Tom Mulligan",
+              "party": "Irish Labour",
+              "first_pref": 214,
+              "counts": [
+                214
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16526"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 4
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 11899
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 6333
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1267
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/piltown.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 88-89 (Piltown LEA, Kilkenny County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=98",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Kilkenny County Council: (Piltown) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=177&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (pp. 88-89) lists all 13 candidates with first preferences adding up to the valid poll of 8,588, and the 7 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Liam Aylward",
+              "party": "Fianna Fáil",
+              "first_pref": 1785,
+              "counts": [
+                1785
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:26"
+            },
+            {
+              "name": "Dick Dowling",
+              "party": "Fine Gael",
+              "first_pref": 1212,
+              "counts": [
+                1212
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:43"
+            },
+            {
+              "name": "Seán Walsh",
+              "party": "Workers' Party",
+              "first_pref": 1145,
+              "counts": [
+                1145
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:22223"
+            },
+            {
+              "name": "Eamonn Meade",
+              "party": "Fianna Fáil",
+              "first_pref": 824,
+              "counts": [
+                824
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10997"
+            },
+            {
+              "name": "Dick Dunphy",
+              "party": "Fianna Fáil",
+              "first_pref": 430,
+              "counts": [
+                430
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10966"
+            },
+            {
+              "name": "Andy Cotterell",
+              "party": "Fine Gael",
+              "first_pref": 664,
+              "counts": [
+                664
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:35"
+            },
+            {
+              "name": "John Maher",
+              "party": "Fine Gael",
+              "first_pref": 513,
+              "counts": [
+                513
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:18857"
+            },
+            {
+              "name": "Dermot Kavanagh",
+              "party": "Fianna Fáil",
+              "first_pref": 544,
+              "counts": [
+                544
+              ],
+              "status": "",
+              "sourcePersonId": "ie:11026"
+            },
+            {
+              "name": "Thomas Walsh",
+              "party": "Fianna Fáil",
+              "first_pref": 477,
+              "counts": [
+                477
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21460"
+            },
+            {
+              "name": "Desmond Scahill",
+              "party": "Irish Labour",
+              "first_pref": 326,
+              "counts": [
+                326
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10998"
+            },
+            {
+              "name": "Mick Wall",
+              "party": "Fine Gael",
+              "first_pref": 315,
+              "counts": [
+                315
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10936"
+            },
+            {
+              "name": "Joe Cummins",
+              "party": "Fine Gael",
+              "first_pref": 226,
+              "counts": [
+                226
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15633"
+            },
+            {
+              "name": "John Mahon",
+              "party": "Irish Labour",
+              "first_pref": 127,
+              "counts": [
+                127
+              ],
+              "status": "",
+              "sourcePersonId": "ie:11029"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 12414
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 8588
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1074
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/tuam.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 70-71 (Tuam LEA, Galway County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=80",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Galway County Council: (Tuam) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=164&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (pp. 70-71) lists all 13 candidates with first preferences adding up to the valid poll of 13,979, and the 7 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Joe Burke",
+              "party": "Independent",
+              "first_pref": 2438,
+              "counts": [
+                2438
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:22079"
+            },
+            {
+              "name": "Thomas Hussey",
+              "party": "Fianna Fáil",
+              "first_pref": 1962,
+              "counts": [
+                1962
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10011"
+            },
+            {
+              "name": "Patrick Finnegan",
+              "party": "Fianna Fáil",
+              "first_pref": 1533,
+              "counts": [
+                1533
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10077"
+            },
+            {
+              "name": "Michael Ryan",
+              "party": "Fine Gael",
+              "first_pref": 1350,
+              "counts": [
+                1350
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:22065"
+            },
+            {
+              "name": "Frank Glynn",
+              "party": "Sinn Féin",
+              "first_pref": 1145,
+              "counts": [
+                1145
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9991"
+            },
+            {
+              "name": "Tiarnan Walsh",
+              "party": "Fine Gael",
+              "first_pref": 974,
+              "counts": [
+                974
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10105"
+            },
+            {
+              "name": "Peter Raftery",
+              "party": "Fianna Fáil",
+              "first_pref": 954,
+              "counts": [
+                954
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:9994"
+            },
+            {
+              "name": "Michael Dunne",
+              "party": "Fianna Fáil",
+              "first_pref": 818,
+              "counts": [
+                818
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10078"
+            },
+            {
+              "name": "Gerard Rushe",
+              "party": "Independent",
+              "first_pref": 742,
+              "counts": [
+                742
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10106"
+            },
+            {
+              "name": "Jarlath Keane",
+              "party": "Independent",
+              "first_pref": 577,
+              "counts": [
+                577
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10080"
+            },
+            {
+              "name": "Jim Mannion",
+              "party": "Fine Gael",
+              "first_pref": 566,
+              "counts": [
+                566
+              ],
+              "status": "",
+              "sourcePersonId": "ie:12873"
+            },
+            {
+              "name": "Clarke Kilgarriff-Fitzgerald",
+              "party": "Fianna Fáil",
+              "first_pref": 556,
+              "counts": [
+                556
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10108"
+            },
+            {
+              "name": "Niall Joyce",
+              "party": "Fine Gael",
+              "first_pref": 364,
+              "counts": [
+                364
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10109"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 7
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 19860
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 13979
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1748
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/waterford-no-2.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 240-241 (Waterford No 2 LEA, Waterford City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=250",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Waterford City Council: (Waterford No. 2) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=452&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (pp. 240-241) lists all 11 candidates with first preferences adding up to the valid poll of 5,038, and the 5 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Davy Daniels",
+              "party": "Independent",
+              "first_pref": 937,
+              "counts": [
+                937
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:18724"
+            },
+            {
+              "name": "Liam Curham",
+              "party": "Irish Labour",
+              "first_pref": 634,
+              "counts": [
+                634
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:15650"
+            },
+            {
+              "name": "Katherine Bulbulia",
+              "party": "Fine Gael",
+              "first_pref": 658,
+              "counts": [
+                658
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:2680"
+            },
+            {
+              "name": "Brendan Kenneally",
+              "party": "Fianna Fáil",
+              "first_pref": 547,
+              "counts": [
+                547
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:15698"
+            },
+            {
+              "name": "Stephen Rogers",
+              "party": "Fine Gael",
+              "first_pref": 519,
+              "counts": [
+                519
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:15646"
+            },
+            {
+              "name": "Donal Ormonde",
+              "party": "Fianna Fáil",
+              "first_pref": 497,
+              "counts": [
+                497
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15699"
+            },
+            {
+              "name": "Richard Jones",
+              "party": "Independent",
+              "first_pref": 297,
+              "counts": [
+                297
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15644"
+            },
+            {
+              "name": "Mary Griffin",
+              "party": "Fianna Fáil",
+              "first_pref": 290,
+              "counts": [
+                290
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15701"
+            },
+            {
+              "name": "Frank King",
+              "party": "Independent",
+              "first_pref": 289,
+              "counts": [
+                289
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15702"
+            },
+            {
+              "name": "Joe Falvey",
+              "party": "Independent",
+              "first_pref": 254,
+              "counts": [
+                254
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15700"
+            },
+            {
+              "name": "Dick McGrath",
+              "party": "Workers' Party",
+              "first_pref": 116,
+              "counts": [
+                116
+              ],
+              "status": "",
+              "sourcePersonId": "ie:15703"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 8788
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5038
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 840
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/celbridge.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, pp. 80-81 (Celbridge LEA, Kildare County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=90",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Kildare County Council: (Celbridge) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=367&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held candidates without first-preference votes for this contest. The Department's results book (pp. 80-81) lists all 10 candidates with first preferences adding up to the valid poll of 8,189, and the 5 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Emmet Stagg",
+              "party": "Irish Labour",
+              "first_pref": 2784,
+              "counts": [
+                2784
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 3364
+            },
+            {
+              "name": "Bernard J Durkan",
+              "party": "Fine Gael",
+              "first_pref": 1001,
+              "counts": [
+                1001
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 3362
+            },
+            {
+              "name": "Gerry Brady",
+              "party": "Fianna Fáil",
+              "first_pref": 1045,
+              "counts": [
+                1045
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 3542
+            },
+            {
+              "name": "Colm Purcell",
+              "party": "Workers' Party",
+              "first_pref": 722,
+              "counts": [
+                722
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 458
+            },
+            {
+              "name": "Jim Gallagher",
+              "party": "Fine Gael",
+              "first_pref": 729,
+              "counts": [
+                729
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:10698"
+            },
+            {
+              "name": "Finbarr Kelly",
+              "party": "Fianna Fáil",
+              "first_pref": 575,
+              "counts": [
+                575
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10734"
+            },
+            {
+              "name": "Paul Kelly",
+              "party": "Fianna Fáil",
+              "first_pref": 537,
+              "counts": [
+                537
+              ],
+              "status": "",
+              "sourcePersonId": "ie:1983"
+            },
+            {
+              "name": "Mairead Byrne",
+              "party": "Fianna Fáil",
+              "first_pref": 411,
+              "counts": [
+                411
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10736"
+            },
+            {
+              "name": "Jim Condra",
+              "party": "Fine Gael",
+              "first_pref": 285,
+              "counts": [
+                285
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10737"
+            },
+            {
+              "name": "Micheal O'Connell",
+              "party": "Independent",
+              "first_pref": 100,
+              "counts": [
+                100
+              ],
+              "status": "",
+              "sourcePersonId": "ie:10738"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 15118
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 8189
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1365
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/ferbane.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, p. 141 (Ferbane LEA, Offaly County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=151",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Offaly County Council: (Ferbane) 1985 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=170&constitid=419&electype=5",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held candidates without first-preference votes for this contest. The Department's results book (p. 141) lists all 7 candidates with first preferences adding up to the valid poll of 5,673, and the 5 elected; the form of each name and the person ids are IrelandElection.com's.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Edward Dooley",
+              "party": "Fianna Fáil",
+              "first_pref": 1233,
+              "counts": [
+                1233
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:13940"
+            },
+            {
+              "name": "Connie Hanniffy",
+              "party": "Fine Gael",
+              "first_pref": 1129,
+              "counts": [
+                1129
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 3181
+            },
+            {
+              "name": "Tom Feighery",
+              "party": "Fianna Fáil",
+              "first_pref": 894,
+              "counts": [
+                894
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 758
+            },
+            {
+              "name": "Patrick Mahon",
+              "party": "Fianna Fáil",
+              "first_pref": 723,
+              "counts": [
+                723
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:14061"
+            },
+            {
+              "name": "Bernard Corcoran",
+              "party": "Fine Gael",
+              "first_pref": 700,
+              "counts": [
+                700
+              ],
+              "status": "Elected",
+              "ei_candidate_id": 2595
+            },
+            {
+              "name": "Attracta Dooley",
+              "party": "Fine Gael",
+              "first_pref": 552,
+              "counts": [
+                552
+              ],
+              "status": "",
+              "sourcePersonId": "ie:14062"
+            },
+            {
+              "name": "Seamus Boland",
+              "party": "Independent",
+              "first_pref": 442,
+              "counts": [
+                442
+              ],
+              "status": "",
+              "sourcePersonId": "ie:20852"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 5
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 8741
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 5673
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 946
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1985-06-20/tobercurry.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1985, p. 156 (Tobercurry* LEA, Sligo County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=166",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 156), which gives Margaret Gormley's first preferences as 834 (not 831).",
+      "category": "first-preferences",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Margaret Gormley",
+          "set": {
+            "first_pref": 834,
+            "counts": [
+              834,
+              0.86,
+              5,
+              4
+            ]
+          },
+          "totalsOnly": true
         }
       ]
     }
