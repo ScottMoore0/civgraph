@@ -23,6 +23,19 @@ export function validVotes(result) {
   return candidates.reduce((sum, c) => sum + (Number(c?.firstPrefs) > 0 ? Number(c.firstPrefs) : 0), 0);
 }
 
+/** Whether a contest's ballot paper is one vote (turnout.mjs paperIsOneVote). @param {ContestRecord | null | undefined} result */
+const oneVote = (result) => paperIsOneVote({ seats: Number(result?.['seatsTotal']) || 0, votingSystem: result?.['votingSystem'] }, votingSystemsWithTransfers);
+
+/**
+ * Whether the valid votes of these contests count ballot papers, so can be set against the
+ * electorate: no polled contest gave a paper several votes (a block-vote council, a two-member seat).
+ * @param {Array<ContestRecord | null | undefined>} results
+ * @returns {boolean}
+ */
+export function papersAreVotes(results) {
+  return results.every((r) => oneVote(r) || contestPollStatus(r) === 'unopposed');
+}
+
 /**
  * @param {Array<ContestRecord | null | undefined>} results
  * @returns {import('./turnout.mjs').ElectionPoll}
@@ -39,7 +52,7 @@ export function pollOfResults(results) {
       validPoll: losersMissing ? null : validVotes(result),
       spoiled: result?.['spoiled'],
       status: contestPollStatus(result),
-      oneVote: paperIsOneVote({ seats, votingSystem: result?.['votingSystem'] }, votingSystemsWithTransfers),
+      oneVote: oneVote(result),
     };
   }));
 }

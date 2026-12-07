@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { pollOfResults, withCompletePoll } from '@civgraph/core/election-poll.mjs';
+import { papersAreVotes, pollOfResults, withCompletePoll } from '@civgraph/core/election-poll.mjs';
 import { electionTurnout } from '@civgraph/core/turnout.mjs';
 import { buildCouncilSummary } from '@civgraph/map/election/results-model.mjs';
 import { overallPoll } from '@civgraph/map/election/party-tables-methods.js';
@@ -88,4 +88,20 @@ test('the national totals take the electorate, total and invalid vote overlays w
   assert.equal(Number(bare.meta.Total_Electorate ?? bare.meta.electorate), 65971);
   // No sidecar: the same object, already corrected in place.
   assert.equal(rawForTotals(file, flat, flat), flat);
+});
+
+test('votes are not set against the electorate where a paper carried several (w48-site)', () => {
+  const block = { constituency: 'Cookstown', seatsTotal: 12, votingSystem: 'block-vote', electorate: 3000, validPoll: 25000, candidates: [{ firstPrefs: 25000, elected: true }] };
+  const stv = { ...block, votingSystem: 'stv-hare', seatsTotal: 5, electorate: 40000 };
+  assert.equal(papersAreVotes([block]), false);
+  assert.equal(papersAreVotes([stv]), true);
+  assert.equal(papersAreVotes([stv, { seatsTotal: 2, votingSystem: 'fptp', electorate: 100, validPoll: 150 }]), false);
+  assert.equal(turnoutFigures({ ...block, papersAreVotes: false }).validPct, null);
+  // A total poll as large as the votes does not count papers; a smaller one does.
+  assert.equal(turnoutFigures({ electorate: 3000, validPoll: 2500, totalPoll: 2500, papersAreVotes: false }).turnoutPct, null);
+  assert.equal(turnoutFigures({ electorate: 3000, validPoll: 2500, totalPoll: 600, papersAreVotes: false }).turnoutPct, 20);
+  // Dublin University, January 1875: 2,507 votes for one seat, 2,438 electors on file.
+  assert.equal(turnoutFigures({ electorate: 2438, validPoll: 2507 }).validPct, null);
+  assert.equal(buildCouncilSummary([block])[0].turnoutPct, null);
+  assert.equal(buildCouncilSummary([stv])[0].turnoutPct, 62.5);
 });

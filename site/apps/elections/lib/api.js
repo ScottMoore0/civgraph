@@ -55,7 +55,9 @@ export function readerTitles(value) {
 /** The fields that hold a contest's name. */
 const NAME_FIELDS = new Set(['constituency', 'resultName', 'contest', 'contestName', 'name']);
 /** A contest name of the registry inside a title ("2009 Dublin South-Central by-election"), longest first. */
-const IN_TITLE = new RegExp(`\\b(?:${Object.keys(contestNames).sort((a, b) => b.length - a.length).join('|')})\\b`, 'g');
+const IN_TITLE = new RegExp(`(?<!\\w)(?:${Object.keys(contestNames).sort((a, b) => b.length - a.length).map((n) => n.replace(/[()]/g, '\\$&')).join('|')})(?!\\w)`, 'g');
+/** An election's or contest's title with its contest names as the app writes them. @param {string} title */
+export const readerTitle = (title) => title.replace(IN_TITLE, (m) => contestNames[m] || m);
 
 /**
  * A contest's name with the hyphen or accent its record lacks (the election-types registry's
@@ -72,7 +74,7 @@ export function readerNames(value) {
     const o = /** @type {Record<string, unknown>} */ (value);
     for (const [k, v] of Object.entries(o)) {
       if (typeof v === 'string') {
-        if (NAME_FIELDS.has(k)) { if (Object.hasOwn(contestNames, v)) o[k] = contestNames[v]; } else if (/title$/i.test(k)) o[k] = v.replace(IN_TITLE, (m) => contestNames[m] || m);
+        if (NAME_FIELDS.has(k)) { if (Object.hasOwn(contestNames, v)) o[k] = contestNames[v]; } else if (/title$/i.test(k)) o[k] = readerTitle(v);
       } else if (v && typeof v === 'object') readerNames(v);
     }
   }

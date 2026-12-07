@@ -113,11 +113,13 @@ export async function mapData(el, mode, opt = {}) {
   for (const f of result.figures) {
     table.push([f.name, f.text]);
     if (!f.feature) continue;
-    labels.set(f.feature, fill(MAP_PATTERNS.label, { area: f.name, value: f.text }));
-    // Outside the filter: the outline alone.
-    if (filtering && !isClose(f.margin, /** @type {number} */ (opt.under), opt.unit || 'votes')) continue;
-    if (f.pattern) patterns.set(f.feature, f.pattern);
-    else if (f.colour) colours.set(f.feature, f.colour);
+    for (const area of [f.feature, ...f.parts]) {
+      labels.set(area, fill(MAP_PATTERNS.label, { area: f.name, value: f.text }));
+      // Outside the filter: the outline alone.
+      if (filtering && !isClose(f.margin, /** @type {number} */ (opt.under), opt.unit || 'votes')) continue;
+      if (f.pattern) patterns.set(area, f.pattern);
+      else if (f.colour) colours.set(area, f.colour);
+    }
   }
   /** @type {Map<string, { width: number, height: number, data: Uint8Array }>} */
   const images = new Map();
