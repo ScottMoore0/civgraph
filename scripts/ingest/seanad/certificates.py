@@ -20,8 +20,8 @@ FIXES = REPO / 'data' / 'elections' / 'corrections' / 'source-checked-fixes.json
 BATCH = 'seanad-certificates-2026-12-07'
 REPLACES = {BATCH, 'ei-seanad-2026-11-29'}
 DESCRIPTION = ("Seanad general elections of 1973 to 1993: full counts from the returning officers' certificates of the result of the poll, "
-               'as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): the five panels of 1993, the '
-               'National University of Ireland in 1989 and the University of Dublin in 1973, 1981, 1982, 1983, 1987 and 1989.')
+               'as scanned by the Houses of the Oireachtas Library (data/elections/seanad-certificates.json): the five panels of 1993, every '
+               'contest of 1989 (the panels from the official result volume) and the University of Dublin in 1973, 1981, 1982, 1983 and 1987.')
 
 
 def count_rows(sheet: dict, held: dict[str, dict]) -> list[dict]:
@@ -63,7 +63,7 @@ def record(file: str, sheet: dict) -> dict:
     if sheet['quota'] != sheet['validPoll'] // (sheet['seats'] + 1) + 1:
         raise SystemExit(f'FAIL: {file}: the quota is not the Droop quota')
     info = {'Candidates_Recorded': '', 'Valid_Poll': sheet['validPoll'], 'Quota': sheet['quota'],
-            'Total_Electorate': sheet.get('electorate'), 'Spoiled': sheet.get('spoiled'), 'Total_Poll': sheet.get('totalPoll')}
+            **({} if panel else {'Total_Electorate': sheet.get('electorate'), 'Spoiled': sheet.get('spoiled'), 'Total_Poll': sheet.get('totalPoll')})}
     ops = [{'op': 'set', 'path': f'Constituency.countInfo.{k}', 'value': str(v)} for k, v in info.items() if v is not None]
     papers = sheet['validPoll'] // 1000
     if panel:
@@ -71,25 +71,31 @@ def record(file: str, sheet: dict) -> dict:
                     f'Each valid ballot paper is valued at 1,000 so that fractions of a vote can be transferred (Seanad Electoral (Panel Members) Act '
                     f"1947): {papers:,} valid papers make a valid poll of {sheet['validPoll']:,}, and every figure is a value, not a number of papers. "
                     f'The small value lost to fractions at some counts is in no row.'})
+        if sheet.get('electorate'):
+            ops.append({'op': 'set', 'path': 'electorateNote', 'value':
+                        f"{sheet['electorate']:,} electors: the members of the incoming Dáil, the outgoing Seanad and the city and county councils (Seanad Electoral (Panel Members) Act 1947, s. 44)."})
     ops.append({'op': 'replaceCountRows', 'rows': count_rows(sheet, held)})
+    volume = panel and sheet['election'] == '1989-10-01'
     others = len(sheet['candidates']) - len(elected)
     reason = [f"Held from the Houses of the Oireachtas member list with the {len(elected)} members elected; all {len(sheet['nonTransferable'])} counts and the {others} other "
-              f"candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same {len(elected)} are elected."]
+              f"candidates are from {'the official result volume' if volume else "the returning officer's certificate"}, where every count adds up to the valid poll and the same {len(elected)} are elected."]
     if sheet.get('electionsIreland'):
-        reason.append("The certificate prints no parties: the other candidates' are ElectionsIreland.org's.")
+        reason.append("It prints no parties: the other candidates' are ElectionsIreland.org's.")
     else:
-        reason.append('The certificate prints no parties, so the other candidates have none.')
+        reason.append('It prints no parties, so the other candidates have none.')
     for c in sheet['candidates']:
         if c.get('eiFirstPreference') is not None:
             reason.append(f"ElectionsIreland.org gives {c['name']} {c['eiFirstPreference']} first preferences; the certificate gives {c['totals'][0] // (1000 if panel else 1)}.")
-        if c.get('identity'):
+        if c.get('identity') and c['printed'] != c['name']:
             reason.append(f"{c['printed']} is {c['name']}: {c['identity']}.")
     if sheet.get('note'):
         reason.append(sheet['note'])
     out = {'batch': BATCH, 'sourceFile': file, 'category': 'gap-fill', 'source': {**sheet['source'], 'kind': 'official'}, 'reason': ' '.join(reason), 'operations': ops}
+    if sheet.get('alsoSource'):
+        out['additionalSources'] = [{**sheet['alsoSource'], 'kind': 'official'}]
     if sheet.get('electionsIreland'):
-        out['additionalSources'] = [{'title': f"ElectionsIreland.org: Seanad {sheet['election'][:4]}, {sheet['contest']}",
-                                     'publisher': 'ElectionsIreland.org (Christopher Took and Seán Donnelly)', 'url': sheet['electionsIreland'], 'accessed': '2026-12-07'}]
+        out.setdefault('additionalSources', []).append({'title': f"ElectionsIreland.org: Seanad {sheet['election'][:4]}, {sheet['contest']}",
+                                     'publisher': 'ElectionsIreland.org (Christopher Took and Seán Donnelly)', 'url': sheet['electionsIreland'], 'accessed': '2026-12-07'})
     return out
 
 
