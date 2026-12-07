@@ -90,7 +90,7 @@ test('fix 3: the Elections page versions every module its views reach, and its e
     assert.equal(map[path], `${path}?v=${token(path.slice(1))}`, `${path} is versioned by the import map`);
   }
   assert.ok(html.includes(`src="/apps/elections/app.js?v=${token('apps/elections/app.js')}"`), 'the entry script carries its token');
-  assert.match(html, /href="\/apps\/elections\/elections\.css\?v=[0-9a-f]{12}"/);
+  assert.match(html, /href="\/build\/elections\.css\?v=[0-9a-f]{12}"/);
 });
 
 test('fix 3: the failure panel says the site was updated after a deploy, and offers a reload', () => {
