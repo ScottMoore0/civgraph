@@ -45,12 +45,12 @@ warnings.filterwarnings('ignore')
 from hist_census_paths import MAIN, MAPS, OUT  # noqa: E402,F401  (MAIN, OUT: re-exported to the other drivers)
 CRS = 'EPSG:29902'   # Irish Grid, metres
 LAYERS = {
-    '1926': 'electoral-divisions/NorthernIrelandDEDs1926.fgb',
+    '1926': 'electoral-divisions/NorthernIrelandDEDs1926_v2.fgb',
     '1937': 'electoral-divisions/NI_DEDs_1935-06-26_v2_partial.fgb',   # the edition ded-1936-04-01 uses
     '1951': 'electoral-divisions/NI_DEDs_1950-04-01_v2_partial.fgb',
     '1961': 'electoral-divisions/NI_DEDs_1958-04-01_v2_partial.fgb',
 }
-FULL_1926 = 'electoral-divisions/NorthernIrelandDEDs1926.fgb'
+FULL_1926 = 'electoral-divisions/NorthernIrelandDEDs1926_v2.fgb'
 DZ = 'census-areas/DZ2021.fgb'
 SETTLEMENTS = 'physical/Settlements_2015.fgb'
 
