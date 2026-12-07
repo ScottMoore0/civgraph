@@ -383812,6 +383812,228 @@
       ]
     },
     {
+      "batch": "seanad-certificates-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/seanad-eireann/1987-04-25/university-of-dublin.json",
+      "category": "gap-fill",
+      "source": {
+        "title": "Houses of the Oireachtas Library, DL036017: Seanad General Election 1987: Certificate of the Result of the Poll for the Constituency of the University of Dublin (14 April 1987), p. 2 of the scan",
+        "publisher": "Houses of the Oireachtas",
+        "url": "https://web.archive.org/web/20261025010503/https://opac.oireachtas.ie/AWData/Library3/Library2/DL036017.pdf",
+        "accessed": "2026-12-07",
+        "kind": "official"
+      },
+      "reason": "Held from the Houses of the Oireachtas member list with the 3 members elected; all 2 counts and the 4 other candidates are from the returning officer's certificate, where every count adds up to the valid poll and the same 3 are elected. The certificate prints no parties, so the other candidates have none. Mrs C. I. B. McGuinness is Catherine McGuinness: the outgoing University of Dublin senator, Catherine Isabel Brigid on the 1983 certificate and Mrs C. I. B. here.",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Candidates_Recorded",
+          "value": ""
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Valid_Poll",
+          "value": "8548"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Quota",
+          "value": "2138"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "14737"
+        },
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Spoiled",
+          "value": "16"
+        },
+        {
+          "op": "replaceCountRows",
+          "rows": [
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "1",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "2180",
+              "Transfers": "",
+              "Total_Votes": "2180",
+              "Status": "Elected",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "2",
+              "Count_Number": "2",
+              "Firstname": "Shane",
+              "Surname": "Ross",
+              "candidateName": "Shane Ross",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "2180",
+              "Transfers": "0",
+              "Total_Votes": "2180",
+              "Status": "",
+              "Occurred_On_Count": "1",
+              "source_person_id": "ie:16683"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "1",
+              "Firstname": "Mary",
+              "Surname": "Robinson",
+              "candidateName": "Mary Robinson",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "2123",
+              "Transfers": "",
+              "Total_Votes": "2123",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:22221"
+            },
+            {
+              "Candidate_Id": "1",
+              "Count_Number": "2",
+              "Firstname": "Mary",
+              "Surname": "Robinson",
+              "candidateName": "Mary Robinson",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "2123",
+              "Transfers": "98",
+              "Total_Votes": "2221",
+              "Status": "Elected",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:22221"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "1",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "2101",
+              "Transfers": "",
+              "Total_Votes": "2101",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "3",
+              "Count_Number": "2",
+              "Firstname": "David",
+              "Surname": "Norris",
+              "candidateName": "David Norris",
+              "Party_Name": "Independent",
+              "Candidate_First_Pref_Votes": "2101",
+              "Transfers": "159",
+              "Total_Votes": "2260",
+              "Status": "Elected",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:16894"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "1",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1170",
+              "Transfers": "",
+              "Total_Votes": "1170",
+              "Status": "",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:20446"
+            },
+            {
+              "Candidate_Id": "5",
+              "Count_Number": "2",
+              "Firstname": "Catherine",
+              "Surname": "McGuinness",
+              "candidateName": "Catherine McGuinness",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "1170",
+              "Transfers": "62",
+              "Total_Votes": "1232",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2",
+              "source_person_id": "ie:20446"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "1",
+              "Firstname": "B.",
+              "Surname": "O'Rafferty",
+              "candidateName": "B. O'Rafferty",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "562",
+              "Transfers": "",
+              "Total_Votes": "562",
+              "Status": "",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "6",
+              "Count_Number": "2",
+              "Firstname": "B.",
+              "Surname": "O'Rafferty",
+              "candidateName": "B. O'Rafferty",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "562",
+              "Transfers": "58",
+              "Total_Votes": "620",
+              "Status": "Excluded",
+              "Occurred_On_Count": "2"
+            },
+            {
+              "Candidate_Id": "7",
+              "Count_Number": "1",
+              "Firstname": "F. von",
+              "Surname": "Prondzynski",
+              "candidateName": "F. von Prondzynski",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "224",
+              "Transfers": "",
+              "Total_Votes": "224",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "4",
+              "Count_Number": "1",
+              "Firstname": "W. J.",
+              "Surname": "McCormack",
+              "candidateName": "W. J. McCormack",
+              "Party_Name": "",
+              "Candidate_First_Pref_Votes": "188",
+              "Transfers": "",
+              "Total_Votes": "188",
+              "Status": "Excluded",
+              "Occurred_On_Count": "1"
+            },
+            {
+              "Candidate_Id": "nontransferable",
+              "Count_Number": "2",
+              "Firstname": "Non-transferable",
+              "Surname": "",
+              "candidateName": "Non-transferable",
+              "Party_Name": "Non-transferable",
+              "Candidate_First_Pref_Votes": "0",
+              "Transfers": "35",
+              "Total_Votes": "35",
+              "Status": "",
+              "Occurred_On_Count": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
       "batch": "core-pdfs-2026-12-03",
       "sourceFile": "data/elections-source/data/elections/seanad-eireann/1925-12-06/irish-free-state.json",
       "source": {
