@@ -60,6 +60,13 @@
       "summary": "A national contest's results by area (the presidential elections by Dáil constituency): per area, each candidate's figure at every count, the candidates named by their one national candidacy; areas is empty when the election has none"
     },
     {
+      "name": "outgoing",
+      "when": {
+        "view": "outgoing"
+      },
+      "summary": "A general election's sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name"
+    },
+    {
       "name": "list",
       "when": {
         "view": "list"
@@ -225,6 +232,9 @@
     },
     {
       "$ref": "#/$defs/areas"
+    },
+    {
+      "$ref": "#/$defs/outgoing"
     },
     {
       "$ref": "#/$defs/list"
@@ -607,6 +617,187 @@
         "title",
         "areaLabel",
         "areas"
+      ]
+    },
+    "outgoing": {
+      "description": "A general election's sitting members who lost their seats, and those who did not stand anywhere in it, worked out from the previous general election, the by-elections since and the recorded departures. held is false, and the lists empty, where the membership is not on file. unknown: seats whose members cannot be worked out; unsure: members whom the records cannot tell from a candidate of the same name",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "held": {
+          "type": "boolean"
+        },
+        "previous": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sitting": {
+          "type": "number"
+        },
+        "lost": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "personId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "personSlug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "party": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "colour": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "contest": {
+                "type": "string"
+              },
+              "contestSlug": {
+                "type": "string"
+              },
+              "byElection": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "stoodIn": {
+                "type": "object",
+                "properties": {
+                  "contest": {
+                    "type": "string"
+                  },
+                  "slug": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "contest",
+                  "slug"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "personId",
+              "personSlug",
+              "party",
+              "colour",
+              "contest",
+              "contestSlug",
+              "byElection",
+              "stoodIn"
+            ]
+          }
+        },
+        "notStanding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "personId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "personSlug": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "party": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "colour": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "contest": {
+                "type": "string"
+              },
+              "contestSlug": {
+                "type": "string"
+              },
+              "byElection": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "personId",
+              "personSlug",
+              "party",
+              "colour",
+              "contest",
+              "contestSlug",
+              "byElection"
+            ]
+          }
+        },
+        "unknown": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "contest": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "contest"
+            ]
+          }
+        },
+        "unsure": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "held",
+        "previous",
+        "sitting",
+        "lost",
+        "notStanding",
+        "unknown",
+        "unsure"
       ]
     },
     "list": {

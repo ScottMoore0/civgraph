@@ -3,11 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { couldBeOne, foldWords, heldApart, outgoingMembers } from '../../packages/core/src/outgoing-members.mjs';
-import { polls } from '../../packages/api/src/handlers/elections/outgoing.js';
+import { couldBeOne, foldWords, heldApart, outgoingMembers } from '@civgraph/core/outgoing-members.mjs';
+import { polls } from '@civgraph/api/handlers/elections/outgoing.js';
 import { OUTGOING_TEXT, outgoingFor } from '../../site/apps/elections/lib/outgoing.js';
-import { sittingMembers } from '../../packages/registries/src/browser/election-context-facts.mjs';
-import { loadRegistry, REPO_ROOT } from '../../packages/registries/src/index.mjs';
+import { sittingMembers } from '@civgraph/registries/browser/election-context-facts.mjs';
+import { loadRegistry, REPO_ROOT } from '@civgraph/registries/index.mjs';
 
 const who = (personId, name, elected = false, ids = []) => ({ personId, name, party: 'P', elected, ids });
 const seat = (name, seats, candidates, more = {}) => ({ name, slug: foldWords(name).replace(/ /g, '-'), seats, candidates, ...more });
