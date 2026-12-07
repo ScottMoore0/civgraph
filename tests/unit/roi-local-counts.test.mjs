@@ -46,9 +46,12 @@ const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string
   '1991-06-27': { areas: 177, without: ['galway-no-1.json', 'granard.json', 'longford.json', 'mallow.json'] },
   // Baltinglass waits for a redirect from the published page of Thomas Green, whom the book calls Maura Greene.
   '1985-06-20': { areas: 177, without: ['ballyfermot.json', 'baltinglass.json', 'boyle.json', 'cork-north-central.json', 'cork-north-east.json', 'cork-south-central.json', 'cork-south-west.json', 'cork-south.json', 'donaghmede.json', 'drumcondra.json', 'finglas.json', 'loughrea.json', 'naas.json', 'north-inner-city.json', 'pembroke.json', 'skibereen.json', 'terenure.json', 'tullow.json'] },
+  // Thirty-five of these are empty files named after areas of other years: the book has no sheet for them.
+  // Eight sheets have running totals hidden by the binding; Ardee, Limerick No. 4 and Wexford wait for the owner (who was elected).
+  '1979-06-07': { areas: 184, without: ['ardee.json', 'athlone-roscommon.json', 'balbriggan.json', 'ballaghaderreen.json', 'ballyragget.json', 'blackrock.json', 'boyle.json', 'cabra.json', 'castleknock.json', 'celbridge.json', 'clondalkin.json', 'clonskeagh.json', 'donaghmede.json', 'drogheda-rural.json', 'drogheda-urban.json', 'drumcliff.json', 'drumcondra.json', 'dundalk-rural.json', 'dundalk-urban.json', 'emo.json', 'ennis.json', 'finglas.json', 'galway-no-1.json', 'galway-no-2.json', 'galway-no-3.json', 'glencullen.json', 'greenhills.json', 'greystones.json', 'howth.json', 'killaloe.json', 'letterkenny.json', 'limerick-no-4.json', 'mid-kerry.json', 'miltown-malbay.json', 'mulhuddart.json', 'mullingar-lough-owel.json', 'mullingar-urban.json', 'naas.json', 'rathfarnham.json', 'south-inner-city.json', 'stillorgan.json', 'strokestown.json', 'swords.json', 'tallaght-oldbawn.json', 'tallaght-rathcoole.json', 'tallaght.json', 'tullaroan.json', 'wexford.json'] },
 });
 
-test('RLC-01 every area from 1985 to 2024 has a count file, but for the sheets that do not close', () => {
+test('RLC-01 every area from 1979 to 2024 has a count file, but for the sheets that do not close', () => {
   for (const [date, { areas, without }] of Object.entries(NO_COUNT_FILE)) {
     const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
     const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));

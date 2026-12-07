@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment",
+  "pageTitle": "Local Elections, 1979",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=104",
+  "pages": "p. 96",
+  "sectionTitle": "Granard LEA, Longford County Council",
+  "electionDate": "1979-06-07",
+  "constituency": "Granard",
+  "numCounts": 6,
+  "note": "Every count from the Department of the Environment, Local Elections, 1979, p. 96 (Granard LEA).",
+  "meta": {
+    "electorate": 2535,
+    "valid_poll": 2048,
+    "quota": 513,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of Briody's votes",
+    "Transfer of Kilbride's surplus",
+    "Transfer of Lynch's votes",
+    "Transfer of McCarthy's surplus",
+    "Transfer of Gilligan's votes"
+  ],
+  "nonTransferable": [
+    0,
+    7,
+    7,
+    11,
+    11,
+    74
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Patrick Briody",
+      "party": "Independent",
+      "printedName": "BRIODY, Patrick (Non-Party)",
+      "counts": [
+        80
+      ],
+      "lastCount": 1,
+      "status": "Excluded"
+    },
+    {
+      "id": "2",
+      "name": "Larry Cunningham",
+      "party": "Fianna Fáil",
+      "printedName": "CUNNINGHAM, Larry (F.F.)",
+      "counts": [
+        275,
+        295,
+        298,
+        367,
+        403,
+        438
+      ],
+      "lastCount": 6,
+      "status": "Not Elected"
+    },
+    {
+      "id": "3",
+      "name": "John Gilligan",
+      "party": "Fine Gael",
+      "printedName": "GILLIGAN, John (F.G.)",
+      "counts": [
+        236,
+        256,
+        271,
+        283,
+        285
+      ],
+      "lastCount": 5,
+      "status": "Excluded"
+    },
+    {
+      "id": "4",
+      "name": "Tom Kilbride",
+      "party": "Fine Gael",
+      "printedName": "KILBRIDE, Thomas (F.G.)",
+      "counts": [
+        556,
+        556,
+        513,
+        513,
+        513,
+        513
+      ],
+      "electedAt": 1,
+      "electedOrder": 1,
+      "lastCount": 6,
+      "status": "Elected"
+    },
+    {
+      "id": "5",
+      "name": "Brian Lynch",
+      "party": "Fianna Fáil",
+      "printedName": "LYNCH, Brian (F.F.)",
+      "counts": [
+        215,
+        223,
+        226
+      ],
+      "lastCount": 3,
+      "status": "Excluded"
+    },
+    {
+      "id": "6",
+      "name": "Michael McCarthy",
+      "party": "Fianna Fáil",
+      "printedName": "McCARTHY, Michael J. (F.F.)",
+      "counts": [
+        430,
+        439,
+        447,
+        559,
+        513,
+        513
+      ],
+      "electedAt": 4,
+      "electedOrder": 2,
+      "lastCount": 6,
+      "status": "Elected"
+    },
+    {
+      "id": "7",
+      "name": "Jim Reilly",
+      "party": "Fine Gael",
+      "printedName": "REILLY, James (F.G.)",
+      "counts": [
+        256,
+        272,
+        286,
+        315,
+        323,
+        510
+      ],
+      "electedAt": 6,
+      "electedOrder": 3,
+      "lastCount": 6,
+      "status": "Elected"
+    }
+  ]
+}
