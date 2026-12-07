@@ -34,6 +34,11 @@ node scripts/publish/layers.mjs --ids deds-ni-1926-vector --no-build
 - `maps-test.json` already names the new CDN address, so **the map has no tiles until the upload is done**. `layers.mjs` verifies the upload and writes `byteRangeVerifiedAt`; until then `check:map-tiles` fails on that one field. Commit the metadata it writes.
 - Then `npm run rebuild -- --landing`.
 
+## Checks
+- `check:stream` OK (2,656 unit tests). `check:fast`: 85 of 86 pass; `check:map-tiles` fails only on `byteRangeVerifiedAt`, as above. `test:catalogue` 104 pass.
+- `test:browser:maps`: 53 pass, 1 fails: a person's Election history table in `election-layout.spec.cjs` stayed empty. This worktree has no records database. Run it again after the landing rebuild.
+- `intake parity tailte-osi --step larne-1926`: 2 outputs identical.
+
 ## Architecture rules
 - Rules touched: R1 (one new script in the existing `tailte-osi` unit, a step of its plugin), R13 (new file names only; the old files stay)
 - Exceptions added: none; baseline entries added: none
