@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "description": "Reviewed decisions on the pre-1973 Northern Ireland council candidates' names that the forename fills held for review (data/elections/ni-local/name-review.csv; review of 29 Nov 2026, owner-approved). Each decision is keyed by contest file and the name as read (candidateName). 'resolved': the forename the evidence settles, applied to the cleaned name only, by scripts/ingest/ni-local/build-forename-fills.mjs (reviewed-same-ward-record: a written-out forename of the surname in the same council and ward or division within fifteen years, under another person record, with no rival of the surname there; reviewed-same-person: the same person record writes it out, in the same council or one whose area takes in the place; reviewed-newspaper: a newspaper report of the time names the candidate in full, or, with a note saying so, names the same person record's candidacy in the same council and ward within fifteen years, with no rival of the surname and initial there (wave 43); reviewed-directory: the Belfast and Ulster Directory's list of the council's members, in an edition one to three years after the poll, names the only member of that surname and initial in full (wave 43, 6 Dec 2026)). 'kept': the printed form stays (kept-woman-title: a woman's title is never filled; kept-as-printed: the evidence goes no further). Citations name the source, date and page and say what it states, paraphrased; nothing is quoted. The name as printed and candidateName are never changed, and no person id is changed: a resolution that would join two person records is listed for the owner, not made.",
  "counts": {
-  "resolved": 1245,
+  "resolved": 1246,
   "kept": 138
  },
  "decisions": {
@@ -30110,6 +30110,30 @@
      }
     ],
     "note": "the East Tyrone M.P., person 103894 (w48-identities, 7 Dec 2026); held as middle-differs only because his 1955 row prints Joseph Stewart"
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/dock.json": {
+   "G. Fitt": {
+    "decision": "resolved",
+    "rule": "reviewed-newspaper",
+    "confidence": "high",
+    "first": "Gerard",
+    "citations": [
+     {
+      "source": "Irish Press (Irish Newspaper Archives)",
+      "date": "1967-05-18",
+      "page": "p. 1",
+      "url": "https://irishnewsarchive.com/?a=d&d=IPR19670518.1.1",
+      "states": "the alderman returned for Dock with 2,499 votes is Gerry Fitt, the Stormont and Westminster M.P., until then a councillor"
+     },
+     {
+      "source": "Irish News (Irish Newspaper Archives)",
+      "date": "1958-03-10",
+      "page": "p. 5",
+      "url": "https://irishnewsarchive.com/?a=d&d=INW19580310.1.5",
+      "states": "the Dock Irish Labour candidate for Stormont is nominated as Gerard Fitt"
+     }
+    ]
    }
   }
  }

@@ -3,7 +3,7 @@
  "description": "Forenames filled into the cleaned names of pre-1973 Northern Ireland council candidates who were printed with an initial or a surname only (owner approval of 28 Nov 2026, layer 2). Each fill names the forename, the rule (same-person-forename: the same person on the person registry, the same council and ward or division, within 15 years, one forename only, no rival of the surname there; packages/core/src/printed-names.mjs decideForenameFill), the person id and the contests whose candidacies wrote the forename out. The manifest build applies a fill to the cleaned name only; the name as printed and candidateName are unchanged. Written by scripts/ingest/ni-local/build-forename-fills.mjs; held cases are in name-review.csv. A fill whose rule begins reviewed- settles a held case from the reviewed decisions (name-review-decisions.json), where its citations are.",
  "counts": {
   "filled": 3012,
-  "reviewed": 1245
+  "reviewed": 1246
  },
  "fills": {
   "data/elections-source/data/elections/antrim-county-council/1930-06-05/islandmagee.json": {
@@ -15990,6 +15990,14 @@
       "ward": "clifton"
      }
     ]
+   }
+  },
+  "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/dock.json": {
+   "G. Fitt": {
+    "first": "Gerard",
+    "rule": "reviewed-newspaper",
+    "personId": 62512,
+    "evidence": []
    }
   },
   "data/elections-source/data/elections/belfast-county-borough-council-aldermen/1967-05-17/duncairn.json": {
