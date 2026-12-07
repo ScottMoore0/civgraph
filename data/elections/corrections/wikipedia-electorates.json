@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only.",
+ "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only. Stream w48-small-data (7 Dec 2026, owner approval): Mayo 1846 was removed, because its 1,551 is the 1847 register's and no 1846 figure was found (Dod's Parliamentary Companion for 1847 repeats the 1841 register's 1,064); four boroughs of 1830-31 whose figure the History of Parliament's estimate differs from say so (differsFrom: the page and its estimate of the number qualified to vote).",
  "records": [
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/north-antrim.json",
@@ -3682,18 +3682,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1846-03-02/mayo.json",
-   "election": "house-of-commons-of-the-united-kingdom__1846-03-02",
-   "constituency": "Mayo",
-   "electorate": 1551,
-   "turnoutPct": 57.6,
-   "source": {
-    "title": "Mayo (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Mayo_(UK_Parliament_constituency)",
-    "revid": 1353522508
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1842-01-29/dublin-city.json",
    "election": "house-of-commons-of-the-united-kingdom__1842-01-29",
    "constituency": "Dublin City",
@@ -4141,6 +4129,11 @@
     "title": "Galway Borough",
     "url": "https://en.wikipedia.org/wiki/Galway_Borough",
     "revid": 1327619893
+   },
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Galway",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/galway",
+    "figure": "about 2,100 in 1831"
    }
   },
   {
@@ -4239,6 +4232,11 @@
     "title": "Londonderry City (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Londonderry_City_(UK_Parliament_constituency)",
     "revid": 1373582857
+   },
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Londonderry",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/londonderry",
+    "figure": "about 450"
    }
   },
   {
@@ -4384,6 +4382,11 @@
     "title": "Wexford (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Wexford_(UK_Parliament_constituency)",
     "revid": 1372151689
+   },
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Wexford",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/wexford",
+    "figure": "about 150, rising to 483 by 1831"
    }
   },
   {
@@ -4508,6 +4511,11 @@
     "title": "Drogheda (UK Parliament constituency)",
     "url": "https://en.wikipedia.org/wiki/Drogheda_(UK_Parliament_constituency)",
     "revid": 1329961282
+   },
+   "differsFrom": {
+    "title": "The History of Parliament: the House of Commons 1820-1832, Drogheda",
+    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/drogheda",
+    "figure": "about 650, rising to 936 in 1831"
    }
   },
   {
