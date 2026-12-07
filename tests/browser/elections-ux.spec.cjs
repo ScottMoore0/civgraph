@@ -204,3 +204,59 @@ test.describe('Civgraph Elections: Dáil change across new boundaries', () => {
     await expect(change.locator('table')).toHaveCount(0);
   });
 });
+
+// Stream w48-site, 7 Dec 2026 (owner's approval C15).
+test.describe('Civgraph Elections: the sitting members who lost or did not stand', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+  const lists = (page) => page.locator('[data-outgoing]');
+  const names = (page, id) => page.locator(`[data-outgoing-list="${id}"] li`);
+
+  // The counts agree with Wikipedia's lists for the three elections (checked 7 Dec 2026).
+  for (const [key, lost, not, someone] of [
+    ['dail-eireann-2024-11-29', 26, 30, 'Leo Varadkar'],
+    ['dail-eireann-2020-02-08', 35, 18, 'Enda Kenny'],
+    ['house-of-commons-of-the-united-kingdom-2024-07-04', 3, 4, 'Michelle Gildernew'],
+  ]) {
+    test(`${key}: ${lost} lost and ${not} did not stand`, async ({ page }) => {
+      await page.goto(`/elections/${key}/`);
+      await expect(names(page, 'lost')).toHaveCount(lost, SLOW);
+      await expect(names(page, 'not-standing')).toHaveCount(not);
+      await expect(page.locator('[data-outgoing-list="not-standing"]')).toContainText(someone);
+      await expect(lists(page)).not.toContainText(/retire/i);
+    });
+  }
+
+  test('a body with co-options says why there are no lists; a by-election has no section', async ({ page }) => {
+    await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
+    await expect(lists(page)).toContainText('members who came in by co-option between elections are not on file', SLOW);
+    await expect(lists(page).locator('li')).toHaveCount(0);
+    await page.goto('/elections/dail-eireann-2021-07-08/');
+    await rendered(page);
+    await expect(lists(page)).toHaveCount(0);
+  });
+
+  for (const [width, scheme] of [[375, 'light'], [375, 'dark'], [1280, 'light'], [1280, 'dark']]) {
+    test(`at ${width} px in ${scheme}: no accessibility fault and no sideways scroll`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.goto('/elections/dail-eireann-2024-11-29/');
+      await expect(names(page, 'lost')).toHaveCount(26, SLOW);
+      const axe = await new AxeBuilder({ page }).include('[data-outgoing]').analyze();
+      expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+      if (process.env.ELECTIONS_SHOTS) await lists(page).screenshot({ path: path.join(process.env.ELECTIONS_SHOTS, `outgoing-${width}-${scheme}.png`) });
+    });
+  }
+});
+
+test.describe('Civgraph Elections: December 1918', () => {
+  test.skip(!RECORDS, 'needs the records build (npm run records:build)');
+  test('one Irish Parliamentary row with its labels as printed, and Cork City for "Cork(2)"', async ({ page }) => {
+    await page.goto('/elections/dail-eireann-1918-12-14/');
+    const parties = page.locator('.el-parties');
+    await expect(parties.locator('tr', { hasText: 'Irish Parliamentary' })).toHaveCount(1, SLOW);
+    await expect(parties.locator('tr', { hasText: 'Irish Parliamentary' })).toContainText('as printed: ');
+    await expect(page.locator('.el-contests')).toContainText('Cork City');
+    await expect(page.locator(VIEW)).not.toContainText('Cork(2)');
+  });
+});
