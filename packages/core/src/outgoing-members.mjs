@@ -10,6 +10,8 @@
  *     the by-election's cause names, else the one member who also sat for another seat (elected for
  *     two, and gave this one up). Where none of these says who left, the seat is `unknown` and
  *     nobody is listed for it;
+ *   - where members are replaced without by-elections (the Northern Ireland Assembly), the official
+ *     membership on a date near the end of the term says who left and who came in (`replaced`);
  *   - a member on record as having left or died before the poll was not sitting (a seat still
  *     empty when the election came).
  * A member who stood anywhere in the election, under the same person id, stood. A member who is not
@@ -27,8 +29,10 @@
  *   keys: the seat's identities besides its name (its slug, the map area it matched)
  * @typedef {{ date: string, contests: readonly Contest[] }} Poll
  * @typedef {{ personId: string, left: string }} Departure
- * @typedef {{ personId: string | null, personSlug: string | null, name: string, party: string | null, colour: string | null, seat: string, seatSlug: string, byElection: string | null }} Member
- *   byElection: the date of the by-election the member came in at, else null
+ * @typedef {{ left: readonly string[], joined: ReadonlyArray<{ personId: string | null, name: string, party: string | null, seat: string, slug?: string | null, colour?: string | null, ids?: readonly string[] }> }} Replaced
+ *   left: person ids; joined: who came in, by the seat's name; a member who changed seats is in both
+ * @typedef {{ personId: string | null, personSlug: string | null, name: string, party: string | null, colour: string | null, seat: string, seatSlug: string, byElection: string | null, replacement?: boolean }} Member
+ *   byElection: the date of the by-election the member came in at, else null; replacement: came in between elections without one
  * @typedef {Member & { stoodIn: string, stoodInSlug: string }} Loser
  * @typedef {{ lost: Loser[], notStanding: Member[], unknown: string[], unsure: string[], sitting: number, vacant: number }} Outgoing
  */
@@ -80,10 +84,10 @@ function seatOfCause(seats, c) {
 const identities = (c) => [`name:${foldWords(c.name)}`, ...(c.keys || [])];
 
 /**
- * @param {{ previous: Poll, between: readonly Poll[], current: Poll, departures?: readonly Departure[] }} input
+ * @param {{ previous: Poll, between: readonly Poll[], current: Poll, departures?: readonly Departure[], replaced?: Replaced | undefined }} input
  * @returns {Outgoing}
  */
-export function outgoingMembers({ previous, between, current, departures = [] }) {
+export function outgoingMembers({ previous, between, current, departures = [], replaced }) {
   /** @type {Map<string, string>} when each person left, the first time since the previous election */
   const left = new Map();
   for (const d of [...departures].sort((a, b) => a.left.localeCompare(b.left))) {
@@ -130,10 +134,21 @@ export function outgoingMembers({ previous, between, current, departures = [] })
       }
     }
   }
-
-  const standing = current.contests.flatMap((c) => c.candidates.map((x) => ({ ...x, contest: c.name, contestSlug: c.slug })));
   /** @type {Map<string, readonly string[]>} */
   const idsOf = new Map();
+  if (replaced) {
+    for (const seat of seats) seat.members = seat.members.filter((m) => !m.personId || !replaced.left.includes(m.personId));
+    for (const j of replaced.joined) {
+      const contest = previous.contests.find((c) => foldWords(c.name) === foldWords(j.seat));
+      const seat = contest && byKey.get(`name:${foldWords(contest.name)}`);
+      if (!seat) { unplaced.push(j.seat); continue; }
+      seat.members = [...seat.members, { personId: j.personId, personSlug: j.slug || null, name: j.name, party: j.party, colour: j.colour || null, seat: contest.name, seatSlug: contest.slug, byElection: null, replacement: true }];
+      if (seat.members.length > seat.size) seat.known = false;
+      idsOf.set(j.personId || `${j.name}|${contest.name}`, j.ids || []);
+    }
+  }
+
+  const standing = current.contests.flatMap((c) => c.candidates.map((x) => ({ ...x, contest: c.name, contestSlug: c.slug })));
   for (const poll of [previous, ...between]) for (const c of poll.contests) for (const x of c.candidates) if (x.personId && x.ids?.length) idsOf.set(x.personId, x.ids);
   /** @type {Map<string, typeof standing>} */
   const byPerson = new Map();
@@ -158,7 +173,7 @@ export function outgoingMembers({ previous, between, current, departures = [] })
       const own = stood.find((s) => foldWords(s.contest) === foldWords(m.seat)) || stood[0];
       if (own) { out.lost.push({ ...m, stoodIn: own.contest, stoodInSlug: own.contestSlug }); continue; }
       const same = nameWords(m.name).join(' ');
-      const mine = (m.personId && idsOf.get(m.personId)) || [];
+      const mine = idsOf.get(id) || [];
       const unsure = standing.some((s) => !(s.personId && sittingIds.has(s.personId)) && couldBeOne(s.name, m.name)
         && (nameWords(s.name).join(' ') === same || foldWords(s.contest) === foldWords(m.seat)) && !heldApart(mine, s.ids || []));
       if (unsure) { out.unsure.push(m.name); continue; }

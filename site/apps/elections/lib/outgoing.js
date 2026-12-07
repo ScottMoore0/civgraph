@@ -11,6 +11,7 @@
 export const OUTGOING_TEXT = Object.freeze({
   heading: 'Sitting members who lost or did not stand',
   lead: 'Sitting members are those elected at the previous general election ({date}) and at by-elections since. Members recorded as having died or given up the seat before this election are left out.',
+  leadOfficial: 'Sitting members are those in office on {on}, shortly before the Assembly was dissolved: the members elected at the previous election ({date}) and those who replaced others since. The party shown is the one a member was elected for or came in for.',
   lost: 'Stood and lost ({n})',
   lostNone: 'No sitting member who stood lost.',
   notStanding: 'Did not stand ({n})',
@@ -18,6 +19,7 @@ export const OUTGOING_TEXT = Object.freeze({
   meaning: '“Did not stand” means not a candidate anywhere in this election. The records do not say why.',
   stoodIn: 'member for {seat}, stood in {contest}',
   byElection: 'elected at the by-election of {date}',
+  replacement: 'came in between elections',
   vacancies: 'For this body a death or resignation near the end of a term, with no by-election after it, is not always on file. Some members listed as not standing may have died or left before the election.',
   greatBritain: 'Contests in Great Britain are not on file, so a member who stood there is listed as not standing.',
   unknown: 'Not worked out, because the records do not say who held each seat: {names}.',
@@ -32,7 +34,7 @@ export const OUTGOING_TEXT = Object.freeze({
 const WHY_NOT = Object.freeze({ 'co-options': OUTGOING_TEXT.noCoOptions, replacements: OUTGOING_TEXT.noReplacements, nominees: OUTGOING_TEXT.noNominees });
 
 /**
- * @typedef {{ body: string, from: string, vacancies: string, elsewhere?: string, except?: readonly string[] }} GivenBody
+ * @typedef {{ body: string, from: string, vacancies: string, elsewhere?: string, except?: readonly string[], membership?: string }} GivenBody
  * @typedef {{ bodies: readonly GivenBody[], notHeld: ReadonlyArray<{ body: string, from: string, reason: string }> }} SittingMembers
  */
 

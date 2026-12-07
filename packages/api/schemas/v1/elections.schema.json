@@ -635,6 +635,12 @@
             "null"
           ]
         },
+        "membershipOn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "sitting": {
           "type": "number"
         },
@@ -682,6 +688,9 @@
                   "null"
                 ]
               },
+              "replacement": {
+                "type": "boolean"
+              },
               "stoodIn": {
                 "type": "object",
                 "properties": {
@@ -707,6 +716,7 @@
               "contest",
               "contestSlug",
               "byElection",
+              "replacement",
               "stoodIn"
             ]
           }
@@ -754,6 +764,9 @@
                   "string",
                   "null"
                 ]
+              },
+              "replacement": {
+                "type": "boolean"
               }
             },
             "required": [
@@ -764,7 +777,8 @@
               "colour",
               "contest",
               "contestSlug",
-              "byElection"
+              "byElection",
+              "replacement"
             ]
           }
         },
@@ -793,6 +807,7 @@
         "key",
         "held",
         "previous",
+        "membershipOn",
         "sitting",
         "lost",
         "notStanding",

@@ -23,14 +23,15 @@ export default {
     "body": "parliament-of-northern-ireland",
     "from": "1925-04-03",
     "vacancies": "partly"
-   }
-  ],
-  "notHeld": [
+   },
    {
     "body": "northern-ireland-assembly",
     "from": "2003-11-26",
-    "reason": "co-options"
-   },
+    "vacancies": "known",
+    "membership": "official"
+   }
+  ],
+  "notHeld": [
    {
     "body": "local-government",
     "from": "1977-05-18",

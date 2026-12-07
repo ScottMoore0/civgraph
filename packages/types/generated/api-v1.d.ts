@@ -103,6 +103,7 @@ export interface ElectionsOutgoingAnswer {
   key: string;
   held: boolean;
   previous: string | null;
+  membershipOn: string | null;
   sitting: number;
   lost: Array<{
     name: string;
@@ -113,6 +114,7 @@ export interface ElectionsOutgoingAnswer {
     contest: string;
     contestSlug: string;
     byElection: string | null;
+    replacement: boolean;
     stoodIn: {
       contest: string;
       slug: string;
@@ -129,6 +131,7 @@ export interface ElectionsOutgoingAnswer {
     contest: string;
     contestSlug: string;
     byElection: string | null;
+    replacement: boolean;
     [key: string]: unknown;
   }>;
   unknown: {

@@ -36,6 +36,8 @@ export function checkElectionContext(registry) {
     const twice = registry.sittingMembers.departures.filter((x) => x.body === d.body && x.personId === d.personId && x.left === d.left).length > 1;
     if (twice) errors.push(`sittingMembers.departures: ${d.name} (${d.personId}) leaves ${d.body} twice on ${d.left}`);
   }
+  const replaced = registry.sittingMembers.replacements.map((r) => r.election);
+  for (const key of new Set(replaced)) if (replaced.filter((r) => r === key).length > 1) errors.push(`sittingMembers.replacements: election ${key} is given twice`);
   return errors;
 }
 
@@ -56,14 +58,16 @@ export function browserElectionContext(registry) {
 
 /**
  * What the elections API works the sitting members out from (view=outgoing): the bodies it is given
- * for, and each body's departures as [person id, date]. Apart from the page's slice, which does not
+ * for, each body's departures as [person id, date], and by election the members who left and came in
+ * between elections without a by-election. Apart from the page's slice, which does not
  * need them.
  * @param {ElectionContextRegistry} registry
  */
 export function browserSittingMembers(registry) {
-  const { bodies, departures } = registry.sittingMembers;
+  const { bodies, departures, replacements } = registry.sittingMembers;
   return {
     bodies: structuredClone(bodies),
     departures: Object.fromEntries([...new Set(departures.map((d) => d.body))].map((body) => [body, departures.filter((d) => d.body === body).map((d) => [d.personId, d.left])])),
+    replacements: Object.fromEntries(replacements.map((r) => [r.election, { asOf: r.asOf, left: r.left.map((m) => m.personId), joined: structuredClone(r.joined) }])),
   };
 }

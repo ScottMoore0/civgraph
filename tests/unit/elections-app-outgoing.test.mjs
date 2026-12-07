@@ -62,6 +62,30 @@ test('a candidate of the same name who may be the member is not called not stand
   assert.equal(heldApart(['ei:1'], ['ei:1']), false);
 });
 
+test('members replaced without by-elections: who left, who came in, and a member who changed seats', () => {
+  const out = outgoingMembers({
+    previous: { date: '2017-01-01', contests: [seat('A', 2, [who('1', 'Ann One', true), who('2', 'Bob Two', true)]), seat('B', 2, [who('3', 'Cat Three', true), who('4', 'Dan Four', true)])] },
+    between: [],
+    current: { date: '2022-01-01', contests: [seat('A', 2, [who('1', 'Ann One'), who('8', 'Gil Eight')]), seat('B', 2, [who('2', 'Bob Two', true)])] },
+    replaced: {
+      left: ['2', '3', '4'],
+      joined: [{ personId: '2', name: 'Bob Two', party: 'P', seat: 'B' }, { personId: '5', name: 'Eve Five', party: 'P', seat: 'A' }, { personId: null, name: 'Gil Eight', party: 'P', seat: 'B', ids: ['niassembly:8'] }],
+    },
+  });
+  assert.deepEqual([names(out.lost), names(out.notStanding), out.unsure, out.unknown], [['Ann One'], ['Eve Five'], ['Gil Eight'], []]);
+  assert.deepEqual([out.sitting, out.notStanding[0].replacement], [4, true]);
+});
+
+test('each joined member has the person the official ids file gives, and the counts add up', () => {
+  const { replacements } = loadRegistry('election-context').sittingMembers;
+  const linked = new Set(JSON.parse(readFileSync(path.join(REPO_ROOT, 'data/elections/persons/official-person-ids.json'), 'utf8')).links.filter((l) => l.system === 'niassembly').map((l) => l.id));
+  assert.deepEqual(replacements.map((r) => [r.election.split('__')[1], r.members]), [['2003-11-26', 108], ['2007-03-07', 107], ['2011-05-05', 108], ['2016-05-05', 108], ['2017-03-02', 108], ['2022-05-05', 90]]);
+  for (const r of replacements) {
+    assert.equal((r.election.endsWith('2022-05-05') ? 90 : 108) - r.left.length + r.joined.length, r.members, r.election);
+    for (const j of r.joined) assert.equal(Boolean(j.personId), linked.has(j.officialId), `${r.election} ${j.name}`);
+  }
+});
+
 test('the API rows: an unopposed member was returned, and the cause is read from the notes', () => {
   const [poll] = polls([{ key: 'k', date: '1900-01-01', kind: 'general' }],
     [{ electionKey: 'k', seq: 0, name: 'A', slug: 'a', seats: 1, notes: '[{"label":"Cause","text":"Death of X"}]', area: 'l#3' }],
@@ -75,7 +99,8 @@ test('which pages have the lists, which say why not, and which show nothing', ()
   const page = (bodySlug, date, kind = 'general') => outgoingFor({ key: `${bodySlug}__${date}`, bodySlug, date, kind, contestType: 'election' }, sittingMembers);
   assert.deepEqual(page('dail-eireann', '2024-11-29'), { notes: [] });
   assert.deepEqual(page('house-of-commons-of-the-united-kingdom', '2024-07-04'), { notes: [OUTGOING_TEXT.greatBritain, OUTGOING_TEXT.vacancies] });
-  assert.deepEqual(page('northern-ireland-assembly', '2022-05-05'), { why: OUTGOING_TEXT.noCoOptions });
+  assert.deepEqual(page('northern-ireland-assembly', '2022-05-05'), { notes: [] });
+  assert.deepEqual(page('local-government', '2023-05-18'), { why: OUTGOING_TEXT.noCoOptions });
   for (const [body, date, kind] of [['dail-eireann', '2024-11-29', 'by-election'], ['dail-eireann', '1918-12-14'], ['house-of-commons-of-the-united-kingdom', '1922-11-15'], ['belfast-corporation', '1949-05-18']]) assert.equal(page(body, date, kind), null, `${body} ${date}`);
 });
 

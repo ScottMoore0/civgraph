@@ -211,11 +211,15 @@ test.describe('Civgraph Elections: the sitting members who lost or did not stand
   const lists = (page) => page.locator('[data-outgoing]');
   const names = (page, id) => page.locator(`[data-outgoing-list="${id}"] li`);
 
-  // The counts agree with Wikipedia's lists for the three elections (checked 7 Dec 2026).
+  // The counts agree with Wikipedia's lists for these elections (checked 7 Dec 2026).
   for (const [key, lost, not, someone] of [
     ['dail-eireann-2024-11-29', 26, 30, 'Leo Varadkar'],
     ['dail-eireann-2020-02-08', 35, 18, 'Enda Kenny'],
     ['house-of-commons-of-the-united-kingdom-2024-07-04', 3, 4, 'Michelle Gildernew'],
+    ['northern-ireland-assembly-2022-05-05', 9, 11, 'Paul Rankin'],
+    ['northern-ireland-assembly-2017-03-02', 19, 7, 'Martin McGuinness'],
+    ['northern-ireland-assembly-2016-05-05', 15, 16, 'Peter Robinson'],
+    ['northern-ireland-assembly-2011-05-05', 7, 17, 'Simpson Gibson'],
   ]) {
     test(`${key}: ${lost} lost and ${not} did not stand`, async ({ page }) => {
       await page.goto(`/elections/${key}/`);
@@ -226,8 +230,21 @@ test.describe('Civgraph Elections: the sitting members who lost or did not stand
     });
   }
 
+  test('the Assembly of 2011: the date of the membership, who came in between elections, and who is not listed', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await page.goto('/elections/northern-ireland-assembly-2011-05-05/');
+    await expect(lists(page)).toContainText('in office on 23 Mar 2011', SLOW);
+    await expect(names(page, 'not-standing').filter({ hasText: 'Simpson Gibson' })).toContainText('came in between elections');
+    await expect(lists(page)).toContainText('may be the same person: Pól Callaghan.');
+    const axe = await new AxeBuilder({ page }).include('[data-outgoing]').analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    if (process.env.ELECTIONS_SHOTS) await lists(page).screenshot({ path: path.join(process.env.ELECTIONS_SHOTS, 'outgoing-assembly-2011.png') });
+  });
+
   test('a body with co-options says why there are no lists; a by-election has no section', async ({ page }) => {
-    await page.goto('/elections/northern-ireland-assembly-2022-05-05/');
+    await page.goto('/elections/local-government-local-government-districts-2023-05-18/');
     await expect(lists(page)).toContainText('members who came in by co-option between elections are not on file', SLOW);
     await expect(lists(page).locator('li')).toHaveCount(0);
     await page.goto('/elections/dail-eireann-2021-07-08/');

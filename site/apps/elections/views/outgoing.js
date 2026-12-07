@@ -33,6 +33,7 @@ function memberHtml(key, m) {
   const more = [
     at && at.contest !== m.contest ? fill(T.stoodIn, { seat: m.contest, contest: at.contest }) : '',
     m.byElection ? fill(T.byElection, { date: fmtDate(m.byElection) }) : '',
+    m.replacement ? T.replacement : '',
   ].filter(Boolean).join('; ');
   return `<li>${url ? `<a href="${esc(url)}">${esc(m.name)}</a>` : esc(m.name)} ${partyChip(m.party || '', m.colour)}, ${seat}${more ? ` <span class="el-muted">(${esc(more)})</span>` : ''}</li>`;
 }
@@ -59,7 +60,7 @@ export async function mountOutgoing(root, detail, ctx) {
     data.unknown.length ? fill(T.unknown, { names: data.unknown.map((u) => u.contest).join(', ') }) : '',
     data.unsure.length ? fill(T.unsure, { names: data.unsure.join(', ') }) : '',
   ].filter(Boolean);
-  body.innerHTML = `<p class="el-muted">${esc(fill(T.lead, { date: fmtDate(String(data.previous || '').split('__')[1]) }))}</p>`
+  body.innerHTML = `<p class="el-muted">${esc(fill(data.membershipOn ? T.leadOfficial : T.lead, { date: fmtDate(String(data.previous || '').split('__')[1]), on: fmtDate(data.membershipOn || '') }))}</p>`
     + list('lost', T.lost, whole ? T.lostNone : '', data.lost) + list('not-standing', T.notStanding, whole ? T.notStandingNone : '', data.notStanding)
     + notes.map((n) => `<p class="el-muted">${esc(n)}</p>`).join('');
 }

@@ -10,12 +10,13 @@ export interface ElectionContextRegistry {
   sameNameComparison: string[];
   /** Where the Elections app lists the sitting members who lost their seats or did not stand (packages/core/src/outgoing-members.mjs works them out). */
   sittingMembers: {
-    /** The bodies it is given for, from a general election on. vacancies: whether every member who left a seat that was then not filled before the next general election is in `departures` (known), or only those whose date is held (partly). elsewhere: the body has seats whose contests Civgraph does not hold. */
+    /** The bodies it is given for, from a general election on. vacancies: whether every member who left a seat that was then not filled before the next general election is in `departures` (known), or only those whose date is held (partly). elsewhere: the body has seats whose contests Civgraph does not hold. membership official: members are replaced without by-elections, so it is given only for the elections in `replacements`. */
     bodies: Array<{
       body: Slug;
       from: Date;
       vacancies: "known" | "partly";
       elsewhere?: "great-britain";
+      membership?: "official";
       except?: ElectionKey[];
     }>;
     /** The bodies whose election pages say why it is not given: members came in between elections other than at by-elections, and those are not on file. */
@@ -30,6 +31,24 @@ export interface ElectionContextRegistry {
       personId: string;
       name: string;
       left: Date;
+      citations: Citations;
+    }[];
+    /** For a body of membership official: how the official membership on a date before an election (asOf) differs from the members elected at the previous general election. members: how many there were. left and joined: a member who changed seats is in both. A joined member's personId is the one data/elections/persons/official-person-ids.json gives the officialId (the Assembly's AIMS person id); with none, the person is not linked. */
+    replacements: {
+      election: ElectionKey;
+      asOf: Date;
+      members: number;
+      left: {
+        personId: string;
+        name: string;
+      }[];
+      joined: {
+        officialId: string;
+        personId?: string;
+        name: string;
+        party: string;
+        seat: string;
+      }[];
       citations: Citations;
     }[];
   };

@@ -107,6 +107,8 @@ export const ELECTIONS_API = Object.freeze({
        json_extract(candidacies.meta, '$.sourcePersonId') AS sourceId, json_extract(candidacies.meta, '$.officialPersonIds') AS officialIds
      FROM json_each(?1) w CROSS JOIN candidacies ON candidacies.election_key = w.value
      ORDER BY candidacies.election_key, candidacies.contest_seq, candidacies.ord`,
+  /** [ids JSON] -> { id, slug } of those persons, the first card of each last */
+  outgoingPersons: 'SELECT p.id, p.slug FROM json_each(?1) w CROSS JOIN person_cards p ON p.id = w.value ORDER BY p.ord DESC',
   /** [keyOrSlug] -> { key }: the key first, then the slug */
   keyFor: `SELECT key FROM ${T.elections} WHERE key = ?1 OR slug = ?1 ORDER BY (key = ?1) DESC, key LIMIT 1`,
   /** [] -> the election columns, every election by date */
