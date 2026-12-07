@@ -132,6 +132,45 @@ test('C03 a loaded map can be hidden and shown from the loaded-layers panel', as
   await expect.poll(() => page.evaluate((id) => window.uiController.onCheckMapVisible(id), LGD_NEWEST)).toBe(true);
 });
 
+test('C03b a 3D map tilts the view where the reader is, its Zoom button tilts it too, and a flat map after it is flat again', async ({ page }) => {
+  // Phelim Birch, 7 Dec 2026: "The 3D maps aren't rendering in 3D anymore".
+  const YORK = 'ni-lidar-york-street-pointcloud';
+  const camera = () => page.evaluate(() => { const { map } = window.__civgraphTest2.app.mapController; const c = map.getCenter(); return { lng: c.lng, zoom: map.getZoom(), pitch: map.getPitch(), moving: map.isMoving() }; });
+  const pitch = async () => { const c = await camera(); return c.moving ? -1 : Math.round(c.pitch); };
+  const jump = (zoom) => page.evaluate((z) => window.__civgraphTest2.app.mapController.map.jumpTo({ center: [-5.9275, 54.609], zoom: z, pitch: 0, bearing: 0 }), zoom);
+  await open(page, 'cat=places');
+  const r = row(page, 'lidar-point-clouds');
+  const more = r.locator('[data-cn-more]');
+  if (await more.count()) await more.click();
+  const chip = r.locator(`:scope > .cn-chips [data-cn-toggle="${YORK}"]`);
+
+  // Too small to see from the whole island: the view stays flat, and Zoom goes there tilted.
+  await jump(7);
+  await chip.click();
+  await expect.poll(() => loaded(page)).toContain(YORK);
+  await page.waitForTimeout(1000);
+  expect(await pitch()).toBe(0);
+  await r.locator(`:scope > .cn-chips [data-cn-act="zoom"][data-map="${YORK}"]`).click();
+  await expect.poll(pitch).toBe(60);
+  expect((await camera()).zoom).toBeGreaterThan(13);
+
+  // Off, then on again from a flat view over it: tilted in place.
+  await chip.click();
+  await expect.poll(() => loaded(page)).not.toContain(YORK);
+  await jump(15);
+  await chip.click();
+  await expect.poll(pitch).toBe(60);
+  const there = await camera();
+  expect(there.zoom).toBeCloseTo(15, 1);
+  expect(there.lng).toBeCloseTo(-5.9275, 3);
+
+  // A flat map once no 3D map is left: the tilt is undone.
+  await chip.click();
+  await expect.poll(() => loaded(page)).not.toContain(YORK);
+  await page.evaluate((id) => window.uiController.onMapLoad(id), LGD_NEWEST);
+  await expect.poll(pitch).toBe(0);
+});
+
 test('C04 a row\'s link and a map\'s link can be copied', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await open(page);

@@ -106,6 +106,7 @@ export class UiWiringMethods {
         // The map is drawn where the reader is looking: each layer's Zoom button goes to it
         // (Phelim Birch, 27 Nov 2026: "Loading a map shouldn't automatically zoom to it").
         await this.loadMap(mapId, { fit: false });
+        this.mapController.tiltInPlace?.(mapId);
       } catch (error) {
         this.navigationPush.clear();
         this.undoNavigationSince(navMark);

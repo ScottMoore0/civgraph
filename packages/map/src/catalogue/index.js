@@ -2062,7 +2062,13 @@ export class CatalogueNext {
   }
 
   /** @param {string} id */
-  zoom(id) { const b = this.boundsOf(id); if (b) app()?.mapController?.fitToBounds?.(b, { smooth: true }); }
+  zoom(id) {
+    const controller = app()?.mapController;
+    // A 3D map on the map is framed by its layer, which tilts the view.
+    if (controller?.is3dLayer?.(id)) { controller.fitToLayer?.(id); return; }
+    const b = this.boundsOf(id);
+    if (b) controller?.fitToBounds?.(b, { smooth: true });
+  }
   /** @param {string} id */
   details(id) { this.ui.showCatalogueDetailView?.(id, true); }
 
