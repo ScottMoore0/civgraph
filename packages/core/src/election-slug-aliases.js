@@ -37,6 +37,10 @@ export const ELECTION_SLUG_ALIASES = [
   // Killultagh's 1999 by-election was filed under its count date (1 July) until 13 Nov 2026; it is
   // filed by its poll date, 30 June 1999, as the Electoral Office's result sheet gives it.
   ['local-government-lisburn-1999-07-01', 'local-government-lisburn-1999-06-30'],
+  // The Republic's local elections of 1999 were filed under 10 June, the day Northern Ireland voted
+  // in the European election; the Republic voted on 11 June (owner approval, 7 Dec 2026). The
+  // referendum and the European election in Northern Ireland filed under 10 June are other bodies.
+  ['ireland-local-1999-06-10', 'ireland-local-1999-06-11'],
   // Athlone "26 July 1803" was the History of Parliament's date for William Handcock's return at
   // the 1802 general election, filed as a by-election of its own until 4 Dec 2026 (owner
   // approval): the round and its one contest go to the 1802 general election.

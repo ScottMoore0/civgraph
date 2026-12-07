@@ -10,25 +10,15 @@
  * Pure: no DOM, no module state. renameElectionDatesInParams edits the URLSearchParams it is
  * given, as before.
  */
+import { RENAMED_ELECTION_DATES } from '../../../core/src/election-date-renames.mjs';
 import { LEGACY_LAYER_ID_PREFIXES, legacyLayerId, renameLayerId } from '../../../core/src/layer-renames.mjs';
 
 // LEGACY_LAYER_ID_PREFIXES lives in packages/core/src/layer-renames.mjs (PKG-1: the records loader reads it too).
 export { LEGACY_LAYER_ID_PREFIXES };
 
-// Elections whose polling date was corrected, which changed their keys: old links keep working.
-// [body slug, old date, new date]. An old date may be a year alone that the new date continues
-// ("1961" -> "1961-05-17"): a key is rewritten only where the old date ends there, so the new key
-// (and another round of that year, "1961-06-29") is never rewritten again.
-// arch-ok R6: a redirect table of retired election keys (R13: old links keep working), not the list of bodies
-export const RENAMED_ELECTION_DATES = [
-  ['house-of-commons-of-the-united-kingdom', '1968-04-17', '1969-04-17'], // Mid Ulster by-election (Devlin)
-  ['house-of-commons-of-the-united-kingdom', '2011-06-06', '2011-06-09'], // Belfast West by-election
-  ['northern-ireland-assembly', '1983-04-27', '1983-04-20'], // Armagh by-election
-  // Belfast's 1961 triennial round, filed under the year until the Corporation's register of
-  // members (PRONI LA/7/1/CA/1/3) gave its poll date, Wednesday 17 May 1961 (11 Nov 2026).
-  ['belfast-county-borough-council', '1961', '1961-05-17'],
-  ['belfast-county-borough-council-aldermen', '1961', '1961-05-17']
-];
+// RENAMED_ELECTION_DATES lives in packages/core/src/election-date-renames.mjs (the API and the
+// Elections app answer the same old keys).
+export { RENAMED_ELECTION_DATES };
 
 /**
  * `text` with every `${prefix}${from}` that ends there (no digit, and no "-" and digit, after
@@ -57,11 +47,12 @@ export const RENAMED_ELECTION_BODIES = [
 export function renameElectionDatesInParams(params) {
   for (const [name, value] of [...params.entries()]) {
     let next = value;
-    for (const [body, from, to] of /** @type {Array<[string, string, string]>} */ (RENAMED_ELECTION_DATES)) {
-      next = renameKeyDate(renameKeyDate(next, `${body}__`, from, to), `${body}:`, from, to);
-      // The election's map layer id ("election-<body>-<date>"), as for renamed bodies below.
-      next = renameKeyDate(next, `election-${body}-`, from, to);
-      if (name === 'electionDate' && next === from && slugifyBody(params.get('electionBody')) === body) next = to;
+    for (const [body, from, to, bodyName = body] of RENAMED_ELECTION_DATES) {
+      next = renameKeyDate(next, `${body}__`, from, to);
+      // The link's own form ("<body name>:<date>") and the election's map layer id
+      // ("election-<body>-<date>"), as for renamed bodies below.
+      for (const b of new Set([body, bodyName])) next = renameKeyDate(renameKeyDate(next, `${b}:`, from, to), `election-${b}-`, from, to);
+      if (name === 'electionDate' && next === from && [body, bodyName].includes(slugifyBody(params.get('electionBody')))) next = to;
     }
     for (const [from, to, toName, date] of /** @type {Array<[string, string, string, string]>} */ (RENAMED_ELECTION_BODIES)) {
       next = next.split(`${from}__${date}`).join(`${to}__${date}`).split(`${from}:${date}`).join(`${to}:${date}`)
