@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { contestNotes } from '../../scripts/build/election-manifest/classify.mjs';
 import { wikipediaElectorateSource } from '../../scripts/build/election-manifest/records.mjs';
 
 /** @param {string} file @returns {any} */
@@ -51,4 +52,13 @@ test('W48-SD-03 four borough electorates say the History of Parliament differs; 
   }
   assert.equal(wikipediaElectorateSource({ source: { title: 'Drogheda' }, differsFrom: { title: 'The History of Parliament, Drogheda', figure: 'about 650' } }),
     'Wikipedia, Drogheda; The History of Parliament, Drogheda estimates the number qualified to vote differently (about 650)');
+});
+
+test('W48-SD-04 the Electorate note credits the shown figure as well as its own note in the file', () => {
+  const note = (/** @type {any} */ raw) => contestNotes(raw).find((n) => n.label === 'Electorate')?.text;
+  const Constituency = { countInfo: { Total_Electorate: '878' } };
+  assert.equal(note({ electorateNote: 'Number of voters: about 1,000' }), 'Number of voters: about 1,000');
+  assert.equal(note({ Constituency, electorateSource: 'Wikipedia, Londonderry', electorateNote: 'Number of voters: about 1,000' }), '878: Wikipedia, Londonderry. Number of voters: about 1,000');
+  assert.equal(note({ Constituency, electorateSource: 'Wikipedia, Galway; The History of Parliament estimates (about 2,100)', electorateNote: 'about 2,100 (History of Parliament)' }), '878: Wikipedia, Galway; The History of Parliament estimates (about 2,100)');
+  assert.equal(note({ Constituency }), undefined);
 });
