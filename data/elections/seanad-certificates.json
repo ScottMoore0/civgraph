@@ -1,0 +1,1733 @@
+{
+ "schemaVersion": 1,
+ "description": "Seanad general elections of 1973 to 1993: the counts on the returning officers' certificates of the result of the poll, as laid before the Houses of the Oireachtas and scanned by its library (opac.oireachtas.ie, offline on 7 Dec 2026; read from the Internet Archive's copies). Each candidate's total at every count, to the last count they were in; with the non-transferable and, on a panel, the value lost to fractions, every count adds up to the valid poll. printed: the name on the certificate. name, candidateId, party, sourcePersonId: as the contest is filed (winners: the member already held; others: ElectionsIreland.org's row for the candidate where electionsIreland is given). The certificates print no parties: party is empty where no source gives one. identity: why a defeated candidate is a senator already on file. Panel figures are values (1,000 a paper), university figures are papers. Written into source-checked-fixes.json by scripts/ingest/seanad/certificates.py.",
+ "contests": {
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/labour-panel.json": {
+   "election": "1993-02-17",
+   "contest": "Labour Panel",
+   "seats": 11,
+   "quota": 79917,
+   "validPoll": 959000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL046443: Seanad Election, 1993: Certificates of the Results of the Polls for the Panel Members (laid before the Houses 10 February 1993), pp. 23-26 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240701233336/https://opac.oireachtas.ie/AWData/Library3/Library2/DL046443.pdf",
+    "accessed": "2026-12-07"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=149",
+   "nonTransferable": [0, 0, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 2000, 2000, 2000, 2000, 5000, 5000, 6000, 6000, 9000, 9000, 9000, 9000, 9189],
+   "fractionsLost": [0, 0, 0, 0, 0, 0, 3, 6, 6, 6, 6, 6, 7, 7, 7, 20, 20, 20, 20, 43, 43, 43, 43],
+   "candidates": [
+    {
+     "printed": "Paddy Bourke",
+     "name": "Paddy Bourke",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:6463",
+     "candidateId": "20",
+     "totals": [29000, 29000, 29000, 29000, 29000, 29000, 29000, 29000]
+    },
+    {
+     "printed": "Terence Brennan",
+     "name": "Terence Brennan",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4150",
+     "candidateId": "18",
+     "totals": [30000, 30000, 31000, 31000, 33000, 33000, 33000, 33000, 33000, 33000]
+    },
+    {
+     "printed": "Joe Burke",
+     "name": "Joe Burke",
+     "party": "Progressive Democrats",
+     "sourcePersonId": "ei:897",
+     "candidateId": "13",
+     "totals": [48000, 48000, 48000, 48000, 53000, 53000, 53000, 53000, 53000, 53000, 53000, 57000, 57000, 57000, 58000, 58369, 59738, 59738]
+    },
+    {
+     "printed": "Donie Cassidy",
+     "name": "Donie Cassidy",
+     "candidateId": "2",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:16130",
+     "electedAt": 6,
+     "totals": [78000, 78000, 78000, 78000, 78000, 84000, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Michael Joe Cosgrave",
+     "name": "Michael Cosgrave",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4151",
+     "candidateId": "23",
+     "totals": [16000, 16000, 20000]
+    },
+    {
+     "printed": "Bill Cotter",
+     "name": "Bill Cotter",
+     "candidateId": "1",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:152",
+     "electedAt": 20,
+     "totals": [34000, 34000, 34000, 37000, 39000, 40000, 40000, 40000, 40000, 43000, 53000, 56000, 56000, 56000, 57000, 57738, 66738, 66738, 72738, 84404, 84404, 84404, 79917]
+    },
+    {
+     "printed": "Denis (Dino) Cregan",
+     "name": "Denis Cregan",
+     "candidateId": "3",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:543",
+     "electedAt": 19,
+     "totals": [55000, 55000, 56000, 56000, 56000, 56000, 56000, 56000, 57000, 65000, 69000, 69000, 69000, 69000, 69000, 69369, 77369, 77369, 81369, 81369, 79917, 79917, 79917]
+    },
+    {
+     "printed": "John Dennehy",
+     "name": "John Dennehy",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3102",
+     "candidateId": "21",
+     "totals": [28000, 28000, 28000, 28000, 28000]
+    },
+    {
+     "printed": "Frank Fahey",
+     "name": "Frank Fahey",
+     "candidateId": "4",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:10044",
+     "electedAt": 7,
+     "totals": [74000, 74000, 74000, 74000, 75000, 79000, 82400, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Shay Feely",
+     "name": "Shay Feely",
+     "party": "Irish Labour",
+     "sourcePersonId": "ei:4153",
+     "candidateId": "25",
+     "totals": [2000]
+    },
+    {
+     "printed": "Des Hanafin",
+     "name": "Des A Hanafin",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3215",
+     "candidateId": "12",
+     "totals": [46000, 47000, 49000, 49000, 49000, 51000, 51000, 51992, 53992, 53992, 54992, 57992, 57992, 63992, 64992, 66099, 68099, 68099, 71837, 72451, 73903, 73903, 74517]
+    },
+    {
+     "printed": "Mary Jackman",
+     "name": "Mary Jackman",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:556",
+     "candidateId": "19",
+     "totals": [24000, 24000, 25000, 29000, 32000, 32000, 32000, 32000, 32000]
+    },
+    {
+     "printed": "Dan Kiely",
+     "name": "Dan Kiely",
+     "candidateId": "11",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:4153",
+     "electedAt": 20,
+     "totals": [44000, 44000, 44000, 44000, 44000, 50000, 50000, 50000, 51000, 51000, 52000, 54000, 54258, 76754, 76754, 77123, 78123, 78849, 78849, 80691, 80691, 80691, 80691]
+    },
+    {
+     "printed": "Don Lydon",
+     "name": "Don Lydon",
+     "candidateId": "5",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:9333",
+     "electedAt": 12,
+     "totals": [67000, 67000, 67000, 67000, 67000, 70000, 70000, 70496, 71496, 71496, 73496, 80176, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Sean Lyons",
+     "name": "Seán Lyons",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:8810",
+     "candidateId": "17",
+     "totals": [28000, 28000, 29000, 30000, 31000, 31000, 31680, 31680, 36680, 36680, 36680]
+    },
+    {
+     "printed": "Jarlath McDonagh",
+     "name": "Jarlath McDonagh",
+     "candidateId": "7",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:10118",
+     "electedAt": 19,
+     "totals": [40000, 40000, 40000, 42000, 46000, 46000, 46000, 46000, 46000, 52000, 57000, 57000, 57000, 57000, 57000, 57369, 67369, 68095, 80095, 80095, 80095, 79917, 79917]
+    },
+    {
+     "printed": "Michael McGreal",
+     "name": "Michael McGreal",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:792",
+     "candidateId": "22",
+     "totals": [23000, 23000, 23000, 24000]
+    },
+    {
+     "printed": "Larry McMahon",
+     "name": "Larry McMahon",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:3035",
+     "candidateId": "24",
+     "totals": [13000, 13000]
+    },
+    {
+     "printed": "Sean Moloney",
+     "name": "Sean Maloney",
+     "candidateId": "6",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:633",
+     "electedAt": 15,
+     "totals": [46000, 46000, 46000, 46000, 46000, 46000, 46000, 46000, 56000, 56000, 56000, 58000, 58000, 58000, 91000, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Brian Mullooly",
+     "name": "Brian Mullooly",
+     "candidateId": "8",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:14357",
+     "electedAt": 23,
+     "totals": [49000, 49000, 49000, 49000, 49000, 52000, 52000, 52496, 52496, 52496, 52496, 53496, 53496, 64496, 67496, 68603, 68603, 68603, 69603, 71445, 71445, 71623, 75307]
+    },
+    {
+     "printed": "Daniel Neville",
+     "name": "Dan Neville",
+     "candidateId": "9",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:12033",
+     "electedAt": 17,
+     "totals": [35000, 35000, 37000, 41000, 46000, 46000, 46000, 46000, 46000, 54000, 62000, 64000, 64000, 64000, 65000, 65369, 81369, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Therese Ridge",
+     "name": "Therese Ridge",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:840",
+     "candidateId": "14",
+     "totals": [28000, 28000, 29000, 34000, 35000, 35000, 35000, 35000, 36000, 42000, 43000, 47000, 47000, 47000, 49000, 50107]
+    },
+    {
+     "printed": "Joe Sherlock",
+     "name": "Joe Sherlock",
+     "candidateId": "10",
+     "party": "Democratic Left",
+     "sourcePersonId": "ie:333",
+     "electedAt": 19,
+     "totals": [48000, 48000, 48000, 48000, 48000, 48000, 48000, 48000, 51000, 52000, 52000, 58000, 58000, 58000, 59000, 64166, 65904, 65904, 95904, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Eddie Wade",
+     "name": "Eddie Wade",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3818",
+     "candidateId": "16",
+     "totals": [36000, 36000, 36000, 36000, 36000, 38000, 38000, 38496, 38496, 38496, 38496, 39496, 39496]
+    },
+    {
+     "printed": "Jack Wall",
+     "name": "Jack Wall",
+     "party": "Irish Labour",
+     "sourcePersonId": "ei:4037",
+     "candidateId": "15",
+     "totals": [38000, 39000, 39000, 39000, 39000, 39000, 39000, 39000, 44000, 44000, 44000, 46000, 46000, 46000]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/industrial-and-commercial-panel.json": {
+   "election": "1993-02-17",
+   "contest": "Industrial and Commercial Panel",
+   "seats": 9,
+   "quota": 95801,
+   "validPoll": 958000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL046443: Seanad Election, 1993: Certificates of the Results of the Polls for the Panel Members (laid before the Houses 10 February 1993), pp. 17-20 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240701233336/https://opac.oireachtas.ie/AWData/Library3/Library2/DL046443.pdf",
+    "accessed": "2026-12-07"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=132",
+   "nonTransferable": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 63, 63, 63, 63, 63, 63, 2063, 2063, 2063, 3126, 3126, 3126, 3126, 13252],
+   "fractionsLost": [0, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 88, 91, 91, 91, 91, 91, 91, 91],
+   "candidates": [
+    {
+     "printed": "Olga Bennett",
+     "name": "Olga Bennett",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3664",
+     "candidateId": "20",
+     "totals": [16000, 16315, 16378, 16378, 16378, 16378, 18504, 18504, 18504]
+    },
+    {
+     "printed": "Eddie Bohan",
+     "name": "Eddie Bohan",
+     "candidateId": "1",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:20458",
+     "electedAt": 20,
+     "totals": [68000, 68063, 68063, 68063, 68063, 68063, 68063, 68063, 68063, 71126, 71126, 71189, 71189, 78189, 82189, 82252, 87252, 87803, 87803, 95803, 95803, 95803, 95801, 95801]
+    },
+    {
+     "printed": "Noel Brassil",
+     "name": "Noel Brassil",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4138",
+     "candidateId": "12",
+     "totals": [30000, 30063, 30063, 30063, 30063, 30063, 34063, 34063, 37063, 37126, 39126, 39126, 39126, 45126, 55126, 56252, 60315, 60315, 60315]
+    },
+    {
+     "printed": "Michael Connor-Scarteen",
+     "name": "Michael Connor Scarteen",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:409",
+     "candidateId": "14",
+     "totals": [31000, 31630, 31630, 31630, 31630, 31630, 31630, 31630, 31630, 31630, 32630, 36630, 39630, 39693, 39693]
+    },
+    {
+     "printed": "Richard Conroy",
+     "name": "Richard Conroy",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3150",
+     "candidateId": "16",
+     "totals": [33000, 33000, 33000, 33000, 34000, 34000, 35000, 35000, 36000, 38000, 38063, 38063, 38063]
+    },
+    {
+     "printed": "Liam Cosgrave",
+     "name": "Liam T. Cosgrave",
+     "candidateId": "2",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:9341",
+     "electedAt": 17,
+     "totals": [56000, 56378, 56378, 56378, 57378, 58378, 58378, 61378, 61441, 61567, 61567, 68567, 78630, 81630, 81693, 93693, 97693, 97693, 95801, 95801, 95801, 95801, 95801, 95801]
+    },
+    {
+     "printed": "Sylvester Cotter",
+     "name": "Sylvester Cotter",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:2753",
+     "candidateId": "24",
+     "totals": [11000, 11063, 11063, 11063, 11063]
+    },
+    {
+     "printed": "Andy Cotterell",
+     "name": "Andy Cotterrell",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4141",
+     "candidateId": "17",
+     "totals": [32000, 32126, 32126, 32126, 32126, 33126, 33126, 34126, 34126, 34189, 34189, 35189]
+    },
+    {
+     "printed": "Jim Doolan",
+     "name": "Jim Doolan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3233",
+     "candidateId": "25",
+     "totals": [10000, 10063, 10063, 10063]
+    },
+    {
+     "printed": "Sean Fallon",
+     "name": "Seán Fallon",
+     "candidateId": "3",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:2243",
+     "electedAt": 17,
+     "totals": [73000, 73756, 73756, 74756, 77756, 77756, 79756, 79819, 81882, 84945, 85945, 85945, 85945, 90945, 93945, 94008, 98008, 95801, 95801, 95801, 95801, 95801, 95801, 95801]
+    },
+    {
+     "printed": "Willie Farrell",
+     "name": "Willie Farrell",
+     "candidateId": "4",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:17472",
+     "electedAt": 20,
+     "totals": [50000, 50126, 50126, 50126, 51126, 51126, 51126, 51126, 53126, 57126, 57126, 57126, 57126, 67126, 69126, 70126, 79189, 79740, 80213, 96339, 96339, 95801, 95801, 95801]
+    },
+    {
+     "printed": "Ann Gallagher",
+     "name": "Ann Gallagher",
+     "candidateId": "5",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:16792",
+     "electedAt": 1,
+     "totals": [102000, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801, 95801]
+    },
+    {
+     "printed": "Peter Hanna",
+     "name": "Peter Hanna",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4144",
+     "candidateId": "26",
+     "eiFirstPreference": 10,
+     "totals": [1000, 1126, 1126]
+    },
+    {
+     "printed": "Michael Hegarty",
+     "name": "Michael Hegarty",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:112",
+     "candidateId": "11",
+     "totals": [31000, 31126, 31126, 31189, 31189, 34189, 34189, 35189, 35189, 35189, 38189, 44252, 50315, 50315, 50378, 60504, 61504, 61504, 61504, 63567, 63567, 63567, 63567]
+    },
+    {
+     "printed": "Cathy Honan",
+     "name": "Cathy Honan",
+     "candidateId": "6",
+     "party": "Progressive Democrats",
+     "sourcePersonId": "ie:11246",
+     "electedAt": 24,
+     "totals": [62000, 62630, 62630, 62630, 62630, 62693, 62693, 62693, 62693, 62693, 63756, 64819, 64819, 64819, 69819, 69882, 69882, 69882, 70355, 75418, 75418, 75418, 75418, 95733]
+    },
+    {
+     "printed": "Michael Howard",
+     "name": "Michael Howard",
+     "candidateId": "7",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:6736",
+     "electedAt": 24,
+     "totals": [48000, 48063, 48063, 48063, 48126, 49126, 49126, 52126, 52126, 52126, 57126, 60126, 65126, 66126, 66126, 76252, 76252, 76252, 76252, 78252, 79199, 79468, 79468, 96468]
+    },
+    {
+     "printed": "Michael Keating",
+     "name": "Michael Keating",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:7653",
+     "candidateId": "18",
+     "totals": [26000, 26126, 26126, 26189, 26189, 27189, 27189, 28189, 28189, 28252, 28252]
+    },
+    {
+     "printed": "Peter Kelleher",
+     "name": "Peter Kelleher",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4142",
+     "candidateId": "19",
+     "totals": [20000, 20126, 20126, 20126, 20126, 21126, 21126, 21126, 21126, 21189]
+    },
+    {
+     "printed": "Mick Lanigan",
+     "name": "Mick Lanigan",
+     "candidateId": "8",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:49",
+     "electedAt": 20,
+     "totals": [53000, 54008, 54008, 54008, 55008, 55008, 56071, 56071, 58071, 59071, 61071, 61071, 62071, 64071, 71071, 71071, 79197, 79748, 79748, 96748, 95801, 95801, 95801, 95801]
+    },
+    {
+     "printed": "Michael D. Lawlor",
+     "name": "Michael D Lawlor",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4139",
+     "candidateId": "13",
+     "totals": [38000, 38189, 38189, 38189, 38189, 38189, 38189, 38189, 38189, 40189, 40189, 40252, 40252, 40252, 42252, 42315]
+    },
+    {
+     "printed": "Shaun Lynch",
+     "name": "Shaun Lynch",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:718",
+     "candidateId": "22",
+     "totals": [13000, 13126, 13126, 13126, 13126, 14126, 14126]
+    },
+    {
+     "printed": "Denis Lyons",
+     "name": "Denis Lyons",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3285",
+     "candidateId": "21",
+     "totals": [17000, 17063, 17063, 17063, 17063, 17063, 17063, 17126]
+    },
+    {
+     "printed": "Jeanette McDonnell",
+     "name": "Jeanette McDonnell",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4143",
+     "candidateId": "23",
+     "totals": [11000, 11189, 11189, 11189, 12189, 12189]
+    },
+    {
+     "printed": "Vivian O'Callaghan",
+     "name": "Vivian O'Callaghan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4140",
+     "candidateId": "15",
+     "totals": [31000, 31126, 31126, 31126, 32126, 32126, 32126, 32126, 37126, 37126, 38126, 38126, 38126, 39126]
+    },
+    {
+     "printed": "Andrew O'Rorke",
+     "name": "Andrew O'Rorke",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4145",
+     "candidateId": "27",
+     "totals": [0, 63]
+    },
+    {
+     "printed": "Gerry Reynolds",
+     "name": "Gerry Reynolds",
+     "candidateId": "9",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:11589",
+     "electedAt": 24,
+     "totals": [55000, 55189, 55189, 55189, 55189, 57189, 57189, 62189, 62189, 62189, 65189, 70189, 80252, 80252, 80252, 85315, 85378, 85378, 85851, 87851, 87851, 87851, 87851, 101851]
+    },
+    {
+     "printed": "John Stafford",
+     "name": "John Stafford",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:219",
+     "candidateId": "10",
+     "totals": [40000, 40378, 40378, 40378, 41378, 41378, 43378, 43378, 45378, 48378, 50378, 51378, 51378, 54378, 60378, 60378, 65378, 65929, 66402, 73402, 73402, 73671, 73673, 75799]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/cultural-and-educational-panel.json": {
+   "election": "1993-02-17",
+   "contest": "Cultural and Educational Panel",
+   "seats": 5,
+   "quota": 160167,
+   "validPoll": 961000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL046443: Seanad Election, 1993: Certificates of the Results of the Polls for the Panel Members (laid before the Houses 10 February 1993), pp. 11-14 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240701233336/https://opac.oireachtas.ie/AWData/Library3/Library2/DL046443.pdf",
+    "accessed": "2026-12-07"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=66",
+   "nonTransferable": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2000, 2000, 2000, 7000, 20000, 20000, 26000, 26000, 33911, 120488],
+   "fractionsLost": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 3, 3, 3],
+   "candidates": [
+    {
+     "printed": "Jack Bourke",
+     "name": "Jack Bourke",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:583",
+     "candidateId": "11",
+     "totals": [47000, 47000, 47000, 49000, 49000, 49000, 49000, 49000, 53000, 56000, 61000, 67000, 67000]
+    },
+    {
+     "printed": "Daniel Joseph Boyle",
+     "name": "Dan Boyle",
+     "party": "Green/Comhaontas Glas",
+     "sourcePersonId": "ei:3927",
+     "candidateId": "12",
+     "totals": [48000, 48000, 48000, 48000, 49000, 55000, 55000, 58000, 58000, 59000, 59000, 59000]
+    },
+    {
+     "printed": "Seán Byrne",
+     "name": "Seán Byrne",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3216",
+     "candidateId": "13",
+     "totals": [41000, 41000, 41000, 41000, 41000, 41000, 41000, 42000, 46000, 52000, 54000]
+    },
+    {
+     "printed": "Aidan Clarke",
+     "name": "Aidan Clarke",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4135",
+     "candidateId": "22",
+     "totals": [0, 0]
+    },
+    {
+     "printed": "Paraic Cosgrove",
+     "name": "Paraic Cosgrove",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:3475",
+     "candidateId": "17",
+     "totals": [22000, 22000, 22000, 22000, 25000, 28000, 28000]
+    },
+    {
+     "printed": "Pat Finnegan",
+     "name": "Pat Finnegan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4133",
+     "candidateId": "16",
+     "totals": [33000, 33000, 33000, 34000, 34000, 34000, 34000, 37000]
+    },
+    {
+     "printed": "Dermot Fitzpatrick",
+     "name": "Dermot Fitzpatrick",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3613",
+     "candidateId": "15",
+     "totals": [37000, 37000, 37000, 37000, 37000, 38000, 38000, 38000, 43000]
+    },
+    {
+     "printed": "Finbarr Hanrahan",
+     "name": "Finbarr Hanrahan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3887",
+     "candidateId": "21",
+     "totals": [9000, 9000, 9000]
+    },
+    {
+     "printed": "Thomas Honan",
+     "name": "Thomas Honan",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:1170",
+     "candidateId": "18",
+     "totals": [25000, 25000, 25000, 25000, 26000, 26000]
+    },
+    {
+     "printed": "Mary Kelly",
+     "name": "Mary Kelly",
+     "candidateId": "1",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:22085",
+     "electedAt": 22,
+     "totals": [95000, 95000, 95000, 95000, 95000, 96000, 96000, 97000, 97000, 97000, 99000, 99000, 115000, 116000, 118000, 122000, 125000, 125000, 132000, 132563, 137630, 160630]
+    },
+    {
+     "printed": "Patsy Lawlor",
+     "name": "Patsy Lawlor",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4040",
+     "candidateId": "20",
+     "totals": [13000, 13000, 13000, 13000]
+    },
+    {
+     "printed": "Breandán Mac Gearailt",
+     "name": "Breandan MacGearailt",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:390",
+     "candidateId": "14",
+     "totals": [36000, 36000, 36000, 37000, 37000, 37000, 38000, 43000, 45000, 46000]
+    },
+    {
+     "printed": "Barry McGovern",
+     "name": "Barry McGovern",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4134",
+     "candidateId": "19",
+     "totals": [20000, 20000, 20000, 20000, 21000]
+    },
+    {
+     "printed": "Tony McKenna",
+     "name": "Tony McKenna",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4130",
+     "candidateId": "6",
+     "totals": [46000, 46000, 46000, 46000, 46000, 46000, 47000, 47000, 53000, 58000, 63000, 81000, 83000, 100000, 100000, 115000, 146000, 147888, 149888, 149888, 151577]
+    },
+    {
+     "printed": "Maurice Manning",
+     "name": "Maurice Manning",
+     "candidateId": "2",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:1045",
+     "electedAt": 20,
+     "totals": [60000, 60000, 60000, 60000, 61000, 63000, 67000, 67000, 67000, 67000, 68000, 68000, 74000, 75000, 86000, 89000, 89000, 89944, 157944, 178212, 160167, 160167]
+    },
+    {
+     "printed": "Paschal Mooney",
+     "name": "Paschal Mooney",
+     "candidateId": "3",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:11606",
+     "electedAt": 22,
+     "totals": [56000, 56000, 56000, 56000, 56000, 57000, 57000, 59000, 65000, 72000, 79000, 87000, 90000, 103000, 103000, 122000, 147000, 147000, 154000, 154000, 157378, 199378]
+    },
+    {
+     "printed": "John Patrick Nolan",
+     "name": "John Nolan",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:596",
+     "candidateId": "23",
+     "totals": [0]
+    },
+    {
+     "printed": "Denis A. O'Donovan",
+     "name": "Denis O'Donovan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3604",
+     "candidateId": "8",
+     "totals": [54000, 54000, 54000, 54000, 54000, 54000, 54000, 54000, 56000, 59000, 65000, 74000, 81000, 95000, 97000, 112000]
+    },
+    {
+     "printed": "Gerry O'Halloran",
+     "name": "Garry O'Halloran",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4132",
+     "candidateId": "10",
+     "totals": [49000, 49000, 49000, 49000, 50000, 50000, 59000, 61000, 61000, 61000, 61000, 61000, 70000, 70000]
+    },
+    {
+     "printed": "Labhrás Ó Murchú",
+     "name": "Labhras O Murchu",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4131",
+     "candidateId": "9",
+     "totals": [33000, 33000, 33000, 34000, 34000, 35000, 35000, 38000, 44000, 48000, 63000, 66000, 68000, 76000, 77000]
+    },
+    {
+     "printed": "Joe O'Reilly",
+     "name": "Joe O'Reilly",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:38",
+     "candidateId": "7",
+     "totals": [76000, 76000, 76000, 76000, 79000, 82000, 85000, 91000, 91000, 91000, 92000, 92000, 96000, 96000, 125000, 125000, 127000, 127000]
+    },
+    {
+     "printed": "Ann Ormonde",
+     "name": "Ann Ormonde",
+     "candidateId": "4",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:9109",
+     "electedAt": 17,
+     "totals": [67000, 67000, 67000, 71000, 71000, 72000, 72000, 72000, 74000, 87000, 89000, 99000, 100000, 111000, 115000, 127000, 163000, 160167, 160167, 160167, 160167, 160167]
+    },
+    {
+     "printed": "Madeleine Taylor-Quinn",
+     "name": "Madeleine Taylor-Quinn",
+     "candidateId": "5",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:202",
+     "electedAt": 19,
+     "totals": [94000, 94000, 94000, 94000, 96000, 98000, 106000, 108000, 108000, 108000, 108000, 108000, 115000, 117000, 138000, 142000, 144000, 144000, 181000, 160167, 160167, 160167]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/agricultural-panel.json": {
+   "election": "1993-02-17",
+   "contest": "Agricultural Panel",
+   "seats": 11,
+   "quota": 79917,
+   "validPoll": 959000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL046443: Seanad Election, 1993: Certificates of the Results of the Polls for the Panel Members (laid before the Houses 10 February 1993), pp. 5-8 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240701233336/https://opac.oireachtas.ie/AWData/Library3/Library2/DL046443.pdf",
+    "accessed": "2026-12-07"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=2",
+   "nonTransferable": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1000, 2000, 2000, 2000, 2000, 2000, 3000, 3000, 3238, 3238, 4489, 4489, 11598],
+   "fractionsLost": [0, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 47, 47, 47, 47, 48, 48],
+   "candidates": [
+    {
+     "printed": "Paddy Bourke",
+     "name": "Paddy Burke",
+     "candidateId": "1",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:12863",
+     "electedAt": 11,
+     "totals": [39000, 39000, 39000, 39000, 39000, 40000, 44000, 48000, 61000, 70000, 80000, 80000, 80000, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Thomas Bourke",
+     "name": "Thomas Bourke",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:2123",
+     "totals": [39000, 39078, 39078, 40078, 41078, 42078, 42078, 42078, 42091, 42091, 42091, 42091, 42091, 42091, 43117, 43117, 44069],
+     "candidateId": "15"
+    },
+    {
+     "printed": "Ernie Caffrey",
+     "name": "Ernie Caffrey",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:3828",
+     "totals": [27000, 27013, 27013, 28013, 28013, 28013, 30013, 31013],
+     "candidateId": "20"
+    },
+    {
+     "printed": "Peter Callanan",
+     "name": "Peter Callanan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3296",
+     "totals": [40000, 40052, 40052, 41052, 43052, 43052, 43052, 43052, 43052, 43052, 43052, 43052, 43161, 43161, 48161, 50161, 50399, 52425, 53242, 55242, 55242],
+     "candidateId": "13"
+    },
+    {
+     "printed": "Michael Calnan",
+     "name": "Michael Calnan",
+     "candidateId": "2",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:586",
+     "electedAt": 16,
+     "totals": [45000, 45026, 45026, 45026, 45026, 45026, 45026, 47026, 47026, 48026, 50026, 50026, 50026, 50026, 50026, 88026, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Bill Cashin",
+     "name": "Bill Cashin",
+     "party": "Irish Labour",
+     "sourcePersonId": "ei:4125",
+     "totals": [43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000, 43000],
+     "candidateId": "16"
+    },
+    {
+     "printed": "Paul Coghlan",
+     "name": "Paul Coghlan",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4032",
+     "totals": [27000, 27000, 27000, 27000, 27000, 27000, 31000, 33000, 36000],
+     "candidateId": "19"
+    },
+    {
+     "printed": "Joseph Condon",
+     "name": "Joseph Condon",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4128",
+     "totals": [0, 0],
+     "candidateId": "26"
+    },
+    {
+     "printed": "Brendan Daly",
+     "name": "Brendan Daly",
+     "candidateId": "4",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:201",
+     "electedAt": 18,
+     "totals": [53000, 53156, 53156, 53156, 57195, 57195, 57195, 59195, 59195, 59195, 59195, 59195, 59195, 59195, 76208, 76208, 77636, 85636, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Michael D'Arcy",
+     "name": "Michael D'Arcy",
+     "candidateId": "3",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:22505",
+     "electedAt": 20,
+     "totals": [32000, 32000, 32000, 32000, 32000, 32000, 34000, 36000, 40000, 48000, 56000, 57024, 57024, 57024, 57024, 57024, 57500, 57500, 57500, 80500, 79917, 79917]
+    },
+    {
+     "printed": "John Dardis",
+     "name": "John Dardis",
+     "candidateId": "5",
+     "party": "Progressive Democrats",
+     "sourcePersonId": "ie:16707",
+     "electedAt": 11,
+     "totals": [76000, 76026, 76026, 76026, 77026, 78026, 78026, 79026, 79026, 79026, 80026, 80026, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "John V. Farrelly",
+     "name": "John V. Farrelly",
+     "candidateId": "6",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:20465",
+     "electedAt": 22,
+     "totals": [38000, 38013, 38013, 38013, 38013, 38013, 40013, 42013, 43013, 51013, 56013, 58061, 58061, 58144, 59144, 60144, 61096, 62096, 62096, 74322, 74904, 80904]
+    },
+    {
+     "printed": "Tom Fitzgerald",
+     "name": "Tom Fitzgerald",
+     "candidateId": "7",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:10303",
+     "electedAt": 22,
+     "totals": [42000, 42065, 42065, 42065, 44065, 48065, 48065, 48065, 48065, 50065, 51065, 51065, 51065, 51065, 53078, 54078, 54316, 60043, 60860, 65098, 65098, 80111]
+    },
+    {
+     "printed": "Stanley Foot",
+     "name": "Stanley Foot",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4127",
+     "totals": [5000, 5013, 5013],
+     "candidateId": "25"
+    },
+    {
+     "printed": "Richard Hourigan",
+     "name": "Richard Hourigan",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:3373",
+     "totals": [30000, 30000, 30000, 30000, 30000, 30000, 30000],
+     "candidateId": "21"
+    },
+    {
+     "printed": "Thomas Hussey",
+     "name": "Tom Hussey",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:2779",
+     "totals": [37000, 37065, 37065, 38065, 39091, 40104, 40104, 40104, 40104, 40104, 40104, 40104, 40104, 40104],
+     "candidateId": "17"
+    },
+    {
+     "printed": "William (Billy) Kelleher",
+     "name": "Billy Kelleher",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3912",
+     "totals": [16000, 16091, 16091, 16091],
+     "candidateId": "24"
+    },
+    {
+     "printed": "Rory Kiely",
+     "name": "Rory Kiely",
+     "candidateId": "8",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:3692",
+     "electedAt": 22,
+     "totals": [46000, 46104, 46104, 46104, 49117, 57117, 57117, 57117, 57117, 57117, 58117, 58117, 58117, 58117, 65130, 65130, 67272, 75285, 75285, 77285, 77285, 86285]
+    },
+    {
+     "printed": "Sean McCarthy",
+     "name": "Dr Seán McCarthy",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3401",
+     "totals": [18000, 18013, 18013, 18013, 18013],
+     "candidateId": "23"
+    },
+    {
+     "printed": "Charles B. McDonald",
+     "name": "Charles McDonald",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:2930",
+     "totals": [34000, 34000, 34000, 34013, 34013, 34013, 34013, 38013, 38013, 41013, 44013, 44525, 44525, 44525, 44525, 44525, 45953, 47953, 48770],
+     "candidateId": "14"
+    },
+    {
+     "printed": "Paddy McGowan",
+     "name": "Patrick McGowan",
+     "candidateId": "11",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:11395",
+     "electedAt": 22,
+     "totals": [45000, 45260, 45260, 46260, 47273, 48273, 48273, 48273, 48273, 48273, 48273, 48785, 48785, 48785, 52798, 52798, 52798, 58824, 61275, 64330, 64330, 74186]
+    },
+    {
+     "printed": "Gerard Murphy",
+     "name": "Gerard Murphy",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:4126",
+     "totals": [28000, 28000, 28000, 28000, 28000, 28000, 31000, 34000, 36000, 40000],
+     "candidateId": "18"
+    },
+    {
+     "printed": "Liam Naughten",
+     "name": "Liam Naughten",
+     "candidateId": "9",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:14341",
+     "electedAt": 11,
+     "totals": [59000, 59013, 59013, 59013, 59013, 59013, 61013, 68013, 76013, 76013, 84013, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Francis O'Brien",
+     "name": "Francis O'Brien",
+     "candidateId": "10",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:75",
+     "electedAt": 1,
+     "totals": [81000, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917, 79917]
+    },
+    {
+     "printed": "Ned Ryan",
+     "name": "Ned Ryan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4124",
+     "totals": [39000, 39065, 39065, 39065, 40065, 41065, 42065, 42065, 42065, 42065, 42065, 42065, 42065, 42065, 45091, 45091, 45329, 56368, 57185, 58185, 58185, 66449],
+     "candidateId": "12"
+    },
+    {
+     "printed": "Tom Sheahan",
+     "name": "Tommy Sheahan",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:402",
+     "totals": [20000, 20000, 20000, 20000, 20000, 20000],
+     "candidateId": "22"
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1993-02-17/administrative-panel.json": {
+   "election": "1993-02-17",
+   "contest": "Administrative Panel",
+   "seats": 7,
+   "quota": 120001,
+   "validPoll": 960000,
+   "unit": "value, 1,000 a paper",
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL046443: Seanad Election, 1993: Certificates of the Results of the Polls for the Panel Members (laid before the Houses 10 February 1993), pp. 1-2 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240701233336/https://opac.oireachtas.ie/AWData/Library3/Library2/DL046443.pdf",
+    "accessed": "2026-12-07"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1993S&cons=1",
+   "nonTransferable": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 12000],
+   "fractionsLost": [0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 13, 13, 13],
+   "candidates": [
+    {
+     "printed": "Pól Báinín-Ó Foighil",
+     "name": "Pol Bainin O Foighil",
+     "party": "Non party/Independent",
+     "sourcePersonId": "ei:4119",
+     "candidateId": "9",
+     "totals": [65000, 66000, 70000, 71000, 72000, 73000, 81000, 86000, 86000, 87000, 87000, 87000]
+    },
+    {
+     "printed": "Louis J. Belton",
+     "name": "Louis Belton",
+     "candidateId": "6",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:2225",
+     "electedAt": 8,
+     "totals": [83000, 87000, 87000, 88000, 88000, 99000, 99000, 123000, 120001, 120001, 120001, 120001, 120001]
+    },
+    {
+     "printed": "Joe Doyle",
+     "name": "Joe Doyle",
+     "candidateId": "7",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:8254",
+     "electedAt": 10,
+     "totals": [76000, 81000, 84000, 84000, 84000, 97000, 98000, 117000, 119997, 120997, 120997, 120001, 120001]
+    },
+    {
+     "printed": "Thomas W. Enright",
+     "name": "Tom Enright",
+     "candidateId": "1",
+     "party": "Fine Gael",
+     "sourcePersonId": "ie:13990",
+     "electedAt": 13,
+     "totals": [63000, 70000, 71000, 71000, 71000, 83000, 83000, 92000, 92000, 92000, 92000, 92000, 122000]
+    },
+    {
+     "printed": "Michael Finneran",
+     "name": "Michael Finneran",
+     "candidateId": "2",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:14373",
+     "electedAt": 13,
+     "totals": [49000, 49000, 50000, 54000, 65000, 65000, 83000, 86000, 86000, 106000, 111328, 111328, 122328]
+    },
+    {
+     "printed": "Camillus Glynn",
+     "name": "Camillus Glynn",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3849",
+     "candidateId": "12",
+     "totals": [48000, 48000, 52000, 56000, 64000, 64000]
+    },
+    {
+     "printed": "Tras Honan",
+     "name": "Tras Honan",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3847",
+     "candidateId": "8",
+     "totals": [71000, 71000, 73000, 75000, 79000, 80000, 84000, 86000, 86000, 93000, 94332, 95328, 102328]
+    },
+    {
+     "printed": "Patrick Kennedy",
+     "name": "Pat Kennedy",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:2937",
+     "candidateId": "11",
+     "totals": [44000, 49000, 49000, 51000, 55000, 67000, 69000]
+    },
+    {
+     "printed": "Terry Leyden",
+     "name": "Terry Leyden",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3209",
+     "candidateId": "14",
+     "totals": [39000, 39000, 40000, 50000]
+    },
+    {
+     "printed": "Joachim Loughrey",
+     "name": "Joachim A Loughrey",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:3435",
+     "candidateId": "17",
+     "totals": [29000]
+    },
+    {
+     "printed": "Michael Lynch",
+     "name": "Michael Lynch",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:699",
+     "candidateId": "16",
+     "totals": [33000, 33000]
+    },
+    {
+     "printed": "Michael O'Kennedy",
+     "name": "Michael O'Kennedy",
+     "candidateId": "3",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:2548",
+     "electedAt": 10,
+     "totals": [74000, 75000, 80000, 90000, 99000, 99000, 113000, 114000, 114000, 132000, 120001, 120001, 120001]
+    },
+    {
+     "printed": "Jan O'Sullivan",
+     "name": "Jan O'Sullivan",
+     "candidateId": "4",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:11787",
+     "electedAt": 13,
+     "totals": [96000, 96000, 96000, 96000, 97000, 97000, 97000, 97000, 97000, 99000, 99000, 99000, 121000]
+    },
+    {
+     "printed": "Tom Raftery",
+     "name": "Tom Raftery",
+     "party": "Fine Gael",
+     "sourcePersonId": "ei:3845",
+     "candidateId": "13",
+     "totals": [44000, 50000, 50000, 50000, 50000]
+    },
+    {
+     "printed": "Dick Roche",
+     "name": "Dick Roche",
+     "candidateId": "5",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ie:2860",
+     "electedAt": 13,
+     "totals": [53000, 53000, 57000, 61000, 70000, 70000, 82000, 86000, 86000, 110000, 115328, 115328, 120328]
+    },
+    {
+     "printed": "Anthony P. Vesey",
+     "name": "Anthony P Vesey",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:4120",
+     "candidateId": "15",
+     "totals": [37000, 37000, 39000]
+    },
+    {
+     "printed": "G. V. Wright",
+     "name": "G V Wright",
+     "party": "Fianna Fáil",
+     "sourcePersonId": "ei:3619",
+     "candidateId": "10",
+     "totals": [56000, 56000, 62000, 63000, 66000, 66000, 71000, 73000, 73000]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1989-10-01/university-of-dublin.json": {
+   "election": "1989-10-01",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 2276,
+   "validPoll": 9101,
+   "unit": "papers",
+   "electorate": 18245,
+   "spoiled": 7,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL038968: Seanad Election 1989: Certificate of the Result of the Poll for the Constituency of the University of Dublin (17 August 1989), p. 1 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240318002229/https://opac.oireachtas.ie/AWData/Library3/Library2/DL038968.pdf",
+    "accessed": "2026-12-07"
+   },
+   "nonTransferable": [0, 0, 0, 12, 58, 312],
+   "candidates": [
+    {
+     "printed": "B. Harvey",
+     "name": "B. Harvey",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [407, 425, 436, 462, 522],
+     "candidateId": "4"
+    },
+    {
+     "printed": "Carmencita Hederman",
+     "name": "Carmencita Hederman",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:8143",
+     "electedAt": 6,
+     "totals": [1627, 1689, 1754, 1791, 1888, 2456]
+    },
+    {
+     "printed": "Mrs M. E. F. Henry",
+     "name": "Mary Henry",
+     "party": "",
+     "sourcePersonId": "ie:16212",
+     "identity": "University of Dublin senator from 1993; M. E. F. Henry on the 2002 result sheet",
+     "totals": [1130, 1199, 1231, 1272, 1336, 1781],
+     "candidateId": "5"
+    },
+    {
+     "printed": "David Patrick Bernard Norris",
+     "name": "David Norris",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:16894",
+     "electedAt": 1,
+     "totals": [2420, 2420, 2276, 2276, 2276, 2276]
+    },
+    {
+     "printed": "P. F. O'Brien",
+     "name": "P. F. O'Brien",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [319, 325, 333, 357],
+     "candidateId": "6"
+    },
+    {
+     "printed": "J. Rickard",
+     "name": "J. Rickard",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [567, 573, 591, 655, 745],
+     "candidateId": "7"
+    },
+    {
+     "printed": "Shane Peter Nathaniel Ross",
+     "name": "Shane Ross",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "ie:16683",
+     "electedAt": 1,
+     "totals": [2443, 2276, 2276, 2276, 2276, 2276]
+    },
+    {
+     "printed": "P. Smyth",
+     "name": "P. Smyth",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [188, 194, 204],
+     "candidateId": "8"
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1989-10-01/national-university-of-ireland.json": {
+   "election": "1989-10-01",
+   "contest": "National University of Ireland",
+   "seats": 3,
+   "quota": 6197,
+   "validPoll": 24787,
+   "unit": "papers",
+   "spoiled": 425,
+   "totalPoll": 25212,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL038967: Seanad Election 1989: Result of the Election and Transfer of Votes, National University of Ireland (17 August 1989), p. 1 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20220725032348/https://opac.oireachtas.ie/AWData/Library3/Library2/DL038967.pdf",
+    "accessed": "2026-12-07"
+   },
+   "electionsIreland": "https://electionsireland.org/result.cfm?election=1989S&cons=189",
+   "nonTransferable": [0, 39, 93, 93, 402, 751, 1406],
+   "candidates": [
+    {
+     "printed": "Diarmuid J. Coogan",
+     "name": "Diarmuid Coogan",
+     "party": "Independent",
+     "sourcePersonId": "ei:3861",
+     "totals": [573],
+     "candidateId": "9"
+    },
+    {
+     "printed": "Tommy Francis",
+     "name": "Tommy Francis",
+     "party": "Independent",
+     "sourcePersonId": "ei:3858",
+     "totals": [2249, 2325, 2397, 2405, 2667, 2841],
+     "candidateId": "5"
+    },
+    {
+     "printed": "John J. Gormley",
+     "name": "John Gormley",
+     "party": "Independent",
+     "sourcePersonId": "ei:3480",
+     "totals": [1837, 1924, 2255, 2277],
+     "candidateId": "7"
+    },
+    {
+     "printed": "John B. McGilligan",
+     "name": "John McGilligan",
+     "party": "Independent",
+     "sourcePersonId": "ei:3859",
+     "totals": [2225, 2272, 2324, 2329, 2588],
+     "candidateId": "6"
+    },
+    {
+     "printed": "Paul B. McNulty",
+     "name": "Paul McNulty",
+     "party": "Independent",
+     "sourcePersonId": "ei:3857",
+     "totals": [2377, 2447, 2574, 2584, 2984, 3633, 4265],
+     "candidateId": "4"
+    },
+    {
+     "printed": "John A. Murphy",
+     "name": "John A. Murphy",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:20441",
+     "electedAt": 6,
+     "totals": [4285, 4397, 4557, 4598, 5228, 6323, 6323]
+    },
+    {
+     "printed": "Joe (Joseph) O'Toole",
+     "name": "Joe O'Toole",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:20459",
+     "electedAt": 7,
+     "totals": [4073, 4157, 4278, 4304, 4721, 5042, 6596]
+    },
+    {
+     "printed": "Brendan M. Price",
+     "name": "Brendan Price",
+     "party": "Independent",
+     "sourcePersonId": "ei:3860",
+     "totals": [859, 917],
+     "candidateId": "8"
+    },
+    {
+     "printed": "Brendan Ryan",
+     "name": "Brendan Ryan",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "",
+     "electedAt": 1,
+     "totals": [6309, 6309, 6309, 6197, 6197, 6197, 6197]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1987-04-25/university-of-dublin.json": {
+   "election": "1987-04-25",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 2138,
+   "validPoll": 8548,
+   "unit": "papers",
+   "electorate": 14737,
+   "spoiled": 16,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL036017: Seanad General Election 1987: Certificate of the Result of the Poll for the Constituency of the University of Dublin (14 April 1987), p. 2 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20261025010503/https://opac.oireachtas.ie/AWData/Library3/Library2/DL036017.pdf",
+    "accessed": "2026-12-07"
+   },
+   "nonTransferable": [0, 35],
+   "candidates": [
+    {
+     "printed": "W. J. McCormack",
+     "name": "W. J. McCormack",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [188],
+     "candidateId": "4"
+    },
+    {
+     "printed": "Mrs C. I. B. McGuinness",
+     "name": "Catherine McGuinness",
+     "party": "",
+     "sourcePersonId": "ie:20446",
+     "identity": "the outgoing University of Dublin senator, Catherine Isabel Brigid on the 1983 certificate and Mrs C. I. B. here",
+     "totals": [1170, 1232],
+     "candidateId": "5"
+    },
+    {
+     "printed": "David Patrick Bernard Norris",
+     "name": "David Norris",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:16894",
+     "electedAt": 2,
+     "totals": [2101, 2260]
+    },
+    {
+     "printed": "B. O'Rafferty",
+     "name": "B. O'Rafferty",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [562, 620],
+     "candidateId": "6"
+    },
+    {
+     "printed": "Mary Terese Winifred Robinson",
+     "name": "Mary Robinson",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:22221",
+     "electedAt": 2,
+     "totals": [2123, 2221]
+    },
+    {
+     "printed": "Shane Peter Nathaniel Ross",
+     "name": "Shane Ross",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "ie:16683",
+     "electedAt": 1,
+     "totals": [2180, 2180]
+    },
+    {
+     "printed": "F. von Prondzynski",
+     "name": "F. von Prondzynski",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [224],
+     "candidateId": "7"
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1983-02-23/university-of-dublin.json": {
+   "election": "1983-02-23",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 1695,
+   "validPoll": 6778,
+   "unit": "papers",
+   "electorate": 10293,
+   "spoiled": 63,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL035162: Seanad Election 1983: Certificate of the Result of the Poll for the Constituency of the University of Dublin (31 January 1983), p. 2 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240318165518/https://opac.oireachtas.ie/AWData/Library3/Library2/DL035162.pdf",
+    "accessed": "2026-12-07"
+   },
+   "nonTransferable": [0, 17, 52, 100, 192, 192],
+   "candidates": [
+    {
+     "printed": "W. Abbey of the Holycross Fitzsimon",
+     "name": "W. Abbey of the Holycross Fitzsimon",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [45],
+     "candidateId": "4"
+    },
+    {
+     "printed": "D. B. R. Cabot",
+     "name": "D. B. R. Cabot",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [488, 534],
+     "candidateId": "5"
+    },
+    {
+     "printed": "R. A. Kennedy",
+     "name": "R. A. Kennedy",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [159],
+     "candidateId": "6"
+    },
+    {
+     "printed": "Catherine Isabel Brigid McGuinness",
+     "name": "Catherine McGuinness",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:20446",
+     "electedAt": 6,
+     "totals": [1026, 1052, 1151, 1314, 1593, 1631]
+    },
+    {
+     "printed": "D. P. B. Norris",
+     "name": "David Norris",
+     "party": "",
+     "sourcePersonId": "ie:16894",
+     "identity": "University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris",
+     "totals": [850, 876, 957],
+     "candidateId": "7"
+    },
+    {
+     "printed": "Mary Terese Winifred Robinson",
+     "name": "Mary Robinson",
+     "candidateId": "2",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:22221",
+     "electedAt": 4,
+     "totals": [1506, 1547, 1681, 2194, 1695, 1695]
+    },
+    {
+     "printed": "Shane Peter Nathaniel Ross",
+     "name": "Shane Ross",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:16683",
+     "electedAt": 4,
+     "totals": [1560, 1574, 1654, 1771, 1771, 1695]
+    },
+    {
+     "printed": "T. T. West",
+     "name": "Trevor West",
+     "party": "",
+     "sourcePersonId": "ie:20435",
+     "identity": "University of Dublin senator 1970-81 and 1982-83; the certificate of 1982 names him in full, Timothy Trevor West",
+     "totals": [1144, 1178, 1283, 1399, 1527, 1565],
+     "candidateId": "8"
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1982-05-13/university-of-dublin.json": {
+   "election": "1982-05-13",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 1475,
+   "validPoll": 5897,
+   "unit": "papers",
+   "electorate": 9164,
+   "spoiled": 58,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL034588: Seanad Election 1982: Certificate of the Result of the Poll for the Constituency of the University of Dublin (22 April 1982), p. 3 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20231103013726/https://opac.oireachtas.ie/AWData/Library3/Library2/DL034588.pdf",
+    "accessed": "2026-12-07"
+   },
+   "nonTransferable": [0, 7, 13, 35, 53, 53, 53],
+   "candidates": [
+    {
+     "printed": "W. Abbey of the Holycross Fitzsimon",
+     "name": "W. Abbey of the Holycross Fitzsimon",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [69],
+     "candidateId": "4"
+    },
+    {
+     "printed": "D. B. R. Cabot",
+     "name": "D. B. R. Cabot",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [437, 446, 472, 535],
+     "candidateId": "5"
+    },
+    {
+     "printed": "B. Cullen",
+     "name": "B. Cullen",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [167, 180],
+     "candidateId": "6"
+    },
+    {
+     "printed": "Mrs C. McGuinness",
+     "name": "Catherine McGuinness",
+     "party": "",
+     "sourcePersonId": "ie:20446",
+     "identity": "University of Dublin senator 1979-82 and 1983-87; the certificates of 1981 and 1983 name her Mrs C. McGuinness",
+     "totals": [1023, 1032, 1062, 1141, 1272, 1378, 1404],
+     "candidateId": "7"
+    },
+    {
+     "printed": "D. P. B. Norris",
+     "name": "David Norris",
+     "party": "",
+     "sourcePersonId": "ie:16894",
+     "identity": "University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris",
+     "totals": [392, 396, 429],
+     "candidateId": "8"
+    },
+    {
+     "printed": "Mary Terese Winifred Robinson",
+     "name": "Mary Robinson",
+     "candidateId": "1",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:22221",
+     "electedAt": 5,
+     "totals": [1212, 1220, 1282, 1461, 1634, 1475, 1475]
+    },
+    {
+     "printed": "Shane Peter Nathaniel Ross",
+     "name": "Shane Ross",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "ie:16683",
+     "electedAt": 5,
+     "totals": [1412, 1423, 1430, 1462, 1548, 1548, 1475]
+    },
+    {
+     "printed": "Timothy Trevor West",
+     "name": "Trevor West",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:20435",
+     "electedAt": 7,
+     "totals": [1185, 1193, 1209, 1263, 1390, 1443, 1490]
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1981-10-08/university-of-dublin.json": {
+   "election": "1981-10-08",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 1437,
+   "validPoll": 5745,
+   "unit": "papers",
+   "electorate": 9262,
+   "spoiled": 90,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL034879: Seanad Election 1981: Certificate of the Result of the Poll for the Constituency of the University of Dublin (13 August 1981), pp. 2-3 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20231103013722/https://opac.oireachtas.ie/AWData/Library3/Library2/DL034879.pdf",
+    "accessed": "2026-12-07"
+   },
+   "nonTransferable": [0, 2, 9, 15, 36, 76],
+   "candidates": [
+    {
+     "printed": "W. Abbey of the Holycross Fitzsimon",
+     "name": "W. Abbey of the Holycross Fitzsimon",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [40],
+     "candidateId": "4"
+    },
+    {
+     "printed": "D. B. R. Cabot",
+     "name": "D. B. R. Cabot",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [492, 502, 528, 554, 633],
+     "candidateId": "5"
+    },
+    {
+     "printed": "B. Cullen",
+     "name": "B. Cullen",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [159, 173],
+     "candidateId": "6"
+    },
+    {
+     "printed": "Mrs C. I. B. McGuinness",
+     "name": "Catherine McGuinness",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:20446",
+     "electedAt": 6,
+     "totals": [1096, 1103, 1122, 1158, 1229, 1428]
+    },
+    {
+     "printed": "T. N. F. Murtagh",
+     "name": "T. N. F. Murtagh",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [203, 205, 223],
+     "candidateId": "7"
+    },
+    {
+     "printed": "D. P. B. Norris",
+     "name": "David Norris",
+     "party": "",
+     "sourcePersonId": "ie:16894",
+     "identity": "University of Dublin senator from 1987, when the certificate names him in full, David Patrick Bernard Norris",
+     "totals": [360, 366, 389, 410],
+     "candidateId": "8"
+    },
+    {
+     "printed": "O. Quinn",
+     "name": "O. Quinn",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [20],
+     "candidateId": "9"
+    },
+    {
+     "printed": "Mary Terese Winifred Robinson",
+     "name": "Mary Robinson",
+     "candidateId": "2",
+     "party": "Irish Labour",
+     "sourcePersonId": "ie:22221",
+     "electedAt": 6,
+     "totals": [1097, 1103, 1152, 1207, 1387, 1583]
+    },
+    {
+     "printed": "Shane Peter Nathaniel Ross",
+     "name": "Shane Ross",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:16683",
+     "electedAt": 4,
+     "totals": [1415, 1422, 1431, 1475, 1475, 1475]
+    },
+    {
+     "printed": "T. T. West",
+     "name": "Trevor West",
+     "party": "",
+     "sourcePersonId": "ie:20435",
+     "identity": "University of Dublin senator 1970-81 and 1982-83; the certificate of 1982 names him in full, Timothy Trevor West",
+     "totals": [863, 869, 891, 926, 985, 1183],
+     "candidateId": "10"
+    }
+   ]
+  },
+  "data/elections-source/data/elections/seanad-eireann/1973-06-01/university-of-dublin.json": {
+   "election": "1973-06-01",
+   "contest": "University of Dublin",
+   "seats": 3,
+   "quota": 1213,
+   "validPoll": 4851,
+   "unit": "papers",
+   "electorate": 7047,
+   "spoiled": 80,
+   "source": {
+    "title": "Houses of the Oireachtas Library, DL022720: Seanad Election 1973: Certificate of the Result of the Poll for the Constituency of the University of Dublin (2 May 1973), p. 2 of the scan",
+    "publisher": "Houses of the Oireachtas",
+    "url": "https://web.archive.org/web/20240318131605/https://opac.oireachtas.ie/AWData/Library3/Library2/DL022720.pdf",
+    "accessed": "2026-12-07"
+   },
+   "nonTransferable": [0, 0, 11, 15, 92, 92],
+   "candidates": [
+    {
+     "printed": "Noel C. Browne",
+     "name": "Noël Browne",
+     "candidateId": "2",
+     "party": "Independent",
+     "sourcePersonId": "ie:968",
+     "electedAt": 5,
+     "totals": [944, 1019, 1064, 1137, 1415, 1213]
+    },
+    {
+     "printed": "D. B. R. Cabot",
+     "name": "D. B. R. Cabot",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [263, 293, 314, 360],
+     "candidateId": "4"
+    },
+    {
+     "printed": "L. Fleming",
+     "name": "L. Fleming",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [211, 226, 251],
+     "candidateId": "5"
+    },
+    {
+     "printed": "Miss N. O'Byrne Healy",
+     "name": "N. O'Byrne Healy",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [33, 37],
+     "candidateId": "6"
+    },
+    {
+     "printed": "W. J. E. Jessop",
+     "name": "William J. E. Jessop",
+     "party": "",
+     "sourcePersonId": "ie:20418",
+     "identity": "the outgoing University of Dublin senator, elected in 1969 under the same three initials",
+     "totals": [747, 781, 804, 853, 1033, 1117],
+     "candidateId": "7"
+    },
+    {
+     "printed": "D. Waldron-Lynch",
+     "name": "D. Waldron-Lynch",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [64, 68],
+     "candidateId": "8"
+    },
+    {
+     "printed": "D. J. McConnell",
+     "name": "D. J. McConnell",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [365, 396, 414, 436],
+     "candidateId": "9"
+    },
+    {
+     "printed": "J. Revington",
+     "name": "J. Revington",
+     "party": "",
+     "sourcePersonId": "",
+     "totals": [57, 60],
+     "candidateId": "10"
+    },
+    {
+     "printed": "Mary Robinson",
+     "name": "Mary Robinson",
+     "candidateId": "1",
+     "party": "Independent",
+     "sourcePersonId": "ie:22221",
+     "electedAt": 1,
+     "totals": [1472, 1213, 1213, 1213, 1213, 1213]
+    },
+    {
+     "printed": "Timothy Trevor West",
+     "name": "Trevor West",
+     "candidateId": "3",
+     "party": "Independent",
+     "sourcePersonId": "ie:20435",
+     "electedAt": 6,
+     "totals": [695, 758, 780, 837, 1098, 1216]
+    }
+   ]
+  }
+ }
+}

@@ -12,6 +12,8 @@ export default definePlugin({
   sources: [
     { id: 'oireachtas-open-data', title: 'Houses of the Oireachtas Open Data API: houses and members', publisher: 'Houses of the Oireachtas', url: 'https://api.oireachtas.ie/', rights: 'CC-BY', licence: 'Oireachtas (Open Data) PSI Licence (CC BY 4.0)' },
     { id: 'oireachtas-seanad-volumes', title: 'Seanad General Election result volumes, July 2002 and April 2016', publisher: 'Houses of the Oireachtas', url: 'https://data.oireachtas.ie/ie/oireachtas/electoralProcess/electionResults/seanad/', rights: 'CC-BY', licence: 'Oireachtas (Open Data) PSI Licence (CC BY 4.0)', note: "Two counts IrelandElection.com's figures do not add up for (data/elections/seanad-official-counts.json, official_counts.py)." },
+    { id: 'oireachtas-library-certificates', title: 'Returning officers\' certificates of the result of the poll, Seanad general elections of 1973 to 1993, laid before the Houses', publisher: 'Houses of the Oireachtas', url: 'https://opac.oireachtas.ie/', rights: 'facts-with-citation', note: 'Transcribed in data/elections/seanad-certificates.json from the Internet Archive\'s copies of the library\'s scans.' },
+    { id: 'electionsireland', title: 'ElectionsIreland.org Seanad results, 1989 and 1993', publisher: 'ElectionsIreland.org (Christopher Took and Seán Donnelly)', url: 'https://electionsireland.org/', rights: 'facts-with-citation', note: 'Parties and person ids of the defeated candidates on the certificates of 1989 (National University of Ireland) and 1993.' },
     { id: 'irelandelection', title: 'IrelandElection.com Seanad election results', publisher: 'IrelandElection.com', url: 'https://irelandelection.com/', rights: 'facts-with-citation', note: 'Read from the parsed copy of an earlier crawl, kept outside the repository (input ieDir).' },
     { id: 'wikipedia', title: 'Wikipedia articles on each Seanad and its election, and the List of Seanad by-elections with its by-election articles', publisher: 'Wikimedia Foundation', url: 'https://en.wikipedia.org/', rights: 'CC-BY-SA', licence: 'CC BY-SA 4.0' },
   ],
@@ -27,6 +29,10 @@ export default definePlugin({
       title: 'Write the seanad-eireann election files, its elections index entry and the winners\' Oireachtas member codes',
       argv: ['python', 'scripts/ingest/seanad/build_seanad.py', '--ie', '{input:ieDir}'],
       note: 'Then the person-id rebuild order (memory note project_ei_person_ids.md) and the records build.',
+    },
+    certificates: {
+      title: "Write the counts of data/elections/seanad-certificates.json (1973-1993, the returning officers' certificates) into source-checked-fixes.json",
+      argv: ['python', 'scripts/ingest/seanad/certificates.py'],
     },
     'free-state': {
       title: 'Gather the Seanad of the Irish Free State (1922-1936) into data/elections/seanad-free-state.json: the 1922 nominations and elections, the 1925 popular election, the 1928-34 elections by the Oireachtas and the by-elections, from the cache',
