@@ -5,11 +5,11 @@
  * is as private as the list: it is written beside it and never committed or uploaded.
  */
 
-/** @typedef {import('./holdings.mjs').Master} Master */
+/** @typedef {import('../lib/holdings.mjs').Master} Master */
 
 /** Runs in the page. It reads the list from #data and builds everything with textContent. */
 function pageScript() {
-  /** @type {import('./holdings.mjs').Master} */
+  /** @type {import('../lib/holdings.mjs').Master} */
   const master = JSON.parse(document.getElementById('data')?.textContent || '{}');
   const $ = (/** @type {string} */ id) => /** @type {HTMLElement} */ (document.getElementById(id));
   const field = (/** @type {string} */ id) => /** @type {HTMLInputElement} */ ($(id));
@@ -26,7 +26,7 @@ function pageScript() {
     if (b >= 1e9) return `${(b / 1e9).toFixed(1)} GB`;
     return b >= 1e6 ? `${(b / 1e6).toFixed(1)} MB` : `${Math.ceil(b / 1e3)} kB`;
   };
-  /** @typedef {import('./holdings.mjs').Source} Source */
+  /** @typedef {import('../lib/holdings.mjs').Source} Source */
   const held = (/** @type {Source} */ s) => s.secondCopy !== 'not-held';
   /** @type {Record<string, [string, (s: Source) => boolean]>} */
   const VIEWS = {

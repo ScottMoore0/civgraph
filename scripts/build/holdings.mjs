@@ -14,7 +14,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { MASTER_FILE, masterErrors, readMaster, toPublicLedger } from '../lib/holdings.mjs';
-import { renderPage } from '../lib/holdings-page.mjs';
+import { renderPage } from './holdings-page.mjs';
 import { LEDGER, validateLedger } from '../check/rules/source-ledger.mjs';
 
 const PAGE = 'holdings.html';

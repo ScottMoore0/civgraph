@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { driveProblems, masterErrors, prefixProblems, r2Folders, readMaster, staleRows, toPublicLedger } from '../../scripts/lib/holdings.mjs';
-import { renderPage } from '../../scripts/lib/holdings-page.mjs';
+import { renderPage } from '../../scripts/build/holdings-page.mjs';
 
 const at = (store, path, role = 'original') => ({ store, path, files: 2, bytes: 10, measured: '2026-12-01', role });
 const row = (id, more = {}) => ({

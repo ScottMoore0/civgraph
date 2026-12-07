@@ -11,7 +11,7 @@
  *   - the public source ledger, data/database/source-ledger.json (toPublicLedger): only rows with
  *     a `public` block, whose words are written for the public; scripts/check/rules/source-ledger.mjs
  *     still refuses non-open rights, local paths and private-material words;
- *   - the searchable page beside it (scripts/lib/holdings-page.mjs).
+ *   - the searchable page beside it (scripts/build/holdings-page.mjs).
  *
  *   npm run holdings:build   write both (scripts/build/holdings.mjs)
  *   npm run holdings:check   what is unlisted, gone or unchecked (scripts/check/rules/holdings.mjs)
