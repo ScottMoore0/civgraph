@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Northern Ireland council rounds 1921-67 that hold fewer divisions or wards than the council elected at that date: one line each, shown on the Browse election page and in the map panel. Built by D:/civgraph-intake/ni-councils-instalment-2/round_completeness.py from the staging work records; the expected counts are the authorities' schemes and the counts the rounds' own notes state. A round marked complete holds every division but those the law left vacant, which its line names. A round with follow: true is still being filled: its count and text are made from the contest files it holds, one per division, and its line goes when every division is filed (scripts/lib/round-completeness.mjs).",
+ "about": "Northern Ireland council rounds 1921-67 that hold fewer divisions or wards than the council elected at that date: one line each, shown on the Browse election page and in the map panel. Built by D:/civgraph-intake/ni-councils-instalment-2/round_completeness.py from the staging work records; the expected counts are the authorities' schemes and the counts the rounds' own notes state. A round marked complete holds every division but those the law left vacant, which its line names, or is whole and its line states something else about it (a polling date not known). A round with follow: true is still being filled: its count and text are made from the contest files it holds, one per division, and its line goes when every division is filed (scripts/lib/round-completeness.mjs).",
  "rounds": {
   "antrim-county-council__1920-06-03": {
    "present": 5,
@@ -374,6 +374,13 @@
    "expected": 16,
    "unit": "district electoral divisions",
    "text": "Results for 15 of 16 district electoral divisions. The other, Newtownsaville, returned no member."
+  },
+  "coleraine-rural-district-council__1930-06-05": {
+   "present": 21,
+   "expected": 21,
+   "unit": "district electoral divisions",
+   "complete": true,
+   "text": "Polling date not known: no division was contested, and no paper read prints the day fixed. 5 June 1930 is a placeholder."
   },
   "coleraine-rural-district-council__1936-06-02": {
    "present": 2,
@@ -822,7 +829,7 @@
    "present": 15,
    "expected": 23,
    "unit": "district electoral divisions",
-   "text": "Results for 15 of 23 district electoral divisions. All eight had no nomination: in four the retiring members resigned and the council filled the seats by co-option; in the other four the retiring members, deemed re-elected, are not named in the sources searched."
+   "text": "Results for 15 of 23 district electoral divisions. All eight had no nomination: in four the retiring members resigned and the council filled the seats by co-option; in the other four the retiring members, deemed re-elected, are not named in the sources searched. Polling date not known: no division was contested, and no paper read prints the day fixed. 5 June 1930 is a placeholder."
   },
   "limavady-rural-district-council__1946-10-31": {
    "present": 21,
@@ -958,17 +965,38 @@
    "unit": "county electoral divisions",
    "text": "Results for 17 of 19 county electoral divisions. The other two had no nomination and were filled by the council, not by election."
   },
+  "londonderry-county-council__1930-06-05": {
+   "present": 19,
+   "expected": 19,
+   "unit": "county electoral divisions",
+   "complete": true,
+   "text": "Polling date not known: no division was contested, and no paper read prints the day fixed. 5 June 1930 is a placeholder."
+  },
   "londonderry-rural-district-council__1924-05-30": {
    "present": 11,
    "expected": 13,
    "unit": "district electoral divisions",
    "text": "Results for 11 of 13 district electoral divisions. The others are not yet found in the sources searched."
   },
+  "londonderry-rural-district-council__1930-06-05": {
+   "present": 13,
+   "expected": 13,
+   "unit": "district electoral divisions",
+   "complete": true,
+   "text": "Polling date not known: no division was contested, and no paper read prints the day fixed. 5 June 1930 is a placeholder."
+  },
   "londonderry-rural-district-council__1936-06-02": {
    "present": 10,
    "expected": 13,
    "unit": "district electoral divisions",
    "text": "Results for 10 of 13 district electoral divisions. The others are not yet found in the sources searched."
+  },
+  "magherafelt-rural-district-council__1930-06-05": {
+   "present": 26,
+   "expected": 26,
+   "unit": "district electoral divisions",
+   "complete": true,
+   "text": "Polling date not known: no division was contested, and no paper read prints the day fixed. 5 June 1930 is a placeholder."
   },
   "magherafelt-rural-district-council__1961-06-01": {
    "present": 25,
@@ -1141,6 +1169,13 @@
    "unit": "electoral areas",
    "complete": false,
    "text": "Members elected only: the reports name the 21 members elected; the unsuccessful candidates and the votes are not yet found in the sources searched."
+  },
+  "portstewart-urban-district-council__1955-05-18": {
+   "present": 1,
+   "expected": 1,
+   "unit": "electoral areas",
+   "complete": false,
+   "text": "Members only: there was no poll, and three of the twelve members are named (the one new member, the chairman and the vice-chairman). The other nine are not named in the sources searched."
   },
   "south-down-rural-district-council__1924-06-05": {
    "present": 10,
