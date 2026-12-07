@@ -93,6 +93,10 @@
   {
    "id": "w47-euro-counts-2026-12-06",
    "note": "The official count sheets of the European Parliament elections of 1979, 1984, 1989, 1994, 2014 and 2019 (the Department's results volumes), compared with the 22 contests on file, imported from ElectionsIreland.org. Where a figure was wrong on file it was corrected (source-checked-fixes batch of the same id). The volumes give every count (data/elections/europe-counts/)."
+  },
+  {
+   "id": "w48-small-data-2026-12-07",
+   "note": "Dáil bye-elections of 1940-49 compared with newspaper reports in the Irish Newspaper Archives (OCR text read, facts only). Five gained their later counts (data/elections/dail-wikipedia-counts/), each count summing to the valid poll; eight held with one count were confirmed as decided on the first count; Kerry South 1944 went to a second count whose printed figures are one paper short."
   }
  ],
  "records": [
@@ -82670,7 +82674,7 @@
     "members elected"
    ],
    "disagreements": [],
-   "check": "Candidates, first preferences and members elected agree with the printed constituency result. Civgraph marks no candidate as elected; Blaney had an absolute majority of first preferences and was elected."
+   "check": "Candidates and members elected agree with the printed constituency result. First preferences agree after the correction of 7 Dec 2026: James O'Donnell was on file with 1,425, and the papers print 1,435. Blaney had an absolute majority of first preferences and was elected."
   },
   {
    "batch": "ina-dail-1948-77",
@@ -162009,6 +162013,263 @@
    ],
    "disagreements": [],
    "check": "Compared the electorate, quota, every candidate's first preferences and the members elected; all agree. The count a member was elected at follows the official sheet (Deirdre Clune elected at count: on file 18, official sheet 20; Grace O'Sullivan elected at count: on file 18, official sheet 20; Mick Wallace elected at count: on file 18, official sheet 19)."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1946-06-14/cork-borough.json",
+   "title": "Irish Examiner (Cork Examiner), 17 June 1946, p. 5; Irish Press, 17 June 1946, p. 1; Irish News, 17 June 1946, p. 1",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IEX19460617.1.5",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "counts",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "The three counts were read from the reports' OCR text and every count sums to the valid poll, 29,695. The Irish Examiner prints McGrath's first preferences as 14,320, a misprint: its own second count (15,170 after +940) and the other papers give 14,230. The first digit of its 656 non-transferable papers is damaged in the OCR text; the printed transfers leave 656. McGrath's surplus of 322 was distributed after his election."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1947-10-29/dublin-county.json",
+   "title": "Irish Press, 31 October 1947, p. 1; Irish Examiner (Cork Examiner), 31 October 1947, p. 5; The Nationalist & Munster Times, 1 November 1947, p. 2",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IPR19471031.1.1",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "counts",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "The three counts were read from the reports' OCR text and every count sums to the valid poll, 56,506: 1,991 papers were non-transferable at the second count and 4,689 more at the third (the Examiner's OCR text reads 4,639)."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1947-10-29/tipperary.json",
+   "title": "The Nationalist & Munster Times, 1 November 1947, p. 2; Irish Examiner (Cork Examiner), 1 November 1947, p. 7; Irish Independent, 1 November 1947, p. 7; Irish Press, 1 November 1947, p. 1",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=TNT19471101.1.2",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "counts",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "The four counts were read from the reports' OCR text and every count sums to the valid poll, 53,510: 537 papers were non-transferable at the second count, 1,029 more at the third and 7,032 more at the fourth. The Irish Press misprints two of the figures (1,027 and 2,578). Kinane was elected without reaching the quota."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1947-10-29/waterford.json",
+   "title": "Waterford News and Star, 31 October 1947, p. 5; Munster Express, 31 October 1947, p. 1; Irish Press, 31 October 1947, p. 1",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=WNS19471031.1.5",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "counts",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "The three counts were read from the reports' OCR text and every count sums to the valid poll, 32,222: 553 papers were non-transferable at the second count and 3,786 more at the third. The Irish Examiner of the same day misprints two figures (402 and 12,566). Ormonde was elected without reaching the quota."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1949-11-16/donegal-west.json",
+   "title": "Derry Journal, 18 November 1949, p. 1; Irish Press, 18 November 1949, p. 1; Irish Independent, 18 November 1949, p. 7; Donegal News, 19 November 1949, p. 5",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=DYJ19491118.1.1",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "counts",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Both counts were read from the reports' OCR text and each sums to the valid poll, 26,768: 271 of Canning's papers were non-transferable."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1940-05-30/galway-west.json",
+   "title": "Irish Independent, 1 June 1940, p. 6",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IND19400601.1.6",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Keane had 14,836 first preferences against a quota of 10,286, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1945-12-04/clare.json",
+   "title": "Irish Press, 6 December 1945, p. 1; Irish Examiner (Cork Examiner), 6 December 1945, p. 3",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IEX19451206.1.3",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Shanahan had 21,526 first preferences against a quota of 14,913, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1945-12-04/dublin-north-west.json",
+   "title": "Irish Press, 6 December 1945, p. 1; Irish Examiner (Cork Examiner), 6 December 1945, p. 3",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IEX19451206.1.3",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: de Valera had 13,503 first preferences against a quota of 9,951, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1945-12-04/kerry-south.json",
+   "title": "Irish Press, 6 December 1945, p. 1; Irish Examiner (Cork Examiner), 6 December 1945, p. 3",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IEX19451206.1.3",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Crowley had 10,483 first preferences against a quota of 9,251, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1945-12-04/wexford.json",
+   "title": "Irish Press, 6 December 1945, p. 1; Irish Examiner (Cork Examiner), 6 December 1945, p. 3",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IEX19451206.1.3",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Corish had 16,263 first preferences against a quota of 16,191, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1945-12-04/mayo-south.json",
+   "title": "Irish Press, 7 December 1945, p. 1",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IPR19451207.1.1",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Commons had 16,977 first preferences against a quota of 15,920, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1948-12-07/donegal-east.json",
+   "title": "Irish Independent, 9 December 1948, p. 7; Irish Examiner (Cork Examiner), 9 December 1948, p. 7; Derry Journal, 10 December 1948, p. 13; Donegal News, 11 December 1948, p. 3",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IND19481209.1.7",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Blaney had 19,570 first preferences against a quota of 17,628, and the report prints one count. No later count is missing. The figures agree after the correction of O'Donnell's first preferences, the valid poll and the quota to these reports (source-checked-fixes batch of the same id)."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1949-06-15/cork-west.json",
+   "title": "Irish Examiner (Cork Examiner), 16 June 1949, p. 7",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IEX19490616.1.7",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "Decided on the first count: Murphy had 18,909 first preferences against a quota of 14,930, and the report prints one count. No later count is missing."
+  },
+  {
+   "batch": "w48-small-data-2026-12-07",
+   "file": "dail-eireann/1944-11-10/kerry-south.json",
+   "title": "Irish Press, 13 November 1944, p. 1; Sunday Independent, 12 November 1944, p. 1; Irish Examiner (Cork Examiner), 13 November 1944, p. 3; The Kerryman, 18 November 1944",
+   "publisher": "Irish Newspaper Archives",
+   "url": "https://irishnewsarchive.com/?a=d&d=IPR19441113.1.1",
+   "accessed": "2026-12-07",
+   "kind": "newspaper",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "candidates",
+    "first preferences",
+    "members elected"
+   ],
+   "disagreements": [],
+   "check": "First preferences are those after the recount. Decided on the second count, after O'Connell's exclusion: O'Donoghue 11,771, Horan 9,348. The second count is not filed, because its figures do not close: the one report that prints the non-transferable papers (Irish Press, 13 November 1944) gives 1,483, and the candidates' figures leave 1,484."
   }
  ]
 }
