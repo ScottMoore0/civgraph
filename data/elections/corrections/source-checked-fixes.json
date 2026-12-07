@@ -365287,6 +365287,29 @@
       "category": "count",
       "operations": [],
       "sourceNote": "Decided on the second count, after O'Connell's exclusion: O'Donoghue 11,771, Horan 9,348. The second count is not shown in full, because its printed figures do not add up: the one report that prints the non-transferable papers (Irish Press, 13 November 1944) gives 1,483, and the candidates' figures leave 1,484."
+    },
+    {
+      "batch": "w48-small-data-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/cavan.json",
+      "source": {
+        "title": "Local Elections, 1991, p. 10 and Table B (pp. 247-248)",
+        "publisher": "Department of the Environment",
+        "url": "https://opendata.housing.gov.ie/dataset/6b786ee4-9696-49f9-aa77-6936cb80640f/resource/6bf7c339-0814-40cf-9629-ef86399ed6e6/download/1991-complete.pdf",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [],
+      "reason": "Paddy O'Reilly, elected, was on file as Fianna Fáil. The official sheet prints F.G. after his name, and with him Cavan County Council has the 11 Fianna Fáil and 9 Fine Gael members the book's Table B gives.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Paddy O'Reilly",
+          "set": {
+            "party": "Fine Gael",
+            "Party_Name": "Fine Gael"
+          }
+        }
+      ]
     }
   ]
 }
