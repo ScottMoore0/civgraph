@@ -72,7 +72,7 @@
     "w47-data-merge-2026-12-06": "The Donegal-Leitrim by-election of 2 December 1970, decided on the first count, checked against the official results volume.",
     "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent.",
     "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
-    "w48-small-data-2026-12-07": "Three contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book)."
+    "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book)."
   },
   "records": [
     {
@@ -365308,6 +365308,54 @@
             "party": "Fine Gael",
             "Party_Name": "Fine Gael"
           }
+        }
+      ]
+    },
+    {
+      "batch": "w48-small-data-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/dail-eireann/1940-05-30/galway-west.json",
+      "source": {
+        "title": "Irish Independent, 1 June 1940, p. 6",
+        "publisher": "Irish Newspaper Archives",
+        "url": "https://irishnewsarchive.com/?a=d&d=IND19400601.1.6",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "title": "Irish Press, 1 June 1940, p. 1",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IPR19400601.1.1",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Irish News, 1 June 1940, p. 1",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=INW19400601.1.1",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "The electorate (43,160), total poll (20,631) and 60 spoiled votes are those the newspapers print. The electorate was on file as 43,091, the figure in Michael Gallagher's Irish Elections 1922-44 (p. 266), and the total poll had been worked back from that book's turnout. Owner approval of 7 Dec 2026.",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 43160
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 20631
+        },
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 60
+        },
+        {
+          "op": "set",
+          "path": "meta.turnoutPct",
+          "value": null
         }
       ]
     }
