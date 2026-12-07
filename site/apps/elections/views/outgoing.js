@@ -34,7 +34,7 @@ function memberHtml(key, m) {
     at && at.contest !== m.contest ? fill(T.stoodIn, { seat: m.contest, contest: at.contest }) : '',
     m.byElection ? fill(T.byElection, { date: fmtDate(m.byElection) }) : '',
   ].filter(Boolean).join('; ');
-  return `<li>${url ? `<a href="${esc(url)}">${esc(m.name)}</a>` : esc(m.name)} ${partyChip(m.party || '', m.colour)} <span class="el-outgoing__seat">${seat}</span>${more ? ` <span class="el-muted">(${esc(more)})</span>` : ''}</li>`;
+  return `<li>${url ? `<a href="${esc(url)}">${esc(m.name)}</a>` : esc(m.name)} ${partyChip(m.party || '', m.colour)}, ${seat}${more ? ` <span class="el-muted">(${esc(more)})</span>` : ''}</li>`;
 }
 
 /**
