@@ -71,7 +71,8 @@
     "roi-local-books-2026-12-06": "Irish local elections of 2004, 2009, 2014 and 2019 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name, a row nobody stood in) the book's figure is taken and the old one named. Nobody's election changes.",
     "w47-data-merge-2026-12-06": "The Donegal-Leitrim by-election of 2 December 1970, decided on the first count, checked against the official results volume.",
     "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent.",
-    "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\")."
+    "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+    "w48-ni-1967-2026-12-07": "Belfast Area G in May 1973: the party printed for Joe Boyle in the returning officer's notice of poll."
   },
   "records": [
     {
@@ -365213,6 +365214,30 @@
           "op": "set",
           "path": "Constituency.countInfo.Spoiled",
           "value": "9852"
+        }
+      ]
+    },
+    {
+      "batch": "w48-ni-1967-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/local-government/1973-05-30/belfast-area-g.json",
+      "source": {
+        "title": "Notice of poll, District of Belfast, District Electoral Area G, Belfast Telegraph, 5 May 1973, p. 13",
+        "publisher": "British Newspaper Archive",
+        "url": "https://www.britishnewspaperarchive.com/image-viewer?issue=BL%2F0002318%2F19730505&page=13",
+        "accessed": "2026-12-07"
+      },
+      "reason": "The returning officer's notice of poll describes Joe Boyle as Northern Ireland Labour Party, as does the Belfast Telegraph's list of 2 May 1973 (p. 10); he was filed under Republican Clubs.",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "J. Boyle",
+          "set": {
+            "Party_Name": "Northern Ireland Labour Party",
+            "Deduplicated Party Name": "Northern Ireland Labour Party",
+            "Wikipedia Party Name": "Northern Ireland Labour Party",
+            "Party_Colour": "#118C96"
+          }
         }
       ]
     }
