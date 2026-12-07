@@ -73,7 +73,7 @@
     "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent.",
     "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
     "w48-small-data-2026-12-07": "Four contests checked by stream w48-small-data: Donegal East 1948 (first preferences, from the newspapers), Galway West 1940 (electorate and total poll, from the newspapers), Kerry South 1944 (a note on its second count) and Cavan 1991 (a party label, from the official results book).",
-    "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished."
+    "w48-freeholders-1831-2026-12-07": "The electorates of the 32 Irish county seats at the 1831 general election: freeholders registered up to 1 May 1831, read from the page images of the House of Commons return (abstract and each county's own return; the classes add up to every total). They replace Wikipedia's figures and the 1830 counts the History of Parliament gives. Donegal's two tables give the \u00a350 and \u00a310 classes the other way round; the total is the same. Dublin University has no electorate: the 92 came from Wikipedia. The five county by-elections held after that date and before the general election of December 1832 use the same return. Owner approval of 7 Dec 2026, stream w48-small-data. Facts and citation only; the scans are not republished."
   },
   "records": [
     {
@@ -362482,25 +362482,6 @@
       "sourceNote": "The Leitrim Observer's table heads 3,533 'Valid Poll'; that is the total poll: the Irish Independent prints total poll 3,533, spoiled 34, valid poll 3,499, the first preferences add up to 3,499, the quota of 584 is 3,499 / 6 + 1, Ferguson's surplus of 158 (742 - 584) is the sum of the second-count transfers, and the Observer's 74.1% turnout is 3,533 of 4,766. Flynn reached the quota on the fourth count (602), as the Irish Independent and the Observer's own report say; the Observer's list of members elected prints '6th Count'. Curneen is printed without a party in the table and as Republican Sinn F\u00e9in in the report; McGowan as 'Ind.' in the table and as an Independent Fianna F\u00e1il councillor in the report. Person ids from IrelandElection.com, whose figures agree count by count."
     },
     {
-      "batch": "w41-electorates-2026-12-05",
-      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-28/county-louth.json",
-      "source": {
-        "title": "The History of Parliament: the House of Commons 1820-1832, Co. Louth (D. R. Fisher, ed., 2009)",
-        "publisher": "History of Parliament Trust",
-        "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-louth",
-        "accessed": "2026-12-05"
-      },
-      "reason": "Electorate for the by-election of 28 September 1831: 695 registered freeholders, the 1830 count the History of Parliament gives (citing PP 1830, xxix. 470), the latest count printed before the election and the figure Civgraph shows for 1830. Wikipedia gave 697, its own 1830 figure carried forward, with no source that prints it; Walker prints no electorate before 1832.",
-      "category": "electorate",
-      "operations": [
-        {
-          "op": "set",
-          "path": "Constituency.countInfo.Total_Electorate",
-          "value": "695"
-        }
-      ]
-    },
-    {
       "batch": "w42-merges-labels-2026-12-05",
       "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/celbridge.json",
       "source": {
@@ -366092,6 +366073,121 @@
           "op": "set",
           "path": "electorateNote",
           "value": "The History of Parliament gives 96 as the full number of electors"
+        }
+      ]
+    },
+    {
+      "batch": "w48-freeholders-1831-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-07-25/roscommon.json",
+      "source": {
+        "title": "Returns of the Number of Freeholders in the different Counties in Ireland, Registered up to the 1st May 1831 (House of Commons paper 183, Parliamentary Papers 1831, vol. XVI, p. 197)",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244880-1001",
+        "accessed": "2026-12-07"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1295"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197)"
+        }
+      ]
+    },
+    {
+      "batch": "w48-freeholders-1831-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-08-11/county-meath.json",
+      "source": {
+        "title": "Returns of the Number of Freeholders in the different Counties in Ireland, Registered up to the 1st May 1831 (House of Commons paper 183, Parliamentary Papers 1831, vol. XVI, p. 197)",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244880-1001",
+        "accessed": "2026-12-07"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1246"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197). The list gives only freeholders believed to be still living"
+        }
+      ]
+    },
+    {
+      "batch": "w48-freeholders-1831-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-27/county-wexford.json",
+      "source": {
+        "title": "Returns of the Number of Freeholders in the different Counties in Ireland, Registered up to the 1st May 1831 (House of Commons paper 183, Parliamentary Papers 1831, vol. XVI, p. 197)",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244880-1001",
+        "accessed": "2026-12-07"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "1686"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197)"
+        }
+      ]
+    },
+    {
+      "batch": "w48-freeholders-1831-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-28/county-louth.json",
+      "source": {
+        "title": "Returns of the Number of Freeholders in the different Counties in Ireland, Registered up to the 1st May 1831 (House of Commons paper 183, Parliamentary Papers 1831, vol. XVI, p. 197)",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244880-1001",
+        "accessed": "2026-12-07"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "788"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197)"
+        }
+      ]
+    },
+    {
+      "batch": "w48-freeholders-1831-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-08-08/county-tipperary.json",
+      "source": {
+        "title": "Returns of the Number of Freeholders in the different Counties in Ireland, Registered up to the 1st May 1831 (House of Commons paper 183, Parliamentary Papers 1831, vol. XVI, p. 197)",
+        "publisher": "House of Commons",
+        "url": "https://archive.org/details/op1244880-1001",
+        "accessed": "2026-12-07"
+      },
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "Constituency.countInfo.Total_Electorate",
+          "value": "2901"
+        },
+        {
+          "op": "set",
+          "path": "electorateSource",
+          "value": "Freeholders registered up to 1 May 1831 (House of Commons return, Parliamentary Papers 1831, vol. XVI, p. 197)"
         }
       ]
     }

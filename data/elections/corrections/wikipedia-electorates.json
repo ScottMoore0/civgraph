@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only. Stream w48-small-data (7 Dec 2026, owner approval): Mayo 1846 was removed, because its 1,551 is the 1847 register's and no 1846 figure was found (Dod's Parliamentary Companion for 1847 repeats the 1841 register's 1,064); four boroughs of 1830-31 whose figure the History of Parliament's estimate differs from say so (differsFrom: the page and its estimate of the number qualified to vote). Same stream, same day (owner approval): the 26 county records of the 1831 general election were removed, because the House of Commons return of freeholders registered up to 1 May 1831 gives those electorates (source-checked-fixes.json), and Dublin University's 92 for that election, which shows none. That leaves 28 records with alsoIn.",
+ "about": "Electorates from the election boxes of Wikipedia's constituency articles, for contests whose files record none (NI Parliament and pre-1918 Westminster mostly). Read by scripts/build-test2-election-manifest.mjs, which fills the electorate only where it is empty and names the article in the result panel's Electorate note. Extracted 2026-10-13 against the revisions given. Where Walker prints an electorate (walker-pre1918-electorates.json) his figure is used and the Wikipedia record is not applied (audit of 5 Dec 2026, stream w41-electorates); records Walker or the History of Parliament contradicted were removed. Stream w42-electorates2 (5 Dec 2026) removed two more: Wicklow 1848 (Wikipedia transposes the 1847 figure it names, Walker's 1,836, as 1,386) and Newry and Armagh 2010 (the Electoral Office's figure is applied by source-checked-fixes.json). Stream w42b-decisions (5 Dec 2026, owner approval): the 45 records whose figure the History of Parliament's 1820-1832 constituency page prints (the number qualified to vote, the registered freeholders of 1830, or an estimate) also name that page (alsoIn), which the Electorate note credits with Wikipedia; facts and citation only. Stream w48-small-data (7 Dec 2026, owner approval): Mayo 1846 was removed, because its 1,551 is the 1847 register's and no 1846 figure was found (Dod's Parliamentary Companion for 1847 repeats the 1841 register's 1,064); four boroughs of 1830-31 whose figure the History of Parliament's estimate differs from say so (differsFrom: the page and its estimate of the number qualified to vote). Same stream, same day (owner approval): the 26 county records of the 1831 general election were removed, because the House of Commons return of freeholders registered up to 1 May 1831 gives those electorates (source-checked-fixes.json), and Dublin University's 92 for that election, which shows none. The same return replaced the records of three by-elections (Meath and Wexford 1831, Tipperary 1832), and Galway Borough's 2,052 for April 1831 was removed (it is County Galway's 1830 count; the note gives the History of Parliament's estimate). That leaves 25 records with alsoIn and three with differsFrom.",
  "records": [
   {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1951-10-25/north-antrim.json",
@@ -3694,22 +3694,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-08-08/county-tipperary.json",
-   "election": "house-of-commons-of-the-united-kingdom__1832-08-08",
-   "constituency": "County Tipperary",
-   "electorate": 2900,
-   "source": {
-    "title": "Tipperary (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Tipperary_(UK_Parliament_constituency)",
-    "revid": 1379057724
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Tipperary",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-tipperary",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1832-02-28/ennis.json",
    "election": "house-of-commons-of-the-united-kingdom__1832-02-28",
    "constituency": "Ennis",
@@ -3726,22 +3710,6 @@
    }
   },
   {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-09-27/county-wexford.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-09-27",
-   "constituency": "County Wexford",
-   "electorate": 1066,
-   "source": {
-    "title": "County Wexford (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/County_Wexford_(UK_Parliament_constituency)",
-    "revid": 1370638461
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Wexford",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-wexford",
-    "figure": "registered freeholders in 1830"
-   }
-  },
-  {
    "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-08-25/armagh-city.json",
    "election": "house-of-commons-of-the-united-kingdom__1831-08-25",
    "constituency": "Armagh City",
@@ -3755,23 +3723,6 @@
     "title": "The History of Parliament: the House of Commons 1820-1832, Armagh",
     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/armagh",
     "figure": "number qualified to vote"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-08-11/county-meath.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-08-11",
-   "constituency": "County Meath",
-   "electorate": 977,
-   "turnoutPct": 47,
-   "source": {
-    "title": "Meath (UK Parliament constituency)",
-    "url": "https://en.wikipedia.org/wiki/Meath_(UK_Parliament_constituency)",
-    "revid": 1379529889
-   },
-   "alsoIn": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Co. Meath",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/co-meath",
-    "figure": "registered freeholders in 1830"
    }
   },
   {
@@ -3912,22 +3863,6 @@
     "title": "The History of Parliament: the House of Commons 1820-1832, Enniskillen",
     "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/enniskillen",
     "figure": "estimated number qualified to vote"
-   }
-  },
-  {
-   "sourceFile": "data/elections-source/data/elections/house-of-commons-of-the-united-kingdom/1831-04-28/galway-borough.json",
-   "election": "house-of-commons-of-the-united-kingdom__1831-04-28",
-   "constituency": "Galway Borough",
-   "electorate": 2052,
-   "source": {
-    "title": "Galway Borough",
-    "url": "https://en.wikipedia.org/wiki/Galway_Borough",
-    "revid": 1327619893
-   },
-   "differsFrom": {
-    "title": "The History of Parliament: the House of Commons 1820-1832, Galway",
-    "url": "https://www.historyofparliamentonline.org/volume/1820-1832/constituencies/galway",
-    "figure": "about 2,100 in 1831"
    }
   },
   {

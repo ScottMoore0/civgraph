@@ -38,11 +38,11 @@ test('W48-SD-02 the corrected Donegal East 1948 figures add up', () => {
   assert.equal(quota.value, Math.floor(valid.value / 2) + 1);
 });
 
-test('W48-SD-03 four borough electorates say the History of Parliament differs; Mayo 1846 has none', () => {
+test('W48-SD-03 three borough electorates say the History of Parliament differs; Mayo 1846 has none', () => {
   const records = json('data/elections/corrections/wikipedia-electorates.json').records;
   assert.ok(!records.some((/** @type {any} */ r) => r.sourceFile.endsWith('/1846-03-02/mayo.json')));
   const differing = records.filter((/** @type {any} */ r) => r.differsFrom);
-  assert.equal(differing.length, 4);
+  assert.equal(differing.length, 3);
   const pages = json('data/elections/hop/hop-irish-constituencies.json').constituencies;
   for (const r of differing) {
     const page = pages.find((/** @type {any} */ c) => c.url === r.differsFrom.url);
@@ -98,8 +98,9 @@ westmeath 395 163 366 924
 county-wexford 661 328 697 1686
 wicklow 314 122 513 949`.split('\n').map((line) => line.split(' '));
 
-test('W48-SD-05 the 1831 general election: every county electorate is the return of freeholders; Dublin University has none', () => {
-  const dir = `${SOURCE}/house-of-commons-of-the-united-kingdom/1831-04-28`;
+test('W48-SD-05 the 1831 general election: every county electorate is the return of freeholders, and so are the five by-elections after it; Dublin University and Galway Borough have none', () => {
+  const body = `${SOURCE}/house-of-commons-of-the-united-kingdom`;
+  const dir = `${body}/1831-04-28`;
   const wikipedia = new Set(json('data/elections/corrections/wikipedia-electorates.json').records.map((/** @type {any} */ r) => r.sourceFile));
   const fixes = json('data/elections/corrections/source-checked-fixes.json').records;
   const fixOf = (/** @type {string} */ file) => {
@@ -121,5 +122,12 @@ test('W48-SD-05 the 1831 general election: every county electorate is the return
     assert.ok(votes / 2 <= Number(total), county);
     assert.equal(countInfo.Total_Poll, '', county);
   }
+  for (const [byElection, county] of [['1831-07-25/roscommon', 'roscommon'], ['1831-08-11/county-meath', 'meath'], ['1831-09-27/county-wexford', 'county-wexford'],
+    ['1831-09-28/county-louth', 'county-louth'], ['1832-08-08/county-tipperary', 'tipperary']]) {
+    assert.deepEqual(fixOf(`${body}/${byElection}.json`), fixOf(`${dir}/${county}.json`), byElection);
+  }
+  const galway = `${dir}/galway-borough.json`;
+  assert.ok(!wikipedia.has(galway));
+  assert.equal(contestNotes(json(galway)).find((n) => n.label === 'Electorate')?.text, 'Estimated number qualified to vote: about 2,100 in 1831 (History of Parliament)');
   assert.deepEqual(fixOf(`${dir}/dublin-university.json`), { electorateNote: 'The History of Parliament gives 96 as the full number of electors' });
 });
