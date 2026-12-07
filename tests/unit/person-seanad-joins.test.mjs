@@ -144,9 +144,10 @@ test("PSJ-06 the 2016 candidates Jim D'Arcy and Sean D. Barrett are not the name
   assert.ok(dundalk.bodies.includes('seanad-eireann'));
   const navan = byId.get(holder('ie:2333'));
   assert.deepEqual([navan.personId, navan.candidacies, navan.lastYear, navan.bodies], [129249, 1, 1991, ['ireland-local']]);
-  // The University of Dublin senator: 2002, 2011 and 2016. The Dun Laoghaire TD has no Seanad contest.
+  // The University of Dublin senator: 1997 (ei:4932, joined by w48-identities), 2002, 2011 and 2016. The Dun Laoghaire TD has no Seanad contest.
   const senator = byId.get(holder('oireachtas:Sean-D-Barrett.S.2011-05-25'));
-  assert.deepEqual([senator.personId, senator.candidacies, senator.firstYear, senator.lastYear, senator.parties], [158197, 3, 2002, 2016, ['Independent']]);
+  assert.deepEqual([senator.personId, senator.candidacies, senator.firstYear, senator.lastYear, senator.parties], [158197, 4, 1997, 2016, ['Independent', 'Non party/Independent']]);
+  assert.equal(holder('ei:4932'), 158197);
   const td = byId.get(holder('ie:8789'));
   assert.equal(td.personId, 103677);
   assert.ok(!td.bodies.includes('seanad-eireann'));
