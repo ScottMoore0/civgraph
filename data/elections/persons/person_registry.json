@@ -166794,23 +166794,33 @@
    "personId": 103841,
    "displayName": "William Kennedy",
    "aliases": [
-    "William Kennedy"
+    "John William Kennedy",
+    "John W. Kennedy",
+    "William Kennedy",
+    "W. Kennedy"
    ],
    "matchKeys": [
+    "john w kennedy",
+    "john william kennedy",
+    "w kennedy",
     "william kennedy"
    ],
    "sourceIds": [
     "10328283",
     "1329740",
-    "3220389"
+    "3220389",
+    "John W. Kennedy|UUP",
+    "John William Kennedy|UUP",
+    "W. Kennedy|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1962,
+   "candidacies": 7,
+   "contests": 7,
+   "firstYear": 1958,
    "lastYear": 1969,
    "bodies": [
+    "belfast-county-borough-council",
     "parliament-of-northern-ireland"
    ],
    "parties": [
@@ -166819,7 +166829,12 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    134297,
+    134298,
+    134462
+   ]
   },
   {
    "id": "p103842",
@@ -168358,10 +168373,16 @@
    "personId": 103894,
    "displayName": "Joseph Francis Stewart",
    "aliases": [
-    "Joseph Francis Stewart"
+    "Joseph Francis Stewart",
+    "Joseph F. Stewart",
+    "Joseph Stewart",
+    "J. F. Stewart"
    ],
    "matchKeys": [
-    "joseph francis stewart"
+    "j f stewart",
+    "joseph f stewart",
+    "joseph francis stewart",
+    "joseph stewart"
    ],
    "sourceIds": [
     "10822913",
@@ -168370,17 +168391,27 @@
     "3118812",
     "3782496",
     "4275484",
+    "4606096",
     "6216588",
-    "9345653"
+    "9345653",
+    "J. F. Stewart|",
+    "J. F. Stewart|Nationalist Party",
+    "Joseph F. Stewart|",
+    "Joseph F. Stewart|Nationalist Party",
+    "Joseph Francis Stewart|",
+    "Joseph Stewart||Dungannon Urban West Ward"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 8,
-   "contests": 8,
-   "firstYear": 1929,
+   "candidacies": 27,
+   "contests": 27,
+   "firstYear": 1920,
    "lastYear": 1962,
    "bodies": [
-    "parliament-of-northern-ireland"
+    "dungannon-urban-district-council",
+    "house-of-commons-of-the-united-kingdom",
+    "parliament-of-northern-ireland",
+    "tyrone-county-council"
    ],
    "parties": [
     "Nationalist Party"
@@ -168388,7 +168419,17 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    105588,
+    138865,
+    138993,
+    141157,
+    144612,
+    144613,
+    173405
+   ],
+   "nameVariants": true
   },
   {
    "id": "p103895",
@@ -200123,36 +200164,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p105588",
-   "personId": 105588,
-   "displayName": "Joseph Stewart",
-   "aliases": [
-    "Joseph Stewart"
-   ],
-   "matchKeys": [
-    "joseph stewart"
-   ],
-   "sourceIds": [
-    "4606096"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1934,
-   "lastYear": 1934,
-   "bodies": [
-    "house-of-commons-of-the-united-kingdom"
-   ],
-   "parties": [
-    "Nationalist Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p105601",
@@ -327639,23 +327650,26 @@
    "personId": 110620,
    "displayName": "Seamus Walsh",
    "aliases": [
-    "Seamus Walsh"
+    "Seamus Walsh",
+    "Séamus Walsh"
    ],
    "matchKeys": [
     "seamus walsh"
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:4811"
+    "ei:4811",
+    "ie:18151"
    ],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
+   "candidacies": 9,
+   "contests": 9,
    "firstYear": 1999,
    "lastYear": 2024,
    "bodies": [
     "dail-eireann",
-    "ireland-local"
+    "ireland-local",
+    "seanad-eireann"
    ],
    "parties": [
     "Fianna Fáil",
@@ -327665,8 +327679,10 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:4811)",
    "provisional": true,
+   "nameVariants": true,
    "mergedFrom": [
-    119424
+    119424,
+    158255
    ]
   },
   {
@@ -458931,22 +458947,27 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
-    "ei:405"
+    "ei:405",
+    "ie:10415"
    ],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 2004,
-   "lastYear": 2004,
+   "lastYear": 2016,
    "bodies": [
-    "ireland-local"
+    "ireland-local",
+    "seanad-eireann"
    ],
    "parties": [
     "Fianna Fáil"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:405)",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    158201
+   ]
   },
   {
    "id": "p120932",
@@ -692717,64 +692738,6 @@
    "provisional": true
   },
   {
-   "id": "p134297",
-   "personId": 134297,
-   "displayName": "John W. Kennedy",
-   "aliases": [
-    "John W. Kennedy"
-   ],
-   "matchKeys": [
-    "john w kennedy"
-   ],
-   "sourceIds": [
-    "John W. Kennedy|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1964,
-   "lastYear": 1964,
-   "bodies": [
-    "belfast-county-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p134298",
-   "personId": 134298,
-   "displayName": "John William Kennedy",
-   "aliases": [
-    "John William Kennedy"
-   ],
-   "matchKeys": [
-    "john william kennedy"
-   ],
-   "sourceIds": [
-    "John William Kennedy|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1961,
-   "lastYear": 1961,
-   "bodies": [
-    "belfast-county-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
    "id": "p134299",
    "personId": 134299,
    "displayName": "Jordan",
@@ -695414,20 +695377,23 @@
    "personId": 134431,
    "displayName": "Thomas Gildea",
    "aliases": [
+    "Thomas Renvus Gildea",
     "Thomas Gildea"
    ],
    "matchKeys": [
-    "thomas gildea"
+    "thomas gildea",
+    "thomas renvus gildea"
    ],
    "sourceIds": [
-    "Thomas Gildea|UUP"
+    "Thomas Gildea|UUP",
+    "Thomas Renvus Gildea|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
+   "candidacies": 2,
+   "contests": 2,
    "firstYear": 1964,
-   "lastYear": 1964,
+   "lastYear": 1967,
    "bodies": [
     "belfast-county-borough-council"
    ],
@@ -695437,7 +695403,11 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    134394,
+    149543
+   ]
   },
   {
    "id": "p134432",
@@ -695947,35 +695917,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p134462",
-   "personId": 134462,
-   "displayName": "W. Kennedy",
-   "aliases": [
-    "W. Kennedy"
-   ],
-   "matchKeys": [
-    "w kennedy"
-   ],
-   "sourceIds": [
-    "W. Kennedy|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1958,
-   "lastYear": 1967,
-   "bodies": [
-    "belfast-county-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
   },
   {
    "id": "p134463",
@@ -717979,18 +717920,21 @@
    "personId": 135739,
    "displayName": "A. Russell",
    "aliases": [
+    "A. A. Russell",
     "A. Russell"
    ],
    "matchKeys": [
+    "a a russell",
     "a russell"
    ],
    "sourceIds": [
+    "A. A. Russell|",
     "A. Russell|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1952,
    "lastYear": 1967,
    "bodies": [
@@ -718000,7 +717944,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    140197
+   ]
   },
   {
    "id": "p135740",
@@ -770822,18 +770769,21 @@
    "personId": 138773,
    "displayName": "W. J. Williamson",
    "aliases": [
-    "W. J. Williamson"
+    "W. J. Williamson",
+    "W. Williamson"
    ],
    "matchKeys": [
-    "w j williamson"
+    "w j williamson",
+    "w williamson"
    ],
    "sourceIds": [
-    "W. J. Williamson|"
+    "W. J. Williamson|",
+    "W. Williamson|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 7,
-   "contests": 7,
+   "candidacies": 8,
+   "contests": 8,
    "firstYear": 1946,
    "lastYear": 1967,
    "bodies": [
@@ -770844,7 +770794,10 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    142764
+   ]
   },
   {
    "id": "p138774",
@@ -771912,22 +771865,28 @@
     "t k caldwell"
    ],
    "sourceIds": [
-    "T. K. Caldwell|"
+    "T. K. Caldwell|",
+    "T. K. Caldwell|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1952,
    "lastYear": 1967,
    "bodies": [
     "coleraine-borough-council"
    ],
-   "parties": [],
+   "parties": [
+    "UUP"
+   ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    142422
+   ]
   },
   {
    "id": "p138815",
@@ -772010,18 +771969,21 @@
    "personId": 138817,
    "displayName": "W. H. Simms",
    "aliases": [
+    "W. H. Simms, J.P.",
     "W. H. Simms"
    ],
    "matchKeys": [
-    "w h simms"
+    "w h simms",
+    "w h simms j p"
    ],
    "sourceIds": [
+    "W. H. Simms, J.P.|",
     "W. H. Simms|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
+   "candidacies": 6,
+   "contests": 6,
    "firstYear": 1923,
    "lastYear": 1938,
    "bodies": [
@@ -772030,7 +771992,10 @@
    "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    142650
+   ]
   },
   {
    "id": "p138818",
@@ -773117,50 +773082,6 @@
    "provisional": true
   },
   {
-   "id": "p138865",
-   "personId": 138865,
-   "displayName": "Joseph F. Stewart",
-   "aliases": [
-    "Joseph Francis Stewart",
-    "Joseph F. Stewart",
-    "J. F. Stewart"
-   ],
-   "matchKeys": [
-    "j f stewart",
-    "joseph f stewart",
-    "joseph francis stewart"
-   ],
-   "sourceIds": [
-    "J. F. Stewart|",
-    "J. F. Stewart|Nationalist Party",
-    "Joseph F. Stewart|Nationalist Party",
-    "Joseph Francis Stewart|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 15,
-   "contests": 15,
-   "firstYear": 1920,
-   "lastYear": 1961,
-   "bodies": [
-    "dungannon-urban-district-council",
-    "tyrone-county-council"
-   ],
-   "parties": [
-    "Nationalist Party"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "nameVariants": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
-   "mergedFrom": [
-    138993,
-    141157,
-    144613
-   ]
-  },
-  {
    "id": "p138866",
    "personId": 138866,
    "displayName": "Joseph Murphy",
@@ -773965,19 +773886,22 @@
    "personId": 138896,
    "displayName": "W. McFarlane",
    "aliases": [
+    "W. M'Farlane",
     "W. McFarlane"
    ],
    "matchKeys": [
+    "w m farlane",
     "w mcfarlane"
    ],
    "sourceIds": [
+    "W. M'Farlane|",
     "W. McFarlane|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
-   "firstYear": 1952,
+   "candidacies": 7,
+   "contests": 7,
+   "firstYear": 1949,
    "lastYear": 1967,
    "bodies": [
     "whitehead-urban-district-council"
@@ -773987,7 +773911,10 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    138921
+   ]
   },
   {
    "id": "p138897",
@@ -774379,18 +774306,21 @@
    "personId": 138910,
    "displayName": "J. M'Nicholl",
    "aliases": [
-    "J. M'Nicholl"
+    "J. M'Nicholl",
+    "J. McNicholl"
    ],
    "matchKeys": [
-    "j m nicholl"
+    "j m nicholl",
+    "j mcnicholl"
    ],
    "sourceIds": [
-    "J. M'Nicholl|"
+    "J. M'Nicholl|",
+    "J. McNicholl|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1958,
    "lastYear": 1967,
    "bodies": [
@@ -774399,7 +774329,11 @@
    "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    141265,
+    153261
+   ]
   },
   {
    "id": "p138911",
@@ -774655,33 +774589,6 @@
    "parties": [
     "UUP"
    ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p138921",
-   "personId": 138921,
-   "displayName": "W. M'Farlane",
-   "aliases": [
-    "W. M'Farlane"
-   ],
-   "matchKeys": [
-    "w m farlane"
-   ],
-   "sourceIds": [
-    "W. M'Farlane|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 1949,
-   "lastYear": 1958,
-   "bodies": [
-    "whitehead-urban-district-council"
-   ],
-   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -779633,13 +779540,14 @@
     "w e johnston"
    ],
    "sourceIds": [
+    "W. E. Johnston|",
     "W. E. Johnston|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
-   "firstYear": 1932,
+   "candidacies": 7,
+   "contests": 7,
+   "firstYear": 1929,
    "lastYear": 1955,
    "bodies": [
     "enniskillen-borough-council",
@@ -779651,7 +779559,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    142603
+   ]
   },
   {
    "id": "p139105",
@@ -780858,12 +780769,13 @@
     "g m veigh"
    ],
    "sourceIds": [
+    "G. M'Veigh|",
     "G. M'Veigh|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1958,
    "lastYear": 1964,
    "bodies": [
@@ -780875,7 +780787,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    157299
+   ]
   },
   {
    "id": "p139148",
@@ -784225,18 +784140,21 @@
    "personId": 139268,
    "displayName": "C. Patterson",
    "aliases": [
+    "C. E. Patterson",
     "C. Patterson"
    ],
    "matchKeys": [
+    "c e patterson",
     "c patterson"
    ],
    "sourceIds": [
+    "C. E. Patterson|UUP",
     "C. Patterson|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1946,
    "lastYear": 1964,
    "bodies": [
@@ -784247,7 +784165,10 @@
    ],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
+   "provisional": true,
+   "mergedFrom": [
+    140416
+   ]
   },
   {
    "id": "p139269",
@@ -787386,14 +787307,15 @@
     "j d murphy"
    ],
    "sourceIds": [
+    "J. D. Murphy|",
     "J. D. Murphy|NI Labour"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
+   "candidacies": 4,
+   "contests": 4,
    "firstYear": 1946,
-   "lastYear": 1955,
+   "lastYear": 1958,
    "bodies": [
     "coleraine-borough-council",
     "londonderry-county-council"
@@ -787404,7 +787326,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    141129
+   ]
   },
   {
    "id": "p139388",
@@ -791242,23 +791167,27 @@
    "displayName": "Mrs. Sarah Crothers",
    "aliases": [
     "Mrs. Sarah Crothers",
-    "Mrs. S. Crothers"
+    "Mrs. S. Crothers",
+    "Sarah Crothers"
    ],
    "matchKeys": [
     "mrs s crothers",
-    "mrs sarah crothers"
+    "mrs sarah crothers",
+    "sarah crothers"
    ],
    "sourceIds": [
     "Mrs. S. Crothers|",
-    "Mrs. Sarah Crothers|"
+    "Mrs. Sarah Crothers|",
+    "Sarah Crothers|"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 4,
-   "contests": 4,
+   "candidacies": 9,
+   "contests": 9,
    "firstYear": 1946,
-   "lastYear": 1955,
+   "lastYear": 1967,
    "bodies": [
+    "antrim-county-council",
     "lisburn-borough-council"
    ],
    "parties": [
@@ -791269,7 +791198,8 @@
    "provisional": true,
    "nameVariants": true,
    "mergedFrom": [
-    141877
+    141877,
+    142341
    ]
   },
   {
@@ -806602,33 +806532,6 @@
    "provisional": true
   },
   {
-   "id": "p140197",
-   "personId": 140197,
-   "displayName": "A. A. Russell",
-   "aliases": [
-    "A. A. Russell"
-   ],
-   "matchKeys": [
-    "a a russell"
-   ],
-   "sourceIds": [
-    "A. A. Russell|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1955,
-   "lastYear": 1955,
-   "bodies": [
-    "portrush-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
    "id": "p140199",
    "personId": 140199,
    "displayName": "Alexander B. C. Baird",
@@ -811100,36 +811003,6 @@
    "mergedFrom": [
     140491
    ]
-  },
-  {
-   "id": "p140416",
-   "personId": 140416,
-   "displayName": "C. E. Patterson",
-   "aliases": [
-    "C. E. Patterson"
-   ],
-   "matchKeys": [
-    "c e patterson"
-   ],
-   "sourceIds": [
-    "C. E. Patterson|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1949,
-   "lastYear": 1961,
-   "bodies": [
-    "enniskillen-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p140417",
@@ -821346,43 +821219,14 @@
     "george proctor"
    ],
    "sourceIds": [
-    "George Proctor|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1946,
-   "lastYear": 1946,
-   "bodies": [
-    "banbridge-urban-district-council"
-   ],
-   "parties": [
-    "NI Labour"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p140907",
-   "personId": 140907,
-   "displayName": "George Proctor",
-   "aliases": [
-    "George Proctor"
-   ],
-   "matchKeys": [
-    "george proctor"
-   ],
-   "sourceIds": [
+    "George Proctor|",
     "George Proctor|NI Labour"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1949,
+   "candidacies": 2,
+   "contests": 2,
+   "firstYear": 1946,
    "lastYear": 1949,
    "bodies": [
     "banbridge-urban-district-council"
@@ -821393,7 +821237,10 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
+   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
+   "mergedFrom": [
+    140907
+   ]
   },
   {
    "id": "p140908",
@@ -826243,34 +826090,6 @@
     141669,
     169869
    ]
-  },
-  {
-   "id": "p141129",
-   "personId": 141129,
-   "displayName": "J. D. Murphy",
-   "aliases": [
-    "J. D. Murphy"
-   ],
-   "matchKeys": [
-    "j d murphy"
-   ],
-   "sourceIds": [
-    "J. D. Murphy|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1958,
-   "lastYear": 1958,
-   "bodies": [
-    "coleraine-borough-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p141130",
@@ -850263,40 +850082,13 @@
     "s n kyle"
    ],
    "sourceIds": [
-    "S. N. Kyle|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1949,
-   "lastYear": 1949,
-   "bodies": [
-    "limavady-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p142271",
-   "personId": 142271,
-   "displayName": "S. N. Kyle",
-   "aliases": [
-    "S. N. Kyle"
-   ],
-   "matchKeys": [
-    "s n kyle"
-   ],
-   "sourceIds": [
+    "S. N. Kyle|",
     "S. N. Kyle|UUP"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
+   "candidacies": 3,
+   "contests": 3,
    "firstYear": 1946,
    "lastYear": 1952,
    "bodies": [
@@ -850310,7 +850102,8 @@
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically",
    "mergedFrom": [
-    142262
+    142262,
+    142271
    ]
   },
   {
@@ -851371,34 +851164,6 @@
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
    "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p142341",
-   "personId": 142341,
-   "displayName": "Sarah Crothers",
-   "aliases": [
-    "Sarah Crothers"
-   ],
-   "matchKeys": [
-    "sarah crothers"
-   ],
-   "sourceIds": [
-    "Sarah Crothers|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 5,
-   "contests": 5,
-   "firstYear": 1958,
-   "lastYear": 1967,
-   "bodies": [
-    "antrim-county-council",
-    "lisburn-borough-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
   },
   {
    "id": "p142342",
@@ -852926,36 +852691,6 @@
    "mergedFrom": [
     142502
    ]
-  },
-  {
-   "id": "p142422",
-   "personId": 142422,
-   "displayName": "T. K. Caldwell",
-   "aliases": [
-    "T. K. Caldwell"
-   ],
-   "matchKeys": [
-    "t k caldwell"
-   ],
-   "sourceIds": [
-    "T. K. Caldwell|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1955,
-   "lastYear": 1955,
-   "bodies": [
-    "coleraine-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p142424",
@@ -856578,36 +856313,6 @@
    "provisional": true
   },
   {
-   "id": "p142603",
-   "personId": 142603,
-   "displayName": "W. E. Johnston",
-   "aliases": [
-    "W. E. Johnston"
-   ],
-   "matchKeys": [
-    "w e johnston"
-   ],
-   "sourceIds": [
-    "W. E. Johnston|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1929,
-   "lastYear": 1939,
-   "bodies": [
-    "enniskillen-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p142604",
    "personId": 142604,
    "displayName": "W. E. M. Allen",
@@ -857733,33 +857438,6 @@
    "parties": [
     "NI Labour"
    ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true
-  },
-  {
-   "id": "p142650",
-   "personId": 142650,
-   "displayName": "W. H. Simms, J.P.",
-   "aliases": [
-    "W. H. Simms, J.P."
-   ],
-   "matchKeys": [
-    "w h simms j p"
-   ],
-   "sourceIds": [
-    "W. H. Simms, J.P.|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1930,
-   "lastYear": 1930,
-   "bodies": [
-    "newtownards-borough-council"
-   ],
-   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
@@ -860396,34 +860074,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p142764",
-   "personId": 142764,
-   "displayName": "W. Williamson",
-   "aliases": [
-    "W. Williamson"
-   ],
-   "matchKeys": [
-    "w williamson"
-   ],
-   "sourceIds": [
-    "W. Williamson|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1955,
-   "lastYear": 1955,
-   "bodies": [
-    "whitehead-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
   },
   {
    "id": "p142765",
@@ -893171,34 +892821,6 @@
    "parties": [
     "UUP"
    ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p144612",
-   "personId": 144612,
-   "displayName": "Joseph F. Stewart",
-   "aliases": [
-    "Joseph F. Stewart"
-   ],
-   "matchKeys": [
-    "joseph f stewart"
-   ],
-   "sourceIds": [
-    "Joseph F. Stewart|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1955,
-   "lastYear": 1958,
-   "bodies": [
-    "tyrone-county-council"
-   ],
-   "parties": [],
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
@@ -981762,12 +981384,12 @@
   {
    "id": "p149542",
    "personId": 149542,
-   "displayName": "Thomas Rennie Geddes",
+   "displayName": "Thomas R. Gildea",
    "aliases": [
-    "Thomas Rennie Geddes"
+    "Thomas R. Gildea"
    ],
    "matchKeys": [
-    "thomas rennie geddes"
+    "thomas r gildea"
    ],
    "sourceIds": [
     "Thomas Rennie Geddes|"
@@ -981787,38 +981409,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p149543",
-   "personId": 149543,
-   "displayName": "Thomas Renvus Gildea",
-   "aliases": [
-    "Thomas Renvus Gildea"
-   ],
-   "matchKeys": [
-    "thomas renvus gildea"
-   ],
-   "sourceIds": [
-    "Thomas Renvus Gildea|UUP"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1967,
-   "lastYear": 1967,
-   "bodies": [
-    "belfast-county-borough-council"
-   ],
-   "parties": [
-    "UUP"
-   ],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "mergedFrom": [
-    134394
-   ]
   },
   {
    "id": "p149544",
@@ -1006270,36 +1005860,6 @@
    "keyedBy": "id",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true
-  },
-  {
-   "id": "p153261",
-   "personId": 153261,
-   "displayName": "J. McNicholl",
-   "aliases": [
-    "J. McNicholl"
-   ],
-   "matchKeys": [
-    "j mcnicholl"
-   ],
-   "sourceIds": [
-    "J. McNicholl|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1964,
-   "lastYear": 1964,
-   "bodies": [
-    "portrush-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "mergedFrom": [
-    141265
-   ]
   },
   {
    "id": "p153262",
@@ -1062461,34 +1062021,6 @@
    "provisional": true
   },
   {
-   "id": "p157299",
-   "personId": 157299,
-   "displayName": "G. M'Veigh",
-   "aliases": [
-    "G. M'Veigh"
-   ],
-   "matchKeys": [
-    "g m veigh"
-   ],
-   "sourceIds": [
-    "G. M'Veigh|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1961,
-   "lastYear": 1961,
-   "bodies": [
-    "kilkeel-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
    "id": "p157307",
    "personId": 157307,
    "displayName": "W. T. M'Coubrey",
@@ -1065136,23 +1064668,28 @@
    ],
    "sourceIds": [],
    "sourcePersonIds": [
+    "ei:4168",
     "ie:20502"
    ],
    "officialPersonIds": [],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 2002,
+   "candidacies": 5,
+   "contests": 5,
+   "firstYear": 1993,
    "lastYear": 2011,
    "bodies": [
     "seanad-eireann"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Non party/Independent"
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:20502)",
    "provisional": true,
-   "nameVariants": true
+   "nameVariants": true,
+   "mergedFrom": [
+    172322
+   ]
   },
   {
    "id": "p158122",
@@ -1065755,7 +1065292,8 @@
    "aliases": [
     "Sean Declan Conrad Barrett",
     "S. D. C. Barrett",
-    "Sean Barrett"
+    "Sean Barrett",
+    "Seán Barrett"
    ],
    "matchKeys": [
     "s d c barrett",
@@ -1065763,25 +1065301,36 @@
     "sean declan conrad barrett"
    ],
    "sourceIds": [],
-   "sourcePersonIds": [],
+   "sourcePersonIds": [
+    "ei:4932"
+   ],
    "officialPersonIds": [
     "oireachtas:Sean-D-Barrett.S.2011-05-25",
     "wikidata:Q7440817"
    ],
-   "candidacies": 3,
-   "contests": 3,
-   "firstYear": 2002,
+   "candidacies": 4,
+   "contests": 4,
+   "firstYear": 1997,
    "lastYear": 2016,
    "bodies": [
     "seanad-eireann"
    ],
    "parties": [
-    "Independent"
+    "Independent",
+    "Non party/Independent"
    ],
    "keyedBy": "name",
    "provenance": "derived from candidate ids in render/metadata/elections-test2",
    "provisional": true,
-   "nameVariants": true
+   "nameVariants": true,
+   "nameKeyedRows": [
+    "s d c barrett",
+    "sean barrett",
+    "sean declan conrad barrett"
+   ],
+   "mergedFrom": [
+    172425
+   ]
   },
   {
    "id": "p158198",
@@ -1065868,35 +1065417,6 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:10188)",
-   "provisional": true
-  },
-  {
-   "id": "p158201",
-   "personId": 158201,
-   "displayName": "Liam Crowley",
-   "aliases": [
-    "Liam Crowley"
-   ],
-   "matchKeys": [
-    "liam crowley"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:10415"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 2007,
-   "lastYear": 2016,
-   "bodies": [
-    "seanad-eireann"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:10415)",
    "provisional": true
   },
   {
@@ -1067295,37 +1066815,6 @@
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ie:1814)",
    "provisional": true
-  },
-  {
-   "id": "p158255",
-   "personId": 158255,
-   "displayName": "Séamus Walsh",
-   "aliases": [
-    "Seamus Walsh",
-    "Séamus Walsh"
-   ],
-   "matchKeys": [
-    "seamus walsh"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ie:18151"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 2011,
-   "lastYear": 2016,
-   "bodies": [
-    "seanad-eireann"
-   ],
-   "parties": [
-    "Fianna Fáil"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ie:18151)",
-   "provisional": true,
-   "nameVariants": true
   },
   {
    "id": "p158256",
@@ -1086981,35 +1086470,6 @@
    "provisional": true
   },
   {
-   "id": "p172322",
-   "personId": 172322,
-   "displayName": "David Martin",
-   "aliases": [
-    "David Martin"
-   ],
-   "matchKeys": [
-    "david martin"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ei:4168"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 2,
-   "contests": 2,
-   "firstYear": 1993,
-   "lastYear": 1997,
-   "bodies": [
-    "seanad-eireann"
-   ],
-   "parties": [
-    "Non party/Independent"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ei:4168)",
-   "provisional": true
-  },
-  {
    "id": "p172323",
    "personId": 172323,
    "displayName": "Prabhu Kulkarni",
@@ -1088372,35 +1087832,6 @@
    ],
    "keyedBy": "src",
    "provenance": "keyed on the source's own candidate id (ei:4906)",
-   "provisional": true
-  },
-  {
-   "id": "p172425",
-   "personId": 172425,
-   "displayName": "Seán Barrett",
-   "aliases": [
-    "Seán Barrett"
-   ],
-   "matchKeys": [
-    "sean barrett"
-   ],
-   "sourceIds": [],
-   "sourcePersonIds": [
-    "ei:4932"
-   ],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1997,
-   "lastYear": 1997,
-   "bodies": [
-    "seanad-eireann"
-   ],
-   "parties": [
-    "Non party/Independent"
-   ],
-   "keyedBy": "src",
-   "provenance": "keyed on the source's own candidate id (ei:4932)",
    "provisional": true
   },
   {
@@ -1098748,34 +1098179,6 @@
    ],
    "sourceIds": [
     "Joseph Campbell|"
-   ],
-   "sourcePersonIds": [],
-   "officialPersonIds": [],
-   "candidacies": 1,
-   "contests": 1,
-   "firstYear": 1955,
-   "lastYear": 1955,
-   "bodies": [
-    "dungannon-urban-district-council"
-   ],
-   "parties": [],
-   "keyedBy": "id",
-   "provenance": "derived from candidate ids in render/metadata/elections-test2",
-   "provisional": true,
-   "needsReview": "another entity shares this name; same-source-system duplicates are never merged automatically"
-  },
-  {
-   "id": "p173405",
-   "personId": 173405,
-   "displayName": "Joseph Stewart",
-   "aliases": [
-    "Joseph Stewart"
-   ],
-   "matchKeys": [
-    "joseph stewart"
-   ],
-   "sourceIds": [
-    "Joseph Stewart||Dungannon Urban West Ward"
    ],
    "sourcePersonIds": [],
    "officialPersonIds": [],
@@ -1136419,12 +1135822,12 @@
   }
  ],
  "corrections": {
-  "mergedIds": 94,
+  "mergedIds": 119,
   "classes": {
-   "WIKIPEDIA-BIOGRAPHY": 19,
+   "WIKIPEDIA-BIOGRAPHY": 43,
    "IE-EI-CROSSWALK": 3,
    "LGR-2014": 2,
-   "SAME-SEAT-SEQUENCE": 66,
+   "SAME-SEAT-SEQUENCE": 67,
    "STRAY-INTO-CURATED": 4
   },
   "note": "Only the two mechanically-caused classes were merged; see scripts/ingest/persons/merge_person_ids.py for the tests applied."
