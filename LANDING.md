@@ -3,21 +3,23 @@
 Seanad general elections, votes and full counts (B10). Cut from main 473df64a39. One commit an election.
 
 ## What changes
-- `data/elections/seanad-certificates.json`: 12 counts read from the returning officers' certificates.
-- `source-checked-fixes.json`: batch `seanad-certificates-2026-12-07`, 12 records beside the other Seanad fills. Four replace
+- `data/elections/seanad-certificates.json`: 17 counts: the returning officers' certificates, and the official result volume
+  for the five panels of 1989.
+- `source-checked-fixes.json`: batch `seanad-certificates-2026-12-07`, 17 records beside the other Seanad fills. Four replace
   `ei-seanad-2026-11-29` records (1993 Administrative, Cultural and Educational, Industrial and Commercial, Labour).
 - `scripts/ingest/seanad/certificates.py` writes the records; plugin step `seanad/certificates`, parity entry proved.
+- `label-blanked-identity-keys.csv`: one row (Frank O'Kelly, 1989; the name alone is ambiguous).
 - `tests/unit/seanad-certificates.test.mjs`.
 
 ## At landing
 1. `source-checked-fixes.json` is also changed by w48-roi-1974-99. On a conflict take the other side, then run
    `python scripts/ingest/seanad/certificates.py`.
-2. Person-id re-stamp and records build. 22 new people; the dry run gave them 173446-173467, which other streams also
+2. Person-id re-stamp and records build. 41 new people; the dry run gave them ids from 173446, which other streams also
    use, so they are issued at landing. No published id changes.
 3. `check:stream` stops on `forename fills --check`: `name-review.csv` is out of date, as w48-roi-1974-99 found on main
    (7d4a6e7b61). Regenerate it after the merges.
-4. Contest arithmetic reports 1993 Cultural and Educational (`stv-exclusion`, count 16). The certificate prints it so;
-   the contest has a note. Six later panel counts are reported for the same rule.
+4. Contest arithmetic reports 1993 Cultural and Educational (count 16) and 1989 Administrative (count 11) as
+   `stv-exclusion`. The sources print them so (the sub-panel minimum); both contests have a note. Six later panel counts are reported for the same rule.
 
 ## Architecture rules
 - Rules touched: none beyond a new ingest step in an existing plugin
@@ -30,3 +32,7 @@ Seanad general elections, votes and full counts (B10). Cut from main 473df64a39.
 - R10 text keyed: not touched (notes are data)
 - R12 logic pure and tested: yes
 - Prototype deferrals (R14): none
+
+## Don't join without more evidence
+Giving the 1989 candidates Joseph Lennon (ie:12362) and Frank O'Kelly (ei:3509) the ids on file makes the persons step
+merge two published people each (158692 into 131678; the people of ei:3509 and ei:4252). Both are left as new people.
