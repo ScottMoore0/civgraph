@@ -21802,7 +21802,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=193&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 15 candidates with first preferences summing to the valid poll of 5730, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 15 candidates with first preferences summing to the valid poll of 5730, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (pp. 98-99): the fifth member elected was James Malone, with 818 votes to Patrick Roddy's 783 at the last count, not Roddy, as IrelandElection.com has it; the Drogheda Independent of 15 June and 13 July 1979 and the Irish Independent of 11 June 1979 agree with the book.",
       "category": "gap-fill",
       "operations": [
         {
@@ -21820,7 +21820,7 @@
             },
             {
               "name": "Nicholas McCabe",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 701,
               "counts": [
                 701
@@ -21865,22 +21865,22 @@
               "counts": [
                 434
               ],
-              "status": "Elected",
+              "status": "",
               "sourcePersonId": "ie:12351"
             },
             {
               "name": "James Malone",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 408,
               "counts": [
                 408
               ],
-              "status": "",
+              "status": "Elected",
               "sourcePersonId": "ie:12348"
             },
             {
               "name": "Patrick Hughes",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 332,
               "counts": [
                 332
@@ -21890,7 +21890,7 @@
             },
             {
               "name": "Paddy Sharkey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 321,
               "counts": [
                 321
@@ -21910,7 +21910,7 @@
             },
             {
               "name": "Joe Kavanagh",
-              "party": "Sinn F\u00e9in",
+              "party": "Sinn Féin",
               "first_pref": 193,
               "counts": [
                 193
@@ -21950,7 +21950,7 @@
             },
             {
               "name": "Rose Hickey",
-              "party": "Sinn F\u00e9in (Workers' Party)",
+              "party": "Sinn Féin (Workers' Party)",
               "first_pref": 82,
               "counts": [
                 82
@@ -21984,6 +21984,32 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5821
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1979, pp. 98-99 (Ardee LEA, Louth County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=106",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Drogheda Independent, 15 June 1979, p. 3",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=DIN19790615.1.3",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Drogheda Independent, 13 July 1979, p. 2",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=DIN19790713.1.2",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Irish Independent, 11 June 1979, p. 6",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19790611.1.6",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -30700,7 +30726,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=385&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 4997, and 4 elected for 4 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 14 candidates with first preferences summing to the valid poll of 4997, and 4 elected for 4 seats. Checked on 7 December 2026 against the Department's results book (pp. 212-213): the fourth member elected was Win Harrington, not Gerry Leddin, as IrelandElection.com has it; the Irish Examiner of 11 and 19 June 1979 and the Evening Echo of 13 June 1979 agree with the book.",
       "category": "gap-fill",
       "operations": [
         {
@@ -30728,7 +30754,7 @@
             },
             {
               "name": "Clem Casey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 636,
               "counts": [
                 636
@@ -30743,7 +30769,7 @@
               "counts": [
                 378
               ],
-              "status": "",
+              "status": "Elected",
               "sourcePersonId": "ie:3640"
             },
             {
@@ -30753,12 +30779,12 @@
               "counts": [
                 349
               ],
-              "status": "Elected",
+              "status": "",
               "sourcePersonId": "ie:11771"
             },
             {
               "name": "John O'Connor",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 346,
               "counts": [
                 346
@@ -30778,7 +30804,7 @@
             },
             {
               "name": "Catherine McDonald",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 237,
               "counts": [
                 237
@@ -30788,7 +30814,7 @@
             },
             {
               "name": "Richard Hurley",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 215,
               "counts": [
                 215
@@ -30808,7 +30834,7 @@
             },
             {
               "name": "James Wallace",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 188,
               "counts": [
                 188
@@ -30818,7 +30844,7 @@
             },
             {
               "name": "Con Carey",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 163,
               "counts": [
                 163
@@ -30872,6 +30898,32 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 5043
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1979, pp. 212-213 (Limerick No. 4 LEA, Limerick City Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=220",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Evening Echo, 13 June 1979, p. 8",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=EEC19790613.1.8",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Irish Examiner, 11 June 1979, p. 9",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IEX19790611.1.9",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Irish Examiner, 19 June 1979, p. 20",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IEX19790619.1.20",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -35500,7 +35552,7 @@
         "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=442&electype=5",
         "accessed": "2026-10-12"
       },
-      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 7053, and 5 elected for 5 seats.",
+      "reason": "Civgraph held no candidates for this contest; the IrelandElection.com page lists all 9 candidates with first preferences summing to the valid poll of 7053, and 5 elected for 5 seats. Checked on 7 December 2026 against the Department's results book (p. 143): the Fine Gael member elected with 1,030 first preferences was Michael Lowry, not Tom Lowry, as IrelandElection.com has it; the Tipperary Star of 16 and 30 June 1979 agrees with the book.",
       "category": "gap-fill",
       "operations": [
         {
@@ -35518,7 +35570,7 @@
             },
             {
               "name": "Jane Hanafin",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 1327,
               "counts": [
                 1327
@@ -35527,7 +35579,7 @@
               "sourcePersonId": "ie:2562"
             },
             {
-              "name": "Tom Lowry",
+              "name": "Michael Lowry",
               "party": "Fine Gael",
               "first_pref": 1030,
               "counts": [
@@ -35538,7 +35590,7 @@
             },
             {
               "name": "Harry Ryan",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 724,
               "counts": [
                 724
@@ -35568,7 +35620,7 @@
             },
             {
               "name": "Jim O'Dwyer",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 579,
               "counts": [
                 579
@@ -35578,7 +35630,7 @@
             },
             {
               "name": "Anthony O'Brien",
-              "party": "Fianna F\u00e1il",
+              "party": "Fianna Fáil",
               "first_pref": 439,
               "counts": [
                 439
@@ -35622,6 +35674,26 @@
           "op": "set",
           "path": "meta.total_poll",
           "value": 7187
+        }
+      ],
+      "additionalSources": [
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1979, p. 143 (Thurles LEA, Tipperary North Riding County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=151",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Tipperary Star, 16 June 1979, p. 16",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=TIS19790616.1.16",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Tipperary Star, 30 June 1979, p. 13",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=TIS19790630.1.13",
+          "accessed": "2026-12-07"
         }
       ]
     },
@@ -279886,9 +279958,21 @@
           "publisher": "Irish Newspaper Archives",
           "url": "https://irishnewsarchive.com/?a=d&d=IND19850622.1.8",
           "accessed": "2026-11-01"
+        },
+        {
+          "publisher": "Department of the Environment",
+          "title": "Local Elections, 1985, p. 192 (Baltinglass LEA, Wicklow County Council)",
+          "url": "https://opendata.housing.gov.ie/dataset/fc520ac7-705f-4afd-a118-611e4e390e69/resource/fa2790f5-ac92-42c4-9e94-3496f850dd12/download/1985-complete.pdf#page=202",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Nationalist and Leinster Times, 28 June 1985, p. 9",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=CNT19850628.1.9",
+          "accessed": "2026-12-07"
         }
       ],
-      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 6 and Irish Independent, 22 June 1985, p. 8: all 10 candidates, first preferences adding up to the valid poll of 5,393, and 3 elected for 3 seats.",
+      "reason": "Imported with no candidates; candidates, parties, first preferences and the count at which each member was elected transcribed from Leinster Leader, 29 June 1985, p. 6 and Irish Independent, 22 June 1985, p. 8: all 10 candidates, first preferences adding up to the valid poll of 5,393, and 3 elected for 3 seats. Checked on 7 December 2026 against the Department's results book (p. 192): the candidate with 117 first preferences, not elected, was Maura Greene of the Workers' Party. The papers differ: the Nationalist and Leinster Times of 28 June 1985 agrees with the book, and the Leinster Leader of 29 June 1985 prints Thomas Green, Labour. IrelandElection.com also has Maura Greene.",
       "category": "gap-fill",
       "operations": [
         {
@@ -279978,15 +280062,16 @@
               "status": ""
             },
             {
-              "name": "Thomas Green",
-              "party": "Irish Labour",
+              "name": "Maura Greene",
+              "party": "Workers' Party",
               "first_pref": 117,
               "final_count": 0.09,
               "counts": [
                 117,
                 0.09
               ],
-              "status": ""
+              "status": "",
+              "sourcePersonId": "ie:16516"
             },
             {
               "name": "Michael Scanlon",
@@ -370738,7 +370823,7 @@
         "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=168",
         "accessed": "2026-12-07"
       },
-      "reason": "Civgraph held no candidates for this contest. The Department's results book (p. 160) lists all 12 candidates with first preferences adding up to the valid poll of 9,760, and the 5 elected; the names are as the book gives them.",
+      "reason": "Civgraph held no candidates for this contest. The Department's results book (p. 160) lists all 12 candidates with first preferences adding up to the valid poll of 9,760, and the 5 elected; the names are as the book gives them. ElectionsIreland.org lists Patrick Codd (its candidate 9224, the only Codd elected to the county council that year) under the Wexford area; the book has him elected here, and one newspaper, the Irish Independent of 11 June 1979, supports it.",
       "category": "gap-fill",
       "operations": [
         {
@@ -370751,7 +370836,8 @@
               "counts": [
                 845
               ],
-              "status": "Elected"
+              "status": "Elected",
+              "ei_candidate_id": 9224
             },
             {
               "name": "John A. Browne",
@@ -370873,6 +370959,20 @@
           "op": "set",
           "path": "meta.quota",
           "value": 1627
+        }
+      ],
+      "additionalSources": [
+        {
+          "title": "Irish Independent, 11 June 1979, p. 6",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19790611.1.6",
+          "accessed": "2026-12-07"
+        },
+        {
+          "publisher": "ElectionsIreland.org",
+          "title": "1979 Local - Wexford First Preference Votes",
+          "url": "https://electionsireland.org/result.cfm?election=1979L&cons=465",
+          "accessed": "2026-10-12"
         }
       ]
     },
@@ -373677,6 +373777,305 @@
           "op": "set",
           "path": "meta.quota",
           "value": 3267
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1991-06-27/longford.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1991, p. 114 (Longford LEA, Longford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/6b786ee4-9696-49f9-aa77-6936cb80640f/resource/6bf7c339-0814-40cf-9629-ef86399ed6e6/download/1991-complete.pdf#page=122",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "title": "Sunday Independent, 30 June 1991, p. 4",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=SIN19910630.1.4",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Longford Leader, 5 July 1991, p. 11",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=LOL19910705.1.11",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Longford Leader, 19 July 1991, p. 1",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=LOL19910719.1.1",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "The Fine Gael candidate elected with 532 first preferences was Philo Kelly, not Henry Abbott, as ElectionsIreland.org has it: the Department's results book (p. 114), the Sunday Independent of 30 June 1991 and the Longford Leader of 5 and 19 July 1991 name her, and IrelandElection.com agrees. Henry Abbott was elected the same day for Mullingar Lough Owel, Westmeath.",
+      "category": "candidate-name",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Henry Abbott",
+          "set": {
+            "name": "Philo Kelly",
+            "candidateName": "Philo Kelly",
+            "Firstname": "Philo",
+            "Surname": "Kelly",
+            "ei_candidate_id": "",
+            "sourcePersonId": "ie:12245",
+            "source_person_id": "ie:12245"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1979-06-07/wexford.json",
+      "source": {
+        "publisher": "Department of the Environment",
+        "title": "Local Elections, 1979, pp. 164-165 (Wexford LEA, Wexford County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/a7be0276-07b2-4815-b6c6-0a74b294055d/resource/df47ed83-133c-4c75-b63e-04e89ddea91b/download/1979-local-election-results.pdf#page=172",
+        "accessed": "2026-12-07"
+      },
+      "additionalSources": [
+        {
+          "publisher": "IrelandElection.com",
+          "title": "Wexford County Council: (Wexford) 1979 Local Election Results, Counts, Transfers",
+          "url": "https://irelandelection.com/electiondetail.php?elecid=169&constitid=240&electype=5",
+          "accessed": "2026-12-07"
+        },
+        {
+          "title": "Irish Independent, 11 June 1979, p. 6",
+          "publisher": "Irish Newspaper Archives",
+          "url": "https://irishnewsarchive.com/?a=d&d=IND19790611.1.6",
+          "accessed": "2026-12-07"
+        }
+      ],
+      "reason": "Civgraph held candidates without first-preference votes for this contest. The Department's results book (pp. 164-165) lists all 20 candidates with first preferences adding up to the valid poll of 11,446, and the 6 elected; the form of each name and the person ids are IrelandElection.com's, except John Roche, named as in the book. ElectionsIreland.org gave Pat Codd as a member for this area; the book has him elected for Enniscorthy, and one newspaper, the Irish Independent of 11 June 1979, supports it.",
+      "category": "gap-fill",
+      "operations": [
+        {
+          "op": "replaceCandidates",
+          "candidates": [
+            {
+              "name": "Brendan Corish",
+              "party": "Irish Labour",
+              "first_pref": 1369,
+              "counts": [
+                1369
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16322"
+            },
+            {
+              "name": "Gus Byrne",
+              "party": "Fianna Fáil",
+              "first_pref": 1355,
+              "counts": [
+                1355
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16323"
+            },
+            {
+              "name": "Avril Doyle",
+              "party": "Fine Gael",
+              "first_pref": 983,
+              "counts": [
+                983
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16696"
+            },
+            {
+              "name": "Leo Carthy",
+              "party": "Independent",
+              "first_pref": 1134,
+              "counts": [
+                1134
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16294"
+            },
+            {
+              "name": "John Roche",
+              "party": "Independent",
+              "first_pref": 527,
+              "counts": [
+                527
+              ],
+              "status": "Elected"
+            },
+            {
+              "name": "Tommy Howlin",
+              "party": "Fianna Fáil",
+              "first_pref": 744,
+              "counts": [
+                744
+              ],
+              "status": "Elected",
+              "sourcePersonId": "ie:16296"
+            },
+            {
+              "name": "Martin Ryan",
+              "party": "Fianna Fáil",
+              "first_pref": 691,
+              "counts": [
+                691
+              ],
+              "status": "",
+              "sourcePersonId": "ie:21571"
+            },
+            {
+              "name": "Peter Roche",
+              "party": "Independent",
+              "first_pref": 582,
+              "counts": [
+                582
+              ],
+              "status": "",
+              "sourcePersonId": "ie:20778"
+            },
+            {
+              "name": "Greg Walsh",
+              "party": "Fine Gael",
+              "first_pref": 572,
+              "counts": [
+                572
+              ],
+              "status": "",
+              "sourcePersonId": "ie:8345"
+            },
+            {
+              "name": "Toddy Moore",
+              "party": "Fine Gael",
+              "first_pref": 533,
+              "counts": [
+                533
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16325"
+            },
+            {
+              "name": "Philip Kelly",
+              "party": "Independent",
+              "first_pref": 499,
+              "counts": [
+                499
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16326"
+            },
+            {
+              "name": "Thomas Doyle",
+              "party": "Fine Gael",
+              "first_pref": 451,
+              "counts": [
+                451
+              ],
+              "status": "",
+              "sourcePersonId": "ie:14744"
+            },
+            {
+              "name": "James Mahoney",
+              "party": "Independent",
+              "first_pref": 432,
+              "counts": [
+                432
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16293"
+            },
+            {
+              "name": "Robert Lambert",
+              "party": "Fianna Fáil",
+              "first_pref": 430,
+              "counts": [
+                430
+              ],
+              "status": "",
+              "sourcePersonId": "ie:2844"
+            },
+            {
+              "name": "William Carley",
+              "party": "Irish Labour",
+              "first_pref": 405,
+              "counts": [
+                405
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16328"
+            },
+            {
+              "name": "Philip Corish",
+              "party": "Irish Labour",
+              "first_pref": 173,
+              "counts": [
+                173
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16292"
+            },
+            {
+              "name": "Tommy Byrne",
+              "party": "Irish Labour",
+              "first_pref": 170,
+              "counts": [
+                170
+              ],
+              "status": "",
+              "sourcePersonId": "ie:22031"
+            },
+            {
+              "name": "Sean Rossiter",
+              "party": "Sinn Féin (Workers' Party)",
+              "first_pref": 167,
+              "counts": [
+                167
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16306"
+            },
+            {
+              "name": "John Teehan",
+              "party": "Socialist Labour Party",
+              "first_pref": 116,
+              "counts": [
+                116
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16330"
+            },
+            {
+              "name": "Michael Enright",
+              "party": "Socialist Labour Party",
+              "first_pref": 113,
+              "counts": [
+                113
+              ],
+              "status": "",
+              "sourcePersonId": "ie:16716"
+            }
+          ]
+        },
+        {
+          "op": "set",
+          "path": "seats",
+          "value": 6
+        },
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 18405
+        },
+        {
+          "op": "set",
+          "path": "meta.valid_poll",
+          "value": 11446
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1636
         }
       ]
     }

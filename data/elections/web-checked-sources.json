@@ -4861,13 +4861,42 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "candidates",
     "elected"
    ],
-   "disagreements": [],
-   "check": "Compared candidates, elected (2 figure(s)) against this page: what Civgraph holds agrees; Civgraph holds only part of this result. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "candidates",
+     "civgraphOnly": [
+      "Brendan Corish",
+      "Gus Byrne",
+      "Avril Doyle",
+      "Leo Carthy",
+      "John Roche",
+      "Tommy Howlin",
+      "Martin Ryan",
+      "Peter Roche",
+      "Greg Walsh",
+      "Toddy Moore",
+      "Philip Kelly",
+      "Thomas Doyle",
+      "James Mahoney",
+      "Robert Lambert",
+      "William Carley",
+      "Philip Corish",
+      "Tommy Byrne",
+      "Sean Rossiter",
+      "John Teehan",
+      "Michael Enright"
+     ],
+     "sourceOnly": [
+      "Pat Codd"
+     ]
+    }
+   ],
+   "check": "Compared candidates, elected against this page: they differ. Civgraph follows the Department's results book (7 December 2026). The page gives only Pat Codd, elected; the book has him elected for Enniscorthy."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -4880,18 +4909,25 @@
    "scope": "this contest",
    "checked": false,
    "compared": [
-    "candidates"
+    "candidates",
+    "first-preference votes"
    ],
    "disagreements": [
     {
      "field": "candidates",
      "civgraphOnly": [
-      "Pat Codd"
+      "John Roche"
      ],
      "sourceOnly": []
+    },
+    {
+     "field": "first-preference votes",
+     "candidate": "Greg Walsh",
+     "civgraph": 572,
+     "source": 372
     }
    ],
-   "check": "Compared candidates against this page: they differ. Differences: [object Object]."
+   "check": "Compared candidates, first-preference votes against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: only on Civgraph John Roche; first-preference votes of Greg Walsh: 572, this page 372. The page marks nobody elected."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -9885,7 +9921,7 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
+   "checked": false,
    "compared": [
     "electorate",
     "quota",
@@ -9894,8 +9930,18 @@
     "elected",
     "valid poll (sum of first preferences)"
    ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (36 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
+   "disagreements": [
+    {
+     "field": "candidates",
+     "civgraphOnly": [
+      "Philo Kelly"
+     ],
+     "sourceOnly": [
+      "Henry Abbott"
+     ]
+    }
+   ],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: the Fine Gael candidate elected with 532 votes is Philo Kelly on Civgraph, Henry Abbott on this page."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
