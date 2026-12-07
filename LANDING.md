@@ -6,7 +6,7 @@ Full report: D:/civgraph-intake/wave48-2026-12-07/reports/w48-roi-1974-99.md
 ## Steps
 
 1. Merge `w48-roi-1974-99`. Likely conflicts: source-checked-fixes.json, web-checked-sources.json, parity.json, person_id_kept_apart.csv and label-blanked-identity-keys.csv (append-only: keep both sides).
-2. **Settle one persons stop first.** The re-stamp loses the published redirect 173057 -> 113211 (Seán Lynch, Drumlish). It is one person, kept together by the owner's approval of 12 Nov 2026 (person_id_confirmed_merges.csv, pair 113211 + 153912). Not bypassed here. A confirmed-merge row 113211,173057 with that evidence should restore the redirect (confirmed_merge_log.py); untried.
+2. **Settle one persons stop first.** The re-stamp loses the published redirect 173057 -> 113211 (Seán Lynch, Drumlish). It is one person, kept together by the owner's approval of 12 Nov 2026 (person_id_confirmed_merges.csv, pair 113211 + 153912). Not bypassed here. A row 113211,173057 in person_id_confirmed_merges.csv (keep_years 1967-1985, drop_years 1982-2009), with that evidence, restores it: tried uncommitted in check:stream, which then passes the step with nothing else changed. Put back, as it is the coordinator's call.
 3. `data/elections/ni-local/name-review.csv` is out of date on main already (forename fills --check fails on 7d4a6e7b61 too): regenerate it.
 4. Take a build slot and run `npm run rebuild -- --landing`.
 5. Update the holdings register line on the ie-local books (1979-1999 extracted; 1974 has no counts).
