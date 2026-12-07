@@ -263,7 +263,7 @@ function wireSheet(root, sheet, stv, ctx) {
     copy.innerHTML = printedSheetHtml(sheet, stv);
     full.after(copy);
   }, { signal: ctx.signal });
-  window.addEventListener('afterprint', clear, { signal: ctx.signal });
+  window.addEventListener('afterprint', () => { clear(); }, { signal: ctx.signal });
 }
 
 /**
