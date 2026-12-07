@@ -72,12 +72,11 @@ test('the audit of 5 Dec 2026 settles these electorates', () => {
   assert.equal(at('1892-07-04/dublin-st-stephen-s-green.json'), 8284);
   assert.equal(at('1895-07-13/roscommon-n.json'), 9379);
   assert.equal(at('1900-09-26/wexford-s.json'), 8927);
-  for (const date of ['1831-04-28', '1831-09-28']) {
-    const file = `${SRC}${date}/county-louth.json`;
-    assert.ok(!WIKIPEDIA.some((r) => r.sourceFile === file), `${file} has no Wikipedia electorate`);
-    const fix = FIXES.find((/** @type {{ sourceFile: string }} */ r) => r.sourceFile === file);
-    assert.deepEqual(fix?.operations, [{ op: 'set', path: 'Constituency.countInfo.Total_Electorate', value: '695' }]);
-  }
+  // Louth, the general election of 1831: the return of freeholders replaced its 695 (W48-SD-05)
+  const louth = `${SRC}1831-09-28/county-louth.json`;
+  assert.ok(!WIKIPEDIA.some((r) => r.sourceFile === louth), `${louth} has no Wikipedia electorate`);
+  const fix = FIXES.find((/** @type {{ sourceFile: string }} */ r) => r.sourceFile === louth);
+  assert.deepEqual(fix?.operations, [{ op: 'set', path: 'Constituency.countInfo.Total_Electorate', value: '695' }]);
 });
 
 // Stream w42-electorates2 (5 Dec 2026, owner's item 25). Civgraph builds the 1918 general election in

@@ -109,9 +109,9 @@ test('W42B-07 Limavady UD 1961: the note names R. Nicholl as the one new member'
   assert.match(doc.note, /one new member, R\. Nicholl/);
 });
 
-test('W42B-08 the 45 Wikipedia electorates the History of Parliament prints credit it too', () => {
+test('W42B-08 the Wikipedia electorates the History of Parliament prints credit it too (45, less the 17 counties of 1831 that w48-small-data replaced)', () => {
   const records = json('data/elections/corrections/wikipedia-electorates.json').records.filter((/** @type {any} */ r) => r.alsoIn);
-  assert.equal(records.length, 45);
+  assert.equal(records.length, 28);
   /** @type {Map<string, any>} */
   const hop = new Map(json('data/elections/hop/hop-irish-constituencies.json').constituencies.map((/** @type {any} */ c) => [c.url, c]));
   for (const r of records) {

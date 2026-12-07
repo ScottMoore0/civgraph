@@ -62,3 +62,64 @@ test('W48-SD-04 the Electorate note credits the shown figure as well as its own 
   assert.equal(note({ Constituency, electorateSource: 'Wikipedia, Galway; The History of Parliament estimates (about 2,100)', electorateNote: 'about 2,100 (History of Parliament)' }), '878: Wikipedia, Galway; The History of Parliament estimates (about 2,100)');
   assert.equal(note({ Constituency }), undefined);
 });
+
+// The House of Commons return of freeholders registered up to 1 May 1831 (Parliamentary Papers 1831,
+// vol. XVI, p. 197), as read from the page images: county, £50, £20 and £10 freeholders, total.
+const FREEHOLDERS_1831 = `antrim 752 395 1296 2443
+county-armagh 295 231 1087 1613
+county-carlow 321 97 193 611
+cavan 462 344 781 1587
+clare 579 293 930 1802
+county-cork 2280 452 447 3179
+donegal 66 92 811 969
+down 887 338 1902 3127
+county-dublin 1223 496 109 1828
+fermanagh 273 251 920 1444
+county-galway 897 299 1812 3008
+kerry 632 355 178 1165
+kildare 682 122 190 994
+county-kilkenny 767 798 383 1948
+king-s-county 788 202 318 1308
+leitrim 336 181 554 1071
+county-limerick 1418 1126 1369 3913
+county-londonderry 488 215 836 1539
+county-longford 204 85 463 752
+county-louth 295 113 380 788
+mayo 583 346 335 1264
+meath 784 160 302 1246
+monaghan 464 254 946 1664
+queen-s-county 941 183 303 1427
+roscommon 468 357 470 1295
+county-sligo 399 315 299 1013
+tipperary 2015 411 475 2901
+tyrone 265 316 701 1282
+county-waterford 458 476 488 1422
+westmeath 395 163 366 924
+county-wexford 661 328 697 1686
+wicklow 314 122 513 949`.split('\n').map((line) => line.split(' '));
+
+test('W48-SD-05 the 1831 general election: every county electorate is the return of freeholders; Dublin University has none', () => {
+  const dir = `${SOURCE}/house-of-commons-of-the-united-kingdom/1831-04-28`;
+  const wikipedia = new Set(json('data/elections/corrections/wikipedia-electorates.json').records.map((/** @type {any} */ r) => r.sourceFile));
+  const fixes = json('data/elections/corrections/source-checked-fixes.json').records;
+  const fixOf = (/** @type {string} */ file) => {
+    const own = fixes.filter((/** @type {any} */ r) => r.sourceFile === file);
+    assert.equal(own.length, 1, file);
+    assert.ok(!wikipedia.has(file), file);
+    return Object.fromEntries(own[0].operations.map((/** @type {any} */ op) => [op.path, op.value]));
+  };
+  assert.equal(FREEHOLDERS_1831.length, 32);
+  for (const [county, fifty, twenty, ten, total] of FREEHOLDERS_1831) {
+    assert.equal(Number(fifty) + Number(twenty) + Number(ten), Number(total), county);
+    const file = `${dir}/${county}.json`;
+    const set = fixOf(file);
+    assert.equal(set['Constituency.countInfo.Total_Electorate'], total, county);
+    assert.match(set['electorateSource'], /^Freeholders registered up to 1 May 1831 \(House of Commons return/, county);
+    // Two seats, so at most two votes an elector: the votes need no more electors than are registered.
+    const { countInfo, countGroup } = json(file).Constituency;
+    const votes = countGroup.reduce((/** @type {number} */ s, /** @type {any} */ c) => s + Number(String(c.Total_Votes || 0).replace(',', '')), 0);
+    assert.ok(votes / 2 <= Number(total), county);
+    assert.equal(countInfo.Total_Poll, '', county);
+  }
+  assert.deepEqual(fixOf(`${dir}/dublin-university.json`), { electorateNote: 'The History of Parliament gives 96 as the full number of electors' });
+});
