@@ -71,7 +71,8 @@
     "roi-local-books-2026-12-06": "Irish local elections of 2004, 2009, 2014 and 2019 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name, a row nobody stood in) the book's figure is taken and the old one named. Nobody's election changes.",
     "w47-data-merge-2026-12-06": "The Donegal-Leitrim by-election of 2 December 1970, decided on the first count, checked against the official results volume.",
     "seanad-2016-barrett-2026-12-06": "Seanad general election of 2016, University of Dublin: the outgoing independent senator Sean D. Barrett, whom IrelandElection.com files as the Fine Gael TD Se\u00e1n Barrett, is shown as Independent.",
-    "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\")."
+    "w47-owner-decisions-2026-12-07": "The 1997 presidential electorate and the party labels printed for four European Parliament candidates of 1979 and 1989, from the official results books. Owner approval of 7 Dec 2026 (\"I approve 1 to 2 and 4 to 7\").",
+    "roi-local-books-2026-12-07": "Irish local elections of 1974, 1979, 1985, 1991 and 1999 (county and city councils) checked against the Department's results books (opendata.housing.gov.ie), from which every count is taken (data/elections/roi-local-counts/). Where a contest on file disagrees with the book (a first preference, the electorate, quota or other poll figures, a candidate's name or party label) the book's figure is taken and the old one named; contests on file without candidates are filled from it. Nobody's election changes."
   },
   "records": [
     {
@@ -365213,6 +365214,266 @@
           "op": "set",
           "path": "Constituency.countInfo.Spoiled",
           "value": "9852"
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/galway-no-1.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, pp. 178-179 (Galway No 1 LEA, Galway City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=188",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (pp. 178-179), which gives Paul Campbell's label as N.L.P., Natural Law (not National Party).",
+      "category": "party",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Paul Campbell",
+          "set": {
+            "party": "Natural Law",
+            "Party_Name": "Natural Law",
+            "Party_Colour": "#6b7280"
+          }
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/kildare.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 60 (Kildare LEA, Kildare County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=70",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 60), which gives Tom Ennis's first preferences as 206 (not 106); the quota as 1,536 (not 1,521).",
+      "category": "source-check",
+      "operations": [
+        {
+          "op": "candidate",
+          "name": "Tom Ennis",
+          "set": {
+            "first_pref": 206,
+            "counts": [
+              206,
+              0.13
+            ]
+          },
+          "totalsOnly": true
+        },
+        {
+          "op": "set",
+          "path": "meta.quota",
+          "value": 1536
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/tallaght-south.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 126 (Tallaght South LEA, South Dublin County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=136",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 126), which gives the electorate as 27,455 (not 27,486).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 27455
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/terenure-rathfarnham.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 127 (Terenure Rathfarnham LEA, South Dublin County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=137",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 127), which gives the electorate as 51,454 (not 51,423).",
+      "category": "electorate",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.electorate",
+          "value": 51454
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/ennis.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, pp. 12-13 (Ennis LEA, Clare County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=22",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (pp. 12-13), which gives the spoilt votes as 81; a total poll (valid and spoilt votes) of 9,444. The book's own count sheet does not add up (the thirteenth count leaves the surplus it distributes on its holder), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 81
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 9444
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/bantry.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 27 (Bantry LEA, Cork County Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=37",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 27), which gives the spoilt votes as 182; a total poll (valid and spoilt votes) of 9,839. The book's own count sheet does not add up (one transfer at the eighth count does not give the total printed under it), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 182
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 9839
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/artane.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 165 (Artane LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=175",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 165), which gives the spoilt votes as 125; a total poll (valid and spoilt votes) of 8,945. The book's own count sheet does not add up (the papers not transferable at the fourth count are misprinted (+4652)), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 125
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 8945
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/ballyfermot.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 166 (Ballyfermot LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=176",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 166), which gives the spoilt votes as 117; a total poll (valid and spoilt votes) of 5,581. The book's own count sheet does not add up (a transfer of the second count is printed at the first), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 117
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 5581
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/cabra-glasnevin.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 168 (Cabra Glasnevin LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=178",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 168), which gives the spoilt votes as 227; a total poll (valid and spoilt votes) of 13,992. The book's own count sheet does not add up (the papers not transferable at the sixth count do not give the total printed under them), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 227
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 13992
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/pembroke.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 174 (Pembroke LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=184",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 174), which gives the spoilt votes as 95; a total poll (valid and spoilt votes) of 7,457. The book's own count sheet does not add up (one transfer at the fifth count is not printed and another does not give the total under it), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 95
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 7457
+        }
+      ]
+    },
+    {
+      "batch": "roi-local-books-2026-12-07",
+      "sourceFile": "data/elections-source/data/elections/ireland-local/1999-06-10/rathmines.json",
+      "source": {
+        "publisher": "Department of the Environment and Local Government",
+        "title": "Local Elections, 1999, Volume 1, p. 175 (Rathmines LEA, Dublin City Council)",
+        "url": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=185",
+        "accessed": "2026-12-07"
+      },
+      "reason": "Checked on 7 December 2026 against the Department's results book (p. 175), which gives the spoilt votes as 117; a total poll (valid and spoilt votes) of 8,436. The book's own count sheet does not add up (the papers not transferable at the second count are not printed), so its later counts are not used.",
+      "category": "figures",
+      "operations": [
+        {
+          "op": "set",
+          "path": "meta.spoiled",
+          "value": 117
+        },
+        {
+          "op": "set",
+          "path": "meta.total_poll",
+          "value": 8436
         }
       ]
     }

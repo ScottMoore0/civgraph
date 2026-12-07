@@ -33,16 +33,18 @@ const sidecars = existsSync(COUNTS)
   : [];
 
 // Areas with no count file: the book's own count sheet does not add up (reasons: LEFT_OUT in
-// scripts/ingest/dhlgh-local/build_counts.py).
+// scripts/ingest/dhlgh-local/build_counts.py), but for the two of 1999 named below.
 const NO_COUNT_FILE = /** @type {Record<string, { areas: number, without: string[] }>} */ ({
   '2024-06-07': { areas: 166, without: [] },
   '2019-05-24': { areas: 166, without: ['tallaght-south.json'] },
   '2014-05-23': { areas: 137, without: ['clare-west.json', 'limerick-city-east.json', 'sligo.json', 'templemore-thurles.json'] },
   '2009-06-05': { areas: 171, without: ['sligo-strandhill.json', 'tipperary.json', 'tralee.json'] },
   '2004-06-11': { areas: 180, without: ['wexford.json'] },
+  // Castleconnell's pages are blank in the Department's file; Kilbeggan was not contested.
+  '1999-06-10': { areas: 180, without: ['artane.json', 'ballyfermot.json', 'bantry.json', 'cabra-glasnevin.json', 'castleconnell.json', 'ennis.json', 'kilbeggan.json', 'pembroke.json', 'rathmines.json'] },
 });
 
-test('RLC-01 every area from 2004 to 2024 has a count file, but for the sheets that do not close', () => {
+test('RLC-01 every area from 1999 to 2024 has a count file, but for the sheets that do not close', () => {
   for (const [date, { areas, without }] of Object.entries(NO_COUNT_FILE)) {
     const files = readdirSync(path.join(ROOT, SOURCE, date)).filter((file) => file !== '_index.json').sort();
     const have = new Set(sidecars.filter((s) => s.date === date).map((s) => s.file));

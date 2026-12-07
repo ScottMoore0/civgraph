@@ -1,4 +1,4 @@
-"""One count sidecar for each electoral area of the local elections of 2004, 2009, 2014 and 2019
+"""One count sidecar for each electoral area of the local elections of 1999 to 2019
 (data/elections/roi-local-counts/<polling day>/<area>.json), from the Department's results books.
 
 A sheet is written only when its own arithmetic closes: every candidate's last total plus the transfer is
@@ -13,13 +13,14 @@ names and parties on file (after the source-checked fixes); the printed name is 
   python scripts/ingest/dhlgh-local/build_counts.py SOURCES_DIR [YEAR ...]   check and compare
   python scripts/ingest/dhlgh-local/build_counts.py SOURCES_DIR --write      also write the sidecars
 
-SOURCES_DIR holds 2004/, 2009/, 2014/ and 2019/ (its MANIFEST.tsv has each file's address and sha256).
+SOURCES_DIR holds a folder for each year (its MANIFEST.tsv has each file's address and sha256).
 """
 import json
 import os
 import re
 import sys
 import unicodedata
+from difflib import get_close_matches
 
 from read_sheets import check, parse
 
@@ -42,6 +43,9 @@ BOOKS = {
     '2004': {'date': '2004-06-11', 'offset': 9, 'pdf': '2004/local-election-results-2004-volume-1.pdf',
              'publisher': 'Department of the Environment, Heritage and Local Government', 'title': 'Local Elections, 2004, Volume 1',
              'url': PORTAL + 'b6764a8a-2b78-4fb5-a37f-33d5064acb79/resource/b66c4d1b-bc46-4036-8476-d20deb3e2206/download/local-election-results-2004-volume-1.pdf'},
+    '1999': {'date': '1999-06-10', 'offset': 10, 'pdf': '1999/1999-volume-1.pdf',
+             'publisher': 'Department of the Environment and Local Government', 'title': 'Local Elections, 1999, Volume 1',
+             'url': PORTAL + '0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf'},
 }
 # Read by eye on the printed page as well (6 Dec 2026): the book's own figures do not close.
 # (year, contest file): reason
@@ -55,6 +59,13 @@ LEFT_OUT = {
     ('2009', 'sligo-strandhill'): 'one running total at the fifth count is misprinted',
     ('2009', 'tipperary'): 'one running total at the tenth count is misprinted',
     ('2004', 'wexford'): 'one transfer at the eleventh count is not printed',
+    ('1999', 'ennis'): 'the thirteenth count leaves the surplus it distributes on its holder',
+    ('1999', 'bantry'): 'one transfer at the eighth count does not give the total printed under it',
+    ('1999', 'artane'): 'the papers not transferable at the fourth count are misprinted (+4652)',
+    ('1999', 'ballyfermot'): 'a transfer of the second count is printed at the first',
+    ('1999', 'cabra-glasnevin'): 'the papers not transferable at the sixth count do not give the total printed under them',
+    ('1999', 'pembroke'): 'one transfer at the fifth count is not printed and another does not give the total under it',
+    ('1999', 'rathmines'): 'the papers not transferable at the second count are not printed',
 }
 NICKNAMES = [set(x.split()) for x in (
     'patrick pat paddy padraig padraic patsy patk',
@@ -208,8 +219,14 @@ def elected_order(sheet):
     """printed rows of the members elected, in the order the book lists them"""
     elected = [i for i in range(sheet['n']) if sheet['green'][i]]
     words = {i: [norm(part) for part in printed(sheet['names'][i])] for i in elected}
+    # two columns of names read down the first, then down the second
+    columns = []
+    for _, x, _, _ in sorted(sheet['elected'], key=lambda e: e[1]):
+        if not columns or x - columns[-1] > 30:
+            columns.append(x)
+    read = sorted(sheet['elected'], key=lambda e: (e[0], sum(x <= e[1] for x in columns), e[2]))
     # a list printed on two pages of one sheet is the same list
-    listed = list(dict.fromkeys(text for _, _, _, text in sheet['elected']))
+    listed = list(dict.fromkeys(text for _, _, _, text in read))
     order = {}
     for whole in (True, False):
         for text in listed:
@@ -225,6 +242,14 @@ def elected_order(sheet):
     if len(order) != len(listed) or len(listed) != sheet['meta'].get('seats'):
         return None, f'elected list: {left} fit no row ({len(listed)} names)'
     return [order[text] for text in listed], None
+
+
+def named(label, on_file, heading):
+    """whether a count's heading names this candidate, allowing a misspelling (McNeils for McNelis)"""
+    words = norm(heading)
+    if any(''.join(norm(part)) in ''.join(words) for part in printed(label) if part):
+        return True
+    return any(get_close_matches(name, words, 1, .8) for name in (norm(on_file)[-1], ''.join(norm(printed(label)[0]))))
 
 
 def sidecar(sheet, book):
@@ -259,7 +284,7 @@ def sidecar(sheet, book):
         person['status'] = 'Elected' if sheet['green'][i] else 'Excluded' if out else 'Not Elected'
         people.append(person)
         # the heading of the count names whoever was excluded
-        if out and not any(''.join(norm(part)) in ''.join(norm(sheet['desc'][out + 1])) for part in printed(sheet['names'][i]) if part):
+        if out and not named(sheet['names'][i], held['name'], sheet['desc'][out + 1]):
             problems.append(f"{held['name']} goes out at count {out + 1}, headed {sheet['desc'][out + 1]!r}")
     first, last = (p - book['offset'] for p in (sheet['pages'][0], sheet['pages'][-1]))
     pages = f'p. {first}' if first == last else f'pp. {first}-{last}'

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "source": "Department of the Environment and Local Government",
+  "pageTitle": "Local Elections, 1999, Volume 1",
+  "pageUrl": "https://opendata.housing.gov.ie/dataset/0f259824-1e75-4e5d-b7df-573aa913b882/resource/50b18437-8d95-48ea-9f0e-9ce8a0e16ed1/download/1999-volume-1.pdf#page=129",
+  "pages": "p. 119",
+  "sectionTitle": "Dromore LEA, Sligo County Council",
+  "electionDate": "1999-06-10",
+  "constituency": "Dromore",
+  "numCounts": 4,
+  "note": "Every count from the Department of the Environment and Local Government, Local Elections, 1999, Volume 1, p. 119 (Dromore LEA).",
+  "meta": {
+    "electorate": 5256,
+    "total_poll": 3896,
+    "spoiled": 53,
+    "valid_poll": 3843,
+    "quota": 961,
+    "seats": 3
+  },
+  "countDescriptions": [
+    "Transfer of Clarke, M’s Votes and Result",
+    "Transfer of Barrett, M’s Surplus and Result",
+    "Transfer of Conmy, P’s Surplus and Result"
+  ],
+  "nonTransferable": [
+    0,
+    26,
+    26,
+    33
+  ],
+  "candidates": [
+    {
+      "id": "1",
+      "name": "Mary Barrett",
+      "party": "Fine Gael",
+      "printedName": "* BARRETT, MARY (F.G.)",
+      "counts": [
+        887,
+        1110,
+        961,
+        961
+      ],
+      "electedAt": 2,
+      "electedOrder": 1,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "2",
+      "name": "Michael Clarke",
+      "party": "Fianna Fáil",
+      "printedName": "Clarke, Michael (F.F.)",
+      "counts": [
+        596
+      ],
+      "lastCount": 1,
+      "status": "Excluded"
+    },
+    {
+      "id": "3",
+      "name": "Paul Conmy",
+      "party": "Fine Gael",
+      "printedName": "* CONMY, PAUL (F.G.)",
+      "counts": [
+        890,
+        951,
+        985,
+        961
+      ],
+      "electedAt": 3,
+      "electedOrder": 2,
+      "lastCount": 4,
+      "status": "Elected"
+    },
+    {
+      "id": "4",
+      "name": "Gabriel Healy",
+      "party": "Independent",
+      "printedName": "Healy, Gabriel (Non-P)",
+      "counts": [
+        756,
+        874,
+        927,
+        937
+      ],
+      "lastCount": 4,
+      "status": "Not Elected"
+    },
+    {
+      "id": "5",
+      "name": "Joe Queenan",
+      "party": "Fianna Fáil",
+      "printedName": "QUEENAN, JOSEPH (F.F.)",
+      "counts": [
+        714,
+        882,
+        944,
+        951
+      ],
+      "electedAt": 4,
+      "electedOrder": 3,
+      "lastCount": 4,
+      "status": "Elected"
+    }
+  ]
+}

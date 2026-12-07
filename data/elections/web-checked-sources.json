@@ -15534,27 +15534,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (44 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/1999-06-10/kildare.json",
-   "title": "Kildare County Council: (Kildare) 1999 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=173&constitid=365&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -15567,22 +15546,43 @@
    "disagreements": [
     {
      "field": "quota",
-     "civgraph": 1521,
-     "source": 1536
+     "civgraph": 1536,
+     "source": 1521
     },
     {
      "field": "first-preference votes",
      "candidate": "Tom Ennis",
-     "civgraph": 106,
-     "source": 206
+     "civgraph": 206,
+     "source": 106
     },
     {
      "field": "valid poll (sum of first preferences)",
-     "civgraph": 10645,
-     "source": 10745
+     "civgraph": 10745,
+     "source": 10645
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (48 figure(s)) against this page: they differ. Differences: [object Object]; [object Object]; [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: quota: 1,536, this page 1,521; first-preference votes of Tom Ennis: 206, this page 106; valid poll (sum of first preferences): 10,745, this page 10,645."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/1999-06-10/kildare.json",
+   "title": "Kildare County Council: (Kildare) 1999 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=173&constitid=365&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 7 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -18084,27 +18084,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (36 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/1999-06-10/tallaght-south.json",
-   "title": "South Dublin County Council: (Tallaght South) 1999 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=173&constitid=222&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -18117,11 +18096,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 27486,
-     "source": 27455
+     "civgraph": 27455,
+     "source": 27486
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (39 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 27,455, this page 27,486."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/1999-06-10/tallaght-south.json",
+   "title": "South Dublin County Council: (Tallaght South) 1999 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=173&constitid=222&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 7 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",
@@ -18174,27 +18174,6 @@
    "accessed": "2026-10-12",
    "kind": "results-compilation",
    "scope": "this contest",
-   "checked": true,
-   "compared": [
-    "electorate",
-    "quota",
-    "candidates",
-    "first-preference votes",
-    "elected",
-    "valid poll (sum of first preferences)"
-   ],
-   "disagreements": [],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (51 figure(s)) against this page: all agree. This is the site the figures were imported from, so it confirms the import rather than giving an independent count."
-  },
-  {
-   "batch": "roi-local-browser-2026-10-13",
-   "file": "ireland-local/1999-06-10/terenure-rathfarnham.json",
-   "title": "South Dublin County Council: (Terenure-Rathfarnham) 1999 Local Election Results, Counts, Transfers",
-   "publisher": "IrelandElection.com",
-   "url": "https://irelandelection.com/electiondetail.php?elecid=173&constitid=347&electype=5",
-   "accessed": "2026-10-12",
-   "kind": "results-compilation",
-   "scope": "this contest",
    "checked": false,
    "compared": [
     "electorate",
@@ -18207,11 +18186,32 @@
    "disagreements": [
     {
      "field": "electorate",
-     "civgraph": 51423,
-     "source": 51454
+     "civgraph": 51454,
+     "source": 51423
     }
    ],
-   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) (54 figure(s)) against this page: they differ. Differences: [object Object]."
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: they differ. Civgraph follows the Department's results book (7 December 2026). Differences: electorate: 51,454, this page 51,423."
+  },
+  {
+   "batch": "roi-local-browser-2026-10-13",
+   "file": "ireland-local/1999-06-10/terenure-rathfarnham.json",
+   "title": "South Dublin County Council: (Terenure-Rathfarnham) 1999 Local Election Results, Counts, Transfers",
+   "publisher": "IrelandElection.com",
+   "url": "https://irelandelection.com/electiondetail.php?elecid=173&constitid=347&electype=5",
+   "accessed": "2026-10-12",
+   "kind": "results-compilation",
+   "scope": "this contest",
+   "checked": true,
+   "compared": [
+    "electorate",
+    "quota",
+    "candidates",
+    "first-preference votes",
+    "elected",
+    "valid poll (sum of first preferences)"
+   ],
+   "disagreements": [],
+   "check": "Compared electorate, quota, candidates, first-preference votes, elected, valid poll (sum of first preferences) against this page: all agree after the corrections of 7 December 2026 from the Department's results book."
   },
   {
    "batch": "roi-local-browser-2026-10-13",

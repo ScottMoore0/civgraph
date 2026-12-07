@@ -1,4 +1,4 @@
-"""Count sheets of the Republic's local elections (2004, 2009, 2014, 2019), read by word position from
+"""Count sheets of the Republic's local elections (1999 to 2019), read by word position from
 the text layer of the Department's results books.
 
 A sheet is a ruled table: a row for each candidate, then "Non-transferable papers not effective" and
@@ -93,7 +93,7 @@ def heads(ws):
         elif t in OI: n=OI[t]; c=w; x=cx(w)
         else: continue
         if w.get('used'): continue
-        below=[v for v in counts if abs(cx(v)-x)<30 and 3<cy(v)-cy(c)<16 or (abs(cy(v)-cy(c))<3 and 0<v['b'][0]-c['b'][2]<8)]
+        below=[v for v in counts if abs(cx(v)-x)<30 and 3<cy(v)-cy(c)<21 or (abs(cy(v)-cy(c))<3 and 0<v['b'][0]-c['b'][2]<8)]
         if below: res.append((n,x,cy(below[0])))
     res=[r for r in res if not (r[0]<10 and any(q[0]==20+r[0] and abs(q[1]-r[1])<20 for q in res))]
     return sorted(res)
@@ -142,7 +142,8 @@ def parse(pdf, year):
             if cur and re.search('TOTAL ELECTORATE',T,re.I) and not m:
                 cur['extra'].append((pg.number+1,T))
             continue
-        hy=max(h[2] for h in hd); first=hd[0][0]; hd=sorted(hd,key=lambda h:h[1])
+        # one heading may have "Count" a line lower than the rest (South-East Inner City, 1999)
+        hy=sorted(h[2] for h in hd)[len(hd)//2]; first=hd[0][0]; hd=sorted(hd,key=lambda h:h[1])
         if m and cur and first!=1 and int(m[1])==cur['n']: m=None   # the table continued, names printed again
         if m:
             cur=dict(year=year,page=pg.number+1,pages=[pg.number+1],n=int(m[1]),cells={},issues=[],desc={},totals={},extra=[],names=None,meta={},elected=[],title=None); contests.append(cur)
@@ -162,16 +163,23 @@ def parse(pdf, year):
             for k,rx in dict(electorate='TOTAL ELECTORATE',spoiled='INVALID BALLOT(?: PAPERS)?',valid_poll='VALID POLL',seats='NUMBER OF SEATS',quota='QUOTA').items():
                 mm=re.search(rx+r'\s*:?\s*([\d,.]+)',t,re.I)
                 if mm: cur['meta'][k]=num(mm[1])
+        # a figure printed a little off its label's line
+        for k,last in dict(electorate='ELECTORATE',spoiled='PAPERS',valid_poll='POLL',seats='SEATS',quota='QUOTA').items():
+            for lw in [w for w in top if w['t'].upper()==last] if k not in cur['meta'] else []:
+                near=[w for w in top if re.fullmatch(r'[\d,]+',w['t']) and w['b'][0]>lw['b'][2] and abs(cy(w)-cy(lw))<6]
+                if near: cur['meta'][k]=num(min(near,key=lambda w:w['b'][0])['t'])
         eh=[w for w in top if w['t'].upper()=='ELECTED']
-        if eh:
-            hdw=[w for w in top if abs(cy(w)-cy(eh[-1]))<3 and w['t'].upper()=='NAMES']
-            lab=[w for w in top if w['t'].upper()=='ELECTORATE']
-            vx=max([w['b'][2] for w in top if lab and re.fullmatch(r'[\d,]+',w['t']) and w['b'][0]>lab[0]['b'][2] and cy(w)>cy(lab[0])-4] or [0])
-            for yy,l in lines([w for w in top if cy(w)>cy(eh[-1])+4 and w['b'][0]>vx+2]):
+        lab=[w for w in top if w['t'].upper()=='ELECTORATE']
+        if eh or lab:
+            # the list is right of the box of figures, under its heading (one sheet has no heading: Stranorlar, 1999)
+            vx=max([w['b'][2] for w in top if lab and re.fullmatch(r'[\d,]+',w['t']) and w['b'][0]>lab[0]['b'][2] and cy(w)>cy(lab[0])-4] or [0 if eh else 1e9])
+            ey=cy(eh[-1])+4 if eh else 0
+            for yy,l in lines([w for w in top if cy(w)>ey and w['b'][0]>vx+2]):
                 # split at wide gaps (two columns of names)
                 seg=[[l[0]]]
                 for a,b in zip(l,l[1:]):
-                    if b['b'][0]-a['b'][2]>14: seg.append([])
+                    g=b['b'][0]-a['b'][2]
+                    if g>14 or g>5.5 and a['t'][-1]==')': seg.append([])
                     seg[-1].append(b)
                 for s in seg: cur['elected'].append((P,s[0]['b'][0],yy,txt(s)))
         if m:
@@ -210,7 +218,7 @@ def check(c):
     if not K: return pr+['no cells'],None,None,0
     have={k for _,k in c['cells']}
     if have!=set(range(1,K+1)): pr.append(f'counts found {sorted(have)}')
-    if not c['names'] or not re.match('TOTAL',c['names'][n+1] or '',re.I): pr.append(f'last row is not TOTAL: {c["names"] and c["names"][n:]}')
+    if not c['names'] or not re.match(r'T\s?OTAL',c['names'][n+1] or '',re.I): pr.append(f'last row is not TOTAL: {c["names"] and c["names"][n:]}')
     if not c['names'] or not re.match('Non.?transferable',c['names'][n] or '',re.I): pr.append('no NT row')
     M=c['meta']
     for k in('electorate','spoiled','valid_poll','seats','quota'):
