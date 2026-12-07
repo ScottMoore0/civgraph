@@ -1310,6 +1310,16 @@ export class Test2MapLibreMainAdapter {
     this.renderer.selected = null;
     this.renderer.notifyChange?.();
   }
+  /** Whether a loaded map is drawn in 3D. @param {string} mainId @returns {boolean} */
+  is3dLayer(mainId) {
+    return Boolean(this.renderer?.is3dLayer(this.mainToTest.get(mainId) || mainId));
+  }
+
+  /** The tilt for a map just added without moving to it. @param {string} mainId */
+  tiltInPlace(mainId) {
+    this.renderer?.tiltInPlace(this.mainToTest.get(mainId) || mainId);
+  }
+
   /** @param {string} mainId */
   fitToLayer(mainId) {
     const testId = this.mainToTest.get(mainId) || mainId;

@@ -231,6 +231,8 @@ const DEFAULT_VECTOR_FILL_OPACITY = 0;
 // identical to the flat 2D map, so terrain must tilt itself into view on load.
 const TERRAIN_LOAD_PITCH = 60;
 const TERRAIN_AUTOTILT_THRESHOLD = 10;
+// A 3D layer drawn smaller than this on screen (px, its longer side) does not tilt the map on load.
+const TILT_MIN_LAYER_PX = 48;
 // Tiled vector sources clip each feature at tile boundaries, so a single
 // queried feature only carries the fragment inside one tile. Used to decide
 // when a selected polygon must be reassembled from all of its fragments: the layer-types
@@ -2204,6 +2206,51 @@ export class TestMapLibreController {
     this.options.onSelection?.({ layer: record.config, feature: { id: featureId, properties } });
     this.notifyChange();
     return true;
+  }
+
+  /**
+   * Whether a loaded layer is drawn in 3D (terrain or a point cloud).
+   * @param {string} layerId
+   * @returns {boolean}
+   */
+  is3dLayer(layerId) {
+    const type = this.layers.get(layerId)?.config?.sourceType;
+    return type !== undefined && THREE_D_TYPES.has(type);
+  }
+
+  /**
+   * The tilt for a map just added without moving to it (loading a map keeps the view since
+   * 27 Nov 2026, so fitToBounds no longer tilts it): a 3D layer that can be seen tilts a near-flat
+   * camera; a flat one, with no 3D layer left, undoes a tilt this controller made. The centre and
+   * zoom stay.
+   * @param {string} layerId
+   */
+  tiltInPlace(layerId) {
+    if (!this.is3dLayer(layerId)) {
+      if (!this.autoTilted || [...this.layers.keys()].some((id) => this.is3dLayer(id))) return;
+      this.autoTilted = false;
+      if (this.map.getPitch() > 0) this.map.easeTo({ bearing: 0, pitch: 0, duration: 600 });
+      return;
+    }
+    if (this.map.getPitch() >= TERRAIN_AUTOTILT_THRESHOLD || !this.layerCanBeSeen(layerId)) return;
+    this.autoTilted = true;
+    this.map.easeTo({ pitch: TERRAIN_LOAD_PITCH, duration: 700 });
+  }
+
+  /**
+   * Whether a layer's extent is on screen and not just a speck (true when it gives no extent).
+   * @param {string} layerId
+   * @returns {boolean}
+   */
+  layerCanBeSeen(layerId) {
+    const value = boundsToMapLibre(this.layers.get(layerId)?.config?.bounds);
+    if (!value) return true;
+    const box = maplibregl.LngLatBounds.convert(value);
+    const sw = this.map.project(box.getSouthWest());
+    const ne = this.map.project(box.getNorthEast());
+    const { clientWidth, clientHeight } = this.map.getContainer();
+    return Math.max(ne.x - sw.x, sw.y - ne.y) >= TILT_MIN_LAYER_PX
+      && ne.x > 0 && sw.x < clientWidth && sw.y > 0 && ne.y < clientHeight;
   }
 
   /** @param {string} layerId */

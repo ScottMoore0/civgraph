@@ -226,6 +226,9 @@ export interface CatalogueApp {
   mapController?: {
     map?: CatalogueMapView | null;
     fitToBounds?(bounds: unknown, options?: { smooth?: boolean }): void;
+    fitToLayer?(mapId: string): void;
+    /** Whether a loaded map is drawn in 3D (terrain or a point cloud). */
+    is3dLayer?(mapId: string): boolean;
     setOpacity?(mapId: string, opacity: number): void;
     /** The colour a loaded map is drawn in now (its load-order or visitor's colour), or ''. */
     getLayerColour?(mapId: string): string;
